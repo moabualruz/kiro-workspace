@@ -1,0 +1,125 @@
+use anyhow::Result;
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+use walkdir::WalkDir;
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct Project {
+    pub name: String,
+    pub path: PathBuf,
+    pub project_type: ProjectType,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub enum ProjectType {
+    Node,
+    Rust,
+    Go,
+    Python,
+    GradleKotlin,
+    Gradle,
+    Maven,
+    Php,
+    Flutter,
+    Unknown,
+}
+
+impl ProjectType {
+    pub fn as_str(&self) -> &str {
+        match self {
+            ProjectType::Node => "Node.js",
+            ProjectType::Rust => "Rust",
+            ProjectType::Go => "Go",
+            ProjectType::Python => "Python",
+            ProjectType::GradleKotlin => "Gradle (Kotlin)",
+            ProjectType::Gradle => "Gradle (Java)",
+            ProjectType::Maven => "Maven",
+            ProjectType::Php => "PHP",
+            ProjectType::Flutter => "Flutter",
+            ProjectType::Unknown => "Unknown",
+        }
+    }
+}
+
+/// Discover all projects in a directory
+pub fn discover_projects(root: &Path) -> Result<Vec<Project>> {
+    let mut projects = Vec::new();
+    discover_projects_recursive(root, &mut projects)?;
+    Ok(projects)
+}
+
+fn discover_projects_recursive(path: &Path, projects: &mut Vec<Project>) -> Result<()> {
+    let project_type = detect_project_type(path);
+    
+    if project_type != ProjectType::Unknown {
+        let name = path
+            .file_name()
+            .and_then(|n| n.to_str())
+            .unwrap_or("unknown")
+            .to_string();
+        
+        projects.push(Project {
+            name,
+            path: path.to_path_buf(),
+            project_type,
+        });
+    } else {
+        // Recursively search subdirectories
+        if let Ok(entries) = std::fs::read_dir(path) {
+            for entry in entries.filter_map(|e| e.ok()) {
+                let entry_path = entry.path();
+                if entry_path.is_dir() {
+                    // Skip common non-project directories
+                    let dir_name = entry_path
+                        .file_name()
+                        .and_then(|n| n.to_str())
+                        .unwrap_or("");
+                    
+                    if !["node_modules", "target", "dist", "build", ".git", ".kiro"]
+                        .contains(&dir_name)
+                    {
+                        discover_projects_recursive(&entry_path, projects)?;
+                    }
+                }
+            }
+        }
+    }
+    
+    Ok(())
+}
+
+/// Detect project type based on files in directory
+pub fn detect_project_type(path: &Path) -> ProjectType {
+    if path.join("package.json").exists() {
+        ProjectType::Node
+    } else if path.join("Cargo.toml").exists() {
+        ProjectType::Rust
+    } else if path.join("go.mod").exists() {
+        ProjectType::Go
+    } else if path.join("requirements.txt").exists() || path.join("pyproject.toml").exists() {
+        ProjectType::Python
+    } else if path.join("build.gradle.kts").exists() {
+        ProjectType::GradleKotlin
+    } else if path.join("build.gradle").exists() {
+        ProjectType::Gradle
+    } else if path.join("pom.xml").exists() {
+        ProjectType::Maven
+    } else if path.join("composer.json").exists() {
+        ProjectType::Php
+    } else if path.join("pubspec.yaml").exists() {
+        ProjectType::Flutter
+    } else {
+        ProjectType::Unknown
+    }
+}
+
+/// Filter projects by name pattern
+pub fn filter_projects(projects: Vec<Project>, filter: Option<String>) -> Vec<Project> {
+    match filter {
+        Some(pattern) => projects
+            .into_iter()
+            .filter(|p| p.name.contains(&pattern))
+            .collect(),
+        None => projects,
+    }
+}

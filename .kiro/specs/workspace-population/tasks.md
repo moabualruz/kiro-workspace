@@ -814,61 +814,157 @@
   - Include software-specific requirements: encryption (AES-256 at rest, TLS 1.2+ in transit), authentication, audit trails, data retention, secure transmission, emergency access procedures, minimum necessary standard
   - _Requirements: 9.5_
 
-- [ ] 13. Create automation scripts
-  - Create PowerShell scripts for common automation tasks
-  - Scripts should be interactive, provide clear feedback, and handle errors gracefully
-  - Target Windows environment with PowerShell
-  - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
+- [x] 13. Create cross-platform automation tools
+  - Create cross-platform CLI tool written in Rust for common automation tasks
+  - Tool should work on Windows, Linux, and macOS (x64 and ARM architectures)
+  - Provide interactive prompts, colored output, and comprehensive error handling
+  - Generate JSON reports for CI/CD integration
+  - Include comprehensive documentation (README, QUICKSTART, MIGRATION, EXAMPLES)
+  - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10_
 
-- [ ] 13.1 Create project scaffolding script
-  - Create `automation/scaffold-project.ps1` (Windows PowerShell) for automated project setup
-  - Include: interactive prompts for technology selection (from flat `boilerplates/` directory), project name/location (`projects/<name>/`), copying boilerplate, replacing placeholders (project name, etc.), creating `.kiro/specs/<project-name>/` directory, initializing git repository, installing dependencies, running initial tests, generating README
-  - _Requirements: 8.1_
+- [x] 13.1 Create Rust project structure and core utilities
+  - Create `automation/Cargo.toml` with dependencies (clap, dialoguer, colored, serde, walkdir, regex, anyhow, chrono)
+  - Create `automation/src/main.rs` with CLI entry point using clap subcommands
+  - Create `automation/src/utils/colors.rs` for colored terminal output
+  - Create `automation/src/utils/fs.rs` for file system operations (copy, placeholder replacement, name variations)
+  - Create `automation/src/utils/project.rs` for project discovery and type detection
+  - Create `automation/src/utils/exec.rs` for cross-platform command execution
+  - Create build scripts (`build.sh`, `build.ps1`)
+  - _Requirements: 8.6, 8.7_
 
-- [ ] 13.2 Create template generation script
-  - Create `automation/generate-from-template.ps1` for code generation from templates
-  - Include: prompts for template type (entity, use case, controller, etc.), language selection, names/properties input, code generation from template with placeholder replacement, placement in appropriate directory, updating imports/references
-  - _Requirements: 8.2_
+- [x] 13.2 Implement scaffold command
+  - Create `automation/src/commands/scaffold.rs` for project scaffolding
+  - Support interactive technology selection from boilerplates
+  - Support project name and location prompts
+  - Implement boilerplate copying with placeholder replacement
+  - Create `.kiro/specs/<project-name>/` directory structure
+  - Initialize git repository
+  - Install dependencies based on detected project type
+  - Optional initial test run
+  - Generate README if not present
+  - Support command-line options: --name, --technology, --location, --skip-deps, --skip-tests
+  - _Requirements: 8.1, 8.7_
 
-- [ ] 13.3 Create test runner script
-  - Create `automation/run-all-tests.ps1` for running tests across all projects
-  - Include: project discovery under `projects/`, detecting test framework per project, running tests per project, aggregating results, generating summary report, appropriate exit code (0 for success, non-zero for failures)
-  - _Requirements: 8.3_
+- [x] 13.3 Implement generate command
+  - Create `automation/src/commands/generate.rs` for template-based code generation
+  - Support interactive template type and language selection
+  - Generate name variations (PascalCase, camelCase, kebab-case, snake_case)
+  - Replace placeholders in templates
+  - Output to file or console
+  - Support command-line options: --template, --language, --name, --output, --print
+  - _Requirements: 8.2, 8.7_
 
-- [ ] 13.4 Create linting script
-  - Create `automation/lint-all.ps1` for linting all projects
-  - Include: project discovery, detecting linter per technology (eslint, pylint, clippy, etc.), running linter per project, aggregating results, auto-fixing where possible (--fix flag), generating report
-  - _Requirements: 8.4_
+- [x] 13.4 Implement test command
+  - Create `automation/src/commands/test.rs` for running tests across projects
+  - Discover all projects under `projects/` recursively
+  - Detect project type and test framework (Node.js, Rust, Go, Python, Gradle, Maven, PHP, Flutter)
+  - Run tests for each project
+  - Aggregate results (passed, failed, skipped)
+  - Generate timestamped JSON report
+  - Exit with appropriate code (0 for success, 1 for failures)
+  - Support command-line options: --filter, --verbose, --stop-on-failure
+  - _Requirements: 8.3, 8.7, 8.8_
 
-- [ ] 13.5 Create schema validation script
-  - Create `automation/validate-schemas.ps1` for validating shared schemas
-  - Include: finding schema files (JSON Schema, OpenAPI, GraphQL SDL, Protocol Buffers), validating syntax, checking for breaking changes (version comparison), generating SDK if needed, reporting validation results
-  - _Requirements: 8.5_
+- [x] 13.5 Implement lint command
+  - Create `automation/src/commands/lint.rs` for linting across projects
+  - Discover all projects and detect appropriate linters
+  - Support auto-fix mode for linters that support it
+  - Run linters: ESLint, Clippy, golangci-lint, pylint/flake8, ktlint, checkstyle, php-cs-fixer, dart analyze
+  - Aggregate results (passed, failed, fixed, skipped)
+  - Generate timestamped JSON report
+  - Exit with appropriate code
+  - Support command-line options: --filter, --fix, --verbose, --stop-on-failure
+  - _Requirements: 8.4, 8.7, 8.8_
 
-- [ ] 14. Create operations documentation
-  - Create comprehensive operational documentation for CI/CD, database migrations, monitoring/logging, deployment, and HIPAA-specific operations
+- [x] 13.6 Implement validate-schemas command
+  - Create `automation/src/commands/validate_schemas.rs` for schema validation
+  - Find schema files (JSON Schema, OpenAPI, GraphQL, Protocol Buffers)
+  - Validate syntax for each format
+  - Support basic validation without external tools
+  - Provide guidance for enhanced validation with optional tools
+  - Generate timestamped JSON report
+  - Exit with appropriate code
+  - Support command-line options: --path, --check-breaking, --generate-sdk, --verbose
+  - _Requirements: 8.5, 8.7, 8.8_
+
+- [x] 13.7 Create comprehensive documentation
+  - Update `automation/README.md` with Rust CLI usage and installation instructions
+  - Create `automation/QUICKSTART.md` with quick start guide for new users
+  - Create `automation/MIGRATION.md` with migration guide from PowerShell to Rust
+  - Create `automation/RUST_IMPLEMENTATION.md` with technical implementation details
+  - Create `automation/EXAMPLES.md` with real-world usage examples and scenarios
+  - Create `.gitignore` for Rust artifacts
+  - _Requirements: 8.10_
+
+- [x] 13.8 Clean up legacy PowerShell scripts
+  - Move PowerShell scripts to `automation/legacy-powershell/` directory
+  - Create README in legacy folder explaining deprecation and migration path
+  - Update main documentation to reference legacy folder
+  - Mark as deprecated in all documentation
+  - All future development focuses on Rust implementation
+  - _Requirements: 8.10_
+
+- [x] 13.9 Add MCP (Model Context Protocol) support
+
+
+  - Add MCP server capability to expose all tool functions via HTTP API
+  - Implement MCP endpoints: /tools/list, /tools/call
+  - Expose all 5 core commands as MCP tools (scaffold, generate, test, lint, validate_schemas)
+  - Add utility tools: discover_projects, list_boilerplates, list_templates
+  - Support JSON-based tool invocation for AI assistant integration
+  - Add `wst mcp` command to start MCP server
+  - Document MCP usage and integration examples
+  - _Requirements: 8.11_
+
+- [-] 14. Create operations documentation
+
+
+
+  - Create comprehensive operational documentation for CI/CD, database migrations, monitoring/logging, deployment, and performance optimization
   - Provide examples and configurations for multiple technologies and platforms
   - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
 
+
 - [ ] 14.1 Create CI/CD setup documentation
   - Create `operations/ci-cd-setup.md` with CI/CD pipeline configurations
-  - Cover: GitHub Actions workflows, GitLab CI configurations, Jenkins pipelines, build steps, test execution, linting, deployment steps, environment configuration, secrets management, artifact storage
-  - Provide examples for each supported technology
+  - Cover: GitHub Actions workflows, GitLab CI configurations, Jenkins pipelines, Azure DevOps pipelines
+  - Include: build steps, test execution, linting, code quality checks, security scanning
+  - Add: deployment steps, environment configuration, secrets management, artifact storage
+  - Provide examples for Node.js, Python, Rust, Go, Java/Kotlin, PHP projects
+  - Include multi-stage builds, caching strategies, and parallel execution patterns
   - _Requirements: 10.1_
 
 - [ ] 14.2 Create database migrations documentation
   - Create `operations/database-migrations.md` with database migration strategies
-  - Cover: migration tools per technology (Flyway for Java/Kotlin, Liquibase for Java/Kotlin, Alembic for Python, TypeORM for TypeScript, Diesel for Rust, GORM for Go), rollback procedures, zero-downtime migrations, versioning strategies, testing migrations
+  - Cover migration tools per technology: Flyway (Java/Kotlin), Liquibase (Java/Kotlin), Alembic (Python), TypeORM migrations (TypeScript), Diesel migrations (Rust), GORM AutoMigrate (Go), Doctrine migrations (PHP), Drift migrations (Dart)
+  - Include: rollback procedures, zero-downtime migrations, versioning strategies, testing migrations in CI/CD
+  - Add: data migration patterns, schema evolution strategies, handling breaking changes
+  - Provide examples for PostgreSQL, MySQL, SQL Server, MongoDB
   - _Requirements: 10.2_
 
 - [ ] 14.3 Create monitoring and logging documentation
   - Create `operations/monitoring-logging.md` with observability setup
-  - Cover: structured logging patterns, log aggregation (ELK Stack, Loki), metrics collection (Prometheus, Grafana), distributed tracing (Jaeger, Zipkin), error tracking (Sentry), performance monitoring, alerting, implementation examples per technology
+  - Cover structured logging patterns per technology (JSON logging, correlation IDs, log levels)
+  - Include log aggregation: ELK Stack (Elasticsearch, Logstash, Kibana), Grafana Loki, CloudWatch Logs
+  - Add metrics collection: Prometheus with Grafana, StatsD, CloudWatch Metrics, Application Insights
+  - Cover distributed tracing: Jaeger, Zipkin, OpenTelemetry integration
+  - Include error tracking: Sentry, Rollbar, Bugsnag integration examples
+  - Add performance monitoring: APM tools (New Relic, Datadog, Dynatrace)
+  - Include alerting strategies: PagerDuty, Opsgenie, Slack integration
+  - Provide implementation examples per technology with code snippets
   - _Requirements: 10.3_
 
 - [ ] 14.4 Create deployment documentation
   - Create `operations/deployment.md` with deployment strategies and procedures
-  - Cover: Docker containerization, Kubernetes deployment (manifests, Helm charts), cloud deployment (AWS ECS/EKS, GCP Cloud Run/GKE, Azure Container Instances/AKS), environment configuration, secrets management (Vault, cloud-native), blue-green deployment, canary deployment, rollback procedures, health checks
+  - Cover Docker containerization: Dockerfile best practices, multi-stage builds, image optimization
+  - Include Kubernetes deployment: deployment manifests, services, ingress, ConfigMaps, Secrets
+  - Add Helm charts: chart structure, values files, templating, versioning
+  - Cover cloud deployment: AWS (ECS, EKS, Lambda), GCP (Cloud Run, GKE, Cloud Functions), Azure (Container Instances, AKS, Functions)
+  - Include environment configuration: environment variables, configuration management, feature flags
+  - Add secrets management: HashiCorp Vault, AWS Secrets Manager, Azure Key Vault, GCP Secret Manager
+  - Cover deployment strategies: blue-green deployment, canary deployment, rolling updates
+  - Include rollback procedures, health checks, readiness/liveness probes
+  - Add infrastructure as code examples: Terraform, Pulumi, CloudFormation
   - _Requirements: 10.4, 10.5_
 
 - [ ] 15. Create shared resources documentation
@@ -879,10 +975,15 @@
 
 - [ ] 15.1 Create shared resources usage guide
   - Create `shared/README.md` explaining shared resources concept
-  - Cover: when to use shared/ (only with explicit instruction), how to structure shared logic/schemas per product (`shared/<product-name>/`), examples of explicit sharing requests, guidelines for maintaining shared resources, versioning strategies
-  - Add examples of shared schema structures: JSON Schema (data validation), OpenAPI (API contracts), GraphQL SDL (API schema), Protocol Buffers (cross-platform serialization)
-  - Add examples of shared SDK generation patterns from schemas
-  - Add examples of shared domain event schemas for cross-platform communication
+  - Cover: when to use shared/ (only with explicit instruction like "these projects belong to the same product")
+  - Explain: how to structure shared logic/schemas per product (`shared/<product-name>/schemas/`, `shared/<product-name>/sdk/`)
+  - Add examples of explicit sharing requests that trigger shared/ usage
+  - Include guidelines for maintaining shared resources: versioning, breaking changes, documentation
+  - Add versioning strategies: semantic versioning for schemas, changelog maintenance, migration guides
+  - Provide examples of shared schema structures: JSON Schema (data validation), OpenAPI (REST API contracts), GraphQL SDL (GraphQL API schema), Protocol Buffers (cross-platform serialization)
+  - Add examples of shared SDK generation patterns: TypeScript SDK from OpenAPI, Python SDK from OpenAPI, Rust types from Protocol Buffers, GraphQL client generation
+  - Include examples of shared domain event schemas for cross-platform communication
+  - Add tooling recommendations: openapi-generator, graphql-code-generator, protoc plugins
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
 - [ ] 16. Create HIPAA compliance resources
@@ -894,39 +995,49 @@
 - [ ] 16.1 Create HIPAA audit logging templates
   - Create `templates/infrastructure/hipaa-audit-logger/` directory
   - Create audit logging implementation templates for all 8 backend languages (Kotlin, PHP, Rust, Go, TypeScript, Python, Java, Dart)
-  - Each template includes: PHI access logging (who, what, when, where), user authentication events, system-level security events, 6-year retention implementation, tamper-proof logging (append-only, checksums), audit log querying and reporting
-  - Add README.md explaining HIPAA audit log requirements (§164.312(b)) and usage
+  - Each template includes: PHI access logging (who accessed, what data, when, from where, action performed), user authentication events (login, logout, failed attempts), system-level security events (configuration changes, permission changes), 6-year retention implementation, tamper-proof logging (append-only storage, cryptographic checksums, immutable logs), audit log querying and reporting APIs
+  - Add README.md explaining HIPAA audit log requirements (§164.312(b) Audit Controls) and usage instructions
+  - Include examples of audit log queries: access by user, access by patient, access by date range, suspicious activity detection
   - _Requirements: 1.4_
 
 - [ ] 16.2 Create HIPAA access control templates
   - Create `templates/application/hipaa-access-control/` directory
   - Create RBAC implementation templates for PHI access for all 8 backend languages
-  - Each template includes: unique user identification, role-based access control, automatic logoff (session timeout), encryption key management, emergency access procedures, access authorization workflow, minimum necessary enforcement
-  - Add README.md explaining HIPAA access control requirements (§164.312(a))
+  - Each template includes: unique user identification (no shared accounts), role-based access control (roles: admin, provider, staff, patient), automatic logoff (session timeout after inactivity), encryption key management (key rotation, secure storage), emergency access procedures (break-glass access with audit trail), access authorization workflow (request, approval, revocation), minimum necessary enforcement (limit data access to minimum required)
+  - Add README.md explaining HIPAA access control requirements (§164.312(a) Access Control)
+  - Include examples of role definitions, permission matrices, and access request workflows
   - _Requirements: 1.4_
 
 - [ ] 16.3 Create HIPAA-compliant database schema templates
   - Create `templates/infrastructure/hipaa-database-schema/` directory
   - Create PHI-safe database schema examples for PostgreSQL, MySQL, SQL Server, and MongoDB
-  - Include: encrypted PHI columns (AES-256), audit trail tables, access log tables, user authentication tables, data retention policies, breach detection triggers
-  - Add README.md explaining minimum necessary standard, data minimization, and encryption requirements
+  - Include: encrypted PHI columns (AES-256 encryption at rest), audit trail tables (who, what, when for all PHI access), access log tables (detailed access logging), user authentication tables (secure password storage, MFA support), data retention policies (automated deletion after retention period), breach detection triggers (unusual access patterns, bulk exports)
+  - Add README.md explaining minimum necessary standard, data minimization principles, and encryption requirements
+  - Include migration scripts for adding HIPAA compliance to existing schemas
+  - Add examples of encrypted column implementations per database technology
   - _Requirements: 1.4_
 
 - [ ] 16.4 Create Business Associate Agreement template
   - Create `templates/legal/` directory
   - Create `business-associate-agreement.md` with comprehensive BAA template based on HHS model
-  - Include required provisions: permitted uses/disclosures, safeguards obligation, subcontractor requirements, breach notification, termination, compliance obligations, indemnification
-  - Add guidance on when BAA is required (any vendor accessing PHI) and how to customize
+  - Include required provisions: permitted uses and disclosures of PHI, safeguards obligation (administrative, physical, technical), subcontractor requirements (downstream BAAs), breach notification (within 60 days), termination procedures, compliance obligations, indemnification clauses
+  - Add guidance on when BAA is required (any vendor, contractor, or service provider accessing PHI)
+  - Include customization instructions for different vendor types (cloud providers, SaaS vendors, consultants)
+  - Add checklist for BAA review and execution
   - _Requirements: 9.5_
 
 - [ ] 16.5 Create HIPAA risk assessment documentation
   - Create `operations/hipaa-risk-assessment.md` with step-by-step risk assessment process
-  - Include: asset inventory (systems, applications, data), threat identification (internal, external), vulnerability assessment, risk determination matrix (likelihood × impact), mitigation strategies, documentation requirements, annual review process
-  - Add templates for risk assessment worksheets
+  - Include: asset inventory (systems, applications, databases, devices, data flows), threat identification (internal threats, external threats, natural disasters, human error), vulnerability assessment (technical vulnerabilities, policy gaps, training deficiencies), risk determination matrix (likelihood × impact = risk level), mitigation strategies (controls, policies, training), documentation requirements (risk assessment report, remediation plan), annual review process
+  - Add templates for risk assessment worksheets in Markdown tables
+  - Include examples of common risks and mitigations for software systems handling PHI
+  - Add guidance on prioritizing risks and allocating resources
   - _Requirements: 9.5_
 
 - [ ] 16.6 Create HIPAA breach response plan
   - Create `operations/hipaa-breach-response.md` with incident response procedures
-  - Include: breach detection procedures, containment steps, breach assessment criteria (risk of harm), notification timelines (60 days to individuals, HHS), media notification (500+ individuals), mitigation and remediation, documentation requirements, post-incident review
-  - Add breach notification templates for patients, HHS, and media
+  - Include: breach detection procedures (monitoring, alerting, reporting channels), containment steps (isolate affected systems, revoke access, preserve evidence), breach assessment criteria (risk of harm analysis, number of individuals affected, type of PHI involved), notification timelines (60 days to individuals, HHS; immediate for media if 500+ individuals), media notification requirements (500+ individuals in same state/jurisdiction), mitigation and remediation (fix vulnerabilities, implement additional safeguards), documentation requirements (incident report, timeline, affected individuals, remediation actions), post-incident review (lessons learned, policy updates)
+  - Add breach notification templates: patient notification letter, HHS breach report form, media statement
+  - Include decision tree for determining if incident constitutes a breach requiring notification
+  - Add contact information template for breach response team
   - _Requirements: 9.5_

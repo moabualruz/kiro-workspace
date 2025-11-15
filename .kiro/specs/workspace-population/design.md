@@ -709,55 +709,241 @@ Checklist items:
 
 ### 7. Automation Module
 
-**Script**: `automation/scaffold-project.sh` (or `.ps1` for Windows)
+#### Cross-Platform CLI Tool (Rust)
+
+**Binary**: `automation/target/release/wst` (Workspace Tools)
+
+The automation module is implemented as a cross-platform CLI tool written in Rust, providing native binaries for Windows, Linux, and macOS (both x64 and ARM architectures).
+
+**Architecture**:
+```
+automation/
+├── Cargo.toml                  # Rust project configuration
+├── src/
+│   ├── main.rs                 # CLI entry point with clap
+│   ├── commands/               # Command implementations
+│   │   ├── scaffold.rs         # Project scaffolding
+│   │   ├── generate.rs         # Template generation
+│   │   ├── test.rs             # Test runner
+│   │   ├── lint.rs             # Linter runner
+│   │   └── validate_schemas.rs # Schema validation
+│   └── utils/                  # Shared utilities
+│       ├── colors.rs           # Colored output
+│       ├── fs.rs               # File system operations
+│       ├── project.rs          # Project discovery
+│       └── exec.rs             # Command execution
+├── build.sh                    # Unix build script
+├── build.ps1                   # Windows build script
+├── README.md                   # Main documentation
+├── QUICKSTART.md               # Quick start guide
+├── MIGRATION.md                # PowerShell to Rust migration guide
+├── RUST_IMPLEMENTATION.md      # Technical implementation details
+└── EXAMPLES.md                 # Usage examples
+```
+
+**Dependencies**:
+- `clap` - Command-line argument parsing with subcommands
+- `dialoguer` - Interactive prompts and fuzzy selection
+- `colored` - Terminal color output
+- `serde` + `serde_json` + `serde_yaml` - Serialization
+- `walkdir` - Directory traversal
+- `regex` - Pattern matching and placeholder replacement
+- `anyhow` - Error handling
+- `chrono` - Timestamp generation for reports
+- `indicatif` - Progress indicators
+
+**Command**: `wst scaffold`
 
 Functionality:
 - Interactive prompts for technology selection (from flat `boilerplates/` directory)
 - Prompt for project name and location (`projects/<project-name>/` or `projects/<product-name>/<app-name>/`)
 - Copy boilerplate from `boilerplates/<technology>/` to target location
-- Replace placeholders with project name
-- Create `.kiro/specs/<project-name>/` directory structure
+- Replace placeholders ({{PROJECT_NAME}}, {{project-name}}, {{ProjectName}}, {{project_name}})
+- Create `.kiro/specs/<project-name>/` directory structure with context/ subdirectory
 - Initialize git repository
-- Install dependencies
-- Run initial tests
-- Generate README
+- Install dependencies based on detected project type
+- Optional initial test run
+- Generate README if not present
 
-**Script**: `automation/generate-from-template.sh`
+Options:
+- `--name, -n`: Project name
+- `--technology, -t`: Technology/boilerplate
+- `--location, -l`: Target location
+- `--skip-deps`: Skip dependency installation
+- `--skip-tests`: Skip initial tests
+
+**Command**: `wst generate`
 
 Functionality:
+- Discover templates from `templates/` directory (category/name structure)
 - Select template type (entity, use case, controller, etc.)
-- Select language
+- Select language (Kotlin, PHP, Rust, Go, TypeScript, Python, Java, Dart)
 - Prompt for names and properties
-- Generate code from template
-- Place in appropriate directory
-- Update imports/references
+- Generate name variations (PascalCase, camelCase, kebab-case, snake_case)
+- Replace placeholders in template
+- Output to file or console
+- Create directories as needed
 
-**Script**: `automation/run-all-tests.sh`
+Options:
+- `--template, -t`: Template type (e.g., "domain/entity")
+- `--language, -l`: Target language
+- `--name, -n`: Name for generated code
+- `--output, -o`: Output file path
+- `--print`: Print to console instead of file
+
+**Command**: `wst test`
 
 Functionality:
-- Discover all projects
+- Discover all projects under `projects/` recursively
+- Detect project type (Node.js, Rust, Go, Python, Gradle, Maven, PHP, Flutter)
+- Detect test framework per project type
 - Run tests for each project
-- Aggregate results
-- Generate report
+- Aggregate results (passed, failed, skipped)
+- Generate timestamped JSON report
+- Exit with appropriate code (0 for success, 1 for failures)
+
+Options:
+- `--filter, -f`: Filter projects by name
+- `--verbose, -v`: Show full test output
+- `--stop-on-failure`: Stop on first failure
+
+Supported test frameworks:
+- Node.js: npm test
+- Rust: cargo test
+- Go: go test ./...
+- Python: pytest or unittest
+- Gradle: ./gradlew test
+- Maven: mvn test
+- PHP: phpunit
+- Flutter: flutter test
+
+**Command**: `wst lint`
+
+Functionality:
+- Discover all projects under `projects/` recursively
+- Detect project type and appropriate linter
+- Run linter for each project
+- Support auto-fix mode
+- Aggregate results (passed, failed, fixed, skipped)
+- Generate timestamped JSON report
 - Exit with appropriate code
 
-**Script**: `automation/lint-all.sh`
+Options:
+- `--filter, -f`: Filter projects by name
+- `--fix`: Enable auto-fix mode
+- `--verbose, -v`: Show full linter output
+- `--stop-on-failure`: Stop on first failure
+
+Supported linters:
+- Node.js: ESLint (with --fix)
+- Rust: Clippy (with --fix --allow-dirty)
+- Go: golangci-lint (with --fix) or go vet
+- Python: pylint, flake8, mypy
+- Kotlin: ktlint (with ktlintFormat)
+- Java: checkstyle
+- PHP: php-cs-fixer (with fix) or phpcs
+- Flutter: dart analyze
+
+**Command**: `wst validate-schemas`
 
 Functionality:
-- Discover all projects
-- Run linter for each technology
-- Aggregate results
-- Auto-fix where possible
-- Generate report
+- Find all schema files in `shared/` or specified path
+- Support multiple formats (JSON Schema, OpenAPI, GraphQL, Protocol Buffers)
+- Validate syntax for each format
+- Basic validation without external tools
+- Enhanced validation with optional tools (swagger-cli, graphql-schema-linter, protoc)
+- Generate timestamped JSON report
+- Provide installation guidance for validation tools
+- Exit with appropriate code
 
-**Script**: `automation/validate-schemas.sh`
+Options:
+- `--path, -p`: Path to schemas (default: shared/)
+- `--check-breaking`: Check for breaking changes (planned)
+- `--generate-sdk`: Generate SDK guidance
+- `--verbose, -v`: Show detailed validation output
+
+Supported schema formats:
+- JSON Schema: *.schema.json
+- OpenAPI: *.openapi.yaml, *.openapi.yml, openapi.yaml, openapi.yml
+- GraphQL: *.graphql, *.gql
+- Protocol Buffers: *.proto
+
+**Platform Support**:
+- Windows x64
+- Windows ARM64
+- Linux x64 (glibc)
+- Linux ARM64 (glibc)
+- macOS x64 (Intel)
+- macOS ARM64 (Apple Silicon M1/M2)
+
+**Build Process**:
+```bash
+# Development build
+cargo build
+
+# Release build (optimized)
+cargo build --release
+
+# Cross-compilation
+rustup target add <target-triple>
+cargo build --release --target <target-triple>
+```
+
+**Distribution**:
+- Build from source on target platform
+- Pre-built binaries for common platforms
+- Optional: Package managers (cargo install, homebrew, chocolatey)
+
+**Command**: `wst mcp`
 
 Functionality:
-- Find all schema files
-- Validate JSON Schema, OpenAPI, GraphQL SDL
-- Check for breaking changes
-- Generate SDK if needed
-- Report validation results
+- Start MCP (Model Context Protocol) server for AI assistant integration
+- Expose all tool functions via HTTP API
+- Support JSON-based tool invocation
+- Provide tool discovery endpoint
+- Enable programmatic access to all workspace automation features
+
+Options:
+- `--port, -p`: Port to listen on (default: 3000)
+- `--host`: Host to bind to (default: 127.0.0.1)
+
+MCP Endpoints:
+- `GET /`: Server information and capabilities
+- `GET /tools/list`: List all available tools with schemas
+- `POST /tools/call`: Execute a tool with JSON parameters
+
+Available MCP Tools:
+- `scaffold`: Scaffold a new project from boilerplate
+- `generate`: Generate code from template
+- `test`: Run tests across projects
+- `lint`: Run linters across projects
+- `validate_schemas`: Validate shared schemas
+- `discover_projects`: Discover all projects in workspace
+- `list_boilerplates`: List available boilerplates
+- `list_templates`: List available templates
+
+MCP Integration:
+```json
+{
+  "mcpServers": {
+    "workspace-tools": {
+      "command": "wst",
+      "args": ["mcp", "--port", "3000"],
+      "env": {}
+    }
+  }
+}
+```
+
+**Legacy PowerShell Scripts**:
+The original PowerShell scripts have been moved to `legacy-powershell/` for reference but are deprecated:
+- `legacy-powershell/scaffold-project.ps1`
+- `legacy-powershell/generate-from-template.ps1`
+- `legacy-powershell/run-all-tests.ps1`
+- `legacy-powershell/lint-all.ps1`
+- `legacy-powershell/validate-schemas.ps1`
+
+See `legacy-powershell/README.md` for migration information.
 
 ### 8. Operations Module
 

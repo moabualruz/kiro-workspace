@@ -119,17 +119,23 @@ This specification defines the requirements for populating a multi-technology wo
 5. THE Workspace SHALL contain examples of SDK generation from shared schemas
 6. THE Workspace SHALL contain examples of domain event schemas for cross-platform communication
 
-### Requirement 8: Automation Scripts
+### Requirement 8: Automation Tools
 
-**User Story:** As a developer, I want automation scripts for common tasks, so that I can streamline repetitive workflows.
+**User Story:** As a developer working across multiple platforms (Windows, Linux, macOS on x64 and ARM), I want cross-platform automation tools for common tasks, so that I can streamline repetitive workflows on any device.
 
 #### Acceptance Criteria
 
-1. THE Workspace SHALL contain automation scripts for project scaffolding from boilerplates
-2. THE Workspace SHALL contain automation scripts for generating code from templates
-3. THE Workspace SHALL contain automation scripts for running tests across multiple projects
-4. THE Workspace SHALL contain automation scripts for linting and formatting across technologies
-5. THE Workspace SHALL contain automation scripts for schema validation and SDK generation
+1. THE Workspace SHALL contain a cross-platform CLI tool written in Rust for project scaffolding from boilerplates
+2. THE Workspace SHALL contain a cross-platform CLI tool for generating code from templates with placeholder replacement
+3. THE Workspace SHALL contain a cross-platform CLI tool for running tests across multiple projects with result aggregation
+4. THE Workspace SHALL contain a cross-platform CLI tool for linting and formatting across technologies with auto-fix support
+5. THE Workspace SHALL contain a cross-platform CLI tool for schema validation and SDK generation guidance
+6. WHEN the automation tool is built, THE Workspace SHALL produce native binaries for Windows (x64, ARM64), Linux (x64, ARM64), and macOS (x64, ARM64)
+7. WHEN the automation tool is executed, THE Workspace SHALL provide interactive prompts for user input when parameters are not provided
+8. WHEN the automation tool completes operations, THE Workspace SHALL generate JSON reports with timestamps for CI/CD integration
+9. THE Workspace SHALL provide build scripts for compiling the automation tool on Windows and Unix-like systems
+10. THE Workspace SHALL provide comprehensive documentation including quickstart guide, migration guide from PowerShell, and usage examples
+11. THE Workspace SHALL provide MCP (Model Context Protocol) server capability to expose all tool functions via HTTP API for AI assistant integration
 
 ### Requirement 9: Checklists
 
