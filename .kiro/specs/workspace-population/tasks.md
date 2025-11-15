@@ -180,412 +180,594 @@
   - Add comprehensive README with setup instructions
   - _Requirements: 3.2, 3.4, 3.5, 3.6_
 
-- [ ] 4. Create secondary backend boilerplates (Kotlin Ktor, PHP Symfony, Rust, Go, Python, Java)
+- [-] 4. Create secondary backend boilerplates (Kotlin Ktor, PHP Symfony, Rust, Go, Python, Java)
+
+
+
+
+
+
+
+
+
 
   - Create boilerplates for remaining backend technologies
+  - Each boilerplate should follow hexagonal architecture with domain/, application/, infrastructure/, interfaces/ layers
+  - Include example entity, value object, repository interface and implementation, use case, and REST controller
+  - Add Docker support and comprehensive README with setup instructions
   - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.6, 2.7, 2.8, 2.9_
 
-- [ ] 4.1 Create Kotlin Ktor boilerplate
-  - Create hexagonal architecture structure with Ktor-specific routing and Exposed ORM
-  - Add example entity, repository, use case, route
-  - Add Koin dependency injection
-  - Add comprehensive README
+- [x] 4.1 Create Kotlin Ktor boilerplate
+
+
+  - Create `boilerplates/kotlin-ktor/` with hexagonal architecture structure
+  - Use Ktor framework with Exposed ORM for persistence
+  - Add Koin for dependency injection
+  - Include example: Task entity, repository, use case, and route
+  - Add Gradle build configuration and Docker support
   - _Requirements: 2.1, 2.8, 2.9_
 
-- [ ] 4.2 Create PHP Symfony boilerplate
-  - Create hexagonal architecture structure with Symfony-specific bundles and Doctrine ORM
-  - Add example entity, repository, use case, controller
-  - Add Symfony dependency injection
-  - Add comprehensive README
+- [x] 4.2 Create PHP Symfony boilerplate
+
+
+
+
+
+
+
+  - Create `boilerplates/php-symfony/` with hexagonal architecture structure
+  - Use Symfony framework with Doctrine ORM
+  - Leverage Symfony's built-in dependency injection
+  - Include example: Task entity, repository, use case, and controller
+  - Add Composer configuration and Docker support
   - _Requirements: 2.2, 2.8, 2.9_
 
-- [ ] 4.3 Create Rust Axum boilerplate
-  - Create hexagonal architecture structure with Axum routing and SQLx
-  - Add example entity, repository, use case, handler
-  - Add dependency injection pattern
-  - Add comprehensive README
+
+
+- [x] 4.3 Create Rust Axum boilerplate
+
+
+
+  - Create `boilerplates/rust-axum/` with hexagonal architecture structure
+  - Use Axum framework with SQLx for database access
+  - Implement dependency injection pattern with Arc and state
+  - Include example: Task entity, repository, use case, and handler
+  - Add Cargo configuration and Docker support
   - _Requirements: 2.3, 2.8, 2.9_
 
-- [ ] 4.4 Create Rust Actix boilerplate
-  - Create hexagonal architecture structure with Actix-web routing and Diesel ORM
-  - Add example entity, repository, use case, handler
-  - Add dependency injection pattern
-  - Add comprehensive README
+
+
+
+
+
+
+- [x] 4.4 Create Rust Actix boilerplate
+
+
+  - Create `boilerplates/rust-actix/` with hexagonal architecture structure
+  - Use Actix-web framework with Diesel ORM
+  - Implement dependency injection with Actix's Data extractor
+  - Include example: Task entity, repository, use case, and handler
+
+
+  - Add Cargo configuration and Docker support
   - _Requirements: 2.3, 2.8, 2.9_
 
-- [ ] 4.5 Create Go Gin boilerplate
-  - Create hexagonal architecture structure with Gin routing and GORM
-  - Add example entity, repository, use case, handler
-  - Add dependency injection pattern
-  - Add comprehensive README
+- [x] 4.5 Create Go Gin boilerplate
+
+
+
+
+
+  - Create `boilerplates/go-gin/` with hexagonal architecture structure
+  - Use Gin framework with GORM for database access
+
+  - Implement dependency injection pattern with Wire or manual DI
+  - Include example: Task entity, repository, use case, and handler
+  - Add Go modules configuration and Docker support
   - _Requirements: 2.4, 2.8, 2.9_
 
-- [ ] 4.6 Create Go Echo boilerplate
-  - Create hexagonal architecture structure with Echo routing and GORM
-  - Add example entity, repository, use case, handler
-  - Add dependency injection pattern
-  - Add comprehensive README
+- [x] 4.6 Create Go Echo boilerplate
+
+
+
+
+
+  - Create `boilerplates/go-echo/` with hexagonal architecture structure
+  - Use Echo framework with GORM for database access
+  - Implement dependency injection pattern
+  - Include example: Task entity, repository, use case, and handler
+  - Add Go modules configuration and Docker support
   - _Requirements: 2.4, 2.8, 2.9_
 
-- [ ] 4.7 Create Go Fiber boilerplate
-  - Create hexagonal architecture structure with Fiber routing and GORM
-  - Add example entity, repository, use case, handler
-  - Add dependency injection pattern
-  - Add comprehensive README
+- [x] 4.7 Create Go Fiber boilerplate
+
+
+
+
+
+
+  - Create `boilerplates/go-fiber/` with hexagonal architecture structure
+  - Use Fiber framework with GORM for database access
+  - Implement dependency injection pattern
+  - Include example: Task entity, repository, use case, and handler
+  - Add Go modules configuration and Docker support
   - _Requirements: 2.4, 2.8, 2.9_
 
-- [ ] 4.8 Create Python FastAPI boilerplate
-  - Create hexagonal architecture structure with FastAPI routing and SQLAlchemy
-  - Add example entity, repository, use case, endpoint
-  - Add dependency injection with FastAPI
-  - Add comprehensive README
+- [x] 4.8 Create Python FastAPI boilerplate
+
+
+
+
+
+
+  - Create `boilerplates/python-fastapi/` with hexagonal architecture structure
+  - Use FastAPI framework with SQLAlchemy ORM
+  - Leverage FastAPI's dependency injection system
+  - Include example: Task entity, repository, use case, and endpoint
+  - Add requirements.txt/pyproject.toml and Docker support
   - _Requirements: 2.6, 2.8, 2.9_
 
-- [ ] 4.9 Create Python Flask boilerplate
-  - Create hexagonal architecture structure with Flask blueprints and SQLAlchemy
-  - Add example entity, repository, use case, route
-  - Add dependency injection pattern
-  - Add comprehensive README
+- [x] 4.9 Create Python Flask boilerplate
+
+
+
+
+
+
+
+
+  - Create `boilerplates/python-flask/` with hexagonal architecture structure
+  - Use Flask framework with SQLAlchemy ORM
+  - Implement dependency injection pattern with Flask blueprints
+  - Include example: Task entity, repository, use case, and route
+  - Add requirements.txt and Docker support
   - _Requirements: 2.6, 2.8, 2.9_
 
-- [ ] 4.10 Create Python Django boilerplate
-  - Create hexagonal architecture structure adapted to Django apps and Django ORM
-  - Add example entity, repository, use case, view
-  - Add Django dependency injection
-  - Add comprehensive README
+- [x] 4.10 Create Python Django boilerplate
+
+
+
+
+
+
+
+
+  - Create `boilerplates/python-django/` with hexagonal architecture adapted to Django
+  - Use Django framework with Django ORM
+  - Leverage Django's built-in dependency injection
+  - Include example: Task model, repository, use case, and view
+  - Add requirements.txt and Docker support
   - _Requirements: 2.6, 2.8, 2.9_
 
-- [ ] 4.11 Create Java Spring Boot boilerplate
-  - Create hexagonal architecture structure with Spring Boot and Spring Data JPA
-  - Add example entity, repository, use case, controller
-  - Add Spring dependency injection
-  - Add comprehensive README
+- [x] 4.11 Create Java Spring Boot boilerplate
+
+
+
+
+
+
+
+
+  - Create `boilerplates/java-spring-boot/` with hexagonal architecture structure
+  - Use Spring Boot with Spring Data JPA
+  - Leverage Spring's dependency injection
+  - Include example: Task entity, repository, use case, and controller
+  - Add Maven/Gradle configuration and Docker support
   - _Requirements: 2.7, 2.8, 2.9_
 
-- [ ] 4.12 Create Java Quarkus boilerplate
-  - Create hexagonal architecture structure with Quarkus and Hibernate Panache
-  - Add example entity, repository, use case, resource
-  - Add Quarkus CDI
-  - Add comprehensive README
+- [x] 4.12 Create Java Quarkus boilerplate
+
+
+
+
+
+
+
+
+
+
+
+
+  - Create `boilerplates/java-quarkus/` with hexagonal architecture structure
+  - Use Quarkus framework with Hibernate Panache
+  - Leverage Quarkus CDI for dependency injection
+  - Include example: Task entity, repository, use case, and resource
+  - Add Maven configuration and Docker support
   - _Requirements: 2.7, 2.8, 2.9_
 
-- [ ] 4.13 Create Java Micronaut boilerplate
-  - Create hexagonal architecture structure with Micronaut and Micronaut Data
-  - Add example entity, repository, use case, controller
-  - Add Micronaut dependency injection
-  - Add comprehensive README
+- [x] 4.13 Create Java Micronaut boilerplate
+
+
+
+
+
+
+
+
+  - Create `boilerplates/java-micronaut/` with hexagonal architecture structure
+  - Use Micronaut framework with Micronaut Data
+  - Leverage Micronaut's dependency injection
+  - Include example: Task entity, repository, use case, and controller
+  - Add Gradle configuration and Docker support
   - _Requirements: 2.7, 2.8, 2.9_
 
 - [ ] 5. Create Rust GPUI frontend boilerplate
   - Create `boilerplates/rust-gpui/` with offline-first architecture
+  - Include domain/, application/, infrastructure/, presentation/ layers
+  - Implement local storage with SQLite (rusqlite), sync engine, and network detection
+  - Add example Task entity, repository, use case, and GPUI views
+  - Include GPU-accelerated rendering patterns and Rust testing setup
   - _Requirements: 3.3, 3.4, 3.5, 3.6_
 
-- [ ] 5.1 Create Rust GPUI boilerplate
-  - Create directory structure: domain/, application/, infrastructure/, presentation/
-  - Add SQLite storage layer using rusqlite
-  - Add sync engine with queue management
-  - Add network state detection
-  - Add example entity and repository
-  - Add example use case
-  - Add example GPUI views and components
-  - Add GPU-accelerated rendering patterns
-  - Add Rust testing setup
-  - Add Cargo.toml with dependencies
-  - Add comprehensive README with setup instructions
+- [ ] 5.1 Create Rust GPUI boilerplate structure and storage
+  - Create `boilerplates/rust-gpui/` with directory structure: domain/, application/, infrastructure/, presentation/
+  - Implement SQLite storage layer using rusqlite with Task entity example
+  - Add repository interface and implementation for offline-first data access
+  - Add Cargo.toml with all necessary dependencies (gpui, rusqlite, tokio, serde)
+  - _Requirements: 3.3, 3.4, 3.5_
+
+- [ ] 5.2 Add sync engine and GPUI UI components
+  - Implement sync engine with queue management for pending operations
+  - Add network state detection and conflict resolution
+  - Create example GPUI views and components for Task management
+  - Add GPU-accelerated rendering patterns and state management
+  - Add Rust testing setup with example tests
+  - Create comprehensive README with setup instructions and architecture explanation
   - _Requirements: 3.3, 3.4, 3.5, 3.6_
 
 - [ ] 6. Create domain layer templates
-  - Create templates for entities, value objects, repositories, domain services, and domain events
+  - Create reusable templates for entities, value objects, repositories, domain services, and domain events
+  - Provide variants for all supported languages: Kotlin, PHP, Rust, Go, TypeScript, Python, Java, Dart
+  - Each template should include placeholders and comprehensive README with usage instructions
   - _Requirements: 4.1, 4.2, 4.3, 4.6, 4.8_
 
 - [ ] 6.1 Create entity templates
   - Create `templates/domain/entity/` directory
   - Create entity template variants: entity.kt, entity.php, entity.rs, entity.go, entity.ts, entity.py, entity.java, entity.dart
   - Each template includes: unique identifier, value objects as properties, business logic methods, domain event emission, validation rules, equality comparison
-  - Add README explaining usage and placeholders
+  - Add README.md explaining entity pattern, usage instructions, and placeholder replacement guide
   - _Requirements: 4.1, 4.8_
 
 - [ ] 6.2 Create value object templates
   - Create `templates/domain/value-object/` directory
-  - Create value object template variants for all languages
+  - Create value object template variants for all 8 languages
   - Each template includes: immutability, validation in constructor, equality by value, no identity
-  - Add README explaining usage and placeholders
+  - Add README.md explaining value object pattern and usage
   - _Requirements: 4.1, 4.8_
 
 - [ ] 6.3 Create repository interface templates
   - Create `templates/domain/repository/` directory
-  - Create repository interface template variants for all languages
-  - Each template includes: CRUD operations, query methods, specification pattern support
-  - Add README explaining usage and placeholders
+  - Create repository interface template variants for all 8 languages
+  - Each template includes: CRUD operations (save, findById, findAll, delete), query methods, specification pattern support
+  - Add README.md explaining repository pattern and port/adapter relationship
   - _Requirements: 4.2, 4.8_
 
 - [ ] 6.4 Create domain service templates
   - Create `templates/domain/service/` directory
-  - Create domain service template variants for all languages
+  - Create domain service template variants for all 8 languages
   - Each template includes: stateless operations, domain logic coordination, repository dependencies
-  - Add README explaining usage and placeholders
+  - Add README.md explaining when to use domain services vs entities
   - _Requirements: 4.3, 4.8_
 
 - [ ] 6.5 Create domain event templates
   - Create `templates/domain/event/` directory
-  - Create domain event template variants for all languages
-  - Each template includes: immutable event data, timestamp, event type, serialization
-  - Add README explaining usage and placeholders
+  - Create domain event template variants for all 8 languages
+  - Each template includes: immutable event data, timestamp, event type, serialization support
+  - Add README.md explaining domain events and event-driven architecture integration
   - _Requirements: 4.6, 4.8_
 
 - [ ] 7. Create application layer templates
-  - Create templates for use cases, commands, queries, and handlers
+  - Create reusable templates for use cases, commands, queries, and handlers
+  - Provide variants for all supported languages
+  - Focus on orchestration logic and separation from domain/infrastructure concerns
   - _Requirements: 4.4, 4.5, 4.8_
 
 - [ ] 7.1 Create use case templates
   - Create `templates/application/use-case/` directory
-  - Create use case template variants for all languages
+  - Create use case template variants for all 8 languages
   - Each template includes: input DTO, output DTO, execute method, repository dependencies, domain service dependencies, transaction management, error handling
-  - Add README explaining usage and placeholders
+  - Add README.md explaining use case pattern and application layer responsibilities
   - _Requirements: 4.4, 4.8_
 
-- [ ] 7.2 Create command/query templates
+- [ ] 7.2 Create command/query templates (CQRS)
   - Create `templates/application/cqrs/` directory
-  - Create command template variants for all languages (command object, command handler, validation, domain event emission)
-  - Create query template variants for all languages (query object, query handler, DTO mapping)
-  - Add README explaining usage and placeholders
+  - Create command template variants for all 8 languages (command object, command handler, validation, domain event emission)
+  - Create query template variants for all 8 languages (query object, query handler, DTO mapping, read-only operations)
+  - Add README.md explaining CQRS pattern, when to use commands vs queries, and handler responsibilities
   - _Requirements: 4.5, 4.8_
 
 - [ ] 8. Create infrastructure layer templates
-  - Create templates for repository implementations and API clients
+  - Create reusable templates for repository implementations and API clients
+  - Focus on adapters that connect domain to external systems
+  - Include error handling, resilience patterns, and technology-specific implementations
   - _Requirements: 4.2, 4.8_
 
 - [ ] 8.1 Create repository implementation templates
   - Create `templates/infrastructure/repository/` directory
-  - Create repository implementation template variants for all languages
-  - Each template includes: ORM/database client usage, entity mapping, query implementation, transaction handling, error handling
-  - Add README explaining usage and placeholders
+  - Create repository implementation template variants for all 8 languages
+  - Each template includes: ORM/database client usage, entity-to-model mapping, query implementation, transaction handling, error handling
+  - Cover common ORMs: JPA (Kotlin/Java), Doctrine (PHP), SQLx/Diesel (Rust), GORM (Go), TypeORM (TypeScript), SQLAlchemy (Python), Drift (Dart)
+  - Add README.md explaining adapter pattern and how repositories implement domain ports
   - _Requirements: 4.2, 4.8_
 
 - [ ] 8.2 Create API client templates
   - Create `templates/infrastructure/api-client/` directory
-  - Create API client template variants for all languages
-  - Each template includes: HTTP client configuration, request/response mapping, error handling, retry logic, circuit breaker pattern
-  - Add README explaining usage and placeholders
+  - Create API client template variants for all 8 languages
+  - Each template includes: HTTP client configuration, request/response mapping, error handling, retry logic, circuit breaker pattern, timeout handling
+  - Add README.md explaining external service integration and resilience patterns
   - _Requirements: 4.8_
 
 - [ ] 9. Create interface layer templates
-  - Create templates for REST controllers
+  - Create reusable templates for REST controllers (primary adapters)
+  - Focus on HTTP request/response handling and use case invocation
+  - Include validation, error handling, and API documentation
   - _Requirements: 4.7, 4.8_
 
 - [ ] 9.1 Create REST controller templates
   - Create `templates/interfaces/rest-controller/` directory
-  - Create REST controller template variants for all languages
-  - Each template includes: route definitions, request validation, use case invocation, response mapping, error handling, OpenAPI documentation
-  - Add README explaining usage and placeholders
+  - Create REST controller template variants for all 8 languages
+  - Each template includes: route definitions (GET, POST, PUT, DELETE), request validation, use case invocation, response mapping, error handling, HTTP status codes
+  - Include OpenAPI/Swagger documentation annotations where applicable
+  - Add README.md explaining controller responsibilities and separation from business logic
   - _Requirements: 4.7, 4.8_
 
 - [ ] 10. Create style guides for all languages
-  - Create style guides for Kotlin, PHP, Rust, Go, TypeScript, Python, Java, Dart, and SvelteKit
+  - Create comprehensive style guides for all 8 languages plus SvelteKit
+  - Each guide should cover: naming conventions, formatting, idioms, error handling, async patterns, testing, documentation, and tooling
+  - Include framework-specific conventions where applicable
   - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7, 5.8, 5.9_
 
 - [ ] 10.1 Create Kotlin style guide
-  - Create `style-guides/kotlin.md` with Kotlin coding conventions, Spring Boot conventions, Ktor conventions, coroutines best practices, data class usage, extension functions, null safety patterns, naming conventions, formatting, idioms, error handling, async patterns, testing conventions, documentation, and tooling
+  - Create `style-guides/kotlin.md` with comprehensive Kotlin coding standards
+  - Cover: Kotlin conventions, Spring Boot patterns, Ktor patterns, coroutines best practices, data classes, extension functions, null safety, naming, formatting, idioms, error handling, async patterns, testing, documentation, tooling (ktlint, detekt)
   - _Requirements: 5.1_
 
 - [ ] 10.2 Create PHP style guide
-  - Create `style-guides/php.md` with PHP coding conventions, PSR standards, Symfony conventions, naming conventions, formatting, idioms, error handling, async patterns, testing conventions, documentation, and tooling
+  - Create `style-guides/php.md` with comprehensive PHP coding standards
+  - Cover: PHP conventions, PSR standards (PSR-1, PSR-12), Symfony conventions, naming, formatting, idioms, error handling, async patterns, testing (PHPUnit), documentation (PHPDoc), tooling (PHP CS Fixer, PHPStan)
   - _Requirements: 5.2_
 
 - [ ] 10.3 Create Rust style guide
-  - Create `style-guides/rust.md` with Rust coding conventions, ownership patterns, error handling with Result, idioms, naming conventions, formatting, async patterns with tokio, testing conventions, documentation, and tooling
+  - Create `style-guides/rust.md` with comprehensive Rust coding standards
+  - Cover: Rust conventions, ownership patterns, borrowing, error handling with Result/Option, idioms, naming, formatting (rustfmt), async patterns with tokio, testing, documentation (rustdoc), tooling (clippy)
   - _Requirements: 5.3_
 
 - [ ] 10.4 Create Go style guide
-  - Create `style-guides/go.md` with Go coding conventions, formatting with gofmt, error handling patterns, idioms, naming conventions, async patterns with goroutines, testing conventions, documentation, and tooling
+  - Create `style-guides/go.md` with comprehensive Go coding standards
+  - Cover: Go conventions, formatting with gofmt, error handling patterns, idioms, naming, async patterns with goroutines/channels, testing, documentation (godoc), tooling (golint, staticcheck)
   - _Requirements: 5.4_
 
 - [ ] 10.5 Create TypeScript style guide
-  - Create `style-guides/typescript.md` with TypeScript best practices, type usage (avoid any, use strict mode), async/await patterns, NestJS conventions, SvelteKit conventions, module organization, naming conventions, formatting, testing with Jest/Vitest, documentation, and tooling
+  - Create `style-guides/typescript.md` with comprehensive TypeScript coding standards
+  - Cover: TypeScript best practices, type usage (avoid any, strict mode), async/await, NestJS conventions, SvelteKit conventions, module organization, naming, formatting, testing (Jest/Vitest), documentation (TSDoc), tooling (ESLint, Prettier)
   - _Requirements: 5.5_
 
 - [ ] 10.6 Create Python style guide
-  - Create `style-guides/python.md` with Python coding conventions, PEP standards, type hints, FastAPI conventions, Flask conventions, Django conventions, naming conventions, formatting, async patterns, testing conventions, documentation, and tooling
+  - Create `style-guides/python.md` with comprehensive Python coding standards
+  - Cover: Python conventions, PEP 8, PEP 484 (type hints), FastAPI conventions, Flask conventions, Django conventions, naming, formatting (Black), async patterns (asyncio), testing (pytest), documentation (Sphinx), tooling (mypy, pylint)
   - _Requirements: 5.6_
 
 - [ ] 10.7 Create Java style guide
-  - Create `style-guides/java.md` with Java coding conventions, Spring conventions, Quarkus conventions, Micronaut conventions, naming conventions, formatting, idioms, error handling, async patterns, testing conventions, documentation, and tooling
+  - Create `style-guides/java.md` with comprehensive Java coding standards
+  - Cover: Java conventions, Spring conventions, Quarkus conventions, Micronaut conventions, naming, formatting, idioms, error handling, async patterns (CompletableFuture), testing (JUnit), documentation (Javadoc), tooling (Checkstyle, SpotBugs)
   - _Requirements: 5.7_
 
 - [ ] 10.8 Create Dart style guide
-  - Create `style-guides/dart.md` with Dart coding conventions, Flutter widget patterns, state management patterns, naming conventions, formatting, idioms, error handling, async patterns with Future/Stream, testing conventions, documentation, and tooling
+  - Create `style-guides/dart.md` with comprehensive Dart/Flutter coding standards
+  - Cover: Dart conventions, Flutter widget patterns, state management (Riverpod, Bloc), naming, formatting (dart format), idioms, error handling, async patterns (Future/Stream), testing (flutter_test), documentation, tooling (dart analyze)
   - _Requirements: 5.8_
 
 - [ ] 10.9 Create SvelteKit style guide
-  - Create `style-guides/sveltekit.md` with SvelteKit conventions, component patterns, reactivity patterns, TypeScript usage, naming conventions, formatting, idioms, error handling, async patterns, testing conventions, documentation, and tooling
+  - Create `style-guides/sveltekit.md` with comprehensive SvelteKit coding standards
+  - Cover: SvelteKit conventions, component patterns, reactivity patterns, TypeScript usage, naming, formatting, idioms, error handling, async patterns (load functions), testing (Vitest, Playwright), documentation, tooling (svelte-check)
   - _Requirements: 5.9_
 
 - [ ] 11. Create knowledge base documentation
-  - Create architecture, offline-first, patterns, and troubleshooting documentation
+  - Create deep-dive technical documentation for architecture, offline-first, patterns, and troubleshooting
+  - Provide implementation guides with code examples across multiple technologies
+  - Focus on practical, actionable guidance beyond high-level best practices
   - _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7_
 
 - [ ] 11.1 Create hexagonal architecture implementation guide
-  - Create `knowledge-base/architecture/hexagonal-implementation-guide.md` with step-by-step implementation, dependency injection patterns per technology, testing strategies for each layer, common mistakes and solutions, migration from layered architecture, and real-world examples
+  - Create `knowledge-base/architecture/` directory
+  - Create `hexagonal-implementation-guide.md` with step-by-step implementation process, dependency injection patterns per technology, testing strategies for each layer, common mistakes and solutions, migration from layered architecture, real-world examples
   - _Requirements: 6.1_
 
 - [ ] 11.2 Create DDD implementation guide
-  - Create `knowledge-base/architecture/ddd-implementation-guide.md` with identifying bounded contexts, modeling aggregates, implementing repositories, domain events implementation, anti-corruption layers, and context mapping
+  - Create `ddd-implementation-guide.md` in `knowledge-base/architecture/`
+  - Cover: identifying bounded contexts, modeling aggregates and aggregate roots, implementing repositories, domain events implementation, anti-corruption layers, context mapping, ubiquitous language
   - _Requirements: 6.1_
 
-- [ ] 11.3 Create sync strategies guide
-  - Create `knowledge-base/offline-first/sync-strategies.md` with pull-based sync, push-based sync, bidirectional sync, delta sync optimization, batch operations, network-aware syncing, and implementation examples per platform
+- [ ] 11.3 Create offline-first sync strategies guide
+  - Create `knowledge-base/offline-first/` directory
+  - Create `sync-strategies.md` with pull-based sync (polling, long-polling, webhooks), push-based sync (background jobs, service workers), bidirectional sync, delta sync optimization, batch operations, network-aware syncing, implementation examples per platform
   - _Requirements: 6.2_
 
 - [ ] 11.4 Create conflict resolution guide
-  - Create `knowledge-base/offline-first/conflict-resolution.md` with Last Write Wins, First Write Wins, CRDTs, Operational Transformation, custom resolution strategies, vector clocks, and implementation examples
+  - Create `conflict-resolution.md` in `knowledge-base/offline-first/`
+  - Cover: Last Write Wins (LWW), First Write Wins (FWW), CRDTs (Conflict-free Replicated Data Types), Operational Transformation, custom resolution strategies, vector clocks, implementation examples with code
   - _Requirements: 6.2_
 
 - [ ] 11.5 Create local storage guide
-  - Create `knowledge-base/offline-first/local-storage-guide.md` with SQLite, IndexedDB, Protocol Buffers, storage size limits, migration strategies, encryption, and performance optimization
+  - Create `local-storage-guide.md` in `knowledge-base/offline-first/`
+  - Cover: SQLite (mobile, desktop, web via WASM), IndexedDB (web), Protocol Buffers (cross-platform serialization), storage size limits, migration strategies, encryption at rest, performance optimization
   - _Requirements: 6.2_
 
 - [ ] 11.6 Create CQRS patterns guide
-  - Create `knowledge-base/patterns/cqrs-patterns.md` with command patterns, query patterns, event sourcing, read models, projections, sagas, and implementation per technology
+  - Create `knowledge-base/patterns/` directory
+  - Create `cqrs-patterns.md` with command patterns, query patterns, event sourcing basics, read models, projections, sagas for distributed transactions, implementation examples per technology
   - _Requirements: 6.3_
 
 - [ ] 11.7 Create event-driven patterns guide
-  - Create `knowledge-base/patterns/event-driven-patterns.md` with domain events, integration events, event bus patterns, event versioning, event replay, eventual consistency, and implementation per technology
+  - Create `event-driven-patterns.md` in `knowledge-base/patterns/`
+  - Cover: domain events vs integration events, event bus patterns, event versioning, event replay, eventual consistency, event sourcing, implementation examples per technology
   - _Requirements: 6.4_
 
 - [ ] 11.8 Create testing strategies guide
-  - Create `knowledge-base/testing/testing-strategies.md` with testing strategies per technology, unit testing patterns, integration testing patterns, contract testing, and mocking strategies
+  - Create `knowledge-base/testing/` directory
+  - Create `testing-strategies.md` with testing strategies per technology, unit testing patterns, integration testing patterns, contract testing for APIs, mocking strategies, test doubles
   - _Requirements: 6.5_
 
 - [ ] 11.9 Create common issues troubleshooting guide
-  - Create `knowledge-base/troubleshooting/common-issues.md` with circular dependencies, N+1 query problems, memory leaks, sync conflicts, performance bottlenecks, testing issues, and solutions per technology
+  - Create `knowledge-base/troubleshooting/` directory
+  - Create `common-issues.md` with circular dependencies, N+1 query problems, memory leaks, sync conflicts, performance bottlenecks, testing issues, solutions per technology with code examples
   - _Requirements: 6.6_
 
 - [ ] 11.10 Create cross-platform schema sharing guide
-  - Create `knowledge-base/patterns/schema-sharing.md` with JSON Schema usage, OpenAPI generation/consumption, GraphQL SDL usage, Protocol Buffers usage, SDK generation examples, and domain event schemas
+  - Create `schema-sharing.md` in `knowledge-base/patterns/`
+  - Cover: JSON Schema usage, OpenAPI generation/consumption, GraphQL SDL usage, Protocol Buffers usage, SDK generation examples, domain event schemas, versioning strategies
   - _Requirements: 6.7, 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
 - [ ] 12. Create checklists
-  - Create checklists for new project setup, offline-first implementation, code review, deployment, and security
+  - Create actionable checklists for common workflows: project setup, offline-first implementation, code review, deployment, security, and HIPAA compliance
+  - Each checklist should be comprehensive with clear checkbox items
   - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
 
 - [ ] 12.1 Create new project setup checklist
-  - Create `checklists/new-project-setup.md` with checklist items for choosing tech stack, copying boilerplate, configuring build tools, setting up version control, CI/CD, local dev environment, linting/formatting, testing framework, database, offline-first storage, logging/monitoring, security, API documentation, and README
+  - Create `checklists/new-project-setup.md` with comprehensive project initialization checklist
+  - Include: choosing tech stack, copying appropriate boilerplate, configuring build tools, setting up version control, CI/CD pipeline, local dev environment, linting/formatting, testing framework, database, offline-first storage (if applicable), logging/monitoring, security (auth/authz), API documentation, README
   - _Requirements: 9.1_
 
 - [ ] 12.2 Create offline-first implementation checklist
-  - Create `checklists/offline-first-implementation.md` with checklist items for implementing local storage, sync engine, operation queue, network state detection, conflict resolution, sync status indicators, testing offline/sync/conflict scenarios, optimizing sync performance, error handling, and documentation
+  - Create `checklists/offline-first-implementation.md` with offline-first feature checklist
+  - Include: implementing local storage layer, sync engine, operation queue, network state detection, conflict resolution, sync status indicators, testing offline scenarios, testing sync scenarios, testing conflict scenarios, optimizing sync performance, error handling, documentation
   - _Requirements: 9.2_
 
 - [ ] 12.3 Create code review checklist
-  - Create `checklists/code-review.md` with checklist items for hexagonal architecture compliance, domain logic placement, no business logic in controllers, proper dependency injection, test coverage, error handling, logging, documentation, security, performance, offline-first requirements, and code style consistency
+  - Create `checklists/code-review.md` with comprehensive code review checklist
+  - Include: hexagonal architecture compliance, domain logic in domain layer, no business logic in controllers, proper dependency injection, test coverage, error handling, logging, documentation, security vulnerabilities, performance considerations, offline-first requirements (if applicable), code style consistency, HIPAA compliance (if handling PHI)
   - _Requirements: 9.3_
 
 - [ ] 12.4 Create deployment preparation checklist
-  - Create `checklists/deployment-preparation.md` with checklist items for environment configuration, secrets management, database migrations, monitoring setup, logging setup, error tracking, performance testing, security audit, backup procedures, rollback plan, and documentation
+  - Create `checklists/deployment-preparation.md` with deployment readiness checklist
+  - Include: environment configuration, secrets management, database migrations, monitoring setup, logging setup, error tracking, performance testing, security audit, backup procedures, rollback plan, documentation, health checks, load testing
   - _Requirements: 9.4_
 
 - [ ] 12.5 Create security review checklist
-  - Create `checklists/security-review.md` with checklist items for authentication/authorization, input validation, SQL injection prevention, XSS prevention, CSRF protection, secure token storage, encryption at rest/transit, PII handling, GDPR compliance, dependency vulnerabilities, and security headers
+  - Create `checklists/security-review.md` with security audit checklist
+  - Include: authentication/authorization, input validation, SQL injection prevention, XSS prevention, CSRF protection, secure token storage, encryption at rest, encryption in transit, PII handling, GDPR compliance, dependency vulnerabilities, security headers, rate limiting, session management
   - _Requirements: 9.5_
 
 - [ ] 12.6 Create HIPAA compliance checklist
-  - Create `checklists/hipaa-compliance.md` with comprehensive HIPAA compliance checklist covering administrative safeguards, physical safeguards, technical safeguards, PHI handling, audit logging, access controls, breach notification procedures, and Business Associate Agreement requirements
-  - Include software development specific requirements: encryption, authentication, audit trails, data retention, secure transmission, and emergency access procedures
+  - Create `checklists/hipaa-compliance.md` with comprehensive HIPAA compliance checklist
+  - Cover: Administrative Safeguards (security management, workforce training, evaluation), Physical Safeguards (facility access, workstation security, device controls), Technical Safeguards (access controls, audit controls, integrity controls, transmission security), PHI handling, audit logging (6-year retention), access controls, breach notification procedures, Business Associate Agreements
+  - Include software-specific requirements: encryption (AES-256 at rest, TLS 1.2+ in transit), authentication, audit trails, data retention, secure transmission, emergency access procedures, minimum necessary standard
   - _Requirements: 9.5_
 
 - [ ] 13. Create automation scripts
-  - Create scripts for project scaffolding, template generation, testing, linting, and schema validation
+  - Create PowerShell scripts for common automation tasks
+  - Scripts should be interactive, provide clear feedback, and handle errors gracefully
+  - Target Windows environment with PowerShell
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5_
 
 - [ ] 13.1 Create project scaffolding script
-  - Create `automation/scaffold-project.ps1` (Windows PowerShell) with interactive prompts for technology selection, project name/location, copying boilerplate from flat structure, replacing placeholders, creating spec directory, initializing git, installing dependencies, running initial tests, and generating README
+  - Create `automation/scaffold-project.ps1` (Windows PowerShell) for automated project setup
+  - Include: interactive prompts for technology selection (from flat `boilerplates/` directory), project name/location (`projects/<name>/`), copying boilerplate, replacing placeholders (project name, etc.), creating `.kiro/specs/<project-name>/` directory, initializing git repository, installing dependencies, running initial tests, generating README
   - _Requirements: 8.1_
 
 - [ ] 13.2 Create template generation script
-  - Create `automation/generate-from-template.ps1` with prompts for template type, language, names/properties, code generation from template, placement in appropriate directory, and updating imports/references
+  - Create `automation/generate-from-template.ps1` for code generation from templates
+  - Include: prompts for template type (entity, use case, controller, etc.), language selection, names/properties input, code generation from template with placeholder replacement, placement in appropriate directory, updating imports/references
   - _Requirements: 8.2_
 
 - [ ] 13.3 Create test runner script
-  - Create `automation/run-all-tests.ps1` with project discovery, running tests per project, aggregating results, generating report, and appropriate exit code
+  - Create `automation/run-all-tests.ps1` for running tests across all projects
+  - Include: project discovery under `projects/`, detecting test framework per project, running tests per project, aggregating results, generating summary report, appropriate exit code (0 for success, non-zero for failures)
   - _Requirements: 8.3_
 
 - [ ] 13.4 Create linting script
-  - Create `automation/lint-all.ps1` with project discovery, running linter per technology, aggregating results, auto-fixing where possible, and generating report
+  - Create `automation/lint-all.ps1` for linting all projects
+  - Include: project discovery, detecting linter per technology (eslint, pylint, clippy, etc.), running linter per project, aggregating results, auto-fixing where possible (--fix flag), generating report
   - _Requirements: 8.4_
 
 - [ ] 13.5 Create schema validation script
-  - Create `automation/validate-schemas.ps1` with finding schema files, validating JSON Schema/OpenAPI/GraphQL SDL, checking for breaking changes, generating SDK if needed, and reporting validation results
+  - Create `automation/validate-schemas.ps1` for validating shared schemas
+  - Include: finding schema files (JSON Schema, OpenAPI, GraphQL SDL, Protocol Buffers), validating syntax, checking for breaking changes (version comparison), generating SDK if needed, reporting validation results
   - _Requirements: 8.5_
 
 - [ ] 14. Create operations documentation
-  - Create documentation for CI/CD, database migrations, monitoring/logging, and deployment
+  - Create comprehensive operational documentation for CI/CD, database migrations, monitoring/logging, deployment, and HIPAA-specific operations
+  - Provide examples and configurations for multiple technologies and platforms
   - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5_
 
 - [ ] 14.1 Create CI/CD setup documentation
-  - Create `operations/ci-cd-setup.md` with GitHub Actions workflows, GitLab CI configurations, Jenkins pipelines, build steps, test execution, deployment steps, and environment configuration for each technology
+  - Create `operations/ci-cd-setup.md` with CI/CD pipeline configurations
+  - Cover: GitHub Actions workflows, GitLab CI configurations, Jenkins pipelines, build steps, test execution, linting, deployment steps, environment configuration, secrets management, artifact storage
+  - Provide examples for each supported technology
   - _Requirements: 10.1_
 
 - [ ] 14.2 Create database migrations documentation
-  - Create `operations/database-migrations.md` with migration strategies per technology (Flyway, Liquibase, Alembic, TypeORM, Diesel), rollback procedures, and zero-downtime migrations
+  - Create `operations/database-migrations.md` with database migration strategies
+  - Cover: migration tools per technology (Flyway for Java/Kotlin, Liquibase for Java/Kotlin, Alembic for Python, TypeORM for TypeScript, Diesel for Rust, GORM for Go), rollback procedures, zero-downtime migrations, versioning strategies, testing migrations
   - _Requirements: 10.2_
 
 - [ ] 14.3 Create monitoring and logging documentation
-  - Create `operations/monitoring-logging.md` with structured logging patterns, log aggregation (ELK, Loki), metrics collection (Prometheus, Grafana), distributed tracing (Jaeger, Zipkin), error tracking (Sentry), performance monitoring, and implementation per technology
+  - Create `operations/monitoring-logging.md` with observability setup
+  - Cover: structured logging patterns, log aggregation (ELK Stack, Loki), metrics collection (Prometheus, Grafana), distributed tracing (Jaeger, Zipkin), error tracking (Sentry), performance monitoring, alerting, implementation examples per technology
   - _Requirements: 10.3_
 
 - [ ] 14.4 Create deployment documentation
-  - Create `operations/deployment.md` with Docker containerization, Kubernetes deployment, cloud deployment (AWS, GCP, Azure), environment configuration, secrets management, blue-green deployment, canary deployment, and rollback procedures
+  - Create `operations/deployment.md` with deployment strategies and procedures
+  - Cover: Docker containerization, Kubernetes deployment (manifests, Helm charts), cloud deployment (AWS ECS/EKS, GCP Cloud Run/GKE, Azure Container Instances/AKS), environment configuration, secrets management (Vault, cloud-native), blue-green deployment, canary deployment, rollback procedures, health checks
   - _Requirements: 10.4, 10.5_
 
 - [ ] 15. Create shared resources documentation
-  - Create documentation for using the shared/ folder when explicitly instructed
+  - Create documentation explaining when and how to use the shared/ folder
+  - Emphasize opt-in nature and explicit instruction requirement
+  - Provide examples of schema sharing and SDK generation
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
 - [ ] 15.1 Create shared resources usage guide
-  - Create `shared/README.md` explaining when to use shared/, how to structure shared logic/schemas per product, examples of explicit sharing requests, and guidelines for maintaining shared resources
-  - Add examples of shared schema structures (JSON Schema, OpenAPI, GraphQL SDL, Protocol Buffers)
-  - Add examples of shared SDK generation patterns
-  - Add examples of shared domain event schemas
+  - Create `shared/README.md` explaining shared resources concept
+  - Cover: when to use shared/ (only with explicit instruction), how to structure shared logic/schemas per product (`shared/<product-name>/`), examples of explicit sharing requests, guidelines for maintaining shared resources, versioning strategies
+  - Add examples of shared schema structures: JSON Schema (data validation), OpenAPI (API contracts), GraphQL SDL (API schema), Protocol Buffers (cross-platform serialization)
+  - Add examples of shared SDK generation patterns from schemas
+  - Add examples of shared domain event schemas for cross-platform communication
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6_
 
 - [ ] 16. Create HIPAA compliance resources
-  - Create HIPAA-specific templates, documentation, and operational procedures
+  - Create comprehensive HIPAA-specific templates, documentation, and operational procedures
+  - Cover technical safeguards, administrative procedures, and legal requirements
+  - Provide implementation examples for all backend languages
   - _Requirements: 1.4, 9.5_
 
 - [ ] 16.1 Create HIPAA audit logging templates
-  - Create `templates/infrastructure/hipaa-audit-logger/` directory with audit logging implementation templates for all backend languages
-  - Each template includes: PHI access logging, user authentication events, system-level security events, 6-year retention implementation, tamper-proof logging, and audit log querying
-  - Add README explaining HIPAA audit log requirements and usage
+  - Create `templates/infrastructure/hipaa-audit-logger/` directory
+  - Create audit logging implementation templates for all 8 backend languages (Kotlin, PHP, Rust, Go, TypeScript, Python, Java, Dart)
+  - Each template includes: PHI access logging (who, what, when, where), user authentication events, system-level security events, 6-year retention implementation, tamper-proof logging (append-only, checksums), audit log querying and reporting
+  - Add README.md explaining HIPAA audit log requirements (§164.312(b)) and usage
   - _Requirements: 1.4_
 
-- [ ] 16.2 Create Business Associate Agreement template
-  - Create `templates/legal/business-associate-agreement.md` with comprehensive BAA template based on HHS model
-  - Include required provisions: permitted uses/disclosures, safeguards, subcontractor requirements, breach notification, termination, and compliance obligations
-  - Add guidance on when BAA is required and how to customize
+- [ ] 16.2 Create HIPAA access control templates
+  - Create `templates/application/hipaa-access-control/` directory
+  - Create RBAC implementation templates for PHI access for all 8 backend languages
+  - Each template includes: unique user identification, role-based access control, automatic logoff (session timeout), encryption key management, emergency access procedures, access authorization workflow, minimum necessary enforcement
+  - Add README.md explaining HIPAA access control requirements (§164.312(a))
+  - _Requirements: 1.4_
+
+- [ ] 16.3 Create HIPAA-compliant database schema templates
+  - Create `templates/infrastructure/hipaa-database-schema/` directory
+  - Create PHI-safe database schema examples for PostgreSQL, MySQL, SQL Server, and MongoDB
+  - Include: encrypted PHI columns (AES-256), audit trail tables, access log tables, user authentication tables, data retention policies, breach detection triggers
+  - Add README.md explaining minimum necessary standard, data minimization, and encryption requirements
+  - _Requirements: 1.4_
+
+- [ ] 16.4 Create Business Associate Agreement template
+  - Create `templates/legal/` directory
+  - Create `business-associate-agreement.md` with comprehensive BAA template based on HHS model
+  - Include required provisions: permitted uses/disclosures, safeguards obligation, subcontractor requirements, breach notification, termination, compliance obligations, indemnification
+  - Add guidance on when BAA is required (any vendor accessing PHI) and how to customize
   - _Requirements: 9.5_
 
-- [ ] 16.3 Create HIPAA risk assessment documentation
+- [ ] 16.5 Create HIPAA risk assessment documentation
   - Create `operations/hipaa-risk-assessment.md` with step-by-step risk assessment process
-  - Include: asset inventory, threat identification, vulnerability assessment, risk determination, mitigation strategies, and documentation requirements
+  - Include: asset inventory (systems, applications, data), threat identification (internal, external), vulnerability assessment, risk determination matrix (likelihood × impact), mitigation strategies, documentation requirements, annual review process
   - Add templates for risk assessment worksheets
   - _Requirements: 9.5_
 
-- [ ] 16.4 Create HIPAA breach response plan
+- [ ] 16.6 Create HIPAA breach response plan
   - Create `operations/hipaa-breach-response.md` with incident response procedures
-  - Include: breach detection, containment, assessment, notification timelines (60 days), HHS reporting, mitigation, and documentation
-  - Add breach notification templates for patients, HHS, and media (if applicable)
+  - Include: breach detection procedures, containment steps, breach assessment criteria (risk of harm), notification timelines (60 days to individuals, HHS), media notification (500+ individuals), mitigation and remediation, documentation requirements, post-incident review
+  - Add breach notification templates for patients, HHS, and media
   - _Requirements: 9.5_
-
-- [ ] 16.5 Create HIPAA-compliant database schema templates
-  - Create `templates/infrastructure/hipaa-database-schema/` directory with PHI-safe database schema examples
-  - Include: encrypted PHI columns, audit trail tables, access log tables, user authentication tables, and data retention policies
-  - Provide variants for PostgreSQL, MySQL, SQL Server, and MongoDB
-  - Add README explaining minimum necessary standard and data minimization
-  - _Requirements: 1.4_
-
-- [ ] 16.6 Create HIPAA access control templates
-  - Create `templates/application/hipaa-access-control/` directory with RBAC implementation for PHI access
-  - Include: unique user identification, automatic logoff, encryption key management, emergency access procedures, and access authorization
-  - Provide variants for all backend languages
-  - Add README explaining HIPAA access control requirements
-  - _Requirements: 1.4_

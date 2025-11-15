@@ -1,0 +1,22 @@
+micronaut:
+  application:
+    name: java-micronaut
+  server:
+    port: 8080
+
+datasources:
+  default:
+    url: jdbc:postgresql://localhost:5432/micronautdb
+    driverClassName: org.postgresql.Driver
+    username: micronaut
+    password: micronaut
+    dialect: POSTGRES
+    schema-generate: CREATE_DROP
+    
+jpa:
+  default:
+    properties:
+      hibernate:
+        hbm2ddl:
+          auto: update
+        show_sql: false

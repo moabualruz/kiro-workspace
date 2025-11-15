@@ -1,0 +1,17 @@
+[MASTER]
+load-plugins=pylint_django
+django-settings-module=config.settings.development
+
+[FORMAT]
+max-line-length=100
+
+[MESSAGES CONTROL]
+disable=
+    missing-docstring,
+    too-few-public-methods,
+    too-many-arguments,
+    too-many-instance-attributes,
+    import-error
+
+[DESIGN]
+max-parents=10

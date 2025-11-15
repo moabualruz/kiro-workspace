@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: symfony-postgres
+    environment:
+      POSTGRES_DB: symfonydb
+      POSTGRES_USER: symfony
+      POSTGRES_PASSWORD: symfony
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  php:
+    build: .
+    container_name: symfony-app
+    volumes:
+      - .:/app
+    environment:
+      DATABASE_URL: "postgresql://symfony:symfony@postgres:5432/symfonydb?serverVersion=16&charset=utf8"
+    depends_on:
+      - postgres
+
+  nginx:
+    image: nginx:alpine
+    container_name: symfony-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/app
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - php
+
+volumes:
+  postgres_data:
