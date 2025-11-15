@@ -200,6 +200,7 @@ Content structure:
 - Secure local storage
 - PII handling
 - GDPR compliance patterns
+- HIPAA compliance patterns (PHI protection, technical safeguards, audit logging, access controls, breach notification)
 - Secure key management
 
 #### Performance Best Practices
@@ -465,6 +466,47 @@ REST Controller with:
 - OpenAPI documentation
 ```
 
+#### HIPAA Compliance Templates
+
+**HIPAA Audit Logger Template** (`templates/infrastructure/hipaa-audit-logger/`)
+
+Structure:
+```
+Audit Logger with:
+- PHI access event logging
+- User authentication event logging
+- System security event logging
+- Tamper-proof log storage
+- 6-year retention implementation
+- Audit log querying and reporting
+```
+
+**HIPAA Access Control Template** (`templates/application/hipaa-access-control/`)
+
+Structure:
+```
+Access Control with:
+- Unique user identification
+- Role-based PHI access
+- Automatic session timeout
+- Emergency access procedures
+- Access authorization workflow
+- Minimum necessary enforcement
+```
+
+**HIPAA Database Schema Template** (`templates/infrastructure/hipaa-database-schema/`)
+
+Structure:
+```
+Database Schema with:
+- Encrypted PHI columns
+- Audit trail tables
+- Access log tables
+- User authentication tables
+- Data retention policies
+- Breach detection triggers
+```
+
 ### 4. Style Guides Module
 
 Each style guide follows a consistent structure:
@@ -613,6 +655,7 @@ Checklist items:
 - [ ] Configure security (authentication, authorization)
 - [ ] Document API
 - [ ] Create README
+- [ ] If handling PHI: Complete HIPAA compliance checklist
 
 **File**: `checklists/offline-first-implementation.md`
 
@@ -645,6 +688,24 @@ Checklist items:
 - [ ] Performance considerations addressed
 - [ ] Offline-first requirements met
 - [ ] Code style consistent
+- [ ] If handling PHI: HIPAA compliance verified (encryption, audit logging, access controls)
+
+**File**: `checklists/hipaa-compliance.md`
+
+Checklist items:
+- [ ] Administrative Safeguards: Security management process, assigned security responsibility, workforce training, evaluation procedures
+- [ ] Physical Safeguards: Facility access controls, workstation security, device and media controls
+- [ ] Technical Safeguards: Access controls (unique user IDs, emergency access, automatic logoff, encryption/decryption)
+- [ ] Audit Controls: Audit logging implemented, 6-year retention, tamper-proof logs
+- [ ] Integrity Controls: PHI not improperly altered or destroyed
+- [ ] Transmission Security: PHI encrypted in transit (TLS 1.2+)
+- [ ] Authentication: User identity verification before PHI access
+- [ ] Encryption: PHI encrypted at rest (AES-256)
+- [ ] Business Associate Agreements: BAAs in place with all vendors accessing PHI
+- [ ] Breach Notification: Incident response plan, 60-day notification procedures
+- [ ] Minimum Necessary: Access limited to minimum PHI needed
+- [ ] Risk Assessment: Annual risk assessments documented
+- [ ] Policies and Procedures: HIPAA policies documented and accessible
 
 ### 7. Automation Module
 
@@ -745,6 +806,30 @@ Content:
 - Blue-green deployment
 - Canary deployment
 - Rollback procedures
+
+**File**: `operations/hipaa-risk-assessment.md`
+
+Content:
+- Risk assessment methodology
+- Asset inventory procedures
+- Threat identification
+- Vulnerability assessment
+- Risk determination matrix
+- Mitigation strategies
+- Documentation requirements
+- Annual review process
+
+**File**: `operations/hipaa-breach-response.md`
+
+Content:
+- Breach detection procedures
+- Containment steps
+- Breach assessment criteria
+- Notification timelines (60 days to individuals, HHS)
+- Media notification (500+ individuals)
+- Mitigation and remediation
+- Documentation requirements
+- Post-incident review
 
 ## Data Models
 
