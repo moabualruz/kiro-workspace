@@ -1,0 +1,26 @@
+{
+  "enabled": true,
+  "name": "Lint & Fix",
+  "description": "Run linter with automatic fixes and logging. Detects the appropriate linter (eslint, pylint, etc.), runs it with auto-fix enabled, logs results to logs/lint-results.log, updates style guide if new patterns are found, and shows a summary.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.{js",
+      "jsx",
+      "ts",
+      "tsx",
+      "py",
+      "rs",
+      "go",
+      "java",
+      "rb",
+      "php",
+      "cs}"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A source file has been modified. Please:\n\n1. **Detect the linter**: Identify which linter is configured for this project (eslint, pylint, flake8, rubocop, cargo clippy, etc.) by checking project configuration files\n2. **Run linter with auto-fix**: Execute the linter with automatic fix flags enabled (e.g., `eslint --fix`, `pylint --fix`, `cargo clippy --fix`)\n3. **Log results**: Redirect all output to `logs/lint-results.log` using the command logging pattern: `<linter-command> > logs/lint-results.log 2>&1`\n4. **Analyze results**: Read the log file and identify:\n   - Number of issues fixed automatically\n   - Remaining issues that need manual attention\n   - Any new patterns or rules that should be documented\n5. **Update style guide**: If new linting patterns are found, update the appropriate style guide file in `/style-guides/` for this project's language\n6. **Show summary**: Present a concise summary including:\n   - Linter used\n   - Files processed\n   - Issues auto-fixed\n   - Remaining issues\n   - Style guide updates (if any)\n\nEnsure the `logs/` directory exists before running the linter. Follow the command-logging.md rules for proper output redirection."
+  }
+}

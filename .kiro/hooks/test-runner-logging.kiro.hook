@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Run Tests (with logging)",
+  "description": "Runs project tests with automatic log file creation, parses results, shows summary, and opens log file if failures are detected",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "manual-trigger"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Execute the following test workflow:\n\n1. **Detect Project Context**:\n   - Identify which project under /projects/ the user is working in\n   - Detect the project type and appropriate test command:\n     - Node.js: `npm test`, `yarn test`, or `pnpm test`\n     - Python: `pytest` or `python -m pytest`\n     - Rust: `cargo test`\n     - .NET: `dotnet test`\n     - Go: `go test ./...`\n     - Java: `mvn test` or `gradle test`\n\n2. **Prepare Logging**:\n   - Create `logs/` directory in the project root if it doesn't exist\n   - Generate timestamp in format YYYYMMDD-HHMMSS\n   - Prepare log file path: `logs/test-results-[timestamp].log`\n\n3. **Execute Tests**:\n   - Run the detected test command with output redirected to the log file\n   - Use appropriate shell syntax for Windows CMD: `command > logfile 2>&1`\n   - Capture the exit code to determine pass/fail status\n\n4. **Parse Results**:\n   - Read the log file\n   - Extract key information:\n     - Total tests run\n     - Tests passed\n     - Tests failed\n     - Tests skipped\n     - Execution time\n     - Failed test names and error messages\n\n5. **Show Summary**:\n   - Display a concise summary to the user:\n     - Overall status (✅ All tests passed / ❌ Tests failed)\n     - Test counts (passed/failed/skipped/total)\n     - Execution time\n     - Log file location\n     - If failures: List of failed test names\n\n6. **Handle Failures**:\n   - If any tests failed:\n     - Show the first few failure details\n     - Offer to open the full log file for detailed analysis\n     - Suggest next steps (e.g., \"Would you like me to analyze the failures?\")\n\n7. **Cleanup**:\n   - Ensure logs/ is in .gitignore\n   - Keep log files for historical reference\n\nFollow command-logging.md rules: Always redirect test output to log files, never capture directly in terminal."
+  }
+}

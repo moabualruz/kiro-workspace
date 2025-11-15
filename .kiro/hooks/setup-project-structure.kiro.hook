@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Setup Project Structure",
+  "description": "Initialize new project with proper structure: creates logs/ directory, adds logs/ to .gitignore, creates .kiro/specs/<project-name>/context/ directory, scans for existing AI files and offers to migrate them, and creates basic project documentation template",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "manual-trigger"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A user has manually triggered the \"Setup Project Structure\" hook. Please perform the following actions for the current project:\n\n1. **Identify the project**: Ask the user which project under /projects/ they want to set up (or detect from current working directory)\n\n2. **Create logs directory**: \n   - Create `logs/` directory in the project root if it doesn't exist\n   - Add `logs/` and `*.log` to the project's `.gitignore` file (create if needed)\n\n3. **Create spec directories**:\n   - Create `.kiro/specs/<project-name>/` directory structure\n   - Create `.kiro/specs/<project-name>/context/` subdirectory for AI guidance files\n\n4. **Scan for AI files**:\n   - Look for common AI configuration files: `.cursorrules`, `.windsurfrules`, `.clinerules`, `.aiconfig`, `AI_CONTEXT.md`, `CLAUDE_CONTEXT.md`, etc.\n   - If found, offer to migrate them to `.kiro/specs/<project-name>/context/` following the ai-file-migration.md rules\n   - Convert to clean Markdown format and delete originals after migration\n\n5. **Create documentation templates**:\n   - Create `.kiro/specs/<project-name>/context/overview.md` with basic project overview template\n   - Create `.kiro/specs/<project-name>/context/standards.md` with coding standards template\n   - Create `.kiro/specs/<project-name>/context/architecture.md` with architecture guidelines template\n\n6. **Confirm completion**: Summarize what was created and any migrations performed\n\nFollow the workspace rules for project isolation and proper structure organization."
+  }
+}

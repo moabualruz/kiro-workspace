@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "Build (with logging)",
+  "description": "Run build commands with automatic logging to logs/build.log. Detects build command (npm build, cargo build, etc.), runs build with output captured to log file, checks for errors, and shows summary with option to open log if errors found.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "manual-trigger"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Execute the build workflow:\n\n1. Detect the project type and appropriate build command:\n   - Check for package.json → use `npm run build` or `yarn build` or `pnpm build`\n   - Check for Cargo.toml → use `cargo build`\n   - Check for *.csproj → use `dotnet build`\n   - Check for go.mod → use `go build`\n   - Check for pom.xml → use `mvn package`\n   - Check for build.gradle → use `gradle build`\n   - Check for Makefile → use `make`\n\n2. Create logs directory if it doesn't exist: `logs/`\n\n3. Run the detected build command with output redirected to `logs/build.log`:\n   - Use: `<build-command> > logs/build.log 2>&1`\n   - Capture both stdout and stderr\n\n4. Check the exit code to determine success/failure\n\n5. Read the log file to analyze the build output\n\n6. Show a summary to the user:\n   - If successful: \"✅ Build completed successfully. Log saved to logs/build.log\"\n   - If failed: \"❌ Build failed. Analyzing errors...\"\n     - Extract and show key error messages\n     - Provide the path to the full log file\n     - Offer to help fix the issues\n\nBenefits:\n- Clean terminal output\n- Searchable build logs\n- Easy error diagnosis\n- Persistent build history"
+  }
+}

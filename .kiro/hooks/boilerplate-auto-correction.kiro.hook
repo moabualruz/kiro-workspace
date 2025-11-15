@@ -1,0 +1,22 @@
+{
+  "enabled": true,
+  "name": "Boilerplate Auto-Correction",
+  "description": "Automatically diagnose and fix issues in generated files, then update the source boilerplates/templates to prevent recurrence",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "projects/**/*.ts",
+      "projects/**/*.tsx",
+      "projects/**/*.js",
+      "projects/**/*.jsx",
+      "projects/**/*.py",
+      "projects/**/*.rs",
+      "projects/**/*.go"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file has been saved at {{filePath}}. Please:\n\n1. Run diagnostics on this file to check for any issues (formatting, imports, errors, type issues, style violations, etc.)\n2. If any issues are found:\n   - Fix the generated file immediately\n   - Identify the source (boilerplate, template, steering rule, etc.) that generated this pattern\n   - Update the source file to prevent this issue from recurring\n   - Log what was corrected and which source was updated\n3. If no issues are found, confirm the file is clean\n\nFollow the automatic-correction.md rules for the complete correction workflow."
+  }
+}

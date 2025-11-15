@@ -1,0 +1,16 @@
+{
+  "enabled": true,
+  "name": "AI File Migration",
+  "description": "Automatically detects and migrates AI configuration files (.cursorrules, .windsurfrules, AI .md files) from newly added projects to .kiro/specs/<project-name>/context/, converts them to clean Markdown format, and removes the original files from the project directory.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "projects/**/*"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "New files have been added to the /projects/ directory. Please scan for AI configuration files including: .cursorrules, .windsurfrules, .clinerules, .aiconfig, .aiderignore, AI_CONTEXT.md, CLAUDE_CONTEXT.md, GPT_INSTRUCTIONS.md, and any files with \"AI\", \"prompt\", \"context\", or \"instructions\" in their names. For each AI file found: 1) Migrate it to .kiro/specs/<project-name>/context/ with appropriate categorization (overview.md, architecture.md, standards.md, best-practices.md, or other descriptive names), 2) Convert the content to clean Markdown format removing AI-specific phrasing, 3) Delete the original AI file from the project, 4) Provide a summary of all migrations performed."
+  }
+}
