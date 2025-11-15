@@ -480,33 +480,48 @@
   - Add README.md explaining domain events and event-driven architecture integration
   - _Requirements: 4.6, 4.8_
 
-- [ ] 7. Create application layer templates
+- [x] 7. Create application layer templates
+
+
+
+
   - Create reusable templates for use cases, commands, queries, and handlers
   - Provide variants for all supported languages
   - Focus on orchestration logic and separation from domain/infrastructure concerns
   - _Requirements: 4.4, 4.5, 4.8_
 
-- [ ] 7.1 Create use case templates
+- [x] 7.1 Create use case templates
+
+
   - Create `templates/application/use-case/` directory
   - Create use case template variants for all 8 languages
   - Each template includes: input DTO, output DTO, execute method, repository dependencies, domain service dependencies, transaction management, error handling
   - Add README.md explaining use case pattern and application layer responsibilities
   - _Requirements: 4.4, 4.8_
 
-- [ ] 7.2 Create command/query templates (CQRS)
+- [x] 7.2 Create command/query templates (CQRS)
+
+
   - Create `templates/application/cqrs/` directory
   - Create command template variants for all 8 languages (command object, command handler, validation, domain event emission)
   - Create query template variants for all 8 languages (query object, query handler, DTO mapping, read-only operations)
   - Add README.md explaining CQRS pattern, when to use commands vs queries, and handler responsibilities
   - _Requirements: 4.5, 4.8_
 
-- [ ] 8. Create infrastructure layer templates
+- [x] 8. Create infrastructure layer templates
+
+
+
+
+
   - Create reusable templates for repository implementations and API clients
   - Focus on adapters that connect domain to external systems
   - Include error handling, resilience patterns, and technology-specific implementations
   - _Requirements: 4.2, 4.8_
 
-- [ ] 8.1 Create repository implementation templates
+
+- [x] 8.1 Create repository implementation templates
+
   - Create `templates/infrastructure/repository/` directory
   - Create repository implementation template variants for all 8 languages
   - Each template includes: ORM/database client usage, entity-to-model mapping, query implementation, transaction handling, error handling
@@ -514,7 +529,9 @@
   - Add README.md explaining adapter pattern and how repositories implement domain ports
   - _Requirements: 4.2, 4.8_
 
-- [ ] 8.2 Create API client templates
+
+- [x] 8.2 Create API client templates
+
   - Create `templates/infrastructure/api-client/` directory
   - Create API client template variants for all 8 languages
   - Each template includes: HTTP client configuration, request/response mapping, error handling, retry logic, circuit breaker pattern, timeout handling
