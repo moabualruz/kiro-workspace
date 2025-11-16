@@ -1,0 +1,359 @@
+# Microservices Alerting Rules
+# Based on best practices from Prometheus community (2024-2025)
+
+groups:
+  # Service Health Alerts
+  - name: service_health
+    interval: 30s
+    rules:
+      - alert: ServiceDown
+        expr: up{job=~".*-service"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          category: availability
+        annotations:
+          summary: "Service {{ $labels.job }} is down"
+          description: "Service {{ $labels.job }} on instance {{ $labels.instance }} has been down for more than 2 minutes."
+          runbook_url: "https://runbooks.example.com/ServiceDown"
+      
+      - alert: ServiceFlapping
+        expr: changes(up{job=~".*-service"}[10m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+          category: availability
+        annotations:
+          summary: "Service {{ $labels.job }} is flapping"
+          description: "Service {{ $labels.job }} has restarted {{ $value }} times in the last 10 minutes."
+          runbook_url: "https://runbooks.example.com/ServiceFlapping"
+      
+      - alert: HighRestartRate
+        expr: rate(kube_pod_container_status_restarts_total{namespace=~".*-service"}[15m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          category: availability
+        annotations:
+          summary: "High restart rate for {{ $labels.pod }}"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is restarting frequently."
+
+  # HTTP/API Performance Alerts
+  - name: http_performance
+    interval: 30s
+    rules:
+      - alert: HighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status=~"5.."}[5m])) by (job, tenant)
+            /
+            sum(rate(http_requests_total[5m])) by (job, tenant)
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: critical
+          category: performance
+        annotations:
+          summary: "High error rate on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) has an error rate of {{ $value | humanizePercentage }} (threshold: 5%)."
+          runbook_url: "https://runbooks.example.com/HighErrorRate"
+      
+      - alert: HighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (job, le, tenant)
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+          category: performance
+        annotations:
+          summary: "High latency on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) has p95 latency of {{ $value }}s (threshold: 1s)."
+          runbook_url: "https://runbooks.example.com/HighLatency"
+      
+      - alert: VeryHighLatency
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (job, le, tenant)
+          ) > 5
+        for: 5m
+        labels:
+          severity: critical
+          category: performance
+        annotations:
+          summary: "Very high latency on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) has p95 latency of {{ $value }}s (threshold: 5s)."
+          runbook_url: "https://runbooks.example.com/VeryHighLatency"
+      
+      - alert: HighRequestRate
+        expr: sum(rate(http_requests_total[5m])) by (job, tenant) > 1000
+        for: 10m
+        labels:
+          severity: warning
+          category: traffic
+        annotations:
+          summary: "High request rate on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) is receiving {{ $value }} requests/sec."
+          runbook_url: "https://runbooks.example.com/HighRequestRate"
+
+  # Resource Utilization Alerts
+  - name: resource_utilization
+    interval: 30s
+    rules:
+      - alert: HighCPUUsage
+        expr: |
+          (
+            sum(rate(container_cpu_usage_seconds_total{container!=""}[5m])) by (pod, namespace, tenant)
+            /
+            sum(container_spec_cpu_quota{container!=""}/container_spec_cpu_period{container!=""}) by (pod, namespace, tenant)
+          ) > 0.8
+        for: 10m
+        labels:
+          severity: warning
+          category: resources
+        annotations:
+          summary: "High CPU usage on {{ $labels.pod }}"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of CPU (threshold: 80%)."
+          runbook_url: "https://runbooks.example.com/HighCPUUsage"
+      
+      - alert: HighMemoryUsage
+        expr: |
+          (
+            sum(container_memory_working_set_bytes{container!=""}) by (pod, namespace, tenant)
+            /
+            sum(container_spec_memory_limit_bytes{container!=""}) by (pod, namespace, tenant)
+          ) > 0.85
+        for: 10m
+        labels:
+          severity: warning
+          category: resources
+        annotations:
+          summary: "High memory usage on {{ $labels.pod }}"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of memory (threshold: 85%)."
+          runbook_url: "https://runbooks.example.com/HighMemoryUsage"
+      
+      - alert: PodMemoryOOM
+        expr: container_memory_working_set_bytes{container!=""} / container_spec_memory_limit_bytes{container!=""} > 0.95
+        for: 2m
+        labels:
+          severity: critical
+          category: resources
+        annotations:
+          summary: "Pod {{ $labels.pod }} near OOM"
+          description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of memory and may be killed soon."
+          runbook_url: "https://runbooks.example.com/PodMemoryOOM"
+
+  # Database Alerts
+  - name: database_alerts
+    interval: 30s
+    rules:
+      - alert: DatabaseConnectionPoolExhausted
+        expr: |
+          (
+            sum(hikaricp_connections_active) by (pool, tenant)
+            /
+            sum(hikaricp_connections_max) by (pool, tenant)
+          ) > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          category: database
+        annotations:
+          summary: "Database connection pool {{ $labels.pool }} nearly exhausted"
+          description: "Connection pool {{ $labels.pool }} (tenant: {{ $labels.tenant }}) is {{ $value | humanizePercentage }} full."
+          runbook_url: "https://runbooks.example.com/DatabaseConnectionPoolExhausted"
+      
+      - alert: SlowDatabaseQueries
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(spring_data_repository_invocations_seconds_bucket[5m])) by (repository, le, tenant)
+          ) > 1
+        for: 10m
+        labels:
+          severity: warning
+          category: database
+        annotations:
+          summary: "Slow database queries on {{ $labels.repository }}"
+          description: "Repository {{ $labels.repository }} (tenant: {{ $labels.tenant }}) has p95 query time of {{ $value }}s."
+          runbook_url: "https://runbooks.example.com/SlowDatabaseQueries"
+      
+      - alert: HighDatabaseErrorRate
+        expr: |
+          (
+            sum(rate(spring_data_repository_invocations_seconds_count{exception!="none"}[5m])) by (repository, tenant)
+            /
+            sum(rate(spring_data_repository_invocations_seconds_count[5m])) by (repository, tenant)
+          ) > 0.01
+        for: 5m
+        labels:
+          severity: warning
+          category: database
+        annotations:
+          summary: "High database error rate on {{ $labels.repository }}"
+          description: "Repository {{ $labels.repository }} (tenant: {{ $labels.tenant }}) has error rate of {{ $value | humanizePercentage }}."
+
+  # Kafka/Messaging Alerts
+  - name: kafka_alerts
+    interval: 30s
+    rules:
+      - alert: KafkaConsumerLag
+        expr: kafka_consumer_lag_messages > 10000
+        for: 10m
+        labels:
+          severity: warning
+          category: messaging
+        annotations:
+          summary: "High Kafka consumer lag on {{ $labels.consumer_group }}"
+          description: "Consumer group {{ $labels.consumer_group }} has lag of {{ $value }} messages on topic {{ $labels.topic }}."
+          runbook_url: "https://runbooks.example.com/KafkaConsumerLag"
+      
+      - alert: KafkaConsumerLagCritical
+        expr: kafka_consumer_lag_messages > 100000
+        for: 5m
+        labels:
+          severity: critical
+          category: messaging
+        annotations:
+          summary: "Critical Kafka consumer lag on {{ $labels.consumer_group }}"
+          description: "Consumer group {{ $labels.consumer_group }} has critical lag of {{ $value }} messages on topic {{ $labels.topic }}."
+          runbook_url: "https://runbooks.example.com/KafkaConsumerLagCritical"
+      
+      - alert: KafkaProducerErrors
+        expr: rate(kafka_producer_record_error_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          category: messaging
+        annotations:
+          summary: "Kafka producer errors on {{ $labels.client_id }}"
+          description: "Kafka producer {{ $labels.client_id }} is experiencing {{ $value }} errors/sec."
+          runbook_url: "https://runbooks.example.com/KafkaProducerErrors"
+
+  # JVM Alerts (Spring Boot)
+  - name: jvm_alerts
+    interval: 30s
+    rules:
+      - alert: HighJVMMemoryUsage
+        expr: |
+          (
+            sum(jvm_memory_used_bytes{area="heap"}) by (job, instance, tenant)
+            /
+            sum(jvm_memory_max_bytes{area="heap"}) by (job, instance, tenant)
+          ) > 0.85
+        for: 10m
+        labels:
+          severity: warning
+          category: jvm
+        annotations:
+          summary: "High JVM heap usage on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} on {{ $labels.instance }} (tenant: {{ $labels.tenant }}) is using {{ $value | humanizePercentage }} of heap memory."
+          runbook_url: "https://runbooks.example.com/HighJVMMemoryUsage"
+      
+      - alert: HighGCTime
+        expr: rate(jvm_gc_pause_seconds_sum[5m]) > 0.1
+        for: 10m
+        labels:
+          severity: warning
+          category: jvm
+        annotations:
+          summary: "High GC time on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} is spending {{ $value | humanizePercentage }} of time in GC."
+          runbook_url: "https://runbooks.example.com/HighGCTime"
+      
+      - alert: ThreadPoolExhausted
+        expr: |
+          (
+            sum(tomcat_threads_busy_threads) by (job, instance)
+            /
+            sum(tomcat_threads_config_max_threads) by (job, instance)
+          ) > 0.9
+        for: 5m
+        labels:
+          severity: critical
+          category: jvm
+        annotations:
+          summary: "Thread pool exhausted on {{ $labels.job }}"
+          description: "Service {{ $labels.job }} on {{ $labels.instance }} has {{ $value | humanizePercentage }} of threads busy."
+
+  # Multi-Tenant Specific Alerts
+  - name: tenant_alerts
+    interval: 30s
+    rules:
+      - alert: TenantHighErrorRate
+        expr: |
+          (
+            sum(rate(http_requests_total{status=~"5..", tenant!=""}[5m])) by (tenant)
+            /
+            sum(rate(http_requests_total{tenant!=""}[5m])) by (tenant)
+          ) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          category: tenant
+        annotations:
+          summary: "High error rate for tenant {{ $labels.tenant }}"
+          description: "Tenant {{ $labels.tenant }} has error rate of {{ $value | humanizePercentage }}."
+          runbook_url: "https://runbooks.example.com/TenantHighErrorRate"
+      
+      - alert: TenantQuotaExceeded
+        expr: tenant_api_requests_total > tenant_api_quota_limit
+        for: 1m
+        labels:
+          severity: warning
+          category: tenant
+        annotations:
+          summary: "Tenant {{ $labels.tenant }} exceeded quota"
+          description: "Tenant {{ $labels.tenant }} has exceeded their API quota of {{ $labels.quota_limit }} requests."
+          runbook_url: "https://runbooks.example.com/TenantQuotaExceeded"
+      
+      - alert: TenantStorageQuotaWarning
+        expr: |
+          (
+            sum(tenant_storage_used_bytes) by (tenant)
+            /
+            sum(tenant_storage_quota_bytes) by (tenant)
+          ) > 0.8
+        for: 1h
+        labels:
+          severity: warning
+          category: tenant
+        annotations:
+          summary: "Tenant {{ $labels.tenant }} storage quota warning"
+          description: "Tenant {{ $labels.tenant }} is using {{ $value | humanizePercentage }} of storage quota."
+
+  # SLO-Based Alerts (Error Budget)
+  - name: slo_alerts
+    interval: 30s
+    rules:
+      - alert: ErrorBudgetBurn
+        expr: |
+          (
+            1 - (
+              sum(rate(http_requests_total{status!~"5.."}[1h])) by (job)
+              /
+              sum(rate(http_requests_total[1h])) by (job)
+            )
+          ) > 0.001
+        for: 5m
+        labels:
+          severity: warning
+          category: slo
+        annotations:
+          summary: "Error budget burning fast for {{ $labels.job }}"
+          description: "Service {{ $labels.job }} is burning error budget at {{ $value | humanizePercentage }} (SLO: 99.9%)."
+          runbook_url: "https://runbooks.example.com/ErrorBudgetBurn"
+      
+      - alert: LatencySLOViolation
+        expr: |
+          histogram_quantile(0.95,
+            sum(rate(http_request_duration_seconds_bucket[5m])) by (job, le)
+          ) > 0.5
+        for: 10m
+        labels:
+          severity: warning
+          category: slo
+        annotations:
+          summary: "Latency SLO violation for {{ $labels.job }}"
+          description: "Service {{ $labels.job }} p95 latency is {{ $value }}s (SLO: 500ms)."
+          runbook_url: "https://runbooks.example.com/LatencySLOViolation"
