@@ -183,7 +183,9 @@ As a backend developer, I want a Kotlin/Spring Boot boilerplate that supports bo
 3. Modules SHALL be runnable in:
    - Monolith mode (single JVM process)
    - Microservices mode (each module as independent distributed service)
-4. The boilerplate SHALL include clear module templates: domain, application, infrastructure, interface.
+4. The boilerplate SHALL include a required `shared` module with domain-agnostic components (events, value objects, tenant context).
+5. The boilerplate SHALL include OPTIONAL example modules (clearly marked as examples in documentation) demonstrating hexagonal architecture layers: domain, application, infrastructure, interface.
+6. Example modules SHALL be easily removable without breaking the core framework.
 
 #### API & Communication
 
@@ -703,7 +705,7 @@ As a DevOps engineer, I need documentation for deploying and configuring self-ho
 1. Sentry deployment docs SHALL be included.
 2. Project configuration docs SHALL be included.
 3. DSN management docs SHALL be included.
-4. Release tracking docs SHALL be included.ALL be included.
+4. Release tracking docs SHALL be included.
 5. Performance monitoring docs SHALL be included.
 6. Alerting/notification docs SHALL be included.
 7. Spring Boot SDK examples SHALL be included.
@@ -1029,15 +1031,3 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
     - Real-time analytics dashboard (WebSocket or SSE)
 
 ---
-
-## Final Notes
-
-This refined specification:
-
-- Preserves your original structure and intent
-- Cleans up numbering, removes duplication
-- Adds missing architectural elements
-- Clarifies boundaries (boilerplates vs knowledge-bases vs ops)
-- Introduces multi-tenant improvements, security hardening, and observability enhancements
-- Reflects enterprise-grade multi-domain system design  
-

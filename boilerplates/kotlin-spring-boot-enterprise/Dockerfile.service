@@ -1,0 +1,41 @@
+# Multi-stage Dockerfile for Microservices Mode (per-service)
+# This is a template - customize for each service
+FROM gradle:8.11-jdk21 AS build
+WORKDIR /app
+
+# Build arguments for module selection
+ARG MODULE_NAME=identity
+
+# Copy Gradle files
+COPY build.gradle.kts settings.gradle.kts ./
+COPY gradle ./gradle
+COPY gradlew ./
+
+# Copy shared module (always needed)
+COPY modules/shared ./modules/shared
+
+# Copy specific module
+COPY modules/${MODULE_NAME} ./modules/${MODULE_NAME}
+
+# Copy app module
+COPY app ./app
+
+# Build application
+RUN ./gradlew :app:bootJar --no-daemon
+
+# Runtime stage
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+
+# Copy JAR from build stage
+COPY --from=build /app/app/build/libs/*.jar app.jar
+
+# Expose port
+EXPOSE 8080
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=3s --start-period=40s --retries=3 \
+  CMD wget --no-verbose --tries=1 --spider http://localhost:8080/actuator/health || exit 1
+
+# Run application with microservices profile
+ENTRYPOINT ["java", "-jar", "-Dspring.profiles.active=prod", "app.jar"]

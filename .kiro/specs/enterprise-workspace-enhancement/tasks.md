@@ -20,11 +20,16 @@ This document outlines the implementation tasks for enhancing the workspace with
 
 ## Phase 1: Spring Boot Enterprise Boilerplate + Multi-Tenancy Foundation
 
-- [ ] 1. Create Spring Boot 3.4 + Kotlin 2.0 enterprise modular monolith boilerplate at `boilerplates/kotlin-spring-boot-enterprise/`
+- [x] 1. Create Spring Boot 3.4 + Kotlin 2.0 enterprise modular monolith boilerplate at `boilerplates/kotlin-spring-boot-enterprise/`
+
+
+
+
+
   - **Research**: Search for latest Spring Boot 3.4 + Kotlin 2.0 best practices, Spring Modulith patterns, and modular monolith architecture recommendations
   - **Research**: Look up current multi-tenant schema-per-tenant implementation patterns and Spring Boot multi-tenancy libraries
   - **Research**: Find latest GraphQL persisted queries implementations and Spring GraphQL best practices
-  - Create modular directory structure with modules/ (identity, orders, shared) and app/ entry point
+  - Create modular directory structure with REQUIRED modules (shared, app) and OPTIONAL example modules (identity, orders)
   - Set up Gradle Kotlin DSL with Spring Boot 3.4.x, Kotlin 2.0.x, Spring Modulith dependencies
   - Configure dual API support: REST with OpenAPI 3.1 (Springdoc) and GraphQL with persisted queries
   - Implement multi-tenant context management with schema-per-tenant routing via custom header/JWT
@@ -33,14 +38,15 @@ This document outlines the implementation tasks for enhancing the workspace with
   - Configure Redis + Caffeine two-level caching with tenant-aware keys
   - Implement OpenTelemetry instrumentation with OTLP exporter and Micrometer
   - Add security configuration: Argon2id password hashing, MFA support, RBAC, WebAuthn
-  - Create example identity module with User entity, authentication use cases, and REST/GraphQL APIs
-  - Create example orders module demonstrating module boundaries and event-driven communication
-  - Add shared kernel with domain events, value objects, and tenant context
+  - Create REQUIRED shared module with domain-agnostic components: domain events, value objects, tenant context
+  - Create OPTIONAL example identity module (clearly marked) with User entity, authentication use cases, and REST/GraphQL APIs
+  - Create OPTIONAL example orders module (clearly marked) demonstrating module boundaries and event-driven communication
   - Create Testcontainers-based tests for monolith mode (unit/component) and microservices mode (integration/E2E)
   - Add docker-compose.yml (monolith mode) and docker-compose.microservices.yml
   - Add Dockerfile.monolith and Dockerfile.service templates
+  - Write FRAMEWORK.md explaining required vs example components with removal instructions
   - Write MIGRATION.md guide for monolith to microservices migration
-  - Write comprehensive README with setup instructions, architecture explanation, and mode selection guide
+  - Write comprehensive README with setup instructions, architecture explanation, mode selection guide, and clear marking of example modules
   - _Requirements: 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 1.10, 1.11, 1.12, 1.13, 1.14, 1.15, 1.16, 1.17, 1.18, 1.19, 1.20, 1.21, 1.22, 1.23_
 
 - [ ] 2. Create multi-tenant PostgreSQL knowledge base at `knowledge-base/databases/postgresql-multi-tenant/`
@@ -350,7 +356,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - Write zero-downtime-migrations.md for zero-downtime migration strategies
   - Write rollback-procedures.md for rollback procedures and safety nets
   - Write data-migration-scripts.md for data migration scripts best practices
-  - Write schema-versioning-per-tenant.md for schema versioning per tenant
+  - Write schema-versioning-per-tenant.md for schema versioning per tenantrsioning per tenant
   - Write migration-testing.md for migration testing strategies
   - Add Kotlin code examples for Flyway configuration in Spring Boot to each guide
   - Create migration-templates/ with migration script templates

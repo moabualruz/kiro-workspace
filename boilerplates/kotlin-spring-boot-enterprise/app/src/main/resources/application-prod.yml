@@ -1,0 +1,20 @@
+# Production profile - Microservices mode
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        show_sql: false
+  
+  kafka:
+    enabled: true
+
+app:
+  deployment-mode: microservices
+  event-bus: kafka
+
+logging:
+  level:
+    com.example: INFO
+    org.springframework: WARN

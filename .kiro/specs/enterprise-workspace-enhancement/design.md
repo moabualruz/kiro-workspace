@@ -266,26 +266,37 @@ workspace/
 - **Module APIs**: Each module exposes explicit API interfaces
 - **Event-Driven**: Inter-module communication via domain events (in-process or Kafka)
 
-### Example Module Structure
+### Module Structure
 
+**Required Modules**:
 ```
 modules/
-├── identity/          # Identity & Auth module
-│   ├── api/          # Public API (interfaces, DTOs)
-│   ├── domain/       # Domain logic (private)
-│   ├── application/  # Use cases (private)
-│   └── infrastructure/ # Persistence, messaging (private)
-├── orders/           # Orders module
-│   ├── api/
-│   ├── domain/
-│   ├── application/
-│   └── infrastructure/
-└── shared/           # Shared kernel (minimal)
-    ├── events/       # Shared event definitions
-    └── types/        # Shared value objects
+└── shared/           # REQUIRED: Shared kernel (domain-agnostic)
+    ├── events/       # Domain event interfaces
+    ├── types/        # Value objects (Email, Money, etc.)
+    └── tenant/       # Tenant context management
 ```
 
-**Rule**: Only `api` packages are accessible to other modules. Everything else is module-private.
+**Example Modules** (Optional, for demonstration):
+```
+modules/
+├── identity/          # EXAMPLE: Identity & Auth module
+│   ├── domain/       # Domain logic (private)
+│   ├── application/  # Use cases (private)
+│   ├── infrastructure/ # Persistence, messaging (private)
+│   └── interfaces/   # REST/GraphQL controllers (public)
+└── orders/           # EXAMPLE: Orders module
+    ├── domain/
+    ├── application/
+    ├── infrastructure/
+    └── interfaces/
+```
+
+**Design Principles**:
+- **Shared Module**: Contains only domain-agnostic components (events, value objects, tenant context)
+- **Example Modules**: Demonstrate hexagonal architecture patterns but are NOT required for all projects
+- **Module Privacy**: Only `interfaces` layer is accessible to other modules via Spring Modulith
+- **Easy Removal**: Example modules can be deleted without breaking the core framework
 
 ## Components
 
@@ -319,35 +330,37 @@ modules/
 kotlin-spring-boot-enterprise/
 ├── gradle/
 ├── modules/                          # Modular structure
-│   ├── identity/                     # Identity module (example)
+│   ├── shared/                       # REQUIRED: Shared kernel (domain-agnostic)
 │   │   └── src/main/kotlin/
-│   │       └── com/example/project/identity/
+│   │       └── com/example/shared/
+│   │           ├── events/           # Domain event interfaces
+│   │           ├── types/            # Value objects (Email, Money, etc.)
+│   │           └── tenant/           # Multi-tenant context
+│   ├── identity/                     # EXAMPLE: Identity module (optional)
+│   │   └── src/main/kotlin/
+│   │       └── com/example/identity/
 │   │           ├── domain/           # Domain layer
 │   │           ├── application/      # Application layer
 │   │           ├── infrastructure/   # Infrastructure layer
 │   │           └── interfaces/       # Interface layer (REST, GraphQL)
-│   ├── orders/                       # Orders module (example)
-│   │   └── src/main/kotlin/
-│   │       └── com/example/project/orders/
-│   │           ├── domain/
-│   │           ├── application/
-│   │           ├── infrastructure/
-│   │           └── interfaces/
-│   └── shared/                       # Shared kernel
+│   └── orders/                       # EXAMPLE: Orders module (optional)
 │       └── src/main/kotlin/
-│           └── com/example/project/shared/
-│               ├── events/           # Shared event definitions
-│               ├── types/            # Shared value objects
-│               └── tenant/           # Multi-tenant context
-├── app/                              # Application entry point
+│           └── com/example/orders/
+│               ├── domain/
+│               ├── application/
+│               ├── infrastructure/
+│               └── interfaces/
+├── app/                              # REQUIRED: Application entry point
 │   └── src/
 │       ├── main/
 │       │   ├── kotlin/
-│       │   │   └── com/example/project/
-│       │   │       └── Application.kt  # Main class
+│       │   │   └── com/example/
+│       │   │       ├── Application.kt  # Main class
+│       │   │       └── config/         # Infrastructure configuration
 │       │   └── resources/
 │       │       ├── application.yml              # Base configuration
-│       │       ├── application-local-monolith.yml
+│       │       ├── application-local.yml        # Local/monolith mode
+│       │       ├── application-prod.yml         # Production/microservices mode
 │       │       ├── application-prod-monolith.yml
 │       │       ├── application-prod-microservices.yml
 │       │       ├── db/migration/                # Flyway migrations
@@ -2559,17 +2572,4 @@ Establish processes for:
 - Documentation updates
 - Example code maintenance
 - Link validation
-- Version compatibility testing implementation will proceed in phases:
-
-1. **Phase 1**: Spring Boot boilerplate + Multi-tenancy knowledge base
-2. **Phase 2**: Flutter boilerplate + Observability knowledge base
-3. **Phase 3**: Kafka + Event-driven knowledge base
-4. **Phase 4**: Ansible playbooks + Operations guides
-5. **Phase 5**: Workflow schemas + BPM knowledge base
-6. **Phase 6**: Healthcare knowledge base + Compliance checklists
-7. **Phase 7**: MinIO knowledge base + White-labeling best practices
-8. **Phase 8**: Contract testing templates + API versioning best practices
-9. **Phase 9**: Kubernetes operations + Database migration guides
-10. **Phase 10**: GraphQL patterns + Sentry operations
-
-Each phase will be implemented as a separate task with clear deliverables and acceptance criteria.
+- Version compatibility testing
