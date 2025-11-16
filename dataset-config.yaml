@@ -38,6 +38,8 @@ ignore_extensions:
   - ".jpeg"
   - ".gif"
   - ".zip"
+  - ".rlib"
+  - ".rmeta"
 
 # Classification rules (includes defaults + new directories)
 classification_rules:

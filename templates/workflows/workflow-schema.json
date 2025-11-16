@@ -1,0 +1,300 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/workflow-schema/v1.json",
+  "title": "Workflow Definition Schema",
+  "description": "JSON Schema for defining business process workflows with BPMN-compatible semantics",
+  "type": "object",
+  "required": ["id", "name", "version", "nodes", "edges"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "Schema version URL for validation"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$",
+      "description": "Unique workflow identifier (kebab-case)"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Human-readable workflow name"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version (MAJOR.MINOR.PATCH)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Workflow purpose and behavior"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "author": {
+          "type": "string"
+        },
+        "created": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "variables": {
+      "type": "object",
+      "description": "Workflow-level variable definitions",
+      "additionalProperties": {
+        "$ref": "#/definitions/variableDefinition"
+      }
+    },
+    "nodes": {
+      "type": "array",
+      "description": "Array of workflow nodes (activities, events, gateways)",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/definitions/node"
+      }
+    },
+    "edges": {
+      "type": "array",
+      "description": "Array of connections between nodes",
+      "items": {
+        "$ref": "#/definitions/edge"
+      }
+    },
+    "errorHandlers": {
+      "type": "array",
+      "description": "Global error handling definitions",
+      "items": {
+        "$ref": "#/definitions/errorHandler"
+      }
+    },
+    "compensationHandlers": {
+      "type": "array",
+      "description": "Compensation logic for rollback",
+      "items": {
+        "$ref": "#/definitions/compensationHandler"
+      }
+    }
+  },
+  "definitions": {
+    "variableDefinition": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": ["string", "number", "integer", "boolean", "array", "object", "date", "datetime", "duration"]
+        },
+        "required": {
+          "type": "boolean",
+          "default": false
+        },
+        "default": {
+          "description": "Default value for the variable"
+        },
+        "description": {
+          "type": "string"
+        },
+        "validation": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string"
+            },
+            "minLength": {
+              "type": "integer"
+            },
+            "maxLength": {
+              "type": "integer"
+            },
+            "minimum": {
+              "type": "number"
+            },
+            "maximum": {
+              "type": "number"
+            },
+            "enum": {
+              "type": "array"
+            }
+          }
+        },
+        "items": {
+          "description": "Schema for array items",
+          "$ref": "#/definitions/variableDefinition"
+        },
+        "properties": {
+          "type": "object",
+          "description": "Schema for object properties",
+          "additionalProperties": {
+            "$ref": "#/definitions/variableDefinition"
+          }
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "type", "name"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Unique node identifier (kebab-case)"
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "startEvent",
+            "endEvent",
+            "userTask",
+            "serviceTask",
+            "scriptTask",
+            "businessRuleTask",
+            "exclusiveGateway",
+            "parallelGateway",
+            "inclusiveGateway",
+            "timerIntermediateEvent",
+            "messageIntermediateEvent",
+            "signalIntermediateEvent"
+          ],
+          "description": "Node type"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name"
+        },
+        "description": {
+          "type": "string",
+          "description": "Node purpose"
+        },
+        "properties": {
+          "type": "object",
+          "description": "Type-specific configuration"
+        },
+        "input": {
+          "type": "object",
+          "description": "Input variable mapping",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "output": {
+          "type": "object",
+          "description": "Output variable mapping",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "timeout": {
+          "type": "object",
+          "properties": {
+            "duration": {
+              "type": "string",
+              "description": "ISO 8601 duration"
+            },
+            "action": {
+              "type": "string",
+              "enum": ["escalate", "cancel", "retry"]
+            },
+            "escalateTo": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "required": ["id", "source", "target"],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+$",
+          "description": "Unique edge identifier"
+        },
+        "source": {
+          "type": "string",
+          "description": "Source node ID"
+        },
+        "target": {
+          "type": "string",
+          "description": "Target node ID"
+        },
+        "condition": {
+          "type": "string",
+          "description": "Expression to evaluate (optional, defaults to true)"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display label for the edge"
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Evaluation order for multiple outgoing edges"
+        }
+      }
+    },
+    "errorHandler": {
+      "type": "object",
+      "required": ["errorCode", "action"],
+      "properties": {
+        "errorCode": {
+          "type": "string",
+          "description": "Error code to handle"
+        },
+        "action": {
+          "type": "string",
+          "enum": ["retry", "compensate", "escalate", "terminate"]
+        },
+        "retryConfig": {
+          "type": "object",
+          "properties": {
+            "maxAttempts": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "backoff": {
+              "type": "string",
+              "enum": ["fixed", "exponential", "linear"]
+            },
+            "initialDelay": {
+              "type": "string",
+              "description": "ISO 8601 duration"
+            },
+            "maxDelay": {
+              "type": "string",
+              "description": "ISO 8601 duration"
+            }
+          }
+        }
+      }
+    },
+    "compensationHandler": {
+      "type": "object",
+      "required": ["nodeId", "compensationNodeId"],
+      "properties": {
+        "nodeId": {
+          "type": "string",
+          "description": "Node to compensate"
+        },
+        "compensationNodeId": {
+          "type": "string",
+          "description": "Compensation logic node"
+        }
+      }
+    }
+  }
+}

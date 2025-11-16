@@ -1,0 +1,548 @@
+{
+  "$schema": "../ui-composition-schema.json",
+  "id": "project-setup-wizard",
+  "name": "Project Setup Wizard",
+  "version": "1.0.0",
+  "type": "wizard",
+  "description": "Multi-step wizard for project setup with validation",
+  "metadata": {
+    "author": "ui-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["wizard", "setup", "multi-step"]
+  },
+  "dataModel": {
+    "currentStep": {
+      "type": "integer",
+      "default": 1
+    },
+    "projectName": {
+      "type": "string",
+      "required": true,
+      "label": "Project Name"
+    },
+    "projectType": {
+      "type": "string",
+      "required": true,
+      "label": "Project Type",
+      "validation": {
+        "enum": ["web", "mobile", "desktop", "api"]
+      }
+    },
+    "framework": {
+      "type": "string",
+      "required": true,
+      "label": "Framework"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "label": "Features"
+    },
+    "teamMembers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": { "type": "email" },
+          "role": { "type": "string" }
+        }
+      }
+    },
+    "repository": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string" },
+        "name": { "type": "string" },
+        "visibility": { "type": "string" }
+      }
+    },
+    "deployment": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string" },
+        "region": { "type": "string" },
+        "environment": { "type": "string" }
+      }
+    }
+  },
+  "layout": {
+    "type": "vertical",
+    "spacing": "large",
+    "padding": "32px"
+  },
+  "components": [
+    {
+      "id": "wizard-header",
+      "type": "container",
+      "properties": {
+        "layout": "vertical",
+        "alignItems": "center"
+      },
+      "children": [
+        {
+          "id": "wizard-title",
+          "type": "heading",
+          "properties": {
+            "level": 1,
+            "text": "Create New Project"
+          }
+        },
+        {
+          "id": "step-indicator",
+          "type": "container",
+          "properties": {
+            "layout": "horizontal",
+            "gap": "16px",
+            "marginTop": "24px"
+          },
+          "children": [
+            {
+              "id": "step-1-indicator",
+              "type": "container",
+              "properties": {
+                "className": "${currentStep >= 1 ? 'step-active' : 'step-inactive'}",
+                "text": "1. Basic Info"
+              }
+            },
+            {
+              "id": "step-2-indicator",
+              "type": "container",
+              "properties": {
+                "className": "${currentStep >= 2 ? 'step-active' : 'step-inactive'}",
+                "text": "2. Configuration"
+              }
+            },
+            {
+              "id": "step-3-indicator",
+              "type": "container",
+              "properties": {
+                "className": "${currentStep >= 3 ? 'step-active' : 'step-inactive'}",
+                "text": "3. Team"
+              }
+            },
+            {
+              "id": "step-4-indicator",
+              "type": "container",
+              "properties": {
+                "className": "${currentStep >= 4 ? 'step-active' : 'step-inactive'}",
+                "text": "4. Repository"
+              }
+            },
+            {
+              "id": "step-5-indicator",
+              "type": "container",
+              "properties": {
+                "className": "${currentStep >= 5 ? 'step-active' : 'step-inactive'}",
+                "text": "5. Deployment"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wizard-content",
+      "type": "card",
+      "properties": {
+        "padding": "32px",
+        "maxWidth": "600px",
+        "margin": "0 auto"
+      },
+      "children": [
+        {
+          "id": "step-1-content",
+          "type": "container",
+          "visibility": {
+            "condition": "${currentStep === 1}",
+            "default": true
+          },
+          "children": [
+            {
+              "id": "step-1-title",
+              "type": "heading",
+              "properties": {
+                "level": 2,
+                "text": "Basic Information"
+              }
+            },
+            {
+              "id": "project-name-input",
+              "type": "text-input",
+              "label": "Project Name",
+              "binding": "projectName",
+              "properties": {
+                "placeholder": "My Awesome Project",
+                "helpText": "Choose a unique name for your project"
+              },
+              "validation": {
+                "required": true,
+                "rules": [
+                  {
+                    "type": "minLength",
+                    "value": 3,
+                    "message": "Project name must be at least 3 characters"
+                  },
+                  {
+                    "type": "pattern",
+                    "value": "^[a-zA-Z0-9-_\\s]+$",
+                    "message": "Only letters, numbers, hyphens, and underscores allowed"
+                  }
+                ]
+              }
+            },
+            {
+              "id": "project-type-select",
+              "type": "radio-group",
+              "label": "Project Type",
+              "binding": "projectType",
+              "properties": {
+                "options": [
+                  { "value": "web", "label": "Web Application", "description": "Build a web-based application" },
+                  { "value": "mobile", "label": "Mobile App", "description": "Build for iOS and Android" },
+                  { "value": "desktop", "label": "Desktop Application", "description": "Build for Windows, Mac, Linux" },
+                  { "value": "api", "label": "API Service", "description": "Build a backend API" }
+                ],
+                "layout": "vertical"
+              },
+              "validation": {
+                "required": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "step-2-content",
+          "type": "container",
+          "visibility": {
+            "condition": "${currentStep === 2}",
+            "default": false
+          },
+          "children": [
+            {
+              "id": "step-2-title",
+              "type": "heading",
+              "properties": {
+                "level": 2,
+                "text": "Configuration"
+              }
+            },
+            {
+              "id": "framework-select",
+              "type": "select",
+              "label": "Framework",
+              "binding": "framework",
+              "properties": {
+                "placeholder": "Select a framework",
+                "options": "${projectType === 'web' ? webFrameworks : projectType === 'mobile' ? mobileFrameworks : projectType === 'desktop' ? desktopFrameworks : apiFrameworks}"
+              },
+              "validation": {
+                "required": true
+              }
+            },
+            {
+              "id": "features-multiselect",
+              "type": "multi-select",
+              "label": "Features",
+              "binding": "features",
+              "properties": {
+                "placeholder": "Select features to include",
+                "options": [
+                  { "value": "auth", "label": "Authentication" },
+                  { "value": "database", "label": "Database Integration" },
+                  { "value": "api", "label": "REST API" },
+                  { "value": "graphql", "label": "GraphQL" },
+                  { "value": "testing", "label": "Testing Setup" },
+                  { "value": "ci-cd", "label": "CI/CD Pipeline" },
+                  { "value": "docker", "label": "Docker Support" },
+                  { "value": "monitoring", "label": "Monitoring & Logging" }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "step-3-content",
+          "type": "container",
+          "visibility": {
+            "condition": "${currentStep === 3}",
+            "default": false
+          },
+          "children": [
+            {
+              "id": "step-3-title",
+              "type": "heading",
+              "properties": {
+                "level": 2,
+                "text": "Team Members"
+              }
+            },
+            {
+              "id": "team-members-list",
+              "type": "container",
+              "properties": {
+                "layout": "vertical",
+                "gap": "12px"
+              },
+              "children": [
+                {
+                  "id": "add-member-button",
+                  "type": "button",
+                  "label": "Add Team Member",
+                  "properties": {
+                    "variant": "outline",
+                    "icon": "plus"
+                  },
+                  "events": {
+                    "onClick": "add-team-member"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "step-4-content",
+          "type": "container",
+          "visibility": {
+            "condition": "${currentStep === 4}",
+            "default": false
+          },
+          "children": [
+            {
+              "id": "step-4-title",
+              "type": "heading",
+              "properties": {
+                "level": 2,
+                "text": "Repository Setup"
+              }
+            },
+            {
+              "id": "repo-provider-select",
+              "type": "radio-group",
+              "label": "Git Provider",
+              "binding": "repository.provider",
+              "properties": {
+                "options": [
+                  { "value": "github", "label": "GitHub" },
+                  { "value": "gitlab", "label": "GitLab" },
+                  { "value": "bitbucket", "label": "Bitbucket" }
+                ],
+                "layout": "horizontal"
+              },
+              "validation": {
+                "required": true
+              }
+            },
+            {
+              "id": "repo-name-input",
+              "type": "text-input",
+              "label": "Repository Name",
+              "binding": "repository.name",
+              "properties": {
+                "placeholder": "my-project",
+                "helpText": "Repository will be created as: username/repository-name"
+              },
+              "validation": {
+                "required": true
+              }
+            },
+            {
+              "id": "repo-visibility-select",
+              "type": "radio-group",
+              "label": "Visibility",
+              "binding": "repository.visibility",
+              "properties": {
+                "options": [
+                  { "value": "public", "label": "Public", "description": "Anyone can see this repository" },
+                  { "value": "private", "label": "Private", "description": "Only you and collaborators can see this repository" }
+                ],
+                "layout": "vertical"
+              },
+              "validation": {
+                "required": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "step-5-content",
+          "type": "container",
+          "visibility": {
+            "condition": "${currentStep === 5}",
+            "default": false
+          },
+          "children": [
+            {
+              "id": "step-5-title",
+              "type": "heading",
+              "properties": {
+                "level": 2,
+                "text": "Deployment Configuration"
+              }
+            },
+            {
+              "id": "deployment-provider-select",
+              "type": "select",
+              "label": "Deployment Provider",
+              "binding": "deployment.provider",
+              "properties": {
+                "placeholder": "Select a provider",
+                "options": [
+                  { "value": "vercel", "label": "Vercel" },
+                  { "value": "netlify", "label": "Netlify" },
+                  { "value": "aws", "label": "AWS" },
+                  { "value": "gcp", "label": "Google Cloud" },
+                  { "value": "azure", "label": "Azure" },
+                  { "value": "heroku", "label": "Heroku" }
+                ]
+              },
+              "validation": {
+                "required": true
+              }
+            },
+            {
+              "id": "deployment-region-select",
+              "type": "select",
+              "label": "Region",
+              "binding": "deployment.region",
+              "properties": {
+                "placeholder": "Select a region",
+                "options": [
+                  { "value": "us-east-1", "label": "US East (N. Virginia)" },
+                  { "value": "us-west-2", "label": "US West (Oregon)" },
+                  { "value": "eu-west-1", "label": "EU (Ireland)" },
+                  { "value": "ap-southeast-1", "label": "Asia Pacific (Singapore)" }
+                ]
+              },
+              "validation": {
+                "required": true
+              }
+            },
+            {
+              "id": "deployment-environment-select",
+              "type": "radio-group",
+              "label": "Initial Environment",
+              "binding": "deployment.environment",
+              "properties": {
+                "options": [
+                  { "value": "development", "label": "Development" },
+                  { "value": "staging", "label": "Staging" },
+                  { "value": "production", "label": "Production" }
+                ],
+                "layout": "horizontal"
+              },
+              "validation": {
+                "required": true
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wizard-navigation",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "justifyContent": "space-between",
+        "maxWidth": "600px",
+        "margin": "0 auto"
+      },
+      "children": [
+        {
+          "id": "back-button",
+          "type": "button",
+          "label": "Back",
+          "properties": {
+            "variant": "outline"
+          },
+          "disabled": {
+            "condition": "${currentStep <= 1}",
+            "default": false
+          },
+          "events": {
+            "onClick": "previous-step"
+          }
+        },
+        {
+          "id": "next-button",
+          "type": "button",
+          "label": "${currentStep < 5 ? 'Next' : 'Create Project'}",
+          "properties": {
+            "variant": "primary"
+          },
+          "events": {
+            "onClick": "${currentStep < 5 ? 'next-step' : 'create-project'}"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "next-step",
+      "type": "custom",
+      "properties": {
+        "handler": "goToNextStep",
+        "validateCurrentStep": true
+      },
+      "validation": true
+    },
+    {
+      "id": "previous-step",
+      "type": "custom",
+      "properties": {
+        "handler": "goToPreviousStep"
+      },
+      "validation": false
+    },
+    {
+      "id": "add-team-member",
+      "type": "custom",
+      "properties": {
+        "handler": "addTeamMember"
+      }
+    },
+    {
+      "id": "create-project",
+      "type": "api-call",
+      "label": "Create Project",
+      "properties": {
+        "method": "POST",
+        "url": "/api/projects",
+        "body": {
+          "name": "${projectName}",
+          "type": "${projectType}",
+          "framework": "${framework}",
+          "features": "${features}",
+          "teamMembers": "${teamMembers}",
+          "repository": "${repository}",
+          "deployment": "${deployment}"
+        },
+        "onSuccess": {
+          "action": "navigate",
+          "url": "/projects/${response.projectId}"
+        },
+        "onError": {
+          "action": "show-error",
+          "message": "Failed to create project. Please try again."
+        }
+      },
+      "confirmation": {
+        "required": true,
+        "title": "Create Project",
+        "message": "Are you sure you want to create this project with the selected configuration?"
+      },
+      "validation": true
+    }
+  ],
+  "styling": {
+    "theme": "default",
+    "customStyles": {
+      "step-active": "background: #3b82f6; color: white; padding: 8px 16px; border-radius: 4px;",
+      "step-inactive": "background: #e5e7eb; color: #6b7280; padding: 8px 16px; border-radius: 4px;"
+    }
+  }
+}

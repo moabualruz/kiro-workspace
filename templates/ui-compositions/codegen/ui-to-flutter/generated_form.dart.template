@@ -1,0 +1,367 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+
+/// {{compositionName}}
+/// Version: {{compositionVersion}}
+/// 
+/// {{compositionDescription}}
+/// 
+/// Generated from UI composition: {{compositionId}}.json
+
+class {{pascalCase compositionId}}Screen extends HookWidget {
+  const {{pascalCase compositionId}}Screen({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    // Form state
+    final formKey = useMemoized(() => GlobalKey<FormState>());
+    {{#each dataModel}}
+    final {{camelCase @key}}Controller = useTextEditingController(text: '{{default}}');
+    {{/each}}
+
+    // Form submission handler
+    Future<void> handleSubmit() async {
+      if (formKey.currentState?.validate() ?? false) {
+        final formData = {
+          {{#each dataModel}}
+          '{{@key}}': {{camelCase @key}}Controller.text,
+          {{/each}}
+        };
+
+        {{#each actions}}
+        {{#if (eq type "api-call")}}
+        try {
+          final response = await apiClient.{{lowercase properties.method}}(
+            '{{properties.url}}',
+            data: formData,
+          );
+          
+          {{#if properties.onSuccess}}
+          // Navigate to success page
+          Navigator.pushNamed(context, '{{properties.onSuccess.url}}');
+          {{/if}}
+        } catch (error) {
+          {{#if properties.onError}}
+          // Show error message
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(content: Text('{{properties.onError.message}}')),
+          );
+          {{/if}}
+        }
+        {{/if}}
+        {{/each}}
+      }
+    }
+
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('{{compositionName}}'),
+      ),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all({{#if layout.padding}}{{layout.padding}}{{else}}16.0{{/if}}),
+        child: Form(
+          key: formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              {{#each components}}
+              {{> componentWidget this}}
+              {{/each}}
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+{{! Component widget templates }}
+{{#*inline "componentWidget"}}
+{{#if (eq type "heading")}}
+Text(
+  '{{properties.text}}',
+  style: Theme.of(context).textTheme.{{#if (eq properties.level 1)}}displayLarge{{else if (eq properties.level 2)}}displayMedium{{else}}headlineMedium{{/if}},
+  {{#if styling.style.textAlign}}
+  textAlign: TextAlign.{{styling.style.textAlign}},
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "text-input")}}
+TextFormField(
+  controller: {{camelCase binding}}Controller,
+  decoration: InputDecoration(
+    labelText: '{{label}}',
+    {{#if properties.placeholder}}
+    hintText: '{{properties.placeholder}}',
+    {{/if}}
+    {{#if properties.helpText}}
+    helperText: '{{properties.helpText}}',
+    {{/if}}
+    border: const OutlineInputBorder(),
+  ),
+  {{#if validation.required}}
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return '{{label}} is required';
+    }
+    {{#each validation.rules}}
+    {{#if (eq type "minLength")}}
+    if (value.length < {{value}}) {
+      return '{{message}}';
+    }
+    {{/if}}
+    {{#if (eq type "pattern")}}
+    if (!RegExp(r'{{value}}').hasMatch(value)) {
+      return '{{message}}';
+    }
+    {{/if}}
+    {{/each}}
+    return null;
+  },
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "email-input")}}
+TextFormField(
+  controller: {{camelCase binding}}Controller,
+  keyboardType: TextInputType.emailAddress,
+  decoration: InputDecoration(
+    labelText: '{{label}}',
+    {{#if properties.placeholder}}
+    hintText: '{{properties.placeholder}}',
+    {{/if}}
+    prefixIcon: const Icon(Icons.email),
+    border: const OutlineInputBorder(),
+  ),
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return '{{label}} is required';
+    }
+    if (!RegExp(r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$').hasMatch(value)) {
+      return 'Please enter a valid email address';
+    }
+    return null;
+  },
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "password-input")}}
+TextFormField(
+  controller: {{camelCase binding}}Controller,
+  obscureText: true,
+  decoration: InputDecoration(
+    labelText: '{{label}}',
+    {{#if properties.placeholder}}
+    hintText: '{{properties.placeholder}}',
+    {{/if}}
+    prefixIcon: const Icon(Icons.lock),
+    border: const OutlineInputBorder(),
+  ),
+  {{#if validation.required}}
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return '{{label}} is required';
+    }
+    {{#each validation.rules}}
+    {{#if (eq type "minLength")}}
+    if (value.length < {{value}}) {
+      return '{{message}}';
+    }
+    {{/if}}
+    {{#if (eq type "pattern")}}
+    if (!RegExp(r'{{value}}').hasMatch(value)) {
+      return '{{message}}';
+    }
+    {{/if}}
+    {{/each}}
+    return null;
+  },
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "number-input")}}
+TextFormField(
+  controller: {{camelCase binding}}Controller,
+  keyboardType: TextInputType.number,
+  decoration: InputDecoration(
+    labelText: '{{label}}',
+    {{#if properties.placeholder}}
+    hintText: '{{properties.placeholder}}',
+    {{/if}}
+    border: const OutlineInputBorder(),
+  ),
+  {{#if validation.required}}
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return '{{label}} is required';
+    }
+    final number = num.tryParse(value);
+    if (number == null) {
+      return 'Please enter a valid number';
+    }
+    {{#each validation.rules}}
+    {{#if (eq type "min")}}
+    if (number < {{value}}) {
+      return '{{message}}';
+    }
+    {{/if}}
+    {{#if (eq type "max")}}
+    if (number > {{value}}) {
+      return '{{message}}';
+    }
+    {{/if}}
+    {{/each}}
+    return null;
+  },
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "checkbox")}}
+CheckboxListTile(
+  title: Text('{{label}}'),
+  {{#if properties.helpText}}
+  subtitle: Text('{{properties.helpText}}'),
+  {{/if}}
+  value: {{camelCase binding}}Value,
+  onChanged: (value) {
+    // Update state
+  },
+  controlAffinity: ListTileControlAffinity.leading,
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "select")}}
+DropdownButtonFormField<String>(
+  decoration: InputDecoration(
+    labelText: '{{label}}',
+    border: const OutlineInputBorder(),
+  ),
+  value: {{camelCase binding}}Controller.text.isEmpty ? null : {{camelCase binding}}Controller.text,
+  items: [
+    {{#each properties.options}}
+    const DropdownMenuItem(
+      value: '{{value}}',
+      child: Text('{{label}}'),
+    ),
+    {{/each}}
+  ],
+  onChanged: (value) {
+    {{camelCase binding}}Controller.text = value ?? '';
+  },
+  {{#if validation.required}}
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return '{{label}} is required';
+    }
+    return null;
+  },
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "date-picker")}}
+TextFormField(
+  controller: {{camelCase binding}}Controller,
+  readOnly: true,
+  decoration: InputDecoration(
+    labelText: '{{label}}',
+    suffixIcon: const Icon(Icons.calendar_today),
+    border: const OutlineInputBorder(),
+  ),
+  onTap: () async {
+    final date = await showDatePicker(
+      context: context,
+      initialDate: DateTime.now(),
+      firstDate: DateTime(1900),
+      lastDate: DateTime.now(),
+    );
+    if (date != null) {
+      {{camelCase binding}}Controller.text = date.toIso8601String().split('T')[0];
+    }
+  },
+  {{#if validation.required}}
+  validator: (value) {
+    if (value == null || value.isEmpty) {
+      return '{{label}} is required';
+    }
+    return null;
+  },
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "button")}}
+ElevatedButton(
+  onPressed: {{#if events.onClick}}{{#if (eq events.onClick "submit-registration")}}handleSubmit{{else}}() { /* Handle {{events.onClick}} */ }{{/if}}{{else}}null{{/if}},
+  style: ElevatedButton.styleFrom(
+    {{#if (eq properties.variant "primary")}}
+    backgroundColor: Theme.of(context).primaryColor,
+    {{/if}}
+    {{#if properties.fullWidth}}
+    minimumSize: const Size(double.infinity, 48),
+    {{/if}}
+    {{#if (eq properties.size "large")}}
+    padding: const EdgeInsets.symmetric(vertical: 16),
+    {{/if}}
+  ),
+  child: Text('{{label}}'),
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "divider")}}
+const Divider(),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "paragraph")}}
+Text(
+  '{{properties.text}}',
+  {{#if properties.align}}
+  textAlign: TextAlign.{{properties.align}},
+  {{/if}}
+),
+const SizedBox(height: 16),
+{{/if}}
+
+{{#if (eq type "container")}}
+{{#if children}}
+{{#if (eq properties.layout "horizontal")}}
+Row(
+  {{#if properties.justifyContent}}
+  mainAxisAlignment: MainAxisAlignment.{{properties.justifyContent}},
+  {{/if}}
+  {{#if properties.alignItems}}
+  crossAxisAlignment: CrossAxisAlignment.{{properties.alignItems}},
+  {{/if}}
+  children: [
+    {{#each children}}
+    {{> componentWidget this}}
+    {{/each}}
+  ],
+),
+{{else}}
+Column(
+  children: [
+    {{#each children}}
+    {{> componentWidget this}}
+    {{/each}}
+  ],
+),
+{{/if}}
+const SizedBox(height: 16),
+{{/if}}
+{{/if}}
+{{/inline}}

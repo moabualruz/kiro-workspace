@@ -1,0 +1,364 @@
+{
+  "$schema": "../workflow-schema.json",
+  "id": "customer-onboarding",
+  "name": "Customer Onboarding Multi-Step Form",
+  "version": "1.0.0",
+  "description": "Multi-step customer onboarding process with validation at each step",
+  "metadata": {
+    "author": "onboarding-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["onboarding", "customer", "multi-step"]
+  },
+  "variables": {
+    "customerId": {
+      "type": "string",
+      "required": true
+    },
+    "personalInfo": {
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "required": true },
+        "lastName": { "type": "string", "required": true },
+        "email": { "type": "string", "required": true },
+        "phone": { "type": "string", "required": true },
+        "dateOfBirth": { "type": "date", "required": true }
+      }
+    },
+    "addressInfo": {
+      "type": "object",
+      "properties": {
+        "street": { "type": "string", "required": true },
+        "city": { "type": "string", "required": true },
+        "state": { "type": "string", "required": true },
+        "zipCode": { "type": "string", "required": true },
+        "country": { "type": "string", "required": true }
+      }
+    },
+    "businessInfo": {
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "required": true },
+        "industry": { "type": "string", "required": true },
+        "employeeCount": { "type": "integer", "required": true },
+        "annualRevenue": { "type": "number", "required": true }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "properties": {
+        "communicationChannel": { "type": "string", "required": true },
+        "newsletter": { "type": "boolean", "default": false },
+        "notifications": { "type": "boolean", "default": true }
+      }
+    },
+    "currentStep": {
+      "type": "integer",
+      "default": 1
+    },
+    "completed": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Start Onboarding"
+    },
+    {
+      "id": "step1-personal-info",
+      "type": "userTask",
+      "name": "Step 1: Personal Information",
+      "description": "Collect customer personal information",
+      "properties": {
+        "assignee": "${customerId}",
+        "formKey": "personal-info-form",
+        "formFields": [
+          {
+            "id": "firstName",
+            "type": "text",
+            "label": "First Name",
+            "required": true
+          },
+          {
+            "id": "lastName",
+            "type": "text",
+            "label": "Last Name",
+            "required": true
+          },
+          {
+            "id": "email",
+            "type": "email",
+            "label": "Email Address",
+            "required": true
+          },
+          {
+            "id": "phone",
+            "type": "tel",
+            "label": "Phone Number",
+            "required": true
+          },
+          {
+            "id": "dateOfBirth",
+            "type": "date",
+            "label": "Date of Birth",
+            "required": true
+          }
+        ]
+      },
+      "output": {
+        "personalInfo": "${formData}",
+        "currentStep": "2"
+      }
+    },
+    {
+      "id": "validate-personal-info",
+      "type": "serviceTask",
+      "name": "Validate Personal Information",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/validation/personal-info",
+        "body": "${personalInfo}"
+      },
+      "output": {
+        "personalInfoValid": "${response.valid}"
+      }
+    },
+    {
+      "id": "step2-address",
+      "type": "userTask",
+      "name": "Step 2: Address Information",
+      "description": "Collect customer address",
+      "properties": {
+        "assignee": "${customerId}",
+        "formKey": "address-form",
+        "formFields": [
+          {
+            "id": "street",
+            "type": "text",
+            "label": "Street Address",
+            "required": true
+          },
+          {
+            "id": "city",
+            "type": "text",
+            "label": "City",
+            "required": true
+          },
+          {
+            "id": "state",
+            "type": "text",
+            "label": "State/Province",
+            "required": true
+          },
+          {
+            "id": "zipCode",
+            "type": "text",
+            "label": "ZIP/Postal Code",
+            "required": true
+          },
+          {
+            "id": "country",
+            "type": "select",
+            "label": "Country",
+            "options": ["USA", "Canada", "UK", "Other"],
+            "required": true
+          }
+        ]
+      },
+      "output": {
+        "addressInfo": "${formData}",
+        "currentStep": "3"
+      }
+    },
+    {
+      "id": "validate-address",
+      "type": "serviceTask",
+      "name": "Validate Address",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/validation/address",
+        "body": "${addressInfo}"
+      },
+      "output": {
+        "addressValid": "${response.valid}",
+        "normalizedAddress": "${response.normalized}"
+      }
+    },
+    {
+      "id": "step3-business-info",
+      "type": "userTask",
+      "name": "Step 3: Business Information",
+      "description": "Collect business details",
+      "properties": {
+        "assignee": "${customerId}",
+        "formKey": "business-info-form",
+        "formFields": [
+          {
+            "id": "companyName",
+            "type": "text",
+            "label": "Company Name",
+            "required": true
+          },
+          {
+            "id": "industry",
+            "type": "select",
+            "label": "Industry",
+            "options": ["Technology", "Healthcare", "Finance", "Retail", "Other"],
+            "required": true
+          },
+          {
+            "id": "employeeCount",
+            "type": "number",
+            "label": "Number of Employees",
+            "required": true
+          },
+          {
+            "id": "annualRevenue",
+            "type": "number",
+            "label": "Annual Revenue",
+            "required": true
+          }
+        ]
+      },
+      "output": {
+        "businessInfo": "${formData}",
+        "currentStep": "4"
+      }
+    },
+    {
+      "id": "step4-preferences",
+      "type": "userTask",
+      "name": "Step 4: Preferences",
+      "description": "Set communication preferences",
+      "properties": {
+        "assignee": "${customerId}",
+        "formKey": "preferences-form",
+        "formFields": [
+          {
+            "id": "communicationChannel",
+            "type": "radio",
+            "label": "Preferred Communication Channel",
+            "options": ["email", "phone", "sms"],
+            "required": true
+          },
+          {
+            "id": "newsletter",
+            "type": "checkbox",
+            "label": "Subscribe to Newsletter"
+          },
+          {
+            "id": "notifications",
+            "type": "checkbox",
+            "label": "Enable Notifications",
+            "default": true
+          }
+        ]
+      },
+      "output": {
+        "preferences": "${formData}",
+        "currentStep": "5"
+      }
+    },
+    {
+      "id": "create-customer-account",
+      "type": "serviceTask",
+      "name": "Create Customer Account",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/customers",
+        "body": {
+          "personalInfo": "${personalInfo}",
+          "addressInfo": "${normalizedAddress}",
+          "businessInfo": "${businessInfo}",
+          "preferences": "${preferences}"
+        }
+      },
+      "output": {
+        "customerId": "${response.customerId}",
+        "accountCreated": "${response.success}"
+      }
+    },
+    {
+      "id": "send-welcome-email",
+      "type": "serviceTask",
+      "name": "Send Welcome Email",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/notifications",
+        "body": {
+          "to": "${personalInfo.email}",
+          "subject": "Welcome to Our Platform",
+          "template": "welcome-email",
+          "data": {
+            "firstName": "${personalInfo.firstName}",
+            "customerId": "${customerId}"
+          }
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "endEvent",
+      "name": "Onboarding Complete",
+      "properties": {
+        "result": "success"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "step1-personal-info"
+    },
+    {
+      "id": "edge-2",
+      "source": "step1-personal-info",
+      "target": "validate-personal-info"
+    },
+    {
+      "id": "edge-3",
+      "source": "validate-personal-info",
+      "target": "step2-address",
+      "condition": "${personalInfoValid == true}"
+    },
+    {
+      "id": "edge-4",
+      "source": "step2-address",
+      "target": "validate-address"
+    },
+    {
+      "id": "edge-5",
+      "source": "validate-address",
+      "target": "step3-business-info",
+      "condition": "${addressValid == true}"
+    },
+    {
+      "id": "edge-6",
+      "source": "step3-business-info",
+      "target": "step4-preferences"
+    },
+    {
+      "id": "edge-7",
+      "source": "step4-preferences",
+      "target": "create-customer-account"
+    },
+    {
+      "id": "edge-8",
+      "source": "create-customer-account",
+      "target": "send-welcome-email",
+      "condition": "${accountCreated == true}"
+    },
+    {
+      "id": "edge-9",
+      "source": "send-welcome-email",
+      "target": "end"
+    }
+  ]
+}

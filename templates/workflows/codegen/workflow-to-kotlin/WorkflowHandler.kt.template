@@ -1,0 +1,244 @@
+package {{packageName}}.workflows.{{workflowId}}
+
+import org.springframework.stereotype.Component
+import org.springframework.transaction.annotation.Transactional
+import java.time.LocalDateTime
+import java.util.UUID
+
+/**
+ * Workflow Handler: {{workflowName}}
+ * Version: {{workflowVersion}}
+ * 
+ * {{workflowDescription}}
+ * 
+ * Generated from workflow definition: {{workflowId}}.json
+ */
+@Component
+class {{workflowClassName}}Handler(
+    private val workflowEngine: WorkflowEngine,
+    private val workflowRepository: WorkflowRepository
+) {
+
+    /**
+     * Start a new workflow instance
+     */
+    @Transactional
+    fun startWorkflow({{#each variables}}{{#if required}}{{name}}: {{kotlinType}}{{#unless @last}}, {{/unless}}{{/if}}{{/each}}): WorkflowInstance {
+        val instanceId = UUID.randomUUID().toString()
+        
+        val variables = mutableMapOf<String, Any?>(
+            {{#each variables}}
+            "{{name}}" to {{name}}{{#unless @last}},{{/unless}}
+            {{/each}}
+        )
+        
+        val instance = WorkflowInstance(
+            id = instanceId,
+            workflowId = "{{workflowId}}",
+            workflowVersion = "{{workflowVersion}}",
+            status = WorkflowStatus.RUNNING,
+            variables = variables,
+            currentNodeId = "{{startNodeId}}",
+            startedAt = LocalDateTime.now()
+        )
+        
+        workflowRepository.save(instance)
+        workflowEngine.executeNode(instance, "{{startNodeId}}")
+        
+        return instance
+    }
+
+    /**
+     * Resume a workflow instance at a specific node
+     */
+    @Transactional
+    fun resumeWorkflow(instanceId: String, nodeId: String, variables: Map<String, Any?> = emptyMap()): WorkflowInstance {
+        val instance = workflowRepository.findById(instanceId)
+            ?: throw WorkflowNotFoundException("Workflow instance not found: $instanceId")
+        
+        // Update variables
+        instance.variables.putAll(variables)
+        instance.currentNodeId = nodeId
+        
+        workflowRepository.save(instance)
+        workflowEngine.executeNode(instance, nodeId)
+        
+        return instance
+    }
+
+    /**
+     * Get workflow instance status
+     */
+    fun getWorkflowStatus(instanceId: String): WorkflowInstance {
+        return workflowRepository.findById(instanceId)
+            ?: throw WorkflowNotFoundException("Workflow instance not found: $instanceId")
+    }
+
+    /**
+     * Cancel a running workflow instance
+     */
+    @Transactional
+    fun cancelWorkflow(instanceId: String, reason: String? = null): WorkflowInstance {
+        val instance = workflowRepository.findById(instanceId)
+            ?: throw WorkflowNotFoundException("Workflow instance not found: $instanceId")
+        
+        instance.status = WorkflowStatus.CANCELLED
+        instance.completedAt = LocalDateTime.now()
+        instance.variables["cancellationReason"] = reason
+        
+        return workflowRepository.save(instance)
+    }
+}
+
+/**
+ * Node handlers for {{workflowName}}
+ */
+{{#each nodes}}
+{{#if (eq type "serviceTask")}}
+@Component
+class {{../workflowClassName}}{{pascalCase id}}Handler : NodeHandler {
+    
+    override fun canHandle(nodeType: String): Boolean = nodeType == "serviceTask"
+    
+    override fun execute(instance: WorkflowInstance, node: WorkflowNode): NodeExecutionResult {
+        // Service task: {{name}}
+        // {{description}}
+        
+        {{#if (eq properties.implementation "http")}}
+        // HTTP call to: {{properties.url}}
+        val response = httpClient.{{lowercase properties.method}}(
+            url = evaluateExpression("{{properties.url}}", instance.variables),
+            {{#if properties.headers}}
+            headers = mapOf(
+                {{#each properties.headers}}
+                "{{@key}}" to evaluateExpression("{{this}}", instance.variables){{#unless @last}},{{/unless}}
+                {{/each}}
+            ),
+            {{/if}}
+            {{#if properties.body}}
+            body = mapOf(
+                {{#each properties.body}}
+                "{{@key}}" to evaluateExpression("{{this}}", instance.variables){{#unless @last}},{{/unless}}
+                {{/each}}
+            )
+            {{/if}}
+        )
+        
+        // Map output variables
+        {{#each ../output}}
+        instance.variables["{{@key}}"] = evaluateExpression("{{this}}", response)
+        {{/each}}
+        {{/if}}
+        
+        {{#if (eq properties.implementation "script")}}
+        // Execute script
+        val scriptEngine = ScriptEngineManager().getEngineByName("{{properties.language}}")
+        scriptEngine.put("execution", instance)
+        scriptEngine.eval("""
+            {{properties.script}}
+        """.trimIndent())
+        {{/if}}
+        
+        return NodeExecutionResult.success()
+    }
+}
+{{/if}}
+
+{{#if (eq type "userTask")}}
+@Component
+class {{../workflowClassName}}{{pascalCase id}}Handler : NodeHandler {
+    
+    override fun canHandle(nodeType: String): Boolean = nodeType == "userTask"
+    
+    override fun execute(instance: WorkflowInstance, node: WorkflowNode): NodeExecutionResult {
+        // User task: {{name}}
+        // {{description}}
+        
+        val task = UserTask(
+            id = UUID.randomUUID().toString(),
+            workflowInstanceId = instance.id,
+            nodeId = node.id,
+            name = "{{name}}",
+            assignee = evaluateExpression("{{properties.assignee}}", instance.variables),
+            {{#if properties.candidateGroups}}
+            candidateGroups = listOf({{#each properties.candidateGroups}}"{{this}}"{{#unless @last}}, {{/unless}}{{/each}}),
+            {{/if}}
+            {{#if properties.dueDate}}
+            dueDate = evaluateExpression("{{properties.dueDate}}", instance.variables) as LocalDateTime,
+            {{/if}}
+            priority = "{{properties.priority}}",
+            formKey = "{{properties.formKey}}",
+            createdAt = LocalDateTime.now()
+        )
+        
+        userTaskRepository.save(task)
+        
+        // Workflow will wait for task completion
+        return NodeExecutionResult.waiting()
+    }
+}
+{{/if}}
+
+{{#if (eq type "exclusiveGateway")}}
+@Component
+class {{../workflowClassName}}{{pascalCase id}}Handler : NodeHandler {
+    
+    override fun canHandle(nodeType: String): Boolean = nodeType == "exclusiveGateway"
+    
+    override fun execute(instance: WorkflowInstance, node: WorkflowNode): NodeExecutionResult {
+        // Exclusive gateway: {{name}}
+        
+        val outgoingEdges = workflowDefinition.getOutgoingEdges(node.id)
+        
+        // Evaluate conditions in priority order
+        val selectedEdge = outgoingEdges
+            .sortedBy { it.priority ?: Int.MAX_VALUE }
+            .firstOrNull { edge ->
+                edge.condition == null || evaluateCondition(edge.condition, instance.variables)
+            }
+            ?: outgoingEdges.find { it.id == node.properties["default"] }
+            ?: throw WorkflowException("No valid path found from gateway ${node.id}")
+        
+        return NodeExecutionResult.success(nextNodeId = selectedEdge.target)
+    }
+}
+{{/if}}
+
+{{#if (eq type "parallelGateway")}}
+@Component
+class {{../workflowClassName}}{{pascalCase id}}Handler : NodeHandler {
+    
+    override fun canHandle(nodeType: String): Boolean = nodeType == "parallelGateway"
+    
+    override fun execute(instance: WorkflowInstance, node: WorkflowNode): NodeExecutionResult {
+        // Parallel gateway: {{name}}
+        
+        {{#if (eq properties.direction "diverging")}}
+        // Diverging: create parallel execution paths
+        val outgoingEdges = workflowDefinition.getOutgoingEdges(node.id)
+        
+        outgoingEdges.forEach { edge ->
+            workflowEngine.executeNode(instance.copy(), edge.target)
+        }
+        
+        return NodeExecutionResult.parallel()
+        {{/if}}
+        
+        {{#if (eq properties.direction "converging")}}
+        // Converging: wait for all parallel paths to complete
+        val incomingEdges = workflowDefinition.getIncomingEdges(node.id)
+        val completedPaths = instance.variables["completedPaths"] as? Set<String> ?: emptySet()
+        
+        if (completedPaths.size >= incomingEdges.size) {
+            // All paths completed, continue
+            return NodeExecutionResult.success()
+        } else {
+            // Wait for more paths
+            return NodeExecutionResult.waiting()
+        }
+        {{/if}}
+    }
+}
+{{/if}}
+
+{{/each}}

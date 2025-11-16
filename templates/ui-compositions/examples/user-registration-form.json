@@ -1,0 +1,373 @@
+{
+  "$schema": "../ui-composition-schema.json",
+  "id": "user-registration-form",
+  "name": "User Registration Form",
+  "version": "1.0.0",
+  "type": "form",
+  "description": "User registration form with validation and multi-step wizard",
+  "metadata": {
+    "author": "ui-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["registration", "form", "user"]
+  },
+  "dataModel": {
+    "email": {
+      "type": "email",
+      "required": true,
+      "label": "Email Address",
+      "validation": {
+        "pattern": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$"
+      }
+    },
+    "password": {
+      "type": "string",
+      "required": true,
+      "label": "Password",
+      "validation": {
+        "minLength": 8,
+        "pattern": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+        "custom": "password must contain uppercase, lowercase, number, and special character"
+      }
+    },
+    "confirmPassword": {
+      "type": "string",
+      "required": true,
+      "label": "Confirm Password"
+    },
+    "firstName": {
+      "type": "string",
+      "required": true,
+      "label": "First Name",
+      "validation": {
+        "minLength": 2,
+        "maxLength": 50
+      }
+    },
+    "lastName": {
+      "type": "string",
+      "required": true,
+      "label": "Last Name",
+      "validation": {
+        "minLength": 2,
+        "maxLength": 50
+      }
+    },
+    "phoneNumber": {
+      "type": "phone",
+      "required": false,
+      "label": "Phone Number",
+      "validation": {
+        "pattern": "^\\+?[1-9]\\d{1,14}$"
+      }
+    },
+    "dateOfBirth": {
+      "type": "date",
+      "required": true,
+      "label": "Date of Birth"
+    },
+    "agreeToTerms": {
+      "type": "boolean",
+      "required": true,
+      "label": "I agree to the Terms and Conditions",
+      "default": false
+    },
+    "newsletter": {
+      "type": "boolean",
+      "required": false,
+      "label": "Subscribe to newsletter",
+      "default": false
+    }
+  },
+  "layout": {
+    "type": "vertical",
+    "spacing": "medium",
+    "padding": "24px"
+  },
+  "components": [
+    {
+      "id": "heading",
+      "type": "heading",
+      "properties": {
+        "level": 1,
+        "text": "Create Your Account"
+      },
+      "styling": {
+        "className": "form-heading",
+        "style": {
+          "marginBottom": "24px",
+          "textAlign": "center"
+        }
+      }
+    },
+    {
+      "id": "email-input",
+      "type": "email-input",
+      "label": "Email Address",
+      "binding": "email",
+      "properties": {
+        "placeholder": "you@example.com",
+        "autocomplete": "email"
+      },
+      "validation": {
+        "required": true,
+        "rules": [
+          {
+            "type": "email",
+            "message": "Please enter a valid email address"
+          }
+        ]
+      }
+    },
+    {
+      "id": "password-input",
+      "type": "password-input",
+      "label": "Password",
+      "binding": "password",
+      "properties": {
+        "placeholder": "Enter a strong password",
+        "showStrengthIndicator": true,
+        "autocomplete": "new-password"
+      },
+      "validation": {
+        "required": true,
+        "rules": [
+          {
+            "type": "minLength",
+            "value": 8,
+            "message": "Password must be at least 8 characters"
+          },
+          {
+            "type": "pattern",
+            "value": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+            "message": "Password must contain uppercase, lowercase, number, and special character"
+          }
+        ]
+      }
+    },
+    {
+      "id": "confirm-password-input",
+      "type": "password-input",
+      "label": "Confirm Password",
+      "binding": "confirmPassword",
+      "properties": {
+        "placeholder": "Re-enter your password",
+        "autocomplete": "new-password"
+      },
+      "validation": {
+        "required": true,
+        "rules": [
+          {
+            "type": "custom",
+            "expression": "confirmPassword === password",
+            "message": "Passwords do not match"
+          }
+        ]
+      }
+    },
+    {
+      "id": "name-container",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "gap": "16px"
+      },
+      "children": [
+        {
+          "id": "first-name-input",
+          "type": "text-input",
+          "label": "First Name",
+          "binding": "firstName",
+          "properties": {
+            "placeholder": "John",
+            "autocomplete": "given-name"
+          },
+          "validation": {
+            "required": true,
+            "rules": [
+              {
+                "type": "minLength",
+                "value": 2,
+                "message": "First name must be at least 2 characters"
+              }
+            ]
+          }
+        },
+        {
+          "id": "last-name-input",
+          "type": "text-input",
+          "label": "Last Name",
+          "binding": "lastName",
+          "properties": {
+            "placeholder": "Doe",
+            "autocomplete": "family-name"
+          },
+          "validation": {
+            "required": true,
+            "rules": [
+              {
+                "type": "minLength",
+                "value": 2,
+                "message": "Last name must be at least 2 characters"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "phone-input",
+      "type": "text-input",
+      "label": "Phone Number (Optional)",
+      "binding": "phoneNumber",
+      "properties": {
+        "placeholder": "+1 (555) 123-4567",
+        "autocomplete": "tel"
+      },
+      "validation": {
+        "required": false,
+        "rules": [
+          {
+            "type": "pattern",
+            "value": "^\\+?[1-9]\\d{1,14}$",
+            "message": "Please enter a valid phone number"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dob-input",
+      "type": "date-picker",
+      "label": "Date of Birth",
+      "binding": "dateOfBirth",
+      "properties": {
+        "maxDate": "today",
+        "yearRange": "1900:today"
+      },
+      "validation": {
+        "required": true,
+        "rules": [
+          {
+            "type": "custom",
+            "expression": "new Date().getFullYear() - new Date(dateOfBirth).getFullYear() >= 18",
+            "message": "You must be at least 18 years old"
+          }
+        ]
+      }
+    },
+    {
+      "id": "divider",
+      "type": "divider",
+      "styling": {
+        "style": {
+          "margin": "24px 0"
+        }
+      }
+    },
+    {
+      "id": "terms-checkbox",
+      "type": "checkbox",
+      "label": "I agree to the Terms and Conditions",
+      "binding": "agreeToTerms",
+      "properties": {
+        "linkText": "Terms and Conditions",
+        "linkUrl": "/terms"
+      },
+      "validation": {
+        "required": true,
+        "rules": [
+          {
+            "type": "custom",
+            "expression": "agreeToTerms === true",
+            "message": "You must agree to the terms and conditions"
+          }
+        ]
+      }
+    },
+    {
+      "id": "newsletter-checkbox",
+      "type": "checkbox",
+      "label": "Subscribe to our newsletter",
+      "binding": "newsletter",
+      "properties": {
+        "helpText": "Get updates about new features and promotions"
+      }
+    },
+    {
+      "id": "submit-button",
+      "type": "button",
+      "label": "Create Account",
+      "properties": {
+        "variant": "primary",
+        "fullWidth": true,
+        "size": "large"
+      },
+      "events": {
+        "onClick": "submit-registration"
+      },
+      "styling": {
+        "style": {
+          "marginTop": "24px"
+        }
+      }
+    },
+    {
+      "id": "login-link",
+      "type": "paragraph",
+      "properties": {
+        "text": "Already have an account? <a href=\"/login\">Sign in</a>",
+        "align": "center"
+      },
+      "styling": {
+        "style": {
+          "marginTop": "16px"
+        }
+      }
+    }
+  ],
+  "validation": {
+    "rules": [
+      {
+        "type": "custom",
+        "expression": "password === confirmPassword",
+        "message": "Passwords must match"
+      }
+    ],
+    "onSubmit": "validate-all"
+  },
+  "actions": [
+    {
+      "id": "submit-registration",
+      "type": "api-call",
+      "label": "Create Account",
+      "properties": {
+        "method": "POST",
+        "url": "/api/users/register",
+        "body": {
+          "email": "${email}",
+          "password": "${password}",
+          "firstName": "${firstName}",
+          "lastName": "${lastName}",
+          "phoneNumber": "${phoneNumber}",
+          "dateOfBirth": "${dateOfBirth}",
+          "newsletter": "${newsletter}"
+        },
+        "onSuccess": {
+          "action": "navigate",
+          "url": "/welcome"
+        },
+        "onError": {
+          "action": "show-error",
+          "message": "Registration failed. Please try again."
+        }
+      },
+      "validation": true
+    }
+  ],
+  "styling": {
+    "theme": "default",
+    "customStyles": {
+      "form-heading": "font-size: 28px; font-weight: 600; color: #1a1a1a;",
+      "form-container": "max-width: 500px; margin: 0 auto; padding: 32px;"
+    }
+  }
+}

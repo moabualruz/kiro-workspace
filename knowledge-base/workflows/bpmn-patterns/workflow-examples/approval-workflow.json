@@ -1,0 +1,167 @@
+{
+  "$schema": "https://example.com/workflow-schema/v1.json",
+  "id": "approval-workflow",
+  "name": "Approval Workflow",
+  "version": "1.0.0",
+  "description": "Multi-level approval workflow based on amount",
+  "variables": {
+    "requestId": {
+      "type": "string",
+      "required": true,
+      "description": "Unique request identifier"
+    },
+    "requester": {
+      "type": "string",
+      "required": true,
+      "description": "User who submitted the request"
+    },
+    "amount": {
+      "type": "number",
+      "required": true,
+      "description": "Request amount in USD"
+    },
+    "approved": {
+      "type": "boolean",
+      "default": false
+    },
+    "approver": {
+      "type": "string"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Request Submitted"
+    },
+    {
+      "id": "validate-request",
+      "type": "serviceTask",
+      "name": "Validate Request",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.ValidateRequestDelegate"
+      }
+    },
+    {
+      "id": "check-amount",
+      "type": "exclusiveGateway",
+      "name": "Check Amount",
+      "properties": {
+        "default": "edge-auto-approve"
+      }
+    },
+    {
+      "id": "auto-approve",
+      "type": "serviceTask",
+      "name": "Auto Approve",
+      "properties": {
+        "implementation": "script",
+        "language": "kotlin",
+        "script": "execution.setVariable(\"approved\", true); execution.setVariable(\"approver\", \"system\")"
+      }
+    },
+    {
+      "id": "supervisor-approval",
+      "type": "userTask",
+      "name": "Supervisor Approval",
+      "properties": {
+        "assignee": "${supervisorId}",
+        "candidateGroups": ["supervisors"],
+        "dueDate": "${now() + duration('P2D')}",
+        "priority": "medium",
+        "formKey": "approval-form"
+      }
+    },
+    {
+      "id": "manager-approval",
+      "type": "userTask",
+      "name": "Manager Approval",
+      "properties": {
+        "assignee": "${managerId}",
+        "candidateGroups": ["managers"],
+        "dueDate": "${now() + duration('P3D')}",
+        "priority": "high",
+        "formKey": "approval-form"
+      }
+    },
+    {
+      "id": "send-notification",
+      "type": "serviceTask",
+      "name": "Send Notification",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "https://api.example.com/notifications",
+        "body": {
+          "to": "${requester}",
+          "subject": "Request ${approved ? 'Approved' : 'Rejected'}",
+          "template": "request-decision",
+          "data": {
+            "requestId": "${requestId}",
+            "approved": "${approved}",
+            "approver": "${approver}"
+          }
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "endEvent",
+      "name": "Request Processed"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "validate-request"
+    },
+    {
+      "id": "edge-2",
+      "source": "validate-request",
+      "target": "check-amount"
+    },
+    {
+      "id": "edge-auto-approve",
+      "source": "check-amount",
+      "target": "auto-approve",
+      "condition": "${amount < 1000}",
+      "name": "< $1,000"
+    },
+    {
+      "id": "edge-supervisor",
+      "source": "check-amount",
+      "target": "supervisor-approval",
+      "condition": "${amount >= 1000 && amount < 10000}",
+      "name": "$1,000 - $10,000"
+    },
+    {
+      "id": "edge-manager",
+      "source": "check-amount",
+      "target": "manager-approval",
+      "condition": "${amount >= 10000}",
+      "name": ">= $10,000"
+    },
+    {
+      "id": "edge-3",
+      "source": "auto-approve",
+      "target": "send-notification"
+    },
+    {
+      "id": "edge-4",
+      "source": "supervisor-approval",
+      "target": "send-notification"
+    },
+    {
+      "id": "edge-5",
+      "source": "manager-approval",
+      "target": "send-notification"
+    },
+    {
+      "id": "edge-6",
+      "source": "send-notification",
+      "target": "end"
+    }
+  ]
+}

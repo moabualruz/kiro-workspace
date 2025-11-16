@@ -1,0 +1,498 @@
+{
+  "$schema": "../ui-composition-schema.json",
+  "id": "product-list",
+  "name": "Product List with Filters",
+  "version": "1.0.0",
+  "type": "list",
+  "description": "Filterable and sortable product list with search",
+  "metadata": {
+    "author": "ui-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["list", "products", "search"]
+  },
+  "dataModel": {
+    "searchQuery": {
+      "type": "string",
+      "label": "Search",
+      "placeholder": "Search products..."
+    },
+    "categoryFilter": {
+      "type": "string",
+      "label": "Category"
+    },
+    "priceRange": {
+      "type": "object",
+      "properties": {
+        "min": { "type": "number" },
+        "max": { "type": "number" }
+      }
+    },
+    "sortBy": {
+      "type": "string",
+      "default": "name",
+      "validation": {
+        "enum": ["name", "price", "rating", "date"]
+      }
+    },
+    "sortOrder": {
+      "type": "string",
+      "default": "asc",
+      "validation": {
+        "enum": ["asc", "desc"]
+      }
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "price": { "type": "number" },
+          "category": { "type": "string" },
+          "rating": { "type": "number" },
+          "imageUrl": { "type": "url" },
+          "inStock": { "type": "boolean" }
+        }
+      }
+    },
+    "totalCount": {
+      "type": "integer"
+    },
+    "currentPage": {
+      "type": "integer",
+      "default": 1
+    },
+    "pageSize": {
+      "type": "integer",
+      "default": 20
+    }
+  },
+  "layout": {
+    "type": "vertical",
+    "spacing": "medium",
+    "padding": "24px"
+  },
+  "components": [
+    {
+      "id": "header",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "justifyContent": "space-between",
+        "alignItems": "center"
+      },
+      "children": [
+        {
+          "id": "page-title",
+          "type": "heading",
+          "properties": {
+            "level": 1,
+            "text": "Products"
+          }
+        },
+        {
+          "id": "add-product-button",
+          "type": "button",
+          "label": "Add Product",
+          "properties": {
+            "variant": "primary",
+            "icon": "plus"
+          },
+          "events": {
+            "onClick": "navigate-to-add-product"
+          }
+        }
+      ]
+    },
+    {
+      "id": "filters-container",
+      "type": "card",
+      "properties": {
+        "padding": "16px"
+      },
+      "children": [
+        {
+          "id": "filters-row",
+          "type": "container",
+          "properties": {
+            "layout": "horizontal",
+            "gap": "16px",
+            "alignItems": "flex-end"
+          },
+          "children": [
+            {
+              "id": "search-input",
+              "type": "text-input",
+              "label": "Search",
+              "binding": "searchQuery",
+              "properties": {
+                "placeholder": "Search products...",
+                "icon": "search",
+                "flex": 2
+              },
+              "events": {
+                "onInput": "debounced-search"
+              }
+            },
+            {
+              "id": "category-select",
+              "type": "select",
+              "label": "Category",
+              "binding": "categoryFilter",
+              "properties": {
+                "placeholder": "All Categories",
+                "options": [
+                  { "value": "", "label": "All Categories" },
+                  { "value": "electronics", "label": "Electronics" },
+                  { "value": "clothing", "label": "Clothing" },
+                  { "value": "books", "label": "Books" },
+                  { "value": "home", "label": "Home & Garden" }
+                ],
+                "flex": 1
+              },
+              "events": {
+                "onChange": "apply-filters"
+              }
+            },
+            {
+              "id": "price-range-container",
+              "type": "container",
+              "properties": {
+                "layout": "horizontal",
+                "gap": "8px",
+                "flex": 1
+              },
+              "children": [
+                {
+                  "id": "min-price",
+                  "type": "number-input",
+                  "label": "Min Price",
+                  "binding": "priceRange.min",
+                  "properties": {
+                    "placeholder": "0",
+                    "min": 0
+                  },
+                  "events": {
+                    "onChange": "apply-filters"
+                  }
+                },
+                {
+                  "id": "max-price",
+                  "type": "number-input",
+                  "label": "Max Price",
+                  "binding": "priceRange.max",
+                  "properties": {
+                    "placeholder": "1000",
+                    "min": 0
+                  },
+                  "events": {
+                    "onChange": "apply-filters"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "sort-select",
+              "type": "select",
+              "label": "Sort By",
+              "binding": "sortBy",
+              "properties": {
+                "options": [
+                  { "value": "name", "label": "Name" },
+                  { "value": "price", "label": "Price" },
+                  { "value": "rating", "label": "Rating" },
+                  { "value": "date", "label": "Date Added" }
+                ],
+                "flex": 1
+              },
+              "events": {
+                "onChange": "apply-sort"
+              }
+            },
+            {
+              "id": "sort-order-button",
+              "type": "button",
+              "label": "",
+              "properties": {
+                "icon": "${sortOrder === 'asc' ? 'arrow-up' : 'arrow-down'}",
+                "variant": "outline"
+              },
+              "events": {
+                "onClick": "toggle-sort-order"
+              }
+            },
+            {
+              "id": "clear-filters-button",
+              "type": "button",
+              "label": "Clear Filters",
+              "properties": {
+                "variant": "ghost"
+              },
+              "events": {
+                "onClick": "clear-filters"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-header",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "justifyContent": "space-between",
+        "alignItems": "center"
+      },
+      "children": [
+        {
+          "id": "results-count",
+          "type": "label",
+          "properties": {
+            "text": "Showing ${products.length} of ${totalCount} products"
+          }
+        },
+        {
+          "id": "view-toggle",
+          "type": "container",
+          "properties": {
+            "layout": "horizontal",
+            "gap": "8px"
+          },
+          "children": [
+            {
+              "id": "grid-view-button",
+              "type": "button",
+              "properties": {
+                "icon": "grid",
+                "variant": "ghost"
+              },
+              "events": {
+                "onClick": "switch-to-grid-view"
+              }
+            },
+            {
+              "id": "list-view-button",
+              "type": "button",
+              "properties": {
+                "icon": "list",
+                "variant": "ghost"
+              },
+              "events": {
+                "onClick": "switch-to-list-view"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "products-grid",
+      "type": "grid",
+      "binding": "products",
+      "properties": {
+        "columns": 4,
+        "gap": "16px",
+        "itemTemplate": "product-card"
+      },
+      "children": [
+        {
+          "id": "product-card-template",
+          "type": "card",
+          "properties": {
+            "hoverable": true,
+            "clickable": true
+          },
+          "events": {
+            "onClick": "view-product-details"
+          },
+          "children": [
+            {
+              "id": "product-image",
+              "type": "container",
+              "properties": {
+                "backgroundImage": "${item.imageUrl}",
+                "height": "200px",
+                "backgroundSize": "cover",
+                "borderRadius": "8px 8px 0 0"
+              }
+            },
+            {
+              "id": "product-info",
+              "type": "container",
+              "properties": {
+                "padding": "16px"
+              },
+              "children": [
+                {
+                  "id": "product-name",
+                  "type": "heading",
+                  "properties": {
+                    "level": 3,
+                    "text": "${item.name}"
+                  }
+                },
+                {
+                  "id": "product-description",
+                  "type": "paragraph",
+                  "properties": {
+                    "text": "${item.description}",
+                    "maxLines": 2,
+                    "ellipsis": true
+                  }
+                },
+                {
+                  "id": "product-footer",
+                  "type": "container",
+                  "properties": {
+                    "layout": "horizontal",
+                    "justifyContent": "space-between",
+                    "alignItems": "center"
+                  },
+                  "children": [
+                    {
+                      "id": "product-price",
+                      "type": "label",
+                      "properties": {
+                        "text": "${item.price}",
+                        "format": "currency",
+                        "currency": "USD",
+                        "fontSize": "20px",
+                        "fontWeight": "bold"
+                      }
+                    },
+                    {
+                      "id": "product-rating",
+                      "type": "label",
+                      "properties": {
+                        "text": "⭐ ${item.rating}",
+                        "fontSize": "14px"
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "stock-badge",
+                  "type": "label",
+                  "properties": {
+                    "text": "${item.inStock ? 'In Stock' : 'Out of Stock'}",
+                    "color": "${item.inStock ? 'success' : 'error'}",
+                    "badge": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pagination",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "justifyContent": "center",
+        "alignItems": "center",
+        "gap": "8px"
+      },
+      "children": [
+        {
+          "id": "prev-button",
+          "type": "button",
+          "label": "Previous",
+          "properties": {
+            "variant": "outline"
+          },
+          "disabled": {
+            "condition": "${currentPage <= 1}",
+            "default": false
+          },
+          "events": {
+            "onClick": "previous-page"
+          }
+        },
+        {
+          "id": "page-info",
+          "type": "label",
+          "properties": {
+            "text": "Page ${currentPage} of ${Math.ceil(totalCount / pageSize)}"
+          }
+        },
+        {
+          "id": "next-button",
+          "type": "button",
+          "label": "Next",
+          "properties": {
+            "variant": "outline"
+          },
+          "disabled": {
+            "condition": "${currentPage >= Math.ceil(totalCount / pageSize)}",
+            "default": false
+          },
+          "events": {
+            "onClick": "next-page"
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "debounced-search",
+      "type": "custom",
+      "properties": {
+        "handler": "debouncedSearch",
+        "delay": 300
+      }
+    },
+    {
+      "id": "apply-filters",
+      "type": "api-call",
+      "properties": {
+        "method": "GET",
+        "url": "/api/products",
+        "params": {
+          "search": "${searchQuery}",
+          "category": "${categoryFilter}",
+          "minPrice": "${priceRange.min}",
+          "maxPrice": "${priceRange.max}",
+          "sortBy": "${sortBy}",
+          "sortOrder": "${sortOrder}",
+          "page": "${currentPage}",
+          "pageSize": "${pageSize}"
+        }
+      },
+      "validation": false
+    },
+    {
+      "id": "clear-filters",
+      "type": "custom",
+      "properties": {
+        "handler": "clearAllFilters"
+      }
+    },
+    {
+      "id": "view-product-details",
+      "type": "navigate",
+      "properties": {
+        "url": "/products/${item.id}"
+      }
+    },
+    {
+      "id": "previous-page",
+      "type": "custom",
+      "properties": {
+        "handler": "goToPreviousPage"
+      }
+    },
+    {
+      "id": "next-page",
+      "type": "custom",
+      "properties": {
+        "handler": "goToNextPage"
+      }
+    }
+  ]
+}

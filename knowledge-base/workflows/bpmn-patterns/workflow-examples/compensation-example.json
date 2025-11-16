@@ -1,0 +1,171 @@
+{
+  "$schema": "https://example.com/workflow-schema/v1.json",
+  "id": "travel-booking",
+  "name": "Travel Booking with Compensation",
+  "version": "1.0.0",
+  "description": "Book travel with automatic compensation on failure",
+  "variables": {
+    "bookingId": {
+      "type": "string",
+      "required": true
+    },
+    "flightId": {
+      "type": "string"
+    },
+    "hotelId": {
+      "type": "string"
+    },
+    "carId": {
+      "type": "string"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Start Booking"
+    },
+    {
+      "id": "book-flight",
+      "type": "serviceTask",
+      "name": "Book Flight",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.BookFlightDelegate"
+      },
+      "output": {
+        "flightId": "${result.flightId}",
+        "flightBooked": "true"
+      }
+    },
+    {
+      "id": "book-hotel",
+      "type": "serviceTask",
+      "name": "Book Hotel",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.BookHotelDelegate"
+      },
+      "output": {
+        "hotelId": "${result.hotelId}",
+        "hotelBooked": "true"
+      }
+    },
+    {
+      "id": "book-car",
+      "type": "serviceTask",
+      "name": "Book Car",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.BookCarDelegate"
+      },
+      "output": {
+        "carId": "${result.carId}",
+        "carBooked": "true"
+      }
+    },
+    {
+      "id": "confirm-booking",
+      "type": "serviceTask",
+      "name": "Confirm Booking",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.ConfirmBookingDelegate"
+      }
+    },
+    {
+      "id": "end-success",
+      "type": "endEvent",
+      "name": "Booking Completed"
+    },
+    {
+      "id": "end-error",
+      "type": "endEvent",
+      "name": "Booking Failed",
+      "properties": {
+        "result": "error",
+        "errorCode": "BOOKING_FAILED"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "book-flight"
+    },
+    {
+      "id": "edge-2",
+      "source": "book-flight",
+      "target": "book-hotel"
+    },
+    {
+      "id": "edge-3",
+      "source": "book-hotel",
+      "target": "book-car"
+    },
+    {
+      "id": "edge-4",
+      "source": "book-car",
+      "target": "confirm-booking"
+    },
+    {
+      "id": "edge-5",
+      "source": "confirm-booking",
+      "target": "end-success"
+    }
+  ],
+  "errorHandlers": [
+    {
+      "errorCode": "BOOKING_FAILED",
+      "handler": "compensate-all"
+    }
+  ],
+  "compensationHandlers": [
+    {
+      "activityId": "book-flight",
+      "handler": {
+        "id": "cancel-flight",
+        "type": "serviceTask",
+        "name": "Cancel Flight",
+        "properties": {
+          "implementation": "delegate",
+          "class": "com.example.CancelFlightDelegate"
+        },
+        "input": {
+          "flightId": "${flightId}"
+        }
+      }
+    },
+    {
+      "activityId": "book-hotel",
+      "handler": {
+        "id": "cancel-hotel",
+        "type": "serviceTask",
+        "name": "Cancel Hotel",
+        "properties": {
+          "implementation": "delegate",
+          "class": "com.example.CancelHotelDelegate"
+        },
+        "input": {
+          "hotelId": "${hotelId}"
+        }
+      }
+    },
+    {
+      "activityId": "book-car",
+      "handler": {
+        "id": "cancel-car",
+        "type": "serviceTask",
+        "name": "Cancel Car",
+        "properties": {
+          "implementation": "delegate",
+          "class": "com.example.CancelCarDelegate"
+        },
+        "input": {
+          "carId": "${carId}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "$schema": "../workflow-schema.json",
+  "id": "expense-approval",
+  "name": "Expense Approval Workflow",
+  "version": "1.0.0",
+  "description": "Handles expense report approval based on amount thresholds",
+  "metadata": {
+    "author": "workflow-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["expenses", "approval", "finance"]
+  },
+  "variables": {
+    "expenseId": {
+      "type": "string",
+      "required": true,
+      "description": "Unique expense report identifier"
+    },
+    "employeeId": {
+      "type": "string",
+      "required": true,
+      "description": "Employee submitting the expense"
+    },
+    "totalAmount": {
+      "type": "number",
+      "required": true,
+      "validation": {
+        "minimum": 0
+      },
+      "description": "Total expense amount"
+    },
+    "category": {
+      "type": "string",
+      "required": true,
+      "validation": {
+        "enum": ["travel", "meals", "supplies", "equipment", "other"]
+      }
+    },
+    "approved": {
+      "type": "boolean",
+      "default": false
+    },
+    "approver": {
+      "type": "string",
+      "description": "User who approved/rejected"
+    },
+    "comments": {
+      "type": "string",
+      "description": "Approval/rejection comments"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Expense Submitted",
+      "properties": {
+        "trigger": "message",
+        "messageName": "ExpenseSubmitted"
+      }
+    },
+    {
+      "id": "validate-expense",
+      "type": "serviceTask",
+      "name": "Validate Expense Report",
+      "description": "Validate expense report completeness and policy compliance",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/expenses/${expenseId}/validate",
+        "headers": {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer ${apiToken}"
+        },
+        "retry": {
+          "maxAttempts": 3,
+          "backoff": "exponential",
+          "initialDelay": "PT5S"
+        }
+      },
+      "output": {
+        "validationResult": "${response.valid}",
+        "validationErrors": "${response.errors}"
+      }
+    },
+    {
+      "id": "check-validation",
+      "type": "exclusiveGateway",
+      "name": "Validation Passed?",
+      "properties": {
+        "default": "edge-validation-failed"
+      }
+    },
+    {
+      "id": "check-amount",
+      "type": "exclusiveGateway",
+      "name": "Check Amount Threshold",
+      "properties": {
+        "default": "edge-supervisor-approval"
+      }
+    },
+    {
+      "id": "auto-approve",
+      "type": "serviceTask",
+      "name": "Auto Approve",
+      "description": "Automatically approve low-value expenses",
+      "properties": {
+        "implementation": "script",
+        "language": "kotlin",
+        "script": "execution.setVariable(\"approved\", true); execution.setVariable(\"approver\", \"system\");"
+      }
+    },
+    {
+      "id": "supervisor-approval",
+      "type": "userTask",
+      "name": "Supervisor Approval",
+      "description": "Supervisor reviews and approves medium-value expense",
+      "properties": {
+        "assignee": "${employee.supervisor}",
+        "candidateGroups": ["supervisors"],
+        "dueDate": "${now() + duration('P2D')}",
+        "priority": "normal",
+        "formKey": "expense-approval-form",
+        "formFields": [
+          {
+            "id": "decision",
+            "type": "enum",
+            "label": "Decision",
+            "options": ["approve", "reject", "request_info"],
+            "required": true
+          },
+          {
+            "id": "comments",
+            "type": "text",
+            "label": "Comments",
+            "multiline": true
+          }
+        ]
+      },
+      "input": {
+        "expenseId": "${expenseId}",
+        "employeeName": "${employee.name}",
+        "totalAmount": "${totalAmount}",
+        "category": "${category}"
+      },
+      "output": {
+        "approved": "${formData.decision == 'approve'}",
+        "comments": "${formData.comments}",
+        "approver": "${currentUser.id}"
+      },
+      "timeout": {
+        "duration": "PT48H",
+        "action": "escalate",
+        "escalateTo": "manager"
+      }
+    },
+    {
+      "id": "manager-approval",
+      "type": "userTask",
+      "name": "Manager Approval",
+      "description": "Manager reviews and approves high-value expense",
+      "properties": {
+        "assignee": "${employee.manager}",
+        "candidateGroups": ["managers"],
+        "dueDate": "${now() + duration('P3D')}",
+        "priority": "high",
+        "formKey": "expense-approval-form",
+        "formFields": [
+          {
+            "id": "decision",
+            "type": "enum",
+            "label": "Decision",
+            "options": ["approve", "reject"],
+            "required": true
+          },
+          {
+            "id": "comments",
+            "type": "text",
+            "label": "Comments",
+            "multiline": true,
+            "required": true
+          }
+        ]
+      },
+      "input": {
+        "expenseId": "${expenseId}",
+        "employeeName": "${employee.name}",
+        "totalAmount": "${totalAmount}",
+        "category": "${category}"
+      },
+      "output": {
+        "approved": "${formData.decision == 'approve'}",
+        "comments": "${formData.comments}",
+        "approver": "${currentUser.id}"
+      }
+    },
+    {
+      "id": "notify-employee",
+      "type": "serviceTask",
+      "name": "Notify Employee",
+      "description": "Send notification to employee about decision",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/notifications",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "body": {
+          "to": "${employee.email}",
+          "subject": "Expense Report ${approved ? 'Approved' : 'Rejected'}",
+          "template": "expense-decision",
+          "data": {
+            "expenseId": "${expenseId}",
+            "approved": "${approved}",
+            "approver": "${approver}",
+            "comments": "${comments}"
+          }
+        }
+      }
+    },
+    {
+      "id": "reject-invalid",
+      "type": "serviceTask",
+      "name": "Reject Invalid Expense",
+      "description": "Automatically reject expense with validation errors",
+      "properties": {
+        "implementation": "script",
+        "language": "kotlin",
+        "script": "execution.setVariable(\"approved\", false); execution.setVariable(\"comments\", \"Validation failed: \" + execution.getVariable(\"validationErrors\"));"
+      }
+    },
+    {
+      "id": "end-approved",
+      "type": "endEvent",
+      "name": "Expense Approved",
+      "properties": {
+        "result": "success"
+      }
+    },
+    {
+      "id": "end-rejected",
+      "type": "endEvent",
+      "name": "Expense Rejected",
+      "properties": {
+        "result": "rejected"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "validate-expense",
+      "name": "Start"
+    },
+    {
+      "id": "edge-2",
+      "source": "validate-expense",
+      "target": "check-validation",
+      "name": "Validated"
+    },
+    {
+      "id": "edge-validation-passed",
+      "source": "check-validation",
+      "target": "check-amount",
+      "condition": "${validationResult == true}",
+      "name": "Valid",
+      "priority": 1
+    },
+    {
+      "id": "edge-validation-failed",
+      "source": "check-validation",
+      "target": "reject-invalid",
+      "name": "Invalid"
+    },
+    {
+      "id": "edge-low-amount",
+      "source": "check-amount",
+      "target": "auto-approve",
+      "condition": "${totalAmount < 100}",
+      "name": "< $100",
+      "priority": 1
+    },
+    {
+      "id": "edge-medium-amount",
+      "source": "check-amount",
+      "target": "supervisor-approval",
+      "condition": "${totalAmount < 1000}",
+      "name": "$100 - $1000",
+      "priority": 2
+    },
+    {
+      "id": "edge-high-amount",
+      "source": "check-amount",
+      "target": "manager-approval",
+      "condition": "${totalAmount >= 1000}",
+      "name": ">= $1000",
+      "priority": 3
+    },
+    {
+      "id": "edge-supervisor-approval",
+      "source": "check-amount",
+      "target": "supervisor-approval",
+      "name": "Default"
+    },
+    {
+      "id": "edge-3",
+      "source": "auto-approve",
+      "target": "notify-employee",
+      "name": "Auto Approved"
+    },
+    {
+      "id": "edge-4",
+      "source": "supervisor-approval",
+      "target": "notify-employee",
+      "name": "Supervisor Decision"
+    },
+    {
+      "id": "edge-5",
+      "source": "manager-approval",
+      "target": "notify-employee",
+      "name": "Manager Decision"
+    },
+    {
+      "id": "edge-6",
+      "source": "reject-invalid",
+      "target": "notify-employee",
+      "name": "Rejected"
+    },
+    {
+      "id": "edge-7",
+      "source": "notify-employee",
+      "target": "end-approved",
+      "condition": "${approved == true}",
+      "name": "Approved",
+      "priority": 1
+    },
+    {
+      "id": "edge-8",
+      "source": "notify-employee",
+      "target": "end-rejected",
+      "condition": "${approved == false}",
+      "name": "Rejected",
+      "priority": 2
+    }
+  ],
+  "errorHandlers": [
+    {
+      "errorCode": "VALIDATION_SERVICE_ERROR",
+      "action": "retry",
+      "retryConfig": {
+        "maxAttempts": 3,
+        "backoff": "exponential",
+        "initialDelay": "PT5S",
+        "maxDelay": "PT1M"
+      }
+    },
+    {
+      "errorCode": "NOTIFICATION_ERROR",
+      "action": "escalate"
+    }
+  ]
+}

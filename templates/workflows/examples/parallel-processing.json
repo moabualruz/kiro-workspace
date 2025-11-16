@@ -1,0 +1,371 @@
+{
+  "$schema": "../workflow-schema.json",
+  "id": "order-fulfillment",
+  "name": "Order Fulfillment with Parallel Processing",
+  "version": "1.0.0",
+  "description": "Process order with parallel inventory check, payment, and shipping preparation",
+  "metadata": {
+    "author": "fulfillment-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["orders", "fulfillment", "parallel"]
+  },
+  "variables": {
+    "orderId": {
+      "type": "string",
+      "required": true
+    },
+    "customerId": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sku": { "type": "string" },
+          "quantity": { "type": "integer" },
+          "price": { "type": "number" }
+        }
+      }
+    },
+    "totalAmount": {
+      "type": "number",
+      "required": true
+    },
+    "inventoryAvailable": {
+      "type": "boolean",
+      "default": false
+    },
+    "paymentProcessed": {
+      "type": "boolean",
+      "default": false
+    },
+    "shippingPrepared": {
+      "type": "boolean",
+      "default": false
+    },
+    "fraudCheckPassed": {
+      "type": "boolean",
+      "default": false
+    },
+    "trackingNumber": {
+      "type": "string"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Order Received",
+      "properties": {
+        "trigger": "message",
+        "messageName": "OrderCreated"
+      }
+    },
+    {
+      "id": "validate-order",
+      "type": "serviceTask",
+      "name": "Validate Order",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/orders/${orderId}/validate"
+      },
+      "output": {
+        "orderValid": "${response.valid}"
+      }
+    },
+    {
+      "id": "parallel-split",
+      "type": "parallelGateway",
+      "name": "Start Parallel Processing",
+      "properties": {
+        "direction": "diverging"
+      }
+    },
+    {
+      "id": "check-inventory",
+      "type": "serviceTask",
+      "name": "Check Inventory",
+      "description": "Verify all items are in stock",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/inventory/check",
+        "body": {
+          "items": "${items}"
+        },
+        "retry": {
+          "maxAttempts": 3,
+          "backoff": "exponential",
+          "initialDelay": "PT2S"
+        }
+      },
+      "output": {
+        "inventoryAvailable": "${response.available}",
+        "reservationId": "${response.reservationId}"
+      }
+    },
+    {
+      "id": "process-payment",
+      "type": "serviceTask",
+      "name": "Process Payment",
+      "description": "Charge customer payment method",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/payments/process",
+        "body": {
+          "orderId": "${orderId}",
+          "customerId": "${customerId}",
+          "amount": "${totalAmount}"
+        },
+        "retry": {
+          "maxAttempts": 2,
+          "backoff": "fixed",
+          "initialDelay": "PT5S"
+        }
+      },
+      "output": {
+        "paymentProcessed": "${response.success}",
+        "transactionId": "${response.transactionId}"
+      }
+    },
+    {
+      "id": "prepare-shipping",
+      "type": "serviceTask",
+      "name": "Prepare Shipping Label",
+      "description": "Generate shipping label and calculate delivery date",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/shipping/prepare",
+        "body": {
+          "orderId": "${orderId}",
+          "customerId": "${customerId}",
+          "items": "${items}"
+        }
+      },
+      "output": {
+        "shippingPrepared": "${response.success}",
+        "trackingNumber": "${response.trackingNumber}",
+        "estimatedDelivery": "${response.estimatedDelivery}"
+      }
+    },
+    {
+      "id": "fraud-check",
+      "type": "serviceTask",
+      "name": "Fraud Detection Check",
+      "description": "Run fraud detection algorithms",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/fraud/check",
+        "body": {
+          "orderId": "${orderId}",
+          "customerId": "${customerId}",
+          "amount": "${totalAmount}"
+        }
+      },
+      "output": {
+        "fraudCheckPassed": "${response.passed}",
+        "riskScore": "${response.riskScore}"
+      }
+    },
+    {
+      "id": "parallel-join",
+      "type": "parallelGateway",
+      "name": "Wait for All Tasks",
+      "properties": {
+        "direction": "converging"
+      }
+    },
+    {
+      "id": "check-all-success",
+      "type": "exclusiveGateway",
+      "name": "All Checks Passed?",
+      "properties": {
+        "default": "edge-failure"
+      }
+    },
+    {
+      "id": "reserve-inventory",
+      "type": "serviceTask",
+      "name": "Reserve Inventory",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/inventory/reserve",
+        "body": {
+          "reservationId": "${reservationId}",
+          "orderId": "${orderId}"
+        }
+      }
+    },
+    {
+      "id": "notify-warehouse",
+      "type": "serviceTask",
+      "name": "Notify Warehouse",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/warehouse/pick-order",
+        "body": {
+          "orderId": "${orderId}",
+          "items": "${items}",
+          "trackingNumber": "${trackingNumber}"
+        }
+      }
+    },
+    {
+      "id": "send-confirmation",
+      "type": "serviceTask",
+      "name": "Send Order Confirmation",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/notifications",
+        "body": {
+          "to": "${customer.email}",
+          "subject": "Order Confirmation",
+          "template": "order-confirmation",
+          "data": {
+            "orderId": "${orderId}",
+            "trackingNumber": "${trackingNumber}",
+            "estimatedDelivery": "${estimatedDelivery}"
+          }
+        }
+      }
+    },
+    {
+      "id": "handle-failure",
+      "type": "serviceTask",
+      "name": "Handle Order Failure",
+      "description": "Rollback and notify customer",
+      "properties": {
+        "implementation": "script",
+        "language": "kotlin",
+        "script": "// Trigger compensation handlers\nexecution.setVariable(\"orderFailed\", true)"
+      }
+    },
+    {
+      "id": "end-success",
+      "type": "endEvent",
+      "name": "Order Fulfilled",
+      "properties": {
+        "result": "success"
+      }
+    },
+    {
+      "id": "end-failure",
+      "type": "endEvent",
+      "name": "Order Failed",
+      "properties": {
+        "result": "error"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "validate-order"
+    },
+    {
+      "id": "edge-2",
+      "source": "validate-order",
+      "target": "parallel-split",
+      "condition": "${orderValid == true}"
+    },
+    {
+      "id": "edge-3",
+      "source": "parallel-split",
+      "target": "check-inventory"
+    },
+    {
+      "id": "edge-4",
+      "source": "parallel-split",
+      "target": "process-payment"
+    },
+    {
+      "id": "edge-5",
+      "source": "parallel-split",
+      "target": "prepare-shipping"
+    },
+    {
+      "id": "edge-6",
+      "source": "parallel-split",
+      "target": "fraud-check"
+    },
+    {
+      "id": "edge-7",
+      "source": "check-inventory",
+      "target": "parallel-join"
+    },
+    {
+      "id": "edge-8",
+      "source": "process-payment",
+      "target": "parallel-join"
+    },
+    {
+      "id": "edge-9",
+      "source": "prepare-shipping",
+      "target": "parallel-join"
+    },
+    {
+      "id": "edge-10",
+      "source": "fraud-check",
+      "target": "parallel-join"
+    },
+    {
+      "id": "edge-11",
+      "source": "parallel-join",
+      "target": "check-all-success"
+    },
+    {
+      "id": "edge-success",
+      "source": "check-all-success",
+      "target": "reserve-inventory",
+      "condition": "${inventoryAvailable && paymentProcessed && shippingPrepared && fraudCheckPassed}",
+      "name": "All Passed",
+      "priority": 1
+    },
+    {
+      "id": "edge-failure",
+      "source": "check-all-success",
+      "target": "handle-failure",
+      "name": "Any Failed"
+    },
+    {
+      "id": "edge-12",
+      "source": "reserve-inventory",
+      "target": "notify-warehouse"
+    },
+    {
+      "id": "edge-13",
+      "source": "notify-warehouse",
+      "target": "send-confirmation"
+    },
+    {
+      "id": "edge-14",
+      "source": "send-confirmation",
+      "target": "end-success"
+    },
+    {
+      "id": "edge-15",
+      "source": "handle-failure",
+      "target": "end-failure"
+    }
+  ],
+  "compensationHandlers": [
+    {
+      "nodeId": "process-payment",
+      "compensationNodeId": "refund-payment"
+    },
+    {
+      "nodeId": "reserve-inventory",
+      "compensationNodeId": "release-inventory"
+    }
+  ]
+}

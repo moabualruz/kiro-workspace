@@ -1,0 +1,234 @@
+{
+  "$schema": "https://example.com/workflow-schema/v1.json",
+  "id": "multi-step-form",
+  "name": "Multi-Step Form Workflow",
+  "version": "1.0.0",
+  "description": "Multi-step form with validation and review",
+  "variables": {
+    "applicationId": {
+      "type": "string",
+      "required": true
+    },
+    "personalInfo": {
+      "type": "object",
+      "properties": {
+        "firstName": {"type": "string"},
+        "lastName": {"type": "string"},
+        "email": {"type": "string"},
+        "phone": {"type": "string"}
+      }
+    },
+    "addressInfo": {
+      "type": "object",
+      "properties": {
+        "street": {"type": "string"},
+        "city": {"type": "string"},
+        "state": {"type": "string"},
+        "zipCode": {"type": "string"}
+      }
+    },
+    "employmentInfo": {
+      "type": "object",
+      "properties": {
+        "employer": {"type": "string"},
+        "position": {"type": "string"},
+        "annualIncome": {"type": "number"}
+      }
+    },
+    "needsCorrection": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Application Started"
+    },
+    {
+      "id": "step1-personal",
+      "type": "userTask",
+      "name": "Step 1: Personal Information",
+      "properties": {
+        "assignee": "${applicantId}",
+        "formKey": "personal-info-form",
+        "formFields": [
+          {
+            "id": "firstName",
+            "type": "text",
+            "label": "First Name",
+            "required": true
+          },
+          {
+            "id": "lastName",
+            "type": "text",
+            "label": "Last Name",
+            "required": true
+          },
+          {
+            "id": "email",
+            "type": "email",
+            "label": "Email",
+            "required": true
+          },
+          {
+            "id": "phone",
+            "type": "tel",
+            "label": "Phone Number",
+            "required": true
+          }
+        ]
+      },
+      "output": {
+        "personalInfo": "${formData}"
+      }
+    },
+    {
+      "id": "step2-address",
+      "type": "userTask",
+      "name": "Step 2: Address Information",
+      "properties": {
+        "assignee": "${applicantId}",
+        "formKey": "address-info-form"
+      },
+      "output": {
+        "addressInfo": "${formData}"
+      }
+    },
+    {
+      "id": "step3-employment",
+      "type": "userTask",
+      "name": "Step 3: Employment Information",
+      "properties": {
+        "assignee": "${applicantId}",
+        "formKey": "employment-info-form"
+      },
+      "output": {
+        "employmentInfo": "${formData}"
+      }
+    },
+    {
+      "id": "validate-application",
+      "type": "serviceTask",
+      "name": "Validate Application",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.ValidateApplicationDelegate"
+      },
+      "output": {
+        "validationResult": "${result.valid}",
+        "validationErrors": "${result.errors}"
+      }
+    },
+    {
+      "id": "check-validation",
+      "type": "exclusiveGateway",
+      "name": "Valid?"
+    },
+    {
+      "id": "review-application",
+      "type": "userTask",
+      "name": "Review Application",
+      "properties": {
+        "assignee": "${applicantId}",
+        "formKey": "review-form",
+        "formFields": [
+          {
+            "id": "needsCorrection",
+            "type": "boolean",
+            "label": "Needs Correction?",
+            "default": false
+          }
+        ]
+      },
+      "output": {
+        "needsCorrection": "${formData.needsCorrection}"
+      }
+    },
+    {
+      "id": "check-review",
+      "type": "exclusiveGateway",
+      "name": "Needs Correction?"
+    },
+    {
+      "id": "submit-application",
+      "type": "serviceTask",
+      "name": "Submit Application",
+      "properties": {
+        "implementation": "delegate",
+        "class": "com.example.SubmitApplicationDelegate"
+      }
+    },
+    {
+      "id": "end",
+      "type": "endEvent",
+      "name": "Application Submitted"
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "step1-personal"
+    },
+    {
+      "id": "edge-2",
+      "source": "step1-personal",
+      "target": "step2-address"
+    },
+    {
+      "id": "edge-3",
+      "source": "step2-address",
+      "target": "step3-employment"
+    },
+    {
+      "id": "edge-4",
+      "source": "step3-employment",
+      "target": "validate-application"
+    },
+    {
+      "id": "edge-5",
+      "source": "validate-application",
+      "target": "check-validation"
+    },
+    {
+      "id": "edge-valid",
+      "source": "check-validation",
+      "target": "review-application",
+      "condition": "${validationResult == true}",
+      "name": "Valid"
+    },
+    {
+      "id": "edge-invalid",
+      "source": "check-validation",
+      "target": "step1-personal",
+      "condition": "${validationResult == false}",
+      "name": "Invalid - Restart"
+    },
+    {
+      "id": "edge-6",
+      "source": "review-application",
+      "target": "check-review"
+    },
+    {
+      "id": "edge-correct",
+      "source": "check-review",
+      "target": "step1-personal",
+      "condition": "${needsCorrection == true}",
+      "name": "Needs Correction"
+    },
+    {
+      "id": "edge-submit",
+      "source": "check-review",
+      "target": "submit-application",
+      "condition": "${needsCorrection == false}",
+      "name": "Submit"
+    },
+    {
+      "id": "edge-7",
+      "source": "submit-application",
+      "target": "end"
+    }
+  ]
+}

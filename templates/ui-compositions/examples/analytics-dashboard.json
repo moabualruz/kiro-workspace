@@ -1,0 +1,388 @@
+{
+  "$schema": "../ui-composition-schema.json",
+  "id": "analytics-dashboard",
+  "name": "Analytics Dashboard",
+  "version": "1.0.0",
+  "type": "dashboard",
+  "description": "Real-time analytics dashboard with charts and metrics",
+  "metadata": {
+    "author": "ui-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["dashboard", "analytics", "metrics"]
+  },
+  "dataModel": {
+    "dateRange": {
+      "type": "object",
+      "properties": {
+        "start": { "type": "date" },
+        "end": { "type": "date" }
+      }
+    },
+    "totalUsers": {
+      "type": "number",
+      "label": "Total Users"
+    },
+    "activeUsers": {
+      "type": "number",
+      "label": "Active Users"
+    },
+    "revenue": {
+      "type": "number",
+      "label": "Total Revenue"
+    },
+    "conversionRate": {
+      "type": "number",
+      "label": "Conversion Rate"
+    },
+    "userGrowthData": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": { "type": "string" },
+          "users": { "type": "number" }
+        }
+      }
+    },
+    "revenueByCategory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": { "type": "string" },
+          "amount": { "type": "number" }
+        }
+      }
+    },
+    "topProducts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": { "type": "string" },
+          "sales": { "type": "number" },
+          "revenue": { "type": "number" }
+        }
+      }
+    }
+  },
+  "layout": {
+    "type": "grid",
+    "columns": 12,
+    "spacing": "medium",
+    "padding": "24px"
+  },
+  "components": [
+    {
+      "id": "header",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "justifyContent": "space-between",
+        "alignItems": "center",
+        "gridColumn": "1 / -1"
+      },
+      "children": [
+        {
+          "id": "dashboard-title",
+          "type": "heading",
+          "properties": {
+            "level": 1,
+            "text": "Analytics Dashboard"
+          }
+        },
+        {
+          "id": "date-range-picker",
+          "type": "container",
+          "properties": {
+            "layout": "horizontal",
+            "gap": "8px"
+          },
+          "children": [
+            {
+              "id": "start-date",
+              "type": "date-picker",
+              "label": "From",
+              "binding": "dateRange.start",
+              "properties": {
+                "maxDate": "today"
+              },
+              "events": {
+                "onChange": "refresh-data"
+              }
+            },
+            {
+              "id": "end-date",
+              "type": "date-picker",
+              "label": "To",
+              "binding": "dateRange.end",
+              "properties": {
+                "maxDate": "today"
+              },
+              "events": {
+                "onChange": "refresh-data"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "metrics-row",
+      "type": "container",
+      "properties": {
+        "layout": "horizontal",
+        "gap": "16px",
+        "gridColumn": "1 / -1"
+      },
+      "children": [
+        {
+          "id": "total-users-card",
+          "type": "card",
+          "properties": {
+            "title": "Total Users",
+            "icon": "users",
+            "flex": 1
+          },
+          "children": [
+            {
+              "id": "total-users-value",
+              "type": "label",
+              "binding": "totalUsers",
+              "properties": {
+                "format": "number",
+                "fontSize": "32px",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "id": "total-users-change",
+              "type": "label",
+              "properties": {
+                "text": "+12.5% from last period",
+                "color": "success",
+                "fontSize": "14px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "active-users-card",
+          "type": "card",
+          "properties": {
+            "title": "Active Users",
+            "icon": "activity",
+            "flex": 1
+          },
+          "children": [
+            {
+              "id": "active-users-value",
+              "type": "label",
+              "binding": "activeUsers",
+              "properties": {
+                "format": "number",
+                "fontSize": "32px",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "id": "active-users-change",
+              "type": "label",
+              "properties": {
+                "text": "+8.3% from last period",
+                "color": "success",
+                "fontSize": "14px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "revenue-card",
+          "type": "card",
+          "properties": {
+            "title": "Total Revenue",
+            "icon": "dollar-sign",
+            "flex": 1
+          },
+          "children": [
+            {
+              "id": "revenue-value",
+              "type": "label",
+              "binding": "revenue",
+              "properties": {
+                "format": "currency",
+                "currency": "USD",
+                "fontSize": "32px",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "id": "revenue-change",
+              "type": "label",
+              "properties": {
+                "text": "+15.2% from last period",
+                "color": "success",
+                "fontSize": "14px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "conversion-card",
+          "type": "card",
+          "properties": {
+            "title": "Conversion Rate",
+            "icon": "trending-up",
+            "flex": 1
+          },
+          "children": [
+            {
+              "id": "conversion-value",
+              "type": "label",
+              "binding": "conversionRate",
+              "properties": {
+                "format": "percentage",
+                "fontSize": "32px",
+                "fontWeight": "bold"
+              }
+            },
+            {
+              "id": "conversion-change",
+              "type": "label",
+              "properties": {
+                "text": "-2.1% from last period",
+                "color": "error",
+                "fontSize": "14px"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "user-growth-chart-card",
+      "type": "card",
+      "properties": {
+        "title": "User Growth",
+        "gridColumn": "1 / 9",
+        "height": "400px"
+      },
+      "children": [
+        {
+          "id": "user-growth-chart",
+          "type": "chart",
+          "binding": "userGrowthData",
+          "properties": {
+            "chartType": "line",
+            "xAxis": "date",
+            "yAxis": "users",
+            "smooth": true,
+            "showGrid": true,
+            "showTooltip": true,
+            "colors": ["#3b82f6"]
+          }
+        }
+      ]
+    },
+    {
+      "id": "revenue-by-category-card",
+      "type": "card",
+      "properties": {
+        "title": "Revenue by Category",
+        "gridColumn": "9 / -1",
+        "height": "400px"
+      },
+      "children": [
+        {
+          "id": "revenue-pie-chart",
+          "type": "chart",
+          "binding": "revenueByCategory",
+          "properties": {
+            "chartType": "pie",
+            "labelField": "category",
+            "valueField": "amount",
+            "showLegend": true,
+            "showTooltip": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "top-products-card",
+      "type": "card",
+      "properties": {
+        "title": "Top Products",
+        "gridColumn": "1 / -1"
+      },
+      "children": [
+        {
+          "id": "top-products-table",
+          "type": "table",
+          "binding": "topProducts",
+          "properties": {
+            "columns": [
+              {
+                "field": "name",
+                "header": "Product Name",
+                "sortable": true
+              },
+              {
+                "field": "sales",
+                "header": "Sales",
+                "sortable": true,
+                "format": "number"
+              },
+              {
+                "field": "revenue",
+                "header": "Revenue",
+                "sortable": true,
+                "format": "currency",
+                "currency": "USD"
+              }
+            ],
+            "pagination": true,
+            "pageSize": 10,
+            "striped": true,
+            "hoverable": true
+          }
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "id": "refresh-data",
+      "type": "api-call",
+      "label": "Refresh Data",
+      "properties": {
+        "method": "GET",
+        "url": "/api/analytics/dashboard",
+        "params": {
+          "startDate": "${dateRange.start}",
+          "endDate": "${dateRange.end}"
+        },
+        "onSuccess": {
+          "action": "update-data"
+        }
+      },
+      "validation": false
+    },
+    {
+      "id": "export-data",
+      "type": "custom",
+      "label": "Export Data",
+      "properties": {
+        "handler": "exportDashboardData",
+        "format": "csv"
+      }
+    }
+  ],
+  "styling": {
+    "theme": "default",
+    "customStyles": {
+      "card": "background: white; border-radius: 8px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);",
+      "metric-value": "font-size: 32px; font-weight: 600; color: #1a1a1a;",
+      "metric-label": "font-size: 14px; color: #6b7280; margin-bottom: 8px;"
+    }
+  }
+}

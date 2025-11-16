@@ -1,0 +1,429 @@
+{
+  "$schema": "../workflow-schema.json",
+  "id": "support-ticket-escalation",
+  "name": "Support Ticket with Escalation",
+  "version": "1.0.0",
+  "description": "Support ticket workflow with automatic escalation based on SLA and priority",
+  "metadata": {
+    "author": "support-team",
+    "created": "2024-01-15T10:00:00Z",
+    "tags": ["support", "escalation", "sla"]
+  },
+  "variables": {
+    "ticketId": {
+      "type": "string",
+      "required": true
+    },
+    "customerId": {
+      "type": "string",
+      "required": true
+    },
+    "priority": {
+      "type": "string",
+      "required": true,
+      "validation": {
+        "enum": ["low", "medium", "high", "critical"]
+      }
+    },
+    "category": {
+      "type": "string",
+      "required": true,
+      "validation": {
+        "enum": ["technical", "billing", "account", "general"]
+      }
+    },
+    "description": {
+      "type": "string",
+      "required": true
+    },
+    "assignedTo": {
+      "type": "string"
+    },
+    "escalationLevel": {
+      "type": "integer",
+      "default": 0
+    },
+    "resolved": {
+      "type": "boolean",
+      "default": false
+    },
+    "resolution": {
+      "type": "string"
+    },
+    "slaDeadline": {
+      "type": "datetime"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "type": "startEvent",
+      "name": "Ticket Created",
+      "properties": {
+        "trigger": "message",
+        "messageName": "TicketCreated"
+      }
+    },
+    {
+      "id": "calculate-sla",
+      "type": "scriptTask",
+      "name": "Calculate SLA Deadline",
+      "properties": {
+        "language": "kotlin",
+        "script": "val hours = when(execution.getVariable(\"priority\")) { \"critical\" -> 4, \"high\" -> 24, \"medium\" -> 72, else -> 168 }; execution.setVariable(\"slaDeadline\", LocalDateTime.now().plusHours(hours.toLong()))",
+        "resultVariable": "slaDeadline"
+      }
+    },
+    {
+      "id": "auto-assign",
+      "type": "serviceTask",
+      "name": "Auto-Assign to Agent",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/tickets/${ticketId}/assign",
+        "body": {
+          "category": "${category}",
+          "priority": "${priority}"
+        }
+      },
+      "output": {
+        "assignedTo": "${response.agentId}"
+      }
+    },
+    {
+      "id": "agent-work",
+      "type": "userTask",
+      "name": "Agent Works on Ticket",
+      "description": "Support agent investigates and resolves the ticket",
+      "properties": {
+        "assignee": "${assignedTo}",
+        "dueDate": "${slaDeadline}",
+        "priority": "${priority}",
+        "formKey": "ticket-resolution-form",
+        "formFields": [
+          {
+            "id": "status",
+            "type": "enum",
+            "label": "Status",
+            "options": ["in_progress", "waiting_customer", "resolved", "escalate"],
+            "required": true
+          },
+          {
+            "id": "resolution",
+            "type": "text",
+            "label": "Resolution Notes",
+            "multiline": true
+          },
+          {
+            "id": "timeSpent",
+            "type": "number",
+            "label": "Time Spent (minutes)"
+          }
+        ]
+      },
+      "input": {
+        "ticketId": "${ticketId}",
+        "customerId": "${customerId}",
+        "priority": "${priority}",
+        "category": "${category}",
+        "description": "${description}"
+      },
+      "output": {
+        "status": "${formData.status}",
+        "resolution": "${formData.resolution}",
+        "timeSpent": "${formData.timeSpent}"
+      },
+      "timeout": {
+        "duration": "${priority == 'critical' ? 'PT2H' : priority == 'high' ? 'PT12H' : 'PT48H'}",
+        "action": "escalate",
+        "escalateTo": "supervisor"
+      }
+    },
+    {
+      "id": "check-status",
+      "type": "exclusiveGateway",
+      "name": "Check Status",
+      "properties": {
+        "default": "edge-in-progress"
+      }
+    },
+    {
+      "id": "wait-for-customer",
+      "type": "timerIntermediateEvent",
+      "name": "Wait for Customer Response",
+      "properties": {
+        "timerType": "duration",
+        "timerValue": "P2D"
+      }
+    },
+    {
+      "id": "check-customer-response",
+      "type": "messageIntermediateEvent",
+      "name": "Customer Responded",
+      "properties": {
+        "direction": "catching",
+        "messageName": "CustomerResponse",
+        "correlationKey": "${ticketId}"
+      }
+    },
+    {
+      "id": "escalate-to-supervisor",
+      "type": "serviceTask",
+      "name": "Escalate to Supervisor",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/tickets/${ticketId}/escalate",
+        "body": {
+          "level": "${escalationLevel + 1}",
+          "reason": "SLA breach or agent escalation"
+        }
+      },
+      "output": {
+        "escalationLevel": "${escalationLevel + 1}",
+        "assignedTo": "${response.supervisorId}"
+      }
+    },
+    {
+      "id": "supervisor-review",
+      "type": "userTask",
+      "name": "Supervisor Review",
+      "description": "Supervisor reviews escalated ticket",
+      "properties": {
+        "assignee": "${assignedTo}",
+        "candidateGroups": ["supervisors"],
+        "dueDate": "${slaDeadline}",
+        "priority": "high",
+        "formKey": "supervisor-review-form",
+        "formFields": [
+          {
+            "id": "action",
+            "type": "enum",
+            "label": "Action",
+            "options": ["resolve", "escalate_further", "reassign"],
+            "required": true
+          },
+          {
+            "id": "resolution",
+            "type": "text",
+            "label": "Resolution/Notes",
+            "multiline": true,
+            "required": true
+          }
+        ]
+      },
+      "output": {
+        "supervisorAction": "${formData.action}",
+        "resolution": "${formData.resolution}"
+      },
+      "timeout": {
+        "duration": "PT4H",
+        "action": "escalate",
+        "escalateTo": "manager"
+      }
+    },
+    {
+      "id": "check-supervisor-action",
+      "type": "exclusiveGateway",
+      "name": "Check Supervisor Action"
+    },
+    {
+      "id": "escalate-to-manager",
+      "type": "serviceTask",
+      "name": "Escalate to Manager",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/tickets/${ticketId}/escalate",
+        "body": {
+          "level": "${escalationLevel + 1}",
+          "reason": "Supervisor escalation"
+        }
+      },
+      "output": {
+        "escalationLevel": "${escalationLevel + 1}",
+        "assignedTo": "${response.managerId}"
+      }
+    },
+    {
+      "id": "manager-resolution",
+      "type": "userTask",
+      "name": "Manager Resolution",
+      "description": "Manager handles critical escalation",
+      "properties": {
+        "assignee": "${assignedTo}",
+        "candidateGroups": ["managers"],
+        "priority": "critical",
+        "formKey": "manager-resolution-form"
+      },
+      "output": {
+        "resolved": "true",
+        "resolution": "${formData.resolution}"
+      }
+    },
+    {
+      "id": "close-ticket",
+      "type": "serviceTask",
+      "name": "Close Ticket",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/tickets/${ticketId}/close",
+        "body": {
+          "resolution": "${resolution}",
+          "escalationLevel": "${escalationLevel}"
+        }
+      }
+    },
+    {
+      "id": "send-satisfaction-survey",
+      "type": "serviceTask",
+      "name": "Send Satisfaction Survey",
+      "properties": {
+        "implementation": "http",
+        "method": "POST",
+        "url": "${apiBaseUrl}/surveys/send",
+        "body": {
+          "customerId": "${customerId}",
+          "ticketId": "${ticketId}",
+          "type": "satisfaction"
+        }
+      }
+    },
+    {
+      "id": "end",
+      "type": "endEvent",
+      "name": "Ticket Closed",
+      "properties": {
+        "result": "success"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-1",
+      "source": "start",
+      "target": "calculate-sla"
+    },
+    {
+      "id": "edge-2",
+      "source": "calculate-sla",
+      "target": "auto-assign"
+    },
+    {
+      "id": "edge-3",
+      "source": "auto-assign",
+      "target": "agent-work"
+    },
+    {
+      "id": "edge-4",
+      "source": "agent-work",
+      "target": "check-status"
+    },
+    {
+      "id": "edge-resolved",
+      "source": "check-status",
+      "target": "close-ticket",
+      "condition": "${status == 'resolved'}",
+      "name": "Resolved",
+      "priority": 1
+    },
+    {
+      "id": "edge-waiting",
+      "source": "check-status",
+      "target": "wait-for-customer",
+      "condition": "${status == 'waiting_customer'}",
+      "name": "Waiting for Customer",
+      "priority": 2
+    },
+    {
+      "id": "edge-escalate",
+      "source": "check-status",
+      "target": "escalate-to-supervisor",
+      "condition": "${status == 'escalate'}",
+      "name": "Escalate",
+      "priority": 3
+    },
+    {
+      "id": "edge-in-progress",
+      "source": "check-status",
+      "target": "agent-work",
+      "name": "Continue Working"
+    },
+    {
+      "id": "edge-5",
+      "source": "wait-for-customer",
+      "target": "check-customer-response"
+    },
+    {
+      "id": "edge-6",
+      "source": "check-customer-response",
+      "target": "agent-work"
+    },
+    {
+      "id": "edge-7",
+      "source": "escalate-to-supervisor",
+      "target": "supervisor-review"
+    },
+    {
+      "id": "edge-8",
+      "source": "supervisor-review",
+      "target": "check-supervisor-action"
+    },
+    {
+      "id": "edge-supervisor-resolve",
+      "source": "check-supervisor-action",
+      "target": "close-ticket",
+      "condition": "${supervisorAction == 'resolve'}",
+      "name": "Resolve",
+      "priority": 1
+    },
+    {
+      "id": "edge-supervisor-escalate",
+      "source": "check-supervisor-action",
+      "target": "escalate-to-manager",
+      "condition": "${supervisorAction == 'escalate_further'}",
+      "name": "Escalate Further",
+      "priority": 2
+    },
+    {
+      "id": "edge-supervisor-reassign",
+      "source": "check-supervisor-action",
+      "target": "auto-assign",
+      "condition": "${supervisorAction == 'reassign'}",
+      "name": "Reassign",
+      "priority": 3
+    },
+    {
+      "id": "edge-9",
+      "source": "escalate-to-manager",
+      "target": "manager-resolution"
+    },
+    {
+      "id": "edge-10",
+      "source": "manager-resolution",
+      "target": "close-ticket"
+    },
+    {
+      "id": "edge-11",
+      "source": "close-ticket",
+      "target": "send-satisfaction-survey"
+    },
+    {
+      "id": "edge-12",
+      "source": "send-satisfaction-survey",
+      "target": "end"
+    }
+  ],
+  "errorHandlers": [
+    {
+      "errorCode": "ASSIGNMENT_ERROR",
+      "action": "escalate"
+    },
+    {
+      "errorCode": "SLA_BREACH",
+      "action": "escalate"
+    }
+  ]
+}
