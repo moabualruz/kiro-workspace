@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "delete-old-logs",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "logs/"
+      },
+      "Expiration": {
+        "Days": 30
+      }
+    }
+  ]
+}

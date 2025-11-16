@@ -1,0 +1,33 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "AllowTenantAccess",
+      "Effect": "Allow",
+      "Principal": {"AWS": ["*"]},
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": ["arn:aws:s3:::BUCKET_NAME/*"],
+      "Condition": {
+        "StringEquals": {
+          "s3:x-amz-metadata-tenant-id": "${aws:userid}"
+        }
+      }
+    },
+    {
+      "Sid": "AllowListWithPrefix",
+      "Effect": "Allow",
+      "Principal": {"AWS": ["*"]},
+      "Action": ["s3:ListBucket"],
+      "Resource": ["arn:aws:s3:::BUCKET_NAME"],
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": ["${aws:userid}/*"]
+        }
+      }
+    }
+  ]
+}

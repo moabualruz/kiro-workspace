@@ -1,0 +1,11 @@
+{
+  "Rules": [
+    {
+      "ID": "cleanup-incomplete-uploads",
+      "Status": "Enabled",
+      "AbortIncompleteMultipartUpload": {
+        "DaysAfterInitiation": 7
+      }
+    }
+  ]
+}

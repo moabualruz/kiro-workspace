@@ -1,0 +1,14 @@
+{
+  "Rules": [
+    {
+      "ID": "cleanup-temp-files",
+      "Status": "Enabled",
+      "Filter": {
+        "Prefix": "temp/"
+      },
+      "Expiration": {
+        "Days": 7
+      }
+    }
+  ]
+}
