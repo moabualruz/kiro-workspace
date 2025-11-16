@@ -1,0 +1,212 @@
+groups:
+  - name: tenant_quota_alerts
+    interval: 1m
+    rules:
+      # API Request Quota Alerts
+      - alert: TenantAPIRequestQuotaExceeded
+        expr: |
+          (sum(tenant_api_requests_total) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_api_requests) by (tenant_id)) > 1.0
+        for: 5m
+        labels:
+          severity: critical
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has exceeded API request quota"
+          description: "Tenant {{ $labels.tenant_id }} has used {{ $value | humanizePercentage }} of API request quota"
+
+      - alert: TenantAPIRequestQuotaWarning
+        expr: |
+          (sum(tenant_api_requests_total) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_api_requests) by (tenant_id)) > 0.9
+        for: 10m
+        labels:
+          severity: warning
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} is approaching API request quota"
+          description: "Tenant {{ $labels.tenant_id }} has used {{ $value | humanizePercentage }} of API request quota"
+
+      # Storage Quota Alerts
+      - alert: TenantStorageQuotaExceeded
+        expr: |
+          (sum(tenant_storage_bytes) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_storage_bytes) by (tenant_id)) > 1.0
+        for: 5m
+        labels:
+          severity: critical
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has exceeded storage quota"
+          description: "Tenant {{ $labels.tenant_id }} has used {{ $value | humanizePercentage }} of storage quota"
+
+      - alert: TenantStorageQuotaWarning
+        expr: |
+          (sum(tenant_storage_bytes) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_storage_bytes) by (tenant_id)) > 0.85
+        for: 15m
+        labels:
+          severity: warning
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} is approaching storage quota"
+          description: "Tenant {{ $labels.tenant_id }} has used {{ $value | humanizePercentage }} of storage quota"
+
+      # User Quota Alerts
+      - alert: TenantUserQuotaExceeded
+        expr: |
+          (sum(tenant_active_users) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_users) by (tenant_id)) > 1.0
+        for: 5m
+        labels:
+          severity: critical
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has exceeded user quota"
+          description: "Tenant {{ $labels.tenant_id }} has {{ $value | humanize }} active users exceeding quota"
+
+      - alert: TenantUserQuotaWarning
+        expr: |
+          (sum(tenant_active_users) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_users) by (tenant_id)) > 0.9
+        for: 10m
+        labels:
+          severity: warning
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} is approaching user quota"
+          description: "Tenant {{ $labels.tenant_id }} has {{ $value | humanize }} active users approaching quota"
+
+      # Cost Quota Alerts
+      - alert: TenantCostQuotaExceeded
+        expr: |
+          (sum(rate(tenant_cost_total[1h])) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_monthly_cost) by (tenant_id)) > 1.0
+        for: 5m
+        labels:
+          severity: critical
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has exceeded monthly cost quota"
+          description: "Tenant {{ $labels.tenant_id }} is spending at {{ $value | humanizePercentage }} of monthly cost quota"
+
+      - alert: TenantCostQuotaWarning
+        expr: |
+          (sum(rate(tenant_cost_total[1h])) by (tenant_id) / 
+           on(tenant_id) group_left() 
+           sum(tenant_quota_monthly_cost) by (tenant_id)) > 0.8
+        for: 15m
+        labels:
+          severity: warning
+          category: quota
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} is approaching monthly cost quota"
+          description: "Tenant {{ $labels.tenant_id }} is spending at {{ $value | humanizePercentage }} of monthly cost quota"
+
+  - name: tenant_anomaly_alerts
+    interval: 5m
+    rules:
+      # Anomaly Detection Alerts
+      - alert: TenantHighAnomalyScore
+        expr: sum(tenant_anomaly_score) by (tenant_id) > 80
+        for: 10m
+        labels:
+          severity: warning
+          category: anomaly
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has high anomaly score"
+          description: "Tenant {{ $labels.tenant_id }} anomaly score is {{ $value }}/100, indicating unusual activity"
+
+      - alert: TenantCriticalAnomalyScore
+        expr: sum(tenant_anomaly_score) by (tenant_id) > 95
+        for: 5m
+        labels:
+          severity: critical
+          category: anomaly
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has critical anomaly score"
+          description: "Tenant {{ $labels.tenant_id }} anomaly score is {{ $value }}/100, immediate investigation required"
+
+      # Spike Detection
+      - alert: TenantAPIRequestSpike
+        expr: |
+          (sum(rate(tenant_api_requests_total[5m])) by (tenant_id) / 
+           avg_over_time((sum(rate(tenant_api_requests_total[5m])) by (tenant_id))[1h:5m])) > 3
+        for: 5m
+        labels:
+          severity: warning
+          category: spike
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has API request spike"
+          description: "Tenant {{ $labels.tenant_id }} API request rate is {{ $value | humanize }}x normal"
+
+      - alert: TenantStorageSpike
+        expr: |
+          (sum(tenant_storage_bytes) by (tenant_id) / 
+           avg_over_time((sum(tenant_storage_bytes) by (tenant_id))[1d:1h])) > 2
+        for: 10m
+        labels:
+          severity: warning
+          category: spike
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has storage spike"
+          description: "Tenant {{ $labels.tenant_id }} storage usage is {{ $value | humanize }}x normal"
+
+      - alert: TenantCostSpike
+        expr: |
+          (sum(rate(tenant_cost_total[1h])) by (tenant_id) / 
+           avg_over_time((sum(rate(tenant_cost_total[1h])) by (tenant_id))[7d:1h])) > 2.5
+        for: 15m
+        labels:
+          severity: warning
+          category: spike
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has cost spike"
+          description: "Tenant {{ $labels.tenant_id }} cost rate is {{ $value | humanize }}x normal"
+
+  - name: tenant_usage_trends
+    interval: 1h
+    rules:
+      # Trend Alerts
+      - alert: TenantStorageGrowthCritical
+        expr: |
+          (sum(increase(tenant_storage_bytes[7d])) by (tenant_id) / 
+           sum(increase(tenant_storage_bytes[7d] offset 7d)) by (tenant_id)) > 2
+        for: 1h
+        labels:
+          severity: warning
+          category: trend
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has critical storage growth"
+          description: "Tenant {{ $labels.tenant_id }} storage doubled week-over-week"
+
+      - alert: TenantCostGrowthCritical
+        expr: |
+          (sum(increase(tenant_cost_total[7d])) by (tenant_id) / 
+           sum(increase(tenant_cost_total[7d] offset 7d)) by (tenant_id)) > 1.5
+        for: 1h
+        labels:
+          severity: warning
+          category: trend
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has critical cost growth"
+          description: "Tenant {{ $labels.tenant_id }} cost increased 50% week-over-week"
+
+      - alert: TenantAPIRequestGrowthCritical
+        expr: |
+          (sum(increase(tenant_api_requests_total[7d])) by (tenant_id) / 
+           sum(increase(tenant_api_requests_total[7d] offset 7d)) by (tenant_id)) > 2
+        for: 1h
+        labels:
+          severity: info
+          category: trend
+        annotations:
+          summary: "Tenant {{ $labels.tenant_id }} has high API request growth"
+          description: "Tenant {{ $labels.tenant_id }} API requests doubled week-over-week"

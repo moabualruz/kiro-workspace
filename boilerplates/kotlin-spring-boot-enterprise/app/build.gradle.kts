@@ -11,6 +11,8 @@ dependencies {
     implementation(project(":modules:shared"))
     implementation(project(":modules:identity"))
     implementation(project(":modules:orders"))
+    implementation(project(":modules:web3"))
+    implementation(project(":modules:real-time"))
     
     // Spring Boot
     implementation("org.springframework.boot:spring-boot-starter-web")

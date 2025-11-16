@@ -1,0 +1,21 @@
+name: real_time_chat
+description: Real-time chat feature package
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  real_time:
+    path: ../../core/real_time
+  
+  logger: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter

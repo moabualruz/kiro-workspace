@@ -1,0 +1,172 @@
+# Product Domain GraphQL Schema Template
+# For e-commerce and product management systems
+
+scalar DateTime
+scalar Money
+scalar JSON
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  INACTIVE
+  ARCHIVED
+}
+
+enum ProductCategory {
+  ELECTRONICS
+  CLOTHING
+  BOOKS
+  HOME
+  SPORTS
+  OTHER
+}
+
+type Product {
+  id: ID!
+  sku: String!
+  name: String!
+  description: String!
+  category: ProductCategory!
+  status: ProductStatus!
+  price: Money!
+  originalPrice: Money
+  discount: Float
+  inventory: Int!
+  images: [String!]!
+  attributes: JSON
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  tenantId: String!
+}
+
+type ProductVariant {
+  id: ID!
+  productId: ID!
+  sku: String!
+  name: String!
+  price: Money!
+  inventory: Int!
+  attributes: JSON
+}
+
+type ProductConnection {
+  edges: [ProductEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type ProductEdge {
+  cursor: String!
+  node: Product!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type CreateProductPayload {
+  product: Product
+  errors: [ProductError!]!
+  success: Boolean!
+}
+
+type UpdateProductPayload {
+  product: Product
+  errors: [ProductError!]!
+  success: Boolean!
+}
+
+type DeleteProductPayload {
+  success: Boolean!
+  errors: [ProductError!]!
+}
+
+type ProductError {
+  message: String!
+  code: String!
+  field: String
+}
+
+input CreateProductInput {
+  sku: String!
+  name: String!
+  description: String!
+  category: ProductCategory!
+  price: String!
+  originalPrice: String
+  inventory: Int!
+  images: [String!]
+  attributes: JSON
+}
+
+input UpdateProductInput {
+  name: String
+  description: String
+  category: ProductCategory
+  price: String
+  originalPrice: String
+  inventory: Int
+  status: ProductStatus
+  images: [String!]
+  attributes: JSON
+}
+
+input ProductFilterInput {
+  category: ProductCategory
+  status: ProductStatus
+  minPrice: String
+  maxPrice: String
+  search: String
+}
+
+type Query {
+  # Get product by ID
+  product(id: ID!): Product
+
+  # List products with pagination and filtering
+  products(
+    first: Int
+    after: String
+    filter: ProductFilterInput
+  ): ProductConnection!
+
+  # Search products
+  searchProducts(query: String!, first: Int, after: String): ProductConnection!
+
+  # Get product by SKU
+  productBySku(sku: String!): Product
+
+  # Get variants for a product
+  productVariants(productId: ID!): [ProductVariant!]!
+}
+
+type Mutation {
+  # Create new product
+  createProduct(input: CreateProductInput!): CreateProductPayload!
+
+  # Update product
+  updateProduct(id: ID!, input: UpdateProductInput!): UpdateProductPayload!
+
+  # Delete product
+  deleteProduct(id: ID!): DeleteProductPayload!
+
+  # Update inventory
+  updateInventory(id: ID!, quantity: Int!): UpdateProductPayload!
+
+  # Create product variant
+  createVariant(productId: ID!, input: JSON!): CreateProductPayload!
+
+  # Bulk update products
+  bulkUpdateProducts(updates: [JSON!]!): CreateProductPayload!
+}
+
+type Subscription {
+  # Subscribe to product updates
+  productUpdated(id: ID!): Product!
+
+  # Subscribe to inventory changes
+  inventoryChanged(id: ID!): Product!
+}

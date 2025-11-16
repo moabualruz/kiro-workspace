@@ -1,0 +1,58 @@
+# Web3 Configuration Profile
+# Use with: spring.profiles.active=web3
+
+app:
+  web3-mode: ${WEB3_MODE:hybrid}  # web2 | web3 | hybrid
+
+web3:
+  enabled: ${app.web3-mode != 'web2'}
+  
+  networks:
+    ethereum:
+      rpc-url: ${ETHEREUM_RPC_URL:https://eth-mainnet.g.alchemy.com/v2/demo}
+      chain-id: 1
+    
+    polygon:
+      rpc-url: ${POLYGON_RPC_URL:https://polygon-mainnet.g.alchemy.com/v2/demo}
+      chain-id: 137
+    
+    arbitrum:
+      rpc-url: ${ARBITRUM_RPC_URL:https://arb-mainnet.g.alchemy.com/v2/demo}
+      chain-id: 42161
+    
+    base:
+      rpc-url: ${BASE_RPC_URL:https://base-mainnet.g.alchemy.com/v2/demo}
+      chain-id: 8453
+    
+    optimism:
+      rpc-url: ${OPTIMISM_RPC_URL:https://opt-mainnet.g.alchemy.com/v2/demo}
+      chain-id: 10
+  
+  # Smart contract addresses (update with your deployed contracts)
+  contracts:
+    my-token:
+      address: ${MY_TOKEN_ADDRESS:0x0000000000000000000000000000000000000000}
+      abi-path: classpath:contracts/MyToken.json
+    
+    my-nft:
+      address: ${MY_NFT_ADDRESS:0x0000000000000000000000000000000000000000}
+      abi-path: classpath:contracts/MyNFT.json
+  
+  # IPFS configuration (optional, for decentralized storage)
+  ipfs:
+    gateway: ${IPFS_GATEWAY:https://ipfs.io/ipfs/}
+    api-url: ${IPFS_API_URL:https://api.pinata.cloud}
+    api-key: ${IPFS_API_KEY:}
+
+# Feature flags per mode
+features:
+  email-auth: ${app.web3-mode != 'web3'}      # Disabled in Web3 mode
+  wallet-auth: ${app.web3-mode != 'web2'}     # Disabled in Web2 mode
+  crypto-payments: ${app.web3-mode != 'web2'} # Disabled in Web2 mode
+  nft-features: ${app.web3-mode != 'web2'}    # Disabled in Web2 mode
+
+# Logging
+logging:
+  level:
+    com.example.web3: DEBUG
+    org.web3j: INFO

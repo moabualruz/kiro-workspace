@@ -4,4 +4,7 @@ rootProject.name = "enterprise-app"
 include("modules:shared")
 include("modules:identity")
 include("modules:orders")
+include("modules:web3")
+include("modules:tenant-management")
+include("modules:real-time")
 include("app")

@@ -1,0 +1,168 @@
+# User Domain GraphQL Schema Template
+# Replace {{TENANT_ID}} with your tenant context variable
+# Customize field names and types for your domain
+
+scalar DateTime
+scalar JSON
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  USER
+  GUEST
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  PENDING_VERIFICATION
+}
+
+type User {
+  id: ID!
+  email: String!
+  firstName: String!
+  lastName: String!
+  displayName: String!
+  avatar: String
+  role: UserRole!
+  status: UserStatus!
+  emailVerified: Boolean!
+  lastLoginAt: DateTime
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  tenantId: String!
+}
+
+type UserProfile {
+  user: User!
+  bio: String
+  phone: String
+  location: String
+  website: String
+  preferences: JSON
+}
+
+type UserConnection {
+  edges: [UserEdge!]!
+  pageInfo: PageInfo!
+  totalCount: Int!
+}
+
+type UserEdge {
+  cursor: String!
+  node: User!
+}
+
+type PageInfo {
+  hasNextPage: Boolean!
+  hasPreviousPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type AuthPayload {
+  user: User!
+  token: String!
+  refreshToken: String!
+  expiresIn: Int!
+}
+
+type CreateUserPayload {
+  user: User
+  errors: [UserError!]!
+  success: Boolean!
+}
+
+type UpdateUserPayload {
+  user: User
+  errors: [UserError!]!
+  success: Boolean!
+}
+
+type DeleteUserPayload {
+  success: Boolean!
+  errors: [UserError!]!
+}
+
+type UserError {
+  message: String!
+  code: String!
+  field: String
+}
+
+input CreateUserInput {
+  email: String!
+  firstName: String!
+  lastName: String!
+  password: String!
+  role: UserRole
+}
+
+input UpdateUserInput {
+  firstName: String
+  lastName: String
+  displayName: String
+  avatar: String
+  role: UserRole
+  status: UserStatus
+}
+
+input UserFilterInput {
+  status: UserStatus
+  role: UserRole
+  search: String
+}
+
+type Query {
+  # Get current authenticated user
+  me: User
+
+  # Get user by ID
+  user(id: ID!): User
+
+  # List users with pagination and filtering
+  users(
+    first: Int
+    after: String
+    filter: UserFilterInput
+  ): UserConnection!
+
+  # Search users
+  searchUsers(query: String!, first: Int, after: String): UserConnection!
+}
+
+type Mutation {
+  # Create new user
+  createUser(input: CreateUserInput!): CreateUserPayload!
+
+  # Update user
+  updateUser(id: ID!, input: UpdateUserInput!): UpdateUserPayload!
+
+  # Delete user
+  deleteUser(id: ID!): DeleteUserPayload!
+
+  # Change password
+  changePassword(oldPassword: String!, newPassword: String!): CreateUserPayload!
+
+  # Request email verification
+  requestEmailVerification(email: String!): CreateUserPayload!
+
+  # Verify email with token
+  verifyEmail(token: String!): CreateUserPayload!
+
+  # Request password reset
+  requestPasswordReset(email: String!): CreateUserPayload!
+
+  # Reset password with token
+  resetPassword(token: String!, newPassword: String!): CreateUserPayload!
+}
+
+type Subscription {
+  # Subscribe to user updates
+  userUpdated(id: ID!): User!
+
+  # Subscribe to user status changes
+  userStatusChanged(id: ID!): User!
+}

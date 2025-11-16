@@ -1,0 +1,295 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "liveNow": false,
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "tooltip": false,
+              "viz": false,
+              "legend": false
+            }
+          },
+          "mappings": [],
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "pieType": "pie",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "expr": "sum(tenant_cost_total{tenant_id=~\"$tenant_id\"}) by (tenant_id)",
+          "refId": "A",
+          "legendFormat": "{{tenant_id}}"
+        }
+      ],
+      "title": "Total Cost by Tenant",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "hideFrom": {
+              "tooltip": false,
+              "viz": false,
+              "legend": false
+            }
+          },
+          "mappings": [],
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "pieType": "pie",
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "expr": "sum(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"compute\"}) by (tenant_id)",
+          "refId": "A",
+          "legendFormat": "{{tenant_id}} - Compute"
+        },
+        {
+          "expr": "sum(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"storage\"}) by (tenant_id)",
+          "refId": "B",
+          "legendFormat": "{{tenant_id}} - Storage"
+        },
+        {
+          "expr": "sum(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"network\"}) by (tenant_id)",
+          "refId": "C",
+          "legendFormat": "{{tenant_id}} - Network"
+        },
+        {
+          "expr": "sum(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"database\"}) by (tenant_id)",
+          "refId": "D",
+          "legendFormat": "{{tenant_id}} - Database"
+        }
+      ],
+      "title": "Cost Breakdown by Category",
+      "type": "piechart"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "prometheus"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "axisCenteredZero": false,
+            "axisColorMode": "text",
+            "axisLabel": "",
+            "axisPlacement": "auto",
+            "barAlignment": 0,
+            "drawStyle": "bars",
+            "fillOpacity": 100,
+            "gradientMode": "none",
+            "hideFrom": {
+              "tooltip": false,
+              "viz": false,
+              "legend": false
+            },
+            "lineInterpolation": "linear",
+            "lineWidth": 1,
+            "pointSize": 5,
+            "scaleDistribution": {
+              "type": "linear"
+            },
+            "showPoints": "never",
+            "spanNulls": false,
+            "stacking": {
+              "group": "A",
+              "mode": "normal"
+            },
+            "thresholdsStyle": {
+              "mode": "off"
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "currencyUSD"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 8
+      },
+      "id": 4,
+      "options": {
+        "legend": {
+          "calcs": [],
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "single",
+          "sort": "none"
+        }
+      },
+      "targets": [
+        {
+          "expr": "sum(rate(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"compute\"}[1h])) by (tenant_id) * 3600",
+          "refId": "A",
+          "legendFormat": "{{tenant_id}} - Compute"
+        },
+        {
+          "expr": "sum(rate(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"storage\"}[1h])) by (tenant_id) * 3600",
+          "refId": "B",
+          "legendFormat": "{{tenant_id}} - Storage"
+        },
+        {
+          "expr": "sum(rate(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"network\"}[1h])) by (tenant_id) * 3600",
+          "refId": "C",
+          "legendFormat": "{{tenant_id}} - Network"
+        },
+        {
+          "expr": "sum(rate(tenant_cost_by_category{tenant_id=~\"$tenant_id\", category=\"database\"}[1h])) by (tenant_id) * 3600",
+          "refId": "D",
+          "legendFormat": "{{tenant_id}} - Database"
+        }
+      ],
+      "title": "Hourly Cost Trend by Category",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "1m",
+  "schemaVersion": 38,
+  "style": "dark",
+  "tags": [
+    "tenant",
+    "cost",
+    "billing"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": ".*",
+          "value": ".*"
+        },
+        "datasource": {
+          "type": "prometheus",
+          "uid": "prometheus"
+        },
+        "definition": "label_values(tenant_cost_total, tenant_id)",
+        "description": null,
+        "error": null,
+        "hide": 0,
+        "includeAll": true,
+        "label": "Tenant",
+        "multi": true,
+        "name": "tenant_id",
+        "options": [],
+        "query": {
+          "query": "label_values(tenant_cost_total, tenant_id)",
+          "refId": "StandardVariableQuery"
+        },
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 0,
+        "tagValuesQuery": "",
+        "tagsQuery": "",
+        "type": "query",
+        "useTags": false
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30d",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Cost Breakdown Dashboard",
+  "uid": "cost-breakdown",
+  "version": 1,
+  "weekStart": ""
+}

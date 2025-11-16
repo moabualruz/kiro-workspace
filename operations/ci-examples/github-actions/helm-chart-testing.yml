@@ -1,0 +1,330 @@
+# Helm Chart Testing Workflow
+# This workflow demonstrates best practices for testing Helm charts
+
+name: Helm Chart Testing
+
+on:
+  push:
+    branches: [ main, develop ]
+    paths:
+      - 'helm/charts/**'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'helm/charts/**'
+
+jobs:
+  # Lint Helm charts
+  lint:
+    name: Lint Helm Charts
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Add Helm repositories
+      run: |
+        helm repo add stable https://charts.helm.sh/stable
+        helm repo add bitnami https://charts.bitnami.com/bitnami
+        helm repo update
+    
+    - name: Lint all Helm charts
+      run: |
+        for chart in helm/charts/*/; do
+          echo "Linting $chart"
+          helm lint "$chart" --strict
+        done
+    
+    - name: Validate chart templates
+      run: |
+        for chart in helm/charts/*/; do
+          echo "Validating templates in $chart"
+          helm template test "$chart" \
+            --values "$chart/values.yaml" > /dev/null
+        done
+
+  # Chart testing with ct
+  chart-testing:
+    name: Chart Testing (ct)
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Set up chart-testing
+      uses: helm/chart-testing-action@v2.6.1
+    
+    - name: Add Helm repositories
+      run: |
+        helm repo add stable https://charts.helm.sh/stable
+        helm repo add bitnami https://charts.bitnami.com/bitnami
+        helm repo update
+    
+    - name: List changed charts
+      id: list-changed
+      run: |
+        changed=$(ct list-changed --target-branch main)
+        if [[ -n "$changed" ]]; then
+          echo "changed=true" >> $GITHUB_OUTPUT
+          echo "charts=$changed" >> $GITHUB_OUTPUT
+        fi
+    
+    - name: Lint changed charts
+      run: ct lint --target-branch main
+    
+    - name: Create kind cluster
+      uses: helm/kind-action@v1.7.0
+      if: steps.list-changed.outputs.changed == 'true'
+    
+    - name: Test changed charts
+      run: ct install --target-branch main
+
+  # Unit tests with helm-unittest
+  unit-tests:
+    name: Unit Tests (helm-unittest)
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Install helm-unittest plugin
+      run: helm plugin install https://github.com/helm-unittest/helm-unittest
+    
+    - name: Run unit tests
+      run: |
+        for chart in helm/charts/*/; do
+          echo "Testing $chart"
+          helm unittest "$chart" -t 'tests/**/*.yaml'
+        done
+
+  # Security scanning
+  security-scan:
+    name: Security Scanning
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Check for hardcoded secrets
+      run: |
+        echo "Scanning for hardcoded secrets..."
+        
+        # Check for common secret patterns
+        if grep -r "password:" helm/charts/ | grep -v "^Binary"; then
+          echo "Error: Hardcoded passwords found!"
+          exit 1
+        fi
+        
+        if grep -r "apiKey:" helm/charts/ | grep -v "^Binary"; then
+          echo "Error: Hardcoded API keys found!"
+          exit 1
+        fi
+        
+        if grep -r "secret:" helm/charts/ | grep -v "^Binary"; then
+          echo "Error: Hardcoded secrets found!"
+          exit 1
+        fi
+        
+        echo "No hardcoded secrets detected!"
+    
+    - name: Validate RBAC configurations
+      run: |
+        echo "Validating RBAC configurations..."
+        
+        for chart in helm/charts/*/; do
+          echo "Checking RBAC in $chart"
+          helm template test "$chart" | \
+            grep -E "kind: (Role|ClusterRole|RoleBinding|ClusterRoleBinding)" || true
+        done
+
+  # Validate values schemas
+  validate-values:
+    name: Validate Values Schemas
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Validate values against schema
+      run: |
+        for chart in helm/charts/*/; do
+          if [ -f "$chart/values.schema.json" ]; then
+            echo "Validating $chart values against schema"
+            helm template test "$chart" \
+              --values "$chart/values.yaml" > /dev/null
+          fi
+        done
+
+  # Test with different value combinations
+  test-values:
+    name: Test Value Combinations
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Test with production values
+      run: |
+        for chart in helm/charts/*/; do
+          if [ -f "$chart/values-prod.yaml" ]; then
+            echo "Testing $chart with production values"
+            helm template test "$chart" \
+              --values "$chart/values.yaml" \
+              --values "$chart/values-prod.yaml" > /dev/null
+          fi
+        done
+    
+    - name: Test with staging values
+      run: |
+        for chart in helm/charts/*/; do
+          if [ -f "$chart/values-staging.yaml" ]; then
+            echo "Testing $chart with staging values"
+            helm template test "$chart" \
+              --values "$chart/values.yaml" \
+              --values "$chart/values-staging.yaml" > /dev/null
+          fi
+        done
+
+  # Generate documentation
+  docs:
+    name: Generate Documentation
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Install helm-docs
+      run: |
+        curl -L https://github.com/norwoodj/helm-docs/releases/download/v1.11.0/helm-docs_linux_amd64.tar.gz | tar xz
+        sudo mv helm-docs /usr/local/bin/
+    
+    - name: Generate chart documentation
+      run: |
+        for chart in helm/charts/*/; do
+          echo "Generating docs for $chart"
+          helm-docs -c "$chart"
+        done
+    
+    - name: Check if docs are up to date
+      run: |
+        git diff --exit-code helm/charts/*/README.md || \
+          (echo "Chart documentation is out of date. Run helm-docs to update." && exit 1)
+
+  # Publish charts (on main branch only)
+  publish:
+    name: Publish Charts
+    runs-on: ubuntu-latest
+    needs: [lint, chart-testing, unit-tests, security-scan]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+    
+    - name: Set up Helm
+      uses: azure/setup-helm@v3
+      with:
+        version: 'v3.13.0'
+    
+    - name: Configure Git
+      run: |
+        git config user.name "GitHub Actions"
+        git config user.email "actions@github.com"
+    
+    - name: Add Helm repository
+      run: |
+        helm repo add stable https://charts.helm.sh/stable
+        helm repo update
+    
+    - name: Package and publish charts
+      run: |
+        mkdir -p helm-repo
+        
+        for chart in helm/charts/*/; do
+          echo "Packaging $chart"
+          helm package "$chart" -d helm-repo/
+        done
+        
+        # Update index
+        helm repo index helm-repo/ --url https://charts.example.com/
+    
+    - name: Upload to chart repository
+      run: |
+        # This depends on your chart repository setup
+        # Example: upload to S3, GitHub Pages, or Helm Hub
+        echo "Publishing charts to repository..."
+
+  # Notify on completion
+  notify:
+    name: Notify
+    runs-on: ubuntu-latest
+    needs: [lint, chart-testing, unit-tests, security-scan]
+    if: always()
+    
+    steps:
+    - name: Determine status
+      id: status
+      run: |
+        if [ "${{ needs.lint.result }}" = "failure" ] || \
+           [ "${{ needs.chart-testing.result }}" = "failure" ] || \
+           [ "${{ needs.unit-tests.result }}" = "failure" ] || \
+           [ "${{ needs.security-scan.result }}" = "failure" ]; then
+          echo "status=failure" >> $GITHUB_OUTPUT
+          echo "color=danger" >> $GITHUB_OUTPUT
+          echo "message=Helm chart testing failed! ❌" >> $GITHUB_OUTPUT
+        else
+          echo "status=success" >> $GITHUB_OUTPUT
+          echo "color=good" >> $GITHUB_OUTPUT
+          echo "message=Helm chart testing passed! ✅" >> $GITHUB_OUTPUT
+        fi
+    
+    - name: Notify Slack
+      uses: rtCamp/action-slack-notify@v2
+      env:
+        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+        SLACK_MESSAGE: ${{ steps.status.outputs.message }}
+        SLACK_COLOR: ${{ steps.status.outputs.color }}
+        SLACK_TITLE: Helm Chart Testing Status

@@ -1,0 +1,66 @@
+# Real-Time Communication Configuration
+
+spring:
+  websocket:
+    enabled: true
+    heartbeat: 15000  # 15 seconds
+    
+  redis:
+    host: localhost
+    port: 6379
+    timeout: 2000ms
+    jedis:
+      pool:
+        max-active: 20
+        max-idle: 10
+        min-idle: 5
+
+grpc:
+  server:
+    port: 9090
+    enable-keep-alive: true
+    keep-alive-time: 30s
+    keep-alive-timeout: 5s
+    max-concurrent-streams: 100
+    max-inbound-message-size: 4194304  # 4MB
+
+# Real-Time Module Configuration
+realtime:
+  ratelimit:
+    connection:
+      capacity: 10
+      duration: 1m
+    message:
+      capacity: 100
+      duration: 1m
+    broadcast:
+      capacity: 5
+      duration: 1m
+  
+  websocket:
+    max-connections-per-tenant: 1000
+    connection-timeout: 300000  # 5 minutes
+    heartbeat-interval: 15000   # 15 seconds
+  
+  sse:
+    max-emitters-per-tenant: 500
+    emitter-timeout: 300000  # 5 minutes
+    reconnect-time: 5000     # 5 seconds
+  
+  grpc:
+    max-streams-per-tenant: 100
+    stream-timeout: 600000   # 10 minutes
+
+# Observability
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,metrics,prometheus
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+    tags:
+      application: enterprise-app
+      module: real-time

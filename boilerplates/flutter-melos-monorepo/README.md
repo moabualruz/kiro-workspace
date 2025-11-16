@@ -9,6 +9,7 @@ A production-ready Flutter monorepo managed with Melos, featuring Material 3 the
 - 📱 **Cross-Platform** - Web, mobile (iOS/Android), and desktop (Windows/macOS/Linux)
 - 🔄 **Offline-First** - SQLite with drift for local storage and sync queues
 - 🔐 **OAuth2 PKCE Authentication** - Secure authentication for public clients
+- 🌐 **Web3 Integration** - WalletConnect v2, wallet signatures, and blockchain interaction
 - 🎨 **White-Label Theming** - Runtime branding configuration
 - 🌍 **Internationalization** - ARB localization with l10n generation
 - 📊 **Observability** - OpenTelemetry and Sentry integration
@@ -28,7 +29,8 @@ flutter-monorepo/
 │   │   ├── auth/                # OAuth2 PKCE authentication
 │   │   ├── storage/             # Drift (SQLite) offline storage
 │   │   ├── models/              # Shared data models
-│   │   └── ui_kit/              # Material 3 UI components & theming
+│   │   ├── ui_kit/              # Material 3 UI components & theming
+│   │   └── web3/                # Web3 integration (WalletConnect, blockchain)
 │   ├── features/                # Feature packages (domain-specific)
 │   │   ├── dashboard/
 │   │   ├── settings/
@@ -68,6 +70,14 @@ flutter-monorepo/
 - **Design Tokens**: Consistent spacing, sizing, and elevation
 - **White-Label Theming**: Runtime brand configuration
 - **Reusable Widgets**: Buttons, cards, inputs, and more
+
+#### web3
+- **WalletConnect v2**: Connect to MetaMask, Trust Wallet, Coinbase Wallet
+- **Wallet Signatures**: Sign messages for authentication
+- **Transaction Signing**: Send transactions to blockchain
+- **Balance & NFT Display**: Show wallet assets
+- **Hybrid Authentication**: Support Web2 and Web3 auth modes
+- **Wallet Adapters**: Extensible adapter pattern for wallet support
 
 ## Getting Started
 
@@ -464,6 +474,61 @@ OpenTelemetry support can be added for distributed tracing:
 dependencies:
   opentelemetry: ^0.18.0
 ```
+
+## Web3 Integration
+
+### Wallet Connection
+
+```dart
+import 'package:web3/web3.dart';
+
+// Connect wallet
+final walletService = ref.read(walletServiceProvider);
+final connection = await walletService.connectWallet(
+  walletType: WalletType.metaMask,
+);
+
+// Get balance
+final balance = await walletService.getWalletBalanceInEther(
+  connection.address,
+);
+```
+
+### Wallet Authentication
+
+```dart
+// Sign message for authentication
+final message = 'Sign to login: ${DateTime.now().millisecondsSinceEpoch}';
+final signature = await walletService.signMessage(message);
+
+// Verify on backend and issue JWT token
+```
+
+### UI Components
+
+```dart
+// Connect button with wallet selection
+WalletConnectButton(
+  onConnected: () => print('Connected'),
+  onError: () => print('Error'),
+)
+
+// Display balance
+WalletBalanceWidget()
+
+// Display NFTs
+NFTGalleryWidget(crossAxisCount: 2)
+```
+
+### Hybrid Authentication
+
+Support both traditional (email/password) and Web3 (wallet) authentication:
+
+```dart
+final authMode = AuthMode.hybrid; // web2, web3, or hybrid
+```
+
+For detailed Web3 integration guide, see [WEB3-INTEGRATION.md](WEB3-INTEGRATION.md).
 
 ## Multi-Tenant Support
 
