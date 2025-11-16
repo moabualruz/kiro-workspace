@@ -338,7 +338,11 @@ This document outlines the implementation tasks for enhancing the workspace with
   - Create lifecycle-examples/ with lifecycle configuration examples
   - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 7.10_
 
-- [ ] 14. Create white-labeling and theming best practices at `best-practices/white-labeling/`
+- [x] 14. Create white-labeling and theming best practices at `best-practices/white-labeling/`
+
+
+
+
   - **Research**: Search for latest white-labeling patterns, runtime theme configuration, and multi-tenant branding strategies
   - **Research**: Look up current Flutter theme switching implementations, Material 3 theming, and design token systems
   - **Research**: Find recent CSS custom properties patterns, design token standards, and component theming approaches
@@ -358,6 +362,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 
 ## Phase 8: Contract Testing + API Versioning
 
+
 - [ ] 15. Create contract testing templates at `templates/infrastructure/contract-testing/`
   - **Research**: Search for latest Pact consumer-driven contract testing patterns and best practices
   - **Research**: Look up current Spring Cloud Contract patterns, provider test strategies, and stub generation
@@ -373,6 +378,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7_
 
 - [ ] 16. Create API versioning and deprecation best practices at `best-practices/api-design/`
+
   - **Research**: Search for latest API versioning strategies, semantic versioning best practices, and deprecation patterns
   - **Research**: Look up current URL-based vs header-based versioning trade-offs and industry standards
   - **Research**: Find recent API deprecation communication strategies, sunset policies, and migration guides
@@ -390,6 +396,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 ## Phase 9: Kubernetes + Database Migrations
 
 - [ ] 17. Create Kubernetes and Helm deployment operations at `operations/kubernetes/`
+
   - **Research**: Search for latest Helm 3 best practices, chart structure patterns, and templating strategies
   - **Research**: Look up current Kubernetes multi-tenancy patterns, namespace isolation, and resource quotas
   - **Research**: Find recent ConfigMaps/Secrets management patterns, external secrets operators, and sealed secrets
@@ -408,6 +415,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9, 14.10_
 
 - [ ] 18. Create database migration strategies operations at `knowledge-base/databases/migrations/`
+
   - **Research**: Search for latest Flyway best practices, multi-tenant migration patterns, and versioning strategies
   - **Research**: Look up current Liquibase patterns, changeset management, and rollback strategies
   - **Research**: Find recent zero-downtime migration techniques, expand-contract pattern, and blue-green database deployments
@@ -425,6 +433,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 ## Phase 10: GraphQL + Event Sourcing
 
 - [ ] 19. Create GraphQL persisted queries patterns at `best-practices/api-design/graphql/`
+
   - **Research**: Search for latest GraphQL persisted queries implementations, APQ patterns, and security best practices
   - **Research**: Look up current query complexity analysis tools, cost calculation, and rate limiting strategies
   - **Research**: Find recent GraphQL federation patterns, schema stitching, and persisted query coordination
@@ -439,6 +448,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8_
 
 - [ ] 20. Create event sourcing and CQRS patterns knowledge base at `knowledge-base/architecture/event-sourcing/`
+
   - **Research**: Search for latest event sourcing patterns, event store implementations, and best practices
   - **Research**: Look up current CQRS patterns, command/query separation strategies, and eventual consistency handling
   - **Research**: Find recent snapshot strategies, projection rebuilding techniques, and performance optimization
@@ -458,6 +468,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 ## Phase 11: Microservices Patterns + Monolith Mode Documentation
 
 - [ ] 21. Create microservices communication patterns best practices at `knowledge-base/architecture/microservices/`
+
   - **Research**: Search for latest microservices communication patterns, synchronous vs asynchronous trade-offs
   - **Research**: Look up current service mesh patterns (Istio, Linkerd), traffic management, and observability
   - **Research**: Find recent circuit breaker patterns (Resilience4j), retry strategies, and bulkhead patterns
@@ -475,6 +486,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 12.1, 12.2, 12.3, 12.4, 12.5, 12.6, 12.7, 12.8, 12.9, 12.10_
 
 - [ ] 22. Create monolith vs microservices mode documentation at `knowledge-base/architecture/modular-monolith/`
+
   - **Research**: Search for latest modular monolith patterns, Spring Modulith best practices, and migration strategies
   - **Research**: Look up current monolith vs microservices trade-offs, when to use each, and decision frameworks
   - **Research**: Find recent module boundary enforcement techniques, ArchUnit patterns, and testing strategies
@@ -494,6 +506,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 ## Phase 12: Web3 Capability + Tenant Management
 
 - [ ] 23. Add Web3 capability to Spring Boot boilerplate (update `boilerplates/kotlin-spring-boot-enterprise/`)
+
   - **Research**: Search for latest Web3j best practices, Ethereum integration patterns, and SIWE (Sign-In with Ethereum) implementations
   - **Research**: Look up current smart contract interaction patterns, Web3 security best practices, and wallet signature verification
   - **Research**: Find recent multi-chain support patterns, RPC provider strategies, and blockchain testing with Ganache/Hardhat
@@ -512,6 +525,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 22.1, 22.2, 22.3, 22.4, 22.5, 22.6, 22.7, 22.8, 22.9, 22.10, 22.11, 22.12, 22.13, 22.14, 22.15, 22.16, 22.17, 22.18, 22.19, 22.20, 22.21_
 
 - [ ] 24. Add Web3 capability to Flutter boilerplate (update `boilerplates/flutter-melos-monorepo/`)
+
   - **Research**: Search for latest WalletConnect v2 patterns, web3dart best practices, and Flutter Web3 integration
   - **Research**: Look up current wallet connection patterns (MetaMask, Trust Wallet, Coinbase Wallet), deep linking, and QR codes
   - **Research**: Find recent NFT display patterns, wallet balance fetching, and transaction signing in Flutter
@@ -529,6 +543,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 22.5, 22.6, 22.17, 22.18, 22.22_
 
 - [ ] 25. Create Web3 architecture knowledge base at `knowledge-base/architecture/web3/`
+
   - **Research**: Search for latest Web2/Web3/Hybrid architecture patterns, mode selection strategies, and migration paths
   - **Research**: Look up current IPFS integration patterns, Pinata/NFT.Storage usage, and decentralized storage best practices
   - **Research**: Find recent multi-chain support patterns, chain abstraction layers, and cross-chain communication
@@ -549,6 +564,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 22.7, 22.8, 22.9, 22.10, 22.11, 22.12, 22.13_
 
 - [ ] 26. Create tenant feature flags and usage metering system (add to `boilerplates/kotlin-spring-boot-enterprise/`)
+
   - **Research**: Search for latest feature flag patterns, LaunchDarkly/Unleash alternatives, and rollout strategies
   - **Research**: Look up current usage metering patterns, billing systems, and cost allocation strategies
   - **Research**: Find recent quota enforcement patterns, rate limiting strategies, and anomaly detection algorithms
@@ -568,6 +584,7 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.5, 23.6, 23.7_
 
 - [ ] 27. Create tenant usage observability dashboards at `operations/observability/grafana-dashboards/tenant-usage/`
+
   - **Research**: Search for latest Grafana dashboard design patterns, multi-tenant metrics visualization, and cost dashboards
   - **Research**: Look up current Prometheus query patterns for usage metrics, cost allocation, and quota tracking
   - Create tenant-overview-dashboard.json for API calls, storage, users

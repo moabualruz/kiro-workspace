@@ -1,0 +1,350 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/branding-config.schema.json",
+  "title": "Branding Configuration Schema",
+  "description": "Schema for tenant branding and white-labeling configuration",
+  "type": "object",
+  "required": ["brandName", "colors"],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the branding configuration"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Tenant ID this branding belongs to"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the branding configuration"
+    },
+    "brandName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 255,
+      "description": "Official brand name"
+    },
+    "brandDescription": {
+      "type": "string",
+      "maxLength": 1000,
+      "description": "Brand description or tagline"
+    },
+    "colors": {
+      "type": "object",
+      "required": ["primary", "secondary", "background", "text"],
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Primary brand color (hex)"
+        },
+        "secondary": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Secondary brand color (hex)"
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Accent color (hex)"
+        },
+        "background": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Background color (hex)"
+        },
+        "surface": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Surface color (hex)"
+        },
+        "text": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Primary text color (hex)"
+        },
+        "textSecondary": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Secondary text color (hex)"
+        },
+        "error": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Error state color (hex)"
+        },
+        "success": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Success state color (hex)"
+        },
+        "warning": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "description": "Warning state color (hex)"
+        }
+      },
+      "additionalProperties": false
+    },
+    "typography": {
+      "type": "object",
+      "properties": {
+        "fontFamily": {
+          "type": "string",
+          "description": "Primary font family (CSS font-family value)"
+        },
+        "fontFamilyMono": {
+          "type": "string",
+          "description": "Monospace font family"
+        },
+        "baseSize": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 20,
+          "description": "Base font size in pixels"
+        },
+        "headingScale": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 2.0,
+          "description": "Heading scale multiplier"
+        },
+        "lineHeight": {
+          "type": "number",
+          "minimum": 1.0,
+          "maximum": 2.0,
+          "description": "Default line height"
+        }
+      },
+      "additionalProperties": false
+    },
+    "spacing": {
+      "type": "object",
+      "properties": {
+        "unit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16,
+          "description": "Base spacing unit in pixels"
+        },
+        "scale": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "description": "Spacing scale multipliers"
+        }
+      },
+      "additionalProperties": false
+    },
+    "borderRadius": {
+      "type": "object",
+      "properties": {
+        "small": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Small border radius in pixels"
+        },
+        "medium": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Medium border radius in pixels"
+        },
+        "large": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Large border radius in pixels"
+        },
+        "full": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Full border radius in pixels"
+        }
+      },
+      "additionalProperties": false
+    },
+    "shadows": {
+      "type": "object",
+      "properties": {
+        "small": {
+          "type": "string",
+          "description": "Small shadow CSS value"
+        },
+        "medium": {
+          "type": "string",
+          "description": "Medium shadow CSS value"
+        },
+        "large": {
+          "type": "string",
+          "description": "Large shadow CSS value"
+        },
+        "xl": {
+          "type": "string",
+          "description": "Extra large shadow CSS value"
+        }
+      },
+      "additionalProperties": false
+    },
+    "branding": {
+      "type": "object",
+      "properties": {
+        "logoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to primary logo"
+        },
+        "logoUrlDark": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to logo for dark mode"
+        },
+        "faviconUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to favicon"
+        },
+        "bannerUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to banner image"
+        },
+        "heroImageUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "URL to hero image"
+        },
+        "socialMediaUrls": {
+          "type": "object",
+          "properties": {
+            "twitter": { "type": "string", "format": "uri" },
+            "facebook": { "type": "string", "format": "uri" },
+            "linkedin": { "type": "string", "format": "uri" },
+            "instagram": { "type": "string", "format": "uri" },
+            "github": { "type": "string", "format": "uri" }
+          },
+          "additionalProperties": false
+        },
+        "contactEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Contact email address"
+        },
+        "supportUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Support page URL"
+        },
+        "privacyPolicyUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Privacy policy URL"
+        },
+        "termsOfServiceUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Terms of service URL"
+        }
+      },
+      "additionalProperties": false
+    },
+    "customDomains": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["domain"],
+        "properties": {
+          "domain": {
+            "type": "string",
+            "format": "hostname",
+            "description": "Custom domain name"
+          },
+          "isPrimary": {
+            "type": "boolean",
+            "description": "Whether this is the primary domain"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "verified", "active", "failed"],
+            "description": "Domain verification status"
+          },
+          "certificateStatus": {
+            "type": "string",
+            "enum": ["pending", "issued", "expired", "failed"],
+            "description": "SSL certificate status"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "List of custom domains"
+    },
+    "emailTemplates": {
+      "type": "object",
+      "properties": {
+        "fromName": {
+          "type": "string",
+          "description": "From name for emails"
+        },
+        "fromEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "From email address"
+        },
+        "replyToEmail": {
+          "type": "string",
+          "format": "email",
+          "description": "Reply-to email address"
+        },
+        "headerLogoUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Logo URL for email headers"
+        },
+        "footerText": {
+          "type": "string",
+          "description": "Footer text for emails"
+        }
+      },
+      "additionalProperties": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        },
+        "createdBy": {
+          "type": "string",
+          "format": "uuid",
+          "description": "User ID who created this"
+        },
+        "updatedBy": {
+          "type": "string",
+          "format": "uuid",
+          "description": "User ID who last updated this"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["draft", "published", "archived"],
+          "description": "Configuration status"
+        },
+        "changelog": {
+          "type": "string",
+          "description": "Change log entry"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}
