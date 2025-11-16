@@ -1,0 +1,48 @@
+{
+  "dashboard": {
+    "title": "Service Latency Analysis",
+    "tags": ["microservices", "latency", "performance"],
+    "refresh": "30s",
+    "templating": {
+      "list": [
+        {"name": "datasource", "type": "datasource", "query": "prometheus"},
+        {"name": "service", "type": "query", "datasource": "$datasource", "query": "label_values(up, job)"},
+        {"name": "interval", "type": "interval", "query": "1m,5m,10m,30m,1h", "auto": true}
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "title": "Latency Percentiles",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 24, "x": 0, "y": 0},
+        "targets": [
+          {"expr": "histogram_quantile(0.50, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"$service\"}[$interval])))", "legendFormat": "p50"},
+          {"expr": "histogram_quantile(0.90, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"$service\"}[$interval])))", "legendFormat": "p90"},
+          {"expr": "histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"$service\"}[$interval])))", "legendFormat": "p95"},
+          {"expr": "histogram_quantile(0.99, sum by (le) (rate(http_request_duration_seconds_bucket{job=\"$service\"}[$interval])))", "legendFormat": "p99"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "s"}}
+      },
+      {
+        "id": 2,
+        "title": "Latency by Endpoint",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [
+          {"expr": "histogram_quantile(0.95, sum by (endpoint, le) (rate(http_request_duration_seconds_bucket{job=\"$service\"}[$interval])))", "legendFormat": "{{endpoint}}"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "s"}}
+      },
+      {
+        "id": 3,
+        "title": "Latency Heatmap",
+        "type": "heatmap",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "targets": [
+          {"expr": "sum(rate(http_request_duration_seconds_bucket{job=\"$service\"}[$interval])) by (le)", "format": "heatmap"}
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+name: flutter_monorepo
+description: A Flutter monorepo managed with Melos
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+
+dev_dependencies:
+  melos: ^6.1.0

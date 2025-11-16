@@ -1,0 +1,35 @@
+name: auth
+description: Authentication package with OAuth2 PKCE support
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: '>=3.5.0 <4.0.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # OAuth2
+  oauth2: ^2.0.2
+  
+  # Secure storage
+  flutter_secure_storage: ^9.2.2
+  
+  # JWT decoding
+  dart_jsonwebtoken: ^2.14.1
+  
+  # Crypto for PKCE
+  crypto: ^3.0.5
+  
+  # HTTP client
+  http: ^1.2.2
+  
+  # Logging
+  logger: ^2.4.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mockito: ^5.4.4

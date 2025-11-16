@@ -1,0 +1,75 @@
+{
+  "dashboard": {
+    "title": "Service Throughput and Capacity",
+    "tags": ["microservices", "throughput", "capacity"],
+    "refresh": "30s",
+    "templating": {
+      "list": [
+        {"name": "datasource", "type": "datasource", "query": "prometheus"},
+        {"name": "service", "type": "query", "datasource": "$datasource", "query": "label_values(up, job)"},
+        {"name": "interval", "type": "interval", "query": "1m,5m,10m,30m,1h", "auto": true}
+      ]
+    },
+    "panels": [
+      {
+        "id": 1,
+        "title": "Request Throughput",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "targets": [
+          {"expr": "sum(rate(http_requests_total{job=\"$service\"}[$interval]))", "legendFormat": "Total Requests/sec"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "reqps"}}
+      },
+      {
+        "id": 2,
+        "title": "Request Volume (24h)",
+        "type": "stat",
+        "gridPos": {"h": 4, "w": 6, "x": 12, "y": 0},
+        "targets": [
+          {"expr": "sum(increase(http_requests_total{job=\"$service\"}[24h]))"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "short"}}
+      },
+      {
+        "id": 3,
+        "title": "Active Connections",
+        "type": "gauge",
+        "gridPos": {"h": 4, "w": 6, "x": 18, "y": 0},
+        "targets": [
+          {"expr": "sum(active_connections{job=\"$service\"})"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "short", "min": 0, "max": 1000}}
+      },
+      {
+        "id": 4,
+        "title": "CPU Usage",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 4},
+        "targets": [
+          {"expr": "avg(rate(process_cpu_seconds_total{job=\"$service\"}[$interval])) * 100", "legendFormat": "CPU %"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "percent", "min": 0, "max": 100}}
+      },
+      {
+        "id": 5,
+        "title": "Memory Usage",
+        "type": "timeseries",
+        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "targets": [
+          {"expr": "avg(process_resident_memory_bytes{job=\"$service\"}) / 1024 / 1024", "legendFormat": "Memory MB"}
+        ],
+        "fieldConfig": {"defaults": {"unit": "decmbytes"}}
+      },
+      {
+        "id": 6,
+        "title": "Throughput by Endpoint",
+        "type": "table",
+        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 12},
+        "targets": [
+          {"expr": "topk(10, sum by (endpoint) (rate(http_requests_total{job=\"$service\"}[$interval])))", "format": "table", "instant": true}
+        ]
+      }
+    ]
+  }
+}
