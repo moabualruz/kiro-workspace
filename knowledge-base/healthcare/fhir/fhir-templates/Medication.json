@@ -1,0 +1,51 @@
+{
+  "resourceType": "Medication",
+  "id": "example-medication",
+  "code": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "197361",
+        "display": "Aspirin 81 MG Oral Tablet"
+      }
+    ],
+    "text": "Aspirin 81mg tablet"
+  },
+  "status": "active",
+  "form": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "385055001",
+        "display": "Tablet"
+      }
+    ]
+  },
+  "ingredient": [
+    {
+      "itemCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "1191",
+            "display": "Aspirin"
+          }
+        ]
+      },
+      "strength": {
+        "numerator": {
+          "value": 81,
+          "unit": "mg",
+          "system": "http://unitsofmeasure.org",
+          "code": "mg"
+        },
+        "denominator": {
+          "value": 1,
+          "unit": "tablet",
+          "system": "http://unitsofmeasure.org",
+          "code": "{tablet}"
+        }
+      }
+    }
+  ]
+}

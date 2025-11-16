@@ -1,0 +1,90 @@
+{
+  "resourceType": "Practitioner",
+  "id": "example-practitioner",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/core/StructureDefinition/us-core-practitioner"
+    ]
+  },
+  "identifier": [
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "NPI",
+            "display": "National Provider Identifier"
+          }
+        ]
+      },
+      "system": "http://hl7.org/fhir/sid/us-npi",
+      "value": "1234567890"
+    }
+  ],
+  "active": true,
+  "name": [
+    {
+      "use": "official",
+      "family": "Jones",
+      "given": [
+        "Robert",
+        "Alan"
+      ],
+      "prefix": [
+        "Dr."
+      ]
+    }
+  ],
+  "telecom": [
+    {
+      "system": "phone",
+      "value": "555-9876",
+      "use": "work"
+    },
+    {
+      "system": "email",
+      "value": "dr.jones@hospital.example.org",
+      "use": "work"
+    }
+  ],
+  "address": [
+    {
+      "use": "work",
+      "line": [
+        "456 Medical Plaza"
+      ],
+      "city": "Springfield",
+      "state": "IL",
+      "postalCode": "62701",
+      "country": "USA"
+    }
+  ],
+  "gender": "male",
+  "qualification": [
+    {
+      "identifier": [
+        {
+          "system": "http://example.org/medical-licenses",
+          "value": "MD-12345"
+        }
+      ],
+      "code": {
+        "coding": [
+          {
+            "system": "http://nucc.org/provider-taxonomy",
+            "code": "207R00000X",
+            "display": "Internal Medicine"
+          }
+        ],
+        "text": "Board Certified Internal Medicine"
+      },
+      "period": {
+        "start": "2010-01-01"
+      },
+      "issuer": {
+        "display": "American Board of Internal Medicine"
+      }
+    }
+  ]
+}
