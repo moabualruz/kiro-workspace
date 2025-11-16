@@ -153,7 +153,12 @@ This document outlines the implementation tasks for enhancing the workspace with
   - Add outbox pattern Spring Boot implementation example
   - _Requirements: 8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7, 8.8, 8.9, 8.10, 8.11_
 
-- [ ] 6. Create domain event templates at `templates/domain/events/`
+- [x] 6. Create domain event templates at `templates/domain/events/`
+
+
+
+
+
   - **Research**: Search for latest domain event design patterns, event naming conventions, and versioning strategies
   - **Research**: Look up current event serialization best practices (JSON, Avro, Protobuf) and schema evolution
   - Create base domain event interface/abstract class template in Kotlin (DomainEvent.kt)

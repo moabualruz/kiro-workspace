@@ -8,17 +8,22 @@ blocklist:
   - "automation/"
   - ".git/"
 
-# Keep default allowlist
+# Allowlist: Directories to scan (uses defaults + additional directories)
 allowlist:
   - "boilerplates/"
   - "language_ecosystem_boilerplate_templates/"
   - "best-practices/"
   - "automated_workspace_population/"
   - ".kiro/specs/"
+  - ".kiro/steering/"
   - "rust-auto-correction/"
   - "examples/"
   - "templates/"
   - "docs/analysis/"
+  - "knowledge-base/"
+  - "operations/"
+  - "checklists/"
+  - "style-guides/"
 
 # Keep default ignore extensions
 ignore_extensions:
@@ -34,5 +39,36 @@ ignore_extensions:
   - ".gif"
   - ".zip"
 
-# Split mode will be controlled via CLI flag
+# Classification rules (includes defaults + new directories)
+classification_rules:
+  - pattern: "/boilerplates/"
+    type: "boilerplate"
+  - pattern: "/language_ecosystem_boilerplate_templates/"
+    type: "framework_template"
+  - pattern: "/best-practices/"
+    type: "best_practice"
+  - pattern: "/examples/"
+    type: "example"
+  - pattern: "/templates/"
+    type: "template"
+  - pattern: "/rust-auto-correction/"
+    type: "auto_correction_logic"
+  - pattern: "/automated_workspace_population/"
+    type: "workspace_population_rule"
+  - pattern: "/.kiro/specs/"
+    type: "design_analysis_example"
+  - pattern: "/docs/analysis/"
+    type: "design_analysis"
+  - pattern: "/knowledge-base/"
+    type: "example"
+  - pattern: "/operations/"
+    type: "best_practice"
+  - pattern: "/.kiro/steering/"
+    type: "best_practice"
+  - pattern: "/checklists/"
+    type: "best_practice"
+  - pattern: "/style-guides/"
+    type: "best_practice"
+
+# Split mode: true = separate files, false = combined file
 split_mode: false

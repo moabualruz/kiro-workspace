@@ -88,6 +88,7 @@ impl DatasetConfig {
             "examples/".to_string(),
             "templates/".to_string(),
             "docs/analysis/".to_string(),
+            "knowledge-base/".to_string(),
         ]
     }
 
@@ -154,6 +155,10 @@ impl DatasetConfig {
             ClassificationRule {
                 pattern: "/docs/analysis/".to_string(),
                 file_type: FileType::DesignAnalysis,
+            },
+            ClassificationRule {
+                pattern: "/knowledge-base/".to_string(),
+                file_type: FileType::Example,
             },
         ]
     }
@@ -309,17 +314,37 @@ impl DatasetConfig {
     /// Check if a directory should be ignored (Requirement 11.4)
     pub fn is_blocked(&self, path: &Path) -> bool {
         let path_str = Self::normalize_path(path);
+        // Ensure path ends with / for consistent matching
+        let path_with_slash = if path_str.ends_with('/') {
+            path_str
+        } else {
+            format!("{}/", path_str)
+        };
+        
         self.blocklist
             .iter()
-            .any(|blocked| path_str.contains(blocked))
+            .any(|blocked| {
+                // Match if path starts with the blocked pattern or contains it as a directory component
+                path_with_slash.starts_with(blocked) || path_with_slash.contains(&format!("/{}", blocked))
+            })
     }
 
     /// Check if a directory is in the allowlist (Requirement 11.3)
     pub fn is_allowed(&self, path: &Path) -> bool {
         let path_str = Self::normalize_path(path);
+        // Ensure path ends with / for consistent matching
+        let path_with_slash = if path_str.ends_with('/') {
+            path_str
+        } else {
+            format!("{}/", path_str)
+        };
+        
         self.allowlist
             .iter()
-            .any(|allowed| path_str.contains(allowed))
+            .any(|allowed| {
+                // Match if path starts with the allowed pattern or contains it as a directory component
+                path_with_slash.starts_with(allowed) || path_with_slash.contains(&format!("/{}", allowed))
+            })
     }
 
     /// Check if a file extension should be ignored (Requirement 11.5)
@@ -349,7 +374,7 @@ mod tests {
         assert!(config.allowlist.contains(&"boilerplates/".to_string()));
         assert!(config.allowlist.contains(&"best-practices/".to_string()));
         assert!(config.allowlist.contains(&".kiro/specs/".to_string()));
-        assert_eq!(config.allowlist.len(), 9);
+        assert_eq!(config.allowlist.len(), 10);
     }
 
     #[test]
@@ -372,7 +397,7 @@ mod tests {
     #[test]
     fn test_default_classification_rules() {
         let config = DatasetConfig::default();
-        assert_eq!(config.classification_rules.len(), 9);
+        assert_eq!(config.classification_rules.len(), 10);
         
         let boilerplate_rule = config
             .classification_rules

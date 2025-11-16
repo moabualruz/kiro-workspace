@@ -49,18 +49,18 @@ impl DatasetCategory {
     /// `None` if it should be excluded (Unknown files)
     pub fn from_file_type(file_type: &FileType) -> Option<Self> {
         match file_type {
-            // Shared: Universal knowledge applicable to both planning and coding
+            // Shared: templates, core rules, folder structures, global conventions, boilerplates, universal patterns
             FileType::BestPractice => Some(Self::Shared),
-            FileType::Boilerplate => Some(Self::Shared),
-            FileType::FrameworkTemplate => Some(Self::Shared),
             FileType::Template => Some(Self::Shared),
             FileType::WorkspacePopulationRule => Some(Self::Shared),
+            FileType::Boilerplate => Some(Self::Shared),
+            FileType::FrameworkTemplate => Some(Self::Shared),
             
-            // Planner: Requirements analysis, design, architecture
+            // Planner: system design, requirements/analysis, architecture, dependency graphs, breakdown rules
             FileType::DesignAnalysisExample => Some(Self::Planner),
             FileType::DesignAnalysis => Some(Self::Planner),
             
-            // Coder: Implementation patterns, code examples, transformations
+            // Coder: code examples, refactor examples, scaffolding, language rules, coding guidelines
             FileType::Example => Some(Self::Coder),
             FileType::AutoCorrectionLogic => Some(Self::Coder),
             
@@ -257,7 +257,7 @@ impl DatasetWriter {
         for mut entry in entries {
             if let Some(category) = DatasetCategory::from_file_type(&entry.file_type) {
                 // Set the dataset_category field (Requirement 14.6)
-                entry.dataset_category = Some(category.as_str().to_string());
+                entry.metadata.dataset_category = Some(category.as_str().to_string());
                 
                 // Add to appropriate category vector
                 match category {
@@ -446,18 +446,18 @@ mod tests {
 
     #[test]
     fn test_dataset_category_from_file_type() {
-        // Shared category
+        // Shared category: templates, core rules, boilerplates, universal patterns
         assert_eq!(DatasetCategory::from_file_type(&FileType::BestPractice), Some(DatasetCategory::Shared));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::Boilerplate), Some(DatasetCategory::Shared));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::FrameworkTemplate), Some(DatasetCategory::Shared));
         assert_eq!(DatasetCategory::from_file_type(&FileType::Template), Some(DatasetCategory::Shared));
         assert_eq!(DatasetCategory::from_file_type(&FileType::WorkspacePopulationRule), Some(DatasetCategory::Shared));
+        assert_eq!(DatasetCategory::from_file_type(&FileType::Boilerplate), Some(DatasetCategory::Shared));
+        assert_eq!(DatasetCategory::from_file_type(&FileType::FrameworkTemplate), Some(DatasetCategory::Shared));
         
-        // Planner category
+        // Planner category: requirements, design, architecture
         assert_eq!(DatasetCategory::from_file_type(&FileType::DesignAnalysisExample), Some(DatasetCategory::Planner));
         assert_eq!(DatasetCategory::from_file_type(&FileType::DesignAnalysis), Some(DatasetCategory::Planner));
         
-        // Coder category
+        // Coder category: code examples, refactor examples, coding guidelines
         assert_eq!(DatasetCategory::from_file_type(&FileType::Example), Some(DatasetCategory::Coder));
         assert_eq!(DatasetCategory::from_file_type(&FileType::AutoCorrectionLogic), Some(DatasetCategory::Coder));
         
@@ -554,10 +554,11 @@ mod tests {
         let coder_content = fs::read_to_string(&coder_path).unwrap();
         assert_eq!(coder_content.lines().count(), 1);
         
-        // Verify dataset_category field is set
+        // Verify dataset_category field is set in metadata
         for line in shared_content.lines() {
             let parsed: serde_json::Value = serde_json::from_str(line).unwrap();
-            assert_eq!(parsed.get("dataset_category").unwrap().as_str().unwrap(), "shared");
+            let metadata = parsed.get("metadata").unwrap();
+            assert_eq!(metadata.get("dataset_category").unwrap().as_str().unwrap(), "shared");
         }
     }
 
@@ -573,7 +574,7 @@ mod tests {
 
         let dataset_paths = writer.write_dataset(entries).unwrap();
 
-        // Verify shared has 1 entry (Unknown excluded)
+        // Verify shared has 1 entry (Boilerplate), Unknown excluded
         let shared_path = temp_dir.path().join("shared.jsonl");
         let shared_content = fs::read_to_string(&shared_path).unwrap();
         assert_eq!(shared_content.lines().count(), 1);
@@ -874,12 +875,12 @@ mod tests {
         // Verify counts
         assert_eq!(shared.len(), 2); // Boilerplate + BestPractice
         assert_eq!(planner.len(), 1); // DesignAnalysis
-        assert_eq!(coder.len(), 1); // Example
+        assert_eq!(coder.len(), 1); // Example (file5 is Unknown, excluded)
         // Unknown should be excluded (not in any category)
 
         // Verify dataset_category field is set
-        assert_eq!(shared[0].dataset_category, Some("shared".to_string()));
-        assert_eq!(planner[0].dataset_category, Some("planner".to_string()));
-        assert_eq!(coder[0].dataset_category, Some("coder".to_string()));
+        assert_eq!(shared[0].metadata.dataset_category, Some("shared".to_string()));
+        assert_eq!(planner[0].metadata.dataset_category, Some("planner".to_string()));
+        assert_eq!(coder[0].metadata.dataset_category, Some("coder".to_string()));
     }
 }

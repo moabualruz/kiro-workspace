@@ -588,7 +588,7 @@ mod integration_tests {
         for line in &shared_lines {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();
             let file_type = entry["type"].as_str().unwrap();
-            let category = entry["dataset_category"].as_str().unwrap();
+            let category = entry["metadata"]["dataset_category"].as_str().unwrap();
             
             assert_eq!(category, "shared", "Entries in shared.jsonl should have category 'shared'");
             assert!(
@@ -604,7 +604,7 @@ mod integration_tests {
         for line in &planner_lines {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();
             let file_type = entry["type"].as_str().unwrap();
-            let category = entry["dataset_category"].as_str().unwrap();
+            let category = entry["metadata"]["dataset_category"].as_str().unwrap();
             
             assert_eq!(category, "planner", "Entries in planner.jsonl should have category 'planner'");
             assert!(
@@ -620,7 +620,7 @@ mod integration_tests {
         for line in &coder_lines {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();
             let file_type = entry["type"].as_str().unwrap();
-            let category = entry["dataset_category"].as_str().unwrap();
+            let category = entry["metadata"]["dataset_category"].as_str().unwrap();
             
             assert_eq!(category, "coder", "Entries in coder.jsonl should have category 'coder'");
             assert!(

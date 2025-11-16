@@ -52,11 +52,6 @@ pub struct DatasetEntry {
     
     /// Additional metadata about the entry
     pub metadata: EntryMetadata,
-    
-    /// Dataset category for split-mode output (shared, planner, or coder)
-    /// Only present when split-mode is enabled
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub dataset_category: Option<String>,
 }
 
 /// Metadata for a dataset entry
@@ -73,6 +68,11 @@ pub struct EntryMetadata {
     
     /// File type classification (same as parent's file_type)
     pub category: FileType,
+    
+    /// Dataset category for split-mode output (shared, planner, or coder)
+    /// Only present when split-mode is enabled
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dataset_category: Option<String>,
 }
 
 /// Report of unknown/unclassified content
@@ -128,7 +128,7 @@ impl DatasetEntry {
     ) -> Self {
         let id = Self::generate_id(path);
         let timestamp = Self::current_timestamp();
-        let metadata = EntryMetadata::from_path(path, file_type.clone());
+        let metadata = EntryMetadata::from_path(path, file_type.clone(), dataset_category.clone());
 
         Self {
             id,
@@ -138,7 +138,6 @@ impl DatasetEntry {
             instruction,
             response,
             metadata,
-            dataset_category,
         }
     }
 
@@ -198,7 +197,8 @@ impl EntryMetadata {
     ///
     /// * `path` - Relative path to the file
     /// * `file_type` - Classification of the file
-    fn from_path(path: &str, file_type: FileType) -> Self {
+    /// * `dataset_category` - Optional category for split-mode output
+    fn from_path(path: &str, file_type: FileType, dataset_category: Option<String>) -> Self {
         let path_obj = Path::new(path);
         
         let language = path_obj
@@ -219,6 +219,7 @@ impl EntryMetadata {
             folder,
             full_path: path.to_string(),
             category: file_type,
+            dataset_category,
         }
     }
 }
@@ -287,7 +288,7 @@ mod tests {
     #[test]
     fn test_metadata_from_path() {
         let path = "boilerplates/rust-axum/src/main.rs";
-        let metadata = EntryMetadata::from_path(path, FileType::Boilerplate);
+        let metadata = EntryMetadata::from_path(path, FileType::Boilerplate, None);
         
         assert_eq!(metadata.language, "rs");
         assert_eq!(metadata.folder, "src");
@@ -298,7 +299,7 @@ mod tests {
     #[test]
     fn test_metadata_from_path_no_extension() {
         let path = "templates/README";
-        let metadata = EntryMetadata::from_path(path, FileType::Template);
+        let metadata = EntryMetadata::from_path(path, FileType::Template, None);
         
         assert_eq!(metadata.language, "");
         assert_eq!(metadata.folder, "templates");
@@ -326,7 +327,7 @@ mod tests {
         assert_eq!(entry.metadata.category, FileType::Boilerplate);
         assert!(!entry.id.is_empty());
         assert!(!entry.timestamp.is_empty());
-        assert!(entry.dataset_category.is_none());
+        assert!(entry.metadata.dataset_category.is_none());
     }
 
     #[test]
@@ -429,7 +430,7 @@ mod tests {
             "response".to_string(),
             Some("shared".to_string()),
         );
-        assert_eq!(entry_shared.dataset_category, Some("shared".to_string()));
+        assert_eq!(entry_shared.metadata.dataset_category, Some("shared".to_string()));
         
         // Test with "planner" category
         let entry_planner = DatasetEntry::new(
@@ -439,7 +440,7 @@ mod tests {
             "response".to_string(),
             Some("planner".to_string()),
         );
-        assert_eq!(entry_planner.dataset_category, Some("planner".to_string()));
+        assert_eq!(entry_planner.metadata.dataset_category, Some("planner".to_string()));
         
         // Test with "coder" category
         let entry_coder = DatasetEntry::new(
@@ -449,7 +450,7 @@ mod tests {
             "response".to_string(),
             Some("coder".to_string()),
         );
-        assert_eq!(entry_coder.dataset_category, Some("coder".to_string()));
+        assert_eq!(entry_coder.metadata.dataset_category, Some("coder".to_string()));
         
         // Test without category
         let entry_none = DatasetEntry::new(
@@ -459,6 +460,6 @@ mod tests {
             "response".to_string(),
             None,
         );
-        assert_eq!(entry_none.dataset_category, None);
+        assert_eq!(entry_none.metadata.dataset_category, None);
     }
 }
