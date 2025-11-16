@@ -1,0 +1,49 @@
+---
+- name: Manage Kafka Topics for Multi-Tenant Environment
+  hosts: kafka[0]
+  gather_facts: yes
+  
+  vars:
+    tenant_id: ""  # Override with -e "tenant_id=acme_corp"
+    tenant_topics:
+      - name: "events"
+        partitions: 6
+        replication_factor: "{{ kafka_replication_factor }}"
+      - name: "commands"
+        partitions: 3
+        replication_factor: "{{ kafka_replication_factor }}"
+      - name: "notifications"
+        partitions: 3
+        replication_factor: "{{ kafka_replication_factor }}"
+      - name: "audit"
+        partitions: 3
+        replication_factor: "{{ kafka_replication_factor }}"
+      - name: "dlq"
+        partitions: 1
+        replication_factor: "{{ kafka_replication_factor }}"
+  
+  pre_tasks:
+    - name: Validate tenant_id
+      ansible.builtin.assert:
+        that:
+          - tenant_id is defined
+          - tenant_id | length > 0
+        fail_msg: "tenant_id is required. Use -e 'tenant_id=acme_corp'"
+      tags: always
+  
+  roles:
+    - role: kafka-topics
+      tags: kafka
+
+  post_tasks:
+    - name: Display created topics
+      ansible.builtin.debug:
+        msg: |
+          Kafka Topics Created for Tenant: {{ tenant_id }}
+          ================================================
+          {% for topic in tenant_topics %}
+          - {{ tenant_id }}.{{ topic.name }} ({{ topic.partitions }} partitions, RF={{ topic.replication_factor }})
+          {% endfor %}
+          
+          Bootstrap Servers: {{ kafka_bootstrap_servers }}
+      tags: always

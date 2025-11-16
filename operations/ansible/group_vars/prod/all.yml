@@ -1,0 +1,85 @@
+---
+# Production Environment Variables
+
+# Environment
+environment: prod
+
+# PostgreSQL Configuration
+postgresql_version: "16"
+postgresql_host: "{{ groups['postgresql'][0] }}"
+postgresql_port: 5432
+postgresql_admin_user: postgres
+postgresql_admin_password: "{{ vault_postgresql_password }}"
+postgresql_max_connections: 500
+
+# PgBouncer Configuration
+pgbouncer_port: 6432
+pgbouncer_pool_mode: transaction
+pgbouncer_max_client_conn: 10000
+pgbouncer_default_pool_size: 100
+
+# Kafka Configuration
+kafka_version: "3.6.0"
+kafka_bootstrap_servers: "{{ groups['kafka'] | map('extract', hostvars, 'ansible_host') | map('regex_replace', '^(.*)$', '\\1:9092') | join(',') }}"
+kafka_replication_factor: 3
+kafka_min_insync_replicas: 2
+kafka_retention_days: 30
+kafka_retention_bytes: 107374182400  # 100GB
+kafka_admin_user: admin
+kafka_admin_password: "{{ vault_kafka_admin_password }}"
+
+# Zookeeper Configuration
+zookeeper_version: "3.8.3"
+zookeeper_port: 2181
+
+# MinIO Configuration
+minio_version: "latest"
+minio_endpoint: "http://{{ groups['minio'][0] }}:9000"
+minio_console_port: 9001
+minio_access_key: "{{ vault_minio_access_key }}"
+minio_secret_key: "{{ vault_minio_secret_key }}"
+minio_region: us-east-1
+minio_encryption_enabled: true
+
+# Redis Configuration
+redis_version: "7.2"
+redis_host: "{{ groups['redis'][0] }}"
+redis_port: 6379
+redis_password: "{{ vault_redis_password }}"
+redis_maxmemory: 16gb
+redis_maxmemory_policy: allkeys-lru
+redis_persistence_enabled: true
+
+# Monitoring Stack Configuration
+prometheus_version: "2.48.0"
+prometheus_port: 9090
+prometheus_retention_days: 90
+
+grafana_version: "10.2.0"
+grafana_port: 3000
+grafana_admin_user: admin
+grafana_admin_password: "{{ vault_grafana_admin_password }}"
+
+loki_version: "2.9.0"
+loki_port: 3100
+loki_retention_days: 30
+
+tempo_version: "2.3.0"
+tempo_port: 3200
+
+# Sentry Configuration
+sentry_version: "23.11.0"
+sentry_port: 9000
+sentry_admin_email: admin@example.com
+sentry_admin_password: "{{ vault_sentry_admin_password }}"
+
+# Tenant Defaults
+default_tenant_quotas:
+  storage_gb: 100
+  api_calls_per_day: 1000000
+  max_users: 100
+
+# Feature Flags
+enable_encryption: true
+enable_audit_logging: true
+enable_backup: true

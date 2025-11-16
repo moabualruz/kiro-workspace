@@ -1,0 +1,48 @@
+---
+- name: Deploy Monitoring Stack (Prometheus, Grafana, Loki, Tempo)
+  hosts: monitoring
+  become: yes
+  gather_facts: yes
+  
+  roles:
+    - role: prometheus
+      tags: prometheus
+    
+    - role: grafana
+      tags: grafana
+    
+    - role: loki
+      tags: loki
+    
+    - role: tempo
+      tags: tempo
+
+  post_tasks:
+    - name: Display monitoring stack information
+      ansible.builtin.debug:
+        msg: |
+          Monitoring Stack Deployment Complete
+          =====================================
+          
+          Prometheus:
+            URL: http://{{ ansible_host }}:{{ prometheus_port }}
+            Retention: {{ prometheus_retention_days }} days
+          
+          Grafana:
+            URL: http://{{ ansible_host }}:{{ grafana_port }}
+            Username: {{ grafana_admin_user }}
+            Password: (see vault)
+          
+          Loki:
+            URL: http://{{ ansible_host }}:{{ loki_port }}
+            Retention: {{ loki_retention_days }} days
+          
+          Tempo:
+            URL: http://{{ ansible_host }}:{{ tempo_port }}
+          
+          Next Steps:
+          1. Configure Prometheus scrape targets
+          2. Import Grafana dashboards
+          3. Configure Promtail on application servers
+          4. Configure OpenTelemetry exporters
+      tags: always

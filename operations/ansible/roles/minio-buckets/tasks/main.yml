@@ -1,0 +1,165 @@
+---
+# MinIO Buckets Management Tasks
+
+- name: Install MinIO client (mc)
+  ansible.builtin.get_url:
+    url: https://dl.min.io/client/mc/release/linux-amd64/mc
+    dest: /usr/local/bin/mc
+    mode: '0755'
+  tags: install
+
+- name: Configure MinIO client alias
+  ansible.builtin.shell: |
+    /usr/local/bin/mc alias set myminio {{ minio_endpoint }} {{ minio_access_key }} {{ minio_secret_key }}
+  changed_when: false
+  no_log: true
+  tags: config
+
+- name: Create tenant buckets
+  ansible.builtin.shell: |
+    /usr/local/bin/mc mb myminio/{{ tenant_id }}-{{ item.name }} --ignore-existing
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  register: bucket_creation
+  changed_when: "'Bucket created successfully' in bucket_creation.stdout"
+  tags: buckets
+
+- name: Enable versioning on buckets
+  ansible.builtin.shell: |
+    /usr/local/bin/mc version enable myminio/{{ tenant_id }}-{{ item.name }}
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  when: item.versioning
+  tags: versioning
+
+- name: Enable encryption on buckets
+  ansible.builtin.shell: |
+    /usr/local/bin/mc encrypt set sse-s3 myminio/{{ tenant_id }}-{{ item.name }}
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  when: item.encryption and minio_encryption_enabled
+  tags: encryption
+
+- name: Create lifecycle policy files
+  ansible.builtin.copy:
+    content: |
+      {
+        "Rules": [
+          {
+            "ID": "ExpireOldObjects",
+            "Status": "Enabled",
+            "Expiration": {
+              "Days": {{ item.lifecycle_days }}
+            }
+          }
+        ]
+      }
+    dest: "/tmp/lifecycle-{{ tenant_id }}-{{ item.name }}.json"
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  tags: lifecycle
+
+- name: Apply lifecycle policies to buckets
+  ansible.builtin.shell: |
+    /usr/local/bin/mc ilm import myminio/{{ tenant_id }}-{{ item.name }} < /tmp/lifecycle-{{ tenant_id }}-{{ item.name }}.json
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  tags: lifecycle
+
+- name: Create bucket policy for tenant user
+  ansible.builtin.copy:
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Principal": {
+              "AWS": ["arn:aws:iam:::user/tenant_{{ tenant_id }}"]
+            },
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:DeleteObject",
+              "s3:ListBucket"
+            ],
+            "Resource": [
+              "arn:aws:s3:::{{ tenant_id }}-{{ item.name }}",
+              "arn:aws:s3:::{{ tenant_id }}-{{ item.name }}/*"
+            ]
+          }
+        ]
+      }
+    dest: "/tmp/policy-{{ tenant_id }}-{{ item.name }}.json"
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  tags: policy
+
+- name: Apply bucket policies
+  ansible.builtin.shell: |
+    /usr/local/bin/mc anonymous set-json /tmp/policy-{{ tenant_id }}-{{ item.name }}.json myminio/{{ tenant_id }}-{{ item.name }}
+  loop: "{{ tenant_buckets }}"
+  loop_control:
+    label: "{{ tenant_id }}-{{ item.name }}"
+  tags: policy
+
+- name: Create MinIO user for tenant
+  ansible.builtin.shell: |
+    /usr/local/bin/mc admin user add myminio tenant_{{ tenant_id }} {{ lookup('password', '/tmp/minio_tenant_' + tenant_id + '_password chars=ascii_letters,digits length=32') }}
+  register: user_creation
+  changed_when: "'Added user' in user_creation.stdout"
+  tags: users
+
+- name: Create MinIO policy for tenant
+  ansible.builtin.copy:
+    content: |
+      {
+        "Version": "2012-10-17",
+        "Statement": [
+          {
+            "Effect": "Allow",
+            "Action": [
+              "s3:GetObject",
+              "s3:PutObject",
+              "s3:DeleteObject",
+              "s3:ListBucket"
+            ],
+            "Resource": [
+              {% for bucket in tenant_buckets %}
+              "arn:aws:s3:::{{ tenant_id }}-{{ bucket.name }}",
+              "arn:aws:s3:::{{ tenant_id }}-{{ bucket.name }}/*"{% if not loop.last %},{% endif %}
+              {% endfor %}
+            ]
+          }
+        ]
+      }
+    dest: "/tmp/tenant-policy-{{ tenant_id }}.json"
+  tags: policy
+
+- name: Apply tenant policy
+  ansible.builtin.shell: |
+    /usr/local/bin/mc admin policy create myminio tenant_{{ tenant_id }}_policy /tmp/tenant-policy-{{ tenant_id }}.json
+  register: policy_creation
+  changed_when: "'Created policy' in policy_creation.stdout"
+  tags: policy
+
+- name: Attach policy to tenant user
+  ansible.builtin.shell: |
+    /usr/local/bin/mc admin policy attach myminio tenant_{{ tenant_id }}_policy --user tenant_{{ tenant_id }}
+  tags: policy
+
+- name: Clean up temporary files
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: absent
+  loop:
+    - "/tmp/lifecycle-{{ tenant_id }}-*.json"
+    - "/tmp/policy-{{ tenant_id }}-*.json"
+    - "/tmp/tenant-policy-{{ tenant_id }}.json"
+  tags: cleanup

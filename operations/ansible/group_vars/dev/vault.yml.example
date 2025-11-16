@@ -1,0 +1,11 @@
+---
+# Development Environment Vault Variables
+# Encrypt this file with: ansible-vault encrypt group_vars/dev/vault.yml
+
+vault_postgresql_password: "dev_postgres_password"
+vault_kafka_admin_password: "dev_kafka_password"
+vault_minio_access_key: "dev_minio_access"
+vault_minio_secret_key: "dev_minio_secret"
+vault_redis_password: "dev_redis_password"
+vault_grafana_admin_password: "dev_grafana_password"
+vault_sentry_admin_password: "dev_sentry_password"

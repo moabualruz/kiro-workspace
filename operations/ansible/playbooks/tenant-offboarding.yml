@@ -1,0 +1,187 @@
+---
+- name: Tenant Offboarding Workflow
+  hosts: localhost
+  gather_facts: no
+  
+  vars:
+    tenant_id: ""
+    archive_data: true
+    archive_path: "/var/backups/tenant-archives"
+  
+  pre_tasks:
+    - name: Validate tenant_id
+      ansible.builtin.assert:
+        that:
+          - tenant_id is defined
+          - tenant_id | length > 0
+        fail_msg: "tenant_id is required. Use -e 'tenant_id=acme_corp'"
+      tags: always
+    
+    - name: Confirm offboarding
+      ansible.builtin.pause:
+        prompt: |
+          WARNING: You are about to offboard tenant '{{ tenant_id }}'
+          This will:
+          - Archive tenant data (if archive_data=true)
+          - Drop PostgreSQL schema
+          - Delete Kafka topics
+          - Delete MinIO buckets
+          - Remove tenant users
+          
+          Type 'yes' to continue
+      register: confirmation
+      tags: always
+    
+    - name: Abort if not confirmed
+      ansible.builtin.fail:
+        msg: "Offboarding cancelled"
+      when: confirmation.user_input != 'yes'
+      tags: always
+
+  tasks:
+    - name: Create archive directory
+      ansible.builtin.file:
+        path: "{{ archive_path }}/{{ tenant_id }}"
+        state: directory
+        mode: '0700'
+      when: archive_data
+      tags: archive
+    
+    - name: Archive PostgreSQL data
+      ansible.builtin.shell: |
+        PGPASSWORD="{{ postgresql_admin_password }}" pg_dump \
+          -h {{ postgresql_host }} \
+          -U {{ postgresql_admin_user }} \
+          -n tenant_{{ tenant_id }} \
+          -F c \
+          -f {{ archive_path }}/{{ tenant_id }}/postgresql-{{ tenant_id }}-{{ ansible_date_time.epoch }}.dump \
+          postgres
+      when: archive_data
+      delegate_to: "{{ groups['postgresql'][0] }}"
+      tags: archive
+    
+    - name: Archive MinIO buckets
+      ansible.builtin.shell: |
+        /usr/local/bin/mc alias set myminio {{ minio_endpoint }} {{ minio_access_key }} {{ minio_secret_key }}
+        /usr/local/bin/mc mirror myminio/{{ tenant_id }}-{{ item }} {{ archive_path }}/{{ tenant_id }}/minio-{{ item }}/
+      loop:
+        - documents
+        - images
+        - backups
+      when: archive_data
+      delegate_to: "{{ groups['minio'][0] }}"
+      tags: archive
+    
+    - name: Log offboarding to audit table
+      community.postgresql.postgresql_query:
+        db: postgres
+        login_host: "{{ postgresql_host }}"
+        login_user: "{{ postgresql_admin_user }}"
+        login_password: "{{ postgresql_admin_password }}"
+        query: |
+          INSERT INTO public.tenant_audit (tenant_id, operation, details)
+          VALUES ('{{ tenant_id }}', 'OFFBOARDING_STARTED', '{"archive_data": {{ archive_data }}, "timestamp": "{{ ansible_date_time.iso8601 }}"}'::jsonb);
+      delegate_to: "{{ groups['postgresql'][0] }}"
+      tags: audit
+    
+    - name: Drop PostgreSQL schema
+      community.postgresql.postgresql_schema:
+        name: "tenant_{{ tenant_id }}"
+        database: postgres
+        login_host: "{{ postgresql_host }}"
+        login_user: "{{ postgresql_admin_user }}"
+        login_password: "{{ postgresql_admin_password }}"
+        state: absent
+        cascade: yes
+      delegate_to: "{{ groups['postgresql'][0] }}"
+      tags: cleanup
+    
+    - name: Drop PostgreSQL user
+      community.postgresql.postgresql_user:
+        name: "tenant_{{ tenant_id }}_user"
+        login_host: "{{ postgresql_host }}"
+        login_user: "{{ postgresql_admin_user }}"
+        login_password: "{{ postgresql_admin_password }}"
+        state: absent
+      delegate_to: "{{ groups['postgresql'][0] }}"
+      tags: cleanup
+    
+    - name: Delete Kafka topics
+      ansible.builtin.shell: |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server {{ kafka_bootstrap_servers }} \
+          --delete --topic {{ tenant_id }}.{{ item }}
+      loop:
+        - events
+        - commands
+        - notifications
+        - audit
+        - dlq
+      delegate_to: "{{ groups['kafka'][0] }}"
+      tags: cleanup
+    
+    - name: Delete MinIO buckets
+      ansible.builtin.shell: |
+        /usr/local/bin/mc alias set myminio {{ minio_endpoint }} {{ minio_access_key }} {{ minio_secret_key }}
+        /usr/local/bin/mc rb --force myminio/{{ tenant_id }}-{{ item }}
+      loop:
+        - documents
+        - images
+        - backups
+        - temp
+      delegate_to: "{{ groups['minio'][0] }}"
+      tags: cleanup
+    
+    - name: Remove MinIO user
+      ansible.builtin.shell: |
+        /usr/local/bin/mc alias set myminio {{ minio_endpoint }} {{ minio_access_key }} {{ minio_secret_key }}
+        /usr/local/bin/mc admin user remove myminio tenant_{{ tenant_id }}
+      delegate_to: "{{ groups['minio'][0] }}"
+      tags: cleanup
+    
+    - name: Log offboarding completion to audit table
+      community.postgresql.postgresql_query:
+        db: postgres
+        login_host: "{{ postgresql_host }}"
+        login_user: "{{ postgresql_admin_user }}"
+        login_password: "{{ postgresql_admin_password }}"
+        query: |
+          INSERT INTO public.tenant_audit (tenant_id, operation, details)
+          VALUES ('{{ tenant_id }}', 'OFFBOARDING_COMPLETED', '{"archive_path": "{{ archive_path }}/{{ tenant_id }}", "timestamp": "{{ ansible_date_time.iso8601 }}"}'::jsonb);
+      delegate_to: "{{ groups['postgresql'][0] }}"
+      tags: audit
+    
+    - name: Clean up temporary credential files
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "/tmp/tenant_{{ tenant_id }}_password"
+        - "/tmp/kafka_tenant_{{ tenant_id }}_password"
+        - "/tmp/minio_tenant_{{ tenant_id }}_password"
+        - "/tmp/tenant-{{ tenant_id }}-config.yml"
+        - "/tmp/tenant-{{ tenant_id }}-credentials.txt"
+      tags: cleanup
+  
+  post_tasks:
+    - name: Display offboarding completion
+      ansible.builtin.debug:
+        msg: |
+          Tenant Offboarding Complete
+          ============================
+          Tenant ID: {{ tenant_id }}
+          
+          {% if archive_data %}
+          Data archived to: {{ archive_path }}/{{ tenant_id }}/
+          Archive contents:
+          - PostgreSQL dump
+          - MinIO bucket mirrors
+          {% endif %}
+          
+          Resources cleaned up:
+          - PostgreSQL schema and user
+          - Kafka topics
+          - MinIO buckets and user
+          - Temporary credential files
+          
+          Audit trail preserved in public.tenant_audit table
+      tags: always

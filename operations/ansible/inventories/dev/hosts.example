@@ -1,0 +1,43 @@
+# Development Environment Inventory
+# Copy this file to 'hosts' and update with your infrastructure details
+
+[postgresql]
+db-dev-01 ansible_host=192.168.1.10 ansible_user=ubuntu ansible_ssh_private_key_file=~/.ssh/id_rsa
+
+[kafka]
+kafka-dev-01 ansible_host=192.168.1.20 ansible_user=ubuntu
+kafka-dev-02 ansible_host=192.168.1.21 ansible_user=ubuntu
+
+[zookeeper]
+zk-dev-01 ansible_host=192.168.1.25 ansible_user=ubuntu
+
+[minio]
+minio-dev-01 ansible_host=192.168.1.30 ansible_user=ubuntu
+
+[redis]
+redis-dev-01 ansible_host=192.168.1.40 ansible_user=ubuntu
+
+[monitoring]
+monitor-dev-01 ansible_host=192.168.1.50 ansible_user=ubuntu
+
+[sentry]
+sentry-dev-01 ansible_host=192.168.1.60 ansible_user=ubuntu
+
+# Group definitions
+[databases:children]
+postgresql
+redis
+
+[messaging:children]
+kafka
+zookeeper
+
+[storage:children]
+minio
+
+[observability:children]
+monitoring
+sentry
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3

@@ -1,0 +1,82 @@
+---
+- name: Deploy Self-Hosted Sentry
+  hosts: sentry
+  become: yes
+  gather_facts: yes
+  
+  pre_tasks:
+    - name: Install Docker prerequisites
+      ansible.builtin.apt:
+        name:
+          - apt-transport-https
+          - ca-certificates
+          - curl
+          - gnupg
+          - lsb-release
+        state: present
+        update_cache: yes
+      tags: install
+    
+    - name: Add Docker GPG key
+      ansible.builtin.apt_key:
+        url: https://download.docker.com/linux/ubuntu/gpg
+        state: present
+      tags: install
+    
+    - name: Add Docker repository
+      ansible.builtin.apt_repository:
+        repo: "deb [arch=amd64] https://download.docker.com/linux/ubuntu {{ ansible_distribution_release }} stable"
+        state: present
+      tags: install
+    
+    - name: Install Docker
+      ansible.builtin.apt:
+        name:
+          - docker-ce
+          - docker-ce-cli
+          - containerd.io
+          - docker-compose-plugin
+        state: present
+        update_cache: yes
+      tags: install
+  
+  tasks:
+    - name: Clone Sentry self-hosted repository
+      ansible.builtin.git:
+        repo: https://github.com/getsentry/self-hosted.git
+        dest: /opt/sentry
+        version: "{{ sentry_version }}"
+      tags: install
+    
+    - name: Run Sentry install script
+      ansible.builtin.shell: |
+        cd /opt/sentry
+        ./install.sh --skip-user-prompt
+      args:
+        creates: /opt/sentry/.env
+      environment:
+        SENTRY_ADMIN_EMAIL: "{{ sentry_admin_email }}"
+        SENTRY_ADMIN_PASSWORD: "{{ sentry_admin_password }}"
+      tags: install
+    
+    - name: Start Sentry services
+      ansible.builtin.shell: |
+        cd /opt/sentry
+        docker compose up -d
+      tags: service
+  
+  post_tasks:
+    - name: Display Sentry information
+      ansible.builtin.debug:
+        msg: |
+          Sentry Self-Hosted Deployment Complete
+          =======================================
+          URL: http://{{ ansible_host }}:{{ sentry_port }}
+          Admin Email: {{ sentry_admin_email }}
+          Admin Password: (see vault)
+          
+          Next Steps:
+          1. Access Sentry UI and complete setup
+          2. Create organization and projects
+          3. Configure DSN in applications
+      tags: always

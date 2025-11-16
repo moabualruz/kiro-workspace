@@ -1,0 +1,54 @@
+# Production Environment Inventory
+# Copy this file to 'hosts' and update with your infrastructure details
+
+[postgresql]
+db-prod-01 ansible_host=10.0.1.10 ansible_user=ubuntu
+db-prod-02 ansible_host=10.0.1.11 ansible_user=ubuntu
+db-prod-03 ansible_host=10.0.1.12 ansible_user=ubuntu
+
+[kafka]
+kafka-prod-01 ansible_host=10.0.2.10 ansible_user=ubuntu
+kafka-prod-02 ansible_host=10.0.2.11 ansible_user=ubuntu
+kafka-prod-03 ansible_host=10.0.2.12 ansible_user=ubuntu
+
+[zookeeper]
+zk-prod-01 ansible_host=10.0.2.20 ansible_user=ubuntu
+zk-prod-02 ansible_host=10.0.2.21 ansible_user=ubuntu
+zk-prod-03 ansible_host=10.0.2.22 ansible_user=ubuntu
+
+[minio]
+minio-prod-01 ansible_host=10.0.3.10 ansible_user=ubuntu
+minio-prod-02 ansible_host=10.0.3.11 ansible_user=ubuntu
+minio-prod-03 ansible_host=10.0.3.12 ansible_user=ubuntu
+minio-prod-04 ansible_host=10.0.3.13 ansible_user=ubuntu
+
+[redis]
+redis-prod-01 ansible_host=10.0.4.10 ansible_user=ubuntu
+redis-prod-02 ansible_host=10.0.4.11 ansible_user=ubuntu
+redis-prod-03 ansible_host=10.0.4.12 ansible_user=ubuntu
+
+[monitoring]
+monitor-prod-01 ansible_host=10.0.5.10 ansible_user=ubuntu
+monitor-prod-02 ansible_host=10.0.5.11 ansible_user=ubuntu
+
+[sentry]
+sentry-prod-01 ansible_host=10.0.6.10 ansible_user=ubuntu
+
+# Group definitions
+[databases:children]
+postgresql
+redis
+
+[messaging:children]
+kafka
+zookeeper
+
+[storage:children]
+minio
+
+[observability:children]
+monitoring
+sentry
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3

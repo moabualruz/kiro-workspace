@@ -1,0 +1,75 @@
+---
+# Loki Setup Tasks
+
+- name: Create Loki user
+  ansible.builtin.user:
+    name: loki
+    system: yes
+    shell: /bin/false
+    create_home: no
+  tags: install
+
+- name: Create Loki directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: loki
+    group: loki
+    mode: '0755'
+  loop:
+    - /etc/loki
+    - /var/lib/loki
+  tags: install
+
+- name: Download Loki
+  ansible.builtin.get_url:
+    url: "https://github.com/grafana/loki/releases/download/v{{ loki_version }}/loki-linux-amd64.zip"
+    dest: "/tmp/loki-{{ loki_version }}.zip"
+  tags: install
+
+- name: Extract Loki
+  ansible.builtin.unarchive:
+    src: "/tmp/loki-{{ loki_version }}.zip"
+    dest: /usr/local/bin
+    remote_src: yes
+  tags: install
+
+- name: Rename Loki binary
+  ansible.builtin.command:
+    cmd: mv /usr/local/bin/loki-linux-amd64 /usr/local/bin/loki
+    creates: /usr/local/bin/loki
+  tags: install
+
+- name: Set Loki binary permissions
+  ansible.builtin.file:
+    path: /usr/local/bin/loki
+    owner: loki
+    group: loki
+    mode: '0755'
+  tags: install
+
+- name: Copy Loki configuration
+  ansible.builtin.template:
+    src: loki-config.yml.j2
+    dest: /etc/loki/loki-config.yml
+    owner: loki
+    group: loki
+    mode: '0644'
+  notify: restart loki
+  tags: config
+
+- name: Create Loki systemd service
+  ansible.builtin.template:
+    src: loki.service.j2
+    dest: /etc/systemd/system/loki.service
+    mode: '0644'
+  notify: restart loki
+  tags: service
+
+- name: Enable and start Loki
+  ansible.builtin.systemd:
+    name: loki
+    state: started
+    enabled: yes
+    daemon_reload: yes
+  tags: service

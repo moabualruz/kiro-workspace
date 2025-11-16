@@ -1,0 +1,80 @@
+---
+# Grafana Setup Tasks
+
+- name: Add Grafana APT repository key
+  ansible.builtin.apt_key:
+    url: https://apt.grafana.com/gpg.key
+    state: present
+  tags: install
+
+- name: Add Grafana APT repository
+  ansible.builtin.apt_repository:
+    repo: "deb https://apt.grafana.com stable main"
+    state: present
+  tags: install
+
+- name: Install Grafana
+  ansible.builtin.apt:
+    name: grafana
+    state: present
+    update_cache: yes
+  tags: install
+
+- name: Configure Grafana
+  ansible.builtin.template:
+    src: grafana.ini.j2
+    dest: /etc/grafana/grafana.ini
+    owner: grafana
+    group: grafana
+    mode: '0640'
+  notify: restart grafana
+  tags: config
+
+- name: Create Grafana provisioning directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: grafana
+    group: grafana
+    mode: '0755'
+  loop:
+    - /etc/grafana/provisioning/datasources
+    - /etc/grafana/provisioning/dashboards
+  tags: config
+
+- name: Provision Prometheus datasource
+  ansible.builtin.template:
+    src: datasource-prometheus.yml.j2
+    dest: /etc/grafana/provisioning/datasources/prometheus.yml
+    owner: grafana
+    group: grafana
+    mode: '0644'
+  notify: restart grafana
+  tags: config
+
+- name: Provision Loki datasource
+  ansible.builtin.template:
+    src: datasource-loki.yml.j2
+    dest: /etc/grafana/provisioning/datasources/loki.yml
+    owner: grafana
+    group: grafana
+    mode: '0644'
+  notify: restart grafana
+  tags: config
+
+- name: Provision Tempo datasource
+  ansible.builtin.template:
+    src: datasource-tempo.yml.j2
+    dest: /etc/grafana/provisioning/datasources/tempo.yml
+    owner: grafana
+    group: grafana
+    mode: '0644'
+  notify: restart grafana
+  tags: config
+
+- name: Enable and start Grafana
+  ansible.builtin.systemd:
+    name: grafana-server
+    state: started
+    enabled: yes
+  tags: service

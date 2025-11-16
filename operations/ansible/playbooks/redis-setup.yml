@@ -1,0 +1,26 @@
+---
+- name: Setup Redis for Multi-Tenant Environment
+  hosts: redis
+  become: yes
+  gather_facts: yes
+  
+  roles:
+    - role: redis
+      tags: redis
+
+  post_tasks:
+    - name: Display Redis configuration
+      ansible.builtin.debug:
+        msg: |
+          Redis Setup Complete
+          ====================
+          Host: {{ redis_host }}
+          Port: {{ redis_port }}
+          Max Memory: {{ redis_maxmemory }}
+          Eviction Policy: {{ redis_maxmemory_policy }}
+          Persistence: {{ redis_persistence_enabled }}
+          
+          Tenant Namespace Pattern: tenant:{tenant_id}:*
+          
+          Connection String: redis://:PASSWORD@{{ redis_host }}:{{ redis_port }}
+      tags: always

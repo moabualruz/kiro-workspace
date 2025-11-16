@@ -1,0 +1,99 @@
+---
+# Redis Setup Tasks
+
+- name: Install Redis {{ redis_version }}
+  ansible.builtin.apt:
+    name:
+      - redis-server
+      - python3-redis
+    state: present
+    update_cache: yes
+  tags: install
+
+- name: Configure Redis
+  ansible.builtin.template:
+    src: redis.conf.j2
+    dest: /etc/redis/redis.conf
+    owner: redis
+    group: redis
+    mode: '0640'
+  notify: restart redis
+  tags: config
+
+- name: Ensure Redis is running
+  ansible.builtin.systemd:
+    name: redis-server
+    state: started
+    enabled: yes
+  tags: service
+
+- name: Configure Redis password
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^#?requirepass"
+    line: "requirepass {{ redis_password }}"
+  notify: restart redis
+  when: redis_password is defined and redis_password | length > 0
+  tags: security
+
+- name: Configure Redis max memory
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^#?maxmemory"
+    line: "maxmemory {{ redis_maxmemory }}"
+  notify: restart redis
+  tags: config
+
+- name: Configure Redis eviction policy
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^#?maxmemory-policy"
+    line: "maxmemory-policy {{ redis_maxmemory_policy }}"
+  notify: restart redis
+  tags: config
+
+- name: Enable Redis persistence (AOF)
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^#?appendonly"
+    line: "appendonly yes"
+  notify: restart redis
+  when: redis_persistence_enabled
+  tags: persistence
+
+- name: Configure AOF sync policy
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^#?appendfsync"
+    line: "appendfsync everysec"
+  notify: restart redis
+  when: redis_persistence_enabled
+  tags: persistence
+
+- name: Enable RDB snapshots
+  ansible.builtin.blockinfile:
+    path: /etc/redis/redis.conf
+    block: |
+      save 900 1
+      save 300 10
+      save 60 10000
+    marker: "# {mark} ANSIBLE MANAGED RDB SNAPSHOTS"
+  notify: restart redis
+  when: redis_persistence_enabled
+  tags: persistence
+
+- name: Configure Redis to listen on all interfaces
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^bind"
+    line: "bind 0.0.0.0 ::"
+  notify: restart redis
+  tags: config
+
+- name: Disable protected mode (for remote access)
+  ansible.builtin.lineinfile:
+    path: /etc/redis/redis.conf
+    regexp: "^#?protected-mode"
+    line: "protected-mode no"
+  notify: restart redis
+  tags: config

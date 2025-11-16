@@ -1,0 +1,49 @@
+# Staging Environment Inventory
+# Copy this file to 'hosts' and update with your infrastructure details
+
+[postgresql]
+db-staging-01 ansible_host=10.1.1.10 ansible_user=ubuntu
+db-staging-02 ansible_host=10.1.1.11 ansible_user=ubuntu
+
+[kafka]
+kafka-staging-01 ansible_host=10.1.2.10 ansible_user=ubuntu
+kafka-staging-02 ansible_host=10.1.2.11 ansible_user=ubuntu
+kafka-staging-03 ansible_host=10.1.2.12 ansible_user=ubuntu
+
+[zookeeper]
+zk-staging-01 ansible_host=10.1.2.20 ansible_user=ubuntu
+zk-staging-02 ansible_host=10.1.2.21 ansible_user=ubuntu
+zk-staging-03 ansible_host=10.1.2.22 ansible_user=ubuntu
+
+[minio]
+minio-staging-01 ansible_host=10.1.3.10 ansible_user=ubuntu
+minio-staging-02 ansible_host=10.1.3.11 ansible_user=ubuntu
+
+[redis]
+redis-staging-01 ansible_host=10.1.4.10 ansible_user=ubuntu
+redis-staging-02 ansible_host=10.1.4.11 ansible_user=ubuntu
+
+[monitoring]
+monitor-staging-01 ansible_host=10.1.5.10 ansible_user=ubuntu
+
+[sentry]
+sentry-staging-01 ansible_host=10.1.6.10 ansible_user=ubuntu
+
+# Group definitions
+[databases:children]
+postgresql
+redis
+
+[messaging:children]
+kafka
+zookeeper
+
+[storage:children]
+minio
+
+[observability:children]
+monitoring
+sentry
+
+[all:vars]
+ansible_python_interpreter=/usr/bin/python3

@@ -1,0 +1,36 @@
+---
+# PgBouncer Setup Tasks
+
+- name: Install PgBouncer
+  ansible.builtin.apt:
+    name: pgbouncer
+    state: present
+    update_cache: yes
+  tags: install
+
+- name: Configure PgBouncer
+  ansible.builtin.template:
+    src: pgbouncer.ini.j2
+    dest: /etc/pgbouncer/pgbouncer.ini
+    owner: postgres
+    group: postgres
+    mode: '0640'
+  notify: restart pgbouncer
+  tags: config
+
+- name: Configure PgBouncer user list
+  ansible.builtin.template:
+    src: userlist.txt.j2
+    dest: /etc/pgbouncer/userlist.txt
+    owner: postgres
+    group: postgres
+    mode: '0640'
+  notify: restart pgbouncer
+  tags: config
+
+- name: Ensure PgBouncer is running
+  ansible.builtin.systemd:
+    name: pgbouncer
+    state: started
+    enabled: yes
+  tags: service

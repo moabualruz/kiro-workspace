@@ -1,0 +1,4 @@
+"{{ postgresql_admin_user }}" "{{ postgresql_admin_password }}"
+{% for tenant in tenants %}
+"tenant_{{ tenant.id }}_user" "{{ lookup('password', '/tmp/tenant_' + tenant.id + '_password chars=ascii_letters,digits length=32') }}"
+{% endfor %}

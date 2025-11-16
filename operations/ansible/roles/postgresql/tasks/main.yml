@@ -1,0 +1,144 @@
+---
+# PostgreSQL Multi-Tenant Setup Tasks
+
+- name: Install PostgreSQL {{ postgresql_version }}
+  ansible.builtin.apt:
+    name:
+      - "postgresql-{{ postgresql_version }}"
+      - "postgresql-contrib-{{ postgresql_version }}"
+      - python3-psycopg2
+    state: present
+    update_cache: yes
+  tags: install
+
+- name: Ensure PostgreSQL is running
+  ansible.builtin.systemd:
+    name: postgresql
+    state: started
+    enabled: yes
+  tags: service
+
+- name: Configure PostgreSQL for remote connections
+  ansible.builtin.lineinfile:
+    path: "/etc/postgresql/{{ postgresql_version }}/main/postgresql.conf"
+    regexp: "^#?listen_addresses"
+    line: "listen_addresses = '*'"
+  notify: restart postgresql
+  tags: config
+
+- name: Configure PostgreSQL max connections
+  ansible.builtin.lineinfile:
+    path: "/etc/postgresql/{{ postgresql_version }}/main/postgresql.conf"
+    regexp: "^#?max_connections"
+    line: "max_connections = {{ postgresql_max_connections }}"
+  notify: restart postgresql
+  tags: config
+
+- name: Configure pg_hba for tenant access
+  ansible.builtin.blockinfile:
+    path: "/etc/postgresql/{{ postgresql_version }}/main/pg_hba.conf"
+    block: |
+      # Multi-tenant access
+      host    all             all             0.0.0.0/0               scram-sha-256
+      host    all             all             ::/0                    scram-sha-256
+    marker: "# {mark} ANSIBLE MANAGED MULTI-TENANT BLOCK"
+  notify: restart postgresql
+  tags: config
+
+- name: Flush handlers to apply configuration
+  meta: flush_handlers
+
+- name: Create tenant schemas
+  community.postgresql.postgresql_schema:
+    name: "tenant_{{ item.id }}"
+    database: postgres
+    login_host: localhost
+    login_user: "{{ postgresql_admin_user }}"
+    login_password: "{{ postgresql_admin_password }}"
+    state: present
+  loop: "{{ tenants }}"
+  loop_control:
+    label: "{{ item.id }}"
+  tags: schema
+
+- name: Create tenant database users
+  community.postgresql.postgresql_user:
+    name: "tenant_{{ item.id }}_user"
+    password: "{{ lookup('password', '/tmp/tenant_' + item.id + '_password chars=ascii_letters,digits length=32') }}"
+    login_host: localhost
+    login_user: "{{ postgresql_admin_user }}"
+    login_password: "{{ postgresql_admin_password }}"
+    state: present
+  loop: "{{ tenants }}"
+  loop_control:
+    label: "{{ item.id }}"
+  tags: users
+
+- name: Grant schema privileges to tenant users
+  community.postgresql.postgresql_privs:
+    database: postgres
+    state: present
+    privs: ALL
+    type: schema
+    objs: "tenant_{{ item.id }}"
+    role: "tenant_{{ item.id }}_user"
+    login_host: localhost
+    login_user: "{{ postgresql_admin_user }}"
+    login_password: "{{ postgresql_admin_password }}"
+  loop: "{{ tenants }}"
+  loop_control:
+    label: "{{ item.id }}"
+  tags: privileges
+
+- name: Set default privileges for tenant schemas
+  community.postgresql.postgresql_query:
+    db: postgres
+    login_host: localhost
+    login_user: "{{ postgresql_admin_user }}"
+    login_password: "{{ postgresql_admin_password }}"
+    query: |
+      ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_{{ item.id }}
+      GRANT ALL ON TABLES TO tenant_{{ item.id }}_user;
+      
+      ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_{{ item.id }}
+      GRANT ALL ON SEQUENCES TO tenant_{{ item.id }}_user;
+      
+      ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_{{ item.id }}
+      GRANT EXECUTE ON FUNCTIONS TO tenant_{{ item.id }}_user;
+  loop: "{{ tenants }}"
+  loop_control:
+    label: "{{ item.id }}"
+  tags: privileges
+
+- name: Create audit table for tenant operations
+  community.postgresql.postgresql_query:
+    db: postgres
+    login_host: localhost
+    login_user: "{{ postgresql_admin_user }}"
+    login_password: "{{ postgresql_admin_password }}"
+    query: |
+      CREATE TABLE IF NOT EXISTS public.tenant_audit (
+        id SERIAL PRIMARY KEY,
+        tenant_id VARCHAR(255) NOT NULL,
+        operation VARCHAR(50) NOT NULL,
+        details JSONB,
+        created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+      );
+      
+      CREATE INDEX IF NOT EXISTS idx_tenant_audit_tenant_id ON public.tenant_audit(tenant_id);
+      CREATE INDEX IF NOT EXISTS idx_tenant_audit_created_at ON public.tenant_audit(created_at);
+  tags: audit
+
+- name: Log tenant provisioning to audit table
+  community.postgresql.postgresql_query:
+    db: postgres
+    login_host: localhost
+    login_user: "{{ postgresql_admin_user }}"
+    login_password: "{{ postgresql_admin_password }}"
+    query: |
+      INSERT INTO public.tenant_audit (tenant_id, operation, details)
+      VALUES ('{{ item.id }}', 'SCHEMA_CREATED', '{"name": "{{ item.name }}", "environment": "{{ environment }}"}'::jsonb);
+  loop: "{{ tenants }}"
+  loop_control:
+    label: "{{ item.id }}"
+  tags: audit

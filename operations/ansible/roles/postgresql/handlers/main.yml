@@ -1,0 +1,7 @@
+---
+# PostgreSQL Handlers
+
+- name: restart postgresql
+  ansible.builtin.systemd:
+    name: postgresql
+    state: restarted

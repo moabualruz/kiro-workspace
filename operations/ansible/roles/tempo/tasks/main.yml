@@ -1,0 +1,69 @@
+---
+# Tempo Setup Tasks
+
+- name: Create Tempo user
+  ansible.builtin.user:
+    name: tempo
+    system: yes
+    shell: /bin/false
+    create_home: no
+  tags: install
+
+- name: Create Tempo directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: tempo
+    group: tempo
+    mode: '0755'
+  loop:
+    - /etc/tempo
+    - /var/lib/tempo
+  tags: install
+
+- name: Download Tempo
+  ansible.builtin.get_url:
+    url: "https://github.com/grafana/tempo/releases/download/v{{ tempo_version }}/tempo_{{ tempo_version }}_linux_amd64.tar.gz"
+    dest: "/tmp/tempo-{{ tempo_version }}.tar.gz"
+  tags: install
+
+- name: Extract Tempo
+  ansible.builtin.unarchive:
+    src: "/tmp/tempo-{{ tempo_version }}.tar.gz"
+    dest: /usr/local/bin
+    remote_src: yes
+  tags: install
+
+- name: Set Tempo binary permissions
+  ansible.builtin.file:
+    path: /usr/local/bin/tempo
+    owner: tempo
+    group: tempo
+    mode: '0755'
+  tags: install
+
+- name: Copy Tempo configuration
+  ansible.builtin.template:
+    src: tempo-config.yml.j2
+    dest: /etc/tempo/tempo-config.yml
+    owner: tempo
+    group: tempo
+    mode: '0644'
+  notify: restart tempo
+  tags: config
+
+- name: Create Tempo systemd service
+  ansible.builtin.template:
+    src: tempo.service.j2
+    dest: /etc/systemd/system/tempo.service
+    mode: '0644'
+  notify: restart tempo
+  tags: service
+
+- name: Enable and start Tempo
+  ansible.builtin.systemd:
+    name: tempo
+    state: started
+    enabled: yes
+    daemon_reload: yes
+  tags: service

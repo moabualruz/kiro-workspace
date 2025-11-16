@@ -1,0 +1,53 @@
+---
+- name: Provision MinIO Buckets for Multi-Tenant Environment
+  hosts: minio[0]
+  gather_facts: yes
+  
+  vars:
+    tenant_id: ""  # Override with -e "tenant_id=acme_corp"
+    tenant_buckets:
+      - name: "documents"
+        versioning: true
+        encryption: true
+        lifecycle_days: 365
+      - name: "images"
+        versioning: true
+        encryption: true
+        lifecycle_days: 180
+      - name: "backups"
+        versioning: true
+        encryption: true
+        lifecycle_days: 90
+      - name: "temp"
+        versioning: false
+        encryption: false
+        lifecycle_days: 7
+  
+  pre_tasks:
+    - name: Validate tenant_id
+      ansible.builtin.assert:
+        that:
+          - tenant_id is defined
+          - tenant_id | length > 0
+        fail_msg: "tenant_id is required. Use -e 'tenant_id=acme_corp'"
+      tags: always
+  
+  roles:
+    - role: minio-buckets
+      tags: minio
+
+  post_tasks:
+    - name: Display created buckets
+      ansible.builtin.debug:
+        msg: |
+          MinIO Buckets Created for Tenant: {{ tenant_id }}
+          ==================================================
+          {% for bucket in tenant_buckets %}
+          - {{ tenant_id }}-{{ bucket.name }}
+            Versioning: {{ bucket.versioning }}
+            Encryption: {{ bucket.encryption }}
+            Lifecycle: {{ bucket.lifecycle_days }} days
+          {% endfor %}
+          
+          MinIO Endpoint: {{ minio_endpoint }}
+      tags: always
