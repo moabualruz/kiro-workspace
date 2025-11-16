@@ -1,0 +1,45 @@
+# Test YAML configuration for dataset builder
+
+split_mode: false
+
+allowlist:
+  - boilerplates/
+  - best-practices/
+  - examples/
+  - templates/
+  - .kiro/specs/
+  - docs/analysis/
+
+blocklist:
+  - .kiro/hooks/
+  - projects/
+  - temp/
+
+ignore_extensions:
+  - .log
+  - .lock
+  - .exe
+  - .dll
+  - .tmp
+
+classification_rules:
+  - pattern: /boilerplates/
+    type: boilerplate
+  - pattern: /best-practices/
+    type: best_practice
+  - pattern: /examples/
+    type: example
+  - pattern: /templates/
+    type: template
+  - pattern: /.kiro/specs/
+    type: design_analysis_example
+  - pattern: /docs/analysis/
+    type: design_analysis
+
+instruction_templates:
+  boilerplate: "Generate files following the boilerplate conventions shown in: {path}"
+  best_practice: "Explain and enforce the best-practice rules described in: {path}"
+  example: "Generate similar code following the example patterns in: {path}"
+  template: "Use this file as a template for structuring similar files: {path}"
+  design_analysis_example: "Learn how to break down user requests into requirements, design, and tasks based on the example in: {path}"
+  design_analysis: "Generate requirements, analysis breakdowns, and architectural steps following: {path}"

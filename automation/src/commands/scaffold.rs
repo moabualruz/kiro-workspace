@@ -1,8 +1,8 @@
-use anyhow::{Context, Result};
+use anyhow::Result;
 use dialoguer::{Input, Select};
 use std::collections::HashMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::Path;
 
 use crate::utils::*;
 
@@ -224,7 +224,7 @@ pub fn run(
     Ok(())
 }
 
-fn install_dependencies(path: &PathBuf) -> Result<()> {
+fn install_dependencies(path: &Path) -> Result<()> {
     let project_type = detect_project_type(path);
 
     match project_type {
@@ -274,7 +274,7 @@ fn install_dependencies(path: &PathBuf) -> Result<()> {
     Ok(())
 }
 
-fn run_initial_tests(path: &PathBuf) -> Result<()> {
+fn run_initial_tests(path: &Path) -> Result<()> {
     let project_type = detect_project_type(path);
 
     let success_status = match project_type {

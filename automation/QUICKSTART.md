@@ -1,168 +1,87 @@
 # Quick Start Guide
 
-## Installation
+Get up and running with Workspace Tools in minutes.
 
-### 1. Build the Tool
+## For Windows Users (Recommended)
+
+If you're on Windows and have WSL installed, use cross-compilation for the most reliable builds:
+
+```bash
+# One-time setup (if needed)
+wsl bash automation/setup-wsl-build.sh
+
+# Build Windows executable from WSL
+wsl bash automation/build-windows.sh
+
+# Or build release version
+wsl bash automation/build-windows.sh --release
+```
+
+**Output:** `automation/target/x86_64-pc-windows-gnu/debug/wst.exe`
+
+**Run it:**
+```powershell
+.\automation\target\x86_64-pc-windows-gnu\debug\wst.exe --help
+```
+
+## For Linux Users
 
 ```bash
 cd automation
 cargo build --release
+./target/release/wst --help
 ```
 
-The binary will be at `target/release/wst` (or `wst.exe` on Windows).
-
-### 2. Add to PATH (Optional)
-
-**Linux/macOS:**
-```bash
-# Copy to a directory in your PATH
-sudo cp target/release/wst /usr/local/bin/
-
-# Or add to your shell profile
-echo 'export PATH="$PATH:$(pwd)/target/release"' >> ~/.bashrc
-source ~/.bashrc
-```
-
-**Windows:**
-```powershell
-# Copy to a directory in your PATH
-Copy-Item target\release\wst.exe C:\Windows\System32\
-
-# Or add the directory to your PATH
-$env:PATH += ";$(Get-Location)\target\release"
-```
-
-### 3. Verify Installation
+## For macOS Users
 
 ```bash
+cd automation
+cargo build --release
+./target/release/wst --help
+```
+
+## First Commands to Try
+
+```bash
+# Show version
 wst --version
+
+# List available commands
 wst --help
-```
 
-## First Steps
-
-### Create Your First Project
-
-```bash
-# Interactive mode - follow the prompts
+# Scaffold a new project (interactive)
 wst scaffold
 
-# Or specify parameters
-wst scaffold --name my-api --technology typescript-nestjs
-```
-
-### Generate Code from Templates
-
-```bash
-# Interactive mode
-wst generate
-
-# Or specify parameters
-wst generate --template domain/entity --language TypeScript --name User
-```
-
-### Run Tests
-
-```bash
-# Test all projects
+# Run tests across all projects
 wst test
 
-# Test specific project
-wst test --filter my-api
-
-# Verbose output
-wst test --verbose
-```
-
-### Lint Your Code
-
-```bash
 # Lint all projects
 wst lint
 
-# Auto-fix issues
-wst lint --fix
-
-# Lint specific project
-wst lint --filter my-api --fix
-```
-
-### Validate Schemas
-
-```bash
-# Validate all schemas in shared/
+# Validate shared schemas
 wst validate-schemas
-
-# Validate specific path
-wst validate-schemas --path shared/product-1/schemas
 ```
 
-## Tips
+## Need More Details?
 
-1. **Interactive Mode**: Most commands support interactive mode - just run them without parameters and follow the prompts.
+- **Build Instructions:** See [BUILD.md](BUILD.md) for all build options
+- **Full Documentation:** See [README.md](README.md) for complete command reference
+- **MCP Integration:** See [MCP.md](MCP.md) for AI assistant integration
 
-2. **Help**: Use `--help` on any command to see all available options:
-   ```bash
-   wst scaffold --help
-   wst generate --help
-   ```
+## Troubleshooting
 
-3. **Filtering**: Use `--filter` to work with specific projects:
-   ```bash
-   wst test --filter api
-   wst lint --filter backend
-   ```
+### Windows Linker Errors
 
-4. **Verbose Output**: Add `--verbose` to see detailed output:
-   ```bash
-   wst test --verbose
-   wst lint --verbose
-   ```
+If you see errors like `linking with link.exe failed`, use the WSL cross-compilation method above.
 
-5. **Reports**: All commands generate JSON reports with timestamps for later analysis.
+### "cargo: command not found"
 
-## Next Steps
+Install Rust from [rustup.rs](https://rustup.rs/)
 
-- Read the full [README.md](README.md) for detailed documentation
-- Explore available boilerplates in `/boilerplates/`
-- Check out templates in `/templates/`
-- Review best practices in `/best-practices/`
+### WSL Not Found
 
-## Getting Help
+Install WSL: `wsl --install` in PowerShell (as Administrator)
 
-```bash
-# General help
-wst --help
+### Permission Denied (Linux/macOS)
 
-# Command-specific help
-wst scaffold --help
-wst generate --help
-wst test --help
-wst lint --help
-wst validate-schemas --help
-```
-
-## Common Issues
-
-### "Command not found"
-
-Make sure the binary is in your PATH or use the full path:
-```bash
-./automation/target/release/wst scaffold
-```
-
-### "Permission denied" (Linux/macOS)
-
-Make the binary executable:
-```bash
-chmod +x target/release/wst
-```
-
-### Build errors
-
-Update Rust and try again:
-```bash
-rustup update
-cargo clean
-cargo build --release
-```
+Make the binary executable: `chmod +x target/release/wst`

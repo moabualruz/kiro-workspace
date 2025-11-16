@@ -1,6 +1,5 @@
 use anyhow::{Context, Result};
 use dialoguer::{Input, Select};
-use std::collections::HashMap;
 use std::fs;
 
 use crate::utils::*;
@@ -111,7 +110,8 @@ pub fn run(
             let items: Vec<String> = template_files
                 .iter()
                 .map(|f| {
-                    let ext = f.path().extension().and_then(|s| s.to_str()).unwrap_or("");
+                    let path = f.path();
+                    let ext = path.extension().and_then(|s| s.to_str()).unwrap_or("");
                     match ext {
                         "kt" => "Kotlin",
                         "php" => "PHP",

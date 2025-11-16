@@ -72,7 +72,7 @@ pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Resu
             let output = execute_command(test_cmd, &test_args, &project.path)?;
             let success = output.status.success();
             let output_str = String::from_utf8_lossy(&output.stdout).to_string()
-                + &String::from_utf8_lossy(&output.stderr).to_string();
+                + String::from_utf8_lossy(&output.stderr).as_ref();
 
             if !success {
                 info("\nTest output:");

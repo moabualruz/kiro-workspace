@@ -10,6 +10,9 @@ Cargo.lock
 *.swo
 *~
 
+#logs
+/logs/
+
 # OS
 .DS_Store
 Thumbs.db

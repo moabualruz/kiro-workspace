@@ -1,0 +1,50 @@
+# Configuration with split-mode enabled
+
+split_mode: true
+
+allowlist:
+  - boilerplates/
+  - best-practices/
+  - examples/
+  - templates/
+  - .kiro/specs/
+  - docs/analysis/
+  - rust-auto-correction/
+  - automated_workspace_population/
+
+blocklist:
+  - .kiro/hooks/
+  - projects/
+
+ignore_extensions:
+  - .log
+  - .lock
+  - .exe
+
+classification_rules:
+  - pattern: /boilerplates/
+    type: boilerplate
+  - pattern: /best-practices/
+    type: best_practice
+  - pattern: /examples/
+    type: example
+  - pattern: /templates/
+    type: template
+  - pattern: /.kiro/specs/
+    type: design_analysis_example
+  - pattern: /docs/analysis/
+    type: design_analysis
+  - pattern: /rust-auto-correction/
+    type: auto_correction_logic
+  - pattern: /automated_workspace_population/
+    type: workspace_population_rule
+
+instruction_templates:
+  boilerplate: "Generate files following the boilerplate conventions shown in: {path}"
+  best_practice: "Explain and enforce the best-practice rules described in: {path}"
+  example: "Generate similar code following the example patterns in: {path}"
+  template: "Use this file as a template for structuring similar files: {path}"
+  design_analysis_example: "Learn how to break down user requests into requirements, design, and tasks based on the example in: {path}"
+  design_analysis: "Generate requirements, analysis breakdowns, and architectural steps following: {path}"
+  auto_correction_logic: "Apply auto-correction rules and logical transformations defined in: {path}"
+  workspace_population_rule: "Follow these rules when generating new project structures: {path}"

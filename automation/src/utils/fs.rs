@@ -89,11 +89,10 @@ pub fn replace_placeholders_in_dir(
         
         if path.is_file() {
             if let Some(ext) = path.extension() {
-                if extensions.contains(&ext.to_str().unwrap_or("")) {
-                    if replace_placeholders_in_file(path, placeholders).is_ok() {
+                if extensions.contains(&ext.to_str().unwrap_or(""))
+                    && replace_placeholders_in_file(path, placeholders).is_ok() {
                         count += 1;
                     }
-                }
             }
         }
     }

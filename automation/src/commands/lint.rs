@@ -86,7 +86,7 @@ pub fn run(
             let output = execute_command(lint_cmd, &lint_args, &project.path)?;
             let success = output.status.success();
             let output_str = String::from_utf8_lossy(&output.stdout).to_string()
-                + &String::from_utf8_lossy(&output.stderr).to_string();
+                + String::from_utf8_lossy(&output.stderr).as_ref();
 
             if !success && !fix {
                 info("\nLinter output:");
@@ -203,9 +203,9 @@ fn get_lint_command(project_type: &ProjectType, fix: bool) -> (&'static str, Vec
             #[cfg(target_os = "windows")]
             {
                 if fix {
-                    return ("gradlew.bat", vec!["ktlintFormat"]);
+                    ("gradlew.bat", vec!["ktlintFormat"])
                 } else {
-                    return ("gradlew.bat", vec!["ktlintCheck"]);
+                    ("gradlew.bat", vec!["ktlintCheck"])
                 }
             }
 

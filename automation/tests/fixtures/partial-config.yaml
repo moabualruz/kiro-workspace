@@ -1,0 +1,10 @@
+# Partial YAML configuration - only some fields specified
+# Other fields should use defaults
+
+allowlist:
+  - boilerplates/
+  - custom-dir/
+
+ignore_extensions:
+  - .log
+  - .custom

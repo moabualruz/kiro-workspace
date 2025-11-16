@@ -1,0 +1,38 @@
+# Dataset Builder Configuration
+# This config excludes the automation folder to avoid including the tool's own code
+
+# Add automation and .git to blocklist
+blocklist:
+  - ".kiro/hooks/"
+  - "projects/"
+  - "automation/"
+  - ".git/"
+
+# Keep default allowlist
+allowlist:
+  - "boilerplates/"
+  - "language_ecosystem_boilerplate_templates/"
+  - "best-practices/"
+  - "automated_workspace_population/"
+  - ".kiro/specs/"
+  - "rust-auto-correction/"
+  - "examples/"
+  - "templates/"
+  - "docs/analysis/"
+
+# Keep default ignore extensions
+ignore_extensions:
+  - ".log"
+  - ".lock"
+  - ".exe"
+  - ".dll"
+  - ".o"
+  - ".so"
+  - ".png"
+  - ".jpg"
+  - ".jpeg"
+  - ".gif"
+  - ".zip"
+
+# Split mode will be controlled via CLI flag
+split_mode: false

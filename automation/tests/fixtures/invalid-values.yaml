@@ -1,0 +1,13 @@
+# Valid YAML syntax but invalid values for testing validation
+
+allowlist:
+  - boilerplates/
+
+blocklist:
+  - projects/
+
+# Invalid: extensions must start with a dot
+ignore_extensions:
+  - log
+  - lock
+  - exe

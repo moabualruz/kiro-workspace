@@ -1,0 +1,8 @@
+# Invalid YAML syntax for testing error handling
+
+allowlist:
+  - boilerplates/
+  - best-practices/
+blocklist: [this is invalid yaml syntax without proper quotes
+ignore_extensions:
+  - .log

@@ -8,45 +8,59 @@ The workspace tools are written in Rust and compiled to native binaries for maxi
 
 ## Installation
 
-### Option 1: Build from Source (Recommended)
+### Prerequisites
+
+- **Rust 1.70+**: Install from [rustup.rs](https://rustup.rs/)
+- **Windows**: Visual Studio Build Tools with Windows SDK (see [BUILD.md](BUILD.md))
+- **Linux**: Build essentials (`build-essential` on Ubuntu/Debian)
+- **macOS**: Xcode Command Line Tools
+
+### Build from Source
 
 ```bash
 # Navigate to automation directory
 cd automation
 
-# Build for your platform
+# Build (debug)
+cargo build
+
+# Build (release)
 cargo build --release
 
-# The binary will be at: target/release/wst (or wst.exe on Windows)
+# The binary will be at:
+# - Debug: target/debug/wst (or wst.exe on Windows)
+# - Release: target/release/wst (or wst.exe on Windows)
+```
 
-# Optional: Install globally
+### Install Globally
+
+```bash
+cd automation
 cargo install --path .
 ```
 
-### Option 2: Use Pre-built Binaries
+This installs `wst` to `~/.cargo/bin/` (ensure it's in your PATH).
 
-Download pre-built binaries from the releases page (if available) for your platform:
+### Pre-built Binaries
+
+Download pre-built binaries from the releases page (if available):
+
 - Windows x64: `wst-windows-x64.exe`
 - Linux x64: `wst-linux-x64`
 - Linux ARM64: `wst-linux-arm64`
 - macOS x64: `wst-macos-x64`
 - macOS ARM64 (M1/M2): `wst-macos-arm64`
 
-### Cross-Platform Build
+### Environment Setup
 
-To build for multiple platforms:
-
-```bash
-# Install cross-compilation targets
-rustup target add x86_64-unknown-linux-gnu
-rustup target add x86_64-apple-darwin
-rustup target add aarch64-apple-darwin
-rustup target add x86_64-pc-windows-gnu
-rustup target add aarch64-unknown-linux-gnu
-
-# Build for specific target
-cargo build --release --target x86_64-unknown-linux-gnu
+**Windows**: Run builds from Visual Studio Developer PowerShell, or run:
+```powershell
+& "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64
 ```
+
+**Linux/macOS**: No special setup required after installing Rust.
+
+See [BUILD.md](BUILD.md) for detailed environment setup and troubleshooting.
 
 ## Legacy PowerShell Scripts
 
@@ -295,6 +309,199 @@ wst validate-schemas --verbose
 - GraphQL: `npm install -g graphql-schema-linter`
 - Protocol Buffers: protoc (https://grpc.io/docs/protoc-installation/)
 
+### 6. dataset-builder
+
+Generate training datasets from workspace files for AI model fine-tuning.
+
+**Usage:**
+
+```bash
+# Scan current workspace with default configuration
+wst dataset-builder
+
+# Scan specific directory
+wst dataset-builder /path/to/workspace
+
+# Use custom output directory
+wst dataset-builder --output-dir ./output
+
+# Use custom configuration file
+wst dataset-builder --config dataset-config.yaml
+
+# Enable split-mode (three separate datasets)
+wst dataset-builder --split-mode
+
+# Verbose output with progress details
+wst dataset-builder --verbose
+
+# Combined example
+wst dataset-builder /path/to/workspace --output-dir ./datasets --config custom.yaml --split-mode --verbose
+```
+
+**Options:**
+- `[TARGET_DIR]`: Optional target directory to scan (defaults to current workspace)
+- `-o, --output-dir <PATH>`: Output directory for generated files (defaults to target directory)
+- `-c, --config <PATH>`: Path to YAML or TOML configuration file
+- `-s, --split-mode`: Enable split-mode output (three separate dataset files)
+- `-v, --verbose`: Show detailed progress information
+
+**Features:**
+- Recursive directory scanning with allowlist/blocklist filtering
+- Automatic file classification based on directory structure
+- Instruction-response pair generation for each file
+- JSONL format output suitable for AI model training
+- Unknown content reporting for unclassified files
+- Configurable via YAML or TOML files
+- Split-mode support for specialized model training (shared, planner, coder)
+- UTF-8 encoding with proper handling of non-ASCII characters
+- Graceful error handling for unreadable files
+- Security constraints (no file execution, no symlink following)
+
+**Output Files:**
+
+Combined mode (default):
+- `training-data.jsonl`: All training examples in JSONL format
+- `unknown_report.json`: Report of unclassified directories and files
+
+Split mode (`--split-mode`):
+- `shared.jsonl`: Shared knowledge (best practices, boilerplates, templates)
+- `planner.jsonl`: Planning tasks (requirements, design, analysis)
+- `coder.jsonl`: Coding tasks (examples, implementations)
+- `unknown_report.json`: Report of unclassified directories and files
+
+**Default Directory Classification:**
+
+Allowlisted directories (scanned and included):
+- `boilerplates/` → Boilerplate files
+- `language_ecosystem_boilerplate_templates/` → Framework templates
+- `best-practices/` → Best practice documents
+- `automated_workspace_population/` → Workspace setup rules
+- `.kiro/specs/` → Design analysis examples
+- `rust-auto-correction/` → Auto-correction logic
+- `examples/` → Code examples
+- `templates/` → File templates
+- `docs/analysis/` → Design analysis documents
+
+Blocklisted directories (completely ignored):
+- `.kiro/hooks/` → Agent hooks (not for training)
+- `projects/` → Project code (not for training)
+
+Ignored file extensions:
+- `.log`, `.lock`, `.exe`, `.dll`, `.o`, `.so`
+- `.png`, `.jpg`, `.jpeg`, `.gif`, `.zip`
+
+**Configuration File Example (YAML):**
+
+```yaml
+# Custom allowlist (overrides defaults)
+allowlist:
+  - "custom-dir/"
+  - "another-dir/"
+
+# Custom blocklist (overrides defaults)
+blocklist:
+  - "ignore-this/"
+
+# Custom ignored extensions (overrides defaults)
+ignore_extensions:
+  - ".tmp"
+  - ".bak"
+
+# Enable split-mode output
+split_mode: true
+
+# Custom classification rules
+classification_rules:
+  - pattern: "/custom-dir/"
+    file_type: "boilerplate"
+
+# Custom instruction templates
+instruction_templates:
+  boilerplate: "Custom instruction for {path}"
+```
+
+**Configuration File Example (TOML):**
+
+```toml
+# Custom allowlist
+allowlist = ["custom-dir/", "another-dir/"]
+
+# Custom blocklist
+blocklist = ["ignore-this/"]
+
+# Custom ignored extensions
+ignore_extensions = [".tmp", ".bak"]
+
+# Enable split-mode output
+split_mode = true
+
+# Custom classification rules
+[[classification_rules]]
+pattern = "/custom-dir/"
+file_type = "boilerplate"
+
+# Custom instruction templates
+[instruction_templates]
+boilerplate = "Custom instruction for {path}"
+```
+
+**Dataset Entry Format:**
+
+Each line in the JSONL file is a JSON object with the following structure:
+
+```json
+{
+  "id": "a1b2c3d4e5f6...",
+  "timestamp": "2024-11-16T12:34:56.789Z",
+  "path": "boilerplates/rust-axum/src/main.rs",
+  "type": "boilerplate",
+  "instruction": "Generate files following the boilerplate conventions shown in: boilerplates/rust-axum/src/main.rs",
+  "response": "// Full file content here...",
+  "metadata": {
+    "language": "rs",
+    "folder": "src",
+    "full_path": "boilerplates/rust-axum/src/main.rs",
+    "category": "boilerplate"
+  },
+  "dataset_category": "shared"
+}
+```
+
+**Note:** The `dataset_category` field is only present when split-mode is enabled.
+
+**Split-Mode Categories:**
+
+When `--split-mode` is enabled, files are categorized into three datasets:
+
+- **Shared** (`shared.jsonl`): Universal knowledge applicable to both planning and coding
+  - Best practices, boilerplates, framework templates, file templates, workspace rules
+
+- **Planner** (`planner.jsonl`): Requirements analysis, design, and architecture
+  - Design analysis examples, design documents, requirements specifications
+
+- **Coder** (`coder.jsonl`): Implementation patterns and code transformations
+  - Code examples, auto-correction logic, implementation guides
+
+Unknown files are excluded from all datasets.
+
+**Use Cases:**
+
+1. **Fine-tuning AI models** on workspace-specific patterns and conventions
+2. **Creating training datasets** for code generation models
+3. **Building knowledge bases** from documentation and examples
+4. **Training specialized models** for different AI agent roles (planner vs. coder)
+5. **Documenting workspace structure** and file organization
+
+**Security Features:**
+
+- No file execution or code evaluation
+- No dynamic module loading
+- No network access
+- Symbolic links are not followed
+- All paths validated to be within workspace root
+- Large file warnings (> 10 MB)
+- All content treated as plain text
+
 ## Common Workflows
 
 ### Creating a New Project
@@ -320,6 +527,22 @@ wst lint --filter my-project --fix
 wst test
 wst lint
 wst validate-schemas
+```
+
+### Generating Training Datasets
+
+```bash
+# Generate dataset from current workspace
+wst dataset-builder --verbose
+
+# Generate dataset with custom configuration
+wst dataset-builder --config dataset-config.yaml --output-dir ./datasets
+
+# Generate split-mode datasets for specialized models
+wst dataset-builder --split-mode --verbose
+
+# Generate dataset from external directory
+wst dataset-builder /path/to/workspace --output-dir ./output
 ```
 
 ### CI/CD Integration
@@ -367,6 +590,14 @@ All scripts generate timestamped JSON reports:
 - `test-results-YYYYMMDD-HHMMSS.json`: Test results
 - `lint-results-YYYYMMDD-HHMMSS.json`: Linting results
 - `schema-validation-YYYYMMDD-HHMMSS.json`: Schema validation results
+
+The dataset-builder command generates:
+
+- `training-data.jsonl` (combined mode): All training examples
+- `shared.jsonl` (split mode): Shared knowledge dataset
+- `planner.jsonl` (split mode): Planning tasks dataset
+- `coder.jsonl` (split mode): Coding tasks dataset
+- `unknown_report.json`: Report of unclassified content
 
 These reports can be parsed for further analysis or integration with other tools.
 
