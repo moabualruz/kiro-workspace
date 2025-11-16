@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/order-created-event.json",
+  "title": "Order Created Event",
+  "description": "Event published when a new order is created",
+  "allOf": [
+    {
+      "$ref": "domain-event.json"
+    },
+    {
+      "type": "object",
+      "required": ["order"],
+      "properties": {
+        "eventType": {
+          "const": "OrderCreated"
+        },
+        "aggregateType": {
+          "const": "Order"
+        },
+        "order": {
+          "type": "object",
+          "required": ["orderId", "customerId", "items", "totalAmount", "status"],
+          "properties": {
+            "orderId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "customerId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": ["productId", "quantity", "unitPrice", "totalPrice"],
+                "properties": {
+                  "productId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "productName": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "unitPrice": {
+                    "type": "object",
+                    "required": ["amount", "currency"],
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "currency": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{3}$"
+                      }
+                    }
+                  },
+                  "totalPrice": {
+                    "type": "object",
+                    "required": ["amount", "currency"],
+                    "properties": {
+                      "amount": {
+                        "type": "number",
+                        "minimum": 0
+                      },
+                      "currency": {
+                        "type": "string",
+                        "pattern": "^[A-Z]{3}$"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "totalAmount": {
+              "type": "object",
+              "required": ["amount", "currency"],
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "currency": {
+                  "type": "string",
+                  "pattern": "^[A-Z]{3}$"
+                }
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": ["PENDING", "CONFIRMED", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"]
+            },
+            "shippingAddress": {
+              "type": "object",
+              "properties": {
+                "street": { "type": "string" },
+                "city": { "type": "string" },
+                "state": { "type": "string" },
+                "postalCode": { "type": "string" },
+                "country": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

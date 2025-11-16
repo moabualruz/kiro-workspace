@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://example.com/schemas/domain-event.json",
+  "title": "Domain Event",
+  "description": "Base schema for all domain events",
+  "type": "object",
+  "required": [
+    "eventId",
+    "eventType",
+    "eventVersion",
+    "occurredAt",
+    "tenantId",
+    "aggregateId",
+    "aggregateType"
+  ],
+  "properties": {
+    "eventId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for this event"
+    },
+    "eventType": {
+      "type": "string",
+      "description": "Type of event (e.g., OrderCreated, PaymentProcessed)",
+      "pattern": "^[A-Z][a-zA-Z0-9]*$"
+    },
+    "eventVersion": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Schema version number"
+    },
+    "occurredAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the event occurred (ISO 8601)"
+    },
+    "tenantId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Tenant identifier for multi-tenant isolation"
+    },
+    "aggregateId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "ID of the aggregate that generated this event"
+    },
+    "aggregateType": {
+      "type": "string",
+      "description": "Type of aggregate (e.g., Order, Payment, User)"
+    },
+    "correlationId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "ID to correlate related events across services"
+    },
+    "causationId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "ID of the event that caused this event"
+    },
+    "userId": {
+      "type": "string",
+      "format": "uuid",
+      "description": "ID of the user who triggered this event"
+    }
+  },
+  "additionalProperties": true
+}

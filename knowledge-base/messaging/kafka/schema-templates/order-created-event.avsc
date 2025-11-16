@@ -1,0 +1,155 @@
+{
+  "type": "record",
+  "name": "OrderCreatedEvent",
+  "namespace": "com.example.events.orders",
+  "doc": "Event published when a new order is created",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string"
+    },
+    {
+      "name": "eventType",
+      "type": "string",
+      "default": "OrderCreated"
+    },
+    {
+      "name": "eventVersion",
+      "type": "int",
+      "default": 1
+    },
+    {
+      "name": "occurredAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      }
+    },
+    {
+      "name": "tenantId",
+      "type": "string"
+    },
+    {
+      "name": "aggregateId",
+      "type": "string"
+    },
+    {
+      "name": "aggregateType",
+      "type": "string",
+      "default": "Order"
+    },
+    {
+      "name": "correlationId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "causationId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "userId",
+      "type": ["null", "string"],
+      "default": null
+    },
+    {
+      "name": "order",
+      "type": {
+        "type": "record",
+        "name": "OrderData",
+        "fields": [
+          {
+            "name": "orderId",
+            "type": "string"
+          },
+          {
+            "name": "customerId",
+            "type": "string"
+          },
+          {
+            "name": "items",
+            "type": {
+              "type": "array",
+              "items": {
+                "type": "record",
+                "name": "OrderItem",
+                "fields": [
+                  {
+                    "name": "productId",
+                    "type": "string"
+                  },
+                  {
+                    "name": "productName",
+                    "type": ["null", "string"],
+                    "default": null
+                  },
+                  {
+                    "name": "quantity",
+                    "type": "int"
+                  },
+                  {
+                    "name": "unitPrice",
+                    "type": {
+                      "type": "record",
+                      "name": "Money",
+                      "fields": [
+                        {
+                          "name": "amount",
+                          "type": {
+                            "type": "bytes",
+                            "logicalType": "decimal",
+                            "precision": 19,
+                            "scale": 4
+                          }
+                        },
+                        {
+                          "name": "currency",
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "name": "totalPrice",
+                    "type": "Money"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "name": "totalAmount",
+            "type": "Money"
+          },
+          {
+            "name": "status",
+            "type": {
+              "type": "enum",
+              "name": "OrderStatus",
+              "symbols": ["PENDING", "CONFIRMED", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"]
+            }
+          },
+          {
+            "name": "shippingAddress",
+            "type": [
+              "null",
+              {
+                "type": "record",
+                "name": "Address",
+                "fields": [
+                  { "name": "street", "type": "string" },
+                  { "name": "city", "type": "string" },
+                  { "name": "state", "type": "string" },
+                  { "name": "postalCode", "type": "string" },
+                  { "name": "country", "type": "string" }
+                ]
+              }
+            ],
+            "default": null
+          }
+        ]
+      }
+    }
+  ]
+}

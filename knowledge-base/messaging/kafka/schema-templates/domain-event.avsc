@@ -1,0 +1,64 @@
+{
+  "type": "record",
+  "name": "DomainEvent",
+  "namespace": "com.example.events",
+  "doc": "Base schema for all domain events",
+  "fields": [
+    {
+      "name": "eventId",
+      "type": "string",
+      "doc": "Unique identifier for this event (UUID)"
+    },
+    {
+      "name": "eventType",
+      "type": "string",
+      "doc": "Type of event (e.g., OrderCreated, PaymentProcessed)"
+    },
+    {
+      "name": "eventVersion",
+      "type": "int",
+      "doc": "Schema version number"
+    },
+    {
+      "name": "occurredAt",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Timestamp when the event occurred (milliseconds since epoch)"
+    },
+    {
+      "name": "tenantId",
+      "type": "string",
+      "doc": "Tenant identifier for multi-tenant isolation (UUID)"
+    },
+    {
+      "name": "aggregateId",
+      "type": "string",
+      "doc": "ID of the aggregate that generated this event (UUID)"
+    },
+    {
+      "name": "aggregateType",
+      "type": "string",
+      "doc": "Type of aggregate (e.g., Order, Payment, User)"
+    },
+    {
+      "name": "correlationId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID to correlate related events across services (UUID)"
+    },
+    {
+      "name": "causationId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID of the event that caused this event (UUID)"
+    },
+    {
+      "name": "userId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "ID of the user who triggered this event (UUID)"
+    }
+  ]
+}
