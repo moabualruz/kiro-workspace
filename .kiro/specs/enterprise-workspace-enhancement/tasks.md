@@ -384,7 +384,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 
   - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7_
 
-- [ ] 16. Create API versioning and deprecation best practices at `best-practices/api-design/`
+- [x] 16. Create API versioning and deprecation best practices at `best-practices/api-design/`
 
   - **Research**: Search for latest API versioning strategies, semantic versioning best practices, and deprecation patterns
   - **Research**: Look up current URL-based vs header-based versioning trade-offs and industry standards
@@ -704,16 +704,6 @@ This document outlines the implementation tasks for enhancing the workspace with
   - _Requirements: 25.6, 25.7, 25.8, 25.11, 25.16, 25.18_
 - [x] 30. Add real-time communication support to Flutter boilerplate (update `boilerplates/flutter-melos-monorepo/`)
 
-
-
-
-
-
-
-
-
-- [ ] 30. Add real-time communication support to Flutter boilerplate (update `boilerplates/flutter-melos-monorepo/`)
-
   - **Research**: Search for latest web_socket_channel best practices, Socket.IO client patterns, and reconnection strategies
   - **Research**: Look up current flutter_webrtc integration, peer connection management, and signaling client implementation
   - **Research**: Find recent SSE client implementations in Flutter, EventSource patterns, and stream parsing
@@ -734,11 +724,7 @@ This document outlines the implementation tasks for enhancing the workspace with
 
 ## Phase 14: Workspace Governance + Additional Resources
 
--
-
 - [x] 31. Create workspace governance documentation at workspace root
-
-
 
   - **Research**: Search for latest workspace versioning strategies, semantic versioning for platforms, and upgrade patterns
   - **Research**: Look up current contribution guidelines, code review processes, and quality checklists
@@ -753,12 +739,8 @@ This document outlines the implementation tasks for enhancing the workspace with
   - Write CHANGELOG.md for version tracking and changelog
   - Write CONFLICT-RESOLUTION.md for conflict resolution process
   - _Requirements: 24.1, 24.2, 24.3, 24.4, 24.5, 24.6_
--
 
 - [x] 32. Update existing CI/CD setup guide (enhance `operations/ci-cd-setup.md`)
-
-
-
 
   - **Research**: Search for latest GitHub Actions best practices, matrix builds, and caching strategies
   - **Research**: Look up current Docker image building patterns, multi-stage builds, and security scanning (Trivy, Snyk)
@@ -773,12 +755,8 @@ This document outlines the implementation tasks for enhancing the workspace with
   - Add monolith mode for unit tests and microservices mode for integration tests examples
   - Create ci-examples/ with example GitHub Actions workflows
   - _Related to existing operations/ci-cd-setup.md_
--
 
 - [x] 33. Create additional templates and examples at `templates/`
-
-
-
 
   - **Research**: Search for latest GraphQL schema design patterns, type system best practices, and federation schemas
   - **Research**: Look up current OpenAPI 3.1 annotation patterns, Spring Boot REST controller best practices
