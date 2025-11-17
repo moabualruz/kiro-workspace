@@ -19,6 +19,9 @@ pub mod learning;
 // Storage and persistence layer
 pub mod storage;
 
+// Workflow orchestration system
+pub mod workflow;
+
 // CLI framework
 pub mod cli;
 

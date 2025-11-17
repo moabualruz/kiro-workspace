@@ -1,0 +1,238 @@
+//! Workflow Engine Module
+//!
+//! Implements the multi-stage development workflow orchestration system.
+//! Manages the 7-phase workflow: Request → Analysis → Clarification → Refinement → Generation → Validation → Business Logic
+//!
+//! Implements Requirements:
+//! - Requirement 3: Multi-Stage Development Workflow
+//! - Requirement 20: Multi-Step AI-Automation Collaboration
+//! - Requirement 56: Workflow Reproducibility and Consistency
+//! - Requirement 70: Extensibility and Customization
+
+pub mod error;
+pub mod phase;
+pub mod state;
+pub mod engine;
+pub mod persistence;
+pub mod collaboration;
+pub mod approval;
+pub mod recovery;
+pub mod transaction_log;
+pub mod automatic_rollback;
+pub mod manual_rollback;
+pub mod integrity;
+pub mod validation;
+pub mod validation_engine;
+pub mod correction_propagation;
+pub mod issue_tracking;
+pub mod source_identification;
+
+pub use error::{WorkflowError, WorkflowResult};
+pub use phase::{WorkflowPhase, PhaseHandler, PhaseOutput, PhaseContext};
+pub use state::{WorkflowState, WorkflowStatus, PhaseTransition};
+pub use engine::WorkflowEngine;
+pub use persistence::{WorkflowPersistence, WorkflowSnapshot};
+pub use collaboration::{CollaborationMessage, MessageType, ApprovalGate};
+pub use approval::{
+    ApprovalPipeline, ApprovalRequest, ApprovalDecision, ApprovalStatus, Checkpoint,
+    CheckpointType, CheckpointTrigger, ApproverRequirement, ApprovalAuditEntry,
+};
+pub use recovery::{
+    ErrorRecoveryManager, ErrorCategory, RecoveryStrategy, Snapshot, Transaction,
+    OperationType, TransactionStatus, RollbackScope, RollbackReason, RollbackResult,
+    IntegrityCheck, Change, ChangeType,
+};
+pub use transaction_log::{
+    TransactionLogManager, TransactionLogEntry, TransactionLogIndex, TransactionLogStatistics,
+};
+pub use automatic_rollback::{
+    RollbackTriggerDetector, AutomaticRollbackExecutor, RollbackTrigger, RollbackExecutionRecord,
+    RollbackStatistics,
+};
+pub use manual_rollback::{
+    ManualRollbackRequest, ManualRollbackExecutor, RollbackPreview, FileRestoreInfo,
+    MetadataChangeInfo, ConfigurationChangeInfo, ManualRollbackRecord, ManualRollbackStatistics,
+};
+pub use integrity::{
+    WorkspaceIntegrityChecker, IntegrityViolation, ViolationType, SeverityLevel, AtomicOperation,
+    OperationStatus, OperationChange, ChangeType as IntegrityChangeType, AuditTrailEntry,
+    AuditEventType, AuditResult, IntegrityStatistics,
+};
+pub use validation::{
+    ValidationRuleId, ValidationCategory, Severity, Location, SuggestionCategory,
+    CorrectionSuggestion, ValidationError, ValidationWarning, ValidationStatus,
+    ValidationMetadata, ValidationResult, ValidationRule, ValidationRuleRegistry,
+};
+pub use validation_engine::{
+    Validator, ValidationContext, ValidationEngine, SyntaxValidator, SchemaValidator,
+    QualityValidator,
+};
+pub use correction_propagation::{
+    CorrectionSourceType, CorrectionSource, Correction, PropagationTarget, PropagationResult,
+    CorrectionPropagationManager, CorrectionStatistics,
+};
+pub use issue_tracking::{
+    IssueCategory, IssueSeverity, ResolutionStatus, PropagationStatus, Issue, IssueStatistics,
+    IssueTracker,
+};
+pub use source_identification::{
+    SourceType, SourceIdentification, IdentificationMethod, IdentificationCandidate,
+    SourceIdentificationEngine, TemplateInfo, BoilerplateInfo, SourceIdentificationStatistics,
+};
+
+use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+
+/// Unique identifier for a workflow instance
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct WorkflowId(String);
+
+impl WorkflowId {
+    /// Create a new workflow ID
+    pub fn new(id: String) -> Self {
+        WorkflowId(id)
+    }
+
+    /// Generate a new unique workflow ID
+    pub fn generate() -> Self {
+        WorkflowId(uuid::Uuid::new_v4().to_string())
+    }
+}
+
+impl std::fmt::Display for WorkflowId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+/// Workflow context containing all information needed for workflow execution
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct WorkflowContext {
+    /// Unique workflow identifier
+    pub workflow_id: WorkflowId,
+
+    /// Project name
+    pub project_name: String,
+
+    /// Developer input or request
+    pub developer_input: String,
+
+    /// Business documents and context
+    pub business_documents: HashMap<String, String>,
+
+    /// Current workflow phase
+    pub current_phase: WorkflowPhase,
+
+    /// Phase history
+    pub phase_history: Vec<PhaseTransition>,
+
+    /// Workflow metadata
+    pub metadata: HashMap<String, serde_json::Value>,
+
+    /// Timestamp when workflow was created
+    pub created_at: DateTime<Utc>,
+
+    /// Timestamp when workflow was last updated
+    pub updated_at: DateTime<Utc>,
+
+    /// Developer who initiated the workflow
+    pub initiated_by: String,
+}
+
+impl WorkflowContext {
+    /// Create a new workflow context
+    pub fn new(
+        project_name: String,
+        developer_input: String,
+        initiated_by: String,
+    ) -> Self {
+        let now = Utc::now();
+        WorkflowContext {
+            workflow_id: WorkflowId::generate(),
+            project_name,
+            developer_input,
+            business_documents: HashMap::new(),
+            current_phase: WorkflowPhase::Request,
+            phase_history: Vec::new(),
+            metadata: HashMap::new(),
+            created_at: now,
+            updated_at: now,
+            initiated_by,
+        }
+    }
+
+    /// Add a business document to the context
+    pub fn add_document(&mut self, name: String, content: String) {
+        self.business_documents.insert(name, content);
+    }
+
+    /// Set metadata value
+    pub fn set_metadata(&mut self, key: String, value: serde_json::Value) {
+        self.metadata.insert(key, value);
+    }
+
+    /// Get metadata value
+    pub fn get_metadata(&self, key: &str) -> Option<&serde_json::Value> {
+        self.metadata.get(key)
+    }
+
+    /// Update timestamp
+    pub fn update_timestamp(&mut self) {
+        self.updated_at = Utc::now();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_workflow_id_generation() {
+        let id1 = WorkflowId::generate();
+        let id2 = WorkflowId::generate();
+        assert_ne!(id1, id2);
+    }
+
+    #[test]
+    fn test_workflow_context_creation() {
+        let ctx = WorkflowContext::new(
+            "test-project".to_string(),
+            "Add User entity".to_string(),
+            "developer@example.com".to_string(),
+        );
+
+        assert_eq!(ctx.project_name, "test-project");
+        assert_eq!(ctx.developer_input, "Add User entity");
+        assert_eq!(ctx.current_phase, WorkflowPhase::Request);
+        assert_eq!(ctx.phase_history.len(), 0);
+    }
+
+    #[test]
+    fn test_workflow_context_documents() {
+        let mut ctx = WorkflowContext::new(
+            "test-project".to_string(),
+            "Add User entity".to_string(),
+            "developer@example.com".to_string(),
+        );
+
+        ctx.add_document("requirements.md".to_string(), "User requirements".to_string());
+        assert_eq!(ctx.business_documents.len(), 1);
+        assert_eq!(
+            ctx.business_documents.get("requirements.md"),
+            Some(&"User requirements".to_string())
+        );
+    }
+
+    #[test]
+    fn test_workflow_context_metadata() {
+        let mut ctx = WorkflowContext::new(
+            "test-project".to_string(),
+            "Add User entity".to_string(),
+            "developer@example.com".to_string(),
+        );
+
+        ctx.set_metadata("key1".to_string(), serde_json::json!("value1"));
+        assert_eq!(ctx.get_metadata("key1"), Some(&serde_json::json!("value1")));
+    }
+}

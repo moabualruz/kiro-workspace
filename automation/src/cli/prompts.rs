@@ -221,7 +221,7 @@ impl EntityCreationWizard {
                 .interact()?;
             let rel_type = rel_types[type_idx];
             
-            let target_entity = Input::new()
+            let target_entity: String = Input::new()
                 .with_prompt("Target entity name")
                 .interact_text()?;
             
