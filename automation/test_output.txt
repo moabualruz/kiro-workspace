@@ -1,23 +1,59 @@
    Compiling workspace-tools v0.1.0 (D:\work\Kiro Workspace\automation)
-warning: unused import: `std::collections::HashMap`
-   --> src\metadata\sync.rs:557:9
-    |
-557 |     use std::collections::HashMap;
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
-
 warning: unused import: `serde_json::json`
    --> src\metadata\sync_engine.rs:219:9
     |
 219 |     use serde_json::json;
     |         ^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: unused import: `crate::metadata::prelude::*`
    --> src\metadata\tests.rs:483:9
     |
 483 |     use crate::metadata::prelude::*;
     |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> src\generation\conflict_resolver.rs:6:5
+  |
+6 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `TemplateRenderer`
+ --> src\generation\migration_generator.rs:8:60
+  |
+8 | use crate::generation::{GenerationError, GenerationResult, TemplateRenderer};
+  |                                                            ^^^^^^^^^^^^^^^^
+
+warning: unused import: `GenerationError`
+ --> src\generation\kubernetes_generator.rs:6:25
+  |
+6 | use crate::generation::{GenerationError, GenerationResult};
+  |                         ^^^^^^^^^^^^^^^
+
+warning: unused import: `GenerationError`
+ --> src\generation\observability_generator.rs:5:25
+  |
+5 | use crate::generation::{GenerationError, GenerationResult};
+  |                         ^^^^^^^^^^^^^^^
+
+warning: unused import: `GenerationError`
+ --> src\generation\cicd_orchestrator.rs:7:26
+  |
+7 |     GeneratedCicdConfig, GenerationError, GenerationResult, GitHubActionsConfig,
+  |                          ^^^^^^^^^^^^^^^
+
+warning: unused import: `std::cmp::Ordering`
+   --> src\governance\compliance.rs:105:13
+    |
+105 |         use std::cmp::Ordering;
+    |             ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `HashSet`
+ --> src\governance\rules_tests.rs:8:37
+  |
+8 |     use std::collections::{HashMap, HashSet};
+  |                                     ^^^^^^^
 
 warning: unused import: `std::io::Write`
    --> src\commands\dataset_builder\config.rs:577:13
@@ -75,150 +111,76 @@ warning: ambiguous glob re-exports
   --> src\lib.rs:30:13
    |
 30 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictDetector` in the type namespace is first re-exported here
+31 |     pub use crate::generation::prelude::*;
+   |             ----------------------------- but the name `ConflictDetector` in the type namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:30:13
+   |
+30 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictDetector` in the value namespace is first re-exported here
+31 |     pub use crate::generation::prelude::*;
+   |             ----------------------------- but the name `ConflictDetector` in the value namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:30:13
+   |
+30 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictResolver` in the type namespace is first re-exported here
+31 |     pub use crate::generation::prelude::*;
+   |             ----------------------------- but the name `ConflictResolver` in the type namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:30:13
+   |
+30 |     pub use crate::metadata::prelude::*;
    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AuditEntry` in the type namespace is first re-exported here
 ...
 34 |     pub use crate::storage::prelude::*;
    |             -------------------------- but the name `AuditEntry` in the type namespace is also re-exported here
 
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:561:43
-    |
-561 |         let base = VersionedMetadata::new(json!({"name": "test", "version": "1.0"}).as_object().unwrap().clone());
-    |                    ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |                    |
-    |                    arguments to this function are incorrect
-    |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
+warning: ambiguous glob re-exports
+  --> src\lib.rs:32:13
+   |
+29 |     pub use crate::core::prelude::*;
+   |             ----------------------- but the name `AccessControlManager` in the type namespace is also re-exported here
+...
+32 |     pub use crate::governance::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AccessControlManager` in the type namespace is first re-exported here
 
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:562:44
+warning: value assigned to `conflicts_resolved` is never read
+   --> src\generation\orchestrator.rs:241:17
     |
-562 |         let local = VersionedMetadata::new(json!({"name": "test", "version": "1.0", "description": "local"}).as_object().unwrap().clone());
-    |                     ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |                     |
-    |                     arguments to this function are incorrect
+241 |         let mut conflicts_resolved = 0;
+    |                 ^^^^^^^^^^^^^^^^^^
     |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
 
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:563:45
+error[E0609]: no field `project_id` on type `&template::TemplateContext`
+   --> src\generation\orchestrator.rs:322:20
     |
-563 |         let remote = VersionedMetadata::new(json!({"name": "test", "version": "1.0", "author": "remote"}).as_object().unwrap().clone());
-    |                      ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |                      |
-    |                      arguments to this function are incorrect
+322 |         if context.project_id.is_empty() {
+    |                    ^^^^^^^^^^ unknown field
     |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
+    = note: available fields are: `variables`, `nested`
 
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:571:43
+error[E0609]: no field `project_id` on type `&template::TemplateContext`
+   --> src\generation\orchestrator.rs:372:66
     |
-571 |         let base = VersionedMetadata::new(json!({"name": "test", "version": "1.0"}).as_object().unwrap().clone());
-    |                    ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |                    |
-    |                    arguments to this function are incorrect
+372 |             content = content.replace("{{project_id}}", &context.project_id);
+    |                                                                  ^^^^^^^^^^ unknown field
     |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
+    = note: available fields are: `variables`, `nested`
 
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:572:44
+error[E0609]: no field `namespace` on type `&template::TemplateContext`
+   --> src\generation\orchestrator.rs:375:47
     |
-572 |         let local = VersionedMetadata::new(json!({"name": "test-local", "version": "1.0"}).as_object().unwrap().clone());
-    |                     ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |                     |
-    |                     arguments to this function are incorrect
+375 |             if let Some(namespace) = &context.namespace {
+    |                                               ^^^^^^^^^ unknown field
     |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
-
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:573:45
-    |
-573 |         let remote = VersionedMetadata::new(json!({"name": "test-remote", "version": "1.0"}).as_object().unwrap().clone());
-    |                      ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |                      |
-    |                      arguments to this function are incorrect
-    |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
-
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:583:13
-    |
-582 |           let metadata = VersionedMetadata::new(
-    |                          ---------------------- arguments to this function are incorrect
-583 | /             json!({
-584 | |                 "name": "test",
-585 | |                 "entities": [
-586 | |                     {"name": "User", "relationships": [{"target": "Order"}]},
-...   |
-591 | |             .unwrap()
-592 | |             .clone(),
-    | |____________________^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
-
-error[E0308]: mismatched types
-   --> src\metadata\sync.rs:602:13
-    |
-601 |           let metadata = VersionedMetadata::new(
-    |                          ---------------------- arguments to this function are incorrect
-602 | /             json!({
-603 | |                 "name": "test",
-604 | |                 "entities": [
-605 | |                     {"name": "User", "relationships": [{"target": "NonExistent"}]}
-...   |
-609 | |             .unwrap()
-610 | |             .clone(),
-    | |____________________^ expected `HashMap<String, Value>`, found `Map<String, Value>`
-    |
-    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
-               found struct `serde_json::Map<std::string::String, serde_json::Value>`
-note: associated function defined here
-   --> src\metadata\versioning.rs:96:12
-    |
- 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
-    |            ^^^ -------------------------------------------
+    = note: available fields are: `variables`, `nested`
 
 warning: variable does not need to be mutable
    --> src\metadata\transaction.rs:328:13
@@ -261,6 +223,32 @@ warning: unused variable: `engine`
     |
 226 |         let engine = MetadataSyncEngine::new(store, audit_trail);
     |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_engine`
+
+warning: unused variable: `entity_lower`
+   --> src\generation\graphql_generator.rs:567:13
+    |
+567 |         let entity_lower = config.entity_name.to_lowercase();
+    |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_entity_lower`
+
+warning: unused variable: `framework`
+   --> src\generation\github_actions_generator.rs:172:39
+    |
+172 |     fn get_build_step(language: &str, framework: &str) -> GenerationResult<String> {
+    |                                       ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_framework`
+
+warning: unused variable: `project_id`
+   --> src\generation\orchestrator.rs:482:9
+    |
+482 |         project_id: &str,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_project_id`
+
+warning: variable does not need to be mutable
+   --> src\governance\steering_engine.rs:316:13
+    |
+316 |         let mut rule1 = create_test_rule("rule1", "Rule 1");
+    |             ----^^^^^
+    |             |
+    |             help: remove this `mut`
 
 warning: variable does not need to be mutable
    --> src\commands\dataset_builder\config.rs:597:13
@@ -324,6 +312,6 @@ warning: unused variable: `dataset_paths`
 575 |         let dataset_paths = writer.write_dataset(entries).unwrap();
     |             ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_dataset_paths`
 
-For more information about this error, try `rustc --explain E0308`.
-warning: `workspace-tools` (lib test) generated 26 warnings
-error: could not compile `workspace-tools` (lib test) due to 8 previous errors; 26 warnings emitted
+For more information about this error, try `rustc --explain E0609`.
+warning: `workspace-tools` (lib test) generated 41 warnings
+error: could not compile `workspace-tools` (lib test) due to 3 previous errors; 41 warnings emitted

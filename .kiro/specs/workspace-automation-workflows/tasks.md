@@ -7,6 +7,7 @@ This implementation plan breaks down **AutoHelper** (the Workspace Automation Wo
 **Tool Location**: AutoHelper is implemented in the `/automation/` folder and evolves from the existing `wst` (Workspace Tools) CLI tool.
 
 **Distinction**:
+
 - **AutoHelper** = The workspace automation tool (this system being implemented)
 - **Kiro** = The IDE and AI assistant environment (not the automation tool)
 
@@ -15,6 +16,7 @@ This implementation plan breaks down **AutoHelper** (the Workspace Automation Wo
 The `/automation/` directory contains a Rust CLI tool (`wst`) with the following implementation status:
 
 **Completed Features:**
+
 - ✅ CLI framework with clap (command parsing, help system, version management)
 - ✅ Basic project scaffolding from boilerplates (`wst scaffold`)
 - ✅ Template-based code generation with placeholder replacement (`wst generate`)
@@ -32,6 +34,7 @@ The `/automation/` directory contains a Rust CLI tool (`wst`) with the following
 - ✅ HTTP server with axum
 
 **Phase 1: Foundation and Metadata Management (COMPLETED)**
+
 - ✅ Core project structure and traits (Task 1)
 - ✅ Workspace metadata store (Task 2)
 - ✅ Project metadata store (Task 3)
@@ -41,6 +44,7 @@ The `/automation/` directory contains a Rust CLI tool (`wst`) with the following
 - ✅ Storage and persistence layer (Task 7)
 
 **Phase 2: Governance and Compliance (COMPLETED)**
+
 - ✅ Workspace rules engine (Task 8)
 - ✅ Steering rules processor (Task 9)
 - ✅ Compliance validator (Task 10)
@@ -49,6 +53,7 @@ The `/automation/` directory contains a Rust CLI tool (`wst`) with the following
 - ✅ Project isolation enforcer (Task 13)
 
 **Not Yet Started:**
+
 - ❌ Phase 3: Workflow Orchestration (Tasks 14-18)
 - ❌ Phase 4: Code Generation System (Tasks 19-27)
 - ❌ Phase 5: AI and Automation Integration (Tasks 28-34)
@@ -74,18 +79,21 @@ The task list below represents the full AutoHelper vision. Tasks are organized t
 The implementation is organized into three major releases:
 
 **🎯 MVP (Minimum Viable Product) - v0.1.0**
+
 - **Goal**: Metadata-driven code generation with basic governance
 - **Phases**: 1 (Foundation), 2 (Governance), 4 (Code Generation), 7 (CLI)
 - **Value**: Deterministic, reproducible code generation with workspace rules
 - **Timeline**: Foundation for all future features
 
 **🚀 v1.0.0 (Production Ready)**
+
 - **Goal**: Complete workflow orchestration with AI integration
 - **Phases**: 3 (Workflows), 5 (AI Integration), 9 (Operations), 10 (Documentation)
 - **Value**: Multi-stage development workflows with AI assistance
 - **Timeline**: Full-featured workspace automation system
 
 **✨ v2.0.0 (Advanced Features)**
+
 - **Goal**: Learning, evolution, and operational excellence
 - **Phases**: 6 (Learning), 8 (Advanced), 11 (Standards), 12 (Resilience), 13 (Migration)
 - **Value**: Self-improving workspace with enterprise features
@@ -169,6 +177,7 @@ Phases are reordered by priority and dependency:
 ### Current State vs. Target State
 
 **Current State (Basic CLI Tool)**:
+
 - Simple command-line interface
 - Template-based generation with string replacement
 - No metadata tracking
@@ -177,6 +186,7 @@ Phases are reordered by priority and dependency:
 - No learning capabilities
 
 **Target State (Full AutoHelper)**:
+
 - Metadata-driven architecture
 - Multi-stage workflow orchestration
 - AI-augmented development
@@ -251,6 +261,7 @@ When executing a task:
 ### Regeneration Safety
 
 By anchoring research steps to specific design sections and requirements:
+
 - Research guidance survives document regeneration
 - Design changes automatically update research focus
 - Requirements changes automatically update research scope
@@ -316,18 +327,12 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 1: Foundation and Metadata Management
+
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: None
 
 - [x] 1. Set up project structure and core traits
 
-
-
-
-
-
   - [x] 1.0 Research best practices for Rust project structure and trait design
-
-
 
     - Review Design Section 1 (Workspace Identity Model) for core type requirements
     - Review Design Section 2 (Namespace Strategy) for trait interface needs
@@ -375,14 +380,9 @@ This mapping helps quickly identify which design sections guide each task:
   - [x] Create metadata normalization engine
   - _Requirements: 2, 18, 30, 40_
 
-
 - [x] 4. Implement metadata synchronization engine
 
-
-
-
   - [x] 4.0 Research metadata sync protocols and conflict resolution strategies
-
 
     - Research metadata synchronization patterns
     - Research conflict detection algorithms
@@ -429,7 +429,6 @@ This mapping helps quickly identify which design sections guide each task:
 - [x] 7. Implement storage and persistence layer
   - [x] 7.0 Research storage abstraction patterns and backup strategies
 
-
     - Research file system abstraction patterns
     - Research database operation patterns
     - Research backup and recovery strategies
@@ -445,10 +444,6 @@ This mapping helps quickly identify which design sections guide each task:
 
 - [x] 7.1 Write unit tests for metadata operations
 
-
-
-
-
   - Test metadata CRUD operations
   - Test atomic transactions
   - Test conflict resolution
@@ -458,6 +453,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 2: Governance and Compliance
+
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: Phase 1
 
 - [x] 8. Implement workspace rules engine
@@ -562,6 +558,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 3: Workflow Orchestration
+
 **Priority**: 🟡 MEDIUM | **Milestone**: v1.0.0 | **Dependencies**: Phase 1, 2, 4
 
 - [ ] 14. Implement multi-stage workflow engine
@@ -678,11 +675,18 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 4: Code Generation System
+
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: Phase 1, 2
 
-- [ ] 19. Implement template engine
+- [x] 19. Implement template engine
 
-  - [ ] 19.0 Research template engine patterns and caching strategies
+
+
+
+
+  - [x] 19.0 Research template engine patterns and caching strategies
+
+
     - Research template engine design patterns
     - Research placeholder substitution approaches
     - Research template loading and caching strategies
@@ -694,10 +698,17 @@ This mapping helps quickly identify which design sections guide each task:
   - Create template loading and caching
   - Implement template versioning
   - _Requirements: 4, 37, 43, 101_
+-
 
-- [ ] 20. Implement boilerplate applier
+- [x] 20. Implement boilerplate applier
 
-  - [ ] 20.0 Research boilerplate application patterns and versioning strategies
+
+
+
+
+  - [x] 20.0 Research boilerplate application patterns and versioning strategies
+
+
     - Research boilerplate design patterns
     - Research boilerplate application approaches
     - Research boilerplate loading strategies
@@ -710,9 +721,15 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement boilerplate versioning
   - _Requirements: 4, 37, 43, 101_
 
-- [ ] 21. Implement template precedence and conflict resolution
+- [x] 21. Implement template precedence and conflict resolution
 
-  - [ ] 21.0 Research precedence algorithms and conflict resolution strategies
+
+
+
+
+  - [x] 21.0 Research precedence algorithms and conflict resolution strategies
+
+
     - Research precedence rule design patterns
     - Research template inheritance approaches
     - Research conflict detection algorithms
@@ -724,10 +741,16 @@ This mapping helps quickly identify which design sections guide each task:
   - Create conflict detection
   - Implement conflict resolution strategies
   - _Requirements: 4, 25, 32_
+-
 
-- [ ] 22. Implement CRUD generator
+- [x] 22. Implement CRUD generator
 
-  - [ ] 22.0 Research REST API generation patterns and best practices
+
+
+
+  - [x] 22.0 Research REST API generation patterns and best practices
+
+
     - Review Design Section 11 (Code Generation System) for generation architecture
     - Review Design Section 16 (Quality Gates) for API quality requirements
     - Review Requirements 6, 55, 109 for CRUD and quality requirements
@@ -744,9 +767,15 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement error handling for endpoints
   - _Requirements: 6, 55, 109_
 
+- [x] 23. Implement GraphQL generator
 
-- [ ] 23. Implement GraphQL generator
-  - [ ] 23.0 Research GraphQL generation patterns and best practices
+
+
+
+
+  - [x] 23.0 Research GraphQL generation patterns and best practices
+
+
     - Research GraphQL schema generation approaches
     - Research query and mutation design patterns
     - Research resolver generation strategies
@@ -759,9 +788,15 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement GraphQL validation
   - _Requirements: 6, 55, 109_
 
-- [ ] 24. Implement database migration generator
+- [x] 24. Implement database migration generator
 
-  - [ ] 24.0 Research database migration patterns and best practices
+
+
+
+
+  - [x] 24.0 Research database migration patterns and best practices
+
+
     - Research migration schema generation approaches
     - Research migration ordering strategies
     - Research migration validation approaches
@@ -774,9 +809,15 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement rollback migration generation
   - _Requirements: 6, 55, 109_
 
-- [ ] 25. Implement CI/CD configuration generator
 
-  - [ ] 25.0 Research CI/CD pipeline patterns and deployment strategies
+- [x] 25. Implement CI/CD configuration generator
+
+
+
+
+  - [x] 25.0 Research CI/CD pipeline patterns and deployment strategies
+
+
     - Research CI/CD pipeline design patterns
     - Research multi-platform pipeline generation approaches
     - Research deployment manifest generation strategies
@@ -789,9 +830,16 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement observability configuration
   - _Requirements: 8, 55, 109_
 
-- [ ] 26. Implement spec generator
 
-  - [ ] 26.0 Research specification generation patterns and best practices
+- [x] 26. Implement spec generator
+
+
+
+
+
+  - [x] 26.0 Research specification generation patterns and best practices
+
+
     - Research specification template design patterns
     - Research requirements generation approaches
     - Research design generation strategies
@@ -804,9 +852,16 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement task list generation
   - _Requirements: 7, 15, 55_
 
-- [ ] 27. Implement static code generator (Mode 1)
+- [x] 27. Implement static code generator (Mode 1)
 
-  - [ ] 27.0 Research code generation orchestration patterns and best practices
+
+
+
+
+
+  - [x] 27.0 Research code generation orchestration patterns and best practices
+
+
     - Research generation orchestration approaches
     - Research template application pipeline patterns
     - Research metadata update strategies during generation
@@ -819,7 +874,11 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement generation validation
   - _Requirements: 4, 26, 35, 74_
 
-- [ ] 27.1 Write unit tests for code generation
+- [x] 27.1 Write unit tests for code generation
+
+
+
+
   - Test template substitution
   - Test CRUD generation
   - Test GraphQL generation
@@ -829,6 +888,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 5: AI and Automation Integration
+
 **Priority**: 🟡 MEDIUM | **Milestone**: v1.0.0 | **Dependencies**: Phase 3
 
 - [ ] 28. Implement AI-Automation communication protocol
@@ -929,7 +989,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement context application during generation
   - _Requirements: 29, 70, 111_
 
-- [ ]* 34.1 Write integration tests for AI-Automation interaction
+- [ ] 34.1 Write integration tests for AI-Automation interaction
   - Test message protocol
   - Test phase handoffs
   - Test disagreement resolution
@@ -943,6 +1003,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 6: Learning and Evolution
+
 **Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: Phase 1, 2, 4, 5
 
 - [ ] 35. Implement pattern analyzer
@@ -1047,7 +1108,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement evolution completion
   - _Requirements: 38, 96, 106_
 
-- [ ]* 41.1 Write integration tests for learning system
+- [ ] 41.1 Write integration tests for learning system
   - Test pattern extraction
   - Test improvement proposals
   - Test approval workflow
@@ -1057,6 +1118,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 7: User Interfaces
+
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: Phase 1, 2, 4
 
 - [ ] 42. Implement CLI command framework
@@ -1164,7 +1226,6 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement MCP error handling
   - _Requirements: 21, 45, 64_
 
-
 - [ ] 49. Implement MCP tool definitions
   - [ ] 49.0 Research MCP tool design patterns and schema validation strategies
     - Research MCP tool definition patterns
@@ -1194,7 +1255,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement error recovery prompts
   - _Requirements: 16, 17, 44, 51_
 
-- [ ]* 50.1 Write integration tests for CLI
+- [ ] 50.1 Write integration tests for CLI
   - Test command execution
   - Test error handling
   - Test interactive prompts
@@ -1204,6 +1265,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 8: Advanced Features
+
 **Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: Phase 1-7
 
 - [ ] 51. Implement domain discovery mode
@@ -1318,7 +1380,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement privacy protection
   - _Requirements: 61, 82, 83_
 
-- [ ]* 58.1 Write integration tests for advanced features
+- [ ] 58.1 Write integration tests for advanced features
   - Test domain discovery
   - Test regeneration
   - Test snapshots and rollback
@@ -1328,6 +1390,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 9: Operational Features
+
 **Priority**: 🟡 MEDIUM | **Milestone**: v1.0.0 | **Dependencies**: Phase 1, 2, 3
 
 - [ ] 59. Implement workspace initialization
@@ -1442,7 +1505,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement recovery testing
   - _Requirements: 84, 85_
 
-- [ ]* 66.1 Write integration tests for operational features
+- [ ] 66.1 Write integration tests for operational features
   - Test workspace initialization
   - Test health checks
   - Test versioning
@@ -1452,6 +1515,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 10: Documentation and Onboarding
+
 **Priority**: 🟡 MEDIUM | **Milestone**: v1.0.0 | **Dependencies**: All previous phases
 
 - [ ] 67. Create workspace documentation
@@ -1524,7 +1588,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Create FAQ
   - _Requirements: 36, 72_
 
-- [ ]* 71.1 Write end-to-end tests
+- [ ] 71.1 Write end-to-end tests
   - Test complete project creation workflow
   - Test entity addition workflow
   - Test generation workflow
@@ -1534,6 +1598,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 11: Standards Documentation
+
 **Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: None (can be done anytime)
 
 - [ ] 77. Create missing standards documentation
@@ -1641,6 +1706,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 12: Resilience and Reliability
+
 **Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: Phase 1-9
 
 - [ ] 72. Implement offline and degraded mode system
@@ -1852,6 +1918,7 @@ This mapping helps quickly identify which design sections guide each task:
 ---
 
 ## Phase 13: Tool Migration
+
 **Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: All previous phases
 
 - [ ] 79. Implement tool migration and backward compatibility
@@ -1894,6 +1961,7 @@ This mapping helps quickly identify which design sections guide each task:
 This implementation plan contains **79 tasks** organized into **13 phases** across **3 major releases**:
 
 ### 🎯 MVP (v0.1.0) - Metadata-Driven Code Generation
+
 **Phases**: 1, 2, 4, 7 | **Priority**: 🔴 HIGH | **Tasks**: 28
 
 1. **Phase 1: Foundation and Metadata Management** (7 tasks) - Core data structures and metadata operations
@@ -1904,6 +1972,7 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 **MVP Delivers**: Deterministic, reproducible code generation with workspace rules and governance
 
 ### 🚀 v1.0.0 - Production Ready Workflows
+
 **Phases**: 3, 5, 9, 10 | **Priority**: 🟡 MEDIUM | **Tasks**: 25
 
 3. **Phase 3: Workflow Orchestration** (5 tasks) - Multi-stage workflows, approvals, and error handling
@@ -1914,6 +1983,7 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 **v1.0.0 Delivers**: Complete workflow orchestration with AI assistance and production operations
 
 ### ✨ v2.0.0 - Advanced Features & Evolution
+
 **Phases**: 6, 8, 11, 12, 13 | **Priority**: 🟢 LOW | **Tasks**: 26
 
 6. **Phase 6: Learning and Evolution** (7 tasks) - Pattern analysis and workspace improvement
@@ -1926,7 +1996,8 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 
 ---
 
-**Implementation Status**: 
+**Implementation Status**:
+
 - ✅ **Completed**: Basic CLI framework, scaffolding, generation, testing, linting, schema validation, dataset builder
 - 🔄 **In Progress**: None currently
 - ⏳ **Not Started**: All 79 tasks representing the full AutoHelper system
@@ -1934,6 +2005,7 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 **Optional Tasks** (marked with *): Unit tests, integration tests, and end-to-end tests are marked as optional to focus on core features first.
 
 **Recommended Implementation Path**:
+
 1. **Start with MVP (v0.1.0)**: Phases 1 → 2 → 4 → 7 (subset)
 2. **Then v1.0.0**: Phases 3 → 5 → 9 → 10
 3. **Finally v2.0.0**: Phases 6 → 8 → 11 → 12 → 13
@@ -1943,6 +2015,7 @@ Each phase delivers incremental value and can be deployed independently.
 ---
 
 **Task Structure**:
+
 - Clear objective describing what code needs to be written
 - Specific references to requirements from requirements.md
 - Design section references for architectural guidance
@@ -1951,8 +2024,8 @@ Each phase delivers incremental value and can be deployed independently.
 - No orphaned or disconnected code
 
 **To Begin Implementation**:
+
 1. Open this tasks.md file in Kiro
 2. Click "Start task" next to task 1.0 (Research best practices for Rust project structure)
 3. Follow the research-first approach: read design sections, read requirements, research best practices, document findings, then implement
 4. Complete all MVP phases before moving to v1.0.0
-
