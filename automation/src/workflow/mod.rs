@@ -15,6 +15,7 @@ pub mod state;
 pub mod engine;
 pub mod persistence;
 pub mod collaboration;
+pub mod message_protocol;
 pub mod approval;
 pub mod recovery;
 pub mod transaction_log;
@@ -26,13 +27,28 @@ pub mod validation_engine;
 pub mod correction_propagation;
 pub mod issue_tracking;
 pub mod source_identification;
+pub mod analysis_phase;
+pub mod clarification_phase;
+pub mod refinement_phase;
+pub mod validation_phase;
+pub mod disagreement_resolution;
+pub mod context;
+pub mod context_loader;
+pub mod context_validator;
+pub mod context_applier;
+pub mod health_check;
 
 pub use error::{WorkflowError, WorkflowResult};
 pub use phase::{WorkflowPhase, PhaseHandler, PhaseOutput, PhaseContext};
 pub use state::{WorkflowState, WorkflowStatus, PhaseTransition};
 pub use engine::WorkflowEngine;
-pub use persistence::{WorkflowPersistence, WorkflowSnapshot};
+pub use persistence::{WorkflowPersistence, WorkflowSnapshot, InMemoryPersistence};
 pub use collaboration::{CollaborationMessage, MessageType, ApprovalGate};
+pub use message_protocol::{
+    ProtocolMessage, MessageType as ProtocolMessageType, MessageMetadata, AIPayload,
+    AutomationPayload, MessageConstraints, MessageValidator, MessageRouter, MessageValidationError,
+    MESSAGE_PROTOCOL_VERSION,
+};
 pub use approval::{
     ApprovalPipeline, ApprovalRequest, ApprovalDecision, ApprovalStatus, Checkpoint,
     CheckpointType, CheckpointTrigger, ApproverRequirement, ApprovalAuditEntry,
@@ -78,6 +94,37 @@ pub use issue_tracking::{
 pub use source_identification::{
     SourceType, SourceIdentification, IdentificationMethod, IdentificationCandidate,
     SourceIdentificationEngine, TemplateInfo, BoilerplateInfo, SourceIdentificationStatistics,
+};
+pub use analysis_phase::{
+    AnalysisPhaseHandler, AnalysisResult, DomainLogic, DomainEntity, EntityAttribute,
+    DomainEvent, DomainOperation, OperationParameter, EntityRelationship, Assumption,
+    IntentExtractor, DomainLogicExtractor, AssumptionIdentifier, ConfidenceScorer,
+};
+pub use clarification_phase::{
+    ClarificationPhaseHandler, ClarificationQuestion, ClarificationAnswer, ClarificationRound,
+    QuestionType, QuestionGenerator, AnswerValidator,
+};
+pub use refinement_phase::{
+    RefinementPhaseHandler, RefinementResult, ValidationResults, DomainConflict, ConflictType,
+    TransparencyInfo, Inference,
+};
+pub use validation_phase::{
+    ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue, ValidationMetrics,
+};
+pub use disagreement_resolution::{
+    Disagreement, DisagreementType, Authority, DisagreementDetector, DisagreementResolver,
+    DisagreementApprovalRequest, DisagreementApprovalDecision, DisagreementLogger,
+};
+pub use context::{
+    ContextType, ContextMetadata, ContextItem, ContextValidationResult, WorkflowContext as ContextWorkflowContext,
+    ContextLoader, ContextValidator, ContextApplier, ContextRegistry,
+};
+pub use context_loader::FileSystemContextLoader;
+pub use context_validator::DefaultContextValidator;
+pub use context_applier::DefaultContextApplier;
+pub use health_check::{
+    HealthCheckEngine, HealthCheckResult, HealthReport, HealthStatus, HealthSeverity,
+    HealthSummary, MetadataCompletenessValidator, FileStructureValidator, ConsistencyValidator,
 };
 
 use chrono::{DateTime, Utc};

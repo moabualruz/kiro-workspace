@@ -116,6 +116,9 @@ impl CommandRouter {
             WorkspaceCommands::Validate { fix } => {
                 self.handle_workspace_validate(fix).await
             }
+            WorkspaceCommands::HealthCheck { categories } => {
+                self.handle_workspace_health_check(categories).await
+            }
         }
     }
     
@@ -296,6 +299,101 @@ impl CommandRouter {
         
         // TODO: Implement actual workspace validation
         Ok(())
+    }
+    
+    async fn handle_workspace_health_check(&self, categories: Option<String>) -> Result<()> {
+        use crate::workflow::{HealthCheckEngine, HealthStatus};
+        use std::path::Path;
+        use std::collections::HashMap;
+        
+        let workspace_root = Path::new(".");
+        let engine = HealthCheckEngine::new("1.0.0".to_string());
+
+        // Load workspace metadata
+        let metadata_path = workspace_root.join(".kiro/settings/workspace.json");
+        let metadata = if metadata_path.exists() {
+            let content = std::fs::read_to_string(&metadata_path)?;
+            serde_json::from_str(&content).unwrap_or_default()
+        } else {
+            HashMap::new()
+        };
+
+        // Run health checks
+        let report = if let Some(cats) = categories {
+            let category_list: Vec<&str> = cats.split(',').map(|s| s.trim()).collect();
+            engine.run_health_checks_for_categories(workspace_root, &metadata, &category_list)
+        } else {
+            engine.run_health_checks(workspace_root, &metadata)
+        };
+
+        // Display report
+        println!("\n╔════════════════════════════════════════════════════════════╗");
+        println!("║           WORKSPACE HEALTH CHECK REPORT                    ║");
+        println!("╚════════════════════════════════════════════════════════════╝\n");
+
+        println!("Overall Status: {}", report.overall_status);
+        println!("Timestamp: {}", report.timestamp);
+        println!("Execution Time: {}ms\n", report.execution_time_ms);
+
+        // Display summary
+        println!("Summary:");
+        println!("  Total Checks: {}", report.summary.total_checks);
+        println!("  Passed: {}", report.summary.passed_checks);
+        println!("  Failed: {}", report.summary.failed_checks);
+        if report.summary.critical_count > 0 {
+            println!("  Critical Issues: {}", report.summary.critical_count);
+        }
+        if report.summary.major_count > 0 {
+            println!("  Major Issues: {}", report.summary.major_count);
+        }
+        if report.summary.minor_count > 0 {
+            println!("  Minor Issues: {}", report.summary.minor_count);
+        }
+        println!();
+
+        // Display check results
+        println!("Check Results:");
+        for check in &report.checks {
+            let status_icon = if check.passed { "✓" } else { "✗" };
+            println!("\n  {} {} [{}]", status_icon, check.check_name, check.severity);
+            println!("     {}", check.message);
+
+            if !check.remediation.is_empty() {
+                println!("     Remediation:");
+                for suggestion in &check.remediation {
+                    println!("       - {}", suggestion);
+                }
+            }
+
+            if !check.affected_resources.is_empty() {
+                println!("     Affected Resources:");
+                for resource in &check.affected_resources {
+                    println!("       - {}", resource);
+                }
+            }
+        }
+
+        println!("\n");
+
+        // Return appropriate exit code
+        match report.overall_status {
+            HealthStatus::Healthy => {
+                println!("✓ Workspace is healthy!");
+                Ok(())
+            }
+            HealthStatus::Degraded => {
+                println!("⚠ Workspace has minor issues. Review remediation suggestions above.");
+                Ok(())
+            }
+            HealthStatus::Unhealthy => {
+                println!("✗ Workspace has major issues. Please address them.");
+                Err(anyhow::anyhow!("Workspace health check failed"))
+            }
+            HealthStatus::Critical => {
+                println!("✗ Workspace has critical issues. Immediate action required!");
+                Err(anyhow::anyhow!("Critical workspace health issues detected"))
+            }
+        }
     }
     
     // Dev command handlers

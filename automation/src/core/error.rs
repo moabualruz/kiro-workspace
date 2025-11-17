@@ -46,6 +46,9 @@ pub enum CoreError {
     #[error("IO error: {0}")]
     Io(#[from] std::io::Error),
 
+    #[error("Storage error: {0}")]
+    Storage(String),
+
     #[error("Serialization error: {0}")]
     Serialization(String),
 
@@ -82,5 +85,11 @@ impl CoreError {
     /// Create an internal error
     pub fn internal(msg: impl Into<String>) -> Self {
         CoreError::Internal(msg.into())
+    }
+}
+
+impl From<crate::storage::StorageError> for CoreError {
+    fn from(err: crate::storage::StorageError) -> Self {
+        CoreError::Storage(err.to_string())
     }
 }

@@ -252,6 +252,13 @@ pub enum WorkspaceCommands {
         #[arg(long)]
         fix: bool,
     },
+    
+    /// Run workspace health checks
+    HealthCheck {
+        /// Specific categories to check (metadata, structure, consistency)
+        #[arg(short, long)]
+        categories: Option<String>,
+    },
 }
 
 /// Development tools subcommands

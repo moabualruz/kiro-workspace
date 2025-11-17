@@ -3,7 +3,9 @@
 use crate::workflow::{
     ApprovalGate, CollaborationMessage, MessageType, PhaseContext, PhaseHandler, PhaseOutput,
     PhaseTransition, WorkflowContext, WorkflowError, WorkflowId, WorkflowPhase, WorkflowPersistence,
-    WorkflowResult, WorkflowSnapshot, WorkflowState, WorkflowStatus,
+    WorkflowResult, WorkflowSnapshot, WorkflowState, WorkflowStatus, ProtocolMessage,
+    DisagreementDetector, DisagreementResolver, DisagreementLogger, Disagreement,
+    DisagreementApprovalRequest,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -24,6 +26,12 @@ pub struct WorkflowEngine {
 
     /// Collaboration message history
     message_history: HashMap<WorkflowId, Vec<CollaborationMessage>>,
+
+    /// Detected disagreements
+    disagreements: HashMap<String, Disagreement>,
+
+    /// Disagreement approval requests
+    approval_requests: HashMap<String, DisagreementApprovalRequest>,
 }
 
 impl WorkflowEngine {
@@ -35,6 +43,8 @@ impl WorkflowEngine {
             active_workflows: HashMap::new(),
             approval_gates: HashMap::new(),
             message_history: HashMap::new(),
+            disagreements: HashMap::new(),
+            approval_requests: HashMap::new(),
         }
     }
 
@@ -291,6 +301,159 @@ impl WorkflowEngine {
     /// Get approval gate status
     pub fn get_approval_gate(&self, workflow_id: &WorkflowId) -> Option<ApprovalGate> {
         self.approval_gates.get(workflow_id).cloned()
+    }
+
+    /// Process a protocol message and detect disagreements
+    pub fn process_protocol_message(
+        &mut self,
+        workflow_id: &WorkflowId,
+        message: &ProtocolMessage,
+    ) -> WorkflowResult<Vec<Disagreement>> {
+        // Detect disagreements in the message
+        let disagreements = DisagreementDetector::detect(message);
+
+        // Store detected disagreements
+        for mut disagreement in disagreements.clone() {
+            // Attempt to resolve using authority model
+            let resolved = DisagreementResolver::resolve(&mut disagreement);
+
+            // Log the disagreement
+            let log_entry = DisagreementLogger::log(&disagreement);
+            eprintln!("{}", log_entry);
+
+            // Store disagreement
+            self.disagreements.insert(disagreement.id.clone(), disagreement.clone());
+
+            // If not resolvable, create approval request
+            if !resolved && disagreement.requires_human_approval {
+                let approval_request = DisagreementApprovalRequest::new(
+                    disagreement.id.clone(),
+                    disagreement.description.clone(),
+                    disagreement.ai_position.clone(),
+                    disagreement.automation_position.clone(),
+                    format!("Authority: {}", disagreement.authority),
+                    vec!["developer@example.com".to_string()], // TODO: Get from workflow context
+                );
+
+                let request_id = approval_request.id.clone();
+                self.approval_requests.insert(request_id, approval_request);
+            }
+        }
+
+        Ok(disagreements)
+    }
+
+    /// Get disagreement by ID
+    pub fn get_disagreement(&self, disagreement_id: &str) -> Option<Disagreement> {
+        self.disagreements.get(disagreement_id).cloned()
+    }
+
+    /// Get all disagreements for a workflow
+    pub fn get_workflow_disagreements(&self, workflow_id: &WorkflowId) -> Vec<Disagreement> {
+        // In a real implementation, we would filter by workflow_id
+        // For now, return all disagreements
+        self.disagreements.values().cloned().collect()
+    }
+
+    /// Approve disagreement resolution
+    pub fn approve_disagreement_resolution(
+        &mut self,
+        disagreement_id: &str,
+        approver: String,
+        comment: Option<String>,
+    ) -> WorkflowResult<()> {
+        // Find the approval request for this disagreement
+        let request_id = self
+            .approval_requests
+            .iter()
+            .find(|(_, req)| req.disagreement_id == disagreement_id)
+            .map(|(id, _)| id.clone());
+
+        if let Some(request_id) = request_id {
+            if let Some(request) = self.approval_requests.get_mut(&request_id) {
+                request.approve(approver.clone(), comment.clone());
+
+                // Log the approval
+                if let Some(decision) = request.approvals.get(&approver) {
+                    let log_entry = DisagreementLogger::log_approval_decision(&request_id, decision);
+                    eprintln!("{}", log_entry);
+                }
+
+                // Mark disagreement as resolved if all approvals obtained
+                if request.all_approved {
+                    if let Some(disagreement) = self.disagreements.get_mut(disagreement_id) {
+                        disagreement.resolve(format!("Approved by {}", approver));
+                    }
+                }
+
+                Ok(())
+            } else {
+                Err(WorkflowError::Other(
+                    "Approval request not found".to_string(),
+                ))
+            }
+        } else {
+            Err(WorkflowError::Other(
+                "No approval request for disagreement".to_string(),
+            ))
+        }
+    }
+
+    /// Reject disagreement resolution
+    pub fn reject_disagreement_resolution(
+        &mut self,
+        disagreement_id: &str,
+        rejector: String,
+        reason: String,
+    ) -> WorkflowResult<()> {
+        // Find the approval request for this disagreement
+        let request_id = self
+            .approval_requests
+            .iter()
+            .find(|(_, req)| req.disagreement_id == disagreement_id)
+            .map(|(id, _)| id.clone());
+
+        if let Some(request_id) = request_id {
+            if let Some(request) = self.approval_requests.get_mut(&request_id) {
+                request.reject(rejector.clone(), reason.clone());
+
+                // Log the rejection
+                if let Some(decision) = request.approvals.get(&rejector) {
+                    let log_entry = DisagreementLogger::log_approval_decision(&request_id, decision);
+                    eprintln!("{}", log_entry);
+                }
+
+                Ok(())
+            } else {
+                Err(WorkflowError::Other(
+                    "Approval request not found".to_string(),
+                ))
+            }
+        } else {
+            Err(WorkflowError::Other(
+                "No approval request for disagreement".to_string(),
+            ))
+        }
+    }
+
+    /// Get approval request for disagreement
+    pub fn get_approval_request(
+        &self,
+        disagreement_id: &str,
+    ) -> Option<DisagreementApprovalRequest> {
+        self.approval_requests
+            .iter()
+            .find(|(_, req)| req.disagreement_id == disagreement_id)
+            .map(|(_, req)| req.clone())
+    }
+
+    /// List all pending approval requests
+    pub fn list_pending_approvals(&self) -> Vec<DisagreementApprovalRequest> {
+        self.approval_requests
+            .values()
+            .filter(|req| !req.is_resolved())
+            .cloned()
+            .collect()
     }
 }
 

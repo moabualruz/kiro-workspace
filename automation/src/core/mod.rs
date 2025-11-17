@@ -10,6 +10,7 @@ pub mod project;
 pub mod entity;
 pub mod identity;
 pub mod namespace;
+pub mod initialization;
 
 #[cfg(test)]
 mod tests;
@@ -27,6 +28,9 @@ pub use namespace::{
     EnhancedNamespaceRegistry, NamespacePropagationEngine, NamespaceChange,
     ChangeType, PropagationStatus,
 };
+pub use initialization::{
+    InitializationConfig, InitializationResult, WorkspaceInitializer,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
@@ -42,5 +46,6 @@ pub mod prelude {
             NamespaceGenerator, NamespaceValidator, EnhancedNamespaceRegistry,
             NamespacePropagationEngine, ChangeType, PropagationStatus,
         },
+        initialization::{InitializationConfig, InitializationResult, WorkspaceInitializer},
     };
 }

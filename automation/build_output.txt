@@ -1,0 +1,363 @@
+warning: unused import: `std::collections::HashMap`
+ --> src\generation\conflict_resolver.rs:6:5
+  |
+6 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `TemplateRenderer`
+ --> src\generation\migration_generator.rs:8:60
+  |
+8 | use crate::generation::{GenerationError, GenerationResult, TemplateRenderer};
+  |                                                            ^^^^^^^^^^^^^^^^
+
+warning: unused import: `GenerationError`
+ --> src\generation\kubernetes_generator.rs:6:25
+  |
+6 | use crate::generation::{GenerationError, GenerationResult};
+  |                         ^^^^^^^^^^^^^^^
+
+warning: unused import: `GenerationError`
+ --> src\generation\observability_generator.rs:5:25
+  |
+5 | use crate::generation::{GenerationError, GenerationResult};
+  |                         ^^^^^^^^^^^^^^^
+
+warning: unused import: `GenerationError`
+ --> src\generation\cicd_orchestrator.rs:7:26
+  |
+7 |     GeneratedCicdConfig, GenerationError, GenerationResult, GitHubActionsConfig,
+  |                          ^^^^^^^^^^^^^^^
+
+warning: unused import: `std::cmp::Ordering`
+   --> src\governance\compliance.rs:105:13
+    |
+105 |         use std::cmp::Ordering;
+    |             ^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `MessageType` and `PhaseTransition`
+ --> src\workflow\engine.rs:4:41
+  |
+4 |     ApprovalGate, CollaborationMessage, MessageType, PhaseContext, PhaseHandler, PhaseOutput,
+  |                                         ^^^^^^^^^^^
+5 |     PhaseTransition, WorkflowContext, WorkflowError, WorkflowId, WorkflowPhase, WorkflowPersistence,
+  |     ^^^^^^^^^^^^^^^
+
+warning: unused import: `WorkflowId`
+  --> src\workflow\recovery.rs:12:69
+   |
+12 | use crate::workflow::{WorkflowError, WorkflowResult, WorkflowPhase, WorkflowId};
+   |                                                                     ^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+  --> src\workflow\automatic_rollback.rs:12:5
+   |
+12 | use std::collections::HashMap;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Snapshot`
+  --> src\workflow\automatic_rollback.rs:14:68
+   |
+14 | use super::recovery::{Transaction, RollbackReason, RollbackResult, Snapshot};
+   |                                                                    ^^^^^^^^
+
+warning: unused imports: `RollbackReason` and `Transaction`
+  --> src\workflow\manual_rollback.rs:14:23
+   |
+14 | use super::recovery::{Transaction, RollbackScope, RollbackReason, RollbackResult, Snapshot};
+   |                       ^^^^^^^^^^^                 ^^^^^^^^^^^^^^
+
+warning: unused import: `super::validation::*`
+ --> src\workflow\correction_propagation.rs:6:5
+  |
+6 | use super::validation::*;
+  |     ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+ --> src\workflow\correction_propagation.rs:9:5
+  |
+9 | use std::collections::HashMap;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Path`
+ --> src\workflow\context.rs:3:17
+  |
+3 | use std::path::{Path, PathBuf};
+  |                 ^^^^
+
+warning: unused import: `chrono::Utc`
+ --> src\workflow\context_loader.rs:4:5
+  |
+4 | use chrono::Utc;
+  |     ^^^^^^^^^^^
+
+warning: unused import: `json`
+ --> src\mcp\validation.rs:2:18
+  |
+2 | use serde_json::{json, Value};
+  |                  ^^^^
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:35:13
+   |
+35 |     pub use crate::core::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ the name `ProjectMetadata` in the type namespace is first re-exported here
+36 |     pub use crate::metadata::prelude::*;
+   |             --------------------------- but the name `ProjectMetadata` in the type namespace is also re-exported here
+   |
+   = note: `#[warn(ambiguous_glob_reexports)]` on by default
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:36:13
+   |
+36 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictDetector` in the type namespace is first re-exported here
+37 |     pub use crate::generation::prelude::*;
+   |             ----------------------------- but the name `ConflictDetector` in the type namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:36:13
+   |
+36 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictDetector` in the value namespace is first re-exported here
+37 |     pub use crate::generation::prelude::*;
+   |             ----------------------------- but the name `ConflictDetector` in the value namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:36:13
+   |
+36 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictResolver` in the type namespace is first re-exported here
+37 |     pub use crate::generation::prelude::*;
+   |             ----------------------------- but the name `ConflictResolver` in the type namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:36:13
+   |
+36 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AuditEntry` in the type namespace is first re-exported here
+...
+40 |     pub use crate::storage::prelude::*;
+   |             -------------------------- but the name `AuditEntry` in the type namespace is also re-exported here
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:38:13
+   |
+35 |     pub use crate::core::prelude::*;
+   |             ----------------------- but the name `AccessControlManager` in the type namespace is also re-exported here
+...
+38 |     pub use crate::governance::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AccessControlManager` in the type namespace is first re-exported here
+
+warning: unused variable: `project`
+   --> src\commands\generation.rs:116:28
+    |
+116 | async fn validate_internal(project: &str) -> Result<()> {
+    |                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_project`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `clap::Parser`
+  --> src\cli\mod.rs:29:5
+   |
+29 | use clap::Parser;
+   |     ^^^^^^^^^^^^
+
+warning: unused import: `crate::storage::filesystem::FileSystem`
+ --> src\workflow\context_loader.rs:7:5
+  |
+7 | use crate::storage::filesystem::FileSystem;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `base`
+   --> src\metadata\sync.rs:267:9
+    |
+267 |         base: &VersionedMetadata,
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+
+warning: unused variable: `remote`
+   --> src\metadata\sync.rs:269:9
+    |
+269 |         remote: &VersionedMetadata,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_remote`
+
+warning: unused variable: `new_metadata`
+   --> src\metadata\sync_engine.rs:105:9
+    |
+105 |         new_metadata: VersionedMetadata,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_metadata`
+
+warning: unused variable: `entity_lower`
+   --> src\generation\graphql_generator.rs:567:13
+    |
+567 |         let entity_lower = config.entity_name.to_lowercase();
+    |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_entity_lower`
+
+warning: unused variable: `framework`
+   --> src\generation\github_actions_generator.rs:172:39
+    |
+172 |     fn get_build_step(language: &str, framework: &str) -> GenerationResult<String> {
+    |                                       ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_framework`
+
+warning: unused variable: `project_id`
+   --> src\generation\orchestrator.rs:472:9
+    |
+472 |         project_id: &str,
+    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_project_id`
+
+warning: unused variable: `context`
+   --> src\workflow\phase.rs:186:28
+    |
+186 |     fn on_enter(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
+    |                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
+
+warning: unused variable: `context`
+   --> src\workflow\phase.rs:194:27
+    |
+194 |     fn on_exit(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
+    |                           ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
+
+warning: unused variable: `context`
+   --> src\workflow\phase.rs:199:30
+    |
+199 |     fn can_transition(&self, context: &PhaseContext) -> WorkflowResult<bool> {
+    |                              ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
+
+warning: unused variable: `context`
+   --> src\workflow\phase.rs:204:28
+    |
+204 |     fn rollback(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
+    |                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
+
+warning: unused variable: `context`
+   --> src\workflow\engine.rs:109:13
+    |
+109 |         let context = PhaseContext::new(WorkflowContext {
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
+
+warning: unused variable: `workflow_id`
+   --> src\workflow\engine.rs:309:9
+    |
+309 |         workflow_id: &WorkflowId,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_workflow_id`
+
+warning: unused variable: `workflow_id`
+   --> src\workflow\engine.rs:352:46
+    |
+352 |     pub fn get_workflow_disagreements(&self, workflow_id: &WorkflowId) -> Vec<Disagreement> {
+    |                                              ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_workflow_id`
+
+warning: unused variable: `archive_path`
+   --> src\workflow\transaction_log.rs:343:37
+    |
+343 | ...                   let archive_path = self.base_path.join(archive_name);
+    |                           ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_archive_path`
+
+warning: unused variable: `restoration_result`
+   --> src\workflow\automatic_rollback.rs:195:13
+    |
+195 |         let restoration_result = self.restore_state(transaction)?;
+    |             ^^^^^^^^^^^^^^^^^^
+    |
+help: if this is intentional, prefix it with an underscore
+    |
+195 |         let _restoration_result = self.restore_state(transaction)?;
+    |             +
+help: you might have meant to pattern match on the similarly named constant `_`
+    |
+195 -         let restoration_result = self.restore_state(transaction)?;
+195 +         let mcp::tool_definitions::_ = self.restore_state(transaction)?;
+    |
+
+warning: unused variable: `approved_by`
+   --> src\workflow\manual_rollback.rs:238:9
+    |
+238 |         approved_by: String,
+    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_approved_by`
+
+warning: methods `workspace_path` and `audit_trail_path` are never used
+  --> src\metadata\file_store.rs:42:8
+   |
+18 | impl FileMetadataStore {
+   | ---------------------- methods in this implementation
+...
+42 |     fn workspace_path(&self) -> PathBuf {
+   |        ^^^^^^^^^^^^^^
+...
+47 |     fn audit_trail_path(&self) -> PathBuf {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `renderer` is never read
+   --> src\generation\crud_generator.rs:253:5
+    |
+252 | pub struct CrudGenerator {
+    |            ------------- field in this struct
+253 |     renderer: TemplateRenderer,
+    |     ^^^^^^^^
+
+warning: field `renderer` is never read
+   --> src\generation\graphql_generator.rs:249:5
+    |
+248 | pub struct GraphQLGenerator {
+    |            ---------------- field in this struct
+249 |     renderer: TemplateRenderer,
+    |     ^^^^^^^^
+
+warning: fields `precedence_engine`, `conflict_resolver`, and `metadata_store` are never read
+   --> src\generation\orchestrator.rs:209:5
+    |
+207 | pub struct GenerationOrchestrator {
+    |            ---------------------- fields in this struct
+208 |     /// Template precedence engine
+209 |     precedence_engine: TemplatePrecedenceEngine,
+    |     ^^^^^^^^^^^^^^^^^
+...
+212 |     conflict_resolver: ConflictResolver,
+    |     ^^^^^^^^^^^^^^^^^
+...
+215 |     metadata_store: Box<dyn MetadataStore>,
+    |     ^^^^^^^^^^^^^^
+
+warning: field `language` is never read
+   --> src\workflow\validation_engine.rs:167:5
+    |
+166 | pub struct SyntaxValidator {
+    |            --------------- field in this struct
+167 |     language: String,
+    |     ^^^^^^^^
+
+warning: method `process_answers` is never used
+   --> src\workflow\clarification_phase.rs:522:8
+    |
+472 | impl ClarificationPhaseHandler {
+    | ------------------------------ method in this implementation
+...
+522 |     fn process_answers(
+    |        ^^^^^^^^^^^^^^^
+
+warning: field `version` is never read
+   --> src\workflow\health_check.rs:523:5
+    |
+521 | pub struct HealthCheckEngine {
+    |            ----------------- field in this struct
+522 |     /// Engine version
+523 |     version: String,
+    |     ^^^^^^^
+
+warning: constant `PARSE_ERROR` is never used
+  --> src\mcp\server.rs:19:7
+   |
+19 | const PARSE_ERROR: i32 = -32700;
+   |       ^^^^^^^^^^^
+
+warning: constant `SERVER_ERROR_START` is never used
+  --> src\mcp\server.rs:24:7
+   |
+24 | const SERVER_ERROR_START: i32 = -32000;
+   |       ^^^^^^^^^^^^^^^^^^
+
+warning: `workspace-tools` (lib) generated 50 warnings (run `cargo fix --lib -p workspace-tools` to apply 17 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.28s
