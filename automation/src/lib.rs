@@ -19,6 +19,9 @@ pub mod learning;
 // Storage and persistence layer
 pub mod storage;
 
+// CLI framework
+pub mod cli;
+
 // Existing modules
 pub mod commands;
 pub mod utils;
