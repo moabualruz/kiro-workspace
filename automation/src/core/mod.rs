@@ -11,6 +11,7 @@ pub mod entity;
 pub mod identity;
 pub mod namespace;
 pub mod initialization;
+pub mod versioning;
 
 #[cfg(test)]
 mod tests;
@@ -31,6 +32,10 @@ pub use namespace::{
 pub use initialization::{
     InitializationConfig, InitializationResult, WorkspaceInitializer,
 };
+pub use versioning::{
+    SemanticVersion, CompatibilityStatus, CompatibilityEntry, CompatibilityMatrix,
+    VersionConstraint, WorkspaceVersion,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
@@ -47,5 +52,9 @@ pub mod prelude {
             NamespacePropagationEngine, ChangeType, PropagationStatus,
         },
         initialization::{InitializationConfig, InitializationResult, WorkspaceInitializer},
+        versioning::{
+            SemanticVersion, CompatibilityStatus, CompatibilityEntry, CompatibilityMatrix,
+            VersionConstraint, WorkspaceVersion,
+        },
     };
 }

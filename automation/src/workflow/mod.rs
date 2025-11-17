@@ -17,6 +17,7 @@ pub mod persistence;
 pub mod collaboration;
 pub mod message_protocol;
 pub mod approval;
+pub mod approval_expiration;
 pub mod recovery;
 pub mod transaction_log;
 pub mod automatic_rollback;
@@ -52,6 +53,9 @@ pub use message_protocol::{
 pub use approval::{
     ApprovalPipeline, ApprovalRequest, ApprovalDecision, ApprovalStatus, Checkpoint,
     CheckpointType, CheckpointTrigger, ApproverRequirement, ApprovalAuditEntry,
+};
+pub use approval_expiration::{
+    ApprovalExpirationEngine, ApprovalExpirationEvent, ExpirationNotification,
 };
 pub use recovery::{
     ErrorRecoveryManager, ErrorCategory, RecoveryStrategy, Snapshot, Transaction,

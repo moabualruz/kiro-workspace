@@ -9,3 +9,4 @@ pub mod project;
 pub mod entity;
 pub mod spec;
 pub mod learning;
+pub mod archival;

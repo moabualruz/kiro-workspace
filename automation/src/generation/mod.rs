@@ -9,6 +9,7 @@ pub mod template;
 pub mod renderer;
 pub mod cache;
 pub mod registry;
+pub mod boilerplate_registry;
 pub mod boilerplate;
 pub mod boilerplate_loader;
 pub mod precedence;
@@ -30,6 +31,10 @@ pub use template::{Template, TemplateContext, TemplateCompatibility};
 pub use renderer::TemplateRenderer;
 pub use cache::{TemplateCache, CacheStats};
 pub use registry::{TemplateRegistry, RegistryEntry};
+pub use boilerplate_registry::{
+    BoilerplateRegistry, BoilerplateRegistryEntry, RegistryBoilerplateCompatibility,
+    ChangelogEntry,
+};
 pub use boilerplate::{
     Boilerplate, BoilerplateFile, BoilerplateCompatibility, BoilerplateInheritance,
     BoilerplateApplier, BoilerplateApplicationResult,
