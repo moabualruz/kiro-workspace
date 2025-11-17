@@ -38,6 +38,18 @@ pub mod context_loader;
 pub mod context_validator;
 pub mod context_applier;
 pub mod health_check;
+pub mod domain_discovery;
+pub mod domain_discovery_session;
+pub mod glossary_extractor;
+pub mod entity_proposal_generator;
+pub mod event_proposal_generator;
+pub mod regeneration;
+pub mod conflict_detector;
+pub mod conflict_resolver;
+pub mod safe_regeneration;
+pub mod snapshot_storage;
+pub mod snapshot_validation;
+pub mod snapshot_rollback;
 
 pub use error::{WorkflowError, WorkflowResult};
 pub use phase::{WorkflowPhase, PhaseHandler, PhaseOutput, PhaseContext};
@@ -129,6 +141,47 @@ pub use context_applier::DefaultContextApplier;
 pub use health_check::{
     HealthCheckEngine, HealthCheckResult, HealthReport, HealthStatus, HealthSeverity,
     HealthSummary, MetadataCompletenessValidator, FileStructureValidator, ConsistencyValidator,
+};
+pub use domain_discovery::{
+    DomainDiscoveryError, DomainDiscoveryResult, GlossaryTerm, 
+    EntityAttribute as DiscoveryEntityAttribute, RelationshipType,
+    EntityRelationship as DiscoveryEntityRelationship, ProposedEntity, EventPayloadField, ProposedEvent, 
+    DomainDiscoverySession, SessionStatus, SessionSummary, DiscoveryQuestion, 
+    QuestionType as DiscoveryQuestionType,
+};
+pub use domain_discovery_session::{
+    DomainDiscoverySessionHandler, DiscoveryPhase, SessionEvent, SessionEventType,
+};
+pub use glossary_extractor::{
+    GlossaryExtractor, ExtractionStatistics, ValidationIssue as GlossaryValidationIssue, 
+    ValidationIssueType as GlossaryValidationIssueType,
+};
+pub use entity_proposal_generator::{
+    EntityProposalGenerator, EntityRelationshipProposal, GenerationStatistics as EntityGenerationStatistics,
+    RelationshipValidationIssue, RelationshipIssueType, EntityGenerationSummary,
+};
+pub use event_proposal_generator::{
+    EventProposalGenerator, EventDependency, DependencyType, EventGenerationStatistics as EventGenStats,
+    EventValidationIssue, EventIssueType, EventGenerationSummary as EventSummary,
+};
+pub use regeneration::{
+    RegenerationMode, RegenerationRequest, ConflictResolutionStrategy, RegenerationConflict,
+    RegenerationResult,
+};
+pub use conflict_detector::ConflictDetector;
+pub use conflict_resolver::{ConflictResolver, ConflictResolution, ResolutionDecision};
+pub use safe_regeneration::SafeRegenerationEngine;
+pub use snapshot_storage::{
+    SnapshotStorageManager, SnapshotMetadata, SnapshotIndex, RetentionPolicy,
+    SnapshotStorageStatistics, ProjectSnapshotStats,
+};
+pub use snapshot_validation::{
+    SnapshotValidator, SnapshotValidationResult, SnapshotComparison,
+};
+pub use snapshot_rollback::{
+    SnapshotRollbackExecutor, RollbackOperation, RollbackScope, RollbackStatus, RollbackPreview,
+    FileRestoreInfo, RestoreAction, MetadataChangeInfo, ConfigurationChangeInfo, ImpactAssessment,
+    RiskLevel, RollbackResult,
 };
 
 use chrono::{DateTime, Utc};

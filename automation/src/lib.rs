@@ -22,6 +22,12 @@ pub mod storage;
 // Workflow orchestration system
 pub mod workflow;
 
+// Legacy project migration system
+pub mod migration;
+
+// Telemetry and analytics system
+pub mod telemetry;
+
 // CLI framework
 pub mod cli;
 
@@ -38,4 +44,5 @@ pub mod prelude {
     pub use crate::governance::prelude::*;
     pub use crate::learning::prelude::*;
     pub use crate::storage::prelude::*;
+    pub use crate::telemetry::prelude::*;
 }

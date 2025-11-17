@@ -25,6 +25,9 @@ pub mod observability_generator;
 pub mod cicd_orchestrator;
 pub mod spec_generator;
 pub mod orchestrator;
+pub mod mode2_executor;
+pub mod mode2_validation;
+pub mod mode2_sandbox;
 
 pub use error::{GenerationError, GenerationResult};
 pub use template::{Template, TemplateContext, TemplateCompatibility};
@@ -87,6 +90,16 @@ pub use orchestrator::{
     ValidationResults, ValidationError, ValidationWarning, GenerationStatistics,
     GenerationStage,
 };
+pub use mode2_executor::{
+    Mode2Executor, Mode2Config, Mode2Context, Mode2Result, FileRefinementResult,
+    LLMClient,
+};
+pub use mode2_validation::{
+    Mode2Validator, Mode2ValidationConfig, FileValidationResult,
+};
+pub use mode2_sandbox::{
+    Mode2Sandbox, SandboxConfig, SandboxContext, ResourceLimits, AuditEntry,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
@@ -118,5 +131,9 @@ pub mod prelude {
         GenerationOrchestrator, GenerationConfig, GeneratedFile, GenerationOutput,
         ValidationResults, ValidationError, ValidationWarning, GenerationStatistics,
         GenerationStage,
+        Mode2Executor, Mode2Config, Mode2Context, Mode2Result, FileRefinementResult,
+        LLMClient,
+        Mode2Validator, Mode2ValidationConfig, FileValidationResult,
+        Mode2Sandbox, SandboxConfig, SandboxContext, ResourceLimits, AuditEntry,
     };
 }

@@ -30,6 +30,10 @@ pub mod backup_scheduler;
 pub mod backup_verification;
 pub mod recovery_procedures;
 pub mod recovery_testing;
+pub mod concurrent_update_handler;
+pub mod merge_conflict_resolver;
+pub mod feature_reservation;
+pub mod collaboration_audit_trail;
 pub mod tests;
 
 pub use error::{MetadataError, MetadataResult};
@@ -101,6 +105,20 @@ pub use recovery_testing::{
     RecoveryTestResult, TestIssue, TestIssueType, IssueSeverity as TestIssueSeverity,
     TestStatistics,
 };
+pub use concurrent_update_handler::{
+    ConcurrentUpdateHandler, ConcurrentUpdateOperation, UpdateOperationStatus,
+};
+pub use merge_conflict_resolver::{
+    MergeConflictResolver, MergeConflict, MergeConflictType, MergeResolutionStrategy,
+    ThreeWayMergeResult,
+};
+pub use feature_reservation::{
+    FeatureReservation, FeatureReservationManager, ReservationType,
+};
+pub use collaboration_audit_trail::{
+    CollaborationAuditTrail, CollaborationAuditEntry, CollaborationEventType,
+    ConflictStatistics, CollaborationStatistics,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
@@ -137,5 +155,11 @@ pub mod prelude {
         RecoveryExecution, RecoveryExecutionStatus,
         RecoveryTestManager, RecoveryTestConfig, RecoveryTest, TestStatus,
         RecoveryTestResult, TestIssue, TestIssueType,
+        ConcurrentUpdateHandler, ConcurrentUpdateOperation, UpdateOperationStatus,
+        MergeConflictResolver, MergeConflict, MergeConflictType, MergeResolutionStrategy,
+        ThreeWayMergeResult,
+        FeatureReservation, FeatureReservationManager, ReservationType,
+        CollaborationAuditTrail, CollaborationAuditEntry, CollaborationEventType,
+        ConflictStatistics, CollaborationStatistics,
     };
 }

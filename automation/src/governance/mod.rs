@@ -23,6 +23,7 @@ pub mod security_enforcer;
 pub mod access_control;
 pub mod access_control_manager;
 pub mod isolation;
+pub mod feature_flag;
 
 #[cfg(test)]
 mod steering_tests;
@@ -78,6 +79,9 @@ pub use isolation::{
     CrossProjectReference, ReferenceType, IsolationViolation, ViolationType, ViolationSeverity,
     IsolationValidationResult, ProjectIsolationEnforcer,
 };
+pub use feature_flag::{
+    FeatureFlag, FeatureFlagManager, FlagType, FeatureStatus, GraduationStatus, GraduationProgress,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
@@ -94,6 +98,7 @@ pub mod prelude {
         AccessLogEntry, ApprovalRequest, ApprovalStatus, AccessControlManager,
         ProjectScope, SharingDeclaration, SharingType, CrossProjectReference, ReferenceType,
         IsolationViolation, ViolationType, ViolationSeverity, IsolationValidationResult,
-        ProjectIsolationEnforcer,
+        ProjectIsolationEnforcer, FeatureFlag, FeatureFlagManager, FlagType, FeatureStatus,
+        GraduationStatus, GraduationProgress,
     };
 }
