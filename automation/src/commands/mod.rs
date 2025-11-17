@@ -1,6 +1,11 @@
 pub mod scaffold;
 pub mod generate;
+pub mod generation;
 pub mod test;
 pub mod lint;
 pub mod validate_schemas;
 pub mod dataset_builder;
+pub mod project;
+pub mod entity;
+pub mod spec;
+pub mod learning;

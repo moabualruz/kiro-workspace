@@ -15,6 +15,115 @@ struct Cli {
 }
 
 #[derive(Subcommand)]
+enum EntityCommands {
+    /// Add a new entity to a project
+    Add {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Entity name (PascalCase)
+        #[arg(short, long)]
+        name: Option<String>,
+    },
+
+    /// List entities in a project
+    List {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Show detailed information
+        #[arg(short, long)]
+        detailed: bool,
+    },
+
+    /// Show entity details
+    Show {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Entity name
+        #[arg(value_name = "ENTITY")]
+        entity: String,
+    },
+
+    /// Remove an entity from a project
+    Remove {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Entity name
+        #[arg(value_name = "ENTITY")]
+        entity: String,
+
+        /// Skip confirmation
+        #[arg(short, long)]
+        force: bool,
+    },
+}
+
+#[derive(Subcommand)]
+enum SpecCommands {
+    /// Create specifications for a project
+    Create {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Skip confirmation
+        #[arg(long)]
+        force: bool,
+    },
+
+    /// Review specifications for a project
+    Review {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Show detailed information
+        #[arg(short, long)]
+        detailed: bool,
+    },
+
+    /// Approve specifications for a project
+    Approve {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Skip confirmation
+        #[arg(long)]
+        force: bool,
+    },
+
+    /// Show workflow status
+    Status {
+        /// Project name (optional, shows all if not specified)
+        #[arg(value_name = "PROJECT")]
+        project: Option<String>,
+
+        /// Show detailed information
+        #[arg(short, long)]
+        detailed: bool,
+    },
+
+    /// Reset workflow to initial state
+    Reset {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Skip confirmation
+        #[arg(long)]
+        force: bool,
+    },
+}
+
+#[derive(Subcommand)]
 enum Commands {
     /// Scaffold a new project from a boilerplate
     Scaffold {
@@ -115,6 +224,12 @@ enum Commands {
         verbose: bool,
     },
 
+    /// Manage project entities
+    Entity {
+        #[command(subcommand)]
+        command: EntityCommands,
+    },
+
     /// Start MCP server
     Mcp {
         /// Port to listen on
@@ -124,6 +239,48 @@ enum Commands {
         /// Host to bind to
         #[arg(long, default_value = "127.0.0.1")]
         host: String,
+    },
+
+    /// Generate code for a project
+    GenerateCode {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Skip validation
+        #[arg(long)]
+        skip_validation: bool,
+
+        /// Skip approval
+        #[arg(long)]
+        skip_approval: bool,
+    },
+
+    /// Validate generated code
+    Validate {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+    },
+
+    /// Show differences between current and generated code
+    Diff {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+    },
+
+    /// Approve pending generation changes
+    Approve {
+        /// Project name
+        #[arg(value_name = "PROJECT")]
+        project: String,
+    },
+
+    /// Manage project specifications and workflow
+    Spec {
+        #[command(subcommand)]
+        command: SpecCommands,
     },
 
     /// Generate training datasets from workspace files
@@ -280,6 +437,16 @@ async fn main() -> Result<()> {
             verbose,
         } => commands::validate_schemas::run(path, check_breaking, generate_sdk, verbose),
 
+        Commands::Entity { command } => {
+            let handler = commands::entity::EntityCommandHandler::new();
+            match command {
+                EntityCommands::Add { project, name } => handler.add(&project, name).await,
+                EntityCommands::List { project, detailed } => handler.list(&project, detailed).await,
+                EntityCommands::Show { project, entity } => handler.show(&project, &entity).await,
+                EntityCommands::Remove { project, entity, force } => handler.remove(&project, &entity, force).await,
+            }
+        }
+
         Commands::Mcp { port, host } => mcp::server::run(host, port).await,
 
         Commands::DatasetBuilder {
@@ -289,5 +456,27 @@ async fn main() -> Result<()> {
             split_mode,
             verbose,
         } => commands::dataset_builder::run(target_dir, output_dir, config, split_mode, verbose),
+
+        Commands::GenerateCode {
+            project,
+            skip_validation,
+            skip_approval,
+        } => commands::generation::generate(&project, skip_validation, skip_approval).await,
+
+        Commands::Validate { project } => commands::generation::validate(&project).await,
+
+        Commands::Diff { project } => commands::generation::diff(&project).await,
+
+        Commands::Approve { project } => commands::generation::approve(&project).await,
+
+        Commands::Spec { command } => {
+            match command {
+                SpecCommands::Create { project, force } => commands::spec::create(&project, force).await,
+                SpecCommands::Review { project, detailed } => commands::spec::review(&project, detailed).await,
+                SpecCommands::Approve { project, force } => commands::spec::approve(&project, force).await,
+                SpecCommands::Status { project, detailed } => commands::spec::workflow_status(project, detailed).await,
+                SpecCommands::Reset { project, force } => commands::spec::workflow_reset(&project, force).await,
+            }
+        }
     }
 }

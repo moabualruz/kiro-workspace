@@ -5,6 +5,16 @@ use std::fs;
 use crate::utils::*;
 
 pub async fn execute(tool: &str, params: Value) -> Result<Value> {
+    // Validate tool name
+    if tool.is_empty() {
+        return Err(anyhow!("Tool name cannot be empty"));
+    }
+
+    // Validate params is an object
+    if !params.is_object() && !params.is_null() {
+        return Err(anyhow!("Tool parameters must be an object"));
+    }
+
     match tool {
         "discover_projects" => discover_projects_tool(params).await,
         "list_boilerplates" => list_boilerplates_tool(params).await,
@@ -14,7 +24,7 @@ pub async fn execute(tool: &str, params: Value) -> Result<Value> {
         "test" => test_tool(params).await,
         "lint" => lint_tool(params).await,
         "validate_schemas" => validate_schemas_tool(params).await,
-        _ => Err(anyhow!("Unknown tool: {}", tool)),
+        _ => Err(anyhow!("Unknown tool: '{}'. Available tools: discover_projects, list_boilerplates, list_templates, scaffold, generate, test, lint, validate_schemas", tool)),
     }
 }
 
@@ -170,11 +180,15 @@ async fn scaffold_tool(params: Value) -> Result<Value> {
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
     
-    // Note: This would need to be refactored to work without interactive prompts
-    // For now, return an error if required params are missing
-    if name.is_none() || technology.is_none() {
+    // Validate required parameters
+    if name.is_none() {
         return Err(anyhow!(
-            "Missing required parameters: name and technology are required for MCP calls"
+            "Missing required parameter 'name': Project name (kebab-case recommended)"
+        ));
+    }
+    if technology.is_none() {
+        return Err(anyhow!(
+            "Missing required parameter 'technology': Technology/boilerplate to use"
         ));
     }
     
@@ -204,9 +218,20 @@ async fn generate_tool(params: Value) -> Result<Value> {
         .and_then(|v| v.as_str())
         .map(String::from);
     
-    if template.is_none() || language.is_none() || name.is_none() {
+    // Validate required parameters
+    if template.is_none() {
         return Err(anyhow!(
-            "Missing required parameters: template, language, and name are required for MCP calls"
+            "Missing required parameter 'template': Template type (e.g., 'domain/entity')"
+        ));
+    }
+    if language.is_none() {
+        return Err(anyhow!(
+            "Missing required parameter 'language': Target language"
+        ));
+    }
+    if name.is_none() {
+        return Err(anyhow!(
+            "Missing required parameter 'name': Name for the generated code"
         ));
     }
     
