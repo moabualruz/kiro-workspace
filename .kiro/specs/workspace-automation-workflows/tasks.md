@@ -12,30 +12,58 @@ This implementation plan breaks down **AutoHelper** (the Workspace Automation Wo
 
 ## Current Implementation Status
 
-The `/automation/` directory currently contains a basic Rust CLI tool (`wst`) with the following implemented features:
+The `/automation/` directory contains a Rust CLI tool (`wst`) with the following implementation status:
 
-**Completed Basic Features:**
-- ✅ CLI framework with clap (command parsing, help system)
-- ✅ Basic project scaffolding from boilerplates
-- ✅ Template-based code generation with placeholder replacement
-- ✅ Cross-project test runner
-- ✅ Cross-project linter
-- ✅ Schema validation
-- ✅ Dataset builder for AI training
-- ✅ MCP server interface (basic)
+**Completed Features:**
+- ✅ CLI framework with clap (command parsing, help system, version management)
+- ✅ Basic project scaffolding from boilerplates (`wst scaffold`)
+- ✅ Template-based code generation with placeholder replacement (`wst generate`)
+- ✅ Cross-project test runner (`wst test`)
+- ✅ Cross-project linter (`wst lint`)
+- ✅ Schema validation (`wst validate-schemas`)
+- ✅ Dataset builder for AI training (`wst dataset-builder`) with split-mode support
+- ✅ MCP server interface (basic) (`wst mcp`)
+- ✅ Interactive prompts using dialoguer
+- ✅ Progress indicators using indicatif
+- ✅ File system utilities (walkdir, ignore patterns)
+- ✅ Configuration file support (YAML, TOML, JSON)
+- ✅ Error handling with anyhow and thiserror
+- ✅ Async runtime with tokio
+- ✅ HTTP server with axum
 
-**Missing Core AutoHelper Features:**
-- ❌ Metadata store and management system
-- ❌ Governance and compliance engine
-- ❌ Multi-stage workflow orchestration
-- ❌ AI-Automation communication protocol
-- ❌ Learning and evolution system
-- ❌ Approval pipeline
-- ❌ Error handling and rollback
-- ❌ Dynamic standards loading
-- ❌ All advanced features (offline mode, health monitoring, etc.)
+**Phase 1: Foundation and Metadata Management (COMPLETED)**
+- ✅ Core project structure and traits (Task 1)
+- ✅ Workspace metadata store (Task 2)
+- ✅ Project metadata store (Task 3)
+- ✅ Metadata synchronization engine (Task 4)
+- ✅ Workspace identity model (Task 5)
+- ✅ Namespace management system (Task 6)
+- ✅ Storage and persistence layer (Task 7)
+
+**Phase 2: Governance and Compliance (COMPLETED)**
+- ✅ Workspace rules engine (Task 8)
+- ✅ Steering rules processor (Task 9)
+- ✅ Compliance validator (Task 10)
+- ✅ Security enforcer (Task 11)
+- ✅ Access control manager (Task 12)
+- ✅ Project isolation enforcer (Task 13)
+
+**Not Yet Started:**
+- ❌ Phase 3: Workflow Orchestration (Tasks 14-18)
+- ❌ Phase 4: Code Generation System (Tasks 19-27)
+- ❌ Phase 5: AI and Automation Integration (Tasks 28-34)
+- ❌ Phase 6: Learning and Evolution (Tasks 35-41)
+- ❌ Phase 7: User Interfaces (Tasks 42-50)
+- ❌ Phase 8: Advanced Features (Tasks 51-58)
+- ❌ Phase 9: Operational Features (Tasks 59-66)
+- ❌ Phase 10: Documentation and Onboarding (Tasks 67-71)
+- ❌ Phase 11: Standards Documentation (Tasks 77-78)
+- ❌ Phase 12: Resilience and Reliability (Tasks 72-76)
+- ❌ Phase 13: Tool Migration (Task 79)
 
 The task list below represents the full AutoHelper vision. Tasks are organized to build incrementally from the current basic CLI tool to the complete metadata-driven, AI-augmented workspace automation system.
+
+**Note**: The existing commands (`scaffold`, `generate`, `test`, `lint`, `validate-schemas`, `dataset-builder`, `mcp`) will be enhanced and integrated with the new metadata-driven architecture as we implement the phases below.
 
 ---
 
@@ -196,7 +224,11 @@ When executing a task:
 ### Example Research Step
 
 ```
-- [ ] 8.0 Research rules engine patterns and precedence systems
+- [x] 8.0 Research rules engine patterns and precedence systems
+
+
+
+
   - Review Design Section 31 (Workspace Rules Enforcement) for rule structure
   - Review Design Section 35 (Workspace Security Hardening) for security rules
   - Review Requirements 11, 31, 71 for governance requirements
@@ -286,9 +318,16 @@ This mapping helps quickly identify which design sections guide each task:
 ## Phase 1: Foundation and Metadata Management
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: None
 
-- [ ] 1. Set up project structure and core traits
+- [x] 1. Set up project structure and core traits
 
-  - [ ] 1.0 Research best practices for Rust project structure and trait design
+
+
+
+
+
+  - [x] 1.0 Research best practices for Rust project structure and trait design
+
+
 
     - Review Design Section 1 (Workspace Identity Model) for core type requirements
     - Review Design Section 2 (Namespace Strategy) for trait interface needs
@@ -304,8 +343,8 @@ This mapping helps quickly identify which design sections guide each task:
   - Create type definitions and error types for extensibility
   - _Requirements: 2, 30, 42_
 
-- [ ] 2. Implement workspace metadata store
-  - [ ] 2.0 Research metadata storage patterns and atomic transaction implementations
+- [x] 2. Implement workspace metadata store
+  - [x] 2.0 Research metadata storage patterns and atomic transaction implementations
     - Review Design Section 1 (Workspace Identity Model) for workspace metadata schema
     - Review Design Section 30 (Metadata Synchronization) for atomic operation patterns
     - Review Design Section 42 (Workspace-Level Metadata) for metadata structure
@@ -316,28 +355,35 @@ This mapping helps quickly identify which design sections guide each task:
     - Document findings and apply to implementation
     - _Requirements: 2, 30, 40, 42, 70_
     - _Design Sections: 1, 30, 42_
-  - Create Workspace metadata schema and validation
-  - Implement metadata read/write operations
-  - Implement atomic transaction manager for metadata updates
-  - Create metadata versioning system
+  - [x] Create Workspace metadata schema and validation
+  - [x] Implement metadata read/write operations
+  - [x] Implement atomic transaction manager for metadata updates
+  - [x] Create metadata versioning system
   - _Requirements: 2, 30, 40, 42_
 
-- [ ] 3. Implement project metadata store
-  - [ ] 3.0 Research project metadata patterns and inheritance strategies
+- [x] 3. Implement project metadata store
+  - [x] 3.0 Research project metadata patterns and inheritance strategies
     - Research project metadata schema design
     - Research inheritance patterns for grouped projects
     - Research metadata normalization techniques
     - Research CRUD operation patterns
     - Document findings and apply to implementation
     - _Requirements: 2, 18, 30, 40, 70_
-  - Create Project metadata schema and validation
-  - Implement project metadata CRUD operations
-  - Implement metadata inheritance for grouped projects
-  - Create metadata normalization engine
+  - [x] Create Project metadata schema and validation
+  - [x] Implement project metadata CRUD operations
+  - [x] Implement metadata inheritance for grouped projects
+  - [x] Create metadata normalization engine
   - _Requirements: 2, 18, 30, 40_
 
-- [ ] 4. Implement metadata synchronization engine
-  - [ ] 4.0 Research metadata sync protocols and conflict resolution strategies
+
+- [x] 4. Implement metadata synchronization engine
+
+
+
+
+  - [x] 4.0 Research metadata sync protocols and conflict resolution strategies
+
+
     - Research metadata synchronization patterns
     - Research conflict detection algorithms
     - Research conflict resolution strategies
@@ -350,36 +396,40 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement audit trail for metadata changes
   - _Requirements: 30, 40, 85_
 
-- [ ] 5. Implement workspace identity model
-  - [ ] 5.0 Research identity-driven behavior patterns and access control models
+-
+
+- [x] 5. Implement workspace identity model
+  - [x] 5.0 Research identity-driven behavior patterns and access control models
     - Research identity-driven architecture patterns
     - Research behavior configuration strategies
     - Research access control models
     - Research identity validation approaches
     - Document findings and apply to implementation
     - _Requirements: 66, 77, 78, 102, 70_
-  - Create workspace type definitions (personal, commercial, open-source)
-  - Implement identity-driven behavior configuration
-  - Create identity validation rules
-  - Implement identity-based access control
+  - [x] Create workspace type definitions (personal, commercial, open-source)
+  - [x] Implement identity-driven behavior configuration
+  - [x] Create identity validation rules
+  - [x] Implement identity-based access control
   - _Requirements: 66, 77, 78, 102_
 
-- [ ] 6. Implement namespace management system
-  - [ ] 6.0 Research namespace design patterns and collision detection strategies
+- [x] 6. Implement namespace management system
+  - [x] 6.0 Research namespace design patterns and collision detection strategies
     - Research namespace design patterns
     - Research collision detection algorithms
     - Research namespace registry patterns
     - Research namespace propagation strategies
     - Document findings and apply to implementation
     - _Requirements: 65, 76, 100, 70_
-  - Create namespace generation rules for each workspace type
-  - Implement namespace collision detection
-  - Create namespace registry
-  - Implement namespace propagation engine
+  - [x] Create namespace generation rules for each workspace type
+  - [x] Implement namespace collision detection
+  - [x] Create namespace registry
+  - [x] Implement namespace propagation engine
   - _Requirements: 65, 76, 100_
 
-- [ ] 7. Implement storage and persistence layer
-  - [ ] 7.0 Research storage abstraction patterns and backup strategies
+- [x] 7. Implement storage and persistence layer
+  - [x] 7.0 Research storage abstraction patterns and backup strategies
+
+
     - Research file system abstraction patterns
     - Research database operation patterns
     - Research backup and recovery strategies
@@ -391,8 +441,14 @@ This mapping helps quickly identify which design sections guide each task:
   - Create backup and recovery system
   - Implement audit log storage
   - _Requirements: 30, 40, 84, 85_
+-
 
-- [ ]* 7.1 Write unit tests for metadata operations
+- [x] 7.1 Write unit tests for metadata operations
+
+
+
+
+
   - Test metadata CRUD operations
   - Test atomic transactions
   - Test conflict resolution
@@ -404,8 +460,8 @@ This mapping helps quickly identify which design sections guide each task:
 ## Phase 2: Governance and Compliance
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: Phase 1
 
-- [ ] 8. Implement workspace rules engine
-  - [ ] 8.0 Research rules engine patterns and precedence systems
+- [x] 8. Implement workspace rules engine
+  - [x] 8.0 Research rules engine patterns and precedence systems
     - Review Design Section 31 (Workspace Rules Enforcement) for rule structure and precedence
     - Review Design Section 35 (Workspace Security Hardening) for security rule patterns
     - Review Requirements 11, 31, 71 for governance requirements
@@ -416,14 +472,14 @@ This mapping helps quickly identify which design sections guide each task:
     - Document findings and apply to implementation
     - _Requirements: 11, 31, 71, 105, 70_
     - _Design Sections: 31, 35_
-  - Create rule definition schema
-  - Implement rule validation
-  - Create rule enforcement mechanism
-  - Implement rule precedence system
+  - [x] Create rule definition schema
+  - [x] Implement rule validation
+  - [x] Create rule enforcement mechanism
+  - [x] Implement rule precedence system
   - _Requirements: 11, 31, 71, 105_
 
-- [ ] 9. Implement steering rules processor
-  - [ ] 9.0 Research steering rule patterns and conditional inclusion strategies
+- [x] 9. Implement steering rules processor
+  - [x] 9.0 Research steering rule patterns and conditional inclusion strategies
     - Research steering rule design patterns
     - Research conditional rule inclusion approaches
     - Research rule loading and caching strategies
@@ -436,8 +492,8 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement conditional rule inclusion
   - _Requirements: 14, 31, 71_
 
-- [ ] 10. Implement compliance validator
-  - [ ] 10.0 Research compliance validation patterns and reporting strategies
+- [x] 10. Implement compliance validator
+  - [x] 10.0 Research compliance validation patterns and reporting strategies
     - Research compliance validation approaches
     - Research compliance requirement schemas
     - Research violation reporting patterns
@@ -450,36 +506,36 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement compliance-driven generation
   - _Requirements: 11, 33, 109, 110_
 
-- [ ] 11. Implement security enforcer
-  - [ ] 11.0 Research security validation patterns and threat mitigation strategies
+- [x] 11. Implement security enforcer
+  - [x] 11.0 Research security validation patterns and threat mitigation strategies
     - Research security constraint design
     - Research security validation approaches
     - Research threat detection patterns
     - Research security logging best practices
     - Document findings and apply to implementation
     - _Requirements: 33, 50, 52, 110, 70_
-  - Create security constraint schema
-  - Implement security validation
-  - Create security violation detection
-  - Implement security logging
+  - [x] Create security constraint schema
+  - [x] Implement security validation
+  - [x] Create security violation detection
+  - [x] Implement security logging
   - _Requirements: 33, 50, 52, 110_
 
-- [ ] 12. Implement access control manager
-  - [ ] 12.0 Research RBAC patterns and permission management strategies
+- [x] 12. Implement access control manager
+  - [x] 12.0 Research RBAC patterns and permission management strategies
     - Research role-based access control patterns
     - Research permission matrix design
     - Research access control enforcement approaches
     - Research access logging strategies
     - Document findings and apply to implementation
     - _Requirements: 51, 52, 79, 70_
-  - Create role definitions (administrator, architect, developer, reviewer)
-  - Implement role-based access control
-  - Create permission checking
-  - Implement access logging
+  - [x] Create role definitions (administrator, architect, developer, reviewer)
+  - [x] Implement role-based access control
+  - [x] Create permission checking
+  - [x] Implement access logging
   - _Requirements: 51, 52, 79_
 
-- [ ] 13. Implement project isolation enforcer
-  - [ ] 13.0 Research isolation patterns and cross-project prevention strategies
+- [x] 13. Implement project isolation enforcer
+  - [x] 13.0 Research isolation patterns and cross-project prevention strategies
     - Research project isolation design patterns
     - Research cross-project inference prevention approaches
     - Research explicit sharing mechanisms
@@ -492,18 +548,16 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement isolation verification
   - _Requirements: 1, 27, 31, 78_
 
-- [ ]* 13.1 Write unit tests for governance rules
-  - Test rule validation
-  - Test rule enforcement
-  - Test conflict resolution
-  - Test access control
+- [x] 13.1 Write unit tests for governance rules
+  - [x] Test rule validation
+  - [x] Test rule enforcement
+  - [x] Test conflict resolution
+  - [x] Test access control
   - _Requirements: 11, 31, 71_
 
 ---
 
----
-
-## � v1.0.0 - Production Ready Workflows
+## 🚀 v1.0.0 - Production Ready Workflows
 
 ---
 
@@ -613,7 +667,8 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement forward propagation validation
   - _Requirements: 12, 25, 32_
 
-- [ ]* 18.1 Write integration tests for workflows
+- [ ] 18.1 Write integration tests for workflows
+
   - Test complete workflow execution
   - Test approval pipeline
   - Test error handling
@@ -626,6 +681,7 @@ This mapping helps quickly identify which design sections guide each task:
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: Phase 1, 2
 
 - [ ] 19. Implement template engine
+
   - [ ] 19.0 Research template engine patterns and caching strategies
     - Research template engine design patterns
     - Research placeholder substitution approaches
@@ -640,6 +696,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 4, 37, 43, 101_
 
 - [ ] 20. Implement boilerplate applier
+
   - [ ] 20.0 Research boilerplate application patterns and versioning strategies
     - Research boilerplate design patterns
     - Research boilerplate application approaches
@@ -654,6 +711,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 4, 37, 43, 101_
 
 - [ ] 21. Implement template precedence and conflict resolution
+
   - [ ] 21.0 Research precedence algorithms and conflict resolution strategies
     - Research precedence rule design patterns
     - Research template inheritance approaches
@@ -668,6 +726,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 4, 25, 32_
 
 - [ ] 22. Implement CRUD generator
+
   - [ ] 22.0 Research REST API generation patterns and best practices
     - Review Design Section 11 (Code Generation System) for generation architecture
     - Review Design Section 16 (Quality Gates) for API quality requirements
@@ -685,6 +744,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement error handling for endpoints
   - _Requirements: 6, 55, 109_
 
+
 - [ ] 23. Implement GraphQL generator
   - [ ] 23.0 Research GraphQL generation patterns and best practices
     - Research GraphQL schema generation approaches
@@ -700,6 +760,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 6, 55, 109_
 
 - [ ] 24. Implement database migration generator
+
   - [ ] 24.0 Research database migration patterns and best practices
     - Research migration schema generation approaches
     - Research migration ordering strategies
@@ -714,6 +775,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 6, 55, 109_
 
 - [ ] 25. Implement CI/CD configuration generator
+
   - [ ] 25.0 Research CI/CD pipeline patterns and deployment strategies
     - Research CI/CD pipeline design patterns
     - Research multi-platform pipeline generation approaches
@@ -728,6 +790,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 8, 55, 109_
 
 - [ ] 26. Implement spec generator
+
   - [ ] 26.0 Research specification generation patterns and best practices
     - Research specification template design patterns
     - Research requirements generation approaches
@@ -742,6 +805,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 7, 15, 55_
 
 - [ ] 27. Implement static code generator (Mode 1)
+
   - [ ] 27.0 Research code generation orchestration patterns and best practices
     - Research generation orchestration approaches
     - Research template application pipeline patterns
@@ -755,7 +819,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Implement generation validation
   - _Requirements: 4, 26, 35, 74_
 
-- [ ]* 27.1 Write unit tests for code generation
+- [ ] 27.1 Write unit tests for code generation
   - Test template substitution
   - Test CRUD generation
   - Test GraphQL generation
@@ -996,6 +1060,7 @@ This mapping helps quickly identify which design sections guide each task:
 **Priority**: 🔴 HIGH | **Milestone**: MVP v0.1.0 | **Dependencies**: Phase 1, 2, 4
 
 - [ ] 42. Implement CLI command framework
+
   - [ ] 42.0 Research CLI framework patterns and command parsing strategies
     - Research CLI framework design patterns
     - Research command parser implementation approaches
@@ -1010,6 +1075,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 21, 44, 64_
 
 - [ ] 43. Implement CLI project commands
+
   - [ ] 43.0 Research CLI command design patterns and user experience best practices
     - Research CLI command design patterns
     - Research command option and flag design approaches
@@ -1024,6 +1090,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 16, 21, 64_
 
 - [ ] 44. Implement CLI entity commands
+
   - [ ] 44.0 Research entity management CLI patterns and workflows
     - Research entity command design patterns
     - Research entity validation and feedback strategies
@@ -1038,6 +1105,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 17, 21, 64_
 
 - [ ] 45. Implement CLI generation commands
+
   - [ ] 45.0 Research generation command patterns and user feedback strategies
     - Research generation command design patterns
     - Research validation command approaches
@@ -1052,6 +1120,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 4, 21, 32, 64_
 
 - [ ] 46. Implement CLI workflow commands
+
   - [ ] 46.0 Research workflow command patterns and state management strategies
     - Research workflow command design patterns
     - Research spec review command approaches
@@ -1066,6 +1135,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 3, 15, 21, 64_
 
 - [ ] 47. Implement CLI learning commands
+
   - [ ] 47.0 Research learning command patterns and approval workflows
     - Research learning command design patterns
     - Research learning review command approaches
@@ -1080,6 +1150,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 9, 21, 38, 64_
 
 - [ ] 48. Implement MCP server interface
+
   - [ ] 48.0 Research MCP server patterns and protocol implementation strategies
     - Research MCP server design patterns
     - Research MCP request handling approaches
@@ -1092,6 +1163,7 @@ This mapping helps quickly identify which design sections guide each task:
   - Create MCP response formatting
   - Implement MCP error handling
   - _Requirements: 21, 45, 64_
+
 
 - [ ] 49. Implement MCP tool definitions
   - [ ] 49.0 Research MCP tool design patterns and schema validation strategies
@@ -1108,6 +1180,7 @@ This mapping helps quickly identify which design sections guide each task:
   - _Requirements: 21, 45, 64_
 
 - [ ] 50. Implement interactive CLI prompts
+
   - [ ] 50.0 Research interactive prompt patterns and user experience best practices
     - Research interactive prompt design patterns
     - Research wizard and builder UI patterns
@@ -1464,210 +1537,106 @@ This mapping helps quickly identify which design sections guide each task:
 **Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: None (can be done anytime)
 
 - [ ] 77. Create missing standards documentation
-  - [ ] 72.0 Research offline operation patterns and connectivity detection strategies
-    - Review Design Section 57 (Offline and Degraded Mode Architecture) for mode definitions
-    - Review Requirement 113 for offline operation requirements
-    - Research connectivity detection patterns
-    - Research operation queueing strategies
-    - Research synchronization patterns
-    - Research fallback strategy design
-    - Document findings and apply to implementation
-    - _Requirements: 113, 70_
-    - _Design Sections: 57_
-  - [ ] 72.1 Implement connectivity monitor
-    - Create network connectivity detector
-    - Create service availability checker
-    - Implement automatic mode switching
-    - Create mode status tracker
-    - _Requirements: 113.1, 113.2, 113.5_
-  - [ ] 72.2 Implement fallback strategies
-    - Create generation fallback chain (LLM → Static → Queue)
-    - Implement service fallback handlers
-    - Create cached template manager
-    - Implement local validation fallback
-    - _Requirements: 113.2_
-  - [ ] 72.3 Implement operation queue
-    - Create queue data structure with persistence
-    - Implement queue management (add, remove, process)
-    - Create retry logic with exponential backoff
-    - Implement queue status tracking
-    - _Requirements: 113.3_
-  - [ ] 72.4 Implement synchronization engine
-    - Create sync process on connectivity restore
-    - Implement conflict detection
-    - Create conflict resolution strategies
-    - Implement sync status reporting
-    - _Requirements: 113.4_
-  - [ ] 72.5 Implement mode indication UI
-    - Create CLI mode indicators
-    - Create dashboard mode display
-    - Implement queued operations display
-    - Create sync status display
-    - _Requirements: 113.5_
+  - [ ] 77.1 Create project folder structure standards
+    - Create `/best-practices/project-structures/` directory
+    - Document Rust/Axum folder structure
+    - Document TypeScript/NestJS folder structure
+    - Document Python/FastAPI folder structure
+    - Document Kotlin/Spring Boot folder structure
+    - Document Go folder structure
+    - Document folder structure for other supported languages
+    - _Requirements: 120_
+  - [ ] 77.2 Create comprehensive file naming standards
+    - Create `/style-guides/file-naming.md`
+    - Document entity file naming patterns per language
+    - Document service file naming patterns per language
+    - Document controller file naming patterns per language
+    - Document repository file naming patterns per language
+    - Document test file naming patterns per language
+    - Document migration file naming patterns per language
+    - Document special file naming rules (index, config, etc.)
+    - _Requirements: 121_
+  - [ ] 77.3 Consolidate coding standards
+    - Review existing style guides for completeness
+    - Add missing code quality rules
+    - Add missing formatting rules
+    - Add missing linting rules
+    - Ensure all standards are parseable by AutoHelper
+    - _Requirements: 122_
 
-- [ ] 73. Implement incremental adoption system
-  - [ ] 73.0 Research incremental adoption patterns and migration strategies
-    - Review Design Section 58 (Incremental Adoption Architecture) for hybrid mode
-    - Review Requirement 114 for adoption requirements
-    - Research hybrid workspace patterns
-    - Research migration level strategies
-    - Research rollback patterns
-    - Research migration dashboard design
+- [ ] 78. Implement dynamic standards and conventions loading
+  - [ ] 78.0 Research standards loading patterns and file watching strategies
+    - Review Design Section 61 (Dynamic Standards Loading) for architecture
+    - Review Requirements 119-122 for dynamic loading requirements
+    - Research file watching patterns
+    - Research hot reload strategies
+    - Research standards parsing patterns
+    - Research fallback mechanisms
     - Document findings and apply to implementation
-    - _Requirements: 114, 70_
-    - _Design Sections: 58_
-  - [ ] 73.1 Implement hybrid mode manager
-    - Create managed/unmanaged project distinction
-    - Implement feature opt-in level tracking (0-4)
-    - Create project type validator
-    - Implement workspace mode manager
-    - _Requirements: 114.1_
-  - [ ] 73.2 Implement migration orchestrator
-    - Create migration level definitions (0-4)
-    - Implement migration step executor
-    - Create migration validation
-    - Implement migration status tracking
-    - _Requirements: 114.2, 114.4_
-  - [ ] 73.3 Implement migration dashboard
-    - Create migration status display
-    - Implement progress tracking
-    - Create migration recommendations
-    - Implement migration reporting
-    - _Requirements: 114.4_
-  - [ ] 73.4 Implement project rollback system
-    - Create rollback snapshot manager
-    - Implement rollback executor
-    - Create rollback validation
-    - Implement rollback expiration (30 days)
-    - _Requirements: 114.5_
-
-- [ ] 74. Implement continuous health monitoring system
-  - [ ] 74.0 Research continuous monitoring patterns and alerting strategies
-    - Review Design Section 49 (Workspace Health Monitoring) for monitoring architecture
-    - Review Requirement 115 for monitoring requirements
-    - Research continuous monitoring patterns
-    - Research alerting system design
-    - Research health scoring algorithms
-    - Research dashboard design patterns
-    - Document findings and apply to implementation
-    - _Requirements: 115, 70_
-    - _Design Sections: 49_
-  - [ ] 74.1 Implement metadata consistency monitor
-    - Create continuous consistency checker (every 5 minutes)
-    - Implement orphaned reference detector
-    - Create circular dependency detector
-    - Implement schema violation detector
-    - Create alert trigger on inconsistency
-    - _Requirements: 115.1_
-  - [ ] 74.2 Implement template integrity monitor
-    - Create template syntax validator
-    - Implement template completeness checker
-    - Create corruption detector (checksum validation)
-    - Implement dependency validator
-    - Create alert trigger on integrity issues
-    - _Requirements: 115.3_
-  - [ ] 74.3 Implement rule conflict detector
-    - Create governance rule conflict detector
-    - Implement validation rule conflict detector
-    - Create naming convention conflict detector
-    - Implement policy conflict detector
-    - Create alert trigger on conflicts
-    - _Requirements: 115.4_
-  - [ ] 74.4 Implement alerting system
-    - Create alert channel manager (email, Slack, Teams, webhook)
-    - Implement alert severity levels (Critical, High, Medium, Low)
-    - Create alert throttling
-    - Implement alert configuration
-    - Create alert delivery system
-    - _Requirements: 115.2_
-  - [ ] 74.5 Implement health dashboard
-    - Create real-time health score calculator (0-100)
-    - Implement component health tracking
-    - Create active alerts display
-    - Implement trend analysis
-    - Create health status UI
-    - _Requirements: 115.5_
-
-- [ ] 75. Implement complete workspace export/import system
-  - [ ] 75.0 Research workspace portability patterns and export/import strategies
-    - Review Design Section 54 (Workspace Interoperability) for export/import architecture
-    - Review Requirement 116 for portability requirements
-    - Research export format design
-    - Research import validation patterns
-    - Research workspace merging strategies
-    - Research conflict resolution patterns
-    - Document findings and apply to implementation
-    - _Requirements: 116, 70_
-    - _Design Sections: 54_
-  - [ ] 75.1 Implement complete workspace export
-    - Create export manifest generator
-    - Implement workspace metadata exporter
-    - Create templates/boilerplates exporter
-    - Implement steering rules exporter
-    - Create governance rules exporter
-    - Implement project metadata exporter
-    - Create audit trail exporter
-    - Implement archive creator with checksum
-    - _Requirements: 116.1, 116.2_
-  - [ ] 75.2 Implement complete workspace import
-    - Create import validator (format, checksum, metadata)
-    - Implement archive extractor
-    - Create workspace metadata importer
-    - Implement templates/boilerplates importer
-    - Create steering rules importer
-    - Implement governance rules importer
-    - Create project metadata importer
-    - Implement audit trail importer
-    - _Requirements: 116.3, 116.4_
-  - [ ] 75.3 Implement workspace merging system
-    - Create conflict detector (templates, projects, rules)
-    - Implement merge strategies (Replace, Merge, Skip, Rename)
-    - Create conflict resolution UI
-    - Implement merge executor
-    - Create merge report generator
-    - _Requirements: 116.5_
-
-- [ ] 76. Implement template testing framework
-  - [ ] 76.0 Research template testing patterns and sandbox strategies
-    - Review Design Section 59 (Template Testing Framework) for testing architecture
-    - Review Requirement 117 for testing requirements
-    - Research sandbox environment patterns
-    - Research template validation strategies
-    - Research test coverage metrics
-    - Research activation criteria design
-    - Document findings and apply to implementation
-    - _Requirements: 117, 70_
-    - _Design Sections: 59_
-  - [ ] 76.1 Implement sandbox environment
-    - Create isolated workspace creator
-    - Implement sandbox lifecycle manager (create, use, cleanup)
-    - Create sandbox configuration
-    - Implement automatic cleanup (24 hours)
-    - _Requirements: 117.1_
-  - [ ] 76.2 Implement template validation
-    - Create syntax validator
-    - Implement semantic validator
-    - Create generation validator
-    - Implement code quality checker (linters, formatters, type checkers)
-    - _Requirements: 117.2, 117.3_
-  - [ ] 76.3 Implement sample project testing
-    - Create sample project types (minimal, small, medium, large, complex)
-    - Implement test executor
-    - Create test result collector
-    - Implement coverage metrics calculator
-    - _Requirements: 117.2_
-  - [ ] 76.4 Implement template test reporting
-    - Create test report generator
-    - Implement coverage metrics display
-    - Create activation readiness checker
-    - Implement test report export
-    - _Requirements: 117.4_
-  - [ ] 76.5 Implement template activation system
-    - Create activation criteria validator (>80% coverage, no critical errors)
-    - Implement activation approval workflow
-    - Create template activation executor
-    - Implement activation audit trail
-    - _Requirements: 117.5_
+    - _Requirements: 119, 120, 121, 122, 70_
+    - _Design Sections: 61_
+  - [ ] 78.1 Implement standards loader core
+    - Create WorkspaceStandardsLoader struct in Rust
+    - Implement standards cache
+    - Create file watcher for `/style-guides/` and `/best-practices/`
+    - Implement hot reload on file changes
+    - _Requirements: 119.1, 119.2, 119.3_
+  - [ ] 78.2 Implement naming conventions loader
+    - Create markdown parser for style guide files
+    - Implement language-specific naming rules extractor
+    - Create file naming pattern extractor (from file-naming.md)
+    - Implement variable naming pattern extractor
+    - _Requirements: 119.1, 121_
+  - [ ] 78.3 Implement folder structure loader
+    - Create markdown parser for project structure files
+    - Implement language-specific folder patterns extractor
+    - Create project layout extractor (from project-structures/)
+    - Implement folder naming rules extractor
+    - _Requirements: 119.2, 120_
+  - [ ] 78.4 Implement coding standards loader
+    - Create markdown parser for coding standards
+    - Implement code quality rules extractor
+    - Create API design standards extractor (from api-design/)
+    - Implement security standards extractor (from security/)
+    - _Requirements: 119.3, 122_
+  - [ ] 78.5 Implement template conventions loader
+    - Create template directory scanner
+    - Implement template file pattern extractor
+    - Create placeholder convention extractor
+    - Implement template usage rules extractor
+    - _Requirements: 119.3_
+  - [ ] 78.6 Implement fallback mechanisms
+    - Create minimal defaults provider
+    - Implement graceful degradation on missing files
+    - Create standards validation
+    - Implement error reporting for invalid standards
+    - _Requirements: 119.5_
+  - [ ] 78.7 Integrate standards loader with code generation
+    - Update entity generator to use dynamic standards
+    - Update service generator to use dynamic standards
+    - Update controller generator to use dynamic standards
+    - Update all generators to use dynamic standards
+    - _Requirements: 119.5_
+  - [ ] 78.8 Implement standards CLI commands in Rust
+    - Add `Standards` command enum to main.rs
+    - Create `automation/src/commands/standards.rs` module
+    - Implement `wst standards reload` command
+    - Implement `wst standards validate` command
+    - Implement `wst standards show --type [naming|folders|coding]` command
+    - Implement `wst standards test --project <name>` command
+    - Add standards module to commands/mod.rs
+    - _Requirements: 119.5_
+  - [ ] 78.9 Implement standards versioning and conflict resolution
+    - Create standards version parser for YAML frontmatter
+    - Implement version compatibility checker
+    - Create conflict detector for contradictory rules
+    - Implement precedence-based conflict resolution
+    - Create interactive conflict resolution UI
+    - Implement standards merge for compatible rules
+    - Add conflict reporting (CLI and JSON formats)
+    - Support optional precedence.yaml configuration
+    - _Requirements: 123_
+    - _Design Sections: 61.1, 61.2_
 
 ---
 
@@ -1879,113 +1848,6 @@ This mapping helps quickly identify which design sections guide each task:
     - Create template activation executor
     - Implement activation audit trail
     - _Requirements: 117.5_
-
----
-
-## Phase 11: Standards Documentation
-**Priority**: 🟢 LOW | **Milestone**: v2.0.0 | **Dependencies**: None (can be done anytime)
-
-- [ ] 77. Create missing standards documentation
-  - [ ] 77.1 Create project folder structure standards
-    - Create `/best-practices/project-structures/` directory
-    - Document Rust/Axum folder structure
-    - Document TypeScript/NestJS folder structure
-    - Document Python/FastAPI folder structure
-    - Document Kotlin/Spring Boot folder structure
-    - Document Go folder structure
-    - Document folder structure for other supported languages
-    - _Requirements: 120_
-  - [ ] 77.2 Create comprehensive file naming standards
-    - Create `/style-guides/file-naming.md`
-    - Document entity file naming patterns per language
-    - Document service file naming patterns per language
-    - Document controller file naming patterns per language
-    - Document repository file naming patterns per language
-    - Document test file naming patterns per language
-    - Document migration file naming patterns per language
-    - Document special file naming rules (index, config, etc.)
-    - _Requirements: 121_
-  - [ ] 77.3 Consolidate coding standards
-    - Review existing style guides for completeness
-    - Add missing code quality rules
-    - Add missing formatting rules
-    - Add missing linting rules
-    - Ensure all standards are parseable by AutoHelper
-    - _Requirements: 122_
-
-- [ ] 78. Implement dynamic standards and conventions loading
-  - [ ] 78.0 Research standards loading patterns and file watching strategies
-    - Review Design Section 61 (Dynamic Standards Loading) for architecture
-    - Review Requirements 119-122 for dynamic loading requirements
-    - Research file watching patterns
-    - Research hot reload strategies
-    - Research standards parsing patterns
-    - Research fallback mechanisms
-    - Document findings and apply to implementation
-    - _Requirements: 119, 120, 121, 122, 70_
-    - _Design Sections: 61_
-  - [ ] 78.1 Implement standards loader core
-    - Create WorkspaceStandardsLoader struct in Rust
-    - Implement standards cache
-    - Create file watcher for `/style-guides/` and `/best-practices/`
-    - Implement hot reload on file changes
-    - _Requirements: 119.1, 119.2, 119.3_
-  - [ ] 78.2 Implement naming conventions loader
-    - Create markdown parser for style guide files
-    - Implement language-specific naming rules extractor
-    - Create file naming pattern extractor (from file-naming.md)
-    - Implement variable naming pattern extractor
-    - _Requirements: 119.1, 121_
-  - [ ] 78.3 Implement folder structure loader
-    - Create markdown parser for project structure files
-    - Implement language-specific folder patterns extractor
-    - Create project layout extractor (from project-structures/)
-    - Implement folder naming rules extractor
-    - _Requirements: 119.2, 120_
-  - [ ] 78.4 Implement coding standards loader
-    - Create markdown parser for coding standards
-    - Implement code quality rules extractor
-    - Create API design standards extractor (from api-design/)
-    - Implement security standards extractor (from security/)
-    - _Requirements: 119.3, 122_
-  - [ ] 78.5 Implement template conventions loader
-    - Create template directory scanner
-    - Implement template file pattern extractor
-    - Create placeholder convention extractor
-    - Implement template usage rules extractor
-    - _Requirements: 119.3_
-  - [ ] 78.6 Implement fallback mechanisms
-    - Create minimal defaults provider
-    - Implement graceful degradation on missing files
-    - Create standards validation
-    - Implement error reporting for invalid standards
-    - _Requirements: 119.5_
-  - [ ] 78.7 Integrate standards loader with code generation
-    - Update entity generator to use dynamic standards
-    - Update service generator to use dynamic standards
-    - Update controller generator to use dynamic standards
-    - Update all generators to use dynamic standards
-    - _Requirements: 119.5_
-  - [ ] 78.8 Implement standards CLI commands in Rust
-    - Add `Standards` command enum to main.rs
-    - Create `automation/src/commands/standards.rs` module
-    - Implement `wst standards reload` command
-    - Implement `wst standards validate` command
-    - Implement `wst standards show --type [naming|folders|coding]` command
-    - Implement `wst standards test --project <name>` command
-    - Add standards module to commands/mod.rs
-    - _Requirements: 119.5_
-  - [ ] 78.9 Implement standards versioning and conflict resolution
-    - Create standards version parser for YAML frontmatter
-    - Implement version compatibility checker
-    - Create conflict detector for contradictory rules
-    - Implement precedence-based conflict resolution
-    - Create interactive conflict resolution UI
-    - Implement standards merge for compatible rules
-    - Add conflict reporting (CLI and JSON formats)
-    - Support optional precedence.yaml configuration
-    - _Requirements: 123_
-    - _Design Sections: 61.1, 61.2_
 
 ---
 

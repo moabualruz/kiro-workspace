@@ -1,0 +1,63 @@
+warning: unused import: `json`
+  --> src\metadata\project_store.rs:10:18
+   |
+10 | use serde_json::{json, Value};
+   |                  ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:29:13
+   |
+29 |     pub use crate::core::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ the name `ProjectMetadata` in the type namespace is first re-exported here
+30 |     pub use crate::metadata::prelude::*;
+   |             --------------------------- but the name `ProjectMetadata` in the type namespace is also re-exported here
+   |
+   = note: `#[warn(ambiguous_glob_reexports)]` on by default
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:30:13
+   |
+30 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AuditEntry` in the type namespace is first re-exported here
+...
+34 |     pub use crate::storage::prelude::*;
+   |             -------------------------- but the name `AuditEntry` in the type namespace is also re-exported here
+
+warning: unused variable: `base`
+   --> src\metadata\sync.rs:267:9
+    |
+267 |         base: &VersionedMetadata,
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `remote`
+   --> src\metadata\sync.rs:269:9
+    |
+269 |         remote: &VersionedMetadata,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_remote`
+
+warning: unused variable: `new_metadata`
+   --> src\metadata\sync_engine.rs:105:9
+    |
+105 |         new_metadata: VersionedMetadata,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_metadata`
+
+warning: methods `workspace_path` and `audit_trail_path` are never used
+  --> src\metadata\file_store.rs:42:8
+   |
+18 | impl FileMetadataStore {
+   | ---------------------- methods in this implementation
+...
+42 |     fn workspace_path(&self) -> PathBuf {
+   |        ^^^^^^^^^^^^^^
+...
+47 |     fn audit_trail_path(&self) -> PathBuf {
+   |        ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `workspace-tools` (lib) generated 7 warnings (run `cargo fix --lib -p workspace-tools` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.28s

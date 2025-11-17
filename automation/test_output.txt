@@ -1,0 +1,329 @@
+   Compiling workspace-tools v0.1.0 (D:\work\Kiro Workspace\automation)
+warning: unused import: `std::collections::HashMap`
+   --> src\metadata\sync.rs:557:9
+    |
+557 |     use std::collections::HashMap;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `serde_json::json`
+   --> src\metadata\sync_engine.rs:219:9
+    |
+219 |     use serde_json::json;
+    |         ^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::metadata::prelude::*`
+   --> src\metadata\tests.rs:483:9
+    |
+483 |     use crate::metadata::prelude::*;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:577:13
+    |
+577 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:615:13
+    |
+615 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:650:13
+    |
+650 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:678:13
+    |
+678 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:704:13
+    |
+704 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:730:13
+    |
+730 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: unused import: `std::io::Write`
+   --> src\commands\dataset_builder\config.rs:766:13
+    |
+766 |         use std::io::Write;
+    |             ^^^^^^^^^^^^^^
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:29:13
+   |
+29 |     pub use crate::core::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^ the name `ProjectMetadata` in the type namespace is first re-exported here
+30 |     pub use crate::metadata::prelude::*;
+   |             --------------------------- but the name `ProjectMetadata` in the type namespace is also re-exported here
+   |
+   = note: `#[warn(ambiguous_glob_reexports)]` on by default
+
+warning: ambiguous glob re-exports
+  --> src\lib.rs:30:13
+   |
+30 |     pub use crate::metadata::prelude::*;
+   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AuditEntry` in the type namespace is first re-exported here
+...
+34 |     pub use crate::storage::prelude::*;
+   |             -------------------------- but the name `AuditEntry` in the type namespace is also re-exported here
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:561:43
+    |
+561 |         let base = VersionedMetadata::new(json!({"name": "test", "version": "1.0"}).as_object().unwrap().clone());
+    |                    ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:562:44
+    |
+562 |         let local = VersionedMetadata::new(json!({"name": "test", "version": "1.0", "description": "local"}).as_object().unwrap().clone());
+    |                     ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:563:45
+    |
+563 |         let remote = VersionedMetadata::new(json!({"name": "test", "version": "1.0", "author": "remote"}).as_object().unwrap().clone());
+    |                      ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:571:43
+    |
+571 |         let base = VersionedMetadata::new(json!({"name": "test", "version": "1.0"}).as_object().unwrap().clone());
+    |                    ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |                    |
+    |                    arguments to this function are incorrect
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:572:44
+    |
+572 |         let local = VersionedMetadata::new(json!({"name": "test-local", "version": "1.0"}).as_object().unwrap().clone());
+    |                     ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |                     |
+    |                     arguments to this function are incorrect
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:573:45
+    |
+573 |         let remote = VersionedMetadata::new(json!({"name": "test-remote", "version": "1.0"}).as_object().unwrap().clone());
+    |                      ---------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |                      |
+    |                      arguments to this function are incorrect
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:583:13
+    |
+582 |           let metadata = VersionedMetadata::new(
+    |                          ---------------------- arguments to this function are incorrect
+583 | /             json!({
+584 | |                 "name": "test",
+585 | |                 "entities": [
+586 | |                     {"name": "User", "relationships": [{"target": "Order"}]},
+...   |
+591 | |             .unwrap()
+592 | |             .clone(),
+    | |____________________^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+error[E0308]: mismatched types
+   --> src\metadata\sync.rs:602:13
+    |
+601 |           let metadata = VersionedMetadata::new(
+    |                          ---------------------- arguments to this function are incorrect
+602 | /             json!({
+603 | |                 "name": "test",
+604 | |                 "entities": [
+605 | |                     {"name": "User", "relationships": [{"target": "NonExistent"}]}
+...   |
+609 | |             .unwrap()
+610 | |             .clone(),
+    | |____________________^ expected `HashMap<String, Value>`, found `Map<String, Value>`
+    |
+    = note: expected struct `std::collections::HashMap<std::string::String, serde_json::Value>`
+               found struct `serde_json::Map<std::string::String, serde_json::Value>`
+note: associated function defined here
+   --> src\metadata\versioning.rs:96:12
+    |
+ 96 |     pub fn new(content: HashMap<String, serde_json::Value>) -> Self {
+    |            ^^^ -------------------------------------------
+
+warning: variable does not need to be mutable
+   --> src\metadata\transaction.rs:328:13
+    |
+328 |         let mut tx2 = log.begin_transaction();
+    |             ----^^^
+    |             |
+    |             help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `store`
+   --> src\metadata\file_store.rs:215:13
+    |
+215 |         let store = FileMetadataStore::new(temp_dir.path()).unwrap();
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_store`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `base`
+   --> src\metadata\sync.rs:267:9
+    |
+267 |         base: &VersionedMetadata,
+    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
+
+warning: unused variable: `remote`
+   --> src\metadata\sync.rs:269:9
+    |
+269 |         remote: &VersionedMetadata,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_remote`
+
+warning: unused variable: `new_metadata`
+   --> src\metadata\sync_engine.rs:105:9
+    |
+105 |         new_metadata: VersionedMetadata,
+    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_metadata`
+
+warning: unused variable: `engine`
+   --> src\metadata\sync_engine.rs:226:13
+    |
+226 |         let engine = MetadataSyncEngine::new(store, audit_trail);
+    |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_engine`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:597:13
+    |
+597 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:632:13
+    |
+632 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:658:13
+    |
+658 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:685:13
+    |
+685 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:714:13
+    |
+714 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:738:13
+    |
+738 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: variable does not need to be mutable
+   --> src\commands\dataset_builder\config.rs:769:13
+    |
+769 |         let mut temp_file = NamedTempFile::new().unwrap();
+    |             ----^^^^^^^^^
+    |             |
+    |             help: remove this `mut`
+
+warning: unused variable: `dataset_paths`
+   --> src\commands\dataset_builder\writer.rs:575:13
+    |
+575 |         let dataset_paths = writer.write_dataset(entries).unwrap();
+    |             ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_dataset_paths`
+
+For more information about this error, try `rustc --explain E0308`.
+warning: `workspace-tools` (lib test) generated 26 warnings
+error: could not compile `workspace-tools` (lib test) due to 8 previous errors; 26 warnings emitted

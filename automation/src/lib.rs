@@ -1,6 +1,35 @@
 // Library interface for workspace-tools
 // This allows integration tests to access internal modules
 
+// Core abstractions and traits
+pub mod core;
+
+// Metadata management system
+pub mod metadata;
+
+// Code generation system
+pub mod generation;
+
+// Governance and compliance system
+pub mod governance;
+
+// Learning and evolution system
+pub mod learning;
+
+// Storage and persistence layer
+pub mod storage;
+
+// Existing modules
 pub mod commands;
 pub mod utils;
 pub mod mcp;
+
+// Re-export commonly used types
+pub mod prelude {
+    pub use crate::core::prelude::*;
+    pub use crate::metadata::prelude::*;
+    pub use crate::generation::prelude::*;
+    pub use crate::governance::prelude::*;
+    pub use crate::learning::prelude::*;
+    pub use crate::storage::prelude::*;
+}
