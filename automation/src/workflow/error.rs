@@ -48,6 +48,9 @@ pub enum WorkflowError {
         reason: String,
     },
 
+    /// Validation failed
+    ValidationFailed(String),
+
     /// Generic error
     Other(String),
 }
@@ -81,6 +84,9 @@ impl fmt::Display for WorkflowError {
             }
             WorkflowError::RollbackFailed { phase, reason } => {
                 write!(f, "Rollback failed for phase {}: {}", phase, reason)
+            }
+            WorkflowError::ValidationFailed(msg) => {
+                write!(f, "Validation failed: {}", msg)
             }
             WorkflowError::Other(msg) => {
                 write!(f, "Workflow error: {}", msg)

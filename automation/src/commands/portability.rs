@@ -24,11 +24,8 @@ pub async fn export_workspace(
     projects: Option<Vec<String>>,
     compression_level: u32,
 ) -> Result<ExportManifest> {
-    // Load metadata store
-    let metadata_store = crate::metadata::store::MetadataStore::new(workspace_root.clone())?;
-
     // Create exporter
-    let exporter = WorkspaceExporter::new(workspace_root, metadata_store);
+    let exporter = WorkspaceExporter::new(workspace_root.clone());
 
     // Create export config
     let config = ExportConfig {
@@ -64,11 +61,8 @@ pub async fn validate_import(
     workspace_root: PathBuf,
     archive_path: PathBuf,
 ) -> Result<ImportValidation> {
-    // Load metadata store
-    let metadata_store = crate::metadata::store::MetadataStore::new(workspace_root.clone())?;
-
     // Create importer
-    let importer = WorkspaceImporter::new(workspace_root, metadata_store);
+    let importer = WorkspaceImporter::new(workspace_root.clone());
 
     // Validate archive
     let validation = importer.validate(&archive_path).await?;
@@ -113,11 +107,8 @@ pub async fn import_workspace(
     import_projects: Option<Vec<String>>,
     import_audit_trail: bool,
 ) -> Result<ImportReport> {
-    // Load metadata store
-    let metadata_store = crate::metadata::store::MetadataStore::new(workspace_root.clone())?;
-
     // Create importer
-    let importer = WorkspaceImporter::new(workspace_root, metadata_store);
+    let importer = WorkspaceImporter::new(workspace_root.clone());
 
     // Create import config
     let config = ImportConfig {
@@ -165,14 +156,8 @@ pub async fn detect_conflicts(
     workspace_root: PathBuf,
     archive_path: PathBuf,
 ) -> Result<()> {
-    // Load metadata store
-    let metadata_store = crate::metadata::store::MetadataStore::new(workspace_root.clone())?;
-
-    // Load existing workspace
-    let existing_workspace = metadata_store.load_workspace().await?;
-
     // Create importer to extract manifest
-    let importer = WorkspaceImporter::new(workspace_root.clone(), metadata_store);
+    let importer = WorkspaceImporter::new(workspace_root.clone());
 
     // Validate and extract manifest
     let validation = importer.validate(&archive_path).await?;
@@ -182,12 +167,11 @@ pub async fn detect_conflicts(
     }
 
     // Create merger
-    let merger = WorkspaceMerger::new(workspace_root);
+    let _merger = WorkspaceMerger::new(workspace_root);
 
     // Extract manifest from archive (would need to implement this in importer)
     // For now, just show that conflict detection is available
     println!("✓ Conflict detection available");
-    println!("  Existing workspace: {}", existing_workspace.name);
     println!("  Archive contains {} projects", 0); // Would get from manifest
 
     Ok(())

@@ -171,11 +171,12 @@ impl DomainModelExtractor {
 
             if let Some(semicolon_pos) = after_colon.find(';') {
                 let field_type = after_colon[..semicolon_pos].trim().to_string();
+                let is_required = !field_type.contains("?");
 
                 return Some(DomainField {
                     name,
                     field_type,
-                    required: !field_type.contains("?"),
+                    required: is_required,
                     default_value: None,
                     description: None,
                 });

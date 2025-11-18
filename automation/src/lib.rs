@@ -39,6 +39,10 @@ pub mod commands;
 pub mod utils;
 pub mod mcp;
 
+// Testing utilities (dev-only, but exposed for integration tests)
+#[cfg(any(test, feature = "testing"))]
+pub mod testing;
+
 // Re-export commonly used types
 pub mod prelude {
     pub use crate::core::prelude::*;

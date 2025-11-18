@@ -8,6 +8,7 @@ use super::template_testing::{
 use std::path::{Path, PathBuf};
 use std::fs;
 use chrono::Utc;
+use serde::{Serialize, Deserialize};
 
 /// Template activation manager
 pub struct TemplateActivationManager;

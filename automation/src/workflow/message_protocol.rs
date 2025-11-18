@@ -111,6 +111,19 @@ impl MessageMetadata {
     }
 }
 
+impl Default for MessageMetadata {
+    fn default() -> Self {
+        MessageMetadata {
+            message_id: Uuid::new_v4().to_string(),
+            correlation_id: Uuid::new_v4().to_string(),
+            version: MESSAGE_PROTOCOL_VERSION.to_string(),
+            timestamp: Utc::now(),
+            sender: "unknown".to_string(),
+            receiver: "unknown".to_string(),
+        }
+    }
+}
+
 /// Message payload for AI → Automation messages
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct AIPayload {

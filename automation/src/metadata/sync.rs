@@ -5,11 +5,12 @@
 
 use crate::metadata::error::{MetadataError, MetadataResult};
 use crate::metadata::versioning::VersionedMetadata;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::HashMap;
 
 /// Type of conflict detected
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ConflictType {
     /// Field-level conflict (same field modified in different ways)
     FieldConflict,
@@ -22,7 +23,7 @@ pub enum ConflictType {
 }
 
 /// A detected conflict
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Conflict {
     /// Type of conflict
     pub conflict_type: ConflictType,
@@ -94,7 +95,7 @@ impl Conflict {
 }
 
 /// Resolution for a conflict
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum Resolution {
     /// Use local value
     UseLocal,

@@ -16,9 +16,16 @@ The plan follows a 3-phase approach:
 
 ### 1. Project Setup and Dependencies
 
-- [ ] 1. Project Setup and Dependencies
+- [x] 1. Project Setup and Dependencies
 
-  - [ ] 1.0 Research snapshot testing patterns in Rust ecosystem
+
+
+
+
+
+
+  - [x] 1.0 Research snapshot testing patterns in Rust ecosystem
+
     - Review `insta` documentation and examples
     - Review `assert_cmd` integration patterns
     - Study normalization strategies from discovery
@@ -26,7 +33,9 @@ The plan follows a 3-phase approach:
     - _Requirements: 1, 2, 3_
     - _Design Sections: Architecture, Components 1-2_
 
-  - [ ] 1.1 Add dependencies to Cargo.toml
+  - [x] 1.1 Add dependencies to Cargo.toml
+
+
     - Add `insta = { version = "1.34", features = ["yaml", "json", "redactions"] }`
     - Verify `assert_cmd`, `predicates`, `tempfile` are present
     - Add `similar = "2.3"` for diff generation
@@ -34,7 +43,9 @@ The plan follows a 3-phase approach:
     - Run `cargo build` to verify dependencies
     - _Requirements: 1, 3, 10_
 
-  - [ ] 1.2 Create testing module structure
+
+  - [x] 1.2 Create testing module structure
+
     - Create `src/testing/mod.rs`
     - Create `src/testing/snapshot.rs`
     - Create `src/testing/normalization.rs`
@@ -42,7 +53,9 @@ The plan follows a 3-phase approach:
     - Add module exports in `src/lib.rs`
     - _Requirements: 11_
 
-  - [ ] 1.3 Configure insta snapshot settings
+
+  - [x] 1.3 Configure insta snapshot settings
+
     - Create `insta.yaml` configuration file
     - Set `snapshot_path: "tests/snapshots"`
     - Set `prepend_module_to_snapshot: true`
@@ -53,9 +66,15 @@ The plan follows a 3-phase approach:
 
 ### 2. Basic Snapshot API
 
-- [ ] 2. Basic Snapshot API
+- [x] 2. Basic Snapshot API
 
-  - [ ] 2.0 Research snapshot API design patterns
+
+
+
+
+  - [x] 2.0 Research snapshot API design patterns
+
+
     - Review `insta` macro patterns
     - Study ergonomic test API design
     - Review existing test patterns in `tests/`
@@ -63,21 +82,27 @@ The plan follows a 3-phase approach:
     - _Requirements: 1, 10_
     - _Design Sections: Components 1_
 
-  - [ ] 2.1 Implement basic snapshot macros
+  - [x] 2.1 Implement basic snapshot macros
+
+
     - Re-export `insta::assert_snapshot` in `src/testing/snapshot.rs`
     - Re-export `insta::Settings` for configuration
     - Create `CommandOutput` struct for CLI output
     - Implement basic snapshot assertion helpers
     - _Requirements: 1, 10_
 
-  - [ ] 2.2 Implement error types
+  - [x] 2.2 Implement error types
+
+
     - Define `SnapshotError` enum in `src/testing/error.rs`
     - Add `Mismatch`, `MissingSnapshot`, `CaptureFailure` variants
     - Implement `Display` and `Error` traits
     - Add helpful error messages
     - _Requirements: 18_
 
-  - [ ] 2.3 Write unit tests for snapshot API
+  - [x] 2.3 Write unit tests for snapshot API
+
+
     - Test basic snapshot assertions
     - Test error handling
     - Test macro expansion
@@ -86,10 +111,17 @@ The plan follows a 3-phase approach:
 ---
 
 ### 3. Normalization System
+-
 
-- [ ] 3. Normalization System
+- [x] 3. Normalization System
 
-  - [ ] 3.0 Research normalization patterns
+
+
+
+
+
+  - [x] 3.0 Research normalization patterns
+
     - Review volatile data patterns from discovery (Appendix D)
     - Study regex-based normalization approaches
     - Research `insta` redaction features
@@ -97,7 +129,9 @@ The plan follows a 3-phase approach:
     - _Requirements: 7_
     - _Design Sections: Components 2_
 
-  - [ ] 3.1 Implement Normalizer struct
+  - [x] 3.1 Implement Normalizer struct
+
+
     - Create `Normalizer` struct in `src/testing/normalization.rs`
     - Implement `NormalizationRule` struct
     - Add `new()` with default rules (timestamps, UUIDs, paths)
@@ -105,7 +139,9 @@ The plan follows a 3-phase approach:
     - Implement `normalize()` to apply all rules
     - _Requirements: 7, 23_
 
-  - [ ] 3.2 Add default normalization rules
+  - [x] 3.2 Add default normalization rules
+
+
     - ISO 8601 timestamps → `[timestamp]`
     - UUIDs → `[uuid]`
     - Unix home paths → `[home]`
@@ -114,14 +150,17 @@ The plan follows a 3-phase approach:
     - Document each rule with examples
     - _Requirements: 7_
 
-  - [ ] 3.3 Implement insta settings integration
+  - [x] 3.3 Implement insta settings integration
+
+
     - Create `with_normalization()` helper function
     - Integrate with `insta::Settings`
     - Add filter rules to settings
     - Test settings binding
     - _Requirements: 7, 10_
 
-  - [ ] 3.4 Write unit tests for normalization
+  - [x] 3.4 Write unit tests for normalization
+
     - Test timestamp normalization
     - Test UUID normalization
     - Test path normalization (Unix and Windows)
@@ -132,10 +171,16 @@ The plan follows a 3-phase approach:
 ---
 
 ### 4. Test Workspace Integration
+-
 
-- [ ] 4. Test Workspace Integration
+- [x] 4. Test Workspace Integration
 
-  - [ ] 4.0 Research E2ETestWorkspace extension patterns
+
+
+
+  - [x] 4.0 Research E2ETestWorkspace extension patterns
+
+
     - Review existing `E2ETestWorkspace` implementation
     - Study extension patterns for test helpers
     - Plan integration with snapshot system
@@ -143,21 +188,27 @@ The plan follows a 3-phase approach:
     - _Requirements: 8, 9_
     - _Design Sections: Components 4_
 
-  - [ ] 4.1 Extend E2ETestWorkspace with command execution
+  - [x] 4.1 Extend E2ETestWorkspace with command execution
+
+
     - Add `run_command()` method to execute CLI
     - Capture stdout, stderr, exit code
     - Return `CommandOutput` struct
     - Handle command execution errors
     - _Requirements: 9_
 
-  - [ ] 4.2 Add snapshot assertion methods
+  - [x] 4.2 Add snapshot assertion methods
+
+
     - Implement `assert_command_snapshot()` method
     - Apply normalization to command output
     - Format combined snapshot (exit code + stdout + stderr)
     - Call `assert_snapshot!` with formatted output
     - _Requirements: 1, 7, 8_
 
-  - [ ] 4.3 Write integration tests for workspace extensions
+  - [x] 4.3 Write integration tests for workspace extensions
+
+
     - Test command execution
     - Test output capture
     - Test snapshot assertion
@@ -167,10 +218,17 @@ The plan follows a 3-phase approach:
 ---
 
 ### 5. Convert Initial Tests
+-
 
-- [ ] 5. Convert Initial Tests
+- [x] 5. Convert Initial Tests
 
-  - [ ] 5.0 Research test conversion patterns
+
+
+
+
+
+  - [x] 5.0 Research test conversion patterns
+
     - Review existing test structure
     - Identify simple tests for initial conversion
     - Plan conversion strategy
@@ -178,21 +236,27 @@ The plan follows a 3-phase approach:
     - _Requirements: 21_
     - _Design Sections: Migration Strategy Phase 1_
 
-  - [ ] 5.1 Convert simple CLI output test
+
+  - [x] 5.1 Convert simple CLI output test
+
     - Choose a simple test from `tests/integration_tests.rs`
     - Replace manual assertions with `assert_command_snapshot()`
     - Run test to generate initial snapshot
     - Review and approve snapshot with `cargo insta review`
     - _Requirements: 1, 4, 6, 10_
 
-  - [ ] 5.2 Convert test with normalization
+
+  - [x] 5.2 Convert test with normalization
+
     - Choose a test with timestamps or UUIDs
     - Add normalization rules
     - Convert to snapshot testing
     - Verify normalization works correctly
     - _Requirements: 1, 7_
 
-  - [ ] 5.3 Document conversion process
+
+  - [x] 5.3 Document conversion process
+
     - Create migration guide in context/migration-guide.md
     - Include before/after examples
     - Document common patterns

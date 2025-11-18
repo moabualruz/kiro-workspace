@@ -252,7 +252,7 @@ impl Mode2Executor {
             }
 
             // Refine the file
-            match self.refine_file(file, &context, llm_client).await {
+            match self.refine_file(file, &context, llm_client.as_ref()).await {
                 Ok(result) => {
                     if result.accepted {
                         refined_files += 1;

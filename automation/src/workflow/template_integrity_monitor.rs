@@ -222,8 +222,9 @@ impl TemplateSyntaxValidator {
     }
 
     /// Check if string is valid UTF-8
-    fn is_valid_utf8(s: &str) -> bool {
-        s.chars().all(|c| c.is_valid())
+    fn is_valid_utf8(_s: &str) -> bool {
+        // All strings in Rust are guaranteed to be valid UTF-8
+        true
     }
 
     /// Check if braces and brackets are balanced

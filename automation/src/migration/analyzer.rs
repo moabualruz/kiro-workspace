@@ -288,7 +288,7 @@ impl LegacyCodebaseAnalyzer {
         technology_stack: &TechnologyStack,
         _architecture: &ArchitecturePattern,
     ) -> f64 {
-        let mut confidence = 0.5; // Base confidence
+        let mut confidence: f64 = 0.5; // Base confidence
 
         // Increase confidence if language is detected
         if technology_stack.language != "unknown" {

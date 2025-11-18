@@ -1,0 +1,26 @@
+# Insta snapshot testing configuration
+# See https://insta.rs/docs/settings/ for all options
+
+# Directory where snapshots are stored
+snapshot_path: "tests/snapshots"
+
+# Prepend module name to snapshot files for better organization
+prepend_module_to_snapshot: true
+
+# Snapshot update behavior:
+# - "new": Only create new snapshots, don't update existing ones (default)
+# - "always": Always update snapshots
+# - "unseen": Update snapshots that haven't been reviewed yet
+snapshot_update: "new"
+
+# Require full match (no partial matches)
+require_full_match: true
+
+# Sort maps in snapshots for deterministic output
+sort_maps: false
+
+# Redaction settings (requires "redactions" feature)
+# These are applied globally to all snapshots
+# filters:
+#   - ["\\b[[:xdigit:]]{32}\\b", "[UID]"]
+#   - ["\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}", "[timestamp]"]

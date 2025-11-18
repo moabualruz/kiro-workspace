@@ -256,15 +256,16 @@ impl FeatureFlagManager {
         project_id: &str,
         role: &str,
     ) -> Result<bool, CoreError> {
-        let flag = self
-            .get_flag(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
-
-        // Record usage
+        // Record usage first
         if let Some(flag_mut) = self.get_flag_mut(flag_name) {
             flag_mut.record_usage();
             flag_mut.record_project_usage(project_id.to_string());
         }
+
+        // Then check if enabled
+        let flag = self
+            .get_flag(flag_name)
+            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
 
         Ok(flag.is_enabled_for(project_id, role))
     }
@@ -378,15 +379,19 @@ impl FeatureFlagManager {
         flag_name: &str,
         remove_flag: bool,
     ) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag_mut(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
-
         if remove_flag {
-            // Remove the flag entirely
-            self.flags.remove(&flag.id);
+            // Remove the flag entirely - find it first
+            let flag_id = self
+                .get_flag(flag_name)
+                .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?
+                .id
+                .clone();
+            self.flags.remove(&flag_id);
         } else {
             // Graduate to stable
+            let flag = self
+                .get_flag_mut(flag_name)
+                .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
             flag.status = FeatureStatus::Stable;
             flag.enabled_by_default = true;
         }

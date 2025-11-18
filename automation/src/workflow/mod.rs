@@ -85,29 +85,29 @@ pub use approval_expiration::{
 };
 pub use recovery::{
     ErrorRecoveryManager, ErrorCategory, RecoveryStrategy, Snapshot, Transaction,
-    OperationType, TransactionStatus, RollbackScope, RollbackReason, RollbackResult,
+    OperationType as RecoveryOperationType, TransactionStatus, RollbackScope as RecoveryRollbackScope, RollbackReason, RollbackResult as RecoveryRollbackResult,
     IntegrityCheck, Change, ChangeType,
 };
 pub use transaction_log::{
     TransactionLogManager, TransactionLogEntry, TransactionLogIndex, TransactionLogStatistics,
 };
 pub use automatic_rollback::{
-    RollbackTriggerDetector, AutomaticRollbackExecutor, RollbackTrigger, RollbackExecutionRecord,
-    RollbackStatistics,
+    RollbackTriggerDetector, AutomaticRollbackExecutor, RollbackTrigger, RollbackExecutionRecord as AutomaticRollbackExecutionRecord,
+    RollbackStatistics as AutomaticRollbackStatistics,
 };
 pub use manual_rollback::{
-    ManualRollbackRequest, ManualRollbackExecutor, RollbackPreview, FileRestoreInfo,
-    MetadataChangeInfo, ConfigurationChangeInfo, ManualRollbackRecord, ManualRollbackStatistics,
+    ManualRollbackRequest, ManualRollbackExecutor, RollbackPreview as ManualRollbackPreview, FileRestoreInfo as ManualFileRestoreInfo,
+    MetadataChangeInfo as ManualMetadataChangeInfo, ConfigurationChangeInfo as ManualConfigurationChangeInfo, ManualRollbackRecord, ManualRollbackStatistics,
 };
 pub use integrity::{
     WorkspaceIntegrityChecker, IntegrityViolation, ViolationType, SeverityLevel, AtomicOperation,
-    OperationStatus, OperationChange, ChangeType as IntegrityChangeType, AuditTrailEntry,
+    OperationStatus as IntegrityOperationStatus, OperationChange, ChangeType as IntegrityChangeType, AuditTrailEntry,
     AuditEventType, AuditResult, IntegrityStatistics,
 };
 pub use validation::{
     ValidationRuleId, ValidationCategory, Severity, Location, SuggestionCategory,
     CorrectionSuggestion, ValidationError, ValidationWarning, ValidationStatus,
-    ValidationMetadata, ValidationResult, ValidationRule, ValidationRuleRegistry,
+    ValidationMetadata, ValidationResult, ValidationRule as ValidationPhaseRule, ValidationRuleRegistry,
 };
 pub use validation_engine::{
     Validator, ValidationContext, ValidationEngine, SyntaxValidator, SchemaValidator,
@@ -135,11 +135,11 @@ pub use clarification_phase::{
     QuestionType, QuestionGenerator, AnswerValidator,
 };
 pub use refinement_phase::{
-    RefinementPhaseHandler, RefinementResult, ValidationResults, DomainConflict, ConflictType,
+    RefinementPhaseHandler, RefinementResult, ValidationResults, DomainConflict, ConflictType as RefinementConflictType,
     TransparencyInfo, Inference,
 };
 pub use validation_phase::{
-    ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue, ValidationMetrics,
+    ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue as ValidationPhaseIssue, ValidationMetrics,
 };
 pub use disagreement_resolution::{
     Disagreement, DisagreementType, Authority, DisagreementDetector, DisagreementResolver,
@@ -162,13 +162,13 @@ pub use connectivity_monitor::{
 };
 pub use fallback_manager::{
     FallbackManager, GenerationFallbackLevel, ServiceFallbackStatus, CachedTemplateManager,
-    TemplateMetadata, LocalValidationEngine, ValidationRule, ValidationIssue,
+    TemplateMetadata, LocalValidationEngine, ValidationRule as FallbackValidationRule, ValidationIssue as FallbackValidationIssue,
 };
 pub use operation_queue::{
-    OperationQueue, QueuedOperation, OperationType, OperationStatus, QueueStatistics,
+    OperationQueue, QueuedOperation, OperationType as QueueOperationType, OperationStatus as QueueOperationStatus, QueueStatistics,
 };
 pub use sync_engine::{
-    SynchronizationEngine, SyncConflict, SyncResult, SyncStatistics, ConflictType,
+    SynchronizationEngine, SyncConflict, SyncResult, SyncStatistics, ConflictType as SyncConflictType,
     ResolutionStrategy,
 };
 pub use mode_indicator::{
@@ -212,9 +212,9 @@ pub use snapshot_validation::{
     SnapshotValidator, SnapshotValidationResult, SnapshotComparison,
 };
 pub use snapshot_rollback::{
-    SnapshotRollbackExecutor, RollbackOperation, RollbackScope, RollbackStatus, RollbackPreview,
-    FileRestoreInfo, RestoreAction, MetadataChangeInfo, ConfigurationChangeInfo, ImpactAssessment,
-    RiskLevel, RollbackResult,
+    SnapshotRollbackExecutor, RollbackOperation, RollbackScope as SnapshotRollbackScope, RollbackStatus as SnapshotRollbackStatus, RollbackPreview as SnapshotRollbackPreview,
+    FileRestoreInfo as SnapshotFileRestoreInfo, RestoreAction, MetadataChangeInfo as SnapshotMetadataChangeInfo, ConfigurationChangeInfo as SnapshotConfigurationChangeInfo, ImpactAssessment,
+    RiskLevel as SnapshotRiskLevel, RollbackResult as SnapshotRollbackResult,
 };
 pub use hybrid_mode::{
     MigrationLevel, ProjectType, FeatureOptIn, HybridModeManager, AdoptionStats,
@@ -224,16 +224,16 @@ pub use migration_orchestrator::{
     MigrationStatistics,
 };
 pub use migration_dashboard::{
-    MigrationDashboard, ProjectMigrationStatus, MigrationRecommendation, RiskLevel,
+    MigrationDashboard, ProjectMigrationStatus, MigrationRecommendation, RiskLevel as MigrationRiskLevel,
     MigrationDashboardBuilder, MigrationDashboardManager,
 };
 pub use migration_rollback::{
-    RollbackSnapshot, RollbackExecutionRecord, RollbackStatus, ProjectRollbackSystem,
-    RollbackStatistics,
+    RollbackSnapshot, RollbackExecutionRecord as MigrationRollbackExecutionRecord, RollbackStatus as MigrationRollbackStatus, ProjectRollbackSystem,
+    RollbackStatistics as MigrationRollbackStatistics,
 };
 pub use metadata_consistency_monitor::{
     MetadataConsistencyMonitor, ConsistencyCheckResult, ConsistencyIssue, ConsistencyIssueType,
-    IssueSeverity, OrphanedReferenceDetector, CircularDependencyDetector,
+    IssueSeverity as ConsistencyIssueSeverity, OrphanedReferenceDetector, CircularDependencyDetector,
     SchemaViolationDetector, ReferenceIntegrityValidator,
 };
 pub use template_integrity_monitor::{
@@ -242,7 +242,7 @@ pub use template_integrity_monitor::{
     TemplateCorruptionDetector, TemplateDependencyValidator,
 };
 pub use rule_conflict_detector::{
-    RuleConflictDetector, ConflictDetectionResult, RuleConflict, ConflictType,
+    RuleConflictDetector, ConflictDetectionResult, RuleConflict, ConflictType as RuleConflictType,
     ConflictSeverity, GovernanceRuleConflictDetector, ValidationRuleConflictDetector,
     NamingConventionConflictDetector, PolicyConflictDetector,
 };
@@ -251,7 +251,7 @@ pub use alerting_system::{
     ThrottlingConfig, MutingConfig, AlertDeliveryRecord, DeliveryStatus,
 };
 pub use health_dashboard::{
-    HealthDashboard, HealthScore, HealthStatus, ComponentHealth, HealthTrend,
+    HealthDashboard, HealthScore, HealthStatus as DashboardHealthStatus, ComponentHealth, HealthTrend,
     TrendDirection, ActiveAlertSummary, DashboardFormatter,
 };
 

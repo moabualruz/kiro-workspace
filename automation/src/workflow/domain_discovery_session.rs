@@ -4,9 +4,10 @@
 //! Guides developers through glossary extraction, entity discovery, and event discovery.
 
 use super::domain_discovery::*;
-use crate::workflow::message_protocol::{ProtocolMessage, MessageType as ProtocolMessageType};
+use crate::workflow::message_protocol::{ProtocolMessage, MessageType, MessageMetadata, AIPayload};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
+use uuid::Uuid;
 
 /// Domain discovery session handler
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -269,11 +270,21 @@ impl DomainDiscoverySessionHandler {
         });
 
         ProtocolMessage {
-            message_type: ProtocolMessageType::RequestAnalysis,
+            message_type: MessageType::RequestAnalysis,
             phase: crate::workflow::phase::WorkflowPhase::Analysis,
-            payload: payload.to_string(),
-            timestamp: chrono::Utc::now(),
-            metadata: Default::default(),
+            metadata: MessageMetadata::new(
+                "automation".to_string(),
+                "ai".to_string(),
+            ),
+            ai_payload: Some(AIPayload {
+                intent: Some(format!("Analyze domain discovery session: {}", self.session.project_name)),
+                domain_logic: Some(payload.to_string()),
+                requires_approval: false,
+                extra: std::collections::HashMap::new(),
+                ..Default::default()
+            }),
+            automation_payload: None,
+            constraints: None,
         }
     }
 }

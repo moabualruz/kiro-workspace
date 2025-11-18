@@ -3,7 +3,7 @@ use std::collections::HashMap;
 use crate::core::error::CoreError;
 
 /// Migration level representing adoption of AutoHelper features
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]
 pub enum MigrationLevel {
     /// Level 0: Unmanaged - No AutoHelper features
     Unmanaged = 0,

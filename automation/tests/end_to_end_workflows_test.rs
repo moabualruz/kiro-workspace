@@ -9,73 +9,10 @@
 //! These tests verify that complete workflows execute successfully from start to finish,
 //! with all components working together correctly.
 
+mod common;
+
+use common::E2ETestWorkspace;
 use std::fs;
-use std::path::PathBuf;
-use tempfile::TempDir;
-
-/// Test workspace helper for end-to-end tests
-pub struct E2ETestWorkspace {
-    pub temp_dir: TempDir,
-    pub root: PathBuf,
-}
-
-impl E2ETestWorkspace {
-    /// Create a new test workspace
-    pub fn new() -> Self {
-        let temp_dir = TempDir::new().expect("Failed to create temp directory");
-        let root = temp_dir.path().to_path_buf();
-        
-        Self { temp_dir, root }
-    }
-    
-    /// Initialize workspace structure
-    pub fn init(&self) {
-        // Create workspace directories
-        fs::create_dir_all(self.root.join(".kiro/specs")).expect("Failed to create specs dir");
-        fs::create_dir_all(self.root.join(".kiro/steering")).expect("Failed to create steering dir");
-        fs::create_dir_all(self.root.join("projects")).expect("Failed to create projects dir");
-        fs::create_dir_all(self.root.join("templates")).expect("Failed to create templates dir");
-        fs::create_dir_all(self.root.join("boilerplates")).expect("Failed to create boilerplates dir");
-        
-        // Create workspace metadata
-        let metadata = r#"{
-  "workspace": {
-    "name": "test-workspace",
-    "version": "0.1.0",
-    "identity": {
-      "type": "personal"
-    }
-  }
-}"#;
-        fs::write(self.root.join(".kiro/workspace.json"), metadata)
-            .expect("Failed to write workspace metadata");
-    }
-    
-    /// Create a file with content
-    pub fn create_file(&self, relative_path: &str, content: &str) {
-        let full_path = self.root.join(relative_path);
-        if let Some(parent) = full_path.parent() {
-            fs::create_dir_all(parent).expect("Failed to create parent directories");
-        }
-        fs::write(&full_path, content).expect("Failed to write file");
-    }
-    
-    /// Read file content
-    pub fn read_file(&self, relative_path: &str) -> String {
-        fs::read_to_string(self.root.join(relative_path))
-            .expect("Failed to read file")
-    }
-    
-    /// Check if file exists
-    pub fn file_exists(&self, relative_path: &str) -> bool {
-        self.root.join(relative_path).exists()
-    }
-    
-    /// Get absolute path
-    pub fn path(&self, relative_path: &str) -> PathBuf {
-        self.root.join(relative_path)
-    }
-}
 
 // ============================================================================
 // PROJECT CREATION WORKFLOW TESTS

@@ -76,4 +76,19 @@ impl MetadataError {
     pub fn internal(msg: impl Into<String>) -> Self {
         MetadataError::Internal(msg.into())
     }
+
+    /// Create a conflict error
+    pub fn conflict(msg: impl Into<String>) -> Self {
+        MetadataError::Invalid(msg.into())
+    }
+
+    /// Create an IO error
+    pub fn io_error(msg: impl Into<String>) -> Self {
+        MetadataError::Internal(msg.into())
+    }
+
+    /// Create a serialization error
+    pub fn serialization_error(msg: impl Into<String>) -> Self {
+        MetadataError::Serialization(msg.into())
+    }
 }

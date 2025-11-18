@@ -1,0 +1,3 @@
+# This directory stores approved snapshot files
+# Snapshots are organized by test module name
+# See https://insta.rs/docs/ for more information
