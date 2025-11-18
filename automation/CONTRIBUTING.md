@@ -27,28 +27,33 @@ Before contributing, ensure you have:
 ### Initial Setup
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/workspace/automation.git
    cd automation
    ```
 
 2. **Verify Rust version**:
+
    ```bash
    rustc --version
    # Should show: rustc 1.75.0
    ```
 
 3. **Install required components**:
+
    ```bash
    rustup component add rustfmt clippy rust-src
    ```
 
 4. **Build the project**:
+
    ```bash
    cargo build
    ```
 
 5. **Run tests**:
+
    ```bash
    cargo test
    ```
@@ -66,6 +71,7 @@ profile = "minimal"
 ```
 
 **Why pin the version?**
+
 - Ensures reproducible builds across all contributors
 - Prevents unexpected breakage from Rust updates
 - Maintains consistent behavior in CI/CD
@@ -95,6 +101,7 @@ The project enforces a **strict zero-warning policy**:
 Warnings are enforced at multiple levels:
 
 1. **Workspace Level** (`Cargo.toml`):
+
    ```toml
    [workspace.lints.rust]
    warnings = "deny"
@@ -105,12 +112,14 @@ Warnings are enforced at multiple levels:
    ```
 
 2. **CI/CD Pipeline** (GitHub Actions):
+
    ```bash
    RUSTFLAGS="-D warnings" cargo build
    RUSTFLAGS="-D warnings" cargo clippy
    ```
 
 3. **Pre-commit Checks** (recommended):
+
    ```bash
    cargo build
    cargo clippy
@@ -135,6 +144,7 @@ cargo fmt
 **Common warning fixes:**
 
 - **Unused variables**: Remove or prefix with `_`
+
   ```rust
   // ❌ Warning
   let value = 42;
@@ -144,6 +154,7 @@ cargo fmt
   ```
 
 - **Dead code**: Remove or add `#[allow(dead_code)]` if intentional
+
   ```rust
   // ❌ Warning
   fn unused_function() {}
@@ -154,6 +165,7 @@ cargo fmt
   ```
 
 - **Unused imports**: Remove the import
+
   ```rust
   // ❌ Warning
   use std::collections::HashMap;
@@ -177,6 +189,7 @@ fn complex_function(a: i32, b: i32, c: i32, d: i32, e: i32, f: i32, g: i32, h: i
 ```
 
 **Requirements for exceptions:**
+
 - Must be justified in code comments
 - Must be reviewed during PR
 - Should be temporary when possible
@@ -229,6 +242,7 @@ If you need to adjust lint thresholds:
 5. **Get approval** from maintainers
 
 **Example justification:**
+
 ```
 Increasing cognitive-complexity-threshold from 30 to 35 for the
 workflow execution engine, as the state machine logic inherently
@@ -264,6 +278,7 @@ cargo clippy --package automation --bin wst
 ### Maintaining Performance
 
 **Do:**
+
 - ✅ Use incremental compilation (enabled by default)
 - ✅ Minimize dependencies
 - ✅ Use `default-features = false` when possible
@@ -271,6 +286,7 @@ cargo clippy --package automation --bin wst
 - ✅ Cache dependencies in CI
 
 **Don't:**
+
 - ❌ Add heavy dependencies without justification
 - ❌ Disable incremental compilation
 - ❌ Add unnecessary features to dependencies
@@ -291,6 +307,7 @@ debug = false
 ```
 
 **Key optimizations:**
+
 - **Incremental compilation**: Faster rebuilds
 - **Pipelining**: Parallel compilation stages
 - **Optimized dependencies**: Faster dev builds (opt-level = 2)
@@ -324,6 +341,7 @@ When adding dependencies:
 5. **Document in PR**: Explain dependency choice
 
 **Example:**
+
 ```toml
 # ✅ Good: Minimal features
 serde = { version = "1.0", default-features = false, features = ["derive"] }
@@ -376,6 +394,7 @@ cargo build
 ```
 
 **Checklist:**
+
 - [ ] Code formatted with `cargo fmt`
 - [ ] Zero warnings from `cargo build`
 - [ ] Zero warnings from `cargo clippy`
@@ -403,6 +422,7 @@ git commit -m "fix stuff"
 ```
 
 **Format:**
+
 ```
 <type>: <subject>
 
@@ -412,6 +432,7 @@ git commit -m "fix stuff"
 ```
 
 **Types:**
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation
@@ -431,6 +452,7 @@ git commit -m "fix stuff"
 ### Test Types
 
 1. **Unit Tests**: Test individual functions/modules
+
    ```rust
    #[cfg(test)]
    mod tests {
@@ -451,6 +473,7 @@ git commit -m "fix stuff"
    ```
 
 2. **Integration Tests**: Test component interactions
+
    ```rust
    // tests/integration_test.rs
    #[test]
@@ -460,6 +483,7 @@ git commit -m "fix stuff"
    ```
 
 3. **Snapshot Tests**: Test output consistency
+
    ```rust
    #[test]
    fn test_report_generation() {
@@ -490,6 +514,7 @@ cargo tarpaulin --out Html
 ### Test Guidelines
 
 **Do:**
+
 - ✅ Test happy path and error cases
 - ✅ Test edge cases and boundary conditions
 - ✅ Use descriptive test names
@@ -497,6 +522,7 @@ cargo tarpaulin --out Html
 - ✅ Use fixtures for complex test data
 
 **Don't:**
+
 - ❌ Test implementation details
 - ❌ Write flaky tests
 - ❌ Skip tests without justification
@@ -508,6 +534,7 @@ cargo tarpaulin --out Html
 ### Rust Best Practices
 
 1. **Use the type system**:
+
    ```rust
    // ✅ Good: Type-safe
    enum BuildStatus {
@@ -521,6 +548,7 @@ cargo tarpaulin --out Html
    ```
 
 2. **Handle errors properly**:
+
    ```rust
    // ✅ Good: Proper error handling
    fn read_config() -> Result<Config, ConfigError> {
@@ -538,6 +566,7 @@ cargo tarpaulin --out Html
    ```
 
 3. **Write clear documentation**:
+
    ```rust
    /// Builds the project with quality checks.
    ///
@@ -564,6 +593,7 @@ cargo tarpaulin --out Html
    ```
 
 4. **Keep functions focused**:
+
    ```rust
    // ✅ Good: Single responsibility
    fn parse_warnings(stderr: &[u8]) -> Result<Vec<Warning>> {
@@ -604,6 +634,7 @@ src/
 ### Documentation Standards
 
 **Module documentation**:
+
 ```rust
 //! Build system module.
 //!
@@ -621,6 +652,7 @@ src/
 ```
 
 **Function documentation**:
+
 - Include description
 - Document all parameters
 - Document return value
@@ -633,6 +665,7 @@ src/
 ### Creating a PR
 
 1. **Push your branch**:
+
    ```bash
    git push origin feature/your-feature
    ```
@@ -647,6 +680,7 @@ src/
    - Breaking changes (if any)
 
 4. **Link related issues**:
+
    ```
    Closes #123
    Refs #456
@@ -657,6 +691,7 @@ src/
 ### PR Requirements
 
 **Must have:**
+
 - [ ] Clear description
 - [ ] Zero warnings
 - [ ] All tests pass
@@ -666,6 +701,7 @@ src/
 - [ ] No merge conflicts
 
 **Should have:**
+
 - [ ] Code coverage maintained/improved
 - [ ] Performance impact documented
 - [ ] Breaking changes documented
