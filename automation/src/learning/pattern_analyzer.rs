@@ -3,7 +3,7 @@
 //! This module provides pattern extraction and analysis capabilities for the learning system.
 //! It analyzes projects to identify common patterns while respecting learning boundaries.
 
-use crate::core::{Project, WorkspaceIdentity, WorkspaceType};
+use crate::core::workspace::{Project, WorkspaceIdentity, WorkspaceType};
 use crate::metadata::project_store::ProjectMetadata;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -184,7 +184,7 @@ impl NamingPatternExtractor {
         if identifier
             .chars()
             .next()
-            .map_or(false, |c| c.is_ascii_uppercase())
+            .is_some_and(|c| c.is_ascii_uppercase())
             && !identifier.contains('_')
             && !identifier.contains('-')
         {
@@ -195,7 +195,7 @@ impl NamingPatternExtractor {
         if identifier
             .chars()
             .next()
-            .map_or(false, |c| c.is_ascii_lowercase())
+            .is_some_and(|c| c.is_ascii_lowercase())
             && identifier.chars().any(|c| c.is_ascii_uppercase())
             && !identifier.contains('_')
             && !identifier.contains('-')

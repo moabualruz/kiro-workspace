@@ -663,7 +663,7 @@ mod tests {
 
     #[test]
     fn test_print_summary_with_warnings() {
-        use crate::build::metrics::{DependencyInfo, MetricsCollector};
+        use crate::build::metrics::MetricsCollector;
 
         let mut collector = MetricsCollector::new("1.75.0".to_string());
         collector.record_warning("unused_variable".to_string());

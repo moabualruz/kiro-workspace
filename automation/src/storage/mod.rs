@@ -10,15 +10,8 @@ pub mod error;
 pub mod filesystem;
 pub mod portability;
 
-pub use audit_log::{AuditEntry, AuditLog, AuditLogFilter, AuditLogStats};
-pub use backup::{BackupId, BackupInfo, BackupManager, BackupType, RetentionPolicy};
 pub use error::{StorageError, StorageResult};
-pub use filesystem::{FileMetadata, FileSystem, LocalFileSystem};
-pub use portability::{
-    Conflict, ConflictResolution, ConflictType, ExportConfig, ExportContents, ExportManifest,
-    ImportConfig, ImportItems, ImportReport, ImportValidation, MergeReport, MergeStrategy,
-    WorkspaceExporter, WorkspaceIdentity, WorkspaceImporter, WorkspaceMerger,
-};
+pub use filesystem::FileSystem;
 
 /// Re-export commonly used types
 pub mod prelude {}

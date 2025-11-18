@@ -358,8 +358,8 @@ impl ProjectIsolationEnforcer {
 
         // Check if there's an approved sharing declaration
         for declaration in declarations.values() {
-            if declaration.approval_status == ApprovalStatus::Approved {
-                if declaration
+            if declaration.approval_status == ApprovalStatus::Approved
+                && declaration
                     .shared_projects
                     .contains(&source_project.to_string())
                     && declaration
@@ -368,7 +368,6 @@ impl ProjectIsolationEnforcer {
                 {
                     return Ok(true);
                 }
-            }
         }
 
         Ok(false)

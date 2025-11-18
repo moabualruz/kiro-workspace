@@ -131,6 +131,7 @@ impl ReproducibleBuild {
         }
 
         // Find the artifact (wst binary)
+        #[cfg(not(windows))]
         let artifact_path = PathBuf::from("automation/target/release/wst");
         #[cfg(windows)]
         let artifact_path = PathBuf::from("automation/target/release/wst.exe");

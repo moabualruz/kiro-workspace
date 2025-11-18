@@ -110,13 +110,11 @@ impl SteeringRuleLoader {
 
         // Find all .md files in the directory
         if let Ok(entries) = std::fs::read_dir(dir) {
-            for entry in entries {
-                if let Ok(entry) = entry {
-                    let path = entry.path();
-                    if path.extension().map(|e| e == "md").unwrap_or(false) {
-                        if let Ok(rule) = self.load_rule_from_file(&path).await {
-                            rules.push(rule);
-                        }
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path.extension().map(|e| e == "md").unwrap_or(false) {
+                    if let Ok(rule) = self.load_rule_from_file(&path).await {
+                        rules.push(rule);
                     }
                 }
             }

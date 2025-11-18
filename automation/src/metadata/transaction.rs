@@ -321,7 +321,7 @@ mod tests {
         let mut tx = log.begin_transaction();
         assert_eq!(tx.id, 1);
 
-        let mut tx2 = log.begin_transaction();
+        let tx2 = log.begin_transaction();
         assert_eq!(tx2.id, 2);
 
         tx.commit().unwrap();

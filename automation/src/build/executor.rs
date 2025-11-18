@@ -89,6 +89,7 @@ impl LintConfig {
 
 /// Executes builds with monitoring and metrics collection
 pub struct BuildExecutor {
+    #[allow(dead_code)]
     config: BuildConfig,
     lint_config: LintConfig,
     metrics_collector: MetricsCollector,

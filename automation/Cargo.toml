@@ -51,6 +51,8 @@ tempfile = "3.10"
 assert_cmd = "2.0"
 predicates = "3.1"
 similar = "2.3"
+insta = { version = "1.34", features = ["yaml", "json", "redactions"] }
+workspace-tools = { path = ".", features = ["testing"] }
 
 [workspace.lints.rust]
 warnings = "deny"

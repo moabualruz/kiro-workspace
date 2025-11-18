@@ -613,7 +613,7 @@ mod tests {
             create_test_entry("unknown/file.txt", FileType::Unknown),
         ];
 
-        let dataset_paths = writer.write_dataset(entries).unwrap();
+        let _dataset_paths = writer.write_dataset(entries).unwrap();
 
         // Verify shared has 1 entry (Boilerplate), Unknown excluded
         let shared_path = temp_dir.path().join("shared.jsonl");

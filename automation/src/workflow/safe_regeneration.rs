@@ -10,6 +10,7 @@ use super::regeneration::{RegenerationConflict, RegenerationRequest, Regeneratio
 #[derive(Debug, Clone)]
 pub struct SafeRegenerationEngine {
     /// Project ID
+    #[allow(dead_code)]
     project_id: String,
     /// Current metadata
     current_metadata: ProjectMetadata,

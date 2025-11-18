@@ -124,7 +124,7 @@ impl BoilerplateRegistry {
         // Add to name index
         self.by_name
             .entry(entry.name.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(entry.version);
 
         // Sort versions in descending order for easy access to latest
@@ -135,14 +135,14 @@ impl BoilerplateRegistry {
         // Add to type index
         self.by_type
             .entry(entry.boilerplate_type.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(key.clone());
 
         // Add to tag index
         for tag in &entry.tags {
             self.by_tag
                 .entry(tag.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(key.clone());
         }
 

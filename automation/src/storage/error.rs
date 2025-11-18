@@ -1,5 +1,7 @@
 //! Storage error types
 
+#![allow(dead_code)]
+
 use thiserror::Error;
 
 /// Result type for storage operations

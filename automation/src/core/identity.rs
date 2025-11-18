@@ -92,10 +92,7 @@ impl IdentityValidator {
         project_name: &str,
     ) -> CoreResult<String> {
         let root = workspace_identity.namespace_root();
-        let project_ns = project_name
-            .to_lowercase()
-            .replace('_', "-")
-            .replace(' ', "-");
+        let project_ns = project_name.to_lowercase().replace(['_', ' '], "-");
 
         let namespace = format!("{}.{}", root, project_ns);
         Self::validate_namespace(&namespace)?;

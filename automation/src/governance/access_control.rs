@@ -432,8 +432,8 @@ impl ApprovalRequest {
 
     /// Add an approval
     pub fn add_approval(&mut self, role: Role) {
-        if self.approvals.contains_key(&role) {
-            self.approvals.insert(role, true);
+        if let std::collections::hash_map::Entry::Occupied(mut e) = self.approvals.entry(role) {
+            e.insert(true);
             self.check_status();
         }
     }

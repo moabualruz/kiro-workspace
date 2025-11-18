@@ -16,7 +16,7 @@ impl TemplateActivationManager {
     /// Request template activation
     pub fn request_activation(
         template_name: &str,
-        template_version: &str,
+        _template_version: &str,
         test_report: TemplateTestReport,
     ) -> Result<ActivationApproval, String> {
         // Check if template is ready for activation
@@ -140,7 +140,7 @@ impl TemplateActivationManager {
             let entry = entry.map_err(|e| format!("Failed to read directory entry: {}", e))?;
             let path = entry.path();
 
-            if path.is_file() && path.extension().map_or(false, |ext| ext == "json") {
+            if path.is_file() && path.extension().is_some_and(|ext| ext == "json") {
                 if let Ok(content) = fs::read_to_string(&path) {
                     if let Ok(activation) = serde_json::from_str::<TemplateActivation>(&content) {
                         if activation.template_name == template_name {
@@ -200,7 +200,7 @@ impl ActivationAuditTrail {
 
         // Append to audit log
         let log_path = audit_path.join("activation_audit.log");
-        let log_entry = format!("{}\n", entry.to_string());
+        let log_entry = format!("{}\n", entry);
 
         if log_path.exists() {
             let mut content = fs::read_to_string(&log_path)

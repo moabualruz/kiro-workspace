@@ -142,6 +142,12 @@ pub enum ValidationStatus {
     Failed,
 }
 
+impl Default for ValidationResult {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ValidationResult {
     /// Create a new validation result
     pub fn new() -> Self {
@@ -173,15 +179,15 @@ impl ValidationResult {
 
     /// Update overall validation status
     pub fn update_status(&mut self) {
-        let has_errors = self.syntax.errors.len() > 0
-            || self.semantic.errors.len() > 0
-            || self.generation.errors.len() > 0
-            || self.quality.errors.len() > 0;
+        let has_errors = !self.syntax.errors.is_empty()
+            || !self.semantic.errors.is_empty()
+            || !self.generation.errors.is_empty()
+            || !self.quality.errors.is_empty();
 
-        let has_warnings = self.syntax.warnings.len() > 0
-            || self.semantic.warnings.len() > 0
-            || self.generation.warnings.len() > 0
-            || self.quality.warnings.len() > 0;
+        let has_warnings = !self.syntax.warnings.is_empty()
+            || !self.semantic.warnings.is_empty()
+            || !self.generation.warnings.is_empty()
+            || !self.quality.warnings.is_empty();
 
         if has_errors {
             self.passed = false;
@@ -431,8 +437,10 @@ mod tests {
 
     #[test]
     fn test_sandbox_expiration() {
-        let mut config = SandboxConfig::default();
-        config.max_lifetime = Duration::from_secs(0);
+        let config = SandboxConfig {
+            max_lifetime: Duration::from_secs(0),
+            ..Default::default()
+        };
 
         let sandbox = SandboxEnvironment::create(config).unwrap();
         std::thread::sleep(Duration::from_millis(10));

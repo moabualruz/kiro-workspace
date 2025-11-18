@@ -8,6 +8,7 @@ use std::fs;
 use std::path::PathBuf;
 use tempfile::TempDir;
 use workspace_tools::testing::normalization::Normalizer;
+use std::process::Command as ProcessCommand;
 
 /// Test workspace helper for end-to-end tests
 ///
@@ -93,7 +94,14 @@ impl E2ETestWorkspace {
     ///
     /// Panics if the command cannot be executed
     pub fn run_command(&self, args: &[&str]) -> CommandOutput {
-        let mut cmd = Command::cargo_bin("wst").expect("Failed to find wst binary");
+        // Use the binary from the target directory
+        let mut cmd = Command::new(
+            std::env::current_exe()
+                .expect("Failed to get current exe")
+                .parent()
+                .expect("Failed to get parent directory")
+                .join("wst"),
+        );
         cmd.args(args).current_dir(&self.root);
 
         let output = cmd.output().expect("Failed to execute command");

@@ -38,9 +38,9 @@ impl FileSystemContextLoader {
 
     /// Load a single context file
     fn load_file(&self, path: &Path) -> Result<ContextItem, CoreError> {
-        let content = fs::read_to_string(path).map_err(|e| CoreError::Io(e))?;
+        let content = fs::read_to_string(path).map_err(CoreError::Io)?;
 
-        let metadata = fs::metadata(path).map_err(|e| CoreError::Io(e))?;
+        let metadata = fs::metadata(path).map_err(CoreError::Io)?;
 
         let created_at = metadata
             .created()
@@ -85,10 +85,10 @@ impl FileSystemContextLoader {
         }
 
         let mut items = Vec::new();
-        let entries = fs::read_dir(dir).map_err(|e| CoreError::Io(e))?;
+        let entries = fs::read_dir(dir).map_err(CoreError::Io)?;
 
         for entry in entries {
-            let entry = entry.map_err(|e| CoreError::Io(e))?;
+            let entry = entry.map_err(CoreError::Io)?;
             let path = entry.path();
 
             if path.is_file() {

@@ -4,7 +4,7 @@
 //! It defines what data is allowed/forbidden for learning and enforces IP boundaries
 //! based on workspace type and project classification.
 
-use crate::core::WorkspaceType;
+use crate::core::workspace::WorkspaceType;
 use serde::{Deserialize, Serialize};
 
 use super::error::{LearningError, LearningResult};
@@ -349,26 +349,22 @@ impl LearningBoundaryEnforcer {
 
         // Replace email addresses
         result = regex::Regex::new(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
-            .ok()
-            .and_then(|re| Some(re.replace_all(&result, "[EMAIL]").to_string()))
+            .ok().map(|re| re.replace_all(&result, "[EMAIL]").to_string())
             .unwrap_or(result);
 
         // Replace phone numbers
         result = regex::Regex::new(r"\b\d{3}[-.]?\d{3}[-.]?\d{4}\b")
-            .ok()
-            .and_then(|re| Some(re.replace_all(&result, "[PHONE]").to_string()))
+            .ok().map(|re| re.replace_all(&result, "[PHONE]").to_string())
             .unwrap_or(result);
 
         // Replace URLs
         result = regex::Regex::new(r"https?://[^\s]+")
-            .ok()
-            .and_then(|re| Some(re.replace_all(&result, "[URL]").to_string()))
+            .ok().map(|re| re.replace_all(&result, "[URL]").to_string())
             .unwrap_or(result);
 
         // Replace IP addresses
         result = regex::Regex::new(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-            .ok()
-            .and_then(|re| Some(re.replace_all(&result, "[IP]").to_string()))
+            .ok().map(|re| re.replace_all(&result, "[IP]").to_string())
             .unwrap_or(result);
 
         result

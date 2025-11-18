@@ -160,6 +160,7 @@ impl ValidationEngine {
 
 /// Syntax validator implementation
 pub struct SyntaxValidator {
+    #[allow(dead_code)]
     language: String,
 }
 

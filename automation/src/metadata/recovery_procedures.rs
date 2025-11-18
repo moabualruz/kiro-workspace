@@ -396,7 +396,7 @@ impl RecoveryProceduresManager {
         // Store step record
         self.step_records
             .entry(execution_id.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(record.clone());
 
         Ok(record)

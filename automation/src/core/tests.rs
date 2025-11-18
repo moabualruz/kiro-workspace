@@ -257,7 +257,7 @@ mod workspace_identity_tests {
 
         // Suggest alternatives
         let suggestions = registry.suggest_alternatives("personal.my-project", 3);
-        assert!(suggestions.len() > 0);
+        assert!(!suggestions.is_empty());
         assert!(suggestions.iter().all(|s| registry.is_available(s)));
     }
 
@@ -494,7 +494,7 @@ mod namespace_management_tests {
             .unwrap();
 
         let suggestions = registry.suggest_alternatives("personal.my-project", 3);
-        assert!(suggestions.len() > 0);
+        assert!(!suggestions.is_empty());
         assert!(suggestions.iter().all(|s| registry.is_available(s)));
         assert!(suggestions.contains(&"personal.my-project-1".to_string()));
     }

@@ -6,7 +6,7 @@
 //! - Requirement 60: Historical Snapshots and Rollback
 //! - Requirement 84: Backup, Restore, and Disaster Recovery
 
-use crate::workflow::{WorkflowError, WorkflowResult};
+use crate::workflow::WorkflowResult;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

@@ -6,6 +6,8 @@
 //! - Backup verification
 //! - Point-in-time recovery
 
+#![allow(dead_code)]
+
 use crate::storage::{FileSystem, StorageError, StorageResult};
 use chrono::{DateTime, Duration, Utc};
 use serde::{Deserialize, Serialize};
@@ -25,6 +27,14 @@ impl BackupId {
     /// Create backup ID from string
     pub fn from_str(s: impl Into<String>) -> Self {
         BackupId(s.into())
+    }
+}
+
+impl std::str::FromStr for BackupId {
+    type Err = String;
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(BackupId(s.to_string()))
     }
 }
 
@@ -306,7 +316,7 @@ impl BackupManager {
                     let file_name = entry
                         .file_name()
                         .ok_or_else(|| StorageError::internal("Invalid file name"))?;
-                    let target = dst.join(&file_name);
+                    let target = dst.join(file_name);
                     stack.push((entry, target));
                 }
             } else {
@@ -343,7 +353,7 @@ impl BackupManager {
                     let file_name = entry
                         .file_name()
                         .ok_or_else(|| StorageError::internal("Invalid file name"))?;
-                    let target = dst.join(&file_name);
+                    let target = dst.join(file_name);
                     stack.push((entry, target));
                 }
             } else {

@@ -55,7 +55,7 @@ impl GlossaryExtractor {
 
         // Extract potential terms (capitalized words or common domain terms)
         for word in words {
-            if word.chars().next().map_or(false, |c| c.is_uppercase()) {
+            if word.chars().next().is_some_and(|c| c.is_uppercase()) {
                 let term = word.to_string();
                 if !self.terms.contains_key(&term) {
                     extracted_terms.push(term.clone());

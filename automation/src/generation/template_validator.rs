@@ -115,7 +115,7 @@ impl TemplateValidator {
     }
 
     /// Validate template generation
-    pub fn validate_generation(template_path: &Path, test_data: &str) -> ValidationCheck {
+    pub fn validate_generation(template_path: &Path, _test_data: &str) -> ValidationCheck {
         let mut check = ValidationCheck {
             passed: true,
             errors: Vec::new(),

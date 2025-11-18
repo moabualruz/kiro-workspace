@@ -5,7 +5,6 @@
 //! with impact analysis and validation. Rule improvements are treated with highest
 //! risk assessment due to their workspace-wide scope and impact on all projects.
 
-use crate::core::prelude::*;
 use serde::{Deserialize, Serialize};
 
 use super::error::LearningResult;
@@ -389,7 +388,7 @@ impl RuleImprovementDetector {
 
             // Check if rule already exists
             let rule_name = format!("{}-rule", pattern.name);
-            let rule_exists = existing_rules.iter().any(|r| r == &rule_name);
+            let _rule_exists = existing_rules.iter().any(|r| r == &rule_name);
 
             // Generate improvement opportunity
             let confidence = pattern.confidence;
@@ -531,7 +530,7 @@ impl RuleProposalGenerator {
                 "# {} Rule\n\nEnforce {} across workspace",
                 target_rule, improvement_type
             ),
-            format!("Revert to previous rule version or disable enforcement"),
+            "Revert to previous rule version or disable enforcement".to_string(),
         );
 
         Ok(proposal)

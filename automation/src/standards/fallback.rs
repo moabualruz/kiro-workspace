@@ -182,7 +182,9 @@ impl FallbackProvider {
 
     /// Get minimal default coding standards
     pub fn default_coding_standards(language: &str) -> CodingStandards {
-        let mut standards = CodingStandards {
+        
+
+        CodingStandards {
             language: language.to_string(),
             quality_rules: vec![
                 "Use consistent naming conventions".to_string(),
@@ -203,9 +205,7 @@ impl FallbackProvider {
                 "Version your APIs".to_string(),
             ],
             ..Default::default()
-        };
-
-        standards
+        }
     }
 
     /// Get minimal default template conventions

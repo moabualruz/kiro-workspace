@@ -159,6 +159,7 @@ pub struct QueueStatistics {
 /// Operation queue for offline operations
 pub struct OperationQueue {
     /// Queue storage path
+    #[allow(dead_code)]
     storage_path: PathBuf,
     /// In-memory queue
     queue: VecDeque<QueuedOperation>,
@@ -450,7 +451,7 @@ mod tests {
     fn test_queue_statistics() {
         let mut queue = OperationQueue::new(PathBuf::from("/tmp/queue"));
 
-        let mut op1 = QueuedOperation::new(
+        let op1 = QueuedOperation::new(
             "op1".to_string(),
             OperationType::Generate,
             "project1".to_string(),

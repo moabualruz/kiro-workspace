@@ -100,7 +100,7 @@ impl StandardsParser {
 
     /// Parse coding standards from markdown content
     pub fn parse_coding_standards(content: &str, language: &str) -> Result<CodingStandards> {
-        let mut standards = CodingStandards {
+        let standards = CodingStandards {
             language: language.to_string(),
             quality_rules: Self::extract_rules(content, "Code Quality"),
             security_rules: Self::extract_rules(content, "Security"),

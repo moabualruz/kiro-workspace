@@ -190,7 +190,7 @@ impl AutomaticRollbackExecutor {
         self.log_rollback_initiation(&transaction.id, &reason);
 
         // 2. Restore state before transaction
-        let restoration_result = self.restore_state(transaction)?;
+        self.restore_state(transaction)?;
 
         // 3. Verify restoration
         let verified = self.verify_restoration(transaction)?;

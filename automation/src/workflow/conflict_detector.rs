@@ -1,5 +1,4 @@
 use crate::metadata::project_store::ProjectMetadata;
-use std::collections::HashSet;
 
 use super::regeneration::RegenerationConflict;
 

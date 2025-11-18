@@ -108,7 +108,7 @@ pub async fn validate(project: &str) -> Result<()> {
 }
 
 /// Internal validation logic
-async fn validate_internal(project: &str) -> Result<()> {
+async fn validate_internal(_project: &str) -> Result<()> {
     info("\nRunning validation checks:");
 
     // Syntax validation

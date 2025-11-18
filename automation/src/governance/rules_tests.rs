@@ -5,7 +5,7 @@ mod tests {
     use crate::governance::access_control::*;
     use crate::governance::rule::*;
     use chrono::Utc;
-    use std::collections::{HashMap, HashSet};
+    use std::collections::HashMap;
 
     // ============================================================================
     // Rule Validation Tests

@@ -113,7 +113,7 @@ impl DashboardDisplay {
     ) -> Self {
         let mode_indicator = ModeIndicator::from_mode(connectivity_status.mode);
 
-        let mut service_indicators = vec![
+        let service_indicators = vec![
             ServiceIndicator::new(
                 "Network".to_string(),
                 if connectivity_status.network_available {

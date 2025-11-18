@@ -1,7 +1,6 @@
 use super::hybrid_mode::{AdoptionStats, MigrationLevel};
-use super::migration_orchestrator::{MigrationRecord, MigrationStatistics, MigrationStatus};
+use super::migration_orchestrator::{MigrationStatistics, MigrationStatus};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 
 /// Migration dashboard display
 #[derive(Debug, Clone, Serialize, Deserialize)]

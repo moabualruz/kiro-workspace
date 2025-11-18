@@ -68,7 +68,7 @@ impl WorkflowContext {
     pub fn add_item(&mut self, context_type: ContextType, item: ContextItem) {
         self.items
             .entry(context_type)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(item);
     }
 
@@ -191,7 +191,7 @@ impl ContextRegistry {
     pub fn register(&mut self, context_type: ContextType, metadata: ContextMetadata) {
         self.available_context
             .entry(context_type)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(metadata);
     }
 

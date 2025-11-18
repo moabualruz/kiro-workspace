@@ -300,6 +300,12 @@ impl MigrationValidator {
 /// Migration generator
 pub struct MigrationGenerator;
 
+impl Default for MigrationGenerator {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl MigrationGenerator {
     /// Create a new migration generator
     pub fn new() -> Self {

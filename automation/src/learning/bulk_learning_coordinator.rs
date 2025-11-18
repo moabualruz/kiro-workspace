@@ -180,7 +180,7 @@ impl BulkLearningCoordinator {
                         result
                             .patterns_by_type
                             .entry(pattern_type_str)
-                            .or_insert_with(Vec::new)
+                            .or_default()
                             .push(DiscoveredPattern {
                                 name: pattern.name,
                                 pattern_type: format!("{:?}", pattern.pattern_type),
@@ -281,7 +281,7 @@ impl BulkLearningCoordinator {
             for pattern in patterns {
                 by_name
                     .entry(pattern.name.clone())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(pattern);
             }
 

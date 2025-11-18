@@ -149,7 +149,7 @@ impl TemplatePrecedenceEngine {
         let prioritized = PrioritizedTemplate::new(template, priority, source);
         self.templates_by_priority
             .entry(priority)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(prioritized);
 
         Ok(())

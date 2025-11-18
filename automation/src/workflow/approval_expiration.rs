@@ -237,7 +237,7 @@ impl ApprovalExpirationEngine {
 
     /// Update expiration configuration
     pub fn update_config(&mut self, config: ApprovalExpirationConfig) -> WorkflowResult<()> {
-        config.validate().map_err(|e| WorkflowError::Other(e))?;
+        config.validate().map_err(WorkflowError::Other)?;
         self.config = config;
         Ok(())
     }

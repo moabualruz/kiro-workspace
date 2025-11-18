@@ -2,11 +2,17 @@ use assert_cmd::Command;
 use predicates::prelude::*;
 use std::fs;
 use std::path::PathBuf;
-use tempfile::TempDir;
 
 /// Helper to create a test command
 fn wst_cmd() -> Command {
-    Command::cargo_bin("wst").expect("Failed to find wst binary")
+    // Use the binary from the target directory
+    Command::new(
+        std::env::current_exe()
+            .expect("Failed to get current exe")
+            .parent()
+            .expect("Failed to get parent directory")
+            .join("wst"),
+    )
 }
 
 /// Helper to clean up build artifacts
@@ -40,13 +46,9 @@ fn test_build_command_with_report() {
     let mut cmd = wst_cmd();
     cmd.arg("build").arg("--report");
 
-    let assert = cmd.assert();
-
-    // Check that command executed
-    assert.code(predicate::in_iter([0, 1]));
-
-    // Check that output mentions report generation
-    assert.stdout(predicate::str::contains("Build report").or(predicate::str::contains("report")));
+    cmd.assert()
+        .code(predicate::in_iter([0, 1]))
+        .stdout(predicate::str::contains("Build report").or(predicate::str::contains("report")));
 }
 
 #[test]
@@ -56,13 +58,9 @@ fn test_build_command_with_threshold() {
     let mut cmd = wst_cmd();
     cmd.arg("build").arg("--check-threshold").arg("120");
 
-    let assert = cmd.assert();
-
-    // Command should execute
-    assert.code(predicate::in_iter([0, 1]));
-
-    // Output should mention threshold
-    assert.stdout(predicate::str::contains("threshold").or(predicate::str::contains("Build time")));
+    cmd.assert()
+        .code(predicate::in_iter([0, 1]))
+        .stdout(predicate::str::contains("threshold").or(predicate::str::contains("Build time")));
 }
 
 #[test]
@@ -87,13 +85,9 @@ fn test_build_command_with_verify_reproducible() {
     let mut cmd = wst_cmd();
     cmd.arg("build").arg("--verify-reproducible");
 
-    let assert = cmd.assert();
-
-    // Command should execute (may fail if build isn't reproducible)
-    assert.code(predicate::in_iter([0, 1]));
-
-    // Output should mention reproducibility
-    assert.stdout(predicate::str::contains("reproducib").or(predicate::str::contains("hash")));
+    cmd.assert()
+        .code(predicate::in_iter([0, 1]))
+        .stdout(predicate::str::contains("reproducib").or(predicate::str::contains("hash")));
 }
 
 #[test]
@@ -108,13 +102,9 @@ fn test_build_command_combined_flags() {
         .arg("--check-threshold")
         .arg("300");
 
-    let assert = cmd.assert();
-
-    // Command should execute
-    assert.code(predicate::in_iter([0, 1]));
-
-    // Should mention both report and threshold
-    assert.stdout(predicate::str::contains("report").or(predicate::str::contains("threshold")));
+    cmd.assert()
+        .code(predicate::in_iter([0, 1]))
+        .stdout(predicate::str::contains("report").or(predicate::str::contains("threshold")));
 }
 
 #[test]

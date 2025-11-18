@@ -5,7 +5,7 @@
 //! with impact analysis and validation. Boilerplate improvements are treated with higher
 //! risk assessment than template improvements due to their broader scope.
 
-use crate::core::WorkspaceIdentity;
+use crate::core::workspace::WorkspaceIdentity;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -281,7 +281,7 @@ impl BoilerplateImprovementDetector {
         for pattern in patterns {
             patterns_by_type
                 .entry(pattern.pattern_type.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(pattern);
         }
 
@@ -380,9 +380,7 @@ impl BoilerplateImprovementDetector {
             true, // Assume backward compatibility by default
         );
 
-        let rollback_plan = format!(
-            "Revert boilerplate to previous version. Previous version is stored in boilerplate history."
-        );
+        let rollback_plan = "Revert boilerplate to previous version. Previous version is stored in boilerplate history.".to_string();
 
         let mut proposal = BoilerplateImprovementProposal::new(
             proposal_id,
@@ -532,6 +530,7 @@ impl BoilerplateValidationResult {
 
 /// Boilerplate improver coordinator
 pub struct BoilerplateImprover {
+    #[allow(dead_code)]
     workspace_identity: WorkspaceIdentity,
 }
 
@@ -616,7 +615,7 @@ impl BoilerplateImprover {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::core::WorkspaceType;
+    use crate::core::workspace::WorkspaceType;
 
     #[test]
     fn test_boilerplate_impact_assessment_creation() {

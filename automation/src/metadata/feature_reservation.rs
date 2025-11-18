@@ -165,7 +165,7 @@ impl FeatureReservation {
             return Err(MetadataError::invalid("Cannot extend inactive reservation"));
         }
 
-        self.expires_at = self.expires_at + Duration::minutes(additional_minutes);
+        self.expires_at += Duration::minutes(additional_minutes);
         Ok(())
     }
 }

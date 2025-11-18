@@ -196,6 +196,7 @@ pub struct RecoveryTestManager {
     active_tests: Vec<String>,
 
     /// Last test schedule
+    #[allow(dead_code)]
     last_test_schedule: Option<DateTime<Utc>>,
 }
 

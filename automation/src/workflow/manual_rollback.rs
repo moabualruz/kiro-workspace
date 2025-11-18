@@ -236,7 +236,7 @@ impl ManualRollbackExecutor {
     pub fn execute_request(
         &mut self,
         request_id: &str,
-        approved_by: String,
+        _approved_by: String,
     ) -> WorkflowResult<RollbackResult> {
         let request = self.pending_requests.remove(request_id).ok_or_else(|| {
             WorkflowError::Other(format!("Rollback request not found: {}", request_id))

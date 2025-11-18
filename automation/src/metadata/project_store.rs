@@ -167,7 +167,7 @@ impl ProjectMetadata {
     fn to_map(&self) -> MetadataResult<HashMap<String, Value>> {
         let value = serde_json::to_value(self)?;
         if let Value::Object(map) = value {
-            Ok(map.into_iter().map(|(k, v)| (k, v)).collect())
+            Ok(map.into_iter().collect())
         } else {
             Err(MetadataError::invalid("Failed to convert metadata to map"))
         }
@@ -176,7 +176,7 @@ impl ProjectMetadata {
     /// Convert from HashMap
     fn from_map(map: &HashMap<String, Value>) -> MetadataResult<Self> {
         let value = Value::Object(map.iter().map(|(k, v)| (k.clone(), v.clone())).collect());
-        serde_json::from_value(value).map_err(|e| MetadataError::Json(e))
+        serde_json::from_value(value).map_err(MetadataError::Json)
     }
 }
 
@@ -430,6 +430,12 @@ impl ProjectMetadataStore {
 
 /// Metadata normalizer for consistency and deduplication
 pub struct MetadataNormalizer;
+
+impl Default for MetadataNormalizer {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 
 impl MetadataNormalizer {
     /// Create a new metadata normalizer

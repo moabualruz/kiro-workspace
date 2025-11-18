@@ -52,6 +52,7 @@ pub struct ScheduledOperationsExecutor {
     /// Time constraints manager
     constraints_manager: TimeConstraintsManager,
     /// Audit trail for logging
+    #[allow(dead_code)]
     audit_trail: AuditTrail,
     /// Execution history
     execution_history: Vec<OperationExecutionRecord>,
@@ -117,7 +118,7 @@ impl ScheduledOperationsExecutor {
         };
 
         let end_time = Utc::now();
-        let duration_ms = (end_time - start_time).num_milliseconds() as u64;
+        let _duration_ms = (end_time - start_time).num_milliseconds() as u64;
 
         // Update operation status
         match &result {

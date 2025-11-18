@@ -2,6 +2,9 @@
 
 use std::collections::HashMap;
 use workspace_tools::telemetry::prelude::*;
+use workspace_tools::telemetry::metrics::AggregatedMetric;
+use workspace_tools::telemetry::privacy::{PrivacyLevel, RetentionPolicy};
+use workspace_tools::telemetry::collector::Timer;
 
 #[test]
 fn test_telemetry_collection_workflow() {
@@ -125,7 +128,7 @@ fn test_privacy_aggregation_level() {
 
 #[test]
 fn test_privacy_validation() {
-    let protector = PrivacyProtector::default();
+    let protector = PrivacyProtector::with_defaults();
 
     // Valid metric
     let mut valid_metric = Metric::counter("test", 42);
@@ -144,7 +147,7 @@ fn test_privacy_validation() {
 
 #[test]
 fn test_retention_policy() {
-    let policy = RetentionPolicy::default();
+    let policy = RetentionPolicy::with_defaults();
 
     // Raw metrics should be retained for 7 days
     assert!(policy.should_retain(5, "raw"));
@@ -301,7 +304,7 @@ fn test_full_telemetry_pipeline() {
     let aggregated = MetricsAggregator::aggregate(metrics, 0, 1000).unwrap();
 
     // 3. Protect privacy
-    let protector = PrivacyProtector::default();
+    let protector = PrivacyProtector::with_defaults();
     let _protected = protector
         .protect_metrics(
             aggregated

@@ -1,3 +1,11 @@
+#![allow(
+    clippy::should_implement_trait,
+    clippy::wrong_self_convention,
+    clippy::too_many_arguments,
+    clippy::vec_init_then_push,
+    dead_code
+)]
+
 // Library interface for workspace-tools
 // This allows integration tests to access internal modules
 
@@ -46,13 +54,16 @@ pub mod testing;
 // Build system and metrics
 pub mod build;
 
+// AI-Automation Protocol
+pub mod protocol;
+
 // Re-export commonly used types
+#[allow(ambiguous_glob_reexports)]
 pub mod prelude {
-    pub use crate::core::prelude::*;
+    
     pub use crate::generation::prelude::*;
     pub use crate::governance::prelude::*;
     pub use crate::learning::prelude::*;
     pub use crate::metadata::prelude::*;
-    pub use crate::storage::prelude::*;
     pub use crate::telemetry::prelude::*;
 }

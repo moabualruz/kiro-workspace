@@ -260,7 +260,7 @@ impl EventProposalGenerator {
                         markdown.push_str(&format!("  - {}\n", desc));
                     }
                 }
-                markdown.push_str("\n");
+                markdown.push('\n');
             }
 
             if !event.triggers.is_empty() {
@@ -268,7 +268,7 @@ impl EventProposalGenerator {
                 for trigger in &event.triggers {
                     markdown.push_str(&format!("- {}\n", trigger));
                 }
-                markdown.push_str("\n");
+                markdown.push('\n');
             }
 
             if !event.consequences.is_empty() {
@@ -276,7 +276,7 @@ impl EventProposalGenerator {
                 for consequence in &event.consequences {
                     markdown.push_str(&format!("- {}\n", consequence));
                 }
-                markdown.push_str("\n");
+                markdown.push('\n');
             }
         }
 

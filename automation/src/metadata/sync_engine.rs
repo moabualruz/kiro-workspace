@@ -105,7 +105,7 @@ impl MetadataSyncEngine {
     pub fn sync_metadata_with_resolution(
         &self,
         project_id: &str,
-        new_metadata: VersionedMetadata,
+        _new_metadata: VersionedMetadata,
         conflicts: Vec<Conflict>,
         resolutions: HashMap<String, Resolution>,
         actor: &str,
@@ -210,7 +210,7 @@ impl MetadataSyncEngine {
             )
         })?;
 
-        Ok(audit_trail.all_entries().iter().cloned().collect())
+        Ok(audit_trail.all_entries().to_vec())
     }
 }
 
@@ -218,7 +218,7 @@ impl MetadataSyncEngine {
 mod tests {
     use super::*;
     use crate::metadata::FileMetadataStore;
-    use serde_json::json;
+
     use tempfile::TempDir;
 
     #[test]
@@ -227,10 +227,8 @@ mod tests {
         let store: Box<dyn MetadataStore> =
             Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
-        let engine = MetadataSyncEngine::new(store, audit_trail);
-
+        let _engine = MetadataSyncEngine::new(store, audit_trail);
         // Engine created successfully
-        assert!(true);
     }
 
     #[test]

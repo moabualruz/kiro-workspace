@@ -95,6 +95,7 @@ pub struct UpgradeHistoryEntry {
 
 /// Upgrade manager
 #[derive(Debug, Clone)]
+#[derive(Default)]
 pub struct UpgradeManager {
     /// Backup manager
     backup_manager: BackupManager,
@@ -384,16 +385,6 @@ impl UpgradeManager {
     }
 }
 
-impl Default for UpgradeManager {
-    fn default() -> Self {
-        UpgradeManager {
-            backup_manager: BackupManager::new(),
-            migration_executor: MigrationExecutor::new(),
-            versioning_manager: WorkspaceVersioningManager::new(),
-            execution_records: Vec::new(),
-        }
-    }
-}
 
 /// Upgrade statistics
 #[derive(Debug, Clone, Serialize, Deserialize)]

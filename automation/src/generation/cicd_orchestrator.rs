@@ -16,13 +16,13 @@ impl CicdOrchestrator {
     /// Generate complete CI/CD configuration
     pub fn generate(config: &CicdConfig) -> GenerationResult<GeneratedCicdConfig> {
         // Generate pipeline configuration
-        let pipeline_config = Self::generate_pipeline(&config)?;
+        let pipeline_config = Self::generate_pipeline(config)?;
 
         // Generate deployment manifests
-        let deployment_manifests = Self::generate_deployment_manifests(&config)?;
+        let deployment_manifests = Self::generate_deployment_manifests(config)?;
 
         // Generate observability configuration
-        let observability_config = Self::generate_observability(&config)?;
+        let observability_config = Self::generate_observability(config)?;
 
         Ok(GeneratedCicdConfig {
             platform: config.platform,
@@ -48,9 +48,9 @@ impl CicdOrchestrator {
                 let build_workflow = GitHubActionsGenerator::generate_build_workflow(&gh_config)?;
                 Ok(build_workflow.content)
             }
-            CicdPlatform::GitLabCi => Ok(Self::generate_gitlab_ci(&config)?),
-            CicdPlatform::Jenkins => Ok(Self::generate_jenkinsfile(&config)?),
-            CicdPlatform::AzurePipelines => Ok(Self::generate_azure_pipelines(&config)?),
+            CicdPlatform::GitLabCi => Ok(Self::generate_gitlab_ci(config)?),
+            CicdPlatform::Jenkins => Ok(Self::generate_jenkinsfile(config)?),
+            CicdPlatform::AzurePipelines => Ok(Self::generate_azure_pipelines(config)?),
         }
     }
 
@@ -126,12 +126,12 @@ impl CicdOrchestrator {
             }
             DeploymentTarget::Terraform => Ok(vec![DeploymentManifest {
                 filename: "terraform/main.tf".to_string(),
-                content: Self::generate_terraform_config(&config)?,
+                content: Self::generate_terraform_config(config)?,
                 manifest_type: "Terraform".to_string(),
             }]),
             DeploymentTarget::Serverless => Ok(vec![DeploymentManifest {
                 filename: "serverless.yml".to_string(),
-                content: Self::generate_serverless_config(&config)?,
+                content: Self::generate_serverless_config(config)?,
                 manifest_type: "Serverless".to_string(),
             }]),
         }

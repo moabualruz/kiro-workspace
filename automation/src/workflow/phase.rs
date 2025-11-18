@@ -183,7 +183,7 @@ pub trait PhaseHandler: Send + Sync {
     fn phase(&self) -> WorkflowPhase;
 
     /// Called when entering the phase
-    fn on_enter(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
+    fn on_enter(&mut self, _context: &PhaseContext) -> WorkflowResult<()> {
         Ok(())
     }
 
@@ -191,17 +191,17 @@ pub trait PhaseHandler: Send + Sync {
     fn execute(&mut self, context: &PhaseContext) -> WorkflowResult<PhaseOutput>;
 
     /// Called when exiting the phase
-    fn on_exit(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
+    fn on_exit(&mut self, _context: &PhaseContext) -> WorkflowResult<()> {
         Ok(())
     }
 
     /// Check if transition to next phase is allowed (guard condition)
-    fn can_transition(&self, context: &PhaseContext) -> WorkflowResult<bool> {
+    fn can_transition(&self, _context: &PhaseContext) -> WorkflowResult<bool> {
         Ok(true)
     }
 
     /// Rollback the phase (undo changes)
-    fn rollback(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
+    fn rollback(&mut self, _context: &PhaseContext) -> WorkflowResult<()> {
         Ok(())
     }
 

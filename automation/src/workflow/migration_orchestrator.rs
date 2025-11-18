@@ -1,4 +1,4 @@
-use super::hybrid_mode::{FeatureOptIn, MigrationLevel};
+use super::hybrid_mode::MigrationLevel;
 use crate::core::error::CoreError;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};

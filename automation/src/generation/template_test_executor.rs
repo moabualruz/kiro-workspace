@@ -22,6 +22,12 @@ pub struct TestResultCollector {
     errors: Vec<String>,
 }
 
+impl Default for TestResultCollector {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl TestResultCollector {
     /// Create a new test result collector
     pub fn new() -> Self {
@@ -346,7 +352,7 @@ mod tests {
             .filter_map(|e| {
                 e.ok().and_then(|entry| {
                     let path = entry.path();
-                    if path.is_file() && path.extension().map_or(false, |ext| ext == "rs") {
+                    if path.is_file() && path.extension().is_some_and(|ext| ext == "rs") {
                         Some(())
                     } else {
                         None

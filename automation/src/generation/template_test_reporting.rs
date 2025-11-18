@@ -1,3 +1,5 @@
+#![allow(clippy::unnecessary_to_owned)]
+
 /// Template Test Reporting
 ///
 /// Generates comprehensive test reports, coverage metrics display, and activation readiness checking
@@ -15,15 +17,9 @@ impl TestReportGenerator {
         let mut output = String::new();
 
         // Header
-        output.push_str(&format!(
-            "╔════════════════════════════════════════════════════════════════╗\n"
-        ));
-        output.push_str(&format!(
-            "║ Template Test Report                                           ║\n"
-        ));
-        output.push_str(&format!(
-            "╚════════════════════════════════════════════════════════════════╝\n\n"
-        ));
+        output.push_str(&"╔════════════════════════════════════════════════════════════════╗\n".to_string());
+        output.push_str(&"║ Template Test Report                                           ║\n".to_string());
+        output.push_str(&"╚════════════════════════════════════════════════════════════════╝\n\n".to_string());
 
         // Template info
         output.push_str(&format!("Template: {}\n", report.template_name));
@@ -65,12 +61,12 @@ impl TestReportGenerator {
         for result in &report.test_results {
             output.push_str(&Self::format_test_result(result));
         }
-        output.push_str("\n");
+        output.push('\n');
 
         // Coverage metrics
         output.push_str("═══ COVERAGE METRICS ═══\n");
         output.push_str(&Self::format_coverage_metrics(&report.coverage));
-        output.push_str("\n");
+        output.push('\n');
 
         // Activation readiness
         output.push_str("═══ ACTIVATION READINESS ═══\n");
@@ -504,7 +500,7 @@ pub struct ActivationReadiness {
 
 #[cfg(test)]
 mod tests {
-    use super::super::template_testing::{ValidationCheck, ValidationResult, ValidationStatus};
+
     use super::*;
 
     #[test]

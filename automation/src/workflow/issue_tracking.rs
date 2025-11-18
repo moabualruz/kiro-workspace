@@ -280,10 +280,7 @@ impl IssueTracker {
             .or_default()
             .push(issue_id.clone());
 
-        self.by_severity
-            .entry(severity)
-            .or_default()
-            .push(issue_id);
+        self.by_severity.entry(severity).or_default().push(issue_id);
     }
 
     /// Get issue by ID

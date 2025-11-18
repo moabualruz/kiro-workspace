@@ -8,7 +8,7 @@ use std::collections::{HashMap, HashSet};
 
 use super::boundary_enforcer::ProjectType;
 use super::error::{LearningError, LearningResult};
-use crate::core::WorkspaceType;
+use crate::core::workspace::WorkspaceType;
 
 /// IP boundary violation type
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -124,6 +124,7 @@ impl Default for IPBoundaryRules {
 /// IP boundary enforcer
 pub struct IPBoundaryEnforcer {
     rules: IPBoundaryRules,
+    #[allow(dead_code)]
     workspace_type: WorkspaceType,
     violations: Vec<IPBoundaryViolation>,
     project_permissions: HashMap<String, HashSet<String>>, // project -> allowed sources
@@ -146,7 +147,7 @@ impl IPBoundaryEnforcer {
         let source = source.into();
         self.project_permissions
             .entry(project)
-            .or_insert_with(HashSet::new)
+            .or_default()
             .insert(source);
     }
 
@@ -167,8 +168,8 @@ impl IPBoundaryEnforcer {
         target_type: ProjectType,
     ) -> LearningResult<()> {
         // Check cross-project sharing
-        if self.rules.prevent_cross_project_sharing && source_project != target_project {
-            if !self.has_permission(target_project, source_project) {
+        if self.rules.prevent_cross_project_sharing && source_project != target_project
+            && !self.has_permission(target_project, source_project) {
                 let violation = IPBoundaryViolation::new(
                     IPBoundaryViolationType::CrossProjectContamination,
                     source_project,
@@ -189,7 +190,6 @@ impl IPBoundaryEnforcer {
                     source_project, target_project
                 )));
             }
-        }
 
         // Check cross-type contamination
         if self.rules.prevent_cross_type_contamination && source_type != target_type {
@@ -215,8 +215,8 @@ impl IPBoundaryEnforcer {
         }
 
         // Check proprietary learning permission
-        if self.rules.require_permission_for_proprietary && source_type == ProjectType::Commercial {
-            if !self.has_permission(target_project, source_project) {
+        if self.rules.require_permission_for_proprietary && source_type == ProjectType::Commercial
+            && !self.has_permission(target_project, source_project) {
                 let violation = IPBoundaryViolation::new(
                     IPBoundaryViolationType::UnauthorizedProprietaryLearning,
                     source_project,
@@ -237,7 +237,6 @@ impl IPBoundaryEnforcer {
                     source_project
                 )));
             }
-        }
 
         Ok(())
     }

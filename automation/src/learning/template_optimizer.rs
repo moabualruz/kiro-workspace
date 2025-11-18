@@ -4,7 +4,7 @@
 //! It converts extracted patterns into actionable improvement proposals for templates
 //! and boilerplates, with impact analysis and validation.
 
-use crate::core::WorkspaceIdentity;
+use crate::core::workspace::WorkspaceIdentity;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -229,7 +229,7 @@ impl ImprovementDetector {
         for pattern in patterns {
             patterns_by_type
                 .entry(pattern.pattern_type.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(pattern);
         }
 
@@ -312,9 +312,7 @@ impl ImprovementDetector {
             (pattern.projects.len() as f64 * 0.5) as usize, // Estimate future benefit
         );
 
-        let rollback_plan = format!(
-            "Revert template to previous version. Previous version is stored in template history."
-        );
+        let rollback_plan = "Revert template to previous version. Previous version is stored in template history.".to_string();
 
         Ok(ImprovementProposal::new(
             proposal_id,
@@ -431,6 +429,7 @@ impl ValidationResult {
 
 /// Template optimizer coordinator
 pub struct TemplateOptimizer {
+    #[allow(dead_code)]
     workspace_identity: WorkspaceIdentity,
 }
 

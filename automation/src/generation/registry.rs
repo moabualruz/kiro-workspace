@@ -109,20 +109,20 @@ impl TemplateRegistry {
         // Add to name index
         self.by_name
             .entry(template.name.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(key.clone());
 
         // Add to type index
         self.by_type
             .entry(template.template_type.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(key.clone());
 
         // Add to tag index
         for tag in &template.tags {
             self.by_tag
                 .entry(tag.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(key.clone());
         }
 

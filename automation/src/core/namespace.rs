@@ -2,6 +2,8 @@
 //!
 //! Provides namespace generation, validation, collision detection, and propagation.
 
+#![allow(dead_code)]
+
 use crate::core::error::CoreResult;
 use crate::core::workspace::WorkspaceType;
 use serde::{Deserialize, Serialize};
@@ -296,17 +298,11 @@ impl EnhancedNamespaceRegistry {
 
         // Update hierarchy
         if let Some(parent) = parent_namespace {
-            self.hierarchy
-                .entry(parent)
-                .or_insert_with(HashSet::new)
-                .insert(ns.clone());
+            self.hierarchy.entry(parent).or_default().insert(ns.clone());
         }
 
         // Update project mapping
-        self.project_namespaces
-            .entry(proj)
-            .or_insert_with(Vec::new)
-            .push(ns);
+        self.project_namespaces.entry(proj).or_default().push(ns);
 
         Ok(())
     }

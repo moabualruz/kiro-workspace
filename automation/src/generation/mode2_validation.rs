@@ -126,8 +126,6 @@ impl Mode2Validator {
     ) -> GenerationResult<FileValidationResult> {
         let mut errors = Vec::new();
         let mut warnings = Vec::new();
-        let mut improvements = Vec::new();
-        let mut regressions = Vec::new();
 
         // Syntax validation
         let syntax_valid = if self.config.validate_syntax {
@@ -151,20 +149,18 @@ impl Mode2Validator {
         };
 
         // Regression detection
-        let (no_regressions, detected_regressions) = if self.config.detect_regressions {
+        let (no_regressions, regressions) = if self.config.detect_regressions {
             self.detect_regressions(original_code, refined_code, &mut errors, &mut warnings)
         } else {
             (true, Vec::new())
         };
-        regressions = detected_regressions;
 
         // Improvement verification
-        let (improvements_verified, detected_improvements) = if self.config.verify_improvements {
+        let (improvements_verified, improvements) = if self.config.verify_improvements {
             self.verify_improvements(original_code, refined_code, &mut warnings)
         } else {
             (true, Vec::new())
         };
-        improvements = detected_improvements;
 
         // Calculate similarity
         let similarity_score = self.calculate_similarity(original_code, refined_code);
@@ -341,9 +337,8 @@ impl Mode2Validator {
         // Check each rule
         for (rule_name, rule_pattern) in rules {
             // Simple pattern matching (in production, use regex)
-            if rule_pattern.starts_with("!") {
+            if let Some(pattern) = rule_pattern.strip_prefix("!") {
                 // Negative rule: pattern should NOT be found
-                let pattern = &rule_pattern[1..];
                 if code.contains(pattern) {
                     errors.push(ValidationError {
                         file: "unknown".to_string(),
@@ -408,8 +403,8 @@ impl Mode2Validator {
         }
 
         // Check for breaking changes
-        if !self.config.allow_breaking_changes {
-            if refined.contains("BREAKING") || refined.contains("breaking") {
+        if !self.config.allow_breaking_changes
+            && (refined.contains("BREAKING") || refined.contains("breaking")) {
                 errors.push(ValidationError {
                     file: "unknown".to_string(),
                     message: "Breaking changes detected".to_string(),
@@ -418,7 +413,6 @@ impl Mode2Validator {
                 });
                 has_regressions = true;
             }
-        }
 
         (!has_regressions, regressions)
     }

@@ -102,8 +102,6 @@ impl PartialOrd for ComplianceSeverity {
 
 impl Ord for ComplianceSeverity {
     fn cmp(&self, other: &Self) -> std::cmp::Ordering {
-        use std::cmp::Ordering;
-
         let self_level = match self {
             ComplianceSeverity::Critical => 5,
             ComplianceSeverity::High => 4,

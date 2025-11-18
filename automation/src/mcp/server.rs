@@ -16,11 +16,13 @@ use super::validation;
 use crate::utils::*;
 
 // JSON-RPC 2.0 Error Codes
+#[allow(dead_code)]
 const PARSE_ERROR: i32 = -32700;
 const INVALID_REQUEST: i32 = -32600;
 const METHOD_NOT_FOUND: i32 = -32601;
 const INVALID_PARAMS: i32 = -32602;
 const INTERNAL_ERROR: i32 = -32603;
+#[allow(dead_code)]
 const SERVER_ERROR_START: i32 = -32000;
 
 #[derive(Debug, Serialize, Deserialize)]

@@ -169,7 +169,7 @@ jobs:
         ))
     }
 
-    fn get_build_step(language: &str, framework: &str) -> GenerationResult<String> {
+    fn get_build_step(language: &str, _framework: &str) -> GenerationResult<String> {
         match language.to_lowercase().as_str() {
             "typescript" | "javascript" => Ok("npm run build".to_string()),
             "rust" => Ok("cargo build --release".to_string()),

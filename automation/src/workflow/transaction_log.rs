@@ -338,7 +338,7 @@ impl TransactionLogManager {
                             if date_utc < before_date {
                                 // Archive this directory
                                 let archive_name = format!("{}.tar.gz", dir_str);
-                                let archive_path = self.base_path.join(archive_name);
+                                let _archive_path = self.base_path.join(archive_name);
 
                                 // For now, just count it
                                 // In a real implementation, we would create a tar.gz file

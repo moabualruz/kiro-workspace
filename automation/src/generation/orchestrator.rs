@@ -206,12 +206,15 @@ pub enum GenerationStage {
 /// Generation orchestrator for Mode 1 (Static Generation)
 pub struct GenerationOrchestrator {
     /// Template precedence engine
+    #[allow(dead_code)]
     precedence_engine: TemplatePrecedenceEngine,
 
     /// Conflict resolver
+    #[allow(dead_code)]
     conflict_resolver: ConflictResolver,
 
     /// Metadata store
+    #[allow(dead_code)]
     metadata_store: Box<dyn MetadataStore>,
 }
 
@@ -474,7 +477,7 @@ impl GenerationOrchestrator {
     /// Update metadata with generation results
     fn update_metadata(
         &mut self,
-        project_id: &str,
+        _project_id: &str,
         generated_files: &[GeneratedFile],
     ) -> GenerationResult<HashMap<String, serde_json::Value>> {
         let mut updates = HashMap::new();

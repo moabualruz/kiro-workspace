@@ -51,19 +51,19 @@ impl RuleIndex {
         let scope_key = format!("{:?}", rule.scope);
         self.by_scope
             .entry(scope_key)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(rule.id.clone());
 
         // Index by priority
         self.by_priority
             .entry(rule.priority)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(rule.id.clone());
 
         // Index by enabled status
         self.by_enabled
             .entry(rule.enabled)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(rule.id.clone());
     }
 

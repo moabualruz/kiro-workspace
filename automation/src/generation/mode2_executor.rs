@@ -14,7 +14,7 @@ use crate::generation::error::{GenerationError, GenerationResult};
 use crate::generation::orchestrator::{GeneratedFile, GenerationOutput, ValidationResults};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Configuration for Mode 2 (Local LLM Refinement)
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -307,7 +307,7 @@ impl Mode2Executor {
         llm_client: &dyn LLMClient,
     ) -> GenerationResult<FileRefinementResult> {
         // Prepare LLM prompt with context
-        let prompt = self.prepare_llm_prompt(file, context)?;
+        let _prompt = self.prepare_llm_prompt(file, context)?;
 
         // Call LLM to refine code
         let refined_content =
@@ -337,7 +337,7 @@ impl Mode2Executor {
     }
 
     /// Check if a file should be refined
-    fn should_refine_file(&self, file_path: &PathBuf, context: &Mode2Context) -> bool {
+    fn should_refine_file(&self, file_path: &Path, context: &Mode2Context) -> bool {
         // Check if file is in the list of files to refine
         if !context.files_to_refine.is_empty() {
             let file_path_str = file_path.to_string_lossy().to_string();
@@ -379,7 +379,7 @@ impl Mode2Executor {
             for constraint in &context.constraints {
                 prompt.push_str(&format!("- {}\n", constraint));
             }
-            prompt.push_str("\n");
+            prompt.push('\n');
         }
 
         // Add refinement goals
@@ -387,7 +387,7 @@ impl Mode2Executor {
         for goal in &self.config.refinement_goals {
             prompt.push_str(&format!("- {}\n", goal));
         }
-        prompt.push_str("\n");
+        prompt.push('\n');
 
         // Add code to refine
         prompt.push_str("Code to Refine:\n");
@@ -447,34 +447,28 @@ impl Mode2Executor {
             .config
             .refinement_goals
             .contains(&"readability".to_string())
-        {
-            if refined.len() > original.len() && refined.lines().count() > original.lines().count()
+            && refined.len() > original.len() && refined.lines().count() > original.lines().count()
             {
                 improvements.push("readability".to_string());
             }
-        }
 
         // Check for performance improvements
         if self
             .config
             .refinement_goals
             .contains(&"performance".to_string())
-        {
-            if refined.contains("cache") || refined.contains("optimize") {
+            && (refined.contains("cache") || refined.contains("optimize")) {
                 improvements.push("performance".to_string());
             }
-        }
 
         // Check for security improvements
         if self
             .config
             .refinement_goals
             .contains(&"security".to_string())
-        {
-            if refined.contains("validate") || refined.contains("sanitize") {
+            && (refined.contains("validate") || refined.contains("sanitize")) {
                 improvements.push("security".to_string());
             }
-        }
 
         Ok(improvements)
     }

@@ -222,7 +222,7 @@ impl RetentionPolicy {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::telemetry::metrics::MetricType;
+
 
     #[test]
     fn test_privacy_protector_creation() {

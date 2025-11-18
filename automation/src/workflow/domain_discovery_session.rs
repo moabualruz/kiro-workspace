@@ -7,7 +7,6 @@ use super::domain_discovery::*;
 use crate::workflow::message_protocol::{AIPayload, MessageMetadata, MessageType, ProtocolMessage};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use uuid::Uuid;
 
 /// Domain discovery session handler
 #[derive(Debug, Clone, Serialize, Deserialize)]

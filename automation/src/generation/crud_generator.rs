@@ -249,6 +249,7 @@ impl CrudEndpointValidator {
 
 /// CRUD generator
 pub struct CrudGenerator {
+    #[allow(dead_code)]
     renderer: TemplateRenderer,
 }
 

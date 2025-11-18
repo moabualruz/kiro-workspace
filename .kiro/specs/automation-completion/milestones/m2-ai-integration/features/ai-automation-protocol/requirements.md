@@ -8,6 +8,19 @@ This document defines the requirements for the "AI-Automation Protocol" feature.
 **Discovery Reference**: See `../../../../context/discovery.md`
 **Competitive Context**: See `../../../../context/competitive-analysis.md` - **UNIQUE structured approach**
 
+## Glossary
+
+- **AI Component**: The artificial intelligence system responsible for analysis, clarification, refinement, and validation of specifications
+- **Automation Component**: The system component that executes automated tasks and generates code/artifacts
+- **Message**: A structured JSON payload exchanged between AI and Automation components
+- **Schema Validation**: The process of verifying that a message conforms to a predefined JSON schema
+- **Phase-Specific Message Types**: Distinct message formats tailored to each workflow phase (Analysis, Clarification, Refinement, Validation)
+- **Confidence Score**: A numerical value (0.0-1.0) indicating the AI's confidence level in its response
+- **Disagreement**: A conflict between AI recommendations and Automation execution results
+- **Timeout**: The maximum duration (default 30 seconds) allowed for an AI request before cancellation
+- **Fallback Behavior**: The system's ability to continue operation using static generation when AI is unavailable
+- **Interaction Logging**: The recording of all AI-Automation communications with timestamps and outcomes
+
 ## Feature Requirements
 
 ### Requirement F2-1-1: Structured Message Format

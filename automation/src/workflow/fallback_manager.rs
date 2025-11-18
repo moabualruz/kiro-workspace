@@ -50,6 +50,7 @@ pub struct ServiceFallbackStatus {
 /// Cached template manager for offline use
 pub struct CachedTemplateManager {
     /// Cache directory path
+    #[allow(dead_code)]
     cache_dir: PathBuf,
     /// Template cache
     templates: HashMap<String, String>,
@@ -311,7 +312,7 @@ impl FallbackManager {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::Path;
+
 
     #[test]
     fn test_generation_fallback_chain() {

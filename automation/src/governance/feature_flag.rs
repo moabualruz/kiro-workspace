@@ -565,7 +565,7 @@ mod tests {
 
     #[test]
     fn test_removal_deadline() {
-        let mut flag = FeatureFlag::new_experimental(
+        let flag = FeatureFlag::new_experimental(
             "test_feature".to_string(),
             "A test feature".to_string(),
             "developer".to_string(),

@@ -215,7 +215,7 @@ impl EntityProposalGenerator {
                         markdown.push_str(&format!("  - {}\n", desc));
                     }
                 }
-                markdown.push_str("\n");
+                markdown.push('\n');
             }
 
             if !entity.relationships.is_empty() {
@@ -229,7 +229,7 @@ impl EntityProposalGenerator {
                         markdown.push_str(&format!("  - {}\n", desc));
                     }
                 }
-                markdown.push_str("\n");
+                markdown.push('\n');
             }
         }
 

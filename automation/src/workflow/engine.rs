@@ -101,7 +101,7 @@ impl WorkflowEngine {
             .clone();
 
         // Create phase context
-        let context = PhaseContext::new(WorkflowContext {
+        let _context = PhaseContext::new(WorkflowContext {
             workflow_id: workflow_id.clone(),
             project_name: state.project_name.clone(),
             developer_input: String::new(),
@@ -276,7 +276,7 @@ impl WorkflowEngine {
     pub fn record_message(&mut self, workflow_id: &WorkflowId, message: CollaborationMessage) {
         self.message_history
             .entry(workflow_id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(message);
     }
 
@@ -301,7 +301,7 @@ impl WorkflowEngine {
     /// Process a protocol message and detect disagreements
     pub fn process_protocol_message(
         &mut self,
-        workflow_id: &WorkflowId,
+        _workflow_id: &WorkflowId,
         message: &ProtocolMessage,
     ) -> WorkflowResult<Vec<Disagreement>> {
         // Detect disagreements in the message
@@ -345,7 +345,7 @@ impl WorkflowEngine {
     }
 
     /// Get all disagreements for a workflow
-    pub fn get_workflow_disagreements(&self, workflow_id: &WorkflowId) -> Vec<Disagreement> {
+    pub fn get_workflow_disagreements(&self, _workflow_id: &WorkflowId) -> Vec<Disagreement> {
         // In a real implementation, we would filter by workflow_id
         // For now, return all disagreements
         self.disagreements.values().cloned().collect()

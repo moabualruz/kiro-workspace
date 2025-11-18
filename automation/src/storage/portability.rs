@@ -3,6 +3,8 @@
 //! This module provides functionality to export complete workspaces to portable archives
 //! and import them into other environments. Supports conflict resolution and validation.
 
+#![allow(dead_code)]
+
 use crate::storage::error::StorageResult;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -206,7 +208,7 @@ impl WorkspaceExporter {
     /// Export workspace to archive file
     pub async fn export(
         &self,
-        output_path: &std::path::Path,
+        _output_path: &std::path::Path,
         config: ExportConfig,
     ) -> StorageResult<ExportManifest> {
         // Create manifest

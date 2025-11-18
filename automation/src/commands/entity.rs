@@ -356,11 +356,7 @@ impl EntityCommandHandler {
 
     fn validate_entity_name(&self, name: &str) -> Result<()> {
         // Validate PascalCase format
-        if !name
-            .chars()
-            .next()
-            .is_some_and(|c| c.is_ascii_uppercase())
-        {
+        if !name.chars().next().is_some_and(|c| c.is_ascii_uppercase()) {
             return Err(anyhow!(
                 "Entity name must start with uppercase letter (PascalCase)"
             ));
@@ -380,11 +376,7 @@ impl EntityCommandHandler {
                 if input.is_empty() {
                     return Err("Entity name cannot be empty");
                 }
-                if !input
-                    .chars()
-                    .next()
-                    .is_some_and(|c| c.is_ascii_uppercase())
-                {
+                if !input.chars().next().is_some_and(|c| c.is_ascii_uppercase()) {
                     return Err("Must start with uppercase letter (PascalCase)");
                 }
                 if !input.chars().all(|c| c.is_ascii_alphanumeric()) {
@@ -534,11 +526,7 @@ impl EntityCommandHandler {
         Ok(entity_path.exists())
     }
 
-    fn save_entity_metadata(
-        &self,
-        project_path: &Path,
-        metadata: &EntityMetadata,
-    ) -> Result<()> {
+    fn save_entity_metadata(&self, project_path: &Path, metadata: &EntityMetadata) -> Result<()> {
         let entities_dir = project_path.join(".kiro/entities");
         fs::create_dir_all(&entities_dir)?;
 

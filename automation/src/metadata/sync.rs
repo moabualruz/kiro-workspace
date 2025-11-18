@@ -259,9 +259,9 @@ pub struct ConflictResolver;
 impl ConflictResolver {
     /// Resolve conflicts automatically using Last-Write-Wins strategy
     pub fn resolve_automatically(
-        base: &VersionedMetadata,
+        _base: &VersionedMetadata,
         local: &VersionedMetadata,
-        remote: &VersionedMetadata,
+        _remote: &VersionedMetadata,
         conflicts: Vec<Conflict>,
     ) -> MetadataResult<VersionedMetadata> {
         let mut result = local.clone();

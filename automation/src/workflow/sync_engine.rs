@@ -190,7 +190,7 @@ impl SynchronizationEngine {
 
     /// Resolve conflict
     pub fn resolve_conflict(&mut self, conflict_id: &str, strategy: ResolutionStrategy) -> bool {
-        if let Some(conflict) = self.conflicts.get_mut(conflict_id) {
+        if let Some(_conflict) = self.conflicts.get_mut(conflict_id) {
             // Apply resolution strategy
             match strategy {
                 ResolutionStrategy::LocalFirst => {
@@ -246,7 +246,7 @@ impl SynchronizationEngine {
     }
 
     /// Validate local changes
-    pub fn validate_local_changes(&self, operation: &QueuedOperation) -> bool {
+    pub fn validate_local_changes(&self, _operation: &QueuedOperation) -> bool {
         // In a real implementation, this would validate:
         // 1. Metadata consistency
         // 2. File integrity
@@ -258,7 +258,7 @@ impl SynchronizationEngine {
     }
 
     /// Validate remote changes
-    pub fn validate_remote_changes(&self, operation: &QueuedOperation) -> bool {
+    pub fn validate_remote_changes(&self, _operation: &QueuedOperation) -> bool {
         // In a real implementation, this would validate:
         // 1. Remote metadata consistency
         // 2. Remote file integrity
@@ -270,7 +270,7 @@ impl SynchronizationEngine {
     }
 
     /// Merge metadata changes
-    pub fn merge_metadata(&self, local: &str, remote: &str) -> Result<String, String> {
+    pub fn merge_metadata(&self, local: &str, _remote: &str) -> Result<String, String> {
         // In a real implementation, this would perform three-way merge
         // For now, we return local version
         Ok(local.to_string())

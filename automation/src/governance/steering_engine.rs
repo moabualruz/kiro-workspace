@@ -142,7 +142,7 @@ impl SteeringRuleEngine {
             let scope = format!("{:?}", rule.inclusion);
             scope_map
                 .entry(scope)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(rule.id.clone());
         }
 
@@ -337,7 +337,7 @@ mod tests {
         let loader = Arc::new(SteeringRuleLoader::new(PathBuf::from("/tmp")));
         let engine = SteeringRuleEngine::new(loader);
 
-        let mut rule1 = create_test_rule("rule1", "Rule 1");
+        let rule1 = create_test_rule("rule1", "Rule 1");
         let mut rule2 = create_test_rule("rule2", "Rule 2");
         rule2.deprecated = true;
 

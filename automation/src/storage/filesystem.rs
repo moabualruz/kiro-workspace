@@ -3,6 +3,8 @@
 //! Provides a trait-based abstraction for file system operations,
 //! enabling support for local file system, in-memory, and cloud storage backends.
 
+#![allow(dead_code)]
+
 use crate::storage::{StorageError, StorageResult};
 use async_trait::async_trait;
 use std::path::{Path, PathBuf};
@@ -60,7 +62,7 @@ pub struct LocalFileSystem;
 #[async_trait]
 impl FileSystem for LocalFileSystem {
     async fn read(&self, path: &Path) -> StorageResult<Vec<u8>> {
-        tokio::fs::read(path).await.map_err(|e| StorageError::Io(e))
+        tokio::fs::read(path).await.map_err(StorageError::Io)
     }
 
     async fn write(&self, path: &Path, content: &[u8]) -> StorageResult<()> {
@@ -73,7 +75,7 @@ impl FileSystem for LocalFileSystem {
 
         tokio::fs::write(path, content)
             .await
-            .map_err(|e| StorageError::Io(e))
+            .map_err(StorageError::Io)
     }
 
     async fn exists(&self, path: &Path) -> StorageResult<bool> {
@@ -85,9 +87,7 @@ impl FileSystem for LocalFileSystem {
             return Err(StorageError::file_not_found(path.display().to_string()));
         }
 
-        tokio::fs::remove_file(path)
-            .await
-            .map_err(|e| StorageError::Io(e))
+        tokio::fs::remove_file(path).await.map_err(StorageError::Io)
     }
 
     async fn list_dir(&self, path: &Path) -> StorageResult<Vec<PathBuf>> {
@@ -98,11 +98,9 @@ impl FileSystem for LocalFileSystem {
         }
 
         let mut entries = Vec::new();
-        let mut dir = tokio::fs::read_dir(path)
-            .await
-            .map_err(|e| StorageError::Io(e))?;
+        let mut dir = tokio::fs::read_dir(path).await.map_err(StorageError::Io)?;
 
-        while let Some(entry) = dir.next_entry().await.map_err(|e| StorageError::Io(e))? {
+        while let Some(entry) = dir.next_entry().await.map_err(StorageError::Io)? {
             entries.push(entry.path());
         }
 
@@ -112,7 +110,7 @@ impl FileSystem for LocalFileSystem {
     async fn create_dir(&self, path: &Path) -> StorageResult<()> {
         tokio::fs::create_dir_all(path)
             .await
-            .map_err(|e| StorageError::Io(e))
+            .map_err(StorageError::Io)
     }
 
     async fn delete_dir(&self, path: &Path) -> StorageResult<()> {
@@ -124,7 +122,7 @@ impl FileSystem for LocalFileSystem {
 
         tokio::fs::remove_dir_all(path)
             .await
-            .map_err(|e| StorageError::Io(e))
+            .map_err(StorageError::Io)
     }
 
     async fn copy(&self, from: &Path, to: &Path) -> StorageResult<()> {
@@ -139,17 +137,13 @@ impl FileSystem for LocalFileSystem {
             }
         }
 
-        tokio::fs::copy(from, to)
-            .await
-            .map_err(|e| StorageError::Io(e))?;
+        tokio::fs::copy(from, to).await.map_err(StorageError::Io)?;
 
         Ok(())
     }
 
     async fn metadata(&self, path: &Path) -> StorageResult<FileMetadata> {
-        let meta = tokio::fs::metadata(path)
-            .await
-            .map_err(|e| StorageError::Io(e))?;
+        let meta = tokio::fs::metadata(path).await.map_err(StorageError::Io)?;
 
         let modified = meta
             .modified()

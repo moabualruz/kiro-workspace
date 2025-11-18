@@ -1,3 +1,11 @@
+#![allow(
+    clippy::should_implement_trait,
+    clippy::wrong_self_convention,
+    clippy::too_many_arguments,
+    clippy::vec_init_then_push,
+    dead_code
+)]
+
 mod build;
 mod cli;
 mod commands;

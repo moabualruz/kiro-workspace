@@ -24,25 +24,10 @@ This document defines the requirements for M1: Build Stability milestone. The go
 
 **Acceptance Criteria**:
 
-1. **REQ-M1-1.1**: WHEN running `cargo build`, THE system SHALL complete successfully with 0 errors
-   - Priority: Must Have
-   - Rationale: Basic functionality requirement
-   - Competitive Impact: Matches competitor baseline
-
-2. **REQ-M1-1.2**: WHEN running `cargo build`, THE system SHALL complete with 0 warnings
-   - Priority: Must Have
-   - Rationale: Professional code quality standard
-   - Competitive Impact: Exceeds some competitors
-
-3. **REQ-M1-1.3**: WHEN running `cargo test`, ALL tests SHALL pass
-   - Priority: Must Have
-   - Rationale: Quality assurance requirement
-   - Competitive Impact: Matches competitor baseline
-
-4. **REQ-M1-1.4**: WHEN running `cargo clippy`, THE system SHALL report 0 warnings
-   - Priority: Must Have
-   - Rationale: Rust best practices compliance
-   - Competitive Impact: Exceeds competitors not using Rust
+1. WHEN running `cargo build`, THE system SHALL complete with exit code 0 and produce no compilation errors
+2. WHEN running `cargo build`, THE system SHALL produce no compiler warnings
+3. WHEN running `cargo test`, THE system SHALL execute all tests and report 100% pass rate
+4. WHEN running `cargo clippy`, THE system SHALL report zero lint warnings
 
 ### Requirement M1-2: Cross-Platform Support
 
@@ -50,20 +35,9 @@ This document defines the requirements for M1: Build Stability milestone. The go
 
 **Acceptance Criteria**:
 
-1. **REQ-M1-2.1**: WHERE the system is deployed on Windows, THE project SHALL compile successfully
-   - Priority: Must Have
-   - Rationale: Windows support requirement
-   - Competitive Impact: Matches most competitors
-
-2. **REQ-M1-2.2**: WHERE the system is deployed on macOS, THE project SHALL compile successfully
-   - Priority: Must Have
-   - Rationale: macOS support requirement
-   - Competitive Impact: Matches most competitors
-
-3. **REQ-M1-2.3**: WHERE the system is deployed on Linux, THE project SHALL compile successfully
-   - Priority: Must Have
-   - Rationale: Linux support requirement
-   - Competitive Impact: Matches most competitors
+1. WHERE the system is built on Windows, THE project SHALL compile successfully with exit code 0
+2. WHERE the system is built on macOS, THE project SHALL compile successfully with exit code 0
+3. WHERE the system is built on Linux, THE project SHALL compile successfully with exit code 0
 
 ### Requirement M1-3: Build Performance
 
@@ -71,28 +45,19 @@ This document defines the requirements for M1: Build Stability milestone. The go
 
 **Acceptance Criteria**:
 
-1. **REQ-M1-3.1**: WHEN the project is built, THE build time SHALL be less than 2 minutes
-   - Priority: Must Have
-   - Rationale: Developer productivity requirement
-   - Competitive Impact: Matches competitor build times
-
-2. **REQ-M1-3.2**: WHEN the project is built, THE build output SHALL be reproducible
-   - Priority: Must Have
-   - Rationale: Enables reliable CI/CD
-   - Competitive Impact: Exceeds competitors with non-deterministic builds
-
-3. **REQ-M1-3.3**: WHEN the project is built, THE system SHALL generate a build report
-   - Priority: Should Have
-   - Rationale: Enables build quality tracking
-   - Competitive Impact: Exceeds most competitors
+1. WHEN the project is built, THE build process SHALL complete in less than 120 seconds
+2. WHEN the project is built multiple times without code changes, THE build output SHALL be byte-for-byte identical
+3. WHEN the project is built, THE system SHALL generate a build report containing compilation metrics and timing information
 
 ## Feature Overview
 
 ### Feature M1-1: Fix Compilation Errors
+
 **Goal**: Fix all 13 compilation errors
 **Detailed Requirements**: See `features/fix-compilation-errors/requirements.md`
 
 ### Feature M1-2: Establish Build Baseline
+
 **Goal**: Create clean build baseline with zero warnings
 **Detailed Requirements**: See `features/establish-build-baseline/requirements.md`
 

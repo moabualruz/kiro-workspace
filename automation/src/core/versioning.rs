@@ -3,6 +3,8 @@
 //! Provides semantic versioning, compatibility matrix, and version management
 //! for the entire workspace including templates, boilerplates, and projects.
 
+#![allow(dead_code)]
+
 use crate::core::error::{CoreError, CoreResult};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -241,17 +243,14 @@ impl VersionConstraint {
 
     /// Parse constraint from string (e.g., ">=1.0.0", "1.2.3", "^1.0.0")
     pub fn parse(constraint_str: &str) -> CoreResult<Self> {
-        if constraint_str.starts_with('^') {
+        if let Some(version_str) = constraint_str.strip_prefix('^') {
             // Caret: compatible version
-            let version_str = &constraint_str[1..];
             let version = SemanticVersion::parse(version_str)?;
             Ok(VersionConstraint::Compatible(version))
-        } else if constraint_str.starts_with(">=") {
-            let version_str = &constraint_str[2..];
+        } else if let Some(version_str) = constraint_str.strip_prefix(">=") {
             let version = SemanticVersion::parse(version_str)?;
             Ok(VersionConstraint::Minimum(version))
-        } else if constraint_str.starts_with("<=") {
-            let version_str = &constraint_str[2..];
+        } else if let Some(version_str) = constraint_str.strip_prefix("<=") {
             let version = SemanticVersion::parse(version_str)?;
             Ok(VersionConstraint::Maximum(version))
         } else {

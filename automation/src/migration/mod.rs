@@ -1,3 +1,5 @@
+#![allow(dead_code)]
+
 /// Legacy project migration module
 ///
 /// This module provides functionality to analyze legacy codebases and migrate them

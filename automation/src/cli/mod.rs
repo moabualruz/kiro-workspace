@@ -27,7 +27,6 @@ pub use router::CommandRouter;
 // };
 
 use anyhow::Result;
-use clap::Parser;
 
 /// Main CLI entry point
 ///

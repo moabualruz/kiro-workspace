@@ -525,8 +525,10 @@ mod tests {
 
     #[test]
     fn test_validate_context_size_too_large() {
-        let mut config = SandboxConfig::default();
-        config.max_context_size = 10; // Very small limit
+        let config = SandboxConfig {
+            max_context_size: 10, // Very small limit
+            ..Default::default()
+        };
         let sandbox = Mode2Sandbox::new(config).unwrap();
 
         let context = "fn main() { println!(\"Hello\"); }";
@@ -546,8 +548,10 @@ mod tests {
 
     #[test]
     fn test_validate_file_size_too_large() {
-        let mut config = SandboxConfig::default();
-        config.max_file_size = 10; // Very small limit
+        let config = SandboxConfig {
+            max_file_size: 10, // Very small limit
+            ..Default::default()
+        };
         let sandbox = Mode2Sandbox::new(config).unwrap();
 
         let content = "fn main() { println!(\"Hello\"); }";

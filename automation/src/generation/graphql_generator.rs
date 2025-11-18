@@ -244,6 +244,7 @@ impl GraphQLSchemaValidator {
 
 /// GraphQL generator
 pub struct GraphQLGenerator {
+    #[allow(dead_code)]
     renderer: TemplateRenderer,
 }
 
@@ -595,7 +596,7 @@ enum SortOrder {{
         config: &GraphQLSchemaConfig,
         _context: &HashMap<&str, String>,
     ) -> String {
-        let entity_lower = config.entity_name.to_lowercase();
+        let _entity_lower = config.entity_name.to_lowercase();
 
         format!(
             r#"""

@@ -3,9 +3,19 @@
 //! This module provides ergonomic macros and utilities for snapshot testing.
 //! It re-exports `insta` functionality and adds custom helpers for CLI testing.
 
-// Re-export insta macros and types
+// Re-export insta macros and types (only available in test or with testing feature)
 #[cfg(any(test, feature = "testing"))]
 pub use insta::{assert_snapshot, Settings};
+
+// Provide stub types when insta is not available
+#[cfg(not(any(test, feature = "testing")))]
+pub struct Settings;
+
+#[cfg(not(any(test, feature = "testing")))]
+#[macro_export]
+macro_rules! assert_snapshot {
+    ($($tt:tt)*) => {};
+}
 
 /// Represents the output of a CLI command execution
 ///

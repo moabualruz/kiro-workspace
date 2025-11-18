@@ -1,8 +1,6 @@
 //! Comprehensive tests for the project isolation enforcer
 
-#[cfg(test)]
-mod tests {
-    use crate::governance::isolation::*;
+use crate::governance::isolation::*;
 
     #[test]
     fn test_project_scope_creation() {
@@ -457,4 +455,3 @@ mod tests {
         let references = enforcer.get_cross_project_references().unwrap();
         assert_eq!(references.len(), 6);
     }
-}

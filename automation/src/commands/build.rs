@@ -1,10 +1,9 @@
 use anyhow::{Context, Result};
 use std::path::PathBuf;
-use std::time::Duration;
 
 use crate::build::{
-    BuildConfig, BuildExecutor, BuildProfile, JsonFileStorage, LintConfig, MetricsCollector,
-    MetricsStorage, ReportGenerator, ReproducibleBuild,
+    BuildConfig, BuildExecutor, JsonFileStorage, LintConfig, MetricsStorage, ReportGenerator,
+    ReproducibleBuild,
 };
 
 /// Run the build command with quality checks

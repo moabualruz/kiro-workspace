@@ -3,7 +3,9 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Migration level representing adoption of AutoHelper features
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash, Default)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash, Default,
+)]
 pub enum MigrationLevel {
     /// Level 0: Unmanaged - No AutoHelper features
     #[default]
@@ -57,8 +59,6 @@ impl MigrationLevel {
         }
     }
 }
-
-
 
 impl std::fmt::Display for MigrationLevel {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {

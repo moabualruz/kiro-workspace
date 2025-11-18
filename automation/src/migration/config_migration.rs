@@ -212,11 +212,7 @@ impl ConfigMigrator {
     }
 
     /// Create migration report
-    pub fn create_migration_report(
-        source: &Path,
-        backup: &Path,
-        target: &Path,
-    ) -> MigrationResult {
+    pub fn create_migration_report(source: &Path, backup: &Path, target: &Path) -> MigrationResult {
         MigrationResult {
             success: true,
             message: "Configuration migration completed successfully".to_string(),

@@ -147,7 +147,7 @@ impl RequirementsGenerator {
             for req in self.config.compliance_requirements.iter() {
                 requirements.push_str(&format!("- {}\n", req));
             }
-            requirements.push_str("\n");
+            requirements.push('\n');
         }
 
         // Add security requirements if any
@@ -156,7 +156,7 @@ impl RequirementsGenerator {
             for req in self.config.security_requirements.iter() {
                 requirements.push_str(&format!("- {}\n", req));
             }
-            requirements.push_str("\n");
+            requirements.push('\n');
         }
 
         Ok(requirements)
@@ -236,7 +236,7 @@ impl DesignGenerator {
         for (key, value) in &self.config.technology_stack {
             design.push_str(&format!("- **{}**: {}\n", key, value));
         }
-        design.push_str("\n");
+        design.push('\n');
 
         // Add components section
         design.push_str("## Components\n\n");

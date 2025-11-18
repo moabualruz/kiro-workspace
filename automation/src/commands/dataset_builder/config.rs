@@ -578,7 +578,6 @@ mod tests {
 
     #[test]
     fn test_from_file_yaml_full_config() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
         let yaml_content = r#"
@@ -598,7 +597,7 @@ instruction_templates:
   boilerplate: "Custom instruction for {path}"
 "#;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("yaml");
         std::fs::write(&temp_path, yaml_content).unwrap();
 
@@ -616,7 +615,6 @@ instruction_templates:
 
     #[test]
     fn test_from_file_toml_full_config() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
         let toml_content = r#"
@@ -633,7 +631,7 @@ type = "boilerplate"
 boilerplate = "Custom instruction for {path}"
 "#;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("toml");
         std::fs::write(&temp_path, toml_content).unwrap();
 
@@ -651,7 +649,6 @@ boilerplate = "Custom instruction for {path}"
 
     #[test]
     fn test_from_file_yaml_partial_config() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
         let yaml_content = r#"
@@ -659,7 +656,7 @@ allowlist:
   - "custom-dir/"
 "#;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("yaml");
         std::fs::write(&temp_path, yaml_content).unwrap();
 
@@ -682,14 +679,13 @@ allowlist:
 
     #[test]
     fn test_from_file_toml_partial_config() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
         let toml_content = r#"
 blocklist = ["custom-ignore/"]
 "#;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("toml");
         std::fs::write(&temp_path, toml_content).unwrap();
 
@@ -711,7 +707,6 @@ blocklist = ["custom-ignore/"]
 
     #[test]
     fn test_from_file_invalid_yaml_syntax() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
         let invalid_yaml = r#"
@@ -721,7 +716,7 @@ allowlist:
 blocklist:
 "#;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("yaml");
         std::fs::write(&temp_path, invalid_yaml).unwrap();
 
@@ -737,7 +732,6 @@ blocklist:
 
     #[test]
     fn test_from_file_invalid_toml_syntax() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
         let invalid_toml = r#"
@@ -745,7 +739,7 @@ allowlist = ["dir1/"
 blocklist = invalid
 "#;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("toml");
         std::fs::write(&temp_path, invalid_toml).unwrap();
 
@@ -773,10 +767,9 @@ blocklist = invalid
 
     #[test]
     fn test_from_file_unsupported_format() {
-        use std::io::Write;
         use tempfile::NamedTempFile;
 
-        let mut temp_file = NamedTempFile::new().unwrap();
+        let temp_file = NamedTempFile::new().unwrap();
         let temp_path = temp_file.path().with_extension("json");
         std::fs::write(&temp_path, "{}").unwrap();
 

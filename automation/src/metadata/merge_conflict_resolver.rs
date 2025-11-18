@@ -108,7 +108,7 @@ impl MergeConflictResolver {
     ) -> MetadataResult<ThreeWayMergeResult> {
         let mut merged_content = current.content.clone();
         let mut conflicts = Vec::new();
-        let mut resolutions = HashMap::new();
+        let resolutions = HashMap::new();
 
         // Collect all keys from all versions
         let mut all_keys = HashSet::new();
@@ -253,15 +253,6 @@ impl MergeConflictResolver {
                 };
                 Ok((Some(c.clone()), Some(conflict)))
             }
-
-            // Only current exists
-            (None, Some(c), None) => Ok((Some(c.clone()), None)),
-
-            // Only new exists
-            (None, None, Some(n)) => Ok((Some(n.clone()), None)),
-
-            // Only base exists (removed by both)
-            (Some(_), None, None) => Ok((None, None)),
 
             _ => Ok((None, None)),
         }

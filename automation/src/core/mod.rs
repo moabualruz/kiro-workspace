@@ -16,14 +16,5 @@ pub mod workspace;
 #[cfg(test)]
 mod tests;
 
-pub use entity::{Entity, EntityField, EntityRelationship};
-pub use error::{CoreError, CoreResult};
-pub use project::{Project, ProjectMetadata};
-pub use workspace::{
-    AccessControlManager, IpClassification, LicensingEnforcement, NamespaceRegistry,
-    NamespaceStrategy, ProjectPurpose, Workspace, WorkspaceBehavior, WorkspaceIdentity,
-    WorkspaceRole, WorkspaceType,
-};
-
 /// Re-export commonly used types
 pub mod prelude {}

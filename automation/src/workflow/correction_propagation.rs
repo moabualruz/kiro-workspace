@@ -5,7 +5,6 @@
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 
 /// Type of correction source
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

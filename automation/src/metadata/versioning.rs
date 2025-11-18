@@ -70,8 +70,6 @@ impl MetadataVersion {
         })
     }
 
-
-
     /// Check if this version is compatible with another
     pub fn is_compatible_with(&self, other: &MetadataVersion) -> bool {
         self.major == other.major

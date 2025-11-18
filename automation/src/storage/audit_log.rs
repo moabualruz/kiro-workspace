@@ -3,6 +3,8 @@
 //! Provides append-only audit logging for compliance and traceability.
 //! Logs all operations with timestamps, actors, and before/after state.
 
+#![allow(dead_code)]
+
 use crate::storage::{FileSystem, StorageError, StorageResult};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -83,7 +85,7 @@ impl AuditEntry {
 }
 
 /// Audit log filter
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, Default)]
 pub struct AuditLogFilter {
     /// Filter by actor
     pub actor: Option<String>,
@@ -97,19 +99,6 @@ pub struct AuditLogFilter {
     pub start_time: Option<DateTime<Utc>>,
     /// End time
     pub end_time: Option<DateTime<Utc>>,
-}
-
-impl Default for AuditLogFilter {
-    fn default() -> Self {
-        AuditLogFilter {
-            actor: None,
-            operation: None,
-            resource: None,
-            result: None,
-            start_time: None,
-            end_time: None,
-        }
-    }
 }
 
 /// Audit log storage

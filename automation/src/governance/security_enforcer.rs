@@ -356,22 +356,22 @@ impl SecurityEnforcer {
         for violation in violations {
             by_constraint
                 .entry(violation.constraint_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.clone());
 
             by_severity
                 .entry(format!("{:?}", violation.severity))
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.clone());
 
             by_location
                 .entry(violation.location.file.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.clone());
 
             by_type
                 .entry(violation.violation_type.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.clone());
         }
 

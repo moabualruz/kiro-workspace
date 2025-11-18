@@ -344,10 +344,10 @@ impl AlertManager {
         let alert_id = alert.alert_id.clone();
 
         // Check throttling
-        if self.throttling.enabled {
-            if !self.should_deliver(&resource, severity) {
-                return Err("Alert throttled".to_string());
-            }
+        if self.throttling.enabled
+            && !self.should_deliver(&resource, severity)
+        {
+            return Err("Alert throttled".to_string());
         }
 
         // Deliver to channels
@@ -419,7 +419,7 @@ impl AlertManager {
     }
 
     /// Check if alert should be delivered based on throttling
-    fn should_deliver(&self, resource: &str, severity: AlertSeverity) -> bool {
+    fn should_deliver(&self, resource: &str, _severity: AlertSeverity) -> bool {
         // Check minimum interval
         if let Some(last_time) = self.last_delivery_time.get(resource) {
             if let Ok(elapsed) = last_time.elapsed() {

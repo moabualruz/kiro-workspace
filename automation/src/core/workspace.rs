@@ -2,6 +2,8 @@
 //!
 //! Defines the Workspace trait and related types for workspace identity and behavior.
 
+#![allow(dead_code)]
+
 use crate::core::entity::Entity;
 use crate::core::error::CoreResult;
 use serde::{Deserialize, Serialize};
@@ -547,7 +549,7 @@ impl AccessControlManager {
     pub fn add_permission(&mut self, role: WorkspaceRole, action: impl Into<String>) {
         self.permissions
             .entry(role)
-            .or_insert_with(HashSet::new)
+            .or_default()
             .insert(action.into());
     }
 

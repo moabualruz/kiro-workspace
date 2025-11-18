@@ -1,5 +1,5 @@
-use workspace_tools::learning::prelude::*;
 use chrono::Utc;
+use workspace_tools::learning::prelude::*;
 
 // ============================================================================
 // PATTERN EXTRACTION INTEGRATION TESTS
@@ -453,26 +453,30 @@ fn test_approval_workflow_multiple_approvers() {
     manager.create_approval_request(request).unwrap();
 
     // First approval from Architect
-    manager.process_decision(
-        "approval-1",
-        ApprovalRole::Architect,
-        "alice".to_string(),
-        ApprovalDecision::Approve,
-        "Good improvement".to_string(),
-        None,
-        Utc::now().to_rfc3339(),
-    ).unwrap();
+    manager
+        .process_decision(
+            "approval-1",
+            ApprovalRole::Architect,
+            "alice".to_string(),
+            ApprovalDecision::Approve,
+            "Good improvement".to_string(),
+            None,
+            Utc::now().to_rfc3339(),
+        )
+        .unwrap();
 
     // Second approval from Developer
-    manager.process_decision(
-        "approval-1",
-        ApprovalRole::Developer,
-        "bob".to_string(),
-        ApprovalDecision::Approve,
-        "Looks good".to_string(),
-        None,
-        Utc::now().to_rfc3339(),
-    ).unwrap();
+    manager
+        .process_decision(
+            "approval-1",
+            ApprovalRole::Developer,
+            "bob".to_string(),
+            ApprovalDecision::Approve,
+            "Looks good".to_string(),
+            None,
+            Utc::now().to_rfc3339(),
+        )
+        .unwrap();
 
     let stats = manager.get_statistics();
     assert_eq!(stats.total, 1);
@@ -494,15 +498,17 @@ fn test_approval_workflow_rejection() {
 
     manager.create_approval_request(request).unwrap();
 
-    manager.process_decision(
-        "approval-1",
-        ApprovalRole::Architect,
-        "alice".to_string(),
-        ApprovalDecision::Reject,
-        "Needs more analysis".to_string(),
-        None,
-        Utc::now().to_rfc3339(),
-    ).unwrap();
+    manager
+        .process_decision(
+            "approval-1",
+            ApprovalRole::Architect,
+            "alice".to_string(),
+            ApprovalDecision::Reject,
+            "Needs more analysis".to_string(),
+            None,
+            Utc::now().to_rfc3339(),
+        )
+        .unwrap();
 
     let stats = manager.get_statistics();
     assert_eq!(stats.rejected, 1);
@@ -526,15 +532,17 @@ fn test_approval_workflow_status_tracking() {
     let status = manager.get_approval_status("approval-1").unwrap();
     assert_eq!(status, LearningApprovalStatus::Pending);
 
-    manager.process_decision(
-        "approval-1",
-        ApprovalRole::Architect,
-        "alice".to_string(),
-        ApprovalDecision::Approve,
-        "Approved".to_string(),
-        None,
-        Utc::now().to_rfc3339(),
-    ).unwrap();
+    manager
+        .process_decision(
+            "approval-1",
+            ApprovalRole::Architect,
+            "alice".to_string(),
+            ApprovalDecision::Approve,
+            "Approved".to_string(),
+            None,
+            Utc::now().to_rfc3339(),
+        )
+        .unwrap();
 
     let status = manager.get_approval_status("approval-1").unwrap();
     assert_eq!(status, LearningApprovalStatus::Approved);
@@ -839,15 +847,17 @@ fn test_learning_workflow_with_rejection() {
 
     // Record rejection
     for proposal in &proposals {
-        manager.process_decision(
-            &format!("approval-{}", proposal.id),
-            ApprovalRole::Architect,
-            "alice".to_string(),
-            ApprovalDecision::Reject,
-            "Needs more analysis".to_string(),
-            None,
-            Utc::now().to_rfc3339(),
-        ).unwrap();
+        manager
+            .process_decision(
+                &format!("approval-{}", proposal.id),
+                ApprovalRole::Architect,
+                "alice".to_string(),
+                ApprovalDecision::Reject,
+                "Needs more analysis".to_string(),
+                None,
+                Utc::now().to_rfc3339(),
+            )
+            .unwrap();
     }
 
     // Verify rejections
@@ -892,40 +902,41 @@ fn test_learning_workflow_with_mixed_decisions() {
     let mut manager = LearningApprovalManager::new();
 
     for proposal in &proposals {
-        let request = LearningApprovalRequest::new(
-            format!("approval-{}", proposal.id),
-            ProposalType::Rule,
+        manager.create_rule_approval_request(
             proposal.id.clone(),
-            proposal.description.clone(),
+            proposal.change_description.clone(),
             proposal.rationale.clone(),
-            proposal.affected_projects.clone(),
-        );
-
-        manager.create_approval_request(request).unwrap();
+            proposal.confidence,
+            Utc::now().to_rfc3339(),
+        ).unwrap();
     }
 
     // Record mixed decisions
     for (i, proposal) in proposals.iter().enumerate() {
         if i % 2 == 0 {
-            manager.process_decision(
-                &format!("approval-{}", proposal.id),
-                ApprovalRole::Architect,
-                "alice".to_string(),
-                ApprovalDecision::Approve,
-                "Good improvement".to_string(),
-                None,
-                Utc::now().to_rfc3339(),
-            ).unwrap();
+            manager
+                .process_decision(
+                    &format!("approval-{}", proposal.id),
+                    ApprovalRole::Architect,
+                    "alice".to_string(),
+                    ApprovalDecision::Approve,
+                    "Good improvement".to_string(),
+                    None,
+                    Utc::now().to_rfc3339(),
+                )
+                .unwrap();
         } else {
-            manager.process_decision(
-                &format!("approval-{}", proposal.id),
-                ApprovalRole::Architect,
-                "alice".to_string(),
-                ApprovalDecision::Reject,
-                "Needs revision".to_string(),
-                None,
-                Utc::now().to_rfc3339(),
-            ).unwrap();
+            manager
+                .process_decision(
+                    &format!("approval-{}", proposal.id),
+                    ApprovalRole::Architect,
+                    "alice".to_string(),
+                    ApprovalDecision::Reject,
+                    "Needs revision".to_string(),
+                    None,
+                    Utc::now().to_rfc3339(),
+                )
+                .unwrap();
         }
     }
 

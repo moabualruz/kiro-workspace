@@ -32,8 +32,6 @@ impl SemanticVersion {
         })
     }
 
-
-
     /// Check if this version is compatible with a requirement
     pub fn is_compatible_with(&self, requirement: &str) -> Result<bool> {
         // Parse requirement like ">= 1.0.0", "^1.0.0", "~1.2.0"

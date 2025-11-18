@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 use super::recovery::Snapshot;
-use super::snapshot_validation::{SnapshotValidationResult, SnapshotValidator};
+use super::snapshot_validation::SnapshotValidator;
 
 /// Rollback operation
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -422,7 +422,7 @@ impl SnapshotRollbackExecutor {
     pub fn execute_operation(
         &mut self,
         operation_id: &str,
-        approved_by: String,
+        _approved_by: String,
     ) -> WorkflowResult<RollbackResult> {
         let mut operation = self
             .pending_operations
@@ -499,7 +499,7 @@ impl Default for SnapshotRollbackExecutor {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workflow::WorkflowPhase;
+
 
     #[test]
     fn test_rollback_operation() {

@@ -512,6 +512,7 @@ impl ConsistencyValidator {
 /// Health check engine
 pub struct HealthCheckEngine {
     /// Engine version
+    #[allow(dead_code)]
     version: String,
 }
 

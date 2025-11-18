@@ -213,7 +213,7 @@ impl AuditTrail {
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
             std::fs::create_dir_all(parent)
-                .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
+                .map_err(crate::metadata::error::MetadataError::Io)?;
         }
 
         // Load existing entries
@@ -222,11 +222,11 @@ impl AuditTrail {
 
         if path.exists() {
             let file = std::fs::File::open(&path)
-                .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
+                .map_err(crate::metadata::error::MetadataError::Io)?;
 
             let reader = BufReader::new(file);
             for line in reader.lines() {
-                let line = line.map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
+                let line = line.map_err(crate::metadata::error::MetadataError::Io)?;
 
                 if let Ok(entry) = serde_json::from_str::<AuditEntry>(&line) {
                     next_id = next_id.max(entry.id + 1);
@@ -252,7 +252,7 @@ impl AuditTrail {
             .create(true)
             .append(true)
             .open(&self.path)
-            .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
+            .map_err(crate::metadata::error::MetadataError::Io)?;
 
         let line = serde_json::to_string(&entry).map_err(|e| {
             crate::metadata::error::MetadataError::serialization(format!(
@@ -261,7 +261,7 @@ impl AuditTrail {
             ))
         })?;
 
-        writeln!(file, "{}", line).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
+        writeln!(file, "{}", line).map_err(crate::metadata::error::MetadataError::Io)?;
 
         // Add to in-memory cache
         self.entries.push(entry);
@@ -326,7 +326,7 @@ impl AuditTrail {
 
         // Truncate file
         std::fs::File::create(&self.path)
-            .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
+            .map_err(crate::metadata::error::MetadataError::Io)?;
 
         Ok(())
     }

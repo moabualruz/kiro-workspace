@@ -1,3 +1,5 @@
+#![allow(clippy::manual_clamp)]
+
 //! Domain Discovery Mode
 //!
 //! Implements interactive domain discovery sessions for extracting domain models,

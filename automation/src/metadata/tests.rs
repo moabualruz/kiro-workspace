@@ -645,7 +645,6 @@ mod conflict_resolution_tests {
 #[cfg(test)]
 mod metadata_validation_tests {
     use crate::core::workspace::WorkspaceIdentity;
-    use crate::metadata::prelude::*;
     use crate::metadata::schema::{
         ApiMetadata, EntityMetadata, EventMetadata, FieldMetadata, IntegrationMetadata,
         IpBoundaryConfig, LearningConfig, LicensingConfig, NamespaceConfig, ProjectMetadataSchema,
