@@ -1,0 +1,14 @@
+# Clippy configuration for workspace-tools
+# See: https://doc.rust-lang.org/clippy/configuration.html
+
+# Cognitive complexity threshold
+# Functions with higher complexity will trigger warnings
+cognitive-complexity-threshold = 30
+
+# Maximum number of function arguments
+# Functions with more arguments will trigger warnings
+too-many-arguments-threshold = 8
+
+# Valid identifiers for documentation comments
+# These won't trigger warnings about unknown identifiers
+doc-valid-idents = ["WST", "CLI", "API", "JSON", "YAML", "TOML", "BPMN", "UUID", "SHA", "MD5"]

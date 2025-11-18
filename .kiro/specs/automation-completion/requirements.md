@@ -1,421 +1,262 @@
-# Automation Completion — Requirements Specification
+# Automation Completion — Project-Level Requirements
 
 ## Introduction
 
-This specification defines the requirements for completing the automation project by implementing the missing critical features and fixing build issues. The automation project is ~85% complete with core infrastructure, code generation, and CLI commands working. This spec focuses on the remaining 15% needed to make the system production-ready.
+This document defines the high-level project requirements for completing the workspace automation tool to production readiness. Detailed requirements are organized hierarchically by milestone and feature in the `milestones/` directory.
+
+**Discovery Reference**: See `context/discovery.md` for problem space analysis
+**Competitive Analysis**: See `context/competitive-analysis.md` for market positioning
 
 ## Glossary
 
-- **AutoHelper**: The workspace automation tool (CLI and system) implemented in `/automation/` folder
-- **LLM Mode**: Optional local LLM refinement of generated code
+- **AutoHelper**: The workspace automation tool implemented in `/automation/` folder
+- **Milestone**: A major release with specific features and deliverables (M1-M7)
+- **Feature**: A cohesive set of requirements delivering specific user value
+- **EARS**: Easy Approach to Requirements Syntax (WHEN/WHILE/WHERE/IF-THEN patterns)
+- **Build Stability**: The system's ability to compile and run without errors
 - **AI-Automation Protocol**: Structured communication between AI and Automation components
-- **Learning System**: Process of analyzing projects to extract patterns and improve templates
-- **Standards System**: Dynamic loading and enforcement of workspace coding standards
-- **Build Errors**: Compilation failures preventing the project from building
-- **Regression Testing**: Snapshot-based testing system for CLI tool
-- **Enterprise Features**: Optional advanced features for enterprise deployments
-- **Workspace Population**: Optional resources for workspace setup
+- **LLM Integration**: Local Large Language Model integration for code refinement
+- **Learning System**: Pattern extraction and improvement proposal system
+- **Standards System**: Coding standards validation and enforcement system
+- **Regression Testing**: Snapshot-based testing for detecting changes
+- **CLI Commands**: Command-line interface for user interaction
+- **Enterprise Features**: Advanced features for enterprise deployments
 
-## Current Status
+## Project-Level Requirements
 
-**Overall Completion**: 85%
+### Requirement P-1: Production Readiness
 
-**Implemented**:
-- ✅ Core infrastructure (95%)
-- ✅ Code generation (90%)
-- ✅ CLI commands (85%)
-- ✅ Dataset builder (100%)
-- ✅ Governance (95%)
-- ✅ Workflow engine (95%)
-
-**Partially Implemented**:
-- ⚠️ AI integration (50%)
-- ⚠️ Learning system (80%)
-- ⚠️ Standards system (30%)
-- ⚠️ Regression testing (30%)
-
-**Not Implemented**:
-- ❌ Enterprise features (0%)
-- ❌ Workspace population (0%)
-
-**Build Status**: FAILING (13 errors, 27 warnings - all fixable)
-
----
-
-## Core Requirements
-
-### Requirement 1: Fix Build Errors
-
-**User Story**: As a developer, I want the project to build successfully so that I can run tests and use the automation tool.
+**User Story**: As a project owner, I want the automation tool to be production-ready so that I can deploy it to users.
 
 **Acceptance Criteria**:
 
-1. WHEN running `cargo build`, THE build SHALL complete successfully with 0 errors
-2. WHEN running `cargo build`, THE build SHALL complete with 0 warnings
-3. WHEN running `cargo test`, ALL tests SHALL pass
-4. WHEN running `cargo clippy`, THERE SHALL be 0 warnings
-5. THE project SHALL compile on Windows, macOS, and Linux
+1. **REQ-P-1.1**: WHEN the system is deployed, THE system SHALL have 0 critical bugs
+   - Priority: Must Have
+   - Rationale: Production systems must be stable
+   - Competitive Impact: Matches competitor baseline
 
-**Details**:
+2. **REQ-P-1.2**: WHEN the system is deployed, THE system SHALL have comprehensive documentation
+   - Priority: Must Have
+   - Rationale: Users need guidance to adopt the system
+   - Competitive Impact: Matches competitor standards
 
-**Error 1-2**: Missing `HashMap` import in `src/metadata/backup_scheduler.rs`
-- Add `use std::collections::HashMap;` at line 8
+3. **REQ-P-1.3**: WHEN the system is deployed, THE system SHALL support all 7 milestones
+   - Priority: Must Have
+   - Rationale: All planned features must be complete
+   - Competitive Impact: Exceeds competitors with learning capabilities
 
-**Error 3-6**: Missing imports in `src/learning/pattern_analyzer.rs`
-- Replace `use crate::core::prelude::*;` with `use crate::core::{WorkspaceIdentity, WorkspaceType, Project};`
+4. **REQ-P-1.4**: WHERE the system is deployed, THE system SHALL maintain backward compatibility
+   - Priority: Should Have
+   - Rationale: Existing users should not be disrupted
+   - Competitive Impact: Matches competitor standards
 
-**Error 7-8**: Missing imports in `src/learning/template_optimizer.rs`
-- Replace `use crate::core::prelude::*;` with `use crate::core::{WorkspaceIdentity};`
+### Requirement P-2: Multi-Language Support
 
-**Error 9-10**: Missing imports in `src/learning/boilerplate_improver.rs`
-- Replace `use crate::core::prelude::*;` with `use crate::core::{WorkspaceIdentity};`
-
-**Error 11**: Missing `testing` feature in `Cargo.toml`
-- Add `[features]` section with `testing = []`
-
-**Warnings**: Remove unused imports and fix ambiguous glob re-exports
-
----
-
-### Requirement 2: Implement AI-Automation Communication Protocol
-
-**User Story**: As a developer, I want AI and Automation components to communicate through a structured protocol so that they can collaborate effectively on code generation.
+**User Story**: As a developer, I want the automation tool to support multiple programming languages so that I can use it across diverse projects.
 
 **Acceptance Criteria**:
 
-1. THE system SHALL define a structured message format for AI-Automation communication
-2. THE system SHALL support request/response message types for each workflow phase
-3. THE system SHALL include confidence scoring in AI responses
-4. THE system SHALL support disagreement resolution between AI and Automation
-5. THE system SHALL log all AI-Automation interactions for debugging
-6. THE system SHALL validate all messages against a schema
-7. THE system SHALL support timeout handling for AI requests
-8. THE system SHALL support fallback behavior when AI is unavailable
+1. **REQ-P-2.1**: WHEN code is generated, THE system SHALL support TypeScript, Python, Rust, Go, Kotlin, Java, and PHP
+   - Priority: Must Have
+   - Rationale: Enterprise teams use diverse tech stacks
+   - Competitive Impact: Exceeds most competitors (single-language focus)
 
-**Message Types**:
+2. **REQ-P-2.2**: WHERE a language is supported, THE system SHALL apply language-specific standards
+   - Priority: Must Have
+   - Rationale: Each language has different conventions
+   - Competitive Impact: Exceeds competitors with governance
 
-- `AnalysisRequest` / `AnalysisResponse`
-- `ClarificationRequest` / `ClarificationResponse`
-- `RefinementRequest` / `RefinementResponse`
-- `ValidationRequest` / `ValidationResponse`
-- `DisagreementNotification`
-- `ConfidenceScore`
+3. **REQ-P-2.3**: WHEN code is generated in a new language, THE system SHALL maintain consistency with existing patterns
+   - Priority: Should Have
+   - Rationale: Cross-language consistency improves quality
+   - Competitive Impact: Unique to our metadata-driven approach
 
----
+### Requirement P-3: Enterprise Governance
 
-### Requirement 3: Implement LLM Integration
-
-**User Story**: As a developer, I want optional local LLM refinement of generated code so that I can improve code quality with AI assistance.
+**User Story**: As a workspace administrator, I want the system to enforce enterprise governance so that I can maintain compliance and standards.
 
 **Acceptance Criteria**:
 
-1. THE system SHALL support local LLM execution after static generation completes
-2. THE system SHALL NOT execute LLM before static generation completes
-3. THE system SHALL validate LLM output against static generation results
-4. THE system SHALL require explicit developer request to enable LLM mode
-5. THE system SHALL support LLM execution order enforcement
-6. THE system SHALL handle LLM unavailability gracefully
-7. THE system SHALL log all LLM interactions
-8. THE system SHALL support LLM output validation and correction
+1. **REQ-P-3.1**: WHEN code is generated, THE system SHALL validate against configured standards
+   - Priority: Must Have
+   - Rationale: Enterprise requires standards enforcement
+   - Competitive Impact: Few competitors have this
 
-**LLM Execution Order**:
+2. **REQ-P-3.2**: WHERE standards violations occur, THE system SHALL block generation until resolved
+   - Priority: Must Have
+   - Rationale: Prevents non-compliant code from being generated
+   - Competitive Impact: Exceeds competitors
 
-1. Static generation completes successfully
-2. Validation passes
-3. Developer approves changes
-4. LLM mode is explicitly requested
-5. LLM refinement executes
-6. LLM output is validated
-7. Final code is written
+3. **REQ-P-3.3**: WHILE the system operates, THE system SHALL maintain complete audit trails
+   - Priority: Must Have
+   - Rationale: Compliance requires audit trails
+   - Competitive Impact: Exceeds competitors
 
----
+4. **REQ-P-3.4**: IF a user requests an exception, THEN THE system SHALL route to administrator approval
+   - Priority: Should Have
+   - Rationale: Controlled exceptions maintain governance
+   - Competitive Impact: Unique governance approach
 
-### Requirement 4: Complete Learning System
+### Requirement P-4: Learning and Evolution
 
-**User Story**: As a workspace administrator, I want the learning system to complete its workflow so that workspace improvements are properly reviewed and applied.
-
-**Acceptance Criteria**:
-
-1. THE system SHALL present learning results to developers for review
-2. THE system SHALL require explicit approval before applying learning changes
-3. THE system SHALL apply approved learning changes to templates and boilerplates
-4. THE system SHALL update workspace rules based on learning results
-5. THE system SHALL track learning history and changes
-6. THE system SHALL support rolling back learning changes
-7. THE system SHALL document all learning decisions
-8. THE system SHALL prevent auto-updates without approval
-
-**Learning Workflow**:
-
-1. Pattern analysis completes
-2. Improvements are proposed
-3. Improvements are presented to developers
-4. Developers review and approve/reject
-5. Approved changes are applied
-6. Templates/boilerplates are updated
-7. Workspace rules are updated
-8. Changes are documented
-
----
-
-### Requirement 5: Complete Regression Testing System
-
-**User Story**: As a developer, I want comprehensive snapshot-based testing so that I can detect regressions in the CLI tool.
+**User Story**: As a workspace administrator, I want the system to learn from generated code so that it continuously improves.
 
 **Acceptance Criteria**:
 
-1. WHEN tests run, THE system SHALL capture file system snapshots
-2. WHEN tests run, THE system SHALL validate file formats (JSON, YAML)
-3. WHEN snapshots differ, THE system SHALL generate clear diff reports
-4. WHEN snapshots are approved, THE system SHALL update approved baselines
-5. THE system SHALL integrate with CI/CD pipelines
-6. THE system SHALL support selective test execution
-7. THE system SHALL provide approval workflow for snapshot changes
-8. THE system SHALL maintain snapshot history
+1. **REQ-P-4.1**: WHEN code is generated, THE system SHALL extract patterns automatically
+   - Priority: Must Have
+   - Rationale: Enables continuous improvement
+   - Competitive Impact: Unique capability (no competitor has this)
 
-**Phases**:
+2. **REQ-P-4.2**: WHERE patterns are extracted, THE system SHALL propose improvements
+   - Priority: Must Have
+   - Rationale: Enables workspace-specific optimization
+   - Competitive Impact: Unique capability
 
-- Phase 1 (COMPLETE): Snapshot capture for CLI output
-- Phase 2 (PENDING): File system snapshots and validation
-- Phase 3 (PENDING): Approval workflow and CI/CD integration
+3. **REQ-P-4.3**: WHEN an improvement is proposed, THE system SHALL present to administrator for approval
+   - Priority: Must Have
+   - Rationale: Ensures human oversight
+   - Competitive Impact: Unique governance approach
 
----
+4. **REQ-P-4.4**: IF an improvement is approved, THEN THE system SHALL apply to boilerplates and templates
+   - Priority: Must Have
+   - Rationale: Improvements benefit all future generations
+   - Competitive Impact: Unique capability
 
-### Requirement 6: Enable Standards System
+### Requirement P-5: AI-Augmented Generation
 
-**User Story**: As a workspace administrator, I want to enforce coding standards across all projects so that code quality is consistent.
-
-**Acceptance Criteria**:
-
-1. THE system SHALL load standards from workspace configuration
-2. THE system SHALL validate code against standards
-3. THE system SHALL enforce standards during generation
-4. THE system SHALL provide standards commands for developers
-5. THE system SHALL support standards versioning
-6. THE system SHALL support standards inheritance
-7. THE system SHALL provide clear violation reporting
-8. THE system SHALL support standards customization per project
-
-**Standards Commands**:
-
-- `wst standards list` - List all standards
-- `wst standards validate` - Validate code against standards
-- `wst standards enforce` - Enforce standards on project
-- `wst standards show` - Show specific standard details
-- `wst standards update` - Update standards
-
----
-
-### Requirement 7: Complete CLI Commands
-
-**User Story**: As a developer, I want all CLI commands to be fully implemented so that I can use the automation tool effectively.
+**User Story**: As a developer, I want the system to optionally use AI to improve generated code so that I can get higher quality output.
 
 **Acceptance Criteria**:
 
-1. THE system SHALL implement interactive project creation
-2. THE system SHALL implement interactive entity addition
-3. THE system SHALL implement generation with approval workflow
-4. THE system SHALL implement spec review workflow
-5. THE system SHALL implement learning review workflow
-6. THE system SHALL implement consistency checking
-7. THE system SHALL implement standards validation
-8. THE system SHALL provide clear help and documentation for all commands
+1. **REQ-P-5.1**: WHEN code is generated, THE system SHALL support optional LLM refinement
+   - Priority: Should Have
+   - Rationale: AI can improve code quality
+   - Competitive Impact: Unique structured AI integration
 
-**Missing Commands**:
+2. **REQ-P-5.2**: WHERE LLM is used, THE system SHALL validate output against requirements
+   - Priority: Must Have
+   - Rationale: Ensures LLM doesn't break requirements
+   - Competitive Impact: Better quality assurance than competitors
 
-- `wst project create` (interactive)
-- `wst entity add` (interactive)
-- `wst generate` (with approval)
-- `wst spec review`
-- `wst learning review`
-- `wst consistency check`
-- `wst standards` (enable disabled commands)
+3. **REQ-P-5.3**: IF LLM fails, THEN THE system SHALL fall back to static generation
+   - Priority: Must Have
+   - Rationale: System must work without AI
+   - Competitive Impact: More resilient than AI-dependent competitors
 
----
+4. **REQ-P-5.4**: WHILE LLM processes, THE system SHALL provide progress feedback
+   - Priority: Should Have
+   - Rationale: Improves user experience
+   - Competitive Impact: Matches competitor UX
 
-### Requirement 8: Business Document Collection
+### Requirement P-6: Quality Assurance
 
-**User Story**: As a developer, I want to provide business documents during project creation so that the system can use them for context during generation.
-
-**Acceptance Criteria**:
-
-1. THE system SHALL collect business documents during project creation
-2. THE system SHALL store documents in project context
-3. THE system SHALL reference documents during generation
-4. THE system SHALL validate document formats
-5. THE system SHALL support multiple document types (diagrams, ERDs, samples, specs)
-6. THE system SHALL make documents available to AI components
-7. THE system SHALL track document versions
-8. THE system SHALL support document updates
-
-**Document Types**:
-
-- Product requirements documents
-- Business process diagrams
-- Entity-relationship diagrams (ERDs)
-- Data samples
-- API specifications
-- Compliance documents
-
----
-
-### Requirement 9: Implement Enterprise Features (Optional)
-
-**User Story**: As an enterprise user, I want advanced features for enterprise deployments so that I can use the automation tool in large organizations.
+**User Story**: As a developer, I want comprehensive testing so that I can trust the generated code.
 
 **Acceptance Criteria**:
 
-1. THE system SHALL provide Spring Boot 3.4 + Kotlin 2.0 boilerplate
-2. THE system SHALL provide Flutter 3.24 + Dart 3.5 boilerplate
-3. THE system SHALL provide multi-tenant PostgreSQL 16 patterns
-4. THE system SHALL provide healthcare interoperability (FHIR) patterns
-5. THE system SHALL provide BPM & workflow engine patterns
-6. THE system SHALL provide observability stack patterns
-7. THE system SHALL provide MinIO object storage patterns
-8. THE system SHALL provide Kafka event-driven patterns
-9. THE system SHALL provide Ansible provisioning patterns
-10. THE system SHALL provide white-labeling patterns
-11. THE system SHALL provide workflow & UI schemas
-12. THE system SHALL provide microservices communication patterns
-13. THE system SHALL provide compliance checklists
+1. **REQ-P-6.1**: WHEN code is generated, THE system SHALL create snapshots for regression detection
+   - Priority: Must Have
+   - Rationale: Catches unintended changes
+   - Competitive Impact: Matches competitor capabilities
 
-**Status**: Optional feature, not required for MVP
+2. **REQ-P-6.2**: WHERE snapshots are compared, THE system SHALL normalize differences
+   - Priority: Must Have
+   - Rationale: Reduces false positives
+   - Competitive Impact: Exceeds some competitors
 
----
+3. **REQ-P-6.3**: WHEN tests are run, THE system SHALL achieve >80% code coverage
+   - Priority: Must Have
+   - Rationale: Quality assurance requirement
+   - Competitive Impact: Matches competitor standards
 
-### Requirement 10: Implement Workspace Population (Optional)
+4. **REQ-P-6.4**: WHERE tests fail, THE system SHALL provide clear error messages
+   - Priority: Must Have
+   - Rationale: Enables quick debugging
+   - Competitive Impact: Matches competitor standards
 
-**User Story**: As a workspace administrator, I want comprehensive workspace resources so that developers have everything they need to build projects.
+### Requirement P-7: User Experience
+
+**User Story**: As a developer, I want an intuitive CLI so that I can use the tool effectively.
 
 **Acceptance Criteria**:
 
-1. THE system SHALL provide best practices documentation
-2. THE system SHALL provide backend boilerplates (7 technologies)
-3. THE system SHALL provide frontend boilerplates (3 technologies)
-4. THE system SHALL provide code templates (8+ types)
-5. THE system SHALL provide style guides (9 languages)
-6. THE system SHALL provide knowledge base
-7. THE system SHALL provide offline-first architecture patterns
-8. THE system SHALL provide hexagonal/clean architecture patterns
+1. **REQ-P-7.1**: WHEN a developer runs the CLI, THE system SHALL provide clear help and usage information
+   - Priority: Must Have
+   - Rationale: Improves usability
+   - Competitive Impact: Matches competitor standards
 
-**Status**: Optional feature, not required for MVP
+2. **REQ-P-7.2**: WHERE commands are executed, THE system SHALL support shell completion
+   - Priority: Should Have
+   - Rationale: Improves developer productivity
+   - Competitive Impact: Matches competitor standards
 
----
+3. **REQ-P-7.3**: WHEN a command fails, THE system SHALL provide actionable error messages
+   - Priority: Must Have
+   - Rationale: Enables quick resolution
+   - Competitive Impact: Matches competitor standards
 
-## Implementation Priority
+4. **REQ-P-7.4**: WHERE workflows are interactive, THE system SHALL provide progress feedback
+   - Priority: Should Have
+   - Rationale: Improves user experience
+   - Competitive Impact: Matches competitor standards
 
-### CRITICAL (Blocks Everything)
-1. **Fix Build Errors** (Requirement 1) - 30 minutes
-   - Add missing imports
-   - Add testing feature
-   - Clean up warnings
+## Milestone Overview
 
-### HIGH (Core Functionality)
-2. **AI-Automation Communication Protocol** (Requirement 2) - 1-2 weeks
-   - Define message format
-   - Implement message types
-   - Implement validation
+### M1: Build Stability (Weeks 1-2)
+**Goal**: Fix all compilation errors and warnings
+**Strategic Value**: Table stakes - enables all other work
+**Detailed Requirements**: See `milestones/m1-build-stability/requirements.md`
 
-3. **LLM Integration** (Requirement 3) - 1-2 weeks
-   - Implement LLM client
-   - Implement execution order enforcement
-   - Implement output validation
+### M2: AI Integration (Weeks 1-2)
+**Goal**: Implement AI-Automation communication protocol
+**Strategic Value**: Unique structured AI integration
+**Detailed Requirements**: See `milestones/m2-ai-integration/requirements.md`
 
-4. **Complete Learning System** (Requirement 4) - 1 week
-   - Implement approval workflow
-   - Implement change application
-   - Implement history tracking
+### M3: Learning System (Weeks 3-4)
+**Goal**: Complete pattern extraction and improvement proposals
+**Strategic Value**: Core differentiator (unique capability)
+**Detailed Requirements**: See `milestones/m3-learning-system/requirements.md`
 
-### MEDIUM (Important Features)
-5. **Complete Regression Testing** (Requirement 5) - 1-2 weeks
-   - Implement file system snapshots
-   - Implement approval workflow
-   - Implement CI/CD integration
+### M4: Standards System (Weeks 3-4)
+**Goal**: Enable standards validation and enforcement
+**Strategic Value**: Enterprise market requirement
+**Detailed Requirements**: See `milestones/m4-standards-system/requirements.md`
 
-6. **Enable Standards System** (Requirement 6) - 1 week
-   - Enable standards commands
-   - Implement validation
-   - Implement enforcement
+### M5: Regression Testing (Weeks 5-6)
+**Goal**: Complete snapshot-based testing system
+**Strategic Value**: Quality assurance
+**Detailed Requirements**: See `milestones/m5-regression-testing/requirements.md`
 
-7. **Complete CLI Commands** (Requirement 7) - 1-2 weeks
-   - Implement interactive prompts
-   - Implement approval workflows
-   - Implement review workflows
+### M6: CLI Enhancement (Weeks 5-6)
+**Goal**: Complete all CLI commands and workflows
+**Strategic Value**: User experience
+**Detailed Requirements**: See `milestones/m6-cli-enhancement/requirements.md`
 
-8. **Business Document Collection** (Requirement 8) - 1 week
-   - Implement document collection
-   - Implement document storage
-   - Implement document reference
+### M7: Enterprise Features (Weeks 7-8)
+**Goal**: Add advanced features for enterprise deployments
+**Strategic Value**: Market expansion
+**Detailed Requirements**: See `milestones/m7-enterprise-features/requirements.md`
 
-### LOW (Optional)
-9. **Enterprise Features** (Requirement 9) - 4-6 weeks
-10. **Workspace Population** (Requirement 10) - 4-6 weeks
+## Traceability
 
----
+**Discovery Reference**: All project requirements trace to discovery findings in `context/discovery.md`
+**Competitive Context**: All project requirements include competitive positioning from `context/competitive-analysis.md`
+**Milestone Requirements**: Each milestone has detailed requirements in `milestones/[milestone-name]/requirements.md`
+**Feature Requirements**: Each feature has detailed requirements in `milestones/[milestone-name]/features/[feature-name]/requirements.md`
 
-## Success Criteria
+## Summary
 
-### Build Success
-- ✅ `cargo build` succeeds with 0 errors
-- ✅ `cargo test` passes all tests
-- ✅ `cargo clippy` has 0 warnings
+This project-level requirements document provides the high-level strategic requirements for the automation completion project. Detailed requirements are organized hierarchically:
 
-### AI Integration Success
-- ✅ AI-Automation protocol defined and implemented
-- ✅ LLM integration working
-- ✅ Execution order enforced
-- ✅ Output validation working
+- **Project Level** (this document): Strategic requirements
+- **Milestone Level**: `milestones/[milestone-name]/requirements.md` - Release-specific requirements
+- **Feature Level**: `milestones/[milestone-name]/features/[feature-name]/requirements.md` - Feature-specific requirements
 
-### Learning System Success
-- ✅ Approval workflow implemented
-- ✅ Change application working
-- ✅ History tracking working
-- ✅ Rollback support working
-
-### Regression Testing Success
-- ✅ File system snapshots working
-- ✅ Approval workflow working
-- ✅ CI/CD integration working
-- ✅ < 10% performance overhead
-
-### Standards System Success
-- ✅ Standards commands enabled
-- ✅ Validation working
-- ✅ Enforcement working
-- ✅ Clear violation reporting
-
-### CLI Commands Success
-- ✅ All commands implemented
-- ✅ Interactive prompts working
-- ✅ Approval workflows working
-- ✅ Help documentation complete
+All requirements follow EARS patterns and include competitive context for strategic decision-making.
 
 ---
 
-## Timeline
-
-**Week 1**: Fix build + AI-Automation protocol
-**Week 2-3**: LLM integration + Learning system
-**Week 4**: Regression testing completion
-**Week 5**: Standards system + CLI commands
-**Week 6**: Business document collection
-**Week 7-12**: Enterprise features (optional)
-
----
-
-## Conclusion
-
-The automation project is 85% complete with core infrastructure, code generation, and CLI commands working. This spec focuses on the remaining 15% needed to make the system production-ready:
-
-1. **Fix build** (30 minutes)
-2. **AI-Automation protocol** (1-2 weeks)
-3. **LLM integration** (1-2 weeks)
-4. **Learning system completion** (1 week)
-5. **Regression testing completion** (1-2 weeks)
-6. **Standards system** (1 week)
-7. **CLI commands completion** (1-2 weeks)
-8. **Business documents** (1 week)
-
-**Total Effort**: 8-12 weeks to complete all critical features
-
-**Optional Features**: Enterprise features and workspace population (4-6 weeks each)
+**Last Updated**: November 18, 2025
+**Status**: Project-Level Requirements Complete
+**Next**: Review milestone-level requirements in `milestones/` directory

@@ -52,6 +52,17 @@ predicates = "3.1"
 insta = { version = "1.34", features = ["yaml", "json", "redactions"] }
 similar = "2.3"
 
+[workspace.lints.rust]
+warnings = "deny"
+unsafe_code = "forbid"
+unused_imports = "deny"
+unused_variables = "deny"
+dead_code = "deny"
+
+[workspace.lints.clippy]
+all = "deny"
+pedantic = "warn"
+
 [profile.release]
 opt-level = 3
 lto = true
