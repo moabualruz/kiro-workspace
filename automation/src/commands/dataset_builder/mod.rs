@@ -86,9 +86,13 @@ pub fn run(
     let mut config = if let Some(config_path) = config_file.as_ref() {
         let path = PathBuf::from(config_path);
         if verbose {
-            println!("{} {}", "Loading configuration from:".bold(), path.display());
+            println!(
+                "{} {}",
+                "Loading configuration from:".bold(),
+                path.display()
+            );
         }
-        
+
         // Load configuration with improved error handling (Requirement 8.5)
         match DatasetConfig::from_file(&path) {
             Ok(cfg) => cfg,
@@ -159,7 +163,7 @@ fn execute(
                 "Warning:".yellow(),
                 scan_result.errors.len()
             );
-            
+
             // Log first few errors for debugging (Requirement 8.5: Add logging for warnings and errors)
             for (i, error) in scan_result.errors.iter().take(3).enumerate() {
                 println!(
@@ -218,13 +222,15 @@ fn execute(
     let entries: Vec<DatasetEntry> = classification_result
         .classified
         .into_iter()
-        .map(|classified| {
-            DatasetEntry::from_classified(classified, config.split_mode)
-        })
+        .map(|classified| DatasetEntry::from_classified(classified, config.split_mode))
         .collect();
 
     if verbose {
-        println!("  {} {} entries generated", "Created".green(), entries.len());
+        println!(
+            "  {} {} entries generated",
+            "Created".green(),
+            entries.len()
+        );
         println!();
     }
 
@@ -240,7 +246,7 @@ fn execute(
     }
 
     let writer = DatasetWriter::new(output_root.clone(), config.split_mode);
-    
+
     // Write with improved error handling (Requirement 8.5: fail fast with clear messages)
     let write_result = match writer.write_all(entries, &unknown_report) {
         Ok(result) => result,
@@ -261,7 +267,11 @@ fn execute(
         println!(
             "  {} {}",
             "Created".green(),
-            write_result.report_path.file_name().unwrap().to_string_lossy()
+            write_result
+                .report_path
+                .file_name()
+                .unwrap()
+                .to_string_lossy()
         );
         println!();
     }
@@ -283,11 +293,7 @@ fn display_summary(
     println!("{}", "=".repeat(50));
 
     // Entry counts
-    println!(
-        "{} {}",
-        "Total entries:".bold(),
-        write_result.entry_count
-    );
+    println!("{} {}", "Total entries:".bold(), write_result.entry_count);
 
     // Category counts (split mode only)
     if let Some(ref counts) = write_result.category_counts {

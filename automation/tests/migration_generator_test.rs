@@ -2,8 +2,8 @@
 //!
 //! Tests cover migration generation, validation, ordering, and rollback functionality.
 
-use workspace_tools::prelude::*;
 use workspace_tools::core::entity::{Entity, EntityField, FieldType};
+use workspace_tools::prelude::*;
 
 /// Mock entity for testing
 struct MockEntity {
@@ -46,7 +46,10 @@ impl Entity for MockEntity {
         Ok(self.fields.clone())
     }
 
-    fn get_field(&self, name: &str) -> workspace_tools::core::error::CoreResult<Option<EntityField>> {
+    fn get_field(
+        &self,
+        name: &str,
+    ) -> workspace_tools::core::error::CoreResult<Option<EntityField>> {
         Ok(self.fields.iter().find(|f| f.name == name).cloned())
     }
 
@@ -55,15 +58,27 @@ impl Entity for MockEntity {
         Ok(())
     }
 
-    fn relationships(&self) -> workspace_tools::core::error::CoreResult<Vec<workspace_tools::core::entity::EntityRelationship>> {
+    fn relationships(
+        &self,
+    ) -> workspace_tools::core::error::CoreResult<
+        Vec<workspace_tools::core::entity::EntityRelationship>,
+    > {
         Ok(Vec::new())
     }
 
-    fn get_relationship(&self, _name: &str) -> workspace_tools::core::error::CoreResult<Option<workspace_tools::core::entity::EntityRelationship>> {
+    fn get_relationship(
+        &self,
+        _name: &str,
+    ) -> workspace_tools::core::error::CoreResult<
+        Option<workspace_tools::core::entity::EntityRelationship>,
+    > {
         Ok(None)
     }
 
-    fn add_relationship(&mut self, _relationship: workspace_tools::core::entity::EntityRelationship) -> workspace_tools::core::error::CoreResult<()> {
+    fn add_relationship(
+        &mut self,
+        _relationship: workspace_tools::core::entity::EntityRelationship,
+    ) -> workspace_tools::core::error::CoreResult<()> {
         Ok(())
     }
 
@@ -76,11 +91,18 @@ impl Entity for MockEntity {
         Ok(())
     }
 
-    fn get_metadata(&self, _key: &str) -> workspace_tools::core::error::CoreResult<Option<serde_json::Value>> {
+    fn get_metadata(
+        &self,
+        _key: &str,
+    ) -> workspace_tools::core::error::CoreResult<Option<serde_json::Value>> {
         Ok(None)
     }
 
-    fn set_metadata(&mut self, _key: &str, _value: serde_json::Value) -> workspace_tools::core::error::CoreResult<()> {
+    fn set_metadata(
+        &mut self,
+        _key: &str,
+        _value: serde_json::Value,
+    ) -> workspace_tools::core::error::CoreResult<()> {
         Ok(())
     }
 }
@@ -88,7 +110,7 @@ impl Entity for MockEntity {
 #[test]
 fn test_migration_generator_creation() {
     let generator = MigrationGenerator::new();
-    
+
     // Generator should be created successfully
     assert!(true);
 }
@@ -96,7 +118,7 @@ fn test_migration_generator_creation() {
 #[test]
 fn test_migration_config_creation() {
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     assert_eq!(config.entity_name, "User");
     assert_eq!(config.entity_name_plural, "Users");
     assert_eq!(config.table_name, "users");
@@ -164,7 +186,7 @@ fn test_migration_operation_reversibility() {
 #[test]
 fn test_migration_quality_gate_checks_default() {
     let checks = MigrationQualityGateChecks::default();
-    
+
     assert!(!checks.has_valid_syntax);
     assert!(!checks.is_idempotent);
     assert!(!checks.has_rollback);
@@ -179,7 +201,7 @@ fn test_migration_quality_gate_checks_default() {
 #[test]
 fn test_migration_quality_gate_checks_all_pass() {
     let mut checks = MigrationQualityGateChecks::default();
-    
+
     checks.has_valid_syntax = true;
     checks.is_idempotent = true;
     checks.has_rollback = true;
@@ -188,7 +210,7 @@ fn test_migration_quality_gate_checks_all_pass() {
     checks.is_atomic = true;
     checks.includes_constraints = true;
     checks.includes_indexes = true;
-    
+
     assert!(checks.all_pass());
     assert!(checks.failed_checks().is_empty());
 }
@@ -197,7 +219,7 @@ fn test_migration_quality_gate_checks_all_pass() {
 fn test_migration_quality_gate_checks_failed_checks() {
     let checks = MigrationQualityGateChecks::default();
     let failed = checks.failed_checks();
-    
+
     assert_eq!(failed.len(), 8);
     assert!(failed.contains(&"Invalid SQL syntax"));
     assert!(failed.contains(&"Not idempotent"));
@@ -219,7 +241,7 @@ fn test_migration_validator_syntax_valid() {
 fn test_migration_validator_syntax_invalid() {
     let invalid_sql = "SELECT * FROM users";
     assert!(!MigrationValidator::check_syntax(invalid_sql));
-    
+
     let empty_sql = "";
     assert!(!MigrationValidator::check_syntax(empty_sql));
 }
@@ -228,10 +250,10 @@ fn test_migration_validator_syntax_invalid() {
 fn test_migration_validator_idempotency() {
     let idempotent_sql = "CREATE TABLE IF NOT EXISTS users (id UUID PRIMARY KEY);";
     assert!(MigrationValidator::check_idempotency(idempotent_sql));
-    
+
     let idempotent_drop = "DROP TABLE IF EXISTS users;";
     assert!(MigrationValidator::check_idempotency(idempotent_drop));
-    
+
     let non_idempotent_sql = "CREATE TABLE users (id UUID PRIMARY KEY);";
     assert!(!MigrationValidator::check_idempotency(non_idempotent_sql));
 }
@@ -240,10 +262,10 @@ fn test_migration_validator_idempotency() {
 fn test_migration_validator_rollback() {
     let with_rollback = "DROP TABLE IF EXISTS users;";
     assert!(MigrationValidator::check_rollback(with_rollback));
-    
+
     let with_alter = "ALTER TABLE users ADD COLUMN email VARCHAR(255);";
     assert!(MigrationValidator::check_rollback(with_alter));
-    
+
     let without_rollback = "SELECT * FROM users;";
     assert!(!MigrationValidator::check_rollback(without_rollback));
 }
@@ -252,25 +274,27 @@ fn test_migration_validator_rollback() {
 fn test_migration_validator_documentation() {
     let with_comment = "-- Create users table\nCREATE TABLE users (id UUID PRIMARY KEY);";
     assert!(MigrationValidator::check_documentation(with_comment));
-    
+
     let with_block_comment = "/* Create users table */\nCREATE TABLE users (id UUID PRIMARY KEY);";
     assert!(MigrationValidator::check_documentation(with_block_comment));
-    
+
     let without_documentation = "CREATE TABLE users (id UUID PRIMARY KEY);";
-    assert!(!MigrationValidator::check_documentation(without_documentation));
+    assert!(!MigrationValidator::check_documentation(
+        without_documentation
+    ));
 }
 
 #[test]
 fn test_migration_validator_constraints() {
     let with_primary_key = "CREATE TABLE users (id UUID PRIMARY KEY);";
     assert!(MigrationValidator::check_constraints(with_primary_key));
-    
+
     let with_not_null = "CREATE TABLE users (id UUID NOT NULL);";
     assert!(MigrationValidator::check_constraints(with_not_null));
-    
+
     let with_unique = "CREATE TABLE users (email VARCHAR(255) UNIQUE);";
     assert!(MigrationValidator::check_constraints(with_unique));
-    
+
     let without_constraints = "CREATE TABLE users (id VARCHAR(255));";
     assert!(!MigrationValidator::check_constraints(without_constraints));
 }
@@ -279,21 +303,22 @@ fn test_migration_validator_constraints() {
 fn test_migration_validator_indexes() {
     let with_index = "CREATE INDEX idx_users_email ON users (email);";
     assert!(MigrationValidator::check_indexes(with_index));
-    
+
     let with_create_index = "CREATE INDEX idx_users_created_at ON users (created_at);";
     assert!(MigrationValidator::check_indexes(with_create_index));
-    
+
     let without_index = "CREATE TABLE users (id UUID PRIMARY KEY);";
     assert!(!MigrationValidator::check_indexes(without_index));
 }
 
 #[test]
 fn test_migration_validator_full_validation() {
-    let forward_sql = "-- Create users table\nCREATE TABLE IF NOT EXISTS users (id UUID PRIMARY KEY NOT NULL);";
+    let forward_sql =
+        "-- Create users table\nCREATE TABLE IF NOT EXISTS users (id UUID PRIMARY KEY NOT NULL);";
     let rollback_sql = "DROP TABLE IF EXISTS users;";
-    
+
     let checks = MigrationValidator::validate(forward_sql, rollback_sql);
-    
+
     assert!(checks.has_valid_syntax);
     assert!(checks.is_idempotent);
     assert!(checks.has_rollback);
@@ -303,9 +328,8 @@ fn test_migration_validator_full_validation() {
 
 #[test]
 fn test_field_type_mapping_postgresql() {
-    
     let generator = MigrationGenerator::new();
-    
+
     assert_eq!(
         generator.map_field_type("string", DatabaseDialect::PostgreSQL),
         "VARCHAR(255)"
@@ -338,9 +362,8 @@ fn test_field_type_mapping_postgresql() {
 
 #[test]
 fn test_field_type_mapping_mysql() {
-    
     let generator = MigrationGenerator::new();
-    
+
     assert_eq!(
         generator.map_field_type("timestamp", DatabaseDialect::MySQL),
         "DATETIME"
@@ -357,9 +380,8 @@ fn test_field_type_mapping_mysql() {
 
 #[test]
 fn test_field_type_mapping_sqlite() {
-    
     let generator = MigrationGenerator::new();
-    
+
     assert_eq!(
         generator.map_field_type("timestamp", DatabaseDialect::SQLite),
         "DATETIME"
@@ -372,9 +394,8 @@ fn test_field_type_mapping_sqlite() {
 
 #[test]
 fn test_field_type_mapping_sqlserver() {
-    
     let generator = MigrationGenerator::new();
-    
+
     assert_eq!(
         generator.map_field_type("timestamp", DatabaseDialect::SqlServer),
         "DATETIME2"
@@ -387,14 +408,13 @@ fn test_field_type_mapping_sqlserver() {
 
 #[test]
 fn test_migration_generation() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     assert_eq!(migration.operation, MigrationOperation::CreateTable);
     assert!(migration.forward_sql.contains("CREATE TABLE"));
@@ -405,15 +425,14 @@ fn test_migration_generation() {
 
 #[test]
 fn test_migration_generation_with_timestamps() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let mut config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
     config.include_timestamps = true;
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     assert!(migration.forward_sql.contains("created_at"));
     assert!(migration.forward_sql.contains("updated_at"));
@@ -421,29 +440,27 @@ fn test_migration_generation_with_timestamps() {
 
 #[test]
 fn test_migration_generation_with_soft_deletes() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let mut config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
     config.include_soft_deletes = true;
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     assert!(migration.forward_sql.contains("deleted_at"));
 }
 
 #[test]
 fn test_migration_generation_includes_indexes() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     assert!(migration.forward_sql.contains("CREATE INDEX"));
     assert!(migration.forward_sql.contains("idx_users_created_at"));
@@ -451,36 +468,33 @@ fn test_migration_generation_includes_indexes() {
 
 #[test]
 fn test_migration_generation_invalid_entity() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_err());
 }
 
 #[test]
 fn test_migration_generation_invalid_config() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_err());
 }
 
 #[test]
 fn test_migration_version_format() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     // Version should be in format V20240115_143022
     assert!(migration.version.starts_with("V"));
@@ -489,31 +503,29 @@ fn test_migration_version_format() {
 
 #[test]
 fn test_migration_name_format() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     assert_eq!(migration.name, "create_users_table");
 }
 
 #[test]
 fn test_migration_forward_sql_structure() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     let sql = &migration.forward_sql;
-    
+
     // Check structure
     assert!(sql.contains("--"));
     assert!(sql.contains("CREATE TABLE"));
@@ -526,17 +538,16 @@ fn test_migration_forward_sql_structure() {
 
 #[test]
 fn test_migration_rollback_sql_structure() {
-    
     let generator = MigrationGenerator::new();
     let entity = MockEntity::new("User");
     let config = MigrationConfig::new("User", "Users", DatabaseDialect::PostgreSQL);
-    
+
     let result = generator.generate_migration(&entity, &config);
     assert!(result.is_ok());
-    
+
     let migration = result.unwrap();
     let sql = &migration.rollback_sql;
-    
+
     // Check structure
     assert!(sql.contains("--"));
     assert!(sql.contains("DROP TABLE"));

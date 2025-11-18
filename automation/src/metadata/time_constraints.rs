@@ -107,7 +107,10 @@ impl ScheduleExpression {
             }
 
             // Check for valid operators and ranges
-            if !field.chars().all(|c| c.is_numeric() || c == ',' || c == '-' || c == '/' || c == '*') {
+            if !field
+                .chars()
+                .all(|c| c.is_numeric() || c == ',' || c == '-' || c == '/' || c == '*')
+            {
                 return Err(format!("Invalid cron field at position {}: {}", i, field));
             }
         }
@@ -255,11 +258,15 @@ impl ApprovalExpirationConfig {
             }
 
             if self.notify_before_hours >= self.default_expiration_hours {
-                return Err("notify_before_hours must be less than default_expiration_hours".to_string());
+                return Err(
+                    "notify_before_hours must be less than default_expiration_hours".to_string(),
+                );
             }
 
             if self.escalate_on_expiration && self.escalation_role.is_none() {
-                return Err("escalation_role must be set when escalate_on_expiration is true".to_string());
+                return Err(
+                    "escalation_role must be set when escalate_on_expiration is true".to_string(),
+                );
             }
         }
 
@@ -335,7 +342,9 @@ impl ScheduledOperation {
         self.execution_completed_at = Some(Utc::now());
         self.result_message = message;
 
-        if let (Some(started), Some(completed)) = (self.execution_started_at, self.execution_completed_at) {
+        if let (Some(started), Some(completed)) =
+            (self.execution_started_at, self.execution_completed_at)
+        {
             self.duration_ms = Some((completed - started).num_milliseconds() as u64);
         }
     }
@@ -346,7 +355,9 @@ impl ScheduledOperation {
         self.execution_completed_at = Some(Utc::now());
         self.error_message = Some(error);
 
-        if let (Some(started), Some(completed)) = (self.execution_started_at, self.execution_completed_at) {
+        if let (Some(started), Some(completed)) =
+            (self.execution_started_at, self.execution_completed_at)
+        {
             self.duration_ms = Some((completed - started).num_milliseconds() as u64);
         }
     }
@@ -417,7 +428,11 @@ impl TimeConstraintsManager {
     }
 
     /// Update a time constraint
-    pub fn update_constraint(&mut self, id: &str, constraint: TimeConstraint) -> Result<(), String> {
+    pub fn update_constraint(
+        &mut self,
+        id: &str,
+        constraint: TimeConstraint,
+    ) -> Result<(), String> {
         constraint.validate()?;
 
         if !self.constraints.contains_key(id) {
@@ -440,8 +455,10 @@ impl TimeConstraintsManager {
             return Err(format!("Constraint {} not found", constraint_id));
         }
 
-        let operation = ScheduledOperation::new(constraint_id, operation_type, scheduled_for, triggered_by);
-        self.operations.insert(operation.id.clone(), operation.clone());
+        let operation =
+            ScheduledOperation::new(constraint_id, operation_type, scheduled_for, triggered_by);
+        self.operations
+            .insert(operation.id.clone(), operation.clone());
 
         Ok(operation)
     }
@@ -468,7 +485,11 @@ impl TimeConstraintsManager {
     }
 
     /// Update operation status
-    pub fn update_operation_status(&mut self, id: &str, status: ExecutionStatus) -> Result<(), String> {
+    pub fn update_operation_status(
+        &mut self,
+        id: &str,
+        status: ExecutionStatus,
+    ) -> Result<(), String> {
         let operation = self
             .operations
             .get_mut(id)
@@ -479,7 +500,11 @@ impl TimeConstraintsManager {
     }
 
     /// Mark operation as completed
-    pub fn mark_operation_completed(&mut self, id: &str, message: Option<String>) -> Result<(), String> {
+    pub fn mark_operation_completed(
+        &mut self,
+        id: &str,
+        message: Option<String>,
+    ) -> Result<(), String> {
         let operation = self
             .operations
             .get_mut(id)
@@ -501,7 +526,10 @@ impl TimeConstraintsManager {
     }
 
     /// Set approval expiration configuration
-    pub fn set_approval_expiration_config(&mut self, config: ApprovalExpirationConfig) -> Result<(), String> {
+    pub fn set_approval_expiration_config(
+        &mut self,
+        config: ApprovalExpirationConfig,
+    ) -> Result<(), String> {
         config.validate()?;
         self.approval_expiration = config;
         Ok(())
@@ -519,12 +547,16 @@ impl TimeConstraintsManager {
 
     /// Check if approval should be notified for expiration
     pub fn should_notify_expiration(&self, expires_at: DateTime<Utc>) -> bool {
-        let notify_at = expires_at - Duration::hours(self.approval_expiration.notify_before_hours as i64);
+        let notify_at =
+            expires_at - Duration::hours(self.approval_expiration.notify_before_hours as i64);
         Utc::now() >= notify_at && Utc::now() < expires_at
     }
 
     /// Get operations by type
-    pub fn get_operations_by_type(&self, operation_type: ScheduledOperationType) -> Vec<&ScheduledOperation> {
+    pub fn get_operations_by_type(
+        &self,
+        operation_type: ScheduledOperationType,
+    ) -> Vec<&ScheduledOperation> {
         self.operations
             .values()
             .filter(|op| op.operation_type == operation_type)
@@ -561,12 +593,13 @@ mod tests {
 
     #[test]
     fn test_time_constraint_creation() {
-        let constraint = TimeConstraint::new(
-            "tc1".to_string(),
-            ScheduledOperationType::EvolutionCycle,
-        )
-        .with_schedule(ScheduleExpression::new("0 2 * * 0".to_string(), "Weekly".to_string()))
-        .with_duration_limit(240);
+        let constraint =
+            TimeConstraint::new("tc1".to_string(), ScheduledOperationType::EvolutionCycle)
+                .with_schedule(ScheduleExpression::new(
+                    "0 2 * * 0".to_string(),
+                    "Weekly".to_string(),
+                ))
+                .with_duration_limit(240);
 
         assert_eq!(constraint.id, "tc1");
         assert!(constraint.enabled);
@@ -616,11 +649,12 @@ mod tests {
     fn test_time_constraints_manager() {
         let mut manager = TimeConstraintsManager::new();
 
-        let constraint = TimeConstraint::new(
-            "tc1".to_string(),
-            ScheduledOperationType::EvolutionCycle,
-        )
-        .with_schedule(ScheduleExpression::new("0 2 * * 0".to_string(), "Weekly".to_string()));
+        let constraint =
+            TimeConstraint::new("tc1".to_string(), ScheduledOperationType::EvolutionCycle)
+                .with_schedule(ScheduleExpression::new(
+                    "0 2 * * 0".to_string(),
+                    "Weekly".to_string(),
+                ));
 
         assert!(manager.register_constraint(constraint).is_ok());
         assert!(manager.get_constraint("tc1").is_some());
@@ -630,11 +664,12 @@ mod tests {
     fn test_schedule_operation() {
         let mut manager = TimeConstraintsManager::new();
 
-        let constraint = TimeConstraint::new(
-            "tc1".to_string(),
-            ScheduledOperationType::EvolutionCycle,
-        )
-        .with_schedule(ScheduleExpression::new("0 2 * * 0".to_string(), "Weekly".to_string()));
+        let constraint =
+            TimeConstraint::new("tc1".to_string(), ScheduledOperationType::EvolutionCycle)
+                .with_schedule(ScheduleExpression::new(
+                    "0 2 * * 0".to_string(),
+                    "Weekly".to_string(),
+                ));
 
         manager.register_constraint(constraint).unwrap();
 

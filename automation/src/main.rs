@@ -1,15 +1,17 @@
-mod commands;
-mod utils;
-mod mcp;
+mod build;
 mod cli;
+mod commands;
 mod core;
+mod mcp;
 mod migration;
 mod storage;
-mod build;
+mod utils;
 
-use clap::{Parser, Subcommand};
 use anyhow::Result;
-use cli::{CommandName, DeprecationConfig, show_deprecation_warning, check_legacy_flag_requirement};
+use clap::{Parser, Subcommand};
+use cli::{
+    check_legacy_flag_requirement, show_deprecation_warning, CommandName, DeprecationConfig,
+};
 
 #[derive(Parser)]
 #[command(name = "autohelper")]
@@ -331,29 +333,29 @@ enum Commands {
     },
 
     /// Build the automation tool with quality checks
-    /// 
+    ///
     /// Executes cargo build with comprehensive monitoring, metrics collection,
     /// and quality reporting. Enforces zero-warning policy and build time thresholds.
-    /// 
+    ///
     /// EXAMPLES:
-    /// 
+    ///
     ///   # Basic build with console output
     ///   wst build
-    /// 
+    ///
     ///   # Build with JSON report generation
     ///   wst build --report
-    /// 
+    ///
     ///   # Build with time threshold check (fails if exceeded)
     ///   wst build --check-threshold 120
-    /// 
+    ///
     ///   # Verify build reproducibility
     ///   wst build --verify-reproducible
-    /// 
+    ///
     ///   # Combine options
     ///   wst build --report --check-threshold 120
     Build {
         /// Generate JSON build report
-        /// 
+        ///
         /// Creates a detailed build report in JSON format containing metrics,
         /// warnings, errors, and dependency information. Report is saved to
         /// automation/logs/build-YYYYMMDD-HHMMSS.json
@@ -361,16 +363,16 @@ enum Commands {
         report: bool,
 
         /// Check build time threshold in seconds
-        /// 
+        ///
         /// Fails the build if compilation time exceeds the specified threshold.
         /// Useful for CI/CD pipelines to enforce build performance requirements.
-        /// 
+        ///
         /// Example: wst build --check-threshold 120
         #[arg(short = 't', long, value_name = "SECONDS")]
         check_threshold: Option<f64>,
 
         /// Verify build reproducibility
-        /// 
+        ///
         /// Builds the project twice and compares artifact hashes to ensure
         /// deterministic builds. Fails if hashes don't match.
         #[arg(short = 'v', long)]
@@ -378,35 +380,35 @@ enum Commands {
     },
 
     /// Generate training datasets from workspace files
-    /// 
+    ///
     /// The dataset builder scans directories, classifies files by type, and produces
     /// JSONL-formatted datasets suitable for AI model fine-tuning. Files are classified
     /// based on their directory location (e.g., boilerplates/, best-practices/, examples/).
-    /// 
+    ///
     /// EXAMPLES:
-    /// 
+    ///
     ///   # Scan current workspace and generate dataset
     ///   wst dataset-builder
-    /// 
+    ///
     ///   # Scan a specific directory
     ///   wst dataset-builder /path/to/project
-    /// 
+    ///
     ///   # Use custom output location
     ///   wst dataset-builder --output-dir ./datasets
-    /// 
+    ///
     ///   # Use custom configuration file
     ///   wst dataset-builder --config dataset-config.yaml
-    /// 
+    ///
     ///   # Enable split-mode (generates shared.jsonl, planner.jsonl, coder.jsonl)
     ///   wst dataset-builder --split-mode
-    /// 
+    ///
     ///   # Combine multiple options with verbose output
     ///   wst dataset-builder /path/to/project --output-dir ./output --split-mode --verbose
-    /// 
+    ///
     /// CONFIGURATION:
-    /// 
+    ///
     ///   Create a YAML or TOML configuration file to customize behavior:
-    /// 
+    ///
     ///   # dataset-config.yaml
     ///   allowlist:
     ///     - boilerplates/
@@ -419,19 +421,19 @@ enum Commands {
     ///     - .log
     ///     - .lock
     ///   split_mode: false
-    /// 
+    ///
     ///   # dataset-config.toml
     ///   allowlist = ["boilerplates/", "best-practices/", "examples/"]
     ///   blocklist = [".kiro/hooks/", "projects/"]
     ///   ignore_extensions = [".log", ".lock"]
     ///   split_mode = false
-    /// 
+    ///
     /// OUTPUT:
-    /// 
+    ///
     ///   Combined mode (default):
     ///     - training-data.jsonl    # All training examples
     ///     - unknown_report.json    # Unclassified content
-    /// 
+    ///
     ///   Split mode (--split-mode):
     ///     - shared.jsonl           # Universal knowledge (best practices, boilerplates)
     ///     - planner.jsonl          # Requirements, design, analysis
@@ -440,50 +442,50 @@ enum Commands {
     #[command(verbatim_doc_comment)]
     DatasetBuilder {
         /// Target directory to scan (default: current workspace)
-        /// 
+        ///
         /// Specifies the root directory to scan for files. If not provided,
         /// the current workspace directory is used.
-        /// 
+        ///
         /// Example: wst dataset-builder /path/to/project
         #[arg(value_name = "TARGET_DIR")]
         target_dir: Option<String>,
 
         /// Output directory for generated files (default: target directory)
-        /// 
+        ///
         /// Specifies where to write the generated dataset files. If not provided,
         /// files are written to the target directory root.
-        /// 
+        ///
         /// Example: wst dataset-builder --output-dir ./datasets
         #[arg(short, long, value_name = "PATH")]
         output_dir: Option<String>,
 
         /// Path to YAML or TOML configuration file
-        /// 
+        ///
         /// Loads custom configuration for allowlists, blocklists, file extensions,
         /// and classification rules. If not provided, default configuration is used.
-        /// 
+        ///
         /// Example: wst dataset-builder --config dataset-config.yaml
         #[arg(short, long, value_name = "PATH")]
         config: Option<String>,
 
         /// Enable split-mode output (three separate datasets)
-        /// 
+        ///
         /// When enabled, generates three separate dataset files instead of one:
         ///   - shared.jsonl: Universal knowledge (best practices, boilerplates, templates)
         ///   - planner.jsonl: Requirements, design, and analysis examples
         ///   - coder.jsonl: Implementation examples and code patterns
-        /// 
+        ///
         /// This allows training specialized models for different AI agent roles.
-        /// 
+        ///
         /// Example: wst dataset-builder --split-mode
         #[arg(long)]
         split_mode: bool,
 
         /// Show detailed progress information
-        /// 
+        ///
         /// Displays verbose output including file counts, classification details,
         /// and processing status during execution.
-        /// 
+        ///
         /// Example: wst dataset-builder --verbose
         #[arg(short, long)]
         verbose: bool,
@@ -495,17 +497,16 @@ async fn main() -> Result<()> {
     // Detect command name and handle backward compatibility
     let command_name = CommandName::detect();
     let deprecation_config = DeprecationConfig::default();
-    
+
     // Show deprecation warning if using legacy command
     if command_name.is_legacy() {
         show_deprecation_warning(&deprecation_config);
-        check_legacy_flag_requirement(&deprecation_config)
-            .map_err(|e| anyhow::anyhow!(e))?;
+        check_legacy_flag_requirement(&deprecation_config).map_err(|e| anyhow::anyhow!(e))?;
     }
-    
+
     // Record command usage for migration tracking
     let _ = migration::record_command_usage(command_name.is_legacy()).await;
-    
+
     let cli = Cli::parse();
 
     match cli.command {
@@ -549,9 +550,15 @@ async fn main() -> Result<()> {
             let handler = commands::entity::EntityCommandHandler::new();
             match command {
                 EntityCommands::Add { project, name } => handler.add(&project, name).await,
-                EntityCommands::List { project, detailed } => handler.list(&project, detailed).await,
+                EntityCommands::List { project, detailed } => {
+                    handler.list(&project, detailed).await
+                }
                 EntityCommands::Show { project, entity } => handler.show(&project, &entity).await,
-                EntityCommands::Remove { project, entity, force } => handler.remove(&project, &entity, force).await,
+                EntityCommands::Remove {
+                    project,
+                    entity,
+                    force,
+                } => handler.remove(&project, &entity, force).await,
             }
         }
 
@@ -583,15 +590,23 @@ async fn main() -> Result<()> {
 
         Commands::Approve { project } => commands::generation::approve(&project).await,
 
-        Commands::Spec { command } => {
-            match command {
-                SpecCommands::Create { project, force } => commands::spec::create(&project, force).await,
-                SpecCommands::Review { project, detailed } => commands::spec::review(&project, detailed).await,
-                SpecCommands::Approve { project, force } => commands::spec::approve(&project, force).await,
-                SpecCommands::Status { project, detailed } => commands::spec::workflow_status(project, detailed).await,
-                SpecCommands::Reset { project, force } => commands::spec::workflow_reset(&project, force).await,
+        Commands::Spec { command } => match command {
+            SpecCommands::Create { project, force } => {
+                commands::spec::create(&project, force).await
             }
-        }
+            SpecCommands::Review { project, detailed } => {
+                commands::spec::review(&project, detailed).await
+            }
+            SpecCommands::Approve { project, force } => {
+                commands::spec::approve(&project, force).await
+            }
+            SpecCommands::Status { project, detailed } => {
+                commands::spec::workflow_status(project, detailed).await
+            }
+            SpecCommands::Reset { project, force } => {
+                commands::spec::workflow_reset(&project, force).await
+            }
+        },
 
         Commands::Standards {
             subcommand: _subcommand,
@@ -602,15 +617,13 @@ async fn main() -> Result<()> {
             // Disabled: standards module not yet implemented
             println!("Standards command is not yet available");
             Ok(())
-        },
-
-        Commands::Migrate { command } => {
-            match command {
-                MigrateCommands::Check => commands::migrate::check_migration().await,
-                MigrateCommands::Run => commands::migrate::run_migration().await,
-                MigrateCommands::Rollback => commands::migrate::rollback_migration().await,
-                MigrateCommands::Status => commands::migrate::show_migration_status().await,
-            }
         }
+
+        Commands::Migrate { command } => match command {
+            MigrateCommands::Check => commands::migrate::check_migration().await,
+            MigrateCommands::Run => commands::migrate::run_migration().await,
+            MigrateCommands::Rollback => commands::migrate::rollback_migration().await,
+            MigrateCommands::Status => commands::migrate::show_migration_status().await,
+        },
     }
 }

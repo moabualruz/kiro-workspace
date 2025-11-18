@@ -3,17 +3,18 @@
 //! Tests the complete workspace initialization workflow including directory
 //! structure creation, metadata initialization, and governance document generation.
 
-use workspace_tools::core::prelude::*;
-use workspace_tools::storage::{LocalFileSystem, FileSystem};
 use std::path::PathBuf;
 use tempfile::TempDir;
+use workspace_tools::core::prelude::*;
+use workspace_tools::storage::{FileSystem, LocalFileSystem};
 
 #[tokio::test]
 async fn test_personal_workspace_initialization() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-personal", WorkspaceType::Personal, root_dir.clone());
+    let config =
+        InitializationConfig::new("test-personal", WorkspaceType::Personal, root_dir.clone());
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -32,8 +33,12 @@ async fn test_commercial_workspace_initialization() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-commercial", WorkspaceType::Commercial, root_dir.clone())
-        .with_organization("acme-corp");
+    let config = InitializationConfig::new(
+        "test-commercial",
+        WorkspaceType::Commercial,
+        root_dir.clone(),
+    )
+    .with_organization("acme-corp");
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -91,7 +96,11 @@ async fn test_directory_structure_created() {
 
     for dir in required_dirs {
         let path = root_dir.join(dir);
-        assert!(fs.exists(&path).await.unwrap(), "Directory {} should exist", dir);
+        assert!(
+            fs.exists(&path).await.unwrap(),
+            "Directory {} should exist",
+            dir
+        );
     }
 }
 
@@ -100,7 +109,8 @@ async fn test_metadata_files_created() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-metadata", WorkspaceType::Personal, root_dir.clone());
+    let config =
+        InitializationConfig::new("test-metadata", WorkspaceType::Personal, root_dir.clone());
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -115,7 +125,11 @@ async fn test_metadata_files_created() {
 
     for file in metadata_files {
         let path = root_dir.join(file);
-        assert!(fs.exists(&path).await.unwrap(), "File {} should exist", file);
+        assert!(
+            fs.exists(&path).await.unwrap(),
+            "File {} should exist",
+            file
+        );
     }
 }
 
@@ -124,22 +138,23 @@ async fn test_governance_documents_created() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-governance", WorkspaceType::Personal, root_dir.clone());
+    let config =
+        InitializationConfig::new("test-governance", WorkspaceType::Personal, root_dir.clone());
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
     let _result = initializer.initialize(&fs).await.unwrap();
 
     // Verify governance documents exist
-    let governance_files = vec![
-        "GOVERNANCE.md",
-        "CONTRIBUTING.md",
-        "CONFLICT-RESOLUTION.md",
-    ];
+    let governance_files = vec!["GOVERNANCE.md", "CONTRIBUTING.md", "CONFLICT-RESOLUTION.md"];
 
     for file in governance_files {
         let path = root_dir.join(file);
-        assert!(fs.exists(&path).await.unwrap(), "File {} should exist", file);
+        assert!(
+            fs.exists(&path).await.unwrap(),
+            "File {} should exist",
+            file
+        );
     }
 }
 
@@ -148,7 +163,8 @@ async fn test_workspace_metadata_content() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-content", WorkspaceType::Personal, root_dir.clone());
+    let config =
+        InitializationConfig::new("test-content", WorkspaceType::Personal, root_dir.clone());
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -158,7 +174,7 @@ async fn test_workspace_metadata_content() {
     let workspace_file = root_dir.join(".kiro/settings/workspace.yaml");
     let bytes = fs.read(&workspace_file).await.unwrap();
     let content = String::from_utf8(bytes).unwrap();
-    
+
     assert!(content.contains("workspace:"));
     assert!(content.contains("identity:"));
     assert!(content.contains("version:"));
@@ -170,7 +186,11 @@ async fn test_governance_document_content_personal() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-gov-personal", WorkspaceType::Personal, root_dir.clone());
+    let config = InitializationConfig::new(
+        "test-gov-personal",
+        WorkspaceType::Personal,
+        root_dir.clone(),
+    );
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -180,7 +200,7 @@ async fn test_governance_document_content_personal() {
     let governance_file = root_dir.join("GOVERNANCE.md");
     let bytes = fs.read(&governance_file).await.unwrap();
     let content = String::from_utf8(bytes).unwrap();
-    
+
     assert!(content.contains("Governance"));
     assert!(content.contains("personal"));
 }
@@ -190,8 +210,12 @@ async fn test_governance_document_content_commercial() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-gov-commercial", WorkspaceType::Commercial, root_dir.clone())
-        .with_organization("test-org");
+    let config = InitializationConfig::new(
+        "test-gov-commercial",
+        WorkspaceType::Commercial,
+        root_dir.clone(),
+    )
+    .with_organization("test-org");
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -201,7 +225,7 @@ async fn test_governance_document_content_commercial() {
     let governance_file = root_dir.join("GOVERNANCE.md");
     let bytes = fs.read(&governance_file).await.unwrap();
     let content = String::from_utf8(bytes).unwrap();
-    
+
     assert!(content.contains("Governance"));
     assert!(content.contains("commercial"));
     assert!(content.contains("Compliance"));
@@ -212,7 +236,8 @@ async fn test_idempotent_initialization() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-idempotent", WorkspaceType::Personal, root_dir.clone());
+    let config =
+        InitializationConfig::new("test-idempotent", WorkspaceType::Personal, root_dir.clone());
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let fs = LocalFileSystem;
 
@@ -278,8 +303,9 @@ async fn test_workspace_identity_namespace_root_commercial() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-ns-com", WorkspaceType::Commercial, root_dir.clone())
-        .with_organization("acme");
+    let config =
+        InitializationConfig::new("test-ns-com", WorkspaceType::Commercial, root_dir.clone())
+            .with_organization("acme");
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let identity = initializer.create_identity();
 
@@ -291,8 +317,9 @@ async fn test_workspace_identity_namespace_root_opensource() {
     let temp_dir = TempDir::new().unwrap();
     let root_dir = temp_dir.path().to_path_buf();
 
-    let config = InitializationConfig::new("test-ns-oss", WorkspaceType::OpenSource, root_dir.clone())
-        .with_community("apache");
+    let config =
+        InitializationConfig::new("test-ns-oss", WorkspaceType::OpenSource, root_dir.clone())
+            .with_community("apache");
     let initializer = WorkspaceInitializer::new(config).unwrap();
     let identity = initializer.create_identity();
 

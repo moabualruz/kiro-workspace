@@ -464,11 +464,7 @@ impl RuleProposalGenerator {
         let confidence = if supporting_patterns.is_empty() {
             0.5
         } else {
-            supporting_patterns
-                .iter()
-                .map(|_| 0.8)
-                .sum::<f64>()
-                / supporting_patterns.len() as f64
+            supporting_patterns.iter().map(|_| 0.8).sum::<f64>() / supporting_patterns.len() as f64
         };
 
         // Calculate impact
@@ -531,7 +527,10 @@ impl RuleProposalGenerator {
             enforcement_level,
             affected_projects,
             supporting_patterns,
-            format!("# {} Rule\n\nEnforce {} across workspace", target_rule, improvement_type),
+            format!(
+                "# {} Rule\n\nEnforce {} across workspace",
+                target_rule, improvement_type
+            ),
             format!("Revert to previous rule version or disable enforcement"),
         );
 
@@ -554,7 +553,8 @@ impl RuleProposalValidator {
 
         // Check impact assessment
         if proposal.impact.affected_projects == 0 && proposal.impact.scope > 0.0 {
-            result.add_warning("Impact assessment inconsistent: scope > 0 but no affected projects");
+            result
+                .add_warning("Impact assessment inconsistent: scope > 0 but no affected projects");
         }
 
         // Check rule definition
@@ -610,8 +610,7 @@ impl RuleLearner {
         project_count: usize,
     ) -> LearningResult<Vec<RuleImprovementProposal>> {
         // Detect improvement opportunities
-        let improvements =
-            RuleImprovementDetector::detect_improvements(patterns, existing_rules)?;
+        let improvements = RuleImprovementDetector::detect_improvements(patterns, existing_rules)?;
 
         let mut proposals = Vec::new();
 

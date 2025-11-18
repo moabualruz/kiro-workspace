@@ -21,7 +21,11 @@ pub struct MetadataVersion {
 impl MetadataVersion {
     /// Create a new metadata version
     pub fn new(major: u32, minor: u32, patch: u32) -> Self {
-        MetadataVersion { major, minor, patch }
+        MetadataVersion {
+            major,
+            minor,
+            patch,
+        }
     }
 
     /// Get the default version
@@ -37,9 +41,10 @@ impl MetadataVersion {
     pub fn parse(version_str: &str) -> MetadataResult<Self> {
         let parts: Vec<&str> = version_str.split('.').collect();
         if parts.len() != 3 {
-            return Err(crate::metadata::error::MetadataError::invalid(
-                format!("Invalid version format: {}", version_str),
-            ));
+            return Err(crate::metadata::error::MetadataError::invalid(format!(
+                "Invalid version format: {}",
+                version_str
+            )));
         }
 
         let major = parts[0]
@@ -52,7 +57,11 @@ impl MetadataVersion {
             .parse::<u32>()
             .map_err(|_| crate::metadata::error::MetadataError::invalid("Invalid patch version"))?;
 
-        Ok(MetadataVersion { major, minor, patch })
+        Ok(MetadataVersion {
+            major,
+            minor,
+            patch,
+        })
     }
 
     /// Convert to string

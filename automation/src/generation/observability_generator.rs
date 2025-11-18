@@ -20,9 +20,7 @@ pub struct ObservabilityGenerator;
 
 impl ObservabilityGenerator {
     /// Generate Prometheus configuration
-    pub fn generate_prometheus(
-        config: &ObservabilityGeneratorConfig,
-    ) -> GenerationResult<String> {
+    pub fn generate_prometheus(config: &ObservabilityGeneratorConfig) -> GenerationResult<String> {
         Ok(format!(
             r#"global:
   scrape_interval: 15s
@@ -55,9 +53,7 @@ rule_files:
     }
 
     /// Generate alert rules
-    pub fn generate_alert_rules(
-        config: &ObservabilityGeneratorConfig,
-    ) -> GenerationResult<String> {
+    pub fn generate_alert_rules(config: &ObservabilityGeneratorConfig) -> GenerationResult<String> {
         Ok(format!(
             r#"groups:
   - name: {}
@@ -84,7 +80,11 @@ rule_files:
           summary: "Pod crash looping detected"
           description: "Pod {{{{ $labels.pod }}}} is crash looping"
 "#,
-            config.project_name, config.project_name, config.project_name, config.project_name, config.project_name
+            config.project_name,
+            config.project_name,
+            config.project_name,
+            config.project_name,
+            config.project_name
         ))
     }
 

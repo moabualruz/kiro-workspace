@@ -264,14 +264,23 @@ fn test_precedence_engine_multiple_templates_same_priority() {
 fn test_precedence_engine_template_type_matching() {
     let mut engine = TemplatePrecedenceEngine::new();
 
-    let controller_template = Template::new("controller", "1.0.0", "controller content", "controller");
+    let controller_template =
+        Template::new("controller", "1.0.0", "controller content", "controller");
     let service_template = Template::new("service", "1.0.0", "service content", "service");
 
     engine
-        .register_template(controller_template, TemplatePriority::Project, "controller_source")
+        .register_template(
+            controller_template,
+            TemplatePriority::Project,
+            "controller_source",
+        )
         .unwrap();
     engine
-        .register_template(service_template, TemplatePriority::Project, "service_source")
+        .register_template(
+            service_template,
+            TemplatePriority::Project,
+            "service_source",
+        )
         .unwrap();
 
     let context = TemplateContext::new();
@@ -291,11 +300,7 @@ fn test_precedence_engine_invalid_template_registration() {
 
     // Try to register invalid template (empty name)
     let invalid_template = Template::new("", "1.0.0", "content", "controller");
-    let result = engine.register_template(
-        invalid_template,
-        TemplatePriority::Project,
-        "source",
-    );
+    let result = engine.register_template(invalid_template, TemplatePriority::Project, "source");
 
     assert!(result.is_err());
 }

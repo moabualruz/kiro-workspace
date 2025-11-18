@@ -3,9 +3,9 @@
 //! Handles verification of backup integrity and recoverability.
 
 use crate::metadata::error::MetadataResult;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Backup verification configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -326,7 +326,9 @@ impl BackupVerifier {
                 issue_type: IssueType::ChecksumMismatch,
                 severity: IssueSeverity::Critical,
                 description: "Backup checksum does not match expected value".to_string(),
-                remediation: Some("Restore from previous backup or investigate corruption".to_string()),
+                remediation: Some(
+                    "Restore from previous backup or investigate corruption".to_string(),
+                ),
             });
             status = VerificationStatus::Failed;
         }
@@ -350,7 +352,9 @@ impl BackupVerifier {
                         "File count mismatch: expected {}, got {}",
                         expected_file_count, actual_file_count
                     ),
-                    remediation: Some("Verify backup integrity and restore if necessary".to_string()),
+                    remediation: Some(
+                        "Verify backup integrity and restore if necessary".to_string(),
+                    ),
                 });
                 if status == VerificationStatus::Passed {
                     status = VerificationStatus::PassedWithWarnings;
@@ -378,7 +382,9 @@ impl BackupVerifier {
                         "Total size mismatch: expected {} bytes, got {} bytes",
                         expected_size, actual_size
                     ),
-                    remediation: Some("Verify backup integrity and restore if necessary".to_string()),
+                    remediation: Some(
+                        "Verify backup integrity and restore if necessary".to_string(),
+                    ),
                 });
                 if status == VerificationStatus::Passed {
                     status = VerificationStatus::PassedWithWarnings;
@@ -483,8 +489,10 @@ impl BackupVerifier {
 
     /// Schedule periodic verification
     pub fn schedule_periodic_verification(&mut self, backup_id: String) {
-        let next_verification = Utc::now() + chrono::Duration::days(self.config.periodic_verification_days as i64);
-        self.periodic_verifications.insert(backup_id, next_verification);
+        let next_verification =
+            Utc::now() + chrono::Duration::days(self.config.periodic_verification_days as i64);
+        self.periodic_verifications
+            .insert(backup_id, next_verification);
     }
 
     /// Get backups due for verification

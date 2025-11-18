@@ -221,13 +221,18 @@ impl FeatureReservationManager {
         );
 
         let reservation_id = reservation.reservation_id.clone();
-        self.reservations.insert(reservation_id.clone(), reservation);
+        self.reservations
+            .insert(reservation_id.clone(), reservation);
 
         Ok(reservation_id)
     }
 
     /// Release a reservation
-    pub fn release_reservation(&mut self, reservation_id: &str, reason: &str) -> MetadataResult<()> {
+    pub fn release_reservation(
+        &mut self,
+        reservation_id: &str,
+        reason: &str,
+    ) -> MetadataResult<()> {
         let reservation = self
             .reservations
             .get_mut(reservation_id)
@@ -244,9 +249,7 @@ impl FeatureReservationManager {
         additional_minutes: i64,
     ) -> MetadataResult<()> {
         if additional_minutes > self.max_duration_minutes {
-            return Err(MetadataError::invalid(
-                "Extension exceeds maximum duration",
-            ));
+            return Err(MetadataError::invalid("Extension exceeds maximum duration"));
         }
 
         let reservation = self
@@ -274,12 +277,7 @@ impl FeatureReservationManager {
     }
 
     /// Check if developer can modify a feature
-    pub fn can_modify(
-        &self,
-        project_id: &str,
-        feature_name: &str,
-        developer: &str,
-    ) -> bool {
+    pub fn can_modify(&self, project_id: &str, feature_name: &str, developer: &str) -> bool {
         match self.find_active_reservation(project_id, feature_name) {
             Some(reservation) => reservation.can_modify(developer),
             None => true, // No reservation means anyone can modify
@@ -334,11 +332,7 @@ impl FeatureReservationManager {
     ) -> Option<FeatureReservation> {
         self.reservations
             .values()
-            .find(|r| {
-                r.project_id == project_id
-                    && r.feature_name == feature_name
-                    && r.is_valid()
-            })
+            .find(|r| r.project_id == project_id && r.feature_name == feature_name && r.is_valid())
             .cloned()
     }
 }

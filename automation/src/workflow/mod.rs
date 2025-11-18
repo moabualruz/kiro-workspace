@@ -9,250 +9,259 @@
 //! - Requirement 56: Workflow Reproducibility and Consistency
 //! - Requirement 70: Extensibility and Customization
 
-pub mod error;
-pub mod phase;
-pub mod state;
-pub mod engine;
-pub mod persistence;
-pub mod collaboration;
-pub mod message_protocol;
+pub mod alerting_system;
+pub mod analysis_phase;
 pub mod approval;
 pub mod approval_expiration;
-pub mod recovery;
-pub mod transaction_log;
 pub mod automatic_rollback;
-pub mod manual_rollback;
-pub mod integrity;
-pub mod validation;
-pub mod validation_engine;
-pub mod correction_propagation;
-pub mod issue_tracking;
-pub mod source_identification;
-pub mod analysis_phase;
 pub mod clarification_phase;
-pub mod refinement_phase;
-pub mod validation_phase;
-pub mod disagreement_resolution;
-pub mod context;
-pub mod context_loader;
-pub mod context_validator;
-pub mod context_applier;
-pub mod health_check;
-pub mod connectivity_monitor;
-pub mod fallback_manager;
-pub mod operation_queue;
-pub mod sync_engine;
-pub mod mode_indicator;
-pub mod domain_discovery;
-pub mod domain_discovery_session;
-pub mod glossary_extractor;
-pub mod entity_proposal_generator;
-pub mod event_proposal_generator;
-pub mod regeneration;
+pub mod collaboration;
 pub mod conflict_detector;
 pub mod conflict_resolver;
+pub mod connectivity_monitor;
+pub mod context;
+pub mod context_applier;
+pub mod context_loader;
+pub mod context_validator;
+pub mod correction_propagation;
+pub mod disagreement_resolution;
+pub mod domain_discovery;
+pub mod domain_discovery_session;
+pub mod engine;
+pub mod entity_proposal_generator;
+pub mod error;
+pub mod event_proposal_generator;
+pub mod fallback_manager;
+pub mod glossary_extractor;
+pub mod health_check;
+pub mod health_dashboard;
+pub mod hybrid_mode;
+pub mod integrity;
+pub mod issue_tracking;
+pub mod manual_rollback;
+pub mod message_protocol;
+pub mod metadata_consistency_monitor;
+pub mod migration_dashboard;
+pub mod migration_orchestrator;
+pub mod migration_rollback;
+pub mod mode_indicator;
+pub mod operation_queue;
+pub mod persistence;
+pub mod phase;
+pub mod recovery;
+pub mod refinement_phase;
+pub mod regeneration;
+pub mod rule_conflict_detector;
 pub mod safe_regeneration;
+pub mod snapshot_rollback;
 pub mod snapshot_storage;
 pub mod snapshot_validation;
-pub mod snapshot_rollback;
-pub mod hybrid_mode;
-pub mod migration_orchestrator;
-pub mod migration_dashboard;
-pub mod migration_rollback;
-pub mod metadata_consistency_monitor;
+pub mod source_identification;
+pub mod state;
+pub mod sync_engine;
 pub mod template_integrity_monitor;
-pub mod rule_conflict_detector;
-pub mod alerting_system;
-pub mod health_dashboard;
+pub mod transaction_log;
+pub mod validation;
+pub mod validation_engine;
+pub mod validation_phase;
 
-pub use error::{WorkflowError, WorkflowResult};
-pub use phase::{WorkflowPhase, PhaseHandler, PhaseOutput, PhaseContext};
-pub use state::{WorkflowState, WorkflowStatus, PhaseTransition};
-pub use engine::WorkflowEngine;
-pub use persistence::{WorkflowPersistence, WorkflowSnapshot, InMemoryPersistence};
-pub use collaboration::{CollaborationMessage, MessageType, ApprovalGate};
-pub use message_protocol::{
-    ProtocolMessage, MessageType as ProtocolMessageType, MessageMetadata, AIPayload,
-    AutomationPayload, MessageConstraints, MessageValidator, MessageRouter, MessageValidationError,
-    MESSAGE_PROTOCOL_VERSION,
+pub use alerting_system::{
+    Alert, AlertChannel, AlertDeliveryRecord, AlertManager, AlertSeverity, AlertStatus,
+    ChannelConfig, DeliveryStatus, MutingConfig, ThrottlingConfig,
+};
+pub use analysis_phase::{
+    AnalysisPhaseHandler, AnalysisResult, Assumption, AssumptionIdentifier, ConfidenceScorer,
+    DomainEntity, DomainEvent, DomainLogic, DomainLogicExtractor, DomainOperation, EntityAttribute,
+    EntityRelationship, IntentExtractor, OperationParameter,
 };
 pub use approval::{
-    ApprovalPipeline, ApprovalRequest, ApprovalDecision, ApprovalStatus, Checkpoint,
-    CheckpointType, CheckpointTrigger, ApproverRequirement, ApprovalAuditEntry,
+    ApprovalAuditEntry, ApprovalDecision, ApprovalPipeline, ApprovalRequest, ApprovalStatus,
+    ApproverRequirement, Checkpoint, CheckpointTrigger, CheckpointType,
 };
 pub use approval_expiration::{
     ApprovalExpirationEngine, ApprovalExpirationEvent, ExpirationNotification,
 };
-pub use recovery::{
-    ErrorRecoveryManager, ErrorCategory, RecoveryStrategy, Snapshot, Transaction,
-    OperationType as RecoveryOperationType, TransactionStatus, RollbackScope as RecoveryRollbackScope, RollbackReason, RollbackResult as RecoveryRollbackResult,
-    IntegrityCheck, Change, ChangeType,
-};
-pub use transaction_log::{
-    TransactionLogManager, TransactionLogEntry, TransactionLogIndex, TransactionLogStatistics,
-};
 pub use automatic_rollback::{
-    RollbackTriggerDetector, AutomaticRollbackExecutor, RollbackTrigger, RollbackExecutionRecord as AutomaticRollbackExecutionRecord,
-    RollbackStatistics as AutomaticRollbackStatistics,
-};
-pub use manual_rollback::{
-    ManualRollbackRequest, ManualRollbackExecutor, RollbackPreview as ManualRollbackPreview, FileRestoreInfo as ManualFileRestoreInfo,
-    MetadataChangeInfo as ManualMetadataChangeInfo, ConfigurationChangeInfo as ManualConfigurationChangeInfo, ManualRollbackRecord, ManualRollbackStatistics,
-};
-pub use integrity::{
-    WorkspaceIntegrityChecker, IntegrityViolation, ViolationType, SeverityLevel, AtomicOperation,
-    OperationStatus as IntegrityOperationStatus, OperationChange, ChangeType as IntegrityChangeType, AuditTrailEntry,
-    AuditEventType, AuditResult, IntegrityStatistics,
-};
-pub use validation::{
-    ValidationRuleId, ValidationCategory, Severity, Location, SuggestionCategory,
-    CorrectionSuggestion, ValidationError, ValidationWarning, ValidationStatus,
-    ValidationMetadata, ValidationResult, ValidationRule as ValidationPhaseRule, ValidationRuleRegistry,
-};
-pub use validation_engine::{
-    Validator, ValidationContext, ValidationEngine, SyntaxValidator, SchemaValidator,
-    QualityValidator,
-};
-pub use correction_propagation::{
-    CorrectionSourceType, CorrectionSource, Correction, PropagationTarget, PropagationResult,
-    CorrectionPropagationManager, CorrectionStatistics,
-};
-pub use issue_tracking::{
-    IssueCategory, IssueSeverity, ResolutionStatus, PropagationStatus, Issue, IssueStatistics,
-    IssueTracker,
-};
-pub use source_identification::{
-    SourceType, SourceIdentification, IdentificationMethod, IdentificationCandidate,
-    SourceIdentificationEngine, TemplateInfo, BoilerplateInfo, SourceIdentificationStatistics,
-};
-pub use analysis_phase::{
-    AnalysisPhaseHandler, AnalysisResult, DomainLogic, DomainEntity, EntityAttribute,
-    DomainEvent, DomainOperation, OperationParameter, EntityRelationship, Assumption,
-    IntentExtractor, DomainLogicExtractor, AssumptionIdentifier, ConfidenceScorer,
+    AutomaticRollbackExecutor, RollbackExecutionRecord as AutomaticRollbackExecutionRecord,
+    RollbackStatistics as AutomaticRollbackStatistics, RollbackTrigger, RollbackTriggerDetector,
 };
 pub use clarification_phase::{
-    ClarificationPhaseHandler, ClarificationQuestion, ClarificationAnswer, ClarificationRound,
-    QuestionType, QuestionGenerator, AnswerValidator,
+    AnswerValidator, ClarificationAnswer, ClarificationPhaseHandler, ClarificationQuestion,
+    ClarificationRound, QuestionGenerator, QuestionType,
 };
-pub use refinement_phase::{
-    RefinementPhaseHandler, RefinementResult, ValidationResults, DomainConflict, ConflictType as RefinementConflictType,
-    TransparencyInfo, Inference,
-};
-pub use validation_phase::{
-    ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue as ValidationPhaseIssue, ValidationMetrics,
-};
-pub use disagreement_resolution::{
-    Disagreement, DisagreementType, Authority, DisagreementDetector, DisagreementResolver,
-    DisagreementApprovalRequest, DisagreementApprovalDecision, DisagreementLogger,
+pub use collaboration::{ApprovalGate, CollaborationMessage, MessageType};
+pub use conflict_detector::ConflictDetector;
+pub use conflict_resolver::{ConflictResolution, ConflictResolver, ResolutionDecision};
+pub use connectivity_monitor::{
+    ConnectivityMonitor, ConnectivityStatus, LLMServiceChecker, MetadataServiceChecker,
+    NetworkChecker, OperationalMode, ServiceChecker, ServiceStatus, TemplateServiceChecker,
 };
 pub use context::{
-    ContextType, ContextMetadata, ContextItem, ContextValidationResult, WorkflowContext as ContextWorkflowContext,
-    ContextLoader, ContextValidator, ContextApplier, ContextRegistry,
+    ContextApplier, ContextItem, ContextLoader, ContextMetadata, ContextRegistry, ContextType,
+    ContextValidationResult, ContextValidator, WorkflowContext as ContextWorkflowContext,
 };
+pub use context_applier::DefaultContextApplier;
 pub use context_loader::FileSystemContextLoader;
 pub use context_validator::DefaultContextValidator;
-pub use context_applier::DefaultContextApplier;
-pub use health_check::{
-    HealthCheckEngine, HealthCheckResult, HealthReport, HealthStatus, HealthSeverity,
-    HealthSummary, MetadataCompletenessValidator, FileStructureValidator, ConsistencyValidator,
+pub use correction_propagation::{
+    Correction, CorrectionPropagationManager, CorrectionSource, CorrectionSourceType,
+    CorrectionStatistics, PropagationResult, PropagationTarget,
 };
-pub use connectivity_monitor::{
-    ConnectivityMonitor, ConnectivityStatus, OperationalMode, ServiceStatus, ServiceChecker,
-    NetworkChecker, MetadataServiceChecker, LLMServiceChecker, TemplateServiceChecker,
-};
-pub use fallback_manager::{
-    FallbackManager, GenerationFallbackLevel, ServiceFallbackStatus, CachedTemplateManager,
-    TemplateMetadata, LocalValidationEngine, ValidationRule as FallbackValidationRule, ValidationIssue as FallbackValidationIssue,
-};
-pub use operation_queue::{
-    OperationQueue, QueuedOperation, OperationType as QueueOperationType, OperationStatus as QueueOperationStatus, QueueStatistics,
-};
-pub use sync_engine::{
-    SynchronizationEngine, SyncConflict, SyncResult, SyncStatistics, ConflictType as SyncConflictType,
-    ResolutionStrategy,
-};
-pub use mode_indicator::{
-    ModeIndicator, ServiceIndicator, DashboardDisplay, QueuedOperationsDisplay,
-    SyncStatusDisplay,
+pub use disagreement_resolution::{
+    Authority, Disagreement, DisagreementApprovalDecision, DisagreementApprovalRequest,
+    DisagreementDetector, DisagreementLogger, DisagreementResolver, DisagreementType,
 };
 pub use domain_discovery::{
-    DomainDiscoveryError, DomainDiscoveryResult, GlossaryTerm, 
-    EntityAttribute as DiscoveryEntityAttribute, RelationshipType,
-    EntityRelationship as DiscoveryEntityRelationship, ProposedEntity, EventPayloadField, ProposedEvent, 
-    DomainDiscoverySession, SessionStatus, SessionSummary, DiscoveryQuestion, 
-    QuestionType as DiscoveryQuestionType,
+    DiscoveryQuestion, DomainDiscoveryError, DomainDiscoveryResult, DomainDiscoverySession,
+    EntityAttribute as DiscoveryEntityAttribute, EntityRelationship as DiscoveryEntityRelationship,
+    EventPayloadField, GlossaryTerm, ProposedEntity, ProposedEvent,
+    QuestionType as DiscoveryQuestionType, RelationshipType, SessionStatus, SessionSummary,
 };
 pub use domain_discovery_session::{
-    DomainDiscoverySessionHandler, DiscoveryPhase, SessionEvent, SessionEventType,
+    DiscoveryPhase, DomainDiscoverySessionHandler, SessionEvent, SessionEventType,
+};
+pub use engine::WorkflowEngine;
+pub use entity_proposal_generator::{
+    EntityGenerationSummary, EntityProposalGenerator, EntityRelationshipProposal,
+    GenerationStatistics as EntityGenerationStatistics, RelationshipIssueType,
+    RelationshipValidationIssue,
+};
+pub use error::{WorkflowError, WorkflowResult};
+pub use event_proposal_generator::{
+    DependencyType, EventDependency, EventGenerationStatistics as EventGenStats,
+    EventGenerationSummary as EventSummary, EventIssueType, EventProposalGenerator,
+    EventValidationIssue,
+};
+pub use fallback_manager::{
+    CachedTemplateManager, FallbackManager, GenerationFallbackLevel, LocalValidationEngine,
+    ServiceFallbackStatus, TemplateMetadata, ValidationIssue as FallbackValidationIssue,
+    ValidationRule as FallbackValidationRule,
 };
 pub use glossary_extractor::{
-    GlossaryExtractor, ExtractionStatistics, ValidationIssue as GlossaryValidationIssue, 
+    ExtractionStatistics, GlossaryExtractor, ValidationIssue as GlossaryValidationIssue,
     ValidationIssueType as GlossaryValidationIssueType,
 };
-pub use entity_proposal_generator::{
-    EntityProposalGenerator, EntityRelationshipProposal, GenerationStatistics as EntityGenerationStatistics,
-    RelationshipValidationIssue, RelationshipIssueType, EntityGenerationSummary,
-};
-pub use event_proposal_generator::{
-    EventProposalGenerator, EventDependency, DependencyType, EventGenerationStatistics as EventGenStats,
-    EventValidationIssue, EventIssueType, EventGenerationSummary as EventSummary,
-};
-pub use regeneration::{
-    RegenerationMode, RegenerationRequest, ConflictResolutionStrategy, RegenerationConflict,
-    RegenerationResult,
-};
-pub use conflict_detector::ConflictDetector;
-pub use conflict_resolver::{ConflictResolver, ConflictResolution, ResolutionDecision};
-pub use safe_regeneration::SafeRegenerationEngine;
-pub use snapshot_storage::{
-    SnapshotStorageManager, SnapshotMetadata, SnapshotIndex, RetentionPolicy,
-    SnapshotStorageStatistics, ProjectSnapshotStats,
-};
-pub use snapshot_validation::{
-    SnapshotValidator, SnapshotValidationResult, SnapshotComparison,
-};
-pub use snapshot_rollback::{
-    SnapshotRollbackExecutor, RollbackOperation, RollbackScope as SnapshotRollbackScope, RollbackStatus as SnapshotRollbackStatus, RollbackPreview as SnapshotRollbackPreview,
-    FileRestoreInfo as SnapshotFileRestoreInfo, RestoreAction, MetadataChangeInfo as SnapshotMetadataChangeInfo, ConfigurationChangeInfo as SnapshotConfigurationChangeInfo, ImpactAssessment,
-    RiskLevel as SnapshotRiskLevel, RollbackResult as SnapshotRollbackResult,
-};
-pub use hybrid_mode::{
-    MigrationLevel, ProjectType, FeatureOptIn, HybridModeManager, AdoptionStats,
-};
-pub use migration_orchestrator::{
-    MigrationStep, MigrationAction, MigrationStatus, MigrationRecord, MigrationOrchestrator,
-    MigrationStatistics,
-};
-pub use migration_dashboard::{
-    MigrationDashboard, ProjectMigrationStatus, MigrationRecommendation, RiskLevel as MigrationRiskLevel,
-    MigrationDashboardBuilder, MigrationDashboardManager,
-};
-pub use migration_rollback::{
-    RollbackSnapshot, RollbackExecutionRecord as MigrationRollbackExecutionRecord, RollbackStatus as MigrationRollbackStatus, ProjectRollbackSystem,
-    RollbackStatistics as MigrationRollbackStatistics,
-};
-pub use metadata_consistency_monitor::{
-    MetadataConsistencyMonitor, ConsistencyCheckResult, ConsistencyIssue, ConsistencyIssueType,
-    IssueSeverity as ConsistencyIssueSeverity, OrphanedReferenceDetector, CircularDependencyDetector,
-    SchemaViolationDetector, ReferenceIntegrityValidator,
-};
-pub use template_integrity_monitor::{
-    TemplateIntegrityMonitor, IntegrityCheckResult, IntegrityIssue, IntegrityIssueType,
-    IntegritySeverity, TemplateSyntaxValidator, TemplateCompletenessChecker,
-    TemplateCorruptionDetector, TemplateDependencyValidator,
-};
-pub use rule_conflict_detector::{
-    RuleConflictDetector, ConflictDetectionResult, RuleConflict, ConflictType as RuleConflictType,
-    ConflictSeverity, GovernanceRuleConflictDetector, ValidationRuleConflictDetector,
-    NamingConventionConflictDetector, PolicyConflictDetector,
-};
-pub use alerting_system::{
-    AlertManager, Alert, AlertSeverity, AlertChannel, AlertStatus, ChannelConfig,
-    ThrottlingConfig, MutingConfig, AlertDeliveryRecord, DeliveryStatus,
+pub use health_check::{
+    ConsistencyValidator, FileStructureValidator, HealthCheckEngine, HealthCheckResult,
+    HealthReport, HealthSeverity, HealthStatus, HealthSummary, MetadataCompletenessValidator,
 };
 pub use health_dashboard::{
-    HealthDashboard, HealthScore, HealthStatus as DashboardHealthStatus, ComponentHealth, HealthTrend,
-    TrendDirection, ActiveAlertSummary, DashboardFormatter,
+    ActiveAlertSummary, ComponentHealth, DashboardFormatter, HealthDashboard, HealthScore,
+    HealthStatus as DashboardHealthStatus, HealthTrend, TrendDirection,
+};
+pub use hybrid_mode::{
+    AdoptionStats, FeatureOptIn, HybridModeManager, MigrationLevel, ProjectType,
+};
+pub use integrity::{
+    AtomicOperation, AuditEventType, AuditResult, AuditTrailEntry,
+    ChangeType as IntegrityChangeType, IntegrityStatistics, IntegrityViolation, OperationChange,
+    OperationStatus as IntegrityOperationStatus, SeverityLevel, ViolationType,
+    WorkspaceIntegrityChecker,
+};
+pub use issue_tracking::{
+    Issue, IssueCategory, IssueSeverity, IssueStatistics, IssueTracker, PropagationStatus,
+    ResolutionStatus,
+};
+pub use manual_rollback::{
+    ConfigurationChangeInfo as ManualConfigurationChangeInfo,
+    FileRestoreInfo as ManualFileRestoreInfo, ManualRollbackExecutor, ManualRollbackRecord,
+    ManualRollbackRequest, ManualRollbackStatistics,
+    MetadataChangeInfo as ManualMetadataChangeInfo, RollbackPreview as ManualRollbackPreview,
+};
+pub use message_protocol::{
+    AIPayload, AutomationPayload, MessageConstraints, MessageMetadata, MessageRouter,
+    MessageType as ProtocolMessageType, MessageValidationError, MessageValidator, ProtocolMessage,
+    MESSAGE_PROTOCOL_VERSION,
+};
+pub use metadata_consistency_monitor::{
+    CircularDependencyDetector, ConsistencyCheckResult, ConsistencyIssue, ConsistencyIssueType,
+    IssueSeverity as ConsistencyIssueSeverity, MetadataConsistencyMonitor,
+    OrphanedReferenceDetector, ReferenceIntegrityValidator, SchemaViolationDetector,
+};
+pub use migration_dashboard::{
+    MigrationDashboard, MigrationDashboardBuilder, MigrationDashboardManager,
+    MigrationRecommendation, ProjectMigrationStatus, RiskLevel as MigrationRiskLevel,
+};
+pub use migration_orchestrator::{
+    MigrationAction, MigrationOrchestrator, MigrationRecord, MigrationStatistics, MigrationStatus,
+    MigrationStep,
+};
+pub use migration_rollback::{
+    ProjectRollbackSystem, RollbackExecutionRecord as MigrationRollbackExecutionRecord,
+    RollbackSnapshot, RollbackStatistics as MigrationRollbackStatistics,
+    RollbackStatus as MigrationRollbackStatus,
+};
+pub use mode_indicator::{
+    DashboardDisplay, ModeIndicator, QueuedOperationsDisplay, ServiceIndicator, SyncStatusDisplay,
+};
+pub use operation_queue::{
+    OperationQueue, OperationStatus as QueueOperationStatus, OperationType as QueueOperationType,
+    QueueStatistics, QueuedOperation,
+};
+pub use persistence::{InMemoryPersistence, WorkflowPersistence, WorkflowSnapshot};
+pub use phase::{PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase};
+pub use recovery::{
+    Change, ChangeType, ErrorCategory, ErrorRecoveryManager, IntegrityCheck,
+    OperationType as RecoveryOperationType, RecoveryStrategy, RollbackReason,
+    RollbackResult as RecoveryRollbackResult, RollbackScope as RecoveryRollbackScope, Snapshot,
+    Transaction, TransactionStatus,
+};
+pub use refinement_phase::{
+    ConflictType as RefinementConflictType, DomainConflict, Inference, RefinementPhaseHandler,
+    RefinementResult, TransparencyInfo, ValidationResults,
+};
+pub use regeneration::{
+    ConflictResolutionStrategy, RegenerationConflict, RegenerationMode, RegenerationRequest,
+    RegenerationResult,
+};
+pub use rule_conflict_detector::{
+    ConflictDetectionResult, ConflictSeverity, ConflictType as RuleConflictType,
+    GovernanceRuleConflictDetector, NamingConventionConflictDetector, PolicyConflictDetector,
+    RuleConflict, RuleConflictDetector, ValidationRuleConflictDetector,
+};
+pub use safe_regeneration::SafeRegenerationEngine;
+pub use snapshot_rollback::{
+    ConfigurationChangeInfo as SnapshotConfigurationChangeInfo,
+    FileRestoreInfo as SnapshotFileRestoreInfo, ImpactAssessment,
+    MetadataChangeInfo as SnapshotMetadataChangeInfo, RestoreAction,
+    RiskLevel as SnapshotRiskLevel, RollbackOperation, RollbackPreview as SnapshotRollbackPreview,
+    RollbackResult as SnapshotRollbackResult, RollbackScope as SnapshotRollbackScope,
+    RollbackStatus as SnapshotRollbackStatus, SnapshotRollbackExecutor,
+};
+pub use snapshot_storage::{
+    ProjectSnapshotStats, RetentionPolicy, SnapshotIndex, SnapshotMetadata, SnapshotStorageManager,
+    SnapshotStorageStatistics,
+};
+pub use snapshot_validation::{SnapshotComparison, SnapshotValidationResult, SnapshotValidator};
+pub use source_identification::{
+    BoilerplateInfo, IdentificationCandidate, IdentificationMethod, SourceIdentification,
+    SourceIdentificationEngine, SourceIdentificationStatistics, SourceType, TemplateInfo,
+};
+pub use state::{PhaseTransition, WorkflowState, WorkflowStatus};
+pub use sync_engine::{
+    ConflictType as SyncConflictType, ResolutionStrategy, SyncConflict, SyncResult, SyncStatistics,
+    SynchronizationEngine,
+};
+pub use template_integrity_monitor::{
+    IntegrityCheckResult, IntegrityIssue, IntegrityIssueType, IntegritySeverity,
+    TemplateCompletenessChecker, TemplateCorruptionDetector, TemplateDependencyValidator,
+    TemplateIntegrityMonitor, TemplateSyntaxValidator,
+};
+pub use transaction_log::{
+    TransactionLogEntry, TransactionLogIndex, TransactionLogManager, TransactionLogStatistics,
+};
+pub use validation::{
+    CorrectionSuggestion, Location, Severity, SuggestionCategory, ValidationCategory,
+    ValidationError, ValidationMetadata, ValidationResult, ValidationRule as ValidationPhaseRule,
+    ValidationRuleId, ValidationRuleRegistry, ValidationStatus, ValidationWarning,
+};
+pub use validation_engine::{
+    QualityValidator, SchemaValidator, SyntaxValidator, ValidationContext, ValidationEngine,
+    Validator,
+};
+pub use validation_phase::{
+    ValidationIssue as ValidationPhaseIssue, ValidationMetrics, ValidationPhaseHandler,
+    ValidationPhaseResult,
 };
 
 use chrono::{DateTime, Utc};
@@ -317,11 +326,7 @@ pub struct WorkflowContext {
 
 impl WorkflowContext {
     /// Create a new workflow context
-    pub fn new(
-        project_name: String,
-        developer_input: String,
-        initiated_by: String,
-    ) -> Self {
+    pub fn new(project_name: String, developer_input: String, initiated_by: String) -> Self {
         let now = Utc::now();
         WorkflowContext {
             workflow_id: WorkflowId::generate(),
@@ -391,7 +396,10 @@ mod tests {
             "developer@example.com".to_string(),
         );
 
-        ctx.add_document("requirements.md".to_string(), "User requirements".to_string());
+        ctx.add_document(
+            "requirements.md".to_string(),
+            "User requirements".to_string(),
+        );
         assert_eq!(ctx.business_documents.len(), 1);
         assert_eq!(
             ctx.business_documents.get("requirements.md"),

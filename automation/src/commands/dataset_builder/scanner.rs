@@ -39,10 +39,10 @@ pub struct ScannedFile {
     /// Absolute path to the file
     #[allow(dead_code)]
     pub path: PathBuf,
-    
+
     /// File content as UTF-8 string
     pub content: String,
-    
+
     /// Relative path from workspace root (normalized with forward slashes)
     pub relative_path: String,
 }
@@ -52,10 +52,10 @@ pub struct ScannedFile {
 pub struct ScanResult {
     /// Successfully scanned files
     pub files: Vec<ScannedFile>,
-    
+
     /// Directories that are neither allowlisted nor blocklisted
     pub unknown_dirs: HashSet<String>,
-    
+
     /// Errors encountered during scanning (non-fatal)
     pub errors: Vec<ScanError>,
 }
@@ -66,7 +66,7 @@ pub struct ScanError {
     /// Path where error occurred
     #[allow(dead_code)]
     pub path: PathBuf,
-    
+
     /// Error description
     pub error: String,
 }
@@ -76,10 +76,10 @@ pub struct ScanError {
 enum ScanDecision {
     /// Directory is in allowlist - scan it
     Include,
-    
+
     /// Directory is in blocklist - skip it completely
     Block,
-    
+
     /// Directory is neither allowlisted nor blocklisted
     Unknown,
 }
@@ -88,10 +88,10 @@ enum ScanDecision {
 pub struct FileScanner {
     /// Configuration with allowlist, blocklist, and filters
     config: Arc<DatasetConfig>,
-    
+
     /// Root directory being scanned
     workspace_root: PathBuf,
-    
+
     /// Cache for normalized paths to avoid repeated string operations
     /// Performance optimization: Requirement 9.3
     path_cache: HashMap<PathBuf, String>,
@@ -302,7 +302,7 @@ impl FileScanner {
                     Ok(bytes) => {
                         // Successfully read bytes, use lossy conversion
                         let content = String::from_utf8_lossy(&bytes).into_owned();
-                        
+
                         // Log UTF-8 conversion (informational, not an error)
                         if content.contains('\u{FFFD}') {
                             // Contains replacement characters, indicating lossy conversion occurred
@@ -311,7 +311,7 @@ impl FileScanner {
                                 path.display()
                             );
                         }
-                        
+
                         Ok(content)
                     }
                     Err(read_err) => {
@@ -344,9 +344,7 @@ impl FileScanner {
         // Canonicalize both paths to resolve symlinks and relative components
         // This prevents bypassing the check with ".." or symlinks
         match (path.canonicalize(), self.workspace_root.canonicalize()) {
-            (Ok(canonical_path), Ok(canonical_root)) => {
-                canonical_path.starts_with(&canonical_root)
-            }
+            (Ok(canonical_path), Ok(canonical_root)) => canonical_path.starts_with(&canonical_root),
             _ => {
                 // If canonicalization fails, be conservative and reject
                 false
@@ -391,7 +389,8 @@ impl FileScanner {
 
         // Normalize and cache
         let normalized = self.normalize_path(path);
-        self.path_cache.insert(path.to_path_buf(), normalized.clone());
+        self.path_cache
+            .insert(path.to_path_buf(), normalized.clone());
         normalized
     }
 }
@@ -606,7 +605,7 @@ mod tests {
     fn test_read_file_content_invalid_utf8() {
         let temp_dir = TempDir::new().unwrap();
         let file_path = temp_dir.path().join("binary.dat");
-        
+
         // Write invalid UTF-8 bytes
         fs::write(&file_path, &[0xFF, 0xFE, 0xFD]).unwrap();
 
@@ -678,7 +677,7 @@ mod tests {
         // Scan should work normally
         let result = scanner.scan();
         assert!(result.is_ok());
-        
+
         // Note: Actual symlink following is prevented by walkdir's follow_links(false)
         // which is already configured in the scan() method
     }
@@ -691,10 +690,10 @@ mod tests {
 
         // Scan should populate the path cache
         let result = scanner.scan().unwrap();
-        
+
         // Verify files were scanned
         assert!(!result.files.is_empty());
-        
+
         // Verify cache was populated (internal optimization)
         // The cache should have entries for all scanned paths
         assert!(!scanner.path_cache.is_empty());
@@ -706,15 +705,15 @@ mod tests {
         let mut scanner = FileScanner::new(config, PathBuf::from("/tmp"));
 
         let path = PathBuf::from("boilerplates/rust/main.rs");
-        
+
         // First call should normalize and cache
         let normalized1 = scanner.normalize_path_cached(&path);
         assert_eq!(normalized1, "boilerplates/rust/main.rs");
-        
+
         // Second call should use cache
         let normalized2 = scanner.normalize_path_cached(&path);
         assert_eq!(normalized2, "boilerplates/rust/main.rs");
-        
+
         // Verify cache contains the path
         assert!(scanner.path_cache.contains_key(&path));
     }

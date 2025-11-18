@@ -4,13 +4,12 @@
 /// Implements Requirements 16 (Project Creation with Architecture Selection),
 /// 21 (Automation Tool Multiple Execution Interfaces), and
 /// 64 (CLI Command Specification).
-
 use anyhow::{anyhow, Result};
-use std::path::PathBuf;
-use dialoguer::{Input, Select, Confirm};
 use chrono::Local;
+use dialoguer::{Confirm, Input, Select};
 use serde::{Deserialize, Serialize};
 use std::fs;
+use std::path::PathBuf;
 
 /// Project metadata structure
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -158,12 +157,18 @@ impl ProjectCommandHandler {
         println!("  Database: {}", metadata.database);
         println!("  Workspace Type: {}", metadata.workspace_type);
         if !metadata.compliance_requirements.is_empty() {
-            println!("  Compliance: {}", metadata.compliance_requirements.join(", "));
+            println!(
+                "  Compliance: {}",
+                metadata.compliance_requirements.join(", ")
+            );
         }
 
         // Show next steps
         println!("\n📋 Next steps:");
-        println!("  1. Review specifications: wst spec review {}", metadata.name);
+        println!(
+            "  1. Review specifications: wst spec review {}",
+            metadata.name
+        );
         println!("  2. Add entities: wst entity add {}", metadata.name);
         println!("  3. Generate code: wst generate code {}", metadata.name);
 
@@ -224,7 +229,10 @@ impl ProjectCommandHandler {
             }
         } else {
             // Table format
-            println!("  {:<30} {:<20} {:<15} {:<15}", "Name", "Architecture", "Technology", "State");
+            println!(
+                "  {:<30} {:<20} {:<15} {:<15}",
+                "Name", "Architecture", "Technology", "State"
+            );
             println!("  {}", "-".repeat(80));
             for project in projects {
                 println!(
@@ -317,7 +325,10 @@ impl ProjectCommandHandler {
 
     fn validate_project_name(&self, name: &str) -> Result<()> {
         // Validate kebab-case format
-        if !name.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
+        if !name
+            .chars()
+            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+        {
             return Err(anyhow!(
                 "Project name must be lowercase alphanumeric with hyphens (kebab-case)"
             ));
@@ -364,7 +375,10 @@ impl ProjectCommandHandler {
                 if input.is_empty() {
                     return Err("Project name cannot be empty");
                 }
-                if !input.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
+                if !input
+                    .chars()
+                    .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+                {
                     return Err("Must be lowercase alphanumeric with hyphens");
                 }
                 if input.starts_with('-') || input.ends_with('-') {
@@ -493,7 +507,10 @@ impl ProjectCommandHandler {
         let metadata_path = project_path.join(".kiro/project.json");
 
         if !metadata_path.exists() {
-            return Err(anyhow!("Project metadata not found at {}", metadata_path.display()));
+            return Err(anyhow!(
+                "Project metadata not found at {}",
+                metadata_path.display()
+            ));
         }
 
         let json = fs::read_to_string(metadata_path)?;

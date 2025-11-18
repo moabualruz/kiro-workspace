@@ -2,8 +2,8 @@
 //!
 //! Provides strategies for resolving conflicts when multiple templates apply to the same file.
 
-use serde::{Deserialize, Serialize};
 use crate::generation::{GenerationError, GenerationResult, Template};
+use serde::{Deserialize, Serialize};
 
 /// Conflict resolution strategy
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -92,11 +92,7 @@ impl ConflictResolver {
     }
 
     /// Resolve conflict between templates
-    pub fn resolve(
-        &self,
-        file_path: &str,
-        templates: Vec<Template>,
-    ) -> GenerationResult<Template> {
+    pub fn resolve(&self, file_path: &str, templates: Vec<Template>) -> GenerationResult<Template> {
         if templates.is_empty() {
             return Err(GenerationError::template("No templates to resolve"));
         }
@@ -173,7 +169,9 @@ impl ConflictResolver {
 
         // Merge optional placeholders (child overrides parent)
         for (key, value) in &child.optional_placeholders {
-            merged.optional_placeholders.insert(key.clone(), value.clone());
+            merged
+                .optional_placeholders
+                .insert(key.clone(), value.clone());
         }
 
         // Merge tags
@@ -295,7 +293,10 @@ mod tests {
     #[test]
     fn test_conflict_resolver_creation() {
         let resolver = ConflictResolver::new(ConflictResolutionStrategy::FirstMatch);
-        assert_eq!(resolver.default_strategy, ConflictResolutionStrategy::FirstMatch);
+        assert_eq!(
+            resolver.default_strategy,
+            ConflictResolutionStrategy::FirstMatch
+        );
     }
 
     #[test]

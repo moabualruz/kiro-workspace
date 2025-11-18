@@ -31,7 +31,10 @@ fn test_rule_improvement_proposal_creation() {
     );
 
     assert_eq!(proposal.id, "test-proposal-1");
-    assert_eq!(proposal.improvement_type, RuleImprovementType::NamingConvention);
+    assert_eq!(
+        proposal.improvement_type,
+        RuleImprovementType::NamingConvention
+    );
     assert_eq!(proposal.confidence, 0.85);
     assert_eq!(proposal.status, RuleProposalStatus::Proposed);
     assert!(proposal.is_ready_for_approval());
@@ -134,7 +137,11 @@ fn test_rule_improvement_detector() {
             "src-structure",
             "src folder structure",
             0.9,
-            vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             "src/models, src/services",
         ),
     ];
@@ -145,21 +152,21 @@ fn test_rule_improvement_detector() {
         RuleImprovementDetector::detect_improvements(&patterns, &existing_rules).unwrap();
 
     assert!(!improvements.is_empty());
-    assert!(improvements.iter().any(|(t, _, _)| *t == RuleImprovementType::NamingConvention));
+    assert!(improvements
+        .iter()
+        .any(|(t, _, _)| *t == RuleImprovementType::NamingConvention));
 }
 
 #[test]
 fn test_rule_proposal_generator() {
-    let patterns = vec![
-        Pattern::new(
-            PatternType::Naming,
-            "camelCase-naming",
-            "camelCase naming convention",
-            0.85,
-            vec!["project-1".to_string(), "project-2".to_string()],
-            "userId, userName",
-        ),
-    ];
+    let patterns = vec![Pattern::new(
+        PatternType::Naming,
+        "camelCase-naming",
+        "camelCase naming convention",
+        0.85,
+        vec!["project-1".to_string(), "project-2".to_string()],
+        "userId, userName",
+    )];
 
     let affected_projects = vec!["project-1".to_string(), "project-2".to_string()];
 
@@ -172,7 +179,10 @@ fn test_rule_proposal_generator() {
     )
     .unwrap();
 
-    assert_eq!(proposal.improvement_type, RuleImprovementType::NamingConvention);
+    assert_eq!(
+        proposal.improvement_type,
+        RuleImprovementType::NamingConvention
+    );
     assert_eq!(proposal.target_rule, "naming-rule");
     assert!(proposal.confidence >= 0.7);
     assert!(!proposal.rule_definition.is_empty());
@@ -229,7 +239,11 @@ fn test_rule_learner_learn_rules() {
             "src-structure",
             "src folder structure",
             0.9,
-            vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             "src/models, src/services",
         ),
     ];
@@ -296,18 +310,8 @@ fn test_rule_learner_filter_by_confidence() {
 
 #[test]
 fn test_rule_learner_filter_by_risk() {
-    let low_risk_impact = RuleImpactAssessment::new(
-        0.2,
-        RuleRiskLevel::Low,
-        0.8,
-        0.3,
-        2,
-        5,
-        false,
-        true,
-        0.1,
-        7,
-    );
+    let low_risk_impact =
+        RuleImpactAssessment::new(0.2, RuleRiskLevel::Low, 0.8, 0.3, 2, 5, false, true, 0.1, 7);
 
     let high_risk_impact = RuleImpactAssessment::new(
         0.8,
@@ -360,18 +364,8 @@ fn test_rule_learner_filter_by_risk() {
 
 #[test]
 fn test_rule_learner_sort_by_impact() {
-    let low_impact = RuleImpactAssessment::new(
-        0.2,
-        RuleRiskLevel::Low,
-        0.5,
-        0.5,
-        2,
-        5,
-        false,
-        true,
-        0.1,
-        7,
-    );
+    let low_impact =
+        RuleImpactAssessment::new(0.2, RuleRiskLevel::Low, 0.5, 0.5, 2, 5, false, true, 0.1, 7);
 
     let high_impact = RuleImpactAssessment::new(
         0.8,
@@ -440,7 +434,16 @@ fn test_rule_risk_level_ordering() {
 
 #[test]
 fn test_rule_improvement_type_display() {
-    assert_eq!(format!("{}", RuleImprovementType::NamingConvention), "naming_convention");
-    assert_eq!(format!("{}", RuleImprovementType::FolderStructure), "folder_structure");
-    assert_eq!(format!("{}", RuleImprovementType::ErrorHandling), "error_handling");
+    assert_eq!(
+        format!("{}", RuleImprovementType::NamingConvention),
+        "naming_convention"
+    );
+    assert_eq!(
+        format!("{}", RuleImprovementType::FolderStructure),
+        "folder_structure"
+    );
+    assert_eq!(
+        format!("{}", RuleImprovementType::ErrorHandling),
+        "error_handling"
+    );
 }

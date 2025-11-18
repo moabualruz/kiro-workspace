@@ -1,14 +1,13 @@
 /// Template Activation System
-/// 
+///
 /// Manages template activation workflow including approval and audit trail
-
 use super::template_testing::{
-    TemplateTestReport, ActivationApproval, ApprovalDecision, TemplateActivation,
+    ActivationApproval, ApprovalDecision, TemplateActivation, TemplateTestReport,
 };
-use std::path::Path;
-use std::fs;
 use chrono::Utc;
-use serde::{Serialize, Deserialize};
+use serde::{Deserialize, Serialize};
+use std::fs;
+use std::path::Path;
 
 /// Template activation manager
 pub struct TemplateActivationManager;
@@ -27,16 +26,13 @@ impl TemplateActivationManager {
                 test_report.readiness_reasons.join(", ")
             ));
         }
-        
+
         // Create approval request
-        let approval = ActivationApproval::new(
-            template_name.to_string(),
-            "system".to_string(),
-        );
-        
+        let approval = ActivationApproval::new(template_name.to_string(), "system".to_string());
+
         Ok(approval)
     }
-    
+
     /// Approve template activation
     pub fn approve_activation(
         mut approval: ActivationApproval,
@@ -47,10 +43,10 @@ impl TemplateActivationManager {
         approval.decision = ApprovalDecision::Approved;
         approval.comments = comments.to_string();
         approval.approved_at = std::time::SystemTime::now();
-        
+
         Ok(approval)
     }
-    
+
     /// Reject template activation
     pub fn reject_activation(
         mut approval: ActivationApproval,
@@ -61,10 +57,10 @@ impl TemplateActivationManager {
         approval.decision = ApprovalDecision::Rejected;
         approval.comments = reason.to_string();
         approval.approved_at = std::time::SystemTime::now();
-        
+
         Ok(approval)
     }
-    
+
     /// Execute template activation
     pub fn execute_activation(
         template_path: &Path,
@@ -78,12 +74,12 @@ impl TemplateActivationManager {
         if approval.decision != ApprovalDecision::Approved {
             return Err("Template activation not approved".to_string());
         }
-        
+
         // Verify template exists
         if !template_path.exists() {
             return Err(format!("Template not found: {:?}", template_path));
         }
-        
+
         // Create activation record
         let activation = TemplateActivation {
             template_name: template_name.to_string(),
@@ -93,10 +89,10 @@ impl TemplateActivationManager {
             test_report,
             approval,
         };
-        
+
         Ok(activation)
     }
-    
+
     /// Save activation record to audit trail
     pub fn save_activation_record(
         activation: &TemplateActivation,
@@ -105,11 +101,11 @@ impl TemplateActivationManager {
         // Create audit directory if needed
         fs::create_dir_all(audit_path)
             .map_err(|e| format!("Failed to create audit directory: {}", e))?;
-        
+
         // Serialize activation record
         let json = serde_json::to_string_pretty(activation)
             .map_err(|e| format!("Failed to serialize activation record: {}", e))?;
-        
+
         // Write to audit trail
         let timestamp = Utc::now().format("%Y%m%d_%H%M%S").to_string();
         let filename = format!(
@@ -118,33 +114,32 @@ impl TemplateActivationManager {
             timestamp
         );
         let file_path = audit_path.join(filename);
-        
+
         fs::write(&file_path, json)
             .map_err(|e| format!("Failed to write activation record: {}", e))?;
-        
+
         Ok(())
     }
-    
+
     /// Load activation history for template
     pub fn load_activation_history(
         template_name: &str,
         audit_path: &Path,
     ) -> Result<Vec<TemplateActivation>, String> {
         let mut activations = Vec::new();
-        
+
         if !audit_path.exists() {
             return Ok(activations);
         }
-        
+
         // Read all activation records
         let entries = fs::read_dir(audit_path)
             .map_err(|e| format!("Failed to read audit directory: {}", e))?;
-        
+
         for entry in entries {
-            let entry = entry
-                .map_err(|e| format!("Failed to read directory entry: {}", e))?;
+            let entry = entry.map_err(|e| format!("Failed to read directory entry: {}", e))?;
             let path = entry.path();
-            
+
             if path.is_file() && path.extension().map_or(false, |ext| ext == "json") {
                 if let Ok(content) = fs::read_to_string(&path) {
                     if let Ok(activation) = serde_json::from_str::<TemplateActivation>(&content) {
@@ -155,13 +150,13 @@ impl TemplateActivationManager {
                 }
             }
         }
-        
+
         // Sort by activation time (newest first)
         activations.sort_by(|a, b| b.activated_at.cmp(&a.activated_at));
-        
+
         Ok(activations)
     }
-    
+
     /// Get latest activation for template
     pub fn get_latest_activation(
         template_name: &str,
@@ -170,12 +165,9 @@ impl TemplateActivationManager {
         let history = Self::load_activation_history(template_name, audit_path)?;
         Ok(history.first().cloned())
     }
-    
+
     /// Check if template is currently activated
-    pub fn is_template_activated(
-        template_name: &str,
-        audit_path: &Path,
-    ) -> Result<bool, String> {
+    pub fn is_template_activated(template_name: &str, audit_path: &Path) -> Result<bool, String> {
         match Self::get_latest_activation(template_name, audit_path)? {
             Some(activation) => Ok(activation.approval.decision == ApprovalDecision::Approved),
             None => Ok(false),
@@ -197,7 +189,7 @@ impl ActivationAuditTrail {
         // Create audit directory if needed
         fs::create_dir_all(audit_path)
             .map_err(|e| format!("Failed to create audit directory: {}", e))?;
-        
+
         // Create audit entry
         let entry = serde_json::json!({
             "timestamp": Utc::now().to_rfc3339(),
@@ -205,11 +197,11 @@ impl ActivationAuditTrail {
             "template_name": template_name,
             "details": details,
         });
-        
+
         // Append to audit log
         let log_path = audit_path.join("activation_audit.log");
         let log_entry = format!("{}\n", entry.to_string());
-        
+
         if log_path.exists() {
             let mut content = fs::read_to_string(&log_path)
                 .map_err(|e| format!("Failed to read audit log: {}", e))?;
@@ -220,63 +212,54 @@ impl ActivationAuditTrail {
             fs::write(&log_path, log_entry)
                 .map_err(|e| format!("Failed to create audit log: {}", e))?;
         }
-        
+
         Ok(())
     }
-    
+
     /// Get audit trail for template
-    pub fn get_audit_trail(
-        template_name: &str,
-        audit_path: &Path,
-    ) -> Result<Vec<String>, String> {
+    pub fn get_audit_trail(template_name: &str, audit_path: &Path) -> Result<Vec<String>, String> {
         let log_path = audit_path.join("activation_audit.log");
-        
+
         if !log_path.exists() {
             return Ok(Vec::new());
         }
-        
+
         let content = fs::read_to_string(&log_path)
             .map_err(|e| format!("Failed to read audit log: {}", e))?;
-        
+
         let entries: Vec<String> = content
             .lines()
             .filter(|line| line.contains(template_name))
             .map(|line| line.to_string())
             .collect();
-        
+
         Ok(entries)
     }
-    
+
     /// Get all audit entries
     pub fn get_all_entries(audit_path: &Path) -> Result<Vec<String>, String> {
         let log_path = audit_path.join("activation_audit.log");
-        
+
         if !log_path.exists() {
             return Ok(Vec::new());
         }
-        
+
         let content = fs::read_to_string(&log_path)
             .map_err(|e| format!("Failed to read audit log: {}", e))?;
-        
-        let entries: Vec<String> = content
-            .lines()
-            .map(|line| line.to_string())
-            .collect();
-        
+
+        let entries: Vec<String> = content.lines().map(|line| line.to_string()).collect();
+
         Ok(entries)
     }
-    
+
     /// Export audit trail to file
-    pub fn export_audit_trail(
-        audit_path: &Path,
-        export_path: &Path,
-    ) -> Result<(), String> {
+    pub fn export_audit_trail(audit_path: &Path, export_path: &Path) -> Result<(), String> {
         let entries = Self::get_all_entries(audit_path)?;
-        
+
         let content = entries.join("\n");
         fs::write(export_path, content)
             .map_err(|e| format!("Failed to export audit trail: {}", e))?;
-        
+
         Ok(())
     }
 }
@@ -299,7 +282,7 @@ impl TemplateActivationWorkflow {
             template_version,
             test_report.clone(),
         )?;
-        
+
         // Step 2: Log activation request
         ActivationAuditTrail::log_event(
             "activation_requested",
@@ -307,14 +290,14 @@ impl TemplateActivationWorkflow {
             &format!("Coverage: {:.1}%", test_report.coverage.overall_coverage),
             audit_path,
         )?;
-        
+
         // Step 3: Approve activation (in real system, this would be manual)
         let approved = TemplateActivationManager::approve_activation(
             approval,
             "system",
             "Automatic approval - meets all criteria",
         )?;
-        
+
         // Step 4: Log approval
         ActivationAuditTrail::log_event(
             "activation_approved",
@@ -322,7 +305,7 @@ impl TemplateActivationWorkflow {
             "Template approved for activation",
             audit_path,
         )?;
-        
+
         // Step 5: Execute activation
         let activation = TemplateActivationManager::execute_activation(
             template_path,
@@ -332,10 +315,10 @@ impl TemplateActivationWorkflow {
             approved,
             "system",
         )?;
-        
+
         // Step 6: Save activation record
         TemplateActivationManager::save_activation_record(&activation, audit_path)?;
-        
+
         // Step 7: Log activation completion
         ActivationAuditTrail::log_event(
             "activation_completed",
@@ -343,15 +326,12 @@ impl TemplateActivationWorkflow {
             "Template successfully activated",
             audit_path,
         )?;
-        
+
         Ok(activation)
     }
-    
+
     /// Rollback template activation
-    pub fn rollback_activation(
-        template_name: &str,
-        audit_path: &Path,
-    ) -> Result<(), String> {
+    pub fn rollback_activation(template_name: &str, audit_path: &Path) -> Result<(), String> {
         // Log rollback event
         ActivationAuditTrail::log_event(
             "activation_rollback",
@@ -359,7 +339,7 @@ impl TemplateActivationWorkflow {
             "Template activation rolled back",
             audit_path,
         )?;
-        
+
         Ok(())
     }
 }
@@ -369,52 +349,47 @@ pub struct ActivationStatusTracker;
 
 impl ActivationStatusTracker {
     /// Get activation status for template
-    pub fn get_status(
-        template_name: &str,
-        audit_path: &Path,
-    ) -> Result<ActivationStatus, String> {
+    pub fn get_status(template_name: &str, audit_path: &Path) -> Result<ActivationStatus, String> {
         match TemplateActivationManager::get_latest_activation(template_name, audit_path)? {
-            Some(activation) => {
-                Ok(ActivationStatus {
-                    template_name: template_name.to_string(),
-                    is_activated: activation.approval.decision == ApprovalDecision::Approved,
-                    activated_at: activation.activated_at,
-                    activated_by: activation.activated_by,
-                    coverage: activation.test_report.coverage.overall_coverage,
-                    test_passed: activation.test_report.test_results.iter().all(|r| r.passed),
-                })
-            }
-            None => {
-                Ok(ActivationStatus {
-                    template_name: template_name.to_string(),
-                    is_activated: false,
-                    activated_at: std::time::UNIX_EPOCH,
-                    activated_by: String::new(),
-                    coverage: 0.0,
-                    test_passed: false,
-                })
-            }
+            Some(activation) => Ok(ActivationStatus {
+                template_name: template_name.to_string(),
+                is_activated: activation.approval.decision == ApprovalDecision::Approved,
+                activated_at: activation.activated_at,
+                activated_by: activation.activated_by,
+                coverage: activation.test_report.coverage.overall_coverage,
+                test_passed: activation.test_report.test_results.iter().all(|r| r.passed),
+            }),
+            None => Ok(ActivationStatus {
+                template_name: template_name.to_string(),
+                is_activated: false,
+                activated_at: std::time::UNIX_EPOCH,
+                activated_by: String::new(),
+                coverage: 0.0,
+                test_passed: false,
+            }),
         }
     }
-    
+
     /// Get activation history
     pub fn get_history(
         template_name: &str,
         audit_path: &Path,
     ) -> Result<Vec<ActivationStatus>, String> {
-        let activations = TemplateActivationManager::load_activation_history(template_name, audit_path)?;
-        
-        let statuses = activations.into_iter().map(|activation| {
-            ActivationStatus {
+        let activations =
+            TemplateActivationManager::load_activation_history(template_name, audit_path)?;
+
+        let statuses = activations
+            .into_iter()
+            .map(|activation| ActivationStatus {
                 template_name: activation.template_name,
                 is_activated: activation.approval.decision == ApprovalDecision::Approved,
                 activated_at: activation.activated_at,
                 activated_by: activation.activated_by,
                 coverage: activation.test_report.coverage.overall_coverage,
                 test_passed: activation.test_report.test_results.iter().all(|r| r.passed),
-            }
-        }).collect();
-        
+            })
+            .collect();
+
         Ok(statuses)
     }
 }
@@ -440,107 +415,101 @@ pub struct ActivationStatus {
 mod tests {
     use super::*;
     use tempfile::TempDir;
-    
+
     #[test]
     fn test_activation_approval() {
-        let mut approval = ActivationApproval::new(
-            "test-template".to_string(),
-            "system".to_string(),
-        );
-        
+        let mut approval =
+            ActivationApproval::new("test-template".to_string(), "system".to_string());
+
         assert_eq!(approval.decision, ApprovalDecision::Pending);
-        
-        approval = TemplateActivationManager::approve_activation(
-            approval,
-            "architect",
-            "Looks good",
-        ).unwrap();
-        
+
+        approval =
+            TemplateActivationManager::approve_activation(approval, "architect", "Looks good")
+                .unwrap();
+
         assert_eq!(approval.decision, ApprovalDecision::Approved);
         assert_eq!(approval.approved_by, "architect");
     }
-    
+
     #[test]
     fn test_activation_rejection() {
-        let approval = ActivationApproval::new(
-            "test-template".to_string(),
-            "system".to_string(),
-        );
-        
-        let rejected = TemplateActivationManager::reject_activation(
-            approval,
-            "architect",
-            "Coverage too low",
-        ).unwrap();
-        
+        let approval = ActivationApproval::new("test-template".to_string(), "system".to_string());
+
+        let rejected =
+            TemplateActivationManager::reject_activation(approval, "architect", "Coverage too low")
+                .unwrap();
+
         assert_eq!(rejected.decision, ApprovalDecision::Rejected);
     }
-    
+
     #[test]
     fn test_audit_trail_logging() {
         let temp_dir = TempDir::new().unwrap();
         let audit_path = temp_dir.path();
-        
+
         let result = ActivationAuditTrail::log_event(
             "activation_requested",
             "test-template",
             "Template activation requested",
             audit_path,
         );
-        
+
         assert!(result.is_ok());
         assert!(audit_path.join("activation_audit.log").exists());
     }
-    
+
     #[test]
     fn test_audit_trail_retrieval() {
         let temp_dir = TempDir::new().unwrap();
         let audit_path = temp_dir.path();
-        
+
         // Log multiple events
         ActivationAuditTrail::log_event(
             "activation_requested",
             "test-template",
             "Request 1",
             audit_path,
-        ).unwrap();
-        
+        )
+        .unwrap();
+
         ActivationAuditTrail::log_event(
             "activation_approved",
             "test-template",
             "Approved",
             audit_path,
-        ).unwrap();
-        
+        )
+        .unwrap();
+
         // Retrieve audit trail
         let trail = ActivationAuditTrail::get_audit_trail("test-template", audit_path).unwrap();
         assert_eq!(trail.len(), 2);
     }
-    
+
     #[test]
     fn test_activation_status_tracker() {
         let temp_dir = TempDir::new().unwrap();
         let audit_path = temp_dir.path();
-        
+
         // Initially not activated
         let status = ActivationStatusTracker::get_status("test-template", audit_path).unwrap();
         assert!(!status.is_activated);
     }
-    
+
     #[test]
     fn test_audit_trail_export() {
         let temp_dir = TempDir::new().unwrap();
         let audit_path = temp_dir.path();
         let export_path = temp_dir.path().join("export.log");
-        
+
         // Log events
         ActivationAuditTrail::log_event(
             "activation_requested",
             "test-template",
             "Request",
             audit_path,
-        ).unwrap();
-        
+        )
+        .unwrap();
+
         // Export
         let result = ActivationAuditTrail::export_audit_trail(audit_path, &export_path);
         assert!(result.is_ok());

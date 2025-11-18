@@ -4,8 +4,8 @@
 //! It scans all eligible projects, extracts patterns, and generates improvement proposals.
 
 use crate::learning::{
-    LearningError, LearningResult, Pattern, PatternType,
-    LearningBoundaryEnforcer, DataFilter, FilteredDataResult,
+    DataFilter, FilteredDataResult, LearningBoundaryEnforcer, LearningError, LearningResult,
+    Pattern, PatternType,
 };
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -143,10 +143,7 @@ pub struct BulkLearningCoordinator {
 
 impl BulkLearningCoordinator {
     /// Create a new bulk learning coordinator
-    pub fn new(
-        boundary_enforcer: LearningBoundaryEnforcer,
-        data_filter: DataFilter,
-    ) -> Self {
+    pub fn new(boundary_enforcer: LearningBoundaryEnforcer, data_filter: DataFilter) -> Self {
         BulkLearningCoordinator {
             boundary_enforcer,
             data_filter,
@@ -199,10 +196,9 @@ impl BulkLearningCoordinator {
                 }
                 Err(e) => {
                     result.projects_skipped.push(project.name.clone());
-                    result.errors.push(format!(
-                        "Failed to analyze project {}: {}",
-                        project.name, e
-                    ));
+                    result
+                        .errors
+                        .push(format!("Failed to analyze project {}: {}", project.name, e));
                 }
             }
         }
@@ -228,7 +224,10 @@ impl BulkLearningCoordinator {
             _ => crate::learning::ProjectType::Personal,
         };
 
-        if !self.boundary_enforcer.is_project_eligible_for_learning(project_type) {
+        if !self
+            .boundary_enforcer
+            .is_project_eligible_for_learning(project_type)
+        {
             return Err(LearningError::boundary_violation(format!(
                 "Project {} is not eligible for learning",
                 project.name
@@ -241,16 +240,14 @@ impl BulkLearningCoordinator {
 
         // Extract basic patterns from filtered data
         // In a real implementation, this would use PatternAnalyzer
-        let patterns = vec![
-            Pattern::new(
-                PatternType::Naming,
-                format!("{}_pattern", project.name),
-                "Naming convention pattern",
-                0.8,
-                vec![project.name.clone()],
-                "camelCase naming convention",
-            )
-        ];
+        let patterns = vec![Pattern::new(
+            PatternType::Naming,
+            format!("{}_pattern", project.name),
+            "Naming convention pattern",
+            0.8,
+            vec![project.name.clone()],
+            "camelCase naming convention",
+        )];
 
         Ok(patterns)
     }
@@ -276,7 +273,8 @@ impl BulkLearningCoordinator {
                 .len();
 
             // Calculate average confidence
-            let avg_confidence = patterns.iter().map(|p| p.confidence).sum::<f64>() / patterns.len() as f64;
+            let avg_confidence =
+                patterns.iter().map(|p| p.confidence).sum::<f64>() / patterns.len() as f64;
 
             // Group by name
             let mut by_name: HashMap<String, Vec<&DiscoveredPattern>> = HashMap::new();
@@ -500,10 +498,10 @@ mod tests {
         let result = FilteredDataResult {
             original_size: 1000,
             filtered_size: 800,
+            filtered_out: vec!["password".to_string()],
+            anonymized: true,
             pii_removed: vec!["email@example.com".to_string()],
-            sensitive_content_removed: vec!["password".to_string()],
-            business_logic_removed: vec![],
-            compliance_sensitive_removed: vec![],
+            reason: "PII and sensitive content removed".to_string(),
         };
 
         stats.update_from_filter_result(&result);
@@ -534,8 +532,14 @@ mod tests {
 
     #[test]
     fn test_opportunity_type_display() {
-        assert_eq!(OpportunityType::CreateTemplate.to_string(), "CreateTemplate");
-        assert_eq!(OpportunityType::ImproveBoilerplate.to_string(), "ImproveBoilerplate");
+        assert_eq!(
+            OpportunityType::CreateTemplate.to_string(),
+            "CreateTemplate"
+        );
+        assert_eq!(
+            OpportunityType::ImproveBoilerplate.to_string(),
+            "ImproveBoilerplate"
+        );
         assert_eq!(OpportunityType::CreateRule.to_string(), "CreateRule");
     }
 

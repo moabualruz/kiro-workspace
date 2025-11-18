@@ -1,11 +1,10 @@
 //! Workflow Engine Implementation
 
 use crate::workflow::{
-    ApprovalGate, CollaborationMessage, PhaseContext, PhaseHandler, PhaseOutput,
-    WorkflowContext, WorkflowError, WorkflowId, WorkflowPhase, WorkflowPersistence,
-    WorkflowResult, WorkflowSnapshot, WorkflowState, WorkflowStatus, ProtocolMessage,
-    DisagreementDetector, DisagreementResolver, DisagreementLogger, Disagreement,
-    DisagreementApprovalRequest,
+    ApprovalGate, CollaborationMessage, Disagreement, DisagreementApprovalRequest,
+    DisagreementDetector, DisagreementLogger, DisagreementResolver, PhaseContext, PhaseHandler,
+    PhaseOutput, ProtocolMessage, WorkflowContext, WorkflowError, WorkflowId, WorkflowPersistence,
+    WorkflowPhase, WorkflowResult, WorkflowSnapshot, WorkflowState, WorkflowStatus,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -49,11 +48,7 @@ impl WorkflowEngine {
     }
 
     /// Register a phase handler
-    pub fn register_phase_handler(
-        &mut self,
-        phase: WorkflowPhase,
-        handler: Arc<dyn PhaseHandler>,
-    ) {
+    pub fn register_phase_handler(&mut self, phase: WorkflowPhase, handler: Arc<dyn PhaseHandler>) {
         self.phase_handlers.insert(phase, handler);
     }
 
@@ -322,7 +317,8 @@ impl WorkflowEngine {
             eprintln!("{}", log_entry);
 
             // Store disagreement
-            self.disagreements.insert(disagreement.id.clone(), disagreement.clone());
+            self.disagreements
+                .insert(disagreement.id.clone(), disagreement.clone());
 
             // If not resolvable, create approval request
             if !resolved && disagreement.requires_human_approval {
@@ -375,7 +371,8 @@ impl WorkflowEngine {
 
                 // Log the approval
                 if let Some(decision) = request.approvals.get(&approver) {
-                    let log_entry = DisagreementLogger::log_approval_decision(&request_id, decision);
+                    let log_entry =
+                        DisagreementLogger::log_approval_decision(&request_id, decision);
                     eprintln!("{}", log_entry);
                 }
 
@@ -419,7 +416,8 @@ impl WorkflowEngine {
 
                 // Log the rejection
                 if let Some(decision) = request.approvals.get(&rejector) {
-                    let log_entry = DisagreementLogger::log_approval_decision(&request_id, decision);
+                    let log_entry =
+                        DisagreementLogger::log_approval_decision(&request_id, decision);
                     eprintln!("{}", log_entry);
                 }
 

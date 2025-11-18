@@ -5,12 +5,12 @@
 
 use crate::core::versioning::SemanticVersion;
 use crate::metadata::error::{MetadataError, MetadataResult};
-use crate::metadata::upgrade_validation::{UpgradeValidator, UpgradeValidationResult};
-use crate::metadata::upgrade_migration::{MigrationExecutor, MigrationExecutionRecord};
 use crate::metadata::upgrade_backup::{BackupManager, BackupMetadata, RecoveryExecutionRecord};
+use crate::metadata::upgrade_migration::{MigrationExecutionRecord, MigrationExecutor};
+use crate::metadata::upgrade_validation::{UpgradeValidationResult, UpgradeValidator};
 use crate::metadata::workspace_versioning::WorkspaceVersioningManager;
-use serde::{Deserialize, Serialize};
 use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
 
 /// Upgrade process state
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -164,7 +164,9 @@ impl UpgradeManager {
             .execution_records
             .iter_mut()
             .find(|r| r.id == upgrade_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+            })?;
 
         record.state = UpgradeState::Validating;
         record.add_history("Validating", "Starting upgrade validation");
@@ -196,7 +198,9 @@ impl UpgradeManager {
             .execution_records
             .iter_mut()
             .find(|r| r.id == upgrade_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+            })?;
 
         record.state = UpgradeState::BackingUp;
         record.add_history("BackingUp", "Creating workspace backup");
@@ -222,7 +226,9 @@ impl UpgradeManager {
             .execution_records
             .iter_mut()
             .find(|r| r.id == upgrade_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+            })?;
 
         record.state = UpgradeState::Migrating;
         record.add_history("Migrating", "Starting migrations");
@@ -231,24 +237,24 @@ impl UpgradeManager {
         let to_version = record.to_version;
         let executed_by = record.executed_by.clone();
 
-        let migrations = self.migration_executor.get_migrations_for_upgrade(
-            from_version,
-            to_version,
-        )?;
+        let migrations = self
+            .migration_executor
+            .get_migrations_for_upgrade(from_version, to_version)?;
 
         let migration_ids: Vec<String> = migrations.iter().map(|m| m.id.clone()).collect();
 
         for migration_id in migration_ids {
-            let exec_record = self.migration_executor.execute_migration(
-                &migration_id,
-                executed_by.clone(),
-            )?;
+            let exec_record = self
+                .migration_executor
+                .execute_migration(&migration_id, executed_by.clone())?;
 
             let record = self
                 .execution_records
                 .iter_mut()
                 .find(|r| r.id == upgrade_id)
-                .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+                .ok_or_else(|| {
+                    MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+                })?;
 
             record.migration_records.push(exec_record);
         }
@@ -257,7 +263,9 @@ impl UpgradeManager {
             .execution_records
             .iter_mut()
             .find(|r| r.id == upgrade_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+            })?;
 
         record.add_history("Migrating", "Migrations completed");
         Ok(())
@@ -269,7 +277,9 @@ impl UpgradeManager {
             .execution_records
             .iter_mut()
             .find(|r| r.id == upgrade_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+            })?;
 
         record.state = UpgradeState::Verifying;
         record.add_history("Verifying", "Verifying upgrade");
@@ -294,12 +304,17 @@ impl UpgradeManager {
     }
 
     /// Rollback upgrade
-    pub fn rollback_upgrade(&mut self, upgrade_id: &str) -> MetadataResult<RecoveryExecutionRecord> {
+    pub fn rollback_upgrade(
+        &mut self,
+        upgrade_id: &str,
+    ) -> MetadataResult<RecoveryExecutionRecord> {
         let record = self
             .execution_records
             .iter_mut()
             .find(|r| r.id == upgrade_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id)))?;
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Upgrade not found: {}", upgrade_id))
+            })?;
 
         record.state = UpgradeState::RollingBack;
         record.add_history("RollingBack", "Starting rollback");
@@ -311,12 +326,13 @@ impl UpgradeManager {
             .id
             .clone();
 
-        let recovery_point = self.backup_manager.create_recovery_point(&backup_id, None)?;
+        let recovery_point = self
+            .backup_manager
+            .create_recovery_point(&backup_id, None)?;
 
-        let recovery_record = self.backup_manager.execute_recovery(
-            &recovery_point.id,
-            record.executed_by.clone(),
-        )?;
+        let recovery_record = self
+            .backup_manager
+            .execute_recovery(&recovery_point.id, record.executed_by.clone())?;
 
         record.recovery_record = Some(recovery_record.clone());
         record.state = UpgradeState::RolledBack;

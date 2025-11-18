@@ -23,7 +23,7 @@ fn test_crud_operation_http_methods() {
 #[test]
 fn test_crud_endpoint_config_creation() {
     let config = CrudEndpointConfig::new("User", "Users");
-    
+
     assert_eq!(config.entity_name, "User");
     assert_eq!(config.entity_name_plural, "Users");
     assert_eq!(config.base_path, "/api/v1/users");
@@ -69,7 +69,7 @@ fn test_crud_endpoint_config_validation_invalid_test_coverage() {
 #[test]
 fn test_quality_gate_checks_default() {
     let checks = QualityGateChecks::default();
-    
+
     assert!(!checks.has_error_handling);
     assert!(!checks.has_input_validation);
     assert!(!checks.has_logging);
@@ -93,7 +93,7 @@ fn test_quality_gate_checks_all_pass() {
         follows_naming_conventions: true,
         has_metrics: true,
     };
-    
+
     assert!(checks.all_pass());
     assert!(checks.failed_checks().is_empty());
 }
@@ -110,7 +110,7 @@ fn test_quality_gate_checks_failed_checks() {
         follows_naming_conventions: true,
         has_metrics: true,
     };
-    
+
     assert!(!checks.all_pass());
     let failed = checks.failed_checks();
     assert_eq!(failed.len(), 2);
@@ -233,7 +233,7 @@ fn test_generated_crud_endpoint_create() {
         validation_errors: vec![],
         quality_checks: QualityGateChecks::default(),
     };
-    
+
     assert_eq!(endpoint.operation, CrudOperation::Create);
     assert_eq!(endpoint.path, "/api/v1/users");
     assert_eq!(endpoint.method, "POST");
@@ -250,7 +250,7 @@ fn test_generated_crud_endpoint_read() {
         validation_errors: vec![],
         quality_checks: QualityGateChecks::default(),
     };
-    
+
     assert_eq!(endpoint.operation, CrudOperation::Read);
     assert_eq!(endpoint.path, "/api/v1/users/:id");
     assert_eq!(endpoint.method, "GET");
@@ -266,7 +266,7 @@ fn test_generated_crud_endpoint_update() {
         validation_errors: vec![],
         quality_checks: QualityGateChecks::default(),
     };
-    
+
     assert_eq!(endpoint.operation, CrudOperation::Update);
     assert_eq!(endpoint.method, "PUT");
 }
@@ -281,7 +281,7 @@ fn test_generated_crud_endpoint_delete() {
         validation_errors: vec![],
         quality_checks: QualityGateChecks::default(),
     };
-    
+
     assert_eq!(endpoint.operation, CrudOperation::Delete);
     assert_eq!(endpoint.method, "DELETE");
 }
@@ -296,7 +296,7 @@ fn test_generated_crud_endpoint_list() {
         validation_errors: vec![],
         quality_checks: QualityGateChecks::default(),
     };
-    
+
     assert_eq!(endpoint.operation, CrudOperation::List);
     assert_eq!(endpoint.path, "/api/v1/users");
 }
@@ -306,16 +306,20 @@ fn test_generated_crud_endpoint_with_validation_errors() {
     let mut checks = QualityGateChecks::default();
     checks.has_error_handling = false;
     checks.has_logging = false;
-    
+
     let endpoint = GeneratedCrudEndpoint {
         operation: CrudOperation::Create,
         path: "/api/v1/users".to_string(),
         method: "POST".to_string(),
         code: "async fn create_user() { }".to_string(),
-        validation_errors: checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+        validation_errors: checks
+            .failed_checks()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
         quality_checks: checks,
     };
-    
+
     assert!(!endpoint.validation_errors.is_empty());
     assert_eq!(endpoint.validation_errors.len(), 8); // All checks fail
 }

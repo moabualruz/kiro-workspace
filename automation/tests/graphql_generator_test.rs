@@ -13,14 +13,17 @@ fn test_graphql_operation_names() {
 fn test_graphql_schema_type_file_suffixes() {
     assert_eq!(GraphQLSchemaType::Types.file_suffix(), ".types.graphql");
     assert_eq!(GraphQLSchemaType::Queries.file_suffix(), ".queries.graphql");
-    assert_eq!(GraphQLSchemaType::Mutations.file_suffix(), ".mutations.graphql");
+    assert_eq!(
+        GraphQLSchemaType::Mutations.file_suffix(),
+        ".mutations.graphql"
+    );
     assert_eq!(GraphQLSchemaType::Resolvers.file_suffix(), ".resolvers.ts");
 }
 
 #[test]
 fn test_graphql_schema_config_creation() {
     let config = GraphQLSchemaConfig::new("User", "Users");
-    
+
     assert_eq!(config.entity_name, "User");
     assert_eq!(config.entity_name_plural, "Users");
     assert!(config.include_pagination);
@@ -66,7 +69,7 @@ fn test_graphql_schema_config_validation_invalid_test_coverage() {
 #[test]
 fn test_graphql_quality_gate_checks_default() {
     let checks = GraphQLQualityGateChecks::default();
-    
+
     assert!(!checks.has_valid_syntax);
     assert!(!checks.has_input_validation);
     assert!(!checks.has_error_handling);
@@ -90,7 +93,7 @@ fn test_graphql_quality_gate_checks_all_pass() {
         follows_naming_conventions: true,
         has_metrics: true,
     };
-    
+
     assert!(checks.all_pass());
     assert!(checks.failed_checks().is_empty());
 }
@@ -107,7 +110,7 @@ fn test_graphql_quality_gate_checks_failed_checks() {
         follows_naming_conventions: true,
         has_metrics: true,
     };
-    
+
     assert!(!checks.all_pass());
     let failed = checks.failed_checks();
     assert_eq!(failed.len(), 2);
@@ -229,7 +232,7 @@ fn test_generated_graphql_schema_types() {
         validation_errors: vec![],
         quality_checks: GraphQLQualityGateChecks::default(),
     };
-    
+
     assert_eq!(schema.schema_type, GraphQLSchemaType::Types);
     assert_eq!(schema.file_name, "user.types.graphql");
     assert!(schema.code.contains("User"));
@@ -244,7 +247,7 @@ fn test_generated_graphql_schema_queries() {
         validation_errors: vec![],
         quality_checks: GraphQLQualityGateChecks::default(),
     };
-    
+
     assert_eq!(schema.schema_type, GraphQLSchemaType::Queries);
     assert_eq!(schema.file_name, "user.queries.graphql");
     assert!(schema.code.contains("Query"));
@@ -255,11 +258,12 @@ fn test_generated_graphql_schema_mutations() {
     let schema = GeneratedGraphQLSchema {
         schema_type: GraphQLSchemaType::Mutations,
         file_name: "user.mutations.graphql".to_string(),
-        code: "type Mutation { createUser(input: CreateUserInput!): CreateUserPayload! }".to_string(),
+        code: "type Mutation { createUser(input: CreateUserInput!): CreateUserPayload! }"
+            .to_string(),
         validation_errors: vec![],
         quality_checks: GraphQLQualityGateChecks::default(),
     };
-    
+
     assert_eq!(schema.schema_type, GraphQLSchemaType::Mutations);
     assert_eq!(schema.file_name, "user.mutations.graphql");
     assert!(schema.code.contains("Mutation"));
@@ -274,7 +278,7 @@ fn test_generated_graphql_schema_resolvers() {
         validation_errors: vec![],
         quality_checks: GraphQLQualityGateChecks::default(),
     };
-    
+
     assert_eq!(schema.schema_type, GraphQLSchemaType::Resolvers);
     assert_eq!(schema.file_name, "user.resolvers.ts");
     assert!(schema.code.contains("queryResolvers"));
@@ -285,25 +289,33 @@ fn test_generated_graphql_schema_with_validation_errors() {
     let mut checks = GraphQLQualityGateChecks::default();
     checks.has_valid_syntax = false;
     checks.has_error_handling = false;
-    
+
     let schema = GeneratedGraphQLSchema {
         schema_type: GraphQLSchemaType::Resolvers,
         file_name: "user.resolvers.ts".to_string(),
         code: "const x = 5;".to_string(),
-        validation_errors: checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+        validation_errors: checks
+            .failed_checks()
+            .iter()
+            .map(|s| s.to_string())
+            .collect(),
         quality_checks: checks,
     };
-    
+
     assert!(!schema.validation_errors.is_empty());
-    assert!(schema.validation_errors.contains(&"Invalid GraphQL syntax".to_string()));
-    assert!(schema.validation_errors.contains(&"Missing error handling".to_string()));
+    assert!(schema
+        .validation_errors
+        .contains(&"Invalid GraphQL syntax".to_string()));
+    assert!(schema
+        .validation_errors
+        .contains(&"Missing error handling".to_string()));
 }
 
 #[test]
 fn test_graphql_schema_config_with_subscriptions() {
     let mut config = GraphQLSchemaConfig::new("User", "Users");
     config.include_subscriptions = true;
-    
+
     assert!(config.include_subscriptions);
     assert!(config.validate().is_ok());
 }
@@ -312,7 +324,7 @@ fn test_graphql_schema_config_with_subscriptions() {
 fn test_graphql_schema_config_without_pagination() {
     let mut config = GraphQLSchemaConfig::new("User", "Users");
     config.include_pagination = false;
-    
+
     assert!(!config.include_pagination);
     assert!(config.validate().is_ok());
 }
@@ -321,7 +333,7 @@ fn test_graphql_schema_config_without_pagination() {
 fn test_graphql_schema_config_without_filtering() {
     let mut config = GraphQLSchemaConfig::new("User", "Users");
     config.include_filtering = false;
-    
+
     assert!(!config.include_filtering);
     assert!(config.validate().is_ok());
 }
@@ -330,7 +342,7 @@ fn test_graphql_schema_config_without_filtering() {
 fn test_graphql_schema_config_without_sorting() {
     let mut config = GraphQLSchemaConfig::new("User", "Users");
     config.include_sorting = false;
-    
+
     assert!(!config.include_sorting);
     assert!(config.validate().is_ok());
 }

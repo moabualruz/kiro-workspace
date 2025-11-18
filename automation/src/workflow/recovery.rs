@@ -9,7 +9,7 @@
 //! - Requirement 60: Historical Snapshots and Rollback
 //! - Requirement 118: Workspace Error Recovery and Rollback
 
-use crate::workflow::{WorkflowError, WorkflowResult, WorkflowPhase};
+use crate::workflow::{WorkflowError, WorkflowPhase, WorkflowResult};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -337,10 +337,7 @@ impl ErrorRecoveryManager {
     }
 
     /// Determine recovery strategy for an error
-    pub fn determine_recovery_strategy(
-        &self,
-        error_category: ErrorCategory,
-    ) -> RecoveryStrategy {
+    pub fn determine_recovery_strategy(&self, error_category: ErrorCategory) -> RecoveryStrategy {
         match error_category {
             ErrorCategory::Transient => RecoveryStrategy::Retry,
             ErrorCategory::Validation => RecoveryStrategy::Fallback,
@@ -361,7 +358,8 @@ impl ErrorRecoveryManager {
     ) -> WorkflowResult<String> {
         let transaction = Transaction::new(operation_type, project, operation, state_before);
         let transaction_id = transaction.id.clone();
-        self.active_transactions.insert(transaction_id.clone(), transaction);
+        self.active_transactions
+            .insert(transaction_id.clone(), transaction);
         Ok(transaction_id)
     }
 
@@ -374,7 +372,9 @@ impl ErrorRecoveryManager {
         let transaction = self
             .active_transactions
             .get_mut(transaction_id)
-            .ok_or_else(|| WorkflowError::Other(format!("Transaction not found: {}", transaction_id)))?;
+            .ok_or_else(|| {
+                WorkflowError::Other(format!("Transaction not found: {}", transaction_id))
+            })?;
 
         transaction.commit(state_after);
         Ok(())
@@ -385,7 +385,9 @@ impl ErrorRecoveryManager {
         let transaction = self
             .active_transactions
             .get_mut(transaction_id)
-            .ok_or_else(|| WorkflowError::Other(format!("Transaction not found: {}", transaction_id)))?;
+            .ok_or_else(|| {
+                WorkflowError::Other(format!("Transaction not found: {}", transaction_id))
+            })?;
 
         if !transaction.rollback_available {
             return Err(WorkflowError::RollbackFailed {

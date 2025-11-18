@@ -84,12 +84,12 @@ impl FileClassifier {
 
         for file in files {
             let classified_file = self.classify_file(file);
-            
+
             // Track files that couldn't be classified
             if classified_file.file_type == FileType::Unknown {
                 unknown_files.push(classified_file.file.relative_path.clone());
             }
-            
+
             classified.push(classified_file);
         }
 
@@ -143,7 +143,7 @@ impl FileClassifier {
         for rule in &self.config.classification_rules {
             // Normalize the pattern by removing leading/trailing slashes for flexible matching
             let pattern = rule.pattern.trim_matches('/').to_lowercase();
-            
+
             // Check if the path contains the pattern as a directory component
             // This handles both "boilerplates/..." and "/boilerplates/..." patterns
             if lowercase_path.contains(&pattern) {
@@ -203,7 +203,9 @@ mod tests {
 
         assert_eq!(classified.file_type, FileType::Boilerplate);
         assert!(classified.instruction.contains("boilerplate"));
-        assert!(classified.instruction.contains("boilerplates/rust-axum/src/main.rs"));
+        assert!(classified
+            .instruction
+            .contains("boilerplates/rust-axum/src/main.rs"));
     }
 
     #[test]
@@ -274,10 +276,7 @@ mod tests {
         let config = Arc::new(DatasetConfig::default());
         let classifier = FileClassifier::new(config);
 
-        let file = create_test_file(
-            "automated_workspace_population/setup.sh",
-            "#!/bin/bash",
-        );
+        let file = create_test_file("automated_workspace_population/setup.sh", "#!/bin/bash");
         let classified = classifier.classify_file(file);
 
         assert_eq!(classified.file_type, FileType::WorkspacePopulationRule);
@@ -293,7 +292,9 @@ mod tests {
         let classified = classifier.classify_file(file);
 
         assert_eq!(classified.file_type, FileType::DesignAnalysisExample);
-        assert!(classified.instruction.contains("requirements, design, and tasks"));
+        assert!(classified
+            .instruction
+            .contains("requirements, design, and tasks"));
     }
 
     #[test]

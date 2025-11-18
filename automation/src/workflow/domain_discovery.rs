@@ -513,7 +513,10 @@ mod tests {
 
     #[test]
     fn test_glossary_term_creation() {
-        let mut term = GlossaryTerm::new("Order".to_string(), "A customer purchase request".to_string());
+        let mut term = GlossaryTerm::new(
+            "Order".to_string(),
+            "A customer purchase request".to_string(),
+        );
         term.add_synonym("Purchase".to_string());
         term.add_related_term("Customer".to_string());
         term.add_example("Customer places an order".to_string());
@@ -537,8 +540,13 @@ mod tests {
 
     #[test]
     fn test_proposed_entity_creation() {
-        let mut entity = ProposedEntity::new("Order".to_string(), "A customer purchase".to_string());
-        entity.add_attribute(EntityAttribute::new("id".to_string(), "UUID".to_string(), true));
+        let mut entity =
+            ProposedEntity::new("Order".to_string(), "A customer purchase".to_string());
+        entity.add_attribute(EntityAttribute::new(
+            "id".to_string(),
+            "UUID".to_string(),
+            true,
+        ));
         entity.add_relationship(EntityRelationship::new(
             "Customer".to_string(),
             RelationshipType::ManyToOne,
@@ -556,7 +564,10 @@ mod tests {
             "Triggered when order is created".to_string(),
             "Order".to_string(),
         );
-        event.add_payload_field(EventPayloadField::new("order_id".to_string(), "UUID".to_string()));
+        event.add_payload_field(EventPayloadField::new(
+            "order_id".to_string(),
+            "UUID".to_string(),
+        ));
         event.add_trigger("Customer submits order".to_string());
         event.add_consequence("Order status set to PENDING".to_string());
 
@@ -569,7 +580,7 @@ mod tests {
     #[test]
     fn test_domain_discovery_session() {
         let mut session = DomainDiscoverySession::new("test-project".to_string());
-        
+
         let term = GlossaryTerm::new("Order".to_string(), "A purchase request".to_string());
         session.add_glossary_term(term).unwrap();
 
@@ -592,15 +603,15 @@ mod tests {
     #[test]
     fn test_session_status_transitions() {
         let mut session = DomainDiscoverySession::new("test-project".to_string());
-        
+
         assert_eq!(session.status, SessionStatus::Active);
-        
+
         session.pause();
         assert_eq!(session.status, SessionStatus::Paused);
-        
+
         session.resume();
         assert_eq!(session.status, SessionStatus::Active);
-        
+
         session.complete();
         assert_eq!(session.status, SessionStatus::Completed);
     }
@@ -608,7 +619,7 @@ mod tests {
     #[test]
     fn test_session_summary() {
         let mut session = DomainDiscoverySession::new("test-project".to_string());
-        
+
         let term = GlossaryTerm::new("Order".to_string(), "A purchase request".to_string());
         session.add_glossary_term(term).unwrap();
 

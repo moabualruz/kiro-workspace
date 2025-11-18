@@ -9,10 +9,10 @@
 //! - **Isolation Validation**: Validates that operations respect project boundaries
 //! - **Cross-Project Prevention**: Prevents unintended cross-project references
 
+use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use serde::{Deserialize, Serialize};
-use chrono::{DateTime, Utc};
 
 /// Project scope identifier
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -234,17 +234,19 @@ impl ProjectIsolationEnforcer {
     /// Register a project
     pub fn register_project(&self, scope: ProjectScope) -> Result<(), String> {
         let mut projects = self.projects.write().map_err(|e| e.to_string())?;
-        
+
         // Check for namespace collisions
         for existing in projects.values() {
-            if existing.project_name == scope.project_name && existing.project_path != scope.project_path {
+            if existing.project_name == scope.project_name
+                && existing.project_path != scope.project_path
+            {
                 return Err(format!(
                     "Project name collision: {} already exists at {}",
                     scope.project_name, existing.project_path
                 ));
             }
         }
-        
+
         projects.insert(scope.project_name.clone(), scope);
         Ok(())
     }
@@ -292,15 +294,21 @@ impl ProjectIsolationEnforcer {
             description,
         };
 
-        let mut declarations = self.sharing_declarations.write().map_err(|e| e.to_string())?;
+        let mut declarations = self
+            .sharing_declarations
+            .write()
+            .map_err(|e| e.to_string())?;
         declarations.insert(id, declaration.clone());
         Ok(declaration)
     }
 
     /// Approve sharing declaration
     pub fn approve_sharing(&self, id: &str) -> Result<(), String> {
-        let mut declarations = self.sharing_declarations.write().map_err(|e| e.to_string())?;
-        
+        let mut declarations = self
+            .sharing_declarations
+            .write()
+            .map_err(|e| e.to_string())?;
+
         if let Some(declaration) = declarations.get_mut(id) {
             declaration.approval_status = ApprovalStatus::Approved;
             Ok(())
@@ -311,8 +319,11 @@ impl ProjectIsolationEnforcer {
 
     /// Reject sharing declaration
     pub fn reject_sharing(&self, id: &str) -> Result<(), String> {
-        let mut declarations = self.sharing_declarations.write().map_err(|e| e.to_string())?;
-        
+        let mut declarations = self
+            .sharing_declarations
+            .write()
+            .map_err(|e| e.to_string())?;
+
         if let Some(declaration) = declarations.get_mut(id) {
             declaration.approval_status = ApprovalStatus::Rejected;
             Ok(())
@@ -323,7 +334,10 @@ impl ProjectIsolationEnforcer {
 
     /// Get sharing declarations
     pub fn get_sharing_declarations(&self) -> Result<Vec<SharingDeclaration>, String> {
-        let declarations = self.sharing_declarations.read().map_err(|e| e.to_string())?;
+        let declarations = self
+            .sharing_declarations
+            .read()
+            .map_err(|e| e.to_string())?;
         Ok(declarations.values().cloned().collect())
     }
 
@@ -337,13 +351,20 @@ impl ProjectIsolationEnforcer {
             return Ok(true); // Same project is always allowed
         }
 
-        let declarations = self.sharing_declarations.read().map_err(|e| e.to_string())?;
-        
+        let declarations = self
+            .sharing_declarations
+            .read()
+            .map_err(|e| e.to_string())?;
+
         // Check if there's an approved sharing declaration
         for declaration in declarations.values() {
             if declaration.approval_status == ApprovalStatus::Approved {
-                if declaration.shared_projects.contains(&source_project.to_string())
-                    && declaration.shared_projects.contains(&target_project.to_string())
+                if declaration
+                    .shared_projects
+                    .contains(&source_project.to_string())
+                    && declaration
+                        .shared_projects
+                        .contains(&target_project.to_string())
                 {
                     return Ok(true);
                 }
@@ -376,14 +397,20 @@ impl ProjectIsolationEnforcer {
             },
         };
 
-        let mut references = self.cross_project_references.write().map_err(|e| e.to_string())?;
+        let mut references = self
+            .cross_project_references
+            .write()
+            .map_err(|e| e.to_string())?;
         references.push(reference);
         Ok(())
     }
 
     /// Get cross-project references
     pub fn get_cross_project_references(&self) -> Result<Vec<CrossProjectReference>, String> {
-        let references = self.cross_project_references.read().map_err(|e| e.to_string())?;
+        let references = self
+            .cross_project_references
+            .read()
+            .map_err(|e| e.to_string())?;
         Ok(references.clone())
     }
 
@@ -422,8 +449,11 @@ impl ProjectIsolationEnforcer {
 
     /// Validate project isolation
     pub fn validate_isolation(&self) -> Result<IsolationValidationResult, String> {
-        let references = self.cross_project_references.read().map_err(|e| e.to_string())?;
-        
+        let references = self
+            .cross_project_references
+            .read()
+            .map_err(|e| e.to_string())?;
+
         let mut violations = Vec::new();
 
         for reference in references.iter() {
@@ -464,10 +494,14 @@ impl ProjectIsolationEnforcer {
     /// Check if projects are in same product
     pub fn same_product(&self, project1: &str, project2: &str) -> Result<bool, String> {
         let projects = self.projects.read().map_err(|e| e.to_string())?;
-        
-        let p1 = projects.get(project1).ok_or_else(|| format!("Project {} not found", project1))?;
-        let p2 = projects.get(project2).ok_or_else(|| format!("Project {} not found", project2))?;
-        
+
+        let p1 = projects
+            .get(project1)
+            .ok_or_else(|| format!("Project {} not found", project1))?;
+        let p2 = projects
+            .get(project2)
+            .ok_or_else(|| format!("Project {} not found", project2))?;
+
         Ok(p1.same_product(p2))
     }
 }

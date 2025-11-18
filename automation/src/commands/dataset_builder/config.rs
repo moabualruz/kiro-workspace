@@ -21,7 +21,7 @@ use std::path::Path;
 pub struct ClassificationRule {
     /// Directory path pattern to match (e.g., "/boilerplates/")
     pub pattern: String,
-    
+
     /// File type to assign when pattern matches
     #[serde(rename = "type")]
     pub file_type: FileType,
@@ -32,19 +32,19 @@ pub struct ClassificationRule {
 pub struct DatasetConfig {
     /// Directories to include in scanning
     pub allowlist: Vec<String>,
-    
+
     /// Directories to completely ignore
     pub blocklist: Vec<String>,
-    
+
     /// File extensions to ignore
     pub ignore_extensions: Vec<String>,
-    
+
     /// Classification rules (directory pattern -> file type)
     pub classification_rules: Vec<ClassificationRule>,
-    
+
     /// Instruction templates (file type -> instruction template)
     pub instruction_templates: HashMap<FileType, String>,
-    
+
     /// Enable split-mode output (three separate datasets)
     pub split_mode: bool,
 }
@@ -75,7 +75,6 @@ impl Default for DatasetConfig {
 }
 
 impl DatasetConfig {
-
     /// Default allowlist directories (Requirement 12.1)
     fn default_allowlist() -> Vec<String> {
         vec![
@@ -94,10 +93,7 @@ impl DatasetConfig {
 
     /// Default blocklist directories (Requirement 12.2)
     fn default_blocklist() -> Vec<String> {
-        vec![
-            ".kiro/hooks/".to_string(),
-            "projects/".to_string(),
-        ]
+        vec![".kiro/hooks/".to_string(), "projects/".to_string()]
     }
 
     /// Default ignored file extensions (Requirement 12.3)
@@ -172,7 +168,8 @@ impl DatasetConfig {
         );
         templates.insert(
             FileType::FrameworkTemplate,
-            "Generate framework-specific boilerplates using the structural rules in: {path}".to_string(),
+            "Generate framework-specific boilerplates using the structural rules in: {path}"
+                .to_string(),
         );
         templates.insert(
             FileType::BestPractice,
@@ -192,7 +189,8 @@ impl DatasetConfig {
         );
         templates.insert(
             FileType::DesignAnalysis,
-            "Generate requirements, analysis breakdowns, and architectural steps following: {path}".to_string(),
+            "Generate requirements, analysis breakdowns, and architectural steps following: {path}"
+                .to_string(),
         );
         templates.insert(
             FileType::WorkspacePopulationRule,
@@ -200,7 +198,8 @@ impl DatasetConfig {
         );
         templates.insert(
             FileType::AutoCorrectionLogic,
-            "Apply auto-correction rules and logical transformations defined in: {path}".to_string(),
+            "Apply auto-correction rules and logical transformations defined in: {path}"
+                .to_string(),
         );
         templates.insert(
             FileType::Unknown,
@@ -223,29 +222,24 @@ impl DatasetConfig {
         }
 
         // Read file content
-        let content = std::fs::read_to_string(path).map_err(|e| {
-            DatasetBuilderError::ConfigParseError {
+        let content =
+            std::fs::read_to_string(path).map_err(|e| DatasetBuilderError::ConfigParseError {
                 path: path.to_path_buf(),
                 error: format!("Failed to read file: {}", e),
-            }
-        })?;
+            })?;
 
         // Parse based on file extension
         let partial: PartialConfig = if path.extension().and_then(|s| s.to_str()) == Some("yaml")
             || path.extension().and_then(|s| s.to_str()) == Some("yml")
         {
-            serde_yaml::from_str(&content).map_err(|e| {
-                DatasetBuilderError::ConfigParseError {
-                    path: path.to_path_buf(),
-                    error: format!("Invalid YAML syntax: {}", e),
-                }
+            serde_yaml::from_str(&content).map_err(|e| DatasetBuilderError::ConfigParseError {
+                path: path.to_path_buf(),
+                error: format!("Invalid YAML syntax: {}", e),
             })?
         } else if path.extension().and_then(|s| s.to_str()) == Some("toml") {
-            toml::from_str(&content).map_err(|e| {
-                DatasetBuilderError::ConfigParseError {
-                    path: path.to_path_buf(),
-                    error: format!("Invalid TOML syntax: {}", e),
-                }
+            toml::from_str(&content).map_err(|e| DatasetBuilderError::ConfigParseError {
+                path: path.to_path_buf(),
+                error: format!("Invalid TOML syntax: {}", e),
             })?
         } else {
             return Err(DatasetBuilderError::ConfigError(
@@ -263,7 +257,9 @@ impl DatasetConfig {
         Self {
             allowlist: partial.allowlist.unwrap_or(defaults.allowlist),
             blocklist: partial.blocklist.unwrap_or(defaults.blocklist),
-            ignore_extensions: partial.ignore_extensions.unwrap_or(defaults.ignore_extensions),
+            ignore_extensions: partial
+                .ignore_extensions
+                .unwrap_or(defaults.ignore_extensions),
             classification_rules: partial
                 .classification_rules
                 .unwrap_or(defaults.classification_rules),
@@ -294,7 +290,7 @@ impl DatasetConfig {
         for rule in &self.classification_rules {
             if rule.pattern.is_empty() {
                 return Err(DatasetBuilderError::ConfigError(
-                    "Classification rule has empty pattern".to_string()
+                    "Classification rule has empty pattern".to_string(),
                 ));
             }
         }
@@ -302,9 +298,10 @@ impl DatasetConfig {
         // Validate instruction templates contain {path} placeholder
         for (file_type, template) in &self.instruction_templates {
             if !template.contains("{path}") {
-                return Err(DatasetBuilderError::ConfigError(
-                    format!("Instruction template for {:?} must contain {{path}} placeholder", file_type)
-                ));
+                return Err(DatasetBuilderError::ConfigError(format!(
+                    "Instruction template for {:?} must contain {{path}} placeholder",
+                    file_type
+                )));
             }
         }
 
@@ -320,13 +317,12 @@ impl DatasetConfig {
         } else {
             format!("{}/", path_str)
         };
-        
-        self.blocklist
-            .iter()
-            .any(|blocked| {
-                // Match if path starts with the blocked pattern or contains it as a directory component
-                path_with_slash.starts_with(blocked) || path_with_slash.contains(&format!("/{}", blocked))
-            })
+
+        self.blocklist.iter().any(|blocked| {
+            // Match if path starts with the blocked pattern or contains it as a directory component
+            path_with_slash.starts_with(blocked)
+                || path_with_slash.contains(&format!("/{}", blocked))
+        })
     }
 
     /// Check if a directory is in the allowlist (Requirement 11.3)
@@ -338,13 +334,12 @@ impl DatasetConfig {
         } else {
             format!("{}/", path_str)
         };
-        
-        self.allowlist
-            .iter()
-            .any(|allowed| {
-                // Match if path starts with the allowed pattern or contains it as a directory component
-                path_with_slash.starts_with(allowed) || path_with_slash.contains(&format!("/{}", allowed))
-            })
+
+        self.allowlist.iter().any(|allowed| {
+            // Match if path starts with the allowed pattern or contains it as a directory component
+            path_with_slash.starts_with(allowed)
+                || path_with_slash.contains(&format!("/{}", allowed))
+        })
     }
 
     /// Check if a file extension should be ignored (Requirement 11.5)
@@ -398,7 +393,7 @@ mod tests {
     fn test_default_classification_rules() {
         let config = DatasetConfig::default();
         assert_eq!(config.classification_rules.len(), 10);
-        
+
         let boilerplate_rule = config
             .classification_rules
             .iter()
@@ -411,8 +406,11 @@ mod tests {
     fn test_default_instruction_templates() {
         let config = DatasetConfig::default();
         assert_eq!(config.instruction_templates.len(), 10);
-        
-        let template = config.instruction_templates.get(&FileType::Boilerplate).unwrap();
+
+        let template = config
+            .instruction_templates
+            .get(&FileType::Boilerplate)
+            .unwrap();
         assert!(template.contains("{path}"));
         assert!(template.contains("boilerplate"));
     }
@@ -420,7 +418,7 @@ mod tests {
     #[test]
     fn test_is_blocked() {
         let config = DatasetConfig::default();
-        
+
         assert!(config.is_blocked(&PathBuf::from(".kiro/hooks/test.sh")));
         assert!(config.is_blocked(&PathBuf::from("projects/my-app/src/main.rs")));
         assert!(!config.is_blocked(&PathBuf::from("boilerplates/rust/main.rs")));
@@ -429,7 +427,7 @@ mod tests {
     #[test]
     fn test_is_allowed() {
         let config = DatasetConfig::default();
-        
+
         assert!(config.is_allowed(&PathBuf::from("boilerplates/rust/main.rs")));
         assert!(config.is_allowed(&PathBuf::from("best-practices/coding.md")));
         assert!(!config.is_allowed(&PathBuf::from("random/file.txt")));
@@ -438,7 +436,7 @@ mod tests {
     #[test]
     fn test_should_ignore_extension() {
         let config = DatasetConfig::default();
-        
+
         assert!(config.should_ignore_extension(&PathBuf::from("test.log")));
         assert!(config.should_ignore_extension(&PathBuf::from("image.png")));
         assert!(!config.should_ignore_extension(&PathBuf::from("code.rs")));
@@ -454,10 +452,13 @@ mod tests {
     fn test_validate_invalid_extension() {
         let mut config = DatasetConfig::default();
         config.ignore_extensions.push("log".to_string()); // Missing dot
-        
+
         let result = config.validate();
         assert!(result.is_err());
-        assert!(result.unwrap_err().to_string().contains("must start with a dot"));
+        assert!(result
+            .unwrap_err()
+            .to_string()
+            .contains("must start with a dot"));
     }
 
     #[test]
@@ -467,7 +468,7 @@ mod tests {
             pattern: "".to_string(),
             file_type: FileType::Unknown,
         });
-        
+
         let result = config.validate();
         assert!(result.is_err());
         assert!(result.unwrap_err().to_string().contains("empty pattern"));
@@ -480,7 +481,7 @@ mod tests {
             FileType::Unknown,
             "Invalid template without placeholder".to_string(),
         );
-        
+
         let result = config.validate();
         assert!(result.is_err());
         assert!(result.unwrap_err().to_string().contains("{path}"));
@@ -498,7 +499,7 @@ mod tests {
         };
 
         let config = DatasetConfig::merge_with_defaults(partial);
-        
+
         assert_eq!(config.allowlist, vec!["custom/".to_string()]);
         assert_eq!(config.blocklist, vec!["ignore/".to_string()]);
         assert_eq!(config.ignore_extensions, vec![".tmp".to_string()]);
@@ -516,10 +517,13 @@ mod tests {
         };
 
         let config = DatasetConfig::merge_with_defaults(partial);
-        
+
         assert_eq!(config.allowlist, vec!["custom/".to_string()]);
         assert_eq!(config.blocklist, DatasetConfig::default().blocklist);
-        assert_eq!(config.ignore_extensions, DatasetConfig::default().ignore_extensions);
+        assert_eq!(
+            config.ignore_extensions,
+            DatasetConfig::default().ignore_extensions
+        );
     }
 
     #[test]
@@ -664,10 +668,13 @@ allowlist:
 
         // Custom allowlist
         assert_eq!(config.allowlist, vec!["custom-dir/"]);
-        
+
         // Default values for other fields
         assert_eq!(config.blocklist, DatasetConfig::default().blocklist);
-        assert_eq!(config.ignore_extensions, DatasetConfig::default().ignore_extensions);
+        assert_eq!(
+            config.ignore_extensions,
+            DatasetConfig::default().ignore_extensions
+        );
         assert_eq!(config.split_mode, false);
 
         std::fs::remove_file(&temp_path).ok();
@@ -691,10 +698,13 @@ blocklist = ["custom-ignore/"]
 
         // Custom blocklist
         assert_eq!(config.blocklist, vec!["custom-ignore/"]);
-        
+
         // Default values for other fields
         assert_eq!(config.allowlist, DatasetConfig::default().allowlist);
-        assert_eq!(config.ignore_extensions, DatasetConfig::default().ignore_extensions);
+        assert_eq!(
+            config.ignore_extensions,
+            DatasetConfig::default().ignore_extensions
+        );
 
         std::fs::remove_file(&temp_path).ok();
     }
@@ -717,7 +727,7 @@ blocklist:
 
         let result = DatasetConfig::from_file(&temp_path);
         assert!(result.is_err());
-        
+
         if let Err(e) = result {
             assert!(e.to_string().contains("Invalid YAML syntax"));
         }
@@ -741,7 +751,7 @@ blocklist = invalid
 
         let result = DatasetConfig::from_file(&temp_path);
         assert!(result.is_err());
-        
+
         if let Err(e) = result {
             assert!(e.to_string().contains("Invalid TOML syntax"));
         }
@@ -752,10 +762,10 @@ blocklist = invalid
     #[test]
     fn test_from_file_missing_file() {
         let non_existent = PathBuf::from("/tmp/non_existent_config_file_12345.yaml");
-        
+
         let result = DatasetConfig::from_file(&non_existent);
         assert!(result.is_err());
-        
+
         if let Err(e) = result {
             assert!(e.to_string().contains("not found"));
         }
@@ -772,12 +782,13 @@ blocklist = invalid
 
         let result = DatasetConfig::from_file(&temp_path);
         assert!(result.is_err());
-        
+
         if let Err(e) = result {
-            assert!(e.to_string().contains("Unsupported configuration file format"));
+            assert!(e
+                .to_string()
+                .contains("Unsupported configuration file format"));
         }
 
         std::fs::remove_file(&temp_path).ok();
     }
-
 }

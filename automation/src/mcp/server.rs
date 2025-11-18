@@ -10,8 +10,8 @@ use serde::{Deserialize, Serialize};
 use std::net::SocketAddr;
 use tower_http::cors::CorsLayer;
 
-use super::tools;
 use super::tool_definitions;
+use super::tools;
 use super::validation;
 use crate::utils::*;
 
@@ -73,9 +73,9 @@ struct ToolInfo {
 
 pub async fn run(host: String, port: u16) -> Result<()> {
     header("MCP Server");
-    
+
     let addr: SocketAddr = format!("{}:{}", host, port).parse()?;
-    
+
     info(&format!("Starting MCP server on {}", addr));
     info("MCP Protocol: JSON-RPC 2.0");
     info("Available endpoints:");
@@ -94,7 +94,7 @@ pub async fn run(host: String, port: u16) -> Result<()> {
     info("  - list_boilerplates: List available boilerplates");
     info("  - list_templates: List available templates");
     info("");
-    
+
     let app = Router::new()
         .route("/", get(root))
         .route("/tools/list", get(list_tools))
@@ -260,7 +260,10 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                 }
             };
 
-            let arguments = params.get("arguments").cloned().unwrap_or(serde_json::json!({}));
+            let arguments = params
+                .get("arguments")
+                .cloned()
+                .unwrap_or(serde_json::json!({}));
 
             // Get tool definition and validate parameters
             let tool_def = match tool_definitions::get_tool(tool_name) {
@@ -306,7 +309,8 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
             match tools::execute(tool_name, arguments).await {
                 Ok(result) => {
                     // Validate response against tool schema
-                    if let Err(e) = validation::validate_response(&result, &tool_def.output_schema) {
+                    if let Err(e) = validation::validate_response(&result, &tool_def.output_schema)
+                    {
                         return (
                             StatusCode::INTERNAL_SERVER_ERROR,
                             Json(JsonRpcResponse {
@@ -314,7 +318,10 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                                 result: None,
                                 error: Some(JsonRpcError {
                                     code: INTERNAL_ERROR,
-                                    message: format!("Tool response validation failed for '{}': {}", tool_name, e),
+                                    message: format!(
+                                        "Tool response validation failed for '{}': {}",
+                                        tool_name, e
+                                    ),
                                     data: Some(serde_json::json!({
                                         "tool": tool_name,
                                         "response_validation_error": e.to_string()

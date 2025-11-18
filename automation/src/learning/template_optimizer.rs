@@ -4,7 +4,7 @@
 //! It converts extracted patterns into actionable improvement proposals for templates
 //! and boilerplates, with impact analysis and validation.
 
-use crate::core::{WorkspaceIdentity};
+use crate::core::WorkspaceIdentity;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -251,7 +251,12 @@ impl ImprovementDetector {
         pattern_type: &str,
         pattern: &Pattern,
     ) -> LearningResult<ImprovementProposal> {
-        let proposal_id = format!("imp_{}_{}_{}", pattern_type, pattern.name, uuid::Uuid::new_v4());
+        let proposal_id = format!(
+            "imp_{}_{}_{}",
+            pattern_type,
+            pattern.name,
+            uuid::Uuid::new_v4()
+        );
 
         let (change_desc, rationale, target) = match pattern_type {
             "naming" => (
@@ -327,10 +332,10 @@ impl ImprovementDetector {
     /// Assess risk level for a pattern type
     fn assess_risk(pattern_type: &str) -> RiskLevel {
         match pattern_type {
-            "naming" => RiskLevel::Low,      // Naming changes are low risk
+            "naming" => RiskLevel::Low,           // Naming changes are low risk
             "architectural" => RiskLevel::Medium, // Architectural changes are medium risk
-            "domain" => RiskLevel::Medium,   // Domain changes are medium risk
-            "code" => RiskLevel::Low,        // Code pattern changes are low risk
+            "domain" => RiskLevel::Medium,        // Domain changes are medium risk
+            "code" => RiskLevel::Low,             // Code pattern changes are low risk
             _ => RiskLevel::Medium,
         }
     }
@@ -380,13 +385,19 @@ impl ProposalValidator {
     pub fn validate_syntax(proposal: &ImprovementProposal) -> LearningResult<bool> {
         // Check that required fields are non-empty
         if proposal.id.is_empty() {
-            return Err(LearningError::invalid_pattern("Proposal ID cannot be empty"));
+            return Err(LearningError::invalid_pattern(
+                "Proposal ID cannot be empty",
+            ));
         }
         if proposal.target.is_empty() {
-            return Err(LearningError::invalid_pattern("Proposal target cannot be empty"));
+            return Err(LearningError::invalid_pattern(
+                "Proposal target cannot be empty",
+            ));
         }
         if proposal.change_description.is_empty() {
-            return Err(LearningError::invalid_pattern("Change description cannot be empty"));
+            return Err(LearningError::invalid_pattern(
+                "Change description cannot be empty",
+            ));
         }
 
         Ok(true)
@@ -430,7 +441,10 @@ impl TemplateOptimizer {
     }
 
     /// Generate improvement proposals from patterns
-    pub fn generate_proposals(&self, patterns: &[Pattern]) -> LearningResult<Vec<ImprovementProposal>> {
+    pub fn generate_proposals(
+        &self,
+        patterns: &[Pattern],
+    ) -> LearningResult<Vec<ImprovementProposal>> {
         // Detect improvements from patterns
         let mut proposals = ImprovementDetector::detect_improvements(patterns)?;
 
@@ -474,7 +488,10 @@ impl TemplateOptimizer {
     }
 
     /// Get recommended proposals
-    pub fn get_recommended_proposals(&self, proposals: &[ImprovementProposal]) -> Vec<ImprovementProposal> {
+    pub fn get_recommended_proposals(
+        &self,
+        proposals: &[ImprovementProposal],
+    ) -> Vec<ImprovementProposal> {
         proposals
             .iter()
             .filter(|p| p.is_recommended())

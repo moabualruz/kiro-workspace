@@ -3,10 +3,10 @@
 //! Manages alert channels, severity levels, throttling, and delivery for health monitoring.
 //! Supports multiple channels: email, Slack, Teams, webhook, and in-app notifications.
 
+use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::time::{Duration, SystemTime};
-use chrono::Local;
 
 /// Alert severity level
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -180,11 +180,7 @@ pub struct ChannelConfig {
 
 impl ChannelConfig {
     /// Create a new channel configuration
-    pub fn new(
-        channel: AlertChannel,
-        severity_threshold: AlertSeverity,
-        enabled: bool,
-    ) -> Self {
+    pub fn new(channel: AlertChannel, severity_threshold: AlertSeverity, enabled: bool) -> Self {
         ChannelConfig {
             channel,
             severity_threshold,
@@ -573,7 +569,11 @@ mod tests {
 
     #[test]
     fn test_alert_manager_creation() {
-        let channels = vec![ChannelConfig::new(AlertChannel::Email, AlertSeverity::High, true)];
+        let channels = vec![ChannelConfig::new(
+            AlertChannel::Email,
+            AlertSeverity::High,
+            true,
+        )];
         let manager = AlertManager::new(
             channels,
             ThrottlingConfig::default(),

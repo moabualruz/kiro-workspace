@@ -1,6 +1,6 @@
+use super::types::{CodingStandards, FolderStructures, NamingConventions, TemplateConventions};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use super::types::{NamingConventions, FolderStructures, CodingStandards, TemplateConventions};
 
 /// Thread-safe cache for standards
 pub struct StandardsCache {
@@ -22,11 +22,7 @@ impl StandardsCache {
 
     /// Get naming conventions for a language
     pub fn get_naming(&self, language: &str) -> Option<NamingConventions> {
-        self.naming_conventions
-            .read()
-            .ok()?
-            .get(language)
-            .cloned()
+        self.naming_conventions.read().ok()?.get(language).cloned()
     }
 
     /// Set naming conventions for a language
@@ -38,11 +34,7 @@ impl StandardsCache {
 
     /// Get folder structures for a language
     pub fn get_folders(&self, language: &str) -> Option<FolderStructures> {
-        self.folder_structures
-            .read()
-            .ok()?
-            .get(language)
-            .cloned()
+        self.folder_structures.read().ok()?.get(language).cloned()
     }
 
     /// Set folder structures for a language
@@ -54,11 +46,7 @@ impl StandardsCache {
 
     /// Get coding standards for a language
     pub fn get_standards(&self, language: &str) -> Option<CodingStandards> {
-        self.coding_standards
-            .read()
-            .ok()?
-            .get(language)
-            .cloned()
+        self.coding_standards.read().ok()?.get(language).cloned()
     }
 
     /// Set coding standards for a language

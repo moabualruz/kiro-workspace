@@ -23,13 +23,13 @@ use std::fs;
 fn test_project_creation_workflow() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Step 1: Create project directory structure
     let project_name = "test-api";
     let project_path = format!("projects/{}", project_name);
-    
+
     fs::create_dir_all(workspace.path(&project_path)).expect("Failed to create project dir");
-    
+
     // Step 2: Create project metadata
     let project_metadata = r#"{
   "project": {
@@ -41,8 +41,11 @@ fn test_project_creation_workflow() {
     "created_at": "2024-11-17T00:00:00Z"
   }
 }"#;
-    workspace.create_file(&format!("{}/.kiro/project.json", project_path), project_metadata);
-    
+    workspace.create_file(
+        &format!("{}/.kiro/project.json", project_path),
+        project_metadata,
+    );
+
     // Step 3: Create project specs
     let requirements = r#"# Requirements
 
@@ -55,8 +58,11 @@ fn test_project_creation_workflow() {
 2. THE system SHALL support user retrieval
 3. THE system SHALL support user deletion
 "#;
-    workspace.create_file(&format!(".kiro/specs/{}/requirements.md", project_name), requirements);
-    
+    workspace.create_file(
+        &format!(".kiro/specs/{}/requirements.md", project_name),
+        requirements,
+    );
+
     // Step 4: Create design document
     let design = r#"# Design
 
@@ -75,7 +81,7 @@ The system uses a microservice architecture with:
 - created_at: DateTime
 "#;
     workspace.create_file(&format!(".kiro/specs/{}/design.md", project_name), design);
-    
+
     // Step 5: Create tasks
     let tasks = r#"# Implementation Plan
 
@@ -85,13 +91,13 @@ The system uses a microservice architecture with:
 - [ ] 4. Write tests
 "#;
     workspace.create_file(&format!(".kiro/specs/{}/tasks.md", project_name), tasks);
-    
+
     // Verify workflow completion
     assert!(workspace.file_exists(&format!("{}/.kiro/project.json", project_path)));
     assert!(workspace.file_exists(&format!(".kiro/specs/{}/requirements.md", project_name)));
     assert!(workspace.file_exists(&format!(".kiro/specs/{}/design.md", project_name)));
     assert!(workspace.file_exists(&format!(".kiro/specs/{}/tasks.md", project_name)));
-    
+
     // Verify metadata content
     let metadata = workspace.read_file(&format!("{}/.kiro/project.json", project_path));
     assert!(metadata.contains("test-api"));
@@ -107,20 +113,23 @@ The system uses a microservice architecture with:
 fn test_entity_addition_workflow() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Setup: Create project first
     let project_name = "test-api";
     let project_path = format!("projects/{}", project_name);
     fs::create_dir_all(workspace.path(&project_path)).expect("Failed to create project dir");
-    
+
     let project_metadata = r#"{
   "project": {
     "name": "test-api",
     "entities": []
   }
 }"#;
-    workspace.create_file(&format!("{}/.kiro/project.json", project_path), project_metadata);
-    
+    workspace.create_file(
+        &format!("{}/.kiro/project.json", project_path),
+        project_metadata,
+    );
+
     // Step 1: Define entity in metadata
     let entity_metadata = r#"{
   "entity": {
@@ -132,8 +141,11 @@ fn test_entity_addition_workflow() {
     ]
   }
 }"#;
-    workspace.create_file(&format!(".kiro/specs/{}/entities/user.json", project_name), entity_metadata);
-    
+    workspace.create_file(
+        &format!(".kiro/specs/{}/entities/user.json", project_name),
+        entity_metadata,
+    );
+
     // Step 2: Generate CRUD endpoints
     let crud_code = r#"// Generated CRUD endpoints for User
 use axum::{
@@ -160,7 +172,7 @@ pub async fn delete_user(Path(id): Path<String>) -> StatusCode {
 }
 "#;
     workspace.create_file(&format!("{}/src/handlers/user.rs", project_path), crud_code);
-    
+
     // Step 3: Generate GraphQL operations
     let graphql_code = r#"// Generated GraphQL operations for User
 type User {
@@ -180,8 +192,11 @@ type Mutation {
   deleteUser(id: ID!): Boolean!
 }
 "#;
-    workspace.create_file(&format!("{}/schema/user.graphql", project_path), graphql_code);
-    
+    workspace.create_file(
+        &format!("{}/schema/user.graphql", project_path),
+        graphql_code,
+    );
+
     // Step 4: Generate database migration
     let migration = r#"-- Generated migration for User entity
 CREATE TABLE users (
@@ -192,8 +207,11 @@ CREATE TABLE users (
 
 CREATE INDEX idx_users_email ON users(email);
 "#;
-    workspace.create_file(&format!("{}/migrations/001_create_users.sql", project_path), migration);
-    
+    workspace.create_file(
+        &format!("{}/migrations/001_create_users.sql", project_path),
+        migration,
+    );
+
     // Step 5: Generate tests
     let tests = r#"#[cfg(test)]
 mod tests {
@@ -218,21 +236,24 @@ mod tests {
     }
 }
 "#;
-    workspace.create_file(&format!("{}/src/handlers/user_tests.rs", project_path), tests);
-    
+    workspace.create_file(
+        &format!("{}/src/handlers/user_tests.rs", project_path),
+        tests,
+    );
+
     // Verify workflow completion
     assert!(workspace.file_exists(&format!(".kiro/specs/{}/entities/user.json", project_name)));
     assert!(workspace.file_exists(&format!("{}/src/handlers/user.rs", project_path)));
     assert!(workspace.file_exists(&format!("{}/schema/user.graphql", project_path)));
     assert!(workspace.file_exists(&format!("{}/migrations/001_create_users.sql", project_path)));
     assert!(workspace.file_exists(&format!("{}/src/handlers/user_tests.rs", project_path)));
-    
+
     // Verify generated code content
     let crud = workspace.read_file(&format!("{}/src/handlers/user.rs", project_path));
     assert!(crud.contains("create_user"));
     assert!(crud.contains("get_user"));
     assert!(crud.contains("delete_user"));
-    
+
     let graphql = workspace.read_file(&format!("{}/schema/user.graphql", project_path));
     assert!(graphql.contains("type User"));
     assert!(graphql.contains("type Query"));
@@ -248,12 +269,12 @@ mod tests {
 fn test_code_generation_workflow() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Setup: Create project and template
     let project_name = "test-api";
     let project_path = format!("projects/{}", project_name);
     fs::create_dir_all(workspace.path(&project_path)).expect("Failed to create project dir");
-    
+
     // Step 1: Create template
     let template = r#"// Generated {{EntityName}} entity
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -274,7 +295,7 @@ impl {{EntityName}} {
 }
 "#;
     workspace.create_file("templates/entity.template.rs", template);
-    
+
     // Step 2: Create generation configuration
     let config = r#"{
   "generation": {
@@ -284,22 +305,24 @@ impl {{EntityName}} {
   }
 }"#;
     workspace.create_file(".kiro/generation-config.json", config);
-    
+
     // Step 3: Perform placeholder substitution
     let template_content = workspace.read_file("templates/entity.template.rs");
-    let generated = template_content
-        .replace("{{EntityName}}", "Product");
-    
+    let generated = template_content.replace("{{EntityName}}", "Product");
+
     // Step 4: Write generated code
-    workspace.create_file(&format!("{}/src/entities/product.rs", project_path), &generated);
-    
+    workspace.create_file(
+        &format!("{}/src/entities/product.rs", project_path),
+        &generated,
+    );
+
     // Step 5: Validate generated code
     let generated_code = workspace.read_file(&format!("{}/src/entities/product.rs", project_path));
     assert!(generated_code.contains("pub struct Product"));
     assert!(generated_code.contains("pub id: String"));
     assert!(generated_code.contains("pub name: String"));
     assert!(generated_code.contains("pub created_at: DateTime<Utc>"));
-    
+
     // Verify workflow completion
     assert!(workspace.file_exists(&format!("{}/src/entities/product.rs", project_path)));
     assert!(generated_code.contains("impl Product"));
@@ -315,31 +338,34 @@ impl {{EntityName}} {
 fn test_learning_workflow() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Setup: Create multiple projects with patterns
     for i in 1..=3 {
         let project_name = format!("project-{}", i);
         let project_path = format!("projects/{}", project_name);
         fs::create_dir_all(workspace.path(&project_path)).expect("Failed to create project dir");
-        
+
         // Create project with consistent patterns
-        let metadata = format!(r#"{{
+        let metadata = format!(
+            r#"{{
   "project": {{
     "name": "{}",
     "entities": ["User", "Product", "Order"]
   }}
-}}"#, project_name);
+}}"#,
+            project_name
+        );
         workspace.create_file(&format!("{}/.kiro/project.json", project_path), &metadata);
     }
-    
+
     // Step 1: Analyze projects for patterns
     let mut patterns = Vec::new();
-    
+
     for i in 1..=3 {
         let project_name = format!("project-{}", i);
         let metadata_path = format!("projects/{}/.kiro/project.json", project_name);
         let content = workspace.read_file(&metadata_path);
-        
+
         if content.contains("User") {
             patterns.push("User entity pattern".to_string());
         }
@@ -350,17 +376,19 @@ fn test_learning_workflow() {
             patterns.push("Order entity pattern".to_string());
         }
     }
-    
+
     // Step 2: Extract common patterns
-    let common_patterns: Vec<_> = patterns.iter()
+    let common_patterns: Vec<_> = patterns
+        .iter()
         .filter(|p| patterns.iter().filter(|x| x == p).count() >= 2)
         .cloned()
         .collect::<std::collections::HashSet<_>>()
         .into_iter()
         .collect();
-    
+
     // Step 3: Create learning report
-    let learning_report = format!(r#"{{
+    let learning_report = format!(
+        r#"{{
   "learning_session": {{
     "timestamp": "2024-11-17T00:00:00Z",
     "patterns_discovered": [
@@ -372,10 +400,11 @@ fn test_learning_workflow() {
       {{"type": "template", "target": "entity", "change": "Add standard fields"}}
     ]
   }}
-}}"#);
-    
+}}"#
+    );
+
     workspace.create_file(".kiro/learning-report.json", &learning_report);
-    
+
     // Step 4: Propose improvements
     let improvements = r#"{
   "improvements": [
@@ -392,7 +421,7 @@ fn test_learning_workflow() {
   ]
 }"#;
     workspace.create_file(".kiro/proposed-improvements.json", improvements);
-    
+
     // Step 5: Document learning results
     let learning_doc = r#"# Workspace Learning Results
 
@@ -430,17 +459,17 @@ fn test_learning_workflow() {
 4. Test with new projects
 "#;
     workspace.create_file(".kiro/learning-results.md", learning_doc);
-    
+
     // Verify workflow completion
     assert!(workspace.file_exists(".kiro/learning-report.json"));
     assert!(workspace.file_exists(".kiro/proposed-improvements.json"));
     assert!(workspace.file_exists(".kiro/learning-results.md"));
-    
+
     // Verify learning results
     let report = workspace.read_file(".kiro/learning-report.json");
     assert!(report.contains("learning_session"));
     assert!(report.contains("patterns_discovered"));
-    
+
     let improvements = workspace.read_file(".kiro/proposed-improvements.json");
     assert!(improvements.contains("improvements"));
     assert!(improvements.contains("template"));
@@ -455,12 +484,12 @@ fn test_learning_workflow() {
 fn test_complete_workspace_workflow() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Phase 1: Create project
     let project_name = "complete-test";
     let project_path = format!("projects/{}", project_name);
     fs::create_dir_all(workspace.path(&project_path)).expect("Failed to create project dir");
-    
+
     let project_metadata = r#"{
   "project": {
     "name": "complete-test",
@@ -468,11 +497,15 @@ fn test_complete_workspace_workflow() {
     "entities": []
   }
 }"#;
-    workspace.create_file(&format!("{}/.kiro/project.json", project_path), project_metadata);
-    
+    workspace.create_file(
+        &format!("{}/.kiro/project.json", project_path),
+        project_metadata,
+    );
+
     // Phase 2: Add entities
     for entity in &["User", "Product", "Order"] {
-        let entity_metadata = format!(r#"{{
+        let entity_metadata = format!(
+            r#"{{
   "entity": {{
     "name": "{}",
     "fields": [
@@ -480,44 +513,53 @@ fn test_complete_workspace_workflow() {
       {{"name": "created_at", "type": "DateTime"}}
     ]
   }}
-}}"#, entity);
+}}"#,
+            entity
+        );
         workspace.create_file(
-            &format!(".kiro/specs/{}/entities/{}.json", project_name, entity.to_lowercase()),
-            &entity_metadata
+            &format!(
+                ".kiro/specs/{}/entities/{}.json",
+                project_name,
+                entity.to_lowercase()
+            ),
+            &entity_metadata,
         );
     }
-    
+
     // Phase 3: Generate code
     for entity in &["User", "Product", "Order"] {
-        let code = format!(r#"// Generated {} entity
+        let code = format!(
+            r#"// Generated {} entity
 pub struct {} {{
     pub id: String,
     pub created_at: String,
 }}
-"#, entity, entity);
+"#,
+            entity, entity
+        );
         workspace.create_file(
             &format!("{}/src/entities/{}.rs", project_path, entity.to_lowercase()),
-            &code
+            &code,
         );
     }
-    
+
     // Phase 4: Run learning
     let learning_report = r#"{
   "patterns": ["User", "Product", "Order"],
   "improvements": ["Add standard fields", "Add validation"]
 }"#;
     workspace.create_file(".kiro/learning-report.json", learning_report);
-    
+
     // Verify complete workflow
     assert!(workspace.file_exists(&format!("{}/.kiro/project.json", project_path)));
     assert!(workspace.file_exists(&format!(".kiro/specs/{}/entities/user.json", project_name)));
     assert!(workspace.file_exists(&format!("{}/src/entities/user.rs", project_path)));
     assert!(workspace.file_exists(".kiro/learning-report.json"));
-    
+
     // Verify all phases completed
     let project_meta = workspace.read_file(&format!("{}/.kiro/project.json", project_path));
     assert!(project_meta.contains("complete-test"));
-    
+
     let user_entity = workspace.read_file(&format!("{}/src/entities/user.rs", project_path));
     assert!(user_entity.contains("pub struct User"));
 }

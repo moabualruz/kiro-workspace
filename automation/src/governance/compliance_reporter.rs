@@ -46,9 +46,21 @@ impl ComplianceViolationReporter {
             violation.violation_type,
             violation.severity,
             violation.location.file,
-            violation.location.line.map(|l| l.to_string()).unwrap_or_else(|| "?".to_string()),
-            violation.location.column.map(|c| c.to_string()).unwrap_or_else(|| "?".to_string()),
-            violation.location.entity.as_ref().unwrap_or(&"N/A".to_string()),
+            violation
+                .location
+                .line
+                .map(|l| l.to_string())
+                .unwrap_or_else(|| "?".to_string()),
+            violation
+                .location
+                .column
+                .map(|c| c.to_string())
+                .unwrap_or_else(|| "?".to_string()),
+            violation
+                .location
+                .entity
+                .as_ref()
+                .unwrap_or(&"N/A".to_string()),
             Self::indent_text(&violation.description, 2),
             Self::indent_text(&violation.impact, 2),
             Self::indent_text(&violation.evidence, 2),
@@ -60,7 +72,11 @@ impl ComplianceViolationReporter {
 
     /// Format a validation result as a human-readable report
     pub fn format_report(result: &ValidationResult) -> String {
-        let status = if result.passed { "✓ PASSED" } else { "✗ FAILED" };
+        let status = if result.passed {
+            "✓ PASSED"
+        } else {
+            "✗ FAILED"
+        };
         let mut report = format!(
             r#"
 ╔════════════════════════════════════════════════════════════════╗
@@ -231,7 +247,14 @@ impl ComplianceViolationReporter {
         let location = warning
             .location
             .as_ref()
-            .map(|l| format!("{}:{}:{}", l.file, l.line.unwrap_or(0), l.column.unwrap_or(0)))
+            .map(|l| {
+                format!(
+                    "{}:{}:{}",
+                    l.file,
+                    l.line.unwrap_or(0),
+                    l.column.unwrap_or(0)
+                )
+            })
             .unwrap_or_else(|| "unknown".to_string());
 
         format!(
@@ -251,7 +274,13 @@ impl ComplianceViolationReporter {
     fn format_examples(examples: &[CodeExample]) -> String {
         examples
             .iter()
-            .map(|ex| format!("║ [{}]\n║ {}\n", ex.language, Self::indent_text(&ex.code, 2)))
+            .map(|ex| {
+                format!(
+                    "║ [{}]\n║ {}\n",
+                    ex.language,
+                    Self::indent_text(&ex.code, 2)
+                )
+            })
             .collect::<String>()
     }
 

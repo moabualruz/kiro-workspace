@@ -1,6 +1,6 @@
-use serde::{Deserialize, Serialize};
+use anyhow::{anyhow, Result};
 use regex::Regex;
-use anyhow::{Result, anyhow};
+use serde::{Deserialize, Serialize};
 use std::cmp::Ordering;
 
 /// Semantic version for standards files
@@ -217,10 +217,7 @@ pub struct ConflictResolver;
 
 impl ConflictResolver {
     /// Resolve a conflict using precedence strategy
-    pub fn resolve_by_precedence(
-        source1: &str,
-        source2: &str,
-    ) -> String {
+    pub fn resolve_by_precedence(source1: &str, source2: &str) -> String {
         // Precedence order: language-framework > language > general
         let specificity1 = Self::calculate_specificity(source1);
         let specificity2 = Self::calculate_specificity(source2);
@@ -303,6 +300,9 @@ mod tests {
             "best-practices/project-structures/typescript-nestjs.md",
             "style-guides/typescript.md",
         );
-        assert_eq!(winner, "best-practices/project-structures/typescript-nestjs.md");
+        assert_eq!(
+            winner,
+            "best-practices/project-structures/typescript-nestjs.md"
+        );
     }
 }

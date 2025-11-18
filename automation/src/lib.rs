@@ -36,8 +36,8 @@ pub mod cli;
 
 // Existing modules
 pub mod commands;
-pub mod utils;
 pub mod mcp;
+pub mod utils;
 
 // Testing utilities (dev-only, but exposed for integration tests)
 #[cfg(any(test, feature = "testing"))]
@@ -49,10 +49,10 @@ pub mod build;
 // Re-export commonly used types
 pub mod prelude {
     pub use crate::core::prelude::*;
-    pub use crate::metadata::prelude::*;
     pub use crate::generation::prelude::*;
     pub use crate::governance::prelude::*;
     pub use crate::learning::prelude::*;
+    pub use crate::metadata::prelude::*;
     pub use crate::storage::prelude::*;
     pub use crate::telemetry::prelude::*;
 }

@@ -6,8 +6,9 @@
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
-use super::boundary_enforcer::{ProjectType, WorkspaceType};
+use super::boundary_enforcer::ProjectType;
 use super::error::{LearningError, LearningResult};
+use crate::core::WorkspaceType;
 
 /// IP boundary violation type
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -251,8 +252,8 @@ impl IPBoundaryEnforcer {
     ) -> Option<IPBoundaryViolation> {
         match (source_type, target_type) {
             // Commercial to open-source
-            (ProjectType::Commercial, ProjectType::OpenSource) => {
-                Some(IPBoundaryViolation::new(
+            (ProjectType::Commercial, ProjectType::OpenSource) => Some(
+                IPBoundaryViolation::new(
                     IPBoundaryViolationType::CrossTypeContamination,
                     source_project,
                     format!(
@@ -261,11 +262,11 @@ impl IPBoundaryEnforcer {
                     ),
                     0.9,
                 )
-                .with_target_project(target_project))
-            }
+                .with_target_project(target_project),
+            ),
             // Open-source to commercial
-            (ProjectType::OpenSource, ProjectType::Commercial) => {
-                Some(IPBoundaryViolation::new(
+            (ProjectType::OpenSource, ProjectType::Commercial) => Some(
+                IPBoundaryViolation::new(
                     IPBoundaryViolationType::CrossTypeContamination,
                     source_project,
                     format!(
@@ -274,11 +275,11 @@ impl IPBoundaryEnforcer {
                     ),
                     0.7,
                 )
-                .with_target_project(target_project))
-            }
+                .with_target_project(target_project),
+            ),
             // Private to any
-            (ProjectType::Private, _) => {
-                Some(IPBoundaryViolation::new(
+            (ProjectType::Private, _) => Some(
+                IPBoundaryViolation::new(
                     IPBoundaryViolationType::ProprietaryPatternLeak,
                     source_project,
                     format!(
@@ -287,8 +288,8 @@ impl IPBoundaryEnforcer {
                     ),
                     0.95,
                 )
-                .with_target_project(target_project))
-            }
+                .with_target_project(target_project),
+            ),
             _ => None,
         }
     }
@@ -346,7 +347,8 @@ mod tests {
 
     #[test]
     fn test_cross_project_contamination_detection() {
-        let mut enforcer = IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
+        let mut enforcer =
+            IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
 
         let result = enforcer.check_boundary_violation(
             "project_a",
@@ -360,7 +362,8 @@ mod tests {
 
     #[test]
     fn test_permission_grants_access() {
-        let mut enforcer = IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
+        let mut enforcer =
+            IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
         enforcer.grant_permission("project_b", "project_a");
 
         let result = enforcer.check_boundary_violation(
@@ -375,7 +378,8 @@ mod tests {
 
     #[test]
     fn test_cross_type_contamination_detection() {
-        let mut enforcer = IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
+        let mut enforcer =
+            IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
 
         let result = enforcer.check_boundary_violation(
             "commercial_project",
@@ -389,7 +393,8 @@ mod tests {
 
     #[test]
     fn test_proprietary_learning_requires_permission() {
-        let mut enforcer = IPBoundaryEnforcer::new(WorkspaceType::Commercial, IPBoundaryRules::default());
+        let mut enforcer =
+            IPBoundaryEnforcer::new(WorkspaceType::Commercial, IPBoundaryRules::default());
 
         let result = enforcer.check_boundary_violation(
             "proprietary_project",
@@ -403,7 +408,8 @@ mod tests {
 
     #[test]
     fn test_violation_statistics() {
-        let mut enforcer = IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
+        let mut enforcer =
+            IPBoundaryEnforcer::new(WorkspaceType::Personal, IPBoundaryRules::default());
 
         let _ = enforcer.check_boundary_violation(
             "project_a",

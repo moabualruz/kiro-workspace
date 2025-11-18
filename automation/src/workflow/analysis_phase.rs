@@ -9,8 +9,8 @@
 //! - Requirement 111: Analysis Phase Handler
 
 use crate::workflow::{
-    PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase, WorkflowResult, WorkflowError,
-    AIPayload,
+    AIPayload, PhaseContext, PhaseHandler, PhaseOutput, WorkflowError, WorkflowPhase,
+    WorkflowResult,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -508,11 +508,8 @@ impl DomainLogicExtractor {
         // Extract operations (look for "add", "create", "update", "delete" keywords)
         if lower_input.contains("create") {
             domain_logic = domain_logic.add_operation(
-                DomainOperation::new(
-                    "Create".to_string(),
-                    "Create a new entity".to_string(),
-                )
-                .involves_entity("User".to_string()),
+                DomainOperation::new("Create".to_string(), "Create a new entity".to_string())
+                    .involves_entity("User".to_string()),
             );
         }
 
@@ -568,11 +565,7 @@ pub struct ConfidenceScorer;
 
 impl ConfidenceScorer {
     /// Calculate confidence score for analysis
-    pub fn calculate(
-        input: &str,
-        domain_logic: &DomainLogic,
-        assumptions: &[Assumption],
-    ) -> f64 {
+    pub fn calculate(input: &str, domain_logic: &DomainLogic, assumptions: &[Assumption]) -> f64 {
         let mut score = 0.5; // Base score
 
         // Clarity score: longer, more detailed input = higher clarity
@@ -657,20 +650,16 @@ impl AnalysisPhaseHandler {
                     .to_string(),
             );
             analysis = analysis.add_clarification_question(
-                "What are the key business operations that need to be supported?"
-                    .to_string(),
+                "What are the key business operations that need to be supported?".to_string(),
             );
             analysis = analysis.add_clarification_question(
-                "Are there any specific compliance or security requirements?"
-                    .to_string(),
+                "Are there any specific compliance or security requirements?".to_string(),
             );
-            analysis = analysis.with_approval_required(
-                format!(
-                    "Analysis confidence ({:.1}%) below threshold ({:.1}%)",
-                    confidence * 100.0,
-                    self.confidence_threshold * 100.0
-                ),
-            );
+            analysis = analysis.with_approval_required(format!(
+                "Analysis confidence ({:.1}%) below threshold ({:.1}%)",
+                confidence * 100.0,
+                self.confidence_threshold * 100.0
+            ));
         }
 
         Ok(analysis)
@@ -700,11 +689,9 @@ impl PhaseHandler for AnalysisPhaseHandler {
                     .and_then(|v| v.as_str())
                     .map(|s| s.to_string())
             })
-            .ok_or_else(|| {
-                WorkflowError::PhaseExecutionFailed {
-                    phase: "Analysis".to_string(),
-                    reason: "No developer input found in previous phase output".to_string(),
-                }
+            .ok_or_else(|| WorkflowError::PhaseExecutionFailed {
+                phase: "Analysis".to_string(),
+                reason: "No developer input found in previous phase output".to_string(),
             })?;
 
         // Perform analysis
@@ -721,19 +708,14 @@ impl PhaseHandler for AnalysisPhaseHandler {
             "analysis_id".to_string(),
             Value::String(analysis.analysis_id.clone()),
         );
-        output = output.with_data(
-            "intent".to_string(),
-            Value::String(analysis.intent.clone()),
-        );
+        output = output.with_data("intent".to_string(), Value::String(analysis.intent.clone()));
         output = output.with_data(
             "domain_logic".to_string(),
-            serde_json::to_value(&analysis.domain_logic)
-                .unwrap_or(Value::Null),
+            serde_json::to_value(&analysis.domain_logic).unwrap_or(Value::Null),
         );
         output = output.with_data(
             "assumptions".to_string(),
-            serde_json::to_value(&analysis.assumptions)
-                .unwrap_or(Value::Null),
+            serde_json::to_value(&analysis.assumptions).unwrap_or(Value::Null),
         );
         output = output.with_data(
             "confidence".to_string(),
@@ -836,4 +818,3 @@ mod tests {
         assert_eq!(handler.confidence_threshold, 0.7);
     }
 }
-

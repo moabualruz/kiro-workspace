@@ -21,21 +21,20 @@ impl FileMetadataStore {
         let base_dir = base_dir.as_ref().to_path_buf();
 
         // Create base directory if it doesn't exist
-        fs::create_dir_all(&base_dir).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        fs::create_dir_all(&base_dir).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         // Create subdirectories
-        fs::create_dir_all(base_dir.join("projects")).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        fs::create_dir_all(base_dir.join("projects"))
+            .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         Ok(FileMetadataStore { base_dir })
     }
 
     /// Get the path for a project metadata file
     fn project_path(&self, project_id: &str) -> PathBuf {
-        self.base_dir.join("projects").join(format!("{}.json", project_id))
+        self.base_dir
+            .join("projects")
+            .join(format!("{}.json", project_id))
     }
 
     /// Get the path for workspace metadata file
@@ -52,18 +51,20 @@ impl FileMetadataStore {
     fn read_file(&self, path: &Path) -> MetadataResult<VersionedMetadata> {
         let content = fs::read_to_string(path).map_err(|e| {
             if e.kind() == std::io::ErrorKind::NotFound {
-                crate::metadata::error::MetadataError::not_found(
-                    format!("Metadata file not found: {}", path.display()),
-                )
+                crate::metadata::error::MetadataError::not_found(format!(
+                    "Metadata file not found: {}",
+                    path.display()
+                ))
             } else {
                 crate::metadata::error::MetadataError::Io(e)
             }
         })?;
 
         let metadata: VersionedMetadata = serde_json::from_str(&content).map_err(|e| {
-            crate::metadata::error::MetadataError::serialization(
-                format!("Failed to deserialize metadata: {}", e),
-            )
+            crate::metadata::error::MetadataError::serialization(format!(
+                "Failed to deserialize metadata: {}",
+                e
+            ))
         })?;
 
         metadata.validate()?;
@@ -75,50 +76,40 @@ impl FileMetadataStore {
         metadata.validate()?;
 
         let content = serde_json::to_string_pretty(metadata).map_err(|e| {
-            crate::metadata::error::MetadataError::serialization(
-                format!("Failed to serialize metadata: {}", e),
-            )
+            crate::metadata::error::MetadataError::serialization(format!(
+                "Failed to serialize metadata: {}",
+                e
+            ))
         })?;
 
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
-            fs::create_dir_all(parent).map_err(|e| {
-                crate::metadata::error::MetadataError::Io(e)
-            })?;
+            fs::create_dir_all(parent).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
         }
 
         // Write to temporary file first, then rename (atomic operation)
         let temp_path = path.with_extension("json.tmp");
-        fs::write(&temp_path, &content).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        fs::write(&temp_path, &content)
+            .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
-        fs::rename(&temp_path, path).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        fs::rename(&temp_path, path).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         Ok(())
     }
 
     /// Create a backup of metadata
     fn backup_file(&self, path: &Path) -> MetadataResult<Vec<u8>> {
-        fs::read(path).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })
+        fs::read(path).map_err(|e| crate::metadata::error::MetadataError::Io(e))
     }
 
     /// Restore metadata from backup
     fn restore_file(&self, path: &Path, backup: &[u8]) -> MetadataResult<()> {
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
-            fs::create_dir_all(parent).map_err(|e| {
-                crate::metadata::error::MetadataError::Io(e)
-            })?;
+            fs::create_dir_all(parent).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
         }
 
-        fs::write(path, backup).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        fs::write(path, backup).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         Ok(())
     }
@@ -130,11 +121,7 @@ impl MetadataStore for FileMetadataStore {
         self.read_file(&path)
     }
 
-    fn write(
-        &mut self,
-        project_id: &str,
-        metadata: VersionedMetadata,
-    ) -> MetadataResult<()> {
+    fn write(&mut self, project_id: &str, metadata: VersionedMetadata) -> MetadataResult<()> {
         let path = self.project_path(project_id);
         self.write_file(&path, &metadata)
     }
@@ -158,9 +145,7 @@ impl MetadataStore for FileMetadataStore {
     fn delete(&mut self, project_id: &str) -> MetadataResult<()> {
         let path = self.project_path(project_id);
         if path.exists() {
-            fs::remove_file(&path).map_err(|e| {
-                crate::metadata::error::MetadataError::Io(e)
-            })?;
+            fs::remove_file(&path).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
         }
         Ok(())
     }
@@ -172,12 +157,10 @@ impl MetadataStore for FileMetadataStore {
         }
 
         let mut projects = Vec::new();
-        for entry in fs::read_dir(&projects_dir).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })? {
-            let entry = entry.map_err(|e| {
-                crate::metadata::error::MetadataError::Io(e)
-            })?;
+        for entry in
+            fs::read_dir(&projects_dir).map_err(|e| crate::metadata::error::MetadataError::Io(e))?
+        {
+            let entry = entry.map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
             let path = entry.path();
             if path.extension().map_or(false, |ext| ext == "json") {

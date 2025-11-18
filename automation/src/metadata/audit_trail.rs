@@ -212,9 +212,8 @@ impl AuditTrail {
 
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent).map_err(|e| {
-                crate::metadata::error::MetadataError::Io(e)
-            })?;
+            std::fs::create_dir_all(parent)
+                .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
         }
 
         // Load existing entries
@@ -222,15 +221,12 @@ impl AuditTrail {
         let mut next_id = 1u64;
 
         if path.exists() {
-            let file = std::fs::File::open(&path).map_err(|e| {
-                crate::metadata::error::MetadataError::Io(e)
-            })?;
+            let file = std::fs::File::open(&path)
+                .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
             let reader = BufReader::new(file);
             for line in reader.lines() {
-                let line = line.map_err(|e| {
-                    crate::metadata::error::MetadataError::Io(e)
-                })?;
+                let line = line.map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
                 if let Ok(entry) = serde_json::from_str::<AuditEntry>(&line) {
                     next_id = next_id.max(entry.id + 1);
@@ -259,14 +255,13 @@ impl AuditTrail {
             .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         let line = serde_json::to_string(&entry).map_err(|e| {
-            crate::metadata::error::MetadataError::serialization(
-                format!("Failed to serialize audit entry: {}", e),
-            )
+            crate::metadata::error::MetadataError::serialization(format!(
+                "Failed to serialize audit entry: {}",
+                e
+            ))
         })?;
 
-        writeln!(file, "{}", line).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        writeln!(file, "{}", line).map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         // Add to in-memory cache
         self.entries.push(entry);
@@ -317,11 +312,7 @@ impl AuditTrail {
     }
 
     /// Get entries in time range
-    pub fn entries_in_range(
-        &self,
-        start: DateTime<Utc>,
-        end: DateTime<Utc>,
-    ) -> Vec<&AuditEntry> {
+    pub fn entries_in_range(&self, start: DateTime<Utc>, end: DateTime<Utc>) -> Vec<&AuditEntry> {
         self.entries
             .iter()
             .filter(|entry| entry.timestamp >= start && entry.timestamp <= end)
@@ -334,9 +325,8 @@ impl AuditTrail {
         self.next_id = 1;
 
         // Truncate file
-        std::fs::File::create(&self.path).map_err(|e| {
-            crate::metadata::error::MetadataError::Io(e)
-        })?;
+        std::fs::File::create(&self.path)
+            .map_err(|e| crate::metadata::error::MetadataError::Io(e))?;
 
         Ok(())
     }

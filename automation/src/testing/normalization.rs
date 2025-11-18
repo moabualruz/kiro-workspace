@@ -26,7 +26,9 @@ impl NormalizationRule {
 
     /// Apply this rule to text
     pub fn apply(&self, text: &str) -> String {
-        self.pattern.replace_all(text, &self.replacement).to_string()
+        self.pattern
+            .replace_all(text, &self.replacement)
+            .to_string()
     }
 
     /// Get the description of this rule
@@ -262,7 +264,8 @@ pub fn apply_normalization(normalizer: &Normalizer, text: &str) -> String {
 /// }
 /// ```
 pub fn get_insta_filters(normalizer: &Normalizer) -> Vec<(&str, &str)> {
-    normalizer.rules()
+    normalizer
+        .rules()
         .iter()
         .map(|rule| (rule.pattern_str(), rule.replacement()))
         .collect()
@@ -331,7 +334,7 @@ mod tests {
     fn test_apply_normalization() {
         let normalizer = Normalizer::new();
         let output = "Created at 2024-11-18T10:30:00Z with ID 550e8400-e29b-41d4-a716-446655440000";
-        
+
         let normalized = apply_normalization(&normalizer, output);
         assert_eq!(normalized, "Created at [timestamp] with ID [uuid]");
     }
@@ -340,10 +343,10 @@ mod tests {
     fn test_get_insta_filters() {
         let normalizer = Normalizer::new();
         let filters = get_insta_filters(&normalizer);
-        
+
         // Should have all default rules
         assert_eq!(filters.len(), 6); // 6 default rules
-        
+
         // Verify filters are tuples of (&str, &str)
         for (pattern, replacement) in filters {
             assert!(!pattern.is_empty());
@@ -355,7 +358,7 @@ mod tests {
     fn test_empty_normalizer_filters() {
         let normalizer = Normalizer::empty();
         let filters = get_insta_filters(&normalizer);
-        
+
         assert_eq!(filters.len(), 0);
     }
 }

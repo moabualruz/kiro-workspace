@@ -1,13 +1,12 @@
 /// Command Parser Module
-/// 
+///
 /// Provides declarative command parsing using Clap framework.
 /// Implements Requirement 44 (Developer Prompt Format Standard) and
 /// Requirement 64 (CLI Command Specification).
-
 use clap::{Parser, Subcommand};
 
 /// Main CLI parser
-/// 
+///
 /// Defines all available commands and their options using Clap derive macros.
 /// Provides automatic validation, help generation, and error messages.
 #[derive(Parser, Debug)]
@@ -18,11 +17,11 @@ use clap::{Parser, Subcommand};
 pub struct CliParser {
     #[command(subcommand)]
     pub command: Commands,
-    
+
     /// Enable verbose output
     #[arg(global = true, short, long)]
     pub verbose: bool,
-    
+
     /// Output format (text, json)
     #[arg(global = true, long, default_value = "text")]
     pub format: OutputFormat,
@@ -39,12 +38,15 @@ pub enum OutputFormat {
 
 impl std::str::FromStr for OutputFormat {
     type Err = String;
-    
+
     fn from_str(s: &str) -> std::result::Result<Self, Self::Err> {
         match s.to_lowercase().as_str() {
             "text" => Ok(OutputFormat::Text),
             "json" => Ok(OutputFormat::Json),
-            _ => Err(format!("Invalid output format: {}. Use 'text' or 'json'", s)),
+            _ => Err(format!(
+                "Invalid output format: {}. Use 'text' or 'json'",
+                s
+            )),
         }
     }
 }
@@ -64,27 +66,27 @@ pub enum Commands {
     /// Project management commands
     #[command(subcommand)]
     Project(ProjectCommands),
-    
+
     /// Entity management commands
     #[command(subcommand)]
     Entity(EntityCommands),
-    
+
     /// Code generation commands
     #[command(subcommand)]
     Generate(GenerateCommands),
-    
+
     /// Workspace management commands
     #[command(subcommand)]
     Workspace(WorkspaceCommands),
-    
+
     /// Development tools
     #[command(subcommand)]
     Dev(DevCommands),
-    
+
     /// Specification management
     #[command(subcommand)]
     Spec(SpecCommands),
-    
+
     /// Learning and evolution commands
     #[command(subcommand)]
     Learn(LearnCommands),
@@ -98,44 +100,44 @@ pub enum ProjectCommands {
         /// Project name (kebab-case recommended)
         #[arg(short, long)]
         name: Option<String>,
-        
+
         /// Architecture type (microservices, monolith, serverless)
         #[arg(short, long)]
         architecture: Option<String>,
-        
+
         /// Technology stack (rust, typescript, python, go)
         #[arg(short, long)]
         technology: Option<String>,
-        
+
         /// Workspace type (personal, commercial, open-source)
         #[arg(short, long)]
         workspace_type: Option<String>,
     },
-    
+
     /// List all projects
     List {
         /// Filter by name pattern
         #[arg(short, long)]
         filter: Option<String>,
-        
+
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
     },
-    
+
     /// Show project information
     Info {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
     },
-    
+
     /// Archive a project
     Archive {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Skip confirmation
         #[arg(long)]
         force: bool,
@@ -150,25 +152,25 @@ pub enum EntityCommands {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Entity name
         #[arg(short, long)]
         name: Option<String>,
     },
-    
+
     /// List entities in a project
     List {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
     },
-    
+
     /// Show entity information
     Info {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Entity name
         #[arg(value_name = "ENTITY")]
         entity: String,
@@ -183,44 +185,44 @@ pub enum GenerateCommands {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Skip validation
         #[arg(long)]
         skip_validation: bool,
-        
+
         /// Skip approval
         #[arg(long)]
         skip_approval: bool,
     },
-    
+
     /// Generate specifications
     Spec {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
     },
-    
+
     /// Generate CI/CD configuration
     Cicd {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
     },
-    
+
     /// Validate generated code
     Validate {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
     },
-    
+
     /// Show differences between current and generated code
     Diff {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
     },
-    
+
     /// Approve pending generation changes
     Approve {
         /// Project name
@@ -237,22 +239,22 @@ pub enum WorkspaceCommands {
         /// Workspace name
         #[arg(short, long)]
         name: Option<String>,
-        
+
         /// Workspace type (personal, commercial, open-source)
         #[arg(short, long)]
         workspace_type: Option<String>,
     },
-    
+
     /// Show workspace information
     Info,
-    
+
     /// Validate workspace integrity
     Validate {
         /// Fix issues automatically
         #[arg(long)]
         fix: bool,
     },
-    
+
     /// Run workspace health checks
     HealthCheck {
         /// Specific categories to check (metadata, structure, consistency)
@@ -269,23 +271,23 @@ pub enum DevCommands {
         /// Filter projects by name
         #[arg(short, long)]
         filter: Option<String>,
-        
+
         /// Stop on first failure
         #[arg(long)]
         stop_on_failure: bool,
     },
-    
+
     /// Run linters across projects
     Lint {
         /// Filter projects by name
         #[arg(short, long)]
         filter: Option<String>,
-        
+
         /// Auto-fix issues
         #[arg(long)]
         fix: bool,
     },
-    
+
     /// Show differences
     Diff {
         /// Project name
@@ -302,51 +304,51 @@ pub enum SpecCommands {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Skip confirmation
         #[arg(long)]
         force: bool,
     },
-    
+
     /// Review specifications
     Review {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
     },
-    
+
     /// Approve specifications
     Approve {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Skip confirmation
         #[arg(long)]
         force: bool,
     },
-    
+
     /// Show workflow status
     Status {
         /// Project name (optional, shows all if not specified)
         #[arg(value_name = "PROJECT")]
         project: Option<String>,
-        
+
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
     },
-    
+
     /// Reset workflow to initial state
     Reset {
         /// Project name
         #[arg(value_name = "PROJECT")]
         project: String,
-        
+
         /// Skip confirmation
         #[arg(long)]
         force: bool,
@@ -361,55 +363,55 @@ pub enum LearnCommands {
         /// Workspace type (personal, commercial, open-source)
         #[arg(short, long)]
         workspace_type: Option<String>,
-        
+
         /// Preview changes without applying
         #[arg(long)]
         dry_run: bool,
     },
-    
+
     /// Review learning proposals
     Review {
         /// Learning session ID
         #[arg(value_name = "SESSION")]
         session_id: String,
-        
+
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
     },
-    
+
     /// Approve learning improvements
     Approve {
         /// Learning session ID
         #[arg(value_name = "SESSION")]
         session_id: String,
-        
+
         /// Specific improvements to approve (comma-separated)
         #[arg(short, long)]
         improvements: Option<String>,
-        
+
         /// Skip confirmation
         #[arg(long)]
         force: bool,
     },
-    
+
     /// Apply learning improvements
     Apply {
         /// Learning session ID
         #[arg(value_name = "SESSION")]
         session_id: String,
-        
+
         /// Skip confirmation
         #[arg(long)]
         force: bool,
     },
-    
+
     /// Show learning history
     History {
         /// Filter by status or date
         #[arg(short, long)]
         filter: Option<String>,
-        
+
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
@@ -421,7 +423,7 @@ impl CliParser {
     pub fn new() -> Self {
         Self::parse()
     }
-    
+
     /// Parse command-line arguments
     pub fn parse() -> Self {
         <Self as Parser>::parse()
@@ -437,14 +439,20 @@ impl Default for CliParser {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
     fn test_output_format_parsing() {
-        assert!(matches!("text".parse::<OutputFormat>(), Ok(OutputFormat::Text)));
-        assert!(matches!("json".parse::<OutputFormat>(), Ok(OutputFormat::Json)));
+        assert!(matches!(
+            "text".parse::<OutputFormat>(),
+            Ok(OutputFormat::Text)
+        ));
+        assert!(matches!(
+            "json".parse::<OutputFormat>(),
+            Ok(OutputFormat::Json)
+        ));
         assert!("invalid".parse::<OutputFormat>().is_err());
     }
-    
+
     #[test]
     fn test_output_format_display() {
         assert_eq!(OutputFormat::Text.to_string(), "text");

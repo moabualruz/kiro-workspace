@@ -280,10 +280,7 @@ impl SourceIdentificationEngine {
     }
 
     /// Get all candidates for an issue
-    pub fn get_candidates(
-        &self,
-        code_pattern: String,
-    ) -> Vec<IdentificationCandidate> {
+    pub fn get_candidates(&self, code_pattern: String) -> Vec<IdentificationCandidate> {
         let mut candidates = Vec::new();
 
         for (_, template) in &self.templates {
@@ -326,9 +323,7 @@ impl SourceIdentificationEngine {
 
     /// Get identification by issue ID
     pub fn get_identification(&self, issue_id: &str) -> Option<&SourceIdentification> {
-        self.identifications
-            .iter()
-            .find(|i| i.issue_id == issue_id)
+        self.identifications.iter().find(|i| i.issue_id == issue_id)
     }
 
     /// Get high confidence identifications
@@ -342,11 +337,7 @@ impl SourceIdentificationEngine {
     /// Get statistics
     pub fn statistics(&self) -> SourceIdentificationStatistics {
         let total_identifications = self.identifications.len();
-        let verified_count = self
-            .identifications
-            .iter()
-            .filter(|i| i.verified)
-            .count();
+        let verified_count = self.identifications.iter().filter(|i| i.verified).count();
         let high_confidence_count = self
             .identifications
             .iter()
@@ -516,4 +507,3 @@ mod tests {
         assert_eq!(stats.total_identifications, 3);
     }
 }
-

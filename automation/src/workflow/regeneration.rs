@@ -233,7 +233,11 @@ impl RegenerationResult {
     }
 
     /// Add resolved conflict
-    pub fn add_resolved_conflict(mut self, conflict: RegenerationConflict, resolution: String) -> Self {
+    pub fn add_resolved_conflict(
+        mut self,
+        conflict: RegenerationConflict,
+        resolution: String,
+    ) -> Self {
         self.resolved_conflicts.push((conflict, resolution));
         self
     }
@@ -284,8 +288,9 @@ mod tests {
 
     #[test]
     fn test_regeneration_request_with_components() {
-        let request = RegenerationRequest::new("project-1".to_string(), RegenerationMode::Selective)
-            .with_components(vec!["entity1".to_string(), "entity2".to_string()]);
+        let request =
+            RegenerationRequest::new("project-1".to_string(), RegenerationMode::Selective)
+                .with_components(vec!["entity1".to_string(), "entity2".to_string()]);
         assert_eq!(request.components.unwrap().len(), 2);
     }
 

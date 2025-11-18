@@ -4,9 +4,9 @@
 //! between Full, Degraded, and Offline modes based on detected connectivity status.
 
 use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, SystemTime};
-use std::collections::HashMap;
 
 /// Operational mode of the workspace
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -202,10 +202,22 @@ impl ConnectivityMonitor {
     /// Create a new connectivity monitor
     pub fn new() -> Self {
         let mut checkers: HashMap<String, Box<dyn ServiceChecker>> = HashMap::new();
-        checkers.insert("network".to_string(), Box::new(NetworkChecker) as Box<dyn ServiceChecker>);
-        checkers.insert("metadata".to_string(), Box::new(MetadataServiceChecker) as Box<dyn ServiceChecker>);
-        checkers.insert("llm".to_string(), Box::new(LLMServiceChecker) as Box<dyn ServiceChecker>);
-        checkers.insert("template".to_string(), Box::new(TemplateServiceChecker) as Box<dyn ServiceChecker>);
+        checkers.insert(
+            "network".to_string(),
+            Box::new(NetworkChecker) as Box<dyn ServiceChecker>,
+        );
+        checkers.insert(
+            "metadata".to_string(),
+            Box::new(MetadataServiceChecker) as Box<dyn ServiceChecker>,
+        );
+        checkers.insert(
+            "llm".to_string(),
+            Box::new(LLMServiceChecker) as Box<dyn ServiceChecker>,
+        );
+        checkers.insert(
+            "template".to_string(),
+            Box::new(TemplateServiceChecker) as Box<dyn ServiceChecker>,
+        );
 
         ConnectivityMonitor {
             status: Arc::new(Mutex::new(ConnectivityStatus::new())),

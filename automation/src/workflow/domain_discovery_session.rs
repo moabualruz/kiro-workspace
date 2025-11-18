@@ -4,7 +4,7 @@
 //! Guides developers through glossary extraction, entity discovery, and event discovery.
 
 use super::domain_discovery::*;
-use crate::workflow::message_protocol::{ProtocolMessage, MessageType, MessageMetadata, AIPayload};
+use crate::workflow::message_protocol::{AIPayload, MessageMetadata, MessageType, ProtocolMessage};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use uuid::Uuid;
@@ -182,18 +182,15 @@ impl DomainDiscoverySessionHandler {
     /// Generate AI question for current phase
     pub fn generate_question(&self) -> DomainDiscoveryResult<DiscoveryQuestion> {
         match self.current_phase {
-            DiscoveryPhase::LoadingDocuments => {
-                Ok(DiscoveryQuestion::new(
-                    "What business documents would you like to provide for domain analysis?".to_string(),
-                    QuestionType::Validation,
-                ))
-            }
-            DiscoveryPhase::InitialAnalysis => {
-                Ok(DiscoveryQuestion::new(
-                    "What is the primary business domain for this project?".to_string(),
-                    QuestionType::GlossaryDefinition,
-                ))
-            }
+            DiscoveryPhase::LoadingDocuments => Ok(DiscoveryQuestion::new(
+                "What business documents would you like to provide for domain analysis?"
+                    .to_string(),
+                QuestionType::Validation,
+            )),
+            DiscoveryPhase::InitialAnalysis => Ok(DiscoveryQuestion::new(
+                "What is the primary business domain for this project?".to_string(),
+                QuestionType::GlossaryDefinition,
+            )),
             DiscoveryPhase::GlossaryBuilding => {
                 if self.session.glossary.is_empty() {
                     Ok(DiscoveryQuestion::new(
@@ -233,17 +230,13 @@ impl DomainDiscoverySessionHandler {
                     ))
                 }
             }
-            DiscoveryPhase::Finalization => {
-                Ok(DiscoveryQuestion::new(
-                    "Does the discovered domain model look complete and accurate?".to_string(),
-                    QuestionType::Validation,
-                ))
-            }
-            DiscoveryPhase::Completed => {
-                Err(DomainDiscoveryError::SessionError(
-                    "Session is completed".to_string(),
-                ))
-            }
+            DiscoveryPhase::Finalization => Ok(DiscoveryQuestion::new(
+                "Does the discovered domain model look complete and accurate?".to_string(),
+                QuestionType::Validation,
+            )),
+            DiscoveryPhase::Completed => Err(DomainDiscoveryError::SessionError(
+                "Session is completed".to_string(),
+            )),
         }
     }
 
@@ -272,12 +265,12 @@ impl DomainDiscoverySessionHandler {
         ProtocolMessage {
             message_type: MessageType::RequestAnalysis,
             phase: crate::workflow::phase::WorkflowPhase::Analysis,
-            metadata: MessageMetadata::new(
-                "automation".to_string(),
-                "ai".to_string(),
-            ),
+            metadata: MessageMetadata::new("automation".to_string(), "ai".to_string()),
             ai_payload: Some(AIPayload {
-                intent: Some(format!("Analyze domain discovery session: {}", self.session.project_name)),
+                intent: Some(format!(
+                    "Analyze domain discovery session: {}",
+                    self.session.project_name
+                )),
                 domain_logic: Some(payload.to_string()),
                 requires_approval: false,
                 extra: std::collections::HashMap::new(),
@@ -303,7 +296,7 @@ mod tests {
     #[test]
     fn test_phase_transitions() {
         let mut handler = DomainDiscoverySessionHandler::new("test-project".to_string());
-        
+
         assert_eq!(handler.current_phase, DiscoveryPhase::LoadingDocuments);
         handler.next_phase().unwrap();
         assert_eq!(handler.current_phase, DiscoveryPhase::InitialAnalysis);
@@ -315,7 +308,7 @@ mod tests {
     fn test_add_glossary_term() {
         let mut handler = DomainDiscoverySessionHandler::new("test-project".to_string());
         let term = GlossaryTerm::new("Order".to_string(), "A purchase request".to_string());
-        
+
         handler.add_glossary_term(term).unwrap();
         assert_eq!(handler.session.glossary.len(), 1);
         assert_eq!(handler.history.len(), 2); // Session started + term added
@@ -325,7 +318,7 @@ mod tests {
     fn test_add_proposed_entity() {
         let mut handler = DomainDiscoverySessionHandler::new("test-project".to_string());
         let entity = ProposedEntity::new("Order".to_string(), "Order entity".to_string());
-        
+
         handler.add_proposed_entity(entity).unwrap();
         assert_eq!(handler.session.proposed_entities.len(), 1);
     }
@@ -338,7 +331,7 @@ mod tests {
             "Order created".to_string(),
             "Order".to_string(),
         );
-        
+
         handler.add_proposed_event(event).unwrap();
         assert_eq!(handler.session.proposed_events.len(), 1);
     }
@@ -346,10 +339,10 @@ mod tests {
     #[test]
     fn test_pause_resume() {
         let mut handler = DomainDiscoverySessionHandler::new("test-project".to_string());
-        
+
         handler.pause();
         assert_eq!(handler.session.status, SessionStatus::Paused);
-        
+
         handler.resume();
         assert_eq!(handler.session.status, SessionStatus::Active);
     }
@@ -358,7 +351,7 @@ mod tests {
     fn test_generate_question() {
         let handler = DomainDiscoverySessionHandler::new("test-project".to_string());
         let question = handler.generate_question().unwrap();
-        
+
         assert!(!question.question.is_empty());
         assert_eq!(question.question_type, QuestionType::Validation);
     }

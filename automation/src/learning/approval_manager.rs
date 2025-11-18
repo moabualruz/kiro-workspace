@@ -268,12 +268,10 @@ impl LearningApprovalRequest {
                 // Can add decisions
             }
             _ => {
-                return Err(super::error::LearningError::internal(
-                    format!(
-                        "Cannot add decision to approval request with status: {}",
-                        self.status
-                    ),
-                ));
+                return Err(super::error::LearningError::internal(format!(
+                    "Cannot add decision to approval request with status: {}",
+                    self.status
+                )));
             }
         }
 
@@ -421,7 +419,11 @@ impl LearningApprovalManager {
     }
 
     /// Determine required approvers based on impact and risk
-    fn determine_required_approvers(&self, impact_score: f64, risk_level: f64) -> Vec<ApprovalRole> {
+    fn determine_required_approvers(
+        &self,
+        impact_score: f64,
+        risk_level: f64,
+    ) -> Vec<ApprovalRole> {
         let mut approvers = vec![ApprovalRole::Developer];
 
         // Low impact, low risk: Developer only
@@ -449,12 +451,12 @@ impl LearningApprovalManager {
 
     /// Get an approval request by ID
     pub fn get_request(&self, request_id: &str) -> LearningResult<LearningApprovalRequest> {
-        self.requests
-            .get(request_id)
-            .cloned()
-            .ok_or_else(|| super::error::LearningError::internal(
-                format!("Approval request not found: {}", request_id),
+        self.requests.get(request_id).cloned().ok_or_else(|| {
+            super::error::LearningError::internal(format!(
+                "Approval request not found: {}",
+                request_id
             ))
+        })
     }
 
     /// Get all pending approval requests
@@ -486,21 +488,19 @@ impl LearningApprovalManager {
         comments: Option<String>,
         timestamp: String,
     ) -> LearningResult<()> {
-        let request = self
-            .requests
-            .get_mut(request_id)
-            .ok_or_else(|| super::error::LearningError::internal(
-                format!("Approval request not found: {}", request_id),
-            ))?;
+        let request = self.requests.get_mut(request_id).ok_or_else(|| {
+            super::error::LearningError::internal(format!(
+                "Approval request not found: {}",
+                request_id
+            ))
+        })?;
 
         // Validate approver role is required
         if !request.required_approvers.contains(&approver_role) {
-            return Err(super::error::LearningError::internal(
-                format!(
-                    "Role {} is not required for this approval request",
-                    approver_role
-                ),
-            ));
+            return Err(super::error::LearningError::internal(format!(
+                "Role {} is not required for this approval request",
+                approver_role
+            )));
         }
 
         let decision_id = format!("decision-{}", uuid::Uuid::new_v4());
@@ -520,12 +520,12 @@ impl LearningApprovalManager {
 
     /// Apply an approved proposal
     pub fn apply_proposal(&mut self, request_id: &str) -> LearningResult<()> {
-        let request = self
-            .requests
-            .get_mut(request_id)
-            .ok_or_else(|| super::error::LearningError::internal(
-                format!("Approval request not found: {}", request_id),
-            ))?;
+        let request = self.requests.get_mut(request_id).ok_or_else(|| {
+            super::error::LearningError::internal(format!(
+                "Approval request not found: {}",
+                request_id
+            ))
+        })?;
 
         request.mark_applied()?;
         Ok(())
@@ -533,12 +533,12 @@ impl LearningApprovalManager {
 
     /// Rollback an applied proposal
     pub fn rollback_proposal(&mut self, request_id: &str) -> LearningResult<()> {
-        let request = self
-            .requests
-            .get_mut(request_id)
-            .ok_or_else(|| super::error::LearningError::internal(
-                format!("Approval request not found: {}", request_id),
-            ))?;
+        let request = self.requests.get_mut(request_id).ok_or_else(|| {
+            super::error::LearningError::internal(format!(
+                "Approval request not found: {}",
+                request_id
+            ))
+        })?;
 
         request.mark_rolled_back()?;
         Ok(())

@@ -6,7 +6,7 @@
 //! - Requirement 79: Human Roles and Responsibility Model
 //! - Requirement 104: Human Governance Authority Model
 
-use crate::workflow::{WorkflowPhase, WorkflowError, WorkflowResult};
+use crate::workflow::{WorkflowError, WorkflowPhase, WorkflowResult};
 use chrono::{DateTime, Duration, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -435,10 +435,9 @@ impl ApprovalPipeline {
         action: String,
         requested_by: String,
     ) -> WorkflowResult<ApprovalRequest> {
-        let checkpoint = self
-            .checkpoints
-            .get(&checkpoint_id)
-            .ok_or_else(|| WorkflowError::Other(format!("Checkpoint {} not found", checkpoint_id)))?;
+        let checkpoint = self.checkpoints.get(&checkpoint_id).ok_or_else(|| {
+            WorkflowError::Other(format!("Checkpoint {} not found", checkpoint_id))
+        })?;
 
         // Extract required approvers from checkpoint
         let required_approvers: Vec<String> = checkpoint
@@ -477,10 +476,9 @@ impl ApprovalPipeline {
         request_id: String,
         decision: ApprovalDecision,
     ) -> WorkflowResult<()> {
-        let request = self
-            .approval_requests
-            .get_mut(&request_id)
-            .ok_or_else(|| WorkflowError::Other(format!("Approval request {} not found", request_id)))?;
+        let request = self.approval_requests.get_mut(&request_id).ok_or_else(|| {
+            WorkflowError::Other(format!("Approval request {} not found", request_id))
+        })?;
 
         request.record_decision(decision.clone())?;
 
@@ -523,7 +521,8 @@ impl ApprovalPipeline {
         self.approval_requests
             .values()
             .filter(|req| {
-                req.status == ApprovalStatus::Pending && req.required_approvers.contains(&approver.to_string())
+                req.status == ApprovalStatus::Pending
+                    && req.required_approvers.contains(&approver.to_string())
             })
             .collect()
     }
@@ -708,7 +707,10 @@ mod tests {
     fn test_conditional_approval() {
         let decision = ApprovalDecision::approve_with_conditions(
             "Architect".to_string(),
-            vec!["Add security review".to_string(), "Add performance testing".to_string()],
+            vec![
+                "Add security review".to_string(),
+                "Add performance testing".to_string(),
+            ],
             Some("Approved with conditions".to_string()),
         );
 
@@ -716,4 +718,3 @@ mod tests {
         assert_eq!(decision.conditions.len(), 2);
     }
 }
-

@@ -11,10 +11,10 @@
 
 use crate::metadata::error::{MetadataError, MetadataResult};
 use crate::metadata::project_archival::{ArchivalMetadata, ArchivalReason, ArchivalValidator};
-use crate::metadata::project_lifecycle_manager::ProjectLifecycleManager;
 use crate::metadata::project_lifecycle::ProjectState;
-use std::collections::HashMap;
+use crate::metadata::project_lifecycle_manager::ProjectLifecycleManager;
 use parking_lot::RwLock;
+use std::collections::HashMap;
 use std::sync::Arc;
 
 /// Project archival manager
@@ -62,11 +62,8 @@ impl ProjectArchivalManager {
         metadata.insert(project_id.to_string(), archival_metadata);
 
         // Transition project to Archived state
-        self.lifecycle_manager.archive_project(
-            project_id,
-            true,
-            "Project archived",
-        )?;
+        self.lifecycle_manager
+            .archive_project(project_id, true, "Project archived")?;
 
         Ok(())
     }
@@ -78,7 +75,7 @@ impl ProjectArchivalManager {
         unarchived_by: impl Into<String>,
     ) -> MetadataResult<()> {
         let unarchived_by_str = unarchived_by.into();
-        
+
         // Check if project is archived
         let state = self.lifecycle_manager.get_state(project_id)?;
         if state != ProjectState::Archived {
@@ -114,13 +111,9 @@ impl ProjectArchivalManager {
     /// Get archival metadata for a project
     pub fn get_archival_metadata(&self, project_id: &str) -> MetadataResult<ArchivalMetadata> {
         let metadata = self.archival_metadata.read();
-        metadata
-            .get(project_id)
-            .cloned()
-            .ok_or_else(|| MetadataError::not_found(format!(
-                "Project {} is not archived",
-                project_id
-            )))
+        metadata.get(project_id).cloned().ok_or_else(|| {
+            MetadataError::not_found(format!("Project {} is not archived", project_id))
+        })
     }
 
     /// Check if a project is archived
@@ -136,12 +129,9 @@ impl ProjectArchivalManager {
         updater: impl Fn(&mut ArchivalMetadata),
     ) -> MetadataResult<()> {
         let mut metadata = self.archival_metadata.write();
-        let archival = metadata
-            .get_mut(project_id)
-            .ok_or_else(|| MetadataError::not_found(format!(
-                "Project {} is not archived",
-                project_id
-            )))?;
+        let archival = metadata.get_mut(project_id).ok_or_else(|| {
+            MetadataError::not_found(format!("Project {} is not archived", project_id))
+        })?;
 
         updater(archival);
         Ok(())
@@ -155,13 +145,10 @@ impl ProjectArchivalManager {
     ) -> MetadataResult<()> {
         let related_id_str = related_project_id.into();
         let mut metadata = self.archival_metadata.write();
-        let archival = metadata
-            .get_mut(project_id)
-            .ok_or_else(|| MetadataError::not_found(format!(
-                "Project {} is not archived",
-                project_id
-            )))?;
-        
+        let archival = metadata.get_mut(project_id).ok_or_else(|| {
+            MetadataError::not_found(format!("Project {} is not archived", project_id))
+        })?;
+
         archival.related_projects.push(related_id_str);
         Ok(())
     }
@@ -174,13 +161,10 @@ impl ProjectArchivalManager {
     ) -> MetadataResult<()> {
         let notes_str = notes.into();
         let mut metadata = self.archival_metadata.write();
-        let archival = metadata
-            .get_mut(project_id)
-            .ok_or_else(|| MetadataError::not_found(format!(
-                "Project {} is not archived",
-                project_id
-            )))?;
-        
+        let archival = metadata.get_mut(project_id).ok_or_else(|| {
+            MetadataError::not_found(format!("Project {} is not archived", project_id))
+        })?;
+
         archival.notes = Some(notes_str);
         Ok(())
     }
@@ -245,10 +229,9 @@ impl ProjectArchivalManager {
         metadata
             .get(project_id)
             .map(|m| m.is_data_preserved())
-            .ok_or_else(|| MetadataError::not_found(format!(
-                "Project {} is not archived",
-                project_id
-            )))
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Project {} is not archived", project_id))
+            })
     }
 }
 
@@ -280,11 +263,7 @@ mod tests {
     fn test_archive_project() {
         let (manager, project_id) = setup();
 
-        let result = manager.archive_project(
-            &project_id,
-            ArchivalReason::NoLongerNeeded,
-            "admin",
-        );
+        let result = manager.archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin");
 
         assert!(result.is_ok());
         assert!(manager.is_archived(&project_id).unwrap());
@@ -299,11 +278,7 @@ mod tests {
         // Initialize but don't activate
         lifecycle_manager.initialize_project(project_id).unwrap();
 
-        let result = manager.archive_project(
-            project_id,
-            ArchivalReason::NoLongerNeeded,
-            "admin",
-        );
+        let result = manager.archive_project(project_id, ArchivalReason::NoLongerNeeded, "admin");
 
         assert!(result.is_err());
     }
@@ -313,11 +288,7 @@ mod tests {
         let (manager, project_id) = setup();
 
         manager
-            .archive_project(
-                &project_id,
-                ArchivalReason::NoLongerNeeded,
-                "admin",
-            )
+            .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
             .unwrap();
 
         let metadata = manager.get_archival_metadata(&project_id).unwrap();
@@ -330,11 +301,7 @@ mod tests {
         let (manager, project_id) = setup();
 
         manager
-            .archive_project(
-                &project_id,
-                ArchivalReason::NoLongerNeeded,
-                "admin",
-            )
+            .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
             .unwrap();
 
         assert!(manager.is_archived(&project_id).unwrap());
@@ -349,11 +316,7 @@ mod tests {
         let (manager, project_id) = setup();
 
         manager
-            .archive_project(
-                &project_id,
-                ArchivalReason::NoLongerNeeded,
-                "admin",
-            )
+            .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
             .unwrap();
 
         manager
@@ -361,7 +324,9 @@ mod tests {
             .unwrap();
 
         let metadata = manager.get_archival_metadata(&project_id).unwrap();
-        assert!(metadata.related_projects.contains(&"related-project".to_string()));
+        assert!(metadata
+            .related_projects
+            .contains(&"related-project".to_string()));
     }
 
     #[test]
@@ -369,11 +334,7 @@ mod tests {
         let (manager, project_id) = setup();
 
         manager
-            .archive_project(
-                &project_id,
-                ArchivalReason::NoLongerNeeded,
-                "admin",
-            )
+            .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
             .unwrap();
 
         manager
@@ -400,11 +361,7 @@ mod tests {
                 .activate_project(&project_id, true, "user")
                 .unwrap();
             manager
-                .archive_project(
-                    &project_id,
-                    ArchivalReason::NoLongerNeeded,
-                    "admin",
-                )
+                .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
                 .unwrap();
         }
 
@@ -417,11 +374,7 @@ mod tests {
         let (manager, project_id) = setup();
 
         manager
-            .archive_project(
-                &project_id,
-                ArchivalReason::NoLongerNeeded,
-                "admin",
-            )
+            .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
             .unwrap();
 
         let preserved = manager.get_preservation_status(&project_id).unwrap();
@@ -433,11 +386,7 @@ mod tests {
         let (manager, project_id) = setup();
 
         manager
-            .archive_project(
-                &project_id,
-                ArchivalReason::NoLongerNeeded,
-                "admin",
-            )
+            .archive_project(&project_id, ArchivalReason::NoLongerNeeded, "admin")
             .unwrap();
 
         // Set sunset date to 10 days from now
@@ -453,4 +402,3 @@ mod tests {
         assert_eq!(approaching[0].0, project_id);
     }
 }
-

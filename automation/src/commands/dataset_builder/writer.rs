@@ -55,15 +55,15 @@ impl DatasetCategory {
             FileType::WorkspacePopulationRule => Some(Self::Shared),
             FileType::Boilerplate => Some(Self::Shared),
             FileType::FrameworkTemplate => Some(Self::Shared),
-            
+
             // Planner: system design, requirements/analysis, architecture, dependency graphs, breakdown rules
             FileType::DesignAnalysisExample => Some(Self::Planner),
             FileType::DesignAnalysis => Some(Self::Planner),
-            
+
             // Coder: code examples, refactor examples, scaffolding, language rules, coding guidelines
             FileType::Example => Some(Self::Coder),
             FileType::AutoCorrectionLogic => Some(Self::Coder),
-            
+
             // Unknown: Excluded from all datasets (Requirement 14.4)
             FileType::Unknown => None,
         }
@@ -122,13 +122,13 @@ pub struct WriteResult {
     /// - Combined mode: vec![training-data.jsonl]
     /// - Split mode: vec![shared.jsonl, planner.jsonl, coder.jsonl]
     pub dataset_paths: Vec<PathBuf>,
-    
+
     /// Path to the generated unknown_report.json file
     pub report_path: PathBuf,
-    
+
     /// Total number of entries written to dataset(s)
     pub entry_count: usize,
-    
+
     /// Category counts (only present in split mode)
     pub category_counts: Option<CategoryCounts>,
 }
@@ -154,7 +154,10 @@ impl DatasetWriter {
     /// let writer = DatasetWriter::new(PathBuf::from("."), true);
     /// ```
     pub fn new(output_dir: PathBuf, split_mode: bool) -> Self {
-        Self { output_dir, split_mode }
+        Self {
+            output_dir,
+            split_mode,
+        }
     }
 
     /// Write dataset entries to JSONL file(s) based on mode
@@ -221,16 +224,16 @@ impl DatasetWriter {
     fn write_split_mode(&self, entries: Vec<DatasetEntry>) -> Result<Vec<PathBuf>> {
         // Categorize entries and set dataset_category field
         let (shared, planner, coder) = self.categorize_entries(entries);
-        
+
         // Write each category to its own file
         let shared_path = self.output_dir.join(DatasetCategory::Shared.filename());
         let planner_path = self.output_dir.join(DatasetCategory::Planner.filename());
         let coder_path = self.output_dir.join(DatasetCategory::Coder.filename());
-        
+
         self.write_jsonl(&shared_path, &shared)?;
         self.write_jsonl(&planner_path, &planner)?;
         self.write_jsonl(&coder_path, &coder)?;
-        
+
         Ok(vec![shared_path, planner_path, coder_path])
     }
 
@@ -249,7 +252,10 @@ impl DatasetWriter {
     /// # Returns
     ///
     /// Tuple of (shared_entries, planner_entries, coder_entries)
-    fn categorize_entries(&self, entries: Vec<DatasetEntry>) -> (Vec<DatasetEntry>, Vec<DatasetEntry>, Vec<DatasetEntry>) {
+    fn categorize_entries(
+        &self,
+        entries: Vec<DatasetEntry>,
+    ) -> (Vec<DatasetEntry>, Vec<DatasetEntry>, Vec<DatasetEntry>) {
         let mut shared = Vec::new();
         let mut planner = Vec::new();
         let mut coder = Vec::new();
@@ -258,7 +264,7 @@ impl DatasetWriter {
             if let Some(category) = DatasetCategory::from_file_type(&entry.file_type) {
                 // Set the dataset_category field (Requirement 14.6)
                 entry.metadata.dataset_category = Some(category.as_str().to_string());
-                
+
                 // Add to appropriate category vector
                 match category {
                     DatasetCategory::Shared => shared.push(entry),
@@ -290,28 +296,30 @@ impl DatasetWriter {
             path: path.clone(),
             error: format!("Failed to create file: {}", e),
         })?;
-        
+
         // Use buffered writer for performance (Requirement 9.3)
         let mut writer = BufWriter::new(file);
-        
+
         // Write each entry as a single-line JSON object
         for entry in entries {
             // Serialize without ASCII escaping (Requirement 5.7)
             let json = serde_json::to_string(entry)?;
-            
+
             // Write JSON line with newline (Requirement 5.8)
             writeln!(writer, "{}", json).map_err(|e| DatasetBuilderError::WriteError {
                 path: path.clone(),
                 error: format!("Failed to write entry: {}", e),
             })?;
         }
-        
+
         // Flush buffer to ensure all data is written
-        writer.flush().map_err(|e| DatasetBuilderError::WriteError {
-            path: path.clone(),
-            error: format!("Failed to flush buffer: {}", e),
-        })?;
-        
+        writer
+            .flush()
+            .map_err(|e| DatasetBuilderError::WriteError {
+                path: path.clone(),
+                error: format!("Failed to flush buffer: {}", e),
+            })?;
+
         Ok(())
     }
 
@@ -336,19 +344,19 @@ impl DatasetWriter {
     /// Returns `WriteError` if file cannot be created or written (Requirement 8.5: fail fast)
     pub fn write_report(&self, report: &UnknownReport) -> Result<PathBuf> {
         let report_path = self.output_dir.join("unknown_report.json");
-        
+
         // Create file (overwrites if exists - Requirement 7.2, 7.3)
         let file = File::create(&report_path).map_err(|e| DatasetBuilderError::WriteError {
             path: report_path.clone(),
             error: format!("Failed to create file: {}", e),
         })?;
-        
+
         // Use buffered writer
         let writer = BufWriter::new(file);
-        
+
         // Write formatted JSON (pretty-printed for readability)
         serde_json::to_writer_pretty(writer, report)?;
-        
+
         Ok(report_path)
     }
 
@@ -389,13 +397,13 @@ impl DatasetWriter {
         report: &UnknownReport,
     ) -> Result<WriteResult> {
         let entry_count = entries.len();
-        
+
         // Calculate category counts if in split mode
         let category_counts = if self.split_mode {
             let mut shared_count = 0;
             let mut planner_count = 0;
             let mut coder_count = 0;
-            
+
             for entry in &entries {
                 if let Some(category) = DatasetCategory::from_file_type(&entry.file_type) {
                     match category {
@@ -405,7 +413,7 @@ impl DatasetWriter {
                     }
                 }
             }
-            
+
             Some(CategoryCounts {
                 shared: shared_count,
                 planner: planner_count,
@@ -414,10 +422,10 @@ impl DatasetWriter {
         } else {
             None
         };
-        
+
         let dataset_paths = self.write_dataset(entries)?;
         let report_path = self.write_report(report)?;
-        
+
         Ok(WriteResult {
             dataset_paths,
             report_path,
@@ -447,20 +455,47 @@ mod tests {
     #[test]
     fn test_dataset_category_from_file_type() {
         // Shared category: templates, core rules, boilerplates, universal patterns
-        assert_eq!(DatasetCategory::from_file_type(&FileType::BestPractice), Some(DatasetCategory::Shared));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::Template), Some(DatasetCategory::Shared));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::WorkspacePopulationRule), Some(DatasetCategory::Shared));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::Boilerplate), Some(DatasetCategory::Shared));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::FrameworkTemplate), Some(DatasetCategory::Shared));
-        
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::BestPractice),
+            Some(DatasetCategory::Shared)
+        );
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::Template),
+            Some(DatasetCategory::Shared)
+        );
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::WorkspacePopulationRule),
+            Some(DatasetCategory::Shared)
+        );
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::Boilerplate),
+            Some(DatasetCategory::Shared)
+        );
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::FrameworkTemplate),
+            Some(DatasetCategory::Shared)
+        );
+
         // Planner category: requirements, design, architecture
-        assert_eq!(DatasetCategory::from_file_type(&FileType::DesignAnalysisExample), Some(DatasetCategory::Planner));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::DesignAnalysis), Some(DatasetCategory::Planner));
-        
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::DesignAnalysisExample),
+            Some(DatasetCategory::Planner)
+        );
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::DesignAnalysis),
+            Some(DatasetCategory::Planner)
+        );
+
         // Coder category: code examples, refactor examples, coding guidelines
-        assert_eq!(DatasetCategory::from_file_type(&FileType::Example), Some(DatasetCategory::Coder));
-        assert_eq!(DatasetCategory::from_file_type(&FileType::AutoCorrectionLogic), Some(DatasetCategory::Coder));
-        
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::Example),
+            Some(DatasetCategory::Coder)
+        );
+        assert_eq!(
+            DatasetCategory::from_file_type(&FileType::AutoCorrectionLogic),
+            Some(DatasetCategory::Coder)
+        );
+
         // Unknown excluded
         assert_eq!(DatasetCategory::from_file_type(&FileType::Unknown), None);
     }
@@ -499,9 +534,9 @@ mod tests {
         // Verify content
         let content = fs::read_to_string(&dataset_paths[0]).unwrap();
         let lines: Vec<&str> = content.lines().collect();
-        
+
         assert_eq!(lines.len(), 2, "Should have 2 lines");
-        
+
         // Each line should be valid JSON
         for line in lines {
             let parsed: serde_json::Value = serde_json::from_str(line).unwrap();
@@ -525,19 +560,22 @@ mod tests {
             create_test_entry("boilerplates/rust/main.rs", FileType::Boilerplate),
             create_test_entry("best-practices/coding.md", FileType::BestPractice),
             create_test_entry("examples/api.rs", FileType::Example),
-            create_test_entry(".kiro/specs/feature/design.md", FileType::DesignAnalysisExample),
+            create_test_entry(
+                ".kiro/specs/feature/design.md",
+                FileType::DesignAnalysisExample,
+            ),
         ];
 
         let dataset_paths = writer.write_dataset(entries).unwrap();
 
         // Should create three files
         assert_eq!(dataset_paths.len(), 3);
-        
+
         // Verify all files exist
         let shared_path = temp_dir.path().join("shared.jsonl");
         let planner_path = temp_dir.path().join("planner.jsonl");
         let coder_path = temp_dir.path().join("coder.jsonl");
-        
+
         assert!(shared_path.exists());
         assert!(planner_path.exists());
         assert!(coder_path.exists());
@@ -545,20 +583,23 @@ mod tests {
         // Verify shared has 2 entries (Boilerplate + BestPractice)
         let shared_content = fs::read_to_string(&shared_path).unwrap();
         assert_eq!(shared_content.lines().count(), 2);
-        
+
         // Verify planner has 1 entry (DesignAnalysisExample)
         let planner_content = fs::read_to_string(&planner_path).unwrap();
         assert_eq!(planner_content.lines().count(), 1);
-        
+
         // Verify coder has 1 entry (Example)
         let coder_content = fs::read_to_string(&coder_path).unwrap();
         assert_eq!(coder_content.lines().count(), 1);
-        
+
         // Verify dataset_category field is set in metadata
         for line in shared_content.lines() {
             let parsed: serde_json::Value = serde_json::from_str(line).unwrap();
             let metadata = parsed.get("metadata").unwrap();
-            assert_eq!(metadata.get("dataset_category").unwrap().as_str().unwrap(), "shared");
+            assert_eq!(
+                metadata.get("dataset_category").unwrap().as_str().unwrap(),
+                "shared"
+            );
         }
     }
 
@@ -578,14 +619,14 @@ mod tests {
         let shared_path = temp_dir.path().join("shared.jsonl");
         let shared_content = fs::read_to_string(&shared_path).unwrap();
         assert_eq!(shared_content.lines().count(), 1);
-        
+
         // Verify other files are empty
         let planner_path = temp_dir.path().join("planner.jsonl");
         let coder_path = temp_dir.path().join("coder.jsonl");
-        
+
         let planner_content = fs::read_to_string(&planner_path).unwrap();
         let coder_content = fs::read_to_string(&coder_path).unwrap();
-        
+
         assert_eq!(planner_content.lines().count(), 0);
         assert_eq!(coder_content.lines().count(), 0);
     }
@@ -596,28 +637,29 @@ mod tests {
         let writer = DatasetWriter::new(temp_dir.path().to_path_buf(), true);
 
         // Only shared entries
-        let entries = vec![
-            create_test_entry("boilerplates/rust/main.rs", FileType::Boilerplate),
-        ];
+        let entries = vec![create_test_entry(
+            "boilerplates/rust/main.rs",
+            FileType::Boilerplate,
+        )];
 
         let dataset_paths = writer.write_dataset(entries).unwrap();
 
         // All three files should exist
         assert_eq!(dataset_paths.len(), 3);
-        
+
         let shared_path = temp_dir.path().join("shared.jsonl");
         let planner_path = temp_dir.path().join("planner.jsonl");
         let coder_path = temp_dir.path().join("coder.jsonl");
-        
+
         assert!(shared_path.exists());
         assert!(planner_path.exists());
         assert!(coder_path.exists());
-        
+
         // Shared should have content, others should be empty
         let shared_content = fs::read_to_string(&shared_path).unwrap();
         let planner_content = fs::read_to_string(&planner_path).unwrap();
         let coder_content = fs::read_to_string(&coder_path).unwrap();
-        
+
         assert_eq!(shared_content.lines().count(), 1);
         assert_eq!(planner_content.lines().count(), 0);
         assert_eq!(coder_content.lines().count(), 0);
@@ -633,7 +675,7 @@ mod tests {
 
         // File should be created even if empty
         assert!(dataset_paths[0].exists());
-        
+
         let content = fs::read_to_string(&dataset_paths[0]).unwrap();
         assert!(content.is_empty());
     }
@@ -660,7 +702,7 @@ mod tests {
         assert!(content.contains("🚀"));
         assert!(content.contains("ñoñ"));
         assert!(content.contains("中文"));
-        
+
         // Should NOT contain escaped Unicode sequences
         assert!(!content.contains("\\u"));
     }
@@ -684,11 +726,13 @@ mod tests {
         // Verify content
         let content = fs::read_to_string(&report_path).unwrap();
         let parsed: UnknownReport = serde_json::from_str(&content).unwrap();
-        
+
         assert_eq!(parsed.unknown_folders.len(), 2);
         assert_eq!(parsed.unknown_files.len(), 1);
         assert!(parsed.unknown_folders.contains(&"unknown-dir".to_string()));
-        assert!(parsed.unknown_files.contains(&"random/file.txt".to_string()));
+        assert!(parsed
+            .unknown_files
+            .contains(&"random/file.txt".to_string()));
     }
 
     #[test]
@@ -705,7 +749,7 @@ mod tests {
         // Verify content has empty arrays
         let content = fs::read_to_string(&report_path).unwrap();
         let parsed: UnknownReport = serde_json::from_str(&content).unwrap();
-        
+
         assert!(parsed.unknown_folders.is_empty());
         assert!(parsed.unknown_files.is_empty());
     }
@@ -765,7 +809,7 @@ mod tests {
         // Verify three dataset files were created
         assert_eq!(result.dataset_paths.len(), 3);
         assert_eq!(result.entry_count, 4);
-        
+
         // Verify category counts
         let counts = result.category_counts.unwrap();
         assert_eq!(counts.shared, 2); // Boilerplate + BestPractice
@@ -790,10 +834,10 @@ mod tests {
             create_test_entry("file3.rs", FileType::Boilerplate),
         ];
         let dataset_paths2 = writer.write_dataset(entries2).unwrap();
-        
+
         // Paths should be the same
         assert_eq!(dataset_paths1[0], dataset_paths2[0]);
-        
+
         // Content should be replaced, not appended
         let content2 = fs::read_to_string(&dataset_paths2[0]).unwrap();
         assert_eq!(content2.lines().count(), 2);
@@ -810,7 +854,7 @@ mod tests {
         // Write first dataset
         let entries1 = vec![create_test_entry("file1.rs", FileType::Boilerplate)];
         writer.write_dataset(entries1).unwrap();
-        
+
         let shared_path = temp_dir.path().join("shared.jsonl");
         let content1 = fs::read_to_string(&shared_path).unwrap();
         assert_eq!(content1.lines().count(), 1);
@@ -821,7 +865,7 @@ mod tests {
             create_test_entry("file3.rs", FileType::Boilerplate),
         ];
         writer.write_dataset(entries2).unwrap();
-        
+
         // Content should be replaced, not appended
         let content2 = fs::read_to_string(&shared_path).unwrap();
         assert_eq!(content2.lines().count(), 2);
@@ -847,7 +891,7 @@ mod tests {
         for line in content.lines() {
             assert!(line.starts_with('{'));
             assert!(line.ends_with('}'));
-            
+
             // Should be parseable as JSON
             let parsed: serde_json::Value = serde_json::from_str(line).unwrap();
             assert!(parsed.is_object());
@@ -876,11 +920,20 @@ mod tests {
         assert_eq!(shared.len(), 2); // Boilerplate + BestPractice
         assert_eq!(planner.len(), 1); // DesignAnalysis
         assert_eq!(coder.len(), 1); // Example (file5 is Unknown, excluded)
-        // Unknown should be excluded (not in any category)
+                                    // Unknown should be excluded (not in any category)
 
         // Verify dataset_category field is set
-        assert_eq!(shared[0].metadata.dataset_category, Some("shared".to_string()));
-        assert_eq!(planner[0].metadata.dataset_category, Some("planner".to_string()));
-        assert_eq!(coder[0].metadata.dataset_category, Some("coder".to_string()));
+        assert_eq!(
+            shared[0].metadata.dataset_category,
+            Some("shared".to_string())
+        );
+        assert_eq!(
+            planner[0].metadata.dataset_category,
+            Some("planner".to_string())
+        );
+        assert_eq!(
+            coder[0].metadata.dataset_category,
+            Some("coder".to_string())
+        );
     }
 }

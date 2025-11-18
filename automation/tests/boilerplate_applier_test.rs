@@ -1,6 +1,6 @@
-use workspace_tools::generation::prelude::*;
 use std::fs;
 use tempfile::TempDir;
+use workspace_tools::generation::prelude::*;
 
 #[test]
 fn test_boilerplate_applier_simple() {
@@ -10,7 +10,10 @@ fn test_boilerplate_applier_simple() {
     // Create a simple boilerplate
     let boilerplate = Boilerplate::new("test-bp", "1.0.0", "test-type")
         .with_file(BoilerplateFile::new("README.md", "# My Project"))
-        .with_file(BoilerplateFile::new("Cargo.toml", "[package]\nname = \"my_project\""));
+        .with_file(BoilerplateFile::new(
+            "Cargo.toml",
+            "[package]\nname = \"my_project\"",
+        ));
 
     // Create context
     let context = TemplateContext::new();
@@ -39,8 +42,7 @@ fn test_boilerplate_applier_with_templates() {
         .with_required_placeholder("project_name")
         .with_required_placeholder("author");
 
-    let boilerplate = Boilerplate::new("test-bp", "1.0.0", "test-type")
-        .with_file(readme_file);
+    let boilerplate = Boilerplate::new("test-bp", "1.0.0", "test-type").with_file(readme_file);
 
     // Create context with required placeholders
     let context = TemplateContext::new()
@@ -69,8 +71,7 @@ fn test_boilerplate_applier_missing_placeholder() {
         .as_template()
         .with_required_placeholder("project_name");
 
-    let boilerplate = Boilerplate::new("test-bp", "1.0.0", "test-type")
-        .with_file(readme_file);
+    let boilerplate = Boilerplate::new("test-bp", "1.0.0", "test-type").with_file(readme_file);
 
     // Create context WITHOUT required placeholder
     let context = TemplateContext::new();

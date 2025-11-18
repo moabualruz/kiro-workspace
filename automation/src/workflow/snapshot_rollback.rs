@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 use super::recovery::Snapshot;
-use super::snapshot_validation::{SnapshotValidator, SnapshotValidationResult};
+use super::snapshot_validation::{SnapshotValidationResult, SnapshotValidator};
 
 /// Rollback operation
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -342,7 +342,11 @@ impl SnapshotRollbackExecutor {
 
         let total_changes = files_to_restore.len()
             + (if metadata_changes.will_change { 1 } else { 0 })
-            + (if configuration_changes.will_change { 1 } else { 0 });
+            + (if configuration_changes.will_change {
+                1
+            } else {
+                0
+            });
 
         Ok(RollbackPreview {
             operation_id: operation.id.clone(),
@@ -382,7 +386,8 @@ impl SnapshotRollbackExecutor {
         }
 
         if configuration_affected {
-            recommendations.push("Configuration will be reverted - verify this is intended".to_string());
+            recommendations
+                .push("Configuration will be reverted - verify this is intended".to_string());
         }
 
         ImpactAssessment {
@@ -398,7 +403,8 @@ impl SnapshotRollbackExecutor {
     /// Submit a rollback operation
     pub fn submit_operation(&mut self, operation: RollbackOperation) -> String {
         let operation_id = operation.id.clone();
-        self.pending_operations.insert(operation_id.clone(), operation);
+        self.pending_operations
+            .insert(operation_id.clone(), operation);
         operation_id
     }
 

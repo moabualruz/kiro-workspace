@@ -48,7 +48,10 @@ impl FilteredDataResult {
             "items_filtered".to_string(),
             self.filtered_out.len().to_string(),
         );
-        stats.insert("pii_removed".to_string(), self.pii_removed.len().to_string());
+        stats.insert(
+            "pii_removed".to_string(),
+            self.pii_removed.len().to_string(),
+        );
         stats
     }
 }
@@ -100,7 +103,10 @@ impl DataFilter {
 
         // Filter sensitive keywords
         for keyword in &self.sensitive_keywords {
-            if filtered_code.to_lowercase().contains(&keyword.to_lowercase()) {
+            if filtered_code
+                .to_lowercase()
+                .contains(&keyword.to_lowercase())
+            {
                 filtered_out.push(format!("Sensitive keyword: {}", keyword));
                 // Remove lines containing sensitive keywords
                 filtered_code = filtered_code

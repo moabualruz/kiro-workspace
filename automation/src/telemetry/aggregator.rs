@@ -34,7 +34,13 @@ impl MetricsAggregator {
         let aggregated = groups
             .into_iter()
             .map(|(name, samples)| {
-                AggregatedMetric::from_samples(name, samples, period_start, period_end, HashMap::new())
+                AggregatedMetric::from_samples(
+                    name,
+                    samples,
+                    period_start,
+                    period_end,
+                    HashMap::new(),
+                )
             })
             .collect();
 
@@ -59,10 +65,7 @@ impl MetricsAggregator {
     }
 
     /// Calculate trend (improvement or degradation)
-    pub fn calculate_trend(
-        current: &AggregatedMetric,
-        previous: &AggregatedMetric,
-    ) -> f64 {
+    pub fn calculate_trend(current: &AggregatedMetric, previous: &AggregatedMetric) -> f64 {
         if previous.mean == 0.0 {
             0.0
         } else {
@@ -136,7 +139,9 @@ impl MetricsAggregator {
     }
 
     /// Get percentile summary
-    pub fn percentile_summary(aggregated: &[AggregatedMetric]) -> HashMap<String, PercentileSummary> {
+    pub fn percentile_summary(
+        aggregated: &[AggregatedMetric],
+    ) -> HashMap<String, PercentileSummary> {
         let mut summary = HashMap::new();
 
         for agg in aggregated {
@@ -190,20 +195,8 @@ mod tests {
 
     #[test]
     fn test_calculate_trend() {
-        let current = AggregatedMetric::from_samples(
-            "test",
-            vec![100.0],
-            0,
-            1000,
-            HashMap::new(),
-        );
-        let previous = AggregatedMetric::from_samples(
-            "test",
-            vec![50.0],
-            0,
-            1000,
-            HashMap::new(),
-        );
+        let current = AggregatedMetric::from_samples("test", vec![100.0], 0, 1000, HashMap::new());
+        let previous = AggregatedMetric::from_samples("test", vec![50.0], 0, 1000, HashMap::new());
 
         let trend = MetricsAggregator::calculate_trend(&current, &previous);
         assert_eq!(trend, 100.0); // 100% increase

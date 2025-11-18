@@ -35,7 +35,6 @@ pub struct CicdConfig {
     pub framework: String,
 }
 
-
 impl CicdPlatform {
     /// Get the platform name
     pub fn name(&self) -> &'static str {

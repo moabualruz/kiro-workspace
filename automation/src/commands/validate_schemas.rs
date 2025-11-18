@@ -35,21 +35,27 @@ pub fn run(
         return Ok(());
     }
 
-    info(&format!("Searching for schemas in: {}\n", search_path.display()));
+    info(&format!(
+        "Searching for schemas in: {}\n",
+        search_path.display()
+    ));
 
     // Find schema files
     let json_schemas = find_files(&search_path, &["*.schema.json"]);
     let openapi_schemas = find_files(
         &search_path,
-        &["*.openapi.yaml", "*.openapi.yml", "openapi.yaml", "openapi.yml"],
+        &[
+            "*.openapi.yaml",
+            "*.openapi.yml",
+            "openapi.yaml",
+            "openapi.yml",
+        ],
     );
     let graphql_schemas = find_files(&search_path, &["*.graphql", "*.gql"]);
     let proto_schemas = find_files(&search_path, &["*.proto"]);
 
-    let total = json_schemas.len()
-        + openapi_schemas.len()
-        + graphql_schemas.len()
-        + proto_schemas.len();
+    let total =
+        json_schemas.len() + openapi_schemas.len() + graphql_schemas.len() + proto_schemas.len();
 
     if total == 0 {
         warning("No schema files found");
@@ -114,7 +120,9 @@ pub fn run(
     if generate_sdk {
         header("Generating SDKs");
         warning("SDK generation requires language selection");
-        info("Example: openapi-generator-cli generate -i <schema> -g typescript-fetch -o <output>\n");
+        info(
+            "Example: openapi-generator-cli generate -i <schema> -g typescript-fetch -o <output>\n",
+        );
     }
 
     // Summary
@@ -147,7 +155,10 @@ pub fn run(
     ));
 
     if failed > 0 {
-        error(&format!("Schema validation failed for {} schema(s)", failed));
+        error(&format!(
+            "Schema validation failed for {} schema(s)",
+            failed
+        ));
         std::process::exit(1);
     } else {
         success("All schemas are valid!");
@@ -188,7 +199,10 @@ fn validate_json_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!("Validating: {}", path.file_name().unwrap().to_string_lossy()));
+    info(&format!(
+        "Validating: {}",
+        path.file_name().unwrap().to_string_lossy()
+    ));
 
     let content = fs::read_to_string(path)?;
     let valid = serde_json::from_str::<serde_json::Value>(&content).is_ok();
@@ -222,7 +236,10 @@ fn validate_openapi_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!("Validating: {}", path.file_name().unwrap().to_string_lossy()));
+    info(&format!(
+        "Validating: {}",
+        path.file_name().unwrap().to_string_lossy()
+    ));
 
     let content = fs::read_to_string(path)?;
     let has_openapi = content.contains("openapi:") || content.contains("swagger:");
@@ -260,7 +277,10 @@ fn validate_graphql_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!("Validating: {}", path.file_name().unwrap().to_string_lossy()));
+    info(&format!(
+        "Validating: {}",
+        path.file_name().unwrap().to_string_lossy()
+    ));
 
     let content = fs::read_to_string(path)?;
     let has_types = content.contains("type ")
@@ -303,7 +323,10 @@ fn validate_proto_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!("Validating: {}", path.file_name().unwrap().to_string_lossy()));
+    info(&format!(
+        "Validating: {}",
+        path.file_name().unwrap().to_string_lossy()
+    ));
 
     let content = fs::read_to_string(path)?;
     let has_syntax = content.contains("syntax") && content.contains("message ");
@@ -311,7 +334,9 @@ fn validate_proto_schema(
     if has_syntax {
         success("✓ Valid Protocol Buffer syntax");
         if !command_exists("protoc") {
-            warning("  Install protoc for full validation: https://grpc.io/docs/protoc-installation/");
+            warning(
+                "  Install protoc for full validation: https://grpc.io/docs/protoc-installation/",
+            );
         }
         println!();
         *passed += 1;

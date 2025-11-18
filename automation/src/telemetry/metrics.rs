@@ -238,13 +238,7 @@ mod tests {
     #[test]
     fn test_aggregated_metric() {
         let samples = vec![1.0, 2.0, 3.0, 4.0, 5.0];
-        let agg = AggregatedMetric::from_samples(
-            "test",
-            samples,
-            1000,
-            2000,
-            HashMap::new(),
-        );
+        let agg = AggregatedMetric::from_samples("test", samples, 1000, 2000, HashMap::new());
 
         assert_eq!(agg.count, 5);
         assert_eq!(agg.sum, 15.0);

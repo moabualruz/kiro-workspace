@@ -4,10 +4,10 @@
 //! Implements Requirements:
 //! - Requirement 91: Time-Based Constraints (scheduled operations execution)
 
+use crate::metadata::audit_trail::AuditTrail;
 use crate::metadata::time_constraints::{
     ScheduledOperation, ScheduledOperationType, TimeConstraintsManager,
 };
-use crate::metadata::audit_trail::AuditTrail;
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -86,10 +86,7 @@ impl ScheduledOperationsExecutor {
     }
 
     /// Execute a scheduled operation
-    pub fn execute_operation(
-        &mut self,
-        operation_id: String,
-    ) -> Result<ExecutionResult, String> {
+    pub fn execute_operation(&mut self, operation_id: String) -> Result<ExecutionResult, String> {
         // Get the operation
         let operation = self
             .constraints_manager
@@ -103,7 +100,8 @@ impl ScheduledOperationsExecutor {
         }
 
         // Mark as executing
-        self.executing_operations.insert(operation_id.clone(), operation.clone());
+        self.executing_operations
+            .insert(operation_id.clone(), operation.clone());
 
         let start_time = Utc::now();
 
@@ -111,7 +109,9 @@ impl ScheduledOperationsExecutor {
         let result = match operation.operation_type {
             ScheduledOperationType::EvolutionCycle => self.execute_evolution_cycle(&operation),
             ScheduledOperationType::ValidationCheck => self.execute_validation_check(&operation),
-            ScheduledOperationType::ApprovalExpiration => self.execute_approval_expiration(&operation),
+            ScheduledOperationType::ApprovalExpiration => {
+                self.execute_approval_expiration(&operation)
+            }
             ScheduledOperationType::HealthCheck => self.execute_health_check(&operation),
             ScheduledOperationType::Custom => self.execute_custom_operation(&operation),
         };
@@ -153,7 +153,10 @@ impl ScheduledOperationsExecutor {
     }
 
     /// Execute evolution cycle operation
-    fn execute_evolution_cycle(&self, operation: &ScheduledOperation) -> Result<ExecutionResult, String> {
+    fn execute_evolution_cycle(
+        &self,
+        operation: &ScheduledOperation,
+    ) -> Result<ExecutionResult, String> {
         // This would trigger the workspace learning and evolution cycle
         // For now, return a placeholder implementation
         Ok(ExecutionResult::success(
@@ -163,7 +166,10 @@ impl ScheduledOperationsExecutor {
     }
 
     /// Execute validation check operation
-    fn execute_validation_check(&self, operation: &ScheduledOperation) -> Result<ExecutionResult, String> {
+    fn execute_validation_check(
+        &self,
+        operation: &ScheduledOperation,
+    ) -> Result<ExecutionResult, String> {
         // This would run validation checks across the workspace
         // For now, return a placeholder implementation
         Ok(ExecutionResult::success(
@@ -173,7 +179,10 @@ impl ScheduledOperationsExecutor {
     }
 
     /// Execute approval expiration operation
-    fn execute_approval_expiration(&self, operation: &ScheduledOperation) -> Result<ExecutionResult, String> {
+    fn execute_approval_expiration(
+        &self,
+        operation: &ScheduledOperation,
+    ) -> Result<ExecutionResult, String> {
         // This would check for expired approvals and auto-reject them
         // For now, return a placeholder implementation
         Ok(ExecutionResult::success(
@@ -183,7 +192,10 @@ impl ScheduledOperationsExecutor {
     }
 
     /// Execute health check operation
-    fn execute_health_check(&self, operation: &ScheduledOperation) -> Result<ExecutionResult, String> {
+    fn execute_health_check(
+        &self,
+        operation: &ScheduledOperation,
+    ) -> Result<ExecutionResult, String> {
         // This would perform workspace health checks
         // For now, return a placeholder implementation
         Ok(ExecutionResult::success(
@@ -193,7 +205,10 @@ impl ScheduledOperationsExecutor {
     }
 
     /// Execute custom operation
-    fn execute_custom_operation(&self, operation: &ScheduledOperation) -> Result<ExecutionResult, String> {
+    fn execute_custom_operation(
+        &self,
+        operation: &ScheduledOperation,
+    ) -> Result<ExecutionResult, String> {
         // This would execute a custom operation
         // For now, return a placeholder implementation
         Ok(ExecutionResult::success(
@@ -297,11 +312,8 @@ mod tests {
 
     #[test]
     fn test_execution_result_failure() {
-        let result = ExecutionResult::failure(
-            "Test failed".to_string(),
-            "Test error".to_string(),
-            500,
-        );
+        let result =
+            ExecutionResult::failure("Test failed".to_string(), "Test error".to_string(), 500);
         assert!(!result.success);
         assert_eq!(result.message, "Test failed");
         assert_eq!(result.error, Some("Test error".to_string()));

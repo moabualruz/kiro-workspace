@@ -176,9 +176,10 @@ jobs:
             "python" => Ok("pip install -r requirements.txt && python setup.py build".to_string()),
             "go" => Ok("go build -o app".to_string()),
             "java" => Ok("mvn clean package".to_string()),
-            _ => Err(GenerationError::template(
-                format!("Unsupported language: {}", language),
-            )),
+            _ => Err(GenerationError::template(format!(
+                "Unsupported language: {}",
+                language
+            ))),
         }
     }
 
@@ -189,9 +190,10 @@ jobs:
             "python" => Ok("pytest --cov=src tests/".to_string()),
             "go" => Ok("go test -v -coverprofile=coverage.out ./...".to_string()),
             "java" => Ok("mvn test".to_string()),
-            _ => Err(GenerationError::template(
-                format!("Unsupported language: {}", language),
-            )),
+            _ => Err(GenerationError::template(format!(
+                "Unsupported language: {}",
+                language
+            ))),
         }
     }
 }

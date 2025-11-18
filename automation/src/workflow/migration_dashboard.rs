@@ -1,7 +1,7 @@
+use super::hybrid_mode::{AdoptionStats, MigrationLevel};
+use super::migration_orchestrator::{MigrationRecord, MigrationStatistics, MigrationStatus};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use super::migration_orchestrator::{MigrationRecord, MigrationStatus, MigrationStatistics};
-use super::hybrid_mode::{MigrationLevel, AdoptionStats};
 
 /// Migration dashboard display
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -247,7 +247,10 @@ impl MigrationDashboardManager {
         if !self.dashboard.project_statuses.is_empty() {
             output.push_str("Project Migration Status:\n");
             for status in &self.dashboard.project_statuses {
-                output.push_str(&format!("  {} ({})\n", status.project_name, status.current_level));
+                output.push_str(&format!(
+                    "  {} ({})\n",
+                    status.project_name, status.current_level
+                ));
                 output.push_str(&format!(
                     "    Status: {} ({:.0}%)\n",
                     status.migration_status, status.progress_percentage
@@ -281,7 +284,10 @@ impl MigrationDashboardManager {
             }
         }
 
-        output.push_str(&format!("\nLast Updated: {}\n", self.dashboard.last_updated));
+        output.push_str(&format!(
+            "\nLast Updated: {}\n",
+            self.dashboard.last_updated
+        ));
 
         output
     }

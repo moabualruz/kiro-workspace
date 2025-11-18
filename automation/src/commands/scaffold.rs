@@ -132,10 +132,7 @@ pub fn run(
     let mut placeholders = HashMap::new();
     placeholders.insert("{{PROJECT_NAME}}".to_string(), project_name.clone());
     placeholders.insert("{{project-name}}".to_string(), project_name.clone());
-    placeholders.insert(
-        "{{ProjectName}}".to_string(),
-        project_name.replace('-', ""),
-    );
+    placeholders.insert("{{ProjectName}}".to_string(), project_name.replace('-', ""));
     placeholders.insert(
         "{{project_name}}".to_string(),
         project_name.replace('-', "_"),
@@ -168,7 +165,10 @@ pub fn run(
         format!("# {} - Overview\n\nAdd project-specific context and guidelines here for AI assistance.\n", project_name),
     )?;
 
-    success(&format!("✓ Created .kiro/specs/{}/ directory", project_name));
+    success(&format!(
+        "✓ Created .kiro/specs/{}/ directory",
+        project_name
+    ));
 
     // Initialize git repository
     info("Initializing git repository...");
@@ -219,7 +219,10 @@ pub fn run(
     info(&format!("  1. cd {}", loc));
     info("  2. Review the README.md");
     info("  3. Start developing!");
-    info(&format!("\nSpecs directory: .kiro/specs/{}/\n", project_name));
+    info(&format!(
+        "\nSpecs directory: .kiro/specs/{}/\n",
+        project_name
+    ));
 
     Ok(())
 }

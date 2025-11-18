@@ -16,12 +16,7 @@ struct LintResult {
     output: String,
 }
 
-pub fn run(
-    filter: Option<String>,
-    fix: bool,
-    verbose: bool,
-    stop_on_failure: bool,
-) -> Result<()> {
+pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bool) -> Result<()> {
     header("Linting Tool");
 
     if fix {
@@ -79,8 +74,8 @@ pub fn run(
         }
 
         let (lint_passed, was_fixed) = if verbose {
-            let success = execute_command_streaming(lint_cmd, &lint_args, &project.path)
-                .unwrap_or(false);
+            let success =
+                execute_command_streaming(lint_cmd, &lint_args, &project.path).unwrap_or(false);
             (success, fix && success)
         } else {
             let output = execute_command(lint_cmd, &lint_args, &project.path)?;

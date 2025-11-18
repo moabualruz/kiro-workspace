@@ -1,7 +1,6 @@
 /// Migration executor
 ///
 /// Executes the migration of legacy projects into workspace projects.
-
 use super::error::{MigrationError, MigrationResult};
 use super::{CodebaseAnalysis, MigrationOptions};
 use std::path::{Path, PathBuf};
@@ -72,7 +71,10 @@ impl MigrationExecutor {
         options: &MigrationOptions,
     ) -> MigrationResult<()> {
         // Create .kiro/specs directory
-        let specs_path = project_path.join(".kiro").join("specs").join(&options.project_name);
+        let specs_path = project_path
+            .join(".kiro")
+            .join("specs")
+            .join(&options.project_name);
         std::fs::create_dir_all(&specs_path)
             .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
 
@@ -173,7 +175,10 @@ impl MigrationExecutor {
         analysis: &CodebaseAnalysis,
         options: &MigrationOptions,
     ) -> MigrationResult<()> {
-        let specs_path = project_path.join(".kiro").join("specs").join(&options.project_name);
+        let specs_path = project_path
+            .join(".kiro")
+            .join("specs")
+            .join(&options.project_name);
 
         // Create requirements.md
         let requirements = format!(
@@ -297,8 +302,16 @@ The following APIs were extracted from the legacy codebase:
             options.target_framework,
             options.target_technology,
             options.target_framework,
-            analysis.technology_stack.database.as_ref().unwrap_or(&"Not detected".to_string()),
-            analysis.technology_stack.orm.as_ref().unwrap_or(&"Not detected".to_string()),
+            analysis
+                .technology_stack
+                .database
+                .as_ref()
+                .unwrap_or(&"Not detected".to_string()),
+            analysis
+                .technology_stack
+                .orm
+                .as_ref()
+                .unwrap_or(&"Not detected".to_string()),
             analysis.technology_stack.api_style.join(", "),
             Self::format_entities_design(&analysis.domain_models),
             Self::format_apis_design(&analysis.apis),
@@ -379,8 +392,7 @@ This is the implementation plan for the migrated project {}.
   - Create deployment documentation
   - _Requirements: 1, 2_
 "#,
-            options.project_name,
-            options.project_name,
+            options.project_name, options.project_name,
         );
 
         std::fs::write(specs_path.join("tasks.md"), tasks)
@@ -397,7 +409,11 @@ This is the implementation plan for the migrated project {}.
 
         let mut result = String::new();
         for entity in entities {
-            result.push_str(&format!("\n- **{}**: {}\n", entity.name, entity.description.as_ref().unwrap_or(&"Entity".to_string())));
+            result.push_str(&format!(
+                "\n- **{}**: {}\n",
+                entity.name,
+                entity.description.as_ref().unwrap_or(&"Entity".to_string())
+            ));
         }
         result
     }
@@ -410,7 +426,12 @@ This is the implementation plan for the migrated project {}.
 
         let mut result = String::new();
         for api in apis {
-            result.push_str(&format!("\n- **{}** ({}): {} endpoints\n", api.name, api.api_type, api.endpoints.len()));
+            result.push_str(&format!(
+                "\n- **{}** ({}): {} endpoints\n",
+                api.name,
+                api.api_type,
+                api.endpoints.len()
+            ));
         }
         result
     }
@@ -426,7 +447,16 @@ This is the implementation plan for the migrated project {}.
             result.push_str(&format!("\n### {}\n\n", entity.name));
             result.push_str("**Fields**:\n");
             for field in &entity.fields {
-                result.push_str(&format!("- `{}`: {} {}\n", field.name, field.field_type, if field.required { "(required)" } else { "(optional)" }));
+                result.push_str(&format!(
+                    "- `{}`: {} {}\n",
+                    field.name,
+                    field.field_type,
+                    if field.required {
+                        "(required)"
+                    } else {
+                        "(optional)"
+                    }
+                ));
             }
         }
         result

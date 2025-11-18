@@ -6,11 +6,11 @@
 //! Implements Requirements:
 //! - Requirement 118.1: Automatic Rollback
 
+use super::recovery::{RollbackReason, RollbackResult, Transaction};
+use super::transaction_log::TransactionLogManager;
 use crate::workflow::{WorkflowError, WorkflowResult};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use super::recovery::{Transaction, RollbackReason, RollbackResult};
-use super::transaction_log::TransactionLogManager;
 
 /// Rollback trigger detection
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -204,7 +204,11 @@ impl AutomaticRollbackExecutor {
             transaction_id: transaction.id.clone(),
             files_restored: transaction.changes.len(),
             timestamp: Utc::now(),
-            error: if verified { None } else { Some("Restoration verification failed".to_string()) },
+            error: if verified {
+                None
+            } else {
+                Some("Restoration verification failed".to_string())
+            },
         };
 
         // 6. Record rollback execution
@@ -337,7 +341,9 @@ impl AutomaticRollbackExecutor {
             match record.reason {
                 RollbackReason::InvalidGeneration => stats.invalid_generation_rollbacks += 1,
                 RollbackReason::ValidationFailure => stats.validation_failure_rollbacks += 1,
-                RollbackReason::MetadataInconsistency => stats.metadata_inconsistency_rollbacks += 1,
+                RollbackReason::MetadataInconsistency => {
+                    stats.metadata_inconsistency_rollbacks += 1
+                }
                 RollbackReason::FileSystemError => stats.file_system_error_rollbacks += 1,
                 RollbackReason::UserCancellation => stats.user_cancellation_rollbacks += 1,
                 RollbackReason::Timeout => stats.timeout_rollbacks += 1,

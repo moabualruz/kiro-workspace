@@ -6,9 +6,9 @@
 //! - Naming convention conflicts
 //! - Policy conflicts
 
+use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::Local;
 
 /// Rule conflict
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -361,9 +361,7 @@ pub struct PolicyConflictDetector;
 
 impl PolicyConflictDetector {
     /// Detect policy conflicts
-    pub fn detect_conflicts(
-        policies: &HashMap<String, serde_json::Value>,
-    ) -> Vec<RuleConflict> {
+    pub fn detect_conflicts(policies: &HashMap<String, serde_json::Value>) -> Vec<RuleConflict> {
         let mut conflicts = Vec::new();
 
         // Extract policies
@@ -432,13 +430,15 @@ impl RuleConflictDetector {
         let mut result = ConflictDetectionResult::new();
 
         // Detect governance rule conflicts
-        let governance_conflicts = GovernanceRuleConflictDetector::detect_conflicts(governance_rules);
+        let governance_conflicts =
+            GovernanceRuleConflictDetector::detect_conflicts(governance_rules);
         for conflict in governance_conflicts {
             result.add_conflict(conflict);
         }
 
         // Detect validation rule conflicts
-        let validation_conflicts = ValidationRuleConflictDetector::detect_conflicts(validation_rules);
+        let validation_conflicts =
+            ValidationRuleConflictDetector::detect_conflicts(validation_rules);
         for conflict in validation_conflicts {
             result.add_conflict(conflict);
         }
@@ -473,19 +473,22 @@ impl RuleConflictDetector {
         for category in categories {
             match *category {
                 "governance" => {
-                    let conflicts = GovernanceRuleConflictDetector::detect_conflicts(governance_rules);
+                    let conflicts =
+                        GovernanceRuleConflictDetector::detect_conflicts(governance_rules);
                     for conflict in conflicts {
                         result.add_conflict(conflict);
                     }
                 }
                 "validation" => {
-                    let conflicts = ValidationRuleConflictDetector::detect_conflicts(validation_rules);
+                    let conflicts =
+                        ValidationRuleConflictDetector::detect_conflicts(validation_rules);
                     for conflict in conflicts {
                         result.add_conflict(conflict);
                     }
                 }
                 "naming" => {
-                    let conflicts = NamingConventionConflictDetector::detect_conflicts(naming_rules);
+                    let conflicts =
+                        NamingConventionConflictDetector::detect_conflicts(naming_rules);
                     for conflict in conflicts {
                         result.add_conflict(conflict);
                     }
@@ -571,7 +574,10 @@ mod tests {
 
     #[test]
     fn test_conflict_type_display() {
-        assert_eq!(ConflictType::GovernanceConflict.to_string(), "Governance Conflict");
+        assert_eq!(
+            ConflictType::GovernanceConflict.to_string(),
+            "Governance Conflict"
+        );
         assert_eq!(ConflictType::PolicyConflict.to_string(), "Policy Conflict");
     }
 }

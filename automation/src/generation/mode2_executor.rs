@@ -225,12 +225,13 @@ impl Mode2Executor {
             ));
         }
 
-        let llm_client = self.llm_client.as_ref().unwrap();
+        let llm_client = self.llm_client.as_deref().unwrap();
 
         if !llm_client.is_available() {
-            return Err(GenerationError::ValidationFailed(
-                format!("LLM {} is not available", llm_client.model_name()),
-            ));
+            return Err(GenerationError::ValidationFailed(format!(
+                "LLM {} is not available",
+                llm_client.model_name()
+            )));
         }
 
         // Validate Mode 1 output before proceeding
@@ -252,7 +253,7 @@ impl Mode2Executor {
             }
 
             // Refine the file
-            match self.refine_file(file, &context, llm_client.as_ref()).await {
+            match self.refine_file(file, &context, llm_client).await {
                 Ok(result) => {
                     if result.accepted {
                         refined_files += 1;
@@ -275,11 +276,15 @@ impl Mode2Executor {
         let validation_results = self.validate_refinement_results(&file_results)?;
 
         // Determine if rollback is needed
-        let (rolled_back, rollback_reason) = if !validation_results.passed && self.config.rollback_on_failure {
-            (true, Some("Validation failed, rolling back to Mode 1".to_string()))
-        } else {
-            (false, None)
-        };
+        let (rolled_back, rollback_reason) =
+            if !validation_results.passed && self.config.rollback_on_failure {
+                (
+                    true,
+                    Some("Validation failed, rolling back to Mode 1".to_string()),
+                )
+            } else {
+                (false, None)
+            };
 
         Ok(Mode2Result {
             success: validation_results.passed,
@@ -305,10 +310,12 @@ impl Mode2Executor {
         let prompt = self.prepare_llm_prompt(file, context)?;
 
         // Call LLM to refine code
-        let refined_content = llm_client.refine_code(&file.content, context, &self.config.refinement_goals)?;
+        let refined_content =
+            llm_client.refine_code(&file.content, context, &self.config.refinement_goals)?;
 
         // Validate refined content
-        let (validation_errors, validation_warnings) = self.validate_refined_content(&refined_content, file, context)?;
+        let (validation_errors, validation_warnings) =
+            self.validate_refined_content(&refined_content, file, context)?;
 
         // Detect improvements
         let improvements = self.detect_improvements(&file.content, &refined_content)?;
@@ -342,7 +349,11 @@ impl Mode2Executor {
     }
 
     /// Prepare LLM prompt with context
-    fn prepare_llm_prompt(&self, file: &GeneratedFile, context: &Mode2Context) -> GenerationResult<String> {
+    fn prepare_llm_prompt(
+        &self,
+        file: &GeneratedFile,
+        context: &Mode2Context,
+    ) -> GenerationResult<String> {
         let mut prompt = String::new();
 
         // Add context information
@@ -408,7 +419,10 @@ impl Mode2Executor {
         // Check if refined content is too different from original
         let similarity = self.calculate_similarity(&original_file.content, refined_content);
         if similarity < 0.5 {
-            warnings.push(format!("Refined content differs significantly from original (similarity: {:.2}%)", similarity * 100.0));
+            warnings.push(format!(
+                "Refined content differs significantly from original (similarity: {:.2}%)",
+                similarity * 100.0
+            ));
         }
 
         // Check for unresolved placeholders
@@ -429,21 +443,34 @@ impl Mode2Executor {
         let mut improvements = Vec::new();
 
         // Check for readability improvements
-        if self.config.refinement_goals.contains(&"readability".to_string()) {
-            if refined.len() > original.len() && refined.lines().count() > original.lines().count() {
+        if self
+            .config
+            .refinement_goals
+            .contains(&"readability".to_string())
+        {
+            if refined.len() > original.len() && refined.lines().count() > original.lines().count()
+            {
                 improvements.push("readability".to_string());
             }
         }
 
         // Check for performance improvements
-        if self.config.refinement_goals.contains(&"performance".to_string()) {
+        if self
+            .config
+            .refinement_goals
+            .contains(&"performance".to_string())
+        {
             if refined.contains("cache") || refined.contains("optimize") {
                 improvements.push("performance".to_string());
             }
         }
 
         // Check for security improvements
-        if self.config.refinement_goals.contains(&"security".to_string()) {
+        if self
+            .config
+            .refinement_goals
+            .contains(&"security".to_string())
+        {
             if refined.contains("validate") || refined.contains("sanitize") {
                 improvements.push("security".to_string());
             }
@@ -469,7 +496,10 @@ impl Mode2Executor {
     }
 
     /// Validate overall refinement results
-    fn validate_refinement_results(&self, file_results: &[FileRefinementResult]) -> GenerationResult<ValidationResults> {
+    fn validate_refinement_results(
+        &self,
+        file_results: &[FileRefinementResult],
+    ) -> GenerationResult<ValidationResults> {
         let mut errors = Vec::new();
         let mut warnings = Vec::new();
         let mut files_with_errors = 0;
@@ -564,7 +594,10 @@ mod tests {
     #[test]
     fn test_mode2_context_creation() {
         let mut metadata = HashMap::new();
-        metadata.insert("project_type".to_string(), serde_json::json!("microservice"));
+        metadata.insert(
+            "project_type".to_string(),
+            serde_json::json!("microservice"),
+        );
 
         let context = Mode2Context {
             project_id: "test-project".to_string(),

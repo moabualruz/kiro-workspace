@@ -1,6 +1,6 @@
+use crate::workflow::context::{ContextItem, ContextValidationResult, ContextValidator};
 use chrono::Utc;
 use std::collections::HashSet;
-use crate::workflow::context::{ContextItem, ContextValidator, ContextValidationResult};
 
 /// Default context validator implementation
 pub struct DefaultContextValidator {
@@ -42,15 +42,22 @@ impl ContextValidator for DefaultContextValidator {
         for item in items {
             // Check for empty content
             if item.content.trim().is_empty() {
-                errors.push(format!("Context item {:?} has empty content", item.metadata.file_path));
+                errors.push(format!(
+                    "Context item {:?} has empty content",
+                    item.metadata.file_path
+                ));
             }
 
             // Check for duplicate items
-            let duplicates = items.iter()
+            let duplicates = items
+                .iter()
                 .filter(|i| i.metadata.file_path == item.metadata.file_path)
                 .count();
             if duplicates > 1 {
-                errors.push(format!("Duplicate context item: {:?}", item.metadata.file_path));
+                errors.push(format!(
+                    "Duplicate context item: {:?}",
+                    item.metadata.file_path
+                ));
             }
         }
 
@@ -87,13 +94,25 @@ impl ContextValidator for DefaultContextValidator {
         let mut score: f32 = 0.0;
 
         // Check for required context types
-        let has_business = items.iter().any(|i| i.metadata.file_path.to_string_lossy().contains("business"));
-        let has_domain = items.iter().any(|i| i.metadata.file_path.to_string_lossy().contains("domain"));
-        let has_technical = items.iter().any(|i| i.metadata.file_path.to_string_lossy().contains("technical"));
+        let has_business = items
+            .iter()
+            .any(|i| i.metadata.file_path.to_string_lossy().contains("business"));
+        let has_domain = items
+            .iter()
+            .any(|i| i.metadata.file_path.to_string_lossy().contains("domain"));
+        let has_technical = items
+            .iter()
+            .any(|i| i.metadata.file_path.to_string_lossy().contains("technical"));
 
-        if has_business { score += 0.25; }
-        if has_domain { score += 0.25; }
-        if has_technical { score += 0.25; }
+        if has_business {
+            score += 0.25;
+        }
+        if has_domain {
+            score += 0.25;
+        }
+        if has_technical {
+            score += 0.25;
+        }
 
         // Check for minimum items
         if items.len() >= self.min_items {
@@ -111,13 +130,17 @@ impl ContextValidator for DefaultContextValidator {
         for item in items {
             let content_hash = format!("{:?}", item.content.len());
             if seen_content.contains(&content_hash) {
-                errors.push(format!("Potentially duplicate content in {:?}", item.metadata.file_path));
+                errors.push(format!(
+                    "Potentially duplicate content in {:?}",
+                    item.metadata.file_path
+                ));
             }
             seen_content.insert(content_hash);
         }
 
         // Check for contradictory statements (simple heuristic)
-        let all_content = items.iter()
+        let all_content = items
+            .iter()
             .map(|i| i.content.to_lowercase())
             .collect::<Vec<_>>()
             .join(" ");
@@ -155,9 +178,12 @@ impl ContextValidator for DefaultContextValidator {
         // Check for compliance-related content
         for item in items {
             let content_lower = item.content.to_lowercase();
-            
+
             // Check for sensitive data patterns
-            if content_lower.contains("password") || content_lower.contains("secret") || content_lower.contains("key") {
+            if content_lower.contains("password")
+                || content_lower.contains("secret")
+                || content_lower.contains("key")
+            {
                 errors.push(format!(
                     "Context item {:?} may contain sensitive data (password/secret/key)",
                     item.metadata.file_path
@@ -180,8 +206,8 @@ impl ContextValidator for DefaultContextValidator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::PathBuf;
     use crate::workflow::context::{ContextMetadata, ContextType};
+    use std::path::PathBuf;
 
     fn create_test_item(content: &str, file_name: &str) -> ContextItem {
         ContextItem {
@@ -233,7 +259,7 @@ mod tests {
     #[test]
     fn test_completeness_score() {
         let validator = DefaultContextValidator::default();
-        
+
         let empty_result = validator.validate_completeness(&[]);
         assert_eq!(empty_result, 0.0);
 

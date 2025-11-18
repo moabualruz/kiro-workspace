@@ -4,162 +4,155 @@
 //! and project metadata. Metadata serves as the single source of truth for all
 //! project configuration, architecture, and state.
 
-pub mod error;
-pub mod store;
-pub mod versioning;
-pub mod workspace_versioning;
-pub mod transaction;
-pub mod schema;
-pub mod file_store;
 pub mod atomic_manager;
 pub mod audit_trail;
-pub mod project_store;
-pub mod sync;
-pub mod sync_engine;
-pub mod project_lifecycle;
-pub mod project_lifecycle_manager;
-pub mod project_archival;
-pub mod project_archival_manager;
-pub mod time_constraints;
-pub mod scheduled_operations_executor;
-pub mod upgrade_validation;
-pub mod upgrade_migration;
-pub mod upgrade_backup;
-pub mod upgrade_manager;
 pub mod backup_scheduler;
 pub mod backup_verification;
+pub mod collaboration_audit_trail;
+pub mod concurrent_update_handler;
+pub mod error;
+pub mod feature_reservation;
+pub mod file_store;
+pub mod merge_conflict_resolver;
+pub mod project_archival;
+pub mod project_archival_manager;
+pub mod project_lifecycle;
+pub mod project_lifecycle_manager;
+pub mod project_store;
 pub mod recovery_procedures;
 pub mod recovery_testing;
-pub mod concurrent_update_handler;
-pub mod merge_conflict_resolver;
-pub mod feature_reservation;
-pub mod collaboration_audit_trail;
+pub mod scheduled_operations_executor;
+pub mod schema;
+pub mod store;
+pub mod sync;
+pub mod sync_engine;
 pub mod tests;
+pub mod time_constraints;
+pub mod transaction;
+pub mod upgrade_backup;
+pub mod upgrade_manager;
+pub mod upgrade_migration;
+pub mod upgrade_validation;
+pub mod versioning;
+pub mod workspace_versioning;
 
-pub use error::{MetadataError, MetadataResult};
-pub use store::MetadataStore;
-pub use versioning::{MetadataVersion, VersionedMetadata, MetadataMigration};
-pub use workspace_versioning::{
-    WorkspaceVersioningManager, VersionHistoryEntry, VersionStatistics,
-};
-pub use transaction::{
-    Transaction, TransactionId, TransactionState, TransactionLog, VersionTracker,
-    MetadataOperation, OperationType,
-};
-pub use schema::{
-    WorkspaceMetadataSchema, ProjectMetadataSchema,
-    LearningConfig, LicensingConfig, NamespaceConfig, IpBoundaryConfig,
-    EntityMetadata, EventMetadata, ApiMetadata, IntegrationMetadata,
-    FieldMetadata, RelationshipMetadata,
-};
-pub use file_store::FileMetadataStore;
 pub use atomic_manager::AtomicTransactionManager;
-pub use audit_trail::{AuditEntry, AuditTrail, AuditFilter};
-pub use project_store::{ProjectMetadata, ProjectMetadataStore, TemplateApplication, BoilerplateApplication, MetadataNormalizer};
-pub use sync::{ConflictDetector, ConflictResolver, ConsistencyValidator, Conflict, ConflictType, Resolution};
-pub use sync_engine::MetadataSyncEngine;
-pub use project_lifecycle::{ProjectState, ProjectLifecycle, StateTransition, LifecycleValidator};
-pub use project_lifecycle_manager::ProjectLifecycleManager;
-pub use project_archival::{ArchivalMetadata, ArchivalReason, PreservationMetadata, ArchivalValidator};
-pub use project_archival_manager::ProjectArchivalManager;
-pub use time_constraints::{
-    TimeConstraint, TimeConstraintsManager, ScheduledOperation, ScheduledOperationType,
-    ExecutionStatus, ScheduleExpression, ApprovalExpirationConfig,
-};
-pub use scheduled_operations_executor::{
-    ScheduledOperationsExecutor, ExecutionResult, OperationExecutionRecord, ExecutionStatistics,
-};
-pub use upgrade_validation::{
-    UpgradeValidator, UpgradeValidationResult, ValidationError, ValidationWarning, CompatibilityIssue,
-};
-pub use upgrade_migration::{
-    MigrationScript, MigrationStep, MigrationExecutor, MigrationExecutionRecord,
-    MigrationStatus, StepExecutionRecord,
-};
-pub use upgrade_backup::{
-    BackupManager, BackupMetadata, BackupType, BackupContents,
-    RecoveryPoint, RecoveryType, RecoveryExecutionRecord, RecoveryStatus,
-};
-pub use upgrade_manager::{
-    UpgradeManager, UpgradeExecutionRecord, UpgradeState, UpgradeHistoryEntry, UpgradeStatistics,
-};
+pub use audit_trail::{AuditEntry, AuditFilter, AuditTrail};
 pub use backup_scheduler::{
-    BackupScheduler, BackupScheduleConfig, ScheduledBackupJob, BackupJobType, BackupJobStatus,
-    BackupExecutionRecord, BackupExecutionStatus, RetentionPolicy, VerificationStatus,
-    JobStatistics, SchedulerStatistics,
+    BackupExecutionRecord, BackupExecutionStatus, BackupJobStatus, BackupJobType,
+    BackupScheduleConfig, BackupScheduler, JobStatistics, RetentionPolicy, ScheduledBackupJob,
+    SchedulerStatistics, VerificationStatus,
 };
 pub use backup_verification::{
-    BackupVerifier, VerificationConfig, VerificationAlgorithm, VerificationResult,
-    VerificationStatus as VerificationResultStatus, ChecksumVerification, MetadataVerification,
-    FileCountVerification, FileSizeVerification, TestRestoreResult, RestoreStatus,
-    VerificationIssue, IssueType, IssueSeverity, VerificationStatistics,
+    BackupVerifier, ChecksumVerification, FileCountVerification, FileSizeVerification,
+    IssueSeverity, IssueType, MetadataVerification, RestoreStatus, TestRestoreResult,
+    VerificationAlgorithm, VerificationConfig, VerificationIssue, VerificationResult,
+    VerificationStatistics, VerificationStatus as VerificationResultStatus,
 };
-pub use recovery_procedures::{
-    RecoveryProceduresManager, RecoveryProcedure, RecoveryType as RecoveryProcedureType,
-    RecoveryStep, RecoveryStepType, RecoveryExecution, RecoveryExecutionStatus,
-    StepExecutionRecord as RecoveryStepExecutionRecord, StepExecutionStatus,
-    RecoveryStatistics,
-};
-pub use recovery_testing::{
-    RecoveryTestManager, RecoveryTestConfig, RecoveryTest, TestStatus,
-    RecoveryTestResult, TestIssue, TestIssueType, IssueSeverity as TestIssueSeverity,
-    TestStatistics,
+pub use collaboration_audit_trail::{
+    CollaborationAuditEntry, CollaborationAuditTrail, CollaborationEventType,
+    CollaborationStatistics, ConflictStatistics,
 };
 pub use concurrent_update_handler::{
     ConcurrentUpdateHandler, ConcurrentUpdateOperation, UpdateOperationStatus,
 };
+pub use error::{MetadataError, MetadataResult};
+pub use feature_reservation::{FeatureReservation, FeatureReservationManager, ReservationType};
+pub use file_store::FileMetadataStore;
 pub use merge_conflict_resolver::{
-    MergeConflictResolver, MergeConflict, MergeConflictType, MergeResolutionStrategy,
+    MergeConflict, MergeConflictResolver, MergeConflictType, MergeResolutionStrategy,
     ThreeWayMergeResult,
 };
-pub use feature_reservation::{
-    FeatureReservation, FeatureReservationManager, ReservationType,
+pub use project_archival::{
+    ArchivalMetadata, ArchivalReason, ArchivalValidator, PreservationMetadata,
 };
-pub use collaboration_audit_trail::{
-    CollaborationAuditTrail, CollaborationAuditEntry, CollaborationEventType,
-    ConflictStatistics, CollaborationStatistics,
+pub use project_archival_manager::ProjectArchivalManager;
+pub use project_lifecycle::{LifecycleValidator, ProjectLifecycle, ProjectState, StateTransition};
+pub use project_lifecycle_manager::ProjectLifecycleManager;
+pub use project_store::{
+    BoilerplateApplication, MetadataNormalizer, ProjectMetadata, ProjectMetadataStore,
+    TemplateApplication,
+};
+pub use recovery_procedures::{
+    RecoveryExecution, RecoveryExecutionStatus, RecoveryProcedure, RecoveryProceduresManager,
+    RecoveryStatistics, RecoveryStep, RecoveryStepType, RecoveryType as RecoveryProcedureType,
+    StepExecutionRecord as RecoveryStepExecutionRecord, StepExecutionStatus,
+};
+pub use recovery_testing::{
+    IssueSeverity as TestIssueSeverity, RecoveryTest, RecoveryTestConfig, RecoveryTestManager,
+    RecoveryTestResult, TestIssue, TestIssueType, TestStatistics, TestStatus,
+};
+pub use scheduled_operations_executor::{
+    ExecutionResult, ExecutionStatistics, OperationExecutionRecord, ScheduledOperationsExecutor,
+};
+pub use schema::{
+    ApiMetadata, EntityMetadata, EventMetadata, FieldMetadata, IntegrationMetadata,
+    IpBoundaryConfig, LearningConfig, LicensingConfig, NamespaceConfig, ProjectMetadataSchema,
+    RelationshipMetadata, WorkspaceMetadataSchema,
+};
+pub use store::MetadataStore;
+pub use sync::{
+    Conflict, ConflictDetector, ConflictResolver, ConflictType, ConsistencyValidator, Resolution,
+};
+pub use sync_engine::MetadataSyncEngine;
+pub use time_constraints::{
+    ApprovalExpirationConfig, ExecutionStatus, ScheduleExpression, ScheduledOperation,
+    ScheduledOperationType, TimeConstraint, TimeConstraintsManager,
+};
+pub use transaction::{
+    MetadataOperation, OperationType, Transaction, TransactionId, TransactionLog, TransactionState,
+    VersionTracker,
+};
+pub use upgrade_backup::{
+    BackupContents, BackupManager, BackupMetadata, BackupType, RecoveryExecutionRecord,
+    RecoveryPoint, RecoveryStatus, RecoveryType,
+};
+pub use upgrade_manager::{
+    UpgradeExecutionRecord, UpgradeHistoryEntry, UpgradeManager, UpgradeState, UpgradeStatistics,
+};
+pub use upgrade_migration::{
+    MigrationExecutionRecord, MigrationExecutor, MigrationScript, MigrationStatus, MigrationStep,
+    StepExecutionRecord,
+};
+pub use upgrade_validation::{
+    CompatibilityIssue, UpgradeValidationResult, UpgradeValidator, ValidationError,
+    ValidationWarning,
+};
+pub use versioning::{MetadataMigration, MetadataVersion, VersionedMetadata};
+pub use workspace_versioning::{
+    VersionHistoryEntry, VersionStatistics, WorkspaceVersioningManager,
 };
 
 /// Re-export commonly used types
 pub mod prelude {
     pub use crate::metadata::{
-        MetadataError, MetadataResult,
-        MetadataStore,
-        MetadataVersion, VersionedMetadata, MetadataMigration,
-        WorkspaceVersioningManager, VersionHistoryEntry, VersionStatistics,
-        Transaction, TransactionId, TransactionState, TransactionLog, VersionTracker,
-        WorkspaceMetadataSchema, ProjectMetadataSchema,
-        FileMetadataStore,
-        AtomicTransactionManager,
-        AuditEntry, AuditTrail, AuditFilter,
-        ProjectMetadata, ProjectMetadataStore, MetadataNormalizer,
-        ConflictDetector, ConflictResolver, ConsistencyValidator, Conflict, ConflictType, Resolution,
-        MetadataSyncEngine,
-        ProjectState, ProjectLifecycle, StateTransition, LifecycleValidator,
-        ProjectLifecycleManager,
-        ArchivalMetadata, ArchivalReason, PreservationMetadata, ArchivalValidator,
-        ProjectArchivalManager,
-        TimeConstraint, TimeConstraintsManager, ScheduledOperation, ScheduledOperationType,
-        ExecutionStatus, ScheduleExpression, ApprovalExpirationConfig,
-        ScheduledOperationsExecutor, ExecutionResult, OperationExecutionRecord, ExecutionStatistics,
-        UpgradeValidator, UpgradeValidationResult, ValidationError, ValidationWarning, CompatibilityIssue,
-        MigrationScript, MigrationStep, MigrationExecutor, MigrationExecutionRecord,
-        MigrationStatus, StepExecutionRecord,
-        BackupManager, BackupMetadata, BackupType, BackupContents,
-        RecoveryPoint, RecoveryType, RecoveryExecutionRecord, RecoveryStatus,
-        UpgradeManager, UpgradeExecutionRecord, UpgradeState, UpgradeHistoryEntry, UpgradeStatistics,
-        BackupScheduler, BackupScheduleConfig, ScheduledBackupJob, BackupJobType, BackupJobStatus,
-        BackupExecutionRecord, BackupExecutionStatus, RetentionPolicy,
-        BackupVerifier, VerificationConfig, VerificationAlgorithm, VerificationResult,
-        RecoveryProceduresManager, RecoveryProcedure, RecoveryStep, RecoveryStepType,
-        RecoveryExecution, RecoveryExecutionStatus,
-        RecoveryTestManager, RecoveryTestConfig, RecoveryTest, TestStatus,
-        RecoveryTestResult, TestIssue, TestIssueType,
-        ConcurrentUpdateHandler, ConcurrentUpdateOperation, UpdateOperationStatus,
-        MergeConflictResolver, MergeConflict, MergeConflictType, MergeResolutionStrategy,
-        ThreeWayMergeResult,
-        FeatureReservation, FeatureReservationManager, ReservationType,
-        CollaborationAuditTrail, CollaborationAuditEntry, CollaborationEventType,
-        ConflictStatistics, CollaborationStatistics,
+        ApprovalExpirationConfig, ArchivalMetadata, ArchivalReason, ArchivalValidator,
+        AtomicTransactionManager, AuditEntry, AuditFilter, AuditTrail, BackupContents,
+        BackupExecutionRecord, BackupExecutionStatus, BackupJobStatus, BackupJobType,
+        BackupManager, BackupMetadata, BackupScheduleConfig, BackupScheduler, BackupType,
+        BackupVerifier, CollaborationAuditEntry, CollaborationAuditTrail, CollaborationEventType,
+        CollaborationStatistics, CompatibilityIssue, ConcurrentUpdateHandler,
+        ConcurrentUpdateOperation, Conflict, ConflictDetector, ConflictResolver,
+        ConflictStatistics, ConflictType, ConsistencyValidator, ExecutionResult,
+        ExecutionStatistics, ExecutionStatus, FeatureReservation, FeatureReservationManager,
+        FileMetadataStore, LifecycleValidator, MergeConflict, MergeConflictResolver,
+        MergeConflictType, MergeResolutionStrategy, MetadataError, MetadataMigration,
+        MetadataNormalizer, MetadataResult, MetadataStore, MetadataSyncEngine, MetadataVersion,
+        MigrationExecutionRecord, MigrationExecutor, MigrationScript, MigrationStatus,
+        MigrationStep, OperationExecutionRecord, PreservationMetadata, ProjectArchivalManager,
+        ProjectLifecycle, ProjectLifecycleManager, ProjectMetadata, ProjectMetadataSchema,
+        ProjectMetadataStore, ProjectState, RecoveryExecution, RecoveryExecutionRecord,
+        RecoveryExecutionStatus, RecoveryPoint, RecoveryProcedure, RecoveryProceduresManager,
+        RecoveryStatus, RecoveryStep, RecoveryStepType, RecoveryTest, RecoveryTestConfig,
+        RecoveryTestManager, RecoveryTestResult, RecoveryType, ReservationType, Resolution,
+        RetentionPolicy, ScheduleExpression, ScheduledBackupJob, ScheduledOperation,
+        ScheduledOperationType, ScheduledOperationsExecutor, StateTransition, StepExecutionRecord,
+        TestIssue, TestIssueType, TestStatus, ThreeWayMergeResult, TimeConstraint,
+        TimeConstraintsManager, Transaction, TransactionId, TransactionLog, TransactionState,
+        UpdateOperationStatus, UpgradeExecutionRecord, UpgradeHistoryEntry, UpgradeManager,
+        UpgradeState, UpgradeStatistics, UpgradeValidationResult, UpgradeValidator,
+        ValidationError, ValidationWarning, VerificationAlgorithm, VerificationConfig,
+        VerificationResult, VersionHistoryEntry, VersionStatistics, VersionTracker,
+        VersionedMetadata, WorkspaceMetadataSchema, WorkspaceVersioningManager,
     };
 }

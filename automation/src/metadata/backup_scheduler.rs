@@ -3,8 +3,8 @@
 //! Handles scheduling of backups based on time-based and event-based triggers.
 
 use crate::metadata::error::{MetadataError, MetadataResult};
-use serde::{Deserialize, Serialize};
 use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Backup schedule configuration
@@ -259,10 +259,7 @@ impl BackupScheduler {
 
     /// Get enabled jobs
     pub fn get_enabled_jobs(&self) -> Vec<&ScheduledBackupJob> {
-        self.jobs
-            .values()
-            .filter(|job| job.enabled)
-            .collect()
+        self.jobs.values().filter(|job| job.enabled).collect()
     }
 
     /// Update job status
@@ -341,11 +338,7 @@ impl BackupScheduler {
 
     /// Get recent executions
     pub fn get_recent_executions(&self, limit: usize) -> Vec<&BackupExecutionRecord> {
-        self.execution_history
-            .iter()
-            .rev()
-            .take(limit)
-            .collect()
+        self.execution_history.iter().rev().take(limit).collect()
     }
 
     /// Start backup

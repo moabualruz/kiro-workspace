@@ -68,9 +68,7 @@ impl GraphQLSchemaConfig {
     /// Validate the configuration
     pub fn validate(&self) -> GenerationResult<()> {
         if self.entity_name.is_empty() {
-            return Err(GenerationError::template(
-                "Entity name cannot be empty",
-            ));
+            return Err(GenerationError::template("Entity name cannot be empty"));
         }
         if self.entity_name_plural.is_empty() {
             return Err(GenerationError::template(
@@ -265,7 +263,9 @@ impl GraphQLGenerator {
         config.validate()?;
 
         // Validate entity
-        entity.validate().map_err(|e| GenerationError::template(format!("Entity validation failed: {}", e)))?;
+        entity
+            .validate()
+            .map_err(|e| GenerationError::template(format!("Entity validation failed: {}", e)))?;
 
         let mut schemas = Vec::new();
 
@@ -290,7 +290,11 @@ impl GraphQLGenerator {
         entity: &dyn Entity,
         config: &GraphQLSchemaConfig,
     ) -> GenerationResult<GeneratedGraphQLSchema> {
-        let file_name = format!("{}{}", config.entity_name.to_lowercase(), GraphQLSchemaType::Types.file_suffix());
+        let file_name = format!(
+            "{}{}",
+            config.entity_name.to_lowercase(),
+            GraphQLSchemaType::Types.file_suffix()
+        );
         let code = self.render_types_template(entity, config)?;
         let quality_checks = GraphQLSchemaValidator::validate(&code, GraphQLSchemaType::Types);
 
@@ -298,7 +302,11 @@ impl GraphQLGenerator {
             schema_type: GraphQLSchemaType::Types,
             file_name,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -309,7 +317,11 @@ impl GraphQLGenerator {
         entity: &dyn Entity,
         config: &GraphQLSchemaConfig,
     ) -> GenerationResult<GeneratedGraphQLSchema> {
-        let file_name = format!("{}{}", config.entity_name.to_lowercase(), GraphQLSchemaType::Queries.file_suffix());
+        let file_name = format!(
+            "{}{}",
+            config.entity_name.to_lowercase(),
+            GraphQLSchemaType::Queries.file_suffix()
+        );
         let code = self.render_queries_template(entity, config)?;
         let quality_checks = GraphQLSchemaValidator::validate(&code, GraphQLSchemaType::Queries);
 
@@ -317,7 +329,11 @@ impl GraphQLGenerator {
             schema_type: GraphQLSchemaType::Queries,
             file_name,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -328,7 +344,11 @@ impl GraphQLGenerator {
         entity: &dyn Entity,
         config: &GraphQLSchemaConfig,
     ) -> GenerationResult<GeneratedGraphQLSchema> {
-        let file_name = format!("{}{}", config.entity_name.to_lowercase(), GraphQLSchemaType::Mutations.file_suffix());
+        let file_name = format!(
+            "{}{}",
+            config.entity_name.to_lowercase(),
+            GraphQLSchemaType::Mutations.file_suffix()
+        );
         let code = self.render_mutations_template(entity, config)?;
         let quality_checks = GraphQLSchemaValidator::validate(&code, GraphQLSchemaType::Mutations);
 
@@ -336,7 +356,11 @@ impl GraphQLGenerator {
             schema_type: GraphQLSchemaType::Mutations,
             file_name,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -347,7 +371,11 @@ impl GraphQLGenerator {
         entity: &dyn Entity,
         config: &GraphQLSchemaConfig,
     ) -> GenerationResult<GeneratedGraphQLSchema> {
-        let file_name = format!("{}{}", config.entity_name.to_lowercase(), GraphQLSchemaType::Resolvers.file_suffix());
+        let file_name = format!(
+            "{}{}",
+            config.entity_name.to_lowercase(),
+            GraphQLSchemaType::Resolvers.file_suffix()
+        );
         let code = self.render_resolvers_template(entity, config)?;
         let quality_checks = GraphQLSchemaValidator::validate(&code, GraphQLSchemaType::Resolvers);
 
@@ -355,7 +383,11 @@ impl GraphQLGenerator {
             schema_type: GraphQLSchemaType::Resolvers,
             file_name,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -371,9 +403,10 @@ impl GraphQLGenerator {
         context.insert("entity_name_plural", config.entity_name_plural.clone());
 
         if let Ok(fields) = entity.fields() {
-            let field_defs: Vec<String> = fields.iter().map(|f| {
-                format!("  {}: {}!", f.name, f.field_type.as_str())
-            }).collect();
+            let field_defs: Vec<String> = fields
+                .iter()
+                .map(|f| format!("  {}: {}!", f.name, f.field_type.as_str()))
+                .collect();
             context.insert("fields", field_defs.join("\n"));
         }
 
@@ -551,9 +584,7 @@ enum SortOrder {{
   DESC
 }}
 "#,
-            config.entity_name,
-            entity_lower,
-            entity_lower_plural
+            config.entity_name, entity_lower, entity_lower_plural
         )
     }
 
@@ -778,9 +809,7 @@ export const mutationResolvers = {{
   }}
 }};
 "#,
-            config.entity_name,
-            entity_lower,
-            entity_lower_plural
+            config.entity_name, entity_lower, entity_lower_plural
         )
     }
 }
@@ -800,7 +829,10 @@ mod tests {
     fn test_graphql_schema_type_suffixes() {
         assert_eq!(GraphQLSchemaType::Types.file_suffix(), ".types.graphql");
         assert_eq!(GraphQLSchemaType::Queries.file_suffix(), ".queries.graphql");
-        assert_eq!(GraphQLSchemaType::Mutations.file_suffix(), ".mutations.graphql");
+        assert_eq!(
+            GraphQLSchemaType::Mutations.file_suffix(),
+            ".mutations.graphql"
+        );
         assert_eq!(GraphQLSchemaType::Resolvers.file_suffix(), ".resolvers.ts");
     }
 
@@ -845,10 +877,14 @@ mod tests {
         let code_with_syntax = "type User { id: UUID! }";
         let code_without_syntax = "const x = 5;";
 
-        assert!(GraphQLSchemaValidator::validate(code_with_syntax, GraphQLSchemaType::Types)
-            .has_valid_syntax);
-        assert!(!GraphQLSchemaValidator::validate(code_without_syntax, GraphQLSchemaType::Types)
-            .has_valid_syntax);
+        assert!(
+            GraphQLSchemaValidator::validate(code_with_syntax, GraphQLSchemaType::Types)
+                .has_valid_syntax
+        );
+        assert!(
+            !GraphQLSchemaValidator::validate(code_without_syntax, GraphQLSchemaType::Types)
+                .has_valid_syntax
+        );
     }
 
     #[test]
@@ -856,9 +892,19 @@ mod tests {
         let code_with_error_handling = "throw new Error('test');";
         let code_without_error_handling = "const x = 5;";
 
-        assert!(GraphQLSchemaValidator::validate(code_with_error_handling, GraphQLSchemaType::Resolvers)
-            .has_error_handling);
-        assert!(!GraphQLSchemaValidator::validate(code_without_error_handling, GraphQLSchemaType::Resolvers)
-            .has_error_handling);
+        assert!(
+            GraphQLSchemaValidator::validate(
+                code_with_error_handling,
+                GraphQLSchemaType::Resolvers
+            )
+            .has_error_handling
+        );
+        assert!(
+            !GraphQLSchemaValidator::validate(
+                code_without_error_handling,
+                GraphQLSchemaType::Resolvers
+            )
+            .has_error_handling
+        );
     }
 }

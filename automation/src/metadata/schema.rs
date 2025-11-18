@@ -45,7 +45,10 @@ impl WorkspaceMetadataSchema {
     /// Validate workspace metadata
     pub fn validate(&self) -> crate::metadata::MetadataResult<()> {
         self.identity.validate().map_err(|e| {
-            crate::metadata::error::MetadataError::invalid(format!("Invalid workspace identity: {}", e))
+            crate::metadata::error::MetadataError::invalid(format!(
+                "Invalid workspace identity: {}",
+                e
+            ))
         })?;
         self.learning.validate()?;
         self.licensing.validate()?;
@@ -226,25 +229,28 @@ impl IpBoundaryConfig {
 
         for project in &self.private_projects {
             if !all_projects.insert(project) {
-                return Err(crate::metadata::error::MetadataError::invalid(
-                    format!("Project {} appears in multiple categories", project),
-                ));
+                return Err(crate::metadata::error::MetadataError::invalid(format!(
+                    "Project {} appears in multiple categories",
+                    project
+                )));
             }
         }
 
         for project in &self.commercial_projects {
             if !all_projects.insert(project) {
-                return Err(crate::metadata::error::MetadataError::invalid(
-                    format!("Project {} appears in multiple categories", project),
-                ));
+                return Err(crate::metadata::error::MetadataError::invalid(format!(
+                    "Project {} appears in multiple categories",
+                    project
+                )));
             }
         }
 
         for project in &self.open_source_projects {
             if !all_projects.insert(project) {
-                return Err(crate::metadata::error::MetadataError::invalid(
-                    format!("Project {} appears in multiple categories", project),
-                ));
+                return Err(crate::metadata::error::MetadataError::invalid(format!(
+                    "Project {} appears in multiple categories",
+                    project
+                )));
             }
         }
 

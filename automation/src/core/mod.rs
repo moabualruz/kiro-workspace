@@ -4,28 +4,26 @@
 //! of the AutoHelper system. All major components (Workspace, Project, Entity, etc.)
 //! are defined as traits to enable extensibility and multiple implementations.
 
-pub mod error;
-pub mod workspace;
-pub mod project;
 pub mod entity;
+pub mod error;
 pub mod identity;
-pub mod namespace;
 pub mod initialization;
+pub mod namespace;
+pub mod project;
 pub mod versioning;
+pub mod workspace;
 
 #[cfg(test)]
 mod tests;
 
-pub use error::{CoreError, CoreResult};
-pub use workspace::{
-    Workspace, WorkspaceIdentity, WorkspaceType, WorkspaceBehavior,
-    ProjectPurpose, IpClassification, WorkspaceRole, NamespaceStrategy,
-    LicensingEnforcement, AccessControlManager, NamespaceRegistry,
-};
-pub use project::{Project, ProjectMetadata};
 pub use entity::{Entity, EntityField, EntityRelationship};
+pub use error::{CoreError, CoreResult};
+pub use project::{Project, ProjectMetadata};
+pub use workspace::{
+    AccessControlManager, IpClassification, LicensingEnforcement, NamespaceRegistry,
+    NamespaceStrategy, ProjectPurpose, Workspace, WorkspaceBehavior, WorkspaceIdentity,
+    WorkspaceRole, WorkspaceType,
+};
 
 /// Re-export commonly used types
-pub mod prelude {
-    
-}
+pub mod prelude {}

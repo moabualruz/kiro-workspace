@@ -1,12 +1,11 @@
+use anyhow::{anyhow, Result};
+use chrono::Utc;
 /// Configuration migration from legacy `wst` to AutoHelper
 ///
 /// Handles detection, backup, conversion, and validation of legacy configuration
 /// during the migration from `wst` to `autohelper`.
-
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
-use anyhow::{Result, anyhow};
-use chrono::Utc;
 
 /// Legacy configuration format
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -120,21 +119,21 @@ pub struct ConfigMigrator;
 impl ConfigMigrator {
     /// Detect legacy configuration
     pub async fn detect_legacy_config() -> Result<Option<PathBuf>> {
-        let config_dir = dirs::config_dir()
-            .ok_or_else(|| anyhow!("Could not determine config directory"))?;
-        
+        let config_dir =
+            dirs::config_dir().ok_or_else(|| anyhow!("Could not determine config directory"))?;
+
         // Check for legacy .workspace/config.yaml
         let legacy_path = config_dir.join(".workspace").join("config.yaml");
         if legacy_path.exists() {
             return Ok(Some(legacy_path));
         }
-        
+
         // Check for legacy .workspace/config.json
         let legacy_path = config_dir.join(".workspace").join("config.json");
         if legacy_path.exists() {
             return Ok(Some(legacy_path));
         }
-        
+
         Ok(None)
     }
 
@@ -142,21 +141,22 @@ impl ConfigMigrator {
     pub async fn backup_config(source: &PathBuf) -> Result<PathBuf> {
         let timestamp = Utc::now().format("%Y%m%d_%H%M%S");
         let backup_name = format!("config.backup.{}.json", timestamp);
-        
-        let backup_dir = source.parent()
+
+        let backup_dir = source
+            .parent()
             .ok_or_else(|| anyhow!("Could not determine backup directory"))?;
         let backup_path = backup_dir.join(&backup_name);
-        
+
         let content = tokio::fs::read(source).await?;
         tokio::fs::write(&backup_path, content).await?;
-        
+
         Ok(backup_path)
     }
 
     /// Convert legacy configuration to new format
     pub async fn convert_config(source: &PathBuf) -> Result<NewConfig> {
         let content = tokio::fs::read_to_string(source).await?;
-        
+
         // Try to parse as JSON first
         let legacy: LegacyConfig = if let Ok(config) = serde_json::from_str(&content) {
             config
@@ -164,7 +164,7 @@ impl ConfigMigrator {
             // Try to parse as YAML
             serde_yaml::from_str(&content)?
         };
-        
+
         // Convert to new format
         let new_config = NewConfig {
             version: "2.0.0".to_string(),
@@ -179,7 +179,7 @@ impl ConfigMigrator {
             },
             other: legacy.other,
         };
-        
+
         Ok(new_config)
     }
 
@@ -189,12 +189,12 @@ impl ConfigMigrator {
         if config.version.is_empty() {
             return Err(anyhow!("Configuration version is required"));
         }
-        
+
         // Validate version format
         if !config.version.contains('.') {
             return Err(anyhow!("Configuration version must be in format X.Y.Z"));
         }
-        
+
         Ok(())
     }
 
@@ -204,10 +204,10 @@ impl ConfigMigrator {
         if let Some(parent) = target.parent() {
             tokio::fs::create_dir_all(parent).await?;
         }
-        
+
         let content = serde_json::to_string_pretty(config)?;
         tokio::fs::write(target, content).await?;
-        
+
         Ok(())
     }
 
@@ -240,25 +240,29 @@ impl ConfigMigrator {
                 return Ok(MigrationResult::success("No legacy configuration found"));
             }
         };
-        
+
         // 2. Backup legacy configuration
         let backup_config = Self::backup_config(&legacy_config).await?;
-        
+
         // 3. Convert to new format
         let new_config = Self::convert_config(&legacy_config).await?;
-        
+
         // 4. Validate new configuration
         Self::validate_config(&new_config).await?;
-        
+
         // 5. Write new configuration
-        let config_dir = dirs::config_dir()
-            .ok_or_else(|| anyhow!("Could not determine config directory"))?;
+        let config_dir =
+            dirs::config_dir().ok_or_else(|| anyhow!("Could not determine config directory"))?;
         let new_config_path = config_dir.join("autohelper").join("config.json");
-        
+
         Self::write_config(&new_config, &new_config_path).await?;
-        
+
         // 6. Create migration report
-        Ok(Self::create_migration_report(&legacy_config, &backup_config, &new_config_path))
+        Ok(Self::create_migration_report(
+            &legacy_config,
+            &backup_config,
+            &new_config_path,
+        ))
     }
 }
 
@@ -290,8 +294,7 @@ mod tests {
 
     #[test]
     fn test_migration_result_with_error() {
-        let result = MigrationResult::failure("Test")
-            .with_error("Error 1");
+        let result = MigrationResult::failure("Test").with_error("Error 1");
         assert_eq!(result.errors.len(), 1);
     }
 }

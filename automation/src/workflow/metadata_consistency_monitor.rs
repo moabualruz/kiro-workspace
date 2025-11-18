@@ -7,10 +7,10 @@
 //! - Missing required fields
 //! - Reference integrity
 
+use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 use std::path::Path;
-use chrono::Local;
 
 /// Metadata consistency issue
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -57,7 +57,9 @@ impl std::fmt::Display for ConsistencyIssueType {
             ConsistencyIssueType::CircularDependency => write!(f, "Circular Dependency"),
             ConsistencyIssueType::SchemaViolation => write!(f, "Schema Violation"),
             ConsistencyIssueType::MissingRequiredField => write!(f, "Missing Required Field"),
-            ConsistencyIssueType::ReferenceIntegrityViolation => write!(f, "Reference Integrity Violation"),
+            ConsistencyIssueType::ReferenceIntegrityViolation => {
+                write!(f, "Reference Integrity Violation")
+            }
             ConsistencyIssueType::DuplicateResource => write!(f, "Duplicate Resource"),
             ConsistencyIssueType::NamingInconsistency => write!(f, "Naming Inconsistency"),
             ConsistencyIssueType::VersionMismatch => write!(f, "Version Mismatch"),
@@ -271,13 +273,22 @@ impl CircularDependencyDetector {
 
         // Detect cycles using DFS
         for (project, _) in &dependencies {
-            if Self::has_cycle(project, &dependencies, &mut HashSet::new(), &mut HashSet::new()) {
+            if Self::has_cycle(
+                project,
+                &dependencies,
+                &mut HashSet::new(),
+                &mut HashSet::new(),
+            ) {
                 issues.push(ConsistencyIssue {
                     issue_type: ConsistencyIssueType::CircularDependency,
                     severity: IssueSeverity::Critical,
-                    description: format!("Circular dependency detected involving project '{}'", project),
+                    description: format!(
+                        "Circular dependency detected involving project '{}'",
+                        project
+                    ),
                     affected_resources: vec![project.clone()],
-                    remediation: "Review and remove circular dependencies between projects".to_string(),
+                    remediation: "Review and remove circular dependencies between projects"
+                        .to_string(),
                     detected_at: Local::now().to_rfc3339(),
                 });
             }
@@ -354,7 +365,10 @@ impl SchemaViolationDetector {
                                         idx, field
                                     ),
                                     affected_resources: vec![format!("projects[{}]", idx)],
-                                    remediation: format!("Add required field '{}' to project metadata", field),
+                                    remediation: format!(
+                                        "Add required field '{}' to project metadata",
+                                        field
+                                    ),
                                     detected_at: Local::now().to_rfc3339(),
                                 });
                             }
@@ -501,7 +515,8 @@ impl MetadataConsistencyMonitor {
                     }
                 }
                 "integrity" => {
-                    let issues = ReferenceIntegrityValidator::validate_reference_integrity(metadata);
+                    let issues =
+                        ReferenceIntegrityValidator::validate_reference_integrity(metadata);
                     for issue in issues {
                         result.add_issue(issue);
                     }
@@ -565,7 +580,10 @@ mod tests {
 
         let issues = OrphanedReferenceDetector::detect_orphaned_references(&metadata);
         assert!(!issues.is_empty());
-        assert_eq!(issues[0].issue_type, ConsistencyIssueType::OrphanedReference);
+        assert_eq!(
+            issues[0].issue_type,
+            ConsistencyIssueType::OrphanedReference
+        );
     }
 
     #[test]

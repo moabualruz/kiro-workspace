@@ -71,11 +71,7 @@ impl ValidationEngine {
     }
 
     /// Register a validator
-    pub fn register_validator(
-        &mut self,
-        rule_id: ValidationRuleId,
-        validator: Box<dyn Validator>,
-    ) {
+    pub fn register_validator(&mut self, rule_id: ValidationRuleId, validator: Box<dyn Validator>) {
         self.validators.insert(rule_id, validator);
     }
 
@@ -283,19 +279,16 @@ impl Validator for SchemaValidator {
         // Try to parse as JSON
         if let Err(e) = serde_json::from_str::<serde_json::Value>(input) {
             result = result.add_warning(
-                ValidationWarning::new(
-                    "SCHEMA_001".to_string(),
-                    format!("Invalid JSON: {}", e),
-                )
-                .with_suggestion(
-                    CorrectionSuggestion::new(
-                        "sugg-schema-001".to_string(),
-                        "Fix JSON syntax".to_string(),
-                        "Check JSON formatting and syntax".to_string(),
-                        SuggestionCategory::SyntaxFix,
-                    )
-                    .with_confidence(0.7),
-                ),
+                ValidationWarning::new("SCHEMA_001".to_string(), format!("Invalid JSON: {}", e))
+                    .with_suggestion(
+                        CorrectionSuggestion::new(
+                            "sugg-schema-001".to_string(),
+                            "Fix JSON syntax".to_string(),
+                            "Check JSON formatting and syntax".to_string(),
+                            SuggestionCategory::SyntaxFix,
+                        )
+                        .with_confidence(0.7),
+                    ),
             );
         }
 
@@ -332,7 +325,10 @@ impl Validator for QualityValidator {
         let mut result = ValidationResult::success("1.0.0".to_string());
 
         // Check for trailing whitespace
-        if input.lines().any(|line| line.ends_with(' ') || line.ends_with('\t')) {
+        if input
+            .lines()
+            .any(|line| line.ends_with(' ') || line.ends_with('\t'))
+        {
             result = result.add_warning(
                 ValidationWarning::new(
                     "QUALITY_001".to_string(),
@@ -555,11 +551,8 @@ mod tests {
             "rust".to_string(),
         );
 
-        let result = engine.validate_categories(
-            "fn main() { }",
-            &context,
-            &[ValidationCategory::Syntax],
-        );
+        let result =
+            engine.validate_categories("fn main() { }", &context, &[ValidationCategory::Syntax]);
         assert_eq!(result.metadata.validators_run, 1);
     }
 }

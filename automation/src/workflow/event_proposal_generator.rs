@@ -247,7 +247,10 @@ impl EventProposalGenerator {
             markdown.push_str(&format!("## {}\n\n", event.name));
             markdown.push_str(&format!("**Description**: {}\n\n", event.description));
             markdown.push_str(&format!("**Aggregate**: {}\n\n", event.aggregate));
-            markdown.push_str(&format!("**Confidence**: {:.0}%\n\n", event.confidence * 100.0));
+            markdown.push_str(&format!(
+                "**Confidence**: {:.0}%\n\n",
+                event.confidence * 100.0
+            ));
 
             if !event.payload.is_empty() {
                 markdown.push_str("### Payload\n\n");
@@ -459,7 +462,10 @@ mod tests {
             "Order created".to_string(),
             "Order".to_string(),
         );
-        event.add_payload_field(EventPayloadField::new("order_id".to_string(), "UUID".to_string()));
+        event.add_payload_field(EventPayloadField::new(
+            "order_id".to_string(),
+            "UUID".to_string(),
+        ));
 
         generator.propose_event(event).unwrap();
 

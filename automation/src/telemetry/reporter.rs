@@ -253,13 +253,7 @@ mod tests {
                 1000,
                 HashMap::new(),
             ),
-            AggregatedMetric::from_samples(
-                "active_operations",
-                vec![3.0],
-                0,
-                1000,
-                HashMap::new(),
-            ),
+            AggregatedMetric::from_samples("active_operations", vec![3.0], 0, 1000, HashMap::new()),
         ];
 
         let dashboard = AnalyticsReporter::generate_dashboard(&aggregated).unwrap();

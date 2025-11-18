@@ -54,9 +54,7 @@ fn test_build_command_with_threshold() {
     cleanup_build_artifacts();
 
     let mut cmd = wst_cmd();
-    cmd.arg("build")
-        .arg("--check-threshold")
-        .arg("120");
+    cmd.arg("build").arg("--check-threshold").arg("120");
 
     let assert = cmd.assert();
 
@@ -64,10 +62,7 @@ fn test_build_command_with_threshold() {
     assert.code(predicate::in_iter([0, 1]));
 
     // Output should mention threshold
-    assert.stdout(
-        predicate::str::contains("threshold")
-            .or(predicate::str::contains("Build time"))
-    );
+    assert.stdout(predicate::str::contains("threshold").or(predicate::str::contains("Build time")));
 }
 
 #[test]
@@ -76,9 +71,7 @@ fn test_build_command_threshold_exceeded() {
 
     let mut cmd = wst_cmd();
     // Set an impossibly low threshold to force failure
-    cmd.arg("build")
-        .arg("--check-threshold")
-        .arg("0.001");
+    cmd.arg("build").arg("--check-threshold").arg("0.001");
 
     let assert = cmd.assert();
 
@@ -92,8 +85,7 @@ fn test_build_command_with_verify_reproducible() {
     cleanup_build_artifacts();
 
     let mut cmd = wst_cmd();
-    cmd.arg("build")
-        .arg("--verify-reproducible");
+    cmd.arg("build").arg("--verify-reproducible");
 
     let assert = cmd.assert();
 
@@ -101,10 +93,7 @@ fn test_build_command_with_verify_reproducible() {
     assert.code(predicate::in_iter([0, 1]));
 
     // Output should mention reproducibility
-    assert.stdout(
-        predicate::str::contains("reproducib")
-            .or(predicate::str::contains("hash"))
-    );
+    assert.stdout(predicate::str::contains("reproducib").or(predicate::str::contains("hash")));
 }
 
 #[test]
@@ -177,13 +166,7 @@ fn test_build_command_json_report_format() {
         let json_files: Vec<_> = fs::read_dir(&logs_dir)
             .expect("Failed to read logs directory")
             .filter_map(|entry| entry.ok())
-            .filter(|entry| {
-                entry
-                    .path()
-                    .extension()
-                    .and_then(|ext| ext.to_str())
-                    == Some("json")
-            })
+            .filter(|entry| entry.path().extension().and_then(|ext| ext.to_str()) == Some("json"))
             .collect();
 
         // At least one JSON file should exist if build succeeded

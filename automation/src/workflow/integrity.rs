@@ -198,7 +198,8 @@ impl WorkspaceIntegrityChecker {
         };
 
         let operation_id = operation.id.clone();
-        self.active_operations.insert(operation_id.clone(), operation);
+        self.active_operations
+            .insert(operation_id.clone(), operation);
 
         // Create audit trail entry
         self.create_audit_entry(
@@ -389,7 +390,10 @@ impl WorkspaceIntegrityChecker {
         self.create_audit_entry(
             AuditEventType::IntegrityCheckPerformed,
             "system".to_string(),
-            format!("Integrity check performed - {} issues found", check.issues.len()),
+            format!(
+                "Integrity check performed - {} issues found",
+                check.issues.len()
+            ),
             "workspace".to_string(),
             if check.overall_valid {
                 AuditResult::Success
@@ -452,9 +456,7 @@ impl WorkspaceIntegrityChecker {
         self.active_operations
             .get(operation_id)
             .cloned()
-            .ok_or_else(|| {
-                WorkflowError::Other(format!("Operation not found: {}", operation_id))
-            })
+            .ok_or_else(|| WorkflowError::Other(format!("Operation not found: {}", operation_id)))
     }
 
     /// Get statistics

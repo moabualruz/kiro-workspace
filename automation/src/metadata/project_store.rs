@@ -6,13 +6,13 @@
 use crate::metadata::error::{MetadataError, MetadataResult};
 use crate::metadata::store::MetadataStore;
 use crate::metadata::versioning::VersionedMetadata;
+use parking_lot::RwLock;
 use serde::{Deserialize, Serialize};
-use serde_json::Value;
 #[cfg(test)]
 use serde_json::json;
+use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
-use parking_lot::RwLock;
 
 /// Project metadata with inheritance support
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -115,7 +115,11 @@ pub struct BoilerplateApplication {
 
 impl ProjectMetadata {
     /// Create new project metadata
-    pub fn new(id: impl Into<String>, name: impl Into<String>, namespace: impl Into<String>) -> Self {
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        namespace: impl Into<String>,
+    ) -> Self {
         ProjectMetadata {
             id: id.into(),
             name: name.into(),
@@ -248,7 +252,11 @@ impl ProjectMetadataStore {
     }
 
     /// Update project metadata
-    pub fn update(&self, project_id: &str, mut metadata: ProjectMetadata) -> MetadataResult<ProjectMetadata> {
+    pub fn update(
+        &self,
+        project_id: &str,
+        mut metadata: ProjectMetadata,
+    ) -> MetadataResult<ProjectMetadata> {
         metadata.validate()?;
         self.normalizer.normalize(&mut metadata)?;
 
@@ -305,7 +313,11 @@ impl ProjectMetadataStore {
     }
 
     /// Merge parent and child metadata
-    fn merge_metadata(&self, parent: ProjectMetadata, child: ProjectMetadata) -> MetadataResult<ProjectMetadata> {
+    fn merge_metadata(
+        &self,
+        parent: ProjectMetadata,
+        child: ProjectMetadata,
+    ) -> MetadataResult<ProjectMetadata> {
         Ok(ProjectMetadata {
             id: child.id,
             name: child.name,
@@ -320,10 +332,20 @@ impl ProjectMetadataStore {
             events: self.merge_collections(&parent.events, &child.events)?,
             apis: self.merge_collections(&parent.apis, &child.apis)?,
             integrations: self.merge_collections(&parent.integrations, &child.integrations)?,
-            compliance_requirements: self.merge_string_vecs(&parent.compliance_requirements, &child.compliance_requirements),
-            non_functional_requirements: self.merge_string_maps(&parent.non_functional_requirements, &child.non_functional_requirements),
-            applied_templates: self.merge_template_applications(&parent.applied_templates, &child.applied_templates),
-            applied_boilerplates: self.merge_boilerplate_applications(&parent.applied_boilerplates, &child.applied_boilerplates),
+            compliance_requirements: self.merge_string_vecs(
+                &parent.compliance_requirements,
+                &child.compliance_requirements,
+            ),
+            non_functional_requirements: self.merge_string_maps(
+                &parent.non_functional_requirements,
+                &child.non_functional_requirements,
+            ),
+            applied_templates: self
+                .merge_template_applications(&parent.applied_templates, &child.applied_templates),
+            applied_boilerplates: self.merge_boilerplate_applications(
+                &parent.applied_boilerplates,
+                &child.applied_boilerplates,
+            ),
             metadata: self.merge_value_maps(&parent.metadata, &child.metadata),
         })
     }
@@ -347,7 +369,11 @@ impl ProjectMetadataStore {
     }
 
     /// Merge string maps (child overrides parent)
-    fn merge_string_maps(&self, parent: &HashMap<String, String>, child: &HashMap<String, String>) -> HashMap<String, String> {
+    fn merge_string_maps(
+        &self,
+        parent: &HashMap<String, String>,
+        child: &HashMap<String, String>,
+    ) -> HashMap<String, String> {
         let mut merged = parent.clone();
         for (key, value) in child {
             merged.insert(key.clone(), value.clone());
@@ -356,7 +382,11 @@ impl ProjectMetadataStore {
     }
 
     /// Merge value maps (child overrides parent)
-    fn merge_value_maps(&self, parent: &HashMap<String, Value>, child: &HashMap<String, Value>) -> HashMap<String, Value> {
+    fn merge_value_maps(
+        &self,
+        parent: &HashMap<String, Value>,
+        child: &HashMap<String, Value>,
+    ) -> HashMap<String, Value> {
         let mut merged = parent.clone();
         for (key, value) in child {
             merged.insert(key.clone(), value.clone());
@@ -365,7 +395,11 @@ impl ProjectMetadataStore {
     }
 
     /// Merge template applications (combine and deduplicate)
-    fn merge_template_applications(&self, parent: &[TemplateApplication], child: &[TemplateApplication]) -> Vec<TemplateApplication> {
+    fn merge_template_applications(
+        &self,
+        parent: &[TemplateApplication],
+        child: &[TemplateApplication],
+    ) -> Vec<TemplateApplication> {
         let mut combined = parent.to_vec();
         for app in child {
             if !combined.iter().any(|a| a.template_id == app.template_id) {
@@ -376,10 +410,17 @@ impl ProjectMetadataStore {
     }
 
     /// Merge boilerplate applications (combine and deduplicate)
-    fn merge_boilerplate_applications(&self, parent: &[BoilerplateApplication], child: &[BoilerplateApplication]) -> Vec<BoilerplateApplication> {
+    fn merge_boilerplate_applications(
+        &self,
+        parent: &[BoilerplateApplication],
+        child: &[BoilerplateApplication],
+    ) -> Vec<BoilerplateApplication> {
         let mut combined = parent.to_vec();
         for app in child {
-            if !combined.iter().any(|a| a.boilerplate_id == app.boilerplate_id) {
+            if !combined
+                .iter()
+                .any(|a| a.boilerplate_id == app.boilerplate_id)
+            {
                 combined.push(app.clone());
             }
         }
@@ -461,7 +502,10 @@ impl MetadataNormalizer {
     }
 
     /// Deduplicate compliance requirements
-    fn deduplicate_compliance_requirements(&self, requirements: &mut Vec<String>) -> MetadataResult<()> {
+    fn deduplicate_compliance_requirements(
+        &self,
+        requirements: &mut Vec<String>,
+    ) -> MetadataResult<()> {
         let seen: HashSet<_> = requirements.iter().cloned().collect();
         *requirements = seen.into_iter().collect();
         Ok(())
@@ -499,7 +543,11 @@ impl MetadataNormalizer {
         let entity_names: HashSet<String> = metadata
             .entities
             .iter()
-            .filter_map(|e| e.get("name").and_then(|v| v.as_str()).map(|s| s.to_string()))
+            .filter_map(|e| {
+                e.get("name")
+                    .and_then(|v| v.as_str())
+                    .map(|s| s.to_string())
+            })
             .collect();
 
         // Check that all relationships reference valid entities
@@ -508,9 +556,10 @@ impl MetadataNormalizer {
                 for rel in relationships {
                     if let Some(target) = rel.get("target_entity").and_then(|v| v.as_str()) {
                         if !entity_names.contains(target) {
-                            return Err(MetadataError::invalid(
-                                format!("Relationship references non-existent entity: {}", target),
-                            ));
+                            return Err(MetadataError::invalid(format!(
+                                "Relationship references non-existent entity: {}",
+                                target
+                            )));
                         }
                     }
                 }

@@ -4,6 +4,7 @@
 //! It defines what data is allowed/forbidden for learning and enforces IP boundaries
 //! based on workspace type and project classification.
 
+use crate::core::WorkspaceType;
 use serde::{Deserialize, Serialize};
 
 use super::error::{LearningError, LearningResult};
@@ -56,26 +57,8 @@ impl std::fmt::Display for ProjectType {
     }
 }
 
-/// Workspace type for learning differentiation
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum WorkspaceType {
-    /// Personal workspace - learn from all projects
-    Personal,
-    /// Commercial workspace - exclude proprietary projects
-    Commercial,
-    /// Open-source workspace - learn from all projects, respect licensing
-    OpenSource,
-}
-
-impl std::fmt::Display for WorkspaceType {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        match self {
-            WorkspaceType::Personal => write!(f, "personal"),
-            WorkspaceType::Commercial => write!(f, "commercial"),
-            WorkspaceType::OpenSource => write!(f, "open-source"),
-        }
-    }
-}
+// Note: WorkspaceType is imported from crate::core to avoid duplication
+// and ensure type consistency across the codebase
 
 /// Allowed learning data types
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -294,7 +277,9 @@ impl LearningBoundaryEnforcer {
             "sensitive_data" => self.config.forbidden_data.sensitive_data,
             "pii" => self.config.forbidden_data.pii,
             "security_credentials" => self.config.forbidden_data.security_credentials,
-            "compliance_sensitive_content" => self.config.forbidden_data.compliance_sensitive_content,
+            "compliance_sensitive_content" => {
+                self.config.forbidden_data.compliance_sensitive_content
+            }
             _ => false,
         }
     }

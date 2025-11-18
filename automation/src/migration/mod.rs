@@ -7,17 +7,18 @@
 /// - API extraction
 /// - Migration execution
 /// - Tool migration and backward compatibility
-
 pub mod analyzer;
-pub mod domain_extractor;
 pub mod api_extractor;
-pub mod executor;
-pub mod error;
-pub mod detection;
 pub mod config_migration;
+pub mod detection;
+pub mod domain_extractor;
+pub mod error;
+pub mod executor;
 
-pub use detection::{MigrationStatus, load_migration_status, save_migration_status, record_command_usage};
 pub use config_migration::ConfigMigrator;
+pub use detection::{
+    load_migration_status, record_command_usage, save_migration_status, MigrationStatus,
+};
 
 use serde::{Deserialize, Serialize};
 

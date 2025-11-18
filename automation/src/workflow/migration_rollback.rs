@@ -1,7 +1,7 @@
-use serde::{Deserialize, Serialize};
-use chrono::{DateTime, Duration, Utc};
-use crate::core::error::CoreError;
 use super::hybrid_mode::MigrationLevel;
+use crate::core::error::CoreError;
+use chrono::{DateTime, Duration, Utc};
+use serde::{Deserialize, Serialize};
 
 /// Rollback snapshot for a project
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -194,7 +194,12 @@ impl ProjectRollbackSystem {
         description: String,
         snapshot_data: String,
     ) -> Result<RollbackSnapshot, CoreError> {
-        let snapshot = RollbackSnapshot::new(project_name.clone(), migration_level, description, snapshot_data);
+        let snapshot = RollbackSnapshot::new(
+            project_name.clone(),
+            migration_level,
+            description,
+            snapshot_data,
+        );
 
         // Verify snapshot integrity
         if !snapshot.verify_integrity() {
@@ -226,7 +231,11 @@ impl ProjectRollbackSystem {
     }
 
     /// Get snapshot by ID
-    pub fn get_snapshot(&self, project_name: &str, snapshot_id: &str) -> Result<RollbackSnapshot, CoreError> {
+    pub fn get_snapshot(
+        &self,
+        project_name: &str,
+        snapshot_id: &str,
+    ) -> Result<RollbackSnapshot, CoreError> {
         self.snapshots
             .get(project_name)
             .and_then(|snapshots| snapshots.iter().find(|s| s.id == snapshot_id).cloned())
@@ -256,7 +265,8 @@ impl ProjectRollbackSystem {
             ));
         }
 
-        let mut record = RollbackExecutionRecord::new(project_name, snapshot_id, from_level, to_level);
+        let mut record =
+            RollbackExecutionRecord::new(project_name, snapshot_id, from_level, to_level);
         self.execution_records.push(record.clone());
 
         Ok(record)
@@ -269,33 +279,53 @@ impl ProjectRollbackSystem {
         files_restored: usize,
         metadata_restored: bool,
     ) -> Result<(), CoreError> {
-        if let Some(record) = self.execution_records.iter_mut().find(|r| r.id == rollback_id) {
+        if let Some(record) = self
+            .execution_records
+            .iter_mut()
+            .find(|r| r.id == rollback_id)
+        {
             record.set_files_restored(files_restored);
             record.set_metadata_restored(metadata_restored);
             record.mark_completed();
             Ok(())
         } else {
-            Err(CoreError::NotFound(format!("Rollback {} not found", rollback_id)))
+            Err(CoreError::NotFound(format!(
+                "Rollback {} not found",
+                rollback_id
+            )))
         }
     }
 
     /// Fail rollback
     pub fn fail_rollback(&mut self, rollback_id: &str, error: String) -> Result<(), CoreError> {
-        if let Some(record) = self.execution_records.iter_mut().find(|r| r.id == rollback_id) {
+        if let Some(record) = self
+            .execution_records
+            .iter_mut()
+            .find(|r| r.id == rollback_id)
+        {
             record.mark_failed(error);
             Ok(())
         } else {
-            Err(CoreError::NotFound(format!("Rollback {} not found", rollback_id)))
+            Err(CoreError::NotFound(format!(
+                "Rollback {} not found",
+                rollback_id
+            )))
         }
     }
 
     /// Get rollback execution record
     pub fn get_execution_record(&self, rollback_id: &str) -> Option<RollbackExecutionRecord> {
-        self.execution_records.iter().find(|r| r.id == rollback_id).cloned()
+        self.execution_records
+            .iter()
+            .find(|r| r.id == rollback_id)
+            .cloned()
     }
 
     /// Get all execution records for a project
-    pub fn get_project_execution_records(&self, project_name: &str) -> Vec<RollbackExecutionRecord> {
+    pub fn get_project_execution_records(
+        &self,
+        project_name: &str,
+    ) -> Vec<RollbackExecutionRecord> {
         self.execution_records
             .iter()
             .filter(|r| r.project_name == project_name)
@@ -457,9 +487,7 @@ mod tests {
 
         assert_eq!(record.status, RollbackStatus::InProgress);
 
-        system
-            .complete_rollback(&record.id, 10, true)
-            .unwrap();
+        system.complete_rollback(&record.id, 10, true).unwrap();
 
         let completed = system.get_execution_record(&record.id).unwrap();
         assert_eq!(completed.status, RollbackStatus::Completed);

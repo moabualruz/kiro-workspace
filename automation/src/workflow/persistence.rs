@@ -1,6 +1,6 @@
 //! Workflow State Persistence
 
-use crate::workflow::{WorkflowId, WorkflowState, WorkflowError, WorkflowResult};
+use crate::workflow::{WorkflowError, WorkflowId, WorkflowResult, WorkflowState};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -67,11 +67,7 @@ pub struct WorkflowEvent {
 
 impl WorkflowEvent {
     /// Create a new workflow event
-    pub fn new(
-        workflow_id: WorkflowId,
-        event_type: String,
-        actor: String,
-    ) -> Self {
+    pub fn new(workflow_id: WorkflowId, event_type: String, actor: String) -> Self {
         WorkflowEvent {
             event_id: uuid::Uuid::new_v4().to_string(),
             workflow_id,
@@ -219,10 +215,9 @@ impl WorkflowPersistence for InMemoryPersistence {
             .snapshots
             .lock()
             .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
-        snapshots
-            .get(snapshot_id)
-            .cloned()
-            .ok_or_else(|| WorkflowError::PersistenceError(format!("Snapshot not found: {}", snapshot_id)))
+        snapshots.get(snapshot_id).cloned().ok_or_else(|| {
+            WorkflowError::PersistenceError(format!("Snapshot not found: {}", snapshot_id))
+        })
     }
 
     fn list_snapshots(&self, workflow_id: &WorkflowId) -> WorkflowResult<Vec<WorkflowSnapshot>> {

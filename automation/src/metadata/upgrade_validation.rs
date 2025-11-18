@@ -5,8 +5,8 @@
 use crate::core::versioning::SemanticVersion;
 use crate::metadata::error::MetadataResult;
 use crate::metadata::workspace_versioning::WorkspaceVersioningManager;
-use serde::{Deserialize, Serialize};
 use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
 
 /// Upgrade validation result
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -163,7 +163,9 @@ impl UpgradeValidator {
                     self.current_version, self.target_version
                 ),
                 component: "workspace".to_string(),
-                suggested_action: Some("Ensure all projects are compatible with new major version".to_string()),
+                suggested_action: Some(
+                    "Ensure all projects are compatible with new major version".to_string(),
+                ),
             });
         }
 
@@ -177,7 +179,11 @@ impl UpgradeValidator {
     ) -> MetadataResult<()> {
         for (template_name, template_version) in &self.versioning_manager.template_versions {
             // Check if template version is compatible with target workspace version
-            if !self.versioning_manager.workspace_version.is_template_compatible(template_version) {
+            if !self
+                .versioning_manager
+                .workspace_version
+                .is_template_compatible(template_version)
+            {
                 result.compatibility_issues.push(CompatibilityIssue {
                     source: format!("template:{}", template_name),
                     source_version: *template_version,
@@ -200,9 +206,14 @@ impl UpgradeValidator {
         &self,
         result: &mut UpgradeValidationResult,
     ) -> MetadataResult<()> {
-        for (boilerplate_name, boilerplate_version) in &self.versioning_manager.boilerplate_versions {
+        for (boilerplate_name, boilerplate_version) in &self.versioning_manager.boilerplate_versions
+        {
             // Check if boilerplate version is compatible with target workspace version
-            if !self.versioning_manager.workspace_version.is_boilerplate_compatible(boilerplate_version) {
+            if !self
+                .versioning_manager
+                .workspace_version
+                .is_boilerplate_compatible(boilerplate_version)
+            {
                 result.compatibility_issues.push(CompatibilityIssue {
                     source: format!("boilerplate:{}", boilerplate_name),
                     source_version: *boilerplate_version,
@@ -227,7 +238,11 @@ impl UpgradeValidator {
     ) -> MetadataResult<()> {
         for (project_id, project_version) in &self.versioning_manager.project_versions {
             // Check if project version is compatible with target workspace version
-            if !self.versioning_manager.workspace_version.is_project_compatible(project_version) {
+            if !self
+                .versioning_manager
+                .workspace_version
+                .is_project_compatible(project_version)
+            {
                 result.compatibility_issues.push(CompatibilityIssue {
                     source: format!("project:{}", project_id),
                     source_version: *project_version,

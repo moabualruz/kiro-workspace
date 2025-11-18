@@ -1,5 +1,5 @@
+use super::types::{CodingStandards, FolderStructures, NamingConventions, TemplateConventions};
 use anyhow::Result;
-use super::types::{NamingConventions, FolderStructures, CodingStandards, TemplateConventions};
 
 /// Parser for markdown standards files
 pub struct StandardsParser;
@@ -23,7 +23,8 @@ impl StandardsParser {
             conventions.controller_file_pattern = controller_pattern;
         }
 
-        if let Some(repository_pattern) = Self::extract_pattern(content, "Repositories", "Pattern") {
+        if let Some(repository_pattern) = Self::extract_pattern(content, "Repositories", "Pattern")
+        {
             conventions.repository_file_pattern = repository_pattern;
         }
 
@@ -56,7 +57,11 @@ impl StandardsParser {
     }
 
     /// Parse folder structures from markdown content
-    pub fn parse_folder_structures(content: &str, language: &str, framework: Option<&str>) -> Result<FolderStructures> {
+    pub fn parse_folder_structures(
+        content: &str,
+        language: &str,
+        framework: Option<&str>,
+    ) -> Result<FolderStructures> {
         let mut structures = FolderStructures::default();
         structures.language = language.to_string();
         structures.framework = framework.map(|s| s.to_string());
@@ -131,7 +136,9 @@ impl StandardsParser {
 
         for (i, line) in lines.iter().enumerate() {
             // Look for section header
-            if line.contains(&format!("### {}", section)) || line.contains(&format!("## {}", section)) {
+            if line.contains(&format!("### {}", section))
+                || line.contains(&format!("## {}", section))
+            {
                 in_section = true;
                 continue;
             }
@@ -171,7 +178,9 @@ impl StandardsParser {
 
         for line in lines.iter() {
             // Look for section header
-            if line.contains(&format!("### {}", component)) || line.contains(&format!("## {}", component)) {
+            if line.contains(&format!("### {}", component))
+                || line.contains(&format!("## {}", component))
+            {
                 in_section = true;
                 continue;
             }
@@ -207,7 +216,7 @@ impl StandardsParser {
     /// Extract a folder path from markdown
     fn extract_folder_path(content: &str, folder_name: &str) -> Option<String> {
         let lines: Vec<&str> = content.lines().collect();
-        
+
         for line in lines {
             // Look for the folder name in tree structure lines
             if line.contains(folder_name) {
@@ -291,20 +300,20 @@ impl StandardsParser {
     /// Extract a value from markdown
     fn extract_value(content: &str, key: &str) -> Option<String> {
         let lines: Vec<&str> = content.lines().collect();
-        
+
         for line in lines {
             if line.contains(key) {
                 // Try to extract value after colon
                 if let Some(colon_pos) = line.find(':') {
                     let value_part = line[colon_pos + 1..].trim();
-                    
+
                     // Remove backticks if present
                     let value = if value_part.starts_with('`') && value_part.ends_with('`') {
                         value_part[1..value_part.len() - 1].to_string()
                     } else {
                         value_part.to_string()
                     };
-                    
+
                     if !value.is_empty() {
                         return Some(value);
                     }
@@ -341,7 +350,10 @@ mod tests {
         let conventions = StandardsParser::parse_naming_conventions(content, "typescript").unwrap();
         assert_eq!(conventions.language, "typescript");
         assert_eq!(conventions.entity_file_pattern, "{entity-name}.entity.ts");
-        assert_eq!(conventions.service_file_pattern, "{service-name}.service.ts");
+        assert_eq!(
+            conventions.service_file_pattern,
+            "{service-name}.service.ts"
+        );
     }
 
     #[test]

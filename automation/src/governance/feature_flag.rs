@@ -1,7 +1,7 @@
+use crate::core::error::CoreError;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
-use chrono::{DateTime, Utc};
-use crate::core::error::CoreError;
 
 /// Feature flag type categorization
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -126,7 +126,7 @@ impl FeatureFlag {
         removal_deadline: DateTime<Utc>,
     ) -> Self {
         let id = format!("flag_{}", uuid::Uuid::new_v4());
-        
+
         Self {
             id,
             name,
@@ -225,9 +225,10 @@ impl FeatureFlagManager {
     /// Create a new feature flag
     pub fn create_flag(&mut self, flag: FeatureFlag) -> Result<(), CoreError> {
         if self.flags.contains_key(&flag.id) {
-            return Err(CoreError::Internal(
-                format!("Feature flag '{}' already exists", flag.id),
-            ));
+            return Err(CoreError::Internal(format!(
+                "Feature flag '{}' already exists",
+                flag.id
+            )));
         }
 
         self.flags.insert(flag.id.clone(), flag);
@@ -263,9 +264,9 @@ impl FeatureFlagManager {
         }
 
         // Then check if enabled
-        let flag = self
-            .get_flag(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         Ok(flag.is_enabled_for(project_id, role))
     }
@@ -289,9 +290,9 @@ impl FeatureFlagManager {
         flag_name: &str,
         new_status: FeatureStatus,
     ) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag_mut(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag_mut(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         flag.status = new_status;
         Ok(())
@@ -304,9 +305,9 @@ impl FeatureFlagManager {
         project_ids: Vec<String>,
         enabled: bool,
     ) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag_mut(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag_mut(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         if enabled {
             for project_id in project_ids {
@@ -328,9 +329,9 @@ impl FeatureFlagManager {
         roles: Vec<String>,
         enabled: bool,
     ) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag_mut(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag_mut(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         if enabled {
             for role in roles {
@@ -350,9 +351,9 @@ impl FeatureFlagManager {
         &self,
         flag_name: &str,
     ) -> Result<GraduationProgress, CoreError> {
-        let flag = self
-            .get_flag(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         // For now, all criteria are pending (would be evaluated based on metrics in real implementation)
         let criteria_met = vec![];
@@ -383,15 +384,17 @@ impl FeatureFlagManager {
             // Remove the flag entirely - find it first
             let flag_id = self
                 .get_flag(flag_name)
-                .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?
+                .ok_or_else(|| {
+                    CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+                })?
                 .id
                 .clone();
             self.flags.remove(&flag_id);
         } else {
             // Graduate to stable
-            let flag = self
-                .get_flag_mut(flag_name)
-                .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+            let flag = self.get_flag_mut(flag_name).ok_or_else(|| {
+                CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+            })?;
             flag.status = FeatureStatus::Stable;
             flag.enabled_by_default = true;
         }
@@ -401,9 +404,9 @@ impl FeatureFlagManager {
 
     /// Retire a feature flag
     pub fn retire_feature_flag(&mut self, flag_name: &str) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag_mut(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag_mut(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         flag.status = FeatureStatus::Deprecated;
         Ok(())
@@ -427,9 +430,9 @@ impl FeatureFlagManager {
 
     /// Validate flag dependencies
     pub fn validate_dependencies(&self, flag_name: &str) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         // Check that all dependencies exist
         for dep_id in &flag.depends_on {
@@ -449,9 +452,9 @@ impl FeatureFlagManager {
 
     /// Check for circular dependencies
     fn check_circular_dependencies(&self, flag_name: &str) -> Result<(), CoreError> {
-        let flag = self
-            .get_flag(flag_name)
-            .ok_or_else(|| CoreError::Internal(format!("Feature flag '{}' not found", flag_name)))?;
+        let flag = self.get_flag(flag_name).ok_or_else(|| {
+            CoreError::Internal(format!("Feature flag '{}' not found", flag_name))
+        })?;
 
         let mut visited = HashSet::new();
         let mut rec_stack = HashSet::new();

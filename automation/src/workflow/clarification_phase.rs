@@ -11,7 +11,7 @@
 //! - Requirement 70: Research-First Implementation
 
 use crate::workflow::{
-    PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase, WorkflowResult, WorkflowError,
+    PhaseContext, PhaseHandler, PhaseOutput, WorkflowError, WorkflowPhase, WorkflowResult,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -210,11 +210,7 @@ impl ClarificationRound {
 
     /// Check if all required questions have been answered
     pub fn all_required_answered(&self) -> bool {
-        let required_questions: Vec<_> = self
-            .questions
-            .iter()
-            .filter(|q| q.required)
-            .collect();
+        let required_questions: Vec<_> = self.questions.iter().filter(|q| q.required).collect();
 
         required_questions.iter().all(|q| {
             self.answers
@@ -267,38 +263,39 @@ impl QuestionGenerator {
                         };
 
                         let question = match description {
-                            desc if desc.contains("database") => {
-                                ClarificationQuestion::new(
-                                    "What database system would you like to use?".to_string(),
-                                    QuestionType::MultipleChoice,
-                                )
-                                .with_options(vec![
-                                    "PostgreSQL".to_string(),
-                                    "MySQL".to_string(),
-                                    "MongoDB".to_string(),
-                                    "DynamoDB".to_string(),
-                                    "Other".to_string(),
-                                ])
-                                .with_context("Database choice affects schema generation and ORM selection".to_string())
-                                .with_priority(question_priority)
-                                .with_related_assumption(description.to_string())
-                            }
-                            desc if desc.contains("authentication") => {
-                                ClarificationQuestion::new(
-                                    "What authentication mechanism do you need?".to_string(),
-                                    QuestionType::MultipleChoice,
-                                )
-                                .with_options(vec![
-                                    "JWT".to_string(),
-                                    "OAuth2".to_string(),
-                                    "Session-based".to_string(),
-                                    "API Key".to_string(),
-                                    "Other".to_string(),
-                                ])
-                                .with_context("Authentication choice affects security implementation".to_string())
-                                .with_priority(question_priority)
-                                .with_related_assumption(description.to_string())
-                            }
+                            desc if desc.contains("database") => ClarificationQuestion::new(
+                                "What database system would you like to use?".to_string(),
+                                QuestionType::MultipleChoice,
+                            )
+                            .with_options(vec![
+                                "PostgreSQL".to_string(),
+                                "MySQL".to_string(),
+                                "MongoDB".to_string(),
+                                "DynamoDB".to_string(),
+                                "Other".to_string(),
+                            ])
+                            .with_context(
+                                "Database choice affects schema generation and ORM selection"
+                                    .to_string(),
+                            )
+                            .with_priority(question_priority)
+                            .with_related_assumption(description.to_string()),
+                            desc if desc.contains("authentication") => ClarificationQuestion::new(
+                                "What authentication mechanism do you need?".to_string(),
+                                QuestionType::MultipleChoice,
+                            )
+                            .with_options(vec![
+                                "JWT".to_string(),
+                                "OAuth2".to_string(),
+                                "Session-based".to_string(),
+                                "API Key".to_string(),
+                                "Other".to_string(),
+                            ])
+                            .with_context(
+                                "Authentication choice affects security implementation".to_string(),
+                            )
+                            .with_priority(question_priority)
+                            .with_related_assumption(description.to_string()),
                             desc if desc.contains("error") || desc.contains("validation") => {
                                 ClarificationQuestion::new(
                                     "What error handling strategy do you prefer?".to_string(),
@@ -310,18 +307,19 @@ impl QuestionGenerator {
                                     "Error codes".to_string(),
                                     "Custom error objects".to_string(),
                                 ])
-                                .with_context("Error handling affects code structure and API design".to_string())
-                                .with_priority(question_priority)
-                                .with_related_assumption(description.to_string())
-                            }
-                            _ => {
-                                ClarificationQuestion::new(
-                                    format!("Please clarify: {}", description),
-                                    QuestionType::FreeText,
+                                .with_context(
+                                    "Error handling affects code structure and API design"
+                                        .to_string(),
                                 )
                                 .with_priority(question_priority)
                                 .with_related_assumption(description.to_string())
                             }
+                            _ => ClarificationQuestion::new(
+                                format!("Please clarify: {}", description),
+                                QuestionType::FreeText,
+                            )
+                            .with_priority(question_priority)
+                            .with_related_assumption(description.to_string()),
                         };
 
                         questions.push(question);
@@ -353,7 +351,10 @@ impl QuestionGenerator {
                 "Layered".to_string(),
                 "Event-driven".to_string(),
             ])
-            .with_context("Architecture pattern affects code organization and deployment strategy".to_string())
+            .with_context(
+                "Architecture pattern affects code organization and deployment strategy"
+                    .to_string(),
+            )
             .with_priority(1),
             ClarificationQuestion::new(
                 "What is your target deployment environment?".to_string(),
@@ -381,7 +382,10 @@ impl QuestionGenerator {
             .with_context("List the main properties/fields for this entity".to_string())
             .with_priority(1),
             ClarificationQuestion::new(
-                format!("Does {} have any relationships with other entities?", entity_name),
+                format!(
+                    "Does {} have any relationships with other entities?",
+                    entity_name
+                ),
                 QuestionType::YesNo,
             )
             .with_context("Relationships affect database schema and API design".to_string())
@@ -405,8 +409,8 @@ impl AnswerValidator {
             QuestionType::FreeText => {
                 // Validate non-empty
                 if answer.answer.trim().is_empty() {
-                    validated_answer =
-                        validated_answer.with_validation_error("Answer cannot be empty".to_string());
+                    validated_answer = validated_answer
+                        .with_validation_error("Answer cannot be empty".to_string());
                 } else {
                     validated_answer = validated_answer.validated();
                 }
@@ -417,9 +421,10 @@ impl AnswerValidator {
                     if options.contains(&answer.answer) {
                         validated_answer = validated_answer.validated();
                     } else {
-                        validated_answer = validated_answer.with_validation_error(
-                            format!("Answer must be one of: {}", options.join(", ")),
-                        );
+                        validated_answer = validated_answer.with_validation_error(format!(
+                            "Answer must be one of: {}",
+                            options.join(", ")
+                        ));
                     }
                 }
             }
@@ -438,8 +443,8 @@ impl AnswerValidator {
                 if answer.answer.parse::<f64>().is_ok() {
                     validated_answer = validated_answer.validated();
                 } else {
-                    validated_answer =
-                        validated_answer.with_validation_error("Answer must be a number".to_string());
+                    validated_answer = validated_answer
+                        .with_validation_error("Answer must be a number".to_string());
                 }
             }
             QuestionType::Structured => {
@@ -447,8 +452,8 @@ impl AnswerValidator {
                 if serde_json::from_str::<Value>(&answer.answer).is_ok() {
                     validated_answer = validated_answer.validated();
                 } else {
-                    validated_answer =
-                        validated_answer.with_validation_error("Answer must be valid JSON".to_string());
+                    validated_answer = validated_answer
+                        .with_validation_error("Answer must be valid JSON".to_string());
                 }
             }
         }
@@ -526,7 +531,11 @@ impl ClarificationPhaseHandler {
     ) -> WorkflowResult<()> {
         for mut answer in answers {
             // Find the corresponding question
-            if let Some(question) = round.questions.iter().find(|q| q.question_id == answer.question_id) {
+            if let Some(question) = round
+                .questions
+                .iter()
+                .find(|q| q.question_id == answer.question_id)
+            {
                 // Validate the answer
                 answer = AnswerValidator::validate(&answer, question);
                 // Add answer to the round's answers vector directly
@@ -571,10 +580,7 @@ impl PhaseHandler for ClarificationPhaseHandler {
             // No clarification needed
             let mut output = PhaseOutput::new(WorkflowPhase::Clarification);
             output = output.with_message("No clarification questions needed".to_string());
-            output = output.with_data(
-                "clarification_needed".to_string(),
-                Value::Bool(false),
-            );
+            output = output.with_data("clarification_needed".to_string(), Value::Bool(false));
             return Ok(output);
         }
 
@@ -598,10 +604,7 @@ impl PhaseHandler for ClarificationPhaseHandler {
             "questions".to_string(),
             serde_json::to_value(&questions).unwrap_or(Value::Null),
         );
-        output = output.with_data(
-            "clarification_needed".to_string(),
-            Value::Bool(true),
-        );
+        output = output.with_data("clarification_needed".to_string(), Value::Bool(true));
 
         // Add messages
         output = output.with_message(format!(
@@ -644,10 +647,8 @@ mod tests {
 
     #[test]
     fn test_clarification_answer_creation() {
-        let answer = ClarificationAnswer::new(
-            "q1".to_string(),
-            "PostgreSQL".to_string(),
-        ).validated();
+        let answer =
+            ClarificationAnswer::new("q1".to_string(), "PostgreSQL".to_string()).validated();
 
         assert_eq!(answer.question_id, "q1");
         assert_eq!(answer.answer, "PostgreSQL");
@@ -657,10 +658,7 @@ mod tests {
     #[test]
     fn test_clarification_round() {
         let mut round = ClarificationRound::new();
-        let question = ClarificationQuestion::new(
-            "Test?".to_string(),
-            QuestionType::YesNo,
-        );
+        let question = ClarificationQuestion::new("Test?".to_string(), QuestionType::YesNo);
         let question_id = question.question_id.clone();
 
         round = round.add_question(question);
@@ -673,13 +671,11 @@ mod tests {
 
     #[test]
     fn test_question_generator() {
-        let assumptions = vec![
-            serde_json::json!({
-                "description": "No explicit database specified",
-                "risk_level": "high",
-                "needs_clarification": true
-            }),
-        ];
+        let assumptions = vec![serde_json::json!({
+            "description": "No explicit database specified",
+            "risk_level": "high",
+            "needs_clarification": true
+        })];
 
         let questions = QuestionGenerator::generate_from_assumptions(&assumptions);
         assert!(!questions.is_empty());
@@ -687,10 +683,8 @@ mod tests {
 
     #[test]
     fn test_answer_validator_free_text() {
-        let question = ClarificationQuestion::new(
-            "What is your name?".to_string(),
-            QuestionType::FreeText,
-        );
+        let question =
+            ClarificationQuestion::new("What is your name?".to_string(), QuestionType::FreeText);
 
         let valid_answer = ClarificationAnswer::new("q1".to_string(), "John".to_string());
         let validated = AnswerValidator::validate(&valid_answer, &question);
@@ -703,11 +697,9 @@ mod tests {
 
     #[test]
     fn test_answer_validator_multiple_choice() {
-        let question = ClarificationQuestion::new(
-            "Choose one".to_string(),
-            QuestionType::MultipleChoice,
-        )
-        .with_options(vec!["A".to_string(), "B".to_string()]);
+        let question =
+            ClarificationQuestion::new("Choose one".to_string(), QuestionType::MultipleChoice)
+                .with_options(vec!["A".to_string(), "B".to_string()]);
 
         let valid_answer = ClarificationAnswer::new("q1".to_string(), "A".to_string());
         let validated = AnswerValidator::validate(&valid_answer, &question);
@@ -720,10 +712,7 @@ mod tests {
 
     #[test]
     fn test_answer_validator_yes_no() {
-        let question = ClarificationQuestion::new(
-            "Yes or no?".to_string(),
-            QuestionType::YesNo,
-        );
+        let question = ClarificationQuestion::new("Yes or no?".to_string(), QuestionType::YesNo);
 
         let valid_answer = ClarificationAnswer::new("q1".to_string(), "yes".to_string());
         let validated = AnswerValidator::validate(&valid_answer, &question);
@@ -736,10 +725,7 @@ mod tests {
 
     #[test]
     fn test_answer_validator_numeric() {
-        let question = ClarificationQuestion::new(
-            "How many?".to_string(),
-            QuestionType::Numeric,
-        );
+        let question = ClarificationQuestion::new("How many?".to_string(), QuestionType::Numeric);
 
         let valid_answer = ClarificationAnswer::new("q1".to_string(), "42".to_string());
         let validated = AnswerValidator::validate(&valid_answer, &question);

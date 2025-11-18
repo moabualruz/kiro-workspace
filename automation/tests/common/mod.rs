@@ -30,8 +30,7 @@ impl E2ETestWorkspace {
     /// Initialize workspace structure
     pub fn init(&self) {
         // Create workspace directories
-        fs::create_dir_all(self.root.join(".kiro/specs"))
-            .expect("Failed to create specs dir");
+        fs::create_dir_all(self.root.join(".kiro/specs")).expect("Failed to create specs dir");
         fs::create_dir_all(self.root.join(".kiro/steering"))
             .expect("Failed to create steering dir");
         fs::create_dir_all(self.root.join("projects")).expect("Failed to create projects dir");

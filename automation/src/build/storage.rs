@@ -56,8 +56,8 @@ impl JsonFileStorage {
             return Ok(files);
         }
 
-        for entry in fs::read_dir(&self.storage_dir)
-            .context("Failed to read metrics storage directory")?
+        for entry in
+            fs::read_dir(&self.storage_dir).context("Failed to read metrics storage directory")?
         {
             let entry = entry.context("Failed to read directory entry")?;
             let path = entry.path();
@@ -96,8 +96,8 @@ impl MetricsStorage for JsonFileStorage {
     fn save(&self, metrics: &BuildMetrics) -> Result<()> {
         let file_path = self.get_file_path(&metrics.timestamp);
 
-        let json = serde_json::to_string_pretty(metrics)
-            .context("Failed to serialize build metrics")?;
+        let json =
+            serde_json::to_string_pretty(metrics).context("Failed to serialize build metrics")?;
 
         fs::write(&file_path, json)
             .with_context(|| format!("Failed to write metrics file: {}", file_path.display()))?;
@@ -124,7 +124,11 @@ impl MetricsStorage for JsonFileStorage {
             match self.load_from_file(file) {
                 Ok(metrics) => metrics_list.push(metrics),
                 Err(e) => {
-                    eprintln!("Warning: Failed to load metrics from {}: {}", file.display(), e);
+                    eprintln!(
+                        "Warning: Failed to load metrics from {}: {}",
+                        file.display(),
+                        e
+                    );
                 }
             }
         }
@@ -148,7 +152,11 @@ impl MetricsStorage for JsonFileStorage {
                     }
                 }
                 Err(e) => {
-                    eprintln!("Warning: Failed to load metrics from {}: {}", file.display(), e);
+                    eprintln!(
+                        "Warning: Failed to load metrics from {}: {}",
+                        file.display(),
+                        e
+                    );
                 }
             }
         }
@@ -263,9 +271,7 @@ mod tests {
         let end_time = Utc::now();
 
         // Query all metrics in range
-        let results = storage
-            .query_by_date_range(start_time, end_time)
-            .unwrap();
+        let results = storage.query_by_date_range(start_time, end_time).unwrap();
         assert_eq!(results.len(), 2);
 
         // Results should be sorted by timestamp (oldest first)

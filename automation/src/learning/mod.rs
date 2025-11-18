@@ -4,64 +4,62 @@
 //! and continuous improvement. The learning system analyzes projects to extract
 //! patterns and propose improvements to templates, boilerplates, and workspace rules.
 
-pub mod error;
-pub mod pattern_analyzer;
-pub mod template_optimizer;
-pub mod boilerplate_improver;
-pub mod rule_learner;
 pub mod approval_manager;
+pub mod boilerplate_improver;
 pub mod boundary_enforcer;
-pub mod data_filter;
-pub mod ip_boundary_enforcer;
-pub mod evolution_state_manager;
 pub mod bulk_learning_coordinator;
+pub mod data_filter;
+pub mod error;
 pub mod evolution_result_documenter;
+pub mod evolution_state_manager;
+pub mod ip_boundary_enforcer;
+pub mod pattern_analyzer;
+pub mod rule_learner;
+pub mod template_optimizer;
 
-pub use error::{LearningError, LearningResult};
-pub use pattern_analyzer::{
-    Pattern, PatternType, PatternAnalyzer, NamingPatternExtractor,
-    ArchitecturalPatternExtractor, DomainPatternExtractor, CodePatternExtractor,
-    NamingConvention,
-};
-pub use template_optimizer::{
-    ImprovementProposal, ImprovementType, ImpactAssessment, RiskLevel,
-    ProposalStatus, TemplateOptimizer, ImprovementDetector, ProposalValidator,
-    ValidationResult,
+pub use approval_manager::{
+    ApprovalDecision, ApprovalDecisionRecord, ApprovalRole, ApprovalStatistics,
+    LearningApprovalManager, LearningApprovalRequest, LearningApprovalStatus, ProposalType,
 };
 pub use boilerplate_improver::{
-    BoilerplateImprovementProposal, BoilerplateImprovementType, BoilerplateImpactAssessment,
-    BoilerplateRiskLevel, BoilerplateProposalStatus, BoilerplateImprover,
-    BoilerplateImprovementDetector, BoilerplateProposalValidator, BoilerplateValidationResult,
-};
-pub use rule_learner::{
-    RuleImprovementProposal, RuleImprovementType, RuleImpactAssessment,
-    RuleRiskLevel, RuleProposalStatus, EnforcementLevel, RuleLearner,
-    RuleImprovementDetector, RuleProposalGenerator, RuleProposalValidator, RuleValidationResult,
-};
-pub use approval_manager::{
-    ApprovalRole, ApprovalDecision, LearningApprovalStatus, ProposalType,
-    ApprovalDecisionRecord, LearningApprovalRequest, LearningApprovalManager, ApprovalStatistics,
+    BoilerplateImpactAssessment, BoilerplateImprovementDetector, BoilerplateImprovementProposal,
+    BoilerplateImprovementType, BoilerplateImprover, BoilerplateProposalStatus,
+    BoilerplateProposalValidator, BoilerplateRiskLevel, BoilerplateValidationResult,
 };
 pub use boundary_enforcer::{
-    DataClassification, ProjectType, WorkspaceType, AllowedLearningData, ForbiddenLearningData,
-    EligiblePatterns, LearningBoundaryConfig, LearningBoundaryEnforcer,
+    AllowedLearningData, DataClassification, EligiblePatterns, ForbiddenLearningData,
+    LearningBoundaryConfig, LearningBoundaryEnforcer, ProjectType,
 };
-pub use data_filter::{FilteredDataResult, DataFilter};
-pub use ip_boundary_enforcer::{
-    IPBoundaryViolationType, IPBoundaryViolation, IPBoundaryRules, IPBoundaryEnforcer,
+pub use error::{LearningError, LearningResult};
+pub use pattern_analyzer::{
+    ArchitecturalPatternExtractor, CodePatternExtractor, DomainPatternExtractor, NamingConvention,
+    NamingPatternExtractor, Pattern, PatternAnalyzer, PatternType,
+};
+pub use rule_learner::{
+    EnforcementLevel, RuleImpactAssessment, RuleImprovementDetector, RuleImprovementProposal,
+    RuleImprovementType, RuleLearner, RuleProposalGenerator, RuleProposalStatus,
+    RuleProposalValidator, RuleRiskLevel, RuleValidationResult,
+};
+pub use template_optimizer::{
+    ImpactAssessment, ImprovementDetector, ImprovementProposal, ImprovementType, ProposalStatus,
+    ProposalValidator, RiskLevel, TemplateOptimizer, ValidationResult,
+};
+// Note: WorkspaceType is re-exported from crate::core to ensure type consistency
+pub use bulk_learning_coordinator::{
+    AggregatedPattern, BulkLearningCoordinator, BulkLearningResult, DiscoveredPattern,
+    FilteringStatistics, LearningOpportunity, OpportunityType, Priority, ProjectData,
+};
+pub use data_filter::{DataFilter, FilteredDataResult};
+pub use evolution_result_documenter::{
+    AppliedChangeRecord, ApprovalRecord, DiscoveredPatternRecord, EvolutionCycleDocumentation,
+    EvolutionResultDocumenter, EvolutionSummary, ProposedImprovementRecord, RollbackInfo,
 };
 pub use evolution_state_manager::{
-    EvolutionState, EvolutionPhase, StateTransition, EvolutionPhaseTransition,
-    EvolutionStateManager, EvolutionSession, EvolutionSessionStatus,
+    EvolutionPhase, EvolutionPhaseTransition, EvolutionSession, EvolutionSessionStatus,
+    EvolutionState, EvolutionStateManager, StateTransition,
 };
-pub use bulk_learning_coordinator::{
-    BulkLearningResult, DiscoveredPattern, FilteringStatistics, BulkLearningCoordinator,
-    ProjectData, AggregatedPattern, LearningOpportunity, OpportunityType, Priority,
-};
-pub use evolution_result_documenter::{
-    EvolutionCycleDocumentation, DiscoveredPatternRecord, ProposedImprovementRecord,
-    ApprovalRecord, AppliedChangeRecord, EvolutionSummary, RollbackInfo,
-    EvolutionResultDocumenter,
+pub use ip_boundary_enforcer::{
+    IPBoundaryEnforcer, IPBoundaryRules, IPBoundaryViolation, IPBoundaryViolationType,
 };
 
 // Note: ApprovalRequest and ApprovalStatus are defined in workflow module, not here
@@ -70,32 +68,90 @@ pub use evolution_result_documenter::{
 /// Re-export commonly used types
 pub mod prelude {
     pub use crate::learning::{
-        LearningError, LearningResult,
-        Pattern, PatternType, PatternAnalyzer, NamingPatternExtractor,
-        ArchitecturalPatternExtractor, DomainPatternExtractor, CodePatternExtractor,
-        NamingConvention,
-        ImprovementProposal, ImprovementType, ImpactAssessment, RiskLevel,
-        ProposalStatus, TemplateOptimizer, ImprovementDetector, ProposalValidator,
-        ValidationResult,
-        BoilerplateImprovementProposal, BoilerplateImprovementType, BoilerplateImpactAssessment,
-        BoilerplateRiskLevel, BoilerplateProposalStatus, BoilerplateImprover,
-        BoilerplateImprovementDetector, BoilerplateProposalValidator, BoilerplateValidationResult,
-        RuleImprovementProposal, RuleImprovementType, RuleImpactAssessment,
-        RuleRiskLevel, RuleProposalStatus, EnforcementLevel, RuleLearner,
-        RuleImprovementDetector, RuleProposalGenerator, RuleProposalValidator, RuleValidationResult,
-        ApprovalRole, ApprovalDecision, LearningApprovalStatus, ProposalType,
-        ApprovalDecisionRecord, LearningApprovalRequest, LearningApprovalManager, ApprovalStatistics,
-        DataClassification, ProjectType, WorkspaceType, AllowedLearningData, ForbiddenLearningData,
-        EligiblePatterns, LearningBoundaryConfig, LearningBoundaryEnforcer,
-        FilteredDataResult, DataFilter,
-        IPBoundaryViolationType, IPBoundaryViolation, IPBoundaryRules, IPBoundaryEnforcer,
-        EvolutionState, EvolutionPhase, StateTransition, EvolutionPhaseTransition,
-        EvolutionStateManager, EvolutionSession, EvolutionSessionStatus,
-        BulkLearningResult, DiscoveredPattern, FilteringStatistics, BulkLearningCoordinator,
-        ProjectData, AggregatedPattern, LearningOpportunity, OpportunityType, Priority,
-        EvolutionCycleDocumentation, DiscoveredPatternRecord, ProposedImprovementRecord,
-        ApprovalRecord, AppliedChangeRecord, EvolutionSummary, RollbackInfo,
+        AggregatedPattern,
+        AllowedLearningData,
+        AppliedChangeRecord,
+        ApprovalDecision,
+        ApprovalDecisionRecord,
+        ApprovalRecord,
+        ApprovalRole,
+        ApprovalStatistics,
+        ArchitecturalPatternExtractor,
+        BoilerplateImpactAssessment,
+        BoilerplateImprovementDetector,
+        BoilerplateImprovementProposal,
+        BoilerplateImprovementType,
+        BoilerplateImprover,
+        BoilerplateProposalStatus,
+        BoilerplateProposalValidator,
+        BoilerplateRiskLevel,
+        BoilerplateValidationResult,
+        BulkLearningCoordinator,
+        BulkLearningResult,
+        CodePatternExtractor,
+        DataClassification,
+        DataFilter,
+        DiscoveredPattern,
+        DiscoveredPatternRecord,
+        DomainPatternExtractor,
+        EligiblePatterns,
+        EnforcementLevel,
+        EvolutionCycleDocumentation,
+        EvolutionPhase,
+        EvolutionPhaseTransition,
         EvolutionResultDocumenter,
         // Note: ApprovalRequest and ApprovalStatus are from workflow module, not exported here
+        EvolutionSession,
+        EvolutionSessionStatus,
+        EvolutionState,
+        EvolutionStateManager,
+        EvolutionSummary,
+        FilteredDataResult,
+        FilteringStatistics,
+        ForbiddenLearningData,
+        IPBoundaryEnforcer,
+        IPBoundaryRules,
+        IPBoundaryViolation,
+        IPBoundaryViolationType,
+        ImpactAssessment,
+        ImprovementDetector,
+        ImprovementProposal,
+        ImprovementType,
+        LearningApprovalManager,
+        LearningApprovalRequest,
+        LearningApprovalStatus,
+        LearningBoundaryConfig,
+        LearningBoundaryEnforcer,
+        LearningError,
+        LearningOpportunity,
+        LearningResult,
+        NamingConvention,
+        NamingPatternExtractor,
+        OpportunityType,
+        Pattern,
+        PatternAnalyzer,
+        PatternType,
+        Priority,
+        ProjectData,
+        ProjectType,
+        ProposalStatus,
+        ProposalType,
+        ProposalValidator,
+        ProposedImprovementRecord,
+        RiskLevel,
+        RollbackInfo,
+        RuleImpactAssessment,
+        RuleImprovementDetector,
+        RuleImprovementProposal,
+        RuleImprovementType,
+        RuleLearner,
+        RuleProposalGenerator,
+        RuleProposalStatus,
+        RuleProposalValidator,
+        RuleRiskLevel,
+        RuleValidationResult,
+        StateTransition,
+        TemplateOptimizer,
+        ValidationResult,
     };
 }

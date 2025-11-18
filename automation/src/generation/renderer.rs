@@ -2,8 +2,8 @@
 //!
 //! Handles placeholder substitution and template rendering.
 
-use crate::generation::{GenerationError, GenerationResult};
 use crate::generation::template::{Template, TemplateContext};
+use crate::generation::{GenerationError, GenerationResult};
 use std::collections::HashMap;
 
 /// Template renderer for placeholder substitution
@@ -22,7 +22,7 @@ impl TemplateRenderer {
         for (key, value) in &context.variables {
             let placeholder = format!("{{{{{}}}}}", key);
             result = result.replace(&placeholder, value);
-            
+
             // Also handle placeholders with spaces
             let placeholder_with_spaces = format!("{{{{ {} }}}}", key);
             result = result.replace(&placeholder_with_spaces, value);
@@ -33,7 +33,7 @@ impl TemplateRenderer {
             for (key, value) in nested_vars {
                 let placeholder = format!("{{{{{}.{}}}}}", parent, key);
                 result = result.replace(&placeholder, value);
-                
+
                 // Also handle with spaces
                 let placeholder_with_spaces = format!("{{{{ {}.{} }}}}", parent, key);
                 result = result.replace(&placeholder_with_spaces, value);

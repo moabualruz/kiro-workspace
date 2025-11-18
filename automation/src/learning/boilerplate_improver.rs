@@ -5,7 +5,7 @@
 //! with impact analysis and validation. Boilerplate improvements are treated with higher
 //! risk assessment than template improvements due to their broader scope.
 
-use crate::core::{WorkspaceIdentity};
+use crate::core::WorkspaceIdentity;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -271,7 +271,9 @@ pub struct BoilerplateImprovementDetector;
 
 impl BoilerplateImprovementDetector {
     /// Detect boilerplate improvements from patterns
-    pub fn detect_improvements(patterns: &[Pattern]) -> LearningResult<Vec<BoilerplateImprovementProposal>> {
+    pub fn detect_improvements(
+        patterns: &[Pattern],
+    ) -> LearningResult<Vec<BoilerplateImprovementProposal>> {
         let mut proposals = Vec::new();
 
         // Group patterns by type
@@ -301,60 +303,69 @@ impl BoilerplateImprovementDetector {
         pattern_type: &str,
         pattern: &Pattern,
     ) -> LearningResult<BoilerplateImprovementProposal> {
-        let proposal_id = format!("boil_imp_{}_{}_{}", pattern_type, pattern.name, uuid::Uuid::new_v4());
+        let proposal_id = format!(
+            "boil_imp_{}_{}_{}",
+            pattern_type,
+            pattern.name,
+            uuid::Uuid::new_v4()
+        );
 
-        let (change_desc, rationale, target, improvement_type, requires_migration) = match pattern_type {
-            "naming" => (
-                format!("Update boilerplate to generate {} naming convention", pattern.name),
-                format!(
-                    "Pattern analysis shows {} naming convention is used in {:.0}% of projects",
-                    pattern.name,
-                    pattern.frequency * 100.0
+        let (change_desc, rationale, target, improvement_type, requires_migration) =
+            match pattern_type {
+                "naming" => (
+                    format!(
+                        "Update boilerplate to generate {} naming convention",
+                        pattern.name
+                    ),
+                    format!(
+                        "Pattern analysis shows {} naming convention is used in {:.0}% of projects",
+                        pattern.name,
+                        pattern.frequency * 100.0
+                    ),
+                    format!("naming_{}", pattern.name),
+                    BoilerplateImprovementType::FileTemplate,
+                    false,
                 ),
-                format!("naming_{}", pattern.name),
-                BoilerplateImprovementType::FileTemplate,
-                false,
-            ),
-            "architectural" => (
-                format!("Update boilerplate to generate {} structure", pattern.name),
-                format!(
-                    "Pattern analysis shows {} architecture is used in {:.0}% of projects",
-                    pattern.name,
-                    pattern.frequency * 100.0
+                "architectural" => (
+                    format!("Update boilerplate to generate {} structure", pattern.name),
+                    format!(
+                        "Pattern analysis shows {} architecture is used in {:.0}% of projects",
+                        pattern.name,
+                        pattern.frequency * 100.0
+                    ),
+                    format!("architecture_{}", pattern.name),
+                    BoilerplateImprovementType::FolderStructure,
+                    true, // Architectural changes typically require migration
                 ),
-                format!("architecture_{}", pattern.name),
-                BoilerplateImprovementType::FolderStructure,
-                true, // Architectural changes typically require migration
-            ),
-            "domain" => (
-                format!("Update boilerplate to include {} pattern", pattern.name),
-                format!(
-                    "Pattern analysis shows {} domain pattern is used in {:.0}% of projects",
-                    pattern.name,
-                    pattern.frequency * 100.0
+                "domain" => (
+                    format!("Update boilerplate to include {} pattern", pattern.name),
+                    format!(
+                        "Pattern analysis shows {} domain pattern is used in {:.0}% of projects",
+                        pattern.name,
+                        pattern.frequency * 100.0
+                    ),
+                    format!("domain_{}", pattern.name),
+                    BoilerplateImprovementType::FileTemplate,
+                    false,
                 ),
-                format!("domain_{}", pattern.name),
-                BoilerplateImprovementType::FileTemplate,
-                false,
-            ),
-            "code" => (
-                format!("Update boilerplate to include {} pattern", pattern.name),
-                format!(
-                    "Pattern analysis shows {} code pattern is used in {:.0}% of projects",
-                    pattern.name,
-                    pattern.frequency * 100.0
+                "code" => (
+                    format!("Update boilerplate to include {} pattern", pattern.name),
+                    format!(
+                        "Pattern analysis shows {} code pattern is used in {:.0}% of projects",
+                        pattern.name,
+                        pattern.frequency * 100.0
+                    ),
+                    format!("code_{}", pattern.name),
+                    BoilerplateImprovementType::FileTemplate,
+                    false,
                 ),
-                format!("code_{}", pattern.name),
-                BoilerplateImprovementType::FileTemplate,
-                false,
-            ),
-            _ => {
-                return Err(LearningError::invalid_pattern(format!(
-                    "Unknown pattern type: {}",
-                    pattern_type
-                )))
-            }
-        };
+                _ => {
+                    return Err(LearningError::invalid_pattern(format!(
+                        "Unknown pattern type: {}",
+                        pattern_type
+                    )))
+                }
+            };
 
         // Boilerplate improvements have higher risk baseline than templates
         let risk = Self::assess_risk(pattern_type);
@@ -407,10 +418,10 @@ impl BoilerplateImprovementDetector {
     /// Assess risk level for a pattern type (boilerplate-specific)
     fn assess_risk(pattern_type: &str) -> BoilerplateRiskLevel {
         match pattern_type {
-            "naming" => BoilerplateRiskLevel::Low,      // Naming changes are low risk
+            "naming" => BoilerplateRiskLevel::Low, // Naming changes are low risk
             "architectural" => BoilerplateRiskLevel::High, // Architectural changes are high risk for boilerplates
-            "domain" => BoilerplateRiskLevel::Medium,   // Domain changes are medium risk
-            "code" => BoilerplateRiskLevel::Low,        // Code pattern changes are low risk
+            "domain" => BoilerplateRiskLevel::Medium,      // Domain changes are medium risk
+            "code" => BoilerplateRiskLevel::Low,           // Code pattern changes are low risk
             _ => BoilerplateRiskLevel::Medium,
         }
     }
@@ -421,7 +432,9 @@ pub struct BoilerplateProposalValidator;
 
 impl BoilerplateProposalValidator {
     /// Validate a boilerplate improvement proposal
-    pub fn validate(proposal: &BoilerplateImprovementProposal) -> LearningResult<BoilerplateValidationResult> {
+    pub fn validate(
+        proposal: &BoilerplateImprovementProposal,
+    ) -> LearningResult<BoilerplateValidationResult> {
         let mut issues = Vec::new();
         let mut warnings = Vec::new();
 
@@ -435,7 +448,8 @@ impl BoilerplateProposalValidator {
         // Check impact (stricter for boilerplate changes)
         if proposal.impact.risk == BoilerplateRiskLevel::Critical {
             issues.push("Critical risk improvement - requires extensive testing".to_string());
-        } else if proposal.impact.risk == BoilerplateRiskLevel::High && proposal.impact.scope > 0.3 {
+        } else if proposal.impact.risk == BoilerplateRiskLevel::High && proposal.impact.scope > 0.3
+        {
             warnings.push("High risk improvement affecting more than 30% of projects".to_string());
         }
 
@@ -472,13 +486,19 @@ impl BoilerplateProposalValidator {
     pub fn validate_syntax(proposal: &BoilerplateImprovementProposal) -> LearningResult<bool> {
         // Check that required fields are non-empty
         if proposal.id.is_empty() {
-            return Err(LearningError::invalid_pattern("Proposal ID cannot be empty"));
+            return Err(LearningError::invalid_pattern(
+                "Proposal ID cannot be empty",
+            ));
         }
         if proposal.target.is_empty() {
-            return Err(LearningError::invalid_pattern("Proposal target cannot be empty"));
+            return Err(LearningError::invalid_pattern(
+                "Proposal target cannot be empty",
+            ));
         }
         if proposal.change_description.is_empty() {
-            return Err(LearningError::invalid_pattern("Change description cannot be empty"));
+            return Err(LearningError::invalid_pattern(
+                "Change description cannot be empty",
+            ));
         }
 
         Ok(true)
@@ -522,7 +542,10 @@ impl BoilerplateImprover {
     }
 
     /// Generate improvement proposals from patterns
-    pub fn generate_proposals(&self, patterns: &[Pattern]) -> LearningResult<Vec<BoilerplateImprovementProposal>> {
+    pub fn generate_proposals(
+        &self,
+        patterns: &[Pattern],
+    ) -> LearningResult<Vec<BoilerplateImprovementProposal>> {
         // Detect improvements from patterns
         let mut proposals = BoilerplateImprovementDetector::detect_improvements(patterns)?;
 
@@ -566,7 +589,10 @@ impl BoilerplateImprover {
     }
 
     /// Get recommended proposals
-    pub fn get_recommended_proposals(&self, proposals: &[BoilerplateImprovementProposal]) -> Vec<BoilerplateImprovementProposal> {
+    pub fn get_recommended_proposals(
+        &self,
+        proposals: &[BoilerplateImprovementProposal],
+    ) -> Vec<BoilerplateImprovementProposal> {
         proposals
             .iter()
             .filter(|p| p.is_recommended())
@@ -575,7 +601,10 @@ impl BoilerplateImprover {
     }
 
     /// Get safe proposals (low risk and backward compatible)
-    pub fn get_safe_proposals(&self, proposals: &[BoilerplateImprovementProposal]) -> Vec<BoilerplateImprovementProposal> {
+    pub fn get_safe_proposals(
+        &self,
+        proposals: &[BoilerplateImprovementProposal],
+    ) -> Vec<BoilerplateImprovementProposal> {
         proposals
             .iter()
             .filter(|p| p.impact.is_safe_to_apply())
@@ -587,6 +616,7 @@ impl BoilerplateImprover {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::core::WorkspaceType;
 
     #[test]
     fn test_boilerplate_impact_assessment_creation() {
@@ -652,7 +682,10 @@ mod tests {
         );
 
         assert_eq!(proposal.id, "test_boil_imp_1");
-        assert_eq!(proposal.improvement_type, BoilerplateImprovementType::FolderStructure);
+        assert_eq!(
+            proposal.improvement_type,
+            BoilerplateImprovementType::FolderStructure
+        );
         assert!(proposal.is_high_confidence());
         assert!(proposal.is_recommended());
     }
@@ -726,6 +759,9 @@ mod tests {
         let identity = WorkspaceIdentity::personal("test-workspace");
         let improver = BoilerplateImprover::new(identity);
         // Just verify it creates without error
-        assert_eq!(improver.workspace_identity.workspace_type, "personal");
+        assert_eq!(
+            improver.workspace_identity.workspace_type,
+            WorkspaceType::Personal
+        );
     }
 }

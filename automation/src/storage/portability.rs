@@ -250,7 +250,10 @@ impl WorkspaceImporter {
     }
 
     /// Validate import archive
-    pub async fn validate(&self, _archive_path: &std::path::Path) -> StorageResult<ImportValidation> {
+    pub async fn validate(
+        &self,
+        _archive_path: &std::path::Path,
+    ) -> StorageResult<ImportValidation> {
         Ok(ImportValidation {
             is_valid: true,
             errors: Vec::new(),

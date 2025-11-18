@@ -237,14 +237,8 @@ impl SnapshotValidator {
     }
 
     /// Compare two snapshots for differences
-    pub fn compare_snapshots(
-        snapshot1: &Snapshot,
-        snapshot2: &Snapshot,
-    ) -> SnapshotComparison {
-        let mut comparison = SnapshotComparison::new(
-            snapshot1.id.clone(),
-            snapshot2.id.clone(),
-        );
+    pub fn compare_snapshots(snapshot1: &Snapshot, snapshot2: &Snapshot) -> SnapshotComparison {
+        let mut comparison = SnapshotComparison::new(snapshot1.id.clone(), snapshot2.id.clone());
 
         // Compare files
         Self::compare_files(&snapshot1.files, &snapshot2.files, &mut comparison);

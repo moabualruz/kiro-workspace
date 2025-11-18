@@ -1,9 +1,9 @@
-use std::path::{Path, PathBuf};
-use anyhow::Result;
 use super::cache::StandardsCache;
-use super::parser::StandardsParser;
 use super::fallback::FallbackProvider;
-use super::types::{NamingConventions, FolderStructures, CodingStandards, TemplateConventions};
+use super::parser::StandardsParser;
+use super::types::{CodingStandards, FolderStructures, NamingConventions, TemplateConventions};
+use anyhow::Result;
+use std::path::{Path, PathBuf};
 
 /// Loads and manages workspace standards dynamically
 pub struct WorkspaceStandardsLoader {
@@ -28,32 +28,45 @@ impl WorkspaceStandardsLoader {
         }
 
         // Try to load from style-guides directory
-        let style_guide_path = self.workspace_root.join("style-guides").join(format!("{}.md", language));
+        let style_guide_path = self
+            .workspace_root
+            .join("style-guides")
+            .join(format!("{}.md", language));
 
         if style_guide_path.exists() {
             let content = std::fs::read_to_string(&style_guide_path)?;
             let conventions = StandardsParser::parse_naming_conventions(&content, language)?;
-            self.cache.set_naming(language.to_string(), conventions.clone());
+            self.cache
+                .set_naming(language.to_string(), conventions.clone());
             return Ok(conventions);
         }
 
         // Try file-naming.md for general patterns
-        let file_naming_path = self.workspace_root.join("style-guides").join("file-naming.md");
+        let file_naming_path = self
+            .workspace_root
+            .join("style-guides")
+            .join("file-naming.md");
         if file_naming_path.exists() {
             let content = std::fs::read_to_string(&file_naming_path)?;
             let conventions = StandardsParser::parse_naming_conventions(&content, language)?;
-            self.cache.set_naming(language.to_string(), conventions.clone());
+            self.cache
+                .set_naming(language.to_string(), conventions.clone());
             return Ok(conventions);
         }
 
         // Return fallback defaults if no standards file found
         let conventions = FallbackProvider::default_naming_conventions(language);
-        self.cache.set_naming(language.to_string(), conventions.clone());
+        self.cache
+            .set_naming(language.to_string(), conventions.clone());
         Ok(conventions)
     }
 
     /// Load folder structures for a language and optional framework
-    pub fn load_folder_structures(&self, language: &str, framework: Option<&str>) -> Result<FolderStructures> {
+    pub fn load_folder_structures(
+        &self,
+        language: &str,
+        framework: Option<&str>,
+    ) -> Result<FolderStructures> {
         let cache_key = if let Some(fw) = framework {
             format!("{}-{}", language, fw)
         } else {
@@ -75,7 +88,8 @@ impl WorkspaceStandardsLoader {
 
             if project_structure_path.exists() {
                 let content = std::fs::read_to_string(&project_structure_path)?;
-                let structures = StandardsParser::parse_folder_structures(&content, language, Some(fw))?;
+                let structures =
+                    StandardsParser::parse_folder_structures(&content, language, Some(fw))?;
                 self.cache.set_folders(cache_key, structures.clone());
                 return Ok(structures);
             }
@@ -90,7 +104,8 @@ impl WorkspaceStandardsLoader {
 
         if project_structure_path.exists() {
             let content = std::fs::read_to_string(&project_structure_path)?;
-            let structures = StandardsParser::parse_folder_structures(&content, language, framework)?;
+            let structures =
+                StandardsParser::parse_folder_structures(&content, language, framework)?;
             self.cache.set_folders(cache_key, structures.clone());
             return Ok(structures);
         }
@@ -109,27 +124,36 @@ impl WorkspaceStandardsLoader {
         }
 
         // Try to load from style-guides directory
-        let style_guide_path = self.workspace_root.join("style-guides").join(format!("{}.md", language));
+        let style_guide_path = self
+            .workspace_root
+            .join("style-guides")
+            .join(format!("{}.md", language));
 
         if style_guide_path.exists() {
             let content = std::fs::read_to_string(&style_guide_path)?;
             let standards = StandardsParser::parse_coding_standards(&content, language)?;
-            self.cache.set_standards(language.to_string(), standards.clone());
+            self.cache
+                .set_standards(language.to_string(), standards.clone());
             return Ok(standards);
         }
 
         // Try CODING-STANDARDS.md
-        let coding_standards_path = self.workspace_root.join("style-guides").join("CODING-STANDARDS.md");
+        let coding_standards_path = self
+            .workspace_root
+            .join("style-guides")
+            .join("CODING-STANDARDS.md");
         if coding_standards_path.exists() {
             let content = std::fs::read_to_string(&coding_standards_path)?;
             let standards = StandardsParser::parse_coding_standards(&content, language)?;
-            self.cache.set_standards(language.to_string(), standards.clone());
+            self.cache
+                .set_standards(language.to_string(), standards.clone());
             return Ok(standards);
         }
 
         // Return fallback defaults if no standards file found
         let standards = FallbackProvider::default_coding_standards(language);
-        self.cache.set_standards(language.to_string(), standards.clone());
+        self.cache
+            .set_standards(language.to_string(), standards.clone());
         Ok(standards)
     }
 
@@ -189,7 +213,10 @@ impl WorkspaceStandardsLoader {
         let languages = vec!["typescript", "rust", "python", "kotlin", "go", "java"];
         for language in languages {
             if let Err(e) = self.load_naming_conventions(language) {
-                issues.push(format!("Failed to load naming conventions for {}: {}", language, e));
+                issues.push(format!(
+                    "Failed to load naming conventions for {}: {}",
+                    language, e
+                ));
             }
         }
 

@@ -3,12 +3,12 @@
 //! Provides boilerplate schema, validation, loading, and application capabilities.
 //! Supports versioning, inheritance, and deterministic project generation.
 
+use crate::generation::renderer::TemplateRenderer;
+use crate::generation::template::TemplateContext;
+use crate::generation::{GenerationError, GenerationResult};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::Path;
-use crate::generation::{GenerationError, GenerationResult};
-use crate::generation::template::TemplateContext;
-use crate::generation::renderer::TemplateRenderer;
 
 /// Boilerplate metadata and schema
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -88,8 +88,13 @@ impl BoilerplateFile {
     }
 
     /// Add optional placeholder with default
-    pub fn with_optional_placeholder(mut self, placeholder: impl Into<String>, default: impl Into<String>) -> Self {
-        self.optional_placeholders.insert(placeholder.into(), default.into());
+    pub fn with_optional_placeholder(
+        mut self,
+        placeholder: impl Into<String>,
+        default: impl Into<String>,
+    ) -> Self {
+        self.optional_placeholders
+            .insert(placeholder.into(), default.into());
         self
     }
 
@@ -102,7 +107,7 @@ impl BoilerplateFile {
         if self.is_template {
             // Extract placeholders from content
             let content_placeholders = extract_placeholders(&self.content);
-            
+
             // Check that all required placeholders are in content
             for required in &self.required_placeholders {
                 if !content_placeholders.contains(required) {
@@ -227,15 +232,21 @@ impl Boilerplate {
     /// Validate boilerplate
     pub fn validate(&self) -> GenerationResult<()> {
         if self.name.is_empty() {
-            return Err(GenerationError::boilerplate("Boilerplate name cannot be empty"));
+            return Err(GenerationError::boilerplate(
+                "Boilerplate name cannot be empty",
+            ));
         }
 
         if self.version.is_empty() {
-            return Err(GenerationError::boilerplate("Boilerplate version cannot be empty"));
+            return Err(GenerationError::boilerplate(
+                "Boilerplate version cannot be empty",
+            ));
         }
 
         if self.boilerplate_type.is_empty() {
-            return Err(GenerationError::boilerplate("Boilerplate type cannot be empty"));
+            return Err(GenerationError::boilerplate(
+                "Boilerplate type cannot be empty",
+            ));
         }
 
         // Validate semantic versioning format
@@ -305,11 +316,9 @@ impl BoilerplateApplier {
 
         // Create project directory if it doesn't exist
         if !project_dir.exists() {
-            std::fs::create_dir_all(project_dir)
-                .map_err(|e| GenerationError::io_error(format!(
-                    "Failed to create project directory: {}",
-                    e
-                )))?;
+            std::fs::create_dir_all(project_dir).map_err(|e| {
+                GenerationError::io_error(format!("Failed to create project directory: {}", e))
+            })?;
         }
 
         let mut result = BoilerplateApplicationResult {
@@ -327,7 +336,9 @@ impl BoilerplateApplier {
                     result.files_created.push(file_path);
                 }
                 Err(e) => {
-                    result.errors.push(format!("Failed to apply file {}: {}", file.path, e));
+                    result
+                        .errors
+                        .push(format!("Failed to apply file {}: {}", file.path, e));
                 }
             }
         }
@@ -354,11 +365,9 @@ impl BoilerplateApplier {
         // Create parent directories if needed
         if let Some(parent) = file_path.parent() {
             if !parent.exists() {
-                std::fs::create_dir_all(parent)
-                    .map_err(|e| GenerationError::io_error(format!(
-                        "Failed to create directory: {}",
-                        e
-                    )))?;
+                std::fs::create_dir_all(parent).map_err(|e| {
+                    GenerationError::io_error(format!("Failed to create directory: {}", e))
+                })?;
             }
         }
 
@@ -380,11 +389,9 @@ impl BoilerplateApplier {
         };
 
         // Write file
-        std::fs::write(&file_path, &content)
-            .map_err(|e| GenerationError::io_error(format!(
-                "Failed to write file {}: {}",
-                file.path, e
-            )))?;
+        std::fs::write(&file_path, &content).map_err(|e| {
+            GenerationError::io_error(format!("Failed to write file {}: {}", file.path, e))
+        })?;
 
         Ok(file.path.clone())
     }
@@ -460,14 +467,8 @@ fn is_version_lte(version1: &str, version2: &str) -> bool {
 /// Compare two semantic versions
 /// Returns: 1 if v1 > v2, -1 if v1 < v2, 0 if equal
 fn compare_versions(v1: &str, v2: &str) -> i32 {
-    let parts1: Vec<u32> = v1
-        .split('.')
-        .filter_map(|p| p.parse().ok())
-        .collect();
-    let parts2: Vec<u32> = v2
-        .split('.')
-        .filter_map(|p| p.parse().ok())
-        .collect();
+    let parts1: Vec<u32> = v1.split('.').filter_map(|p| p.parse().ok()).collect();
+    let parts2: Vec<u32> = v2.split('.').filter_map(|p| p.parse().ok()).collect();
 
     for i in 0..3 {
         let p1 = parts1.get(i).copied().unwrap_or(0);
@@ -500,9 +501,11 @@ mod tests {
         let file = BoilerplateFile::new("src/main.rs", "fn main() {}")
             .as_template()
             .with_required_placeholder("project_name");
-        
+
         assert!(file.is_template);
-        assert!(file.required_placeholders.contains(&"project_name".to_string()));
+        assert!(file
+            .required_placeholders
+            .contains(&"project_name".to_string()));
     }
 
     #[test]

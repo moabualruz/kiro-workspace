@@ -10,10 +10,10 @@
 #[cfg(test)]
 mod correction_propagation_integration_tests {
     use workspace_tools::workflow::{
-        IssueCategory, IssueSeverity, ResolutionStatus, PropagationStatus, Issue, IssueTracker,
-        SourceType, SourceIdentification, SourceIdentificationEngine, TemplateInfo,
-        BoilerplateInfo, CorrectionSourceType, CorrectionSource, Correction, PropagationTarget,
-        CorrectionPropagationManager,
+        BoilerplateInfo, Correction, CorrectionPropagationManager, CorrectionSource,
+        CorrectionSourceType, Issue, IssueCategory, IssueSeverity, IssueTracker, PropagationStatus,
+        PropagationTarget, ResolutionStatus, SourceIdentification, SourceIdentificationEngine,
+        SourceType, TemplateInfo,
     };
 
     /// Test complete issue detection and tracking workflow
@@ -120,8 +120,8 @@ mod correction_propagation_integration_tests {
         engine.register_template(template);
 
         // Identify source for a code pattern
-        let code_pattern = "async getUser(id: string) { return this.userService.findById(id); }"
-            .to_string();
+        let code_pattern =
+            "async getUser(id: string) { return this.userService.findById(id); }".to_string();
         let result = engine.identify_source(
             "issue-001".to_string(),
             code_pattern,
@@ -166,7 +166,10 @@ mod correction_propagation_integration_tests {
         let candidates = engine.get_candidates(code_pattern);
 
         assert!(!candidates.is_empty());
-        assert_eq!(candidates[0].source_path, "templates/nestjs-controller.template.ts");
+        assert_eq!(
+            candidates[0].source_path,
+            "templates/nestjs-controller.template.ts"
+        );
     }
 
     /// Test correction propagation workflow
@@ -472,7 +475,10 @@ mod correction_propagation_integration_tests {
         // Verify status updated
         let updated_issue = tracker.get_issue(&issue_id).unwrap();
         assert_eq!(updated_issue.resolution_status, ResolutionStatus::Resolved);
-        assert_eq!(updated_issue.propagation_status, PropagationStatus::Complete);
+        assert_eq!(
+            updated_issue.propagation_status,
+            PropagationStatus::Complete
+        );
     }
 
     /// Test high confidence source identification
@@ -553,4 +559,3 @@ mod correction_propagation_integration_tests {
         assert!(success_rate > 0.5 && success_rate < 1.0);
     }
 }
-

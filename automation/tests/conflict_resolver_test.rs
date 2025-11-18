@@ -23,20 +23,14 @@ fn test_conflict_resolution_strategy_as_str() {
         ConflictResolutionStrategy::FirstMatch.as_str(),
         "first_match"
     );
-    assert_eq!(
-        ConflictResolutionStrategy::DeepMerge.as_str(),
-        "deep_merge"
-    );
+    assert_eq!(ConflictResolutionStrategy::DeepMerge.as_str(), "deep_merge");
     assert_eq!(ConflictResolutionStrategy::Manual.as_str(), "manual");
 }
 
 #[test]
 fn test_conflict_resolution_rule_creation() {
-    let rule = ConflictResolutionRule::new(
-        "json_files",
-        ".json",
-        ConflictResolutionStrategy::DeepMerge,
-    );
+    let rule =
+        ConflictResolutionRule::new("json_files", ".json", ConflictResolutionStrategy::DeepMerge);
 
     assert_eq!(rule.name, "json_files");
     assert_eq!(rule.pattern, ".json");
@@ -45,11 +39,8 @@ fn test_conflict_resolution_rule_creation() {
 
 #[test]
 fn test_conflict_resolution_rule_matching() {
-    let rule = ConflictResolutionRule::new(
-        "json_files",
-        ".json",
-        ConflictResolutionStrategy::DeepMerge,
-    );
+    let rule =
+        ConflictResolutionRule::new("json_files", ".json", ConflictResolutionStrategy::DeepMerge);
 
     assert!(rule.matches("config.json"));
     assert!(rule.matches("package.json"));
@@ -60,23 +51,26 @@ fn test_conflict_resolution_rule_matching() {
 #[test]
 fn test_conflict_resolver_creation() {
     let resolver = ConflictResolver::new(ConflictResolutionStrategy::FirstMatch);
-    assert_eq!(resolver.default_strategy, ConflictResolutionStrategy::FirstMatch);
+    assert_eq!(
+        resolver.default_strategy,
+        ConflictResolutionStrategy::FirstMatch
+    );
 }
 
 #[test]
 fn test_conflict_resolver_default() {
     let resolver = ConflictResolver::default();
-    assert_eq!(resolver.default_strategy, ConflictResolutionStrategy::FirstMatch);
+    assert_eq!(
+        resolver.default_strategy,
+        ConflictResolutionStrategy::FirstMatch
+    );
 }
 
 #[test]
 fn test_conflict_resolver_add_rule() {
     let mut resolver = ConflictResolver::new(ConflictResolutionStrategy::FirstMatch);
-    let rule = ConflictResolutionRule::new(
-        "json_files",
-        ".json",
-        ConflictResolutionStrategy::DeepMerge,
-    );
+    let rule =
+        ConflictResolutionRule::new("json_files", ".json", ConflictResolutionStrategy::DeepMerge);
 
     resolver.add_rule(rule);
     // Verify rule was added (indirectly through resolution)

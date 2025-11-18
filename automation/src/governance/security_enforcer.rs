@@ -6,9 +6,9 @@
 use super::security::*;
 use crate::governance::GovernanceError;
 use chrono::Utc;
+use parking_lot::RwLock;
 use std::collections::HashMap;
 use std::sync::Arc;
-use parking_lot::RwLock;
 use uuid::Uuid;
 
 /// Security enforcer that validates operations against security constraints
@@ -34,7 +34,10 @@ impl SecurityEnforcer {
     }
 
     /// Register a security constraint
-    pub fn register_constraint(&self, constraint: SecurityConstraint) -> Result<(), GovernanceError> {
+    pub fn register_constraint(
+        &self,
+        constraint: SecurityConstraint,
+    ) -> Result<(), GovernanceError> {
         let mut constraints = self.constraints.write();
         constraints.insert(constraint.id.clone(), constraint);
         self.invalidate_cache();
@@ -42,7 +45,10 @@ impl SecurityEnforcer {
     }
 
     /// Register multiple security constraints
-    pub fn register_constraints(&self, constraints: Vec<SecurityConstraint>) -> Result<(), GovernanceError> {
+    pub fn register_constraints(
+        &self,
+        constraints: Vec<SecurityConstraint>,
+    ) -> Result<(), GovernanceError> {
         for constraint in constraints {
             self.register_constraint(constraint)?;
         }
@@ -62,7 +68,10 @@ impl SecurityEnforcer {
     }
 
     /// Find constraints matching criteria
-    pub fn find_constraints(&self, criteria: ConstraintCriteria) -> Result<Vec<SecurityConstraint>, GovernanceError> {
+    pub fn find_constraints(
+        &self,
+        criteria: ConstraintCriteria,
+    ) -> Result<Vec<SecurityConstraint>, GovernanceError> {
         let constraints = self.constraints.read();
         let mut results = Vec::new();
 
@@ -86,7 +95,10 @@ impl SecurityEnforcer {
             if let Some(ref search) = criteria.search {
                 let search_lower = search.to_lowercase();
                 if !constraint.name.to_lowercase().contains(&search_lower)
-                    && !constraint.description.to_lowercase().contains(&search_lower)
+                    && !constraint
+                        .description
+                        .to_lowercase()
+                        .contains(&search_lower)
                 {
                     continue;
                 }
@@ -99,7 +111,10 @@ impl SecurityEnforcer {
     }
 
     /// Get constraints for a specific context
-    pub fn get_constraints_for_context(&self, context: &SecurityContext) -> Result<Vec<SecurityConstraint>, GovernanceError> {
+    pub fn get_constraints_for_context(
+        &self,
+        context: &SecurityContext,
+    ) -> Result<Vec<SecurityConstraint>, GovernanceError> {
         let constraints = self.constraints.read();
         let mut results = Vec::new();
 
@@ -151,9 +166,15 @@ impl SecurityEnforcer {
                                     column: None,
                                     entity: context.entity.clone(),
                                 },
-                                description: format!("Security constraint violated: {}", constraint.name),
+                                description: format!(
+                                    "Security constraint violated: {}",
+                                    constraint.name
+                                ),
                                 evidence: format!("Operation: {}", context.operation),
-                                impact: format!("Operation blocked by constraint: {}", constraint.name),
+                                impact: format!(
+                                    "Operation blocked by constraint: {}",
+                                    constraint.name
+                                ),
                                 remediation: constraint.enforcement.remediation.clone(),
                                 detected_at: Utc::now(),
                             };
@@ -237,8 +258,14 @@ impl SecurityEnforcer {
                     column: None,
                     entity: context.entity.clone(),
                 },
-                description: format!("Role '{}' not authorized for operation '{}'", context.role, context.operation),
-                evidence: format!("Actor: {}, Role: {}, Operation: {}", context.actor, context.role, context.operation),
+                description: format!(
+                    "Role '{}' not authorized for operation '{}'",
+                    context.role, context.operation
+                ),
+                evidence: format!(
+                    "Actor: {}, Role: {}, Operation: {}",
+                    context.actor, context.role, context.operation
+                ),
                 impact: "Access denied".to_string(),
                 remediation: "Contact administrator to request access".to_string(),
                 detected_at: Utc::now(),
@@ -376,7 +403,12 @@ impl SecurityEnforcer {
         let security_score = if total_violations == 0 {
             100.0
         } else {
-            100.0 - (critical as f64 * 10.0 + high as f64 * 5.0 + medium as f64 * 2.0 + low as f64 * 1.0).min(100.0)
+            100.0
+                - (critical as f64 * 10.0
+                    + high as f64 * 5.0
+                    + medium as f64 * 2.0
+                    + low as f64 * 1.0)
+                    .min(100.0)
         };
         let violation_rate = (total_violations as f64 / 1000.0) * 1000.0;
 
@@ -425,13 +457,24 @@ impl SecurityEnforcer {
     /// Get security events for a specific actor
     pub fn get_events_for_actor(&self, actor: &str) -> Result<Vec<SecurityEvent>, GovernanceError> {
         let events = self.events.read();
-        Ok(events.iter().filter(|e| e.actor == actor).cloned().collect())
+        Ok(events
+            .iter()
+            .filter(|e| e.actor == actor)
+            .cloned()
+            .collect())
     }
 
     /// Get security events for a specific operation
-    pub fn get_events_for_operation(&self, operation: &str) -> Result<Vec<SecurityEvent>, GovernanceError> {
+    pub fn get_events_for_operation(
+        &self,
+        operation: &str,
+    ) -> Result<Vec<SecurityEvent>, GovernanceError> {
         let events = self.events.read();
-        Ok(events.iter().filter(|e| e.operation == operation).cloned().collect())
+        Ok(events
+            .iter()
+            .filter(|e| e.operation == operation)
+            .cloned()
+            .collect())
     }
 
     /// Clear security events (for testing)
@@ -450,7 +493,11 @@ impl SecurityEnforcer {
     // Private helper methods
 
     /// Check if a constraint applies to a context
-    fn applies_to_context(&self, constraint: &SecurityConstraint, context: &SecurityContext) -> bool {
+    fn applies_to_context(
+        &self,
+        constraint: &SecurityConstraint,
+        context: &SecurityContext,
+    ) -> bool {
         match &constraint.scope.applies_to {
             ScopeTarget::Global => true,
             ScopeTarget::SpecificProjects(projects) => {
@@ -467,14 +514,16 @@ impl SecurityEnforcer {
                     false
                 }
             }
-            ScopeTarget::SpecificOperations(operations) => {
-                operations.contains(&context.operation)
-            }
+            ScopeTarget::SpecificOperations(operations) => operations.contains(&context.operation),
         }
     }
 
     /// Evaluate a security rule
-    fn evaluate_rule(&self, rule: &SecurityRule, context: &SecurityContext) -> Result<bool, GovernanceError> {
+    fn evaluate_rule(
+        &self,
+        rule: &SecurityRule,
+        context: &SecurityContext,
+    ) -> Result<bool, GovernanceError> {
         let field_value = self.get_context_field(context, &rule.condition.field)?;
 
         let matches = match rule.condition.operator {
@@ -501,7 +550,11 @@ impl SecurityEnforcer {
     }
 
     /// Get a field value from context
-    fn get_context_field(&self, context: &SecurityContext, field: &str) -> Result<String, GovernanceError> {
+    fn get_context_field(
+        &self,
+        context: &SecurityContext,
+        field: &str,
+    ) -> Result<String, GovernanceError> {
         match field {
             "operation" => Ok(context.operation.clone()),
             "actor" => Ok(context.actor.clone()),
@@ -513,7 +566,10 @@ impl SecurityEnforcer {
     }
 
     /// Get allowed roles for an operation
-    fn get_allowed_roles_for_operation(&self, _operation: &str) -> Result<Vec<String>, GovernanceError> {
+    fn get_allowed_roles_for_operation(
+        &self,
+        _operation: &str,
+    ) -> Result<Vec<String>, GovernanceError> {
         // Default roles that can perform most operations
         Ok(vec![
             "administrator".to_string(),
@@ -523,7 +579,11 @@ impl SecurityEnforcer {
     }
 
     /// Check if a resource is allowed
-    fn is_resource_allowed(&self, resource: &str, _context: &SecurityContext) -> Result<bool, GovernanceError> {
+    fn is_resource_allowed(
+        &self,
+        resource: &str,
+        _context: &SecurityContext,
+    ) -> Result<bool, GovernanceError> {
         // Check if resource is within workspace boundaries
         // Resources should be under /projects/, /shared/, /templates/, etc.
         let allowed_prefixes = vec![
@@ -535,7 +595,9 @@ impl SecurityEnforcer {
             ".kiro/",
         ];
 
-        Ok(allowed_prefixes.iter().any(|prefix| resource.starts_with(prefix)))
+        Ok(allowed_prefixes
+            .iter()
+            .any(|prefix| resource.starts_with(prefix)))
     }
 }
 
@@ -675,25 +737,23 @@ mod tests {
     #[test]
     fn test_calculate_metrics() {
         let result = SecurityValidationResult {
-            violations: vec![
-                SecurityViolation {
-                    id: "sv-001".to_string(),
-                    constraint_id: "sc-001".to_string(),
-                    violation_type: "test".to_string(),
-                    severity: SecuritySeverity::Critical,
-                    location: ViolationLocation {
-                        file: "test.rs".to_string(),
-                        line: None,
-                        column: None,
-                        entity: None,
-                    },
-                    description: "test".to_string(),
-                    evidence: "test".to_string(),
-                    impact: "test".to_string(),
-                    remediation: "test".to_string(),
-                    detected_at: Utc::now(),
+            violations: vec![SecurityViolation {
+                id: "sv-001".to_string(),
+                constraint_id: "sc-001".to_string(),
+                violation_type: "test".to_string(),
+                severity: SecuritySeverity::Critical,
+                location: ViolationLocation {
+                    file: "test.rs".to_string(),
+                    line: None,
+                    column: None,
+                    entity: None,
                 },
-            ],
+                description: "test".to_string(),
+                evidence: "test".to_string(),
+                impact: "test".to_string(),
+                remediation: "test".to_string(),
+                detected_at: Utc::now(),
+            }],
             warnings: vec![],
             passed: false,
             timestamp: Utc::now(),

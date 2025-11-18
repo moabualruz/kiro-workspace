@@ -7,18 +7,17 @@
 //! - Context loading and application
 //! - Requirements 20, 68, 69
 
-use workspace_tools::workflow::{
-    ProtocolMessage, ProtocolMessageType, WorkflowPhase, AIPayload, AutomationPayload,
-    MessageConstraints, MessageValidator, MessageRouter, MessageMetadata,
-    Disagreement, DisagreementDetector, DisagreementResolver, DisagreementType, Authority,
-    DisagreementApprovalRequest, DisagreementLogger,
-    ContextType, ContextLoader, ContextValidator, ContextApplier,
-    FileSystemContextLoader, DefaultContextValidator, DefaultContextApplier,
-    context::WorkflowContext as ContextWorkflowContext,
-};
 use serde_json::json;
 use std::fs;
 use tempfile::TempDir;
+use workspace_tools::workflow::{
+    context::WorkflowContext as ContextWorkflowContext, AIPayload, Authority, AutomationPayload,
+    ContextApplier, ContextLoader, ContextType, ContextValidator, DefaultContextApplier,
+    DefaultContextValidator, Disagreement, DisagreementApprovalRequest, DisagreementDetector,
+    DisagreementLogger, DisagreementResolver, DisagreementType, FileSystemContextLoader,
+    MessageConstraints, MessageMetadata, MessageRouter, MessageValidator, ProtocolMessage,
+    ProtocolMessageType, WorkflowPhase,
+};
 
 // ============================================================================
 // MESSAGE PROTOCOL TESTS
@@ -55,7 +54,10 @@ fn test_ai_to_automation_message_protocol() {
 
     // Verify payload
     if let Some(payload) = &message.ai_payload {
-        assert_eq!(payload.intent, Some("Add User entity with authentication".to_string()));
+        assert_eq!(
+            payload.intent,
+            Some("Add User entity with authentication".to_string())
+        );
         assert_eq!(payload.confidence, Some(0.95));
         assert_eq!(payload.assumptions.as_ref().unwrap().len(), 2);
     }
@@ -223,16 +225,29 @@ fn test_phase_handoff_analysis_to_clarification() {
     clarification_message.metadata.correlation_id = correlation_id.clone();
 
     if let Some(ref mut payload) = clarification_message.automation_payload {
-        payload.clarification_answers = Some(vec![
-            ("Should User have a phone number field?".to_string(), "No, email only".to_string()),
-            ("Should User support multiple email addresses?".to_string(), "No, one email per user".to_string()),
-        ].into_iter().collect());
+        payload.clarification_answers = Some(
+            vec![
+                (
+                    "Should User have a phone number field?".to_string(),
+                    "No, email only".to_string(),
+                ),
+                (
+                    "Should User support multiple email addresses?".to_string(),
+                    "No, one email per user".to_string(),
+                ),
+            ]
+            .into_iter()
+            .collect(),
+        );
     }
 
     // Verify phase transition
     assert_eq!(analysis_message.phase, WorkflowPhase::Analysis);
     assert_eq!(clarification_message.phase, WorkflowPhase::Clarification);
-    assert_eq!(analysis_message.metadata.correlation_id, clarification_message.metadata.correlation_id);
+    assert_eq!(
+        analysis_message.metadata.correlation_id,
+        clarification_message.metadata.correlation_id
+    );
 }
 
 /// Test Clarification → Refinement phase handoff
@@ -249,9 +264,14 @@ fn test_phase_handoff_clarification_to_refinement() {
     let correlation_id = clarification_message.metadata.correlation_id.clone();
 
     if let Some(ref mut payload) = clarification_message.automation_payload {
-        payload.clarification_answers = Some(vec![
-            ("Should User have a phone number field?".to_string(), "No".to_string()),
-        ].into_iter().collect());
+        payload.clarification_answers = Some(
+            vec![(
+                "Should User have a phone number field?".to_string(),
+                "No".to_string(),
+            )]
+            .into_iter()
+            .collect(),
+        );
     }
 
     // AI refines understanding based on answers
@@ -265,7 +285,8 @@ fn test_phase_handoff_clarification_to_refinement() {
     refinement_message.metadata.correlation_id = correlation_id.clone();
 
     if let Some(ref mut payload) = refinement_message.ai_payload {
-        payload.domain_logic = Some("User has email (unique), password, created_at, updated_at".to_string());
+        payload.domain_logic =
+            Some("User has email (unique), password, created_at, updated_at".to_string());
         payload.confidence = Some(0.98);
         payload.assumptions = Some(vec![
             "Email is unique identifier".to_string(),
@@ -276,7 +297,10 @@ fn test_phase_handoff_clarification_to_refinement() {
     // Verify phase transition
     assert_eq!(clarification_message.phase, WorkflowPhase::Clarification);
     assert_eq!(refinement_message.phase, WorkflowPhase::Refinement);
-    assert_eq!(clarification_message.metadata.correlation_id, refinement_message.metadata.correlation_id);
+    assert_eq!(
+        clarification_message.metadata.correlation_id,
+        refinement_message.metadata.correlation_id
+    );
 }
 
 /// Test Refinement → Generation phase handoff
@@ -351,12 +375,8 @@ fn test_phase_handoff_generation_to_validation() {
 
     if let Some(ref mut payload) = validation_message.ai_payload {
         payload.validation_errors = Some(vec![]);
-        payload.validation_warnings = Some(vec![
-            "Consider adding password field".to_string(),
-        ]);
-        payload.recommendations = Some(vec![
-            "Add password field for authentication".to_string(),
-        ]);
+        payload.validation_warnings = Some(vec!["Consider adding password field".to_string()]);
+        payload.recommendations = Some(vec!["Add password field for authentication".to_string()]);
     }
 
     // Verify phase transition
@@ -398,7 +418,10 @@ fn test_disagreement_detection_in_protocol() {
 
     // Should detect workspace rule violation
     assert!(!disagreements.is_empty());
-    assert_eq!(disagreements[0].disagreement_type, DisagreementType::WorkspaceRuleViolation);
+    assert_eq!(
+        disagreements[0].disagreement_type,
+        DisagreementType::WorkspaceRuleViolation
+    );
 }
 
 /// Test disagreement resolution with authority model
@@ -421,7 +444,11 @@ fn test_disagreement_resolution_with_authority() {
     assert_eq!(disagreement.authority, Authority::Automation);
     assert!(disagreement.is_resolved());
     assert!(disagreement.resolution.is_some());
-    assert!(disagreement.resolution.as_ref().unwrap().contains("Automation wins"));
+    assert!(disagreement
+        .resolution
+        .as_ref()
+        .unwrap()
+        .contains("Automation wins"));
 }
 
 /// Test disagreement resolution for domain logic
@@ -443,7 +470,11 @@ fn test_disagreement_resolution_domain_logic() {
     assert!(resolved);
     assert_eq!(disagreement.authority, Authority::AI);
     assert!(disagreement.is_resolved());
-    assert!(disagreement.resolution.as_ref().unwrap().contains("AI wins"));
+    assert!(disagreement
+        .resolution
+        .as_ref()
+        .unwrap()
+        .contains("AI wins"));
 }
 
 /// Test disagreement requiring human approval
@@ -486,7 +517,10 @@ fn test_disagreement_approval_workflow() {
         "Email is unique identifier".to_string(),
         "Email is not unique".to_string(),
         "Email is unique identifier".to_string(),
-        vec!["architect@example.com".to_string(), "developer@example.com".to_string()],
+        vec![
+            "architect@example.com".to_string(),
+            "developer@example.com".to_string(),
+        ],
     );
 
     // Verify initial state
@@ -494,7 +528,10 @@ fn test_disagreement_approval_workflow() {
     assert_eq!(approval_request.pending_approvers().len(), 2);
 
     // Architect approves
-    approval_request.approve("architect@example.com".to_string(), Some("Agreed".to_string()));
+    approval_request.approve(
+        "architect@example.com".to_string(),
+        Some("Agreed".to_string()),
+    );
     assert!(!approval_request.all_approved);
     assert_eq!(approval_request.pending_approvers().len(), 1);
 
@@ -534,7 +571,9 @@ fn test_context_loading_during_workflow() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context directory structure
-    let business_dir = temp_dir.path().join(".kiro/specs/project-1/context/business");
+    let business_dir = temp_dir
+        .path()
+        .join(".kiro/specs/project-1/context/business");
     let domain_dir = temp_dir.path().join(".kiro/specs/project-1/context/domain");
     fs::create_dir_all(&business_dir).unwrap();
     fs::create_dir_all(&domain_dir).unwrap();
@@ -543,12 +582,14 @@ fn test_context_loading_during_workflow() {
     fs::write(
         business_dir.join("requirements.md"),
         "# Business Requirements\n\nUser authentication is required",
-    ).unwrap();
+    )
+    .unwrap();
 
     fs::write(
         domain_dir.join("glossary.md"),
         "# Domain Glossary\n\nUser: A person using the system",
-    ).unwrap();
+    )
+    .unwrap();
 
     // Load context
     let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
@@ -571,16 +612,21 @@ fn test_context_validation_during_workflow() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir.path().join(".kiro/specs/project-1/context/business");
+    let business_dir = temp_dir
+        .path()
+        .join(".kiro/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
         "# Business Requirements\n\nUser authentication is required",
-    ).unwrap();
+    )
+    .unwrap();
 
     // Load and validate
     let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
-    let items = loader.load_context("project-1", &ContextType::Business).unwrap();
+    let items = loader
+        .load_context("project-1", &ContextType::Business)
+        .unwrap();
 
     let validator = DefaultContextValidator::default();
     let result = validator.validate(&items);
@@ -596,19 +642,23 @@ fn test_context_application_to_workflow_state() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create context
-    let business_dir = temp_dir.path().join(".kiro/specs/project-1/context/business");
+    let business_dir = temp_dir
+        .path()
+        .join(".kiro/specs/project-1/context/business");
     fs::create_dir_all(&business_dir).unwrap();
     fs::write(
         business_dir.join("requirements.md"),
         "# Business Requirements\n\nUser authentication is required",
-    ).unwrap();
+    )
+    .unwrap();
 
     // Load context
     let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Create workflow context
-    let mut workflow_context = ContextWorkflowContext::new("project-1".to_string(), "analysis".to_string());
+    let mut workflow_context =
+        ContextWorkflowContext::new("project-1".to_string(), "analysis".to_string());
     for (context_type, items) in all_context {
         for item in items {
             workflow_context.add_item(context_type.clone(), item);
@@ -729,15 +779,13 @@ fn test_workflow_with_disagreement_detection_and_resolution() {
 
     if let Some(ref mut payload) = analysis_msg.ai_payload {
         payload.recommendations = Some(vec![
-            "Create implicit sharing between User and Order".to_string(),
+            "Create implicit sharing between User and Order".to_string()
         ]);
     }
 
     // Set workspace rules
     let mut constraints = MessageConstraints::new();
-    constraints.workspace_rules = Some(vec![
-        "Explicit sharing only when requested".to_string(),
-    ]);
+    constraints.workspace_rules = Some(vec!["Explicit sharing only when requested".to_string()]);
     analysis_msg.constraints = Some(constraints);
 
     // Detect disagreements

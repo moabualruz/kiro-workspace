@@ -3,13 +3,12 @@
 //! Manages workspace version, template versions, boilerplate versions, and compatibility.
 
 use crate::core::versioning::{
-    SemanticVersion, CompatibilityMatrix, CompatibilityEntry, CompatibilityStatus,
-    WorkspaceVersion,
+    CompatibilityEntry, CompatibilityMatrix, CompatibilityStatus, SemanticVersion, WorkspaceVersion,
 };
 use crate::metadata::error::{MetadataError, MetadataResult};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Workspace versioning manager
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -114,7 +113,8 @@ impl WorkspaceVersioningManager {
             )));
         }
 
-        self.template_versions.insert(template_name.to_string(), version);
+        self.template_versions
+            .insert(template_name.to_string(), version);
         self.last_updated = Utc::now();
 
         self.version_history.push(VersionHistoryEntry {
@@ -147,7 +147,8 @@ impl WorkspaceVersioningManager {
             )));
         }
 
-        self.boilerplate_versions.insert(boilerplate_name.to_string(), version);
+        self.boilerplate_versions
+            .insert(boilerplate_name.to_string(), version);
         self.last_updated = Utc::now();
 
         self.version_history.push(VersionHistoryEntry {
@@ -180,7 +181,8 @@ impl WorkspaceVersioningManager {
             )));
         }
 
-        self.project_versions.insert(project_id.to_string(), version);
+        self.project_versions
+            .insert(project_id.to_string(), version);
         self.last_updated = Utc::now();
 
         self.version_history.push(VersionHistoryEntry {
@@ -216,13 +218,15 @@ impl WorkspaceVersioningManager {
         template_name: &str,
         boilerplate_name: &str,
     ) -> MetadataResult<bool> {
-        let template_version = self
-            .get_template_version(template_name)
-            .ok_or_else(|| MetadataError::not_found(format!("Template not found: {}", template_name)))?;
+        let template_version = self.get_template_version(template_name).ok_or_else(|| {
+            MetadataError::not_found(format!("Template not found: {}", template_name))
+        })?;
 
-        let boilerplate_version = self
-            .get_boilerplate_version(boilerplate_name)
-            .ok_or_else(|| MetadataError::not_found(format!("Boilerplate not found: {}", boilerplate_name)))?;
+        let boilerplate_version =
+            self.get_boilerplate_version(boilerplate_name)
+                .ok_or_else(|| {
+                    MetadataError::not_found(format!("Boilerplate not found: {}", boilerplate_name))
+                })?;
 
         let status = self.compatibility_matrix.check_compatibility(
             &format!("template:{}", template_name),
@@ -231,7 +235,9 @@ impl WorkspaceVersioningManager {
             &boilerplate_version,
         );
 
-        Ok(status.map(|s| s == CompatibilityStatus::Compatible).unwrap_or(true))
+        Ok(status
+            .map(|s| s == CompatibilityStatus::Compatible)
+            .unwrap_or(true))
     }
 
     /// Add compatibility entry
@@ -333,19 +339,17 @@ mod tests {
     #[test]
     fn test_create_manager() {
         let manager = WorkspaceVersioningManager::new();
-        assert_eq!(manager.workspace_version.version, SemanticVersion::new(1, 0, 0));
+        assert_eq!(
+            manager.workspace_version.version,
+            SemanticVersion::new(1, 0, 0)
+        );
     }
 
     #[test]
     fn test_register_template_version() {
         let mut manager = WorkspaceVersioningManager::new();
         manager
-            .register_template_version(
-                "nestjs",
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .register_template_version("nestjs", SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         assert_eq!(
@@ -358,12 +362,7 @@ mod tests {
     fn test_register_boilerplate_version() {
         let mut manager = WorkspaceVersioningManager::new();
         manager
-            .register_boilerplate_version(
-                "nestjs-api",
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .register_boilerplate_version("nestjs-api", SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         assert_eq!(
@@ -393,12 +392,7 @@ mod tests {
     fn test_validate_compatibility() {
         let mut manager = WorkspaceVersioningManager::new();
         manager
-            .register_template_version(
-                "nestjs",
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .register_template_version("nestjs", SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         assert!(manager.validate_compatibility().is_ok());
@@ -408,20 +402,10 @@ mod tests {
     fn test_statistics() {
         let mut manager = WorkspaceVersioningManager::new();
         manager
-            .register_template_version(
-                "nestjs",
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .register_template_version("nestjs", SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
         manager
-            .register_boilerplate_version(
-                "nestjs-api",
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .register_boilerplate_version("nestjs-api", SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         let stats = manager.get_statistics();

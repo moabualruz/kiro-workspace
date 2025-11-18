@@ -1,6 +1,6 @@
+use crate::core::error::CoreError;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use crate::core::error::CoreError;
 
 /// Migration level representing adoption of AutoHelper features
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]

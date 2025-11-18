@@ -7,9 +7,9 @@
 //! - Trend analysis
 //! - Health status UI
 
+use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::Local;
 
 /// Health score (0-100)
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
@@ -255,7 +255,8 @@ impl HealthDashboard {
 
             // Track trend
             if old_score != score {
-                self.trends.push(HealthTrend::new(name.clone(), old_score, score));
+                self.trends
+                    .push(HealthTrend::new(name.clone(), old_score, score));
             }
         } else {
             let mut component = ComponentHealth::new(name.clone(), score);
@@ -272,7 +273,11 @@ impl HealthDashboard {
         if self.components.is_empty() {
             self.overall_score = HealthScore::new(100);
         } else {
-            let total_score: u32 = self.components.values().map(|c| c.score.value() as u32).sum();
+            let total_score: u32 = self
+                .components
+                .values()
+                .map(|c| c.score.value() as u32)
+                .sum();
             let average_score = (total_score / self.components.len() as u32) as u8;
             self.overall_score = HealthScore::new(average_score);
         }

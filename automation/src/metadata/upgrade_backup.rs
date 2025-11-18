@@ -4,9 +4,9 @@
 
 use crate::core::versioning::SemanticVersion;
 use crate::metadata::error::{MetadataError, MetadataResult};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Backup metadata
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -278,7 +278,8 @@ impl BackupManager {
             recovery_type: RecoveryType::Full,
         };
 
-        self.recovery_points.insert(recovery_id, recovery_point.clone());
+        self.recovery_points
+            .insert(recovery_id, recovery_point.clone());
         Ok(recovery_point)
     }
 
@@ -300,7 +301,9 @@ impl BackupManager {
     ) -> MetadataResult<RecoveryExecutionRecord> {
         let _recovery_point = self
             .get_recovery_point(recovery_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Recovery point not found: {}", recovery_id)))?
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Recovery point not found: {}", recovery_id))
+            })?
             .clone();
 
         let mut record = RecoveryExecutionRecord {
@@ -392,11 +395,7 @@ mod tests {
     fn test_verify_backup() {
         let mut manager = BackupManager::new();
         let backup = manager
-            .create_backup(
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .create_backup(SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         manager.verify_backup(&backup.id).unwrap();
@@ -408,11 +407,7 @@ mod tests {
     fn test_create_recovery_point() {
         let mut manager = BackupManager::new();
         let backup = manager
-            .create_backup(
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .create_backup(SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         manager.verify_backup(&backup.id).unwrap();
@@ -428,17 +423,11 @@ mod tests {
     fn test_execute_recovery() {
         let mut manager = BackupManager::new();
         let backup = manager
-            .create_backup(
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .create_backup(SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         manager.verify_backup(&backup.id).unwrap();
-        let recovery_point = manager
-            .create_recovery_point(&backup.id, None)
-            .unwrap();
+        let recovery_point = manager.create_recovery_point(&backup.id, None).unwrap();
 
         let record = manager
             .execute_recovery(&recovery_point.id, Some("admin".to_string()))
@@ -453,11 +442,7 @@ mod tests {
         manager.set_default_retention_days(0); // Immediately expired
 
         manager
-            .create_backup(
-                SemanticVersion::new(1, 0, 0),
-                None,
-                None,
-            )
+            .create_backup(SemanticVersion::new(1, 0, 0), None, None)
             .unwrap();
 
         let deleted = manager.cleanup_old_backups().unwrap();

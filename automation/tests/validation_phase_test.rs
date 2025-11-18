@@ -7,8 +7,8 @@
 //! - Error and warning handling
 
 use workspace_tools::workflow::{
-    ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue, ValidationMetrics,
-    PhaseHandler, WorkflowPhase, ValidationCategory, Severity, Location,
+    Location, PhaseHandler, Severity, ValidationCategory, ValidationIssue, ValidationMetrics,
+    ValidationPhaseHandler, ValidationPhaseResult, WorkflowPhase,
 };
 
 #[test]
@@ -276,8 +276,7 @@ fn test_validation_issue_serialization() {
     assert!(json.contains("Security"));
     assert!(json.contains("Error"));
 
-    let deserialized: ValidationIssue =
-        serde_json::from_str(&json).expect("Failed to deserialize");
+    let deserialized: ValidationIssue = serde_json::from_str(&json).expect("Failed to deserialize");
     assert_eq!(deserialized.category, ValidationCategory::Security);
     assert_eq!(deserialized.severity, Severity::Error);
 }

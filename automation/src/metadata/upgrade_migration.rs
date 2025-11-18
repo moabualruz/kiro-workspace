@@ -4,9 +4,9 @@
 
 use crate::core::versioning::SemanticVersion;
 use crate::metadata::error::{MetadataError, MetadataResult};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Migration script
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -185,7 +185,9 @@ impl MigrationExecutor {
     ) -> MetadataResult<MigrationExecutionRecord> {
         let migration = self
             .get_migration(migration_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Migration not found: {}", migration_id)))?
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Migration not found: {}", migration_id))
+            })?
             .clone();
 
         let mut record = MigrationExecutionRecord {
@@ -231,7 +233,9 @@ impl MigrationExecutor {
     ) -> MetadataResult<MigrationExecutionRecord> {
         let migration = self
             .get_migration(migration_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Migration not found: {}", migration_id)))?
+            .ok_or_else(|| {
+                MetadataError::not_found(format!("Migration not found: {}", migration_id))
+            })?
             .clone();
 
         let mut record = MigrationExecutionRecord {
@@ -285,7 +289,9 @@ impl MigrationExecutor {
     pub fn validate_migration(&self, migration: &MigrationScript) -> MetadataResult<()> {
         // Check migration ID is not empty
         if migration.id.is_empty() {
-            return Err(MetadataError::invalid("Migration ID cannot be empty".to_string()));
+            return Err(MetadataError::invalid(
+                "Migration ID cannot be empty".to_string(),
+            ));
         }
 
         // Check versions are valid

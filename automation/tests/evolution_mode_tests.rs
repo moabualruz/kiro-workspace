@@ -447,7 +447,10 @@ fn test_evolution_result_documenter_mark_rollback() {
 
     assert!(rollback.rollback_performed);
     assert_eq!(rollback.rolled_back_by, Some("admin".to_string()));
-    assert_eq!(rollback.rollback_reason, Some("Issues detected".to_string()));
+    assert_eq!(
+        rollback.rollback_reason,
+        Some("Issues detected".to_string())
+    );
     assert!(rollback.rollback_performed_at.is_some());
 }
 

@@ -3,10 +3,10 @@
 //! Provides mechanisms for handling simultaneous metadata updates from multiple
 //! developers using optimistic locking and conflict detection/resolution.
 
-use crate::metadata::error::{MetadataError, MetadataResult};
-use crate::metadata::versioning::VersionedMetadata;
-use crate::metadata::sync::{ConflictDetector, ConflictResolver, Conflict, Resolution};
 use crate::metadata::audit_trail::{AuditEntry, AuditTrail};
+use crate::metadata::error::{MetadataError, MetadataResult};
+use crate::metadata::sync::{Conflict, ConflictDetector, ConflictResolver, Resolution};
+use crate::metadata::versioning::VersionedMetadata;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -76,7 +76,9 @@ impl std::fmt::Display for UpdateOperationStatus {
             UpdateOperationStatus::Pending => write!(f, "Pending"),
             UpdateOperationStatus::ConflictDetected => write!(f, "ConflictDetected"),
             UpdateOperationStatus::AutoResolved => write!(f, "AutoResolved"),
-            UpdateOperationStatus::AwaitingManualResolution => write!(f, "AwaitingManualResolution"),
+            UpdateOperationStatus::AwaitingManualResolution => {
+                write!(f, "AwaitingManualResolution")
+            }
             UpdateOperationStatus::Committed => write!(f, "Committed"),
             UpdateOperationStatus::Failed => write!(f, "Failed"),
             UpdateOperationStatus::RolledBack => write!(f, "RolledBack"),
@@ -126,7 +128,8 @@ impl ConcurrentUpdateHandler {
             resolutions: HashMap::new(),
         };
 
-        self.pending_operations.insert(operation_id.clone(), operation);
+        self.pending_operations
+            .insert(operation_id.clone(), operation);
 
         Ok(operation_id)
     }
@@ -220,10 +223,7 @@ impl ConcurrentUpdateHandler {
     }
 
     /// Commit a resolved operation
-    pub fn commit_operation(
-        &mut self,
-        operation_id: &str,
-    ) -> MetadataResult<VersionedMetadata> {
+    pub fn commit_operation(&mut self, operation_id: &str) -> MetadataResult<VersionedMetadata> {
         let operation = self
             .pending_operations
             .get_mut(operation_id)
@@ -268,7 +268,10 @@ impl ConcurrentUpdateHandler {
     }
 
     /// Get operation status
-    pub fn get_operation_status(&self, operation_id: &str) -> MetadataResult<UpdateOperationStatus> {
+    pub fn get_operation_status(
+        &self,
+        operation_id: &str,
+    ) -> MetadataResult<UpdateOperationStatus> {
         let operation = self
             .pending_operations
             .get(operation_id)
@@ -399,7 +402,10 @@ mod tests {
             .unwrap();
 
         let committed = handler.commit_operation(&op_id).unwrap();
-        assert_eq!(committed.content.get("name"), Some(&serde_json::json!("test-project")));
+        assert_eq!(
+            committed.content.get("name"),
+            Some(&serde_json::json!("test-project"))
+        );
 
         let status = handler.get_operation_status(&op_id).unwrap();
         assert_eq!(status, UpdateOperationStatus::Committed);

@@ -190,11 +190,7 @@ impl TransactionLog {
     pub fn transactions_for_project(&self, project_id: &str) -> Vec<&Transaction> {
         self.transactions
             .iter()
-            .filter(|tx| {
-                tx.operations
-                    .iter()
-                    .any(|op| op.project_id == project_id)
-            })
+            .filter(|tx| tx.operations.iter().any(|op| op.project_id == project_id))
             .collect()
     }
 

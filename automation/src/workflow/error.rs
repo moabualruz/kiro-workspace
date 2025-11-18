@@ -13,16 +13,10 @@ pub enum WorkflowError {
     },
 
     /// Phase execution failed
-    PhaseExecutionFailed {
-        phase: String,
-        reason: String,
-    },
+    PhaseExecutionFailed { phase: String, reason: String },
 
     /// Approval required but not provided
-    ApprovalRequired {
-        phase: String,
-        reason: String,
-    },
+    ApprovalRequired { phase: String, reason: String },
 
     /// Workflow not found
     WorkflowNotFound(String),
@@ -37,16 +31,10 @@ pub enum WorkflowError {
     CollaborationError(String),
 
     /// Guard condition failed
-    GuardConditionFailed {
-        phase: String,
-        reason: String,
-    },
+    GuardConditionFailed { phase: String, reason: String },
 
     /// Rollback failed
-    RollbackFailed {
-        phase: String,
-        reason: String,
-    },
+    RollbackFailed { phase: String, reason: String },
 
     /// Validation failed
     ValidationFailed(String),

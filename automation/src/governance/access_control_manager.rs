@@ -4,9 +4,9 @@
 //! and manages approval workflows.
 
 use super::access_control::*;
+use chrono::Utc;
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use chrono::Utc;
 
 /// Access Control Manager
 ///
@@ -26,7 +26,7 @@ impl AccessControlManager {
     /// Create a new access control manager
     pub fn new() -> Self {
         let mut role_permissions = HashMap::new();
-        
+
         // Initialize default role permissions
         let mut admin_perms = RolePermissions::new(Role::Administrator);
         admin_perms.add_permission(Permission::CreateProject);
@@ -130,7 +130,9 @@ impl AccessControlManager {
     /// Assign a role to a user
     pub fn assign_role(&self, user_id: &str, role: Role) -> Result<(), String> {
         let mut users = self.users.write().map_err(|e| e.to_string())?;
-        let user = users.get_mut(user_id).ok_or_else(|| format!("User {} not found", user_id))?;
+        let user = users
+            .get_mut(user_id)
+            .ok_or_else(|| format!("User {} not found", user_id))?;
         user.add_role(role);
         Ok(())
     }
@@ -138,7 +140,9 @@ impl AccessControlManager {
     /// Remove a role from a user
     pub fn remove_role(&self, user_id: &str, role: &Role) -> Result<(), String> {
         let mut users = self.users.write().map_err(|e| e.to_string())?;
-        let user = users.get_mut(user_id).ok_or_else(|| format!("User {} not found", user_id))?;
+        let user = users
+            .get_mut(user_id)
+            .ok_or_else(|| format!("User {} not found", user_id))?;
         user.remove_role(role);
         Ok(())
     }
@@ -146,10 +150,12 @@ impl AccessControlManager {
     /// Check if a user has a permission
     pub fn has_permission(&self, user_id: &str, permission: &Permission) -> Result<bool, String> {
         let users = self.users.read().map_err(|e| e.to_string())?;
-        let user = users.get(user_id).ok_or_else(|| format!("User {} not found", user_id))?;
-        
+        let user = users
+            .get(user_id)
+            .ok_or_else(|| format!("User {} not found", user_id))?;
+
         let role_permissions = self.role_permissions.read().map_err(|e| e.to_string())?;
-        
+
         for role in &user.roles {
             if let Some(perms) = role_permissions.get(role) {
                 if perms.has_permission(permission) {
@@ -157,20 +163,25 @@ impl AccessControlManager {
                 }
             }
         }
-        
+
         Ok(false)
     }
 
     /// Check access for an action
-    pub fn check_access(&self, context: &AccessControlContext) -> Result<AccessControlResult, String> {
+    pub fn check_access(
+        &self,
+        context: &AccessControlContext,
+    ) -> Result<AccessControlResult, String> {
         let users = self.users.read().map_err(|e| e.to_string())?;
-        let user = users.get(&context.user_id).ok_or_else(|| format!("User {} not found", &context.user_id))?;
-        
+        let user = users
+            .get(&context.user_id)
+            .ok_or_else(|| format!("User {} not found", &context.user_id))?;
+
         let role_permissions = self.role_permissions.read().map_err(|e| e.to_string())?;
-        
+
         // Check if user has required permission
         let permission = self.action_to_permission(&context.action);
-        
+
         for role in &user.roles {
             if let Some(perms) = role_permissions.get(role) {
                 if perms.has_permission(&permission) {
@@ -183,16 +194,18 @@ impl AccessControlManager {
                         AccessDecision::Allow,
                         "User has required permission".to_string(),
                     )?;
-                    
-                    return Ok(AccessControlResult::allow("User has required permission".to_string()));
+
+                    return Ok(AccessControlResult::allow(
+                        "User has required permission".to_string(),
+                    ));
                 }
             }
         }
-        
+
         // Check if action requires approval
         if self.action_requires_approval(&context.action) {
             let required_approvers = self.get_required_approvers(&context.action);
-            
+
             // Log the access
             self.log_access(
                 &context.user_id,
@@ -202,13 +215,13 @@ impl AccessControlManager {
                 AccessDecision::RequireApproval,
                 "Approval required for this action".to_string(),
             )?;
-            
+
             return Ok(AccessControlResult::require_approval(
                 "Approval required for this action".to_string(),
                 required_approvers,
             ));
         }
-        
+
         // Access denied
         self.log_access(
             &context.user_id,
@@ -218,8 +231,10 @@ impl AccessControlManager {
             AccessDecision::Deny,
             "User lacks required permission".to_string(),
         )?;
-        
-        Ok(AccessControlResult::deny("User lacks required permission".to_string()))
+
+        Ok(AccessControlResult::deny(
+            "User lacks required permission".to_string(),
+        ))
     }
 
     /// Create an approval request
@@ -240,7 +255,7 @@ impl AccessControlManager {
             required_approvers,
             timestamp,
         );
-        
+
         let mut requests = self.approval_requests.write().map_err(|e| e.to_string())?;
         if requests.contains_key(&id) {
             return Err(format!("Approval request {} already exists", id));
@@ -250,7 +265,10 @@ impl AccessControlManager {
     }
 
     /// Get an approval request
-    pub fn get_approval_request(&self, request_id: &str) -> Result<Option<ApprovalRequest>, String> {
+    pub fn get_approval_request(
+        &self,
+        request_id: &str,
+    ) -> Result<Option<ApprovalRequest>, String> {
         let requests = self.approval_requests.read().map_err(|e| e.to_string())?;
         Ok(requests.get(request_id).cloned())
     }
@@ -258,7 +276,9 @@ impl AccessControlManager {
     /// Approve an approval request
     pub fn approve_request(&self, request_id: &str, approver_role: Role) -> Result<(), String> {
         let mut requests = self.approval_requests.write().map_err(|e| e.to_string())?;
-        let request = requests.get_mut(request_id).ok_or_else(|| format!("Approval request {} not found", request_id))?;
+        let request = requests
+            .get_mut(request_id)
+            .ok_or_else(|| format!("Approval request {} not found", request_id))?;
         request.add_approval(approver_role);
         Ok(())
     }
@@ -266,7 +286,9 @@ impl AccessControlManager {
     /// Reject an approval request
     pub fn reject_request(&self, request_id: &str) -> Result<(), String> {
         let mut requests = self.approval_requests.write().map_err(|e| e.to_string())?;
-        let request = requests.get_mut(request_id).ok_or_else(|| format!("Approval request {} not found", request_id))?;
+        let request = requests
+            .get_mut(request_id)
+            .ok_or_else(|| format!("Approval request {} not found", request_id))?;
         request.reject();
         Ok(())
     }
@@ -280,13 +302,21 @@ impl AccessControlManager {
     /// Get access log for a user
     pub fn get_access_log_for_user(&self, user_id: &str) -> Result<Vec<AccessLogEntry>, String> {
         let log = self.access_log.read().map_err(|e| e.to_string())?;
-        Ok(log.iter().filter(|entry| entry.user_id == user_id).cloned().collect())
+        Ok(log
+            .iter()
+            .filter(|entry| entry.user_id == user_id)
+            .cloned()
+            .collect())
     }
 
     /// Get access log for an action
     pub fn get_access_log_for_action(&self, action: &str) -> Result<Vec<AccessLogEntry>, String> {
         let log = self.access_log.read().map_err(|e| e.to_string())?;
-        Ok(log.iter().filter(|entry| entry.action == action).cloned().collect())
+        Ok(log
+            .iter()
+            .filter(|entry| entry.action == action)
+            .cloned()
+            .collect())
     }
 
     /// Clear access log (for testing)
@@ -386,7 +416,7 @@ impl AccessControlManager {
             decision,
             reason,
         );
-        
+
         let mut log = self.access_log.write().map_err(|e| e.to_string())?;
         log.push(entry);
         Ok(())
@@ -412,14 +442,22 @@ mod tests {
     #[test]
     fn test_register_user() {
         let manager = AccessControlManager::new();
-        let user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         assert!(manager.register_user(user).is_ok());
     }
 
     #[test]
     fn test_assign_role() {
         let manager = AccessControlManager::new();
-        let user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         manager.register_user(user).unwrap();
         assert!(manager.assign_role("user1", Role::Developer).is_ok());
     }
@@ -427,28 +465,40 @@ mod tests {
     #[test]
     fn test_check_permission() {
         let manager = AccessControlManager::new();
-        let mut user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let mut user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         user.add_role(Role::Developer);
         manager.register_user(user).unwrap();
-        
-        assert!(manager.has_permission("user1", &Permission::CreateProject).unwrap());
-        assert!(!manager.has_permission("user1", &Permission::ModifyWorkspaceRules).unwrap());
+
+        assert!(manager
+            .has_permission("user1", &Permission::CreateProject)
+            .unwrap());
+        assert!(!manager
+            .has_permission("user1", &Permission::ModifyWorkspaceRules)
+            .unwrap());
     }
 
     #[test]
     fn test_check_access() {
         let manager = AccessControlManager::new();
-        let mut user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let mut user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         user.add_role(Role::Developer);
         manager.register_user(user).unwrap();
-        
+
         let context = AccessControlContext::new(
             "user1".to_string(),
             vec![Role::Developer],
             "create_project".to_string(),
             "my-project".to_string(),
         );
-        
+
         let result = manager.check_access(&context).unwrap();
         assert!(result.is_allowed());
     }
@@ -456,22 +506,26 @@ mod tests {
     #[test]
     fn test_approval_request() {
         let manager = AccessControlManager::new();
-        
-        manager.create_approval_request(
-            "req1".to_string(),
-            "user1".to_string(),
-            "modify_workspace_rules".to_string(),
-            "workspace".to_string(),
-            vec![Role::Administrator, Role::Architect],
-        ).unwrap();
-        
+
+        manager
+            .create_approval_request(
+                "req1".to_string(),
+                "user1".to_string(),
+                "modify_workspace_rules".to_string(),
+                "workspace".to_string(),
+                vec![Role::Administrator, Role::Architect],
+            )
+            .unwrap();
+
         let request = manager.get_approval_request("req1").unwrap().unwrap();
         assert_eq!(request.get_status(), ApprovalStatus::Pending);
-        
-        manager.approve_request("req1", Role::Administrator).unwrap();
+
+        manager
+            .approve_request("req1", Role::Administrator)
+            .unwrap();
         let request = manager.get_approval_request("req1").unwrap().unwrap();
         assert_eq!(request.get_status(), ApprovalStatus::Pending);
-        
+
         manager.approve_request("req1", Role::Architect).unwrap();
         let request = manager.get_approval_request("req1").unwrap().unwrap();
         assert_eq!(request.get_status(), ApprovalStatus::Approved);
@@ -480,19 +534,23 @@ mod tests {
     #[test]
     fn test_access_log() {
         let manager = AccessControlManager::new();
-        let mut user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let mut user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         user.add_role(Role::Developer);
         manager.register_user(user).unwrap();
-        
+
         let context = AccessControlContext::new(
             "user1".to_string(),
             vec![Role::Developer],
             "create_project".to_string(),
             "my-project".to_string(),
         );
-        
+
         manager.check_access(&context).unwrap();
-        
+
         let log = manager.get_access_log().unwrap();
         assert!(!log.is_empty());
         assert_eq!(log[0].user_id, "user1");

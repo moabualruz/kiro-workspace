@@ -14,7 +14,8 @@ rustflags = ["-C", "link-arg=-fuse-ld=lld"]
 
 # Windows-specific linker configuration
 [target.x86_64-pc-windows-msvc]
-linker = "lld-link.exe"
+# Use default MSVC linker (link.exe) instead of lld-link.exe
+# linker = "lld-link.exe"
 
 # macOS-specific linker configuration
 [target.x86_64-apple-darwin]

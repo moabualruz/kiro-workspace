@@ -11,8 +11,8 @@
 //! - Requirement 70: Research-First Implementation
 
 use crate::workflow::{
-    PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase, WorkflowResult, WorkflowError,
-    ValidationCategory, Severity, Location, SuggestionCategory, CorrectionSuggestion,
+    CorrectionSuggestion, Location, PhaseContext, PhaseHandler, PhaseOutput, Severity,
+    SuggestionCategory, ValidationCategory, WorkflowError, WorkflowPhase, WorkflowResult,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -309,11 +309,9 @@ impl PhaseHandler for ValidationPhaseHandler {
                     .and_then(|v| v.as_str())
                     .map(|s| s.to_string())
             })
-            .ok_or_else(|| {
-                WorkflowError::PhaseExecutionFailed {
-                    phase: "Validation".to_string(),
-                    reason: "No generated code found in previous phase output".to_string(),
-                }
+            .ok_or_else(|| WorkflowError::PhaseExecutionFailed {
+                phase: "Validation".to_string(),
+                reason: "No generated code found in previous phase output".to_string(),
             })?;
 
         // Create validation result
@@ -332,18 +330,12 @@ impl PhaseHandler for ValidationPhaseHandler {
         validation = Self::validate_rules(validation, &generated_code, &self.workspace_rules);
 
         // 4. Compliance validation
-        validation = Self::validate_compliance(
-            validation,
-            &generated_code,
-            &self.compliance_requirements,
-        );
+        validation =
+            Self::validate_compliance(validation, &generated_code, &self.compliance_requirements);
 
         // 5. Security validation
-        validation = Self::validate_security(
-            validation,
-            &generated_code,
-            &self.security_constraints,
-        );
+        validation =
+            Self::validate_security(validation, &generated_code, &self.security_constraints);
 
         // Update metrics
         validation.metrics.validation_time_ms = start_time.elapsed().as_millis() as u64;
@@ -558,7 +550,9 @@ impl ValidationPhaseHandler {
             match constraint_name.as_str() {
                 "no_hardcoded_secrets" => {
                     // Check for hardcoded secrets
-                    if code.contains("password") || code.contains("secret") || code.contains("api_key")
+                    if code.contains("password")
+                        || code.contains("secret")
+                        || code.contains("api_key")
                     {
                         let issue = ValidationIssue::new(
                             ValidationCategory::Security,
@@ -597,7 +591,7 @@ impl ValidationPhaseHandler {
     /// Generate correction suggestions for validation errors
     fn generate_suggestions(validation: ValidationPhaseResult) -> ValidationPhaseResult {
         let mut result = validation;
-        
+
         // Collect error suggestions first
         let error_suggestions: Vec<CorrectionSuggestion> = result
             .validation_errors

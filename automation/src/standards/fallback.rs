@@ -1,4 +1,4 @@
-use super::types::{NamingConventions, FolderStructures, CodingStandards, TemplateConventions};
+use super::types::{CodingStandards, FolderStructures, NamingConventions, TemplateConventions};
 
 /// Provides fallback/default standards when files are missing
 pub struct FallbackProvider;

@@ -47,15 +47,17 @@ services:
             }
         }
 
-        content.push_str(&format!("\nnetworks:\n  default:\n    name: {}-network\n", config.project_name));
+        content.push_str(&format!(
+            "\nnetworks:\n  default:\n    name: {}-network\n",
+            config.project_name
+        ));
 
         Ok(content)
     }
 
     fn get_database_service(db_type: &str) -> GenerationResult<String> {
         match db_type.to_lowercase().as_str() {
-            "postgresql" => Ok(
-                r#"
+            "postgresql" => Ok(r#"
   postgres:
     image: postgres:15-alpine
     environment:
@@ -75,10 +77,8 @@ services:
 volumes:
   postgres_data:
 "#
-                .to_string(),
-            ),
-            "mysql" => Ok(
-                r#"
+            .to_string()),
+            "mysql" => Ok(r#"
   mysql:
     image: mysql:8.0
     environment:
@@ -97,10 +97,8 @@ volumes:
 volumes:
   mysql_data:
 "#
-                .to_string(),
-            ),
-            "redis" => Ok(
-                r#"
+            .to_string()),
+            "redis" => Ok(r#"
   redis:
     image: redis:7-alpine
     ports:
@@ -111,11 +109,11 @@ volumes:
       timeout: 5s
       retries: 5
 "#
-                .to_string(),
-            ),
-            _ => Err(GenerationError::template(
-                format!("Unsupported database type: {}", db_type),
-            )),
+            .to_string()),
+            _ => Err(GenerationError::template(format!(
+                "Unsupported database type: {}",
+                db_type
+            ))),
         }
     }
 }

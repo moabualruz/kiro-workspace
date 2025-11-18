@@ -3,9 +3,9 @@
 //! Provides template schema, validation, and rendering capabilities.
 //! Supports placeholder substitution, versioning, and caching.
 
+use crate::generation::{GenerationError, GenerationResult};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use crate::generation::{GenerationError, GenerationResult};
 
 /// Template metadata and schema
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -71,11 +71,15 @@ impl Template {
         }
 
         if self.version.is_empty() {
-            return Err(GenerationError::template("Template version cannot be empty"));
+            return Err(GenerationError::template(
+                "Template version cannot be empty",
+            ));
         }
 
         if self.content.is_empty() {
-            return Err(GenerationError::template("Template content cannot be empty"));
+            return Err(GenerationError::template(
+                "Template content cannot be empty",
+            ));
         }
 
         if self.template_type.is_empty() {
@@ -110,7 +114,10 @@ impl Template {
     }
 
     /// Check if all required placeholders are provided
-    pub fn check_required_placeholders(&self, context: &HashMap<String, String>) -> GenerationResult<()> {
+    pub fn check_required_placeholders(
+        &self,
+        context: &HashMap<String, String>,
+    ) -> GenerationResult<()> {
         for required in &self.required_placeholders {
             if !context.contains_key(required) {
                 return Err(GenerationError::validation_failed(format!(
@@ -286,14 +293,8 @@ fn is_version_lte(version1: &str, version2: &str) -> bool {
 /// Compare two semantic versions
 /// Returns: 1 if v1 > v2, -1 if v1 < v2, 0 if equal
 fn compare_versions(v1: &str, v2: &str) -> i32 {
-    let parts1: Vec<u32> = v1
-        .split('.')
-        .filter_map(|p| p.parse().ok())
-        .collect();
-    let parts2: Vec<u32> = v2
-        .split('.')
-        .filter_map(|p| p.parse().ok())
-        .collect();
+    let parts1: Vec<u32> = v1.split('.').filter_map(|p| p.parse().ok()).collect();
+    let parts2: Vec<u32> = v2.split('.').filter_map(|p| p.parse().ok()).collect();
 
     for i in 0..3 {
         let p1 = parts1.get(i).copied().unwrap_or(0);

@@ -2,7 +2,6 @@
 ///
 /// Implements CLI commands for code generation, validation, diff, and approval.
 /// Implements Requirements 4, 21, 32, 64, 70.
-
 use anyhow::{anyhow, Result};
 use dialoguer::Confirm;
 use std::path::PathBuf;
@@ -14,11 +13,7 @@ use crate::utils::*;
 /// Generates code for a project with validation and approval workflow.
 /// Implements Requirement 4 (Deterministic Code Generation) and
 /// Requirement 32 (Validation and Correction Phase).
-pub async fn generate(
-    project: &str,
-    skip_validation: bool,
-    skip_approval: bool,
-) -> Result<()> {
+pub async fn generate(project: &str, skip_validation: bool, skip_approval: bool) -> Result<()> {
     header("Code Generation");
 
     let workspace_root = get_workspace_root()?;

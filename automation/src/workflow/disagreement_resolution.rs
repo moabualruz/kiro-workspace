@@ -232,7 +232,10 @@ impl DisagreementDetector {
                                         disagreements.push(Disagreement::new(
                                             DisagreementType::WorkspaceRuleViolation,
                                             message.phase,
-                                            format!("Recommendation violates workspace rule: {}", rule),
+                                            format!(
+                                                "Recommendation violates workspace rule: {}",
+                                                rule
+                                            ),
                                             recommendation.clone(),
                                             format!("Rule: {}", rule),
                                         ));
@@ -252,10 +255,21 @@ impl DisagreementDetector {
     fn violates_rule(recommendation: &str, rule: &str) -> bool {
         // Simple heuristic: check for keywords that indicate violation
         let violation_keywords = ["implicit", "hidden", "bypass", "override", "ignore"];
-        let rule_keywords = ["isolation", "explicit", "approval", "governance", "isolated", "dependencies"];
+        let rule_keywords = [
+            "isolation",
+            "explicit",
+            "approval",
+            "governance",
+            "isolated",
+            "dependencies",
+        ];
 
-        let has_violation_keyword = violation_keywords.iter().any(|kw| recommendation.to_lowercase().contains(kw));
-        let has_rule_keyword = rule_keywords.iter().any(|kw| rule.to_lowercase().contains(kw));
+        let has_violation_keyword = violation_keywords
+            .iter()
+            .any(|kw| recommendation.to_lowercase().contains(kw));
+        let has_rule_keyword = rule_keywords
+            .iter()
+            .any(|kw| rule.to_lowercase().contains(kw));
 
         has_violation_keyword && has_rule_keyword
     }
@@ -291,10 +305,7 @@ impl DisagreementResolver {
         // Generate resolution based on authority
         let resolution = match authority {
             Authority::Automation => {
-                format!(
-                    "Automation wins: {}",
-                    disagreement.automation_position
-                )
+                format!("Automation wins: {}", disagreement.automation_position)
             }
             Authority::AI => {
                 format!("AI wins: {}", disagreement.ai_position)
@@ -405,15 +416,12 @@ impl DisagreementApprovalRequest {
         );
 
         // Check if all required approvals are obtained
-        self.all_approved = self
-            .required_approvers
-            .iter()
-            .all(|approver| {
-                self.approvals
-                    .get(approver)
-                    .map(|decision| decision.approved)
-                    .unwrap_or(false)
-            });
+        self.all_approved = self.required_approvers.iter().all(|approver| {
+            self.approvals
+                .get(approver)
+                .map(|decision| decision.approved)
+                .unwrap_or(false)
+        });
 
         if self.all_approved {
             self.resolved_at = Some(Utc::now());
@@ -514,8 +522,15 @@ impl DisagreementLogger {
     }
 
     /// Log approval decision to audit trail
-    pub fn log_approval_decision(request_id: &str, decision: &DisagreementApprovalDecision) -> String {
-        let decision_str = if decision.approved { "APPROVED" } else { "REJECTED" };
+    pub fn log_approval_decision(
+        request_id: &str,
+        decision: &DisagreementApprovalDecision,
+    ) -> String {
+        let decision_str = if decision.approved {
+            "APPROVED"
+        } else {
+            "REJECTED"
+        };
         let comment_str = decision
             .comment
             .as_ref()
@@ -547,7 +562,10 @@ mod tests {
             "Automation position".to_string(),
         );
 
-        assert_eq!(disagreement.disagreement_type, DisagreementType::WorkspaceRuleViolation);
+        assert_eq!(
+            disagreement.disagreement_type,
+            DisagreementType::WorkspaceRuleViolation
+        );
         assert!(!disagreement.is_resolved());
     }
 

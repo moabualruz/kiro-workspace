@@ -1,7 +1,7 @@
+use anyhow::Result;
 use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::thread;
-use anyhow::Result;
 
 /// File system watcher for standards files
 pub struct StandardsFileWatcher {
@@ -117,11 +117,23 @@ mod tests {
 
     #[test]
     fn test_is_standards_file() {
-        assert!(StandardsFileWatcher::is_standards_file(Path::new("test.md")));
-        assert!(StandardsFileWatcher::is_standards_file(Path::new("test.yaml")));
-        assert!(StandardsFileWatcher::is_standards_file(Path::new("test.yml")));
-        assert!(StandardsFileWatcher::is_standards_file(Path::new("test.toml")));
-        assert!(!StandardsFileWatcher::is_standards_file(Path::new("test.txt")));
-        assert!(!StandardsFileWatcher::is_standards_file(Path::new("test.rs")));
+        assert!(StandardsFileWatcher::is_standards_file(Path::new(
+            "test.md"
+        )));
+        assert!(StandardsFileWatcher::is_standards_file(Path::new(
+            "test.yaml"
+        )));
+        assert!(StandardsFileWatcher::is_standards_file(Path::new(
+            "test.yml"
+        )));
+        assert!(StandardsFileWatcher::is_standards_file(Path::new(
+            "test.toml"
+        )));
+        assert!(!StandardsFileWatcher::is_standards_file(Path::new(
+            "test.txt"
+        )));
+        assert!(!StandardsFileWatcher::is_standards_file(Path::new(
+            "test.rs"
+        )));
     }
 }

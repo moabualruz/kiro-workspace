@@ -127,10 +127,7 @@ impl ReproducibleBuild {
             .context("Failed to execute cargo build")?;
 
         if !output.status.success() {
-            anyhow::bail!(
-                "Build failed: {}",
-                String::from_utf8_lossy(&output.stderr)
-            );
+            anyhow::bail!("Build failed: {}", String::from_utf8_lossy(&output.stderr));
         }
 
         // Find the artifact (wst binary)
@@ -155,10 +152,7 @@ impl ReproducibleBuild {
             .context("Failed to execute cargo clean")?;
 
         if !output.status.success() {
-            anyhow::bail!(
-                "Clean failed: {}",
-                String::from_utf8_lossy(&output.stderr)
-            );
+            anyhow::bail!("Clean failed: {}", String::from_utf8_lossy(&output.stderr));
         }
 
         Ok(())

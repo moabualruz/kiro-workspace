@@ -3,11 +3,11 @@
 //! Implements comprehensive health checks for workspace metadata, file structure,
 //! and consistency validation. Provides health reports with remediation suggestions.
 
+use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::Path;
 use std::time::Instant;
-use chrono::Local;
 
 /// Health check severity levels
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -182,13 +182,10 @@ pub struct MetadataCompletenessValidator;
 
 impl MetadataCompletenessValidator {
     /// Check if metadata has all required fields
-    pub fn validate_completeness(metadata: &HashMap<String, serde_json::Value>) -> HealthCheckResult {
-        let required_fields = vec![
-            "workspace_id",
-            "workspace_type",
-            "created_at",
-            "version",
-        ];
+    pub fn validate_completeness(
+        metadata: &HashMap<String, serde_json::Value>,
+    ) -> HealthCheckResult {
+        let required_fields = vec!["workspace_id", "workspace_type", "created_at", "version"];
 
         let mut missing_fields = Vec::new();
         for field in &required_fields {
@@ -226,7 +223,9 @@ impl MetadataCompletenessValidator {
     }
 
     /// Check metadata field types
-    pub fn validate_field_types(metadata: &HashMap<String, serde_json::Value>) -> HealthCheckResult {
+    pub fn validate_field_types(
+        metadata: &HashMap<String, serde_json::Value>,
+    ) -> HealthCheckResult {
         let mut type_errors = Vec::new();
 
         // Check workspace_id is string
@@ -278,12 +277,7 @@ pub struct FileStructureValidator;
 impl FileStructureValidator {
     /// Check if required directories exist
     pub fn validate_directory_structure(workspace_root: &Path) -> HealthCheckResult {
-        let required_dirs = vec![
-            "projects",
-            "boilerplates",
-            "templates",
-            ".kiro",
-        ];
+        let required_dirs = vec!["projects", "boilerplates", "templates", ".kiro"];
 
         let mut missing_dirs = Vec::new();
         for dir in &required_dirs {
@@ -323,9 +317,7 @@ impl FileStructureValidator {
 
     /// Check if required configuration files exist
     pub fn validate_configuration_files(workspace_root: &Path) -> HealthCheckResult {
-        let required_files = vec![
-            ".kiro/settings/mcp.json",
-        ];
+        let required_files = vec![".kiro/settings/mcp.json"];
 
         let mut missing_files = Vec::new();
         for file in &required_files {
@@ -356,7 +348,8 @@ impl FileStructureValidator {
 
         if !passed {
             for file in missing_files {
-                result = result.with_remediation(format!("Create missing configuration file: {}", file));
+                result =
+                    result.with_remediation(format!("Create missing configuration file: {}", file));
             }
         }
 
@@ -369,11 +362,7 @@ impl FileStructureValidator {
         let mut orphaned = Vec::new();
 
         // Check for common orphaned patterns
-        let suspicious_patterns = vec![
-            ".tmp",
-            ".backup",
-            ".old",
-        ];
+        let suspicious_patterns = vec![".tmp", ".backup", ".old"];
 
         if let Ok(entries) = std::fs::read_dir(workspace_root) {
             for entry in entries.flatten() {
@@ -467,14 +456,17 @@ impl ConsistencyValidator {
         );
 
         for inconsistency in inconsistencies {
-            result = result.with_remediation(format!("Rename to follow kebab-case: {}", inconsistency));
+            result =
+                result.with_remediation(format!("Rename to follow kebab-case: {}", inconsistency));
         }
 
         result
     }
 
     /// Check for version consistency
-    pub fn validate_version_consistency(metadata: &HashMap<String, serde_json::Value>) -> HealthCheckResult {
+    pub fn validate_version_consistency(
+        metadata: &HashMap<String, serde_json::Value>,
+    ) -> HealthCheckResult {
         let mut issues = Vec::new();
 
         // Check if version follows semantic versioning
@@ -549,15 +541,18 @@ impl HealthCheckEngine {
         checks.push(field_types_check);
 
         // File structure checks
-        let dir_structure_check = FileStructureValidator::validate_directory_structure(workspace_root);
+        let dir_structure_check =
+            FileStructureValidator::validate_directory_structure(workspace_root);
         summary.update(&dir_structure_check);
         checks.push(dir_structure_check);
 
-        let config_files_check = FileStructureValidator::validate_configuration_files(workspace_root);
+        let config_files_check =
+            FileStructureValidator::validate_configuration_files(workspace_root);
         summary.update(&config_files_check);
         checks.push(config_files_check);
 
-        let orphaned_files_check = FileStructureValidator::validate_no_orphaned_files(workspace_root);
+        let orphaned_files_check =
+            FileStructureValidator::validate_no_orphaned_files(workspace_root);
         summary.update(&orphaned_files_check);
         checks.push(orphaned_files_check);
 
@@ -606,33 +601,40 @@ impl HealthCheckEngine {
         for category in categories {
             match *category {
                 "metadata" => {
-                    let completeness_check = MetadataCompletenessValidator::validate_completeness(metadata);
+                    let completeness_check =
+                        MetadataCompletenessValidator::validate_completeness(metadata);
                     summary.update(&completeness_check);
                     checks.push(completeness_check);
 
-                    let field_types_check = MetadataCompletenessValidator::validate_field_types(metadata);
+                    let field_types_check =
+                        MetadataCompletenessValidator::validate_field_types(metadata);
                     summary.update(&field_types_check);
                     checks.push(field_types_check);
                 }
                 "structure" => {
-                    let dir_structure_check = FileStructureValidator::validate_directory_structure(workspace_root);
+                    let dir_structure_check =
+                        FileStructureValidator::validate_directory_structure(workspace_root);
                     summary.update(&dir_structure_check);
                     checks.push(dir_structure_check);
 
-                    let config_files_check = FileStructureValidator::validate_configuration_files(workspace_root);
+                    let config_files_check =
+                        FileStructureValidator::validate_configuration_files(workspace_root);
                     summary.update(&config_files_check);
                     checks.push(config_files_check);
 
-                    let orphaned_files_check = FileStructureValidator::validate_no_orphaned_files(workspace_root);
+                    let orphaned_files_check =
+                        FileStructureValidator::validate_no_orphaned_files(workspace_root);
                     summary.update(&orphaned_files_check);
                     checks.push(orphaned_files_check);
                 }
                 "consistency" => {
-                    let naming_check = ConsistencyValidator::validate_naming_conventions(workspace_root);
+                    let naming_check =
+                        ConsistencyValidator::validate_naming_conventions(workspace_root);
                     summary.update(&naming_check);
                     checks.push(naming_check);
 
-                    let version_check = ConsistencyValidator::validate_version_consistency(metadata);
+                    let version_check =
+                        ConsistencyValidator::validate_version_consistency(metadata);
                     summary.update(&version_check);
                     checks.push(version_check);
                 }

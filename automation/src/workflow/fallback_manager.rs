@@ -88,7 +88,12 @@ impl CachedTemplateManager {
     }
 
     /// Store template in cache
-    pub fn cache_template(&mut self, template_id: String, content: String, metadata: TemplateMetadata) {
+    pub fn cache_template(
+        &mut self,
+        template_id: String,
+        content: String,
+        metadata: TemplateMetadata,
+    ) {
         self.templates.insert(template_id.clone(), content);
         self.metadata.insert(template_id, metadata);
     }
@@ -405,8 +410,17 @@ mod tests {
     #[test]
     fn test_generation_fallback_level_display() {
         assert_eq!(GenerationFallbackLevel::LocalLLM.to_string(), "Local LLM");
-        assert_eq!(GenerationFallbackLevel::StaticWithCache.to_string(), "Static (Cached)");
-        assert_eq!(GenerationFallbackLevel::StaticLocal.to_string(), "Static (Local)");
-        assert_eq!(GenerationFallbackLevel::Queue.to_string(), "Queue for Later");
+        assert_eq!(
+            GenerationFallbackLevel::StaticWithCache.to_string(),
+            "Static (Cached)"
+        );
+        assert_eq!(
+            GenerationFallbackLevel::StaticLocal.to_string(),
+            "Static (Local)"
+        );
+        assert_eq!(
+            GenerationFallbackLevel::Queue.to_string(),
+            "Queue for Later"
+        );
     }
 }

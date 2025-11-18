@@ -6,9 +6,9 @@
 use super::compliance::*;
 use crate::governance::GovernanceError;
 use chrono::Utc;
+use parking_lot::RwLock;
 use std::collections::HashMap;
 use std::sync::Arc;
-use parking_lot::RwLock;
 use uuid::Uuid;
 
 /// Compliance validator
@@ -30,7 +30,10 @@ impl ComplianceValidator {
     }
 
     /// Register a compliance requirement
-    pub fn register_requirement(&self, requirement: ComplianceRequirement) -> Result<(), GovernanceError> {
+    pub fn register_requirement(
+        &self,
+        requirement: ComplianceRequirement,
+    ) -> Result<(), GovernanceError> {
         let mut reqs = self.requirements.write();
         reqs.insert(requirement.id.clone(), requirement);
         self.invalidate_cache();
@@ -38,7 +41,10 @@ impl ComplianceValidator {
     }
 
     /// Register multiple compliance requirements
-    pub fn register_requirements(&self, requirements: Vec<ComplianceRequirement>) -> Result<(), GovernanceError> {
+    pub fn register_requirements(
+        &self,
+        requirements: Vec<ComplianceRequirement>,
+    ) -> Result<(), GovernanceError> {
         for req in requirements {
             self.register_requirement(req)?;
         }
@@ -46,7 +52,10 @@ impl ComplianceValidator {
     }
 
     /// Get a compliance requirement by ID
-    pub fn get_requirement(&self, id: &str) -> Result<Option<ComplianceRequirement>, GovernanceError> {
+    pub fn get_requirement(
+        &self,
+        id: &str,
+    ) -> Result<Option<ComplianceRequirement>, GovernanceError> {
         let reqs = self.requirements.read();
         Ok(reqs.get(id).cloned())
     }
@@ -58,7 +67,10 @@ impl ComplianceValidator {
     }
 
     /// Find requirements matching criteria
-    pub fn find_requirements(&self, criteria: RequirementCriteria) -> Result<Vec<ComplianceRequirement>, GovernanceError> {
+    pub fn find_requirements(
+        &self,
+        criteria: RequirementCriteria,
+    ) -> Result<Vec<ComplianceRequirement>, GovernanceError> {
         let reqs = self.requirements.read();
         let mut results = Vec::new();
 
@@ -95,7 +107,10 @@ impl ComplianceValidator {
     }
 
     /// Get requirements for a specific context
-    pub fn get_requirements_for_context(&self, context: &ComplianceContext) -> Result<Vec<ComplianceRequirement>, GovernanceError> {
+    pub fn get_requirements_for_context(
+        &self,
+        context: &ComplianceContext,
+    ) -> Result<Vec<ComplianceRequirement>, GovernanceError> {
         let reqs = self.requirements.read();
         let mut results = Vec::new();
 
@@ -190,7 +205,10 @@ impl ComplianceValidator {
     }
 
     /// Get remediation for a violation
-    pub fn get_remediation(&self, violation: &ComplianceViolation) -> Result<RemediationGuide, GovernanceError> {
+    pub fn get_remediation(
+        &self,
+        violation: &ComplianceViolation,
+    ) -> Result<RemediationGuide, GovernanceError> {
         Ok(violation.remediation.clone())
     }
 
@@ -272,7 +290,11 @@ impl ComplianceValidator {
     // Private helper methods
 
     /// Check if a requirement applies to a context
-    fn applies_to_context(&self, requirement: &ComplianceRequirement, context: &ComplianceContext) -> bool {
+    fn applies_to_context(
+        &self,
+        requirement: &ComplianceRequirement,
+        context: &ComplianceContext,
+    ) -> bool {
         match &requirement.scope.applies_to {
             ScopeType::AllProjects => true,
             ScopeType::SpecificProjects(projects) => {
@@ -415,30 +437,28 @@ mod tests {
     #[test]
     fn test_calculate_metrics() {
         let result = ValidationResult {
-            violations: vec![
-                ComplianceViolation {
-                    id: "v1".to_string(),
-                    requirement_id: "r1".to_string(),
-                    violation_type: "test".to_string(),
-                    severity: ComplianceSeverity::Critical,
-                    location: ViolationLocation {
-                        file: "test.rs".to_string(),
-                        line: None,
-                        column: None,
-                        entity: None,
-                    },
-                    description: "test".to_string(),
-                    evidence: "test".to_string(),
-                    impact: "test".to_string(),
-                    remediation: RemediationGuide {
-                        steps: vec![],
-                        examples: vec![],
-                        effort_estimate: "unknown".to_string(),
-                        auto_fixable: false,
-                    },
-                    detected_at: Utc::now(),
+            violations: vec![ComplianceViolation {
+                id: "v1".to_string(),
+                requirement_id: "r1".to_string(),
+                violation_type: "test".to_string(),
+                severity: ComplianceSeverity::Critical,
+                location: ViolationLocation {
+                    file: "test.rs".to_string(),
+                    line: None,
+                    column: None,
+                    entity: None,
                 },
-            ],
+                description: "test".to_string(),
+                evidence: "test".to_string(),
+                impact: "test".to_string(),
+                remediation: RemediationGuide {
+                    steps: vec![],
+                    examples: vec![],
+                    effort_estimate: "unknown".to_string(),
+                    auto_fixable: false,
+                },
+                detected_at: Utc::now(),
+            }],
             warnings: vec![],
             passed: false,
             timestamp: Utc::now(),

@@ -2,11 +2,11 @@
 
 #[cfg(test)]
 mod workspace_identity_tests {
-    use crate::core::workspace::{
-        WorkspaceIdentity, WorkspaceType, ProjectPurpose, IpClassification,
-        AccessControlManager, NamespaceRegistry, WorkspaceRole,
-    };
     use crate::core::identity::{IdentityValidator, IpBoundaryEnforcer, ProjectIdentity};
+    use crate::core::workspace::{
+        AccessControlManager, IpClassification, NamespaceRegistry, ProjectPurpose,
+        WorkspaceIdentity, WorkspaceRole, WorkspaceType,
+    };
 
     #[test]
     fn test_personal_workspace_creation() {
@@ -237,7 +237,9 @@ mod workspace_identity_tests {
         let mut registry = NamespaceRegistry::new();
 
         // Register a namespace
-        assert!(registry.register("personal.my-project", "my-project").is_ok());
+        assert!(registry
+            .register("personal.my-project", "my-project")
+            .is_ok());
         assert!(!registry.is_available("personal.my-project"));
         assert_eq!(
             registry.get_project("personal.my-project"),
@@ -245,7 +247,9 @@ mod workspace_identity_tests {
         );
 
         // Collision detection
-        assert!(registry.register("personal.my-project", "other-project").is_err());
+        assert!(registry
+            .register("personal.my-project", "other-project")
+            .is_err());
 
         // Reserve a namespace
         assert!(registry.reserve("personal.reserved").is_ok());
@@ -298,8 +302,8 @@ mod workspace_identity_tests {
 #[cfg(test)]
 mod namespace_management_tests {
     use crate::core::namespace::{
-        NamespaceGenerator, NamespaceValidator, EnhancedNamespaceRegistry,
-        NamespacePropagationEngine, ChangeType, PropagationStatus,
+        ChangeType, EnhancedNamespaceRegistry, NamespaceGenerator, NamespacePropagationEngine,
+        NamespaceValidator, PropagationStatus,
     };
     use crate::core::workspace::WorkspaceType;
 
@@ -329,7 +333,9 @@ mod namespace_management_tests {
         let gen = NamespaceGenerator::new(WorkspaceType::Commercial, Some("acme".to_string()));
         let project_ns = gen.generate_project_namespace("api").unwrap();
         let module_ns = gen.generate_module_namespace(&project_ns, "users").unwrap();
-        let component_ns = gen.generate_component_namespace(&module_ns, "service").unwrap();
+        let component_ns = gen
+            .generate_component_namespace(&module_ns, "service")
+            .unwrap();
 
         assert_eq!(project_ns, "com.acme.api");
         assert_eq!(module_ns, "com.acme.api.users");

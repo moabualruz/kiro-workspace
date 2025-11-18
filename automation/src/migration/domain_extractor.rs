@@ -1,7 +1,6 @@
 /// Domain model extractor
 ///
 /// Extracts domain models and entities from legacy codebases.
-
 use super::error::MigrationResult;
 use super::{CodebaseAnalysis, DomainField, DomainModel};
 use std::fs;
@@ -12,10 +11,7 @@ pub struct DomainModelExtractor;
 
 impl DomainModelExtractor {
     /// Extract domain models from analyzed codebase
-    pub fn extract(
-        codebase_path: &Path,
-        analysis: &mut CodebaseAnalysis,
-    ) -> MigrationResult<()> {
+    pub fn extract(codebase_path: &Path, analysis: &mut CodebaseAnalysis) -> MigrationResult<()> {
         // Extract based on detected language
         match analysis.technology_stack.language.as_str() {
             "typescript" | "javascript" => {

@@ -21,7 +21,11 @@ pub struct SemanticVersion {
 impl SemanticVersion {
     /// Create a new semantic version
     pub fn new(major: u32, minor: u32, patch: u32) -> Self {
-        SemanticVersion { major, minor, patch }
+        SemanticVersion {
+            major,
+            minor,
+            patch,
+        }
     }
 
     /// Parse semantic version from string (e.g., "1.2.3")
@@ -34,17 +38,21 @@ impl SemanticVersion {
             )));
         }
 
-        let major = parts[0].parse::<u32>().map_err(|_| {
-            CoreError::internal(format!("Invalid major version: {}", parts[0]))
-        })?;
-        let minor = parts[1].parse::<u32>().map_err(|_| {
-            CoreError::internal(format!("Invalid minor version: {}", parts[1]))
-        })?;
-        let patch = parts[2].parse::<u32>().map_err(|_| {
-            CoreError::internal(format!("Invalid patch version: {}", parts[2]))
-        })?;
+        let major = parts[0]
+            .parse::<u32>()
+            .map_err(|_| CoreError::internal(format!("Invalid major version: {}", parts[0])))?;
+        let minor = parts[1]
+            .parse::<u32>()
+            .map_err(|_| CoreError::internal(format!("Invalid minor version: {}", parts[1])))?;
+        let patch = parts[2]
+            .parse::<u32>()
+            .map_err(|_| CoreError::internal(format!("Invalid patch version: {}", parts[2])))?;
 
-        Ok(SemanticVersion { major, minor, patch })
+        Ok(SemanticVersion {
+            major,
+            minor,
+            patch,
+        })
     }
 
     /// Check if this version is compatible with another (same major version)
@@ -144,7 +152,10 @@ impl CompatibilityMatrix {
         target: &str,
         target_version: &SemanticVersion,
     ) -> Option<CompatibilityStatus> {
-        let key = format!("{}:{}:{}:{}", source, source_version, target, target_version);
+        let key = format!(
+            "{}:{}:{}:{}",
+            source, source_version, target, target_version
+        );
         self.entries.get(&key).map(|e| e.status)
     }
 
@@ -172,7 +183,10 @@ impl CompatibilityMatrix {
         target: &str,
         target_version: &SemanticVersion,
     ) -> Option<CompatibilityEntry> {
-        let key = format!("{}:{}:{}:{}", source, source_version, target, target_version);
+        let key = format!(
+            "{}:{}:{}:{}",
+            source, source_version, target, target_version
+        );
         self.entries.remove(&key)
     }
 

@@ -40,17 +40,13 @@ impl BoilerplateLoader {
         // Try loading boilerplate.yaml first
         let yaml_path = boilerplate_dir.join("boilerplate.yaml");
         if yaml_path.exists() {
-            let content = fs::read_to_string(&yaml_path)
-                .map_err(|e| GenerationError::boilerplate(format!(
-                    "Failed to read boilerplate.yaml: {}",
-                    e
-                )))?;
+            let content = fs::read_to_string(&yaml_path).map_err(|e| {
+                GenerationError::boilerplate(format!("Failed to read boilerplate.yaml: {}", e))
+            })?;
 
-            let boilerplate: Boilerplate = serde_yaml::from_str(&content)
-                .map_err(|e| GenerationError::boilerplate(format!(
-                    "Failed to parse boilerplate.yaml: {}",
-                    e
-                )))?;
+            let boilerplate: Boilerplate = serde_yaml::from_str(&content).map_err(|e| {
+                GenerationError::boilerplate(format!("Failed to parse boilerplate.yaml: {}", e))
+            })?;
 
             return Ok(boilerplate);
         }
@@ -58,17 +54,13 @@ impl BoilerplateLoader {
         // Try loading boilerplate.json
         let json_path = boilerplate_dir.join("boilerplate.json");
         if json_path.exists() {
-            let content = fs::read_to_string(&json_path)
-                .map_err(|e| GenerationError::boilerplate(format!(
-                    "Failed to read boilerplate.json: {}",
-                    e
-                )))?;
+            let content = fs::read_to_string(&json_path).map_err(|e| {
+                GenerationError::boilerplate(format!("Failed to read boilerplate.json: {}", e))
+            })?;
 
-            let boilerplate: Boilerplate = serde_json::from_str(&content)
-                .map_err(|e| GenerationError::boilerplate(format!(
-                    "Failed to parse boilerplate.json: {}",
-                    e
-                )))?;
+            let boilerplate: Boilerplate = serde_json::from_str(&content).map_err(|e| {
+                GenerationError::boilerplate(format!("Failed to parse boilerplate.json: {}", e))
+            })?;
 
             return Ok(boilerplate);
         }
@@ -95,14 +87,11 @@ impl BoilerplateLoader {
         files: &mut Vec<BoilerplateFile>,
     ) -> GenerationResult<()> {
         for entry in fs::read_dir(current_dir)
-            .map_err(|e| GenerationError::boilerplate(format!(
-                "Failed to read directory: {}",
-                e
-            )))? {
-            let entry = entry.map_err(|e| GenerationError::boilerplate(format!(
-                "Failed to read directory entry: {}",
-                e
-            )))?;
+            .map_err(|e| GenerationError::boilerplate(format!("Failed to read directory: {}", e)))?
+        {
+            let entry = entry.map_err(|e| {
+                GenerationError::boilerplate(format!("Failed to read directory entry: {}", e))
+            })?;
 
             let path = entry.path();
             let file_name = entry.file_name();
@@ -121,28 +110,24 @@ impl BoilerplateLoader {
                 Self::walk_directory(root_dir, &path, files)?;
             } else if path.is_file() {
                 // Get relative path from root
-                let relative_path = path
-                    .strip_prefix(root_dir)
-                    .map_err(|e| GenerationError::boilerplate(format!(
-                        "Failed to get relative path: {}",
-                        e
-                    )))?;
+                let relative_path = path.strip_prefix(root_dir).map_err(|e| {
+                    GenerationError::boilerplate(format!("Failed to get relative path: {}", e))
+                })?;
 
                 // Read file content
-                let content = fs::read_to_string(&path)
-                    .map_err(|e| GenerationError::boilerplate(format!(
+                let content = fs::read_to_string(&path).map_err(|e| {
+                    GenerationError::boilerplate(format!(
                         "Failed to read file {}: {}",
                         path.display(),
                         e
-                    )))?;
+                    ))
+                })?;
 
                 // Determine if file is a template (contains {{...}})
                 let is_template = content.contains("{{") && content.contains("}}");
 
-                let mut file = BoilerplateFile::new(
-                    relative_path.to_string_lossy().to_string(),
-                    content,
-                );
+                let mut file =
+                    BoilerplateFile::new(relative_path.to_string_lossy().to_string(), content);
 
                 if is_template {
                     file = file.as_template();
@@ -163,15 +148,12 @@ impl BoilerplateLoader {
             return Ok(boilerplates);
         }
 
-        for entry in fs::read_dir(boilerplates_dir)
-            .map_err(|e| GenerationError::boilerplate(format!(
-                "Failed to read boilerplates directory: {}",
-                e
-            )))? {
-            let entry = entry.map_err(|e| GenerationError::boilerplate(format!(
-                "Failed to read directory entry: {}",
-                e
-            )))?;
+        for entry in fs::read_dir(boilerplates_dir).map_err(|e| {
+            GenerationError::boilerplate(format!("Failed to read boilerplates directory: {}", e))
+        })? {
+            let entry = entry.map_err(|e| {
+                GenerationError::boilerplate(format!("Failed to read directory entry: {}", e))
+            })?;
 
             let path = entry.path();
 
@@ -263,7 +245,11 @@ files: []
         // Create second boilerplate
         let bp2_dir = boilerplates_dir.join("bp2");
         fs::create_dir(&bp2_dir).unwrap();
-        fs::write(bp2_dir.join("boilerplate.yaml"), yaml_content.replace("bp1", "bp2")).unwrap();
+        fs::write(
+            bp2_dir.join("boilerplate.yaml"),
+            yaml_content.replace("bp1", "bp2"),
+        )
+        .unwrap();
 
         let boilerplates = BoilerplateLoader::discover_boilerplates(boilerplates_dir).unwrap();
         assert_eq!(boilerplates.len(), 2);

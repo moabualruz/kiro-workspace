@@ -449,7 +449,10 @@ impl ValidationResult {
 
         // Add errors first (highest severity)
         for error in &self.errors {
-            issues.push(format!("[{}] {}: {}", error.severity, error.code, error.message));
+            issues.push(format!(
+                "[{}] {}: {}",
+                error.severity, error.code, error.message
+            ));
         }
 
         // Add warnings
@@ -565,10 +568,7 @@ impl ValidationRuleRegistry {
 
     /// Get all enabled rules
     pub fn enabled_rules(&self) -> Vec<&ValidationRule> {
-        self.rules
-            .values()
-            .filter(|r| r.enabled)
-            .collect()
+        self.rules.values().filter(|r| r.enabled).collect()
     }
 
     /// Get rules by category

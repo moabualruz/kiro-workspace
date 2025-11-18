@@ -2,8 +2,8 @@
 //!
 //! Defines the Workspace trait and related types for workspace identity and behavior.
 
-use crate::core::error::CoreResult;
 use crate::core::entity::Entity;
+use crate::core::error::CoreResult;
 use serde::{Deserialize, Serialize};
 use std::collections::{HashMap, HashSet};
 
@@ -17,6 +17,16 @@ pub enum WorkspaceType {
     Commercial,
     /// Open-source workspace for community projects
     OpenSource,
+}
+
+impl std::fmt::Display for WorkspaceType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            WorkspaceType::Personal => write!(f, "personal"),
+            WorkspaceType::Commercial => write!(f, "commercial"),
+            WorkspaceType::OpenSource => write!(f, "open-source"),
+        }
+    }
 }
 
 /// Project purpose classification
@@ -152,10 +162,7 @@ impl WorkspaceType {
                 enforces_ip_boundaries: false,
                 namespace_strategy: NamespaceStrategy::Personal,
                 licensing_enforcement: LicensingEnforcement::Flexible,
-                allowed_purposes: vec![
-                    ProjectPurpose::Personal,
-                    ProjectPurpose::Internal,
-                ],
+                allowed_purposes: vec![ProjectPurpose::Personal, ProjectPurpose::Internal],
                 allowed_ip_classifications: vec![
                     IpClassification::Personal,
                     IpClassification::Public,
@@ -188,10 +195,7 @@ impl WorkspaceType {
                     org_or_community.unwrap_or_else(|| "community".to_string()),
                 ),
                 licensing_enforcement: LicensingEnforcement::OssOnly,
-                allowed_purposes: vec![
-                    ProjectPurpose::OpenSource,
-                    ProjectPurpose::Internal,
-                ],
+                allowed_purposes: vec![ProjectPurpose::OpenSource, ProjectPurpose::Internal],
                 allowed_ip_classifications: vec![
                     IpClassification::OpenSource,
                     IpClassification::Public,
@@ -261,10 +265,7 @@ impl WorkspaceIdentity {
 
     /// Get the namespace root for this workspace
     pub fn namespace_root(&self) -> String {
-        let org_or_community = self
-            .organization
-            .as_deref()
-            .or(self.community.as_deref());
+        let org_or_community = self.organization.as_deref().or(self.community.as_deref());
         self.workspace_type.namespace_root(org_or_community)
     }
 
@@ -280,10 +281,7 @@ impl WorkspaceIdentity {
     /// Initialize behavior if not already initialized
     pub fn ensure_behavior(&mut self) -> CoreResult<()> {
         if self.behavior.is_none() {
-            let org_or_community = self
-                .organization
-                .clone()
-                .or_else(|| self.community.clone());
+            let org_or_community = self.organization.clone().or_else(|| self.community.clone());
             self.behavior = Some(self.workspace_type.create_behavior(org_or_community));
         }
         Ok(())
@@ -298,7 +296,11 @@ impl WorkspaceIdentity {
         }
 
         // Validate name format (alphanumeric, hyphens, underscores)
-        if !self.name.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_') {
+        if !self
+            .name
+            .chars()
+            .all(|c| c.is_alphanumeric() || c == '-' || c == '_')
+        {
             return Err(crate::core::error::CoreError::InvalidIdentity(
                 "Workspace name must contain only alphanumeric characters, hyphens, and underscores"
                     .to_string(),
@@ -516,13 +518,10 @@ impl AccessControlManager {
         permissions.insert(WorkspaceRole::Developer, developer_perms);
 
         // Reviewer: review and approve
-        let reviewer_perms = vec![
-            "review_changes",
-            "approve_changes",
-        ]
-        .into_iter()
-        .map(|s| s.to_string())
-        .collect();
+        let reviewer_perms = vec!["review_changes", "approve_changes"]
+            .into_iter()
+            .map(|s| s.to_string())
+            .collect();
         permissions.insert(WorkspaceRole::Reviewer, reviewer_perms);
 
         AccessControlManager { permissions }
@@ -586,14 +585,19 @@ impl NamespaceRegistry {
     }
 
     /// Register a namespace for a project
-    pub fn register(&mut self, namespace: impl Into<String>, project: impl Into<String>) -> CoreResult<()> {
+    pub fn register(
+        &mut self,
+        namespace: impl Into<String>,
+        project: impl Into<String>,
+    ) -> CoreResult<()> {
         let ns = namespace.into();
         let proj = project.into();
 
         if self.namespaces.contains_key(&ns) || self.reserved.contains(&ns) {
-            return Err(crate::core::error::CoreError::NamespaceCollision(
-                format!("Namespace '{}' is already in use", ns),
-            ));
+            return Err(crate::core::error::CoreError::NamespaceCollision(format!(
+                "Namespace '{}' is already in use",
+                ns
+            )));
         }
 
         self.namespaces.insert(ns, proj);
@@ -605,9 +609,10 @@ impl NamespaceRegistry {
         let ns = namespace.into();
 
         if self.namespaces.contains_key(&ns) || self.reserved.contains(&ns) {
-            return Err(crate::core::error::CoreError::NamespaceCollision(
-                format!("Namespace '{}' is already reserved", ns),
-            ));
+            return Err(crate::core::error::CoreError::NamespaceCollision(format!(
+                "Namespace '{}' is already reserved",
+                ns
+            )));
         }
 
         self.reserved.insert(ns);

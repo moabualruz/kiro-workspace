@@ -27,10 +27,7 @@ pub async fn run(
     let mut executor = BuildExecutor::new(build_config, lint_config);
 
     // Execute build
-    let result = executor
-        .build()
-        .await
-        .context("Build execution failed")?;
+    let result = executor.build().await.context("Build execution failed")?;
 
     // Check for errors
     if !result.success {

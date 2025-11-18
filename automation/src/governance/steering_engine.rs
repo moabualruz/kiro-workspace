@@ -8,8 +8,8 @@
 
 use crate::governance::steering::*;
 use crate::governance::steering_loader::SteeringRuleLoader;
-use std::sync::Arc;
 use chrono::Utc;
+use std::sync::Arc;
 
 /// Engine for applying steering rules to contexts
 pub struct SteeringRuleEngine {
@@ -24,7 +24,10 @@ impl SteeringRuleEngine {
     }
 
     /// Apply steering rules for a given context
-    pub async fn apply_rules(&self, context: &SteeringRuleContext) -> SteeringRuleResult<AppliedSteeringRules> {
+    pub async fn apply_rules(
+        &self,
+        context: &SteeringRuleContext,
+    ) -> SteeringRuleResult<AppliedSteeringRules> {
         // Load rules for context
         let rules = self.loader.load_rules(context).await?;
 
@@ -47,7 +50,10 @@ impl SteeringRuleEngine {
     }
 
     /// Get rules for a context without applying them
-    pub async fn get_rules_for_context(&self, context: &SteeringRuleContext) -> SteeringRuleResult<Vec<SteeringRule>> {
+    pub async fn get_rules_for_context(
+        &self,
+        context: &SteeringRuleContext,
+    ) -> SteeringRuleResult<Vec<SteeringRule>> {
         self.loader.load_rules(context).await
     }
 
@@ -87,12 +93,14 @@ impl SteeringRuleEngine {
     pub fn format_for_ai(&self, rules: &[SteeringRule]) -> SteeringRuleResult<String> {
         let mut output = String::new();
         output.push_str("# Steering Rules\n\n");
-        output.push_str("The following rules guide your behavior and enforce workspace conventions:\n\n");
+        output.push_str(
+            "The following rules guide your behavior and enforce workspace conventions:\n\n",
+        );
 
         for (i, rule) in rules.iter().enumerate() {
             output.push_str(&format!("## Rule {}: {}\n\n", i + 1, rule.title));
             output.push_str(&format!("**Description**: {}\n\n", rule.description));
-            
+
             if !rule.rationale.is_empty() {
                 output.push_str(&format!("**Rationale**: {}\n\n", rule.rationale));
             }
@@ -102,7 +110,10 @@ impl SteeringRuleEngine {
             if rule.deprecated {
                 output.push_str("⚠️ **DEPRECATED**: This rule is deprecated");
                 if let Some(date) = rule.deprecation_date {
-                    output.push_str(&format!(" and will be removed on {}", date.format("%Y-%m-%d")));
+                    output.push_str(&format!(
+                        " and will be removed on {}",
+                        date.format("%Y-%m-%d")
+                    ));
                 }
                 if let Some(path) = &rule.migration_path {
                     output.push_str(&format!(". Please migrate to: {}", path));
@@ -117,15 +128,22 @@ impl SteeringRuleEngine {
     }
 
     /// Detect conflicts between steering rules
-    pub fn detect_conflicts(&self, rules: &[SteeringRule]) -> SteeringRuleResult<Vec<SteeringRuleConflict>> {
+    pub fn detect_conflicts(
+        &self,
+        rules: &[SteeringRule],
+    ) -> SteeringRuleResult<Vec<SteeringRuleConflict>> {
         let mut conflicts = Vec::new();
 
         // Check for overlapping rules (multiple rules with same scope)
-        let mut scope_map: std::collections::HashMap<String, Vec<String>> = std::collections::HashMap::new();
-        
+        let mut scope_map: std::collections::HashMap<String, Vec<String>> =
+            std::collections::HashMap::new();
+
         for rule in rules {
             let scope = format!("{:?}", rule.inclusion);
-            scope_map.entry(scope).or_insert_with(Vec::new).push(rule.id.clone());
+            scope_map
+                .entry(scope)
+                .or_insert_with(Vec::new)
+                .push(rule.id.clone());
         }
 
         for (scope, rule_ids) in scope_map {
@@ -172,12 +190,18 @@ impl SteeringRuleEngine {
 
             // Check version format
             if !self.is_valid_semver(&rule.version) {
-                errors.push(format!("Rule '{}' has invalid version: {}", rule.title, rule.version));
+                errors.push(format!(
+                    "Rule '{}' has invalid version: {}",
+                    rule.title, rule.version
+                ));
             }
 
             // Check deprecation consistency
             if rule.deprecated && rule.deprecation_date.is_none() {
-                errors.push(format!("Deprecated rule '{}' must have deprecation_date", rule.title));
+                errors.push(format!(
+                    "Deprecated rule '{}' must have deprecation_date",
+                    rule.title
+                ));
             }
         }
 
@@ -223,10 +247,10 @@ impl SteeringRuleEngine {
 pub struct RuleStatistics {
     /// Total number of rules
     pub total: usize,
-    
+
     /// Number of deprecated rules
     pub deprecated: usize,
-    
+
     /// Rules by language
     pub by_language: std::collections::HashMap<String, usize>,
 }

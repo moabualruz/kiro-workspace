@@ -13,7 +13,11 @@ fn test_pattern_extraction_from_multiple_projects() {
             "camelCase-naming",
             "camelCase naming convention",
             0.85,
-            vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             "userId, userName, userEmail",
         ),
         Pattern::new(
@@ -115,16 +119,14 @@ fn test_pattern_type_classification() {
 
 #[test]
 fn test_improvement_proposal_generation_from_patterns() {
-    let patterns = vec![
-        Pattern::new(
-            PatternType::Naming,
-            "camelCase-naming",
-            "camelCase naming convention",
-            0.85,
-            vec!["project-1".to_string(), "project-2".to_string()],
-            "userId, userName",
-        ),
-    ];
+    let patterns = vec![Pattern::new(
+        PatternType::Naming,
+        "camelCase-naming",
+        "camelCase naming convention",
+        0.85,
+        vec!["project-1".to_string(), "project-2".to_string()],
+        "userId, userName",
+    )];
 
     let affected_projects = vec!["project-1".to_string(), "project-2".to_string()];
 
@@ -137,7 +139,10 @@ fn test_improvement_proposal_generation_from_patterns() {
     )
     .unwrap();
 
-    assert_eq!(proposal.improvement_type, RuleImprovementType::NamingConvention);
+    assert_eq!(
+        proposal.improvement_type,
+        RuleImprovementType::NamingConvention
+    );
     assert_eq!(proposal.target_rule, "naming-rule");
     assert!(proposal.confidence >= 0.7);
     assert!(!proposal.rule_definition.is_empty());
@@ -159,7 +164,11 @@ fn test_multiple_improvement_proposals_from_patterns() {
             "src-structure",
             "src folder structure",
             0.9,
-            vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             "src/models, src/services",
         ),
     ];
@@ -261,18 +270,8 @@ fn test_improvement_proposal_filtering_by_confidence() {
 
 #[test]
 fn test_improvement_proposal_filtering_by_risk() {
-    let low_risk_impact = RuleImpactAssessment::new(
-        0.2,
-        RuleRiskLevel::Low,
-        0.8,
-        0.3,
-        2,
-        5,
-        false,
-        true,
-        0.1,
-        7,
-    );
+    let low_risk_impact =
+        RuleImpactAssessment::new(0.2, RuleRiskLevel::Low, 0.8, 0.3, 2, 5, false, true, 0.1, 7);
 
     let high_risk_impact = RuleImpactAssessment::new(
         0.8,
@@ -325,18 +324,8 @@ fn test_improvement_proposal_filtering_by_risk() {
 
 #[test]
 fn test_improvement_proposal_sorting_by_impact() {
-    let low_impact = RuleImpactAssessment::new(
-        0.2,
-        RuleRiskLevel::Low,
-        0.5,
-        0.5,
-        2,
-        5,
-        false,
-        true,
-        0.1,
-        7,
-    );
+    let low_impact =
+        RuleImpactAssessment::new(0.2, RuleRiskLevel::Low, 0.5, 0.5, 2, 5, false, true, 0.1, 7);
 
     let high_impact = RuleImpactAssessment::new(
         0.8,
@@ -388,7 +377,6 @@ fn test_improvement_proposal_sorting_by_impact() {
     assert_eq!(proposals[0].id, "proposal-2");
     assert_eq!(proposals[1].id, "proposal-1");
 }
-
 
 // ============================================================================
 // APPROVAL WORKFLOW INTEGRATION TESTS
@@ -626,7 +614,11 @@ fn test_learning_application_template_improvement() {
         "Improves type safety",
         0.88,
         impact,
-        vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+        vec![
+            "project-1".to_string(),
+            "project-2".to_string(),
+            "project-3".to_string(),
+        ],
         vec!["ts-pattern-1".to_string()],
         "Add strict mode to tsconfig",
         "Remove strict mode",
@@ -733,7 +725,11 @@ fn test_complete_learning_workflow() {
             "camelCase-naming",
             "camelCase naming convention",
             0.85,
-            vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             "userId, userName, userEmail",
         ),
         Pattern::new(
@@ -796,16 +792,14 @@ fn test_complete_learning_workflow() {
 #[test]
 fn test_learning_workflow_with_rejection() {
     // Extract patterns
-    let patterns = vec![
-        Pattern::new(
-            PatternType::Naming,
-            "camelCase-naming",
-            "camelCase naming convention",
-            0.85,
-            vec!["project-1".to_string(), "project-2".to_string()],
-            "userId, userName",
-        ),
-    ];
+    let patterns = vec![Pattern::new(
+        PatternType::Naming,
+        "camelCase-naming",
+        "camelCase naming convention",
+        0.85,
+        vec!["project-1".to_string(), "project-2".to_string()],
+        "userId, userName",
+    )];
 
     // Generate proposals
     let existing_rules = vec![];
@@ -865,7 +859,11 @@ fn test_learning_workflow_with_mixed_decisions() {
             "src-structure",
             "src folder structure",
             0.9,
-            vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             "src/models, src/services",
         ),
     ];

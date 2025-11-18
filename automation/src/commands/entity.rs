@@ -4,13 +4,12 @@
 /// Implements Requirements 17 (Incremental Entity Addition),
 /// 21 (Automation Tool Multiple Execution Interfaces), and
 /// 64 (CLI Command Specification).
-
 use anyhow::{anyhow, Result};
-use std::path::PathBuf;
-use dialoguer::{Input, Select, Confirm};
 use chrono::Local;
+use dialoguer::{Confirm, Input, Select};
 use serde::{Deserialize, Serialize};
 use std::fs;
+use std::path::PathBuf;
 
 /// Entity field type
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -96,11 +95,7 @@ impl EntityCommandHandler {
     }
 
     /// Handle entity add command
-    pub async fn add(
-        &self,
-        project: &str,
-        name: Option<String>,
-    ) -> Result<()> {
+    pub async fn add(&self, project: &str, name: Option<String>) -> Result<()> {
         println!("\n📝 Adding new entity...\n");
 
         let project_path = PathBuf::from("projects").join(project);
@@ -129,7 +124,11 @@ impl EntityCommandHandler {
 
             // Check if entity already exists
             if self.entity_exists(&project_path, &entity_name)? {
-                return Err(anyhow!("Entity '{}' already exists in project '{}'", entity_name, project));
+                return Err(anyhow!(
+                    "Entity '{}' already exists in project '{}'",
+                    entity_name,
+                    project
+                ));
             }
 
             // Prompt for description
@@ -140,7 +139,7 @@ impl EntityCommandHandler {
 
             // Prompt for relationships
             let relationships = self.prompt_relationships()?;
-            
+
             (entity_name, description, fields, relationships)
         };
 
@@ -168,8 +167,14 @@ impl EntityCommandHandler {
 
         // Show next steps
         println!("\n📋 Next steps:");
-        println!("  1. Review entity: wst entity show {} {}", project, metadata.name);
-        println!("  2. Generate code: wst generate code {} --entity {}", project, metadata.name);
+        println!(
+            "  1. Review entity: wst entity show {} {}",
+            project, metadata.name
+        );
+        println!(
+            "  2. Generate code: wst generate code {} --entity {}",
+            project, metadata.name
+        );
 
         Ok(())
     }
@@ -230,7 +235,9 @@ impl EntityCommandHandler {
             for entity in entities {
                 println!(
                     "  {:<30} {:<10} {:<15}",
-                    entity.name, entity.fields.len(), entity.relationships.len()
+                    entity.name,
+                    entity.fields.len(),
+                    entity.relationships.len()
                 );
             }
         }
@@ -245,9 +252,15 @@ impl EntityCommandHandler {
             return Err(anyhow!("Project '{}' not found", project));
         }
 
-        let entity_path = project_path.join(".kiro/entities").join(format!("{}.json", entity));
+        let entity_path = project_path
+            .join(".kiro/entities")
+            .join(format!("{}.json", entity));
         if !entity_path.exists() {
-            return Err(anyhow!("Entity '{}' not found in project '{}'", entity, project));
+            return Err(anyhow!(
+                "Entity '{}' not found in project '{}'",
+                entity,
+                project
+            ));
         }
 
         let metadata = self.load_entity_metadata(&entity_path)?;
@@ -282,7 +295,10 @@ impl EntityCommandHandler {
             println!("    (none)");
         } else {
             for rel in &metadata.relationships {
-                println!("    - {} ({}): {}", rel.name, rel.relationship_type, rel.target_entity);
+                println!(
+                    "    - {} ({}): {}",
+                    rel.name, rel.relationship_type, rel.target_entity
+                );
                 if let Some(fk) = &rel.foreign_key {
                     println!("      Foreign Key: {}", fk);
                 }
@@ -303,9 +319,15 @@ impl EntityCommandHandler {
             return Err(anyhow!("Project '{}' not found", project));
         }
 
-        let entity_path = project_path.join(".kiro/entities").join(format!("{}.json", entity));
+        let entity_path = project_path
+            .join(".kiro/entities")
+            .join(format!("{}.json", entity));
         if !entity_path.exists() {
-            return Err(anyhow!("Entity '{}' not found in project '{}'", entity, project));
+            return Err(anyhow!(
+                "Entity '{}' not found in project '{}'",
+                entity,
+                project
+            ));
         }
 
         // Require confirmation unless --force
@@ -334,8 +356,14 @@ impl EntityCommandHandler {
 
     fn validate_entity_name(&self, name: &str) -> Result<()> {
         // Validate PascalCase format
-        if !name.chars().next().map_or(false, |c| c.is_ascii_uppercase()) {
-            return Err(anyhow!("Entity name must start with uppercase letter (PascalCase)"));
+        if !name
+            .chars()
+            .next()
+            .map_or(false, |c| c.is_ascii_uppercase())
+        {
+            return Err(anyhow!(
+                "Entity name must start with uppercase letter (PascalCase)"
+            ));
         }
 
         if !name.chars().all(|c| c.is_ascii_alphanumeric()) {
@@ -352,7 +380,11 @@ impl EntityCommandHandler {
                 if input.is_empty() {
                     return Err("Entity name cannot be empty");
                 }
-                if !input.chars().next().map_or(false, |c| c.is_ascii_uppercase()) {
+                if !input
+                    .chars()
+                    .next()
+                    .map_or(false, |c| c.is_ascii_uppercase())
+                {
                     return Err("Must start with uppercase letter (PascalCase)");
                 }
                 if !input.chars().all(|c| c.is_ascii_alphanumeric()) {
@@ -430,7 +462,11 @@ impl EntityCommandHandler {
                 field_type,
                 required,
                 unique,
-                description: if description.is_empty() { None } else { Some(description) },
+                description: if description.is_empty() {
+                    None
+                } else {
+                    Some(description)
+                },
             });
 
             println!();
@@ -492,11 +528,17 @@ impl EntityCommandHandler {
     }
 
     fn entity_exists(&self, project_path: &PathBuf, entity_name: &str) -> Result<bool> {
-        let entity_path = project_path.join(".kiro/entities").join(format!("{}.json", entity_name));
+        let entity_path = project_path
+            .join(".kiro/entities")
+            .join(format!("{}.json", entity_name));
         Ok(entity_path.exists())
     }
 
-    fn save_entity_metadata(&self, project_path: &PathBuf, metadata: &EntityMetadata) -> Result<()> {
+    fn save_entity_metadata(
+        &self,
+        project_path: &PathBuf,
+        metadata: &EntityMetadata,
+    ) -> Result<()> {
         let entities_dir = project_path.join(".kiro/entities");
         fs::create_dir_all(&entities_dir)?;
 
@@ -508,7 +550,10 @@ impl EntityCommandHandler {
 
     fn load_entity_metadata(&self, entity_path: &PathBuf) -> Result<EntityMetadata> {
         if !entity_path.exists() {
-            return Err(anyhow!("Entity metadata not found at {}", entity_path.display()));
+            return Err(anyhow!(
+                "Entity metadata not found at {}",
+                entity_path.display()
+            ));
         }
 
         let json = fs::read_to_string(entity_path)?;

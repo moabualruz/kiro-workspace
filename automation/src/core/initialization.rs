@@ -156,26 +156,19 @@ impl WorkspaceInitializer {
             WorkspaceType::Personal => {
                 WorkspaceIdentity::personal(self.config.workspace_name.clone())
             }
-            WorkspaceType::Commercial => {
-                WorkspaceIdentity::commercial(
-                    self.config.workspace_name.clone(),
-                    self.config.organization.clone().unwrap_or_default(),
-                )
-            }
-            WorkspaceType::OpenSource => {
-                WorkspaceIdentity::open_source(
-                    self.config.workspace_name.clone(),
-                    self.config.community.clone().unwrap_or_default(),
-                )
-            }
+            WorkspaceType::Commercial => WorkspaceIdentity::commercial(
+                self.config.workspace_name.clone(),
+                self.config.organization.clone().unwrap_or_default(),
+            ),
+            WorkspaceType::OpenSource => WorkspaceIdentity::open_source(
+                self.config.workspace_name.clone(),
+                self.config.community.clone().unwrap_or_default(),
+            ),
         }
     }
 
     /// Create directory structure
-    async fn create_directories<FS: FileSystem>(
-        &self,
-        fs: &FS,
-    ) -> CoreResult<Vec<PathBuf>> {
+    async fn create_directories<FS: FileSystem>(&self, fs: &FS) -> CoreResult<Vec<PathBuf>> {
         let mut created = Vec::new();
 
         let dirs = vec![
@@ -224,7 +217,10 @@ impl WorkspaceInitializer {
         }
 
         // Create compatibility-matrix.yaml
-        let matrix_file = self.config.root_dir.join(".kiro/settings/compatibility-matrix.yaml");
+        let matrix_file = self
+            .config
+            .root_dir
+            .join(".kiro/settings/compatibility-matrix.yaml");
         if !fs.exists(&matrix_file).await? {
             let matrix = self.create_compatibility_matrix();
             let yaml = serde_yaml::to_string(&matrix)
@@ -234,7 +230,10 @@ impl WorkspaceInitializer {
         }
 
         // Create namespace-registry.yaml
-        let registry_file = self.config.root_dir.join(".kiro/settings/namespace-registry.yaml");
+        let registry_file = self
+            .config
+            .root_dir
+            .join(".kiro/settings/namespace-registry.yaml");
         if !fs.exists(&registry_file).await? {
             let registry = self.create_namespace_registry_config();
             let yaml = serde_yaml::to_string(&registry)
@@ -429,7 +428,10 @@ This is a commercial workspace for organizational development with strict govern
 See CONFLICT-RESOLUTION.md for procedures.
 "#,
                     identity.name,
-                    identity.organization.as_ref().unwrap_or(&"Organization".to_string())
+                    identity
+                        .organization
+                        .as_ref()
+                        .unwrap_or(&"Organization".to_string())
                 )
             }
             WorkspaceType::OpenSource => {
@@ -472,7 +474,10 @@ This is an open-source workspace for community-driven development.
 See CONFLICT-RESOLUTION.md for procedures.
 "#,
                     identity.name,
-                    identity.community.as_ref().unwrap_or(&"Community".to_string())
+                    identity
+                        .community
+                        .as_ref()
+                        .unwrap_or(&"Community".to_string())
                 )
             }
         }
@@ -481,8 +486,7 @@ See CONFLICT-RESOLUTION.md for procedures.
     /// Create CONTRIBUTING.md content
     fn create_contributing_document(&self, identity: &WorkspaceIdentity) -> String {
         match identity.workspace_type {
-            WorkspaceType::Personal => {
-                r#"# Contributing
+            WorkspaceType::Personal => r#"# Contributing
 
 This is a personal workspace. Contributions are welcome from the owner.
 
@@ -507,10 +511,8 @@ This is a personal workspace. Contributions are welcome from the owner.
 3. Test the implementation
 4. Update documentation
 "#
-                .to_string()
-            }
-            WorkspaceType::Commercial => {
-                r#"# Contributing
+            .to_string(),
+            WorkspaceType::Commercial => r#"# Contributing
 
 Thank you for contributing to our workspace. Please follow these guidelines.
 
@@ -550,10 +552,8 @@ Thank you for contributing to our workspace. Please follow these guidelines.
 - Provide constructive feedback
 - Respect intellectual property boundaries
 "#
-                .to_string()
-            }
-            WorkspaceType::OpenSource => {
-                r#"# Contributing
+            .to_string(),
+            WorkspaceType::OpenSource => r#"# Contributing
 
 We welcome contributions from the community! Please follow these guidelines.
 
@@ -594,8 +594,7 @@ We welcome contributions from the community! Please follow these guidelines.
 - Respect community guidelines
 - No harassment or discrimination
 "#
-                .to_string()
-            }
+            .to_string(),
         }
     }
 

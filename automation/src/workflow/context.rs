@@ -1,8 +1,8 @@
+use crate::core::error::CoreError;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
-use chrono::{DateTime, Utc};
-use crate::core::error::CoreError;
 
 /// Context types that can be loaded and applied during workflow phases
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -66,7 +66,10 @@ impl WorkflowContext {
 
     /// Add a context item
     pub fn add_item(&mut self, context_type: ContextType, item: ContextItem) {
-        self.items.entry(context_type).or_insert_with(Vec::new).push(item);
+        self.items
+            .entry(context_type)
+            .or_insert_with(Vec::new)
+            .push(item);
     }
 
     /// Get context items by type
@@ -80,7 +83,11 @@ impl WorkflowContext {
     }
 
     /// Add validation result
-    pub fn add_validation_result(&mut self, context_type: ContextType, result: ContextValidationResult) {
+    pub fn add_validation_result(
+        &mut self,
+        context_type: ContextType,
+        result: ContextValidationResult,
+    ) {
         self.validation_results.insert(context_type, result);
     }
 
@@ -109,10 +116,17 @@ impl WorkflowContext {
 /// Context loader trait
 pub trait ContextLoader {
     /// Load context from filesystem
-    fn load_context(&self, project_id: &str, context_type: &ContextType) -> Result<Vec<ContextItem>, CoreError>;
+    fn load_context(
+        &self,
+        project_id: &str,
+        context_type: &ContextType,
+    ) -> Result<Vec<ContextItem>, CoreError>;
 
     /// Load all context for a project
-    fn load_all_context(&self, project_id: &str) -> Result<HashMap<ContextType, Vec<ContextItem>>, CoreError>;
+    fn load_all_context(
+        &self,
+        project_id: &str,
+    ) -> Result<HashMap<ContextType, Vec<ContextItem>>, CoreError>;
 }
 
 /// Context validator trait
@@ -136,13 +150,25 @@ pub trait ContextValidator {
 /// Context applier trait
 pub trait ContextApplier {
     /// Apply context to workflow state
-    fn apply_to_workflow(&self, context: &WorkflowContext, workflow_state: &mut serde_json::Value) -> Result<(), CoreError>;
+    fn apply_to_workflow(
+        &self,
+        context: &WorkflowContext,
+        workflow_state: &mut serde_json::Value,
+    ) -> Result<(), CoreError>;
 
     /// Apply context to generation
-    fn apply_to_generation(&self, context: &WorkflowContext, generation_config: &mut serde_json::Value) -> Result<(), CoreError>;
+    fn apply_to_generation(
+        &self,
+        context: &WorkflowContext,
+        generation_config: &mut serde_json::Value,
+    ) -> Result<(), CoreError>;
 
     /// Apply context constraints
-    fn apply_constraints(&self, context: &WorkflowContext, constraints: &mut Vec<String>) -> Result<(), CoreError>;
+    fn apply_constraints(
+        &self,
+        context: &WorkflowContext,
+        constraints: &mut Vec<String>,
+    ) -> Result<(), CoreError>;
 }
 
 /// Context registry for tracking available context
@@ -163,7 +189,10 @@ impl ContextRegistry {
 
     /// Register context metadata
     pub fn register(&mut self, context_type: ContextType, metadata: ContextMetadata) {
-        self.available_context.entry(context_type).or_insert_with(Vec::new).push(metadata);
+        self.available_context
+            .entry(context_type)
+            .or_insert_with(Vec::new)
+            .push(metadata);
     }
 
     /// Get registered context metadata
@@ -173,7 +202,10 @@ impl ContextRegistry {
 
     /// Get all registered metadata
     pub fn get_all_metadata(&self) -> Vec<&ContextMetadata> {
-        self.available_context.values().flat_map(|items| items.iter()).collect()
+        self.available_context
+            .values()
+            .flat_map(|items| items.iter())
+            .collect()
     }
 }
 
@@ -228,6 +260,9 @@ mod tests {
             version: "1.0.0".to_string(),
         };
         registry.register(ContextType::Business, metadata);
-        assert_eq!(registry.get_metadata(&ContextType::Business).unwrap().len(), 1);
+        assert_eq!(
+            registry.get_metadata(&ContextType::Business).unwrap().len(),
+            1
+        );
     }
 }

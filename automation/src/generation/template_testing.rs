@@ -1,12 +1,11 @@
+use serde::{Deserialize, Serialize};
 /// Template Testing Framework
-/// 
+///
 /// Provides comprehensive testing infrastructure for templates and boilerplates,
 /// including sandbox environments, validation, and activation workflows.
-
 use std::fs;
 use std::path::PathBuf;
 use std::time::{Duration, SystemTime};
-use serde::{Deserialize, Serialize};
 use uuid::Uuid;
 
 /// Sandbox environment for isolated template testing
@@ -63,11 +62,11 @@ impl SandboxEnvironment {
     pub fn create(config: SandboxConfig) -> Result<Self, String> {
         let id = Uuid::new_v4().to_string();
         let path = config.temp_base.join(format!("sandbox-{}", id));
-        
+
         // Create sandbox directory
         fs::create_dir_all(&path)
             .map_err(|e| format!("Failed to create sandbox directory: {}", e))?;
-        
+
         Ok(Self {
             id,
             path,
@@ -76,7 +75,7 @@ impl SandboxEnvironment {
             config,
         })
     }
-    
+
     /// Check if sandbox has exceeded its lifetime
     pub fn is_expired(&self) -> bool {
         match self.created_at.elapsed() {
@@ -84,21 +83,21 @@ impl SandboxEnvironment {
             Err(_) => false,
         }
     }
-    
+
     /// Mark sandbox as in use
     pub fn mark_in_use(&mut self) {
         self.state = SandboxState::InUse;
     }
-    
+
     /// Clean up sandbox resources
     pub fn cleanup(&mut self) -> Result<(), String> {
         self.state = SandboxState::Cleaning;
-        
+
         if self.path.exists() {
             fs::remove_dir_all(&self.path)
                 .map_err(|e| format!("Failed to cleanup sandbox: {}", e))?;
         }
-        
+
         self.state = SandboxState::Cleaned;
         Ok(())
     }
@@ -171,19 +170,19 @@ impl ValidationResult {
             status: ValidationStatus::Passed,
         }
     }
-    
+
     /// Update overall validation status
     pub fn update_status(&mut self) {
         let has_errors = self.syntax.errors.len() > 0
             || self.semantic.errors.len() > 0
             || self.generation.errors.len() > 0
             || self.quality.errors.len() > 0;
-        
+
         let has_warnings = self.syntax.warnings.len() > 0
             || self.semantic.warnings.len() > 0
             || self.generation.warnings.len() > 0
             || self.quality.warnings.len() > 0;
-        
+
         if has_errors {
             self.passed = false;
             self.status = ValidationStatus::Failed;
@@ -223,7 +222,7 @@ impl SampleProjectType {
             Self::Complex => 100,
         }
     }
-    
+
     /// Get description for this project type
     pub fn description(&self) -> &'static str {
         match self {
@@ -275,7 +274,7 @@ impl CoverageMetrics {
     pub fn meets_minimum_threshold(&self) -> bool {
         self.overall_coverage >= 80.0
     }
-    
+
     /// Check if coverage meets target threshold (90%)
     pub fn meets_target_threshold(&self) -> bool {
         self.overall_coverage >= 90.0
@@ -324,11 +323,11 @@ impl TemplateTestReport {
             readiness_reasons: Vec::new(),
         }
     }
-    
+
     /// Check if template is ready for activation
     pub fn check_activation_readiness(&mut self) {
         self.readiness_reasons.clear();
-        
+
         // Check coverage threshold
         if !self.coverage.meets_minimum_threshold() {
             self.readiness_reasons.push(format!(
@@ -336,24 +335,21 @@ impl TemplateTestReport {
                 self.coverage.overall_coverage
             ));
         }
-        
+
         // Check for critical errors
         if self.validation.status == ValidationStatus::Failed {
-            self.readiness_reasons.push("Validation failed with critical errors".to_string());
+            self.readiness_reasons
+                .push("Validation failed with critical errors".to_string());
         }
-        
+
         // Check test results
-        let failed_tests: Vec<_> = self.test_results.iter()
-            .filter(|r| !r.passed)
-            .collect();
-        
+        let failed_tests: Vec<_> = self.test_results.iter().filter(|r| !r.passed).collect();
+
         if !failed_tests.is_empty() {
-            self.readiness_reasons.push(format!(
-                "{} test(s) failed",
-                failed_tests.len()
-            ));
+            self.readiness_reasons
+                .push(format!("{} test(s) failed", failed_tests.len()));
         }
-        
+
         // Template is ready if no issues found
         self.activation_ready = self.readiness_reasons.is_empty();
     }
@@ -421,38 +417,38 @@ pub struct TemplateActivation {
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
     fn test_sandbox_creation() {
         let config = SandboxConfig::default();
         let sandbox = SandboxEnvironment::create(config);
         assert!(sandbox.is_ok());
-        
+
         let sandbox = sandbox.unwrap();
         assert_eq!(sandbox.state, SandboxState::Created);
         assert!(sandbox.path.exists());
     }
-    
+
     #[test]
     fn test_sandbox_expiration() {
         let mut config = SandboxConfig::default();
         config.max_lifetime = Duration::from_secs(0);
-        
+
         let sandbox = SandboxEnvironment::create(config).unwrap();
         std::thread::sleep(Duration::from_millis(10));
         assert!(sandbox.is_expired());
     }
-    
+
     #[test]
     fn test_validation_result() {
         let mut result = ValidationResult::new();
         assert_eq!(result.status, ValidationStatus::Passed);
-        
+
         result.syntax.errors.push("Syntax error".to_string());
         result.update_status();
         assert_eq!(result.status, ValidationStatus::Failed);
     }
-    
+
     #[test]
     fn test_coverage_metrics() {
         let metrics = CoverageMetrics {
@@ -463,11 +459,11 @@ mod tests {
             pattern_coverage: 88.0,
             overall_coverage: 83.6,
         };
-        
+
         assert!(metrics.meets_minimum_threshold());
         assert!(!metrics.meets_target_threshold());
     }
-    
+
     #[test]
     fn test_sample_project_types() {
         assert_eq!(SampleProjectType::Minimal.entity_count(), 1);

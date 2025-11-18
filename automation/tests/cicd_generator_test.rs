@@ -3,11 +3,9 @@
 #[cfg(test)]
 mod tests {
     use workspace_tools::generation::{
-        CicdConfig, CicdPlatform, DeploymentTarget, CicdOrchestrator,
-        GitHubActionsConfig, GitHubActionsGenerator,
-        KubernetesConfig, KubernetesGenerator,
-        DockerComposeConfig, DockerComposeGenerator,
-        ObservabilityGeneratorConfig, ObservabilityGenerator,
+        CicdConfig, CicdOrchestrator, CicdPlatform, DeploymentTarget, DockerComposeConfig,
+        DockerComposeGenerator, GitHubActionsConfig, GitHubActionsGenerator, KubernetesConfig,
+        KubernetesGenerator, ObservabilityGenerator, ObservabilityGeneratorConfig,
     };
 
     #[test]
@@ -189,9 +187,7 @@ mod tests {
             project_name: "test-app".to_string(),
             image: "test-app:latest".to_string(),
             port: 8080,
-            environment_vars: vec![
-                ("NODE_ENV".to_string(), "production".to_string()),
-            ],
+            environment_vars: vec![("NODE_ENV".to_string(), "production".to_string())],
             include_database: true,
             database_type: Some("postgresql".to_string()),
         };

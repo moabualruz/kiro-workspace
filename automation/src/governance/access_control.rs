@@ -66,41 +66,41 @@ pub enum Permission {
     ReadProject,
     UpdateProject,
     DeleteProject,
-    
+
     // Entity permissions
     CreateEntity,
     ReadEntity,
     UpdateEntity,
     DeleteEntity,
-    
+
     // Generation permissions
     GenerateCode,
     ValidateCode,
-    
+
     // Approval permissions
     ApproveGeneration,
     ApproveArchitecture,
     ApproveCompliance,
     ApproveCodeReview,
-    
+
     // Workspace permissions
     ModifyWorkspaceRules,
     ModifyGovernance,
     ManageUsers,
     ManageRoles,
-    
+
     // Template permissions
     ModifyTemplate,
     ModifyBoilerplate,
-    
+
     // Audit permissions
     ViewAuditTrail,
     ExportAuditTrail,
-    
+
     // Learning permissions
     TriggerLearning,
     ApproveImprovement,
-    
+
     // Custom permission
     Custom(String),
 }
@@ -503,14 +503,21 @@ mod tests {
         assert_eq!(Role::from_str("admin"), Some(Role::Administrator));
         assert_eq!(Role::from_str("architect"), Some(Role::Architect));
         assert_eq!(Role::from_str("developer"), Some(Role::Developer));
-        assert_eq!(Role::from_str("compliance_officer"), Some(Role::ComplianceOfficer));
+        assert_eq!(
+            Role::from_str("compliance_officer"),
+            Some(Role::ComplianceOfficer)
+        );
         assert_eq!(Role::from_str("reviewer"), Some(Role::Reviewer));
         assert_eq!(Role::from_str("invalid"), None);
     }
 
     #[test]
     fn test_user_creation() {
-        let user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         assert_eq!(user.id, "user1");
         assert_eq!(user.name, "John Doe");
         assert_eq!(user.email, "john@example.com");
@@ -519,7 +526,11 @@ mod tests {
 
     #[test]
     fn test_user_add_role() {
-        let mut user = User::new("user1".to_string(), "John Doe".to_string(), "john@example.com".to_string());
+        let mut user = User::new(
+            "user1".to_string(),
+            "John Doe".to_string(),
+            "john@example.com".to_string(),
+        );
         user.add_role(Role::Developer);
         assert!(user.has_role(&Role::Developer));
         assert!(!user.has_role(&Role::Administrator));
@@ -530,7 +541,7 @@ mod tests {
         let mut role_perms = RolePermissions::new(Role::Developer);
         role_perms.add_permission(Permission::CreateProject);
         role_perms.add_permission(Permission::ReadProject);
-        
+
         assert!(role_perms.has_permission(&Permission::CreateProject));
         assert!(role_perms.has_permission(&Permission::ReadProject));
         assert!(!role_perms.has_permission(&Permission::DeleteProject));
@@ -565,10 +576,10 @@ mod tests {
         );
 
         assert_eq!(request.get_status(), ApprovalStatus::Pending);
-        
+
         request.add_approval(Role::Architect);
         assert_eq!(request.get_status(), ApprovalStatus::Pending);
-        
+
         request.add_approval(Role::Administrator);
         assert_eq!(request.get_status(), ApprovalStatus::Approved);
     }

@@ -7,9 +7,9 @@
 //! 97 (Project Lifecycle Enforcement).
 
 use crate::metadata::error::{MetadataError, MetadataResult};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Project lifecycle states
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -82,7 +82,10 @@ impl ProjectState {
     pub fn allows_read_access(&self) -> bool {
         matches!(
             self,
-            ProjectState::Creation | ProjectState::Active | ProjectState::Evolution | ProjectState::Archived
+            ProjectState::Creation
+                | ProjectState::Active
+                | ProjectState::Evolution
+                | ProjectState::Archived
         )
     }
 
@@ -179,12 +182,7 @@ impl ProjectLifecycle {
         self.validate_transition(self.current_state, new_state)?;
 
         // Create transition record
-        let transition = StateTransition::new(
-            self.current_state,
-            new_state,
-            reason,
-            triggered_by,
-        );
+        let transition = StateTransition::new(self.current_state, new_state, reason, triggered_by);
 
         // Record transition
         self.history.push(transition);
@@ -217,7 +215,8 @@ impl ProjectLifecycle {
 
     /// Check if a transition is valid without applying it
     pub fn can_transition_to(&self, new_state: ProjectState) -> bool {
-        self.validate_transition(self.current_state, new_state).is_ok()
+        self.validate_transition(self.current_state, new_state)
+            .is_ok()
     }
 
     /// Get valid next states
@@ -263,9 +262,7 @@ pub struct LifecycleValidator;
 impl LifecycleValidator {
     /// Validate that project can transition from Creation to Active
     /// Preconditions: Metadata must be complete
-    pub fn validate_creation_to_active(
-        metadata_complete: bool,
-    ) -> MetadataResult<()> {
+    pub fn validate_creation_to_active(metadata_complete: bool) -> MetadataResult<()> {
         if !metadata_complete {
             return Err(MetadataError::invalid(
                 "Cannot transition to Active: metadata is not complete",
@@ -276,9 +273,7 @@ impl LifecycleValidator {
 
     /// Validate that project can transition from Active to Evolution
     /// Preconditions: Workspace must be in evolution mode
-    pub fn validate_active_to_evolution(
-        workspace_in_evolution: bool,
-    ) -> MetadataResult<()> {
+    pub fn validate_active_to_evolution(workspace_in_evolution: bool) -> MetadataResult<()> {
         if !workspace_in_evolution {
             return Err(MetadataError::invalid(
                 "Cannot transition to Evolution: workspace is not in evolution mode",
@@ -289,9 +284,7 @@ impl LifecycleValidator {
 
     /// Validate that project can transition from Evolution to Active
     /// Preconditions: Evolution cycle must be complete
-    pub fn validate_evolution_to_active(
-        evolution_complete: bool,
-    ) -> MetadataResult<()> {
+    pub fn validate_evolution_to_active(evolution_complete: bool) -> MetadataResult<()> {
         if !evolution_complete {
             return Err(MetadataError::invalid(
                 "Cannot transition to Active: evolution cycle is not complete",
@@ -302,9 +295,7 @@ impl LifecycleValidator {
 
     /// Validate that project can transition from Active to Archived
     /// Preconditions: Project must be no longer needed
-    pub fn validate_active_to_archived(
-        force: bool,
-    ) -> MetadataResult<()> {
+    pub fn validate_active_to_archived(force: bool) -> MetadataResult<()> {
         if !force {
             return Err(MetadataError::invalid(
                 "Cannot archive active project without force flag",
@@ -344,11 +335,7 @@ mod tests {
     #[test]
     fn test_valid_transition_creation_to_active() {
         let mut lifecycle = ProjectLifecycle::new("test-project");
-        let result = lifecycle.transition_to(
-            ProjectState::Active,
-            "Metadata complete",
-            "system",
-        );
+        let result = lifecycle.transition_to(ProjectState::Active, "Metadata complete", "system");
         assert!(result.is_ok());
         assert_eq!(lifecycle.current_state(), ProjectState::Active);
         assert_eq!(lifecycle.transition_count(), 1);
@@ -357,11 +344,8 @@ mod tests {
     #[test]
     fn test_invalid_transition_creation_to_archived() {
         let mut lifecycle = ProjectLifecycle::new("test-project");
-        let result = lifecycle.transition_to(
-            ProjectState::Archived,
-            "Invalid transition",
-            "system",
-        );
+        let result =
+            lifecycle.transition_to(ProjectState::Archived, "Invalid transition", "system");
         assert!(result.is_err());
         assert_eq!(lifecycle.current_state(), ProjectState::Creation);
     }
@@ -385,19 +369,27 @@ mod tests {
         let mut lifecycle = ProjectLifecycle::new("test-project");
 
         // Creation -> Active
-        assert!(lifecycle.transition_to(ProjectState::Active, "Ready", "user").is_ok());
+        assert!(lifecycle
+            .transition_to(ProjectState::Active, "Ready", "user")
+            .is_ok());
         assert_eq!(lifecycle.current_state(), ProjectState::Active);
 
         // Active -> Evolution
-        assert!(lifecycle.transition_to(ProjectState::Evolution, "Learning", "system").is_ok());
+        assert!(lifecycle
+            .transition_to(ProjectState::Evolution, "Learning", "system")
+            .is_ok());
         assert_eq!(lifecycle.current_state(), ProjectState::Evolution);
 
         // Evolution -> Active
-        assert!(lifecycle.transition_to(ProjectState::Active, "Complete", "system").is_ok());
+        assert!(lifecycle
+            .transition_to(ProjectState::Active, "Complete", "system")
+            .is_ok());
         assert_eq!(lifecycle.current_state(), ProjectState::Active);
 
         // Active -> Archived
-        assert!(lifecycle.transition_to(ProjectState::Archived, "Retired", "admin").is_ok());
+        assert!(lifecycle
+            .transition_to(ProjectState::Archived, "Retired", "admin")
+            .is_ok());
         assert_eq!(lifecycle.current_state(), ProjectState::Archived);
 
         // Verify history
@@ -407,8 +399,12 @@ mod tests {
     #[test]
     fn test_state_history() {
         let mut lifecycle = ProjectLifecycle::new("test-project");
-        lifecycle.transition_to(ProjectState::Active, "Ready", "user").ok();
-        lifecycle.transition_to(ProjectState::Evolution, "Learning", "system").ok();
+        lifecycle
+            .transition_to(ProjectState::Active, "Ready", "user")
+            .ok();
+        lifecycle
+            .transition_to(ProjectState::Evolution, "Learning", "system")
+            .ok();
 
         let history = lifecycle.history();
         assert_eq!(history.len(), 2);
@@ -421,9 +417,15 @@ mod tests {
     #[test]
     fn test_transitions_for_state() {
         let mut lifecycle = ProjectLifecycle::new("test-project");
-        lifecycle.transition_to(ProjectState::Active, "Ready", "user").ok();
-        lifecycle.transition_to(ProjectState::Evolution, "Learning", "system").ok();
-        lifecycle.transition_to(ProjectState::Active, "Complete", "system").ok();
+        lifecycle
+            .transition_to(ProjectState::Active, "Ready", "user")
+            .ok();
+        lifecycle
+            .transition_to(ProjectState::Evolution, "Learning", "system")
+            .ok();
+        lifecycle
+            .transition_to(ProjectState::Active, "Complete", "system")
+            .ok();
 
         let active_transitions = lifecycle.transitions_for_state(ProjectState::Active);
         assert_eq!(active_transitions.len(), 2);

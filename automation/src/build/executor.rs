@@ -100,7 +100,7 @@ impl BuildExecutor {
         // Get Rust version from rustc
         let rust_version = Self::get_rust_version().unwrap_or_else(|_| "unknown".to_string());
         let metrics_collector = MetricsCollector::new(rust_version);
-        
+
         Self {
             config,
             lint_config,
@@ -115,9 +115,7 @@ impl BuildExecutor {
             .output()
             .context("Failed to get rustc version")?;
 
-        let version = String::from_utf8_lossy(&output.stdout)
-            .trim()
-            .to_string();
+        let version = String::from_utf8_lossy(&output.stdout).trim().to_string();
 
         Ok(version)
     }
@@ -454,7 +452,7 @@ mod tests {
         let config = BuildConfig::for_development();
         let lint_config = LintConfig::default_strict();
         let executor = BuildExecutor::new(config, lint_config);
-        
+
         // Verify executor was created successfully
         // The metrics collector should be initialized
         let _ = executor.metrics_collector();

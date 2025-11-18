@@ -4,23 +4,21 @@
 //! audit logging, and workspace portability. The storage layer handles all persistent
 //! data operations with proper error handling and recovery mechanisms.
 
+pub mod audit_log;
+pub mod backup;
 pub mod error;
 pub mod filesystem;
-pub mod backup;
-pub mod audit_log;
 pub mod portability;
 
+pub use audit_log::{AuditEntry, AuditLog, AuditLogFilter, AuditLogStats};
+pub use backup::{BackupId, BackupInfo, BackupManager, BackupType, RetentionPolicy};
 pub use error::{StorageError, StorageResult};
-pub use filesystem::{FileSystem, FileMetadata, LocalFileSystem};
-pub use backup::{BackupManager, BackupId, BackupInfo, BackupType, RetentionPolicy};
-pub use audit_log::{AuditLog, AuditEntry, AuditLogFilter, AuditLogStats};
+pub use filesystem::{FileMetadata, FileSystem, LocalFileSystem};
 pub use portability::{
-    WorkspaceExporter, ExportManifest, ExportConfig, ExportContents, WorkspaceIdentity,
-    WorkspaceImporter, ImportValidation, ImportConfig, ImportItems, MergeStrategy,
-    ImportReport, WorkspaceMerger, Conflict, ConflictType, ConflictResolution, MergeReport,
+    Conflict, ConflictResolution, ConflictType, ExportConfig, ExportContents, ExportManifest,
+    ImportConfig, ImportItems, ImportReport, ImportValidation, MergeReport, MergeStrategy,
+    WorkspaceExporter, WorkspaceIdentity, WorkspaceImporter, WorkspaceMerger,
 };
 
 /// Re-export commonly used types
-pub mod prelude {
-    
-}
+pub mod prelude {}

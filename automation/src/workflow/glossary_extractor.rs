@@ -48,7 +48,8 @@ impl GlossaryExtractor {
         let mut extracted_terms = Vec::new();
 
         // Simple extraction: split by common delimiters and filter
-        let words: Vec<&str> = text.split(|c: char| c.is_whitespace() || c == ',' || c == '.')
+        let words: Vec<&str> = text
+            .split(|c: char| c.is_whitespace() || c == ',' || c == '.')
             .filter(|w| !w.is_empty() && w.len() > 3)
             .collect();
 
@@ -291,7 +292,9 @@ mod tests {
         let term = GlossaryTerm::new("Order".to_string(), "A purchase request".to_string());
         extractor.add_term(term).unwrap();
 
-        extractor.add_synonym("Order", "Purchase".to_string()).unwrap();
+        extractor
+            .add_synonym("Order", "Purchase".to_string())
+            .unwrap();
         assert_eq!(extractor.statistics.synonyms_found, 1);
 
         let updated_term = extractor.get_term("Order").unwrap();

@@ -184,7 +184,11 @@ impl OperationQueue {
     /// Get next pending operation
     pub fn dequeue_pending(&mut self) -> Option<QueuedOperation> {
         // Find first pending operation
-        if let Some(pos) = self.queue.iter().position(|op| op.status == OperationStatus::Pending) {
+        if let Some(pos) = self
+            .queue
+            .iter()
+            .position(|op| op.status == OperationStatus::Pending)
+        {
             Some(self.queue.remove(pos).unwrap())
         } else {
             None
@@ -252,9 +256,21 @@ impl OperationQueue {
     /// Get queue statistics
     pub fn get_statistics(&self) -> QueueStatistics {
         let total = self.queue.len();
-        let pending = self.queue.iter().filter(|op| op.status == OperationStatus::Pending).count();
-        let processing = self.queue.iter().filter(|op| op.status == OperationStatus::Processing).count();
-        let failed = self.queue.iter().filter(|op| op.status == OperationStatus::Failed).count();
+        let pending = self
+            .queue
+            .iter()
+            .filter(|op| op.status == OperationStatus::Pending)
+            .count();
+        let processing = self
+            .queue
+            .iter()
+            .filter(|op| op.status == OperationStatus::Processing)
+            .count();
+        let failed = self
+            .queue
+            .iter()
+            .filter(|op| op.status == OperationStatus::Failed)
+            .count();
         let completed = self.completed.len();
 
         let average_retries = if total > 0 {

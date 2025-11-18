@@ -3,9 +3,9 @@
 //! Tests the complete disagreement detection, resolution, and logging workflow.
 
 use workspace_tools::workflow::{
-    Disagreement, DisagreementDetector, DisagreementLogger, DisagreementResolver,
-    DisagreementType, Authority, DisagreementApprovalRequest, ProtocolMessage,
-    ProtocolMessageType, WorkflowPhase, AIPayload, AutomationPayload, MessageConstraints,
+    AIPayload, Authority, AutomationPayload, Disagreement, DisagreementApprovalRequest,
+    DisagreementDetector, DisagreementLogger, DisagreementResolver, DisagreementType,
+    MessageConstraints, ProtocolMessage, ProtocolMessageType, WorkflowPhase,
 };
 
 #[test]
@@ -19,9 +19,8 @@ fn test_disagreement_detection_workspace_rule_violation() {
 
     // Set up AI payload with recommendation that violates workspace rules
     if let Some(ref mut payload) = message.ai_payload {
-        payload.recommendations = Some(vec![
-            "Create implicit sharing between projects".to_string(),
-        ]);
+        payload.recommendations =
+            Some(vec!["Create implicit sharing between projects".to_string()]);
     }
 
     // Set up constraints with workspace rules
@@ -412,7 +411,10 @@ fn test_disagreement_with_context() {
     .with_context("entity".to_string(), "User".to_string());
 
     assert_eq!(disagreement.context.len(), 2);
-    assert_eq!(disagreement.context.get("project"), Some(&"my-api".to_string()));
+    assert_eq!(
+        disagreement.context.get("project"),
+        Some(&"my-api".to_string())
+    );
     assert_eq!(
         disagreement.context.get("entity"),
         Some(&"User".to_string())
@@ -467,7 +469,10 @@ fn test_complete_disagreement_workflow() {
     assert!(log.contains("Approval Request"));
 
     // 5. Get approval
-    approval_request.approve("developer@example.com".to_string(), Some("Approved".to_string()));
+    approval_request.approve(
+        "developer@example.com".to_string(),
+        Some("Approved".to_string()),
+    );
     assert!(approval_request.all_approved);
 
     // 6. Log approval decision

@@ -358,10 +358,13 @@ impl EvolutionStateManager {
         reason: String,
     ) -> Result<(), String> {
         if self.current_state != EvolutionState::Evolution {
-            return Err("Cannot transition to evolution phase outside of Evolution state".to_string());
+            return Err(
+                "Cannot transition to evolution phase outside of Evolution state".to_string(),
+            );
         }
 
-        let transition = EvolutionPhaseTransition::new(self.current_phase, to_phase, triggered_by, reason);
+        let transition =
+            EvolutionPhaseTransition::new(self.current_phase, to_phase, triggered_by, reason);
         self.phase_transitions.push(transition);
 
         self.current_phase = Some(to_phase);

@@ -30,11 +30,11 @@ use common::E2ETestWorkspace;
 fn test_version_output() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Single line replaces multiple assertions
     // Captures complete output: exit code, stdout, stderr
     workspace.assert_command_snapshot("version_output", &["--version"]);
-    
+
     // Benefits:
     // - Captures complete output automatically
     // - Detects any unexpected changes
@@ -60,7 +60,7 @@ fn test_version_output() {
 fn test_help_output() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     workspace.assert_command_snapshot("help_output", &["--help"]);
 }
 
@@ -82,10 +82,10 @@ fn test_help_output() {
 fn test_list_command() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Create some test data
     workspace.create_file("test-data.txt", "sample data");
-    
+
     workspace.assert_command_snapshot("list_command_json", &["list", "--format", "json"]);
 }
 
@@ -111,7 +111,7 @@ fn test_list_command() {
 fn test_invalid_command() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Snapshot captures both exit code and error message
     workspace.assert_command_snapshot("invalid_command_error", &["invalid-command"]);
 }
@@ -140,10 +140,10 @@ fn test_invalid_command() {
 fn test_init_command() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Snapshot captures exit code, stdout, stderr automatically
     workspace.assert_command_snapshot("init_command", &["init", "--name", "test-project"]);
-    
+
     // File existence can still be checked separately
     // (or use file snapshots in Phase 2)
     assert!(workspace.file_exists("test-project/README.md"));
@@ -166,7 +166,7 @@ fn test_init_command() {
 fn test_comprehensive_output_capture() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // This captures EVERYTHING, not just what we explicitly check
     workspace.assert_command_snapshot("comprehensive_capture", &["--version"]);
 }
@@ -205,7 +205,6 @@ fn test_comprehensive_output_capture() {
 // - Converting tests with non-deterministic output (use normalization)
 // - Not committing snapshot files to git
 
-
 // ============================================================================
 // EXAMPLE 4: Test with Normalization (Task 5.2)
 // ============================================================================
@@ -229,15 +228,15 @@ fn test_comprehensive_output_capture() {
 fn test_create_project_with_timestamps() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Normalization is applied automatically by assert_command_snapshot
     // Timestamps like "2024-11-18T10:30:00Z" become "[timestamp]"
     // UUIDs like "550e8400-e29b-41d4-a716-446655440000" become "[uuid]"
     workspace.assert_command_snapshot(
         "create_project_normalized",
-        &["create", "--name", "test-project"]
+        &["create", "--name", "test-project"],
     );
-    
+
     // Benefits:
     // - Timestamps don't cause test failures
     // - UUIDs don't cause test failures
@@ -262,10 +261,10 @@ fn test_create_project_with_timestamps() {
 fn test_status_report_with_normalization() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // Create some test state
     workspace.create_file("project.toml", "[project]\nname = \"test\"\n");
-    
+
     // All volatile data is normalized automatically:
     // - Timestamps: 2024-11-18T10:30:00Z → [timestamp]
     // - UUIDs: 550e8400-... → [uuid]
@@ -282,11 +281,11 @@ fn test_status_report_with_normalization() {
 fn test_with_custom_normalization() {
     let workspace = E2ETestWorkspace::new();
     workspace.init();
-    
+
     // For now, default normalization is applied
     // In Phase 2, we can add custom normalization rules per test
     workspace.assert_command_snapshot("custom_normalized", &["generate", "--type", "api"]);
-    
+
     // Future enhancement: Custom normalization
     // let mut normalizer = Normalizer::new();
     // normalizer.add_rule(r"port: \d+", "port: [PORT]", "Port numbers");
@@ -370,3 +369,5 @@ fn test_with_custom_normalization() {
 /// Issue: Custom data not normalized
 /// - Add custom normalization rule (Phase 2 feature)
 /// - Document the pattern in test comments
+#[allow(dead_code)]
+fn normalization_patterns_documented() {}

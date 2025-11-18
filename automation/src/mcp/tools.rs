@@ -29,21 +29,24 @@ pub async fn execute(tool: &str, params: Value) -> Result<Value> {
 }
 
 async fn discover_projects_tool(params: Value) -> Result<Value> {
-    let filter = params.get("filter").and_then(|v| v.as_str()).map(String::from);
-    
+    let filter = params
+        .get("filter")
+        .and_then(|v| v.as_str())
+        .map(String::from);
+
     let workspace_root = get_workspace_root()?;
     let projects_dir = workspace_root.join("projects");
-    
+
     if !projects_dir.exists() {
         return Ok(serde_json::json!({
             "projects": [],
             "message": "No projects directory found"
         }));
     }
-    
+
     let mut projects = discover_projects(&projects_dir)?;
     projects = filter_projects(projects, filter);
-    
+
     let project_list: Vec<_> = projects
         .iter()
         .map(|p| {
@@ -54,7 +57,7 @@ async fn discover_projects_tool(params: Value) -> Result<Value> {
             })
         })
         .collect();
-    
+
     Ok(serde_json::json!({
         "projects": project_list,
         "count": project_list.len()
@@ -64,21 +67,21 @@ async fn discover_projects_tool(params: Value) -> Result<Value> {
 async fn list_boilerplates_tool(_params: Value) -> Result<Value> {
     let workspace_root = get_workspace_root()?;
     let boilerplates_dir = workspace_root.join("boilerplates");
-    
+
     if !boilerplates_dir.exists() {
         return Ok(serde_json::json!({
             "boilerplates": [],
             "message": "No boilerplates directory found"
         }));
     }
-    
+
     let boilerplates: Vec<_> = fs::read_dir(&boilerplates_dir)?
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_dir())
         .filter(|e| e.file_name() != ".gitkeep")
         .map(|e| e.file_name().to_string_lossy().to_string())
         .collect();
-    
+
     Ok(serde_json::json!({
         "boilerplates": boilerplates,
         "count": boilerplates.len()
@@ -87,39 +90,39 @@ async fn list_boilerplates_tool(_params: Value) -> Result<Value> {
 
 async fn list_templates_tool(params: Value) -> Result<Value> {
     let category_filter = params.get("category").and_then(|v| v.as_str());
-    
+
     let workspace_root = get_workspace_root()?;
     let templates_dir = workspace_root.join("templates");
-    
+
     if !templates_dir.exists() {
         return Ok(serde_json::json!({
             "templates": [],
             "message": "No templates directory found"
         }));
     }
-    
+
     let mut templates = Vec::new();
-    
+
     for category in fs::read_dir(&templates_dir)?.filter_map(|e| e.ok()) {
         if !category.path().is_dir() {
             continue;
         }
-        
+
         let category_name = category.file_name().to_string_lossy().to_string();
-        
+
         if let Some(filter) = category_filter {
             if category_name != filter {
                 continue;
             }
         }
-        
+
         for template_dir in fs::read_dir(category.path())?.filter_map(|e| e.ok()) {
             if !template_dir.path().is_dir() {
                 continue;
             }
-            
+
             let template_name = template_dir.file_name().to_string_lossy().to_string();
-            
+
             // Find available languages
             let languages: Vec<_> = fs::read_dir(template_dir.path())?
                 .filter_map(|e| e.ok())
@@ -142,7 +145,7 @@ async fn list_templates_tool(params: Value) -> Result<Value> {
                 })
                 .map(String::from)
                 .collect();
-            
+
             templates.push(serde_json::json!({
                 "category": category_name,
                 "name": template_name,
@@ -151,7 +154,7 @@ async fn list_templates_tool(params: Value) -> Result<Value> {
             }));
         }
     }
-    
+
     Ok(serde_json::json!({
         "templates": templates,
         "count": templates.len()
@@ -179,7 +182,7 @@ async fn scaffold_tool(params: Value) -> Result<Value> {
         .get("skip_tests")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
-    
+
     // Validate required parameters
     if name.is_none() {
         return Err(anyhow!(
@@ -191,9 +194,9 @@ async fn scaffold_tool(params: Value) -> Result<Value> {
             "Missing required parameter 'technology': Technology/boilerplate to use"
         ));
     }
-    
+
     crate::commands::scaffold::run(name, technology, location, skip_deps, skip_tests)?;
-    
+
     Ok(serde_json::json!({
         "success": true,
         "message": "Project scaffolded successfully"
@@ -217,7 +220,7 @@ async fn generate_tool(params: Value) -> Result<Value> {
         .get("output")
         .and_then(|v| v.as_str())
         .map(String::from);
-    
+
     // Validate required parameters
     if template.is_none() {
         return Err(anyhow!(
@@ -234,9 +237,9 @@ async fn generate_tool(params: Value) -> Result<Value> {
             "Missing required parameter 'name': Name for the generated code"
         ));
     }
-    
+
     crate::commands::generate::run(template, language, name, output, false)?;
-    
+
     Ok(serde_json::json!({
         "success": true,
         "message": "Code generated successfully"
@@ -244,15 +247,21 @@ async fn generate_tool(params: Value) -> Result<Value> {
 }
 
 async fn test_tool(params: Value) -> Result<Value> {
-    let filter = params.get("filter").and_then(|v| v.as_str()).map(String::from);
-    let verbose = params.get("verbose").and_then(|v| v.as_bool()).unwrap_or(false);
+    let filter = params
+        .get("filter")
+        .and_then(|v| v.as_str())
+        .map(String::from);
+    let verbose = params
+        .get("verbose")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
     let stop_on_failure = params
         .get("stop_on_failure")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
-    
+
     crate::commands::test::run(filter, verbose, stop_on_failure)?;
-    
+
     Ok(serde_json::json!({
         "success": true,
         "message": "Tests completed"
@@ -260,16 +269,22 @@ async fn test_tool(params: Value) -> Result<Value> {
 }
 
 async fn lint_tool(params: Value) -> Result<Value> {
-    let filter = params.get("filter").and_then(|v| v.as_str()).map(String::from);
+    let filter = params
+        .get("filter")
+        .and_then(|v| v.as_str())
+        .map(String::from);
     let fix = params.get("fix").and_then(|v| v.as_bool()).unwrap_or(false);
-    let verbose = params.get("verbose").and_then(|v| v.as_bool()).unwrap_or(false);
+    let verbose = params
+        .get("verbose")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
     let stop_on_failure = params
         .get("stop_on_failure")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
-    
+
     crate::commands::lint::run(filter, fix, verbose, stop_on_failure)?;
-    
+
     Ok(serde_json::json!({
         "success": true,
         "message": "Linting completed"
@@ -277,7 +292,10 @@ async fn lint_tool(params: Value) -> Result<Value> {
 }
 
 async fn validate_schemas_tool(params: Value) -> Result<Value> {
-    let path = params.get("path").and_then(|v| v.as_str()).map(String::from);
+    let path = params
+        .get("path")
+        .and_then(|v| v.as_str())
+        .map(String::from);
     let check_breaking = params
         .get("check_breaking")
         .and_then(|v| v.as_bool())
@@ -286,10 +304,13 @@ async fn validate_schemas_tool(params: Value) -> Result<Value> {
         .get("generate_sdk")
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
-    let verbose = params.get("verbose").and_then(|v| v.as_bool()).unwrap_or(false);
-    
+    let verbose = params
+        .get("verbose")
+        .and_then(|v| v.as_bool())
+        .unwrap_or(false);
+
     crate::commands::validate_schemas::run(path, check_breaking, generate_sdk, verbose)?;
-    
+
     Ok(serde_json::json!({
         "success": true,
         "message": "Schema validation completed"

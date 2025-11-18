@@ -4,9 +4,9 @@
 
 use crate::core::versioning::SemanticVersion;
 use crate::metadata::error::{MetadataError, MetadataResult};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Recovery procedure
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -303,9 +303,9 @@ impl RecoveryProceduresManager {
         procedure_id: &str,
         executed_by: Option<String>,
     ) -> MetadataResult<RecoveryExecution> {
-        let _procedure = self
-            .get_procedure(procedure_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Procedure not found: {}", procedure_id)))?;
+        let _procedure = self.get_procedure(procedure_id).ok_or_else(|| {
+            MetadataError::not_found(format!("Procedure not found: {}", procedure_id))
+        })?;
 
         let execution_id = format!("exec_{}", Utc::now().format("%Y%m%d_%H%M%S"));
 
@@ -361,10 +361,9 @@ impl RecoveryProceduresManager {
         error_message: Option<String>,
         warnings: Vec<String>,
     ) -> MetadataResult<StepExecutionRecord> {
-        let execution = self
-            .executions
-            .get_mut(execution_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Execution not found: {}", execution_id)))?;
+        let execution = self.executions.get_mut(execution_id).ok_or_else(|| {
+            MetadataError::not_found(format!("Execution not found: {}", execution_id))
+        })?;
 
         let record = StepExecutionRecord {
             step_id: step_id.clone(),
@@ -409,10 +408,9 @@ impl RecoveryProceduresManager {
         execution_id: &str,
         status: RecoveryExecutionStatus,
     ) -> MetadataResult<()> {
-        let execution = self
-            .executions
-            .get_mut(execution_id)
-            .ok_or_else(|| MetadataError::not_found(format!("Execution not found: {}", execution_id)))?;
+        let execution = self.executions.get_mut(execution_id).ok_or_else(|| {
+            MetadataError::not_found(format!("Execution not found: {}", execution_id))
+        })?;
 
         execution.status = status;
         execution.completed_at = Some(Utc::now());
@@ -448,11 +446,8 @@ impl RecoveryProceduresManager {
             0.0
         };
 
-        let total_items_recovered: usize = self
-            .executions
-            .values()
-            .map(|e| e.items_recovered)
-            .sum();
+        let total_items_recovered: usize =
+            self.executions.values().map(|e| e.items_recovered).sum();
 
         RecoveryStatistics {
             total_procedures,
@@ -599,9 +594,7 @@ mod tests {
             )
             .unwrap();
 
-        let execution = manager
-            .start_execution(&procedure.id, None)
-            .unwrap();
+        let execution = manager.start_execution(&procedure.id, None).unwrap();
 
         manager
             .record_step_execution(

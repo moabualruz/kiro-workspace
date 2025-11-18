@@ -73,8 +73,9 @@ impl ReportGenerator {
             .context("Failed to serialize build metrics to JSON")?;
 
         // Write to file
-        fs::write(output_path, json)
-            .with_context(|| format!("Failed to write JSON report to: {}", output_path.display()))?;
+        fs::write(output_path, json).with_context(|| {
+            format!("Failed to write JSON report to: {}", output_path.display())
+        })?;
 
         Ok(())
     }
@@ -166,14 +167,26 @@ impl ReportGenerator {
         println!("{}: {}", "Errors".bold(), errors_display);
 
         if self.metrics.errors.total > 0 {
-            println!("  {}: {}", "Compilation".dimmed(), self.metrics.errors.compilation);
+            println!(
+                "  {}: {}",
+                "Compilation".dimmed(),
+                self.metrics.errors.compilation
+            );
             println!("  {}: {}", "Lint".dimmed(), self.metrics.errors.lint);
         }
 
         // Dependencies
         println!("\n{}", "Dependencies".bold());
-        println!("  {}: {}", "Total".dimmed(), self.metrics.dependencies.total);
-        println!("  {}: {}", "Direct".dimmed(), self.metrics.dependencies.direct);
+        println!(
+            "  {}: {}",
+            "Total".dimmed(),
+            self.metrics.dependencies.total
+        );
+        println!(
+            "  {}: {}",
+            "Direct".dimmed(),
+            self.metrics.dependencies.direct
+        );
         println!(
             "  {}: {}",
             "Transitive".dimmed(),
@@ -234,8 +247,9 @@ impl ReportGenerator {
         let html = self.generate_html_content();
 
         // Write to file
-        fs::write(output_path, html)
-            .with_context(|| format!("Failed to write HTML report to: {}", output_path.display()))?;
+        fs::write(output_path, html).with_context(|| {
+            format!("Failed to write HTML report to: {}", output_path.display())
+        })?;
 
         Ok(())
     }
@@ -649,7 +663,7 @@ mod tests {
 
     #[test]
     fn test_print_summary_with_warnings() {
-        use crate::build::metrics::{MetricsCollector, DependencyInfo};
+        use crate::build::metrics::{DependencyInfo, MetricsCollector};
 
         let mut collector = MetricsCollector::new("1.75.0".to_string());
         collector.record_warning("unused_variable".to_string());
@@ -809,7 +823,9 @@ mod tests {
 
         // Create metrics with fixed timestamp for deterministic snapshot
         let mut metrics = BuildMetrics::new("1.75.0".to_string(), Duration::from_secs(87));
-        metrics.timestamp = chrono::Utc.with_ymd_and_hms(2024, 11, 18, 10, 30, 0).unwrap();
+        metrics.timestamp = chrono::Utc
+            .with_ymd_and_hms(2024, 11, 18, 10, 30, 0)
+            .unwrap();
 
         let generator = ReportGenerator::new(metrics);
         let temp_dir = TempDir::new().unwrap();
@@ -834,7 +850,9 @@ mod tests {
         collector.record_build(Duration::from_secs(87), 3, 0);
 
         let mut metrics = collector.finalize();
-        metrics.timestamp = chrono::Utc.with_ymd_and_hms(2024, 11, 18, 10, 30, 0).unwrap();
+        metrics.timestamp = chrono::Utc
+            .with_ymd_and_hms(2024, 11, 18, 10, 30, 0)
+            .unwrap();
 
         let generator = ReportGenerator::new(metrics);
         let temp_dir = TempDir::new().unwrap();
@@ -859,7 +877,9 @@ mod tests {
         collector.record_build(Duration::from_secs(87), 0, 3);
 
         let mut metrics = collector.finalize();
-        metrics.timestamp = chrono::Utc.with_ymd_and_hms(2024, 11, 18, 10, 30, 0).unwrap();
+        metrics.timestamp = chrono::Utc
+            .with_ymd_and_hms(2024, 11, 18, 10, 30, 0)
+            .unwrap();
 
         let generator = ReportGenerator::new(metrics);
         let temp_dir = TempDir::new().unwrap();
@@ -893,7 +913,9 @@ mod tests {
         collector.record_build(Duration::from_secs(87), 0, 0);
 
         let mut metrics = collector.finalize();
-        metrics.timestamp = chrono::Utc.with_ymd_and_hms(2024, 11, 18, 10, 30, 0).unwrap();
+        metrics.timestamp = chrono::Utc
+            .with_ymd_and_hms(2024, 11, 18, 10, 30, 0)
+            .unwrap();
 
         let generator = ReportGenerator::new(metrics);
         let temp_dir = TempDir::new().unwrap();
@@ -912,7 +934,9 @@ mod tests {
 
         // Create metrics with fixed timestamp for deterministic snapshot
         let mut metrics = BuildMetrics::new("1.75.0".to_string(), Duration::from_secs(87));
-        metrics.timestamp = chrono::Utc.with_ymd_and_hms(2024, 11, 18, 10, 30, 0).unwrap();
+        metrics.timestamp = chrono::Utc
+            .with_ymd_and_hms(2024, 11, 18, 10, 30, 0)
+            .unwrap();
 
         let generator = ReportGenerator::new(metrics);
         let html = generator.generate_html_content();

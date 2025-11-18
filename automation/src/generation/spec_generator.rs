@@ -77,7 +77,10 @@ impl RequirementsGenerator {
         let mut requirements = String::new();
 
         // Add header
-        requirements.push_str(&format!("# {} — Requirements Specification\n\n", self.config.project_name));
+        requirements.push_str(&format!(
+            "# {} — Requirements Specification\n\n",
+            self.config.project_name
+        ));
 
         // Add introduction
         requirements.push_str("## Introduction\n\n");
@@ -85,14 +88,20 @@ impl RequirementsGenerator {
             "This specification defines the requirements for the {} project.\n\n",
             self.config.project_name
         ));
-        requirements.push_str(&format!("**Project Description**: {}\n\n", self.config.project_description));
+        requirements.push_str(&format!(
+            "**Project Description**: {}\n\n",
+            self.config.project_description
+        ));
 
         // Add glossary
         requirements.push_str("## Glossary\n\n");
         requirements.push_str("- **Project**: The application or service being developed\n");
         requirements.push_str("- **Entity**: A domain object with attributes and relationships\n");
-        requirements.push_str("- **API**: An application programming interface for external communication\n");
-        requirements.push_str("- **Metadata**: Project configuration and structure information\n\n");
+        requirements.push_str(
+            "- **API**: An application programming interface for external communication\n",
+        );
+        requirements
+            .push_str("- **Metadata**: Project configuration and structure information\n\n");
 
         // Add core requirements
         requirements.push_str("## Core Requirements\n\n");
@@ -101,7 +110,8 @@ impl RequirementsGenerator {
         requirements.push_str("### Requirement 1: Project Setup\n\n");
         requirements.push_str("**User Story**: As a developer, I want the project to be properly initialized with all necessary configuration.\n\n");
         requirements.push_str("**Acceptance Criteria**:\n\n");
-        requirements.push_str("1. THE Project SHALL be initialized with the selected architecture\n");
+        requirements
+            .push_str("1. THE Project SHALL be initialized with the selected architecture\n");
         requirements.push_str("2. THE Project SHALL include all necessary configuration files\n");
         requirements.push_str("3. THE Project SHALL follow the selected technology stack\n");
         requirements.push_str("4. THE Project SHALL include CI/CD configuration\n");
@@ -109,7 +119,9 @@ impl RequirementsGenerator {
 
         // Requirement 2: Entity Management
         requirements.push_str("### Requirement 2: Entity Management\n\n");
-        requirements.push_str("**User Story**: As a developer, I want to define and manage domain entities.\n\n");
+        requirements.push_str(
+            "**User Story**: As a developer, I want to define and manage domain entities.\n\n",
+        );
         requirements.push_str("**Acceptance Criteria**:\n\n");
         requirements.push_str("1. THE Project SHALL support entity definition with attributes\n");
         requirements.push_str("2. THE Project SHALL support entity relationships\n");
@@ -125,7 +137,9 @@ impl RequirementsGenerator {
         requirements.push_str("2. THE Project SHALL generate GraphQL schema and operations\n");
         requirements.push_str("3. THE Project SHALL include error handling in generated APIs\n");
         requirements.push_str("4. THE Project SHALL include validation in generated APIs\n");
-        requirements.push_str("5. THE Project SHALL include authentication/authorization in generated APIs\n\n");
+        requirements.push_str(
+            "5. THE Project SHALL include authentication/authorization in generated APIs\n\n",
+        );
 
         // Add compliance requirements if any
         if !self.config.compliance_requirements.is_empty() {
@@ -166,7 +180,10 @@ impl DesignGenerator {
         let mut design = String::new();
 
         // Add header
-        design.push_str(&format!("# {} — Design Document\n\n", self.config.project_name));
+        design.push_str(&format!(
+            "# {} — Design Document\n\n",
+            self.config.project_name
+        ));
 
         // Add overview
         design.push_str("## Overview\n\n");
@@ -174,7 +191,10 @@ impl DesignGenerator {
             "This document describes the design of the {} project.\n\n",
             self.config.project_name
         ));
-        design.push_str(&format!("**Architecture**: {}\n\n", self.config.architecture));
+        design.push_str(&format!(
+            "**Architecture**: {}\n\n",
+            self.config.architecture
+        ));
 
         // Add architecture section
         design.push_str("## Architecture\n\n");
@@ -268,7 +288,10 @@ impl TaskListGenerator {
         let mut tasks = String::new();
 
         // Add header
-        tasks.push_str(&format!("# {} — Implementation Plan\n\n", self.config.project_name));
+        tasks.push_str(&format!(
+            "# {} — Implementation Plan\n\n",
+            self.config.project_name
+        ));
 
         // Add overview
         tasks.push_str("## Overview\n\n");
@@ -367,7 +390,10 @@ impl SpecificationGenerator {
         let tasks = tasks_gen.generate()?;
 
         // Count sections
-        let requirements_count = requirements.lines().filter(|l| l.starts_with("### Requirement")).count();
+        let requirements_count = requirements
+            .lines()
+            .filter(|l| l.starts_with("### Requirement"))
+            .count();
         let design_sections_count = design.lines().filter(|l| l.starts_with("## ")).count();
         let tasks_count = tasks.lines().filter(|l| l.starts_with("- [ ]")).count();
 

@@ -3,9 +3,9 @@
 //! Provides template selection based on priority hierarchy and conflict resolution
 //! for templates that apply to the same file.
 
+use crate::generation::{GenerationError, GenerationResult, Template, TemplateContext};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use crate::generation::{GenerationError, GenerationResult, Template, TemplateContext};
 
 /// Priority levels for template selection
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
@@ -249,10 +249,7 @@ impl TemplatePrecedenceEngine {
     }
 
     /// Apply template inheritance chain
-    pub fn apply_inheritance(
-        &self,
-        template: &Template,
-    ) -> GenerationResult<Template> {
+    pub fn apply_inheritance(&self, template: &Template) -> GenerationResult<Template> {
         // For now, return template as-is
         // Inheritance chain resolution would be implemented here
         Ok(template.clone())
@@ -359,11 +356,7 @@ mod tests {
         let mut engine = TemplatePrecedenceEngine::new();
         let template = Template::new("test", "1.0.0", "content", "controller");
 
-        let result = engine.register_template(
-            template,
-            TemplatePriority::Project,
-            "test_source",
-        );
+        let result = engine.register_template(template, TemplatePriority::Project, "test_source");
 
         assert!(result.is_ok());
         assert_eq!(engine.templates_by_priority.len(), 1);

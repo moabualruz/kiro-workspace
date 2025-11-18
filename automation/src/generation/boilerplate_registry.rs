@@ -310,10 +310,7 @@ impl BoilerplateRegistry {
 
     /// Get all versions of a boilerplate
     pub fn get_versions(&self, name: &str) -> Vec<SemanticVersion> {
-        self.by_name
-            .get(name)
-            .cloned()
-            .unwrap_or_default()
+        self.by_name.get(name).cloned().unwrap_or_default()
     }
 }
 
@@ -370,9 +367,24 @@ mod tests {
     #[test]
     fn test_get_latest() {
         let mut registry = BoilerplateRegistry::new();
-        registry.register(create_test_entry("nestjs-api", SemanticVersion::new(1, 0, 0))).unwrap();
-        registry.register(create_test_entry("nestjs-api", SemanticVersion::new(2, 0, 0))).unwrap();
-        registry.register(create_test_entry("nestjs-api", SemanticVersion::new(1, 5, 0))).unwrap();
+        registry
+            .register(create_test_entry(
+                "nestjs-api",
+                SemanticVersion::new(1, 0, 0),
+            ))
+            .unwrap();
+        registry
+            .register(create_test_entry(
+                "nestjs-api",
+                SemanticVersion::new(2, 0, 0),
+            ))
+            .unwrap();
+        registry
+            .register(create_test_entry(
+                "nestjs-api",
+                SemanticVersion::new(1, 5, 0),
+            ))
+            .unwrap();
 
         let latest = registry.get_latest("nestjs-api");
         assert!(latest.is_some());
@@ -382,8 +394,18 @@ mod tests {
     #[test]
     fn test_find_by_type() {
         let mut registry = BoilerplateRegistry::new();
-        registry.register(create_test_entry("nestjs-api", SemanticVersion::new(1, 0, 0))).unwrap();
-        registry.register(create_test_entry("nestjs-web", SemanticVersion::new(1, 0, 0))).unwrap();
+        registry
+            .register(create_test_entry(
+                "nestjs-api",
+                SemanticVersion::new(1, 0, 0),
+            ))
+            .unwrap();
+        registry
+            .register(create_test_entry(
+                "nestjs-web",
+                SemanticVersion::new(1, 0, 0),
+            ))
+            .unwrap();
 
         let nestjs_boilerplates = registry.find_by_type("nestjs");
         assert_eq!(nestjs_boilerplates.len(), 2);
@@ -395,9 +417,13 @@ mod tests {
         let entry = create_test_entry("nestjs-api", SemanticVersion::new(1, 0, 0));
 
         registry.register(entry).unwrap();
-        registry.record_usage("nestjs-api", &SemanticVersion::new(1, 0, 0)).unwrap();
+        registry
+            .record_usage("nestjs-api", &SemanticVersion::new(1, 0, 0))
+            .unwrap();
 
-        let retrieved = registry.get("nestjs-api", &SemanticVersion::new(1, 0, 0)).unwrap();
+        let retrieved = registry
+            .get("nestjs-api", &SemanticVersion::new(1, 0, 0))
+            .unwrap();
         assert_eq!(retrieved.usage_count, 1);
     }
 }

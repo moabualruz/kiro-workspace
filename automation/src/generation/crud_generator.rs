@@ -86,9 +86,7 @@ impl CrudEndpointConfig {
     /// Validate the configuration
     pub fn validate(&self) -> GenerationResult<()> {
         if self.entity_name.is_empty() {
-            return Err(GenerationError::template(
-                "Entity name cannot be empty",
-            ));
+            return Err(GenerationError::template("Entity name cannot be empty"));
         }
         if self.entity_name_plural.is_empty() {
             return Err(GenerationError::template(
@@ -96,9 +94,7 @@ impl CrudEndpointConfig {
             ));
         }
         if self.base_path.is_empty() {
-            return Err(GenerationError::template(
-                "Base path cannot be empty",
-            ));
+            return Err(GenerationError::template("Base path cannot be empty"));
         }
         if self.response_time_requirement_ms == 0 {
             return Err(GenerationError::template(
@@ -227,7 +223,10 @@ impl CrudEndpointValidator {
     }
 
     fn check_authorization(code: &str) -> bool {
-        code.contains("auth") || code.contains("permission") || code.contains("role") || code.contains("req.user")
+        code.contains("auth")
+            || code.contains("permission")
+            || code.contains("role")
+            || code.contains("req.user")
     }
 
     fn check_documentation(code: &str) -> bool {
@@ -269,7 +268,9 @@ impl CrudGenerator {
         config.validate()?;
 
         // Validate entity
-        entity.validate().map_err(|e| GenerationError::template(format!("Entity validation failed: {}", e)))?;
+        entity
+            .validate()
+            .map_err(|e| GenerationError::template(format!("Entity validation failed: {}", e)))?;
 
         let mut endpoints = Vec::new();
 
@@ -300,7 +301,11 @@ impl CrudGenerator {
             path,
             method,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -322,7 +327,11 @@ impl CrudGenerator {
             path,
             method,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -344,7 +353,11 @@ impl CrudGenerator {
             path,
             method,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -366,7 +379,11 @@ impl CrudGenerator {
             path,
             method,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -388,7 +405,11 @@ impl CrudGenerator {
             path,
             method,
             code,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -494,7 +515,7 @@ impl CrudGenerator {
             .map(|f| format!("  \"{}\": {}", f.name, f.field_type.as_str()))
             .collect::<Vec<_>>()
             .join(",\n");
-        
+
         format!(
             r#"/// Create a new {0}
 /// 
@@ -543,10 +564,7 @@ async fn create_{3}(req: Request, res: Response) {{
     }}
 }}
 "#,
-            config.entity_name,
-            config.base_path,
-            fields_str,
-            entity_lower
+            config.entity_name, config.base_path, fields_str, entity_lower
         )
     }
 
@@ -621,7 +639,7 @@ async fn read_{}(req: Request, res: Response) {{
             .map(|f| format!("  \"{}\": {}", f.name, f.field_type.as_str()))
             .collect::<Vec<_>>()
             .join(",\n");
-        
+
         format!(
             r#"/// Update a {} by ID
 /// 
@@ -748,7 +766,7 @@ async fn delete_{}(req: Request, res: Response) {{
     ) -> String {
         let entity_lower = config.entity_name.to_lowercase();
         let entity_lower_plural = config.entity_name_plural.to_lowercase();
-        
+
         let pagination_code = if config.include_pagination {
             format!(
                 r#"
@@ -815,10 +833,7 @@ async fn list_{2}(req: Request, res: Response) {{
     }}
 }}
 "#,
-            config.entity_name_plural,
-            config.base_path,
-            entity_lower_plural,
-            pagination_code
+            config.entity_name_plural, config.base_path, entity_lower_plural, pagination_code
         )
     }
 }
@@ -877,10 +892,14 @@ mod tests {
         let code_with_error_handling = "try { } catch (error) { }";
         let code_without_error_handling = "const x = 5;";
 
-        assert!(CrudEndpointValidator::validate(code_with_error_handling, CrudOperation::Create)
-            .has_error_handling);
-        assert!(!CrudEndpointValidator::validate(code_without_error_handling, CrudOperation::Create)
-            .has_error_handling);
+        assert!(
+            CrudEndpointValidator::validate(code_with_error_handling, CrudOperation::Create)
+                .has_error_handling
+        );
+        assert!(
+            !CrudEndpointValidator::validate(code_without_error_handling, CrudOperation::Create)
+                .has_error_handling
+        );
     }
 
     #[test]
@@ -888,9 +907,13 @@ mod tests {
         let code_with_validation = "const validation = validate(data);";
         let code_without_validation = "const x = 5;";
 
-        assert!(CrudEndpointValidator::validate(code_with_validation, CrudOperation::Create)
-            .has_input_validation);
-        assert!(!CrudEndpointValidator::validate(code_without_validation, CrudOperation::Create)
-            .has_input_validation);
+        assert!(
+            CrudEndpointValidator::validate(code_with_validation, CrudOperation::Create)
+                .has_input_validation
+        );
+        assert!(
+            !CrudEndpointValidator::validate(code_without_validation, CrudOperation::Create)
+                .has_input_validation
+        );
     }
 }

@@ -14,7 +14,7 @@ use std::fs;
 use std::ops::AddAssign;
 use std::path::PathBuf;
 
-use super::recovery::{Transaction, TransactionStatus, OperationType};
+use super::recovery::{OperationType, Transaction, TransactionStatus};
 
 /// Transaction log index entry
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -67,10 +67,7 @@ impl TransactionLogIndex {
 
     /// Find entries by status
     pub fn find_by_status(&self, status: TransactionStatus) -> Vec<&TransactionLogEntry> {
-        self.entries
-            .iter()
-            .filter(|e| e.status == status)
-            .collect()
+        self.entries.iter().filter(|e| e.status == status).collect()
     }
 
     /// Find entries by operation type
@@ -211,10 +208,7 @@ impl TransactionLogManager {
 
         // Read file
         let json = fs::read_to_string(&entry.file_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!(
-                "Failed to read transaction log file: {}",
-                e
-            ))
+            WorkflowError::PersistenceError(format!("Failed to read transaction log file: {}", e))
         })?;
 
         // Deserialize transaction
@@ -233,7 +227,10 @@ impl TransactionLogManager {
     }
 
     /// Get all transactions with a specific status
-    pub fn get_transactions_by_status(&self, status: TransactionStatus) -> Vec<TransactionLogEntry> {
+    pub fn get_transactions_by_status(
+        &self,
+        status: TransactionStatus,
+    ) -> Vec<TransactionLogEntry> {
         self.index
             .find_by_status(status)
             .into_iter()
@@ -289,9 +286,8 @@ impl TransactionLogManager {
             WorkflowError::PersistenceError(format!("Failed to serialize index: {}", e))
         })?;
 
-        fs::write(index_path, json).map_err(|e| {
-            WorkflowError::PersistenceError(format!("Failed to write index: {}", e))
-        })
+        fs::write(index_path, json)
+            .map_err(|e| WorkflowError::PersistenceError(format!("Failed to write index: {}", e)))
     }
 
     /// Load index from disk
@@ -303,9 +299,8 @@ impl TransactionLogManager {
             return Ok(());
         }
 
-        let json = fs::read_to_string(index_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!("Failed to read index: {}", e))
-        })?;
+        let json = fs::read_to_string(index_path)
+            .map_err(|e| WorkflowError::PersistenceError(format!("Failed to read index: {}", e)))?;
 
         self.index = serde_json::from_str(&json).map_err(|e| {
             WorkflowError::PersistenceError(format!("Failed to deserialize index: {}", e))
@@ -320,7 +315,10 @@ impl TransactionLogManager {
 
         // Find all date directories before the specified date
         for entry in fs::read_dir(&self.base_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!("Failed to read transaction log directory: {}", e))
+            WorkflowError::PersistenceError(format!(
+                "Failed to read transaction log directory: {}",
+                e
+            ))
         })? {
             let entry = entry.map_err(|e| {
                 WorkflowError::PersistenceError(format!("Failed to read directory entry: {}", e))

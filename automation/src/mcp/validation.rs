@@ -28,11 +28,7 @@ pub fn validate_parameters(params: &Value, schema: &Value) -> Result<()> {
     let required = schema
         .get("required")
         .and_then(|v| v.as_array())
-        .map(|arr| {
-            arr.iter()
-                .filter_map(|v| v.as_str())
-                .collect::<Vec<_>>()
-        })
+        .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect::<Vec<_>>())
         .unwrap_or_default();
 
     let params_obj = params.as_object().unwrap();
@@ -148,11 +144,7 @@ pub fn validate_response(response: &Value, schema: &Value) -> Result<()> {
     let required = schema
         .get("required")
         .and_then(|v| v.as_array())
-        .map(|arr| {
-            arr.iter()
-                .filter_map(|v| v.as_str())
-                .collect::<Vec<_>>()
-        })
+        .map(|arr| arr.iter().filter_map(|v| v.as_str()).collect::<Vec<_>>())
         .unwrap_or_default();
 
     let response_obj = response.as_object().unwrap();

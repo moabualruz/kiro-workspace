@@ -72,7 +72,11 @@ impl ConflictResolver {
     }
 
     /// Add manual resolution
-    pub fn add_manual_resolution(mut self, conflict_id: String, decision: ResolutionDecision) -> Self {
+    pub fn add_manual_resolution(
+        mut self,
+        conflict_id: String,
+        decision: ResolutionDecision,
+    ) -> Self {
         self.manual_resolutions.insert(conflict_id, decision);
         self
     }
@@ -163,7 +167,9 @@ impl ConflictResolver {
             RegenerationConflict::MetadataConflict { entity, field, .. } => {
                 format!("metadata:{}:{}", entity, field)
             }
-            RegenerationConflict::CodeConflict { file, line_number, .. } => {
+            RegenerationConflict::CodeConflict {
+                file, line_number, ..
+            } => {
                 format!("code:{}:{}", file, line_number)
             }
             RegenerationConflict::TemplateConflict { file, .. } => {
@@ -176,7 +182,11 @@ impl ConflictResolver {
     }
 
     /// Get rationale for resolution
-    fn get_rationale(&self, conflict: &RegenerationConflict, decision: &ResolutionDecision) -> String {
+    fn get_rationale(
+        &self,
+        conflict: &RegenerationConflict,
+        decision: &ResolutionDecision,
+    ) -> String {
         match (conflict, decision) {
             (_, ResolutionDecision::UseCurrent) => {
                 "Keeping current version based on resolution strategy".to_string()
@@ -209,7 +219,10 @@ impl ConflictResolver {
     }
 
     /// Get unresolved conflicts
-    pub fn get_unresolved<'a>(&self, resolutions: &'a [ConflictResolution]) -> Vec<&'a ConflictResolution> {
+    pub fn get_unresolved<'a>(
+        &self,
+        resolutions: &'a [ConflictResolution],
+    ) -> Vec<&'a ConflictResolution> {
         resolutions
             .iter()
             .filter(|r| r.decision == ResolutionDecision::Manual)
@@ -224,7 +237,10 @@ mod tests {
     #[test]
     fn test_conflict_resolver_creation() {
         let resolver = ConflictResolver::new(ConflictResolutionStrategy::PrecedenceBased);
-        assert_eq!(resolver.strategy, ConflictResolutionStrategy::PrecedenceBased);
+        assert_eq!(
+            resolver.strategy,
+            ConflictResolutionStrategy::PrecedenceBased
+        );
     }
 
     #[test]
@@ -260,7 +276,10 @@ mod tests {
     #[test]
     fn test_manual_strategy() {
         let resolver = ConflictResolver::new(ConflictResolutionStrategy::Manual)
-            .add_manual_resolution("metadata:User:email".to_string(), ResolutionDecision::UseGenerated);
+            .add_manual_resolution(
+                "metadata:User:email".to_string(),
+                ResolutionDecision::UseGenerated,
+            );
 
         let conflict = RegenerationConflict::MetadataConflict {
             entity: "User".to_string(),

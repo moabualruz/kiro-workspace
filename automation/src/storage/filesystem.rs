@@ -3,9 +3,9 @@
 //! Provides a trait-based abstraction for file system operations,
 //! enabling support for local file system, in-memory, and cloud storage backends.
 
-use std::path::{Path, PathBuf};
-use async_trait::async_trait;
 use crate::storage::{StorageError, StorageResult};
+use async_trait::async_trait;
+use std::path::{Path, PathBuf};
 
 /// File system abstraction trait
 #[async_trait]
@@ -60,9 +60,7 @@ pub struct LocalFileSystem;
 #[async_trait]
 impl FileSystem for LocalFileSystem {
     async fn read(&self, path: &Path) -> StorageResult<Vec<u8>> {
-        tokio::fs::read(path)
-            .await
-            .map_err(|e| StorageError::Io(e))
+        tokio::fs::read(path).await.map_err(|e| StorageError::Io(e))
     }
 
     async fn write(&self, path: &Path, content: &[u8]) -> StorageResult<()> {
@@ -94,7 +92,9 @@ impl FileSystem for LocalFileSystem {
 
     async fn list_dir(&self, path: &Path) -> StorageResult<Vec<PathBuf>> {
         if !self.exists(path).await? {
-            return Err(StorageError::directory_not_found(path.display().to_string()));
+            return Err(StorageError::directory_not_found(
+                path.display().to_string(),
+            ));
         }
 
         let mut entries = Vec::new();
@@ -117,7 +117,9 @@ impl FileSystem for LocalFileSystem {
 
     async fn delete_dir(&self, path: &Path) -> StorageResult<()> {
         if !self.exists(path).await? {
-            return Err(StorageError::directory_not_found(path.display().to_string()));
+            return Err(StorageError::directory_not_found(
+                path.display().to_string(),
+            ));
         }
 
         tokio::fs::remove_dir_all(path)
@@ -149,7 +151,8 @@ impl FileSystem for LocalFileSystem {
             .await
             .map_err(|e| StorageError::Io(e))?;
 
-        let modified = meta.modified()
+        let modified = meta
+            .modified()
             .ok()
             .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
             .map(|d| d.as_secs())
@@ -175,13 +178,11 @@ impl FileSystem for LocalFileSystem {
         self.write(&temp_path, content).await?;
 
         // Atomic rename
-        tokio::fs::rename(&temp_path, path)
-            .await
-            .map_err(|e| {
-                // Clean up temp file on error
-                let _ = std::fs::remove_file(&temp_path);
-                StorageError::Io(e)
-            })?;
+        tokio::fs::rename(&temp_path, path).await.map_err(|e| {
+            // Clean up temp file on error
+            let _ = std::fs::remove_file(&temp_path);
+            StorageError::Io(e)
+        })?;
 
         Ok(())
     }
@@ -245,8 +246,12 @@ mod tests {
         let fs = LocalFileSystem;
         let temp_dir = TempDir::new().unwrap();
 
-        fs.write(&temp_dir.path().join("file1.txt"), b"1").await.unwrap();
-        fs.write(&temp_dir.path().join("file2.txt"), b"2").await.unwrap();
+        fs.write(&temp_dir.path().join("file1.txt"), b"1")
+            .await
+            .unwrap();
+        fs.write(&temp_dir.path().join("file2.txt"), b"2")
+            .await
+            .unwrap();
 
         let entries = fs.list_dir(temp_dir.path()).await.unwrap();
         assert_eq!(entries.len(), 2);

@@ -12,11 +12,7 @@ pub trait MetadataStore: Send + Sync {
     fn read(&self, project_id: &str) -> MetadataResult<VersionedMetadata>;
 
     /// Write metadata for a project (atomic operation)
-    fn write(
-        &mut self,
-        project_id: &str,
-        metadata: VersionedMetadata,
-    ) -> MetadataResult<()>;
+    fn write(&mut self, project_id: &str, metadata: VersionedMetadata) -> MetadataResult<()>;
 
     /// Get a specific metadata value
     fn get(&self, project_id: &str, key: &str) -> MetadataResult<Option<Value>>;

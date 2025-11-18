@@ -1,6 +1,6 @@
-use std::path::PathBuf;
+use crate::generation::{GenerationError, GenerationResult, TemplateContext};
 use crate::standards::WorkspaceStandardsLoader;
-use crate::generation::{GenerationResult, GenerationError, TemplateContext};
+use std::path::PathBuf;
 
 /// Integrates workspace standards with code generation
 pub struct StandardsIntegration {
@@ -21,10 +21,9 @@ impl StandardsIntegration {
         language: &str,
         context: &mut TemplateContext,
     ) -> GenerationResult<()> {
-        let conventions = self
-            .loader
-            .load_naming_conventions(language)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e)))?;
+        let conventions = self.loader.load_naming_conventions(language).map_err(|e| {
+            GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e))
+        })?;
 
         // Add naming patterns to context
         context.variables.insert(
@@ -53,10 +52,18 @@ impl StandardsIntegration {
         );
 
         // Add naming cases to context
-        context.variables.insert("variable_case".to_string(), conventions.variable_case);
-        context.variables.insert("function_case".to_string(), conventions.function_case);
-        context.variables.insert("class_case".to_string(), conventions.class_case);
-        context.variables.insert("constant_case".to_string(), conventions.constant_case);
+        context
+            .variables
+            .insert("variable_case".to_string(), conventions.variable_case);
+        context
+            .variables
+            .insert("function_case".to_string(), conventions.function_case);
+        context
+            .variables
+            .insert("class_case".to_string(), conventions.class_case);
+        context
+            .variables
+            .insert("constant_case".to_string(), conventions.constant_case);
 
         Ok(())
     }
@@ -71,17 +78,40 @@ impl StandardsIntegration {
         let structures = self
             .loader
             .load_folder_structures(language, framework)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load folder structures: {}", e)))?;
+            .map_err(|e| {
+                GenerationError::validation_failed(format!(
+                    "Failed to load folder structures: {}",
+                    e
+                ))
+            })?;
 
         // Add folder paths to context
-        context.variables.insert("entity_folder".to_string(), structures.entity_folder);
-        context.variables.insert("service_folder".to_string(), structures.service_folder);
-        context.variables.insert("controller_folder".to_string(), structures.controller_folder);
-        context.variables.insert("repository_folder".to_string(), structures.repository_folder);
-        context.variables.insert("test_folder".to_string(), structures.test_folder);
-        context.variables.insert("migration_folder".to_string(), structures.migration_folder);
-        context.variables.insert("config_folder".to_string(), structures.config_folder);
-        context.variables.insert("utils_folder".to_string(), structures.utils_folder);
+        context
+            .variables
+            .insert("entity_folder".to_string(), structures.entity_folder);
+        context
+            .variables
+            .insert("service_folder".to_string(), structures.service_folder);
+        context.variables.insert(
+            "controller_folder".to_string(),
+            structures.controller_folder,
+        );
+        context.variables.insert(
+            "repository_folder".to_string(),
+            structures.repository_folder,
+        );
+        context
+            .variables
+            .insert("test_folder".to_string(), structures.test_folder);
+        context
+            .variables
+            .insert("migration_folder".to_string(), structures.migration_folder);
+        context
+            .variables
+            .insert("config_folder".to_string(), structures.config_folder);
+        context
+            .variables
+            .insert("utils_folder".to_string(), structures.utils_folder);
 
         Ok(())
     }
@@ -92,10 +122,9 @@ impl StandardsIntegration {
         language: &str,
         context: &mut TemplateContext,
     ) -> GenerationResult<()> {
-        let standards = self
-            .loader
-            .load_coding_standards(language)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load coding standards: {}", e)))?;
+        let standards = self.loader.load_coding_standards(language).map_err(|e| {
+            GenerationError::validation_failed(format!("Failed to load coding standards: {}", e))
+        })?;
 
         // Add quality rules to context
         context.variables.insert(
@@ -138,85 +167,142 @@ impl StandardsIntegration {
     }
 
     /// Generate entity file name based on standards
-    pub fn generate_entity_filename(&self, entity_name: &str, language: &str) -> GenerationResult<String> {
-        let conventions = self
-            .loader
-            .load_naming_conventions(language)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e)))?;
+    pub fn generate_entity_filename(
+        &self,
+        entity_name: &str,
+        language: &str,
+    ) -> GenerationResult<String> {
+        let conventions = self.loader.load_naming_conventions(language).map_err(|e| {
+            GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e))
+        })?;
 
         let filename = conventions
             .entity_file_pattern
             .replace("{name}", entity_name)
-            .replace("{ext}", conventions.file_extensions.first().map(|s| s.as_str()).unwrap_or(""));
+            .replace(
+                "{ext}",
+                conventions
+                    .file_extensions
+                    .first()
+                    .map(|s| s.as_str())
+                    .unwrap_or(""),
+            );
 
         Ok(filename)
     }
 
     /// Generate service file name based on standards
-    pub fn generate_service_filename(&self, service_name: &str, language: &str) -> GenerationResult<String> {
-        let conventions = self
-            .loader
-            .load_naming_conventions(language)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e)))?;
+    pub fn generate_service_filename(
+        &self,
+        service_name: &str,
+        language: &str,
+    ) -> GenerationResult<String> {
+        let conventions = self.loader.load_naming_conventions(language).map_err(|e| {
+            GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e))
+        })?;
 
         let filename = conventions
             .service_file_pattern
             .replace("{name}", service_name)
-            .replace("{ext}", conventions.file_extensions.first().map(|s| s.as_str()).unwrap_or(""));
+            .replace(
+                "{ext}",
+                conventions
+                    .file_extensions
+                    .first()
+                    .map(|s| s.as_str())
+                    .unwrap_or(""),
+            );
 
         Ok(filename)
     }
 
     /// Generate controller file name based on standards
-    pub fn generate_controller_filename(&self, controller_name: &str, language: &str) -> GenerationResult<String> {
-        let conventions = self
-            .loader
-            .load_naming_conventions(language)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e)))?;
+    pub fn generate_controller_filename(
+        &self,
+        controller_name: &str,
+        language: &str,
+    ) -> GenerationResult<String> {
+        let conventions = self.loader.load_naming_conventions(language).map_err(|e| {
+            GenerationError::validation_failed(format!("Failed to load naming conventions: {}", e))
+        })?;
 
         let filename = conventions
             .controller_file_pattern
             .replace("{name}", controller_name)
-            .replace("{ext}", conventions.file_extensions.first().map(|s| s.as_str()).unwrap_or(""));
+            .replace(
+                "{ext}",
+                conventions
+                    .file_extensions
+                    .first()
+                    .map(|s| s.as_str())
+                    .unwrap_or(""),
+            );
 
         Ok(filename)
     }
 
     /// Get entity folder path based on standards
-    pub fn get_entity_folder(&self, language: &str, framework: Option<&str>) -> GenerationResult<String> {
+    pub fn get_entity_folder(
+        &self,
+        language: &str,
+        framework: Option<&str>,
+    ) -> GenerationResult<String> {
         let structures = self
             .loader
             .load_folder_structures(language, framework)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load folder structures: {}", e)))?;
+            .map_err(|e| {
+                GenerationError::validation_failed(format!(
+                    "Failed to load folder structures: {}",
+                    e
+                ))
+            })?;
 
         Ok(structures.entity_folder)
     }
 
     /// Get service folder path based on standards
-    pub fn get_service_folder(&self, language: &str, framework: Option<&str>) -> GenerationResult<String> {
+    pub fn get_service_folder(
+        &self,
+        language: &str,
+        framework: Option<&str>,
+    ) -> GenerationResult<String> {
         let structures = self
             .loader
             .load_folder_structures(language, framework)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load folder structures: {}", e)))?;
+            .map_err(|e| {
+                GenerationError::validation_failed(format!(
+                    "Failed to load folder structures: {}",
+                    e
+                ))
+            })?;
 
         Ok(structures.service_folder)
     }
 
     /// Get controller folder path based on standards
-    pub fn get_controller_folder(&self, language: &str, framework: Option<&str>) -> GenerationResult<String> {
+    pub fn get_controller_folder(
+        &self,
+        language: &str,
+        framework: Option<&str>,
+    ) -> GenerationResult<String> {
         let structures = self
             .loader
             .load_folder_structures(language, framework)
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to load folder structures: {}", e)))?;
+            .map_err(|e| {
+                GenerationError::validation_failed(format!(
+                    "Failed to load folder structures: {}",
+                    e
+                ))
+            })?;
 
         Ok(structures.controller_folder)
     }
 
     /// Reload standards from workspace files
     pub fn reload_standards(&self) -> GenerationResult<()> {
-        self.loader
-            .reload_standards()
-            .map_err(|e| GenerationError::validation_failed(format!("Failed to reload standards: {}", e)))
+        self.loader.reload_standards().map_err(|e| {
+            GenerationError::validation_failed(format!("Failed to reload standards: {}", e))
+        })
     }
 }
 
@@ -241,7 +327,9 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let integration = StandardsIntegration::new(temp_dir.path().to_path_buf());
 
-        let filename = integration.generate_entity_filename("User", "typescript").unwrap();
+        let filename = integration
+            .generate_entity_filename("User", "typescript")
+            .unwrap();
         assert!(filename.contains("User"));
         assert!(filename.contains("entity"));
     }

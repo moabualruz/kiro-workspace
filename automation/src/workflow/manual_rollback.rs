@@ -11,7 +11,7 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-use super::recovery::{RollbackScope, RollbackResult, Snapshot};
+use super::recovery::{RollbackResult, RollbackScope, Snapshot};
 
 /// Manual rollback request
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -203,7 +203,8 @@ impl ManualRollbackExecutor {
             });
         }
 
-        let total_changes = files_to_restore.len() + metadata_changes.len() + configuration_changes.len();
+        let total_changes =
+            files_to_restore.len() + metadata_changes.len() + configuration_changes.len();
 
         Ok(RollbackPreview {
             request_id: request.id.clone(),
@@ -237,12 +238,9 @@ impl ManualRollbackExecutor {
         request_id: &str,
         approved_by: String,
     ) -> WorkflowResult<RollbackResult> {
-        let request = self
-            .pending_requests
-            .remove(request_id)
-            .ok_or_else(|| {
-                WorkflowError::Other(format!("Rollback request not found: {}", request_id))
-            })?;
+        let request = self.pending_requests.remove(request_id).ok_or_else(|| {
+            WorkflowError::Other(format!("Rollback request not found: {}", request_id))
+        })?;
 
         // In a real implementation, this would:
         // 1. Restore files from snapshot
@@ -266,7 +264,9 @@ impl ManualRollbackExecutor {
 
         Ok(RollbackResult {
             success: true,
-            transaction_id: request.transaction_id.unwrap_or_else(|| "manual".to_string()),
+            transaction_id: request
+                .transaction_id
+                .unwrap_or_else(|| "manual".to_string()),
             files_restored,
             timestamp: Utc::now(),
             error: None,
@@ -275,11 +275,9 @@ impl ManualRollbackExecutor {
 
     /// Cancel a rollback request
     pub fn cancel_request(&mut self, request_id: &str) -> WorkflowResult<()> {
-        self.pending_requests
-            .remove(request_id)
-            .ok_or_else(|| {
-                WorkflowError::Other(format!("Rollback request not found: {}", request_id))
-            })?;
+        self.pending_requests.remove(request_id).ok_or_else(|| {
+            WorkflowError::Other(format!("Rollback request not found: {}", request_id))
+        })?;
 
         Ok(())
     }

@@ -218,7 +218,8 @@ impl Mode2Validator {
             }
         }
 
-        let passed = errors.is_empty() && syntax_valid && schema_valid && rules_compliant && no_regressions;
+        let passed =
+            errors.is_empty() && syntax_valid && schema_valid && rules_compliant && no_regressions;
 
         Ok(FileValidationResult {
             file_path: file_path.to_string(),
@@ -237,7 +238,12 @@ impl Mode2Validator {
     }
 
     /// Validate syntax of refined code
-    fn validate_syntax(&self, code: &str, errors: &mut Vec<ValidationError>, warnings: &mut Vec<ValidationWarning>) -> bool {
+    fn validate_syntax(
+        &self,
+        code: &str,
+        errors: &mut Vec<ValidationError>,
+        warnings: &mut Vec<ValidationWarning>,
+    ) -> bool {
         // Check for empty code
         if code.is_empty() {
             errors.push(ValidationError {
@@ -255,7 +261,10 @@ impl Mode2Validator {
         if open_braces != close_braces {
             errors.push(ValidationError {
                 file: "unknown".to_string(),
-                message: format!("Unmatched braces: {} open, {} close", open_braces, close_braces),
+                message: format!(
+                    "Unmatched braces: {} open, {} close",
+                    open_braces, close_braces
+                ),
                 code: "UNMATCHED_BRACES".to_string(),
                 line: None,
             });
@@ -268,7 +277,10 @@ impl Mode2Validator {
         if open_parens != close_parens {
             errors.push(ValidationError {
                 file: "unknown".to_string(),
-                message: format!("Unmatched parentheses: {} open, {} close", open_parens, close_parens),
+                message: format!(
+                    "Unmatched parentheses: {} open, {} close",
+                    open_parens, close_parens
+                ),
                 code: "UNMATCHED_PARENS".to_string(),
                 line: None,
             });
@@ -281,7 +293,10 @@ impl Mode2Validator {
         if open_brackets != close_brackets {
             errors.push(ValidationError {
                 file: "unknown".to_string(),
-                message: format!("Unmatched brackets: {} open, {} close", open_brackets, close_brackets),
+                message: format!(
+                    "Unmatched brackets: {} open, {} close",
+                    open_brackets, close_brackets
+                ),
                 code: "UNMATCHED_BRACKETS".to_string(),
                 line: None,
             });
@@ -302,7 +317,12 @@ impl Mode2Validator {
     }
 
     /// Validate schema compliance of refined code
-    fn validate_schema(&self, _code: &str, _errors: &mut Vec<ValidationError>, _warnings: &mut Vec<ValidationWarning>) -> bool {
+    fn validate_schema(
+        &self,
+        _code: &str,
+        _errors: &mut Vec<ValidationError>,
+        _warnings: &mut Vec<ValidationWarning>,
+    ) -> bool {
         // TODO: Implement schema validation based on project schema
         // For now, always return true
         true
@@ -327,7 +347,10 @@ impl Mode2Validator {
                 if code.contains(pattern) {
                     errors.push(ValidationError {
                         file: "unknown".to_string(),
-                        message: format!("Rule violation: {} (found forbidden pattern: {})", rule_name, pattern),
+                        message: format!(
+                            "Rule violation: {} (found forbidden pattern: {})",
+                            rule_name, pattern
+                        ),
                         code: "RULE_VIOLATION".to_string(),
                         line: None,
                     });
@@ -338,7 +361,10 @@ impl Mode2Validator {
                 if !code.contains(rule_pattern) {
                     errors.push(ValidationError {
                         file: "unknown".to_string(),
-                        message: format!("Rule violation: {} (missing required pattern: {})", rule_name, rule_pattern),
+                        message: format!(
+                            "Rule violation: {} (missing required pattern: {})",
+                            rule_name, rule_pattern
+                        ),
                         code: "RULE_VIOLATION".to_string(),
                         line: None,
                     });
@@ -398,7 +424,12 @@ impl Mode2Validator {
     }
 
     /// Verify improvements in refined code
-    fn verify_improvements(&self, original: &str, refined: &str, _warnings: &mut Vec<ValidationWarning>) -> (bool, Vec<String>) {
+    fn verify_improvements(
+        &self,
+        original: &str,
+        refined: &str,
+        _warnings: &mut Vec<ValidationWarning>,
+    ) -> (bool, Vec<String>) {
         let mut improvements = Vec::new();
 
         // Check for readability improvements
@@ -409,12 +440,16 @@ impl Mode2Validator {
         }
 
         // Check for performance improvements
-        if refined.contains("cache") || refined.contains("optimize") || refined.contains("parallel") {
+        if refined.contains("cache") || refined.contains("optimize") || refined.contains("parallel")
+        {
             improvements.push("performance".to_string());
         }
 
         // Check for security improvements
-        if refined.contains("validate") || refined.contains("sanitize") || refined.contains("escape") {
+        if refined.contains("validate")
+            || refined.contains("sanitize")
+            || refined.contains("escape")
+        {
             improvements.push("security".to_string());
         }
 

@@ -6,11 +6,11 @@
 //! - Backup verification
 //! - Point-in-time recovery
 
-use std::path::{Path, PathBuf};
-use std::collections::HashMap;
-use chrono::{DateTime, Utc, Duration};
+use crate::storage::{FileSystem, StorageError, StorageResult};
+use chrono::{DateTime, Duration, Utc};
 use serde::{Deserialize, Serialize};
-use crate::storage::{StorageError, StorageResult, FileSystem};
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
 
 /// Backup identifier
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -159,7 +159,9 @@ impl BackupManager {
         self.fs.create_dir(&backup_path).await?;
 
         // Copy only modified files
-        let file_count = self.copy_modified_files(source_dir, &backup_path, since).await?;
+        let file_count = self
+            .copy_modified_files(source_dir, &backup_path, since)
+            .await?;
 
         // Calculate checksum
         let checksum = self.calculate_checksum(&backup_path).await?;
@@ -193,16 +195,24 @@ impl BackupManager {
     }
 
     /// Restore from backup
-    pub async fn restore_backup(&self, backup_id: &BackupId, target_dir: &Path) -> StorageResult<()> {
+    pub async fn restore_backup(
+        &self,
+        backup_id: &BackupId,
+        target_dir: &Path,
+    ) -> StorageResult<()> {
         let backups = self.backups.lock().await;
-        let _info = backups.get(backup_id)
-            .ok_or_else(|| StorageError::restore_failed(format!("Backup {} not found", backup_id)))?;
+        let _info = backups.get(backup_id).ok_or_else(|| {
+            StorageError::restore_failed(format!("Backup {} not found", backup_id))
+        })?;
 
         let backup_path = self.backup_dir.join(backup_id.to_string());
 
         // Verify backup exists
         if !self.fs.exists(&backup_path).await? {
-            return Err(StorageError::restore_failed(format!("Backup path not found: {}", backup_path.display())));
+            return Err(StorageError::restore_failed(format!(
+                "Backup path not found: {}",
+                backup_path.display()
+            )));
         }
 
         // Create target directory
@@ -217,7 +227,8 @@ impl BackupManager {
     /// Verify backup integrity
     pub async fn verify_backup(&self, backup_id: &BackupId) -> StorageResult<bool> {
         let backups = self.backups.lock().await;
-        let info = backups.get(backup_id)
+        let info = backups
+            .get(backup_id)
             .ok_or_else(|| StorageError::internal(format!("Backup {} not found", backup_id)))?;
 
         let backup_path = self.backup_dir.join(backup_id.to_string());
@@ -234,11 +245,13 @@ impl BackupManager {
         let now = Utc::now();
 
         // Separate full and incremental backups
-        let mut full_backups: Vec<_> = backups.values()
+        let mut full_backups: Vec<_> = backups
+            .values()
             .filter(|b| b.backup_type == BackupType::Full)
             .cloned()
             .collect();
-        let mut incremental_backups: Vec<_> = backups.values()
+        let mut incremental_backups: Vec<_> = backups
+            .values()
             .filter(|b| b.backup_type == BackupType::Incremental)
             .cloned()
             .collect();
@@ -290,7 +303,8 @@ impl BackupManager {
                 let entries = self.fs.list_dir(&src).await?;
 
                 for entry in entries {
-                    let file_name = entry.file_name()
+                    let file_name = entry
+                        .file_name()
                         .ok_or_else(|| StorageError::internal("Invalid file name"))?;
                     let target = dst.join(&file_name);
                     stack.push((entry, target));
@@ -326,14 +340,17 @@ impl BackupManager {
                 let entries = self.fs.list_dir(&src).await?;
 
                 for entry in entries {
-                    let file_name = entry.file_name()
+                    let file_name = entry
+                        .file_name()
                         .ok_or_else(|| StorageError::internal("Invalid file name"))?;
                     let target = dst.join(&file_name);
                     stack.push((entry, target));
                 }
             } else {
                 let file_meta = self.fs.metadata(&src).await?;
-                let modified = DateTime::<Utc>::from(std::time::UNIX_EPOCH + std::time::Duration::from_secs(file_meta.modified));
+                let modified = DateTime::<Utc>::from(
+                    std::time::UNIX_EPOCH + std::time::Duration::from_secs(file_meta.modified),
+                );
 
                 if modified > since {
                     let content = self.fs.read(&src).await?;
@@ -347,7 +364,7 @@ impl BackupManager {
     }
 
     async fn calculate_checksum(&self, path: &Path) -> StorageResult<String> {
-        use sha2::{Sha256, Digest};
+        use sha2::{Digest, Sha256};
 
         let mut hasher = Sha256::new();
         let mut stack = vec![path.to_path_buf()];
@@ -412,7 +429,9 @@ mod tests {
 
         let fs = std::sync::Arc::new(LocalFileSystem);
         fs.create_dir(&source_dir).await.unwrap();
-        fs.write(&source_dir.join("file.txt"), b"test").await.unwrap();
+        fs.write(&source_dir.join("file.txt"), b"test")
+            .await
+            .unwrap();
 
         let manager = BackupManager::new(fs, backup_dir, RetentionPolicy::default());
         let backup_id = manager.create_full_backup(&source_dir).await.unwrap();
@@ -432,12 +451,17 @@ mod tests {
 
         let fs = std::sync::Arc::new(LocalFileSystem);
         fs.create_dir(&source_dir).await.unwrap();
-        fs.write(&source_dir.join("file.txt"), b"test content").await.unwrap();
+        fs.write(&source_dir.join("file.txt"), b"test content")
+            .await
+            .unwrap();
 
         let manager = BackupManager::new(fs.clone(), backup_dir, RetentionPolicy::default());
         let backup_id = manager.create_full_backup(&source_dir).await.unwrap();
 
-        manager.restore_backup(&backup_id, &restore_dir).await.unwrap();
+        manager
+            .restore_backup(&backup_id, &restore_dir)
+            .await
+            .unwrap();
 
         let restored_content = fs.read(&restore_dir.join("file.txt")).await.unwrap();
         assert_eq!(restored_content, b"test content");
@@ -451,7 +475,9 @@ mod tests {
 
         let fs = std::sync::Arc::new(LocalFileSystem);
         fs.create_dir(&source_dir).await.unwrap();
-        fs.write(&source_dir.join("file.txt"), b"test").await.unwrap();
+        fs.write(&source_dir.join("file.txt"), b"test")
+            .await
+            .unwrap();
 
         let manager = BackupManager::new(fs, backup_dir, RetentionPolicy::default());
         let backup_id = manager.create_full_backup(&source_dir).await.unwrap();

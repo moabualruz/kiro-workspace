@@ -2,7 +2,6 @@
 ///
 /// This module provides command aliasing and deprecation warnings to support
 /// the transition from the legacy `wst` command to the new `autohelper` command.
-
 use std::env;
 
 /// Represents the command name used to invoke the tool
@@ -80,12 +79,10 @@ pub fn check_legacy_flag_requirement(config: &DeprecationConfig) -> Result<(), S
     if config.require_flag {
         // Check if --allow-deprecated flag is present
         if !env::args().any(|arg| arg == "--allow-deprecated") {
-            return Err(
-                "The 'wst' command requires the --allow-deprecated flag.\n\
+            return Err("The 'wst' command requires the --allow-deprecated flag.\n\
                  Please migrate to 'autohelper' or use --allow-deprecated to continue.\n\
                  Migration guide: https://docs.workspace.dev/migration"
-                    .to_string(),
-            );
+                .to_string());
         }
     }
     Ok(())

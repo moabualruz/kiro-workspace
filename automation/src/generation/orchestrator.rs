@@ -13,11 +13,11 @@
 //! 7. Metadata Update - Update metadata atomically
 //! 8. Audit Trail - Log all operations
 
-use crate::generation::error::{GenerationError, GenerationResult};
-use crate::generation::template::{Template, TemplateContext};
 use crate::generation::boilerplate::Boilerplate;
-use crate::generation::precedence::TemplatePrecedenceEngine;
 use crate::generation::conflict_resolver::ConflictResolver;
+use crate::generation::error::{GenerationError, GenerationResult};
+use crate::generation::precedence::TemplatePrecedenceEngine;
+use crate::generation::template::{Template, TemplateContext};
 use crate::metadata::store::MetadataStore;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
@@ -257,16 +257,18 @@ impl GenerationOrchestrator {
 
         // Stage 5: Boilerplate Application
         self.log_stage(GenerationStage::BoilerplateApplication, &config)?;
-        generated_files = self.apply_boilerplates(boilerplates.clone(), generated_files, &context)?;
+        generated_files =
+            self.apply_boilerplates(boilerplates.clone(), generated_files, &context)?;
 
         // Stage 6: Output Validation
         self.log_stage(GenerationStage::OutputValidation, &config)?;
         let validation_results = self.validate_output(&generated_files, &context)?;
 
         if !validation_results.passed && config.rollback_on_validation_failure {
-            return Err(GenerationError::ValidationFailed(
-                format!("{} validation errors found", validation_results.errors.len()),
-            ));
+            return Err(GenerationError::ValidationFailed(format!(
+                "{} validation errors found",
+                validation_results.errors.len()
+            )));
         }
 
         // Stage 7: Metadata Update
@@ -287,7 +289,10 @@ impl GenerationOrchestrator {
 
         let statistics = GenerationStatistics {
             total_files: generated_files.len(),
-            total_lines: generated_files.iter().map(|f| f.content.lines().count()).sum(),
+            total_lines: generated_files
+                .iter()
+                .map(|f| f.content.lines().count())
+                .sum(),
             templates_applied: resolved_templates.len(),
             boilerplates_applied: boilerplates.len(),
             duration_ms,
@@ -475,8 +480,10 @@ impl GenerationOrchestrator {
         let mut updates = HashMap::new();
 
         // Track generated files in metadata
-        let generated_file_paths: Vec<String> =
-            generated_files.iter().map(|f| f.path.to_string_lossy().to_string()).collect();
+        let generated_file_paths: Vec<String> = generated_files
+            .iter()
+            .map(|f| f.path.to_string_lossy().to_string())
+            .collect();
 
         updates.insert(
             "generated_files".to_string(),
@@ -513,7 +520,10 @@ impl GenerationOrchestrator {
     /// Log a generation stage
     fn log_stage(&self, stage: GenerationStage, config: &GenerationConfig) -> GenerationResult<()> {
         // TODO: Implement stage logging
-        println!("Generation stage: {:?} for project {}", stage, config.project_id);
+        println!(
+            "Generation stage: {:?} for project {}",
+            stage, config.project_id
+        );
         Ok(())
     }
 }
@@ -679,7 +689,10 @@ mod tests {
         };
 
         let mut metadata_updates = HashMap::new();
-        metadata_updates.insert("generated_files".to_string(), serde_json::json!(vec!["src/main.rs"]));
+        metadata_updates.insert(
+            "generated_files".to_string(),
+            serde_json::json!(vec!["src/main.rs"]),
+        );
 
         let validation_results = ValidationResults {
             passed: true,
@@ -713,8 +726,14 @@ mod tests {
 
     #[test]
     fn test_generation_stage_enum() {
-        assert_eq!(GenerationStage::InputPreparation, GenerationStage::InputPreparation);
-        assert_ne!(GenerationStage::InputPreparation, GenerationStage::TemplateLoading);
+        assert_eq!(
+            GenerationStage::InputPreparation,
+            GenerationStage::InputPreparation
+        );
+        assert_ne!(
+            GenerationStage::InputPreparation,
+            GenerationStage::TemplateLoading
+        );
     }
 
     #[test]

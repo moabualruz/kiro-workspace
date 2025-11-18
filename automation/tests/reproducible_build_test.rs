@@ -163,7 +163,10 @@ fn test_reproducibility_report_structure() {
         hash2: "abc123".to_string(),
     };
 
-    assert!(report.reproducible, "Report should indicate reproducibility");
+    assert!(
+        report.reproducible,
+        "Report should indicate reproducibility"
+    );
     assert_eq!(report.hash1, report.hash2, "Hashes should match");
 }
 

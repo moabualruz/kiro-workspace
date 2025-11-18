@@ -3,9 +3,9 @@
 //! Implements synchronization of queued operations when connectivity is restored.
 //! Handles conflict detection and resolution for metadata and generated code.
 
+use crate::workflow::operation_queue::QueuedOperation;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use crate::workflow::operation_queue::QueuedOperation;
 
 /// Conflict type
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -191,11 +191,7 @@ impl SynchronizationEngine {
     }
 
     /// Resolve conflict
-    pub fn resolve_conflict(
-        &mut self,
-        conflict_id: &str,
-        strategy: ResolutionStrategy,
-    ) -> bool {
+    pub fn resolve_conflict(&mut self, conflict_id: &str, strategy: ResolutionStrategy) -> bool {
         if let Some(conflict) = self.conflicts.get_mut(conflict_id) {
             // Apply resolution strategy
             match strategy {
@@ -276,11 +272,7 @@ impl SynchronizationEngine {
     }
 
     /// Merge metadata changes
-    pub fn merge_metadata(
-        &self,
-        local: &str,
-        remote: &str,
-    ) -> Result<String, String> {
+    pub fn merge_metadata(&self, local: &str, remote: &str) -> Result<String, String> {
         // In a real implementation, this would perform three-way merge
         // For now, we return local version
         Ok(local.to_string())
@@ -310,7 +302,7 @@ impl Default for SynchronizationEngine {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::workflow::operation_queue::{OperationType};
+    use crate::workflow::operation_queue::OperationType;
 
     #[test]
     fn test_sync_engine_creation() {
@@ -352,10 +344,19 @@ mod tests {
 
     #[test]
     fn test_conflict_type_display() {
-        assert_eq!(ConflictType::VersionMismatch.to_string(), "Version Mismatch");
-        assert_eq!(ConflictType::MetadataModified.to_string(), "Metadata Modified");
+        assert_eq!(
+            ConflictType::VersionMismatch.to_string(),
+            "Version Mismatch"
+        );
+        assert_eq!(
+            ConflictType::MetadataModified.to_string(),
+            "Metadata Modified"
+        );
         assert_eq!(ConflictType::FileModified.to_string(), "File Modified");
-        assert_eq!(ConflictType::AlreadyCompleted.to_string(), "Already Completed");
+        assert_eq!(
+            ConflictType::AlreadyCompleted.to_string(),
+            "Already Completed"
+        );
     }
 
     #[test]

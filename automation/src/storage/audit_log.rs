@@ -3,10 +3,10 @@
 //! Provides append-only audit logging for compliance and traceability.
 //! Logs all operations with timestamps, actors, and before/after state.
 
-use std::path::PathBuf;
+use crate::storage::{FileSystem, StorageError, StorageResult};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use crate::storage::{StorageError, StorageResult, FileSystem};
+use std::path::PathBuf;
 
 /// Audit entry
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -139,8 +139,9 @@ impl AuditLog {
     /// Log an operation
     pub async fn log_operation(&self, entry: AuditEntry) -> StorageResult<()> {
         // Serialize entry to JSON
-        let json = serde_json::to_string(&entry)
-            .map_err(|e| StorageError::internal(format!("Failed to serialize audit entry: {}", e)))?;
+        let json = serde_json::to_string(&entry).map_err(|e| {
+            StorageError::internal(format!("Failed to serialize audit entry: {}", e))
+        })?;
 
         // Append to log file
         let mut content = if self.fs.exists(&self.log_file).await? {
@@ -177,8 +178,9 @@ impl AuditLog {
                 continue;
             }
 
-            let entry: AuditEntry = serde_json::from_str(line)
-                .map_err(|e| StorageError::internal(format!("Failed to parse audit entry: {}", e)))?;
+            let entry: AuditEntry = serde_json::from_str(line).map_err(|e| {
+                StorageError::internal(format!("Failed to parse audit entry: {}", e))
+            })?;
 
             // Apply filters
             if let Some(ref actor) = filter.actor {
@@ -224,7 +226,11 @@ impl AuditLog {
     }
 
     /// Export logs for a time range
-    pub async fn export_logs(&self, start: DateTime<Utc>, end: DateTime<Utc>) -> StorageResult<Vec<u8>> {
+    pub async fn export_logs(
+        &self,
+        start: DateTime<Utc>,
+        end: DateTime<Utc>,
+    ) -> StorageResult<Vec<u8>> {
         let filter = AuditLogFilter {
             start_time: Some(start),
             end_time: Some(end),

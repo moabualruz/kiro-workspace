@@ -8,20 +8,20 @@
 //! - Filtering rules based on context
 
 use crate::governance::steering::*;
+use chrono::Utc;
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use tokio::sync::RwLock;
-use chrono::Utc;
 
 /// Loads and caches steering rules from the file system
 pub struct SteeringRuleLoader {
     /// Root workspace path
     workspace_path: PathBuf,
-    
+
     /// In-memory cache of loaded rules
     cache: Arc<RwLock<HashMap<String, SteeringRule>>>,
-    
+
     /// Cache of file modification times for invalidation
     file_mtimes: Arc<RwLock<HashMap<PathBuf, std::time::SystemTime>>>,
 }
@@ -37,36 +37,45 @@ impl SteeringRuleLoader {
     }
 
     /// Load all steering rules for a given context
-    pub async fn load_rules(&self, context: &SteeringRuleContext) -> SteeringRuleResult<Vec<SteeringRule>> {
+    pub async fn load_rules(
+        &self,
+        context: &SteeringRuleContext,
+    ) -> SteeringRuleResult<Vec<SteeringRule>> {
         // Load all rules from workspace and project directories
         let mut rules = Vec::new();
-        
+
         // Load workspace-level rules
         rules.extend(self.load_workspace_rules().await?);
-        
+
         // Load project-level rules if project is specified
         if let Some(project) = &context.project {
             rules.extend(self.load_project_rules(project).await?);
         }
-        
+
         // Filter rules based on context
         let filtered = self.filter_rules(&rules, context)?;
-        
+
         // Sort by precedence (project > workspace)
         let mut sorted = filtered;
         sorted.sort_by(|a, b| {
-            let a_is_project = a.id.contains(&format!("project-{}", context.project.as_ref().unwrap_or(&String::new())));
-            let b_is_project = b.id.contains(&format!("project-{}", context.project.as_ref().unwrap_or(&String::new())));
-            
+            let a_is_project = a.id.contains(&format!(
+                "project-{}",
+                context.project.as_ref().unwrap_or(&String::new())
+            ));
+            let b_is_project = b.id.contains(&format!(
+                "project-{}",
+                context.project.as_ref().unwrap_or(&String::new())
+            ));
+
             if a_is_project && !b_is_project {
-                std::cmp::Ordering::Less  // Project rules come first
+                std::cmp::Ordering::Less // Project rules come first
             } else if !a_is_project && b_is_project {
                 std::cmp::Ordering::Greater
             } else {
                 std::cmp::Ordering::Equal
             }
         });
-        
+
         Ok(sorted)
     }
 
@@ -77,14 +86,17 @@ impl SteeringRuleLoader {
     }
 
     /// Load project-level steering rules
-    pub async fn load_project_rules(&self, project_name: &str) -> SteeringRuleResult<Vec<SteeringRule>> {
+    pub async fn load_project_rules(
+        &self,
+        project_name: &str,
+    ) -> SteeringRuleResult<Vec<SteeringRule>> {
         let project_context_dir = self
             .workspace_path
             .join(".kiro")
             .join("specs")
             .join(project_name)
             .join("context");
-        
+
         self.load_rules_from_directory(&project_context_dir).await
     }
 
@@ -95,7 +107,7 @@ impl SteeringRuleLoader {
         }
 
         let mut rules = Vec::new();
-        
+
         // Find all .md files in the directory
         if let Ok(entries) = std::fs::read_dir(dir) {
             for entry in entries {
@@ -117,7 +129,7 @@ impl SteeringRuleLoader {
     async fn load_rule_from_file(&self, path: &Path) -> SteeringRuleResult<SteeringRule> {
         // Check cache first
         let cache_key = path.to_string_lossy().to_string();
-        
+
         {
             let cache = self.cache.read().await;
             if let Some(rule) = cache.get(&cache_key) {
@@ -173,7 +185,8 @@ impl SteeringRuleLoader {
         });
 
         // Build references
-        let references = fm.references
+        let references = fm
+            .references
             .into_iter()
             .map(|r| Reference {
                 ref_type: r.get("type").cloned().unwrap_or_default(),
@@ -197,7 +210,7 @@ impl SteeringRuleLoader {
             created_at,
             updated_at,
             created_by: fm.author,
-            rationale: String::new(),  // TODO: Add to front-matter
+            rationale: String::new(), // TODO: Add to front-matter
         };
 
         // Update cache
@@ -239,7 +252,10 @@ impl SteeringRuleLoader {
     }
 
     /// Build inclusion strategy from front-matter
-    fn build_inclusion_strategy(&self, fm: &SteeringRuleFrontMatter) -> SteeringRuleResult<InclusionStrategy> {
+    fn build_inclusion_strategy(
+        &self,
+        fm: &SteeringRuleFrontMatter,
+    ) -> SteeringRuleResult<InclusionStrategy> {
         match fm.inclusion.as_deref() {
             Some("fileMatch") => {
                 if let Some(pattern) = &fm.file_match_pattern {
@@ -296,15 +312,20 @@ impl SteeringRuleLoader {
                 }
             }
             Some("manual") => Ok(InclusionStrategy::Manual),
-            Some(other) => Err(SteeringRuleError::InvalidInclusionStrategy(
-                format!("Unknown inclusion strategy: {}", other),
-            )),
+            Some(other) => Err(SteeringRuleError::InvalidInclusionStrategy(format!(
+                "Unknown inclusion strategy: {}",
+                other
+            ))),
             None => Ok(InclusionStrategy::Always),
         }
     }
 
     /// Filter rules based on context
-    fn filter_rules(&self, rules: &[SteeringRule], context: &SteeringRuleContext) -> SteeringRuleResult<Vec<SteeringRule>> {
+    fn filter_rules(
+        &self,
+        rules: &[SteeringRule],
+        context: &SteeringRuleContext,
+    ) -> SteeringRuleResult<Vec<SteeringRule>> {
         let mut filtered = Vec::new();
 
         for rule in rules {
@@ -317,10 +338,14 @@ impl SteeringRuleLoader {
     }
 
     /// Determine if a rule should be included based on its inclusion strategy
-    fn should_include_rule(&self, strategy: &InclusionStrategy, context: &SteeringRuleContext) -> SteeringRuleResult<bool> {
+    fn should_include_rule(
+        &self,
+        strategy: &InclusionStrategy,
+        context: &SteeringRuleContext,
+    ) -> SteeringRuleResult<bool> {
         match strategy {
             InclusionStrategy::Always => Ok(true),
-            
+
             InclusionStrategy::FileMatch(pattern) => {
                 if let Some(file_path) = &context.file_path {
                     Ok(self.matches_glob_pattern(pattern, file_path))
@@ -328,29 +353,31 @@ impl SteeringRuleLoader {
                     Ok(false)
                 }
             }
-            
+
             InclusionStrategy::ProjectType(_pt) => {
                 // TODO: Implement project type matching
                 Ok(true)
             }
-            
-            InclusionStrategy::Language(lang) => {
-                Ok(context.language.as_ref().map(|l| l == lang).unwrap_or(false))
-            }
-            
+
+            InclusionStrategy::Language(lang) => Ok(context
+                .language
+                .as_ref()
+                .map(|l| l == lang)
+                .unwrap_or(false)),
+
             InclusionStrategy::Framework(fw) => {
                 Ok(context.framework.as_ref().map(|f| f == fw).unwrap_or(false))
             }
-            
+
             InclusionStrategy::Phase(phase) => {
                 Ok(context.phase.as_ref().map(|p| p == phase).unwrap_or(false))
             }
-            
+
             InclusionStrategy::Operation(op) => {
                 Ok(context.operation.as_ref().map(|o| o == op).unwrap_or(false))
             }
-            
-            InclusionStrategy::Manual => Ok(false),  // Manual rules only included when explicitly referenced
+
+            InclusionStrategy::Manual => Ok(false), // Manual rules only included when explicitly referenced
         }
     }
 
@@ -361,7 +388,7 @@ impl SteeringRuleLoader {
             .replace(".", r"\.")
             .replace("*", ".*")
             .replace("?", ".");
-        
+
         if let Ok(re) = regex::Regex::new(&format!("^{}$", pattern)) {
             re.is_match(file_path)
         } else {
@@ -373,7 +400,7 @@ impl SteeringRuleLoader {
     pub async fn invalidate_cache(&self) {
         let mut cache = self.cache.write().await;
         cache.clear();
-        
+
         let mut mtimes = self.file_mtimes.write().await;
         mtimes.clear();
     }
@@ -391,9 +418,12 @@ impl SteeringRuleLoader {
     }
 
     /// Search rules by criteria
-    pub async fn search_rules(&self, criteria: &SteeringRuleCriteria) -> SteeringRuleResult<Vec<SteeringRule>> {
+    pub async fn search_rules(
+        &self,
+        criteria: &SteeringRuleCriteria,
+    ) -> SteeringRuleResult<Vec<SteeringRule>> {
         let cache = self.cache.read().await;
-        
+
         let results: Vec<_> = cache
             .values()
             .filter(|rule| {
@@ -403,45 +433,65 @@ impl SteeringRuleLoader {
                         return false;
                     }
                 }
-                
+
                 // Filter by language
                 if let Some(lang) = &criteria.language {
-                    if !rule.metadata.get("language").map(|l| l == lang).unwrap_or(false) {
+                    if !rule
+                        .metadata
+                        .get("language")
+                        .map(|l| l == lang)
+                        .unwrap_or(false)
+                    {
                         return false;
                     }
                 }
-                
+
                 // Filter by framework
                 if let Some(fw) = &criteria.framework {
-                    if !rule.metadata.get("framework").map(|f| f == fw).unwrap_or(false) {
+                    if !rule
+                        .metadata
+                        .get("framework")
+                        .map(|f| f == fw)
+                        .unwrap_or(false)
+                    {
                         return false;
                     }
                 }
-                
+
                 // Filter by phase
                 if let Some(phase) = &criteria.phase {
-                    if !rule.metadata.get("phase").map(|p| p == phase).unwrap_or(false) {
+                    if !rule
+                        .metadata
+                        .get("phase")
+                        .map(|p| p == phase)
+                        .unwrap_or(false)
+                    {
                         return false;
                     }
                 }
-                
+
                 // Filter by operation
                 if let Some(op) = &criteria.operation {
-                    if !rule.metadata.get("operation").map(|o| o == op).unwrap_or(false) {
+                    if !rule
+                        .metadata
+                        .get("operation")
+                        .map(|o| o == op)
+                        .unwrap_or(false)
+                    {
                         return false;
                     }
                 }
-                
+
                 // Filter deprecated
                 if !criteria.include_deprecated && rule.deprecated {
                     return false;
                 }
-                
+
                 true
             })
             .cloned()
             .collect();
-        
+
         Ok(results)
     }
 }
@@ -459,7 +509,7 @@ mod tests {
     #[test]
     fn test_glob_pattern_matching() {
         let loader = SteeringRuleLoader::new(PathBuf::from("/tmp"));
-        
+
         assert!(loader.matches_glob_pattern("*.ts", "file.ts"));
         assert!(!loader.matches_glob_pattern("*.ts", "file.js"));
         assert!(loader.matches_glob_pattern("src/**/*.ts", "src/components/button.ts"));
@@ -468,7 +518,7 @@ mod tests {
     #[test]
     fn test_parse_file_content() {
         let loader = SteeringRuleLoader::new(PathBuf::from("/tmp"));
-        
+
         let content = r#"---
 title: Test
 description: Test rule
@@ -480,7 +530,7 @@ updated: 2024-01-01T00:00:00Z
 
 # Test Content
 "#;
-        
+
         let (fm, md) = loader.parse_file_content(content).unwrap();
         assert!(fm.contains("title: Test"));
         assert!(md.contains("# Test Content"));

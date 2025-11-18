@@ -272,7 +272,10 @@ mod tests {
         let mut tx = manager.begin_transaction().unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         manager
@@ -307,7 +310,10 @@ mod tests {
         // Create first transaction
         let mut tx1 = manager.begin_transaction().unwrap();
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
         manager
             .write_in_transaction(&mut tx1, "project1", metadata.clone())

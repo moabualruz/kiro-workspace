@@ -152,11 +152,7 @@ mod tests {
 
     #[test]
     fn test_command_output_creation() {
-        let output = CommandOutput::new(
-            "test output".to_string(),
-            "test error".to_string(),
-            0,
-        );
+        let output = CommandOutput::new("test output".to_string(), "test error".to_string(), 0);
 
         assert_eq!(output.stdout, "test output");
         assert_eq!(output.stderr, "test error");
@@ -165,11 +161,7 @@ mod tests {
 
     #[test]
     fn test_command_output_to_snapshot_string() {
-        let output = CommandOutput::new(
-            "Success!".to_string(),
-            "Warning".to_string(),
-            0,
-        );
+        let output = CommandOutput::new("Success!".to_string(), "Warning".to_string(), 0);
 
         let snapshot = output.to_snapshot_string();
         assert!(snapshot.contains("Exit Code: 0"));
@@ -192,11 +184,7 @@ mod tests {
 
     #[test]
     fn test_command_output_display() {
-        let output = CommandOutput::new(
-            "output".to_string(),
-            "error".to_string(),
-            0,
-        );
+        let output = CommandOutput::new("output".to_string(), "error".to_string(), 0);
 
         let display = format!("{}", output);
         assert_eq!(display, output.to_snapshot_string());
@@ -204,11 +192,7 @@ mod tests {
 
     #[test]
     fn test_command_output_clone() {
-        let output = CommandOutput::new(
-            "test".to_string(),
-            "".to_string(),
-            0,
-        );
+        let output = CommandOutput::new("test".to_string(), "".to_string(), 0);
 
         let cloned = output.clone();
         assert_eq!(output, cloned);

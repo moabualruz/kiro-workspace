@@ -99,7 +99,11 @@ impl MessageMetadata {
     }
 
     /// Create metadata with correlation ID
-    pub fn with_correlation(sender: String, receiver: String, correlation_id: CorrelationId) -> Self {
+    pub fn with_correlation(
+        sender: String,
+        receiver: String,
+        correlation_id: CorrelationId,
+    ) -> Self {
         MessageMetadata {
             message_id: Uuid::new_v4().to_string(),
             correlation_id,

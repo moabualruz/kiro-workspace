@@ -305,11 +305,7 @@ impl IssueTracker {
     pub fn issues_by_category(&self, category: IssueCategory) -> Vec<&Issue> {
         self.by_category
             .get(&category)
-            .map(|ids| {
-                ids.iter()
-                    .filter_map(|id| self.issues.get(id))
-                    .collect()
-            })
+            .map(|ids| ids.iter().filter_map(|id| self.issues.get(id)).collect())
             .unwrap_or_default()
     }
 
@@ -317,11 +313,7 @@ impl IssueTracker {
     pub fn issues_by_severity(&self, severity: IssueSeverity) -> Vec<&Issue> {
         self.by_severity
             .get(&severity)
-            .map(|ids| {
-                ids.iter()
-                    .filter_map(|id| self.issues.get(id))
-                    .collect()
-            })
+            .map(|ids| ids.iter().filter_map(|id| self.issues.get(id)).collect())
             .unwrap_or_default()
     }
 
@@ -357,12 +349,8 @@ impl IssueTracker {
         let mut by_propagation_status = HashMap::new();
 
         for issue in self.issues.values() {
-            *by_category
-                .entry(issue.category.to_string())
-                .or_insert(0) += 1;
-            *by_severity
-                .entry(issue.severity.to_string())
-                .or_insert(0) += 1;
+            *by_category.entry(issue.category.to_string()).or_insert(0) += 1;
+            *by_severity.entry(issue.severity.to_string()).or_insert(0) += 1;
             *by_resolution_status
                 .entry(issue.resolution_status.to_string())
                 .or_insert(0) += 1;
@@ -542,4 +530,3 @@ mod tests {
         assert_eq!(stats.critical_count, 3);
     }
 }
-

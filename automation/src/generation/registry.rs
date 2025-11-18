@@ -168,14 +168,12 @@ impl TemplateRegistry {
 
     /// Get latest version of template
     pub fn get_latest(&self, name: &str) -> Option<&RegistryEntry> {
-        self.by_name
-            .get(name)
-            .and_then(|versions| {
-                versions
-                    .iter()
-                    .filter_map(|key| self.entries.get(key))
-                    .max_by(|a, b| compare_versions(&a.version, &b.version))
-            })
+        self.by_name.get(name).and_then(|versions| {
+            versions
+                .iter()
+                .filter_map(|key| self.entries.get(key))
+                .max_by(|a, b| compare_versions(&a.version, &b.version))
+        })
     }
 
     /// Find templates by type
@@ -295,14 +293,8 @@ impl Default for TemplateRegistry {
 /// Compare two semantic versions
 /// Returns: 1 if v1 > v2, -1 if v1 < v2, 0 if equal
 fn compare_versions(v1: &str, v2: &str) -> std::cmp::Ordering {
-    let parts1: Vec<u32> = v1
-        .split('.')
-        .filter_map(|p| p.parse().ok())
-        .collect();
-    let parts2: Vec<u32> = v2
-        .split('.')
-        .filter_map(|p| p.parse().ok())
-        .collect();
+    let parts1: Vec<u32> = v1.split('.').filter_map(|p| p.parse().ok()).collect();
+    let parts2: Vec<u32> = v2.split('.').filter_map(|p| p.parse().ok()).collect();
 
     for i in 0..3 {
         let p1 = parts1.get(i).copied().unwrap_or(0);
@@ -344,9 +336,15 @@ mod tests {
     #[test]
     fn test_get_latest() {
         let mut registry = TemplateRegistry::new();
-        registry.register(&Template::new("test", "1.0.0", "v1", "greeting")).unwrap();
-        registry.register(&Template::new("test", "2.0.0", "v2", "greeting")).unwrap();
-        registry.register(&Template::new("test", "1.5.0", "v1.5", "greeting")).unwrap();
+        registry
+            .register(&Template::new("test", "1.0.0", "v1", "greeting"))
+            .unwrap();
+        registry
+            .register(&Template::new("test", "2.0.0", "v2", "greeting"))
+            .unwrap();
+        registry
+            .register(&Template::new("test", "1.5.0", "v1.5", "greeting"))
+            .unwrap();
 
         let latest = registry.get_latest("test");
         assert!(latest.is_some());
@@ -356,9 +354,15 @@ mod tests {
     #[test]
     fn test_find_by_type() {
         let mut registry = TemplateRegistry::new();
-        registry.register(&Template::new("test1", "1.0.0", "v1", "greeting")).unwrap();
-        registry.register(&Template::new("test2", "1.0.0", "v2", "greeting")).unwrap();
-        registry.register(&Template::new("test3", "1.0.0", "v3", "service")).unwrap();
+        registry
+            .register(&Template::new("test1", "1.0.0", "v1", "greeting"))
+            .unwrap();
+        registry
+            .register(&Template::new("test2", "1.0.0", "v2", "greeting"))
+            .unwrap();
+        registry
+            .register(&Template::new("test3", "1.0.0", "v3", "service"))
+            .unwrap();
 
         let greetings = registry.find_by_type("greeting");
         assert_eq!(greetings.len(), 2);

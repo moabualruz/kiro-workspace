@@ -4,9 +4,9 @@
 //! It extends the `insta` crate with custom functionality for file system snapshots
 //! and normalization of volatile data.
 
-pub mod snapshot;
-pub mod normalization;
 pub mod error;
+pub mod normalization;
+pub mod snapshot;
 
 // Re-export commonly used items
 pub use error::{SnapshotError, SnapshotResult};

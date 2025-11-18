@@ -49,14 +49,14 @@ pub fn discover_projects(root: &Path) -> Result<Vec<Project>> {
 
 fn discover_projects_recursive(path: &Path, projects: &mut Vec<Project>) -> Result<()> {
     let project_type = detect_project_type(path);
-    
+
     if project_type != ProjectType::Unknown {
         let name = path
             .file_name()
             .and_then(|n| n.to_str())
             .unwrap_or("unknown")
             .to_string();
-        
+
         projects.push(Project {
             name,
             path: path.to_path_buf(),
@@ -73,7 +73,7 @@ fn discover_projects_recursive(path: &Path, projects: &mut Vec<Project>) -> Resu
                         .file_name()
                         .and_then(|n| n.to_str())
                         .unwrap_or("");
-                    
+
                     if !["node_modules", "target", "dist", "build", ".git", ".kiro"]
                         .contains(&dir_name)
                     {
@@ -83,7 +83,7 @@ fn discover_projects_recursive(path: &Path, projects: &mut Vec<Project>) -> Resu
             }
         }
     }
-    
+
     Ok(())
 }
 

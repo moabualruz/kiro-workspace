@@ -60,7 +60,9 @@ impl std::fmt::Display for CollaborationEventType {
             CollaborationEventType::UpdateSubmitted => write!(f, "UpdateSubmitted"),
             CollaborationEventType::ConflictsDetected => write!(f, "ConflictsDetected"),
             CollaborationEventType::ConflictsAutoResolved => write!(f, "ConflictsAutoResolved"),
-            CollaborationEventType::ConflictsManuallyResolved => write!(f, "ConflictsManuallyResolved"),
+            CollaborationEventType::ConflictsManuallyResolved => {
+                write!(f, "ConflictsManuallyResolved")
+            }
             CollaborationEventType::UpdateCommitted => write!(f, "UpdateCommitted"),
             CollaborationEventType::UpdateRolledBack => write!(f, "UpdateRolledBack"),
             CollaborationEventType::FeatureReserved => write!(f, "FeatureReserved"),
@@ -215,8 +217,9 @@ impl CollaborationAuditTrail {
 
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
-            std::fs::create_dir_all(parent)
-                .map_err(|e| MetadataError::io_error(format!("Failed to create audit log directory: {}", e)))?;
+            std::fs::create_dir_all(parent).map_err(|e| {
+                MetadataError::io_error(format!("Failed to create audit log directory: {}", e))
+            })?;
         }
 
         Ok(CollaborationAuditTrail {
@@ -232,8 +235,9 @@ impl CollaborationAuditTrail {
         self.entries.push(entry.clone());
 
         // Write to file
-        let json_line = serde_json::to_string(&entry)
-            .map_err(|e| MetadataError::serialization_error(format!("Failed to serialize audit entry: {}", e)))?;
+        let json_line = serde_json::to_string(&entry).map_err(|e| {
+            MetadataError::serialization_error(format!("Failed to serialize audit entry: {}", e))
+        })?;
 
         let mut file = OpenOptions::new()
             .create(true)
@@ -264,7 +268,10 @@ impl CollaborationAuditTrail {
     }
 
     /// Get entries by event type
-    pub fn entries_by_type(&self, event_type: CollaborationEventType) -> Vec<&CollaborationAuditEntry> {
+    pub fn entries_by_type(
+        &self,
+        event_type: CollaborationEventType,
+    ) -> Vec<&CollaborationAuditEntry> {
         self.entries
             .iter()
             .filter(|e| e.event_type == event_type)
@@ -272,7 +279,11 @@ impl CollaborationAuditTrail {
     }
 
     /// Get entries for a resource
-    pub fn entries_for_resource(&self, project_id: &str, resource: &str) -> Vec<&CollaborationAuditEntry> {
+    pub fn entries_for_resource(
+        &self,
+        project_id: &str,
+        resource: &str,
+    ) -> Vec<&CollaborationAuditEntry> {
         self.entries
             .iter()
             .filter(|e| e.project_id == project_id && e.resource == resource)
@@ -404,10 +415,7 @@ mod tests {
     #[test]
     fn test_create_audit_trail() {
         let temp_dir = TempDir::new().unwrap();
-        let trail = CollaborationAuditTrail::new(
-            temp_dir.path().join("collab_audit.jsonl"),
-            30,
-        );
+        let trail = CollaborationAuditTrail::new(temp_dir.path().join("collab_audit.jsonl"), 30);
 
         assert!(trail.is_ok());
     }
@@ -415,10 +423,8 @@ mod tests {
     #[test]
     fn test_record_event() {
         let temp_dir = TempDir::new().unwrap();
-        let mut trail = CollaborationAuditTrail::new(
-            temp_dir.path().join("collab_audit.jsonl"),
-            30,
-        ).unwrap();
+        let mut trail =
+            CollaborationAuditTrail::new(temp_dir.path().join("collab_audit.jsonl"), 30).unwrap();
 
         let entry = CollaborationAuditEntry::new(
             CollaborationEventType::UpdateSubmitted,
@@ -435,24 +441,26 @@ mod tests {
     #[test]
     fn test_entries_for_project() {
         let temp_dir = TempDir::new().unwrap();
-        let mut trail = CollaborationAuditTrail::new(
-            temp_dir.path().join("collab_audit.jsonl"),
-            30,
-        ).unwrap();
+        let mut trail =
+            CollaborationAuditTrail::new(temp_dir.path().join("collab_audit.jsonl"), 30).unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::UpdateSubmitted,
-            "project1",
-            "user-entity",
-            "dev1",
-        )).unwrap();
+        trail
+            .record(CollaborationAuditEntry::new(
+                CollaborationEventType::UpdateSubmitted,
+                "project1",
+                "user-entity",
+                "dev1",
+            ))
+            .unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::UpdateSubmitted,
-            "project2",
-            "order-entity",
-            "dev2",
-        )).unwrap();
+        trail
+            .record(CollaborationAuditEntry::new(
+                CollaborationEventType::UpdateSubmitted,
+                "project2",
+                "order-entity",
+                "dev2",
+            ))
+            .unwrap();
 
         let project1_entries = trail.entries_for_project("project1");
         assert_eq!(project1_entries.len(), 1);
@@ -461,24 +469,26 @@ mod tests {
     #[test]
     fn test_entries_by_actor() {
         let temp_dir = TempDir::new().unwrap();
-        let mut trail = CollaborationAuditTrail::new(
-            temp_dir.path().join("collab_audit.jsonl"),
-            30,
-        ).unwrap();
+        let mut trail =
+            CollaborationAuditTrail::new(temp_dir.path().join("collab_audit.jsonl"), 30).unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::UpdateSubmitted,
-            "project1",
-            "user-entity",
-            "dev1",
-        )).unwrap();
+        trail
+            .record(CollaborationAuditEntry::new(
+                CollaborationEventType::UpdateSubmitted,
+                "project1",
+                "user-entity",
+                "dev1",
+            ))
+            .unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::UpdateSubmitted,
-            "project1",
-            "order-entity",
-            "dev2",
-        )).unwrap();
+        trail
+            .record(CollaborationAuditEntry::new(
+                CollaborationEventType::UpdateSubmitted,
+                "project1",
+                "order-entity",
+                "dev2",
+            ))
+            .unwrap();
 
         let dev1_entries = trail.entries_by_actor("dev1");
         assert_eq!(dev1_entries.len(), 1);
@@ -487,24 +497,32 @@ mod tests {
     #[test]
     fn test_conflict_statistics() {
         let temp_dir = TempDir::new().unwrap();
-        let mut trail = CollaborationAuditTrail::new(
-            temp_dir.path().join("collab_audit.jsonl"),
-            30,
-        ).unwrap();
+        let mut trail =
+            CollaborationAuditTrail::new(temp_dir.path().join("collab_audit.jsonl"), 30).unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::ConflictsDetected,
-            "project1",
-            "user-entity",
-            "dev1",
-        ).with_conflict_count(2)).unwrap();
+        trail
+            .record(
+                CollaborationAuditEntry::new(
+                    CollaborationEventType::ConflictsDetected,
+                    "project1",
+                    "user-entity",
+                    "dev1",
+                )
+                .with_conflict_count(2),
+            )
+            .unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::ConflictsAutoResolved,
-            "project1",
-            "user-entity",
-            "dev1",
-        ).with_resolution_count(2)).unwrap();
+        trail
+            .record(
+                CollaborationAuditEntry::new(
+                    CollaborationEventType::ConflictsAutoResolved,
+                    "project1",
+                    "user-entity",
+                    "dev1",
+                )
+                .with_resolution_count(2),
+            )
+            .unwrap();
 
         let stats = trail.get_conflict_statistics("project1");
         assert_eq!(stats.conflicts_detected, 1);
@@ -514,24 +532,26 @@ mod tests {
     #[test]
     fn test_collaboration_statistics() {
         let temp_dir = TempDir::new().unwrap();
-        let mut trail = CollaborationAuditTrail::new(
-            temp_dir.path().join("collab_audit.jsonl"),
-            30,
-        ).unwrap();
+        let mut trail =
+            CollaborationAuditTrail::new(temp_dir.path().join("collab_audit.jsonl"), 30).unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::UpdateSubmitted,
-            "project1",
-            "user-entity",
-            "dev1",
-        )).unwrap();
+        trail
+            .record(CollaborationAuditEntry::new(
+                CollaborationEventType::UpdateSubmitted,
+                "project1",
+                "user-entity",
+                "dev1",
+            ))
+            .unwrap();
 
-        trail.record(CollaborationAuditEntry::new(
-            CollaborationEventType::UpdateCommitted,
-            "project1",
-            "user-entity",
-            "dev2",
-        )).unwrap();
+        trail
+            .record(CollaborationAuditEntry::new(
+                CollaborationEventType::UpdateCommitted,
+                "project1",
+                "user-entity",
+                "dev2",
+            ))
+            .unwrap();
 
         let stats = trail.get_collaboration_statistics("project1");
         assert_eq!(stats.total_events, 2);

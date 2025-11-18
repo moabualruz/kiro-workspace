@@ -3,9 +3,9 @@
 //! Provides CLI and dashboard indicators for displaying operational mode,
 //! connectivity status, and queued operations.
 
-use serde::{Deserialize, Serialize};
 use crate::workflow::connectivity_monitor::{ConnectivityStatus, OperationalMode, ServiceStatus};
 use crate::workflow::operation_queue::QueueStatistics;
+use serde::{Deserialize, Serialize};
 
 /// Mode indicator for CLI display
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -114,14 +114,23 @@ impl DashboardDisplay {
         let mode_indicator = ModeIndicator::from_mode(connectivity_status.mode);
 
         let mut service_indicators = vec![
-            ServiceIndicator::new("Network".to_string(), if connectivity_status.network_available {
-                ServiceStatus::Available
-            } else {
-                ServiceStatus::Unavailable
-            }),
-            ServiceIndicator::new("Metadata Service".to_string(), connectivity_status.metadata_service),
+            ServiceIndicator::new(
+                "Network".to_string(),
+                if connectivity_status.network_available {
+                    ServiceStatus::Available
+                } else {
+                    ServiceStatus::Unavailable
+                },
+            ),
+            ServiceIndicator::new(
+                "Metadata Service".to_string(),
+                connectivity_status.metadata_service,
+            ),
             ServiceIndicator::new("LLM Service".to_string(), connectivity_status.llm_service),
-            ServiceIndicator::new("Template Service".to_string(), connectivity_status.template_service),
+            ServiceIndicator::new(
+                "Template Service".to_string(),
+                connectivity_status.template_service,
+            ),
         ];
 
         DashboardDisplay {
@@ -139,9 +148,15 @@ impl DashboardDisplay {
         let mut output = String::new();
         output.push_str(&format!("┌─────────────────────────────────────┐\n"));
         output.push_str(&format!("│ Workspace: {:<25} │\n", self.workspace_name));
-        output.push_str(&format!("│ Mode: {:<31} │\n", self.mode_indicator.cli_display()));
+        output.push_str(&format!(
+            "│ Mode: {:<31} │\n",
+            self.mode_indicator.cli_display()
+        ));
         output.push_str(&format!("│ Status: {:<29} │\n", self.sync_status));
-        output.push_str(&format!("│ Queued Operations: {:<19} │\n", self.queued_operations));
+        output.push_str(&format!(
+            "│ Queued Operations: {:<19} │\n",
+            self.queued_operations
+        ));
 
         if let Some(last_sync) = &self.last_sync {
             output.push_str(&format!("│ Last Sync: {:<26} │\n", last_sync));
@@ -251,7 +266,10 @@ impl SyncStatusDisplay {
                 self.message
             )
         } else {
-            format!("Sync Status: {} | Conflicts: {}", self.message, self.conflicts)
+            format!(
+                "Sync Status: {} | Conflicts: {}",
+                self.message, self.conflicts
+            )
         }
     }
 
@@ -392,11 +410,8 @@ mod tests {
             average_retries: 0.0,
         };
 
-        let dashboard = DashboardDisplay::new(
-            "test-workspace".to_string(),
-            &connectivity,
-            &queue_stats,
-        );
+        let dashboard =
+            DashboardDisplay::new("test-workspace".to_string(), &connectivity, &queue_stats);
 
         assert_eq!(dashboard.workspace_name, "test-workspace");
         assert_eq!(dashboard.mode_indicator.mode, OperationalMode::Full);

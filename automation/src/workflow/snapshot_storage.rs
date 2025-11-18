@@ -140,7 +140,11 @@ impl SnapshotIndex {
 
     /// Remove entry by snapshot ID
     pub fn remove_entry(&mut self, snapshot_id: &str) -> Option<SnapshotMetadata> {
-        if let Some(pos) = self.entries.iter().position(|e| e.snapshot_id == snapshot_id) {
+        if let Some(pos) = self
+            .entries
+            .iter()
+            .position(|e| e.snapshot_id == snapshot_id)
+        {
             Some(self.entries.remove(pos))
         } else {
             None
@@ -167,10 +171,7 @@ impl SnapshotStorageManager {
     pub fn new(base_path: PathBuf) -> WorkflowResult<Self> {
         // Create base directory if it doesn't exist
         fs::create_dir_all(&base_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!(
-                "Failed to create snapshot directory: {}",
-                e
-            ))
+            WorkflowError::PersistenceError(format!("Failed to create snapshot directory: {}", e))
         })?;
 
         let mut manager = SnapshotStorageManager {
@@ -256,22 +257,13 @@ impl SnapshotStorageManager {
     /// Load a snapshot from storage
     pub fn load_snapshot(&self, snapshot_id: &str) -> WorkflowResult<Snapshot> {
         // Find entry in index
-        let entry = self
-            .index
-            .find_by_id(snapshot_id)
-            .ok_or_else(|| {
-                WorkflowError::PersistenceError(format!(
-                    "Snapshot not found in index: {}",
-                    snapshot_id
-                ))
-            })?;
+        let entry = self.index.find_by_id(snapshot_id).ok_or_else(|| {
+            WorkflowError::PersistenceError(format!("Snapshot not found in index: {}", snapshot_id))
+        })?;
 
         // Read file
         let json = fs::read_to_string(&entry.file_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!(
-                "Failed to read snapshot file: {}",
-                e
-            ))
+            WorkflowError::PersistenceError(format!("Failed to read snapshot file: {}", e))
         })?;
 
         // Deserialize snapshot
@@ -323,10 +315,7 @@ impl SnapshotStorageManager {
 
         // Delete file
         fs::remove_file(&entry.file_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!(
-                "Failed to delete snapshot file: {}",
-                e
-            ))
+            WorkflowError::PersistenceError(format!("Failed to delete snapshot file: {}", e))
         })?;
 
         // Remove from index
@@ -366,14 +355,16 @@ impl SnapshotStorageManager {
 
                 // Move file to archive
                 fs::rename(&entry.file_path, &archive_file_path).map_err(|e| {
-                    WorkflowError::PersistenceError(format!(
-                        "Failed to archive snapshot: {}",
-                        e
-                    ))
+                    WorkflowError::PersistenceError(format!("Failed to archive snapshot: {}", e))
                 })?;
 
                 // Update index
-                if let Some(entry) = self.index.entries.iter_mut().find(|e| e.snapshot_id == snapshot_id) {
+                if let Some(entry) = self
+                    .index
+                    .entries
+                    .iter_mut()
+                    .find(|e| e.snapshot_id == snapshot_id)
+                {
                     entry.archived = true;
                     entry.file_path = archive_file_path.to_string_lossy().to_string();
                 }
@@ -395,9 +386,8 @@ impl SnapshotStorageManager {
             WorkflowError::PersistenceError(format!("Failed to serialize index: {}", e))
         })?;
 
-        fs::write(index_path, json).map_err(|e| {
-            WorkflowError::PersistenceError(format!("Failed to write index: {}", e))
-        })
+        fs::write(index_path, json)
+            .map_err(|e| WorkflowError::PersistenceError(format!("Failed to write index: {}", e)))
     }
 
     /// Load index from disk
@@ -409,9 +399,8 @@ impl SnapshotStorageManager {
             return Ok(());
         }
 
-        let json = fs::read_to_string(index_path).map_err(|e| {
-            WorkflowError::PersistenceError(format!("Failed to read index: {}", e))
-        })?;
+        let json = fs::read_to_string(index_path)
+            .map_err(|e| WorkflowError::PersistenceError(format!("Failed to read index: {}", e)))?;
 
         self.index = serde_json::from_str(&json).map_err(|e| {
             WorkflowError::PersistenceError(format!("Failed to deserialize index: {}", e))

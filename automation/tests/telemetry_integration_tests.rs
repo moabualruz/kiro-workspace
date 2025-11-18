@@ -1,7 +1,7 @@
 // Integration tests for telemetry and analytics system
 
-use workspace_tools::telemetry::prelude::*;
 use std::collections::HashMap;
+use workspace_tools::telemetry::prelude::*;
 
 #[test]
 fn test_telemetry_collection_workflow() {
@@ -93,15 +93,14 @@ fn test_privacy_protection() {
     let protector = PrivacyProtector::new(PrivacyLevel::Hashed, "test-salt");
 
     let mut metric = Metric::counter("test", 42);
-    metric.tags.insert("project_id".to_string(), "my-project".to_string());
+    metric
+        .tags
+        .insert("project_id".to_string(), "my-project".to_string());
 
     let protected = protector.protect_metric(metric).unwrap();
 
     // Project ID should be hashed
-    assert_ne!(
-        protected.tags.get("project_id").unwrap(),
-        "my-project"
-    );
+    assert_ne!(protected.tags.get("project_id").unwrap(), "my-project");
 }
 
 #[test]
@@ -109,8 +108,12 @@ fn test_privacy_aggregation_level() {
     let protector = PrivacyProtector::new(PrivacyLevel::Aggregated, "test-salt");
 
     let mut metric = Metric::counter("test", 42);
-    metric.tags.insert("project_id".to_string(), "my-project".to_string());
-    metric.tags.insert("operation".to_string(), "generation".to_string());
+    metric
+        .tags
+        .insert("project_id".to_string(), "my-project".to_string());
+    metric
+        .tags
+        .insert("operation".to_string(), "generation".to_string());
 
     let protected = protector.protect_metric(metric).unwrap();
 
@@ -126,12 +129,16 @@ fn test_privacy_validation() {
 
     // Valid metric
     let mut valid_metric = Metric::counter("test", 42);
-    valid_metric.tags.insert("operation".to_string(), "generation".to_string());
+    valid_metric
+        .tags
+        .insert("operation".to_string(), "generation".to_string());
     assert!(protector.validate_metric(&valid_metric).is_ok());
 
     // Invalid metric with API key
     let mut invalid_metric = Metric::counter("test", 42);
-    invalid_metric.tags.insert("api_key".to_string(), "secret123".to_string());
+    invalid_metric
+        .tags
+        .insert("api_key".to_string(), "secret123".to_string());
     assert!(protector.validate_metric(&invalid_metric).is_err());
 }
 
@@ -169,9 +176,7 @@ fn test_batch_processing() {
 
     // Add metrics
     for i in 0..10 {
-        collector
-            .record_counter("test", i, HashMap::new())
-            .unwrap();
+        collector.record_counter("test", i, HashMap::new()).unwrap();
     }
 
     // Get batch (should return 5)
@@ -189,9 +194,7 @@ fn test_circular_buffer() {
 
     // Add 10 metrics to a buffer that holds 5
     for i in 0..10 {
-        collector
-            .record_counter("test", i, HashMap::new())
-            .unwrap();
+        collector.record_counter("test", i, HashMap::new()).unwrap();
     }
 
     // Should only have 5 metrics (oldest 5 removed)
@@ -207,13 +210,7 @@ fn test_circular_buffer() {
 #[test]
 fn test_percentile_calculation() {
     let samples = vec![1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0];
-    let agg = AggregatedMetric::from_samples(
-        "test",
-        samples,
-        0,
-        1000,
-        HashMap::new(),
-    );
+    let agg = AggregatedMetric::from_samples("test", samples, 0, 1000, HashMap::new());
 
     assert_eq!(agg.p50, 5.0);
     assert_eq!(agg.p95, 10.0);
@@ -222,21 +219,11 @@ fn test_percentile_calculation() {
 
 #[test]
 fn test_trend_analysis() {
-    let current = AggregatedMetric::from_samples(
-        "generation_time",
-        vec![150.0],
-        0,
-        1000,
-        HashMap::new(),
-    );
+    let current =
+        AggregatedMetric::from_samples("generation_time", vec![150.0], 0, 1000, HashMap::new());
 
-    let previous = AggregatedMetric::from_samples(
-        "generation_time",
-        vec![100.0],
-        0,
-        1000,
-        HashMap::new(),
-    );
+    let previous =
+        AggregatedMetric::from_samples("generation_time", vec![100.0], 0, 1000, HashMap::new());
 
     let trend = MetricsAggregator::calculate_trend(&current, &previous);
     assert_eq!(trend, 50.0); // 50% increase
@@ -274,7 +261,8 @@ fn test_executive_summary_generation() {
         ),
     ];
 
-    let summary = AnalyticsReporter::generate_executive_summary(&aggregated, "January 2024").unwrap();
+    let summary =
+        AnalyticsReporter::generate_executive_summary(&aggregated, "January 2024").unwrap();
     assert_eq!(summary.period, "January 2024");
     assert_eq!(summary.total_projects_created, 45);
     assert_eq!(summary.total_generations, 180);
@@ -283,20 +271,8 @@ fn test_executive_summary_generation() {
 #[test]
 fn test_anomaly_detection() {
     let aggregated = vec![
-        AggregatedMetric::from_samples(
-            "generation_time",
-            vec![100.0],
-            0,
-            1000,
-            HashMap::new(),
-        ),
-        AggregatedMetric::from_samples(
-            "memory_usage",
-            vec![5000.0],
-            0,
-            1000,
-            HashMap::new(),
-        ),
+        AggregatedMetric::from_samples("generation_time", vec![100.0], 0, 1000, HashMap::new()),
+        AggregatedMetric::from_samples("memory_usage", vec![5000.0], 0, 1000, HashMap::new()),
     ];
 
     let mut thresholds = HashMap::new();
@@ -326,11 +302,14 @@ fn test_full_telemetry_pipeline() {
 
     // 3. Protect privacy
     let protector = PrivacyProtector::default();
-    let _protected = protector.protect_metrics(
-        aggregated.iter()
-            .map(|a| Metric::duration(&a.name, a.mean as u64))
-            .collect()
-    ).unwrap();
+    let _protected = protector
+        .protect_metrics(
+            aggregated
+                .iter()
+                .map(|a| Metric::duration(&a.name, a.mean as u64))
+                .collect(),
+        )
+        .unwrap();
 
     // 4. Generate reports
     let dashboard = AnalyticsReporter::generate_dashboard(&aggregated).unwrap();

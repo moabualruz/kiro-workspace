@@ -127,13 +127,7 @@ impl ConflictDetector {
         let remote_json = serde_json::to_value(&remote.content)?;
 
         // Detect field-level conflicts
-        Self::detect_field_conflicts(
-            &base_json,
-            &local_json,
-            &remote_json,
-            "",
-            &mut conflicts,
-        );
+        Self::detect_field_conflicts(&base_json, &local_json, &remote_json, "", &mut conflicts);
 
         Ok(conflicts)
     }
@@ -239,9 +233,9 @@ impl ConflictDetector {
                     for rel in relationships {
                         if let Some(target) = rel.get("target").and_then(|v| v.as_str()) {
                             // Check if target entity exists
-                            let entity_exists = entities.iter().any(|e| {
-                                e.get("name").and_then(|v| v.as_str()) == Some(target)
-                            });
+                            let entity_exists = entities
+                                .iter()
+                                .any(|e| e.get("name").and_then(|v| v.as_str()) == Some(target));
 
                             if !entity_exists {
                                 conflicts.push(Conflict::reference_conflict(
@@ -282,22 +276,22 @@ impl ConflictResolver {
                 }
                 ConflictType::DependencyConflict | ConflictType::ReferenceConflict => {
                     // Cannot auto-resolve dependency conflicts
-                    return Err(MetadataError::internal(
-                        format!("Cannot auto-resolve {}: {}", 
-                            match conflict.conflict_type {
-                                ConflictType::DependencyConflict => "dependency conflict",
-                                ConflictType::ReferenceConflict => "reference conflict",
-                                _ => "conflict",
-                            },
-                            conflict.description
-                        ),
-                    ));
+                    return Err(MetadataError::internal(format!(
+                        "Cannot auto-resolve {}: {}",
+                        match conflict.conflict_type {
+                            ConflictType::DependencyConflict => "dependency conflict",
+                            ConflictType::ReferenceConflict => "reference conflict",
+                            _ => "conflict",
+                        },
+                        conflict.description
+                    )));
                 }
                 ConflictType::SchemaViolation => {
                     // Cannot auto-resolve schema violations
-                    return Err(MetadataError::internal(
-                        format!("Schema violation: {}", conflict.description),
-                    ));
+                    return Err(MetadataError::internal(format!(
+                        "Schema violation: {}",
+                        conflict.description
+                    )));
                 }
             }
         }
@@ -569,8 +563,12 @@ mod tests {
     #[test]
     fn test_conflict_detection_no_conflict() {
         let base = create_metadata_from_json(json!({"name": "test", "version": "1.0"}));
-        let local = create_metadata_from_json(json!({"name": "test", "version": "1.0", "description": "local"}));
-        let remote = create_metadata_from_json(json!({"name": "test", "version": "1.0", "author": "remote"}));
+        let local = create_metadata_from_json(
+            json!({"name": "test", "version": "1.0", "description": "local"}),
+        );
+        let remote = create_metadata_from_json(
+            json!({"name": "test", "version": "1.0", "author": "remote"}),
+        );
 
         let conflicts = ConflictDetector::detect_conflicts(&base, &local, &remote).unwrap();
         assert!(conflicts.is_empty());

@@ -203,7 +203,10 @@ mod mcp_server_tests {
         // Verify error codes are in valid range
         for (code, _name) in error_codes {
             assert!(code < 0, "Error codes should be negative");
-            assert!(code >= -32700 || code <= -32000, "Error codes should be in valid range");
+            assert!(
+                code >= -32700 || code <= -32000,
+                "Error codes should be in valid range"
+            );
         }
     }
 

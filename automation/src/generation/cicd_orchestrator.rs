@@ -3,10 +3,10 @@
 //! Orchestrates CI/CD configuration generation across multiple platforms and deployment targets.
 
 use crate::generation::{
-    CicdConfig, CicdPlatform, DeploymentTarget, DockerComposeConfig, DockerComposeGenerator,
-    GeneratedCicdConfig, GenerationResult, GitHubActionsConfig,
-    GitHubActionsGenerator, KubernetesConfig, KubernetesGenerator, ObservabilityGenerator,
-    ObservabilityGeneratorConfig, DeploymentManifest, ObservabilityConfig,
+    CicdConfig, CicdPlatform, DeploymentManifest, DeploymentTarget, DockerComposeConfig,
+    DockerComposeGenerator, GeneratedCicdConfig, GenerationResult, GitHubActionsConfig,
+    GitHubActionsGenerator, KubernetesConfig, KubernetesGenerator, ObservabilityConfig,
+    ObservabilityGenerator, ObservabilityGeneratorConfig,
 };
 
 /// CI/CD orchestrator for generating complete CI/CD configurations
@@ -48,19 +48,15 @@ impl CicdOrchestrator {
                 let build_workflow = GitHubActionsGenerator::generate_build_workflow(&gh_config)?;
                 Ok(build_workflow.content)
             }
-            CicdPlatform::GitLabCi => {
-                Ok(Self::generate_gitlab_ci(&config)?)
-            }
-            CicdPlatform::Jenkins => {
-                Ok(Self::generate_jenkinsfile(&config)?)
-            }
-            CicdPlatform::AzurePipelines => {
-                Ok(Self::generate_azure_pipelines(&config)?)
-            }
+            CicdPlatform::GitLabCi => Ok(Self::generate_gitlab_ci(&config)?),
+            CicdPlatform::Jenkins => Ok(Self::generate_jenkinsfile(&config)?),
+            CicdPlatform::AzurePipelines => Ok(Self::generate_azure_pipelines(&config)?),
         }
     }
 
-    fn generate_deployment_manifests(config: &CicdConfig) -> GenerationResult<Vec<DeploymentManifest>> {
+    fn generate_deployment_manifests(
+        config: &CicdConfig,
+    ) -> GenerationResult<Vec<DeploymentManifest>> {
         match config.deployment_target {
             DeploymentTarget::Kubernetes => {
                 let k8s_config = KubernetesConfig {
@@ -128,20 +124,16 @@ impl CicdOrchestrator {
                     manifest_type: "DockerCompose".to_string(),
                 }])
             }
-            DeploymentTarget::Terraform => {
-                Ok(vec![DeploymentManifest {
-                    filename: "terraform/main.tf".to_string(),
-                    content: Self::generate_terraform_config(&config)?,
-                    manifest_type: "Terraform".to_string(),
-                }])
-            }
-            DeploymentTarget::Serverless => {
-                Ok(vec![DeploymentManifest {
-                    filename: "serverless.yml".to_string(),
-                    content: Self::generate_serverless_config(&config)?,
-                    manifest_type: "Serverless".to_string(),
-                }])
-            }
+            DeploymentTarget::Terraform => Ok(vec![DeploymentManifest {
+                filename: "terraform/main.tf".to_string(),
+                content: Self::generate_terraform_config(&config)?,
+                manifest_type: "Terraform".to_string(),
+            }]),
+            DeploymentTarget::Serverless => Ok(vec![DeploymentManifest {
+                filename: "serverless.yml".to_string(),
+                content: Self::generate_serverless_config(&config)?,
+                manifest_type: "Serverless".to_string(),
+            }]),
         }
     }
 
@@ -156,7 +148,9 @@ impl CicdOrchestrator {
 
         let prometheus_config = ObservabilityGenerator::generate_prometheus(&obs_config)?;
         let alert_rules = vec![ObservabilityGenerator::generate_alert_rules(&obs_config)?];
-        let grafana_dashboards = vec![ObservabilityGenerator::generate_grafana_dashboard(&obs_config)?];
+        let grafana_dashboards = vec![ObservabilityGenerator::generate_grafana_dashboard(
+            &obs_config,
+        )?];
 
         Ok(ObservabilityConfig {
             metrics_enabled: true,

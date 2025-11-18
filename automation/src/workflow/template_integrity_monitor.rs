@@ -6,11 +6,11 @@
 //! - Corruption detection (checksum validation)
 //! - Dependency validation
 
+use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
-use chrono::Local;
 
 /// Template integrity issue
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -454,11 +454,12 @@ impl TemplateIntegrityMonitor {
         }
 
         // Run corruption detection
-        let expected_checksum = template_metadata
-            .get("checksum")
-            .and_then(|v| v.as_str());
-        let corruption_issues =
-            TemplateCorruptionDetector::detect_corruption(template_path, template_name, expected_checksum);
+        let expected_checksum = template_metadata.get("checksum").and_then(|v| v.as_str());
+        let corruption_issues = TemplateCorruptionDetector::detect_corruption(
+            template_path,
+            template_name,
+            expected_checksum,
+        );
         for issue in corruption_issues {
             result.add_issue(issue);
         }
@@ -480,9 +481,7 @@ impl TemplateIntegrityMonitor {
     ) -> Vec<IntegrityCheckResult> {
         templates
             .iter()
-            .map(|(name, path, metadata)| {
-                Self::check_integrity(path, name, metadata)
-            })
+            .map(|(name, path, metadata)| Self::check_integrity(path, name, metadata))
             .collect()
     }
 }
@@ -529,7 +528,9 @@ mod tests {
 
     #[test]
     fn test_balanced_braces() {
-        assert!(TemplateSyntaxValidator::check_balanced_braces("{ [ ( ) ] }"));
+        assert!(TemplateSyntaxValidator::check_balanced_braces(
+            "{ [ ( ) ] }"
+        ));
         assert!(!TemplateSyntaxValidator::check_balanced_braces("{ [ ( ] }"));
         assert!(!TemplateSyntaxValidator::check_balanced_braces("{ [ ( ) }"));
     }
@@ -562,7 +563,10 @@ mod tests {
 
     #[test]
     fn test_integrity_issue_type_display() {
-        assert_eq!(IntegrityIssueType::InvalidSyntax.to_string(), "Invalid Syntax");
+        assert_eq!(
+            IntegrityIssueType::InvalidSyntax.to_string(),
+            "Invalid Syntax"
+        );
         assert_eq!(IntegrityIssueType::Corrupted.to_string(), "Corrupted");
     }
 }

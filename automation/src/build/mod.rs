@@ -129,5 +129,5 @@ pub use metrics::{
     WarningMetrics,
 };
 pub use report::ReportGenerator;
-pub use reproducible::{ReproducibleBuild, ReproducibilityReport};
+pub use reproducible::{ReproducibilityReport, ReproducibleBuild};
 pub use storage::{JsonFileStorage, MetricsStorage};

@@ -7,9 +7,9 @@
 //! 97 (Project Lifecycle Enforcement).
 
 use crate::metadata::error::{MetadataError, MetadataResult};
-use crate::metadata::project_lifecycle::{ProjectLifecycle, ProjectState, LifecycleValidator};
-use std::collections::HashMap;
+use crate::metadata::project_lifecycle::{LifecycleValidator, ProjectLifecycle, ProjectState};
 use parking_lot::RwLock;
+use std::collections::HashMap;
 use std::sync::Arc;
 
 /// Project lifecycle manager
@@ -209,11 +209,7 @@ impl ProjectLifecycleManager {
     }
 
     /// Validate that an operation is allowed in current state
-    pub fn validate_operation(
-        &self,
-        project_id: &str,
-        operation: &str,
-    ) -> MetadataResult<()> {
+    pub fn validate_operation(&self, project_id: &str, operation: &str) -> MetadataResult<()> {
         let state = self.get_state(project_id)?;
 
         match operation {

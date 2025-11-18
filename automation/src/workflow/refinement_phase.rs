@@ -10,8 +10,8 @@
 //! - Requirement 111: AI Transparency and Ethical Constraints
 
 use crate::workflow::{
-    PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase, WorkflowResult, WorkflowError,
-    DomainLogic, DomainEntity, EntityAttribute, EntityRelationship,
+    DomainEntity, DomainLogic, EntityAttribute, EntityRelationship, PhaseContext, PhaseHandler,
+    PhaseOutput, WorkflowError, WorkflowPhase, WorkflowResult,
 };
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -504,11 +504,9 @@ impl PhaseHandler for RefinementPhaseHandler {
                     .get("domain_logic")
                     .and_then(|v| serde_json::from_value::<DomainLogic>(v.clone()).ok())
             })
-            .ok_or_else(|| {
-                WorkflowError::PhaseExecutionFailed {
-                    phase: "Refinement".to_string(),
-                    reason: "No domain logic found in previous phase output".to_string(),
-                }
+            .ok_or_else(|| WorkflowError::PhaseExecutionFailed {
+                phase: "Refinement".to_string(),
+                reason: "No domain logic found in previous phase output".to_string(),
             })?;
 
         // Get clarification answers if available
@@ -527,12 +525,7 @@ impl PhaseHandler for RefinementPhaseHandler {
         let original_confidence = context
             .previous_output
             .as_ref()
-            .and_then(|output| {
-                output
-                    .data
-                    .get("confidence")
-                    .and_then(|v| v.as_f64())
-            })
+            .and_then(|output| output.data.get("confidence").and_then(|v| v.as_f64()))
             .unwrap_or(0.5);
 
         // Step 1: Refine domain model based on clarification answers
@@ -540,7 +533,8 @@ impl PhaseHandler for RefinementPhaseHandler {
             DomainModelRefiner::refine(domain_logic, &clarification_answers);
 
         // Step 2: Validate refined domain logic against workspace rules
-        let validation_results = RuleValidator::validate(&refined_domain_logic, &self.workspace_rules);
+        let validation_results =
+            RuleValidator::validate(&refined_domain_logic, &self.workspace_rules);
 
         // Step 3: Detect conflicts
         let conflicts = ConflictDetector::detect(&refined_domain_logic, None);
@@ -558,13 +552,11 @@ impl PhaseHandler for RefinementPhaseHandler {
 
         // Add inferences
         for refinement in &refinements_made {
-            transparency = transparency.add_inference(
-                Inference::new(
-                    refinement.clone(),
-                    "Based on clarification answers".to_string(),
-                    0.85,
-                ),
-            );
+            transparency = transparency.add_inference(Inference::new(
+                refinement.clone(),
+                "Based on clarification answers".to_string(),
+                0.85,
+            ));
         }
 
         // Add validated assumptions
@@ -614,18 +606,15 @@ impl PhaseHandler for RefinementPhaseHandler {
         );
         output = output.with_data(
             "refined_domain_logic".to_string(),
-            serde_json::to_value(&refinement.refined_domain_logic)
-                .unwrap_or(Value::Null),
+            serde_json::to_value(&refinement.refined_domain_logic).unwrap_or(Value::Null),
         );
         output = output.with_data(
             "validation_results".to_string(),
-            serde_json::to_value(&refinement.validation_results)
-                .unwrap_or(Value::Null),
+            serde_json::to_value(&refinement.validation_results).unwrap_or(Value::Null),
         );
         output = output.with_data(
             "conflicts".to_string(),
-            serde_json::to_value(&refinement.conflicts)
-                .unwrap_or(Value::Null),
+            serde_json::to_value(&refinement.conflicts).unwrap_or(Value::Null),
         );
         output = output.with_data(
             "confidence".to_string(),
@@ -636,8 +625,7 @@ impl PhaseHandler for RefinementPhaseHandler {
         );
         output = output.with_data(
             "transparency".to_string(),
-            serde_json::to_value(&refinement.transparency)
-                .unwrap_or(Value::Null),
+            serde_json::to_value(&refinement.transparency).unwrap_or(Value::Null),
         );
         output = output.with_data(
             "requires_approval".to_string(),
@@ -736,9 +724,8 @@ mod tests {
             "Clarification mentioned user email".to_string(),
             0.95,
         ));
-        transparency = transparency.add_validated_assumption(
-            "Database storage is required".to_string(),
-        );
+        transparency =
+            transparency.add_validated_assumption("Database storage is required".to_string());
 
         assert_eq!(transparency.inferences.len(), 1);
         assert_eq!(transparency.validated_assumptions.len(), 1);
@@ -762,7 +749,6 @@ mod tests {
     }
 }
 
-
 /// Domain model refiner for updating domain logic based on clarifications
 pub struct DomainModelRefiner;
 
@@ -783,11 +769,8 @@ impl DomainModelRefiner {
             for entity_name in entities_to_add {
                 if !domain_logic.entities.iter().any(|e| e.name == entity_name) {
                     domain_logic = domain_logic.add_entity(
-                        DomainEntity::new(
-                            entity_name.clone(),
-                            format!("{} entity", entity_name),
-                        )
-                        .as_aggregate_root(),
+                        DomainEntity::new(entity_name.clone(), format!("{} entity", entity_name))
+                            .as_aggregate_root(),
                     );
                     refinements.push(format!(
                         "Added {} entity based on clarification",
@@ -886,8 +869,7 @@ impl DomainModelRefiner {
             for entity in &domain_logic.entities {
                 if answer.contains(&entity.name.to_lowercase()) {
                     for other in &domain_logic.entities {
-                        if entity.name != other.name
-                            && answer.contains(&other.name.to_lowercase())
+                        if entity.name != other.name && answer.contains(&other.name.to_lowercase())
                         {
                             relationships.push((
                                 entity.name.clone(),
@@ -905,8 +887,7 @@ impl DomainModelRefiner {
             for entity in &domain_logic.entities {
                 if answer.contains(&entity.name.to_lowercase()) {
                     for other in &domain_logic.entities {
-                        if entity.name != other.name
-                            && answer.contains(&other.name.to_lowercase())
+                        if entity.name != other.name && answer.contains(&other.name.to_lowercase())
                         {
                             relationships.push((
                                 entity.name.clone(),
@@ -942,11 +923,23 @@ impl DomainModelRefiner {
             if answer.contains(pattern) {
                 // Try to find which entity this belongs to
                 if answer.contains("user") {
-                    attributes.push(("User".to_string(), attr_name.to_string(), attr_type.to_string()));
+                    attributes.push((
+                        "User".to_string(),
+                        attr_name.to_string(),
+                        attr_type.to_string(),
+                    ));
                 } else if answer.contains("order") {
-                    attributes.push(("Order".to_string(), attr_name.to_string(), attr_type.to_string()));
+                    attributes.push((
+                        "Order".to_string(),
+                        attr_name.to_string(),
+                        attr_type.to_string(),
+                    ));
                 } else if answer.contains("product") {
-                    attributes.push(("Product".to_string(), attr_name.to_string(), attr_type.to_string()));
+                    attributes.push((
+                        "Product".to_string(),
+                        attr_name.to_string(),
+                        attr_type.to_string(),
+                    ));
                 }
             }
         }
@@ -986,7 +979,9 @@ impl RuleValidator {
                     "Circular dependency detected in entity relationships".to_string(),
                     "relationships".to_string(),
                 )
-                .with_suggested_fix("Review and restructure relationships to eliminate cycles".to_string()),
+                .with_suggested_fix(
+                    "Review and restructure relationships to eliminate cycles".to_string(),
+                ),
             );
         } else {
             results = results.add_passed_rule("no_circular_dependencies".to_string());
@@ -1020,16 +1015,16 @@ impl RuleValidator {
                         format!("Entity '{}' should use PascalCase", entity.name),
                         entity.name.clone(),
                     )
-                    .with_suggested_fix(format!(
-                        "Rename to {}",
-                        capitalize_first(&entity.name)
-                    )),
+                    .with_suggested_fix(format!("Rename to {}", capitalize_first(&entity.name))),
                 );
             } else if entity.name.contains('_') {
                 results = results.add_warning(
                     ValidationWarning::new(
                         "naming_convention_warning".to_string(),
-                        format!("Entity '{}' uses snake_case instead of PascalCase", entity.name),
+                        format!(
+                            "Entity '{}' uses snake_case instead of PascalCase",
+                            entity.name
+                        ),
                         entity.name.clone(),
                     )
                     .with_severity(2),
@@ -1054,10 +1049,15 @@ impl RuleValidator {
                     results = results.add_failed_rule(
                         ValidationError::new(
                             "missing_id_attribute".to_string(),
-                            format!("Aggregate root '{}' must have an 'id' attribute", entity.name),
+                            format!(
+                                "Aggregate root '{}' must have an 'id' attribute",
+                                entity.name
+                            ),
                             entity.name.clone(),
                         )
-                        .with_suggested_fix("Add 'id' attribute of type UUID or String".to_string()),
+                        .with_suggested_fix(
+                            "Add 'id' attribute of type UUID or String".to_string(),
+                        ),
                     );
                 } else {
                     results = results.add_passed_rule(format!("entity_{}_has_id", entity.name));
@@ -1072,7 +1072,10 @@ impl RuleValidator {
                     results = results.add_warning(
                         ValidationWarning::new(
                             "missing_timestamps".to_string(),
-                            format!("Aggregate root '{}' should have created_at and updated_at", entity.name),
+                            format!(
+                                "Aggregate root '{}' should have created_at and updated_at",
+                                entity.name
+                            ),
                             entity.name.clone(),
                         )
                         .with_severity(2),
@@ -1103,14 +1106,23 @@ impl RuleValidator {
     ) -> ValidationResults {
         for rel in &domain_logic.relationships {
             // Check that both entities exist
-            let from_exists = domain_logic.entities.iter().any(|e| e.name == rel.from_entity);
-            let to_exists = domain_logic.entities.iter().any(|e| e.name == rel.to_entity);
+            let from_exists = domain_logic
+                .entities
+                .iter()
+                .any(|e| e.name == rel.from_entity);
+            let to_exists = domain_logic
+                .entities
+                .iter()
+                .any(|e| e.name == rel.to_entity);
 
             if !from_exists {
                 results = results.add_failed_rule(
                     ValidationError::new(
                         "missing_entity".to_string(),
-                        format!("Relationship references non-existent entity '{}'", rel.from_entity),
+                        format!(
+                            "Relationship references non-existent entity '{}'",
+                            rel.from_entity
+                        ),
                         format!("{}->{}", rel.from_entity, rel.to_entity),
                     )
                     .with_suggested_fix(format!("Create entity '{}'", rel.from_entity)),
@@ -1121,7 +1133,10 @@ impl RuleValidator {
                 results = results.add_failed_rule(
                     ValidationError::new(
                         "missing_entity".to_string(),
-                        format!("Relationship references non-existent entity '{}'", rel.to_entity),
+                        format!(
+                            "Relationship references non-existent entity '{}'",
+                            rel.to_entity
+                        ),
                         format!("{}->{}", rel.from_entity, rel.to_entity),
                     )
                     .with_suggested_fix(format!("Create entity '{}'", rel.to_entity)),
@@ -1177,7 +1192,8 @@ impl RuleValidator {
                     }
                 }
                 _ => {
-                    results = results.add_passed_rule(format!("workspace_rule_{}_checked", rule_name));
+                    results =
+                        results.add_passed_rule(format!("workspace_rule_{}_checked", rule_name));
                 }
             }
         }
@@ -1192,12 +1208,7 @@ impl RuleValidator {
 
         for entity in &domain_logic.entities {
             if !visited.contains(&entity.name) {
-                if Self::has_cycle_dfs(
-                    &entity.name,
-                    domain_logic,
-                    &mut visited,
-                    &mut rec_stack,
-                ) {
+                if Self::has_cycle_dfs(&entity.name, domain_logic, &mut visited, &mut rec_stack) {
                     return true;
                 }
             }
@@ -1311,7 +1322,9 @@ impl ConflictDetector {
                         ),
                     )
                     .add_affected_component(rel.from_entity.clone())
-                    .with_suggested_resolution("Review if self-reference is intentional".to_string())
+                    .with_suggested_resolution(
+                        "Review if self-reference is intentional".to_string(),
+                    )
                     .with_severity(2),
                 );
             }
@@ -1355,10 +1368,13 @@ impl ConflictDetector {
         let mut conflicts = Vec::new();
 
         for entity in &domain_logic.entities {
-            if let Some(existing_entity) = existing.entities.iter().find(|e| e.name == entity.name) {
+            if let Some(existing_entity) = existing.entities.iter().find(|e| e.name == entity.name)
+            {
                 for attr in &entity.attributes {
-                    if let Some(existing_attr) =
-                        existing_entity.attributes.iter().find(|a| a.name == attr.name)
+                    if let Some(existing_attr) = existing_entity
+                        .attributes
+                        .iter()
+                        .find(|a| a.name == attr.name)
                     {
                         if existing_attr.attribute_type != attr.attribute_type {
                             conflicts.push(
@@ -1366,7 +1382,9 @@ impl ConflictDetector {
                                     ConflictType::AttributeConflict,
                                     format!(
                                         "Attribute '{}' type mismatch: {} vs {}",
-                                        attr.name, attr.attribute_type, existing_attr.attribute_type
+                                        attr.name,
+                                        attr.attribute_type,
+                                        existing_attr.attribute_type
                                     ),
                                 )
                                 .add_affected_component(format!("{}.{}", entity.name, attr.name))
@@ -1429,8 +1447,8 @@ impl ConflictDetector {
 
         // Check for invalid attribute types
         let valid_types = vec![
-            "String", "Integer", "Decimal", "Boolean", "DateTime", "Date", "UUID", "JSON",
-            "Array", "Object",
+            "String", "Integer", "Decimal", "Boolean", "DateTime", "Date", "UUID", "JSON", "Array",
+            "Object",
         ];
 
         for entity in &domain_logic.entities {

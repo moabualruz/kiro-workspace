@@ -246,7 +246,10 @@ impl RuleRegistry {
         }
 
         // Check for errors
-        if errors.iter().any(|e| e.severity == ValidationSeverity::Error) {
+        if errors
+            .iter()
+            .any(|e| e.severity == ValidationSeverity::Error)
+        {
             return Err(GovernanceError::RuleValidationFailed(
                 errors
                     .iter()

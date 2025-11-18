@@ -18,7 +18,10 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         assert!(store.write("project1", metadata).is_ok());
@@ -31,13 +34,19 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         store.write("project1", metadata.clone()).unwrap();
         let read_metadata = store.read("project1").unwrap();
 
-        assert_eq!(read_metadata.content.get("name"), metadata.content.get("name"));
+        assert_eq!(
+            read_metadata.content.get("name"),
+            metadata.content.get("name")
+        );
     }
 
     #[test]
@@ -46,13 +55,19 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content1 = HashMap::new();
-        content1.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
+        content1.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
         let metadata1 = VersionedMetadata::new(content1);
 
         store.write("project1", metadata1).unwrap();
 
         let mut content2 = HashMap::new();
-        content2.insert("name".to_string(), serde_json::Value::String("updated-project".to_string()));
+        content2.insert(
+            "name".to_string(),
+            serde_json::Value::String("updated-project".to_string()),
+        );
         let metadata2 = VersionedMetadata::new(content2);
 
         store.write("project1", metadata2).unwrap();
@@ -68,7 +83,10 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         store.write("project1", metadata).unwrap();
@@ -84,7 +102,10 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("project1".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("project1".to_string()),
+        );
         let metadata = VersionedMetadata::new(content.clone());
 
         store.write("project1", metadata.clone()).unwrap();
@@ -104,8 +125,14 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
-        content.insert("version".to_string(), serde_json::Value::String("1.0.0".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
+        content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0.0".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         store.write("project1", metadata).unwrap();
@@ -125,12 +152,21 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         store.write("project1", metadata).unwrap();
 
-        store.set("project1", "version", serde_json::Value::String("2.0.0".to_string())).unwrap();
+        store
+            .set(
+                "project1",
+                "version",
+                serde_json::Value::String("2.0.0".to_string()),
+            )
+            .unwrap();
 
         let version = store.get("project1", "version").unwrap();
         let version_str = version.as_ref().and_then(|v| v.as_str());
@@ -143,7 +179,10 @@ mod metadata_crud_tests {
         let mut store = FileMetadataStore::new(temp_dir.path()).unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test-project".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test-project".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         store.write("project1", metadata.clone()).unwrap();
@@ -153,7 +192,10 @@ mod metadata_crud_tests {
 
         // Modify the metadata
         let mut new_content = HashMap::new();
-        new_content.insert("name".to_string(), serde_json::Value::String("modified".to_string()));
+        new_content.insert(
+            "name".to_string(),
+            serde_json::Value::String("modified".to_string()),
+        );
         let new_metadata = VersionedMetadata::new(new_content);
         store.write("project1", new_metadata).unwrap();
 
@@ -207,10 +249,15 @@ mod atomic_transaction_tests {
         let mut tx = manager.begin_transaction().unwrap();
 
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
-        manager.write_in_transaction(&mut tx, "project1", metadata).unwrap();
+        manager
+            .write_in_transaction(&mut tx, "project1", metadata)
+            .unwrap();
         manager.commit(tx).unwrap();
 
         let version = manager.get_version("project1").unwrap();
@@ -226,15 +273,25 @@ mod atomic_transaction_tests {
         let mut tx = manager.begin_transaction().unwrap();
 
         let mut content1 = HashMap::new();
-        content1.insert("name".to_string(), serde_json::Value::String("project1".to_string()));
+        content1.insert(
+            "name".to_string(),
+            serde_json::Value::String("project1".to_string()),
+        );
         let metadata1 = VersionedMetadata::new(content1);
 
         let mut content2 = HashMap::new();
-        content2.insert("name".to_string(), serde_json::Value::String("project2".to_string()));
+        content2.insert(
+            "name".to_string(),
+            serde_json::Value::String("project2".to_string()),
+        );
         let metadata2 = VersionedMetadata::new(content2);
 
-        manager.write_in_transaction(&mut tx, "project1", metadata1).unwrap();
-        manager.write_in_transaction(&mut tx, "project2", metadata2).unwrap();
+        manager
+            .write_in_transaction(&mut tx, "project1", metadata1)
+            .unwrap();
+        manager
+            .write_in_transaction(&mut tx, "project2", metadata2)
+            .unwrap();
 
         manager.commit(tx).unwrap();
 
@@ -264,9 +321,14 @@ mod atomic_transaction_tests {
         // First transaction: create and commit
         let mut tx1 = manager.begin_transaction().unwrap();
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
-        manager.write_in_transaction(&mut tx1, "project1", metadata.clone()).unwrap();
+        manager
+            .write_in_transaction(&mut tx1, "project1", metadata.clone())
+            .unwrap();
         manager.commit(tx1).unwrap();
 
         // Second transaction: try to write with stale version
@@ -285,9 +347,14 @@ mod atomic_transaction_tests {
 
         let mut tx = manager.begin_transaction().unwrap();
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
-        manager.write_in_transaction(&mut tx, "project1", metadata).unwrap();
+        manager
+            .write_in_transaction(&mut tx, "project1", metadata)
+            .unwrap();
         manager.commit(tx).unwrap();
 
         let log = manager.transaction_log().unwrap();
@@ -305,15 +372,25 @@ mod atomic_transaction_tests {
         let mut tx = manager.begin_transaction().unwrap();
 
         let mut content1 = HashMap::new();
-        content1.insert("name".to_string(), serde_json::Value::String("project1".to_string()));
+        content1.insert(
+            "name".to_string(),
+            serde_json::Value::String("project1".to_string()),
+        );
         let metadata1 = VersionedMetadata::new(content1);
 
         let mut content2 = HashMap::new();
-        content2.insert("name".to_string(), serde_json::Value::String("project2".to_string()));
+        content2.insert(
+            "name".to_string(),
+            serde_json::Value::String("project2".to_string()),
+        );
         let metadata2 = VersionedMetadata::new(content2);
 
-        manager.write_in_transaction(&mut tx, "project1", metadata1).unwrap();
-        manager.write_in_transaction(&mut tx, "project2", metadata2).unwrap();
+        manager
+            .write_in_transaction(&mut tx, "project1", metadata1)
+            .unwrap();
+        manager
+            .write_in_transaction(&mut tx, "project2", metadata2)
+            .unwrap();
 
         manager.commit(tx).unwrap();
 
@@ -331,7 +408,10 @@ mod conflict_resolution_tests {
 
     fn create_metadata(name: &str) -> VersionedMetadata {
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String(name.to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String(name.to_string()),
+        );
         VersionedMetadata::new(content)
     }
 
@@ -359,20 +439,44 @@ mod conflict_resolution_tests {
     #[test]
     fn test_non_conflicting_changes() {
         let mut base_content = HashMap::new();
-        base_content.insert("name".to_string(), serde_json::Value::String("base".to_string()));
-        base_content.insert("version".to_string(), serde_json::Value::String("1.0".to_string()));
+        base_content.insert(
+            "name".to_string(),
+            serde_json::Value::String("base".to_string()),
+        );
+        base_content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
         let base = VersionedMetadata::new(base_content);
 
         let mut local_content = HashMap::new();
-        local_content.insert("name".to_string(), serde_json::Value::String("base".to_string()));
-        local_content.insert("version".to_string(), serde_json::Value::String("1.0".to_string()));
-        local_content.insert("description".to_string(), serde_json::Value::String("local".to_string()));
+        local_content.insert(
+            "name".to_string(),
+            serde_json::Value::String("base".to_string()),
+        );
+        local_content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
+        local_content.insert(
+            "description".to_string(),
+            serde_json::Value::String("local".to_string()),
+        );
         let local = VersionedMetadata::new(local_content);
 
         let mut remote_content = HashMap::new();
-        remote_content.insert("name".to_string(), serde_json::Value::String("base".to_string()));
-        remote_content.insert("version".to_string(), serde_json::Value::String("1.0".to_string()));
-        remote_content.insert("author".to_string(), serde_json::Value::String("remote".to_string()));
+        remote_content.insert(
+            "name".to_string(),
+            serde_json::Value::String("base".to_string()),
+        );
+        remote_content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
+        remote_content.insert(
+            "author".to_string(),
+            serde_json::Value::String("remote".to_string()),
+        );
         let remote = VersionedMetadata::new(remote_content);
 
         let conflicts = ConflictDetector::detect_conflicts(&base, &local, &remote).unwrap();
@@ -382,21 +486,36 @@ mod conflict_resolution_tests {
     #[test]
     fn test_dependency_conflict_detection() {
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+
         // Create entities array manually
         let mut entity = HashMap::new();
-        entity.insert("name".to_string(), serde_json::Value::String("User".to_string()));
+        entity.insert(
+            "name".to_string(),
+            serde_json::Value::String("User".to_string()),
+        );
         let mut rel = HashMap::new();
-        rel.insert("target".to_string(), serde_json::Value::String("NonExistent".to_string()));
-        entity.insert("relationships".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(rel))
-        ]));
-        
-        content.insert("entities".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(entity))
-        ]));
-        
+        rel.insert(
+            "target".to_string(),
+            serde_json::Value::String("NonExistent".to_string()),
+        );
+        entity.insert(
+            "relationships".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                rel,
+            ))]),
+        );
+
+        content.insert(
+            "entities".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                entity,
+            ))]),
+        );
+
         let metadata = VersionedMetadata::new(content);
 
         let conflicts = ConflictDetector::detect_dependency_conflicts(&metadata).unwrap();
@@ -407,25 +526,43 @@ mod conflict_resolution_tests {
     #[test]
     fn test_consistency_validation_valid() {
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+
         // Create entities manually
         let mut user_entity = HashMap::new();
-        user_entity.insert("name".to_string(), serde_json::Value::String("User".to_string()));
+        user_entity.insert(
+            "name".to_string(),
+            serde_json::Value::String("User".to_string()),
+        );
         let mut rel = HashMap::new();
-        rel.insert("target".to_string(), serde_json::Value::String("Order".to_string()));
-        user_entity.insert("relationships".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(rel))
-        ]));
-        
+        rel.insert(
+            "target".to_string(),
+            serde_json::Value::String("Order".to_string()),
+        );
+        user_entity.insert(
+            "relationships".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                rel,
+            ))]),
+        );
+
         let mut order_entity = HashMap::new();
-        order_entity.insert("name".to_string(), serde_json::Value::String("Order".to_string()));
-        
-        content.insert("entities".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(user_entity)),
-            serde_json::Value::Object(serde_json::Map::from_iter(order_entity)),
-        ]));
-        
+        order_entity.insert(
+            "name".to_string(),
+            serde_json::Value::String("Order".to_string()),
+        );
+
+        content.insert(
+            "entities".to_string(),
+            serde_json::Value::Array(vec![
+                serde_json::Value::Object(serde_json::Map::from_iter(user_entity)),
+                serde_json::Value::Object(serde_json::Map::from_iter(order_entity)),
+            ]),
+        );
+
         let metadata = VersionedMetadata::new(content);
 
         let issues = ConsistencyValidator::validate(&metadata).unwrap();
@@ -435,20 +572,35 @@ mod conflict_resolution_tests {
     #[test]
     fn test_consistency_validation_missing_reference() {
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+
         let mut entity = HashMap::new();
-        entity.insert("name".to_string(), serde_json::Value::String("User".to_string()));
+        entity.insert(
+            "name".to_string(),
+            serde_json::Value::String("User".to_string()),
+        );
         let mut rel = HashMap::new();
-        rel.insert("target".to_string(), serde_json::Value::String("NonExistent".to_string()));
-        entity.insert("relationships".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(rel))
-        ]));
-        
-        content.insert("entities".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(entity))
-        ]));
-        
+        rel.insert(
+            "target".to_string(),
+            serde_json::Value::String("NonExistent".to_string()),
+        );
+        entity.insert(
+            "relationships".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                rel,
+            ))]),
+        );
+
+        content.insert(
+            "entities".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                entity,
+            ))]),
+        );
+
         let metadata = VersionedMetadata::new(content);
 
         let issues = ConsistencyValidator::validate(&metadata).unwrap();
@@ -458,19 +610,31 @@ mod conflict_resolution_tests {
     #[test]
     fn test_consistency_validation_duplicate_entity() {
         let mut content = HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+
         let mut entity1 = HashMap::new();
-        entity1.insert("name".to_string(), serde_json::Value::String("User".to_string()));
-        
+        entity1.insert(
+            "name".to_string(),
+            serde_json::Value::String("User".to_string()),
+        );
+
         let mut entity2 = HashMap::new();
-        entity2.insert("name".to_string(), serde_json::Value::String("User".to_string()));
-        
-        content.insert("entities".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(entity1)),
-            serde_json::Value::Object(serde_json::Map::from_iter(entity2)),
-        ]));
-        
+        entity2.insert(
+            "name".to_string(),
+            serde_json::Value::String("User".to_string()),
+        );
+
+        content.insert(
+            "entities".to_string(),
+            serde_json::Value::Array(vec![
+                serde_json::Value::Object(serde_json::Map::from_iter(entity1)),
+                serde_json::Value::Object(serde_json::Map::from_iter(entity2)),
+            ]),
+        );
+
         let metadata = VersionedMetadata::new(content);
 
         let issues = ConsistencyValidator::validate(&metadata).unwrap();
@@ -480,13 +644,13 @@ mod conflict_resolution_tests {
 
 #[cfg(test)]
 mod metadata_validation_tests {
+    use crate::core::workspace::WorkspaceIdentity;
     use crate::metadata::prelude::*;
     use crate::metadata::schema::{
-        EntityMetadata, FieldMetadata, RelationshipMetadata, EventMetadata,
-        ApiMetadata, IntegrationMetadata, LearningConfig, LicensingConfig,
-        NamespaceConfig, IpBoundaryConfig, ProjectMetadataSchema, WorkspaceMetadataSchema,
+        ApiMetadata, EntityMetadata, EventMetadata, FieldMetadata, IntegrationMetadata,
+        IpBoundaryConfig, LearningConfig, LicensingConfig, NamespaceConfig, ProjectMetadataSchema,
+        RelationshipMetadata, WorkspaceMetadataSchema,
     };
-    use crate::core::workspace::WorkspaceIdentity;
 
     #[test]
     fn test_workspace_metadata_schema_validation() {

@@ -2,8 +2,8 @@
 
 #[cfg(test)]
 mod tests {
-    use crate::governance::rule::*;
     use crate::governance::access_control::*;
+    use crate::governance::rule::*;
     use chrono::Utc;
     use std::collections::{HashMap, HashSet};
 

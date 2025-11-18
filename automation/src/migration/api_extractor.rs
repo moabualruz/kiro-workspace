@@ -1,7 +1,6 @@
 /// API extractor
 ///
 /// Extracts API definitions from legacy codebases.
-
 use super::error::MigrationResult;
 use super::{APIDefinition, APIEndpoint, CodebaseAnalysis};
 use std::fs;
@@ -12,10 +11,7 @@ pub struct APIExtractor;
 
 impl APIExtractor {
     /// Extract APIs from analyzed codebase
-    pub fn extract(
-        codebase_path: &Path,
-        analysis: &mut CodebaseAnalysis,
-    ) -> MigrationResult<()> {
+    pub fn extract(codebase_path: &Path, analysis: &mut CodebaseAnalysis) -> MigrationResult<()> {
         // Extract based on detected API styles
         for api_style in &analysis.technology_stack.api_style.clone() {
             match api_style.as_str() {
@@ -101,7 +97,8 @@ impl APIExtractor {
             let trimmed = line.trim();
 
             // Look for TypeScript/JavaScript decorators
-            if trimmed.starts_with("@Get") || trimmed.starts_with("@Post")
+            if trimmed.starts_with("@Get")
+                || trimmed.starts_with("@Post")
                 || trimmed.starts_with("@Put")
                 || trimmed.starts_with("@Delete")
             {
@@ -118,7 +115,8 @@ impl APIExtractor {
             }
 
             // Look for Java annotations
-            if trimmed.starts_with("@GetMapping") || trimmed.starts_with("@PostMapping")
+            if trimmed.starts_with("@GetMapping")
+                || trimmed.starts_with("@PostMapping")
                 || trimmed.starts_with("@PutMapping")
                 || trimmed.starts_with("@DeleteMapping")
             {

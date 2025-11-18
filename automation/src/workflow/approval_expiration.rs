@@ -51,8 +51,8 @@ impl ApprovalExpirationEvent {
             return false;
         }
 
-        let notify_at = self.expires_at
-            - chrono::Duration::hours(config.notify_before_hours as i64);
+        let notify_at =
+            self.expires_at - chrono::Duration::hours(config.notify_before_hours as i64);
         Utc::now() >= notify_at
     }
 
@@ -167,11 +167,8 @@ impl ApprovalExpirationEngine {
                     .cloned()
                     .unwrap_or_default();
 
-                let notification = ExpirationNotification::new(
-                    approval_id.clone(),
-                    event.expires_at,
-                    approvers,
-                );
+                let notification =
+                    ExpirationNotification::new(approval_id.clone(), event.expires_at, approvers);
 
                 self.pending_notifications.push(notification);
                 event.mark_notification_sent();
@@ -232,7 +229,8 @@ impl ApprovalExpirationEngine {
             .values()
             .filter(|event| {
                 let time_until_expiration = event.expires_at - now;
-                time_until_expiration <= notify_threshold && time_until_expiration > chrono::Duration::zero()
+                time_until_expiration <= notify_threshold
+                    && time_until_expiration > chrono::Duration::zero()
             })
             .collect()
     }

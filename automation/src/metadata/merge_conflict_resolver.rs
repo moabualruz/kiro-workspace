@@ -268,9 +268,7 @@ impl MergeConflictResolver {
     }
 
     /// Apply automatic resolution rules
-    pub fn apply_automatic_resolutions(
-        result: &mut ThreeWayMergeResult,
-    ) -> MetadataResult<()> {
+    pub fn apply_automatic_resolutions(result: &mut ThreeWayMergeResult) -> MetadataResult<()> {
         let mut resolved_conflicts = Vec::new();
 
         for conflict in &result.conflicts {
@@ -289,7 +287,9 @@ impl MergeConflictResolver {
         }
 
         // Remove resolved conflicts
-        result.conflicts.retain(|c| !resolved_conflicts.iter().any(|rc| rc.path == c.path));
+        result
+            .conflicts
+            .retain(|c| !resolved_conflicts.iter().any(|rc| rc.path == c.path));
         result.success = result.conflicts.is_empty();
 
         Ok(())
@@ -454,10 +454,7 @@ mod tests {
         let result = MergeConflictResolver::three_way_merge(&base, &current, &new).unwrap();
         assert!(result.success);
         assert_eq!(result.conflicts.len(), 0);
-        assert_eq!(
-            result.merged.content.get("version"),
-            Some(&json!("2.0"))
-        );
+        assert_eq!(result.merged.content.get("version"), Some(&json!("2.0")));
     }
 
     #[test]

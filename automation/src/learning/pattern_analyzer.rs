@@ -3,13 +3,14 @@
 //! This module provides pattern extraction and analysis capabilities for the learning system.
 //! It analyzes projects to identify common patterns while respecting learning boundaries.
 
-use crate::core::{WorkspaceIdentity, WorkspaceType, Project};
+use crate::core::{Project, WorkspaceIdentity, WorkspaceType};
 use crate::metadata::project_store::ProjectMetadata;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::Path;
 
 use super::error::LearningResult;
+// Note: Using WorkspaceType from crate::core, not from boundary_enforcer
 
 /// Pattern type enumeration
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
@@ -112,7 +113,11 @@ impl Pattern {
     fn calculate_confidence(frequency: f64, project_count: usize) -> f64 {
         // Confidence increases with both frequency and number of projects
         let frequency_weight = frequency;
-        let project_weight = if project_count >= 3 { 1.0 } else { project_count as f64 / 3.0 };
+        let project_weight = if project_count >= 3 {
+            1.0
+        } else {
+            project_count as f64 / 3.0
+        };
         ((frequency_weight + project_weight) / 2.0).clamp(0.0, 1.0)
     }
 
@@ -149,22 +154,37 @@ impl NamingPatternExtractor {
         }
 
         // Check for SCREAMING_SNAKE_CASE
-        if identifier.chars().all(|c| c.is_ascii_uppercase() || c == '_') && identifier.contains('_') {
+        if identifier
+            .chars()
+            .all(|c| c.is_ascii_uppercase() || c == '_')
+            && identifier.contains('_')
+        {
             return Some(NamingConvention::ScreamingSnakeCase);
         }
 
         // Check for snake_case
-        if identifier.contains('_') && identifier.chars().all(|c| c.is_ascii_lowercase() || c == '_') {
+        if identifier.contains('_')
+            && identifier
+                .chars()
+                .all(|c| c.is_ascii_lowercase() || c == '_')
+        {
             return Some(NamingConvention::SnakeCase);
         }
 
         // Check for kebab-case
-        if identifier.contains('-') && identifier.chars().all(|c| c.is_ascii_lowercase() || c == '-') {
+        if identifier.contains('-')
+            && identifier
+                .chars()
+                .all(|c| c.is_ascii_lowercase() || c == '-')
+        {
             return Some(NamingConvention::KebabCase);
         }
 
         // Check for PascalCase
-        if identifier.chars().next().map_or(false, |c| c.is_ascii_uppercase())
+        if identifier
+            .chars()
+            .next()
+            .map_or(false, |c| c.is_ascii_uppercase())
             && !identifier.contains('_')
             && !identifier.contains('-')
         {
@@ -172,7 +192,10 @@ impl NamingPatternExtractor {
         }
 
         // Check for camelCase
-        if identifier.chars().next().map_or(false, |c| c.is_ascii_lowercase())
+        if identifier
+            .chars()
+            .next()
+            .map_or(false, |c| c.is_ascii_lowercase())
             && identifier.chars().any(|c| c.is_ascii_uppercase())
             && !identifier.contains('_')
             && !identifier.contains('-')
@@ -257,7 +280,8 @@ impl ArchitecturalPatternExtractor {
         }
 
         if !found_folders.is_empty() {
-            let folder_names: Vec<String> = found_folders.iter().map(|(f, _)| f.to_string()).collect();
+            let folder_names: Vec<String> =
+                found_folders.iter().map(|(f, _)| f.to_string()).collect();
             patterns.push(Pattern::new(
                 PatternType::Architectural,
                 "layered_architecture",
@@ -289,7 +313,8 @@ impl DomainPatternExtractor {
 
             for entity in &metadata.entities {
                 // Try to extract relationships from JSON value
-                if let Some(relationships) = entity.get("relationships").and_then(|v| v.as_array()) {
+                if let Some(relationships) = entity.get("relationships").and_then(|v| v.as_array())
+                {
                     for rel in relationships {
                         if let Some(rel_type) = rel.get("type").and_then(|v| v.as_str()) {
                             *relationship_types.entry(rel_type.to_string()).or_insert(0) += 1;
@@ -413,15 +438,18 @@ impl PatternAnalyzer {
         let project_name = project.name();
 
         // Extract naming patterns
-        let naming_patterns = NamingPatternExtractor::extract_from_metadata(project_name, metadata)?;
+        let naming_patterns =
+            NamingPatternExtractor::extract_from_metadata(project_name, metadata)?;
         patterns.extend(naming_patterns);
 
         // Extract architectural patterns
-        let arch_patterns = ArchitecturalPatternExtractor::extract_folder_patterns(project_name, project_path)?;
+        let arch_patterns =
+            ArchitecturalPatternExtractor::extract_folder_patterns(project_name, project_path)?;
         patterns.extend(arch_patterns);
 
         // Extract domain patterns
-        let domain_patterns = DomainPatternExtractor::extract_from_metadata(project_name, metadata)?;
+        let domain_patterns =
+            DomainPatternExtractor::extract_from_metadata(project_name, metadata)?;
         patterns.extend(domain_patterns);
 
         // Extract code patterns
@@ -453,7 +481,10 @@ impl PatternAnalyzer {
     }
 
     /// Aggregate patterns from multiple projects
-    pub fn aggregate_patterns(&self, all_patterns: Vec<Vec<Pattern>>) -> LearningResult<Vec<Pattern>> {
+    pub fn aggregate_patterns(
+        &self,
+        all_patterns: Vec<Vec<Pattern>>,
+    ) -> LearningResult<Vec<Pattern>> {
         let mut pattern_map: HashMap<String, (Pattern, usize)> = HashMap::new();
         let total_projects = all_patterns.len();
 
@@ -478,7 +509,8 @@ impl PatternAnalyzer {
                 if frequency >= 0.3 {
                     // Only keep patterns that appear in 30%+ of projects
                     pattern.frequency = frequency;
-                    pattern.confidence = Pattern::calculate_confidence(frequency, pattern.projects.len());
+                    pattern.confidence =
+                        Pattern::calculate_confidence(frequency, pattern.projects.len());
                     Some(pattern)
                 } else {
                     None

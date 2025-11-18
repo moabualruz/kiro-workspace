@@ -1,8 +1,8 @@
+use crate::core::error::CoreError;
+use crate::workflow::context::{ContextItem, ContextLoader, ContextMetadata, ContextType};
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
-use crate::core::error::CoreError;
-use crate::workflow::context::{ContextItem, ContextLoader, ContextMetadata, ContextType};
 
 /// File system-based context loader
 pub struct FileSystemContextLoader {
@@ -38,16 +38,16 @@ impl FileSystemContextLoader {
 
     /// Load a single context file
     fn load_file(&self, path: &Path) -> Result<ContextItem, CoreError> {
-        let content = fs::read_to_string(path)
-            .map_err(|e| CoreError::Io(e))?;
+        let content = fs::read_to_string(path).map_err(|e| CoreError::Io(e))?;
 
-        let metadata = fs::metadata(path)
-            .map_err(|e| CoreError::Io(e))?;
+        let metadata = fs::metadata(path).map_err(|e| CoreError::Io(e))?;
 
-        let created_at = metadata.created()
+        let created_at = metadata
+            .created()
             .unwrap_or_else(|_| std::time::SystemTime::now())
             .into();
-        let modified_at = metadata.modified()
+        let modified_at = metadata
+            .modified()
             .unwrap_or_else(|_| std::time::SystemTime::now())
             .into();
 
@@ -58,7 +58,8 @@ impl FileSystemContextLoader {
             None
         };
 
-        let file_name = path.file_name()
+        let file_name = path
+            .file_name()
             .and_then(|n| n.to_str())
             .unwrap_or("unknown")
             .to_string();
@@ -84,12 +85,10 @@ impl FileSystemContextLoader {
         }
 
         let mut items = Vec::new();
-        let entries = fs::read_dir(dir)
-            .map_err(|e| CoreError::Io(e))?;
+        let entries = fs::read_dir(dir).map_err(|e| CoreError::Io(e))?;
 
         for entry in entries {
-            let entry = entry
-                .map_err(|e| CoreError::Io(e))?;
+            let entry = entry.map_err(|e| CoreError::Io(e))?;
             let path = entry.path();
 
             if path.is_file() {
@@ -107,12 +106,19 @@ impl FileSystemContextLoader {
 }
 
 impl ContextLoader for FileSystemContextLoader {
-    fn load_context(&self, project_id: &str, context_type: &ContextType) -> Result<Vec<ContextItem>, CoreError> {
+    fn load_context(
+        &self,
+        project_id: &str,
+        context_type: &ContextType,
+    ) -> Result<Vec<ContextItem>, CoreError> {
         let type_dir = self.get_type_dir(project_id, context_type);
         self.load_directory(&type_dir)
     }
 
-    fn load_all_context(&self, project_id: &str) -> Result<HashMap<ContextType, Vec<ContextItem>>, CoreError> {
+    fn load_all_context(
+        &self,
+        project_id: &str,
+    ) -> Result<HashMap<ContextType, Vec<ContextItem>>, CoreError> {
         let mut all_context = HashMap::new();
 
         // Load each context type
@@ -132,7 +138,10 @@ impl ContextLoader for FileSystemContextLoader {
                     // No items for this type, skip
                 }
                 Err(e) => {
-                    eprintln!("Warning: Failed to load context type {:?}: {}", context_type, e);
+                    eprintln!(
+                        "Warning: Failed to load context type {:?}: {}",
+                        context_type, e
+                    );
                 }
             }
         }
@@ -165,7 +174,7 @@ mod tests {
     fn test_get_type_dir() {
         let temp_dir = TempDir::new().unwrap();
         let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
-        
+
         let business_dir = loader.get_type_dir("project-1", &ContextType::Business);
         assert!(business_dir.ends_with("project-1/context/business"));
 
@@ -177,22 +186,28 @@ mod tests {
     fn test_load_empty_directory() {
         let temp_dir = TempDir::new().unwrap();
         let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
-        let items = loader.load_context("project-1", &ContextType::Business).unwrap();
+        let items = loader
+            .load_context("project-1", &ContextType::Business)
+            .unwrap();
         assert!(items.is_empty());
     }
 
     #[test]
     fn test_load_file() {
         let temp_dir = TempDir::new().unwrap();
-        let context_dir = temp_dir.path().join(".kiro/specs/project-1/context/business");
+        let context_dir = temp_dir
+            .path()
+            .join(".kiro/specs/project-1/context/business");
         fs::create_dir_all(&context_dir).unwrap();
-        
+
         let file_path = context_dir.join("requirements.md");
         fs::write(&file_path, "# Business Requirements\n\nSome requirements").unwrap();
 
         let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
-        let items = loader.load_context("project-1", &ContextType::Business).unwrap();
-        
+        let items = loader
+            .load_context("project-1", &ContextType::Business)
+            .unwrap();
+
         assert_eq!(items.len(), 1);
         assert!(items[0].content.contains("Business Requirements"));
     }
@@ -200,11 +215,17 @@ mod tests {
     #[test]
     fn test_load_all_context() {
         let temp_dir = TempDir::new().unwrap();
-        
+
         // Create business context
-        let business_dir = temp_dir.path().join(".kiro/specs/project-1/context/business");
+        let business_dir = temp_dir
+            .path()
+            .join(".kiro/specs/project-1/context/business");
         fs::create_dir_all(&business_dir).unwrap();
-        fs::write(business_dir.join("requirements.md"), "Business requirements").unwrap();
+        fs::write(
+            business_dir.join("requirements.md"),
+            "Business requirements",
+        )
+        .unwrap();
 
         // Create domain context
         let domain_dir = temp_dir.path().join(".kiro/specs/project-1/context/domain");
@@ -213,7 +234,7 @@ mod tests {
 
         let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
         let all_context = loader.load_all_context("project-1").unwrap();
-        
+
         assert_eq!(all_context.len(), 2);
         assert!(all_context.contains_key(&ContextType::Business));
         assert!(all_context.contains_key(&ContextType::Domain));

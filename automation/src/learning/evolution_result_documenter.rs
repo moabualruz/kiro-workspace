@@ -303,10 +303,7 @@ impl EvolutionResultDocumenter {
     }
 
     /// Add an applied change to documentation
-    pub fn add_applied_change(
-        doc: &mut EvolutionCycleDocumentation,
-        change: AppliedChangeRecord,
-    ) {
+    pub fn add_applied_change(doc: &mut EvolutionCycleDocumentation, change: AppliedChangeRecord) {
         if change.success {
             doc.summary.total_changes_applied += 1;
         }
@@ -314,10 +311,7 @@ impl EvolutionResultDocumenter {
     }
 
     /// Finalize documentation and generate summary
-    pub fn finalize_documentation(
-        doc: &mut EvolutionCycleDocumentation,
-        status: String,
-    ) {
+    pub fn finalize_documentation(doc: &mut EvolutionCycleDocumentation, status: String) {
         doc.completed_at = Utc::now();
         doc.summary.status = status;
 
@@ -446,11 +440,7 @@ impl EvolutionResultDocumenter {
         }
 
         // Recommendation about failed changes
-        let failed = doc
-            .applied_changes
-            .iter()
-            .filter(|c| !c.success)
-            .count();
+        let failed = doc.applied_changes.iter().filter(|c| !c.success).count();
         if failed > 0 {
             recommendations.push(format!(
                 "Investigate {} failed changes and improve validation",
@@ -483,9 +473,7 @@ impl EvolutionResultDocumenter {
     }
 
     /// Create a rollback snapshot
-    pub fn create_rollback_snapshot(
-        snapshot_id: String,
-    ) -> RollbackInfo {
+    pub fn create_rollback_snapshot(snapshot_id: String) -> RollbackInfo {
         RollbackInfo {
             snapshot_id,
             snapshot_created_at: Utc::now(),
@@ -629,7 +617,8 @@ mod tests {
 
     #[test]
     fn test_create_rollback_snapshot() {
-        let rollback = EvolutionResultDocumenter::create_rollback_snapshot("snapshot-1".to_string());
+        let rollback =
+            EvolutionResultDocumenter::create_rollback_snapshot("snapshot-1".to_string());
 
         assert_eq!(rollback.snapshot_id, "snapshot-1");
         assert!(!rollback.rollback_performed);
@@ -649,6 +638,9 @@ mod tests {
 
         assert!(rollback.rollback_performed);
         assert_eq!(rollback.rolled_back_by, Some("admin".to_string()));
-        assert_eq!(rollback.rollback_reason, Some("Issues detected".to_string()));
+        assert_eq!(
+            rollback.rollback_reason,
+            Some("Issues detected".to_string())
+        );
     }
 }

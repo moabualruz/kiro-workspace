@@ -4,8 +4,8 @@
 //! against a given context and resolves conflicts.
 
 use crate::governance::error::{GovernanceError, GovernanceResult};
-use crate::governance::rule::*;
 use crate::governance::registry::RuleRegistry;
+use crate::governance::rule::*;
 use chrono::Utc;
 use std::sync::Arc;
 
@@ -66,9 +66,11 @@ impl RuleEvaluator {
         match &rule.scope {
             RuleScope::Global => true,
             RuleScope::Workspace => true,
-            RuleScope::Project(project_id) => {
-                context.project.as_ref().map(|p| p == project_id).unwrap_or(false)
-            }
+            RuleScope::Project(project_id) => context
+                .project
+                .as_ref()
+                .map(|p| p == project_id)
+                .unwrap_or(false),
             RuleScope::Operation(op) => context.operation == *op,
             RuleScope::Resource(resource_type) => context.resource.starts_with(resource_type),
         }
@@ -104,82 +106,58 @@ impl RuleEvaluator {
             ConditionOperator::NotEquals => Ok(value != condition.value),
             ConditionOperator::GreaterThan => {
                 let val_num = value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a number".to_string())
                 })?;
                 let cond_num = condition.value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num > cond_num)
             }
             ConditionOperator::LessThan => {
                 let val_num = value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a number".to_string())
                 })?;
                 let cond_num = condition.value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num < cond_num)
             }
             ConditionOperator::GreaterThanOrEqual => {
                 let val_num = value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a number".to_string())
                 })?;
                 let cond_num = condition.value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num >= cond_num)
             }
             ConditionOperator::LessThanOrEqual => {
                 let val_num = value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a number".to_string())
                 })?;
                 let cond_num = condition.value.as_i64().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a number".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num <= cond_num)
             }
             ConditionOperator::In => {
                 let arr = condition.value.as_array().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not an array".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not an array".to_string())
                 })?;
                 Ok(arr.contains(&value))
             }
             ConditionOperator::NotIn => {
                 let arr = condition.value.as_array().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not an array".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not an array".to_string())
                 })?;
                 Ok(!arr.contains(&value))
             }
             ConditionOperator::Matches => {
                 let pattern = condition.value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 let val_str = value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a string".to_string())
                 })?;
                 let regex = regex::Regex::new(pattern).map_err(|e| {
                     GovernanceError::EvaluationError(format!("Invalid regex: {}", e))
@@ -188,40 +166,28 @@ impl RuleEvaluator {
             }
             ConditionOperator::Contains => {
                 let val_str = value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a string".to_string())
                 })?;
                 let cond_str = condition.value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 Ok(val_str.contains(cond_str))
             }
             ConditionOperator::StartsWith => {
                 let val_str = value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a string".to_string())
                 })?;
                 let cond_str = condition.value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 Ok(val_str.starts_with(cond_str))
             }
             ConditionOperator::EndsWith => {
                 let val_str = value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Value is not a string".to_string())
                 })?;
                 let cond_str = condition.value.as_str().ok_or_else(|| {
-                    GovernanceError::EvaluationError(
-                        "Condition value is not a string".to_string(),
-                    )
+                    GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 Ok(val_str.ends_with(cond_str))
             }
@@ -241,22 +207,15 @@ impl RuleEvaluator {
             "project" => Ok(serde_json::json!(context.project)),
             _ => {
                 // Try to get from metadata
-                context
-                    .metadata
-                    .get(field)
-                    .cloned()
-                    .ok_or_else(|| {
-                        GovernanceError::EvaluationError(format!("Unknown field: {}", field))
-                    })
+                context.metadata.get(field).cloned().ok_or_else(|| {
+                    GovernanceError::EvaluationError(format!("Unknown field: {}", field))
+                })
             }
         }
     }
 
     /// Resolve conflicts between multiple evaluation results
-    async fn resolve_conflicts(
-        &self,
-        results: &[EvaluationResult],
-    ) -> GovernanceResult<Action> {
+    async fn resolve_conflicts(&self, results: &[EvaluationResult]) -> GovernanceResult<Action> {
         if results.is_empty() {
             // No rules matched, default to allow
             return Ok(Action::new(ActionType::Allow));
@@ -264,9 +223,10 @@ impl RuleEvaluator {
 
         if results.len() == 1 {
             // Only one rule matched
-            return Ok(results[0].action.clone().unwrap_or_else(|| {
-                Action::new(ActionType::Allow)
-            }));
+            return Ok(results[0]
+                .action
+                .clone()
+                .unwrap_or_else(|| Action::new(ActionType::Allow)));
         }
 
         // Multiple rules matched, use priority-based resolution
@@ -294,9 +254,10 @@ impl RuleEvaluator {
         }
 
         // Return action from highest priority rule
-        Ok(sorted[0].action.clone().unwrap_or_else(|| {
-            Action::new(ActionType::Allow)
-        }))
+        Ok(sorted[0]
+            .action
+            .clone()
+            .unwrap_or_else(|| Action::new(ActionType::Allow)))
     }
 }
 

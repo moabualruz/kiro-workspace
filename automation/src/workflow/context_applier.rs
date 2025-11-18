@@ -1,6 +1,6 @@
-use serde_json::{json, Value};
 use crate::core::error::CoreError;
 use crate::workflow::context::{ContextApplier, ContextType, WorkflowContext};
+use serde_json::{json, Value};
 
 /// Default context applier implementation
 pub struct DefaultContextApplier;
@@ -70,10 +70,14 @@ impl Default for DefaultContextApplier {
 }
 
 impl ContextApplier for DefaultContextApplier {
-    fn apply_to_workflow(&self, context: &WorkflowContext, workflow_state: &mut Value) -> Result<(), CoreError> {
+    fn apply_to_workflow(
+        &self,
+        context: &WorkflowContext,
+        workflow_state: &mut Value,
+    ) -> Result<(), CoreError> {
         // Add context to workflow state
         let context_obj = self.build_context_object(context);
-        
+
         if let Some(state_obj) = workflow_state.as_object_mut() {
             state_obj.insert("context".to_string(), context_obj);
         }
@@ -81,7 +85,11 @@ impl ContextApplier for DefaultContextApplier {
         Ok(())
     }
 
-    fn apply_to_generation(&self, context: &WorkflowContext, generation_config: &mut Value) -> Result<(), CoreError> {
+    fn apply_to_generation(
+        &self,
+        context: &WorkflowContext,
+        generation_config: &mut Value,
+    ) -> Result<(), CoreError> {
         // Add context constraints to generation config
         let mut constraints = Vec::new();
 
@@ -120,9 +128,13 @@ impl ContextApplier for DefaultContextApplier {
         Ok(())
     }
 
-    fn apply_constraints(&self, context: &WorkflowContext, constraints: &mut Vec<String>) -> Result<(), CoreError> {
+    fn apply_constraints(
+        &self,
+        context: &WorkflowContext,
+        constraints: &mut Vec<String>,
+    ) -> Result<(), CoreError> {
         // Add context-based constraints
-        
+
         // From technical context
         if let Some(technical_items) = context.get_items(&ContextType::Technical) {
             for item in technical_items {
@@ -147,7 +159,8 @@ impl ContextApplier for DefaultContextApplier {
         if let Some(domain_items) = context.get_items(&ContextType::Domain) {
             for item in domain_items {
                 if item.content.contains("glossary") || item.content.contains("Glossary") {
-                    constraints.push("Domain glossary must be respected in generated code".to_string());
+                    constraints
+                        .push("Domain glossary must be respected in generated code".to_string());
                 }
             }
         }
@@ -159,9 +172,9 @@ impl ContextApplier for DefaultContextApplier {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::path::PathBuf;
     use crate::workflow::context::{ContextItem, ContextMetadata};
     use chrono::Utc;
+    use std::path::PathBuf;
 
     fn create_test_context() -> WorkflowContext {
         WorkflowContext::new("project-1".to_string(), "analysis".to_string())
@@ -216,8 +229,10 @@ mod tests {
         context.add_item(ContextType::Business, item);
 
         let mut workflow_state = json!({});
-        applier.apply_to_workflow(&context, &mut workflow_state).unwrap();
-        
+        applier
+            .apply_to_workflow(&context, &mut workflow_state)
+            .unwrap();
+
         assert!(workflow_state.get("context").is_some());
     }
 
@@ -225,12 +240,17 @@ mod tests {
     fn test_apply_to_generation() {
         let applier = DefaultContextApplier::new();
         let mut context = create_test_context();
-        let item = create_test_item("performance: high\nsecurity: strict", ContextType::Technical);
+        let item = create_test_item(
+            "performance: high\nsecurity: strict",
+            ContextType::Technical,
+        );
         context.add_item(ContextType::Technical, item);
 
         let mut generation_config = json!({});
-        applier.apply_to_generation(&context, &mut generation_config).unwrap();
-        
+        applier
+            .apply_to_generation(&context, &mut generation_config)
+            .unwrap();
+
         assert!(generation_config.get("context_constraints").is_some());
     }
 
@@ -242,8 +262,10 @@ mod tests {
         context.add_item(ContextType::Technical, item);
 
         let mut constraints = Vec::new();
-        applier.apply_constraints(&context, &mut constraints).unwrap();
-        
+        applier
+            .apply_constraints(&context, &mut constraints)
+            .unwrap();
+
         assert!(!constraints.is_empty());
         assert!(constraints[0].contains("Technical constraint"));
     }

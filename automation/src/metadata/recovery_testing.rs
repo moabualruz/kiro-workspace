@@ -3,9 +3,9 @@
 //! Handles automated recovery testing and validation.
 
 use crate::metadata::error::{MetadataError, MetadataResult};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Recovery test configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -290,11 +290,7 @@ impl RecoveryTestManager {
     }
 
     /// Complete test
-    pub fn complete_test(
-        &mut self,
-        test_id: &str,
-        status: TestStatus,
-    ) -> MetadataResult<()> {
+    pub fn complete_test(&mut self, test_id: &str, status: TestStatus) -> MetadataResult<()> {
         let test = self
             .tests
             .get_mut(test_id)
@@ -410,11 +406,7 @@ impl RecoveryTestManager {
             0
         };
 
-        let total_files_restored: usize = self
-            .results
-            .values()
-            .map(|r| r.files_restored)
-            .sum();
+        let total_files_restored: usize = self.results.values().map(|r| r.files_restored).sum();
 
         TestStatistics {
             total_tests,

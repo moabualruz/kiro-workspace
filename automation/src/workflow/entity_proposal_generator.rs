@@ -96,7 +96,9 @@ impl EntityProposalGenerator {
             entity.add_attribute(attribute);
             Ok(())
         } else {
-            Err(DomainDiscoveryError::EntityNotFound(entity_name.to_string()))
+            Err(DomainDiscoveryError::EntityNotFound(
+                entity_name.to_string(),
+            ))
         }
     }
 
@@ -107,7 +109,9 @@ impl EntityProposalGenerator {
         relationship: EntityRelationship,
     ) -> DomainDiscoveryResult<()> {
         if !self.entities.contains_key(source_entity) {
-            return Err(DomainDiscoveryError::EntityNotFound(source_entity.to_string()));
+            return Err(DomainDiscoveryError::EntityNotFound(
+                source_entity.to_string(),
+            ));
         }
 
         if let Some(entity) = self.entities.get_mut(source_entity) {
@@ -137,10 +141,7 @@ impl EntityProposalGenerator {
                     source: rel.source_entity.clone(),
                     target: rel.target_entity.clone(),
                     issue_type: RelationshipIssueType::TargetEntityNotFound,
-                    message: format!(
-                        "Target entity '{}' not found",
-                        rel.target_entity
-                    ),
+                    message: format!("Target entity '{}' not found", rel.target_entity),
                 });
             }
 
@@ -193,12 +194,19 @@ impl EntityProposalGenerator {
         for entity in self.get_all_entities() {
             markdown.push_str(&format!("## {}\n\n", entity.name));
             markdown.push_str(&format!("**Description**: {}\n\n", entity.description));
-            markdown.push_str(&format!("**Confidence**: {:.0}%\n\n", entity.confidence * 100.0));
+            markdown.push_str(&format!(
+                "**Confidence**: {:.0}%\n\n",
+                entity.confidence * 100.0
+            ));
 
             if !entity.attributes.is_empty() {
                 markdown.push_str("### Attributes\n\n");
                 for attr in &entity.attributes {
-                    let required = if attr.required { "required" } else { "optional" };
+                    let required = if attr.required {
+                        "required"
+                    } else {
+                        "optional"
+                    };
                     markdown.push_str(&format!(
                         "- **{}** ({}): {}\n",
                         attr.name, attr.attribute_type, required
@@ -345,7 +353,8 @@ mod tests {
         let entity = ProposedEntity::new("Order".to_string(), "Order entity".to_string());
         generator.propose_entity(entity).unwrap();
 
-        let rel = EntityRelationship::new("UndefinedEntity".to_string(), RelationshipType::ManyToOne);
+        let rel =
+            EntityRelationship::new("UndefinedEntity".to_string(), RelationshipType::ManyToOne);
         generator.add_relationship("Order", rel).unwrap();
 
         let issues = generator.validate_relationships();
@@ -360,7 +369,11 @@ mod tests {
     fn test_to_markdown() {
         let mut generator = EntityProposalGenerator::new();
         let mut entity = ProposedEntity::new("Order".to_string(), "Order entity".to_string());
-        entity.add_attribute(EntityAttribute::new("id".to_string(), "UUID".to_string(), true));
+        entity.add_attribute(EntityAttribute::new(
+            "id".to_string(),
+            "UUID".to_string(),
+            true,
+        ));
 
         generator.propose_entity(entity).unwrap();
 

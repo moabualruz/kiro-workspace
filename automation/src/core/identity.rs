@@ -4,8 +4,7 @@
 
 use crate::core::error::CoreResult;
 use crate::core::workspace::{
-    WorkspaceIdentity, WorkspaceType, ProjectPurpose, IpClassification,
-    WorkspaceBehavior,
+    IpClassification, ProjectPurpose, WorkspaceBehavior, WorkspaceIdentity, WorkspaceType,
 };
 use serde::{Deserialize, Serialize};
 
@@ -26,12 +25,10 @@ impl IdentityValidator {
     ) -> CoreResult<()> {
         let behavior = workspace_type.create_behavior(None);
         if !behavior.allowed_purposes.contains(&purpose) {
-            return Err(crate::core::error::CoreError::InvalidMetadata(
-                format!(
-                    "Project purpose {:?} is not allowed in {:?} workspace",
-                    purpose, workspace_type
-                ),
-            ));
+            return Err(crate::core::error::CoreError::InvalidMetadata(format!(
+                "Project purpose {:?} is not allowed in {:?} workspace",
+                purpose, workspace_type
+            )));
         }
         Ok(())
     }
@@ -42,13 +39,14 @@ impl IdentityValidator {
         classification: IpClassification,
     ) -> CoreResult<()> {
         let behavior = workspace_type.create_behavior(None);
-        if !behavior.allowed_ip_classifications.contains(&classification) {
-            return Err(crate::core::error::CoreError::InvalidMetadata(
-                format!(
-                    "IP classification {:?} is not allowed in {:?} workspace",
-                    classification, workspace_type
-                ),
-            ));
+        if !behavior
+            .allowed_ip_classifications
+            .contains(&classification)
+        {
+            return Err(crate::core::error::CoreError::InvalidMetadata(format!(
+                "IP classification {:?} is not allowed in {:?} workspace",
+                classification, workspace_type
+            )));
         }
         Ok(())
     }
@@ -159,9 +157,13 @@ impl IpBoundaryEnforcer {
         is_private: bool,
     ) -> bool {
         match ip_classification {
-            IpClassification::Personal => !is_private || workspace_behavior.learning_includes_proprietary,
+            IpClassification::Personal => {
+                !is_private || workspace_behavior.learning_includes_proprietary
+            }
             IpClassification::Proprietary => workspace_behavior.learning_includes_proprietary,
-            IpClassification::OpenSource => !is_private || workspace_behavior.learning_includes_private,
+            IpClassification::OpenSource => {
+                !is_private || workspace_behavior.learning_includes_private
+            }
             IpClassification::Public => true,
         }
     }
@@ -254,14 +256,16 @@ mod tests {
     #[test]
     fn test_validate_project_purpose() {
         let personal_type = WorkspaceType::Personal;
-        assert!(
-            IdentityValidator::validate_project_purpose(personal_type, ProjectPurpose::Personal)
-                .is_ok()
-        );
-        assert!(
-            IdentityValidator::validate_project_purpose(personal_type, ProjectPurpose::Commercial)
-                .is_err()
-        );
+        assert!(IdentityValidator::validate_project_purpose(
+            personal_type,
+            ProjectPurpose::Personal
+        )
+        .is_ok());
+        assert!(IdentityValidator::validate_project_purpose(
+            personal_type,
+            ProjectPurpose::Commercial
+        )
+        .is_err());
     }
 
     #[test]

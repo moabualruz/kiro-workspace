@@ -75,22 +75,20 @@ fn discover_projects_tool() -> ToolDefinition {
             },
             "required": ["projects", "count"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "Discover all projects".to_string(),
-                input: json!({}),
-                output: json!({
-                    "projects": [
-                        {
-                            "name": "my-api",
-                            "path": "projects/my-api",
-                            "type": "application"
-                        }
-                    ],
-                    "count": 1
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "Discover all projects".to_string(),
+            input: json!({}),
+            output: json!({
+                "projects": [
+                    {
+                        "name": "my-api",
+                        "path": "projects/my-api",
+                        "type": "application"
+                    }
+                ],
+                "count": 1
+            }),
+        }]),
     }
 }
 
@@ -116,16 +114,14 @@ fn list_boilerplates_tool() -> ToolDefinition {
             },
             "required": ["boilerplates", "count"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "List all boilerplates".to_string(),
-                input: json!({}),
-                output: json!({
-                    "boilerplates": ["nestjs-service", "react-app"],
-                    "count": 2
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "List all boilerplates".to_string(),
+            input: json!({}),
+            output: json!({
+                "boilerplates": ["nestjs-service", "react-app"],
+                "count": 2
+            }),
+        }]),
     }
 }
 
@@ -168,23 +164,21 @@ fn list_templates_tool() -> ToolDefinition {
             },
             "required": ["templates", "count"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "List all templates".to_string(),
-                input: json!({}),
-                output: json!({
-                    "templates": [
-                        {
-                            "category": "domain",
-                            "name": "entity",
-                            "full_name": "domain/entity",
-                            "languages": ["TypeScript", "Python"]
-                        }
-                    ],
-                    "count": 1
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "List all templates".to_string(),
+            input: json!({}),
+            output: json!({
+                "templates": [
+                    {
+                        "category": "domain",
+                        "name": "entity",
+                        "full_name": "domain/entity",
+                        "languages": ["TypeScript", "Python"]
+                    }
+                ],
+                "count": 1
+            }),
+        }]),
     }
 }
 
@@ -232,20 +226,18 @@ fn scaffold_tool() -> ToolDefinition {
             },
             "required": ["success", "message"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "Scaffold a NestJS project".to_string(),
-                input: json!({
-                    "name": "my-api",
-                    "technology": "nestjs-service"
-                }),
-                output: json!({
-                    "success": true,
-                    "message": "Project scaffolded successfully",
-                    "project_path": "projects/my-api"
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "Scaffold a NestJS project".to_string(),
+            input: json!({
+                "name": "my-api",
+                "technology": "nestjs-service"
+            }),
+            output: json!({
+                "success": true,
+                "message": "Project scaffolded successfully",
+                "project_path": "projects/my-api"
+            }),
+        }]),
     }
 }
 
@@ -290,21 +282,19 @@ fn generate_tool() -> ToolDefinition {
             },
             "required": ["success", "message"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "Generate a domain entity".to_string(),
-                input: json!({
-                    "template": "domain/entity",
-                    "language": "TypeScript",
-                    "name": "User"
-                }),
-                output: json!({
-                    "success": true,
-                    "message": "Code generated successfully",
-                    "generated_files": ["src/domain/user.entity.ts"]
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "Generate a domain entity".to_string(),
+            input: json!({
+                "template": "domain/entity",
+                "language": "TypeScript",
+                "name": "User"
+            }),
+            output: json!({
+                "success": true,
+                "message": "Code generated successfully",
+                "generated_files": ["src/domain/user.entity.ts"]
+            }),
+        }]),
     }
 }
 
@@ -345,19 +335,17 @@ fn test_tool() -> ToolDefinition {
             },
             "required": ["success", "message", "tests_run", "tests_passed", "tests_failed"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "Run all tests".to_string(),
-                input: json!({}),
-                output: json!({
-                    "success": true,
-                    "message": "Tests completed",
-                    "tests_run": 42,
-                    "tests_passed": 42,
-                    "tests_failed": 0
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "Run all tests".to_string(),
+            input: json!({}),
+            output: json!({
+                "success": true,
+                "message": "Tests completed",
+                "tests_run": 42,
+                "tests_passed": 42,
+                "tests_failed": 0
+            }),
+        }]),
     }
 }
 
@@ -402,20 +390,18 @@ fn lint_tool() -> ToolDefinition {
             },
             "required": ["success", "message", "issues_found", "issues_fixed"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "Run linters with auto-fix".to_string(),
-                input: json!({
-                    "fix": true
-                }),
-                output: json!({
-                    "success": true,
-                    "message": "Linting completed",
-                    "issues_found": 5,
-                    "issues_fixed": 5
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "Run linters with auto-fix".to_string(),
+            input: json!({
+                "fix": true
+            }),
+            output: json!({
+                "success": true,
+                "message": "Linting completed",
+                "issues_found": 5,
+                "issues_fixed": 5
+            }),
+        }]),
     }
 }
 
@@ -463,20 +449,18 @@ fn validate_schemas_tool() -> ToolDefinition {
             },
             "required": ["success", "message", "schemas_validated"]
         }),
-        examples: Some(vec![
-            ToolExample {
-                description: "Validate schemas with breaking change detection".to_string(),
-                input: json!({
-                    "check_breaking": true
-                }),
-                output: json!({
-                    "success": true,
-                    "message": "Schema validation completed",
-                    "schemas_validated": 3,
-                    "breaking_changes": []
-                }),
-            }
-        ]),
+        examples: Some(vec![ToolExample {
+            description: "Validate schemas with breaking change detection".to_string(),
+            input: json!({
+                "check_breaking": true
+            }),
+            output: json!({
+                "success": true,
+                "message": "Schema validation completed",
+                "schemas_validated": 3,
+                "breaking_changes": []
+            }),
+        }]),
     }
 }
 
@@ -504,9 +488,17 @@ mod tests {
         let tools = get_all_tools();
         for tool in tools {
             // Verify input_schema is an object
-            assert!(tool.input_schema.is_object(), "Tool {} input_schema must be an object", tool.name);
+            assert!(
+                tool.input_schema.is_object(),
+                "Tool {} input_schema must be an object",
+                tool.name
+            );
             // Verify output_schema is an object
-            assert!(tool.output_schema.is_object(), "Tool {} output_schema must be an object", tool.name);
+            assert!(
+                tool.output_schema.is_object(),
+                "Tool {} output_schema must be an object",
+                tool.name
+            );
         }
     }
 }

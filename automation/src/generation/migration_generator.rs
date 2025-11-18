@@ -139,9 +139,7 @@ impl MigrationConfig {
     /// Validate the configuration
     pub fn validate(&self) -> GenerationResult<()> {
         if self.entity_name.is_empty() {
-            return Err(GenerationError::template(
-                "Entity name cannot be empty",
-            ));
+            return Err(GenerationError::template("Entity name cannot be empty"));
         }
         if self.entity_name_plural.is_empty() {
             return Err(GenerationError::template(
@@ -149,9 +147,7 @@ impl MigrationConfig {
             ));
         }
         if self.table_name.is_empty() {
-            return Err(GenerationError::template(
-                "Table name cannot be empty",
-            ));
+            return Err(GenerationError::template("Table name cannot be empty"));
         }
         Ok(())
     }
@@ -320,7 +316,9 @@ impl MigrationGenerator {
         config.validate()?;
 
         // Validate entity
-        entity.validate().map_err(|e| GenerationError::template(format!("Entity validation failed: {}", e)))?;
+        entity
+            .validate()
+            .map_err(|e| GenerationError::template(format!("Entity validation failed: {}", e)))?;
 
         // Generate version (timestamp)
         let version = self.generate_version();
@@ -343,7 +341,11 @@ impl MigrationGenerator {
             operation: MigrationOperation::CreateTable,
             forward_sql,
             rollback_sql,
-            validation_errors: quality_checks.failed_checks().iter().map(|s| s.to_string()).collect(),
+            validation_errors: quality_checks
+                .failed_checks()
+                .iter()
+                .map(|s| s.to_string())
+                .collect(),
             quality_checks,
         })
     }
@@ -362,10 +364,7 @@ impl MigrationGenerator {
         let mut sql = String::new();
 
         // Add comment
-        sql.push_str(&format!(
-            "-- Create {} table\n",
-            config.table_name
-        ));
+        sql.push_str(&format!("-- Create {} table\n", config.table_name));
 
         // Start CREATE TABLE
         sql.push_str(&format!(
@@ -382,7 +381,10 @@ impl MigrationGenerator {
             for (i, field) in fields.iter().enumerate() {
                 let field_type = self.map_field_type(field.field_type.as_str(), config.dialect);
                 let nullable = if field.required { "NOT NULL" } else { "" };
-                let comma = if i < fields.len() - 1 || config.include_timestamps || config.include_soft_deletes {
+                let comma = if i < fields.len() - 1
+                    || config.include_timestamps
+                    || config.include_soft_deletes
+                {
                     ","
                 } else {
                     ""
@@ -398,7 +400,10 @@ impl MigrationGenerator {
         if config.include_timestamps {
             sql.push_str("  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL,\n");
             let comma = if config.include_soft_deletes { "," } else { "" };
-            sql.push_str(&format!("  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL{}\n", comma));
+            sql.push_str(&format!(
+                "  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL{}\n",
+                comma
+            ));
         }
 
         // Add soft delete

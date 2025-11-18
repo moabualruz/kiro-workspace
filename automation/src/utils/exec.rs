@@ -20,7 +20,7 @@ pub fn execute_command_streaming(cmd: &str, args: &[&str], cwd: &Path) -> Result
         .stderr(Stdio::inherit())
         .status()
         .with_context(|| format!("Failed to execute: {} {}", cmd, args.join(" ")))?;
-    
+
     Ok(status.success())
 }
 
@@ -31,7 +31,7 @@ pub fn execute_command_silent(cmd: &str, args: &[&str], cwd: &Path) -> Result<bo
         .current_dir(cwd)
         .output()
         .with_context(|| format!("Failed to execute: {} {}", cmd, args.join(" ")))?;
-    
+
     Ok(output.status.success())
 }
 
@@ -39,10 +39,10 @@ pub fn execute_command_silent(cmd: &str, args: &[&str], cwd: &Path) -> Result<bo
 pub fn command_exists(cmd: &str) -> bool {
     #[cfg(target_os = "windows")]
     let check_cmd = "where";
-    
+
     #[cfg(not(target_os = "windows"))]
     let check_cmd = "which";
-    
+
     Command::new(check_cmd)
         .arg(cmd)
         .stdout(Stdio::null())

@@ -2,11 +2,8 @@
 ///
 /// Analyzes legacy codebases to detect technology stack, architecture pattern,
 /// and file structure.
-
 use super::error::{MigrationError, MigrationResult};
-use super::{
-    ArchitecturePattern, CodebaseAnalysis, FileStructureSummary, TechnologyStack,
-};
+use super::{ArchitecturePattern, CodebaseAnalysis, FileStructureSummary, TechnologyStack};
 use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
@@ -18,7 +15,9 @@ impl LegacyCodebaseAnalyzer {
     /// Analyze a legacy codebase
     pub fn analyze(codebase_path: &Path) -> MigrationResult<CodebaseAnalysis> {
         if !codebase_path.exists() {
-            return Err(MigrationError::InvalidCodebasePath(codebase_path.to_path_buf()));
+            return Err(MigrationError::InvalidCodebasePath(
+                codebase_path.to_path_buf(),
+            ));
         }
 
         // Scan file structure

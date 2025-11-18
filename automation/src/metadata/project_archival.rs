@@ -11,15 +11,17 @@
 //! 96 (Workspace Lifecycle and States).
 
 use crate::metadata::error::{MetadataError, MetadataResult};
-use serde::{Deserialize, Serialize};
 use chrono::{DateTime, Utc};
+use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Reason for project archival
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub enum ArchivalReason {
     /// Project is deprecated and replaced by another
-    Deprecated { replacement_project_id: Option<String> },
+    Deprecated {
+        replacement_project_id: Option<String>,
+    },
 
     /// Project is no longer needed
     NoLongerNeeded,
@@ -40,7 +42,9 @@ pub enum ArchivalReason {
 impl std::fmt::Display for ArchivalReason {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ArchivalReason::Deprecated { replacement_project_id } => {
+            ArchivalReason::Deprecated {
+                replacement_project_id,
+            } => {
                 write!(f, "Deprecated")?;
                 if let Some(id) = replacement_project_id {
                     write!(f, " (replaced by {})", id)?;
@@ -126,10 +130,7 @@ impl Default for PreservationMetadata {
 
 impl ArchivalMetadata {
     /// Create new archival metadata
-    pub fn new(
-        reason: ArchivalReason,
-        archived_by: impl Into<String>,
-    ) -> Self {
+    pub fn new(reason: ArchivalReason, archived_by: impl Into<String>) -> Self {
         ArchivalMetadata {
             reason,
             archived_at: Utc::now(),
@@ -198,9 +199,7 @@ pub struct ArchivalValidator;
 impl ArchivalValidator {
     /// Validate that project can be archived
     /// Preconditions: Project must be in Active state
-    pub fn validate_archival(
-        project_active: bool,
-    ) -> MetadataResult<()> {
+    pub fn validate_archival(project_active: bool) -> MetadataResult<()> {
         if !project_active {
             return Err(MetadataError::invalid(
                 "Cannot archive project: project is not in Active state",
@@ -211,9 +210,7 @@ impl ArchivalValidator {
 
     /// Validate that archived project can be unarchived
     /// Preconditions: Project must be in Archived state
-    pub fn validate_unarchival(
-        project_archived: bool,
-    ) -> MetadataResult<()> {
+    pub fn validate_unarchival(project_archived: bool) -> MetadataResult<()> {
         if !project_archived {
             return Err(MetadataError::invalid(
                 "Cannot unarchive project: project is not in Archived state",
@@ -223,11 +220,11 @@ impl ArchivalValidator {
     }
 
     /// Validate archival reason
-    pub fn validate_archival_reason(
-        reason: &ArchivalReason,
-    ) -> MetadataResult<()> {
+    pub fn validate_archival_reason(reason: &ArchivalReason) -> MetadataResult<()> {
         match reason {
-            ArchivalReason::Deprecated { replacement_project_id } => {
+            ArchivalReason::Deprecated {
+                replacement_project_id,
+            } => {
                 if replacement_project_id.is_none() {
                     return Err(MetadataError::invalid(
                         "Deprecated archival requires replacement project ID",
@@ -276,10 +273,7 @@ mod tests {
 
     #[test]
     fn test_archival_metadata_creation() {
-        let metadata = ArchivalMetadata::new(
-            ArchivalReason::NoLongerNeeded,
-            "admin",
-        );
+        let metadata = ArchivalMetadata::new(ArchivalReason::NoLongerNeeded, "admin");
         assert_eq!(metadata.archived_by, "admin");
         assert_eq!(metadata.reason, ArchivalReason::NoLongerNeeded);
         assert!(metadata.is_data_preserved());
@@ -288,10 +282,8 @@ mod tests {
     #[test]
     fn test_archival_metadata_with_sunset() {
         let sunset = Utc::now() + chrono::Duration::days(30);
-        let metadata = ArchivalMetadata::new(
-            ArchivalReason::NoLongerNeeded,
-            "admin",
-        ).with_sunset_date(sunset);
+        let metadata =
+            ArchivalMetadata::new(ArchivalReason::NoLongerNeeded, "admin").with_sunset_date(sunset);
 
         assert_eq!(metadata.sunset_date, Some(sunset));
         assert!(!metadata.is_past_sunset());
@@ -301,10 +293,8 @@ mod tests {
     #[test]
     fn test_archival_metadata_past_sunset() {
         let sunset = Utc::now() - chrono::Duration::days(1);
-        let metadata = ArchivalMetadata::new(
-            ArchivalReason::NoLongerNeeded,
-            "admin",
-        ).with_sunset_date(sunset);
+        let metadata =
+            ArchivalMetadata::new(ArchivalReason::NoLongerNeeded, "admin").with_sunset_date(sunset);
 
         assert!(metadata.is_past_sunset());
         assert_eq!(metadata.days_until_sunset(), Some(0));
@@ -312,12 +302,9 @@ mod tests {
 
     #[test]
     fn test_archival_metadata_related_projects() {
-        let metadata = ArchivalMetadata::new(
-            ArchivalReason::NoLongerNeeded,
-            "admin",
-        )
-        .add_related_project("project-1")
-        .add_related_project("project-2");
+        let metadata = ArchivalMetadata::new(ArchivalReason::NoLongerNeeded, "admin")
+            .add_related_project("project-1")
+            .add_related_project("project-2");
 
         assert_eq!(metadata.related_projects.len(), 2);
         assert!(metadata.related_projects.contains(&"project-1".to_string()));
@@ -369,4 +356,3 @@ mod tests {
         assert!(!preservation.export_formats.is_empty());
     }
 }
-

@@ -66,11 +66,7 @@ pub struct PhaseTransition {
 
 impl PhaseTransition {
     /// Create a new phase transition
-    pub fn new(
-        from_phase: WorkflowPhase,
-        to_phase: WorkflowPhase,
-        reason: String,
-    ) -> Self {
+    pub fn new(from_phase: WorkflowPhase, to_phase: WorkflowPhase, reason: String) -> Self {
         PhaseTransition {
             from_phase,
             to_phase,
@@ -135,11 +131,7 @@ pub struct WorkflowState {
 
 impl WorkflowState {
     /// Create a new workflow state
-    pub fn new(
-        workflow_id: WorkflowId,
-        project_name: String,
-        initiated_by: String,
-    ) -> Self {
+    pub fn new(workflow_id: WorkflowId, project_name: String, initiated_by: String) -> Self {
         let now = Utc::now();
         WorkflowState {
             workflow_id,
@@ -157,11 +149,7 @@ impl WorkflowState {
     }
 
     /// Transition to next phase
-    pub fn transition_to(
-        &mut self,
-        next_phase: WorkflowPhase,
-        reason: String,
-    ) -> PhaseTransition {
+    pub fn transition_to(&mut self, next_phase: WorkflowPhase, reason: String) -> PhaseTransition {
         let transition = PhaseTransition::new(self.current_phase, next_phase, reason);
         self.phase_history.push(transition.clone());
         self.current_phase = next_phase;

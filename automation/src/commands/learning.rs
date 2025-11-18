@@ -10,12 +10,11 @@
 /// - Requirement 38: Workspace Evolution Mode
 /// - Requirement 64: CLI Command Specification
 /// - Requirement 70: Research-First Implementation
-
 use anyhow::{anyhow, Result};
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::PathBuf;
-use chrono::{DateTime, Utc};
 
 /// Learning session data structure
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -126,31 +125,33 @@ pub struct AppliedChange {
 /// * `Result<()>` - Success or error
 pub async fn learn(workspace_type: Option<String>, dry_run: bool) -> Result<()> {
     println!("Starting workspace learning analysis...");
-    
+
     // Validate workspace exists
     let workspace_dir = PathBuf::from(".");
     if !workspace_dir.join(".kiro").exists() {
-        return Err(anyhow!("Workspace not initialized. Run 'wst workspace init' first."));
+        return Err(anyhow!(
+            "Workspace not initialized. Run 'wst workspace init' first."
+        ));
     }
-    
+
     // Determine workspace type
     let ws_type = workspace_type.unwrap_or_else(|| "personal".to_string());
     println!("  Workspace type: {}", ws_type);
-    
+
     // Create learning session
     let session_id = format!("learn-{}", chrono::Local::now().format("%Y%m%d-%H%M%S"));
     println!("  Session ID: {}", session_id);
-    
+
     // Scan projects for patterns
     println!("\nPhase 1: Analyzing projects...");
     let patterns = analyze_projects(&ws_type)?;
     println!("  Found {} pattern types", patterns.len());
-    
+
     // Propose improvements
     println!("\nPhase 2: Proposing improvements...");
     let improvements = propose_improvements(&patterns)?;
     println!("  Proposed {} improvements", improvements.len());
-    
+
     // Create learning session
     let session = LearningSession {
         id: session_id.clone(),
@@ -162,26 +163,26 @@ pub async fn learn(workspace_type: Option<String>, dry_run: bool) -> Result<()> 
         applied_changes: vec![],
         status: SessionStatus::PendingApproval,
     };
-    
+
     // Save learning session
     let sessions_dir = PathBuf::from(".kiro/learning");
     fs::create_dir_all(&sessions_dir)?;
     let session_file = sessions_dir.join(format!("{}.json", session_id));
     let session_json = serde_json::to_string_pretty(&session)?;
     fs::write(&session_file, session_json)?;
-    
+
     println!("\n✓ Learning analysis complete");
     println!("  Session saved to: {}", session_file.display());
-    
+
     if dry_run {
         println!("\n(Dry run mode - no changes applied)");
     }
-    
+
     println!("\nNext steps:");
     println!("1. Review proposals: wst learn review {}", session_id);
     println!("2. Approve improvements: wst learn approve {}", session_id);
     println!("3. Apply changes: wst learn apply {}", session_id);
-    
+
     Ok(())
 }
 
@@ -198,40 +199,49 @@ pub async fn learn(workspace_type: Option<String>, dry_run: bool) -> Result<()> 
 /// * `Result<()>` - Success or error
 pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
     println!("Reviewing learning session: {}", session_id);
-    
+
     // Load learning session
     let session_file = PathBuf::from(".kiro/learning").join(format!("{}.json", session_id));
     if !session_file.exists() {
         return Err(anyhow!("Learning session not found: {}", session_id));
     }
-    
+
     let session_json = fs::read_to_string(&session_file)?;
     let session: LearningSession = serde_json::from_str(&session_json)?;
-    
+
     // Display patterns
     println!("\n=== PATTERNS DISCOVERED ===");
     for pattern in &session.patterns_discovered {
-        println!("\n  Pattern: {} ({})", pattern.pattern_name, pattern.pattern_type);
+        println!(
+            "\n  Pattern: {} ({})",
+            pattern.pattern_name, pattern.pattern_type
+        );
         println!("    Frequency: {:.1}%", pattern.frequency * 100.0);
         println!("    Projects: {}", pattern.projects.join(", "));
         if detailed {
             println!("    Example: {}", pattern.example);
         }
     }
-    
+
     // Display improvements
     println!("\n=== IMPROVEMENTS PROPOSED ===");
     for improvement in &session.improvements_proposed {
-        println!("\n  Improvement: {} ({})", improvement.improvement_id, improvement.improvement_type);
+        println!(
+            "\n  Improvement: {} ({})",
+            improvement.improvement_id, improvement.improvement_type
+        );
         println!("    Target: {}", improvement.target);
         println!("    Change: {}", improvement.change);
         println!("    Confidence: {:.1}%", improvement.confidence * 100.0);
         println!("    Impact: {}", improvement.impact);
         if detailed {
-            println!("    Affected projects: {}", improvement.affected_projects.join(", "));
+            println!(
+                "    Affected projects: {}",
+                improvement.affected_projects.join(", ")
+            );
         }
     }
-    
+
     // Display approvals
     if !session.approvals.is_empty() {
         println!("\n=== APPROVALS ===");
@@ -244,12 +254,12 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
             }
         }
     }
-    
+
     println!("\nSession status: {:?}", session.status);
     println!("\nNext steps:");
     println!("1. Approve improvements: wst learn approve {}", session_id);
     println!("2. Apply changes: wst learn apply {}", session_id);
-    
+
     Ok(())
 }
 
@@ -265,25 +275,35 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
 ///
 /// # Returns
 /// * `Result<()>` - Success or error
-pub async fn learn_approve(session_id: &str, _improvements: Vec<String>, force: bool) -> Result<()> {
-    println!("Approving learning improvements for session: {}", session_id);
-    
+pub async fn learn_approve(
+    session_id: &str,
+    _improvements: Vec<String>,
+    force: bool,
+) -> Result<()> {
+    println!(
+        "Approving learning improvements for session: {}",
+        session_id
+    );
+
     // Load learning session
     let session_file = PathBuf::from(".kiro/learning").join(format!("{}.json", session_id));
     if !session_file.exists() {
         return Err(anyhow!("Learning session not found: {}", session_id));
     }
-    
+
     let session_json = fs::read_to_string(&session_file)?;
     let mut session: LearningSession = serde_json::from_str(&session_json)?;
-    
+
     // Request confirmation if not forced
     if !force {
-        println!("This will approve {} improvements", session.improvements_proposed.len());
+        println!(
+            "This will approve {} improvements",
+            session.improvements_proposed.len()
+        );
         println!("Continue? (yes/no)");
         // In a real implementation, this would use dialoguer for interactive input
     }
-    
+
     // Record approvals
     let username = std::env::var("USER").unwrap_or_else(|_| "unknown".to_string());
     for improvement in &session.improvements_proposed {
@@ -295,21 +315,21 @@ pub async fn learn_approve(session_id: &str, _improvements: Vec<String>, force: 
         };
         session.approvals.push(approval);
     }
-    
+
     // Update session status
     session.status = SessionStatus::Approved;
-    
+
     // Save updated session
     let session_json = serde_json::to_string_pretty(&session)?;
     fs::write(&session_file, session_json)?;
-    
+
     println!("✓ Improvements approved");
     println!("  Session: {}", session_id);
     println!("  Approvals recorded: {}", session.approvals.len());
-    
+
     println!("\nNext steps:");
     println!("1. Apply changes: wst learn apply {}", session_id);
-    
+
     Ok(())
 }
 
@@ -326,33 +346,42 @@ pub async fn learn_approve(session_id: &str, _improvements: Vec<String>, force: 
 /// * `Result<()>` - Success or error
 pub async fn learn_apply(session_id: &str, force: bool) -> Result<()> {
     println!("Applying learning improvements for session: {}", session_id);
-    
+
     // Load learning session
     let session_file = PathBuf::from(".kiro/learning").join(format!("{}.json", session_id));
     if !session_file.exists() {
         return Err(anyhow!("Learning session not found: {}", session_id));
     }
-    
+
     let session_json = fs::read_to_string(&session_file)?;
     let mut session: LearningSession = serde_json::from_str(&session_json)?;
-    
+
     // Check if approved
     if session.status != SessionStatus::Approved {
-        return Err(anyhow!("Session not approved. Status: {:?}", session.status));
+        return Err(anyhow!(
+            "Session not approved. Status: {:?}",
+            session.status
+        ));
     }
-    
+
     // Request confirmation if not forced
     if !force {
-        println!("This will apply {} improvements", session.improvements_proposed.len());
+        println!(
+            "This will apply {} improvements",
+            session.improvements_proposed.len()
+        );
         println!("Continue? (yes/no)");
         // In a real implementation, this would use dialoguer for interactive input
     }
-    
+
     // Apply improvements
     println!("\nApplying improvements...");
     for improvement in &session.improvements_proposed {
-        println!("  Applying: {} ({})", improvement.improvement_id, improvement.improvement_type);
-        
+        println!(
+            "  Applying: {} ({})",
+            improvement.improvement_id, improvement.improvement_type
+        );
+
         // Create applied change record
         let applied_change = AppliedChange {
             improvement_id: improvement.improvement_id.clone(),
@@ -362,22 +391,22 @@ pub async fn learn_apply(session_id: &str, force: bool) -> Result<()> {
         };
         session.applied_changes.push(applied_change);
     }
-    
+
     // Update session status
     session.status = SessionStatus::Applied;
-    
+
     // Save updated session
     let session_json = serde_json::to_string_pretty(&session)?;
     fs::write(&session_file, session_json)?;
-    
+
     println!("\n✓ Improvements applied");
     println!("  Session: {}", session_id);
     println!("  Changes applied: {}", session.applied_changes.len());
-    
+
     println!("\nNext steps:");
     println!("1. View history: wst learn history");
     println!("2. Regenerate code: wst generate <project>");
-    
+
     Ok(())
 }
 
@@ -394,40 +423,46 @@ pub async fn learn_apply(session_id: &str, force: bool) -> Result<()> {
 /// * `Result<()>` - Success or error
 pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()> {
     println!("Learning history:\n");
-    
+
     // Load all learning sessions
     let sessions_dir = PathBuf::from(".kiro/learning");
     if !sessions_dir.exists() {
         println!("No learning sessions found");
         return Ok(());
     }
-    
+
     let entries = fs::read_dir(&sessions_dir)?;
     let mut sessions: Vec<(String, LearningSession)> = vec![];
-    
+
     for entry in entries {
         let entry = entry?;
         let path = entry.path();
         if path.extension().map_or(false, |ext| ext == "json") {
             let session_json = fs::read_to_string(&path)?;
             if let Ok(session) = serde_json::from_str::<LearningSession>(&session_json) {
-                sessions.push((path.file_stem().unwrap().to_string_lossy().to_string(), session));
+                sessions.push((
+                    path.file_stem().unwrap().to_string_lossy().to_string(),
+                    session,
+                ));
             }
         }
     }
-    
+
     // Sort by timestamp (newest first)
     sessions.sort_by(|a, b| b.1.timestamp.cmp(&a.1.timestamp));
-    
+
     // Display sessions
     for (session_id, session) in sessions {
         // Apply filter if specified
         if let Some(ref f) = filter {
-            if !format!("{:?}", session.status).to_lowercase().contains(&f.to_lowercase()) {
+            if !format!("{:?}", session.status)
+                .to_lowercase()
+                .contains(&f.to_lowercase())
+            {
                 continue;
             }
         }
-        
+
         println!("Session: {}", session_id);
         println!("  Timestamp: {}", session.timestamp);
         println!("  Status: {:?}", session.status);
@@ -436,19 +471,25 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
         println!("  Improvements: {}", session.improvements_proposed.len());
         println!("  Approvals: {}", session.approvals.len());
         println!("  Applied: {}", session.applied_changes.len());
-        
+
         if detailed {
             println!("  Details:");
             for pattern in &session.patterns_discovered {
-                println!("    - Pattern: {} ({})", pattern.pattern_name, pattern.pattern_type);
+                println!(
+                    "    - Pattern: {} ({})",
+                    pattern.pattern_name, pattern.pattern_type
+                );
             }
             for improvement in &session.improvements_proposed {
-                println!("    - Improvement: {} ({})", improvement.improvement_id, improvement.improvement_type);
+                println!(
+                    "    - Improvement: {} ({})",
+                    improvement.improvement_id, improvement.improvement_type
+                );
             }
         }
         println!();
     }
-    
+
     Ok(())
 }
 
@@ -463,16 +504,16 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
 /// * `Result<Vec<DiscoveredPattern>>` - Discovered patterns
 fn analyze_projects(_workspace_type: &str) -> Result<Vec<DiscoveredPattern>> {
     let mut patterns = vec![];
-    
+
     // Scan projects directory
     let projects_dir = PathBuf::from("projects");
     if !projects_dir.exists() {
         return Ok(patterns);
     }
-    
+
     let entries = fs::read_dir(&projects_dir)?;
     let mut project_count = 0;
-    
+
     for entry in entries {
         let entry = entry?;
         let path = entry.path();
@@ -480,7 +521,7 @@ fn analyze_projects(_workspace_type: &str) -> Result<Vec<DiscoveredPattern>> {
             project_count += 1;
         }
     }
-    
+
     // Create sample patterns (in real implementation, would analyze actual code)
     if project_count > 0 {
         patterns.push(DiscoveredPattern {
@@ -490,15 +531,19 @@ fn analyze_projects(_workspace_type: &str) -> Result<Vec<DiscoveredPattern>> {
             projects: vec!["project-1".to_string(), "project-2".to_string()],
             example: "User, Order, Product entities use PascalCase".to_string(),
         });
-        
+
         patterns.push(DiscoveredPattern {
             pattern_type: "architectural".to_string(),
             pattern_name: "layered_architecture".to_string(),
             frequency: 0.90,
-            projects: vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+            projects: vec![
+                "project-1".to_string(),
+                "project-2".to_string(),
+                "project-3".to_string(),
+            ],
             example: "Projects use controller/service/repository layers".to_string(),
         });
-        
+
         patterns.push(DiscoveredPattern {
             pattern_type: "code".to_string(),
             pattern_name: "error_handling".to_string(),
@@ -507,7 +552,7 @@ fn analyze_projects(_workspace_type: &str) -> Result<Vec<DiscoveredPattern>> {
             example: "Try-catch blocks with custom error types".to_string(),
         });
     }
-    
+
     Ok(patterns)
 }
 
@@ -522,30 +567,34 @@ fn analyze_projects(_workspace_type: &str) -> Result<Vec<DiscoveredPattern>> {
 /// * `Result<Vec<ProposedImprovement>>` - Proposed improvements
 fn propose_improvements(patterns: &[DiscoveredPattern]) -> Result<Vec<ProposedImprovement>> {
     let mut improvements = vec![];
-    
+
     for pattern in patterns {
         if pattern.frequency > 0.80 {
-            let improvement_id = format!("imp-{}", uuid::Uuid::new_v4().to_string()[0..8].to_string());
-            
+            let improvement_id =
+                format!("imp-{}", uuid::Uuid::new_v4().to_string()[0..8].to_string());
+
             improvements.push(ProposedImprovement {
                 improvement_id,
                 improvement_type: "template".to_string(),
                 target: format!("{}_template", pattern.pattern_name),
-                change: format!("Update template to enforce {} pattern", pattern.pattern_name),
+                change: format!(
+                    "Update template to enforce {} pattern",
+                    pattern.pattern_name
+                ),
                 impact: "High - affects all future generations".to_string(),
                 confidence: pattern.frequency,
                 affected_projects: pattern.projects.clone(),
             });
         }
     }
-    
+
     Ok(improvements)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    
+
     #[test]
     fn test_learning_session_creation() {
         let session = LearningSession {
@@ -558,12 +607,12 @@ mod tests {
             applied_changes: vec![],
             status: SessionStatus::PendingApproval,
         };
-        
+
         assert_eq!(session.id, "test-session");
         assert_eq!(session.workspace_type, "personal");
         assert_eq!(session.status, SessionStatus::PendingApproval);
     }
-    
+
     #[test]
     fn test_session_status_transitions() {
         let mut session = LearningSession {
@@ -576,12 +625,12 @@ mod tests {
             applied_changes: vec![],
             status: SessionStatus::PendingApproval,
         };
-        
+
         assert_eq!(session.status, SessionStatus::PendingApproval);
-        
+
         session.status = SessionStatus::Approved;
         assert_eq!(session.status, SessionStatus::Approved);
-        
+
         session.status = SessionStatus::Applied;
         assert_eq!(session.status, SessionStatus::Applied);
     }

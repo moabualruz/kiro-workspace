@@ -82,7 +82,7 @@ impl Default for SandboxConfig {
                 "env".to_string(),
                 "secret".to_string(),
             ],
-            max_file_size: 1024 * 1024, // 1 MB
+            max_file_size: 1024 * 1024,         // 1 MB
             max_context_size: 10 * 1024 * 1024, // 10 MB
             allow_network: false,
             allow_filesystem: false,
@@ -213,7 +213,12 @@ impl Mode2Sandbox {
         // Check if file is in forbidden directories
         for forbidden_dir in &self.config.forbidden_directories {
             if file_path.starts_with(forbidden_dir) {
-                self.log_audit("access_file", file_path.to_string_lossy().as_ref(), false, Some("File in forbidden directory"));
+                self.log_audit(
+                    "access_file",
+                    file_path.to_string_lossy().as_ref(),
+                    false,
+                    Some("File in forbidden directory"),
+                );
                 return Ok(false);
             }
         }
@@ -228,7 +233,12 @@ impl Mode2Sandbox {
         }
 
         if !in_allowed_dir {
-            self.log_audit("access_file", file_path.to_string_lossy().as_ref(), false, Some("File not in allowed directory"));
+            self.log_audit(
+                "access_file",
+                file_path.to_string_lossy().as_ref(),
+                false,
+                Some("File not in allowed directory"),
+            );
             return Ok(false);
         }
 
@@ -237,17 +247,34 @@ impl Mode2Sandbox {
             let ext_str = ext.to_string_lossy().to_string();
 
             if self.config.forbidden_extensions.contains(&ext_str) {
-                self.log_audit("access_file", file_path.to_string_lossy().as_ref(), false, Some("File extension forbidden"));
+                self.log_audit(
+                    "access_file",
+                    file_path.to_string_lossy().as_ref(),
+                    false,
+                    Some("File extension forbidden"),
+                );
                 return Ok(false);
             }
 
-            if !self.config.allowed_extensions.is_empty() && !self.config.allowed_extensions.contains(&ext_str) {
-                self.log_audit("access_file", file_path.to_string_lossy().as_ref(), false, Some("File extension not allowed"));
+            if !self.config.allowed_extensions.is_empty()
+                && !self.config.allowed_extensions.contains(&ext_str)
+            {
+                self.log_audit(
+                    "access_file",
+                    file_path.to_string_lossy().as_ref(),
+                    false,
+                    Some("File extension not allowed"),
+                );
                 return Ok(false);
             }
         }
 
-        self.log_audit("access_file", file_path.to_string_lossy().as_ref(), true, None);
+        self.log_audit(
+            "access_file",
+            file_path.to_string_lossy().as_ref(),
+            true,
+            None,
+        );
         Ok(true)
     }
 
@@ -269,7 +296,12 @@ impl Mode2Sandbox {
         let forbidden = self.context.forbidden_operations.contains(operation);
 
         if forbidden {
-            self.log_audit("perform_operation", operation, false, Some("Operation forbidden"));
+            self.log_audit(
+                "perform_operation",
+                operation,
+                false,
+                Some("Operation forbidden"),
+            );
             return Ok(false);
         }
 
@@ -279,7 +311,12 @@ impl Mode2Sandbox {
         }
 
         // Default deny
-        self.log_audit("perform_operation", operation, false, Some("Operation not allowed"));
+        self.log_audit(
+            "perform_operation",
+            operation,
+            false,
+            Some("Operation not allowed"),
+        );
         Ok(false)
     }
 
@@ -355,7 +392,13 @@ impl Mode2Sandbox {
     }
 
     /// Log an audit entry
-    fn log_audit(&mut self, operation: &str, resource: &str, allowed: bool, denial_reason: Option<&str>) {
+    fn log_audit(
+        &mut self,
+        operation: &str,
+        resource: &str,
+        allowed: bool,
+        denial_reason: Option<&str>,
+    ) {
         let entry = AuditEntry {
             operation: operation.to_string(),
             resource: resource.to_string(),

@@ -1,8 +1,8 @@
+use super::hybrid_mode::{FeatureOptIn, MigrationLevel};
+use crate::core::error::CoreError;
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use chrono::{DateTime, Utc};
-use crate::core::error::CoreError;
-use super::hybrid_mode::{MigrationLevel, FeatureOptIn};
 
 /// Migration step definition
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -171,128 +171,120 @@ impl MigrationOrchestrator {
         self.add_migration_steps(
             MigrationLevel::Unmanaged,
             MigrationLevel::Metadata,
-            vec![
-                MigrationStep {
-                    id: "init-metadata".to_string(),
-                    name: "Initialize Metadata".to_string(),
-                    description: "Create project metadata structure".to_string(),
-                    from_level: MigrationLevel::Unmanaged,
-                    to_level: MigrationLevel::Metadata,
-                    actions: vec![
-                        MigrationAction {
-                            action_type: "create_metadata_file".to_string(),
-                            description: "Create project metadata file".to_string(),
-                            parameters: HashMap::new(),
-                        },
-                        MigrationAction {
-                            action_type: "scan_project".to_string(),
-                            description: "Scan project structure".to_string(),
-                            parameters: HashMap::new(),
-                        },
-                    ],
-                    validations: vec!["metadata_file_exists".to_string()],
-                    estimated_duration: 30,
-                },
-            ],
+            vec![MigrationStep {
+                id: "init-metadata".to_string(),
+                name: "Initialize Metadata".to_string(),
+                description: "Create project metadata structure".to_string(),
+                from_level: MigrationLevel::Unmanaged,
+                to_level: MigrationLevel::Metadata,
+                actions: vec![
+                    MigrationAction {
+                        action_type: "create_metadata_file".to_string(),
+                        description: "Create project metadata file".to_string(),
+                        parameters: HashMap::new(),
+                    },
+                    MigrationAction {
+                        action_type: "scan_project".to_string(),
+                        description: "Scan project structure".to_string(),
+                        parameters: HashMap::new(),
+                    },
+                ],
+                validations: vec!["metadata_file_exists".to_string()],
+                estimated_duration: 30,
+            }],
         );
 
         // Metadata -> Generation
         self.add_migration_steps(
             MigrationLevel::Metadata,
             MigrationLevel::Generation,
-            vec![
-                MigrationStep {
-                    id: "enable-generation".to_string(),
-                    name: "Enable Code Generation".to_string(),
-                    description: "Enable code generation features".to_string(),
-                    from_level: MigrationLevel::Metadata,
-                    to_level: MigrationLevel::Generation,
-                    actions: vec![
-                        MigrationAction {
-                            action_type: "enable_feature".to_string(),
-                            description: "Enable code generation".to_string(),
-                            parameters: {
-                                let mut params = HashMap::new();
-                                params.insert("feature".to_string(), "code_generation".to_string());
-                                params
-                            },
+            vec![MigrationStep {
+                id: "enable-generation".to_string(),
+                name: "Enable Code Generation".to_string(),
+                description: "Enable code generation features".to_string(),
+                from_level: MigrationLevel::Metadata,
+                to_level: MigrationLevel::Generation,
+                actions: vec![
+                    MigrationAction {
+                        action_type: "enable_feature".to_string(),
+                        description: "Enable code generation".to_string(),
+                        parameters: {
+                            let mut params = HashMap::new();
+                            params.insert("feature".to_string(), "code_generation".to_string());
+                            params
                         },
-                        MigrationAction {
-                            action_type: "setup_templates".to_string(),
-                            description: "Set up project templates".to_string(),
-                            parameters: HashMap::new(),
-                        },
-                    ],
-                    validations: vec!["generation_enabled".to_string()],
-                    estimated_duration: 45,
-                },
-            ],
+                    },
+                    MigrationAction {
+                        action_type: "setup_templates".to_string(),
+                        description: "Set up project templates".to_string(),
+                        parameters: HashMap::new(),
+                    },
+                ],
+                validations: vec!["generation_enabled".to_string()],
+                estimated_duration: 45,
+            }],
         );
 
         // Generation -> Automation
         self.add_migration_steps(
             MigrationLevel::Generation,
             MigrationLevel::Automation,
-            vec![
-                MigrationStep {
-                    id: "enable-automation".to_string(),
-                    name: "Enable Automated Workflows".to_string(),
-                    description: "Enable automated workflow features".to_string(),
-                    from_level: MigrationLevel::Generation,
-                    to_level: MigrationLevel::Automation,
-                    actions: vec![
-                        MigrationAction {
-                            action_type: "enable_feature".to_string(),
-                            description: "Enable automated workflows".to_string(),
-                            parameters: {
-                                let mut params = HashMap::new();
-                                params.insert("feature".to_string(), "automated_workflows".to_string());
-                                params
-                            },
+            vec![MigrationStep {
+                id: "enable-automation".to_string(),
+                name: "Enable Automated Workflows".to_string(),
+                description: "Enable automated workflow features".to_string(),
+                from_level: MigrationLevel::Generation,
+                to_level: MigrationLevel::Automation,
+                actions: vec![
+                    MigrationAction {
+                        action_type: "enable_feature".to_string(),
+                        description: "Enable automated workflows".to_string(),
+                        parameters: {
+                            let mut params = HashMap::new();
+                            params.insert("feature".to_string(), "automated_workflows".to_string());
+                            params
                         },
-                        MigrationAction {
-                            action_type: "setup_approvals".to_string(),
-                            description: "Set up approval checkpoints".to_string(),
-                            parameters: HashMap::new(),
-                        },
-                    ],
-                    validations: vec!["automation_enabled".to_string()],
-                    estimated_duration: 60,
-                },
-            ],
+                    },
+                    MigrationAction {
+                        action_type: "setup_approvals".to_string(),
+                        description: "Set up approval checkpoints".to_string(),
+                        parameters: HashMap::new(),
+                    },
+                ],
+                validations: vec!["automation_enabled".to_string()],
+                estimated_duration: 60,
+            }],
         );
 
         // Automation -> Full
         self.add_migration_steps(
             MigrationLevel::Automation,
             MigrationLevel::Full,
-            vec![
-                MigrationStep {
-                    id: "enable-learning".to_string(),
-                    name: "Enable Workspace Learning".to_string(),
-                    description: "Enable workspace learning and evolution".to_string(),
-                    from_level: MigrationLevel::Automation,
-                    to_level: MigrationLevel::Full,
-                    actions: vec![
-                        MigrationAction {
-                            action_type: "enable_feature".to_string(),
-                            description: "Enable workspace learning".to_string(),
-                            parameters: {
-                                let mut params = HashMap::new();
-                                params.insert("feature".to_string(), "workspace_learning".to_string());
-                                params
-                            },
+            vec![MigrationStep {
+                id: "enable-learning".to_string(),
+                name: "Enable Workspace Learning".to_string(),
+                description: "Enable workspace learning and evolution".to_string(),
+                from_level: MigrationLevel::Automation,
+                to_level: MigrationLevel::Full,
+                actions: vec![
+                    MigrationAction {
+                        action_type: "enable_feature".to_string(),
+                        description: "Enable workspace learning".to_string(),
+                        parameters: {
+                            let mut params = HashMap::new();
+                            params.insert("feature".to_string(), "workspace_learning".to_string());
+                            params
                         },
-                        MigrationAction {
-                            action_type: "initialize_learning".to_string(),
-                            description: "Initialize learning system".to_string(),
-                            parameters: HashMap::new(),
-                        },
-                    ],
-                    validations: vec!["learning_enabled".to_string()],
-                    estimated_duration: 90,
-                },
-            ],
+                    },
+                    MigrationAction {
+                        action_type: "initialize_learning".to_string(),
+                        description: "Initialize learning system".to_string(),
+                        parameters: HashMap::new(),
+                    },
+                ],
+                validations: vec!["learning_enabled".to_string()],
+                estimated_duration: 90,
+            }],
         );
     }
 
@@ -312,12 +304,9 @@ impl MigrationOrchestrator {
         from: MigrationLevel,
         to: MigrationLevel,
     ) -> Result<Vec<MigrationStep>, CoreError> {
-        self.steps
-            .get(&(from, to))
-            .cloned()
-            .ok_or_else(|| CoreError::ValidationFailed(
-                format!("No migration path from {} to {}", from, to)
-            ))
+        self.steps.get(&(from, to)).cloned().ok_or_else(|| {
+            CoreError::ValidationFailed(format!("No migration path from {} to {}", from, to))
+        })
     }
 
     /// Start migration for a project
@@ -344,11 +333,7 @@ impl MigrationOrchestrator {
     }
 
     /// Complete migration step
-    pub fn complete_step(
-        &mut self,
-        project_name: &str,
-        step_id: String,
-    ) -> Result<(), CoreError> {
+    pub fn complete_step(&mut self, project_name: &str, step_id: String) -> Result<(), CoreError> {
         if let Some(record) = self.records.get_mut(project_name) {
             record.mark_step_completed(step_id);
             Ok(())

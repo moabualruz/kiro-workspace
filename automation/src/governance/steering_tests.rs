@@ -3,11 +3,11 @@
 #[cfg(test)]
 mod tests {
     use crate::governance::steering::*;
-    use crate::governance::steering_loader::SteeringRuleLoader;
     use crate::governance::steering_engine::SteeringRuleEngine;
+    use crate::governance::steering_loader::SteeringRuleLoader;
+    use chrono::Utc;
     use std::path::PathBuf;
     use std::sync::Arc;
-    use chrono::Utc;
 
     fn create_test_rule(id: &str, title: &str, inclusion: InclusionStrategy) -> SteeringRule {
         SteeringRule {
@@ -32,7 +32,7 @@ mod tests {
     #[test]
     fn test_steering_rule_creation() {
         let rule = create_test_rule("test-1", "Test Rule", InclusionStrategy::Always);
-        
+
         assert_eq!(rule.id, "test-1");
         assert_eq!(rule.title, "Test Rule");
         assert_eq!(rule.version, "1.0.0");
@@ -49,7 +49,7 @@ mod tests {
     #[test]
     fn test_inclusion_strategy_file_match() {
         let strategy = InclusionStrategy::FileMatch("*.ts".to_string());
-        
+
         match strategy {
             InclusionStrategy::FileMatch(pattern) => {
                 assert_eq!(pattern, "*.ts");
@@ -61,7 +61,7 @@ mod tests {
     #[test]
     fn test_inclusion_strategy_language() {
         let strategy = InclusionStrategy::Language("typescript".to_string());
-        
+
         match strategy {
             InclusionStrategy::Language(lang) => {
                 assert_eq!(lang, "typescript");
@@ -73,7 +73,7 @@ mod tests {
     #[test]
     fn test_inclusion_strategy_framework() {
         let strategy = InclusionStrategy::Framework("nestjs".to_string());
-        
+
         match strategy {
             InclusionStrategy::Framework(fw) => {
                 assert_eq!(fw, "nestjs");
@@ -85,7 +85,7 @@ mod tests {
     #[test]
     fn test_inclusion_strategy_phase() {
         let strategy = InclusionStrategy::Phase("generation".to_string());
-        
+
         match strategy {
             InclusionStrategy::Phase(phase) => {
                 assert_eq!(phase, "generation");
@@ -97,7 +97,7 @@ mod tests {
     #[test]
     fn test_inclusion_strategy_operation() {
         let strategy = InclusionStrategy::Operation("create_entity".to_string());
-        
+
         match strategy {
             InclusionStrategy::Operation(op) => {
                 assert_eq!(op, "create_entity");
@@ -162,19 +162,20 @@ mod tests {
         };
 
         assert_eq!(conflict.rule_ids.len(), 2);
-        assert_eq!(conflict.conflict_type, SteeringRuleConflictType::Overlapping);
+        assert_eq!(
+            conflict.conflict_type,
+            SteeringRuleConflictType::Overlapping
+        );
         assert_eq!(conflict.severity, SteeringRuleConflictSeverity::Warning);
     }
 
     #[test]
     fn test_merged_steering_rules_creation() {
-        let sections = vec![
-            SteeringRuleSection {
-                title: "Section 1".to_string(),
-                content: "Content 1".to_string(),
-                source_rules: vec!["rule-1".to_string()],
-            },
-        ];
+        let sections = vec![SteeringRuleSection {
+            title: "Section 1".to_string(),
+            content: "Content 1".to_string(),
+            source_rules: vec!["rule-1".to_string()],
+        }];
 
         let merged = MergedSteeringRules {
             content: "# Merged".to_string(),
@@ -208,7 +209,10 @@ mod tests {
         assert_eq!(error.to_string(), "Steering rule not found: test-rule");
 
         let error = SteeringRuleError::InvalidFormat("bad format".to_string());
-        assert_eq!(error.to_string(), "Invalid steering rule format: bad format");
+        assert_eq!(
+            error.to_string(),
+            "Invalid steering rule format: bad format"
+        );
 
         let error = SteeringRuleError::FileError("file not found".to_string());
         assert_eq!(error.to_string(), "File error: file not found");
@@ -224,9 +228,13 @@ mod tests {
     fn test_steering_rule_engine_creation() {
         let loader = Arc::new(SteeringRuleLoader::new(PathBuf::from("/tmp")));
         let engine = SteeringRuleEngine::new(loader);
-        
+
         // Engine should be created successfully
-        let rules = vec![create_test_rule("rule-1", "Rule 1", InclusionStrategy::Always)];
+        let rules = vec![create_test_rule(
+            "rule-1",
+            "Rule 1",
+            InclusionStrategy::Always,
+        )];
         let merged = engine.merge_rules(&rules).unwrap();
         assert!(!merged.content.is_empty());
     }
@@ -243,7 +251,7 @@ mod tests {
         ];
 
         let merged = engine.merge_rules(&rules).unwrap();
-        
+
         assert!(merged.content.contains("Rule 1"));
         assert!(merged.content.contains("Rule 2"));
         assert!(merged.content.contains("Rule 3"));
@@ -261,7 +269,7 @@ mod tests {
         ];
 
         let formatted = engine.format_for_ai(&rules).unwrap();
-        
+
         assert!(formatted.contains("# Steering Rules"));
         assert!(formatted.contains("Rule 1"));
         assert!(formatted.contains("Rule 2"));
@@ -279,7 +287,7 @@ mod tests {
         rule.migration_path = Some("new-rule".to_string());
 
         let formatted = engine.format_for_ai(&[rule]).unwrap();
-        
+
         assert!(formatted.contains("DEPRECATED"));
         assert!(formatted.contains("new-rule"));
     }
@@ -348,9 +356,11 @@ mod tests {
         ];
 
         let conflicts = engine.detect_conflicts(&rules).unwrap();
-        
+
         // Both rules have the same inclusion strategy, so they should be detected as overlapping
-        let overlapping = conflicts.iter().find(|c| c.conflict_type == SteeringRuleConflictType::Overlapping);
+        let overlapping = conflicts
+            .iter()
+            .find(|c| c.conflict_type == SteeringRuleConflictType::Overlapping);
         assert!(overlapping.is_some());
     }
 
@@ -363,8 +373,10 @@ mod tests {
         rule.deprecated = true;
 
         let conflicts = engine.detect_conflicts(&[rule]).unwrap();
-        
-        let deprecated = conflicts.iter().find(|c| c.conflict_type == SteeringRuleConflictType::PrecedenceConflict);
+
+        let deprecated = conflicts
+            .iter()
+            .find(|c| c.conflict_type == SteeringRuleConflictType::PrecedenceConflict);
         assert!(deprecated.is_some());
     }
 
@@ -376,7 +388,7 @@ mod tests {
         assert!(engine.is_valid_semver("1.0.0"));
         assert!(engine.is_valid_semver("0.0.1"));
         assert!(engine.is_valid_semver("10.20.30"));
-        
+
         assert!(!engine.is_valid_semver("1.0"));
         assert!(!engine.is_valid_semver("1.0.0.0"));
         assert!(!engine.is_valid_semver("invalid"));
@@ -434,10 +446,15 @@ mod tests {
     #[test]
     fn test_steering_rule_with_metadata() {
         let mut rule = create_test_rule("rule-1", "Rule 1", InclusionStrategy::Always);
-        rule.metadata.insert("language".to_string(), "typescript".to_string());
-        rule.metadata.insert("framework".to_string(), "nestjs".to_string());
+        rule.metadata
+            .insert("language".to_string(), "typescript".to_string());
+        rule.metadata
+            .insert("framework".to_string(), "nestjs".to_string());
 
-        assert_eq!(rule.metadata.get("language"), Some(&"typescript".to_string()));
+        assert_eq!(
+            rule.metadata.get("language"),
+            Some(&"typescript".to_string())
+        );
         assert_eq!(rule.metadata.get("framework"), Some(&"nestjs".to_string()));
     }
 

@@ -34,17 +34,11 @@ impl NamespaceGenerator {
                 format!("personal.{}", project_name)
             }
             WorkspaceType::Commercial => {
-                let org = self
-                    .org_or_community
-                    .as_deref()
-                    .unwrap_or("organization");
+                let org = self.org_or_community.as_deref().unwrap_or("organization");
                 format!("com.{}.{}", org, project_name)
             }
             WorkspaceType::OpenSource => {
-                let community = self
-                    .org_or_community
-                    .as_deref()
-                    .unwrap_or("community");
+                let community = self.org_or_community.as_deref().unwrap_or("community");
                 format!("org.{}.{}", community, project_name)
             }
         };
@@ -121,7 +115,10 @@ impl NamespaceValidator {
                 ));
             }
 
-            if !part.chars().all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-') {
+            if !part
+                .chars()
+                .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-')
+            {
                 return Err(crate::core::error::CoreError::InvalidNamespace(
                     format!(
                         "Namespace part '{}' contains invalid characters. Only lowercase, digits, and hyphens allowed",
@@ -132,9 +129,10 @@ impl NamespaceValidator {
 
             // Part cannot start or end with hyphen
             if part.starts_with('-') || part.ends_with('-') {
-                return Err(crate::core::error::CoreError::InvalidNamespace(
-                    format!("Namespace part '{}' cannot start or end with hyphen", part),
-                ));
+                return Err(crate::core::error::CoreError::InvalidNamespace(format!(
+                    "Namespace part '{}' cannot start or end with hyphen",
+                    part
+                )));
             }
         }
 
@@ -187,9 +185,10 @@ impl NamespaceValidator {
         Self::validate_format(namespace)?;
 
         if Self::is_reserved(namespace) {
-            return Err(crate::core::error::CoreError::InvalidNamespace(
-                format!("Namespace '{}' is reserved", namespace),
-            ));
+            return Err(crate::core::error::CoreError::InvalidNamespace(format!(
+                "Namespace '{}' is reserved",
+                namespace
+            )));
         }
 
         Ok(())
@@ -264,16 +263,18 @@ impl EnhancedNamespaceRegistry {
 
         // Check for collision
         if self.namespaces.contains_key(&ns) {
-            return Err(crate::core::error::CoreError::NamespaceCollision(
-                format!("Namespace '{}' is already registered", ns),
-            ));
+            return Err(crate::core::error::CoreError::NamespaceCollision(format!(
+                "Namespace '{}' is already registered",
+                ns
+            )));
         }
 
         // Check for partial collisions (parent/child relationships)
         if self.has_collision(&ns) {
-            return Err(crate::core::error::CoreError::NamespaceCollision(
-                format!("Namespace '{}' conflicts with existing namespaces", ns),
-            ));
+            return Err(crate::core::error::CoreError::NamespaceCollision(format!(
+                "Namespace '{}' conflicts with existing namespaces",
+                ns
+            )));
         }
 
         // Determine parent namespace
@@ -393,9 +394,10 @@ impl EnhancedNamespaceRegistry {
 
             Ok(())
         } else {
-            Err(crate::core::error::CoreError::NamespaceNotFound(
-                format!("Namespace '{}' not found", namespace),
-            ))
+            Err(crate::core::error::CoreError::NamespaceNotFound(format!(
+                "Namespace '{}' not found",
+                namespace
+            )))
         }
     }
 

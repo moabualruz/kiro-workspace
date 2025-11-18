@@ -1,5 +1,4 @@
 /// Migration error types
-
 use std::io;
 use std::path::PathBuf;
 
@@ -26,10 +25,7 @@ pub enum MigrationError {
     /// Serialization error
     SerializationError(String),
     /// Analysis confidence too low
-    LowConfidence {
-        confidence: f64,
-        threshold: f64,
-    },
+    LowConfidence { confidence: f64, threshold: f64 },
     /// Unsupported language
     UnsupportedLanguage(String),
     /// Generic error

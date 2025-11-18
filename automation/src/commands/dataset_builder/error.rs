@@ -255,9 +255,8 @@ mod tests {
 
     #[test]
     fn test_security_error() {
-        let security_error = DatasetBuilderError::SecurityError(
-            "Path traversal attempt detected".to_string()
-        );
+        let security_error =
+            DatasetBuilderError::SecurityError("Path traversal attempt detected".to_string());
         assert!(security_error.to_string().contains("Security violation"));
         assert!(security_error.to_string().contains("Path traversal"));
         assert_eq!(security_error.severity(), "critical");

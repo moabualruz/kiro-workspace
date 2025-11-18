@@ -51,7 +51,10 @@ async fn test_build_executor_build_with_timings() {
     );
 
     // Verify output contains build information
-    assert!(!build_result.output.is_empty(), "Build output should not be empty");
+    assert!(
+        !build_result.output.is_empty(),
+        "Build output should not be empty"
+    );
 }
 
 #[tokio::test]
@@ -91,7 +94,10 @@ async fn test_build_executor_metrics_collection() {
     let metrics = executor.finalize_metrics();
 
     // Verify metrics were collected
-    assert!(!metrics.rust_version.is_empty(), "Rust version should be recorded");
+    assert!(
+        !metrics.rust_version.is_empty(),
+        "Rust version should be recorded"
+    );
     assert!(
         metrics.build_duration_seconds >= 0.0,
         "Build duration should be recorded"
@@ -188,13 +194,22 @@ fn test_build_config_profiles() {
     // Test different build configuration profiles
 
     let dev_config = BuildConfig::for_development();
-    assert!(dev_config.incremental, "Dev config should use incremental compilation");
+    assert!(
+        dev_config.incremental,
+        "Dev config should use incremental compilation"
+    );
 
     let ci_config = BuildConfig::for_ci();
-    assert!(!ci_config.incremental, "CI config should not use incremental compilation");
+    assert!(
+        !ci_config.incremental,
+        "CI config should not use incremental compilation"
+    );
 
     let release_config = BuildConfig::for_release();
-    assert!(!release_config.incremental, "Release config should not use incremental compilation");
+    assert!(
+        !release_config.incremental,
+        "Release config should not use incremental compilation"
+    );
 }
 
 #[test]

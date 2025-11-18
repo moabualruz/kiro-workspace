@@ -138,8 +138,14 @@ impl PrivacyProtector {
     pub fn validate_metric(&self, metric: &Metric) -> TelemetryResult<()> {
         // Check for forbidden patterns
         let forbidden_patterns = vec![
-            "password", "secret", "key", "token", "credential",
-            "api_key", "private_key", "access_token",
+            "password",
+            "secret",
+            "key",
+            "token",
+            "credential",
+            "api_key",
+            "private_key",
+            "access_token",
         ];
 
         for (key, value) in &metric.tags {
@@ -148,9 +154,10 @@ impl PrivacyProtector {
 
             for pattern in &forbidden_patterns {
                 if key_lower.contains(pattern) || value_lower.contains(pattern) {
-                    return Err(TelemetryError::PrivacyError(
-                        format!("Forbidden pattern '{}' found in metric", pattern),
-                    ));
+                    return Err(TelemetryError::PrivacyError(format!(
+                        "Forbidden pattern '{}' found in metric",
+                        pattern
+                    )));
                 }
             }
         }
@@ -163,7 +170,9 @@ impl PrivacyProtector {
         match self.level {
             PrivacyLevel::None => "No privacy protection applied".to_string(),
             PrivacyLevel::Hashed => "Project and user identifiers are hashed".to_string(),
-            PrivacyLevel::Aggregated => "Individual identifiers are removed, only aggregated data retained".to_string(),
+            PrivacyLevel::Aggregated => {
+                "Individual identifiers are removed, only aggregated data retained".to_string()
+            }
             PrivacyLevel::Full => "All identifying information is removed".to_string(),
         }
     }
@@ -184,12 +193,7 @@ pub struct RetentionPolicy {
 
 impl RetentionPolicy {
     /// Create a new retention policy
-    pub fn new(
-        raw_days: u32,
-        hourly_days: u32,
-        daily_days: u32,
-        yearly_indefinite: bool,
-    ) -> Self {
+    pub fn new(raw_days: u32, hourly_days: u32, daily_days: u32, yearly_indefinite: bool) -> Self {
         Self {
             raw_retention_days: raw_days,
             hourly_retention_days: hourly_days,
@@ -230,21 +234,24 @@ mod tests {
     fn test_hash_metric() {
         let protector = PrivacyProtector::new(PrivacyLevel::Hashed, "salt");
         let mut metric = Metric::counter("test", 42);
-        metric.tags.insert("project_id".to_string(), "my-project".to_string());
+        metric
+            .tags
+            .insert("project_id".to_string(), "my-project".to_string());
 
         let protected = protector.hash_metric(metric).unwrap();
-        assert_ne!(
-            protected.tags.get("project_id").unwrap(),
-            "my-project"
-        );
+        assert_ne!(protected.tags.get("project_id").unwrap(), "my-project");
     }
 
     #[test]
     fn test_aggregate_metric() {
         let protector = PrivacyProtector::new(PrivacyLevel::Aggregated, "salt");
         let mut metric = Metric::counter("test", 42);
-        metric.tags.insert("project_id".to_string(), "my-project".to_string());
-        metric.tags.insert("operation".to_string(), "generation".to_string());
+        metric
+            .tags
+            .insert("project_id".to_string(), "my-project".to_string());
+        metric
+            .tags
+            .insert("operation".to_string(), "generation".to_string());
 
         let protected = protector.aggregate_metric(metric).unwrap();
         assert!(!protected.tags.contains_key("project_id"));
@@ -255,7 +262,9 @@ mod tests {
     fn test_validate_metric() {
         let protector = PrivacyProtector::default();
         let mut metric = Metric::counter("test", 42);
-        metric.tags.insert("api_key".to_string(), "secret123".to_string());
+        metric
+            .tags
+            .insert("api_key".to_string(), "secret123".to_string());
 
         let result = protector.validate_metric(&metric);
         assert!(result.is_err());

@@ -3,13 +3,13 @@
 //! Orchestrates metadata synchronization with conflict detection, resolution,
 //! consistency validation, and audit trail recording.
 
+use crate::metadata::audit_trail::{AuditEntry, AuditTrail};
 use crate::metadata::error::MetadataResult;
 use crate::metadata::store::MetadataStore;
-use crate::metadata::versioning::VersionedMetadata;
-use crate::metadata::audit_trail::{AuditEntry, AuditTrail};
 use crate::metadata::sync::{
-    ConflictDetector, ConflictResolver, ConsistencyValidator, Conflict, Resolution,
+    Conflict, ConflictDetector, ConflictResolver, ConsistencyValidator, Resolution,
 };
+use crate::metadata::versioning::VersionedMetadata;
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
 
@@ -24,10 +24,7 @@ pub struct MetadataSyncEngine {
 
 impl MetadataSyncEngine {
     /// Create a new metadata synchronization engine
-    pub fn new(
-        store: Box<dyn MetadataStore>,
-        audit_trail: AuditTrail,
-    ) -> Self {
+    pub fn new(store: Box<dyn MetadataStore>, audit_trail: AuditTrail) -> Self {
         MetadataSyncEngine {
             store: Arc::new(RwLock::new(store)),
             audit_trail: Arc::new(RwLock::new(audit_trail)),
@@ -59,15 +56,21 @@ impl MetadataSyncEngine {
         let resolved = if conflicts.is_empty() {
             new_metadata
         } else {
-            ConflictResolver::resolve_automatically(&current, &new_metadata, &new_metadata, conflicts)?
+            ConflictResolver::resolve_automatically(
+                &current,
+                &new_metadata,
+                &new_metadata,
+                conflicts,
+            )?
         };
 
         // 4. Validate consistency
         let consistency_issues = ConsistencyValidator::validate(&resolved)?;
         if !consistency_issues.is_empty() {
-            return Err(crate::metadata::error::MetadataError::invalid(
-                format!("Consistency validation failed: {}", consistency_issues.join("; ")),
-            ));
+            return Err(crate::metadata::error::MetadataError::invalid(format!(
+                "Consistency validation failed: {}",
+                consistency_issues.join("; ")
+            )));
         }
 
         // 5. Commit to store
@@ -124,9 +127,10 @@ impl MetadataSyncEngine {
         // 3. Validate consistency
         let consistency_issues = ConsistencyValidator::validate(&resolved)?;
         if !consistency_issues.is_empty() {
-            return Err(crate::metadata::error::MetadataError::invalid(
-                format!("Consistency validation failed: {}", consistency_issues.join("; ")),
-            ));
+            return Err(crate::metadata::error::MetadataError::invalid(format!(
+                "Consistency validation failed: {}",
+                consistency_issues.join("; ")
+            )));
         }
 
         // 4. Commit to store
@@ -176,7 +180,10 @@ impl MetadataSyncEngine {
     }
 
     /// Validate metadata consistency
-    pub fn validate_consistency(&self, metadata: &VersionedMetadata) -> MetadataResult<Vec<String>> {
+    pub fn validate_consistency(
+        &self,
+        metadata: &VersionedMetadata,
+    ) -> MetadataResult<Vec<String>> {
         ConsistencyValidator::validate(metadata)
     }
 
@@ -203,11 +210,7 @@ impl MetadataSyncEngine {
             )
         })?;
 
-        Ok(audit_trail
-            .all_entries()
-            .iter()
-            .cloned()
-            .collect())
+        Ok(audit_trail.all_entries().iter().cloned().collect())
     }
 }
 
@@ -215,13 +218,14 @@ impl MetadataSyncEngine {
 mod tests {
     use super::*;
     use crate::metadata::FileMetadataStore;
-    use tempfile::TempDir;
     use serde_json::json;
+    use tempfile::TempDir;
 
     #[test]
     fn test_sync_engine_creation() {
         let temp_dir = TempDir::new().unwrap();
-        let store: Box<dyn MetadataStore> = Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
+        let store: Box<dyn MetadataStore> =
+            Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
         let engine = MetadataSyncEngine::new(store, audit_trail);
 
@@ -232,13 +236,20 @@ mod tests {
     #[test]
     fn test_sync_metadata_no_conflicts() {
         let temp_dir = TempDir::new().unwrap();
-        let store: Box<dyn MetadataStore> = Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
+        let store: Box<dyn MetadataStore> =
+            Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
         let engine = MetadataSyncEngine::new(store, audit_trail);
 
         let mut content = std::collections::HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        content.insert("version".to_string(), serde_json::Value::String("1.0".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+        content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         engine
@@ -252,39 +263,63 @@ mod tests {
     #[test]
     fn test_sync_metadata_consistency_validation() {
         let temp_dir = TempDir::new().unwrap();
-        let store: Box<dyn MetadataStore> = Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
+        let store: Box<dyn MetadataStore> =
+            Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
         let engine = MetadataSyncEngine::new(store, audit_trail);
 
         // Metadata with missing reference
         let mut content = std::collections::HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
         let mut entity = std::collections::HashMap::new();
-        entity.insert("name".to_string(), serde_json::Value::String("User".to_string()));
+        entity.insert(
+            "name".to_string(),
+            serde_json::Value::String("User".to_string()),
+        );
         let mut rel = std::collections::HashMap::new();
-        rel.insert("target".to_string(), serde_json::Value::String("NonExistent".to_string()));
-        entity.insert("relationships".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(rel))
-        ]));
-        content.insert("entities".to_string(), serde_json::Value::Array(vec![
-            serde_json::Value::Object(serde_json::Map::from_iter(entity))
-        ]));
+        rel.insert(
+            "target".to_string(),
+            serde_json::Value::String("NonExistent".to_string()),
+        );
+        entity.insert(
+            "relationships".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                rel,
+            ))]),
+        );
+        content.insert(
+            "entities".to_string(),
+            serde_json::Value::Array(vec![serde_json::Value::Object(serde_json::Map::from_iter(
+                entity,
+            ))]),
+        );
         let metadata = VersionedMetadata::new(content);
 
-        let result = engine.sync_metadata("project1", metadata, "user1", "Sync with invalid reference");
+        let result =
+            engine.sync_metadata("project1", metadata, "user1", "Sync with invalid reference");
         assert!(result.is_err());
     }
 
     #[test]
     fn test_detect_conflicts() {
         let temp_dir = TempDir::new().unwrap();
-        let store: Box<dyn MetadataStore> = Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
+        let store: Box<dyn MetadataStore> =
+            Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
         let engine = MetadataSyncEngine::new(store, audit_trail);
 
         let mut content = std::collections::HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        content.insert("version".to_string(), serde_json::Value::String("1.0".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+        content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
         let new_metadata = VersionedMetadata::new(content);
 
         let conflicts = engine.detect_conflicts("project1", &new_metadata).unwrap();
@@ -295,13 +330,20 @@ mod tests {
     #[test]
     fn test_validate_consistency() {
         let temp_dir = TempDir::new().unwrap();
-        let store: Box<dyn MetadataStore> = Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
+        let store: Box<dyn MetadataStore> =
+            Box::new(FileMetadataStore::new(temp_dir.path()).unwrap());
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
         let engine = MetadataSyncEngine::new(store, audit_trail);
 
         let mut content = std::collections::HashMap::new();
-        content.insert("name".to_string(), serde_json::Value::String("test".to_string()));
-        content.insert("version".to_string(), serde_json::Value::String("1.0".to_string()));
+        content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+        content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
         let metadata = VersionedMetadata::new(content);
 
         let issues = engine.validate_consistency(&metadata).unwrap();

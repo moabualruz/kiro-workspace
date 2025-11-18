@@ -1,12 +1,11 @@
+use anyhow::Result;
+use chrono::{DateTime, Duration, Utc};
 /// Migration detection and status tracking
 ///
 /// Tracks usage of legacy `wst` vs new `autohelper` commands to determine
 /// migration status and provide data-driven deprecation timeline.
-
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
-use chrono::{DateTime, Utc, Duration};
-use anyhow::Result;
 
 /// Migration status information
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -44,7 +43,8 @@ impl MigrationStatus {
         if total == 0 {
             self.migration_percentage = 0;
         } else {
-            self.migration_percentage = ((self.new_command_usage as f64 / total as f64) * 100.0) as u32;
+            self.migration_percentage =
+                ((self.new_command_usage as f64 / total as f64) * 100.0) as u32;
         }
     }
 
@@ -113,11 +113,11 @@ pub fn migration_status_file() -> Result<PathBuf> {
 /// Load migration status from file
 pub async fn load_migration_status() -> Result<MigrationStatus> {
     let path = migration_status_file()?;
-    
+
     if !path.exists() {
         return Ok(MigrationStatus::new());
     }
-    
+
     let content = tokio::fs::read_to_string(&path).await?;
     let status = serde_json::from_str(&content)?;
     Ok(status)
@@ -126,12 +126,12 @@ pub async fn load_migration_status() -> Result<MigrationStatus> {
 /// Save migration status to file
 pub async fn save_migration_status(status: &MigrationStatus) -> Result<()> {
     let path = migration_status_file()?;
-    
+
     // Create parent directories if needed
     if let Some(parent) = path.parent() {
         tokio::fs::create_dir_all(parent).await?;
     }
-    
+
     let content = serde_json::to_string_pretty(status)?;
     tokio::fs::write(&path, content).await?;
     Ok(())
@@ -140,13 +140,13 @@ pub async fn save_migration_status(status: &MigrationStatus) -> Result<()> {
 /// Record command usage (legacy or new)
 pub async fn record_command_usage(is_legacy: bool) -> Result<()> {
     let mut status = load_migration_status().await?;
-    
+
     if is_legacy {
         status.record_legacy_usage();
     } else {
         status.record_new_usage();
     }
-    
+
     save_migration_status(&status).await?;
     Ok(())
 }
