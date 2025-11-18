@@ -4,6 +4,22 @@ inclusion: always
 
 # Workspace Rules: Project Isolation and Context
 
+## Overview
+
+This is a multi-project workspace designed to support isolated, independent projects with optional grouping for related products.
+
+**Purpose**:
+- Support multiple independent projects under `/projects/`
+- Enable optional project grouping for related products
+- Provide shared resources (best practices, boilerplates, templates) that can be applied per-project
+- Maintain clear separation between unrelated projects
+
+**Key Principles**:
+- **Isolation by Default**: Each top-level project under `/projects/` is completely independent
+- **Explicit Grouping**: Projects grouped in subfolders (e.g., `/projects/product-1/`) may share logic when explicitly instructed
+- **No Automatic Sharing**: Shared logic, schemas, or assets are only used when explicitly requested
+- **Per-Project Context**: Each project has its own architecture, specs, hooks, and implementation context
+
 ## Core Principle: Isolation by Default
 
 **Every project under `/projects/` is isolated and independent unless explicitly instructed otherwise.**
@@ -159,7 +175,11 @@ When adding projects manually or if hook doesn't trigger:
 - Convert to clean Markdown
 - Delete originals
 
-See `ai-file-migration.md` for detailed rules.
+**Migration Process**:
+- Scan for AI files (`.cursorrules`, `.windsurfrules`, AI `.md` files)
+- Migrate to `.kiro/specs/<project-name>/context/`
+- Convert to clean Markdown
+- Delete originals
 
 ## Automatic Correction
 
@@ -170,7 +190,7 @@ When correcting issues manually:
 - Identify and update the source (boilerplate/template/rule)
 - Ensure forward propagation
 
-See `automatic-correction.md` for detailed rules.
+See [automatic-correction.md](./automatic-correction.md) for detailed rules.
 
 ## Agent Hooks for Automation
 
@@ -185,7 +205,65 @@ Several workspace rules can be automated using agent hooks:
 - **Build with Logging**: Build with output to log files
 - **Project Setup**: Initialize project structure
 
-See `.kiro/hooks/README.md` for detailed hook configurations.
+See [.kiro/hooks/README.md](../.kiro/hooks/README.md) for detailed hook configurations.
+
+## Workspace Structure
+
+### Directory Organization
+
+```text
+.
+├── projects/                    # All project code (isolated by default)
+│   ├── project-A/              # Independent project
+│   ├── project-B/              # Independent project
+│   └── product-1/              # Grouped product (multiple related projects)
+│       ├── mobile-app/
+│       ├── web-app/
+│       └── backend-service/
+├── shared/                      # Shared resources (opt-in only)
+├── best-practices/              # Universal best practices
+├── boilerplates/                # Project templates and scaffolding
+├── checklists/                  # Development checklists
+├── templates/                   # Code and documentation templates
+├── knowledge-base/              # Technical documentation
+├── style-guides/                # Coding standards
+├── operations/                  # Operational procedures
+├── .kiro/                       # Kiro configuration
+│   ├── steering/               # AI assistant guidance
+│   └── specs/                  # Feature specifications (per-project)
+└── .vscode/                     # VS Code workspace settings
+```
+
+### Configuration Files
+
+**Kiro Configuration**:
+- **Steering Rules**: `.kiro/steering/*.md` - Markdown files that guide AI assistant behavior
+  - Always included by default unless front-matter specifies otherwise
+  - Support file references via `#[[file:<relative_file_name>]]`
+  - Apply rules project-by-project without connecting unrelated projects
+
+- **Specs**: `.kiro/specs/<project-name>/` - Per-project feature specifications
+  - `requirements.md` - Feature requirements with user stories
+  - `design.md` - Technical design document
+  - `tasks.md` - Implementation task list
+  - Never merged across unrelated projects
+
+**MCP Configuration**:
+- **User-level**: `~/.kiro/settings/mcp.json` - Global MCP server configuration
+- **Workspace-level**: `.kiro/settings/mcp.json` - Project-specific MCP settings (if exists)
+  - Workspace config takes precedence over user config for conflicting server names
+
+**VS Code Settings**:
+- **Workspace Settings**: `.vscode/settings.json` - Workspace-wide editor configuration
+
+### Conventions
+
+- **Default Behavior**: Isolation (no cross-project assumptions)
+- **Explicit Sharing**: Only when prompted with clear instructions
+- **Per-Project Specs**: Each project gets its own spec directory
+- **Per-Project Hooks**: Hooks don't cross projects unless explicitly unified
+- **Configuration Format**: JSON/JSONC for configs, Markdown for documentation
+- **Paths**: Relative to workspace root when possible
 
 ## Summary
 
