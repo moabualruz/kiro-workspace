@@ -28,6 +28,12 @@ pub mod orchestrator;
 pub mod mode2_executor;
 pub mod mode2_validation;
 pub mod mode2_sandbox;
+pub mod standards_integration;
+pub mod template_testing;
+pub mod template_validator;
+pub mod template_test_executor;
+pub mod template_test_reporting;
+pub mod template_activation;
 
 pub use error::{GenerationError, GenerationResult};
 pub use template::{Template, TemplateContext, TemplateCompatibility};
@@ -100,6 +106,22 @@ pub use mode2_validation::{
 pub use mode2_sandbox::{
     Mode2Sandbox, SandboxConfig, SandboxContext, ResourceLimits, AuditEntry,
 };
+pub use standards_integration::StandardsIntegration;
+pub use template_testing::{
+    SandboxEnvironment, SandboxState, SandboxConfig as TemplateSandboxConfig,
+    ValidationResult, ValidationCheck, ValidationStatus,
+    SampleProjectType, TestResult, CoverageMetrics, TemplateTestReport,
+    ActivationApproval, ApprovalDecision, TemplateActivation,
+};
+pub use template_validator::TemplateValidator;
+pub use template_test_executor::TemplateTestExecutor;
+pub use template_test_reporting::{
+    TestReportGenerator, ReportFormat, ActivationReadinessChecker, ActivationReadiness,
+};
+pub use template_activation::{
+    TemplateActivationManager, ActivationAuditTrail, TemplateActivationWorkflow,
+    ActivationStatusTracker, ActivationStatus,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
@@ -135,5 +157,13 @@ pub mod prelude {
         LLMClient,
         Mode2Validator, Mode2ValidationConfig, FileValidationResult,
         Mode2Sandbox, SandboxConfig, SandboxContext, ResourceLimits, AuditEntry,
+        SandboxEnvironment, SandboxState, SandboxConfig as TemplateSandboxConfig,
+        ValidationResult, ValidationCheck, ValidationStatus,
+        SampleProjectType, TestResult, CoverageMetrics, TemplateTestReport,
+        ActivationApproval, ApprovalDecision, TemplateActivation,
+        TemplateValidator, TemplateTestExecutor,
+        TestReportGenerator, ReportFormat, ActivationReadinessChecker, ActivationReadiness,
+        TemplateActivationManager, ActivationAuditTrail, TemplateActivationWorkflow,
+        ActivationStatusTracker, ActivationStatus,
     };
 }

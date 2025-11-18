@@ -6,18 +6,23 @@
 /// - Domain model extraction
 /// - API extraction
 /// - Migration execution
+/// - Tool migration and backward compatibility
 
 pub mod analyzer;
 pub mod domain_extractor;
 pub mod api_extractor;
 pub mod executor;
 pub mod error;
+pub mod detection;
+pub mod config_migration;
 
 pub use analyzer::LegacyCodebaseAnalyzer;
 pub use domain_extractor::DomainModelExtractor;
 pub use api_extractor::APIExtractor;
 pub use executor::MigrationExecutor;
 pub use error::{MigrationError, MigrationResult};
+pub use detection::{MigrationStatus, load_migration_status, save_migration_status, record_command_usage};
+pub use config_migration::{ConfigMigrator, LegacyConfig, NewConfig, MigrationResult as ConfigMigrationResult};
 
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;

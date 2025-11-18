@@ -1,14 +1,19 @@
 mod commands;
 mod utils;
 mod mcp;
+mod cli;
+mod core;
+mod migration;
 
 use clap::{Parser, Subcommand};
 use anyhow::Result;
+use cli::{CommandName, DeprecationConfig, show_deprecation_warning, check_legacy_flag_requirement};
 
 #[derive(Parser)]
-#[command(name = "wst")]
-#[command(about = "Workspace Tools - Cross-platform automation for multi-project workspaces", long_about = None)]
+#[command(name = "autohelper")]
+#[command(about = "AutoHelper - Workspace automation for multi-project workspaces", long_about = None)]
 #[command(version)]
+#[command(alias = "wst")]
 struct Cli {
     #[command(subcommand)]
     command: Commands,
@@ -63,6 +68,21 @@ enum EntityCommands {
         #[arg(short, long)]
         force: bool,
     },
+}
+
+#[derive(Subcommand)]
+enum MigrateCommands {
+    /// Check migration readiness
+    Check,
+
+    /// Run automated migration
+    Run,
+
+    /// Rollback migration
+    Rollback,
+
+    /// Show migration status
+    Status,
 }
 
 #[derive(Subcommand)]
@@ -283,6 +303,31 @@ enum Commands {
         command: SpecCommands,
     },
 
+    /// Manage workspace standards and conventions
+    Standards {
+        /// Standards subcommand
+        #[arg(value_name = "SUBCOMMAND")]
+        subcommand: String,
+
+        /// Standards type (naming, folders, coding)
+        #[arg(short, long)]
+        type_: Option<String>,
+
+        /// Project name for testing
+        #[arg(short, long)]
+        project: Option<String>,
+
+        /// Workspace root directory
+        #[arg(short, long)]
+        workspace: Option<String>,
+    },
+
+    /// Migrate from wst to AutoHelper
+    Migrate {
+        #[command(subcommand)]
+        command: MigrateCommands,
+    },
+
     /// Generate training datasets from workspace files
     /// 
     /// The dataset builder scans directories, classifies files by type, and produces
@@ -398,6 +443,19 @@ enum Commands {
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    // Detect command name and handle backward compatibility
+    let command_name = CommandName::detect();
+    let deprecation_config = DeprecationConfig::default();
+    
+    // Show deprecation warning if using legacy command
+    if command_name.is_legacy() {
+        show_deprecation_warning(&deprecation_config);
+        check_legacy_flag_requirement(&deprecation_config)?;
+    }
+    
+    // Record command usage for migration tracking
+    let _ = migration::record_command_usage(command_name.is_legacy()).await;
+    
     let cli = Cli::parse();
 
     match cli.command {
@@ -476,6 +534,27 @@ async fn main() -> Result<()> {
                 SpecCommands::Approve { project, force } => commands::spec::approve(&project, force).await,
                 SpecCommands::Status { project, detailed } => commands::spec::workflow_status(project, detailed).await,
                 SpecCommands::Reset { project, force } => commands::spec::workflow_reset(&project, force).await,
+            }
+        }
+
+        Commands::Standards {
+            subcommand,
+            type_,
+            project,
+            workspace,
+        } => commands::standards::run(
+            &subcommand,
+            type_.as_deref(),
+            project.as_deref(),
+            workspace,
+        ),
+
+        Commands::Migrate { command } => {
+            match command {
+                MigrateCommands::Check => commands::migrate::check_migration().await,
+                MigrateCommands::Run => commands::migrate::run_migration().await,
+                MigrateCommands::Rollback => commands::migrate::rollback_migration().await,
+                MigrateCommands::Status => commands::migrate::show_migration_status().await,
             }
         }
     }

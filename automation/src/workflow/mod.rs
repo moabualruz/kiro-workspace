@@ -38,6 +38,11 @@ pub mod context_loader;
 pub mod context_validator;
 pub mod context_applier;
 pub mod health_check;
+pub mod connectivity_monitor;
+pub mod fallback_manager;
+pub mod operation_queue;
+pub mod sync_engine;
+pub mod mode_indicator;
 pub mod domain_discovery;
 pub mod domain_discovery_session;
 pub mod glossary_extractor;
@@ -50,6 +55,15 @@ pub mod safe_regeneration;
 pub mod snapshot_storage;
 pub mod snapshot_validation;
 pub mod snapshot_rollback;
+pub mod hybrid_mode;
+pub mod migration_orchestrator;
+pub mod migration_dashboard;
+pub mod migration_rollback;
+pub mod metadata_consistency_monitor;
+pub mod template_integrity_monitor;
+pub mod rule_conflict_detector;
+pub mod alerting_system;
+pub mod health_dashboard;
 
 pub use error::{WorkflowError, WorkflowResult};
 pub use phase::{WorkflowPhase, PhaseHandler, PhaseOutput, PhaseContext};
@@ -142,6 +156,25 @@ pub use health_check::{
     HealthCheckEngine, HealthCheckResult, HealthReport, HealthStatus, HealthSeverity,
     HealthSummary, MetadataCompletenessValidator, FileStructureValidator, ConsistencyValidator,
 };
+pub use connectivity_monitor::{
+    ConnectivityMonitor, ConnectivityStatus, OperationalMode, ServiceStatus, ServiceChecker,
+    NetworkChecker, MetadataServiceChecker, LLMServiceChecker, TemplateServiceChecker,
+};
+pub use fallback_manager::{
+    FallbackManager, GenerationFallbackLevel, ServiceFallbackStatus, CachedTemplateManager,
+    TemplateMetadata, LocalValidationEngine, ValidationRule, ValidationIssue,
+};
+pub use operation_queue::{
+    OperationQueue, QueuedOperation, OperationType, OperationStatus, QueueStatistics,
+};
+pub use sync_engine::{
+    SynchronizationEngine, SyncConflict, SyncResult, SyncStatistics, ConflictType,
+    ResolutionStrategy,
+};
+pub use mode_indicator::{
+    ModeIndicator, ServiceIndicator, DashboardDisplay, QueuedOperationsDisplay,
+    SyncStatusDisplay,
+};
 pub use domain_discovery::{
     DomainDiscoveryError, DomainDiscoveryResult, GlossaryTerm, 
     EntityAttribute as DiscoveryEntityAttribute, RelationshipType,
@@ -182,6 +215,44 @@ pub use snapshot_rollback::{
     SnapshotRollbackExecutor, RollbackOperation, RollbackScope, RollbackStatus, RollbackPreview,
     FileRestoreInfo, RestoreAction, MetadataChangeInfo, ConfigurationChangeInfo, ImpactAssessment,
     RiskLevel, RollbackResult,
+};
+pub use hybrid_mode::{
+    MigrationLevel, ProjectType, FeatureOptIn, HybridModeManager, AdoptionStats,
+};
+pub use migration_orchestrator::{
+    MigrationStep, MigrationAction, MigrationStatus, MigrationRecord, MigrationOrchestrator,
+    MigrationStatistics,
+};
+pub use migration_dashboard::{
+    MigrationDashboard, ProjectMigrationStatus, MigrationRecommendation, RiskLevel,
+    MigrationDashboardBuilder, MigrationDashboardManager,
+};
+pub use migration_rollback::{
+    RollbackSnapshot, RollbackExecutionRecord, RollbackStatus, ProjectRollbackSystem,
+    RollbackStatistics,
+};
+pub use metadata_consistency_monitor::{
+    MetadataConsistencyMonitor, ConsistencyCheckResult, ConsistencyIssue, ConsistencyIssueType,
+    IssueSeverity, OrphanedReferenceDetector, CircularDependencyDetector,
+    SchemaViolationDetector, ReferenceIntegrityValidator,
+};
+pub use template_integrity_monitor::{
+    TemplateIntegrityMonitor, IntegrityCheckResult, IntegrityIssue, IntegrityIssueType,
+    IntegritySeverity, TemplateSyntaxValidator, TemplateCompletenessChecker,
+    TemplateCorruptionDetector, TemplateDependencyValidator,
+};
+pub use rule_conflict_detector::{
+    RuleConflictDetector, ConflictDetectionResult, RuleConflict, ConflictType,
+    ConflictSeverity, GovernanceRuleConflictDetector, ValidationRuleConflictDetector,
+    NamingConventionConflictDetector, PolicyConflictDetector,
+};
+pub use alerting_system::{
+    AlertManager, Alert, AlertSeverity, AlertChannel, AlertStatus, ChannelConfig,
+    ThrottlingConfig, MutingConfig, AlertDeliveryRecord, DeliveryStatus,
+};
+pub use health_dashboard::{
+    HealthDashboard, HealthScore, HealthStatus, ComponentHealth, HealthTrend,
+    TrendDirection, ActiveAlertSummary, DashboardFormatter,
 };
 
 use chrono::{DateTime, Utc};

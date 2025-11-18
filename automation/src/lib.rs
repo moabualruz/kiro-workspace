@@ -28,6 +28,9 @@ pub mod migration;
 // Telemetry and analytics system
 pub mod telemetry;
 
+// Standards and conventions loading system
+pub mod standards;
+
 // CLI framework
 pub mod cli;
 
