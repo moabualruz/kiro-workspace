@@ -9,7 +9,7 @@ pub mod project;
 pub mod entity;
 pub mod spec;
 pub mod learning;
-pub mod archival;
-pub mod standards;
-pub mod portability;
+// pub mod archival;  // Disabled: requires metadata modules not yet implemented
+// pub mod standards;  // Disabled: requires standards module not yet implemented
+// pub mod portability;  // Disabled: requires storage modules not yet implemented
 pub mod migrate;

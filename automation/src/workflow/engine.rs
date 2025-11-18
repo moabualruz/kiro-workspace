@@ -1,8 +1,8 @@
 //! Workflow Engine Implementation
 
 use crate::workflow::{
-    ApprovalGate, CollaborationMessage, MessageType, PhaseContext, PhaseHandler, PhaseOutput,
-    PhaseTransition, WorkflowContext, WorkflowError, WorkflowId, WorkflowPhase, WorkflowPersistence,
+    ApprovalGate, CollaborationMessage, PhaseContext, PhaseHandler, PhaseOutput,
+    WorkflowContext, WorkflowError, WorkflowId, WorkflowPhase, WorkflowPersistence,
     WorkflowResult, WorkflowSnapshot, WorkflowState, WorkflowStatus, ProtocolMessage,
     DisagreementDetector, DisagreementResolver, DisagreementLogger, Disagreement,
     DisagreementApprovalRequest,

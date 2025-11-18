@@ -3,11 +3,10 @@
 //! This module provides functionality to export complete workspaces to portable archives
 //! and import them into other environments. Supports conflict resolution and validation.
 
-use crate::storage::error::{StorageError, StorageResult};
+use crate::storage::error::StorageResult;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::PathBuf;
-use sha2::{Sha256, Digest};
 
 /// Export manifest describing workspace contents and versions
 #[derive(Debug, Clone, Serialize, Deserialize)]

@@ -3,7 +3,7 @@
 //! Implements comprehensive validation for Mode 2 (Local LLM Refinement) output.
 //! Validates that refined code maintains quality, compliance, and doesn't introduce regressions.
 
-use crate::generation::error::{GenerationError, GenerationResult};
+use crate::generation::error::GenerationResult;
 use crate::generation::orchestrator::{ValidationError, ValidationWarning};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

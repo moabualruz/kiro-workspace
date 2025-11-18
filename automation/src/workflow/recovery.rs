@@ -9,7 +9,7 @@
 //! - Requirement 60: Historical Snapshots and Rollback
 //! - Requirement 118: Workspace Error Recovery and Rollback
 
-use crate::workflow::{WorkflowError, WorkflowResult, WorkflowPhase, WorkflowId};
+use crate::workflow::{WorkflowError, WorkflowResult, WorkflowPhase};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

@@ -5,7 +5,7 @@
 use super::template_testing::{
     TemplateTestReport, ActivationApproval, ApprovalDecision, TemplateActivation,
 };
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::fs;
 use chrono::Utc;
 use serde::{Serialize, Deserialize};

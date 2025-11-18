@@ -3,7 +3,7 @@
 //! Generates Kubernetes deployment manifests including Deployment, Service, ConfigMap,
 //! and Ingress resources.
 
-use crate::generation::{GenerationError, GenerationResult};
+use crate::generation::GenerationResult;
 use serde::{Deserialize, Serialize};
 
 /// Kubernetes manifest configuration

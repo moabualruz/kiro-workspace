@@ -2,7 +2,7 @@
 ///
 /// Extracts API definitions from legacy codebases.
 
-use super::error::{MigrationError, MigrationResult};
+use super::error::MigrationResult;
 use super::{APIDefinition, APIEndpoint, CodebaseAnalysis};
 use std::fs;
 use std::path::Path;

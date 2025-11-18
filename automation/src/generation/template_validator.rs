@@ -6,9 +6,8 @@
 /// - Generation validation
 /// - Code quality validation
 
-use super::template_testing::{ValidationResult, ValidationCheck, ValidationStatus};
+use super::template_testing::{ValidationResult, ValidationCheck};
 use std::path::Path;
-use std::process::Command;
 
 /// Template validator
 pub struct TemplateValidator;

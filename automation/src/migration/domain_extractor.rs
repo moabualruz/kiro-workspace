@@ -2,8 +2,8 @@
 ///
 /// Extracts domain models and entities from legacy codebases.
 
-use super::error::{MigrationError, MigrationResult};
-use super::{CodebaseAnalysis, DomainField, DomainModel, DomainRelationship};
+use super::error::MigrationResult;
+use super::{CodebaseAnalysis, DomainField, DomainModel};
 use std::fs;
 use std::path::Path;
 

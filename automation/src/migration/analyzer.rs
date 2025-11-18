@@ -9,7 +9,7 @@ use super::{
 };
 use std::collections::HashMap;
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 
 /// Analyzes legacy codebases
 pub struct LegacyCodebaseAnalyzer;

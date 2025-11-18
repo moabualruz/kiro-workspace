@@ -2,7 +2,7 @@
 //!
 //! Handles verification of backup integrity and recoverability.
 
-use crate::metadata::error::{MetadataError, MetadataResult};
+use crate::metadata::error::MetadataResult;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use chrono::{DateTime, Utc};

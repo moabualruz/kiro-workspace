@@ -3,7 +3,7 @@
 /// Generates comprehensive test reports, coverage metrics display, and activation readiness checking
 
 use super::template_testing::{
-    TemplateTestReport, CoverageMetrics, TestResult, ValidationStatus, SampleProjectType,
+    TemplateTestReport, CoverageMetrics, TestResult, ValidationStatus,
 };
 use std::path::Path;
 use std::fs;

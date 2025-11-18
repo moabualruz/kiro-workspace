@@ -9,9 +9,7 @@
 use crate::workflow::{WorkflowError, WorkflowResult};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
-
-use super::recovery::{Transaction, RollbackReason, RollbackResult, Snapshot};
+use super::recovery::{Transaction, RollbackReason, RollbackResult};
 use super::transaction_log::TransactionLogManager;
 
 /// Rollback trigger detection

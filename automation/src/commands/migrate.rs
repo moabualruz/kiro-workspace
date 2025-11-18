@@ -105,7 +105,7 @@ pub async fn rollback_migration() -> Result<()> {
     }
     
     // Reset migration status
-    let mut new_status = MigrationStatus::new();
+    let new_status = MigrationStatus::new();
     save_migration_status(&new_status).await?;
     
     println!("✓ Migration rolled back successfully\n");

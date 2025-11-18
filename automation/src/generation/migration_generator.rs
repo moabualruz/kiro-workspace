@@ -5,7 +5,7 @@
 //! code generation patterns respecting workspace rules.
 
 use crate::core::entity::Entity;
-use crate::generation::{GenerationError, GenerationResult, TemplateRenderer};
+use crate::generation::{GenerationError, GenerationResult};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 

@@ -8,7 +8,6 @@
 //! - Requirement 70: Research-First Implementation
 //! - Requirement 29: Business Document Collection
 
-use crate::core::error::CoreError;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

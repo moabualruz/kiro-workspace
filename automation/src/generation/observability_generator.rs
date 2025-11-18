@@ -2,7 +2,7 @@
 //!
 //! Generates Prometheus, Grafana, and logging configurations for monitoring and observability.
 
-use crate::generation::{GenerationError, GenerationResult};
+use crate::generation::GenerationResult;
 use serde::{Deserialize, Serialize};
 
 /// Observability configuration

@@ -2,11 +2,9 @@
 //!
 //! Handles scheduling of backups based on time-based and event-based triggers.
 
-use crate::core::versioning::SemanticVersion;
 use crate::metadata::error::{MetadataError, MetadataResult};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
-use chrono::{DateTime, Utc, Duration};
+use chrono::{DateTime, Utc};
 
 /// Backup schedule configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]

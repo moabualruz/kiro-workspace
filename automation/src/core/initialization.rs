@@ -3,8 +3,8 @@
 //! Handles initialization of new workspaces including directory structure creation,
 //! default governance document generation, metadata initialization, and versioning.
 
-use crate::core::error::{CoreError, CoreResult};
-use crate::core::workspace::{WorkspaceIdentity, WorkspaceType};
+use super::error::{CoreError, CoreResult};
+use super::workspace::{WorkspaceIdentity, WorkspaceType};
 use crate::storage::FileSystem;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;

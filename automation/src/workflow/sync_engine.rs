@@ -5,7 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use crate::workflow::operation_queue::{QueuedOperation, OperationStatus};
+use crate::workflow::operation_queue::QueuedOperation;
 
 /// Conflict type
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

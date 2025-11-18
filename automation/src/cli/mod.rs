@@ -18,8 +18,6 @@ pub mod backward_compat;
 
 pub use parser::CliParser;
 pub use router::CommandRouter;
-pub use error::{CliError, CliErrorCode};
-pub use help::HelpFormatter;
 pub use backward_compat::{CommandName, DeprecationConfig, show_deprecation_warning, check_legacy_flag_requirement};
 // TODO: Fix prompts module exports
 // pub use prompts::{

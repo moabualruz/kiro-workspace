@@ -3,7 +3,7 @@
 //! Provides three-way merge algorithm and automatic conflict resolution
 //! for metadata updates from multiple developers.
 
-use crate::metadata::error::{MetadataError, MetadataResult};
+use crate::metadata::error::MetadataResult;
 use crate::metadata::versioning::VersionedMetadata;
 use serde_json::{json, Value};
 use std::collections::{HashMap, HashSet};

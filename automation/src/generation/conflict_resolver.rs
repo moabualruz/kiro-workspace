@@ -3,7 +3,6 @@
 //! Provides strategies for resolving conflicts when multiple templates apply to the same file.
 
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 use crate::generation::{GenerationError, GenerationResult, Template};
 
 /// Conflict resolution strategy

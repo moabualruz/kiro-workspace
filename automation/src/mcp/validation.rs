@@ -1,5 +1,5 @@
 use anyhow::{anyhow, Result};
-use serde_json::{json, Value};
+use serde_json::Value;
 
 /// Validates parameters against a JSON Schema
 pub fn validate_parameters(params: &Value, schema: &Value) -> Result<()> {

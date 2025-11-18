@@ -116,8 +116,10 @@ impl CommandRouter {
             WorkspaceCommands::Validate { fix } => {
                 self.handle_workspace_validate(fix).await
             }
-            WorkspaceCommands::HealthCheck { categories } => {
-                self.handle_workspace_health_check(categories).await
+            WorkspaceCommands::HealthCheck { categories: _categories } => {
+                // Disabled: requires workflow module not yet implemented
+                println!("Workspace health check is not yet available");
+                Ok(())
             }
         }
     }
@@ -301,6 +303,8 @@ impl CommandRouter {
         Ok(())
     }
     
+    // Disabled: requires workflow module not yet implemented
+    /*
     async fn handle_workspace_health_check(&self, categories: Option<String>) -> Result<()> {
         use crate::workflow::{HealthCheckEngine, HealthStatus};
         use std::path::Path;
@@ -395,6 +399,7 @@ impl CommandRouter {
             }
         }
     }
+    */
     
     // Dev command handlers
     

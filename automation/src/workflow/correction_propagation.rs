@@ -3,7 +3,6 @@
 //! Implements automatic correction propagation from generated code through
 //! templates to workspace rules, ensuring continuous improvement.
 
-use super::validation::*;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

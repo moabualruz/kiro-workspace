@@ -11,7 +11,7 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-use super::recovery::{Transaction, RollbackScope, RollbackReason, RollbackResult, Snapshot};
+use super::recovery::{RollbackScope, RollbackResult, Snapshot};
 
 /// Manual rollback request
 #[derive(Debug, Clone, Serialize, Deserialize)]
