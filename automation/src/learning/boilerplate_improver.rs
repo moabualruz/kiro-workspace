@@ -5,7 +5,7 @@
 //! with impact analysis and validation. Boilerplate improvements are treated with higher
 //! risk assessment than template improvements due to their broader scope.
 
-use crate::core::prelude::*;
+use crate::core::{WorkspaceIdentity};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

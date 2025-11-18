@@ -4,7 +4,7 @@
 //! It converts extracted patterns into actionable improvement proposals for templates
 //! and boilerplates, with impact analysis and validation.
 
-use crate::core::prelude::*;
+use crate::core::{WorkspaceIdentity};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 

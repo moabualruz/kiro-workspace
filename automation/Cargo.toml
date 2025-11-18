@@ -5,6 +5,9 @@ edition = "2021"
 authors = ["Workspace Tools Contributors"]
 description = "Cross-platform automation tools for multi-project workspaces"
 
+[features]
+testing = []
+
 [lib]
 name = "workspace_tools"
 path = "src/lib.rs"

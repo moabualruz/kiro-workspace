@@ -5,6 +5,7 @@
 use crate::metadata::error::{MetadataError, MetadataResult};
 use serde::{Deserialize, Serialize};
 use chrono::{DateTime, Utc};
+use std::collections::HashMap;
 
 /// Backup schedule configuration
 #[derive(Debug, Clone, Serialize, Deserialize)]

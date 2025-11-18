@@ -3,7 +3,7 @@
 //! This module provides pattern extraction and analysis capabilities for the learning system.
 //! It analyzes projects to identify common patterns while respecting learning boundaries.
 
-use crate::core::prelude::*;
+use crate::core::{WorkspaceIdentity, WorkspaceType, Project};
 use crate::metadata::project_store::ProjectMetadata;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

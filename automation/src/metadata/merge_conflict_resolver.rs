@@ -5,7 +5,7 @@
 
 use crate::metadata::error::MetadataResult;
 use crate::metadata::versioning::VersionedMetadata;
-use serde_json::{json, Value};
+use serde_json::Value;
 use std::collections::{HashMap, HashSet};
 
 /// Merge conflict information
