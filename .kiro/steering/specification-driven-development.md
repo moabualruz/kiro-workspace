@@ -325,43 +325,49 @@ _Priority_: [Must/Should/Could/Won't]
 
 ## Phase 1: [Phase Name]
 
-- [ ] 1. [Top-level task]
-  - [ ] 1.0 Research [topic] patterns
-    - Review Design Section X
-    - Review Requirements Y, Z
-    - Research best practices from competitive analysis
-    - Document findings
-    - _Requirements: Y, Z_
-    - _Design Sections: X_
+### 1. [Top-level task name]
+
+- [ ] 1. [Top-level task name]
+  - [Brief description of what this task group accomplishes]
+  - _Requirements: Y, Z_
   
   - [ ] 1.1 [Sub-task]
     - [Implementation details]
     - _Requirements: Y.1_
   
-  - [ ]* 1.2 [Optional sub-task]
-    - [Testing or documentation]
+  - [ ] 1.2 [Sub-task]
+    - [Implementation details]
     - _Requirements: Y.2_
+  
+  - [ ]* 1.3 [Optional sub-task]
+    - [Testing or documentation]
+    - _Requirements: Y.3_
 ```
+
+**Important**: When a task has sub-tasks (1.1, 1.2, etc.), you MUST:
+1. Create a parent task (1.) that groups them
+2. Indent sub-tasks with 2 spaces under the parent
+3. Indent sub-task details with 4 spaces total
+
+This allows executing all sub-tasks together by clicking the parent.
 
 #### Task Guidelines
 
-1. **Research First**: Every major task starts with X.0 research step
+1. **Parent Tasks Required**: When tasks have sub-tasks (X.1, X.2), create a parent task (X.) to group them
 2. **Trace to Requirements**: Use `_Requirements: X, Y_`
-3. **Reference Design**: Use `_Design Sections: X_`
-4. **Mark Optional**: Use `*` for optional tasks (tests, docs)
-5. **Incremental**: Each task builds on previous
-6. **Actionable**: 4-40 hours per task
-7. **Competitive Context**: Reference competitive analysis in research steps
+3. **Mark Optional**: Use `*` for optional tasks (tests, docs)
+4. **Incremental**: Each task builds on previous
+5. **Actionable**: 4-40 hours per task
+6. **Descriptive Parents**: Parent tasks should briefly describe what the group accomplishes
 
 #### Task Checklist
 
-- [ ] All tasks have research steps (X.0)
+- [ ] Parent tasks created for all task groups with sub-tasks
 - [ ] All tasks trace to requirements
-- [ ] All tasks reference design sections
 - [ ] Optional tasks marked with `*`
 - [ ] Tasks are 4-40 hours each
 - [ ] Tasks build incrementally
-- [ ] Competitive insights incorporated
+- [ ] Parent tasks have descriptive summaries
 
 **Approval Gate**: "The task list marks some tasks as optional. Keep optional tasks (faster MVP) or make all required (comprehensive)?"
 

@@ -48,12 +48,29 @@
 ## Task Numbering
 
 ```
-- [ ] 1. Top-level task
-  - [ ] 1.0 Research step (always first)
+### 1. Task Group Name
+
+- [ ] 1. Task Group Name
+  - Brief description of what this group accomplishes
+  - _Requirements: X, Y_
+  
   - [ ] 1.1 Sub-task
+    - Implementation details
+    - _Requirements: X.1_
+  
   - [ ] 1.2 Sub-task
+    - Implementation details
+    - _Requirements: X.2_
+  
   - [ ]* 1.3 Optional sub-task (marked with *)
+    - Testing or documentation
+    - _Requirements: X.3_
 ```
+
+**Key Rules**: 
+- Create parent task when you have sub-tasks
+- Indent sub-tasks 2 spaces under parent
+- Indent details 4 spaces total
 
 ## File Structure
 

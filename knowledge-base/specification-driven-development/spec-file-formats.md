@@ -318,33 +318,40 @@ This allows tasks to reference specific design sections:
 **Milestone**: [MVP | v1.0.0 | v2.0.0]
 **Dependencies**: [None | Phase X, Phase Y]
 
-- [ ] 1. [Top-level task description]
-  - [ ] 1.0 Research [topic] patterns and [aspect] strategies
-    - Review Design Section X ([Section Name]) for [what to look for]
-    - Review Requirements Y, Z for [what requirements]
-    - Research [topic] design patterns
-    - Research [aspect] approaches
-    - Document findings and apply to implementation
-    - _Requirements: Y, Z_
-    - _Design Sections: X_
+### 1. [Task Group Name]
+
+- [ ] 1. [Task Group Name]
+  - [Brief description of what this task group accomplishes]
+  - _Requirements: Y, Z_
+  
   - [ ] 1.1 [Sub-task description]
     - [Implementation detail]
     - [Implementation detail]
     - _Requirements: Y.1, Y.2_
+  
   - [ ] 1.2 [Sub-task description]
     - [Implementation detail]
     - _Requirements: Z.1_
+  
   - [ ]* 1.3 Write unit tests
     - [Test description]
     - _Requirements: Y, Z_
 
-- [ ] 2. [Another top-level task]
-  - [ ] 2.0 Research [topic]
-    - [Research steps]
-    - _Requirements: A, B_
+---
+
+### 2. [Another Task Group Name]
+
+- [ ] 2. [Another Task Group Name]
+  - [Brief description of what this task group accomplishes]
+  - _Requirements: A, B_
+  
   - [ ] 2.1 [Sub-task]
     - [Details]
     - _Requirements: A.1_
+  
+  - [ ] 2.2 [Sub-task]
+    - [Details]
+    - _Requirements: A.2_
 
 ---
 
@@ -355,44 +362,70 @@ This allows tasks to reference specific design sections:
 
 ### Task Numbering Rules
 
-**Top-level tasks**: Use simple numbers
+**Parent tasks**: Required when you have sub-tasks
 ```markdown
-- [ ] 1. Set up project structure
-- [ ] 2. Implement data models
-- [ ] 3. Create API endpoints
+### 1. Task Group Name
+
+- [ ] 1. Task Group Name
+  - Brief description of what this group accomplishes
+  - _Requirements: X, Y_
+  
+  - [ ] 1.1 Create User model
+    - Implementation details
+    - _Requirements: X.1_
+  
+  - [ ] 1.2 Create Order model
+    - Implementation details
+    - _Requirements: X.2_
+  
+  - [ ] 1.3 Implement relationships
+    - Implementation details
+    - _Requirements: X.3_
+  
+  - [ ]* 1.4 Write unit tests
+    - Test details
+    - _Requirements: X_
 ```
 
-**Sub-tasks**: Use decimal notation
-```markdown
-- [ ] 2. Implement data models
-  - [ ] 2.0 Research data model patterns
-  - [ ] 2.1 Create User model
-  - [ ] 2.2 Create Order model
-  - [ ] 2.3 Implement relationships
-```
+**Key Points**:
+- Sub-tasks are indented with 2 spaces under the parent
+- Sub-task details are indented with 4 spaces total
+- Optional tasks marked with `*` suffix (sub-tasks only)
+- Parent tasks allow executing all sub-tasks together as a group
 
-**Optional tasks**: Add `*` suffix (sub-tasks only)
-```markdown
-- [ ]* 2.4 Write unit tests
-- [ ]* 2.5 Add integration tests
-```
+### Parent Task Format
 
-### Research Step Format
-
-Every major task should start with a research step (X.0):
+Every task group with sub-tasks must have a parent task:
 
 ```markdown
-- [ ] 8.0 Research rules engine patterns and precedence systems
-  - Review Design Section 31 (Workspace Rules) for rule structure
-  - Review Design Section 35 (Security Hardening) for security rules
-  - Review Requirements 11, 31, 71 for governance requirements
-  - Research rules engine design patterns
-  - Research rule validation approaches
-  - Research rule precedence algorithms
-  - Document findings and apply to implementation
+### 8. Rules Engine Implementation
+
+- [ ] 8. Rules Engine Implementation
+  - Implement rules engine with validation and precedence system
   - _Requirements: 11, 31, 71_
-  - _Design Sections: 31, 35_
+  
+  - [ ] 8.1 Create rule structure
+    - Define rule schema
+    - Implement rule parser
+    - _Requirements: 11_
+  
+  - [ ] 8.2 Implement validation
+    - Add rule validation logic
+    - Create validation error messages
+    - _Requirements: 31_
+  
+  - [ ] 8.3 Build precedence system
+    - Implement rule ordering
+    - Handle rule conflicts
+    - _Requirements: 71_
 ```
+
+**Key Points**:
+- Parent task (8.) summarizes what the group accomplishes
+- Parent task references all relevant requirements
+- Sub-tasks (8.1, 8.2, 8.3) are indented 2 spaces under parent
+- Sub-task details are indented 4 spaces total
+- Clicking "Start task" on parent executes all sub-tasks
 
 ### Requirements Tracing
 
