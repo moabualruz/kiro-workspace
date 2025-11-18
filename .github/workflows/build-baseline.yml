@@ -1,0 +1,82 @@
+name: Build Baseline Check
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  build-baseline:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Install Rust 1.75.0
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: 1.75.0
+          override: true
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/registry
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-registry-
+      
+      - name: Cache cargo index
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/git
+          key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-index-
+      
+      - name: Cache target directory
+        uses: actions/cache@v3
+        with:
+          path: automation/target
+          key: ${{ runner.os }}-target-${{ hashFiles('automation/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-target-
+
+      - name: Build with zero warnings
+        run: |
+          cd automation
+          RUSTFLAGS="-D warnings" cargo build --timings
+        env:
+          CARGO_TERM_COLOR: always
+      
+      - name: Run clippy with zero warnings
+        run: |
+          cd automation
+          RUSTFLAGS="-D warnings" cargo clippy --all-targets --all-features
+        env:
+          CARGO_TERM_COLOR: always
+
+      - name: Generate build report
+        run: |
+          cd automation
+          cargo run --bin wst -- build --report
+        env:
+          CARGO_TERM_COLOR: always
+      
+      - name: Upload build report
+        uses: actions/upload-artifact@v3
+        with:
+          name: build-report
+          path: automation/logs/build-*.json
+          if-no-files-found: warn
+
+      - name: Check build time threshold
+        run: |
+          cd automation
+          cargo run --bin wst -- build --check-threshold 120
+        env:
+          CARGO_TERM_COLOR: always

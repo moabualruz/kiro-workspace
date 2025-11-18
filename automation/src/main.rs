@@ -5,6 +5,7 @@ mod cli;
 mod core;
 mod migration;
 mod storage;
+mod build;
 
 use clap::{Parser, Subcommand};
 use anyhow::Result;
@@ -329,6 +330,53 @@ enum Commands {
         command: MigrateCommands,
     },
 
+    /// Build the automation tool with quality checks
+    /// 
+    /// Executes cargo build with comprehensive monitoring, metrics collection,
+    /// and quality reporting. Enforces zero-warning policy and build time thresholds.
+    /// 
+    /// EXAMPLES:
+    /// 
+    ///   # Basic build with console output
+    ///   wst build
+    /// 
+    ///   # Build with JSON report generation
+    ///   wst build --report
+    /// 
+    ///   # Build with time threshold check (fails if exceeded)
+    ///   wst build --check-threshold 120
+    /// 
+    ///   # Verify build reproducibility
+    ///   wst build --verify-reproducible
+    /// 
+    ///   # Combine options
+    ///   wst build --report --check-threshold 120
+    Build {
+        /// Generate JSON build report
+        /// 
+        /// Creates a detailed build report in JSON format containing metrics,
+        /// warnings, errors, and dependency information. Report is saved to
+        /// automation/logs/build-YYYYMMDD-HHMMSS.json
+        #[arg(short, long)]
+        report: bool,
+
+        /// Check build time threshold in seconds
+        /// 
+        /// Fails the build if compilation time exceeds the specified threshold.
+        /// Useful for CI/CD pipelines to enforce build performance requirements.
+        /// 
+        /// Example: wst build --check-threshold 120
+        #[arg(short = 't', long, value_name = "SECONDS")]
+        check_threshold: Option<f64>,
+
+        /// Verify build reproducibility
+        /// 
+        /// Builds the project twice and compares artifact hashes to ensure
+        /// deterministic builds. Fails if hashes don't match.
+        #[arg(short = 'v', long)]
+        verify_reproducible: bool,
+    },
+
     /// Generate training datasets from workspace files
     /// 
     /// The dataset builder scans directories, classifies files by type, and produces
@@ -508,6 +556,12 @@ async fn main() -> Result<()> {
         }
 
         Commands::Mcp { port, host } => mcp::server::run(host, port).await,
+
+        Commands::Build {
+            report,
+            check_threshold,
+            verify_reproducible,
+        } => commands::build::run(report, check_threshold, verify_reproducible).await,
 
         Commands::DatasetBuilder {
             target_dir,
