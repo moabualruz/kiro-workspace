@@ -19,6 +19,7 @@
 ### 1. Governance Documentation Best Practices
 
 **Key Findings:**
+
 - Governance documents should follow the "Four P's of Governance": Purpose, People, Process, and Performance
 - Five core principles: Responsibility, Accountability, Awareness, Impartiality, and Transparency
 - Seven pillars: Accountability, Transparency, Fairness, Responsibility, Independence, Integrity, Risk Management
@@ -26,6 +27,7 @@
 - Governance frameworks should be scalable and adaptable
 
 **Application to AutoHelper:**
+
 - Governance documentation must clearly define workspace rules, roles, and responsibilities
 - Must establish clear processes for rule enforcement and conflict resolution
 - Should include performance metrics and accountability measures
@@ -34,6 +36,7 @@
 ### 2. Extension Guidelines Design Patterns
 
 **Key Findings:**
+
 - Extension acceptance criteria should include: Security, Licensing, Performance, Documentation, Testing, Governance compliance
 - Extensions should be categorized (Official, Verified, Experimental) with different support levels
 - Extension SDK should provide interfaces, utilities, testing framework, and documentation
@@ -41,6 +44,7 @@
 - Official and community extension registries enable discovery and distribution
 
 **Application to AutoHelper:**
+
 - Extension guidelines must specify security requirements and licensing compatibility
 - Should define extension types (generators, validators, templates, pipelines, analyzers)
 - Must include extension development workflow and validation process
@@ -49,6 +53,7 @@
 ### 3. Contribution Guidelines Best Practices
 
 **Key Findings:**
+
 - Contribution guidelines should be clear and welcoming to new contributors
 - Should specify code standards, testing requirements, and documentation expectations
 - Should include a code of conduct and conflict resolution procedures
@@ -56,6 +61,7 @@
 - Should acknowledge and credit contributors
 
 **Application to AutoHelper:**
+
 - Contribution guidelines must specify how to contribute to workspace templates, boilerplates, and rules
 - Should define code review process and approval requirements
 - Must include testing and documentation requirements for contributions
@@ -64,6 +70,7 @@
 ### 4. Versioning Strategy Documentation
 
 **Key Findings:**
+
 - Semantic versioning (MAJOR.MINOR.PATCH) is industry standard
 - MAJOR: Breaking changes, MINOR: New features (backward compatible), PATCH: Bug fixes
 - Change documentation should include what changed, why, and migration steps
@@ -71,6 +78,7 @@
 - Changelog should be maintained and easily accessible
 
 **Application to AutoHelper:**
+
 - Versioning strategy must define semantic versioning for workspace, templates, boilerplates, and rules
 - Should specify change documentation requirements and approval process
 - Must include migration guides for breaking changes
@@ -86,6 +94,7 @@ Create four comprehensive documentation files:
 4. **VERSIONING.md** - Versioning strategy, semantic versioning, and change management
 
 Each document should:
+
 - Be clear and accessible to different audiences (developers, architects, administrators)
 - Include concrete examples and workflows
 - Define roles and responsibilities
@@ -111,9 +120,9 @@ Each document should:
 
 ## Sources
 
-- Open Source Guides: https://opensource.guide/starting-a-project/
-- ESG Grid: Understanding Governance Documents - https://esgrid.com/blog/governance-document
-- SowFlow: Creating a Documentation Governance Framework - https://www.sowflow.io/blog-post/creating-a-documentation-governance-framework
-- IOD: The Four P's of Governance - https://www.iod.com/locations/east-midlands/leicestershire-south-east-midlands/news/the-four-ps-of-governance-building-a-stronger-future-for-your-business/
-- The Corporate Governance Institute: Five Principles of Corporate Governance - https://www.thecorporategovernanceinstitute.com/insights/lexicon/what-are-the-five-principles-of-corporate-governance/
-- The Legal School: Pillars of Corporate Governance - https://thelegalschool.in/blog/pillars-of-corporate-governance
+- Open Source Guides: <https://opensource.guide/starting-a-project/>
+- ESG Grid: Understanding Governance Documents - <https://esgrid.com/blog/governance-document>
+- SowFlow: Creating a Documentation Governance Framework - <https://www.sowflow.io/blog-post/creating-a-documentation-governance-framework>
+- IOD: The Four P's of Governance - <https://www.iod.com/locations/east-midlands/leicestershire-south-east-midlands/news/the-four-ps-of-governance-building-a-stronger-future-for-your-business/>
+- The Corporate Governance Institute: Five Principles of Corporate Governance - <https://www.thecorporategovernanceinstitute.com/insights/lexicon/what-are-the-five-principles-of-corporate-governance/>
+- The Legal School: Pillars of Corporate Governance - <https://thelegalschool.in/blog/pillars-of-corporate-governance>

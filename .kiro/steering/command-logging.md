@@ -4,7 +4,8 @@ inclusion: always
 
 # Command Output Logging
 
-**Agent Hooks Available**: 
+**Agent Hooks Available**:
+
 - "Test Runner with Logging" - Automatic test execution with logging
 - "Build with Logging" - Automatic build with logging
 
@@ -34,6 +35,7 @@ npm test > test-results-$(date +%Y%m%d-%H%M%S).log 2>&1
 ```
 
 **Applies to:**
+
 - `npm test`, `yarn test`, `pnpm test`
 - `pytest`, `python -m pytest`
 - `cargo test`
@@ -58,6 +60,7 @@ npm run dev > dev-server.log 2>&1 &
 ```
 
 **Applies to:**
+
 - `npm run dev`, `npm start`
 - `python manage.py runserver`
 - `cargo run`
@@ -81,6 +84,7 @@ npm run build > build.log 2>&1
 ```
 
 **Applies to:**
+
 - `npm run build`, `yarn build`
 - `webpack`, `vite build`, `rollup`
 - `tsc` (TypeScript compiler)
@@ -103,6 +107,7 @@ eslint . > lint-results.log 2>&1
 ```
 
 **Applies to:**
+
 - `eslint`, `tslint`
 - `pylint`, `flake8`, `mypy`
 - `cargo clippy`
@@ -124,6 +129,7 @@ npm install > install.log 2>&1
 ```
 
 **Applies to:**
+
 - `npm install`, `yarn install`, `pnpm install`
 - `pip install -r requirements.txt`
 - `cargo build` (first time, downloads deps)
@@ -144,6 +150,7 @@ npm run migrate > migration.log 2>&1
 ```
 
 **Applies to:**
+
 - `npm run migrate`, `yarn migrate`
 - `python manage.py migrate`
 - `rails db:migrate`
@@ -163,6 +170,7 @@ npm run generate:api > generation.log 2>&1
 ```
 
 **Applies to:**
+
 - API generators
 - Schema generators
 - Scaffold commands
@@ -181,6 +189,7 @@ git diff > changes.log 2>&1
 ```
 
 **Applies to:**
+
 - `git log` (with many commits)
 - `git diff` (large changes)
 - `git status` (many files)
@@ -309,6 +318,7 @@ Don't log for:
 ## Summary
 
 **Always log to files when running:**
+
 - Tests
 - Builds
 - Linters (bulk operations)

@@ -7,6 +7,7 @@
 **User Story**: As a workspace administrator, I want to schedule workspace operations.
 
 **Acceptance Criteria**:
+
 1. THE Workspace_System SHALL allow workspace evolution cycles to be scheduled
 2. THE Workspace_System SHALL allow validation checks to be scheduled
 3. THE Approval_Pipeline SHALL allow approvals to expire if not completed
@@ -27,18 +28,21 @@ While the design document does not have explicit sections dedicated to time-base
 ### 1. Scheduled Operations Patterns
 
 **Cron-like Scheduling**:
+
 - Use cron expressions or similar scheduling syntax for recurring operations
 - Support one-time scheduled operations
 - Support recurring patterns (daily, weekly, monthly, etc.)
 - Store schedule definitions in metadata for persistence
 
 **Scheduler Implementation Approaches**:
+
 - **In-Process Scheduler**: Use libraries like `tokio-cron-scheduler` or `apscheduler` (Python)
 - **External Scheduler**: Delegate to system cron or cloud scheduler services
 - **Event-Driven**: Trigger scheduled operations through event system
 - **Polling-Based**: Periodically check for operations that need to be executed
 
 **Rust Ecosystem Options**:
+
 - `tokio-cron-scheduler`: Async cron scheduler for Tokio runtime
 - `chrono`: Date and time library for scheduling calculations
 - `tokio::time::interval`: Simple interval-based scheduling
@@ -47,12 +51,14 @@ While the design document does not have explicit sections dedicated to time-base
 ### 2. Approval Expiration Patterns
 
 **Expiration Strategies**:
+
 - **Absolute Expiration**: Approval expires at a specific timestamp
 - **Relative Expiration**: Approval expires N hours/days after creation
 - **Sliding Window**: Expiration resets on activity
 - **Conditional Expiration**: Expires based on conditions (e.g., if not approved by specific role)
 
 **Implementation Considerations**:
+
 - Store expiration timestamp with approval record
 - Periodically check for expired approvals
 - Notify stakeholders before expiration
@@ -62,12 +68,14 @@ While the design document does not have explicit sections dedicated to time-base
 ### 3. Time-Based Validation Patterns
 
 **Validation Timing**:
+
 - **Scheduled Validation**: Run validation checks at specific times
 - **Periodic Validation**: Run validation at regular intervals
 - **Event-Triggered Validation**: Run validation when specific events occur
 - **On-Demand Validation**: Run validation when explicitly requested
 
 **Validation Scheduling Use Cases**:
+
 - Daily health checks of workspace
 - Weekly consistency checks across projects
 - Monthly compliance audits
@@ -76,6 +84,7 @@ While the design document does not have explicit sections dedicated to time-base
 ### 4. Scheduled Operation Logging
 
 **Audit Trail Requirements**:
+
 - Log when operation is scheduled (with schedule definition)
 - Log when operation is executed
 - Log execution results (success/failure)
@@ -84,6 +93,7 @@ While the design document does not have explicit sections dedicated to time-base
 - Record who scheduled the operation
 
 **Log Entry Structure**:
+
 ```json
 {
   "timestamp": "2024-01-15T10:30:00Z",
@@ -104,12 +114,14 @@ While the design document does not have explicit sections dedicated to time-base
 ### 5. Configuration Management for Time Constraints
 
 **Configuration Storage**:
+
 - Store time constraints in workspace metadata
 - Support per-project time constraints
 - Support workspace-wide default time constraints
 - Allow runtime configuration updates
 
 **Configuration Schema**:
+
 ```yaml
 time_constraints:
   evolution_cycle:
@@ -139,6 +151,7 @@ time_constraints:
 ### 6. Time Zone Handling
 
 **Considerations**:
+
 - Store all timestamps in UTC
 - Allow configuration of workspace time zone
 - Display times in user's local time zone
@@ -148,12 +161,14 @@ time_constraints:
 ### 7. Concurrency and Locking
 
 **Concurrency Patterns**:
+
 - Prevent concurrent execution of same operation type
 - Use distributed locks for multi-instance deployments
 - Handle lock timeouts gracefully
 - Log lock acquisition and release
 
 **Locking Considerations**:
+
 - Workspace-level locks during evolution cycles
 - Project-level locks during validation
 - Approval-level locks during expiration checks
@@ -162,6 +177,7 @@ time_constraints:
 ### 8. Error Handling and Resilience
 
 **Error Scenarios**:
+
 - Scheduler crashes and needs recovery
 - Operation execution fails mid-way
 - Time synchronization issues
@@ -169,6 +185,7 @@ time_constraints:
 - Network failures during scheduled operations
 
 **Resilience Strategies**:
+
 - Persist operation state before execution
 - Implement idempotent operations
 - Support operation resumption
@@ -178,6 +195,7 @@ time_constraints:
 ### 9. Monitoring and Observability
 
 **Metrics to Track**:
+
 - Number of scheduled operations
 - Execution success rate
 - Average execution duration
@@ -185,6 +203,7 @@ time_constraints:
 - Missed scheduled operations
 
 **Observability Requirements**:
+
 - Log all scheduling events
 - Track operation execution metrics
 - Alert on scheduling failures
@@ -267,8 +286,8 @@ Based on the research and requirements, the recommended approach for implementin
 
 ## Sources
 
-- Tokio Documentation: https://tokio.rs/
-- Chrono Documentation: https://docs.rs/chrono/
-- Cron Expression Format: https://en.wikipedia.org/wiki/Cron
-- Distributed Locking Patterns: https://en.wikipedia.org/wiki/Distributed_lock_manager
-- Audit Trail Best Practices: https://owasp.org/www-community/attacks/Audit_trail_manipulation
+- Tokio Documentation: <https://tokio.rs/>
+- Chrono Documentation: <https://docs.rs/chrono/>
+- Cron Expression Format: <https://en.wikipedia.org/wiki/Cron>
+- Distributed Locking Patterns: <https://en.wikipedia.org/wiki/Distributed_lock_manager>
+- Audit Trail Best Practices: <https://owasp.org/www-community/attacks/Audit_trail_manipulation>

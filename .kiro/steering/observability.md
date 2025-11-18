@@ -18,12 +18,14 @@ This workspace provides comprehensive observability patterns and implementation 
 **Loki Logging Guide**: [knowledge-base/observability/loki-logging.md](../../knowledge-base/observability/loki-logging.md)
 
 **Key Concepts**:
+
 - Structured logging
 - Log levels (DEBUG, INFO, WARN, ERROR)
 - Log aggregation
 - Log retention policies
 
 **Best Practices**:
+
 - Use structured JSON logs
 - Include correlation IDs
 - Avoid logging sensitive data
@@ -34,12 +36,14 @@ This workspace provides comprehensive observability patterns and implementation 
 **Prometheus Metrics Guide**: [knowledge-base/observability/prometheus-metrics.md](../../knowledge-base/observability/prometheus-metrics.md)
 
 **Key Concepts**:
+
 - Counter: Monotonically increasing values
 - Gauge: Values that can go up or down
 - Histogram: Distribution of values
 - Summary: Similar to histogram with quantiles
 
 **Best Practices**:
+
 - Use meaningful metric names
 - Add relevant labels
 - Avoid high cardinality labels
@@ -50,12 +54,14 @@ This workspace provides comprehensive observability patterns and implementation 
 **Tempo Tracing Guide**: [knowledge-base/observability/tempo-tracing.md](../../knowledge-base/observability/tempo-tracing.md)
 
 **Key Concepts**:
+
 - Distributed tracing
 - Spans and traces
 - Parent-child relationships
 - Trace sampling
 
 **Best Practices**:
+
 - Trace critical paths
 - Include business context
 - Use consistent span naming
@@ -68,6 +74,7 @@ This workspace provides comprehensive observability patterns and implementation 
 **Implementation Guide**: [knowledge-base/observability/opentelemetry-spring-boot.md](../../knowledge-base/observability/opentelemetry-spring-boot.md)
 
 **Features**:
+
 - Auto-instrumentation
 - Manual instrumentation
 - Custom metrics
@@ -78,6 +85,7 @@ This workspace provides comprehensive observability patterns and implementation 
 **Implementation Guide**: [knowledge-base/observability/opentelemetry-flutter.md](../../knowledge-base/observability/opentelemetry-flutter.md)
 
 **Features**:
+
 - Mobile app tracing
 - Performance monitoring
 - Crash reporting
@@ -88,12 +96,14 @@ This workspace provides comprehensive observability patterns and implementation 
 **Context Propagation Guide**: [knowledge-base/observability/context-propagation.md](../../knowledge-base/observability/context-propagation.md)
 
 **Key Concepts**:
+
 - W3C Trace Context
 - Baggage propagation
 - Cross-service correlation
 - Header injection/extraction
 
 **Implementation**:
+
 ```typescript
 // Inject trace context into HTTP headers
 const headers = {
@@ -110,18 +120,21 @@ const traceContext = extractTraceContext(request.headers);
 **Correlation ID Guide**: [knowledge-base/observability/correlation-ids.md](../../knowledge-base/observability/correlation-ids.md)
 
 **Purpose**:
+
 - Track requests across services
 - Correlate logs, metrics, and traces
 - Debug distributed systems
 - Audit trail
 
 **Best Practices**:
+
 - Generate at API gateway
 - Propagate through all services
 - Include in all logs
 - Return in error responses
 
 **Example**:
+
 ```typescript
 // Generate correlation ID
 const correlationId = uuidv4();
@@ -144,12 +157,14 @@ logger.info('User created', {
 **Tenant-Aware Observability Guide**: [knowledge-base/observability/tenant-aware-observability.md](../../knowledge-base/observability/tenant-aware-observability.md)
 
 **Key Concepts**:
+
 - Tenant isolation in logs
 - Per-tenant metrics
 - Tenant-specific dashboards
 - Cross-tenant analytics
 
 **Implementation**:
+
 ```typescript
 // Add tenant context to all logs
 logger.setContext({ 
@@ -178,6 +193,7 @@ requestCounter.inc({
 **Dashboard Examples**: [knowledge-base/observability/grafana-examples/](../../knowledge-base/observability/grafana-examples/)
 
 **Key Dashboard Types**:
+
 - Application performance
 - Infrastructure monitoring
 - Business metrics
@@ -185,6 +201,7 @@ requestCounter.inc({
 - User analytics
 
 **Best Practices**:
+
 - Use consistent naming
 - Group related panels
 - Add helpful descriptions
@@ -196,6 +213,7 @@ requestCounter.inc({
 **Observability Metrics Guide**: [knowledge-base/real-time-communication/observability-metrics.md](../../knowledge-base/real-time-communication/observability-metrics.md)
 
 **Key Metrics**:
+
 - WebSocket connection count
 - Message throughput
 - Message latency
@@ -203,6 +221,7 @@ requestCounter.inc({
 - Error rates
 
 **Implementation**:
+
 ```typescript
 // Track WebSocket connections
 const wsConnections = new Gauge({
@@ -224,6 +243,7 @@ const messageLatency = new Histogram({
 ### Recommended Stack
 
 **Components**:
+
 - **Logs**: Loki + Promtail
 - **Metrics**: Prometheus + Grafana
 - **Traces**: Tempo + Grafana
@@ -233,17 +253,20 @@ const messageLatency = new Histogram({
 ### Alternative Stacks
 
 **Cloud-Native**:
+
 - AWS CloudWatch
 - Azure Monitor
 - Google Cloud Operations
 
 **Commercial**:
+
 - Datadog
 - New Relic
 - Dynatrace
 - Splunk
 
 **Open Source**:
+
 - ELK Stack (Elasticsearch, Logstash, Kibana)
 - Jaeger (tracing)
 - Zipkin (tracing)
@@ -253,18 +276,21 @@ const messageLatency = new Histogram({
 ### Alert Types
 
 **Infrastructure Alerts**:
+
 - High CPU usage (> 80%)
 - High memory usage (> 85%)
 - Disk space low (< 10%)
 - Service down
 
 **Application Alerts**:
+
 - High error rate (> 1%)
 - Slow response time (p95 > 1s)
 - High request rate (> threshold)
 - Failed health checks
 
 **Business Alerts**:
+
 - Payment failures
 - User registration drops
 - Revenue anomalies
@@ -292,23 +318,27 @@ groups:
 ### Key Performance Indicators (KPIs)
 
 **Response Time**:
+
 - p50 (median)
 - p95 (95th percentile)
 - p99 (99th percentile)
 - Max response time
 
 **Throughput**:
+
 - Requests per second
 - Messages per second
 - Transactions per second
 
 **Error Rate**:
+
 - 4xx errors (client errors)
 - 5xx errors (server errors)
 - Timeout errors
 - Connection errors
 
 **Availability**:
+
 - Uptime percentage
 - Mean time between failures (MTBF)
 - Mean time to recovery (MTTR)
@@ -316,15 +346,19 @@ groups:
 ### SLIs, SLOs, and SLAs
 
 **Service Level Indicators (SLIs)**:
+
 - Measurable metrics (e.g., response time, error rate)
 
 **Service Level Objectives (SLOs)**:
+
 - Target values for SLIs (e.g., 99.9% uptime)
 
 **Service Level Agreements (SLAs)**:
+
 - Contractual commitments with consequences
 
 **Example**:
+
 ```yaml
 SLI: API response time p95
 SLO: p95 < 500ms for 99.9% of requests
@@ -361,18 +395,21 @@ SLA: 99.9% uptime with credits for violations
 ### Common Issues
 
 **High Latency**:
+
 - Check database query performance
 - Review external API calls
 - Analyze trace spans
 - Check resource utilization
 
 **High Error Rate**:
+
 - Review error logs
 - Check service dependencies
 - Verify configuration
 - Check rate limits
 
 **Memory Leaks**:
+
 - Monitor memory metrics over time
 - Check for unclosed connections
 - Review object retention
@@ -383,6 +420,7 @@ SLA: 99.9% uptime with credits for violations
 ### Sensitive Data
 
 **Never Log**:
+
 - Passwords
 - API keys
 - Credit card numbers
@@ -390,6 +428,7 @@ SLA: 99.9% uptime with credits for violations
 - Personally identifiable information (PII)
 
 **Redaction**:
+
 ```typescript
 // Redact sensitive fields
 logger.info('User login', {
@@ -406,6 +445,7 @@ function redact(email: string): string {
 ### Audit Logging
 
 **What to Audit**:
+
 - Authentication attempts
 - Authorization failures
 - Data access
@@ -413,6 +453,7 @@ function redact(email: string): string {
 - Administrative actions
 
 **Audit Log Format**:
+
 ```json
 {
   "timestamp": "2024-11-18T10:30:00Z",
@@ -432,6 +473,7 @@ function redact(email: string): string {
 ### Log Retention
 
 **Strategy**:
+
 - Hot storage: 7 days (fast queries)
 - Warm storage: 30 days (slower queries)
 - Cold storage: 90+ days (archive)
@@ -439,11 +481,13 @@ function redact(email: string): string {
 ### Sampling
 
 **Trace Sampling**:
+
 - Sample 100% of errors
 - Sample 10% of successful requests
 - Sample 100% of slow requests (> 1s)
 
 **Metric Aggregation**:
+
 - Use histograms instead of individual measurements
 - Aggregate at source before sending
 - Use appropriate bucket sizes
@@ -451,6 +495,7 @@ function redact(email: string): string {
 ### Data Volume
 
 **Reduce Volume**:
+
 - Filter noisy logs
 - Use appropriate log levels
 - Aggregate metrics
@@ -474,4 +519,3 @@ function redact(email: string): string {
 | Dashboards | Visualization | Grafana | [Link](../../knowledge-base/observability/grafana-dashboards.md) |
 | Context | Correlation | W3C Trace Context | [Link](../../knowledge-base/observability/context-propagation.md) |
 | Correlation | Request tracking | UUID | [Link](../../knowledge-base/observability/correlation-ids.md) |
-

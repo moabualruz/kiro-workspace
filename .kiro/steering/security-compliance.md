@@ -18,6 +18,7 @@ This workspace provides comprehensive security practices and compliance guidelin
 **Best Practices Guide**: [best-practices/security/authentication-authorization.md](../../best-practices/security/authentication-authorization.md)
 
 **Key Concepts**:
+
 - Multi-factor authentication (MFA)
 - OAuth 2.0 / OpenID Connect
 - JWT token management
@@ -25,6 +26,7 @@ This workspace provides comprehensive security practices and compliance guidelin
 - Attribute-based access control (ABAC)
 
 **Implementation**:
+
 ```typescript
 // JWT token validation
 async function validateToken(token: string): Promise<User> {
@@ -50,6 +52,7 @@ function requireRole(role: string) {
 **Data Protection Guide**: [best-practices/security/data-protection.md](../../best-practices/security/data-protection.md)
 
 **Key Concepts**:
+
 - Encryption at rest
 - Encryption in transit
 - Data masking
@@ -57,6 +60,7 @@ function requireRole(role: string) {
 - Key management
 
 **Best Practices**:
+
 - Use TLS 1.3 for all communications
 - Encrypt sensitive data in database
 - Use strong encryption algorithms (AES-256)
@@ -64,6 +68,7 @@ function requireRole(role: string) {
 - Never store passwords in plain text
 
 **Implementation**:
+
 ```typescript
 // Encrypt sensitive data
 import { createCipheriv, randomBytes } from 'crypto';
@@ -94,6 +99,7 @@ async function hashPassword(password: string): Promise<string> {
 **HIPAA Checklist**: [checklists/hipaa-compliance.md](../../checklists/hipaa-compliance.md)
 
 **Key Requirements**:
+
 - Protected Health Information (PHI) protection
 - Access controls
 - Audit logging
@@ -105,12 +111,14 @@ async function hashPassword(password: string): Promise<string> {
 **HIPAA Access Control Template**: [templates/application/hipaa-access-control/](../../templates/application/hipaa-access-control/)
 
 **Requirements**:
+
 - Unique user identification
 - Emergency access procedures
 - Automatic logoff
 - Encryption and decryption
 
 **Implementation**:
+
 ```typescript
 // HIPAA-compliant access control
 class HIPAAAccessControl {
@@ -147,6 +155,7 @@ class HIPAAAccessControl {
 **HIPAA Audit Logger Template**: [templates/infrastructure/hipaa-audit-logger/](../../templates/infrastructure/hipaa-audit-logger/)
 
 **Required Audit Events**:
+
 - PHI access (read, write, delete)
 - Authentication attempts
 - Authorization failures
@@ -154,6 +163,7 @@ class HIPAAAccessControl {
 - Security incidents
 
 **Audit Log Format**:
+
 ```json
 {
   "timestamp": "2024-11-18T10:30:00Z",
@@ -173,12 +183,14 @@ class HIPAAAccessControl {
 **HIPAA Database Schema Template**: [templates/infrastructure/hipaa-database-schema/](../../templates/infrastructure/hipaa-database-schema/)
 
 **Key Features**:
+
 - Encrypted PHI columns
 - Audit trail tables
 - Access control tables
 - Consent management
 
 **Example Schema**:
+
 ```sql
 CREATE TABLE patients (
   id UUID PRIMARY KEY,
@@ -207,6 +219,7 @@ CREATE TABLE audit_log (
 **BAA Template**: [templates/legal/business-associate-agreement.md](../../templates/legal/business-associate-agreement.md)
 
 **Key Clauses**:
+
 - Permitted uses and disclosures
 - Safeguards
 - Reporting requirements
@@ -220,6 +233,7 @@ CREATE TABLE audit_log (
 **API Design Guide**: [best-practices/api-design/README.md](../../best-practices/api-design/README.md)
 
 **Security Considerations**:
+
 - Rate limiting
 - Input validation
 - Output encoding
@@ -229,6 +243,7 @@ CREATE TABLE audit_log (
 ### API Versioning
 
 **Versioning Strategies**:
+
 - [URL-Based Versioning](../../best-practices/api-design/url-based-versioning.md)
 - [Header-Based Versioning](../../best-practices/api-design/header-based-versioning.md)
 - [Semantic Versioning](../../best-practices/api-design/semantic-versioning.md)
@@ -242,6 +257,7 @@ CREATE TABLE audit_log (
 **GraphQL Best Practices**: [best-practices/api-design/graphql/](../../best-practices/api-design/graphql/)
 
 **Security Concerns**:
+
 - Query depth limiting
 - Query complexity analysis
 - Rate limiting per resolver
@@ -249,6 +265,7 @@ CREATE TABLE audit_log (
 - Introspection in production
 
 **Implementation**:
+
 ```typescript
 // Query depth limiting
 import depthLimit from 'graphql-depth-limit';
@@ -279,6 +296,7 @@ const resolvers = {
 **Validation Template**: [templates/application/validation/](../../templates/application/validation/)
 
 **Key Principles**:
+
 - Validate all input
 - Use allowlists, not denylists
 - Sanitize output
@@ -286,6 +304,7 @@ const resolvers = {
 - Check length constraints
 
 **Implementation**:
+
 ```typescript
 // Input validation with Zod
 import { z } from 'zod';
@@ -305,12 +324,14 @@ function validateUser(data: unknown) {
 ### SQL Injection Prevention
 
 **Best Practices**:
+
 - Use parameterized queries
 - Use ORM/query builders
 - Never concatenate SQL strings
 - Validate input types
 
 **Example**:
+
 ```typescript
 // ❌ Vulnerable to SQL injection
 const query = `SELECT * FROM users WHERE email = '${email}'`;
@@ -326,12 +347,14 @@ const user = await userRepository.findOne({ where: { email } });
 ### XSS Prevention
 
 **Best Practices**:
+
 - Escape output
 - Use Content Security Policy (CSP)
 - Sanitize HTML input
 - Use framework protections
 
 **Example**:
+
 ```typescript
 // Escape HTML output
 import escape from 'escape-html';
@@ -357,6 +380,7 @@ app.use((req, res, next) => {
 **Checklist**: [checklists/security-review.md](../../checklists/security-review.md)
 
 **Key Areas**:
+
 - [ ] Authentication implemented
 - [ ] Authorization enforced
 - [ ] Input validation present
@@ -373,6 +397,7 @@ app.use((req, res, next) => {
 **Checklist**: [checklists/deployment-preparation.md](../../checklists/deployment-preparation.md)
 
 **Security Items**:
+
 - [ ] Secrets not in code
 - [ ] Environment variables configured
 - [ ] TLS certificates valid
@@ -386,6 +411,7 @@ app.use((req, res, next) => {
 **Checklist**: [checklists/code-review.md](../../checklists/code-review.md)
 
 **Security Focus**:
+
 - [ ] No hardcoded secrets
 - [ ] Input validation present
 - [ ] Error messages don't leak info
@@ -400,6 +426,7 @@ app.use((req, res, next) => {
 **Security Patterns**: [knowledge-base/real-time-communication/security-patterns.md](../../knowledge-base/real-time-communication/security-patterns.md)
 
 **Key Concerns**:
+
 - WebSocket authentication
 - Message encryption
 - Channel authorization
@@ -407,6 +434,7 @@ app.use((req, res, next) => {
 - DDoS protection
 
 **Implementation**:
+
 ```typescript
 // WebSocket authentication
 io.use((socket, next) => {
@@ -435,6 +463,7 @@ socket.on('join', (channel) => {
 **Multi-Tenant Real-Time Guide**: [knowledge-base/real-time-communication/multi-tenant-real-time.md](../../knowledge-base/real-time-communication/multi-tenant-real-time.md)
 
 **Key Concerns**:
+
 - Tenant isolation
 - Cross-tenant data leakage
 - Tenant-specific rate limits
@@ -445,12 +474,14 @@ socket.on('join', (channel) => {
 ### Best Practices
 
 **Never**:
+
 - ❌ Commit secrets to git
 - ❌ Hardcode API keys
 - ❌ Store passwords in plain text
 - ❌ Share secrets via email/chat
 
 **Always**:
+
 - ✅ Use environment variables
 - ✅ Use secrets management tools
 - ✅ Rotate secrets regularly
@@ -459,6 +490,7 @@ socket.on('join', (channel) => {
 ### Tools
 
 **Secrets Management**:
+
 - HashiCorp Vault
 - AWS Secrets Manager
 - Azure Key Vault
@@ -467,6 +499,7 @@ socket.on('join', (channel) => {
 - 1Password for Teams
 
 **Example**:
+
 ```typescript
 // Load secrets from environment
 const config = {
@@ -493,6 +526,7 @@ for (const secret of requiredSecrets) {
 ### Vulnerability Scanning
 
 **Tools**:
+
 - npm audit (Node.js)
 - cargo audit (Rust)
 - pip-audit (Python)
@@ -501,6 +535,7 @@ for (const secret of requiredSecrets) {
 - Dependabot
 
 **Commands**:
+
 ```bash
 # Node.js
 npm audit
@@ -519,6 +554,7 @@ go list -json -m all | nancy sleuth
 ### Update Strategy
 
 **Best Practices**:
+
 - Review security advisories regularly
 - Update dependencies monthly
 - Test updates in staging first
@@ -565,6 +601,7 @@ app.use((req, res, next) => {
 ### Incident Response Plan
 
 **Steps**:
+
 1. **Detect**: Monitor for security incidents
 2. **Contain**: Isolate affected systems
 3. **Investigate**: Determine scope and impact
@@ -609,4 +646,3 @@ await alertSecurityTeam({
 | API Security | Rate Limiting, Validation | [Link](../../best-practices/api-design/README.md) |
 | Input Validation | Sanitization, Type Checking | [Link](../../templates/application/validation/) |
 | Real-Time Security | WebSocket Auth, Encryption | [Link](../../knowledge-base/real-time-communication/security-patterns.md) |
-

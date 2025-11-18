@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Design Section 8: Metadata Lifecycle and Mutation Rules
+
 - Metadata versioning strategy uses semantic versioning
 - Metadata migration strategy handles schema version changes
 - Metadata inheritance for grouped projects (product-level metadata)
@@ -12,6 +13,7 @@
 - **Key Insight**: Metadata needs versioning, migration, inheritance, and conflict resolution
 
 ### Design Section 30: Metadata Synchronization (Inferred)
+
 - Metadata must stay synchronized with code changes
 - Metadata updates must be atomic (all-or-nothing)
 - Metadata updates must include timestamp and rationale for audit trail
@@ -20,6 +22,7 @@
 - **Key Insight**: Synchronization requires consistency validation and conflict detection
 
 ### Design Section 42: Workspace-Level Metadata
+
 - Workspace metadata includes identity, learning settings, licensing, namespace, IP boundaries
 - Metadata must be stored persistently and queryable
 - Metadata updates must be atomic (all-or-nothing)
@@ -29,6 +32,7 @@
 ## Requirements Reviewed
 
 ### Requirement 30: Metadata Read-Write Atomicity
+
 - All actions begin by reading Metadata
 - All actions end by updating Metadata
 - Metadata_Store SHALL ensure Metadata updates are atomic (all-or-nothing)
@@ -37,6 +41,7 @@
 - **Implication**: Need atomic transaction manager with audit trail support
 
 ### Requirement 40: Metadata Synchronization
+
 - Metadata_Store SHALL reflect all code changes
 - Metadata_Store SHALL ensure Metadata updates are atomic
 - Metadata_Store SHALL include timestamp and rationale in Metadata updates
@@ -45,6 +50,7 @@
 - **Implication**: Need consistency validation and conflict detection
 
 ### Requirement 85: Audit and Legal Traceability
+
 - Workspace_System SHALL define audit retention policies
 - Audit_Trail SHALL log code generation
 - Audit_Trail SHALL log Metadata changes
@@ -85,6 +91,7 @@
    - Application: For complex metadata conflicts
 
 **Application to AutoHelper**:
+
 - Use Event Sourcing for audit trail (already implemented in transaction log)
 - Use Last-Write-Wins for simple conflicts (timestamp-based)
 - Support Three-Way Merge for complex conflicts
@@ -113,6 +120,7 @@
    - Application: Detect race conditions in metadata updates
 
 **Application to AutoHelper**:
+
 - Implement field-level conflict detection
 - Implement dependency-based conflict detection for entities/events/APIs
 - Implement schema-based validation
@@ -144,6 +152,7 @@
    - Application: For critical conflicts
 
 **Application to AutoHelper**:
+
 - Automatic resolution for non-conflicting changes (merge)
 - Manual resolution for conflicting changes (present to user)
 - Rollback for unresolvable conflicts
@@ -179,6 +188,7 @@
    - Application: Archive audit entries after retention period
 
 **Application to AutoHelper**:
+
 - Use immutable append-only log (already implemented)
 - Record all metadata changes with before/after values (already implemented)
 - Support querying by resource, actor, time (already implemented)
@@ -379,28 +389,28 @@ impl MetadataSyncEngine {
 ## Sources
 
 - Designing Data-Intensive Applications by Martin Kleppmann
-  https://dataintensive.net/
+  <https://dataintensive.net/>
 
 - Event Sourcing Pattern
-  https://martinfowler.com/eaaDev/EventSourcing.html
+  <https://martinfowler.com/eaaDev/EventSourcing.html>
 
 - Conflict-free Replicated Data Types (CRDTs)
-  https://crdt.tech/
+  <https://crdt.tech/>
 
 - Operational Transformation
-  https://en.wikipedia.org/wiki/Operational_transformation
+  <https://en.wikipedia.org/wiki/Operational_transformation>
 
 - Three-Way Merge Algorithm
-  https://en.wikipedia.org/wiki/Merge_(version_control)
+  <https://en.wikipedia.org/wiki/Merge_(version_control)>
 
 - OWASP Logging Cheat Sheet
-  https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+  <https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html>
 
 - Audit Trail Best Practices
-  https://www.owasp.org/index.php/Logging_Cheat_Sheet
+  <https://www.owasp.org/index.php/Logging_Cheat_Sheet>
 
 - Rust Concurrency Patterns
-  https://doc.rust-lang.org/book/ch16-00-concurrency.html
+  <https://doc.rust-lang.org/book/ch16-00-concurrency.html>
 
 - serde Documentation
-  https://serde.rs/
+  <https://serde.rs/>

@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Components 2: Normalization System (Design Document)
+
 - **Purpose**: Replace volatile data with stable placeholders to prevent false test failures
 - **Architecture**: `Normalizer` struct with `NormalizationRule` collection
 - **Key Insight**: Use regex-based replacements applied sequentially to text
@@ -10,6 +11,7 @@
 - **Extensibility**: Support both default rules and custom per-test rules
 
 **Key Design Decisions**:
+
 - Regex-based pattern matching for flexibility
 - Sequential rule application (order matters)
 - Descriptive placeholders (`[timestamp]`, `[uuid]`, `[home]`)
@@ -19,7 +21,9 @@
 ## Requirements Reviewed
 
 ### Requirement 7: Volatile Data Normalization
+
 **Key Constraints**:
+
 - Must provide normalization configuration mechanism
 - Must normalize ISO 8601 timestamps before comparison
 - Must normalize UUIDs before comparison
@@ -29,13 +33,16 @@
 - Must use redaction syntax compatible with `insta`
 
 **Acceptance Criteria Impact**:
+
 - Need default rules for common patterns (timestamps, UUIDs, paths)
 - Need mechanism to add custom rules
 - Need integration with `insta::Settings` filters
 - Need to work across different output types
 
 ### Requirement 23: Custom Normalization Rules
+
 **Key Constraints**:
+
 - Must support inline normalization rules in test code
 - Must support global normalization rules in configuration
 - Must support regex-based normalization patterns
@@ -43,6 +50,7 @@
 - Must document common normalization patterns
 
 **Acceptance Criteria Impact**:
+
 - `add_rule()` method for inline custom rules
 - `Normalizer::new()` for default global rules
 - Regex patterns as primary mechanism
@@ -52,9 +60,10 @@
 
 ### 1. Insta Filter Mechanism
 
-**Source**: https://insta.rs/docs/filters/
+**Source**: <https://insta.rs/docs/filters/>
 
 **How Filters Work**:
+
 - Filters are regex patterns with replacement strings
 - Applied to snapshot content before persistence
 - Configured via `Settings::add_filter(pattern, replacement)`
@@ -62,6 +71,7 @@
 - Filters are applied in order of addition
 
 **Example**:
+
 ```rust
 let mut settings = insta::Settings::clone_current();
 settings.add_filter(r"\d{4}-\d{2}-\d{2}", "[date]");
@@ -76,30 +86,35 @@ settings.bind(|| {
 ### 2. Common Volatile Data Patterns
 
 **Timestamps**:
+
 - **ISO 8601**: `2024-11-18T10:30:00Z`, `2024-11-18T10:30:00.123Z`
 - **Pattern**: `r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z?"`
 - **Placeholder**: `[timestamp]`
 - **Rationale**: Timestamps change on every test run
 
 **UUIDs**:
+
 - **Format**: `550e8400-e29b-41d4-a716-446655440000`
 - **Pattern**: `r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"`
 - **Placeholder**: `[uuid]`
 - **Rationale**: UUIDs are randomly generated
 
 **Unix Home Paths**:
+
 - **Format**: `/home/username/`, `/Users/username/`
 - **Pattern**: `r"/(?:home|Users)/[^/\s]+"`
 - **Placeholder**: `[home]`
 - **Rationale**: User-specific paths vary by environment
 
 **Windows Home Paths**:
+
 - **Format**: `C:\Users\username\`
 - **Pattern**: `r"C:\\Users\\[^\\]+"`
 - **Placeholder**: `[home]`
 - **Rationale**: Windows user paths vary by environment
 
 **Temp Directories**:
+
 - **Format**: `/tmp/abc123/`, `/var/tmp/xyz789/`
 - **Pattern**: `r"/tmp/[a-zA-Z0-9_-]+"`
 - **Placeholder**: `[temp]`
@@ -110,6 +125,7 @@ settings.bind(|| {
 **Source**: Rust regex crate documentation
 
 **Pattern Design**:
+
 - **Be Specific**: Match exactly what you want to replace
 - **Use Character Classes**: `[0-9a-f]` instead of `.` for hex digits
 - **Anchor When Needed**: Use `\b` for word boundaries
@@ -117,6 +133,7 @@ settings.bind(|| {
 - **Test Patterns**: Verify patterns match expected inputs
 
 **Common Pitfalls**:
+
 - ❌ Too greedy: `.*` matches too much
 - ❌ Too specific: Pattern doesn't match variations
 - ❌ Unescaped special chars: `[` without `\[`
@@ -129,12 +146,14 @@ settings.bind(|| {
 **Source**: Design document and insta behavior
 
 **Rule Application Order**:
+
 1. Rules are applied in the order they are added
 2. Each rule transforms the entire text
 3. Later rules see the output of earlier rules
 4. Order matters when patterns overlap
 
 **Example**:
+
 ```rust
 // If we have: "2024-11-18T10:30:00Z"
 // Rule 1: r"\d{4}-\d{2}-\d{2}" → "[date]"
@@ -150,21 +169,25 @@ settings.bind(|| {
 **Challenge**: Different path separators and formats across platforms
 
 **Unix Paths**:
+
 - Forward slashes: `/home/user/project`
 - Case-sensitive
 - No drive letters
 
 **Windows Paths**:
+
 - Backslashes: `C:\Users\user\project`
 - Case-insensitive
 - Drive letters
 
 **Solution**:
+
 - Normalize both formats to same placeholder
 - Use separate patterns for Unix and Windows
 - Test on both platforms if possible
 
 **Example**:
+
 ```rust
 // Unix: /home/user → [home]
 // Windows: C:\Users\user → [home]
@@ -176,6 +199,7 @@ settings.bind(|| {
 **Source**: Security best practices and HIPAA requirements
 
 **Never Snapshot Sensitive Data**:
+
 - ❌ Passwords
 - ❌ API keys
 - ❌ Authentication tokens
@@ -184,6 +208,7 @@ settings.bind(|| {
 - ❌ Personal health information (PHI)
 
 **Redaction Patterns for Security**:
+
 ```rust
 // API keys
 r"(api[_-]?key|token)[\s:=]+[^\s]+" → "$1: [REDACTED]"
@@ -202,11 +227,13 @@ r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b" → "[email]"
 **Source**: Rust regex performance characteristics
 
 **Regex Compilation**:
+
 - Regex compilation is expensive
 - Compile once, reuse many times
 - Store compiled `Regex` in struct, not string
 
 **Pattern Complexity**:
+
 - Simple patterns are faster
 - Avoid backtracking (e.g., `.*` followed by specific pattern)
 - Use non-capturing groups `(?:...)` when possible
@@ -232,6 +259,7 @@ pub struct NormalizationRule {
 ```
 
 **Rationale**:
+
 - Pre-compiled regex for performance
 - Description for documentation and debugging
 - Vec allows ordered rule application
@@ -299,22 +327,26 @@ impl Normalizer {
 ## Implementation Considerations
 
 ### 1. Error Handling
+
 - Invalid regex patterns should return `Result<()>`
 - Use `thiserror` for error types
 - Provide helpful error messages
 
 ### 2. Documentation
+
 - Document each default rule with examples
 - Show before/after for each pattern
 - Explain why each rule is needed
 
 ### 3. Testing
+
 - Test each default rule individually
 - Test custom rule addition
 - Test multiple rules applied together
 - Test rule order matters
 
 ### 4. Extensibility
+
 - Make it easy to add new default rules
 - Support function-based normalization (future)
 - Consider configuration file for global rules (future)
@@ -322,31 +354,35 @@ impl Normalizer {
 ## Gaps or Concerns
 
 ### 1. Function-Based Normalization
+
 - **Gap**: Requirement 23.4 mentions function-based normalization
 - **Current Solution**: Regex-based only
 - **Future Enhancement**: Add `add_dynamic_rule()` with closure parameter
 - **Priority**: Should Have (not Must Have)
 
 ### 2. Global Configuration
+
 - **Gap**: Requirement 23.2 mentions global normalization rules in configuration
 - **Current Solution**: Default rules in code
 - **Future Enhancement**: Load rules from `insta.yaml` or separate config
 - **Priority**: Should Have (not Must Have)
 
 ### 3. Pattern Conflicts
+
 - **Concern**: Overlapping patterns may cause unexpected results
 - **Mitigation**: Document rule order, test thoroughly
 - **Best Practice**: Order rules from specific to general
 
 ### 4. Windows Path Escaping
+
 - **Concern**: Backslashes need double-escaping in regex
 - **Solution**: Use raw strings `r"C:\\Users\\[^\\]+"` in Rust
 - **Testing**: Test on Windows platform
 
 ## Sources
 
-1. **Insta Filters Documentation**: https://insta.rs/docs/filters/
-2. **Rust Regex Crate**: https://docs.rs/regex/latest/regex/
+1. **Insta Filters Documentation**: <https://insta.rs/docs/filters/>
+2. **Rust Regex Crate**: <https://docs.rs/regex/latest/regex/>
 3. **Design Document**: `.kiro/specs/regression-testing-system/design.md` (Components 2)
 4. **Requirements Document**: `.kiro/specs/regression-testing-system/requirements.md` (Req 7, 23)
 5. **Previous Research**: `research-snapshot-patterns.md` (Section 7)

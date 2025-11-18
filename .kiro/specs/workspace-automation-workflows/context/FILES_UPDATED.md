@@ -9,6 +9,7 @@ All specification documents have been updated to reflect that AutoHelper is impl
 ### 1. `.kiro/specs/workspace-automation-workflows/tasks.md`
 
 **Changes:**
+
 - Line ~297: Task 1.0 title changed from "TypeScript project structure" to "Rust project structure and trait design"
 - Line ~300-310: Research step updated to focus on Rust (traits, modules, error handling)
 - Line ~311-313: Implementation steps updated to use Rust traits instead of TypeScript interfaces
@@ -17,6 +18,7 @@ All specification documents have been updated to reflect that AutoHelper is impl
 - Line ~2099: Instructions updated to reference Rust research step
 
 **Key Updates:**
+
 - ✅ TypeScript → Rust
 - ✅ interfaces → traits
 - ✅ abstract classes → type definitions and error types
@@ -25,12 +27,14 @@ All specification documents have been updated to reflect that AutoHelper is impl
 ### 2. `.kiro/specs/workspace-automation-workflows/design.md`
 
 **Changes:**
+
 - Line ~8-10: Added implementation language clarification paragraph
 - Line ~426: Example changed from `typescript` to `rust`
 - Line ~428: Example changed from `nestjs` to `axum`
 - Line ~507-510: JSON example updated to use Rust/Axum
 
 **Key Updates:**
+
 - ✅ Added explicit Rust implementation note
 - ✅ Updated CLI examples to show Rust/Axum
 - ✅ Updated JSON configuration examples
@@ -38,9 +42,11 @@ All specification documents have been updated to reflect that AutoHelper is impl
 ### 3. `.kiro/specs/workspace-automation-workflows/requirements.md`
 
 **Changes:**
+
 - None required (language-agnostic)
 
 **Reason:**
+
 - Requirements specify what AutoHelper should do, not how it's implemented
 - Language-independent specifications remain valid
 
@@ -51,6 +57,7 @@ All specification documents have been updated to reflect that AutoHelper is impl
 **Purpose:** Detailed analysis of the language correction
 
 **Contents:**
+
 - Evidence of the mistake (TypeScript in tasks.md vs Rust in existing project)
 - Existing Rust project structure
 - What needs to change (research, implementation, abstractions)
@@ -64,6 +71,7 @@ All specification documents have been updated to reflect that AutoHelper is impl
 **Purpose:** Summary of all changes made
 
 **Contents:**
+
 - Overview of changes
 - Detailed changes to tasks.md
 - Detailed changes to design.md
@@ -79,6 +87,7 @@ All specification documents have been updated to reflect that AutoHelper is impl
 **Purpose:** Side-by-side comparison of approaches
 
 **Contents:**
+
 - Why Rust for AutoHelper
 - Core abstractions comparison (traits vs interfaces)
 - Module organization comparison
@@ -98,6 +107,7 @@ All specification documents have been updated to reflect that AutoHelper is impl
 **Purpose:** This file - tracking all updates
 
 **Contents:**
+
 - Summary of changes
 - List of updated files with specific line numbers
 - List of new context documents
@@ -121,19 +131,24 @@ All specification documents have been updated to reflect that AutoHelper is impl
 ### Affected Tasks
 
 **Phase 1: Foundation and Metadata Management**
+
 - Task 1: Set up project structure and core traits ✅ Updated
 - Task 2-7: Will use Rust traits instead of TypeScript interfaces
 
 **Phase 2: Governance and Compliance**
+
 - Tasks 8-13: Will implement Rust traits for rules, validators, etc.
 
 **Phase 4: Code Generation System**
+
 - Tasks 19-27: Will use Rust for template and boilerplate management
 
 **Phase 7: User Interfaces**
+
 - Tasks 38-46: Will extend existing Rust CLI and MCP server
 
 **All Other Phases**
+
 - Will use Rust throughout
 
 ### No Breaking Changes
@@ -169,15 +184,16 @@ All specification documents have been updated to reflect that AutoHelper is impl
 
 - **Existing Rust Project**: `/automation/` - wst CLI tool
 - **Rust Code Quality Standards**: `.kiro/steering/rust-code-quality.md`
-- **Rust Documentation**: https://doc.rust-lang.org/
-- **Tokio Async Runtime**: https://tokio.rs/
-- **Serde Serialization**: https://serde.rs/
-- **Anyhow Error Handling**: https://docs.rs/anyhow/
-- **Thiserror Custom Errors**: https://docs.rs/thiserror/
+- **Rust Documentation**: <https://doc.rust-lang.org/>
+- **Tokio Async Runtime**: <https://tokio.rs/>
+- **Serde Serialization**: <https://serde.rs/>
+- **Anyhow Error Handling**: <https://docs.rs/anyhow/>
+- **Thiserror Custom Errors**: <https://docs.rs/thiserror/>
 
 ## Questions?
 
 Refer to the context documents:
+
 - **Why Rust?** → RUST_VS_TYPESCRIPT_COMPARISON.md
 - **What changed?** → LANGUAGE_UPDATE_SUMMARY.md
 - **How to implement?** → LANGUAGE_CORRECTION_ANALYSIS.md

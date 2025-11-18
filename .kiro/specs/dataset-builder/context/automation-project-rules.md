@@ -15,6 +15,7 @@ This is a Rust project that builds the `wst` (Workspace Tools) CLI binary.
 ### Why WSL?
 
 The Windows MSVC linker has PATH conflicts that cause build failures:
+
 ```
 error: linking with `link.exe` failed: exit code: 1
 = note: link: extra operand 'file.o'

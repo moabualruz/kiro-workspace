@@ -96,6 +96,7 @@ import { User } from '../models/user'; // ❌ Wrong path
 **Actions:**
 
 1. **Fix the file**:
+
    ```typescript
    import { User } from '../entities/user.entity'; // ✅ Correct path
    ```
@@ -103,6 +104,7 @@ import { User } from '../models/user'; // ❌ Wrong path
 2. **Identify source**: `/boilerplates/nestjs-service/service.template.ts`
 
 3. **Update boilerplate**:
+
    ```typescript
    // Before
    import { {{EntityName}} } from '../models/{{entity-file}}';
@@ -131,6 +133,7 @@ async getUser(id: string) {
 **Actions:**
 
 1. **Fix the file**:
+
    ```typescript
    async getUser(id: string) {
      try {
@@ -144,6 +147,7 @@ async getUser(id: string) {
 2. **Identify source**: `.kiro/specs/my-api/context/standards.md`
 
 3. **Update standards**:
+
    ```markdown
    ## Error Handling
    
@@ -172,6 +176,7 @@ export const Button = ({label}:{label:string}) => { // ❌ No spaces
 **Actions:**
 
 1. **Fix the file**:
+
    ```tsx
    export const Button = ({ label }: { label: string }) => {
      return <button>{label}</button>;
@@ -181,6 +186,7 @@ export const Button = ({label}:{label:string}) => { // ❌ No spaces
 2. **Identify source**: `/boilerplates/react-component/component.template.tsx`
 
 3. **Update boilerplate**:
+
    ```tsx
    // Before
    export const {{ComponentName}} = ({{{props}}}:{{{propsType}}}) => {

@@ -3,12 +3,14 @@
 ## Design Sections Reviewed
 
 ### Design Section 1: Workspace Identity Model
+
 - Workspace types (Personal, Commercial, Open-Source) fundamentally affect behavior
 - Workspace identity declaration includes type, name, organization/community
 - Identity-driven behavior configuration affects learning, licensing, namespace, IP boundaries
 - **Key Insight**: Metadata must store workspace identity and be queryable by workspace type
 
 ### Design Section 30: Metadata Lifecycle and Mutation Rules
+
 - Metadata versioning strategy uses semantic versioning
 - Metadata migration strategy handles schema version changes
 - Metadata inheritance for grouped projects (product-level metadata)
@@ -18,6 +20,7 @@
 - **Key Insight**: Metadata needs versioning, migration, inheritance, and conflict resolution
 
 ### Design Section 42: Workspace-Level Metadata
+
 - Workspace metadata includes identity, learning settings, licensing, namespace, IP boundaries
 - Metadata must be stored persistently and queryable
 - Metadata updates must be atomic (all-or-nothing)
@@ -27,12 +30,14 @@
 ## Requirements Reviewed
 
 ### Requirement 2: Metadata-Driven Architecture
+
 - Metadata_Store serves as single source of truth for Project configuration
 - Metadata must track versions of applied Templates and Boilerplates
 - Metadata must include compliance requirements and non-functional requirements
 - **Implication**: Metadata store must support versioning and compliance tracking
 
 ### Requirement 30: Metadata Read-Write Atomicity
+
 - All actions begin by reading Metadata
 - All actions end by updating Metadata
 - Metadata updates must be atomic (all-or-nothing)
@@ -41,11 +46,13 @@
 - **Implication**: Need atomic transaction manager with audit trail support
 
 ### Requirement 40: (Inferred from context) Metadata Completeness
+
 - Metadata must be complete and consistent
 - Metadata must track all project configuration
 - **Implication**: Metadata validation is critical
 
 ### Requirement 42: (Inferred from context) Workspace Metadata
+
 - Workspace metadata must be stored and managed
 - Workspace metadata must be queryable
 - **Implication**: Workspace-level metadata store needed
@@ -55,12 +62,14 @@
 ### Metadata Storage Patterns (from Database Design and Rust ecosystem)
 
 **Key Findings**:
+
 - **Document-based storage**: JSON/YAML files for simple metadata (good for small workspaces)
 - **Relational storage**: SQL databases for complex relationships (good for large workspaces)
 - **Key-value storage**: Redis/RocksDB for fast access (good for performance-critical operations)
 - **Hybrid approach**: Combine multiple storage backends for different use cases
 
 **Application to AutoHelper**:
+
 - Start with file-based storage (JSON/YAML) for simplicity and portability
 - Support pluggable storage backends through trait abstraction
 - Use serde for serialization/deserialization
@@ -69,6 +78,7 @@
 ### Atomic Transaction Patterns (from Rust and Database Design)
 
 **Key Findings** (from "Designing Data-Intensive Applications" and Rust patterns):
+
 - **Write-Ahead Logging (WAL)**: Write changes to log before applying to main storage
 - **Copy-on-Write (CoW)**: Create new version instead of modifying in-place
 - **Snapshot Isolation**: Each transaction sees consistent snapshot of data
@@ -76,6 +86,7 @@
 - **Optimistic Locking**: Check version before committing, retry on conflict
 
 **Application to AutoHelper**:
+
 - Use Write-Ahead Logging for metadata updates
 - Implement transaction log for rollback capability
 - Use versioning for conflict detection
@@ -85,6 +96,7 @@
 ### Metadata Versioning Strategies (from Software Engineering and Database Design)
 
 **Key Findings**:
+
 - **Semantic Versioning**: Major.Minor.Patch for schema versions
 - **Schema Migrations**: Transform metadata from old schema to new schema
 - **Backward Compatibility**: Support reading old metadata versions
@@ -92,6 +104,7 @@
 - **Migration Registry**: Track all available migrations
 
 **Application to AutoHelper**:
+
 - Use semantic versioning for metadata schema (already implemented)
 - Create migration trait for schema upgrades
 - Support reading metadata from previous versions
@@ -101,6 +114,7 @@
 ### Schema Validation Libraries (from Rust ecosystem)
 
 **Key Findings**:
+
 - **serde**: Serialization/deserialization with strong typing
 - **serde_json**: JSON support with schema validation
 - **jsonschema**: JSON Schema validation
@@ -108,6 +122,7 @@
 - **serde_valid**: Validation during deserialization
 
 **Application to AutoHelper**:
+
 - Use serde for type-safe serialization
 - Implement custom validation in VersionedMetadata::validate()
 - Use validator crate for field-level validation
@@ -116,6 +131,7 @@
 ### Audit Trail Implementation (from Compliance and Database Design)
 
 **Key Findings**:
+
 - **Immutable Log**: Append-only log of all changes
 - **Change Tracking**: Record what changed, who changed it, when, and why
 - **Rollback Support**: Store enough information to reverse changes
@@ -123,6 +139,7 @@
 - **Retention Policies**: Archive old audit entries
 
 **Application to AutoHelper**:
+
 - Store audit trail in separate transaction log
 - Record: timestamp, actor, action, before/after values, reason
 - Support querying audit trail by project, date range, actor
@@ -262,26 +279,25 @@ impl AuditTrail {
 ## Sources
 
 - Designing Data-Intensive Applications by Martin Kleppmann
-  https://dataintensive.net/
+  <https://dataintensive.net/>
 
 - Rust Book Chapter 16: Fearless Concurrency
-  https://doc.rust-lang.org/book/ch16-00-concurrency.html
+  <https://doc.rust-lang.org/book/ch16-00-concurrency.html>
 
 - serde Documentation
-  https://serde.rs/
+  <https://serde.rs/>
 
 - Write-Ahead Logging Pattern
-  https://en.wikipedia.org/wiki/Write-ahead_logging
+  <https://en.wikipedia.org/wiki/Write-ahead_logging>
 
 - Optimistic Locking Pattern
-  https://en.wikipedia.org/wiki/Optimistic_concurrency_control
+  <https://en.wikipedia.org/wiki/Optimistic_concurrency_control>
 
 - Semantic Versioning
-  https://semver.org/
+  <https://semver.org/>
 
 - JSON Schema Specification
-  https://json-schema.org/
+  <https://json-schema.org/>
 
 - Audit Trail Best Practices
-  https://www.owasp.org/index.php/Logging_Cheat_Sheet
-
+  <https://www.owasp.org/index.php/Logging_Cheat_Sheet>

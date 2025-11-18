@@ -14,6 +14,7 @@ This document provides guidelines for maintaining steering documents when new fi
 ## Activation Trigger
 
 **This document ONLY applies when the user says**:
+
 - "Update the steering documents"
 - "Check and update steering files"
 - "Refresh steering documentation"
@@ -21,6 +22,7 @@ This document provides guidelines for maintaining steering documents when new fi
 - "Maintain steering documents"
 
 **DO NOT apply this document for**:
+
 - Regular development tasks
 - Feature implementation
 - Bug fixes
@@ -34,6 +36,7 @@ This document provides guidelines for maintaining steering documents when new fi
 When explicitly asked to update steering documents, scan these directories for new or changed content:
 
 **Primary Directories**:
+
 - `knowledge-base/` - New documentation or guides
 - `best-practices/` - New best practice documents
 - `templates/` - New code templates
@@ -43,6 +46,7 @@ When explicitly asked to update steering documents, scan these directories for n
 - `.kiro/specs/` - New spec examples
 
 **What to Look For**:
+
 - New subdirectories
 - New markdown files
 - New template categories
@@ -97,11 +101,13 @@ For each affected steering document:
 6. **Preserve existing content** - only add, don't remove
 
 **Link Format**:
+
 ```markdown
 [Display Name](../../path/to/file.md)
 ```
 
 **Example Update**:
+
 ```markdown
 ## New Section (if needed)
 
@@ -116,6 +122,7 @@ For each affected steering document:
 Create a new steering document if:
 
 **Criteria for New Document**:
+
 - ✅ Topic has 5+ related files in knowledge base
 - ✅ Topic doesn't fit naturally in existing documents
 - ✅ Topic represents a distinct domain (e.g., DevOps, CI/CD, Deployment)
@@ -123,12 +130,14 @@ Create a new steering document if:
 - ✅ Topic would make existing document too large (> 1000 lines)
 
 **Don't Create New Document If**:
+
 - ❌ Only 1-2 files for the topic
 - ❌ Topic fits naturally in existing document
 - ❌ Topic is a subtopic of existing document
 - ❌ Would create redundancy
 
 **Potential New Topics**:
+
 - DevOps and CI/CD
 - Deployment Strategies
 - Database Management
@@ -141,6 +150,7 @@ Create a new steering document if:
 ### Step 5: Verify Coverage
 
 **Ensure all new resources are linked** in appropriate steering documents:
+
 - New knowledge base directories are covered
 - New major sections are documented
 - New steering documents are cross-referenced
@@ -151,6 +161,7 @@ Create a new steering document if:
 Ensure all steering documents properly cross-reference each other:
 
 **Check**:
+
 - Related Documentation sections are up-to-date
 - New steering documents are linked from related documents
 - Knowledge base index includes all steering documents
@@ -258,6 +269,7 @@ version: 1.0.0
 ### Consistency
 
 **Maintain Consistent**:
+
 - Link format: `[Display Name](../../relative/path.md)`
 - Section structure across documents
 - Heading levels (## for main sections, ### for subsections)
@@ -267,6 +279,7 @@ version: 1.0.0
 ### Completeness
 
 **Ensure**:
+
 - All new resources are linked
 - All links are tested and working
 - All sections have descriptions
@@ -276,6 +289,7 @@ version: 1.0.0
 ### Organization
 
 **Keep**:
+
 - Related content grouped together
 - Logical section ordering
 - Clear hierarchy
@@ -285,6 +299,7 @@ version: 1.0.0
 ### Documentation
 
 **Document**:
+
 - When resources were added
 - Why new sections were created
 - Rationale for new steering documents
@@ -293,6 +308,7 @@ version: 1.0.0
 ## Automation Opportunities
 
 **Consider automating**:
+
 - Scanning for new files
 - Detecting missing links
 - Validating link integrity
@@ -300,6 +316,7 @@ version: 1.0.0
 - Creating initial steering document drafts
 
 **Agent Hook Potential**:
+
 - "Steering Document Sync" hook
 - Trigger: When files added to knowledge-base/, templates/, or boilerplates/
 - Action: Scan and suggest updates to steering documents
@@ -326,6 +343,7 @@ Before completing maintenance, verify:
 **Process**:
 
 1. **Scan workspace**:
+
    ```
    Found new files:
    - knowledge-base/databases/postgresql-optimization.md
@@ -349,6 +367,7 @@ Before completing maintenance, verify:
    - Formatting consistent ✓
 
 5. **Report**:
+
    ```
    Updated 3 steering documents with 3 new resources.
    No new steering documents needed.
@@ -363,4 +382,3 @@ Before completing maintenance, verify:
 ## Version History
 
 - **v1.0.0** (2024-11-18): Initial steering maintenance guide
-

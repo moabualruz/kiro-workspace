@@ -11,6 +11,7 @@ Successfully implemented the complete normalization system for snapshot testing,
 **Deliverable**: `research-normalization-patterns.md`
 
 **Key Findings**:
+
 - Documented insta filter mechanism and best practices
 - Identified common volatile data patterns (timestamps, UUIDs, paths)
 - Researched regex pattern design best practices
@@ -19,11 +20,13 @@ Successfully implemented the complete normalization system for snapshot testing,
 - Documented performance considerations for regex compilation
 
 **Design Sections Reviewed**:
+
 - Components 2: Normalization System architecture
 - Regex-based pattern matching approach
 - Integration with insta Settings
 
 **Requirements Reviewed**:
+
 - Requirement 7: Volatile Data Normalization (Must Have)
 - Requirement 23: Custom Normalization Rules (Should Have)
 
@@ -53,6 +56,7 @@ Successfully implemented the complete normalization system for snapshot testing,
    - `default_normalizer()` - Get global default normalizer instance (singleton)
 
 **Key Features**:
+
 - Pre-compiled regex patterns for performance
 - Sequential rule application (order matters)
 - Support for custom rules via `add_rule()`
@@ -93,6 +97,7 @@ Successfully implemented the complete normalization system for snapshot testing,
    - Example: `"C:\\Temp\\test-workspace"` → `"[temp]"`
 
 **Documentation**:
+
 - Each rule documented with examples in code comments
 - Comprehensive rustdoc documentation for `default_rules()` method
 - Before/after examples for each pattern
@@ -112,6 +117,7 @@ Successfully implemented the complete normalization system for snapshot testing,
    - Can be used with `insta::with_settings!` macro
 
 **Integration Approach**:
+
 - Provides helper functions instead of direct Settings manipulation
 - Compatible with insta's `with_settings!` macro
 - Allows both manual normalization and automatic filtering
@@ -180,6 +186,7 @@ insta::with_settings!({filters => filters}, {
    - Verifies no filters when no rules
 
 **Test Coverage**:
+
 - All default rules tested individually
 - Custom rule addition tested
 - Multiple rules interaction tested
@@ -234,7 +241,8 @@ insta::with_settings!({filters => filters}, {
 
 ## Files Created/Modified
 
-### Created:
+### Created
+
 1. `.kiro/specs/regression-testing-system/context/research-normalization-patterns.md`
    - Comprehensive research on normalization patterns
    - Best practices and implementation guidance
@@ -242,7 +250,8 @@ insta::with_settings!({filters => filters}, {
 2. `.kiro/specs/regression-testing-system/context/task-3-implementation-summary.md`
    - This summary document
 
-### Modified:
+### Modified
+
 1. `automation/src/testing/normalization.rs`
    - Implemented complete normalization system
    - Added comprehensive documentation
@@ -251,26 +260,31 @@ insta::with_settings!({filters => filters}, {
 ## Technical Decisions
 
 ### 1. Pre-compiled Regex Patterns
+
 **Decision**: Store compiled `Regex` in `NormalizationRule` struct
 **Rationale**: Regex compilation is expensive; compile once, reuse many times
 **Impact**: Better performance for repeated normalization
 
 ### 2. Sequential Rule Application
+
 **Decision**: Apply rules in order they are added
 **Rationale**: Order matters when patterns overlap; predictable behavior
 **Impact**: Users can control normalization order
 
 ### 3. Helper Functions Instead of Direct Settings Manipulation
+
 **Decision**: Provide `apply_normalization()` and `get_insta_filters()` instead of direct `Settings` integration
 **Rationale**: Insta's Settings API doesn't have `add_filter()` method in version 1.34
 **Impact**: More flexible, works with insta's `with_settings!` macro
 
 ### 4. Descriptive Placeholders
+
 **Decision**: Use `[timestamp]`, `[uuid]`, `[home]`, `[temp]` as placeholders
 **Rationale**: Clear indication of what was replaced; easy to understand in diffs
 **Impact**: Better readability of snapshots
 
 ### 5. Cross-Platform Path Support
+
 **Decision**: Separate rules for Unix and Windows paths
 **Rationale**: Different path formats require different patterns
 **Impact**: Works correctly on all platforms

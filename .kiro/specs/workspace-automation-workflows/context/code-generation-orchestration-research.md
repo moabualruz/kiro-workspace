@@ -36,12 +36,14 @@
 ### 1. Generation Orchestration Patterns
 
 **Pipeline Architecture**:
+
 - **Sequential Pipeline**: Each stage processes output from previous stage
 - **Validation Gates**: Validation at each stage prevents invalid output propagation
 - **Rollback Points**: Save state at each stage to enable rollback on failure
 - **Audit Trail**: Log all operations for traceability
 
 **Key Findings**:
+
 - Generation should follow a clear, sequential pipeline
 - Each stage should validate its output before passing to next stage
 - Pipeline should be resumable from any stage
@@ -50,12 +52,14 @@
 ### 2. Template Application Pipeline
 
 **Template Loading**:
+
 - Load templates in precedence order (project → product → workspace → language → default)
 - Validate template compatibility with project context
 - Cache templates for performance
 - Handle template versioning and migrations
 
 **Template Transformation**:
+
 - Apply language-specific transformations
 - Apply framework-specific transformations
 - Apply project-specific transformations
@@ -64,6 +68,7 @@
 - Apply formatting rules
 
 **Key Findings**:
+
 - Template precedence must be strictly enforced
 - Templates should be cached to avoid repeated loading
 - Transformations should be applied in consistent order
@@ -72,6 +77,7 @@
 ### 3. Metadata Update Strategies
 
 **Atomic Updates**:
+
 - Read metadata at start of generation
 - Collect all changes during generation
 - Write all changes atomically at end
@@ -79,6 +85,7 @@
 - Create audit trail entry
 
 **Metadata Tracking**:
+
 - Track which templates were applied
 - Track which boilerplates were used
 - Track generation timestamp
@@ -86,6 +93,7 @@
 - Track any validation warnings or errors
 
 **Key Findings**:
+
 - Metadata updates must be atomic (all-or-nothing)
 - All metadata changes should be tracked with timestamp and rationale
 - Generation should update metadata to reflect what was generated
@@ -94,6 +102,7 @@
 ### 4. Generation Validation Approaches
 
 **Multi-Level Validation**:
+
 - **Syntax Validation**: Check generated code syntax
 - **Schema Validation**: Validate against project schema
 - **Rule Validation**: Check compliance with workspace rules
@@ -101,6 +110,7 @@
 - **Quality Validation**: Check code quality metrics
 
 **Validation Reporting**:
+
 - Collect all validation errors and warnings
 - Provide detailed error messages with locations
 - Suggest corrections for common issues
@@ -108,6 +118,7 @@
 - Allow warnings to proceed with notification
 
 **Key Findings**:
+
 - Validation should be comprehensive and multi-level
 - Validation should provide actionable feedback
 - Generation should be blocked on critical errors

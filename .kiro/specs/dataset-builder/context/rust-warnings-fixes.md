@@ -13,6 +13,7 @@ This file serves as a reference for handling Rust compiler warnings in the autom
 **Issue**: Imports that are declared but never used in the code.
 
 **Examples Fixed**:
+
 - `Context` in `src/commands/scaffold.rs` - was imported but never used
 - `HashMap` in `src/commands/generate.rs` - was imported but never used  
 - `WalkDir` in `src/utils/project.rs` - was imported but never used
@@ -20,11 +21,13 @@ This file serves as a reference for handling Rust compiler warnings in the autom
 **Fix**: Remove unused imports from the use statements.
 
 **Prevention**:
+
 - Run `cargo clippy` before committing code
 - Use IDE features to highlight unused imports
 - Regularly run `cargo fix --bin "wst"` to auto-fix simple issues
 
 **Example**:
+
 ```rust
 // ❌ Before
 use anyhow::{Context, Result};  // Context not used
@@ -38,6 +41,7 @@ use anyhow::Result;
 **Issue**: Public structs, enums, and functions that are not yet used but are part of the planned API.
 
 **Examples**:
+
 - `FileClassifier`, `ClassifiedFile`, `ClassificationResult` in classifier module
 - `DatasetConfig`, `ClassificationRule`, `PartialConfig` in config module
 - `DatasetEntry`, `EntryMetadata`, `UnknownReport`, `FileType` in models module
@@ -46,11 +50,13 @@ use anyhow::Result;
 **Fix**: Add module-level documentation explaining that the code is part of the public API and will be used in upcoming features. Add `#[allow(unused_imports)]` to the module file.
 
 **Prevention**:
+
 - Document public APIs clearly with module-level comments
 - Add `#[allow(unused_imports)]` to module files during incremental development
 - Remove these attributes once the API is fully integrated
 
 **Example**:
+
 ```rust
 /// Dataset Builder module for generating training datasets from workspace files
 ///
@@ -69,6 +75,7 @@ pub mod scanner;
 **Issue**: Struct fields that are defined but never read (common in data structures used for serialization).
 
 **Examples**:
+
 - `path` field in `ScannedFile` - used for internal tracking but not read in current code
 - `errors` field in `ScanResult` - will be used for error reporting in future
 - `path` and `error` fields in `ScanError` - used for error tracking
@@ -76,11 +83,13 @@ pub mod scanner;
 **Fix**: These are intentional and will be used when the full pipeline is implemented. They are part of the data model design.
 
 **Prevention**:
+
 - Document why fields exist even if not currently used
 - Add comments explaining future usage
 - Consider using `#[allow(dead_code)]` on specific fields if they're part of the design but not yet used
 
 **Example**:
+
 ```rust
 pub struct ScannedFile {
     /// Absolute path to the file (used for error reporting and debugging)
@@ -99,6 +108,7 @@ pub struct ScannedFile {
 These warnings are expected during incremental development and will be resolved as the feature is completed:
 
 ### Dead Code Warnings
+
 - **Module**: `dataset_builder/*`
 - **Reason**: Modules are being built incrementally. Public APIs are defined but not yet fully integrated.
 - **Resolution**: Will be resolved when the writer module and command handler are implemented.
@@ -108,21 +118,25 @@ These warnings are expected during incremental development and will be resolved 
 Before committing code, run these checks:
 
 1. **Compile Check**:
+
    ```bash
    cargo check --target x86_64-pc-windows-gnu
    ```
 
 2. **Run Tests**:
+
    ```bash
    cargo test --target x86_64-pc-windows-gnu
    ```
 
 3. **Clippy Linting**:
+
    ```bash
    cargo clippy --target x86_64-pc-windows-gnu -- -D warnings
    ```
 
 4. **Auto-fix Simple Issues**:
+
    ```bash
    cargo fix --bin "wst" --allow-dirty
    ```
@@ -130,21 +144,25 @@ Before committing code, run these checks:
 ## Best Practices
 
 ### Import Management
+
 - Only import what you use
 - Use specific imports rather than glob imports (`use module::*`)
 - Group imports logically (std, external crates, internal modules)
 
 ### Dead Code Management
+
 - Document why public APIs exist even if not yet used
 - Use `#[allow(dead_code)]` sparingly and with comments
 - Remove allow attributes once code is integrated
 
 ### Module Organization
+
 - Keep module documentation up to date
 - Explain the purpose and status of each module
 - Document dependencies between modules
 
 ### Testing
+
 - Write tests for all public APIs
 - Tests help prevent dead code warnings by using the APIs
 - Keep test coverage high
@@ -163,6 +181,7 @@ When building features incrementally:
 ## Common Patterns
 
 ### Pattern 1: Module Under Development
+
 ```rust
 //! Module description
 //!
@@ -178,6 +197,7 @@ mod tests { ... }
 ```
 
 ### Pattern 2: Temporary Allow Attributes
+
 ```rust
 /// Module that exports APIs for future use
 ///
@@ -189,6 +209,7 @@ pub use submodule::{PublicType, PublicFunction};
 ```
 
 ### Pattern 3: Documented Unused Fields
+
 ```rust
 pub struct DataStructure {
     /// Field used for serialization
@@ -203,18 +224,22 @@ pub struct DataStructure {
 ## Monitoring Warnings
 
 ### During Development
+
 - Check warnings after each significant change
 - Address warnings before moving to the next task
 - Document any intentional warnings
 
 ### Before Committing
+
 - Run full build and test suite
 - Review all warnings
 - Ensure no new warnings introduced
 - Update this document if new patterns emerge
 
 ### CI/CD Integration
+
 Consider adding these checks to CI/CD:
+
 ```bash
 # Fail on warnings in production builds
 cargo build --release --target x86_64-pc-windows-gnu -- -D warnings
@@ -232,17 +257,20 @@ cargo clippy --target x86_64-pc-windows-gnu -- -D warnings
 ## Summary of All Fixes Applied
 
 ### Unused Import Warnings - FIXED ✅
+
 - Removed `Context` from `src/commands/scaffold.rs`
 - Removed `HashMap` from `src/commands/generate.rs`
 - Removed `WalkDir` from `src/utils/project.rs`
 - Added `#[allow(unused_imports)]` to module exports in `dataset_builder/mod.rs`
 
 ### Dead Code Warnings - FIXED ✅
+
 - Added `#[allow(dead_code)]` to all public structs in dataset_builder modules
 - Added `#[allow(dead_code)]` to all impl blocks in dataset_builder modules
 - These attributes will be removed once the modules are fully integrated
 
 ### Final Build Status
+
 - ✅ Zero warnings
 - ✅ Zero errors
 - ✅ All 52 tests passing
@@ -251,6 +279,7 @@ cargo clippy --target x86_64-pc-windows-gnu -- -D warnings
 ## Changelog
 
 ### 2024-11-16
+
 - Initial documentation created
 - Fixed unused import warnings in scaffold.rs, generate.rs, project.rs
 - Added module-level documentation for dataset_builder modules

@@ -3,20 +3,24 @@
 ## Why Rust for AutoHelper
 
 ### Performance & Safety
+
 - **Rust**: Compiled to native code, zero-cost abstractions, memory safety without garbage collection
 - **TypeScript**: Interpreted/JIT compiled, garbage collection overhead, runtime type checking
 
 ### Cross-Platform
+
 - **Rust**: Single binary for Windows, Linux, macOS (x64, ARM64)
 - **TypeScript**: Requires Node.js runtime on each platform
 
 ### Existing Foundation
+
 - **Rust**: `wst` CLI tool already exists with 6 commands implemented
 - **TypeScript**: Would require building from scratch
 
 ## Core Abstractions: Rust Traits vs TypeScript Interfaces
 
 ### TypeScript Approach (Not Used)
+
 ```typescript
 interface Workspace {
   id: string;
@@ -38,6 +42,7 @@ class BaseValidator implements Validator {
 ```
 
 ### Rust Approach (Used)
+
 ```rust
 pub trait Workspace {
     fn id(&self) -> &str;
@@ -63,6 +68,7 @@ impl Validator for BaseValidator {
 ## Module Organization
 
 ### TypeScript Structure (Not Used)
+
 ```
 automation/ts/
 ├── tsconfig.json
@@ -82,6 +88,7 @@ automation/ts/
 ```
 
 ### Rust Structure (Used)
+
 ```
 automation/
 ├── Cargo.toml                    # Rust package config
@@ -107,6 +114,7 @@ automation/
 ## Error Handling
 
 ### TypeScript Approach (Not Used)
+
 ```typescript
 try {
   const result = await metadataStore.read(id);
@@ -121,6 +129,7 @@ try {
 ```
 
 ### Rust Approach (Used)
+
 ```rust
 use anyhow::{Context, Result};
 
@@ -137,6 +146,7 @@ pub async fn read_metadata(&self, id: &str) -> Result<Metadata> {
 ## Async Operations
 
 ### TypeScript Approach (Not Used)
+
 ```typescript
 async function generateCode(request: GenerationRequest): Promise<GenerationResult> {
   const templates = await loadTemplates(request.projectId);
@@ -147,6 +157,7 @@ async function generateCode(request: GenerationRequest): Promise<GenerationResul
 ```
 
 ### Rust Approach (Used)
+
 ```rust
 pub async fn generate_code(&self, request: GenerationRequest) -> Result<GenerationResult> {
     let templates = self.load_templates(request.project_id()).await?;
@@ -159,6 +170,7 @@ pub async fn generate_code(&self, request: GenerationRequest) -> Result<Generati
 ## Serialization
 
 ### TypeScript Approach (Not Used)
+
 ```typescript
 interface WorkspaceConfig {
   identity: {
@@ -175,6 +187,7 @@ const config: WorkspaceConfig = JSON.parse(configJson);
 ```
 
 ### Rust Approach (Used)
+
 ```rust
 use serde::{Deserialize, Serialize};
 
@@ -205,6 +218,7 @@ let config: WorkspaceConfig = serde_json::from_str(&config_json)?;
 ## Testing
 
 ### TypeScript Approach (Not Used)
+
 ```typescript
 import { describe, it, expect } from "vitest";
 
@@ -219,6 +233,7 @@ describe("MetadataStore", () => {
 ```
 
 ### Rust Approach (Used)
+
 ```rust
 #[cfg(test)]
 mod tests {
@@ -239,6 +254,7 @@ mod tests {
 ## Building & Deployment
 
 ### TypeScript Approach (Not Used)
+
 ```bash
 # Install dependencies
 npm install
@@ -255,6 +271,7 @@ npm run build
 ```
 
 ### Rust Approach (Used)
+
 ```bash
 # Build (debug)
 cargo build
@@ -273,6 +290,7 @@ cargo build --release
 ## Development Experience
 
 ### TypeScript
+
 - ✅ Familiar to web developers
 - ✅ Dynamic typing (flexible but less safe)
 - ❌ Requires Node.js runtime
@@ -280,6 +298,7 @@ cargo build --release
 - ❌ Garbage collection pauses
 
 ### Rust
+
 - ✅ Compile-time safety (catches errors early)
 - ✅ Single binary deployment
 - ✅ Excellent performance
@@ -321,6 +340,7 @@ The existing `wst` CLI tool provides:
    - dataset-builder
 
 AutoHelper extends this foundation with:
+
 - Core abstractions (traits, types, errors)
 - Metadata management
 - Governance and compliance
@@ -343,6 +363,7 @@ AutoHelper extends this foundation with:
 | **Cross-Platform** | Via Node.js | Native binaries |
 
 **Decision**: Rust is the correct choice for AutoHelper because:
+
 1. Existing `wst` foundation in Rust
 2. Superior performance and safety
 3. Single binary deployment

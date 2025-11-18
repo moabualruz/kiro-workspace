@@ -28,12 +28,14 @@
 ### 1. Troubleshooting Guide Design Patterns
 
 **Error Categorization Approach**
+
 - Group errors by domain (metadata, generation, validation, governance, workflow)
 - Classify by severity (critical, error, warning, info)
 - Organize by user role (developer, architect, administrator)
 - Include error codes for programmatic reference
 
 **Resolution Procedure Design**
+
 - Start with symptom identification (what the user observes)
 - Provide diagnostic steps (how to gather more information)
 - Offer multiple resolution paths (quick fix, detailed fix, escalation)
@@ -41,6 +43,7 @@
 - Link to related issues and workarounds
 
 **Error Message Documentation**
+
 - Document each error code with full message text
 - Explain what caused the error
 - Provide immediate action steps
@@ -48,6 +51,7 @@
 - Include examples of the error in context
 
 **Common Issue Patterns**
+
 - Configuration errors (missing files, invalid values)
 - Permission/access errors (insufficient privileges)
 - Resource errors (missing dependencies, insufficient space)
@@ -58,18 +62,21 @@
 ### 2. FAQ Organization and Design
 
 **Hierarchical Organization**
+
 - Top-level categories by user role or workflow phase
 - Second-level by specific task or problem area
 - Third-level by specific question or issue
 - Cross-references between related questions
 
 **Question Formulation**
+
 - Use natural language questions users would ask
 - Include variations and synonyms
 - Start with "How do I...", "What is...", "Why does..."
 - Include both beginner and advanced questions
 
 **Answer Structure**
+
 - Brief summary (1-2 sentences)
 - Step-by-step instructions (if applicable)
 - Code examples or screenshots
@@ -77,6 +84,7 @@
 - Common mistakes to avoid
 
 **FAQ Categories for Workspace Automation**
+
 1. Getting Started
    - How do I initialize a workspace?
    - How do I create my first project?
@@ -105,6 +113,7 @@
 ### 3. Error Message Documentation Strategies
 
 **Error Message Format**
+
 ```
 ERROR CODE: [CODE]
 MESSAGE: [User-friendly message]
@@ -115,11 +124,13 @@ RELATED: [Links to related issues]
 ```
 
 **Error Code Naming Convention**
+
 - Prefix by domain: `META_`, `GEN_`, `VAL_`, `GOV_`, `WF_`
 - Numeric suffix: `001`, `002`, etc.
 - Example: `GEN_001` (Generation error #1)
 
 **Severity Levels**
+
 - CRITICAL: System cannot continue, immediate action required
 - ERROR: Operation failed, user action required
 - WARNING: Operation succeeded with issues, user should review
@@ -128,6 +139,7 @@ RELATED: [Links to related issues]
 ### 4. Troubleshooting Guide Structure
 
 **Section Organization**
+
 1. Quick Reference (error codes and quick fixes)
 2. Common Issues (organized by category)
 3. Detailed Troubleshooting (step-by-step guides)
@@ -136,6 +148,7 @@ RELATED: [Links to related issues]
 6. Advanced Topics (for power users)
 
 **Common Issues Template**
+
 - Issue Title
 - Symptoms (what user observes)
 - Root Causes (why this happens)
@@ -147,18 +160,21 @@ RELATED: [Links to related issues]
 ### 5. Documentation Maintenance
 
 **Version Control**
+
 - Track troubleshooting guide versions
 - Document when issues were added/resolved
 - Maintain changelog of updates
 - Link to relevant code changes
 
 **Feedback Integration**
+
 - Collect user feedback on troubleshooting effectiveness
 - Track which issues are most common
 - Update guides based on real-world usage
 - Add new issues as they're discovered
 
 **Automation Opportunities**
+
 - Generate error reference from code
 - Auto-link error codes to documentation
 - Create searchable error database

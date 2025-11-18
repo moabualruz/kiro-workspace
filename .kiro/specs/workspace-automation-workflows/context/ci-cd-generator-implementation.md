@@ -9,6 +9,7 @@ Successfully implemented a comprehensive CI/CD configuration generator for the A
 ### 1. Core CI/CD Generator Module (`cicd_generator.rs`)
 
 **Enums and Types**:
+
 - `CicdPlatform`: Enum for supported CI/CD platforms
   - GitHub Actions
   - GitLab CI
@@ -29,17 +30,20 @@ Successfully implemented a comprehensive CI/CD configuration generator for the A
 ### 2. GitHub Actions Generator (`github_actions_generator.rs`)
 
 **Features**:
+
 - Generate build workflows with language-specific build commands
 - Generate test workflows with coverage support
 - Generate deploy workflows for production deployment
 - Support for TypeScript, Rust, Python, Go, and Java
 
 **Generated Files**:
+
 - `.github/workflows/build.yml`
 - `.github/workflows/test.yml`
 - `.github/workflows/deploy.yml`
 
 **Quality Gates**:
+
 - Syntax validation
 - Coverage reporting
 - Artifact management
@@ -47,6 +51,7 @@ Successfully implemented a comprehensive CI/CD configuration generator for the A
 ### 3. Kubernetes Generator (`kubernetes_generator.rs`)
 
 **Generated Manifests**:
+
 - **Deployment**: Application deployment with health checks
   - Liveness probes
   - Readiness probes
@@ -75,6 +80,7 @@ Successfully implemented a comprehensive CI/CD configuration generator for the A
 ### 4. Docker Compose Generator (`docker_compose_generator.rs`)
 
 **Features**:
+
 - Generate docker-compose.yml for local development
 - Support for multiple database types
   - PostgreSQL
@@ -124,6 +130,7 @@ Successfully implemented a comprehensive CI/CD configuration generator for the A
 ### 6. CI/CD Orchestrator (`cicd_orchestrator.rs`)
 
 **Responsibilities**:
+
 - Orchestrates generation across all platforms
 - Generates complete CI/CD configurations
 - Supports multi-platform generation
@@ -137,6 +144,7 @@ Successfully implemented a comprehensive CI/CD configuration generator for the A
 - Generates observability configurations
 
 **Supported Combinations**:
+
 - GitHub Actions + Kubernetes
 - GitLab CI + Docker Compose
 - Jenkins + Terraform
@@ -274,8 +282,8 @@ automation/tests/
 
 ## Research References
 
-- CI/CD Best Practices: https://launchdarkly.com/blog/cicd-best-practices-devops/
-- Kubernetes Deployment: https://spacelift.io/blog/terraform-kubernetes-deployment
-- Observability Stack: https://medium.com/@venkat65534/full-stack-observability-with-grafana-prometheus-loki-tempo-and-opentelemetry-90839113d17d
-- Prometheus Guide: https://last9.io/blog/elk-vs-grafana-vs-prometheus/
-- Docker Compose to Kubernetes: https://dev.to/zenika/kubernetes-from-your-docker-compose-file-to-a-cluster-with-kompose-1gn0
+- CI/CD Best Practices: <https://launchdarkly.com/blog/cicd-best-practices-devops/>
+- Kubernetes Deployment: <https://spacelift.io/blog/terraform-kubernetes-deployment>
+- Observability Stack: <https://medium.com/@venkat65534/full-stack-observability-with-grafana-prometheus-loki-tempo-and-opentelemetry-90839113d17d>
+- Prometheus Guide: <https://last9.io/blog/elk-vs-grafana-vs-prometheus/>
+- Docker Compose to Kubernetes: <https://dev.to/zenika/kubernetes-from-your-docker-compose-file-to-a-cluster-with-kompose-1gn0>

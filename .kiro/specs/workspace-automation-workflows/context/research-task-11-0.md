@@ -16,6 +16,7 @@
 ## Best Practices Researched
 
 ### 1. Security Constraint Design Patterns
+
 - **Principle of Least Privilege**: Grant minimum necessary permissions
 - **Defense in Depth**: Multiple layers of security validation
 - **Fail Secure**: Default to deny, explicitly allow
@@ -23,6 +24,7 @@
 - **Separation of Concerns**: Isolate security logic from business logic
 
 ### 2. Security Validation Approaches
+
 - **Input Validation**: Validate all inputs before processing
 - **Schema Validation**: Ensure data conforms to expected structure
 - **Type Safety**: Use strong typing to prevent invalid operations
@@ -30,6 +32,7 @@
 - **Boundary Enforcement**: Prevent operations outside allowed scope
 
 ### 3. Threat Detection Patterns
+
 - **Anomaly Detection**: Identify unusual patterns
 - **Signature Matching**: Detect known threat patterns
 - **Behavioral Analysis**: Monitor for suspicious behavior
@@ -37,6 +40,7 @@
 - **Access Pattern Analysis**: Detect unauthorized access attempts
 
 ### 4. Security Logging Best Practices
+
 - **Immutable Logs**: Logs cannot be modified after creation
 - **Structured Logging**: Use consistent format for all logs
 - **Contextual Information**: Include relevant context in logs
@@ -46,6 +50,7 @@
 - **Log Analysis**: Provide tools to search and analyze logs
 
 ### 5. Rust Security Patterns
+
 - **Type System**: Use Rust's type system to enforce security
 - **Ownership**: Leverage ownership for resource safety
 - **Error Handling**: Use Result types for error propagation
@@ -97,8 +102,8 @@ Based on design sections and requirements, the security enforcer should:
 
 ## Sources
 
-- OWASP Security Principles: https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/
-- Rust Security Best Practices: https://anssi-fr.github.io/rust-guide/
+- OWASP Security Principles: <https://owasp.org/www-project-secure-coding-practices-quick-reference-guide/>
+- Rust Security Best Practices: <https://anssi-fr.github.io/rust-guide/>
 - Design Document Section 10: Security Model
 - Design Document Section 12: Role-Based Access Control Model
 - Design Document Section 32: Workspace Security Hardening

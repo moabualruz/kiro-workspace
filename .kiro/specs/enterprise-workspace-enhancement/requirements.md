@@ -37,120 +37,145 @@ All resources must be fully domain-agnostic, extensible, secure, multi-tenant aw
 ### Research Areas by Requirement
 
 **Requirement 1 (Spring Boot Boilerplate)**:
+
 - Latest Spring Boot 3.4 + Kotlin 2.0 best practices and Spring Modulith patterns
 - Current multi-tenant schema-per-tenant implementation patterns and libraries
 - Latest GraphQL persisted queries implementations and Spring GraphQL best practices
 - Current OpenTelemetry integration patterns and OTLP exporter configuration
 
 **Requirement 2 (Flutter Boilerplate)**:
+
 - Latest Flutter 3.24 + Melos best practices and monorepo structure recommendations
 - Current Material 3 theming implementation and design tokens patterns
 - Latest offline-first architecture patterns with drift and sync strategies
 - Riverpod vs Bloc comparison and current state management recommendations
 
 **Requirement 3 (Multi-Tenant PostgreSQL)**:
+
 - Latest PostgreSQL 16 multi-tenancy patterns and performance comparisons
 - Current PgBouncer configuration best practices for multi-tenant SaaS
 - Recent articles on PostgreSQL multi-tenant backup strategies and zero-downtime migrations
 
 **Requirement 4 (Healthcare Interoperability)**:
+
 - Latest FHIR R4/R5 implementation guides and resource model updates
 - Current FHIR validation libraries and profiling tools
 - Recent HL7 v2 to FHIR conversion patterns and DICOM integration strategies
 
 **Requirement 5 (BPM & Workflow)**:
+
 - Latest BPMN 2.0 best practices and workflow engine patterns
 - Current workflow state persistence strategies and versioning approaches
 - Recent human task management patterns and escalation strategies
 
 **Requirement 6 (Observability Stack)**:
+
 - Latest OpenTelemetry best practices and OTLP exporter configuration
 - Current Prometheus alerting rules and metric naming conventions
 - Recent Grafana dashboard design patterns and multi-tenant filtering
 - Loki LogQL query patterns and Tempo distributed tracing best practices
 
 **Requirement 7 (MinIO Object Storage)**:
+
 - Latest MinIO best practices and S3 API compatibility updates
 - Current object locking (WORM) implementations and compliance features
 - Recent MinIO encryption patterns and high availability configurations
 
 **Requirement 8 (Kafka Event-Driven)**:
+
 - Latest Kafka best practices and event schema design patterns
 - Current idempotency patterns and exactly-once semantics implementation
 - Recent Kafka Streams patterns and outbox pattern implementations
 
 **Requirement 9 (Ansible Provisioning)**:
+
 - Latest Ansible best practices and role organization patterns
 - Current PostgreSQL provisioning automation and PgBouncer configuration management
 - Recent Kafka topic management automation and MinIO automation patterns
 
 **Requirement 10 (White-Labeling)**:
+
 - Latest white-labeling patterns and runtime theme configuration
 - Current Flutter theme switching implementations and Material 3 theming
 - Recent CSS custom properties patterns and custom domain mapping strategies
 
 **Requirement 11 (Workflow & UI Schemas)**:
+
 - Latest JSON Schema best practices and workflow definition standards
 - Current code generation patterns from schemas and template engines
 
 **Requirement 12 (Microservices Communication)**:
+
 - Latest microservices communication patterns and service mesh patterns
 - Current circuit breaker patterns (Resilience4j) and API gateway patterns
 
 **Requirement 13 (Compliance Checklists)**:
+
 - Latest HIPAA, GDPR, SOC 2, ISO 27001, PCI DSS, FERPA compliance requirements
 - Current audit requirements and compliance validation processes
 
 **Requirement 14 (Kubernetes & Helm)**:
+
 - Latest Helm 3 best practices and Kubernetes multi-tenancy patterns
 - Current ConfigMaps/Secrets management and HPA best practices
 - Recent service mesh patterns (Istio, Linkerd) and ingress controllers
 
 **Requirement 15 (Database Migrations)**:
+
 - Latest Flyway best practices and multi-tenant migration patterns
 - Current Liquibase patterns and zero-downtime migration techniques
 
 **Requirement 16 (API Versioning)**:
+
 - Latest API versioning strategies and semantic versioning best practices
 - Current deprecation communication strategies and sunset policies
 
 **Requirement 17 (Event Sourcing & CQRS)**:
+
 - Latest event sourcing patterns and event store implementations
 - Current CQRS patterns and eventual consistency handling
 - Recent snapshot strategies and event versioning patterns
 
 **Requirement 18 (Contract Testing)**:
+
 - Latest Pact consumer-driven contract testing patterns
 - Current Spring Cloud Contract patterns and GraphQL schema validation
 
 **Requirement 19 (Self-Hosted Sentry)**:
+
 - Latest Sentry deployment patterns and configuration best practices
 
 **Requirement 20 (GraphQL Persisted Queries)**:
+
 - Latest GraphQL persisted queries implementations and APQ patterns
 - Current query complexity analysis tools and GraphQL federation patterns
 
 **Requirement 21 (Monolith vs Microservices)**:
+
 - Latest modular monolith patterns and Spring Modulith best practices
 - Current monolith vs microservices trade-offs and decision frameworks
 - Recent module boundary enforcement techniques and ArchUnit patterns
 
 **Requirement 22 (Web3 Capability)**:
+
 - Latest Web3j best practices and Ethereum integration patterns
 - Current SIWE (Sign-In with Ethereum) implementations and wallet signature verification
 - Recent multi-chain support patterns and blockchain testing with Ganache/Hardhat
 - Latest WalletConnect v2 patterns and Flutter Web3 integration
 
 **Requirement 23 (Tenant Feature Flags & Usage Metering)**:
+
 - Latest feature flag patterns and rollout strategies
 - Current usage metering patterns and cost allocation strategies
 - Recent quota enforcement patterns and anomaly detection algorithms
 
 **Requirement 24 (Workspace Governance)**:
+
 - Latest workspace versioning strategies and semantic versioning for platforms
 - Current contribution guidelines and code review processes
 
 **Requirement 25 (Real-Time Bidirectional Communication)**:
+
 - Latest WebSocket vs WebRTC vs gRPC streaming vs MQTT vs SSE comparison and use cases
 - Current Spring Boot WebSocket STOMP best practices and multi-tenant message routing
 - Recent Flutter WebSocket and WebRTC integration patterns
@@ -201,10 +226,12 @@ As a backend developer, I want a Kotlin/Spring Boot boilerplate that supports bo
 8. The boilerplate SHALL support schema-per-tenant routing via tenant ID in HTTP headers or JWT claims.
 9. The boilerplate SHALL support optional RLS mode (row-level security) as an alternative strategy.
 10. The boilerplate SHALL propagate tenant context across:
-   - REST/GraphQL requests
-   - Kafka messages
-   - Async tasks
-   - Logs, metrics, traces
+
+- REST/GraphQL requests
+- Kafka messages
+- Async tasks
+- Logs, metrics, traces
+
 11. The boilerplate SHALL include tenant-aware feature flags and configuration overrides.
 
 #### Infrastructure Integration
@@ -224,8 +251,10 @@ As a backend developer, I want a Kotlin/Spring Boot boilerplate that supports bo
 #### Testing
 
 20. The boilerplate SHALL include Testcontainers integration supporting:
-   - Monolith mode unit/component tests
-   - Microservices mode integration/E2E tests
+
+- Monolith mode unit/component tests
+- Microservices mode integration/E2E tests
+
 21. The boilerplate SHALL support test-type-based mode selection (unit=monolith, integration=microservices).
 22. The boilerplate SHALL include contract testing templates (Pact/SCC).
 

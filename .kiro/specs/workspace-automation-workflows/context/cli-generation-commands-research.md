@@ -91,7 +91,7 @@
 - Show progress during generation
 - Report validation results
 - Provide next steps after generation
-- Source: CLI Guidelines (https://clig.dev/)
+- Source: CLI Guidelines (<https://clig.dev/>)
 
 #### Validate Command Pattern
 
@@ -299,10 +299,10 @@
 
 ## Sources
 
-- CLI Guidelines: https://clig.dev/
-- Dialoguer Documentation: https://docs.rs/dialoguer/latest/dialoguer/
-- Clap Documentation: https://docs.rs/clap/latest/clap/
-- Rust CLI Best Practices: https://rust-cli.github.io/book/
+- CLI Guidelines: <https://clig.dev/>
+- Dialoguer Documentation: <https://docs.rs/dialoguer/latest/dialoguer/>
+- Clap Documentation: <https://docs.rs/clap/latest/clap/>
+- Rust CLI Best Practices: <https://rust-cli.github.io/book/>
 - Design Section 5: Human Experience Model
 - Design Section 7: Template Generation Semantics
 - Design Section 8: Metadata Lifecycle

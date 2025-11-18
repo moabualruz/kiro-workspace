@@ -3,21 +3,25 @@
 ## Design Sections Reviewed
 
 ### Design Section 7: Template Generation Semantics
+
 - **Key Insight**: Templates have precedence rules and inheritance hierarchies
 - **Pattern**: Project-specific templates override product-level, which override workspace-level
 - **Relevance**: Corrections must propagate through the template hierarchy to ensure consistency
 
 ### Design Section 8: Metadata Lifecycle and Mutation Rules
+
 - **Key Insight**: Metadata versioning and migration strategies track changes over time
 - **Pattern**: Metadata updates are atomic with timestamp and rationale
 - **Relevance**: Correction propagation must update metadata to track what was corrected
 
 ### Design Section 9: Governance Model Lifecycle
+
 - **Key Insight**: Rules evolve through definition, validation, deployment, monitoring, and deprecation
 - **Pattern**: Rule changes are versioned and tracked
 - **Relevance**: Systemic corrections may require workspace rule updates
 
 ### Design Section 10: Security Model
+
 - **Key Insight**: Audit logging tracks all operations for traceability
 - **Pattern**: All changes must be logged with actor, action, resource, and result
 - **Relevance**: Correction propagation must create audit trail entries
@@ -25,7 +29,9 @@
 ## Requirements Reviewed
 
 ### Requirement 12: Automatic Correction and Propagation
+
 **Acceptance Criteria**:
+
 1. WHEN generated code issues are detected, THE Workspace_System SHALL fix them immediately
 2. THE Workspace_System SHALL update source Templates to prevent issue recurrence
 3. THE Workspace_System SHALL document corrections with rationale
@@ -33,6 +39,7 @@
 5. THE Audit_Trail SHALL track corrections in workspace history
 
 **Key Constraints**:
+
 - Corrections must be immediate (not deferred)
 - Source templates must be updated (not just the generated code)
 - Corrections must be documented with rationale
@@ -40,7 +47,9 @@
 - All corrections must be audited
 
 ### Requirement 25: Correction Propagation Chain
+
 **Acceptance Criteria**:
+
 1. WHEN generated code issues are detected, THE Workspace_System SHALL fix them immediately
 2. THE Workspace_System SHALL update source Templates to prevent issue recurrence
 3. THE Workspace_System SHALL update related Templates and Boilerplates
@@ -48,13 +57,16 @@
 5. THE Workspace_System SHALL ensure future generations benefit from corrections
 
 **Key Constraints**:
+
 - Corrections cascade from code → templates → boilerplates → rules
 - Related templates must be updated (not just the direct source)
 - Systemic issues trigger workspace rule updates
 - Forward propagation is mandatory
 
 ### Requirement 32: Validation and Correction Phase
+
 **Acceptance Criteria**:
+
 1. THE Generation_Engine SHALL include a validation phase in all generation operations
 2. THE Validation_Engine SHALL check syntax, schemas, and rules
 3. WHEN validation fails, THE Validation_Engine SHALL block generation
@@ -62,13 +74,16 @@
 5. THE Workspace_System SHALL document validation results
 
 **Key Constraints**:
+
 - Validation is mandatory
 - Validation blocks generation on failure
 - AI provides correction suggestions
 - Results must be documented
 
 ### Requirement 70: Research-First Implementation
+
 **Acceptance Criteria**:
+
 1. Developer SHALL research best practices before implementation
 2. Workspace_System SHALL document research findings
 3. AI_Component SHALL use research to inform design decisions
@@ -76,6 +91,7 @@
 5. Workspace_System SHALL include multiple sources in research
 
 **Key Constraints**:
+
 - Implementation must be grounded in research
 - Research findings must be documented
 - Multiple sources required
@@ -85,6 +101,7 @@
 ### 1. Issue Tracking Patterns
 
 **Issue Tracking Architecture**:
+
 - **Issue Registry**: Central registry of all detected issues
 - **Issue Classification**: Categorize by type (syntax, style, logic, performance, security)
 - **Issue Severity**: Rank by severity (critical, major, minor, info)
@@ -92,6 +109,7 @@
 - **Issue Relationships**: Link related issues together
 
 **Issue Metadata**:
+
 - Unique identifier
 - Title and description
 - Category and severity
@@ -102,12 +120,14 @@
 - Propagation status
 
 **Sources**:
+
 - Jira/GitHub Issues - Issue tracking best practices
 - Bug tracking systems - Issue lifecycle management
 - Static analysis tools - Issue detection and categorization
 - Code review systems - Issue documentation patterns
 
 **Application to AutoHelper**:
+
 - Create issue tracking for generated code problems
 - Categorize issues by type and severity
 - Link issues to their source templates
@@ -117,6 +137,7 @@
 ### 2. Source Identification Approaches
 
 **Source Identification Strategies**:
+
 - **Template Tracing**: Track which template generated each file
 - **Boilerplate Tracking**: Track which boilerplate was applied
 - **Rule Mapping**: Map generated code to workspace rules
@@ -124,6 +145,7 @@
 - **Reverse Engineering**: Analyze code to identify source patterns
 
 **Source Identification Process**:
+
 1. **Detect Issue**: Identify problem in generated code
 2. **Analyze Pattern**: Analyze the problematic pattern
 3. **Search Templates**: Search templates for matching pattern
@@ -131,6 +153,7 @@
 5. **Verify**: Confirm source by checking version and metadata
 
 **Sources**:
+
 - Code generation frameworks - Source tracking patterns
 - Build systems - Artifact tracing
 - Version control - Change tracking
@@ -138,6 +161,7 @@
 - IDE refactoring - Code origin tracking
 
 **Application to AutoHelper**:
+
 - Store generation metadata with each generated file
 - Include template name, version, and parameters
 - Create reverse index from code patterns to templates
@@ -147,6 +171,7 @@
 ### 3. Template Update Mechanisms
 
 **Template Update Strategies**:
+
 - **Direct Update**: Update template file directly
 - **Versioning**: Create new template version
 - **Conditional Update**: Update only if conditions met
@@ -154,6 +179,7 @@
 - **Rollback Support**: Maintain previous versions for rollback
 
 **Update Process**:
+
 1. **Identify Template**: Locate source template
 2. **Analyze Change**: Determine what needs to change
 3. **Create Patch**: Generate patch for template
@@ -164,6 +190,7 @@
 8. **Propagate**: Trigger regeneration of affected projects
 
 **Template Update Patterns**:
+
 - **Syntax Fixes**: Fix syntax errors in template
 - **Pattern Updates**: Update code patterns in template
 - **Constraint Updates**: Update validation constraints
@@ -171,6 +198,7 @@
 - **Dependency Updates**: Update template dependencies
 
 **Sources**:
+
 - Configuration management - Change management patterns
 - Package managers - Version management
 - Infrastructure-as-Code - Template update strategies
@@ -178,6 +206,7 @@
 - Terraform - State management and updates
 
 **Application to AutoHelper**:
+
 - Implement template update mechanism
 - Support versioning of templates
 - Create patch generation for corrections
@@ -188,6 +217,7 @@
 ### 4. Forward Propagation Validation Strategies
 
 **Propagation Validation Patterns**:
+
 - **Applicability Check**: Verify correction applies to target
 - **Conflict Detection**: Detect conflicts with existing code
 - **Compatibility Check**: Verify compatibility with target version
@@ -195,6 +225,7 @@
 - **Dry-Run Validation**: Test propagation without applying
 
 **Propagation Validation Process**:
+
 1. **Identify Targets**: Find all affected projects/templates
 2. **Check Applicability**: Verify correction applies to each target
 3. **Detect Conflicts**: Check for conflicts with existing code
@@ -207,12 +238,14 @@
 10. **Audit**: Create audit trail entry
 
 **Propagation Scope**:
+
 - **Direct Targets**: Files directly generated from corrected template
 - **Related Targets**: Files using related templates
 - **Dependent Targets**: Files depending on corrected files
 - **Workspace Targets**: All projects in workspace (if systemic)
 
 **Validation Criteria**:
+
 - **Syntax**: Corrected code must be syntactically valid
 - **Semantics**: Corrected code must be semantically correct
 - **Compatibility**: Corrected code must be compatible with target
@@ -220,6 +253,7 @@
 - **Quality**: Corrected code must meet quality standards
 
 **Sources**:
+
 - Continuous Integration - Validation in deployment pipelines
 - Code review systems - Change validation patterns
 - Testing frameworks - Validation test patterns
@@ -227,6 +261,7 @@
 - Kubernetes - Readiness and liveness probes
 
 **Application to AutoHelper**:
+
 - Implement applicability checking
 - Detect conflicts before propagation
 - Analyze impact of corrections
@@ -237,6 +272,7 @@
 ### 5. Correction Propagation Chain
 
 **Propagation Chain Levels**:
+
 1. **Code Level**: Fix the generated code immediately
 2. **Template Level**: Update source template to prevent recurrence
 3. **Boilerplate Level**: Update related boilerplates
@@ -244,6 +280,7 @@
 5. **Documentation Level**: Document correction and rationale
 
 **Propagation Chain Process**:
+
 ```
 Issue Detected in Generated Code
     ↓
@@ -271,6 +308,7 @@ Create Audit Trail
 ```
 
 **Systemic Issue Detection**:
+
 - **Frequency**: Issue appears in multiple projects
 - **Pattern**: Issue follows a common pattern
 - **Root Cause**: Issue stems from workspace rule or default
@@ -278,6 +316,7 @@ Create Audit Trail
 - **Severity**: Issue is critical or major
 
 **Sources**:
+
 - Incident management - Escalation patterns
 - Root cause analysis - Problem analysis techniques
 - Quality management - Systemic issue identification
@@ -285,6 +324,7 @@ Create Audit Trail
 - Observability - Anomaly detection
 
 **Application to AutoHelper**:
+
 - Implement correction propagation chain
 - Track corrections through all levels
 - Detect systemic issues
@@ -461,24 +501,28 @@ pub struct TargetPropagationResult {
 ## Implementation Considerations
 
 ### 1. Performance Optimization
+
 - **Batch Processing**: Process multiple corrections together
 - **Parallel Propagation**: Propagate to multiple targets in parallel
 - **Incremental Updates**: Only update affected templates
 - **Caching**: Cache source identification results
 
 ### 2. Extensibility
+
 - **Plugin Architecture**: Allow custom issue detectors
 - **Custom Propagation**: Support custom propagation strategies
 - **Rule Registry**: Central registry of propagation rules
 - **Configuration**: Per-project propagation configuration
 
 ### 3. Integration Points
+
 - **Validation Engine**: Validation detects issues
 - **Generation Engine**: Generation applies corrections
 - **Approval Pipeline**: Corrections require approval
 - **Audit Trail**: All corrections logged
 
 ### 4. Error Recovery
+
 - **Rollback**: Rollback failed propagations
 - **Retry**: Retry failed propagations
 - **Manual Intervention**: Support manual correction
@@ -487,21 +531,25 @@ pub struct TargetPropagationResult {
 ## Gaps or Concerns
 
 ### 1. Correction Accuracy
+
 - **Concern**: Corrections may not always be correct
 - **Mitigation**: Validation before propagation, manual review option
 - **Research Needed**: How to evaluate correction quality
 
 ### 2. Propagation Scope
+
 - **Concern**: Determining correct propagation scope is complex
 - **Mitigation**: Conservative approach, manual override option
 - **Research Needed**: How to automatically determine scope
 
 ### 3. Systemic Issue Detection
+
 - **Concern**: Detecting systemic issues requires analysis
 - **Mitigation**: Frequency analysis, pattern matching
 - **Research Needed**: How to detect systemic issues accurately
 
 ### 4. Backward Compatibility
+
 - **Concern**: Corrections may break existing code
 - **Mitigation**: Compatibility checking, versioning
 - **Research Needed**: How to ensure backward compatibility
@@ -550,4 +598,3 @@ pub struct TargetPropagationResult {
 6. Integrate with Validation Engine
 7. Integrate with Generation Engine
 8. Add performance monitoring and optimization
-

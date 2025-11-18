@@ -113,6 +113,7 @@ This design aligns with the workspace rules defined in `.kiro/steering/workspace
 **File**: `best-practices/architecture/hexagonal-architecture.md`
 
 Content structure:
+
 - Core concepts and principles
 - Layer responsibilities (Domain, Application, Infrastructure, Interfaces)
 - Dependency rules and inversion of control
@@ -124,6 +125,7 @@ Content structure:
 **File**: `best-practices/architecture/offline-first.md`
 
 Content structure:
+
 - Offline-first principles
 - Local storage strategies (SQLite, IndexedDB, Protocol Buffers)
 - Sync patterns (pull-based, push-based, bidirectional)
@@ -135,6 +137,7 @@ Content structure:
 **File**: `best-practices/architecture/ddd-tactical-patterns.md`
 
 Content structure:
+
 - Entities and value objects
 - Aggregates and aggregate roots
 - Domain services
@@ -147,6 +150,7 @@ Content structure:
 **File**: `best-practices/architecture/cqrs-event-driven.md`
 
 Content structure:
+
 - CQRS-lite pattern (simplified CQRS)
 - Command and query separation
 - Event sourcing basics
@@ -160,6 +164,7 @@ Content structure:
 **File**: `best-practices/testing/testing-strategy.md`
 
 Content structure:
+
 - Test pyramid (unit, integration, e2e)
 - TDD workflow
 - Test doubles (mocks, stubs, fakes)
@@ -173,6 +178,7 @@ Content structure:
 **File**: `best-practices/testing/offline-first-testing.md`
 
 Content structure:
+
 - Testing sync mechanisms
 - Simulating network conditions
 - Testing conflict resolution
@@ -185,6 +191,7 @@ Content structure:
 **File**: `best-practices/security/authentication-authorization.md`
 
 Content structure:
+
 - JWT best practices
 - OAuth2/OIDC patterns
 - Session management
@@ -195,6 +202,7 @@ Content structure:
 **File**: `best-practices/security/data-protection.md`
 
 Content structure:
+
 - Encryption at rest
 - Encryption in transit
 - Secure local storage
@@ -208,6 +216,7 @@ Content structure:
 **File**: `best-practices/performance/optimization.md`
 
 Content structure:
+
 - Database query optimization
 - Caching strategies
 - Lazy loading patterns
@@ -291,6 +300,7 @@ boilerplates/<technology-name>/
 All boilerplates are located directly in `boilerplates/<technology-name>/` (flat structure, no backend/frontend subfolders):
 
 **Kotlin Spring Boot** (`boilerplates/kotlin-spring-boot/`)
+
 - Spring Boot 3.x with Kotlin
 - Gradle build configuration
 - Spring Data JPA for persistence
@@ -300,6 +310,7 @@ All boilerplates are located directly in `boilerplates/<technology-name>/` (flat
 - Docker support
 
 **Kotlin Ktor** (`boilerplates/kotlin-ktor/`)
+
 - Ktor framework with Kotlin
 - Exposed ORM for persistence
 - Dependency injection with Koin
@@ -308,6 +319,7 @@ All boilerplates are located directly in `boilerplates/<technology-name>/` (flat
 - Docker support
 
 **TypeScript NestJS** (`boilerplates/typescript-nestjs/`)
+
 - NestJS framework
 - TypeORM or Prisma for persistence
 - Dependency injection setup
@@ -317,6 +329,7 @@ All boilerplates are located directly in `boilerplates/<technology-name>/` (flat
 - Docker support
 
 **SvelteKit TypeScript** (`boilerplates/sveltekit-typescript/`)
+
 - SvelteKit with TypeScript
 - IndexedDB for local storage (using Dexie.js)
 - Service worker for offline support
@@ -326,6 +339,7 @@ All boilerplates are located directly in `boilerplates/<technology-name>/` (flat
 - Vitest testing setup
 
 **Flutter Dart** (`boilerplates/flutter-dart/`)
+
 - Flutter project structure
 - Drift (SQLite) for local storage
 - Offline-first repository pattern
@@ -335,6 +349,7 @@ All boilerplates are located directly in `boilerplates/<technology-name>/` (flat
 - Flutter test setup
 
 **Rust GPUI** (`boilerplates/rust-gpui/`)
+
 - GPUI framework setup
 - Local storage with SQLite (rusqlite)
 - Offline-first architecture
@@ -353,6 +368,7 @@ Templates are organized by architectural layer and provided in multiple language
 **Entity Template** (`templates/domain/entity/`)
 
 Variants:
+
 - `entity.kt` (Kotlin)
 - `entity.php` (PHP)
 - `entity.rs` (Rust)
@@ -362,6 +378,7 @@ Variants:
 - `entity.java` (Java)
 
 Structure:
+
 ```
 Entity with:
 - Unique identifier
@@ -375,6 +392,7 @@ Entity with:
 **Value Object Template** (`templates/domain/value-object/`)
 
 Structure:
+
 ```
 Value Object with:
 - Immutability
@@ -386,6 +404,7 @@ Value Object with:
 **Repository Interface Template** (`templates/domain/repositories/`)
 
 Structure:
+
 ```
 Repository interface with:
 - CRUD operations
@@ -398,6 +417,7 @@ Repository interface with:
 **Use Case Template** (`templates/application/use-case/`)
 
 Structure:
+
 ```
 Use Case with:
 - Input DTO
@@ -412,6 +432,7 @@ Use Case with:
 **Command/Query Template** (`templates/application/cqrs/`)
 
 Structure:
+
 ```
 Command:
 - Command object (immutable)
@@ -430,6 +451,7 @@ Query:
 **Repository Implementation Template** (`templates/infrastructure/repository/`)
 
 Structure:
+
 ```
 Repository implementation with:
 - ORM/database client usage
@@ -442,6 +464,7 @@ Repository implementation with:
 **API Client Template** (`templates/infrastructure/api-client/`)
 
 Structure:
+
 ```
 API Client with:
 - HTTP client configuration
@@ -456,6 +479,7 @@ API Client with:
 **REST Controller Template** (`templates/interfaces/rest-controller/`)
 
 Structure:
+
 ```
 REST Controller with:
 - Route definitions
@@ -471,6 +495,7 @@ REST Controller with:
 **HIPAA Audit Logger Template** (`templates/infrastructure/hipaa-audit-logger/`)
 
 Structure:
+
 ```
 Audit Logger with:
 - PHI access event logging
@@ -484,6 +509,7 @@ Audit Logger with:
 **HIPAA Access Control Template** (`templates/application/hipaa-access-control/`)
 
 Structure:
+
 ```
 Access Control with:
 - Unique user identification
@@ -497,6 +523,7 @@ Access Control with:
 **HIPAA Database Schema Template** (`templates/infrastructure/hipaa-database-schema/`)
 
 Structure:
+
 ```
 Database Schema with:
 - Encrypted PHI columns
@@ -523,6 +550,7 @@ Each style guide follows a consistent structure:
 10. **Tooling**: Linters, formatters, IDE setup
 
 **Example**: `style-guides/kotlin.md`
+
 - Kotlin coding conventions
 - Spring Boot specific conventions
 - Ktor specific conventions
@@ -532,6 +560,7 @@ Each style guide follows a consistent structure:
 - Null safety patterns
 
 **Example**: `style-guides/typescript.md`
+
 - TypeScript best practices
 - Type usage (avoid `any`, use strict mode)
 - Async/await patterns
@@ -547,6 +576,7 @@ Each style guide follows a consistent structure:
 **File**: `knowledge-base/architecture/hexagonal-implementation-guide.md`
 
 Content:
+
 - Step-by-step implementation guide
 - Dependency injection patterns per technology
 - Testing strategies for each layer
@@ -557,6 +587,7 @@ Content:
 **File**: `knowledge-base/architecture/ddd-implementation-guide.md`
 
 Content:
+
 - Identifying bounded contexts
 - Modeling aggregates
 - Implementing repositories
@@ -569,6 +600,7 @@ Content:
 **File**: `knowledge-base/offline-first/sync-strategies.md`
 
 Content:
+
 - Pull-based sync (polling, long-polling, webhooks)
 - Push-based sync (background jobs, service workers)
 - Bidirectional sync
@@ -580,6 +612,7 @@ Content:
 **File**: `knowledge-base/offline-first/conflict-resolution.md`
 
 Content:
+
 - Last Write Wins (LWW)
 - First Write Wins (FWW)
 - CRDTs (Conflict-free Replicated Data Types)
@@ -591,6 +624,7 @@ Content:
 **File**: `knowledge-base/offline-first/local-storage-guide.md`
 
 Content:
+
 - SQLite (mobile, desktop, web via WASM)
 - IndexedDB (web)
 - Protocol Buffers (cross-platform)
@@ -604,6 +638,7 @@ Content:
 **File**: `knowledge-base/patterns/cqrs-patterns.md`
 
 Content:
+
 - Command patterns
 - Query patterns
 - Event sourcing
@@ -615,6 +650,7 @@ Content:
 **File**: `knowledge-base/patterns/event-driven-patterns.md`
 
 Content:
+
 - Domain events
 - Integration events
 - Event bus patterns
@@ -628,6 +664,7 @@ Content:
 **File**: `knowledge-base/troubleshooting/common-issues.md`
 
 Content:
+
 - Circular dependencies
 - N+1 query problems
 - Memory leaks
@@ -641,6 +678,7 @@ Content:
 **File**: `checklists/new-project-setup.md`
 
 Checklist items:
+
 - [ ] Choose technology stack
 - [ ] Copy appropriate boilerplate
 - [ ] Configure build tools
@@ -660,6 +698,7 @@ Checklist items:
 **File**: `checklists/offline-first-implementation.md`
 
 Checklist items:
+
 - [ ] Implement local storage layer
 - [ ] Create sync engine
 - [ ] Implement operation queue
@@ -676,6 +715,7 @@ Checklist items:
 **File**: `checklists/code-review.md`
 
 Checklist items:
+
 - [ ] Follows hexagonal architecture
 - [ ] Domain logic in domain layer
 - [ ] No business logic in controllers
@@ -693,6 +733,7 @@ Checklist items:
 **File**: `checklists/hipaa-compliance.md`
 
 Checklist items:
+
 - [ ] Administrative Safeguards: Security management process, assigned security responsibility, workforce training, evaluation procedures
 - [ ] Physical Safeguards: Facility access controls, workstation security, device and media controls
 - [ ] Technical Safeguards: Access controls (unique user IDs, emergency access, automatic logoff, encryption/decryption)
@@ -716,6 +757,7 @@ Checklist items:
 The automation module is implemented as a cross-platform CLI tool written in Rust, providing native binaries for Windows, Linux, and macOS (both x64 and ARM architectures).
 
 **Architecture**:
+
 ```
 automation/
 ├── Cargo.toml                  # Rust project configuration
@@ -742,6 +784,7 @@ automation/
 ```
 
 **Dependencies**:
+
 - `clap` - Command-line argument parsing with subcommands
 - `dialoguer` - Interactive prompts and fuzzy selection
 - `colored` - Terminal color output
@@ -755,6 +798,7 @@ automation/
 **Command**: `wst scaffold`
 
 Functionality:
+
 - Interactive prompts for technology selection (from flat `boilerplates/` directory)
 - Prompt for project name and location (`projects/<project-name>/` or `projects/<product-name>/<app-name>/`)
 - Copy boilerplate from `boilerplates/<technology>/` to target location
@@ -766,6 +810,7 @@ Functionality:
 - Generate README if not present
 
 Options:
+
 - `--name, -n`: Project name
 - `--technology, -t`: Technology/boilerplate
 - `--location, -l`: Target location
@@ -775,6 +820,7 @@ Options:
 **Command**: `wst generate`
 
 Functionality:
+
 - Discover templates from `templates/` directory (category/name structure)
 - Select template type (entity, use case, controller, etc.)
 - Select language (Kotlin, PHP, Rust, Go, TypeScript, Python, Java, Dart)
@@ -785,6 +831,7 @@ Functionality:
 - Create directories as needed
 
 Options:
+
 - `--template, -t`: Template type (e.g., "domain/entity")
 - `--language, -l`: Target language
 - `--name, -n`: Name for generated code
@@ -794,6 +841,7 @@ Options:
 **Command**: `wst test`
 
 Functionality:
+
 - Discover all projects under `projects/` recursively
 - Detect project type (Node.js, Rust, Go, Python, Gradle, Maven, PHP, Flutter)
 - Detect test framework per project type
@@ -803,11 +851,13 @@ Functionality:
 - Exit with appropriate code (0 for success, 1 for failures)
 
 Options:
+
 - `--filter, -f`: Filter projects by name
 - `--verbose, -v`: Show full test output
 - `--stop-on-failure`: Stop on first failure
 
 Supported test frameworks:
+
 - Node.js: npm test
 - Rust: cargo test
 - Go: go test ./...
@@ -820,6 +870,7 @@ Supported test frameworks:
 **Command**: `wst lint`
 
 Functionality:
+
 - Discover all projects under `projects/` recursively
 - Detect project type and appropriate linter
 - Run linter for each project
@@ -829,12 +880,14 @@ Functionality:
 - Exit with appropriate code
 
 Options:
+
 - `--filter, -f`: Filter projects by name
 - `--fix`: Enable auto-fix mode
 - `--verbose, -v`: Show full linter output
 - `--stop-on-failure`: Stop on first failure
 
 Supported linters:
+
 - Node.js: ESLint (with --fix)
 - Rust: Clippy (with --fix --allow-dirty)
 - Go: golangci-lint (with --fix) or go vet
@@ -847,6 +900,7 @@ Supported linters:
 **Command**: `wst validate-schemas`
 
 Functionality:
+
 - Find all schema files in `shared/` or specified path
 - Support multiple formats (JSON Schema, OpenAPI, GraphQL, Protocol Buffers)
 - Validate syntax for each format
@@ -857,18 +911,21 @@ Functionality:
 - Exit with appropriate code
 
 Options:
+
 - `--path, -p`: Path to schemas (default: shared/)
 - `--check-breaking`: Check for breaking changes (planned)
 - `--generate-sdk`: Generate SDK guidance
 - `--verbose, -v`: Show detailed validation output
 
 Supported schema formats:
+
 - JSON Schema: *.schema.json
-- OpenAPI: *.openapi.yaml, *.openapi.yml, openapi.yaml, openapi.yml
-- GraphQL: *.graphql, *.gql
+- OpenAPI: *.openapi.yaml,*.openapi.yml, openapi.yaml, openapi.yml
+- GraphQL: *.graphql,*.gql
 - Protocol Buffers: *.proto
 
 **Platform Support**:
+
 - Windows x64
 - Windows ARM64
 - Linux x64 (glibc)
@@ -877,6 +934,7 @@ Supported schema formats:
 - macOS ARM64 (Apple Silicon M1/M2)
 
 **Build Process**:
+
 ```bash
 # Development build
 cargo build
@@ -890,6 +948,7 @@ cargo build --release --target <target-triple>
 ```
 
 **Distribution**:
+
 - Build from source on target platform
 - Pre-built binaries for common platforms
 - Optional: Package managers (cargo install, homebrew, chocolatey)
@@ -897,6 +956,7 @@ cargo build --release --target <target-triple>
 **Command**: `wst mcp`
 
 Functionality:
+
 - Start MCP (Model Context Protocol) server for AI assistant integration
 - Expose all tool functions via HTTP API
 - Support JSON-based tool invocation
@@ -904,15 +964,18 @@ Functionality:
 - Enable programmatic access to all workspace automation features
 
 Options:
+
 - `--port, -p`: Port to listen on (default: 3000)
 - `--host`: Host to bind to (default: 127.0.0.1)
 
 MCP Endpoints:
+
 - `GET /`: Server information and capabilities
 - `GET /tools/list`: List all available tools with schemas
 - `POST /tools/call`: Execute a tool with JSON parameters
 
 Available MCP Tools:
+
 - `scaffold`: Scaffold a new project from boilerplate
 - `generate`: Generate code from template
 - `test`: Run tests across projects
@@ -923,6 +986,7 @@ Available MCP Tools:
 - `list_templates`: List available templates
 
 MCP Integration:
+
 ```json
 {
   "mcpServers": {
@@ -937,6 +1001,7 @@ MCP Integration:
 
 **Legacy PowerShell Scripts**:
 The original PowerShell scripts have been moved to `legacy-powershell/` for reference but are deprecated:
+
 - `legacy-powershell/scaffold-project.ps1`
 - `legacy-powershell/generate-from-template.ps1`
 - `legacy-powershell/run-all-tests.ps1`
@@ -950,6 +1015,7 @@ See `legacy-powershell/README.md` for migration information.
 **File**: `operations/ci-cd-setup.md`
 
 Content per technology:
+
 - GitHub Actions workflows
 - GitLab CI configurations
 - Jenkins pipelines
@@ -961,6 +1027,7 @@ Content per technology:
 **File**: `operations/database-migrations.md`
 
 Content:
+
 - Migration strategies per technology
 - Flyway (Java, Kotlin)
 - Liquibase (Java, Kotlin)
@@ -973,6 +1040,7 @@ Content:
 **File**: `operations/monitoring-logging.md`
 
 Content:
+
 - Structured logging patterns
 - Log aggregation (ELK, Loki)
 - Metrics collection (Prometheus, Grafana)
@@ -984,6 +1052,7 @@ Content:
 **File**: `operations/deployment.md`
 
 Content:
+
 - Docker containerization
 - Kubernetes deployment
 - Cloud deployment (AWS, GCP, Azure)
@@ -996,6 +1065,7 @@ Content:
 **File**: `operations/hipaa-risk-assessment.md`
 
 Content:
+
 - Risk assessment methodology
 - Asset inventory procedures
 - Threat identification
@@ -1008,6 +1078,7 @@ Content:
 **File**: `operations/hipaa-breach-response.md`
 
 Content:
+
 - Breach detection procedures
 - Containment steps
 - Breach assessment criteria
@@ -1068,11 +1139,13 @@ interface Placeholder {
 ## Error Handling
 
 ### Documentation Errors
+
 - Missing files: Provide clear error messages with expected file locations
 - Broken links: Validate all internal references
 - Outdated content: Include last updated dates
 
 ### Automation Errors
+
 - Script failures: Provide detailed error messages and recovery steps
 - Invalid inputs: Validate user inputs with helpful error messages
 - Dependency issues: Check for required tools and provide installation instructions
@@ -1080,21 +1153,25 @@ interface Placeholder {
 ## Testing Strategy
 
 ### Documentation Testing
+
 - Link validation: Ensure all internal links are valid
 - Code example validation: Ensure code examples compile/run
 - Consistency checks: Verify consistent terminology and structure
 
 ### Boilerplate Testing
+
 - Scaffold test: Ensure boilerplates can be copied and built successfully
 - Example test: Ensure example code runs without errors
 - Integration test: Verify boilerplates work with automation scripts
 
 ### Template Testing
+
 - Generation test: Ensure templates generate valid code
 - Compilation test: Ensure generated code compiles
 - Integration test: Verify generated code integrates with boilerplates
 
 ### Automation Testing
+
 - Unit tests: Test individual script functions
 - Integration tests: Test end-to-end workflows
 - Error handling tests: Verify graceful error handling
@@ -1131,6 +1208,7 @@ interface Placeholder {
 ### Content Sources
 
 Research has identified excellent resources:
+
 - Herberto Graca's Explicit Architecture article for hexagonal/DDD integration
 - Android Developer Guide for offline-first patterns
 - GeeksforGeeks Clean Architecture guide
@@ -1259,6 +1337,7 @@ workspace/
 ## Design Decisions
 
 ### Why Hexagonal Architecture?
+
 - Clear separation of concerns
 - Testability through ports
 - Framework independence
@@ -1266,6 +1345,7 @@ workspace/
 - Supports offline-first requirements
 
 ### Why Offline-First?
+
 - Better user experience
 - Resilience to network issues
 - Performance benefits
@@ -1273,18 +1353,21 @@ workspace/
 - Aligns with modern app expectations
 
 ### Why Multi-Language Templates?
+
 - Developers work across multiple technologies
 - Consistent patterns across the stack
 - Easier to learn new languages
 - Promotes best practices universally
 
 ### Why Separate Boilerplates per Framework?
+
 - Each framework has unique conventions
 - Avoids one-size-fits-all compromises
 - Easier to maintain
 - Better developer experience
 
 ### Why Knowledge Base Separate from Best Practices?
+
 - Best practices: High-level principles
 - Knowledge base: Detailed implementation guides
 - Different use cases and audiences

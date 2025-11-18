@@ -18,12 +18,14 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Implementation Guide**: [knowledge-base/architecture/ddd-implementation-guide.md](../../knowledge-base/architecture/ddd-implementation-guide.md)
 
 **When to Use**:
+
 - Complex business domains
 - Multiple bounded contexts
 - Rich domain models
 - Event-driven systems
 
 **Key Concepts**:
+
 - Entities, Value Objects, Aggregates
 - Domain Events
 - Repositories
@@ -36,6 +38,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Implementation Guide**: [knowledge-base/architecture/hexagonal-implementation-guide.md](../../knowledge-base/architecture/hexagonal-implementation-guide.md)
 
 **When to Use**:
+
 - Need for technology independence
 - Multiple integration points
 - Testability is critical
@@ -52,6 +55,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Best Practices**: [best-practices/architecture/cqrs-event-driven.md](../../best-practices/architecture/cqrs-event-driven.md)
 
 **When to Use**:
+
 - Read/write workload separation
 - Event sourcing requirements
 - Scalability needs
@@ -62,6 +66,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Best Practices**: [best-practices/architecture/offline-first.md](../../best-practices/architecture/offline-first.md)
 
 **Implementation Guides**:
+
 - [Conflict Resolution](../../knowledge-base/offline-first/conflict-resolution.md)
 - [Local Storage Guide](../../knowledge-base/offline-first/local-storage-guide.md)
 - [Sync Strategies](../../knowledge-base/offline-first/sync-strategies.md)
@@ -71,6 +76,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Checklist**: [checklists/offline-first-implementation.md](../../checklists/offline-first-implementation.md)
 
 **When to Use**:
+
 - Mobile applications
 - Unreliable network conditions
 - Field operations
@@ -83,6 +89,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Knowledge Base**: [knowledge-base/architecture/microservices/](../../knowledge-base/architecture/microservices/)
 
 **When to Use**:
+
 - Large-scale systems
 - Independent team deployment
 - Technology diversity
@@ -93,6 +100,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Knowledge Base**: [knowledge-base/architecture/modular-monolith/](../../knowledge-base/architecture/modular-monolith/)
 
 **When to Use**:
+
 - Starting a new project
 - Team size < 20 developers
 - Simpler deployment model
@@ -103,6 +111,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Knowledge Base**: [knowledge-base/architecture/event-sourcing/](../../knowledge-base/architecture/event-sourcing/)
 
 **When to Use**:
+
 - Complete audit trail required
 - Time-travel debugging needed
 - Event replay capabilities
@@ -113,6 +122,7 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Knowledge Base**: [knowledge-base/architecture/web3/](../../knowledge-base/architecture/web3/)
 
 **When to Use**:
+
 - Blockchain integration
 - Decentralized applications
 - Smart contract interaction
@@ -123,47 +133,56 @@ This workspace provides comprehensive architecture patterns and implementation g
 ### Domain Layer Templates
 
 **Entity Template**: [templates/domain/entity/](../../templates/domain/entity/)
+
 - Base entity structure
 - Identity management
 - Domain validation
 
 **Value Object Template**: [templates/domain/value-object/](../../templates/domain/value-object/)
+
 - Immutable value objects
 - Validation logic
 - Equality comparison
 
 **Domain Event Template**: [templates/domain/event/](../../templates/domain/event/)
+
 - Event structure
 - Event metadata
 - Event versioning
 
 **Repository Interface Template**: [templates/domain/repository/](../../templates/domain/repository/)
+
 - Repository contracts
 - Query methods
 - Persistence abstraction
 
 **Domain Service Template**: [templates/domain/service/](../../templates/domain/service/)
+
 - Business logic orchestration
 - Cross-aggregate operations
 
 ### Application Layer Templates
 
 **Use Case Template**: [templates/application/use-case/](../../templates/application/use-case/)
+
 - Command/Query handlers
 - Application services
 - Transaction boundaries
 
 **CQRS Templates**: [templates/application/cqrs/](../../templates/application/cqrs/)
+
 - Command handlers
 - Query handlers
 - Command/Query separation
 
 **DTO Template**: [templates/application/dto/](../../templates/application/dto/)
+
 - Data transfer objects
 - Request/Response models
 - Validation attributes
 
 **Validation Template**: [templates/application/validation/](../../templates/application/validation/)
+
 - Input validation
 - Business rule validation
 - Validation pipelines
@@ -171,21 +190,25 @@ This workspace provides comprehensive architecture patterns and implementation g
 ### Infrastructure Layer Templates
 
 **Repository Implementation**: [templates/infrastructure/repository/](../../templates/infrastructure/repository/)
+
 - Concrete repository implementations
 - ORM integration
 - Query optimization
 
 **API Client Template**: [templates/infrastructure/api-client/](../../templates/infrastructure/api-client/)
+
 - HTTP client wrappers
 - Error handling
 - Retry logic
 
 **Exception Handler Template**: [templates/infrastructure/exception-handler/](../../templates/infrastructure/exception-handler/)
+
 - Global exception handling
 - Error response formatting
 - Logging integration
 
 **Security Templates**: [templates/infrastructure/security/](../../templates/infrastructure/security/)
+
 - Authentication
 - Authorization
 - Token management
@@ -193,11 +216,13 @@ This workspace provides comprehensive architecture patterns and implementation g
 ### Interface Layer Templates
 
 **REST Controller Template**: [templates/interfaces/rest-controller/](../../templates/interfaces/rest-controller/)
+
 - API endpoints
 - Request/Response mapping
 - HTTP status codes
 
 **GraphQL Templates**: [templates/infrastructure/graphql/](../../templates/infrastructure/graphql/)
+
 - Resolvers
 - Schema definitions
 - Query/Mutation handlers
@@ -207,12 +232,14 @@ This workspace provides comprehensive architecture patterns and implementation g
 **Schema Sharing Guide**: [knowledge-base/patterns/schema-sharing.md](../../knowledge-base/patterns/schema-sharing.md)
 
 **When to Use**:
+
 - Multi-platform products (mobile + web + backend)
 - Shared type definitions
 - API contract enforcement
 - SDK generation
 
 **Best Practices**:
+
 - Version schemas properly
 - Use semantic versioning
 - Document breaking changes
@@ -223,11 +250,13 @@ This workspace provides comprehensive architecture patterns and implementation g
 **BPMN Patterns**: [knowledge-base/workflows/bpmn-patterns/](../../knowledge-base/workflows/bpmn-patterns/)
 
 **Workflow Templates**: [templates/workflows/](../../templates/workflows/)
+
 - [Workflow Schema](../../templates/workflows/workflow-schema.json)
 - [Examples](../../templates/workflows/examples/)
 - [Code Generation](../../templates/workflows/codegen/)
 
 **When to Use**:
+
 - Complex business processes
 - Multi-step approvals
 - State machine requirements
@@ -236,12 +265,14 @@ This workspace provides comprehensive architecture patterns and implementation g
 ## UI Composition Patterns
 
 **UI Composition Templates**: [templates/ui-compositions/](../../templates/ui-compositions/)
+
 - [UI Components Guide](../../templates/ui-compositions/UI-COMPONENTS.md)
 - [Schema Definition](../../templates/ui-compositions/ui-composition-schema.json)
 - [Examples](../../templates/ui-compositions/examples/)
 - [Code Generation](../../templates/ui-compositions/codegen/)
 
 **When to Use**:
+
 - Dynamic UI generation
 - White-label applications
 - Form builders
@@ -307,4 +338,3 @@ See [automation/README.md](../../automation/README.md) for complete documentatio
 | CQRS | High | Read/Write separation | [Link](../../knowledge-base/patterns/cqrs-patterns.md) | [Link](../../best-practices/architecture/cqrs-event-driven.md) |
 | Microservices | Very High | Large-scale systems | [Link](../../knowledge-base/architecture/microservices/) | - |
 | Offline-First | Medium | Mobile/Unreliable networks | [Link](../../knowledge-base/offline-first/) | [Link](../../best-practices/architecture/offline-first.md) |
-

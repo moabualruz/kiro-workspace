@@ -3,18 +3,21 @@
 ## Design Sections Reviewed
 
 ### Design Section 3: AI and Automation Interaction Model
+
 - Communication protocol between AI and Automation components
 - Phase handoff protocol for multi-stage workflows
 - Disagreement resolution mechanisms
 - Boundary enforcement between AI and Automation
 
 ### Design Section 10: Security Model
+
 - Threat model for code generation
 - Allowed vs forbidden operations
 - Sandbox boundaries and enforcement
 - Local LLM sandboxing requirements
 
 ### Design Section 7: Template Generation Semantics
+
 - Template transformation order
 - Validation rules application
 - Output formatting and validation
@@ -22,9 +25,11 @@
 ## Requirements Reviewed
 
 ### Requirement 5: Optional Local LLM Refinement
+
 **User Story**: As a developer, I want optional AI refinement of generated code while maintaining workspace integrity.
 
 **Acceptance Criteria**:
+
 1. WHERE Local LLM Mode is enabled, THE Workspace_System SHALL use it only after Static Generation completes
 2. THE Workspace_System SHALL activate Local LLM Mode only when explicitly requested by the Developer
 3. WHEN Local LLM Mode is active, THE Workspace_System SHALL respect workspace rules and architecture
@@ -32,9 +37,11 @@
 5. THE Workspace_System SHALL execute Local LLM Mode as the final step in the generation workflow
 
 ### Requirement 26: Local LLM Execution Order
+
 **User Story**: As a workspace administrator, I want to enforce that local LLM only runs after static generation.
 
 **Acceptance Criteria**:
+
 1. THE Workspace_System SHALL NOT execute Local LLM Mode before Static Generation
 2. THE Workspace_System SHALL execute Local LLM Mode as the absolute final step
 3. THE Workspace_System SHALL require Static Generation to complete successfully before Local LLM Mode
@@ -42,9 +49,11 @@
 5. THE Validation_Engine SHALL validate Local LLM output against Static Generation results
 
 ### Requirement 35: Mode 1 vs Mode 2 Generation Enforcement
+
 **User Story**: As a workspace administrator, I want to enforce strict ordering of generation modes.
 
 **Acceptance Criteria**:
+
 1. WHEN requested, THE Generation_Engine SHALL run Static Generation immediately
 2. THE Workspace_System SHALL execute Local LLM Mode as a separate explicit step
 3. THE Workspace_System SHALL NOT allow Local LLM Mode to run before Static Generation completes
@@ -52,9 +61,11 @@
 5. THE Validation_Engine SHALL validate Local LLM output
 
 ### Requirement 70: Research-First Implementation
+
 **User Story**: As a development team, I want implementations based on current best practices.
 
 **Acceptance Criteria**:
+
 1. THE Developer SHALL research best practices before implementation
 2. THE Workspace_System SHALL document research findings
 3. THE AI_Component SHALL use research to inform design decisions
@@ -66,17 +77,20 @@
 ### 1. Two-Stage Code Generation Architecture
 
 **Finding**: Industry best practices for LLM-assisted code generation include:
+
 - **Stage 1 (Static Generation)**: Deterministic code generation using templates and boilerplates
 - **Stage 2 (LLM Refinement)**: Optional LLM pass to improve code quality, readability, and optimization
 - **Strict Ordering**: LLM refinement must only occur after static generation completes successfully
 - **Validation Between Stages**: Validate static generation output before proceeding to LLM refinement
 
-**Source**: 
+**Source**:
+
 - "Integrating LLM-based code optimization with human-like..." (Springer, 2025)
 - "A Dual-Stage Framework for Behavior-Enhanced Automated Code Generation" (ResearchGate, 2025)
 - "Boosting LLM Code Generation via Preference-Guided Refinement" (arXiv, 2025)
 
 **Application**:
+
 - Implement Mode 1 (Static Generation) as the primary generation mechanism
 - Implement Mode 2 (Local LLM Refinement) as an optional post-processing step
 - Enforce strict ordering: Mode 1 must complete before Mode 2 can start
@@ -85,6 +99,7 @@
 ### 2. LLM Sandboxing and Isolation Patterns
 
 **Finding**: Secure LLM execution requires:
+
 - **Isolated Execution Environment**: Run LLM-generated code in isolated, controlled spaces
 - **Capability Restrictions**: Limit what LLM can access (no file system, no network, no system commands)
 - **Input/Output Validation**: Validate all inputs to LLM and all outputs from LLM
@@ -92,11 +107,13 @@
 - **Audit Logging**: Log all LLM operations for security and debugging
 
 **Source**:
+
 - "Secure Boundaries: Understanding LLM Sandbox Environments" (SandGarden, 2025)
 - "Demystifying RCE Vulnerabilities in LLM-Integrated Apps" (arXiv, 2024)
 - "Principled Isolation Patterns for Prompt-Injection-Resilient LLM Agents" (Medium, 2025)
 
 **Application**:
+
 - Implement isolated execution context for Mode 2
 - Restrict LLM access to only project context (no workspace files, no system access)
 - Validate all inputs to LLM (generated code, metadata, context)
@@ -107,6 +124,7 @@
 ### 3. Code Generation Validation Strategies
 
 **Finding**: Effective validation for LLM-generated code includes:
+
 - **Syntax Validation**: Verify generated code is syntactically correct
 - **Schema Validation**: Verify generated code matches expected structure
 - **Rule Compliance**: Verify generated code complies with workspace rules
@@ -115,11 +133,13 @@
 - **Iterative Refinement**: Allow multiple refinement passes with validation between each
 
 **Source**:
+
 - "LLMLOOP: Improving LLM-Generated Code and Tests through..." (ICSME, 2025)
 - "Guide and Verify Code Large Language Model with Refinement..." (ACM, 2025)
 - "Toward Secure Code Generation with LLMs: Why Context Is Everything" (Apiiro, 2025)
 
 **Application**:
+
 - Implement comprehensive validation for Mode 2 output
 - Validate syntax of refined code
 - Validate schema compliance
@@ -131,6 +151,7 @@
 ### 4. LLM Context and Prompt Engineering
 
 **Finding**: Effective LLM refinement requires:
+
 - **Clear Context**: Provide LLM with complete project context (metadata, architecture, standards)
 - **Explicit Constraints**: Clearly state what LLM can and cannot modify
 - **Refinement Goals**: Specify what aspects of code should be refined (readability, performance, etc.)
@@ -138,11 +159,13 @@
 - **Scope Limitation**: Limit refinement to specific files or components
 
 **Source**:
+
 - "Toward Secure Code Generation with LLMs: Why Context Is Everything" (Apiiro, 2025)
 - "Iterative Refinement of Project-Level Code Context for Precise Code..." (ACL, 2024)
 - "SR-Eval: Evaluating LLMs on Code Generation under Stepwise..." (arXiv, 2025)
 
 **Application**:
+
 - Provide LLM with complete project context (metadata, architecture, standards)
 - Include explicit constraints in LLM prompt (what can/cannot be modified)
 - Specify refinement goals (readability, performance, security, etc.)
@@ -153,6 +176,7 @@
 ### 5. Mode 2 Execution Logic Design
 
 **Finding**: Effective Mode 2 execution includes:
+
 - **Explicit Activation**: Mode 2 only runs when explicitly requested
 - **Dependency Checking**: Verify Mode 1 completed successfully before starting Mode 2
 - **Incremental Refinement**: Support multiple refinement passes
@@ -160,10 +184,12 @@
 - **Progress Tracking**: Track Mode 2 progress and provide feedback
 
 **Source**:
+
 - "Boosting LLM Code Generation via Preference-Guided Refinement" (arXiv, 2025)
 - "A Dual-Stage Framework for Behavior-Enhanced Automated Code Generation" (ResearchGate, 2025)
 
 **Application**:
+
 - Implement explicit Mode 2 activation flag
 - Check Mode 1 completion status before starting Mode 2
 - Support multiple refinement passes with validation between each
@@ -174,6 +200,7 @@
 ### 6. Mode 2 Validation Strategies
 
 **Finding**: Effective Mode 2 validation includes:
+
 - **Baseline Comparison**: Compare Mode 2 output against Mode 1 output
 - **Regression Detection**: Detect if Mode 2 introduced regressions
 - **Improvement Verification**: Verify that Mode 2 actually improved the code
@@ -181,10 +208,12 @@
 - **Acceptance Criteria**: Define clear acceptance criteria for Mode 2 output
 
 **Source**:
+
 - "LLMLOOP: Improving LLM-Generated Code and Tests through..." (ICSME, 2025)
 - "Guide and Verify Code Large Language Model with Refinement..." (ACM, 2025)
 
 **Application**:
+
 - Implement baseline comparison between Mode 1 and Mode 2 output
 - Detect regressions (syntax errors, rule violations, etc.)
 - Verify improvements (readability, performance, etc.)
@@ -332,17 +361,17 @@
 
 ## Sources
 
-1. **Integrating LLM-based code optimization with human-like...**: https://link.springer.com/article/10.1007/s44443-025-00074-7
-2. **A Dual-Stage Framework for Behavior-Enhanced Automated Code Generation**: https://www.researchgate.net/publication/395862188
-3. **Boosting LLM Code Generation via Preference-Guided Refinement**: https://arxiv.org/html/2411.05199v3
-4. **LLMLOOP: Improving LLM-Generated Code and Tests through...**: https://valerio-terragni.github.io/assets/pdf/ravi-icsme-2025.pdf
-5. **Guide and Verify Code Large Language Model with Refinement...**: https://dl.acm.org/doi/abs/10.1145/3704905
-6. **Secure Boundaries: Understanding LLM Sandbox Environments**: https://www.sandgarden.com/learn/llm-sandbox
-7. **Demystifying RCE Vulnerabilities in LLM-Integrated Apps**: https://arxiv.org/html/2309.02926v4
-8. **Principled Isolation Patterns for Prompt-Injection-Resilient LLM Agents**: https://medium.com/@adnanmasood/the-sandboxed-mind-principled-isolation-patterns-for-prompt-injection-resilient-llm-agents-c14f1f5f8495
-9. **Toward Secure Code Generation with LLMs: Why Context Is Everything**: https://apiiro.com/blog/toward-secure-code-generation-with-llms-why-context-is-everything/
-10. **Iterative Refinement of Project-Level Code Context for Precise Code...**: https://aclanthology.org/2024.findings-acl.138.pdf
-11. **SR-Eval: Evaluating LLMs on Code Generation under Stepwise...**: https://arxiv.org/html/2509.18808v1
+1. **Integrating LLM-based code optimization with human-like...**: <https://link.springer.com/article/10.1007/s44443-025-00074-7>
+2. **A Dual-Stage Framework for Behavior-Enhanced Automated Code Generation**: <https://www.researchgate.net/publication/395862188>
+3. **Boosting LLM Code Generation via Preference-Guided Refinement**: <https://arxiv.org/html/2411.05199v3>
+4. **LLMLOOP: Improving LLM-Generated Code and Tests through...**: <https://valerio-terragni.github.io/assets/pdf/ravi-icsme-2025.pdf>
+5. **Guide and Verify Code Large Language Model with Refinement...**: <https://dl.acm.org/doi/abs/10.1145/3704905>
+6. **Secure Boundaries: Understanding LLM Sandbox Environments**: <https://www.sandgarden.com/learn/llm-sandbox>
+7. **Demystifying RCE Vulnerabilities in LLM-Integrated Apps**: <https://arxiv.org/html/2309.02926v4>
+8. **Principled Isolation Patterns for Prompt-Injection-Resilient LLM Agents**: <https://medium.com/@adnanmasood/the-sandboxed-mind-principled-isolation-patterns-for-prompt-injection-resilient-llm-agents-c14f1f5f8495>
+9. **Toward Secure Code Generation with LLMs: Why Context Is Everything**: <https://apiiro.com/blog/toward-secure-code-generation-with-llms-why-context-is-everything/>
+10. **Iterative Refinement of Project-Level Code Context for Precise Code...**: <https://aclanthology.org/2024.findings-acl.138.pdf>
+11. **SR-Eval: Evaluating LLMs on Code Generation under Stepwise...**: <https://arxiv.org/html/2509.18808v1>
 
 ## Next Steps
 

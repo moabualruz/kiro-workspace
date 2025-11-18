@@ -22,6 +22,7 @@ Before implementing any component, the development team MUST:
 ### Research Areas by Component
 
 **Spring Boot Enterprise Boilerplate**:
+
 - Spring Boot 3.4 + Kotlin 2.0 latest features and best practices
 - Spring Modulith patterns for modular monolith architecture
 - Multi-tenant schema-per-tenant vs RLS performance benchmarks
@@ -30,6 +31,7 @@ Before implementing any component, the development team MUST:
 - Testcontainers best practices for multi-mode testing
 
 **Flutter Melos Monorepo**:
+
 - Flutter 3.24 + Dart 3.5 latest features and performance improvements
 - Melos monorepo organization and script optimization
 - Material 3 theming and design token systems
@@ -38,6 +40,7 @@ Before implementing any component, the development team MUST:
 - WalletConnect v2 integration patterns
 
 **Multi-Tenant PostgreSQL**:
+
 - PostgreSQL 16 multi-tenancy patterns and performance optimization
 - PgBouncer configuration for high-concurrency multi-tenant apps
 - Schema-per-tenant vs RLS: latest performance comparisons
@@ -45,6 +48,7 @@ Before implementing any component, the development team MUST:
 - Tenant data isolation and compliance requirements
 
 **Observability Stack**:
+
 - OpenTelemetry SDK latest versions and OTLP exporter configuration
 - Prometheus metric naming conventions and cardinality best practices
 - Grafana dashboard design patterns and provisioning strategies
@@ -52,6 +56,7 @@ Before implementing any component, the development team MUST:
 - Tempo distributed tracing sampling strategies
 
 **Kafka Event-Driven Architecture**:
+
 - Kafka latest version features and performance improvements
 - Event schema design patterns (JSON Schema vs Avro vs Protobuf)
 - Idempotency and exactly-once semantics implementation
@@ -59,6 +64,7 @@ Before implementing any component, the development team MUST:
 - Kafka Streams vs ksqlDB for stream processing
 
 **MinIO Object Storage**:
+
 - MinIO latest version features and S3 API compatibility
 - Object locking (WORM) and compliance features
 - Encryption at rest and in transit best practices
@@ -66,18 +72,21 @@ Before implementing any component, the development team MUST:
 - Healthcare compliance (HIPAA, GDPR) requirements
 
 **Workflow & BPM**:
+
 - BPMN 2.0 latest implementations and workflow engines
 - JSON workflow definition language standards
 - Workflow state persistence and recovery strategies
 - Human task management and escalation patterns
 
 **Healthcare Interoperability**:
+
 - FHIR R4 vs R5 feature comparison and migration paths
 - FHIR validation libraries and profiling tools
 - HL7 v2 to FHIR conversion patterns
 - SMART on FHIR authorization latest specifications
 
 **Web3 Capability**:
+
 - Web3j latest version and Ethereum integration patterns
 - SIWE (Sign-In with Ethereum) implementation best practices
 - Multi-chain support patterns (Ethereum, Polygon, Arbitrum, Base)
@@ -86,6 +95,7 @@ Before implementing any component, the development team MUST:
 - IPFS integration patterns (Pinata, NFT.Storage)
 
 **Kubernetes & Helm**:
+
 - Helm 3 latest features and chart best practices
 - Kubernetes multi-tenancy patterns and namespace isolation
 - ConfigMaps/Secrets management (external secrets operators)
@@ -93,16 +103,19 @@ Before implementing any component, the development team MUST:
 - Service mesh comparison (Istio vs Linkerd vs Cilium)
 
 **Contract Testing**:
+
 - Pact latest version and consumer-driven contract testing
 - Spring Cloud Contract patterns and stub generation
 - GraphQL schema validation and breaking change detection
 
 **API Versioning**:
+
 - API versioning strategies comparison (URL vs header vs content negotiation)
 - Semantic versioning for APIs and deprecation policies
 - Backward compatibility guidelines and breaking change management
 
 **Compliance & Security**:
+
 - HIPAA compliance latest requirements and technical safeguards
 - GDPR compliance and privacy by design principles
 - SOC 2 Type II control objectives and evidence collection
@@ -110,47 +123,55 @@ Before implementing any component, the development team MUST:
 - PCI DSS v4.0 requirements and payment security
 
 **Ansible Automation**:
+
 - Ansible latest version features and best practices
 - Role organization patterns and Galaxy best practices
 - Multi-tenant infrastructure provisioning automation
 - Idempotency patterns and error handling
 
 **White-Labeling & Theming**:
+
 - Runtime theme configuration and multi-tenant branding
 - Flutter Material 3 theming and design token systems
 - CSS custom properties and design token standards
 - Custom domain mapping and SSL certificate automation
 
 **Feature Flags & Usage Metering**:
+
 - Feature flag patterns (LaunchDarkly, Unleash, custom)
 - Usage metering and billing system architectures
 - Quota enforcement and rate limiting strategies
 - Anomaly detection algorithms for usage patterns
 
 **Database Migrations**:
+
 - Flyway vs Liquibase comparison and multi-tenant patterns
 - Zero-downtime migration strategies (expand-contract, blue-green)
 - Schema versioning per tenant and migration testing
 
 **Event Sourcing & CQRS**:
+
 - Event sourcing patterns and event store implementations
 - CQRS command/query separation strategies
 - Snapshot strategies and projection rebuilding
 - Event versioning and upcasting patterns
 
 **Microservices Communication**:
+
 - Synchronous vs asynchronous communication trade-offs
 - Service mesh patterns and traffic management
 - Circuit breaker patterns (Resilience4j) and retry strategies
 - API gateway patterns and service discovery
 
 **Modular Monolith**:
+
 - Spring Modulith latest features and module boundary enforcement
 - Monolith vs microservices decision frameworks
 - Module testing strategies and ArchUnit patterns
 - Migration path from monolith to microservices
 
 **Real-Time Bidirectional Communication**:
+
 - Latest WebSocket vs WebRTC vs gRPC streaming vs MQTT vs SSE comparison (2024-2025)
 - Current Spring Boot WebSocket STOMP best practices and multi-tenant message routing
 - Recent Flutter WebSocket (web_socket_channel) and WebRTC (flutter_webrtc) integration patterns
@@ -167,6 +188,7 @@ Before implementing any component, the development team MUST:
 ### Research Documentation
 
 All research findings MUST be documented in:
+
 - Implementation comments explaining why specific approaches were chosen
 - README files with references to sources and decision rationale
 - Architecture Decision Records (ADRs) for significant design choices
@@ -269,6 +291,7 @@ workspace/
 ### Module Structure
 
 **Required Modules**:
+
 ```
 modules/
 └── shared/           # REQUIRED: Shared kernel (domain-agnostic)
@@ -278,6 +301,7 @@ modules/
 ```
 
 **Example Modules** (Optional, for demonstration):
+
 ```
 modules/
 ├── identity/          # EXAMPLE: Identity & Auth module
@@ -293,6 +317,7 @@ modules/
 ```
 
 **Design Principles**:
+
 - **Shared Module**: Contains only domain-agnostic components (events, value objects, tenant context)
 - **Example Modules**: Demonstrate hexagonal architecture patterns but are NOT required for all projects
 - **Module Privacy**: Only `interfaces` layer is accessible to other modules via Spring Modulith
@@ -305,6 +330,7 @@ modules/
 **Purpose**: Provide a production-ready boilerplate that starts as a modular monolith for fast development velocity and can migrate to microservices when needed, with multi-tenancy, event-driven architecture, and comprehensive observability.
 
 **Key Features**:
+
 - **Modular Monolith by Default**: All modules run in single process for faster development, testing, and debugging
 - **Microservices Ready**: Same codebase can be deployed as separate services with minimal configuration changes
 - **Module Boundary Enforcement**: Uses Spring Modulith patterns to maintain clean boundaries even in monolith mode
@@ -317,6 +343,7 @@ modules/
 - Testcontainers integration tests that work in both modes
 
 **Technology Stack**:
+
 - Spring Boot 3.4.x
 - Kotlin 2.0.x
 - Gradle Kotlin DSL
@@ -326,6 +353,7 @@ modules/
 - OpenTelemetry + Micrometer
 
 **Directory Structure** (Modular Organization):
+
 ```
 kotlin-spring-boot-enterprise/
 ├── gradle/
@@ -422,6 +450,7 @@ The boilerplate supports running microservices in two modes with the same codeba
      - Distributed tracing required for debugging
 
 **Configuration Profiles**:
+
 - `local`: Monolith mode for local development (default)
 - `ci`: Monolith mode for CI/CD pipelines (fast tests)
 - `integration-test`: Monolith mode for integration testing
@@ -429,6 +458,7 @@ The boilerplate supports running microservices in two modes with the same codeba
 - `production`: Microservices mode (full distribution)
 
 **Mode Selection Logic**:
+
 ```kotlin
 // Automatic mode detection based on environment and test type
 val deploymentMode = when {
@@ -459,6 +489,7 @@ val deploymentMode = when {
 **Purpose**: Provide a scalable Flutter monorepo structure for building multi-platform applications (web, desktop, mobile) with shared packages and domain-specific overlays.
 
 **Key Features**:
+
 - Melos workspace management
 - Shared UI kit with theming
 - API client with GraphQL code generation
@@ -469,6 +500,7 @@ val deploymentMode = when {
 - OpenTelemetry + Sentry integration
 
 **Directory Structure**:
+
 ```
 flutter-melos-monorepo/
 ├── melos.yaml                    # Melos configuration
@@ -498,6 +530,7 @@ flutter-melos-monorepo/
 ```
 
 **Melos Scripts**:
+
 - `melos bootstrap`: Link all packages
 - `melos test`: Run all tests
 - `melos lint`: Lint all packages
@@ -510,6 +543,7 @@ flutter-melos-monorepo/
 **Purpose**: Comprehensive documentation on implementing multi-tenant PostgreSQL databases with proper isolation, performance, and security.
 
 **Topics Covered**:
+
 1. **Schema-per-Tenant Pattern**
    - Tenant routing via headers/JWT
    - Dynamic schema switching
@@ -543,6 +577,7 @@ flutter-melos-monorepo/
 **Purpose**: Documentation for implementing healthcare data exchange using FHIR and related standards (optional, for healthcare projects).
 
 **Topics Covered**:
+
 1. **FHIR Fundamentals**
    - FHIR R4 and R5 resource models
    - RESTful API patterns
@@ -577,6 +612,7 @@ flutter-melos-monorepo/
 **Purpose**: Documentation for implementing business process management and workflow orchestration using JSON-based definitions.
 
 **Topics Covered**:
+
 1. **BPMN Concepts**
    - Process models
    - Tasks (user, service, script)
@@ -619,6 +655,7 @@ flutter-melos-monorepo/
 **Purpose**: Comprehensive guide for implementing full-stack observability with OpenTelemetry, Prometheus, Grafana, Loki, and Tempo.
 
 **Topics Covered**:
+
 1. **OpenTelemetry Integration**
    - SDK setup for Spring Boot
    - SDK setup for Flutter
@@ -668,6 +705,7 @@ flutter-melos-monorepo/
 **Purpose**: Documentation for implementing S3-compatible object storage with MinIO, including compliance features.
 
 **Topics Covered**:
+
 1. **MinIO Fundamentals**
    - S3 API compatibility
    - Bucket and object operations
@@ -708,6 +746,7 @@ flutter-melos-monorepo/
 **Purpose**: Comprehensive guide for implementing event-driven architecture with Kafka.
 
 **Topics Covered**:
+
 1. **Kafka Fundamentals**
    - Topics, partitions, replicas
    - Producers and consumers
@@ -756,6 +795,7 @@ flutter-melos-monorepo/
 **Purpose**: Ansible playbooks for automating multi-tenant infrastructure provisioning.
 
 **Playbooks Included**:
+
 1. **PostgreSQL Multi-Tenant Setup**
    - Schema provisioning per tenant
    - User and role creation
@@ -805,6 +845,7 @@ flutter-melos-monorepo/
    - Audit trail preservation
 
 **Inventory Structure**:
+
 ```
 ansible/
 ├── inventories/
@@ -841,6 +882,7 @@ ansible/
 **Purpose**: Documentation for implementing tenant-specific branding and theming.
 
 **Topics Covered**:
+
 1. **Runtime Theme Configuration**
    - Theme data models
    - Theme storage strategies
@@ -880,6 +922,7 @@ ansible/
 **Purpose**: Comprehensive documentation and implementation patterns for real-time bidirectional communication supporting chat, gaming, voice/video, IoT, live collaboration, and real-time notifications.
 
 **Technology Coverage**:
+
 - **WebSocket**: Full-duplex bidirectional communication with STOMP/SockJS
 - **WebRTC**: Peer-to-peer audio/video and data channels
 - **gRPC Streaming**: Bidirectional streaming for service-to-service communication
@@ -1199,12 +1242,14 @@ jobs:
 ```
 
 ### Unit Tests
+
 - Domain logic testing
 - Use case testing
 - Event handler testing
 - Mapper testing
 
 ### Integration Tests
+
 - REST API testing with Testcontainers
 - GraphQL API testing
 - Kafka event publishing/consuming
@@ -1212,12 +1257,14 @@ jobs:
 - Cache operations
 
 ### Contract Tests
+
 - REST API contracts (Spring Cloud Contract or Pact)
 - GraphQL schema validation
 - Event schema validation
 - FHIR resource validation (healthcare projects)
 
 ### End-to-End Tests
+
 - Full workflow execution
 - Multi-tenant isolation verification
 - Authentication and authorization flows
@@ -1226,6 +1273,7 @@ jobs:
 ## Deployment Architecture
 
 ### Monolith Mode
+
 ```
 ┌─────────────────────────────────────┐
 │     Spring Boot Application         │
@@ -1245,6 +1293,7 @@ jobs:
 ```
 
 ### Microservices Mode
+
 ```
 ┌──────────────┐  ┌──────────────┐  ┌──────────────┐
 │  Service A   │  │  Service B   │  │  Service C   │
@@ -1271,6 +1320,7 @@ jobs:
 ## Security Considerations
 
 ### Multi-Tenant Isolation
+
 - Schema-level isolation in PostgreSQL
 - Tenant context validation on every request
 - Tenant-aware caching with namespace prefixes
@@ -1278,6 +1328,7 @@ jobs:
 - MinIO bucket policies per tenant
 
 ### Authentication and Authorization
+
 - PKCE OAuth2 for public clients
 - JWT with tenant claim
 - MFA support (TOTP, WebAuthn)
@@ -1285,6 +1336,7 @@ jobs:
 - API key authentication for service-to-service
 
 ### Data Protection
+
 - Encryption at rest (database, object storage)
 - Encryption in transit (TLS 1.2+)
 - Secrets management (Vault, sealed secrets)
@@ -1294,18 +1346,21 @@ jobs:
 ## Performance Optimization
 
 ### Caching Strategy
+
 - L1: Caffeine (in-process)
 - L2: Redis (distributed)
 - Cache invalidation via events
 - Tenant-aware cache keys
 
 ### Database Optimization
+
 - Connection pooling with PgBouncer
 - Read replicas for queries
 - Partitioning for large tables
 - Index optimization per tenant
 
 ### Event Processing
+
 - Batch processing for high volume
 - Parallel consumer groups
 - Backpressure handling
@@ -1314,6 +1369,7 @@ jobs:
 ## Observability
 
 ### Metrics
+
 - Request rate, latency, error rate (RED)
 - Database connection pool metrics
 - Cache hit/miss rates
@@ -1321,18 +1377,21 @@ jobs:
 - Tenant-specific metrics
 
 ### Logs
+
 - Structured JSON logging (ECS format)
 - Correlation IDs across services
 - Tenant ID in every log entry
 - Log levels per environment
 
 ### Traces
+
 - Distributed tracing with OpenTelemetry
 - Span attributes for tenant, user, operation
 - Trace sampling strategies
 - Trace-to-log correlation
 
 ### Dashboards
+
 - Service health overview
 - Tenant usage metrics
 - Error rate by tenant
@@ -1344,6 +1403,7 @@ jobs:
 ### Benefits of Monolith Mode for Development/Testing
 
 **Development Velocity**:
+
 - **40% faster development cycles** (based on industry reports)
 - Instant code changes (no container rebuilds)
 - Single IDE debug session (step through entire flow)
@@ -1351,6 +1411,7 @@ jobs:
 - No Docker overhead on developer machines
 
 **Testing Efficiency**:
+
 - **3-5x faster unit and component tests** (no container orchestration)
 - Simpler test setup for isolated service testing
 - Lower resource usage in CI for unit/component tests
@@ -1358,6 +1419,7 @@ jobs:
 - Deterministic unit test execution (no network timing issues)
 
 **Debugging Simplicity**:
+
 - Single log stream (follow entire request flow)
 - Breakpoints work across all services
 - No distributed tracing complexity
@@ -1365,6 +1427,7 @@ jobs:
 - Simpler troubleshooting (no network/container issues)
 
 **Developer Experience**:
+
 - Simpler onboarding (no Docker/K8s knowledge required)
 - Lower barrier to entry for new developers
 - Faster feedback loops
@@ -1373,12 +1436,14 @@ jobs:
 ### Trade-offs
 
 **What You Lose in Monolith Mode**:
+
 - No independent service scaling (not needed for dev/test)
 - No fault isolation (acceptable for dev/test)
 - No technology diversity per service (rarely needed)
 - No production-like network behavior (staging/prod use microservices mode)
 
 **What You Keep**:
+
 - Service boundaries (enforced by module structure)
 - Event-driven architecture (Spring Events instead of Kafka)
 - Clean architecture (hexagonal/ports-adapters)
@@ -1406,6 +1471,7 @@ jobs:
 ## Migration Path
 
 ### From Existing Projects
+
 1. Identify current architecture (monolith vs microservices)
 2. Assess multi-tenancy requirements
 3. Plan event-driven migration
@@ -1415,6 +1481,7 @@ jobs:
 7. Cutover and monitoring
 
 ### From Monolith to Microservices
+
 1. Identify bounded contexts
 2. Extract domain events
 3. Implement event publishing
@@ -1426,6 +1493,7 @@ jobs:
 ## Documentation Standards
 
 ### Knowledge Base Articles
+
 - Clear problem statement
 - Step-by-step guides
 - Code examples in Kotlin and Dart
@@ -1434,12 +1502,14 @@ jobs:
 - Last updated date
 
 ### Code Templates
+
 - Placeholder markers ({{variable}})
 - Inline comments explaining purpose
 - Example usage
 - Related templates referenced
 
 ### Best Practices
+
 - Principle statement
 - Rationale
 - Examples (good and bad)
@@ -1447,6 +1517,7 @@ jobs:
 - Trade-offs
 
 ### Operations Guides
+
 - Prerequisites
 - Step-by-step procedures
 - Verification steps
@@ -1456,18 +1527,21 @@ jobs:
 ## Maintenance and Updates
 
 ### Version Control
+
 - All resources in Git
 - Semantic versioning for boilerplates
 - Changelog for major updates
 - Deprecation notices
 
 ### Review Process
+
 - Peer review for new content
 - Technical accuracy validation
 - Code example testing
 - Link validation
 
 ### Continuous Improvement
+
 - Feedback collection
 - Usage analytics
 - Regular audits
@@ -1503,16 +1577,19 @@ export WEB3_MODE=hybrid  # Both: Users choose their preference
 ### Mode Selection Strategy
 
 **Web2 Mode (Default):**
+
 - **Use When**: Traditional enterprise applications, regulated industries, ease of use priority
 - **Examples**: Healthcare systems, education platforms, internal tools, B2B SaaS
 - **Benefits**: Simpler onboarding, no crypto knowledge required, faster transactions, lower costs
 
 **Web3 Mode:**
+
 - **Use When**: Fully decentralized applications, crypto-native products, blockchain-first
 - **Examples**: DeFi platforms, NFT marketplaces, DAOs, Web3 games, decentralized social networks
 - **Benefits**: True decentralization, censorship resistance, transparent transactions, user-owned data
 
 **Hybrid Mode:**
+
 - **Use When**: Gradual Web3 adoption, serving both traditional and crypto users
 - **Examples**: E-commerce with crypto payments, loyalty programs with tokens, content platforms with NFTs
 - **Benefits**: Flexibility, wider user base, gradual migration path, best of both worlds
@@ -1520,11 +1597,13 @@ export WEB3_MODE=hybrid  # Both: Users choose their preference
 ### Backend Web3 Integration (Spring Boot + Kotlin)
 
 **Libraries:**
+
 - **Web3j**: Ethereum/EVM blockchain interaction
 - **Nethereum** (alternative for .NET)
 - **Ethers.kt**: Kotlin-first Ethereum library
 
 **Capabilities:**
+
 - Smart contract deployment and interaction
 - Wallet signature verification for authentication
 - Transaction signing and broadcasting
@@ -1533,6 +1612,7 @@ export WEB3_MODE=hybrid  # Both: Users choose their preference
 - Multi-chain support (Ethereum, Polygon, BSC, Arbitrum, etc.)
 
 **Example Architecture:**
+
 ```kotlin
 // Web3 Service Layer
 @Service
@@ -1568,12 +1648,14 @@ class HybridAuthService(
 ### Frontend Web3 Integration (Flutter)
 
 **Libraries:**
+
 - **WalletConnect**: Mobile wallet connections (iOS, Android)
 - **web3dart**: Ethereum interaction in Dart
 - **MetaMask SDK**: Browser wallet integration
 - **Reown (formerly WalletConnect)**: Latest wallet connection protocol
 
 **Capabilities:**
+
 - Connect to multiple wallets (MetaMask, Trust Wallet, Coinbase Wallet, etc.)
 - Sign transactions and messages
 - Read blockchain data
@@ -1582,6 +1664,7 @@ class HybridAuthService(
 - Deep linking to wallet apps
 
 **Example Architecture:**
+
 ```dart
 // Wallet Service
 class WalletService {
@@ -1620,6 +1703,7 @@ class HybridAuthProvider extends ChangeNotifier {
 ### Smart Contract Integration
 
 **Development Workflow:**
+
 1. Write Solidity smart contracts
 2. Compile with Hardhat or Foundry
 3. Generate Java/Kotlin wrappers with Web3j
@@ -1628,6 +1712,7 @@ class HybridAuthProvider extends ChangeNotifier {
 6. Test with Testcontainers + Ganache
 
 **Example Smart Contract (ERC-20 Token):**
+
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
@@ -1649,6 +1734,7 @@ contract MyToken is ERC20, Ownable {
 ### Web3 Authentication Flow
 
 **Sign-In with Ethereum (SIWE):**
+
 1. User clicks "Connect Wallet"
 2. Frontend requests wallet connection (MetaMask, WalletConnect)
 3. User approves connection in wallet
@@ -1660,6 +1746,7 @@ contract MyToken is ERC20, Ownable {
 9. User is authenticated
 
 **Hybrid Flow:**
+
 1. User can sign up with email/password (traditional)
 2. Later, user can connect wallet to existing account
 3. User can authenticate with either method
@@ -1811,11 +1898,13 @@ class LoginScreen extends StatelessWidget {
 ### IPFS Integration
 
 **For Decentralized Storage:**
+
 - NFT metadata (images, attributes)
 - User-generated content
 - Document storage with immutable hashes
 
 **Libraries:**
+
 - **IPFS HTTP Client** (Java/Kotlin)
 - **Pinata SDK** (managed IPFS pinning)
 - **NFT.Storage** (free IPFS for NFTs)
@@ -1823,6 +1912,7 @@ class LoginScreen extends StatelessWidget {
 ### Multi-Chain Support
 
 **Supported Networks:**
+
 - Ethereum (mainnet, Sepolia testnet)
 - Polygon (mainnet, Mumbai testnet)
 - Binance Smart Chain
@@ -1832,6 +1922,7 @@ class LoginScreen extends StatelessWidget {
 - Avalanche
 
 **Chain Abstraction:**
+
 ```kotlin
 interface BlockchainProvider {
     fun getBalance(address: String): BigInteger
@@ -1846,17 +1937,20 @@ class PolygonProvider(private val web3j: Web3j) : BlockchainProvider { ... }
 ### Security Considerations
 
 **Private Key Management:**
+
 - NEVER store private keys in backend
 - Users control their own keys via wallets
 - Backend only verifies signatures, never signs
 
 **Transaction Security:**
+
 - Validate all transaction parameters
 - Implement spending limits
 - Use multi-sig for high-value operations
 - Monitor for suspicious activity
 
 **Smart Contract Security:**
+
 - Audit all contracts before deployment
 - Use OpenZeppelin battle-tested contracts
 - Implement emergency pause mechanisms
@@ -1865,11 +1959,13 @@ class PolygonProvider(private val web3j: Web3j) : BlockchainProvider { ... }
 ### Testing Strategy
 
 **Smart Contract Tests:**
+
 - Unit tests with Hardhat/Foundry
 - Integration tests with Ganache (local blockchain)
 - Testcontainers with Ganache for backend tests
 
 **Web3 Integration Tests:**
+
 - Mock wallet connections
 - Test signature verification
 - Test contract interactions
@@ -1914,6 +2010,7 @@ data:
 ### Migration Path
 
 **Phase 1: Start Web2 (Default)**
+
 - Deploy with `WEB3_MODE=web2`
 - Traditional authentication
 - Database storage
@@ -1921,6 +2018,7 @@ data:
 - No blockchain dependencies
 
 **Phase 2: Enable Hybrid Mode**
+
 - Deploy with `WEB3_MODE=hybrid`
 - Add wallet connection option
 - Users can choose email OR wallet
@@ -1928,6 +2026,7 @@ data:
 - Token-gated features for wallet users
 
 **Phase 3: Go Full Web3 (If Desired)**
+
 - Deploy with `WEB3_MODE=web3`
 - Wallet as only authentication
 - Blockchain as source of truth
@@ -1943,6 +2042,7 @@ data:
 **Purpose**: Enable/disable features per tenant, plan, or environment with runtime control.
 
 **Architecture**:
+
 ```kotlin
 data class FeatureFlag(
     val key: String,
@@ -1967,12 +2067,14 @@ interface FeatureFlagService {
 ```
 
 **Storage Options**:
+
 - Database table for persistence
 - Redis for fast lookups
 - LaunchDarkly/Unleash for advanced features
 - Environment variables for simple flags
 
 **Example Flags**:
+
 - `feature.graphql.enabled` - Enable GraphQL API
 - `feature.kafka.enabled` - Use Kafka vs Spring Events
 - `feature.web3.enabled` - Enable Web3 features
@@ -1984,6 +2086,7 @@ interface FeatureFlagService {
 **Purpose**: Track tenant resource consumption for billing, quotas, and analytics.
 
 **Metrics to Track**:
+
 - API request count (per endpoint, per tenant)
 - Storage usage (database rows, object storage bytes)
 - Event publishing volume (Kafka messages)
@@ -1991,6 +2094,7 @@ interface FeatureFlagService {
 - Data transfer (ingress/egress bytes)
 
 **Implementation**:
+
 ```kotlin
 @Service
 class UsageMeteringService(
@@ -2024,6 +2128,7 @@ class UsageMeteringService(
 ```
 
 **Aggregation**:
+
 - Real-time metrics via Prometheus
 - Hourly/daily aggregation for billing
 - Monthly rollups for invoicing
@@ -2034,6 +2139,7 @@ class UsageMeteringService(
 **Purpose**: Attribute infrastructure costs to tenants for chargeback or showback.
 
 **Cost Drivers**:
+
 - Database storage and IOPS
 - Kafka topic partitions and throughput
 - Object storage (MinIO) usage
@@ -2041,6 +2147,7 @@ class UsageMeteringService(
 - Network egress
 
 **Implementation**:
+
 ```kotlin
 data class TenantCostAllocation(
     val tenantId: UUID,
@@ -2085,12 +2192,14 @@ class CostAllocationService {
 **Purpose**: Prevent tenants from exceeding plan limits.
 
 **Quota Types**:
+
 - API rate limits (requests per minute/hour/day)
 - Storage limits (max GB)
 - User limits (max users per tenant)
 - Feature limits (max workflows, max integrations)
 
 **Implementation**:
+
 ```kotlin
 data class TenantQuota(
     val tenantId: UUID,
@@ -2163,6 +2272,7 @@ class ApiController {
 **Purpose**: Detect unusual usage patterns that may indicate abuse, bugs, or security issues.
 
 **Anomalies to Detect**:
+
 - Sudden spike in API calls (10x normal)
 - Unusual storage growth (100GB in 1 hour)
 - High error rates (>50% of requests)
@@ -2170,6 +2280,7 @@ class ApiController {
 - Geographic anomalies (requests from unexpected countries)
 
 **Implementation**:
+
 ```kotlin
 @Service
 class AnomalyDetectionService(
@@ -2214,6 +2325,7 @@ class AnomalyDetectionService(
 ### Observability Dashboards for Tenant Usage
 
 **Grafana Dashboards**:
+
 - **Tenant Overview**: API calls, storage, active users per tenant
 - **Cost Dashboard**: Cost breakdown by tenant and category
 - **Quota Dashboard**: Current usage vs limits per tenant
@@ -2221,6 +2333,7 @@ class AnomalyDetectionService(
 - **Billing Dashboard**: Monthly revenue, usage trends, plan distribution
 
 **Example Prometheus Queries**:
+
 ```promql
 # API calls per tenant (last hour)
 sum by (tenant_id) (rate(api_calls_total[1h]))
@@ -2242,11 +2355,13 @@ storage_bytes{tenant_id="..."}
 **Purpose**: Manage workspace evolution while maintaining backward compatibility.
 
 **Semantic Versioning for Workspace**:
+
 - **Major version (X.0.0)**: Breaking changes (e.g., boilerplate structure changes)
 - **Minor version (1.X.0)**: New features (e.g., new boilerplate, new knowledge base article)
 - **Patch version (1.0.X)**: Bug fixes, documentation updates
 
 **Version Tracking**:
+
 ```yaml
 # workspace-version.yml
 version: 2.1.0
@@ -2271,6 +2386,7 @@ changelog:
 **Purpose**: Help teams migrate between workspace versions.
 
 **Upgrade Documentation**:
+
 ```markdown
 # Upgrading from 1.x to 2.x
 
@@ -2308,12 +2424,14 @@ changelog:
 **Definition**: A breaking change requires existing projects to modify their code or configuration.
 
 **Examples of Breaking Changes**:
+
 - Renaming boilerplate directories
 - Changing configuration property names
 - Removing deprecated features
 - Changing API contracts in templates
 
 **Policy**:
+
 1. **Announce Early**: Breaking changes announced 2 versions in advance
 2. **Deprecation Period**: Minimum 3 months before removal
 3. **Migration Guide**: Detailed guide provided for each breaking change
@@ -2321,6 +2439,7 @@ changelog:
 5. **Major Version Bump**: Breaking changes only in major versions
 
 **Deprecation Notice Format**:
+
 ```markdown
 # Deprecation Notice
 
@@ -2338,11 +2457,13 @@ tenant:
 ```
 
 ## New Format
+
 ```yaml
 multi-tenant:
   strategy: SCHEMA_PER_TENANT
   context-source: HEADER
 ```
+
 ```
 
 ### Domain Onboarding Guide
@@ -2360,6 +2481,7 @@ multi-tenant:
 
 **Example: Adding E-Commerce Domain**:
 ```
+
 knowledge-base/
   └── ecommerce/
       ├── payment-processing.md
@@ -2377,6 +2499,7 @@ templates/
 boilerplates/
   └── kotlin-spring-boot-ecommerce/
       └── [specialized e-commerce boilerplate]
+
 ```
 
 ### Safe Extension Guidelines
@@ -2409,6 +2532,7 @@ boilerplates/
 **Purpose**: Enable community contributions while maintaining quality.
 
 **Contribution Process**:
+
 1. **Propose**: Open issue describing the contribution
 2. **Discuss**: Community feedback on proposal
 3. **Implement**: Create pull request with changes
@@ -2418,6 +2542,7 @@ boilerplates/
 7. **Merge**: Integrate into workspace
 
 **Quality Checklist**:
+
 - [ ] Code examples are tested and working
 - [ ] Documentation is clear and complete
 - [ ] Links are valid
@@ -2427,6 +2552,7 @@ boilerplates/
 - [ ] Cross-references related content
 
 **Review Criteria**:
+
 - **Technical Accuracy**: Is the content correct?
 - **Completeness**: Does it cover all necessary aspects?
 - **Clarity**: Is it easy to understand?
@@ -2438,18 +2564,21 @@ boilerplates/
 **Purpose**: Define decision-making process for workspace evolution.
 
 **Roles**:
+
 - **Maintainers**: Core team with merge rights
 - **Contributors**: Community members submitting changes
 - **Reviewers**: Subject matter experts reviewing contributions
 - **Users**: Teams using the workspace
 
 **Decision Process**:
+
 1. **Minor Changes**: Single maintainer approval
 2. **Major Changes**: Two maintainer approvals
 3. **Breaking Changes**: All maintainers + community discussion
 4. **New Domains**: Maintainer approval + domain expert review
 
 **Conflict Resolution**:
+
 - Discussion in GitHub issues
 - Voting by maintainers if consensus not reached
 - Final decision by lead maintainer
@@ -2510,6 +2639,7 @@ domains:
 ## Success Metrics
 
 ### Adoption Metrics
+
 - Number of projects using boilerplates
 - Knowledge base article views
 - Template usage frequency
@@ -2517,6 +2647,7 @@ domains:
 - Active contributors
 
 ### Quality Metrics
+
 - Code coverage in boilerplates
 - Documentation completeness
 - Link validity
@@ -2524,6 +2655,7 @@ domains:
 - Review turnaround time
 
 ### Impact Metrics
+
 - Time to create new project (target: <1 hour)
 - Onboarding time for new developers (target: <1 day)
 - Incident reduction (target: 30% reduction)
@@ -2546,6 +2678,7 @@ After design approval, proceed to the implementation phase using the tasks defin
 ### Quality Gates
 
 Before considering implementation complete:
+
 - [ ] All boilerplates are functional and tested
 - [ ] All knowledge base articles are complete with working examples
 - [ ] All templates are validated and documented
@@ -2558,6 +2691,7 @@ Before considering implementation complete:
 ### Continuous Improvement
 
 The workspace should evolve based on:
+
 - User feedback and feature requests
 - Technology updates and new best practices
 - Security advisories and compliance changes
@@ -2567,6 +2701,7 @@ The workspace should evolve based on:
 ### Support and Maintenance
 
 Establish processes for:
+
 - Regular dependency updates
 - Security patch management
 - Documentation updates

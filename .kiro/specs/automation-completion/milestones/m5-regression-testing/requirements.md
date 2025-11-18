@@ -45,9 +45,11 @@ This document defines the requirements for M5: Regression Testing milestone. The
 ## Feature Overview
 
 ### Feature M5-1: Snapshot Testing Phase 2
+
 **Detailed Requirements**: See `features/snapshot-testing-phase-2/requirements.md`
 
 ### Feature M5-2: Snapshot Testing Phase 3
+
 **Detailed Requirements**: See `features/snapshot-testing-phase-3/requirements.md`
 
 ## Traceability

@@ -47,30 +47,35 @@
 ## Best Practices Researched
 
 ### Data Filtering Patterns
+
 - **Whitelist vs Blacklist**: Whitelist approach (define what IS allowed) is more secure than blacklist (define what is NOT allowed)
 - **Content Classification**: Classify data by sensitivity level (public, internal, proprietary, sensitive)
 - **Metadata Tagging**: Tag data with classification before processing
 - **Filtering at Source**: Filter data as early as possible in the pipeline
 
 ### IP Boundary Enforcement
+
 - **Project Classification**: Classify projects by type (personal, commercial, open-source, proprietary)
 - **Isolation Enforcement**: Enforce strict isolation between different project types
 - **Cross-Contamination Prevention**: Prevent patterns from one type leaking to another
 - **Audit Logging**: Log all boundary enforcement decisions
 
 ### Learning Differentiation by Project Type
+
 - **Personal Workspace**: Learn from all projects, no restrictions
 - **Commercial Workspace**: Learn only from non-proprietary projects, exclude proprietary
 - **Open-Source Workspace**: Learn from all projects, respect licensing
 - **Hybrid Approach**: Support mixed project types with clear boundaries
 
 ### Data Anonymization Techniques
+
 - **PII Removal**: Remove names, emails, phone numbers, addresses
 - **Business Data Anonymization**: Replace specific business values with generic placeholders
 - **Code Anonymization**: Replace variable names, function names with generic identifiers
 - **Aggregation**: Combine data from multiple sources to prevent re-identification
 
 ### Compliance Considerations
+
 - **GDPR**: Personal data must be handled with explicit consent
 - **HIPAA**: Health information must be excluded from learning
 - **PCI-DSS**: Payment card data must be excluded from learning

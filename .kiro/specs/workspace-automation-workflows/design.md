@@ -8,11 +8,13 @@
 
 **Implementation Language**: AutoHelper is implemented in **Rust** for performance, safety, and cross-platform compatibility. The existing `wst` CLI tool provides the foundation (CLI framework, MCP server, file system utilities, project discovery). AutoHelper extends this with core abstractions (traits, types, error handling) and advanced features (metadata management, governance, learning).
 
-**Distinction**: 
+**Distinction**:
+
 - **AutoHelper** = The workspace automation tool (this system being designed)
 - **Kiro** = The IDE and AI assistant environment (not the automation tool)
 
 The design emphasizes:
+
 - **Metadata as the single source of truth** for all project configuration
 - **Isolation by default** with explicit sharing only when requested
 - **Deterministic generation** using templates and boilerplates
@@ -30,6 +32,7 @@ The design emphasizes:
 Every workspace declares its identity, which fundamentally affects behavior:
 
 **Personal Workspace**
+
 - Single developer or small team
 - Private projects by default
 - Learning includes all projects
@@ -39,6 +42,7 @@ Every workspace declares its identity, which fundamentally affects behavior:
 - Use case: Individual development, experimentation
 
 **Commercial Workspace**
+
 - Organization with proprietary code
 - Mixed public/private projects
 - Learning excludes proprietary projects
@@ -48,6 +52,7 @@ Every workspace declares its identity, which fundamentally affects behavior:
 - Use case: Enterprise development
 
 **Open-Source Workspace**
+
 - Community-driven projects
 - Public projects by default
 - Learning includes all projects
@@ -118,18 +123,21 @@ Organization Level (workspace root)
 ### Namespace Generation Rules
 
 **Personal Workspace**
+
 ```
 personal.{project_name}.{module}.{component}
 Example: personal.my_api.users.UserService
 ```
 
 **Commercial Workspace**
+
 ```
 com.{organization}.{product}.{project}.{module}.{component}
 Example: com.acme.platform.user_service.auth.AuthService
 ```
 
 **Open-Source Workspace**
+
 ```
 org.{community}.{project}.{module}.{component}
 Example: org.apache.kafka.producer.KafkaProducer
@@ -146,6 +154,7 @@ Example: org.apache.kafka.producer.KafkaProducer
 ### Namespace Propagation
 
 When namespace changes:
+
 1. Update all generated code
 2. Update all imports and references
 3. Update metadata
@@ -258,6 +267,7 @@ When AI and Automation disagree:
 ### Boundary Enforcement
 
 **AI Cannot**:
+
 - Modify workspace rules
 - Override governance decisions
 - Invent entities without explicit request
@@ -266,6 +276,7 @@ When AI and Automation disagree:
 - Connect unrelated projects
 
 **Automation Cannot**:
+
 - Interpret ambiguous intent
 - Make domain decisions
 - Suggest architectural improvements
@@ -318,24 +329,28 @@ When AI and Automation disagree:
 ### Pattern Extraction
 
 **Naming Patterns**
+
 - Entity naming conventions
 - API endpoint naming
 - Variable naming conventions
 - File naming conventions
 
 **Architectural Patterns**
+
 - Common folder structures
 - Common layer patterns
 - Common dependency patterns
 - Common integration patterns
 
 **Domain Patterns**
+
 - Common entity relationships
 - Common event types
 - Common API patterns
 - Common validation patterns
 
 **Code Patterns**
+
 - Common error handling
 - Common logging patterns
 - Common testing patterns
@@ -344,6 +359,7 @@ When AI and Automation disagree:
 ### Learning Boundaries
 
 **Allowed Learning Data**
+
 - Code structure and organization
 - Naming conventions
 - Architectural patterns
@@ -351,6 +367,7 @@ When AI and Automation disagree:
 - Boilerplate enhancements
 
 **Forbidden Learning Data**
+
 - Business logic
 - Proprietary algorithms
 - Sensitive data
@@ -361,17 +378,20 @@ When AI and Automation disagree:
 ### Learning Differentiation by Project Type
 
 **Personal Projects**
+
 - Learn from all projects
 - No IP restrictions
 - Rapid learning cycle
 
 **Commercial Projects**
+
 - Learn only from non-proprietary projects
 - Respect IP boundaries
 - Slower learning cycle
 - Require explicit approval
 
 **Open-Source Projects**
+
 - Learn from all projects
 - Respect licensing
 - Community-driven learning
@@ -420,6 +440,7 @@ learning_session:
 ### CLI User Experience
 
 **Project Creation Flow**
+
 ```
 $ wst project create
 
@@ -444,6 +465,7 @@ Next steps:
 ```
 
 **Entity Addition Flow**
+
 ```
 $ wst entity add my-api
 
@@ -471,6 +493,7 @@ $ wst diff my-api
 ```
 
 **Approval Checkpoint Flow**
+
 ```
 $ wst generate my-api
 
@@ -499,6 +522,7 @@ Approve? (yes/no) yes
 ### MCP User Experience
 
 **Structured Request Format**
+
 ```json
 {
   "action": "create_project",
@@ -517,6 +541,7 @@ Approve? (yes/no) yes
 ```
 
 **Structured Response Format**
+
 ```json
 {
   "status": "success|pending_approval|error",
@@ -543,6 +568,7 @@ Approve? (yes/no) yes
 ### IDE Extension Experience
 
 **Visual Workflow**
+
 - Spec editor with real-time validation
 - Entity builder with visual relationships
 - Generation preview before approval
@@ -551,6 +577,7 @@ Approve? (yes/no) yes
 - Audit trail viewer
 
 **Real-Time Feedback**
+
 - Syntax highlighting for metadata
 - Validation errors highlighted
 - Suggestions for improvements
@@ -564,6 +591,7 @@ Approve? (yes/no) yes
 ### Context Types
 
 **Business Documents**
+
 - Product requirements documents
 - Business process diagrams
 - Entity-relationship diagrams (ERDs)
@@ -572,6 +600,7 @@ Approve? (yes/no) yes
 - Compliance documents
 
 **Domain Discovery Artifacts**
+
 - Domain glossary
 - Event storming results
 - Domain model diagrams
@@ -579,6 +608,7 @@ Approve? (yes/no) yes
 - Aggregate definitions
 
 **Technical Constraints**
+
 - Performance requirements
 - Security requirements
 - Scalability requirements
@@ -586,6 +616,7 @@ Approve? (yes/no) yes
 - Compliance requirements
 
 **Project Context**
+
 - Architecture decisions
 - Technology choices
 - Deployment targets
@@ -783,6 +814,7 @@ When conflicts detected:
 ### Canonical Field Definitions
 
 **Events**
+
 ```yaml
 event:
   name: "string"
@@ -794,6 +826,7 @@ event:
 ```
 
 **APIs**
+
 ```yaml
 api:
   name: "string"
@@ -805,6 +838,7 @@ api:
 ```
 
 **Integrations**
+
 ```yaml
 integration:
   name: "string"
@@ -901,6 +935,7 @@ When rules conflict:
 ### Threat Model
 
 **Threats**
+
 - Unauthorized code generation
 - Unintended code modification
 - Cross-project contamination
@@ -911,6 +946,7 @@ When rules conflict:
 ### Allowed vs Forbidden Operations
 
 **Allowed**
+
 - Read project metadata
 - Generate code from templates
 - Apply boilerplates
@@ -919,6 +955,7 @@ When rules conflict:
 - Create audit entries
 
 **Forbidden**
+
 - Modify workspace rules without approval
 - Access private projects without permission
 - Generate code outside workspace
@@ -1000,30 +1037,35 @@ Deprecation (end of life)
 ### State Transitions
 
 **Creation → Operational**
+
 - Initialize workspace structure
 - Create default governance documents
 - Set initial workspace version
 - Enable normal operations
 
 **Operational → Evolution**
+
 - Trigger learning cycle
 - Analyze all projects
 - Propose improvements
 - Lock workspace for updates
 
 **Evolution → Locked**
+
 - Prevent new generations
 - Prevent metadata changes
 - Allow review and approval
 - Prepare for updates
 
 **Locked → Operational**
+
 - Apply approved changes
 - Update templates/boilerplates
 - Update workspace rules
 - Resume normal operations
 
 **Operational → Deprecation**
+
 - Announce deprecation
 - Set sunset date
 - Migrate to new workspace
@@ -1071,6 +1113,7 @@ During evolution mode:
 ### Role Definitions
 
 **Administrator**
+
 - Full workspace control
 - Can modify workspace rules
 - Can approve all changes
@@ -1078,6 +1121,7 @@ During evolution mode:
 - Can configure governance
 
 **Architect**
+
 - Can design projects and systems
 - Can approve architectural decisions
 - Can enforce consistency
@@ -1085,6 +1129,7 @@ During evolution mode:
 - Cannot modify workspace rules
 
 **Developer**
+
 - Can create and modify projects
 - Can add entities and features
 - Can request approvals
@@ -1093,6 +1138,7 @@ During evolution mode:
 - Cannot modify workspace rules
 
 **Reviewer**
+
 - Can review generated code
 - Can approve code changes
 - Can suggest improvements
@@ -1130,6 +1176,7 @@ Certain critical actions require approval from multiple roles:
 ### State Definitions
 
 **Creation**
+
 - Project is being initialized
 - Metadata is being configured
 - Business documents are being collected
@@ -1137,6 +1184,7 @@ Certain critical actions require approval from multiple roles:
 - Blocked actions: Generate code, enforce consistency
 
 **Active**
+
 - Project is operational
 - Code generation is allowed
 - Entity addition is allowed
@@ -1144,12 +1192,14 @@ Certain critical actions require approval from multiple roles:
 - Blocked actions: None
 
 **Evolution**
+
 - Workspace is in learning/improvement cycle
 - Project is locked for updates
 - Allowed actions: Review proposals, approve changes
 - Blocked actions: Generate code, add entities, modify metadata
 
 **Archived**
+
 - Project is deprecated or retired
 - Project is frozen
 - Allowed actions: Read-only access, export
@@ -1172,6 +1222,7 @@ Archived → (no transitions)
 ### Project Categories
 
 **Personal Project**
+
 - Single developer or small team
 - Private by default
 - Included in workspace learning
@@ -1179,6 +1230,7 @@ Archived → (no transitions)
 - No IP boundaries enforced
 
 **Commercial Project**
+
 - Organization with proprietary code
 - Mixed public/private
 - Excluded from workspace learning (unless explicitly approved)
@@ -1186,6 +1238,7 @@ Archived → (no transitions)
 - IP boundaries enforced
 
 **Open-Source Project**
+
 - Community-driven
 - Public by default
 - Included in workspace learning
@@ -1254,6 +1307,7 @@ Before a project can be marked complete:
 ### Performance Requirements
 
 **Generation Performance** (Requirement 82)
+
 - Code generation SHALL complete within 30 seconds for projects with up to 50 entities
 - Metadata queries SHALL respond within 100 milliseconds
 - Validation SHALL complete within 10 seconds for projects with up to 1000 files
@@ -1265,6 +1319,7 @@ Before a project can be marked complete:
 ### Scalability Requirements
 
 **Workspace Scalability** (Requirement 83)
+
 - Support at least 100 projects simultaneously
 - Support at least 50 templates and 50 boilerplates
 - Handle product suites with at least 20 related projects
@@ -1276,12 +1331,14 @@ Before a project can be marked complete:
 ### Quality Gate Definitions
 
 **Code Quality**
+
 - Linting: All code passes linting rules
 - Type Safety: All code passes type checking
 - Complexity: Cyclomatic complexity within limits
 - Coverage: Minimum test coverage threshold met
 
 **Security**
+
 - No hardcoded secrets
 - No SQL injection vulnerabilities
 - No XSS vulnerabilities
@@ -1289,12 +1346,14 @@ Before a project can be marked complete:
 - Authentication/authorization implemented
 
 **Performance**
+
 - API response time < 200ms (p95)
 - Database queries optimized
 - No N+1 query problems
 - Caching implemented where appropriate
 
 **Observability**
+
 - Logging implemented
 - Metrics exposed
 - Tracing configured
@@ -1303,18 +1362,21 @@ Before a project can be marked complete:
 ### Non-Functional Requirements
 
 **Performance Constraints**
+
 - Generation time: < 30 seconds for typical project
 - Metadata operations: < 100ms
 - Validation: < 5 seconds
 - Large workspace (1000+ projects): < 5 minutes for full analysis
 
 **Scalability Limits**
+
 - Workspace supports up to 10,000 projects
 - Single project supports up to 1,000 entities
 - Single product suite supports up to 100 projects
 - Metadata storage: < 1GB per 1000 projects
 
 **Test Coverage**
+
 - Generated code: Minimum 80% coverage
 - Core functionality: Minimum 90% coverage
 - Critical paths: 100% coverage
@@ -1326,6 +1388,7 @@ Before a project can be marked complete:
 ### Workspace Initialization Process (Requirement 41)
 
 **Initialization Steps**
+
 1. Create directory structure (`/projects/`, `/shared/`, `/boilerplates/`, `/templates/`, etc.)
 2. Create default governance documents (GOVERNANCE.md, CONTRIBUTING.md, etc.)
 3. Create workspace metadata file with initial configuration
@@ -1341,6 +1404,7 @@ Before a project can be marked complete:
 ### Workspace-Level Metadata (Requirement 42)
 
 **Metadata Structure**
+
 ```yaml
 workspace:
   version: "1.0.0"
@@ -1381,16 +1445,19 @@ workspace:
 All versioned components use semantic versioning (MAJOR.MINOR.PATCH):
 
 **Workspace Version**
+
 - MAJOR: Breaking changes to workspace structure or rules
 - MINOR: New features or capabilities
 - PATCH: Bug fixes and corrections
 
 **Template/Boilerplate Version**
+
 - MAJOR: Breaking changes to generated code structure
 - MINOR: New features or improvements
 - PATCH: Bug fixes and corrections
 
 **Project Version**
+
 - MAJOR: Breaking API changes or major refactoring
 - MINOR: New features or entities
 - PATCH: Bug fixes and corrections
@@ -1398,6 +1465,7 @@ All versioned components use semantic versioning (MAJOR.MINOR.PATCH):
 ### Workspace-Level Versioning (Requirement 37)
 
 **Version Tracking**
+
 - Track version compatibility across all components
 - Assign version identifiers to each boilerplate
 - Assign version identifiers to each template
@@ -1405,6 +1473,7 @@ All versioned components use semantic versioning (MAJOR.MINOR.PATCH):
 - Track version identifiers used by each project
 
 **Compatibility Matrix**
+
 ```yaml
 compatibility_matrix:
   workspace_version: "2.0.0"
@@ -1438,6 +1507,7 @@ compatibility_matrix:
 ### Template and Boilerplate Registry (Requirement 43)
 
 **Registry Structure**
+
 ```yaml
 registry:
   templates:
@@ -1469,12 +1539,14 @@ registry:
 ```
 
 **Registry Operations**
+
 - Automatically update registry when templates/boilerplates are added
 - Validate compatibility information
 - Support registry queries and searches
 - Track usage statistics
 
 **Rationale**: A centralized registry makes templates and boilerplates discoverable and ensures version tracking.
+
 - PATCH: Bug fixes and corrections
 
 ### Change Documentation
@@ -1500,6 +1572,7 @@ All changes must include:
 ### Workspace Evolution Mode (Requirement 38)
 
 **Evolution Mode Workflow**
+
 1. **Enter Evolution Mode**: Workspace enters locked state
 2. **Bulk Analysis**: Analyze all projects for patterns
 3. **Propose Improvements**: Generate improvement proposals
@@ -1510,6 +1583,7 @@ All changes must include:
 8. **Exit Evolution Mode**: Return to operational state
 
 **During Evolution Mode**
+
 - No new project creation
 - No entity additions
 - No code generation
@@ -1545,18 +1619,21 @@ The workspace CANNOT learn from:
 ### Learning Differentiation by Project Type
 
 **Personal Projects**
+
 - Learn from all projects
 - No IP restrictions
 - Rapid learning cycle
 - All patterns eligible
 
 **Commercial Projects**
+
 - Learn only from non-proprietary projects
 - Respect IP boundaries
 - Slower learning cycle
 - Require explicit approval for proprietary patterns
 
 **Open-Source Projects**
+
 - Learn from all projects
 - Respect licensing
 - Community-driven learning
@@ -1596,6 +1673,7 @@ learning_proposal:
 ### Backup Strategy
 
 **Backup Scope**
+
 - Workspace metadata
 - All templates and boilerplates
 - All project metadata
@@ -1603,11 +1681,13 @@ learning_proposal:
 - Audit logs
 
 **Backup Frequency**
+
 - Automatic: Daily at 2 AM
 - Manual: On-demand before major operations
 - Retention: 30 days of daily backups, 12 months of weekly backups
 
 **Backup Verification**
+
 - Backup integrity checked weekly
 - Sample restore tested monthly
 - Backup encryption verified
@@ -1618,6 +1698,7 @@ learning_proposal:
 **Recovery Point Objective (RPO)**: 24 hours
 
 **Recovery Procedures**
+
 1. Identify scope of data loss
 2. Restore from most recent backup
 3. Validate restored data
@@ -1627,12 +1708,14 @@ learning_proposal:
 ### Audit Trail
 
 **Audit Retention**
+
 - Minimum 7 years for compliance
 - Immutable audit logs
 - Encrypted storage
 - Regular integrity checks
 
 **Audit Events**
+
 - Code generation
 - Metadata changes
 - Template updates
@@ -1663,6 +1746,7 @@ audit_entry:
 ### Export Capabilities
 
 **Project Export**
+
 - Export project metadata
 - Export generated code
 - Export specifications
@@ -1670,6 +1754,7 @@ audit_entry:
 - Export in standard formats (JSON, YAML, ZIP)
 
 **Export Restrictions**
+
 - Proprietary code cannot be exported without approval
 - Sensitive data is anonymized
 - Licensing constraints are respected
@@ -1678,6 +1763,7 @@ audit_entry:
 ### Import Capabilities
 
 **Project Import**
+
 - Import from external repositories
 - Import legacy projects
 - Import from other workspaces
@@ -1685,6 +1771,7 @@ audit_entry:
 - Migrate to current workspace version
 
 **Import Validation**
+
 - Metadata completeness
 - Licensing compatibility
 - Naming convention compliance
@@ -1697,24 +1784,28 @@ audit_entry:
 ### Extension Types
 
 **Custom Generators**
+
 - Generate code for specific patterns
 - Follow workspace rules
 - Validate output
 - Update metadata
 
 **Custom Validators**
+
 - Validate generated code
 - Check compliance
 - Report violations
 - Suggest corrections
 
 **Custom Templates**
+
 - Extend available templates
 - Follow template conventions
 - Version independently
 - Can be shared or private
 
 **Custom Pipelines**
+
 - Orchestrate multiple operations
 - Combine generators and validators
 - Support conditional logic
@@ -1732,18 +1823,21 @@ audit_entry:
 ### Extension Catalog
 
 **Official Extensions**
+
 - Maintained by workspace team
 - Guaranteed compatibility
 - Regular updates
 - Full support
 
 **Verified Extensions**
+
 - Community-contributed
 - Reviewed and approved
 - Compatibility verified
 - Limited support
 
 **Experimental Extensions**
+
 - Early-stage extensions
 - May have breaking changes
 - Limited support
@@ -1756,30 +1850,35 @@ audit_entry:
 ### Notification Triggers
 
 **Template Updates**
+
 - When template is updated
 - Affected projects are notified
 - Regeneration recommended
 - Migration guide provided
 
 **Boilerplate Updates**
+
 - When boilerplate is updated
 - New projects use updated version
 - Existing projects notified
 - Migration path provided
 
 **Workspace Rule Changes**
+
 - When workspace rules change
 - All projects notified
 - Compliance impact assessed
 - Remediation steps provided
 
 **Validation Failures**
+
 - When validation fails
 - Developer notified immediately
 - Remediation suggestions provided
 - Escalation if critical
 
 **Architecture Inconsistencies**
+
 - When inconsistencies detected
 - Affected projects notified
 - Remediation recommended
@@ -1800,24 +1899,28 @@ audit_entry:
 ### Asset Types
 
 **Images and Media**
+
 - Logos and branding
 - Screenshots and diagrams
 - Icons and illustrations
 - Video and audio
 
 **Translations**
+
 - Multi-language support
 - Translation key management
 - Language-specific generation
 - Translation validation
 
 **Design Tokens**
+
 - Color palettes
 - Typography scales
 - Spacing systems
 - Component variants
 
 **Resource Bundles**
+
 - Configuration files
 - Data files
 - Localization files
@@ -1826,18 +1929,21 @@ audit_entry:
 ### Asset Generation
 
 **Image Optimization**
+
 - Automatic resizing
 - Format conversion
 - Compression
 - CDN integration
 
 **Translation Management**
+
 - Key extraction
 - Translation file generation
 - Language-specific code generation
 - Translation validation
 
 **Design Token Generation**
+
 - CSS variables
 - SCSS mixins
 - TypeScript constants
@@ -1850,24 +1956,28 @@ audit_entry:
 ### Environment Detection
 
 **Operating System**
+
 - Windows, macOS, Linux
 - Affects command generation
 - Affects path handling
 - Affects shell commands
 
 **Machine Capabilities**
+
 - CPU cores
 - Memory available
 - Disk space
 - Network connectivity
 
 **Local LLM Availability**
+
 - Detect if local LLM is available
 - Detect LLM capabilities
 - Fallback to cloud if needed
 - Disable Mode 2 if unavailable
 
 **Execution Environment**
+
 - Local development
 - CI/CD pipeline
 - Cloud environment
@@ -1876,18 +1986,21 @@ audit_entry:
 ### Environment-Specific Behavior
 
 **Local Development**
+
 - Full feature set available
 - Interactive prompts enabled
 - Local LLM mode available
 - Verbose logging
 
 **CI/CD Pipeline**
+
 - Automated mode
 - No interactive prompts
 - Deterministic output
 - Structured logging
 
 **Cloud Environment**
+
 - Scalable execution
 - Distributed processing
 - Cloud-native templates
@@ -1900,11 +2013,13 @@ audit_entry:
 ### Scenario: Add Order Entity to Rust Microservice
 
 **Step 1: Request**
+
 ```
 Developer: "Add Order entity to the order-service project"
 ```
 
 **Step 2: Analysis**
+
 ```
 AI Analysis:
 - Intent: Add new entity for order management
@@ -1917,6 +2032,7 @@ AI Analysis:
 ```
 
 **Step 3: Clarification**
+
 ```
 Automation Questions:
 1. Should Order have many Items?
@@ -1934,6 +2050,7 @@ Developer Answers:
 ```
 
 **Step 4: Refinement**
+
 ```
 AI Refinement:
 - Refined domain model with relationships
@@ -1944,6 +2061,7 @@ AI Refinement:
 ```
 
 **Step 5: Generation**
+
 ```
 Automation Generation:
 - Generated Order entity with fields
@@ -1957,6 +2075,7 @@ Automation Generation:
 ```
 
 **Step 6: Validation**
+
 ```
 AI Validation:
 - Syntax: ✓ Valid Rust code
@@ -1972,6 +2091,7 @@ Warnings:
 ```
 
 **Step 7: Business Logic**
+
 ```
 Developer Implementation:
 - Implement order validation logic
@@ -1988,6 +2108,7 @@ AI Assistance:
 ```
 
 **Step 8: Approval**
+
 ```
 Approval Checkpoint:
 - New entity: Order ✓
@@ -2004,6 +2125,7 @@ Developer: Approve
 ```
 
 **Step 9: Metadata Update**
+
 ```
 Metadata Changes:
 - Added Order entity
@@ -2016,6 +2138,7 @@ Metadata Changes:
 ```
 
 **Step 10: Audit Trail**
+
 ```
 Audit Entry:
 - Timestamp: 2024-01-01T10:30:00Z
@@ -2042,18 +2165,21 @@ Audit Entry:
 ### Legal Compliance
 
 **Content Restrictions**
+
 - No generation of malicious code
 - No generation of code that violates laws
 - No generation of code that infringes IP
 - No generation of code that violates licensing
 
 **Data Handling**
+
 - PII is never stored in learning data
 - Sensitive data is encrypted
 - Data retention policies are enforced
 - GDPR and similar regulations are respected
 
 **Licensing Compliance**
+
 - Generated code respects license constraints
 - Dependency licenses are validated
 - License conflicts are detected
@@ -2066,6 +2192,7 @@ Audit Entry:
 ### Product Suite Definition
 
 A product suite is a group of related projects that share:
+
 - Common domain models
 - Common APIs
 - Common infrastructure
@@ -2074,18 +2201,21 @@ A product suite is a group of related projects that share:
 ### Shared Resources
 
 **Shared Domain Models**
+
 - Entities defined once, used by all projects
 - Versioned independently
 - Breaking changes require approval
 - Migration paths provided
 
 **Shared SDKs**
+
 - Generated from shared domain models
 - Versioned independently
 - Compatibility matrix maintained
 - Backward compatibility enforced
 
 **Shared Infrastructure**
+
 - Shared databases (optional)
 - Shared message queues (optional)
 - Shared caching (optional)
@@ -2102,12 +2232,14 @@ A product suite is a group of related projects that share:
 ### Product Suite Governance
 
 **Product Owner**
+
 - Defines product vision
 - Approves shared resources
 - Resolves conflicts between projects
 - Manages product roadmap
 
 **Product Architect**
+
 - Designs shared resources
 - Enforces consistency
 - Reviews project designs
@@ -2120,24 +2252,28 @@ A product suite is a group of related projects that share:
 ### Extension Points
 
 **Code Generation**
+
 - Custom generators for specific patterns
 - Custom transformations
 - Custom validators
 - Custom formatters
 
 **Metadata Processing**
+
 - Custom metadata validators
 - Custom metadata transformers
 - Custom metadata analyzers
 - Custom metadata exporters
 
 **Workflow Phases**
+
 - Custom analysis logic
 - Custom clarification questions
 - Custom refinement rules
 - Custom validation rules
 
 **Learning System**
+
 - Custom pattern extractors
 - Custom improvement proposers
 - Custom learning filters
@@ -2146,18 +2282,21 @@ A product suite is a group of related projects that share:
 ### Extension Development
 
 **Extension SDK**
+
 - Provides interfaces for extension points
 - Provides utilities for common tasks
 - Provides testing framework
 - Provides documentation
 
 **Extension Validation**
+
 - Security scanning
 - Performance testing
 - Compatibility testing
 - Documentation review
 
 **Extension Distribution**
+
 - Official extension registry
 - Community extension registry
 - Private extension hosting
@@ -2170,12 +2309,14 @@ A product suite is a group of related projects that share:
 ### Deterministic Generation
 
 **Reproducibility Guarantees**
+
 - Same input → Same output
 - Same metadata → Same code
 - Same templates → Same structure
 - Same rules → Same validation
 
 **Reproducibility Mechanisms**
+
 - Deterministic template processing
 - Deterministic rule application
 - Deterministic conflict resolution
@@ -2184,12 +2325,14 @@ A product suite is a group of related projects that share:
 ### Replay Capability
 
 **Operation Replay**
+
 - All operations can be replayed
 - Replay produces identical results
 - Replay is auditable
 - Replay can be used for testing
 
 **Snapshot and Restore**
+
 - Snapshots capture project state
 - Snapshots are immutable
 - Restore produces identical state
@@ -2202,6 +2345,7 @@ A product suite is a group of related projects that share:
 ### Continuous Improvement
 
 **Learning Cycle**
+
 1. Analyze all projects
 2. Extract patterns
 3. Propose improvements
@@ -2212,18 +2356,21 @@ A product suite is a group of related projects that share:
 8. Document changes
 
 **Template Evolution**
+
 - Templates improve over time
 - Improvements are backward compatible
 - Breaking changes are versioned
 - Migration paths are provided
 
 **Boilerplate Evolution**
+
 - Boilerplates improve over time
 - New projects use improved versions
 - Existing projects can opt-in to updates
 - Migration is optional
 
 **Rule Evolution**
+
 - Rules adapt to workspace needs
 - Rules are versioned
 - Breaking changes require approval
@@ -2232,6 +2379,7 @@ A product suite is a group of related projects that share:
 ### Workspace Health
 
 **Health Metrics**
+
 - Number of projects
 - Average project size
 - Template usage distribution
@@ -2241,12 +2389,14 @@ A product suite is a group of related projects that share:
 - Validation pass rate
 
 **Health Monitoring**
+
 - Metrics collected continuously
 - Trends analyzed
 - Anomalies detected
 - Reports generated
 
 **Health Improvement**
+
 - Identify problem areas
 - Propose improvements
 - Implement improvements
@@ -2259,6 +2409,7 @@ A product suite is a group of related projects that share:
 ### Documentation Maintenance
 
 **Documentation Types**
+
 - Architecture documentation
 - API documentation
 - User guides
@@ -2267,6 +2418,7 @@ A product suite is a group of related projects that share:
 - Examples and tutorials
 
 **Documentation Updates**
+
 - Updated with every major change
 - Reviewed for accuracy
 - Tested with examples
@@ -2275,12 +2427,14 @@ A product suite is a group of related projects that share:
 ### Knowledge Management
 
 **Knowledge Base**
+
 - Centralized documentation
 - Searchable and indexed
 - Version controlled
 - Regularly updated
 
 **Learning Resources**
+
 - Onboarding materials
 - Video tutorials
 - Interactive examples
@@ -2289,12 +2443,14 @@ A product suite is a group of related projects that share:
 ### Community Engagement
 
 **Feedback Collection**
+
 - User surveys
 - Issue tracking
 - Feature requests
 - Community discussions
 
 **Improvement Proposals**
+
 - Community can propose improvements
 - Proposals are reviewed
 - Approved proposals are implemented
@@ -2307,12 +2463,14 @@ A product suite is a group of related projects that share:
 ### Onboarding Materials
 
 **One-Page Summary**
+
 - High-level overview
 - Key concepts
 - Common workflows
 - Quick links
 
 **Common Workflows**
+
 - Create a new project
 - Add an entity
 - Generate code
@@ -2321,12 +2479,14 @@ A product suite is a group of related projects that share:
 - Evolve the workspace
 
 **High-Level Glossary**
+
 - Key terms
 - Concepts
 - Relationships
 - Examples
 
 **Quick-Start Guide**
+
 - Step-by-step instructions
 - Common tasks
 - Troubleshooting
@@ -2349,18 +2509,21 @@ A product suite is a group of related projects that share:
 ### Conflict Types
 
 **Metadata Conflicts**
+
 - Multiple developers modifying same metadata
 - Conflicting entity definitions
 - Conflicting API definitions
 - Conflicting event definitions
 
 **Template Conflicts**
+
 - Multiple templates apply to same file
 - Conflicting template rules
 - Conflicting transformations
 - Conflicting formatting
 
 **Rule Conflicts**
+
 - Multiple rules apply to same situation
 - Conflicting validation rules
 - Conflicting governance rules
@@ -2369,18 +2532,21 @@ A product suite is a group of related projects that share:
 ### Conflict Resolution Strategies
 
 **Precedence-Based**
+
 - Higher priority rule wins
 - Explicit rules override implicit
 - Project rules override workspace rules
 - User decisions override automation
 
 **Merge-Based**
+
 - Compatible conflicts are merged
 - Incompatible conflicts require decision
 - Merge results are validated
 - Merge is auditable
 
 **Manual Resolution**
+
 - Conflicts are presented to user
 - User chooses resolution
 - Resolution is documented
@@ -2393,6 +2559,7 @@ A product suite is a group of related projects that share:
 ### Metrics Collection
 
 **Generation Metrics**
+
 - Generation time
 - Success rate
 - Failure rate
@@ -2400,6 +2567,7 @@ A product suite is a group of related projects that share:
 - Template usage
 
 **Validation Metrics**
+
 - Validation time
 - Pass rate
 - Failure rate
@@ -2407,6 +2575,7 @@ A product suite is a group of related projects that share:
 - Most common issues
 
 **Learning Metrics**
+
 - Patterns discovered
 - Improvements proposed
 - Improvements approved
@@ -2416,18 +2585,21 @@ A product suite is a group of related projects that share:
 ### Observability
 
 **Logging**
+
 - All operations logged
 - Structured logging format
 - Log levels (debug, info, warn, error)
 - Log retention policies
 
 **Metrics**
+
 - Performance metrics
 - Usage metrics
 - Quality metrics
 - Health metrics
 
 **Tracing**
+
 - Distributed tracing
 - Request tracing
 - Operation tracing
@@ -2440,6 +2612,7 @@ A product suite is a group of related projects that share:
 ### Security Boundaries
 
 **Allowed Operations**
+
 - Read workspace files
 - Read project metadata
 - Generate code from templates
@@ -2449,6 +2622,7 @@ A product suite is a group of related projects that share:
 - Create audit entries
 
 **Forbidden Operations**
+
 - Modify workspace rules without approval
 - Access private projects without permission
 - Generate code outside workspace
@@ -2460,26 +2634,31 @@ A product suite is a group of related projects that share:
 ### Threat Mitigation
 
 **Threat: Unauthorized Code Generation**
+
 - Mitigation: Approval checkpoints
 - Mitigation: Access control
 - Mitigation: Audit logging
 
 **Threat: Unintended Code Modification**
+
 - Mitigation: Atomic operations
 - Mitigation: Snapshots and rollback
 - Mitigation: Validation
 
 **Threat: Cross-Project Contamination**
+
 - Mitigation: Project isolation
 - Mitigation: Explicit sharing
 - Mitigation: Namespace enforcement
 
 **Threat: Sensitive Data Exposure**
+
 - Mitigation: Data encryption
 - Mitigation: Access control
 - Mitigation: Audit logging
 
 **Threat: Compliance Violation**
+
 - Mitigation: Compliance validation
 - Mitigation: Rule enforcement
 - Mitigation: Audit trail
@@ -2491,6 +2670,7 @@ A product suite is a group of related projects that share:
 ### Interactive Domain Discovery
 
 **Discovery Workflow**
+
 1. **Initiation**: Developer starts domain discovery session
 2. **Guided Questions**: AI asks domain-specific questions
 3. **Entity Extraction**: Entities are identified and proposed
@@ -2503,6 +2683,7 @@ A product suite is a group of related projects that share:
 ### Domain Glossary
 
 **Glossary Structure**
+
 - Term name
 - Definition
 - Related terms
@@ -2510,6 +2691,7 @@ A product suite is a group of related projects that share:
 - Context (which projects use this term)
 
 **Glossary Management**
+
 - Glossary is stored in project metadata
 - Glossary is shared across grouped projects
 - Glossary is versioned
@@ -2518,12 +2700,14 @@ A product suite is a group of related projects that share:
 ### Event Storming Results
 
 **Event Identification**
+
 - Domain events are identified
 - Events are named consistently
 - Event schemas are defined
 - Event relationships are documented
 
 **Event Versioning**
+
 - Events are versioned semantically
 - Event schema evolution is supported
 - Backward compatibility is maintained
@@ -2536,18 +2720,21 @@ A product suite is a group of related projects that share:
 ### Regeneration Modes
 
 **Full Regeneration**
+
 - Regenerate all code from metadata
 - Overwrites existing generated code
 - Preserves business logic
 - Updates all artifacts
 
 **Incremental Regeneration**
+
 - Regenerate only changed entities
 - Preserves unchanged code
 - Faster than full regeneration
 - Reduces merge conflicts
 
 **Selective Regeneration**
+
 - Regenerate specific components
 - User selects what to regenerate
 - Preserves everything else
@@ -2556,12 +2743,14 @@ A product suite is a group of related projects that share:
 ### Conflict Detection
 
 **Conflict Types**
+
 - **Metadata Conflicts**: Multiple developers modifying same metadata
 - **Code Conflicts**: Generated code conflicts with manual changes
 - **Template Conflicts**: Multiple templates apply to same file
 - **Rule Conflicts**: Multiple rules produce conflicting results
 
 **Conflict Resolution Strategies**
+
 1. **Automatic Merge**: Compatible conflicts are merged automatically
 2. **Precedence-Based**: Higher priority rule wins
 3. **Manual Resolution**: User chooses resolution
@@ -2570,12 +2759,14 @@ A product suite is a group of related projects that share:
 ### Safe Regeneration
 
 **Pre-Regeneration Checks**
+
 - Validate metadata completeness
 - Check for conflicts
 - Verify compliance
 - Create snapshot
 
 **Post-Regeneration Validation**
+
 - Validate generated code
 - Check for errors
 - Verify metadata consistency
@@ -2588,6 +2779,7 @@ A product suite is a group of related projects that share:
 ### Automatic Error Recovery
 
 **Generation Failure Recovery**
+
 ```typescript
 async function generateWithRecovery(project: Project, operation: Operation): Promise<Result> {
   const transactionId = createTransaction(project, operation);
@@ -2607,6 +2799,7 @@ async function generateWithRecovery(project: Project, operation: Operation): Pro
 ```
 
 **Recovery Triggers**
+
 - Generation failure (syntax errors, template errors)
 - Validation failure (rule violations, constraint violations)
 - Metadata corruption (schema violations, reference errors)
@@ -2614,6 +2807,7 @@ async function generateWithRecovery(project: Project, operation: Operation): Pro
 - Timeout exceeded (operation took too long)
 
 **Recovery Actions**
+
 1. Detect failure immediately
 2. Identify all partial changes
 3. Rollback partial changes atomically
@@ -2624,6 +2818,7 @@ async function generateWithRecovery(project: Project, operation: Operation): Pro
 ### Transaction Logs
 
 **Transaction Log Structure**
+
 ```typescript
 interface Transaction {
   id: string;                    // Unique transaction ID
@@ -2647,6 +2842,7 @@ interface Change {
 ```
 
 **Transaction Log Persistence**
+
 - All transactions logged to disk immediately
 - Logs stored in `.kiro/transactions/`
 - Logs never deleted (permanent audit trail)
@@ -2655,6 +2851,7 @@ interface Change {
 - Logs indexed for fast lookup
 
 **Transaction Log Usage**
+
 - Rollback operations
 - Audit trail
 - Debugging failures
@@ -2664,6 +2861,7 @@ interface Change {
 ### Automatic Rollback
 
 **Rollback Process**
+
 ```typescript
 async function rollbackTransaction(transactionId: string): Promise<void> {
   const transaction = loadTransaction(transactionId);
@@ -2699,6 +2897,7 @@ async function rollbackTransaction(transactionId: string): Promise<void> {
 ```
 
 **Rollback Validation**
+
 - Verify all changes reversed successfully
 - Verify workspace integrity maintained
 - Verify metadata consistency restored
@@ -2708,6 +2907,7 @@ async function rollbackTransaction(transactionId: string): Promise<void> {
 ### Manual Rollback
 
 **Rollback to Previous State**
+
 ```bash
 # List available snapshots
 $ workspace snapshots list --project my-service
@@ -2735,6 +2935,7 @@ Rollback completed successfully.
 ```
 
 **Rollback Scope Options**
+
 - **Project-level**: Rollback single project to previous state
 - **Workspace-level**: Rollback entire workspace to previous state
 - **Selective**: Rollback specific files or metadata only
@@ -2743,6 +2944,7 @@ Rollback completed successfully.
 ### Snapshot Capture
 
 **Snapshot Contents**
+
 - Complete project state
 - All generated code
 - All metadata
@@ -2752,6 +2954,7 @@ Rollback completed successfully.
 - Checksum for integrity
 
 **Automatic Snapshots**
+
 - Before code generation
 - Before metadata updates
 - Before template changes
@@ -2759,6 +2962,7 @@ Rollback completed successfully.
 - Before destructive operations
 
 **Manual Snapshots**
+
 - Developer can create snapshots anytime
 - Snapshots are named and tagged
 - Snapshots are immutable
@@ -2768,6 +2972,7 @@ Rollback completed successfully.
 ### Workspace Integrity Preservation
 
 **Integrity Checks**
+
 ```typescript
 interface IntegrityCheck {
   metadata_consistency: boolean;    // All metadata references valid
@@ -2789,6 +2994,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ```
 
 **Integrity Enforcement**
+
 - All operations are atomic (all-or-nothing)
 - All operations are logged in transaction log
 - All operations are reversible via rollback
@@ -2796,6 +3002,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - All operations preserve workspace integrity
 
 **Recovery Guarantees**
+
 - ✅ No partial changes (atomic operations)
 - ✅ No orphaned files (cleanup on rollback)
 - ✅ No broken references (validation before commit)
@@ -2809,6 +3016,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ### Telemetry Collection
 
 **Metrics Collected**
+
 - Generation time and success rate
 - Validation pass/fail rates
 - Template usage distribution
@@ -2818,6 +3026,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - User actions and workflows
 
 **Privacy Protection**
+
 - No business logic collected
 - No sensitive data collected
 - No PII collected
@@ -2827,6 +3036,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ### Analytics Reports
 
 **Usage Analytics**
+
 - Projects created per month
 - Entities generated per project
 - Code generation frequency
@@ -2834,6 +3044,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Boilerplate adoption
 
 **Quality Analytics**
+
 - Validation pass rates
 - Error frequency
 - Rule violation trends
@@ -2841,6 +3052,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Test coverage trends
 
 **Performance Analytics**
+
 - Generation time trends
 - Validation time trends
 - Workspace operation times
@@ -2850,6 +3062,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ### Insights and Recommendations
 
 **Insights Generated**
+
 - Identify underutilized templates
 - Identify common error patterns
 - Identify performance bottlenecks
@@ -2857,6 +3070,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Identify improvement opportunities
 
 **Recommendations**
+
 - Template improvements
 - Boilerplate enhancements
 - Rule refinements
@@ -2870,6 +3084,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ### File Naming Conventions
 
 **Entity Files**
+
 - Format: `{entity-name}.entity.ts` (TypeScript)
 - Format: `{entity_name}.py` (Python)
 - Format: `{entity-name}.rs` (Rust)
@@ -2877,6 +3092,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Descriptive and consistent
 
 **Service Files**
+
 - Format: `{service-name}.service.ts`
 - Format: `{service_name}_service.py`
 - Format: `{service_name}.rs`
@@ -2884,6 +3100,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Descriptive and consistent
 
 **Controller/Handler Files**
+
 - Format: `{resource-name}.controller.ts`
 - Format: `{resource_name}_handler.py`
 - Format: `{resource_name}_handler.rs`
@@ -2891,6 +3108,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Descriptive and consistent
 
 **Test Files**
+
 - Format: `{component-name}.spec.ts`
 - Format: `{component_name}_test.py`
 - Format: `{component_name}_test.rs`
@@ -2900,6 +3118,7 @@ async function validateWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ### Folder Naming Conventions
 
 **Project Structure**
+
 ```
 project/
 ├── src/
@@ -2918,6 +3137,7 @@ project/
 ```
 
 **Naming Rules**
+
 - Lowercase with hyphens (kebab-case)
 - Plural for collections (entities, services)
 - Singular for specific items
@@ -2927,6 +3147,7 @@ project/
 ### Template Naming Rules
 
 **Template File Names**
+
 - Format: `{component-type}.template.{ext}`
 - Example: `entity.template.ts`
 - Example: `service.template.ts`
@@ -2935,6 +3156,7 @@ project/
 - Clear component type
 
 **Template Versioning**
+
 - Templates include version in metadata
 - Version follows semantic versioning
 - Version is not in filename
@@ -2943,12 +3165,14 @@ project/
 ### Enforcement and Auto-Correction
 
 **Naming Validation**
+
 - Validate file names during generation
 - Validate folder names during generation
 - Report violations
 - Suggest corrections
 
 **Auto-Correction**
+
 - Automatically correct naming violations
 - Log corrections
 - Update metadata
@@ -2961,11 +3185,13 @@ project/
 ### Command Structure
 
 **Command Format**
+
 ```
 wst <command> [subcommand] [options] [arguments]
 ```
 
 **Common Options**
+
 - `--help, -h`: Show help
 - `--verbose, -v`: Verbose output
 - `--quiet, -q`: Quiet output
@@ -2975,6 +3201,7 @@ wst <command> [subcommand] [options] [arguments]
 ### Core Commands
 
 **Project Management**
+
 ```
 wst project create <name>          # Create new project
 wst project list                   # List all projects
@@ -2986,6 +3213,7 @@ wst project import <path>          # Import project
 ```
 
 **Entity Management**
+
 ```
 wst entity add <project> <name>    # Add entity
 wst entity list <project>          # List entities
@@ -2994,6 +3222,7 @@ wst entity update <project> <name> # Update entity
 ```
 
 **Code Generation**
+
 ```
 wst generate <project>             # Generate code
 wst generate <project> --entity <name>  # Generate for entity
@@ -3002,6 +3231,7 @@ wst validate <project>             # Validate project
 ```
 
 **Specification Management**
+
 ```
 wst spec create <project>          # Create spec
 wst spec review <project>          # Review spec
@@ -3010,6 +3240,7 @@ wst spec update <project>          # Update spec
 ```
 
 **Workspace Management**
+
 ```
 wst workspace init                 # Initialize workspace
 wst workspace status               # Show workspace status
@@ -3021,9 +3252,11 @@ wst workspace health               # Check workspace health
 ### Error Codes
 
 **Success**
+
 - `0`: Operation successful
 
 **Client Errors**
+
 - `1`: Invalid command
 - `2`: Invalid arguments
 - `3`: Missing required option
@@ -3031,18 +3264,21 @@ wst workspace health               # Check workspace health
 - `5`: Permission denied
 
 **Validation Errors**
+
 - `10`: Validation failed
 - `11`: Metadata invalid
 - `12`: Compliance violation
 - `13`: Security violation
 
 **Generation Errors**
+
 - `20`: Generation failed
 - `21`: Template error
 - `22`: Boilerplate error
 - `23`: Code generation error
 
 **System Errors**
+
 - `30`: Internal error
 - `31`: Database error
 - `32`: File system error
@@ -3063,6 +3299,7 @@ wst workspace health               # Check workspace health
 ### License Declaration
 
 **License Configuration**
+
 ```yaml
 project:
   licensing:
@@ -3074,6 +3311,7 @@ project:
 ```
 
 **License Validation**
+
 - License is required at project creation
 - License is validated during generation
 - License is applied to generated code
@@ -3082,12 +3320,14 @@ project:
 ### License Compatibility
 
 **Compatibility Matrix**
+
 - MIT: Compatible with most licenses
 - Apache-2.0: Compatible with most licenses
 - GPL-3.0: Requires all dependencies to be GPL-3.0 compatible
 - Proprietary: No external dependencies allowed
 
 **Dependency Validation**
+
 - All dependencies checked for license compatibility
 - Incompatible dependencies are rejected
 - License conflicts are reported
@@ -3096,6 +3336,7 @@ project:
 ### License Application
 
 **Generated Code Headers**
+
 ```typescript
 /**
  * [Project Name]
@@ -3106,6 +3347,7 @@ project:
 ```
 
 **License File Generation**
+
 - License file is generated during project creation
 - License file is included in exports
 - License file is versioned
@@ -3118,6 +3360,7 @@ project:
 ### Purpose Types
 
 **Personal Project**
+
 - Single developer or small team
 - Private by default
 - Included in workspace learning
@@ -3125,6 +3368,7 @@ project:
 - No IP boundaries enforced
 
 **Commercial Project**
+
 - Organization with proprietary code
 - Mixed public/private
 - Excluded from workspace learning (unless approved)
@@ -3132,6 +3376,7 @@ project:
 - IP boundaries enforced
 
 **Open-Source Project**
+
 - Community-driven
 - Public by default
 - Included in workspace learning
@@ -3141,21 +3386,25 @@ project:
 ### Purpose-Driven Behavior
 
 **Template Availability**
+
 - Personal: All templates available
 - Commercial: Restricted to commercial-safe templates
 - Open-Source: All templates available
 
 **Boilerplate Availability**
+
 - Personal: All boilerplates available
 - Commercial: Restricted to commercial-safe boilerplates
 - Open-Source: All boilerplates available
 
 **Learning Participation**
+
 - Personal: Included in learning
 - Commercial: Excluded unless approved
 - Open-Source: Included in learning
 
 **Licensing Constraints**
+
 - Personal: Flexible
 - Commercial: Strict enforcement
 - Open-Source: OSS licenses only
@@ -3163,11 +3412,13 @@ project:
 ### Purpose Configuration
 
 **At Project Creation**
+
 ```
 ? Project purpose: (personal / commercial / open-source) commercial
 ```
 
 **In Metadata**
+
 ```yaml
 project:
   purpose: "personal|commercial|open-source"
@@ -3183,12 +3434,14 @@ project:
 ### Concurrent Metadata Updates
 
 **Conflict Detection**
+
 - Detect when multiple users modify same metadata
 - Identify conflicting changes
 - Report conflicts to users
 - Prevent silent overwrites
 
 **Merge Strategies**
+
 - **Last-Write-Wins**: Latest change wins (default)
 - **Manual Merge**: User resolves conflicts
 - **Automatic Merge**: Compatible changes merged
@@ -3197,12 +3450,14 @@ project:
 ### Feature Reservation
 
 **Feature Locking**
+
 - Developer can reserve feature for implementation
 - Lock prevents others from modifying
 - Lock expires after timeout
 - Lock can be released manually
 
 **Lock Management**
+
 ```
 wst feature reserve <project> <feature>
 wst feature release <project> <feature>
@@ -3212,12 +3467,14 @@ wst feature list-locks <project>
 ### Generation Safety
 
 **Generation Locking**
+
 - Generation acquires lock on project
 - Lock prevents concurrent generations
 - Lock is released after generation completes
 - Lock timeout prevents deadlocks
 
 **Overwrite Prevention**
+
 - Check for uncommitted changes
 - Warn before overwriting
 - Create snapshot before generation
@@ -3226,12 +3483,14 @@ wst feature list-locks <project>
 ### Collaboration Tracking
 
 **Change Attribution**
+
 - All changes attributed to user
 - Timestamp recorded
 - Rationale recorded
 - Audit trail maintained
 
 **Collaboration Metrics**
+
 - Number of concurrent users
 - Conflict frequency
 - Merge success rate
@@ -3244,6 +3503,7 @@ wst feature list-locks <project>
 ### Feature Flag System
 
 **Flag Definition**
+
 ```yaml
 feature_flags:
   - name: "local-llm-mode"
@@ -3260,6 +3520,7 @@ feature_flags:
 ```
 
 **Flag Levels**
+
 - **Stable**: Fully tested and supported
 - **Experimental**: Early-stage, may change
 - **Deprecated**: Scheduled for removal
@@ -3268,12 +3529,14 @@ feature_flags:
 ### Experimental Features
 
 **Opt-In Mechanism**
+
 - Experimental features are opt-in
 - Developers explicitly enable features
 - Features are tracked in metadata
 - Features can be disabled anytime
 
 **Graduation Process**
+
 1. **Experimental**: Early-stage feature
 2. **Beta**: Wider testing
 3. **Stable**: Fully supported
@@ -3283,6 +3546,7 @@ feature_flags:
 ### Feature Tracking
 
 **Feature Metadata**
+
 ```yaml
 project:
   experimental_features:
@@ -3299,36 +3563,42 @@ project:
 ### Performance Targets (Aligned with Req 82)
 
 **Generation Performance (Req 82.1)**
+
 - SHALL complete code generation within 30 seconds for projects with up to 50 entities
 - Target: 20 seconds average for 50 entities
 - Baseline: 10 seconds for 25 entities
 - Maximum: 30 seconds hard limit
 
 **Concurrent Operations (Req 82.5)**
+
 - SHALL support at least 5 concurrent generation operations
 - Target: 10 concurrent operations
 - Each operation isolated and independent
 - No performance degradation with concurrent operations
 
 **Metadata Query Performance (Req 82.2)**
+
 - SHALL respond to metadata queries within 100 milliseconds
 - Target: 50 milliseconds average
 - Applies to: Single project queries, entity lookups, relationship queries
 - Caching strategy: LRU cache with 1000 entry limit
 
 **Validation Performance (Req 82.4)**
+
 - SHALL complete validation within 10 seconds for projects with up to 1000 files
 - Target: 5 seconds average for 1000 files
 - Parallel validation: Up to 4 files validated concurrently
 - Incremental validation: Only changed files re-validated
 
 **Memory Usage (Req 82.3)**
+
 - SHALL operate with less than 2GB memory for workspaces with up to 100 projects
 - Target: 1.5GB average for 100 projects
 - Memory per project: ~15MB average
 - Garbage collection: Aggressive GC for long-running operations
 
 **API Performance (Req 109.1)**
+
 - SHALL respond within 200 milliseconds for 95th percentile
 - Target: 100 milliseconds average
 - Timeout: 500 milliseconds maximum
@@ -3337,12 +3607,14 @@ project:
 ### Scalability Targets (Aligned with Req 83)
 
 **Project Scalability (Req 83.1)**
+
 - SHALL support at least 100 projects simultaneously
 - Target: 200 projects
 - Maximum tested: 500 projects
 - Performance maintained up to 100 projects
 
 **Template and Boilerplate Scalability (Req 83.2)**
+
 - SHALL support at least 50 templates
 - SHALL support at least 50 boilerplates
 - Target: 100 templates + 100 boilerplates
@@ -3350,18 +3622,21 @@ project:
 - Template caching: LRU cache with 20 entry limit
 
 **Product Suite Scalability (Req 83.3)**
+
 - SHALL handle product suites with at least 20 related projects
 - Target: 30 related projects
 - Shared namespace management
 - Cross-project dependency tracking
 
 **Entity Scalability (Req 83.4)**
+
 - SHALL maintain query performance with up to 10,000 entities across all projects
 - Target: 15,000 entities
 - Entity indexing: Full-text search index
 - Query optimization: Indexed lookups, cached results
 
 **Maximum Supported Limits (Req 83.5)**
+
 - Projects: 100 minimum, 500 maximum
 - Templates: 50 minimum, 200 maximum
 - Boilerplates: 50 minimum, 200 maximum
@@ -3372,18 +3647,21 @@ project:
 ### Quality Targets (Aligned with Req 109)
 
 **Test Coverage (Req 109.2)**
+
 - SHALL require minimum 80% test coverage for all generated code
 - Target: 90% test coverage
 - Measured by: Line coverage, branch coverage
 - Enforced by: Quality gates in validation phase
 
 **Documentation (Req 109.3)**
+
 - SHALL require API documentation for all public endpoints
 - Format: OpenAPI 3.0 specification
 - Generated automatically from metadata
 - Validated during generation phase
 
 **Observability (Req 109.4)**
+
 - SHALL require logging, metrics, and tracing in all generated services
 - Logging: Structured logging (JSON format)
 - Metrics: Prometheus-compatible metrics
@@ -3393,6 +3671,7 @@ project:
 ### Performance Monitoring
 
 **Metrics Tracked**
+
 - Generation time (per project, per entity)
 - Validation time (per project, per file)
 - Metadata query time (per query type)
@@ -3401,6 +3680,7 @@ project:
 - API response time (per endpoint, percentiles)
 
 **Performance Degradation Detection**
+
 - Alert if generation time > 30 seconds (hard limit)
 - Alert if validation time > 10 seconds (hard limit)
 - Alert if metadata query > 100ms (hard limit)
@@ -3408,6 +3688,7 @@ project:
 - Alert if API response > 200ms (95th percentile)
 
 **Performance Optimization Strategies**
+
 - Incremental generation (only changed entities)
 - Parallel validation (multiple files concurrently)
 - Metadata caching (LRU cache)
@@ -3422,6 +3703,7 @@ project:
 ### Workspace States
 
 **Creation State**
+
 - Workspace is being initialized
 - Default governance documents created
 - Initial templates and boilerplates installed
@@ -3429,6 +3711,7 @@ project:
 - Allowed actions: Configuration, project creation
 
 **Operational State**
+
 - Workspace is operational
 - Normal development activities
 - Code generation enabled
@@ -3436,6 +3719,7 @@ project:
 - Allowed actions: All normal operations
 
 **Evolution State**
+
 - Workspace is in learning/improvement cycle
 - Projects are locked for updates
 - Learning analysis in progress
@@ -3443,6 +3727,7 @@ project:
 - Allowed actions: Review proposals, approve changes
 
 **Locked State**
+
 - Workspace is locked during critical updates
 - No new generations allowed
 - No metadata changes allowed
@@ -3450,6 +3735,7 @@ project:
 - Allowed actions: Read-only access, review
 
 **Deprecation State**
+
 - Workspace is deprecated
 - No new projects allowed
 - Existing projects frozen
@@ -3471,12 +3757,14 @@ Deprecation → (no transitions)
 ### State Management
 
 **State Persistence**
+
 - Current state stored in workspace metadata
 - State transitions logged
 - State changes auditable
 - State recovery available
 
 **State Validation**
+
 - Validate state transitions
 - Prevent invalid transitions
 - Report state violations
@@ -3489,6 +3777,7 @@ Deprecation → (no transitions)
 ### Workspace Initialization Process
 
 **Step 1: Directory Structure**
+
 - Create workspace root directory
 - Create `/projects/` directory
 - Create `/shared/` directory
@@ -3502,6 +3791,7 @@ Deprecation → (no transitions)
 - Create `/.kiro/` directory
 
 **Step 2: Configuration Files**
+
 - Create workspace metadata file
 - Create workspace rules file
 - Create workspace governance document
@@ -3510,6 +3800,7 @@ Deprecation → (no transitions)
 - Create workspace versioning strategy
 
 **Step 3: Default Content**
+
 - Install default templates
 - Install default boilerplates
 - Install default best practices
@@ -3518,6 +3809,7 @@ Deprecation → (no transitions)
 - Install default knowledge base articles
 
 **Step 4: Initialization Validation**
+
 - Verify directory structure
 - Verify configuration files
 - Verify default content
@@ -3527,6 +3819,7 @@ Deprecation → (no transitions)
 ### Idempotent Initialization
 
 **Idempotency Guarantees**
+
 - Running initialization multiple times is safe
 - Existing files are not overwritten
 - Existing configuration is preserved
@@ -3540,6 +3833,7 @@ Deprecation → (no transitions)
 ### Continuous Monitoring (Req 115.1)
 
 **Metadata Consistency Monitoring**
+
 ```typescript
 interface MetadataMonitor {
   checkInterval: Duration;        // Every 5 minutes
@@ -3554,6 +3848,7 @@ interface MetadataMonitor {
 ```
 
 **Monitoring Process**
+
 1. Run consistency checks every 5 minutes
 2. Detect orphaned references (entities, events, APIs)
 3. Detect circular dependencies in relationships
@@ -3562,6 +3857,7 @@ interface MetadataMonitor {
 6. Log all inconsistencies with context
 
 **Template and Boilerplate Integrity (Req 115.3)**
+
 ```typescript
 interface TemplateMonitor {
   checkInterval: Duration;        // Every 10 minutes
@@ -3576,6 +3872,7 @@ interface TemplateMonitor {
 ```
 
 **Monitoring Process**
+
 1. Validate template syntax continuously
 2. Verify template completeness (all required files)
 3. Detect template corruption (checksum validation)
@@ -3584,6 +3881,7 @@ interface TemplateMonitor {
 6. Disable corrupted templates automatically
 
 **Rule Conflict Detection (Req 115.4)**
+
 ```typescript
 interface RuleMonitor {
   checkInterval: Duration;        // Every 15 minutes
@@ -3598,6 +3896,7 @@ interface RuleMonitor {
 ```
 
 **Monitoring Process**
+
 1. Detect conflicting governance rules
 2. Detect conflicting validation rules
 3. Detect conflicting naming conventions
@@ -3608,6 +3907,7 @@ interface RuleMonitor {
 ### Alerting System (Req 115.2)
 
 **Alert Channels**
+
 ```yaml
 alerting:
   enabled: true
@@ -3641,6 +3941,7 @@ alerting:
 ```
 
 **Alert Severity Levels**
+
 - **Critical**: Immediate action required (workspace unusable)
   - Examples: Metadata corruption, template corruption, workspace locked
   - Response time: Immediate
@@ -3662,6 +3963,7 @@ alerting:
   - Escalation: None
 
 **Alert Configuration**
+
 ```yaml
 alert_rules:
   - name: "metadata-inconsistency"
@@ -3696,6 +3998,7 @@ alert_rules:
 ### Health Dashboard (Req 115.5)
 
 **Real-Time Status Display**
+
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │ Workspace Health Dashboard                                  │
@@ -3728,6 +4031,7 @@ alert_rules:
 ```
 
 **Health Score Calculation**
+
 ```typescript
 interface HealthScore {
   metadata_consistency: number;  // 30% weight
@@ -3758,6 +4062,7 @@ function calculateHealthScore(): HealthScore {
 ```
 
 **Score Ranges and Status**
+
 - **90-100**: Excellent (🟢 Green)
   - All systems operational
   - No critical issues
@@ -3829,6 +4134,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Health Reports
 
 **Report Contents**
+
 - Overall health status and score
 - Component-level scores
 - Active alerts by severity
@@ -3839,6 +4145,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Historical data
 
 **Report Formats**
+
 - Human-readable summary (CLI)
 - Detailed findings (CLI with --verbose)
 - JSON export (--json flag)
@@ -3852,6 +4159,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Documentation Types
 
 **Governance Documentation**
+
 - Workspace governance model
 - Decision-making authority
 - Approval processes
@@ -3859,6 +4167,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Change management process
 
 **Extension Guidelines**
+
 - Extension development guide
 - Extension acceptance criteria
 - Extension security requirements
@@ -3866,6 +4175,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Extension documentation requirements
 
 **Contribution Guidelines**
+
 - How to contribute to workspace
 - Code of conduct
 - Contribution process
@@ -3873,6 +4183,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Recognition process
 
 **Versioning Strategy**
+
 - Semantic versioning rules
 - Version compatibility matrix
 - Deprecation policy
@@ -3882,6 +4193,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Documentation Maintenance
 
 **Documentation Updates**
+
 - Updated with every major change
 - Reviewed for accuracy
 - Tested with examples
@@ -3889,6 +4201,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Version controlled
 
 **Documentation Accessibility**
+
 - Centralized documentation
 - Searchable and indexed
 - Multiple formats (HTML, PDF, Markdown)
@@ -3902,6 +4215,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Validation Principles
 
 **Philosophy Statement**
+
 - Validation exists to prevent errors and ensure quality
 - Validation should be helpful, not obstructive
 - Validation should provide clear feedback
@@ -3911,18 +4225,21 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Validation Strictness
 
 **Strict Mode**
+
 - All rules enforced
 - No warnings allowed
 - Failures block execution
 - Used for production releases
 
 **Standard Mode**
+
 - Core rules enforced
 - Warnings allowed
 - Failures block execution
 - Used for normal development
 
 **Lenient Mode**
+
 - Only critical rules enforced
 - Warnings allowed
 - Failures don't block execution
@@ -3931,6 +4248,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Validation Exceptions
 
 **Exception Rules**
+
 - Exceptions require justification
 - Exceptions are temporary
 - Exceptions are tracked
@@ -3938,6 +4256,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Exceptions are auditable
 
 **Exception Process**
+
 1. Request exception with justification
 2. Exception is reviewed
 3. Exception is approved or denied
@@ -3951,6 +4270,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Universal Change Process
 
 **Change Proposal**
+
 1. Describe the change
 2. Explain the rationale
 3. Identify affected components
@@ -3958,6 +4278,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 5. Propose implementation
 
 **Change Review**
+
 1. Review proposal
 2. Assess risks
 3. Identify dependencies
@@ -3965,12 +4286,14 @@ Monitoring workspace health... (Ctrl+C to stop)
 5. Approve or request changes
 
 **Change Approval**
+
 1. Required approvals obtained
 2. Approval documented
 3. Approval tracked
 4. Approval audit trail created
 
 **Change Implementation**
+
 1. Implement change
 2. Validate implementation
 3. Test with sample projects
@@ -3978,6 +4301,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 5. Notify users
 
 **Change Validation**
+
 1. Verify change correctness
 2. Verify no side effects
 3. Verify compliance
@@ -3987,6 +4311,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Change Documentation
 
 **Required Documentation**
+
 - Change description
 - Rationale and justification
 - Affected components
@@ -3999,6 +4324,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Workspace Version Increments
 
 **MAJOR Version Increment**
+
 - Breaking changes to workspace structure
 - Breaking changes to workspace rules
 - Breaking changes to metadata schema
@@ -4006,6 +4332,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Requires user notification
 
 **MINOR Version Increment**
+
 - New features or capabilities
 - New templates or boilerplates
 - New workspace rules
@@ -4013,6 +4340,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Optional migration
 
 **PATCH Version Increment**
+
 - Bug fixes
 - Corrections
 - Minor improvements
@@ -4026,6 +4354,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### AI Transparency
 
 **AI Reasoning Disclosure**
+
 - AI states what it inferred
 - AI explains why it inferred it
 - AI provides confidence score
@@ -4033,6 +4362,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - AI suggests alternatives
 
 **AI Fallback Behavior**
+
 - AI asks for clarification when uncertain
 - AI provides multiple options
 - AI explains trade-offs
@@ -4040,6 +4370,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - AI allows developer override
 
 **AI Disclaimers**
+
 - AI provides disclaimers for risky changes
 - AI warns about potential issues
 - AI suggests validation steps
@@ -4049,6 +4380,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Ethical Constraints
 
 **Domain Discovery Ethics**
+
 - AI does not invent entities without request
 - AI does not invent events without request
 - AI does not invent APIs without request
@@ -4056,6 +4388,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - AI requires developer approval
 
 **Learning Ethics**
+
 - Learning respects IP boundaries
 - Learning excludes sensitive data
 - Learning excludes PII
@@ -4063,6 +4396,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 - Learning requires approval
 
 **Generation Ethics**
+
 - Generation respects compliance requirements
 - Generation respects security constraints
 - Generation respects licensing
@@ -4076,6 +4410,7 @@ Monitoring workspace health... (Ctrl+C to stop)
 ### Complete Workspace Export (Req 116.1, 116.2)
 
 **Export Scope**
+
 ```yaml
 workspace_export:
   workspace_metadata:
@@ -4126,6 +4461,7 @@ workspace_export:
 ```
 
 **Export Format Structure**
+
 ```
 workspace-export-{workspace-name}-{timestamp}.zip
 ├── manifest.yaml                    # Export metadata
@@ -4160,6 +4496,7 @@ workspace-export-{workspace-name}-{timestamp}.zip
 ```
 
 **Export Manifest**
+
 ```yaml
 export:
   workspace_name: "my-workspace"
@@ -4187,6 +4524,7 @@ export:
 ```
 
 **Export Process**
+
 ```typescript
 async function exportWorkspace(config: ExportConfig): Promise<ExportResult> {
   // 1. Validate workspace state
@@ -4231,6 +4569,7 @@ async function exportWorkspace(config: ExportConfig): Promise<ExportResult> {
 ```
 
 **Export CLI Commands**
+
 ```bash
 # Export entire workspace
 $ wst workspace export --output workspace-export.zip
@@ -4254,6 +4593,7 @@ $ wst workspace export --exclude-audit-trails --output minimal-export.zip
 ### Complete Workspace Import (Req 116.3, 116.4)
 
 **Import Validation**
+
 ```typescript
 interface ImportValidation {
   format_version: boolean;      // Verify export format version
@@ -4310,6 +4650,7 @@ async function validateImport(archive: Archive): Promise<ImportValidation> {
 ```
 
 **Import Process**
+
 ```typescript
 async function importWorkspace(archive: Archive, strategy: MergeStrategy): Promise<ImportResult> {
   // 1. Extract archive
@@ -4357,6 +4698,7 @@ async function importWorkspace(archive: Archive, strategy: MergeStrategy): Promi
 ```
 
 **Import CLI Commands**
+
 ```bash
 # Import workspace
 $ wst workspace import --file workspace-export.zip
@@ -4386,6 +4728,7 @@ Proceed? (y/n): y
 ### Workspace Merging (Req 116.5)
 
 **Merge Strategies**
+
 ```typescript
 enum MergeStrategy {
   REPLACE = 'replace',    // Replace existing with imported
@@ -4396,6 +4739,7 @@ enum MergeStrategy {
 ```
 
 **Conflict Detection**
+
 ```typescript
 interface Conflict {
   type: 'template' | 'boilerplate' | 'project' | 'rule';
@@ -4430,6 +4774,7 @@ async function detectConflicts(imported: Workspace): Promise<Conflict[]> {
 ```
 
 **Conflict Resolution**
+
 ```typescript
 async function resolveConflicts(
   conflicts: Conflict[],
@@ -4462,6 +4807,7 @@ async function resolveConflicts(
 ```
 
 **Merge Process**
+
 ```bash
 # Interactive merge
 $ wst workspace import --file workspace-export.zip --interactive
@@ -4500,6 +4846,7 @@ Import completed with 5 conflicts resolved.
 ### Project Export/Import (Existing)
 
 **Project Export**
+
 - Export project metadata
 - Export generated code
 - Export specifications
@@ -4507,6 +4854,7 @@ Import completed with 5 conflicts resolved.
 - Export in standard formats (JSON, YAML, ZIP)
 
 **Export Restrictions**
+
 - Proprietary code requires approval
 - Sensitive data is anonymized
 - Licensing constraints respected
@@ -4514,6 +4862,7 @@ Import completed with 5 conflicts resolved.
 - Export audit trail created
 
 **Project Import**
+
 - Import from external repositories
 - Import legacy projects
 - Import from other workspaces
@@ -4527,6 +4876,7 @@ Import completed with 5 conflicts resolved.
 ### Continuous Improvement Cycle
 
 **Learning Cycle**
+
 1. Analyze all projects
 2. Extract patterns
 3. Propose improvements
@@ -4537,6 +4887,7 @@ Import completed with 5 conflicts resolved.
 8. Document changes
 
 **Improvement Tracking**
+
 - Improvements are tracked
 - Impact is measured
 - Feedback is collected
@@ -4546,6 +4897,7 @@ Import completed with 5 conflicts resolved.
 ### Knowledge Management
 
 **Knowledge Base**
+
 - Centralized documentation
 - Searchable and indexed
 - Version controlled
@@ -4553,6 +4905,7 @@ Import completed with 5 conflicts resolved.
 - Community contributions
 
 **Learning Resources**
+
 - Onboarding materials
 - Video tutorials
 - Interactive examples
@@ -4562,6 +4915,7 @@ Import completed with 5 conflicts resolved.
 ### Community Engagement
 
 **Feedback Collection**
+
 - User surveys
 - Issue tracking
 - Feature requests
@@ -4569,6 +4923,7 @@ Import completed with 5 conflicts resolved.
 - Usage analytics
 
 **Improvement Proposals**
+
 - Community can propose improvements
 - Proposals are reviewed
 - Approved proposals are implemented
@@ -4582,6 +4937,7 @@ Import completed with 5 conflicts resolved.
 ### Onboarding Materials
 
 **One-Page Summary**
+
 - High-level overview
 - Key concepts
 - Common workflows
@@ -4589,6 +4945,7 @@ Import completed with 5 conflicts resolved.
 - Getting started guide
 
 **Common Workflows**
+
 - Create a new project
 - Add an entity
 - Generate code
@@ -4597,6 +4954,7 @@ Import completed with 5 conflicts resolved.
 - Evolve the workspace
 
 **High-Level Glossary**
+
 - Key terms
 - Concepts
 - Relationships
@@ -4604,6 +4962,7 @@ Import completed with 5 conflicts resolved.
 - Links to detailed documentation
 
 **Quick-Start Guide**
+
 - Step-by-step instructions
 - Common tasks
 - Troubleshooting
@@ -4628,6 +4987,7 @@ Import completed with 5 conflicts resolved.
 ### Operational Modes
 
 **Full Mode**
+
 - All features available
 - Network connectivity present
 - Local LLM available (if configured)
@@ -4635,6 +4995,7 @@ Import completed with 5 conflicts resolved.
 - Real-time synchronization
 
 **Degraded Mode**
+
 - Core features available
 - Limited network connectivity
 - Local LLM unavailable
@@ -4642,6 +5003,7 @@ Import completed with 5 conflicts resolved.
 - Delayed synchronization
 
 **Offline Mode**
+
 - Essential features only
 - No network connectivity
 - No external services
@@ -4651,6 +5013,7 @@ Import completed with 5 conflicts resolved.
 ### Mode Detection
 
 **Connectivity Detection**
+
 ```typescript
 interface ConnectivityStatus {
   network: boolean;          // Network available
@@ -4662,6 +5025,7 @@ interface ConnectivityStatus {
 ```
 
 **Detection Strategy**
+
 - Periodic network checks (every 30 seconds)
 - Service availability checks (every 60 seconds)
 - Timeout-based detection (5 second timeout)
@@ -4671,12 +5035,14 @@ interface ConnectivityStatus {
 ### Fallback Strategies
 
 **Generation Fallback Chain**
+
 1. **Primary**: Local LLM Mode (if available and online)
 2. **Fallback 1**: Static Generation with cached templates
 3. **Fallback 2**: Static Generation with local templates
 4. **Fallback 3**: Queue operation for later
 
 **Service Fallback**
+
 - Template service unavailable → Use cached templates
 - Validation service unavailable → Use local validation rules
 - Metadata service unavailable → Use local metadata cache
@@ -4685,6 +5051,7 @@ interface ConnectivityStatus {
 ### Operation Queueing
 
 **Queue Structure**
+
 ```typescript
 interface QueuedOperation {
   id: string;
@@ -4699,6 +5066,7 @@ interface QueuedOperation {
 ```
 
 **Queue Management**
+
 - Operations persisted to disk
 - Queue processed on connectivity restore
 - Failed operations retried with exponential backoff
@@ -4708,6 +5076,7 @@ interface QueuedOperation {
 ### Mode Indication
 
 **User Interface Indicators**
+
 ```
 ┌─────────────────────────────────────┐
 │ Workspace: my-workspace             │
@@ -4719,6 +5088,7 @@ interface QueuedOperation {
 ```
 
 **CLI Indicators**
+
 ```bash
 $ workspace status
 Mode: OFFLINE
@@ -4733,6 +5103,7 @@ Queued Operations: 5
 ### Synchronization on Connectivity Restore
 
 **Sync Process**
+
 1. Detect connectivity restoration
 2. Validate remote services available
 3. Process queued operations in order
@@ -4743,6 +5114,7 @@ Queued Operations: 5
 8. Notify user of sync results
 
 **Conflict Resolution**
+
 - Local changes take precedence by default
 - Remote changes merged if compatible
 - Conflicts flagged for manual resolution
@@ -4788,6 +5160,7 @@ workspace:
 ### Feature Opt-In Levels
 
 **Level 0: Unmanaged (Traditional Project)**
+
 - No workspace features
 - Traditional project structure
 - No metadata
@@ -4795,6 +5168,7 @@ workspace:
 - Excluded from workspace operations
 
 **Level 1: Metadata Only**
+
 - Project metadata defined
 - No code generation
 - Manual code management
@@ -4802,6 +5176,7 @@ workspace:
 - Excluded from learning
 
 **Level 2: Metadata + Validation**
+
 - Project metadata defined
 - Validation rules applied
 - Manual code management
@@ -4809,6 +5184,7 @@ workspace:
 - Excluded from learning
 
 **Level 3: Metadata + Validation + Generation**
+
 - Project metadata defined
 - Validation rules applied
 - Code generation enabled
@@ -4816,6 +5192,7 @@ workspace:
 - Excluded from learning
 
 **Level 4: Full Workspace Features**
+
 - All Level 3 features
 - Workspace learning enabled
 - Pattern extraction enabled
@@ -4825,6 +5202,7 @@ workspace:
 ### Migration Path
 
 **Migration Process**
+
 ```
 Level 0 (Unmanaged)
     ↓ Add metadata
@@ -4840,6 +5218,7 @@ Level 4 (Full Features)
 **Migration Steps for Each Level**
 
 **0 → 1: Add Metadata**
+
 1. Create project metadata file
 2. Define project architecture
 3. Define entities and relationships
@@ -4847,6 +5226,7 @@ Level 4 (Full Features)
 5. Commit metadata
 
 **1 → 2: Enable Validation**
+
 1. Enable validation rules
 2. Run initial validation
 3. Fix validation errors
@@ -4854,6 +5234,7 @@ Level 4 (Full Features)
 5. Enable validation on save
 
 **2 → 3: Enable Generation**
+
 1. Review generation templates
 2. Configure generation settings
 3. Run initial generation
@@ -4862,6 +5243,7 @@ Level 4 (Full Features)
 6. Enable automatic generation
 
 **3 → 4: Enable Learning**
+
 1. Review learning settings
 2. Opt-in to workspace learning
 3. Configure learning boundaries
@@ -4871,6 +5253,7 @@ Level 4 (Full Features)
 ### Migration Status Tracking
 
 **Project Migration Metadata**
+
 ```yaml
 project:
   name: "my-service"
@@ -4892,6 +5275,7 @@ project:
 ```
 
 **Migration Dashboard**
+
 ```
 ┌─────────────────────────────────────────────────────┐
 │ Workspace Migration Status                          │
@@ -4907,6 +5291,7 @@ project:
 ### Rollback Capability
 
 **Rollback Availability**
+
 - Available for 30 days after migration
 - Snapshot created before each level migration
 - Rollback to any previous level
@@ -4914,6 +5299,7 @@ project:
 - Extension available on request
 
 **Rollback Process**
+
 1. Verify rollback availability
 2. Confirm rollback with user
 3. Create snapshot of current state
@@ -4930,6 +5316,7 @@ project:
 ### Sandbox Environment
 
 **Sandbox Characteristics**
+
 - Completely isolated from production workspace
 - Temporary and disposable (auto-cleanup after 24 hours)
 - No side effects on real projects
@@ -4938,6 +5325,7 @@ project:
 - Separate file system
 
 **Sandbox Creation**
+
 ```typescript
 interface SandboxConfig {
   template_id: string;
@@ -4959,6 +5347,7 @@ async function createSandbox(config: SandboxConfig): Promise<Sandbox> {
 ### Template Validation
 
 **Syntax Validation**
+
 - Validate template file syntax
 - Validate placeholder syntax ({{variable}})
 - Validate conditional logic ({%if%}, {%else%}, {%endif%})
@@ -4967,6 +5356,7 @@ async function createSandbox(config: SandboxConfig): Promise<Sandbox> {
 - Detect syntax errors with line numbers
 
 **Semantic Validation**
+
 - Validate template completeness
 - Validate required placeholders present
 - Validate optional placeholders documented
@@ -4975,6 +5365,7 @@ async function createSandbox(config: SandboxConfig): Promise<Sandbox> {
 - Detect semantic errors with context
 
 **Generation Validation**
+
 - Generate code from template with sample data
 - Validate generated code syntax (language-specific)
 - Validate generated code completeness
@@ -4986,6 +5377,7 @@ async function createSandbox(config: SandboxConfig): Promise<Sandbox> {
 ### Sample Project Testing
 
 **Sample Project Types**
+
 ```typescript
 interface SampleProject {
   name: string;
@@ -5006,6 +5398,7 @@ const sampleProjects: SampleProject[] = [
 ```
 
 **Test Execution**
+
 1. Create sample project metadata
 2. Generate code using template
 3. Validate generated code syntax
@@ -5018,6 +5411,7 @@ const sampleProjects: SampleProject[] = [
 ### Template Test Reports
 
 **Report Structure**
+
 ```yaml
 template_test_report:
   template:
@@ -5064,6 +5458,7 @@ template_test_report:
 ### Template Activation Requirements
 
 **Activation Criteria**
+
 - ✅ All syntax validation passed
 - ✅ All semantic validation passed
 - ✅ All sample projects generated successfully
@@ -5074,6 +5469,7 @@ template_test_report:
 - ✅ Code quality score > 85
 
 **Activation Process**
+
 1. Run all validations
 2. Run all sample project tests
 3. Generate comprehensive test report
@@ -5129,6 +5525,7 @@ t activation
 10. Update template registry
 
 **Activation Approval**
+
 - Requires architect approval
 - Requires test report review
 - Requires documentation review
@@ -5142,6 +5539,7 @@ t activation
 ### Automatic Error Recovery (Requirement 118.1)
 
 **Recovery Triggers**
+
 - Generation failure detected
 - Validation failure detected
 - Metadata corruption detected
@@ -5152,6 +5550,7 @@ t activation
 **Recovery Strategies**
 
 **Generation Failure Recovery**
+
 ```typescript
 async function recoverFromGenerationFailure(
   context: GenerationContext,
@@ -5181,6 +5580,7 @@ async function recoverFromGenerationFailure(
 ```
 
 **Validation Failure Recovery**
+
 - Retry validation with relaxed rules
 - Apply auto-corrections if available
 - Suggest manual fixes
@@ -5188,6 +5588,7 @@ async function recoverFromGenerationFailure(
 - Request developer intervention
 
 **Metadata Corruption Recovery**
+
 - Restore from backup
 - Rebuild from project files
 - Merge with last known good state
@@ -5197,6 +5598,7 @@ async function recoverFromGenerationFailure(
 ### Transaction Log System (Requirement 118.2)
 
 **Transaction Log Structure**
+
 ```typescript
 interface TransactionLog {
   id: string;
@@ -5222,6 +5624,7 @@ interface Change {
 ```
 
 **Transaction Log Operations**
+
 ```typescript
 class TransactionLogger {
   // Begin transaction
@@ -5257,6 +5660,7 @@ class TransactionLogger {
 ```
 
 **Transaction Log Persistence**
+
 ```
 .kiro/transactions/
 ├── 2025-11-16/
@@ -5271,6 +5675,7 @@ class TransactionLogger {
 ### Automatic Rollback (Requirement 118.1)
 
 **Rollback Triggers**
+
 - Generation produces invalid code
 - Validation fails after generation
 - Metadata becomes inconsistent
@@ -5279,6 +5684,7 @@ class TransactionLogger {
 - Timeout exceeded
 
 **Rollback Process**
+
 ```typescript
 async function automaticRollback(
   transaction: Transaction,
@@ -5320,12 +5726,14 @@ async function automaticRollback(
 ### Manual Rollback (Requirement 118.3)
 
 **Rollback Scopes**
+
 - **Project Rollback**: Rollback entire project to snapshot
 - **Workspace Rollback**: Rollback entire workspace to snapshot
 - **Selective Rollback**: Rollback specific files or entities
 - **Transaction Rollback**: Rollback specific transaction
 
 **Rollback UI**
+
 ```
 ┌─────────────────────────────────────────────────────┐
 │ Rollback Options                                    │
@@ -5351,6 +5759,7 @@ async function automaticRollback(
 ```
 
 **Rollback CLI**
+
 ```bash
 # Rollback last transaction
 $ wst rollback --last
@@ -5391,6 +5800,7 @@ Metadata changes:
 ### Workspace Integrity Preservation (Requirements 118.4, 118.5)
 
 **Integrity Checks**
+
 ```typescript
 interface IntegrityCheck {
   metadata_consistency: boolean;
@@ -5412,6 +5822,7 @@ async function checkWorkspaceIntegrity(): Promise<IntegrityCheck> {
 ```
 
 **Atomic Operations**
+
 - All operations are atomic (all-or-nothing)
 - Transactions ensure consistency
 - Rollback available for all operations
@@ -5419,6 +5830,7 @@ async function checkWorkspaceIntegrity(): Promise<IntegrityCheck> {
 - Integrity verified after each operation
 
 **Recovery Guarantees**
+
 - Workspace can always be restored to last valid state
 - No data loss for committed transactions
 - Audit trail always maintained
@@ -5436,6 +5848,7 @@ async function checkWorkspaceIntegrity(): Promise<IntegrityCheck> {
 **Design Rationale**: AutoHelper must never hardcode naming conventions, folder structures, or coding standards. Instead, it dynamically reads these from workspace configuration files at runtime, ensuring the tool adapts to workspace changes without requiring updates to AutoHelper itself.
 
 **Standards File Locations**
+
 ```
 workspace/
 ├── style-guides/                    # Language-specific standards
@@ -5459,6 +5872,7 @@ workspace/
 ```
 
 **Standards Configuration Schema**
+
 ```yaml
 standards:
   version: "1.0.0"
@@ -5489,6 +5903,7 @@ standards:
 ```
 
 **Dynamic Loading Architecture**
+
 ```typescript
 interface StandardsLoader {
   // Load standards at runtime
@@ -5603,6 +6018,7 @@ class RuntimeStandardsLoader implements StandardsLoader {
 **Standards File Format**
 
 **File Naming Conventions** (`/style-guides/file-naming.md`)
+
 ```markdown
 # File Naming Conventions
 
@@ -5664,12 +6080,14 @@ class RuntimeStandardsLoader implements StandardsLoader {
 ```
 
 **Folder Structure Standards** (`/best-practices/project-structures/typescript-nestjs.md`)
+
 ```markdown
 # TypeScript NestJS Project Structure
 
 ## Standard Folder Layout
 
 ```
+
 src/
 ├── entities/          # Domain entities
 ├── services/          # Business logic services
@@ -5684,6 +6102,7 @@ src/
 ├── config/           # Configuration
 ├── utils/            # Utility functions
 └── main.ts           # Application entry point
+
 ```
 
 ## Component Placement Rules
@@ -5721,6 +6140,7 @@ src/
 ```
 
 **Parsing Standards Files**
+
 ```typescript
 interface NamingConvention {
   language: string;
@@ -5776,6 +6196,7 @@ class StandardsParser {
 ```
 
 **Standards Application During Generation**
+
 ```typescript
 class CodeGenerator {
   private standardsLoader: StandardsLoader;
@@ -5856,6 +6277,7 @@ class CodeGenerator {
 ```
 
 **Benefits of Dynamic Standards Loading**
+
 1. **No Hardcoding**: AutoHelper never hardcodes conventions
 2. **Workspace-Specific**: Each workspace defines its own standards
 3. **Hot Reload**: Standards changes take effect immediately
@@ -5866,6 +6288,7 @@ class CodeGenerator {
 8. **Validation**: Standards are validated when loaded
 
 **Standards Versioning** (Requirement 123)
+
 ```yaml
 standards_version:
   version: "1.2.0"
@@ -5894,6 +6317,7 @@ standards_version:
 **Backward Compatibility Strategy**
 
 **Command Aliasing**
+
 ```typescript
 // Both command names supported
 const COMMAND_ALIASES = {
@@ -5909,12 +6333,14 @@ if (process.argv[0].includes('wst') || process.argv[0].includes('workspace-tools
 ```
 
 **Transition Period**
+
 - **Phase 1 (Months 1-3)**: Both `wst` and `autohelper` commands work identically
 - **Phase 2 (Months 4-6)**: `wst` shows deprecation warnings but still works
 - **Phase 3 (Months 7-9)**: `wst` requires explicit flag to use (--allow-deprecated)
 - **Phase 4 (Month 10+)**: `wst` removed, only `autohelper` supported
 
 **Migration Detection**
+
 ```typescript
 interface MigrationStatus {
   legacy_command_usage: number;      // Count of wst command usage
@@ -5937,6 +6363,7 @@ async function detectMigrationStatus(): Promise<MigrationStatus> {
 ```
 
 **Configuration Migration**
+
 ```typescript
 async function migrateConfiguration(): Promise<MigrationResult> {
   // 1. Detect legacy configuration
@@ -5966,6 +6393,7 @@ async function migrateConfiguration(): Promise<MigrationResult> {
 ```
 
 **Breaking Changes Documentation**
+
 ```markdown
 # Migration Guide: wst → AutoHelper
 
@@ -6006,21 +6434,25 @@ async function migrateConfiguration(): Promise<MigrationResult> {
    ```
 
 2. **Verify Installation**
+
    ```bash
    autohelper --version
    ```
 
 3. **Migrate Configuration**
+
    ```bash
    autohelper migrate config
    ```
 
 4. **Migrate Metadata**
+
    ```bash
    autohelper migrate metadata
    ```
 
 5. **Test Migration**
+
    ```bash
    autohelper workspace health
    ```
@@ -6052,6 +6484,7 @@ Rolling back migration...
 ✓ Restored legacy scripts
 Rollback completed successfully.
 ```
+
 ```
 
 ---
@@ -6106,6 +6539,7 @@ The design is modular and extensible, allowing for incremental implementation an
 ```
 
 **Transaction Log Persistence**
+
 - Logs stored in `.kiro/transactions/`
 - Append-only log file
 - Indexed for fast lookup
@@ -6114,6 +6548,7 @@ The design is modular and extensible, allowing for incremental implementation an
 - Never deleted (permanent audit trail)
 
 **Transaction Log Usage**
+
 - Rollback operations
 - Audit trail
 - Debugging failures
@@ -6124,6 +6559,7 @@ The design is modular and extensible, allowing for incremental implementation an
 ### Automatic Rollback (Requirement 118.1)
 
 **Rollback Triggers**
+
 - Generation failure
 - Validation failure
 - User cancellation
@@ -6131,6 +6567,7 @@ The design is modular and extensible, allowing for incremental implementation an
 - Integrity check failure
 
 **Rollback Process**
+
 ```typescript
 async function automaticRollback(transactionId: string): Promise<void> {
   const transaction = loadTransaction(transactionId);
@@ -6158,12 +6595,14 @@ async function automaticRollback(transactionId: string): Promise<void> {
 ### Manual Rollback (Requirement 118.3)
 
 **Rollback Scope Options**
+
 - **Project-level**: Rollback single project
 - **Workspace-level**: Rollback entire workspace
 - **Selective**: Rollback specific files
 - **Transaction-level**: Rollback specific transaction
 
 **Rollback CLI**
+
 ```bash
 # List available snapshots
 $ wst rollback list --project my-service
@@ -6181,6 +6620,7 @@ $ wst rollback transaction --id txn-xyz789
 ### Workspace Integrity Preservation (Requirements 118.4, 118.5)
 
 **Integrity Guarantees**
+
 - ✅ Atomic operations (all-or-nothing)
 - ✅ No partial changes
 - ✅ No orphaned files
@@ -6189,6 +6629,7 @@ $ wst rollback transaction --id txn-xyz789
 - ✅ No data loss
 
 **Integrity Checks**
+
 ```typescript
 interface IntegrityCheck {
   metadata_consistency: boolean;
@@ -6210,6 +6651,7 @@ interface IntegrityCheck {
 ### Standards Sources (Actual Workspace Structure)
 
 **Naming Conventions** (`/style-guides/`)
+
 ```
 /style-guides/
 ├── typescript.md          # TypeScript naming and coding standards
@@ -6226,6 +6668,7 @@ interface IntegrityCheck {
 ```
 
 **Folder Structure Patterns** (`/best-practices/`)
+
 ```
 /best-practices/
 ├── architecture/
@@ -6255,6 +6698,7 @@ interface IntegrityCheck {
 ```
 
 **Coding Standards** (`/style-guides/` and `/best-practices/`)
+
 ```
 /style-guides/
 ├── [language].md         # Each language file contains coding standards
@@ -6268,6 +6712,7 @@ interface IntegrityCheck {
 ```
 
 **Template Conventions** (`/templates/`)
+
 ```
 /templates/
 ├── domain/
@@ -6290,6 +6735,7 @@ interface IntegrityCheck {
 ```
 
 **Boilerplates** (`/boilerplates/`)
+
 ```
 /boilerplates/
 ├── typescript-nestjs/
@@ -6317,6 +6763,7 @@ interface IntegrityCheck {
 ### Runtime Loading Architecture
 
 **Standards Loader**
+
 ```typescript
 interface StandardsLoader {
   loadNamingConventions(): NamingConventions;
@@ -6411,6 +6858,7 @@ class WorkspaceStandardsLoader implements StandardsLoader {
 ### Standards File Format
 
 **Naming Conventions Example** (`/style-guides/naming-conventions.md`)
+
 ```markdown
 # Naming Conventions
 
@@ -6447,12 +6895,14 @@ class WorkspaceStandardsLoader implements StandardsLoader {
 ```
 
 **Folder Structure Example** (`/best-practices/typescript-project-layout.md`)
+
 ```markdown
 # TypeScript Project Layout
 
 ## Standard Structure
 
 ```
+
 project/
 ├── src/
 │   ├── entities/          # Domain entities
@@ -6466,6 +6916,7 @@ project/
 ├── tests/                 # Test files
 ├── migrations/            # Database migrations
 └── docs/                  # Documentation
+
 ```
 
 ## Naming Rules
@@ -6479,6 +6930,7 @@ project/
 ### Usage in Code Generation
 
 **Before Generation**
+
 ```typescript
 async function generateEntity(entityName: string, language: string): Promise<void> {
   // Load standards dynamically
@@ -6496,6 +6948,7 @@ async function generateEntity(entityName: string, language: string): Promise<voi
 ```
 
 **Example Output**
+
 ```typescript
 // TypeScript (from /style-guides/typescript-style.md)
 // Output: src/entities/user.entity.ts
@@ -6510,6 +6963,7 @@ async function generateEntity(entityName: string, language: string): Promise<voi
 ### Hot Reload Support
 
 **File Watcher**
+
 ```typescript
 class FileWatcher {
   private paths: string[];
@@ -6584,16 +7038,19 @@ $ wst standards test --project my-service
 The standards loader is used by existing `wst` commands:
 
 **`wst scaffold`**
+
 - Reads project structure from `/best-practices/project-structures/[language].md`
 - Applies naming conventions from `/style-guides/[language].md`
 - Uses folder structure patterns to create project layout
 
 **`wst generate`**
+
 - Reads file naming patterns from `/style-guides/file-naming.md`
 - Applies language-specific naming from `/style-guides/[language].md`
 - Uses template conventions from `/templates/`
 
 **`wst test` and `wst lint`**
+
 - Reads coding standards from `/style-guides/[language].md`
 - Applies quality rules from `/best-practices/`
 - Uses linting configurations specified in standards
@@ -6601,6 +7058,7 @@ The standards loader is used by existing `wst` commands:
 ### Rust Implementation Notes
 
 **Standards Loader in Rust**
+
 ```rust
 // automation/src/standards/mod.rs
 use std::path::{Path, PathBuf};
@@ -6655,6 +7113,7 @@ impl WorkspaceStandardsLoader {
 ```
 
 **Command Implementation**
+
 ```rust
 // automation/src/commands/standards.rs
 use anyhow::Result;
@@ -6700,6 +7159,7 @@ pub fn run(
 ### Fallback Behavior
 
 **If Standards Files Missing**
+
 ```typescript
 class StandardsLoader {
   loadNamingConventions(): NamingConventions {
@@ -6737,6 +7197,7 @@ All standards files MUST follow a consistent markdown format to enable reliable 
 **Location**: `/style-guides/file-naming.md`
 
 **Required Sections**:
+
 ```markdown
 # File Naming Standards
 
@@ -6774,6 +7235,7 @@ All standards files MUST follow a consistent markdown format to enable reliable 
 ```
 
 **Parsing Rules**:
+
 1. Section headers use `###` for component types
 2. Pattern specified with `**Pattern**:` prefix
 3. Example specified with `**Example**:` prefix
@@ -6785,6 +7247,7 @@ All standards files MUST follow a consistent markdown format to enable reliable 
 **Location**: `/style-guides/{language}.md`
 
 **Required Sections**:
+
 ```markdown
 # [Language] Style Guide
 
@@ -6807,6 +7270,7 @@ All standards files MUST follow a consistent markdown format to enable reliable 
 ```
 
 **Parsing Rules**:
+
 1. Main sections use `##`
 2. Subsections use `###`
 3. List items use `-` or `*`
@@ -6817,6 +7281,7 @@ All standards files MUST follow a consistent markdown format to enable reliable 
 **Location**: `/best-practices/project-structures/{language}-{framework}.md`
 
 **Required Sections**:
+
 ```markdown
 # [Language] [Framework] Project Structure
 
@@ -6848,6 +7313,7 @@ Naming: PascalCase for classes, kebab-case for files
 ```
 
 **Parsing Rules**:
+
 1. Structure shown in fenced code block
 2. Folder descriptions use `###` headers
 3. Purpose and naming specified for each folder
@@ -6856,6 +7322,7 @@ Naming: PascalCase for classes, kebab-case for files
 ### Standards Versioning
 
 **Version Header** (Required in all standards files):
+
 ```markdown
 ---
 version: "1.0.0"
@@ -6867,29 +7334,34 @@ last_updated: "2025-11-16"
 ```
 
 **Version Format**:
+
 - Semantic versioning: MAJOR.MINOR.PATCH
 - MAJOR: Breaking changes to format or structure
 - MINOR: New sections or non-breaking additions
 - PATCH: Clarifications, typos, examples
 
 **Compatibility Specification**:
+
 - `compatible_with`: Specifies AutoHelper version requirements
 - Uses semver range syntax: `>= 1.0.0`, `^1.0.0`, `~1.2.0`
 
 ### Validation Rules
 
 **Required Elements**:
+
 - ✅ Version header with all fields
 - ✅ Main title (# header)
 - ✅ At least one section (## header)
 - ✅ Consistent markdown formatting
 
 **Optional Elements**:
+
 - Examples (recommended but not required)
 - Code blocks (recommended for clarity)
 - Tables (for comparison or reference)
 
 **Invalid Formats**:
+
 - ❌ Missing version header
 - ❌ Inconsistent heading levels
 - ❌ Malformed code blocks
@@ -6906,6 +7378,7 @@ last_updated: "2025-11-16"
 Example: Both `file-naming.md` and `typescript.md` specify entity file naming.
 
 **Resolution Strategy**: Precedence order
+
 1. Language-specific style guide (`/style-guides/{language}.md`)
 2. General file naming standards (`/style-guides/file-naming.md`)
 3. Framework-specific standards (`/best-practices/project-structures/{language}-{framework}.md`)
@@ -6915,6 +7388,7 @@ Example: Both `file-naming.md` and `typescript.md` specify entity file naming.
 Example: Style guide says "kebab-case" but project structure says "snake_case".
 
 **Resolution Strategy**: Explicit conflict detection
+
 1. Detect contradiction during standards loading
 2. Report conflict to user with details
 3. Require user to resolve conflict in standards files
@@ -6925,6 +7399,7 @@ Example: Style guide says "kebab-case" but project structure says "snake_case".
 Example: Standards file requires AutoHelper 2.0.0 but current version is 1.5.0.
 
 **Resolution Strategy**: Version checking
+
 1. Check compatibility during standards loading
 2. Warn user if standards require newer version
 3. Offer to use fallback defaults
@@ -6933,6 +7408,7 @@ Example: Standards file requires AutoHelper 2.0.0 but current version is 1.5.0.
 ### Conflict Detection
 
 **During Standards Loading**:
+
 ```rust
 pub struct ConflictDetector {
     standards: Vec<StandardsFile>,
@@ -6978,6 +7454,7 @@ impl ConflictDetector {
 **Strategy 1: Precedence-Based (Automatic)**
 
 Use predefined precedence order:
+
 1. Most specific wins (language-framework > language > general)
 2. Newer version wins (if compatible)
 3. Explicit wins over implicit
@@ -6985,6 +7462,7 @@ Use predefined precedence order:
 **Strategy 2: User Choice (Interactive)**
 
 Present conflict to user:
+
 ```
 ⚠ Standards Conflict Detected
 
@@ -7011,6 +7489,7 @@ Choice: _
 **Strategy 3: Merge (When Compatible)**
 
 Combine non-conflicting rules:
+
 ```rust
 pub fn merge_standards(
     general: &NamingConventions,
@@ -7032,6 +7511,7 @@ pub fn merge_standards(
 ### Conflict Reporting
 
 **CLI Output**:
+
 ```bash
 $ wst standards validate
 
@@ -7051,6 +7531,7 @@ Summary: 2 valid, 1 conflict
 ```
 
 **JSON Output**:
+
 ```json
 {
   "valid": 2,
@@ -7083,6 +7564,7 @@ Summary: 2 valid, 1 conflict
 **Workspace-Level Precedence** (Optional):
 
 Create `/style-guides/precedence.yaml`:
+
 ```yaml
 precedence:
   # Higher number = higher precedence
@@ -7153,4 +7635,3 @@ All 122 requirements are addressed across the following design sections:
 - **Requirements 111-124**: AI transparency, onboarding, offline mode, incremental adoption, health monitoring, workspace portability, error recovery, dynamic standards loading, project folder structures, file naming standards, consolidated coding standards, standards versioning, and tool migration (Sections 32, 53, 56-61.2)
 
 This design provides a solid foundation for building a robust, scalable, and maintainable workspace automation system that can grow and evolve with organizational needs.
-

@@ -69,6 +69,7 @@ From Requirement 109 and 110, Quality Gates define:
 #### Standard GraphQL Operations
 
 **Query Operations** (Read)
+
 ```graphql
 type Query {
   # Get single entity by ID
@@ -85,6 +86,7 @@ type Query {
 ```
 
 **Mutation Operations** (Create, Update, Delete)
+
 ```graphql
 type Mutation {
   # Create new entity
@@ -99,6 +101,7 @@ type Mutation {
 ```
 
 **Subscription Operations** (Real-time updates)
+
 ```graphql
 type Subscription {
   # Subscribe to user changes
@@ -128,18 +131,21 @@ type Subscription {
 **Approach**: Generate resolvers from GraphQL schema.
 
 **Process**:
+
 1. Define GraphQL schema
 2. Generate TypeScript types from schema
 3. Generate resolver stubs
 4. Implement resolver logic
 
 **Advantages**:
+
 - Schema is source of truth
 - Type-safe resolvers
 - Clear API contract
 - Easy to document
 
 **Disadvantages**:
+
 - Schema must be maintained separately
 - Resolver generation is complex
 - Hard to handle special cases
@@ -149,18 +155,21 @@ type Subscription {
 **Approach**: Generate GraphQL schema from entity metadata.
 
 **Process**:
+
 1. Define entity metadata
 2. Generate GraphQL types from entities
 3. Generate GraphQL queries and mutations
 4. Generate resolver implementations
 
 **Advantages**:
+
 - Single source of truth (metadata)
 - Automatic schema generation
 - Consistent with REST generation
 - Easier to maintain
 
 **Disadvantages**:
+
 - Less control over schema
 - May generate unnecessary fields
 - Harder to optimize queries
@@ -170,18 +179,21 @@ type Subscription {
 **Approach**: Combine metadata-driven generation with schema customization.
 
 **Process**:
+
 1. Generate base schema from metadata
 2. Allow schema customization
 3. Generate resolvers from customized schema
 4. Support resolver overrides
 
 **Advantages**:
+
 - Combines benefits of both approaches
 - Flexible and maintainable
 - Supports customization
 - Reusable
 
 **Disadvantages**:
+
 - More complex
 - Requires both metadata and schema
 

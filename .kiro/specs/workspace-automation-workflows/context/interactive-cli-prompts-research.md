@@ -137,6 +137,6 @@ Based on design and requirements, implement:
 
 ## Sources
 
-- Dialoguer documentation: https://docs.rs/dialoguer/
-- CLI best practices: https://clig.dev/
-- User experience patterns: https://www.interaction-design.org/
+- Dialoguer documentation: <https://docs.rs/dialoguer/>
+- CLI best practices: <https://clig.dev/>
+- User experience patterns: <https://www.interaction-design.org/>

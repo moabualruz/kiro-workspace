@@ -16,24 +16,28 @@
 ### 1. Message Protocol Design Patterns
 
 **Key Findings:**
+
 - **Envelope Pattern**: Wrap message content with metadata (type, phase, timestamp, confidence)
 - **Type Discriminator**: Use explicit message type field to route to appropriate handlers
 - **Versioning**: Include schema version for forward/backward compatibility
 - **Metadata Envelope**: Separate concerns between message content and routing/control information
 
 **Sources:**
+
 - Enterprise Integration Patterns (EIP) - Message routing and envelope patterns
 - Protocol Buffer design (Google) - Structured message format with versioning
 
 ### 2. Serialization/Deserialization Strategies
 
 **Key Findings:**
+
 - **JSON Format**: Human-readable, widely supported, good for debugging
 - **Serde Framework (Rust)**: Industry-standard for Rust serialization with derive macros
 - **Visitor Pattern**: Allows parser to drive deserialization process (used by Serde)
 - **Schema Validation**: Use JSON Schema for message validation before processing
 
 **Sources:**
+
 - Serde.rs documentation - Rust serialization framework
 - JSON Schema specification - Structural validation vocabulary
 - Medium article on Serde customization
@@ -41,12 +45,14 @@
 ### 3. Message Validation Strategies
 
 **Key Findings:**
+
 - **Schema-Based Validation**: Define JSON Schema for each message type
 - **Type Safety**: Rust's type system provides compile-time validation
 - **Runtime Validation**: Validate deserialized messages against constraints
 - **Error Handling**: Provide detailed validation errors for debugging
 
 **Sources:**
+
 - JSON Schema documentation (IETF standard)
 - OWASP Deserialization Cheat Sheet - Security considerations
 - WSO2 API Manager - JSON Schema validation patterns
@@ -54,12 +60,14 @@
 ### 4. Message Routing Patterns
 
 **Key Findings:**
+
 - **Type-Based Routing**: Route messages based on explicit type field
 - **Phase-Based Routing**: Route based on workflow phase
 - **Handler Registry**: Map message types to handler functions
 - **Fallback Handling**: Provide default handler for unknown message types
 
 **Sources:**
+
 - Enterprise Integration Patterns - Content-Based Router
 - Azure Messaging Routing documentation
 - IBM Message Flow patterns
@@ -119,8 +127,8 @@
 
 ## Sources
 
-- Serde.rs - https://serde.rs/
-- JSON Schema - https://json-schema.org/
-- Enterprise Integration Patterns - https://www.enterpriseintegrationpatterns.com/
-- OWASP Deserialization - https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html
-- Protocol Buffers - https://developers.google.com/protocol-buffers
+- Serde.rs - <https://serde.rs/>
+- JSON Schema - <https://json-schema.org/>
+- Enterprise Integration Patterns - <https://www.enterpriseintegrationpatterns.com/>
+- OWASP Deserialization - <https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html>
+- Protocol Buffers - <https://developers.google.com/protocol-buffers>

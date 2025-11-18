@@ -11,6 +11,7 @@ Successfully implemented Test Workspace Integration by extending the existing `E
 **Research Document**: `.kiro/specs/regression-testing-system/context/research-e2e-workspace-extension.md`
 
 **Key Findings**:
+
 - Reviewed existing `E2ETestWorkspace` implementation in `end_to_end_workflows_test.rs`
 - Analyzed design sections and requirements for integration approach
 - Researched Rust test helper extension patterns
@@ -18,6 +19,7 @@ Successfully implemented Test Workspace Integration by extending the existing `E
 - Identified the need for a common test module structure
 
 **Decisions Made**:
+
 - Create `tests/common/mod.rs` for shared test utilities
 - Move `E2ETestWorkspace` to common module for reusability
 - Use `assert_cmd::Command::cargo_bin()` for binary execution
@@ -29,9 +31,11 @@ Successfully implemented Test Workspace Integration by extending the existing `E
 **File Created**: `automation/tests/common/mod.rs`
 
 **Implementation**:
+
 - Created common test module structure
 - Moved `E2ETestWorkspace` from `end_to_end_workflows_test.rs` to common module
 - Added `CommandOutput` struct to encapsulate execution results:
+
   ```rust
   pub struct CommandOutput {
       pub stdout: String,
@@ -39,6 +43,7 @@ Successfully implemented Test Workspace Integration by extending the existing `E
       pub exit_code: i32,
   }
   ```
+
 - Implemented `run_command()` method:
   - Uses `Command::cargo_bin("wst")` to find compiled binary
   - Sets working directory to test workspace root
@@ -46,6 +51,7 @@ Successfully implemented Test Workspace Integration by extending the existing `E
   - Handles missing exit codes with default -1
 
 **Key Features**:
+
 - Real CLI execution (no mocks)
 - Isolated workspace execution
 - Complete output capture
@@ -56,6 +62,7 @@ Successfully implemented Test Workspace Integration by extending the existing `E
 **File Modified**: `automation/tests/common/mod.rs`
 
 **Implementation**:
+
 - Added `assert_command_snapshot()` method to `E2ETestWorkspace`
 - Integrates command execution with snapshot testing
 - Applies normalization automatically using `Normalizer::new()`
@@ -67,6 +74,7 @@ Successfully implemented Test Workspace Integration by extending the existing `E
 - Delegates to `insta::assert_snapshot!` for comparison
 
 **API Design**:
+
 ```rust
 pub fn assert_command_snapshot(&self, name: &str, args: &[&str]) {
     let output = self.run_command(args);
@@ -82,6 +90,7 @@ pub fn assert_command_snapshot(&self, name: &str, args: &[&str]) {
 ```
 
 **Benefits**:
+
 - Single method call for complete snapshot testing
 - Automatic normalization of volatile data
 - Clear, readable snapshot format
@@ -126,18 +135,21 @@ pub fn assert_command_snapshot(&self, name: &str, args: &[&str]) {
 
 ## Files Modified/Created
 
-### Created Files:
+### Created Files
+
 1. `automation/tests/common/mod.rs` - Common test utilities module
 2. `automation/tests/workspace_extension_test.rs` - Integration tests
 3. `.kiro/specs/regression-testing-system/context/research-e2e-workspace-extension.md` - Research document
 4. `.kiro/specs/regression-testing-system/context/task-4-implementation-summary.md` - This summary
 
-### Modified Files:
+### Modified Files
+
 1. `automation/tests/end_to_end_workflows_test.rs` - Updated to use common module
 
 ## Requirements Satisfied
 
 ### Requirement 8: Isolated Test Execution ✅
+
 - Each test runs in unique temporary workspace
 - CLI executes with test workspace as working directory
 - Test workspaces cleaned up automatically (via TempDir)
@@ -145,6 +157,7 @@ pub fn assert_command_snapshot(&self, name: &str, args: &[&str]) {
 - Tests prevented from accessing files outside workspace
 
 ### Requirement 9: Real CLI Execution ✅
+
 - Executes compiled `wst` binary (via `cargo_bin`)
 - Uses real input files and datasets
 - Captures actual exit codes
@@ -156,6 +169,7 @@ pub fn assert_command_snapshot(&self, name: &str, args: &[&str]) {
 ### Component 4: Test Workspace Integration ✅
 
 All design specifications implemented:
+
 - ✅ Extended `E2ETestWorkspace` with snapshot capabilities
 - ✅ Implemented `run_command()` method
 - ✅ Implemented `assert_command_snapshot()` method
@@ -166,12 +180,14 @@ All design specifications implemented:
 
 ## Integration Points
 
-### With Previous Tasks:
+### With Previous Tasks
+
 - **Task 1**: Uses `insta::assert_snapshot!` macro
 - **Task 2**: Uses `CommandOutput` struct pattern
 - **Task 3**: Integrates `Normalizer` for automatic normalization
 
-### With Existing Code:
+### With Existing Code
+
 - **E2ETestWorkspace**: Extended existing test helper
 - **assert_cmd**: Used for CLI binary execution
 - **tempfile**: Used for temporary workspace creation
@@ -207,6 +223,7 @@ fn test_scaffold_command() {
 ## Next Steps
 
 Task 5 will convert initial tests to use the new snapshot testing infrastructure:
+
 - Convert simple CLI output tests
 - Convert tests with normalization
 - Document conversion process

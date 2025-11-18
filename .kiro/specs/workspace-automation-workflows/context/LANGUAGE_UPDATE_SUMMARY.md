@@ -9,13 +9,16 @@ Updated all specification documents (requirements.md, design.md, tasks.md) to re
 ### 1. tasks.md Updates
 
 #### Task 1.0 Research Step
+
 **Changed from:**
+
 - "Research best practices for TypeScript project structure and interface design"
 - Research TypeScript project organization patterns
 - Research interface design best practices
 - Research extensibility patterns (abstract classes, mixins, composition)
 
 **Changed to:**
+
 - "Research best practices for Rust project structure and trait design"
 - Research Rust module system and organization patterns
 - Research Rust trait design best practices
@@ -23,53 +26,66 @@ Updated all specification documents (requirements.md, design.md, tasks.md) to re
 - Research error handling patterns (Result, anyhow, thiserror)
 
 #### Task 1 Implementation Steps
+
 **Changed from:**
+
 - Create directory structure for core modules (TypeScript)
 - Define TypeScript interfaces for all core types
 - Create base classes for extensibility
 
 **Changed to:**
+
 - Extend existing `src/` directory structure with core modules
 - Define Rust traits for all core abstractions
 - Create type definitions and error types for extensibility
 
 #### Task 1 Title
+
 **Changed from:** "Set up project structure and core interfaces"
 **Changed to:** "Set up project structure and core traits"
 
 #### Task 77.1 - Project Structure Standards
+
 **Changed from:** TypeScript/NestJS listed first
 **Changed to:** Rust/Axum listed first (as primary implementation language)
 
 #### Task 78.1 - Standards Loader
+
 **Changed from:** "Create WorkspaceStandardsLoader class in Rust"
 **Changed to:** "Create WorkspaceStandardsLoader struct in Rust"
 
 #### Implementation Instructions
+
 **Changed from:** "Click 'Start task' next to task 1.0 (Research best practices for TypeScript project structure)"
 **Changed to:** "Click 'Start task' next to task 1.0 (Research best practices for Rust project structure)"
 
 ### 2. design.md Updates
 
 #### Overview Section
+
 **Added:** Implementation language clarification:
 > **Implementation Language**: AutoHelper is implemented in **Rust** for performance, safety, and cross-platform compatibility. The existing `wst` CLI tool provides the foundation (CLI framework, MCP server, file system utilities, project discovery). AutoHelper extends this with core abstractions (traits, types, error handling) and advanced features (metadata management, governance, learning).
 
 #### Project Creation Flow Example
+
 **Changed from:**
+
 ```
 ? Technology stack: (typescript / python / go / rust) typescript
 ? Framework: (nestjs / fastapi / gin / axum) nestjs
 ```
 
 **Changed to:**
+
 ```
 ? Technology stack: (rust / typescript / python / go) rust
 ? Framework: (axum / nestjs / fastapi / gin) axum
 ```
 
 #### Technology Stack JSON Example
+
 **Changed from:**
+
 ```json
 "technology_stack": {
   "language": "typescript",
@@ -79,6 +95,7 @@ Updated all specification documents (requirements.md, design.md, tasks.md) to re
 ```
 
 **Changed to:**
+
 ```json
 "technology_stack": {
   "language": "rust",
@@ -211,6 +228,6 @@ All changes have been verified:
 - **Existing Rust Project**: `/automation/` - wst CLI tool
 - **Rust Code Quality**: `.kiro/steering/rust-code-quality.md`
 - **Language Correction Analysis**: `.kiro/specs/workspace-automation-workflows/context/LANGUAGE_CORRECTION_ANALYSIS.md`
-- **Rust Documentation**: https://doc.rust-lang.org/
-- **Tokio Async Runtime**: https://tokio.rs/
-- **Serde Serialization**: https://serde.rs/
+- **Rust Documentation**: <https://doc.rust-lang.org/>
+- **Tokio Async Runtime**: <https://tokio.rs/>
+- **Serde Serialization**: <https://serde.rs/>

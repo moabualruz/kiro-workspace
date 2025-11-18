@@ -19,21 +19,25 @@ This guide provides step-by-step instructions for converting existing assertion-
 ### Benefits
 
 **Comprehensive Coverage**:
+
 - Captures complete output automatically
 - Detects unexpected changes
 - No need to write explicit assertions for every field
 
 **Easier Maintenance**:
+
 - Less code to write and maintain
 - Visual diffs make changes easy to review
 - Approval workflow is faster than updating assertions
 
 **Better Change Detection**:
+
 - Catches formatting changes
 - Detects new warnings or messages
 - Identifies whitespace changes
 
 **Improved Review Process**:
+
 - `cargo insta review` provides visual diffs
 - Easy to approve or reject changes
 - Clear audit trail of what changed
@@ -41,6 +45,7 @@ This guide provides step-by-step instructions for converting existing assertion-
 ### When to Use Snapshot Testing
 
 **Good Candidates**:
+
 - ✅ CLI output verification
 - ✅ File content verification
 - ✅ Structured output (JSON, YAML)
@@ -49,6 +54,7 @@ This guide provides step-by-step instructions for converting existing assertion-
 - ✅ Directory structures
 
 **Not Recommended**:
+
 - ❌ Tests with truly random output
 - ❌ Performance benchmarks
 - ❌ Tests requiring specific assertions (use both)
@@ -59,11 +65,13 @@ This guide provides step-by-step instructions for converting existing assertion-
 ### Prerequisites
 
 1. **Install cargo-insta**:
+
    ```bash
    cargo install cargo-insta
    ```
 
 2. **Verify snapshot infrastructure**:
+
    ```bash
    cargo test --test workspace_extension_test
    ```
@@ -78,6 +86,7 @@ This guide provides step-by-step instructions for converting existing assertion-
 ### Project Setup
 
 Ensure your project has:
+
 - `insta` dependency in `Cargo.toml`
 - `tests/snapshots/` directory (created automatically)
 - `E2ETestWorkspace` with snapshot extensions
@@ -89,11 +98,13 @@ Ensure your project has:
 #### Step 1: Identify Test to Convert
 
 Choose a test that:
+
 - Has predictable output
 - Is relatively simple
 - Doesn't have complex state management
 
 **Example**:
+
 ```rust
 // Good candidate
 #[test]
@@ -113,6 +124,7 @@ fn test_complex_workflow_with_state() {
 #### Step 2: Understand What the Test Validates
 
 Document:
+
 - What command is being tested
 - What output is expected
 - What edge cases are covered
@@ -121,6 +133,7 @@ Document:
 #### Step 3: Write the Snapshot Test
 
 **Before**:
+
 ```rust
 #[test]
 fn test_version_output() {
@@ -132,6 +145,7 @@ fn test_version_output() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_version_output() {
@@ -142,6 +156,7 @@ fn test_version_output() {
 ```
 
 **Key Changes**:
+
 - Create `E2ETestWorkspace` instance
 - Call `init()` to set up workspace
 - Replace all assertions with single `assert_command_snapshot()` call
@@ -154,6 +169,7 @@ cargo test test_version_output
 ```
 
 **Expected Output**:
+
 ```
 ---- test_version_output stdout ----
 No snapshot found for 'version_output'.
@@ -170,11 +186,13 @@ cargo insta review
 ```
 
 **Interactive Review**:
+
 - Shows the captured output
 - Displays exit code, stdout, stderr
 - Allows you to approve or reject
 
 **What to Check**:
+
 - Exit code is correct
 - Output matches expectations
 - Normalization was applied correctly
@@ -183,11 +201,13 @@ cargo insta review
 #### Step 6: Approve the Snapshot
 
 In the review interface:
+
 - Press `a` to approve
 - Press `r` to reject
 - Press `s` to skip
 
 **After Approval**:
+
 - Snapshot file created in `tests/snapshots/`
 - File named: `<module_name>__<test_name>.snap`
 
@@ -198,6 +218,7 @@ cargo test test_version_output
 ```
 
 **Expected Output**:
+
 ```
 test test_version_output ... ok
 ```
@@ -215,6 +236,7 @@ git commit -m "Convert test_version_output to snapshot testing"
 #### Step 9: Remove Old Test (Optional)
 
 Once the new test is verified:
+
 - Remove the old assertion-based test
 - Or keep both temporarily for comparison
 
@@ -227,6 +249,7 @@ Start with simple tests, gradually move to more complex ones.
 ### Pattern 1: Simple CLI Output
 
 **Before**:
+
 ```rust
 #[test]
 fn test_help_output() {
@@ -238,6 +261,7 @@ fn test_help_output() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_help_output() {
@@ -250,6 +274,7 @@ fn test_help_output() {
 ### Pattern 2: Command with Arguments
 
 **Before**:
+
 ```rust
 #[test]
 fn test_list_command() {
@@ -260,6 +285,7 @@ fn test_list_command() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_list_command() {
@@ -273,6 +299,7 @@ fn test_list_command() {
 ### Pattern 3: Error Output
 
 **Before**:
+
 ```rust
 #[test]
 fn test_invalid_command() {
@@ -283,6 +310,7 @@ fn test_invalid_command() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_invalid_command() {
@@ -295,6 +323,7 @@ fn test_invalid_command() {
 ### Pattern 4: Multiple Assertions
 
 **Before**:
+
 ```rust
 #[test]
 fn test_init_command() {
@@ -307,6 +336,7 @@ fn test_init_command() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_init_command() {
@@ -319,6 +349,7 @@ fn test_init_command() {
 ### Pattern 5: File Existence Check
 
 **Before**:
+
 ```rust
 #[test]
 fn test_generate_file() {
@@ -329,6 +360,7 @@ fn test_generate_file() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_generate_file() {
@@ -350,12 +382,14 @@ The snapshot system automatically normalizes volatile data:
 #### 1. ISO 8601 Timestamps
 
 **Input**:
+
 ```
 Created at 2024-11-18T10:30:00Z
 Updated: 2024-11-18T10:30:00.123Z
 ```
 
 **Output**:
+
 ```
 Created at [timestamp]
 Updated: [timestamp]
@@ -366,12 +400,14 @@ Updated: [timestamp]
 #### 2. UUIDs
 
 **Input**:
+
 ```
 ID: 550e8400-e29b-41d4-a716-446655440000
 Request ID: a1b2c3d4-e5f6-7890-abcd-ef1234567890
 ```
 
 **Output**:
+
 ```
 ID: [uuid]
 Request ID: [uuid]
@@ -382,12 +418,14 @@ Request ID: [uuid]
 #### 3. Unix Home Paths
 
 **Input**:
+
 ```
 /home/username/project/file.txt
 /Users/username/workspace/src/main.rs
 ```
 
 **Output**:
+
 ```
 [home]/project/file.txt
 [home]/workspace/src/main.rs
@@ -398,11 +436,13 @@ Request ID: [uuid]
 #### 4. Windows Home Paths
 
 **Input**:
+
 ```
 C:\Users\username\project\file.txt
 ```
 
 **Output**:
+
 ```
 [home]\project\file.txt
 ```
@@ -412,12 +452,14 @@ C:\Users\username\project\file.txt
 #### 5. Temp Directories
 
 **Input**:
+
 ```
 /tmp/rust_temp_abc123
 /tmp/test_workspace_xyz789
 ```
 
 **Output**:
+
 ```
 [temp]
 [temp]
@@ -468,6 +510,7 @@ workspace.assert_command_snapshot_with_normalizer(
 **Cause**: First time running the test
 
 **Solution**:
+
 1. Run `cargo insta review`
 2. Review and approve the snapshot
 3. Re-run the test
@@ -477,6 +520,7 @@ workspace.assert_command_snapshot_with_normalizer(
 **Cause**: Output changed since snapshot was created
 
 **Solution**:
+
 1. Run `cargo insta review` to see the diff
 2. If change is intentional: approve
 3. If change is a bug: fix the code
@@ -487,6 +531,7 @@ workspace.assert_command_snapshot_with_normalizer(
 **Cause**: Timestamp format doesn't match regex
 
 **Solution**:
+
 - Check timestamp format (must be ISO 8601)
 - Verify format: `YYYY-MM-DDTHH:MM:SSZ`
 - Add custom normalization rule if needed
@@ -496,6 +541,7 @@ workspace.assert_command_snapshot_with_normalizer(
 **Cause**: UUID format doesn't match regex
 
 **Solution**:
+
 - Check UUID format (must be lowercase with hyphens)
 - Format: `8-4-4-4-12` hex digits
 - Add custom rule for uppercase UUIDs if needed
@@ -505,6 +551,7 @@ workspace.assert_command_snapshot_with_normalizer(
 **Cause**: Path doesn't start with expected prefix
 
 **Solution**:
+
 - Check if path starts with `/home/` or `C:\Users\`
 - Verify path separator (`/` vs `\`)
 - Add custom rule for other path patterns
@@ -514,6 +561,7 @@ workspace.assert_command_snapshot_with_normalizer(
 **Cause**: Normalization didn't catch sensitive data
 
 **Solution**:
+
 1. **DO NOT** approve the snapshot
 2. Add normalization rule for sensitive data
 3. Re-run test to regenerate snapshot
@@ -521,6 +569,7 @@ workspace.assert_command_snapshot_with_normalizer(
 5. Then approve
 
 **Example**:
+
 ```rust
 // Add security-focused normalization
 normalizer.add_rule(
@@ -535,6 +584,7 @@ normalizer.add_rule(
 **Cause**: Output contains non-deterministic data
 
 **Solution**:
+
 1. Identify the volatile data
 2. Add normalization rule
 3. If data is truly random, consider mocking
@@ -545,6 +595,7 @@ normalizer.add_rule(
 **Cause**: Forgot to commit snapshot file
 
 **Solution**:
+
 ```bash
 git add tests/snapshots/*.snap
 git commit -m "Add missing snapshot files"
@@ -557,6 +608,7 @@ git commit -m "Add missing snapshot files"
 **Cause**: Multiple developers changed same test
 
 **Solution**:
+
 1. Delete the snapshot file
 2. Run the test to regenerate
 3. Review and approve
@@ -643,12 +695,14 @@ mod version_tests {
 **Goal**: Convert 2-3 simple tests
 
 **Tasks**:
+
 - ✅ Set up snapshot infrastructure
 - ✅ Create example conversions
 - ✅ Document conversion process
 - ⏳ Convert simple CLI tests
 
 **Success Criteria**:
+
 - Tests run with snapshots
 - `cargo insta review` works
 - Team understands workflow
@@ -658,11 +712,13 @@ mod version_tests {
 **Goal**: Convert tests with file generation
 
 **Tasks**:
+
 - Implement file snapshots
 - Convert file generation tests
 - Add file format validation
 
 **Success Criteria**:
+
 - File snapshots work
 - Directory structure captured
 - Validation catches errors
@@ -672,12 +728,14 @@ mod version_tests {
 **Goal**: Convert all remaining tests
 
 **Tasks**:
+
 - Convert integration tests
 - Convert end-to-end tests
 - Convert generator tests
 - Remove obsolete helpers
 
 **Success Criteria**:
+
 - 100% test migration
 - All tests passing
 - Documentation complete
@@ -687,6 +745,7 @@ mod version_tests {
 ### Example 1: Simple Conversion
 
 **Before**:
+
 ```rust
 #[test]
 fn test_version() {
@@ -697,6 +756,7 @@ fn test_version() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_version() {
@@ -707,6 +767,7 @@ fn test_version() {
 ```
 
 **Snapshot** (`tests/snapshots/examples__version.snap`):
+
 ```yaml
 ---
 source: tests/snapshot_conversion_examples.rs
@@ -723,6 +784,7 @@ wst 1.0.0
 ### Example 2: With Normalization
 
 **Before**:
+
 ```rust
 #[test]
 fn test_create_project() {
@@ -734,6 +796,7 @@ fn test_create_project() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_create_project() {
@@ -744,6 +807,7 @@ fn test_create_project() {
 ```
 
 **Snapshot**:
+
 ```yaml
 ---
 source: tests/snapshot_conversion_examples.rs
@@ -764,6 +828,7 @@ Exit Code: 0
 ### Example 3: Error Handling
 
 **Before**:
+
 ```rust
 #[test]
 fn test_invalid_name() {
@@ -775,6 +840,7 @@ fn test_invalid_name() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_invalid_name() {
@@ -785,6 +851,7 @@ fn test_invalid_name() {
 ```
 
 **Snapshot**:
+
 ```yaml
 ---
 source: tests/snapshot_conversion_examples.rs
@@ -803,6 +870,7 @@ error: Project name cannot be empty
 ## Summary
 
 Snapshot testing provides:
+
 - ✅ Comprehensive output capture
 - ✅ Easier maintenance
 - ✅ Better change detection
@@ -811,12 +879,14 @@ Snapshot testing provides:
 - ✅ Visual diffs
 
 Follow this guide to:
+
 1. Convert tests gradually
 2. Review snapshots carefully
 3. Use normalization effectively
 4. Maintain test quality
 
 For questions or issues, refer to:
+
 - Design document: `.kiro/specs/regression-testing-system/design.md`
 - Requirements: `.kiro/specs/regression-testing-system/requirements.md`
 - Examples: `automation/tests/snapshot_conversion_examples.rs`

@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Design Section 38: Historical Snapshots and Error Recovery
+
 - Snapshot creation before destructive operations
 - Snapshot storage and versioning
 - Rollback capability design
@@ -10,12 +11,14 @@
 - Atomic operations with transaction support
 
 ### Design Section 18: Backup and Recovery
+
 - Backup and recovery strategies
 - Snapshot storage approaches
 - Versioning strategies for snapshots
 - Recovery procedures
 
 ### Design Section 29: Workspace Reproducibility
+
 - Deterministic operations
 - Replay capability through transaction log
 - Snapshot and restore support
@@ -24,9 +27,11 @@
 ## Requirements Reviewed
 
 ### Requirement 60: Historical Snapshots and Rollback
+
 **User Story**: As a developer, I want to save and restore project snapshots.
 
 **Acceptance Criteria**:
+
 1. THE Workspace_System SHALL capture Project state in snapshots
 2. THE Workspace_System SHALL create snapshots before destructive operations
 3. THE Workspace_System SHALL provide rollback capability
@@ -34,9 +39,11 @@
 5. THE Audit_Trail SHALL create audit trail for rollback operations
 
 ### Requirement 84: Backup, Restore, and Disaster Recovery
+
 **User Story**: As a workspace administrator, I want comprehensive backup and recovery capabilities.
 
 **Acceptance Criteria**:
+
 1. THE Workspace_System SHALL define workspace backup policy
 2. THE Workspace_System SHALL back up Templates and Boilerplates
 3. THE Workspace_System SHALL back up Metadata and Specs
@@ -45,9 +52,11 @@
 6. THE Workspace_System SHALL document disaster recovery procedures
 
 ### Requirement 70: Research-First Implementation
+
 **User Story**: As a development team, I want implementations based on current best practices.
 
 **Acceptance Criteria**:
+
 1. THE Developer SHALL research best practices before implementation
 2. THE Workspace_System SHALL document research findings
 3. THE AI_Component SHALL use research to inform design decisions
@@ -59,6 +68,7 @@
 ### 1. Snapshot Storage Patterns
 
 **Finding**: Industry best practices for snapshot storage include:
+
 - **Immutable snapshots**: Once created, snapshots should not be modified
 - **Content-addressable storage**: Use content hashes as identifiers for deduplication
 - **Hierarchical storage**: Store snapshots in date-based directories for easy archival
@@ -66,7 +76,8 @@
 
 **Source**: Git snapshot model, Docker image layers, Kubernetes etcd snapshots
 
-**Application**: 
+**Application**:
+
 - Implement immutable snapshot storage in `.kiro/snapshots/`
 - Use content hashing for deduplication
 - Organize by date: `.kiro/snapshots/YYYY-MM-DD/`
@@ -75,6 +86,7 @@
 ### 2. Snapshot Versioning Strategies
 
 **Finding**: Effective versioning approaches:
+
 - **Semantic versioning for snapshots**: Major.Minor.Patch format
 - **Snapshot chains**: Link snapshots to show progression
 - **Retention policies**: Keep recent snapshots, archive older ones
@@ -83,6 +95,7 @@
 **Source**: Terraform state versioning, Kubernetes backup strategies, database backup versioning
 
 **Application**:
+
 - Implement snapshot versioning with timestamp and sequence number
 - Create snapshot chains to show operation progression
 - Implement retention policies (keep last N snapshots, archive older)
@@ -91,6 +104,7 @@
 ### 3. Rollback Capability Design
 
 **Finding**: Safe rollback requires:
+
 - **Pre-rollback validation**: Verify snapshot integrity before rollback
 - **Dry-run capability**: Preview changes before applying rollback
 - **Atomic rollback**: All-or-nothing rollback to prevent partial states
@@ -99,6 +113,7 @@
 **Source**: Database transaction rollback, Git reset/revert, Kubernetes rollout undo
 
 **Application**:
+
 - Implement snapshot validation before rollback
 - Create rollback preview showing what will be restored
 - Use atomic operations for rollback (all files or none)
@@ -107,6 +122,7 @@
 ### 4. Rollback Validation Approaches
 
 **Finding**: Validation strategies:
+
 - **Snapshot integrity checks**: Verify snapshot files are readable and complete
 - **Metadata consistency checks**: Verify metadata in snapshot is valid
 - **File hash verification**: Verify file contents match stored hashes
@@ -115,6 +131,7 @@
 **Source**: Backup verification tools, database recovery testing, filesystem integrity checks
 
 **Application**:
+
 - Implement snapshot integrity validation
 - Check metadata schema compliance
 - Verify file hashes before restoration
@@ -123,6 +140,7 @@
 ### 5. Snapshot Storage Strategies
 
 **Finding**: Storage considerations:
+
 - **Compression**: Compress snapshots to reduce storage
 - **Deduplication**: Share common files between snapshots
 - **Incremental snapshots**: Store only changes from previous snapshot
@@ -131,6 +149,7 @@
 **Source**: Backup software (Bacula, Veeam), cloud storage strategies, Git pack files
 
 **Application**:
+
 - Implement optional compression for snapshots
 - Use content hashing for deduplication
 - Consider incremental snapshots for large projects
@@ -139,6 +158,7 @@
 ### 6. Snapshot Metadata Structure
 
 **Finding**: Effective metadata includes:
+
 - **Snapshot ID**: Unique identifier (UUID or content hash)
 - **Timestamp**: When snapshot was created
 - **Project**: Which project the snapshot is for
@@ -151,6 +171,7 @@
 **Source**: Git commit objects, Docker image manifests, Kubernetes etcd snapshots
 
 **Application**:
+
 - Implement comprehensive snapshot metadata
 - Store metadata in JSON format
 - Create snapshot chains for operation progression
@@ -254,12 +275,12 @@
 
 ## Sources
 
-1. **Git Documentation**: https://git-scm.com/book/en/v2/Git-Internals-Git-Objects
-2. **Docker Image Layers**: https://docs.docker.com/storage/storagedriver/
-3. **Kubernetes Backup**: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
-4. **Terraform State**: https://www.terraform.io/language/state
-5. **Database Backup Best Practices**: https://www.postgresql.org/docs/current/backup.html
-6. **Backup Software Design**: https://www.bacula.org/
+1. **Git Documentation**: <https://git-scm.com/book/en/v2/Git-Internals-Git-Objects>
+2. **Docker Image Layers**: <https://docs.docker.com/storage/storagedriver/>
+3. **Kubernetes Backup**: <https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/>
+4. **Terraform State**: <https://www.terraform.io/language/state>
+5. **Database Backup Best Practices**: <https://www.postgresql.org/docs/current/backup.html>
+6. **Backup Software Design**: <https://www.bacula.org/>
 
 ## Next Steps
 

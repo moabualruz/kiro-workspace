@@ -255,10 +255,10 @@ For supporting 100+ projects with 10,000+ entities:
 
 ## Sources
 
-1. OpenTelemetry Documentation - https://opentelemetry.io/
-2. IBM Observability Pillars - https://www.ibm.com/think/insights/observability-pillars
-3. Google Cloud Monitoring - https://docs.cloud.google.com/monitoring/
-4. AWS Well-Architected Framework - https://docs.aws.amazon.com/wellarchitected/
-5. GDPR Compliance Guides - https://gdprlocal.com/
-6. InfluxData Time Series - https://www.influxdata.com/
-7. OpenTelemetry Best Practices - https://opentelemetry.io/docs/
+1. OpenTelemetry Documentation - <https://opentelemetry.io/>
+2. IBM Observability Pillars - <https://www.ibm.com/think/insights/observability-pillars>
+3. Google Cloud Monitoring - <https://docs.cloud.google.com/monitoring/>
+4. AWS Well-Architected Framework - <https://docs.aws.amazon.com/wellarchitected/>
+5. GDPR Compliance Guides - <https://gdprlocal.com/>
+6. InfluxData Time Series - <https://www.influxdata.com/>
+7. OpenTelemetry Best Practices - <https://opentelemetry.io/docs/>

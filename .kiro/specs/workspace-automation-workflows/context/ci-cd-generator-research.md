@@ -34,6 +34,7 @@
 #### Multi-Stage Pipeline Architecture
 
 **Standard Pipeline Stages**:
+
 - **Build**: Compile code, run linters, type checking
 - **Test**: Run unit tests, integration tests, coverage analysis
 - **Security**: SAST scanning, dependency checking, vulnerability scanning
@@ -43,6 +44,7 @@
 - **Monitoring**: Verify deployment health and metrics
 
 **Key Principles**:
+
 - Build once, deploy everywhere (artifact reuse)
 - Fail fast (early validation)
 - Parallel execution where possible
@@ -52,6 +54,7 @@
 #### Platform-Specific Patterns
 
 **GitHub Actions**:
+
 - Workflow files in `.github/workflows/`
 - YAML-based configuration
 - Matrix builds for multiple environments
@@ -59,6 +62,7 @@
 - Reusable workflows for DRY principle
 
 **GitLab CI/CD**:
+
 - `.gitlab-ci.yml` configuration
 - Stages with dependencies
 - Artifacts and caching
@@ -66,6 +70,7 @@
 - Manual approval jobs
 
 **Jenkins**:
+
 - Declarative or scripted pipelines
 - Groovy-based configuration
 - Plugin ecosystem
@@ -73,6 +78,7 @@
 - Webhook triggers
 
 **Azure Pipelines**:
+
 - YAML-based pipeline definitions
 - Multi-stage pipelines
 - Environments with approvals
@@ -82,6 +88,7 @@
 #### Generation Strategy
 
 **Template-Based Approach** (Recommended):
+
 - Define pipeline templates for each platform
 - Parameterize based on project metadata
 - Support language/framework-specific stages
@@ -89,6 +96,7 @@
 - Validate generated pipelines
 
 **Configuration-Driven Approach**:
+
 - Store pipeline configuration in project metadata
 - Generate platform-specific files from metadata
 - Ensure consistency across platforms
@@ -99,6 +107,7 @@
 #### Kubernetes Manifests
 
 **Manifest Types**:
+
 - **Deployment**: Application deployment configuration
 - **Service**: Network exposure and load balancing
 - **ConfigMap**: Configuration data
@@ -108,6 +117,7 @@
 - **HorizontalPodAutoscaler**: Auto-scaling configuration
 
 **Generation Approach**:
+
 - Generate from project metadata (image, ports, resources)
 - Apply workspace rules (resource limits, security policies)
 - Support multiple replicas and resource requests
@@ -115,6 +125,7 @@
 - Generate service discovery configuration
 
 **Tools for Generation**:
+
 - **Helm**: Template-based Kubernetes package manager
 - **Kustomize**: Kubernetes native configuration management
 - **Kompose**: Convert Docker Compose to Kubernetes manifests
@@ -123,12 +134,14 @@
 #### Docker Compose
 
 **Use Cases**:
+
 - Local development environments
 - Simple deployments
 - Multi-container applications
 - Service orchestration
 
 **Generation Approach**:
+
 - Generate from project metadata
 - Define services, networks, volumes
 - Support environment variables
@@ -138,6 +151,7 @@
 #### Terraform
 
 **Infrastructure as Code**:
+
 - Define cloud infrastructure declaratively
 - Support multiple cloud providers (AWS, Azure, GCP)
 - Manage state and dependencies
@@ -145,6 +159,7 @@
 - Support modular configurations
 
 **Generation Approach**:
+
 - Generate Terraform modules from project metadata
 - Support cloud provider selection
 - Include networking, storage, compute resources
@@ -154,12 +169,14 @@
 #### Ansible
 
 **Configuration Management**:
+
 - Agentless automation
 - Playbook-based orchestration
 - Idempotent operations
 - Support for multiple platforms
 
 **Generation Approach**:
+
 - Generate playbooks from deployment requirements
 - Support role-based organization
 - Include error handling and retries
@@ -170,23 +187,27 @@
 #### Monitoring Stack Components
 
 **Metrics Collection**:
+
 - **Prometheus**: Time-series metrics database
 - **Grafana**: Metrics visualization and dashboarding
 - **Telegraf**: Metrics collection agent
 - **StatsD**: Lightweight metrics protocol
 
 **Logging Stack**:
+
 - **ELK Stack**: Elasticsearch, Logstash, Kibana
 - **Grafana Loki**: Log aggregation system
 - **Fluent Bit**: Lightweight log processor
 - **Filebeat**: Log shipper
 
 **Tracing**:
+
 - **Jaeger**: Distributed tracing
 - **Tempo**: Grafana's tracing backend
 - **OpenTelemetry**: Standardized instrumentation
 
 **Alerting**:
+
 - **AlertManager**: Alert routing and grouping
 - **PagerDuty**: Incident management
 - **Slack**: Notification delivery
@@ -194,24 +215,28 @@
 #### Generation Strategy
 
 **Prometheus Configuration**:
+
 - Generate `prometheus.yml` with scrape configs
 - Define service discovery (Kubernetes, Consul, etc.)
 - Configure retention policies
 - Define alert rules
 
 **Grafana Dashboards**:
+
 - Generate dashboard JSON from project metadata
 - Define panels for key metrics
 - Configure data sources
 - Support templating and variables
 
 **Logging Configuration**:
+
 - Generate Filebeat/Fluent Bit configs
 - Define log parsing rules
 - Configure output destinations
 - Support multi-environment logging
 
 **Alert Rules**:
+
 - Generate alert rules from SLO requirements
 - Define thresholds and conditions
 - Configure notification channels
@@ -220,11 +245,13 @@
 #### Observability Best Practices
 
 **Three Pillars of Observability**:
+
 1. **Metrics**: Quantitative measurements (CPU, memory, requests)
 2. **Logs**: Detailed event records
 3. **Traces**: Request flow through system
 
 **Key Metrics to Monitor**:
+
 - Request rate (requests per second)
 - Error rate (percentage of failed requests)
 - Latency (response time percentiles)
@@ -232,6 +259,7 @@
 - Business metrics (conversions, revenue)
 
 **Alerting Strategy**:
+
 - Alert on symptoms, not causes
 - Use SLO-based alerting
 - Avoid alert fatigue
@@ -283,22 +311,26 @@
 #### Supported Platforms
 
 **Cloud Platforms**:
+
 - AWS (ECS, EKS, Lambda)
 - Azure (AKS, App Service, Functions)
 - Google Cloud (GKE, Cloud Run, Cloud Functions)
 - DigitalOcean (App Platform, Kubernetes)
 
 **Container Orchestration**:
+
 - Kubernetes (most common)
 - Docker Swarm
 - Nomad
 
 **Serverless**:
+
 - AWS Lambda
 - Azure Functions
 - Google Cloud Functions
 
 **Traditional**:
+
 - Virtual Machines
 - Bare Metal
 - On-Premises
@@ -518,11 +550,11 @@ project/
 
 ## Sources
 
-- CI/CD Best Practices: https://launchdarkly.com/blog/cicd-best-practices-devops/
-- Kubernetes Deployment: https://spacelift.io/blog/terraform-kubernetes-deployment
-- Observability Stack: https://medium.com/@venkat65534/full-stack-observability-with-grafana-prometheus-loki-tempo-and-opentelemetry-90839113d17d
-- Prometheus Guide: https://last9.io/blog/elk-vs-grafana-vs-prometheus/
-- Docker Compose to Kubernetes: https://dev.to/zenika/kubernetes-from-your-docker-compose-file-to-a-cluster-with-kompose-1gn0
+- CI/CD Best Practices: <https://launchdarkly.com/blog/cicd-best-practices-devops/>
+- Kubernetes Deployment: <https://spacelift.io/blog/terraform-kubernetes-deployment>
+- Observability Stack: <https://medium.com/@venkat65534/full-stack-observability-with-grafana-prometheus-loki-tempo-and-opentelemetry-90839113d17d>
+- Prometheus Guide: <https://last9.io/blog/elk-vs-grafana-vs-prometheus/>
+- Docker Compose to Kubernetes: <https://dev.to/zenika/kubernetes-from-your-docker-compose-file-to-a-cluster-with-kompose-1gn0>
 
 ## Next Steps
 

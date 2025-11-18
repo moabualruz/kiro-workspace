@@ -49,10 +49,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 2.1 Update configuration module for split-mode support
 
-
-
-
-
   - Add `split_mode: bool` field to DatasetConfig (default: false)
   - Add `split_mode: Option<bool>` field to PartialConfig
   - Update `merge_with_defaults()` to handle split_mode field
@@ -80,10 +76,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 5. Update DatasetEntry model for split-mode support
 
-
-
-
-
   - Add optional `dataset_category` field to DatasetEntry struct (Option<String>)
   - Use `#[serde(skip_serializing_if = "Option::is_none")]` to omit null values from JSON
   - Update DatasetEntry::new() to accept optional category parameter
@@ -91,10 +83,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
   - _Requirements: 14.6_
 
 - [x] 6. Implement dataset writer module with split-mode support
-
-
-
-
 
   - Create `writer.rs` with DatasetWriter struct accepting `output_dir` and `split_mode` parameters
   - Add `DatasetCategory` enum with variants: Shared, Planner, Coder
@@ -120,10 +108,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
   - _Requirements: 5.1, 5.2, 5.7, 5.8, 6.1, 6.2, 6.3, 6.4, 6.5, 7.1, 7.2, 7.3, 7.4, 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 16.1, 16.2, 16.3, 16.4, 16.5_
 
 - [x] 7. Implement command orchestration
-
-
-
-
 
   - Add public `run()` function to `dataset_builder/mod.rs` accepting target_dir, output_dir, config_file, split_mode, verbose arguments
   - Add CLI command definition to `main.rs` Commands enum:
@@ -151,10 +135,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 8. Add error handling and robustness
 
-
-
-
-
   - Define DatasetBuilderError enum with appropriate error types
   - Implement graceful file read error handling (skip and continue)
   - Implement graceful directory access error handling
@@ -165,10 +145,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 9. Add security constraints
 
-
-
-
-
   - Ensure no file execution or dynamic module loading
   - Disable symbolic link following in walkdir
   - Validate all paths are within workspace root
@@ -178,10 +154,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 10. Optimize for performance
 
-
-
-
-
   - Use buffered writing for JSONL output
   - Implement streaming file processing (one at a time)
   - Cache normalized paths where beneficial
@@ -190,10 +162,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
   - _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5_
 
 - [x] 11. Add CLI options and help text
-
-
-
-
 
   - Add optional positional `[TARGET_DIR]` argument for specifying directory to scan
   - Add `--output-dir` option for custom output location
@@ -211,12 +179,7 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 12. Write unit tests
 
-
-
-
-
   - [x] 12.1 Test configuration default values and path matching
-
 
     - Test default allowlist/blocklist values
     - Test default extension filtering
@@ -229,7 +192,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 11.10, 11.11, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
   - [x] 12.2 Test file classification logic
-
 
     - Test each classification rule (boilerplate, best_practice, etc.)
     - Test unknown file detection
@@ -258,12 +220,7 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
 
 - [x] 13. Write integration tests
 
-
-
-
-
   - [x] 13.1 Create test fixtures
-
 
     - Create temporary workspace structure with sample files
     - Include allowlisted directories (boilerplates/, best-practices/)
@@ -320,10 +277,6 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results.log
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6_
 
 - [x] 14. Add documentation
-
-
-
-
 
   - Add module-level documentation for each file
   - Add function documentation with examples

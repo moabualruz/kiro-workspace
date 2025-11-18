@@ -19,18 +19,21 @@
 ### 1. Approval Workflow Patterns
 
 **Multi-Stage Approval Workflows**
+
 - Approval workflows typically have multiple stages: request → review → decision → execution
 - Each stage can have different actors (proposer, reviewer, approver)
 - Decisions should be auditable with rationale and timestamp
 - Workflows should support conditional approvals based on impact/risk
 
 **Decision Handling Strategies**
+
 - Approval decisions: Approve, Reject, Request Changes, Defer
 - Each decision should have rationale and optional comments
 - Decisions should be reversible (with audit trail) for low-risk items
 - High-risk decisions may require multi-role approval
 
 **Approval Request Presentation**
+
 - Proposals should be presented with clear summary and impact analysis
 - Presentation should include: what's changing, why, impact, risk, benefits
 - Should support different presentation formats (CLI, API, IDE)
@@ -39,6 +42,7 @@
 ### 2. Learning Proposal Lifecycle
 
 **Proposal States**
+
 - Proposed: Initial state after detection
 - Under Review: Being reviewed by developers
 - Approved: Approved by required roles
@@ -48,6 +52,7 @@
 - Rolled Back: Reverted due to issues
 
 **Approval Checkpoints**
+
 - Confidence threshold check (>= 0.7 for approval readiness)
 - Risk assessment review (high-risk requires multi-role approval)
 - Impact analysis review (scope and affected projects)
@@ -56,6 +61,7 @@
 ### 3. Decision Processing Patterns
 
 **Approval Decision Processing**
+
 - Validate decision is valid for current proposal state
 - Check if decision maker has required permissions
 - Record decision with timestamp, actor, and rationale
@@ -64,6 +70,7 @@
 - Notify relevant stakeholders
 
 **Conditional Approval Logic**
+
 - Low-risk proposals (confidence >= 0.8, scope < 0.3): Single approver
 - Medium-risk proposals (confidence 0.7-0.8, scope 0.3-0.7): Two approvers
 - High-risk proposals (confidence < 0.7, scope > 0.7): Three approvers + architect
@@ -72,6 +79,7 @@
 ### 4. Learning Result Application Strategies
 
 **Safe Application**
+
 - Create backup before applying changes
 - Apply changes in transaction (all-or-nothing)
 - Validate after application
@@ -79,12 +87,14 @@
 - Create audit trail entry
 
 **Monitoring After Application**
+
 - Track if applied changes cause issues
 - Monitor for regressions in new projects
 - Collect feedback from developers
 - Support rollback if issues detected
 
 **Feedback Collection**
+
 - Survey developers on effectiveness
 - Track metrics before/after application
 - Identify unintended consequences

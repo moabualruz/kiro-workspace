@@ -11,30 +11,35 @@
 ## Best Practices Researched
 
 ### 1. Command Aliasing Patterns
+
 - **Approach**: Support multiple command names that route to the same implementation
 - **Implementation**: CLI parser detects command name and shows deprecation warnings
 - **Benefit**: Existing scripts and workflows continue to work without modification
 - **Source**: Common practice in CLI tools (git, npm, cargo)
 
 ### 2. Deprecation Warning Patterns
+
 - **Approach**: Show warnings when legacy commands are used, with migration guidance
 - **Implementation**: Check command name at entry point, emit warning to stderr
 - **Benefit**: Guides users toward new command name without breaking existing usage
 - **Source**: Industry standard for tool migrations (Python 2→3, Node.js versions)
 
 ### 3. Configuration Migration Strategies
+
 - **Approach**: Detect legacy configuration, backup, convert, validate, and write new format
 - **Implementation**: Separate migration tool that can be run manually or automatically
 - **Benefit**: Preserves user configuration while updating to new format
 - **Source**: Database migration patterns, configuration management tools
 
 ### 4. Migration Detection
+
 - **Approach**: Track usage statistics to determine if migration is complete
 - **Implementation**: Log command usage with timestamps, analyze 30-day window
 - **Benefit**: Provides data-driven approach to deprecation timeline
 - **Source**: Analytics and telemetry patterns
 
 ### 5. Transition Phases
+
 - **Phase 1 (Months 1-3)**: Both commands work identically, no warnings
 - **Phase 2 (Months 4-6)**: `wst` shows deprecation warnings
 - **Phase 3 (Months 7-9)**: `wst` requires explicit flag to use
@@ -43,6 +48,7 @@
 - **Source**: Semantic versioning and deprecation policies
 
 ### 6. Breaking Changes Documentation
+
 - **Approach**: Create comprehensive migration guide with before/after examples
 - **Implementation**: MIGRATION.md file with step-by-step instructions
 - **Benefit**: Helps users understand what changed and how to adapt

@@ -7,6 +7,7 @@ The tasks.md file specifies **TypeScript** for task 1.0, but the existing `wst` 
 ## Evidence
 
 ### Existing Rust Project
+
 - **Location**: `/automation/`
 - **Build System**: Cargo (Rust package manager)
 - **Configuration**: `Cargo.toml` with Rust dependencies
@@ -15,6 +16,7 @@ The tasks.md file specifies **TypeScript** for task 1.0, but the existing `wst` 
 - **Status**: Fully functional with 6 commands implemented
 
 ### Rust Project Structure
+
 ```
 automation/
 ├── Cargo.toml                    # Rust configuration
@@ -40,6 +42,7 @@ automation/
 ```
 
 ### Key Rust Dependencies
+
 - **CLI**: `clap` (argument parsing)
 - **Async**: `tokio` (async runtime)
 - **Web**: `axum` (web framework for MCP server)
@@ -49,6 +52,7 @@ automation/
 - **Utilities**: `regex`, `chrono`, `sha1`
 
 ### Design Document Reference
+
 From `design.md`:
 > **Tool Location**: AutoHelper is implemented in the `/automation/` folder and evolves from the existing `wst` (Workspace Tools) CLI tool.
 
@@ -57,11 +61,13 @@ This clearly indicates AutoHelper should evolve from the existing Rust tool, not
 ## What Needs to Change
 
 ### 1. Task 1.0 Research Step
+
 **Current**: "Research best practices for **TypeScript** project structure and interface design"
 
 **Should Be**: "Research best practices for **Rust** project structure and module organization"
 
 **Changes**:
+
 - Replace TypeScript references with Rust
 - Research Rust module system (not TypeScript interfaces)
 - Research Rust trait system (equivalent to interfaces)
@@ -70,12 +76,15 @@ This clearly indicates AutoHelper should evolve from the existing Rust tool, not
 - Research Rust CLI best practices (already using clap)
 
 ### 2. Task 1 Implementation Steps
-**Current**: 
+
+**Current**:
+
 - Create directory structure for core modules (TypeScript)
 - Define TypeScript interfaces
 - Create base classes for extensibility
 
 **Should Be**:
+
 - Extend existing Rust module structure
 - Define Rust traits for core abstractions
 - Create base implementations using Rust patterns
@@ -146,7 +155,9 @@ automation/src/
 ## Rust-Specific Considerations
 
 ### 1. Traits vs Interfaces
+
 Rust uses traits instead of interfaces:
+
 ```rust
 pub trait MetadataStore {
     fn read(&self, id: &str) -> Result<Metadata>;
@@ -155,7 +166,9 @@ pub trait MetadataStore {
 ```
 
 ### 2. Error Handling
+
 Rust uses `Result<T>` and custom error types:
+
 ```rust
 #[derive(thiserror::Error, Debug)]
 pub enum AutoHelperError {
@@ -168,7 +181,9 @@ pub enum AutoHelperError {
 ```
 
 ### 3. Async/Await
+
 Already using `tokio` for async operations:
+
 ```rust
 pub async fn generate(&self, request: GenerationRequest) -> Result<GenerationResult> {
     // Implementation
@@ -176,7 +191,9 @@ pub async fn generate(&self, request: GenerationRequest) -> Result<GenerationRes
 ```
 
 ### 4. Serialization
+
 Already using `serde` for JSON/YAML:
+
 ```rust
 #[derive(Serialize, Deserialize)]
 pub struct Workspace {
@@ -187,7 +204,9 @@ pub struct Workspace {
 ```
 
 ### 5. Module System
+
 Rust modules are organized by file/directory:
+
 ```rust
 // src/core/mod.rs
 pub mod types;
@@ -220,6 +239,7 @@ pub use errors::*;
 **Update tasks.md immediately** to reflect Rust as the implementation language. This is a critical correction that affects all subsequent tasks.
 
 The existing Rust project provides:
+
 - ✅ CLI framework (clap)
 - ✅ Command structure
 - ✅ MCP server foundation

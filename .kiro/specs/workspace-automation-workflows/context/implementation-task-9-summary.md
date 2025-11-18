@@ -142,6 +142,7 @@ Created 40+ unit tests covering:
 ### 5. Module Integration
 
 Updated `automation/src/governance/mod.rs` to:
+
 - Export all steering rule types
 - Include steering rule modules
 - Provide prelude for common types
@@ -150,6 +151,7 @@ Updated `automation/src/governance/mod.rs` to:
 ## Requirements Satisfied
 
 ### Requirement 14: Steering Rules and Workspace Guidance
+
 ✅ Steering rules stored in workspace configuration (`.kiro/steering/`)
 ✅ Steering rules included by default
 ✅ Conditional inclusion supported (file matching, language, framework, phase, operation)
@@ -157,6 +159,7 @@ Updated `automation/src/governance/mod.rs` to:
 ✅ Versioning and tracking support
 
 ### Requirement 31: Global Workspace Rules
+
 ✅ No implicit assumptions in steering rules
 ✅ Clarification support through context
 ✅ No defaults without confirmation
@@ -164,6 +167,7 @@ Updated `automation/src/governance/mod.rs` to:
 ✅ Consistent enforcement across projects
 
 ### Requirement 71: Workspace Rules Enforcement
+
 ✅ Universal rule enforcement
 ✅ Violation detection
 ✅ Violation reporting
@@ -171,6 +175,7 @@ Updated `automation/src/governance/mod.rs` to:
 ✅ Versioning and tracking
 
 ### Requirement 70: Research-First Implementation
+
 ✅ Research conducted and documented
 ✅ Best practices applied
 ✅ Design sections reviewed
@@ -186,24 +191,28 @@ Updated `automation/src/governance/mod.rs` to:
 ## Key Design Decisions
 
 ### 1. Separation of Concerns
+
 - Steering rules (advisory) separate from governance rules (mandatory)
 - Loader handles file I/O and caching
 - Engine handles application and merging
 - Schema defines data structures
 
 ### 2. Performance Optimization
+
 - In-memory caching with file modification tracking
 - Lazy loading on first access
 - Efficient glob pattern matching
 - Batch file I/O operations
 
 ### 3. Flexibility
+
 - Multiple inclusion strategies
 - Per-project rule loading
 - Conflict detection and reporting
 - Extensible metadata support
 
 ### 4. Auditability
+
 - Timestamp tracking
 - Creator tracking
 - Deprecation information
@@ -244,6 +253,7 @@ Updated `automation/src/governance/mod.rs` to:
 ## Next Steps
 
 The steering rule system is now ready for:
+
 1. Integration with the AI component for rule application
 2. CLI commands for rule management
 3. MCP server interface for rule access
@@ -253,6 +263,7 @@ The steering rule system is now ready for:
 ## Testing
 
 All code has been tested with:
+
 - Unit tests for individual components
 - Integration tests for rule merging
 - Error handling tests

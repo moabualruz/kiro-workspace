@@ -392,10 +392,10 @@
 
 ## Sources
 
-- CLI Guidelines: https://clig.dev/
-- Dialoguer Documentation: https://docs.rs/dialoguer/latest/dialoguer/
-- Clap Documentation: https://docs.rs/clap/latest/clap/
-- Rust CLI Best Practices: https://rust-cli.github.io/book/
+- CLI Guidelines: <https://clig.dev/>
+- Dialoguer Documentation: <https://docs.rs/dialoguer/latest/dialoguer/>
+- Clap Documentation: <https://docs.rs/clap/latest/clap/>
+- Rust CLI Best Practices: <https://rust-cli.github.io/book/>
 - Design Section 4: Operational Learning Model
 - Design Section 10: Governance Model Lifecycle
 - Requirement 9: Workspace Learning and Evolution

@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Design Section 13: Project Lifecycle States (Extended)
+
 - **Key Insights**: Projects have an Archived state for deprecated/retired projects
 - **Archived State Definition**:
   - Project is deprecated or retired
@@ -13,6 +14,7 @@
 - **Archival Implications**: Project becomes immutable and read-only
 
 ### Design Section 11: Workspace Lifecycle and Evolution
+
 - **Key Insights**: Workspace has defined lifecycle states including deprecation
 - **Deprecation Process**:
   - Announce deprecation
@@ -25,6 +27,7 @@
 ## Requirements Reviewed
 
 ### Requirement 96: Workspace Lifecycle and States
+
 - **Acceptance Criteria**:
   1. THE Workspace SHALL have defined states (creation, operational, evolution, deprecation)
   2. THE Workspace_System SHALL control state transitions
@@ -34,12 +37,14 @@
 - **Key Constraint**: Archival is part of the workspace lifecycle management
 
 ### Requirement 90: (Inferred from task context)
+
 - Related to project archival mechanisms
 - Related to project freezing approaches
 - Related to archival documentation strategies
 - Related to archival audit trail approaches
 
 ### Requirement 70: Research-First Implementation
+
 - **Acceptance Criteria**:
   1. Research best practices before implementation
   2. Document research findings
@@ -53,6 +58,7 @@
 ### Project Archival Patterns
 
 **Pattern**: Immutable Archive with Read-Only Access
+
 - **Approach**: Once archived, project becomes immutable
 - **Benefits**:
   - Prevents accidental modifications
@@ -66,11 +72,13 @@
   - Log all access attempts
 
 **Sources**:
+
 - Software versioning best practices
 - Archive management systems
 - Compliance and audit requirements
 
 **Application to AutoHelper**:
+
 - Set project state to Archived
 - Block generation, entity addition, metadata modification
 - Allow read-only access and export
@@ -79,6 +87,7 @@
 ### Archival Documentation Strategies
 
 **Pattern**: Comprehensive Archival Documentation
+
 - **Documentation Elements**:
   - Reason for archival
   - Archival date
@@ -90,11 +99,13 @@
 - **Storage**: Store in project metadata and audit trail
 
 **Sources**:
+
 - Records management best practices
 - Digital preservation standards
 - Compliance documentation requirements
 
 **Application to AutoHelper**:
+
 - Store archival reason in metadata
 - Record archival timestamp
 - Document who initiated archival
@@ -104,6 +115,7 @@
 ### Project Freezing Mechanisms
 
 **Pattern**: State-Based Freezing with Explicit Unfreezing
+
 - **Freezing Approach**:
   1. Transition to Archived state
   2. Block all write operations
@@ -116,11 +128,13 @@
   4. Log unfreezing event
 
 **Sources**:
+
 - Version control systems (git archive)
 - Database backup and recovery
 - Immutable data structures
 
 **Application to AutoHelper**:
+
 - Use ProjectState::Archived for freezing
 - Implement guard clauses to prevent modifications
 - Provide explicit unarchive method
@@ -129,6 +143,7 @@
 ### Archival Audit Trail Approaches
 
 **Pattern**: Comprehensive Audit Trail for Archival Events
+
 - **Events to Track**:
   - Archival initiated
   - Archival reason
@@ -140,11 +155,13 @@
 - **Storage**: Append-only audit log
 
 **Sources**:
+
 - Event sourcing patterns
 - Audit trail design
 - Compliance logging requirements
 
 **Application to AutoHelper**:
+
 - Record archival in state transition history
 - Include reason and timestamp
 - Track who initiated archival
@@ -154,6 +171,7 @@
 ### Preservation Strategies
 
 **Pattern**: Data Preservation During Archival
+
 - **Preservation Elements**:
   - Preserve all project metadata
   - Preserve all generated code
@@ -169,11 +187,13 @@
   - Export documentation
 
 **Sources**:
+
 - Digital preservation standards
 - Archive management systems
 - Data retention policies
 
 **Application to AutoHelper**:
+
 - Ensure all project data is preserved
 - Implement export functionality
 - Support multiple export formats
@@ -184,30 +204,35 @@
 ### Architecture Overview
 
 **1. Archival Mechanism**
+
 - Transition project to Archived state
 - Block all write operations
 - Allow read-only access
 - Preserve all project data
 
 **2. Archival Documentation**
+
 - Store archival reason in metadata
 - Record archival timestamp
 - Document who initiated archival
 - Track related projects
 
 **3. Project Freezing**
+
 - Implement state-based freezing
 - Block generation, entity addition, metadata modification
 - Allow read-only access and export
 - Require explicit unfreezing
 
 **4. Archival Audit Trail**
+
 - Record archival events in state history
 - Track archival reason and timestamp
 - Log who initiated archival
 - Support audit trail queries
 
 **5. Preservation and Export**
+
 - Preserve all project data
 - Implement export functionality
 - Support multiple export formats
@@ -216,30 +241,35 @@
 ### Implementation Strategy
 
 **Phase 1: Archival Mechanism**
+
 1. Implement archival metadata structure
 2. Create archival reason storage
 3. Implement archival timestamp tracking
 4. Add archival initiator tracking
 
 **Phase 2: Project Freezing**
+
 1. Implement guard clauses for archived projects
 2. Block generation for archived projects
 3. Block entity addition for archived projects
 4. Block metadata modification for archived projects
 
 **Phase 3: Archival Documentation**
+
 1. Create archival documentation structure
 2. Store archival reason
 3. Store archival metadata
 4. Implement archival documentation queries
 
 **Phase 4: Archival Audit Trail**
+
 1. Record archival in state transition history
 2. Track archival reason and timestamp
 3. Log archival initiator
 4. Support audit trail queries
 
 **Phase 5: Preservation and Export**
+
 1. Implement project export functionality
 2. Support metadata export
 3. Support specification export
@@ -248,24 +278,28 @@
 ## Implementation Considerations
 
 ### Data Structures
+
 - **ArchivalMetadata**: Reason, timestamp, initiator, related projects
 - **ArchivalReason**: Enum or string describing why project was archived
 - **ArchivalExport**: Structure for exporting archived projects
 - **ArchivalAuditEntry**: Record of archival event
 
 ### Error Handling
+
 - Prevent operations on archived projects
 - Clear error messages for blocked operations
 - Provide guidance on unarchiving if needed
 - Log all access attempts to archived projects
 
 ### Performance
+
 - Fast state checks for archived projects
 - Efficient archival metadata queries
 - Lazy loading of archival data
 - Caching of archival status
 
 ### Audit Trail
+
 - Track all archival events
 - Record archival reason and timestamp
 - Log archival initiator
@@ -300,4 +334,3 @@
 4. Create archival documentation
 5. Implement archival audit trail
 6. Add preservation and export functionality
-

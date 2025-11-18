@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Components 1: Snapshot Test API
+
 - **Key Insights**: The API should provide ergonomic macros for snapshot assertions
 - **Public API Design**: Re-export `insta::assert_snapshot` and `insta::Settings` for configuration
 - **Macro Patterns**: Support both inline and external snapshots
@@ -11,13 +12,15 @@
 ## Requirements Reviewed
 
 ### Requirement 1: Snapshot Capture for CLI Output
-- **Key Constraints**: 
+
+- **Key Constraints**:
   - Must capture stdout and stderr to snapshots
   - Preserve exact output including whitespace
   - Support multiple command executions in single test
   - Warn about large snapshots (> 10KB)
 
 ### Requirement 10: Cargo Test Integration
+
 - **Key Constraints**:
   - Work with standard `cargo test` command
   - Fail tests when unapproved changes detected
@@ -32,6 +35,7 @@
 **Source**: [insta documentation](https://docs.rs/insta/latest/insta/)
 
 **Key Findings**:
+
 - `assert_snapshot!` is the primary macro for value snapshots
 - Supports inline snapshots with `@"..."` syntax
 - Supports named snapshots for external files
@@ -39,6 +43,7 @@
 - Filters/redactions can be added via `settings.add_filter()`
 
 **Example Patterns**:
+
 ```rust
 // Basic snapshot
 assert_snapshot!(value);
@@ -62,6 +67,7 @@ settings.bind(|| {
 **Source**: Rust testing best practices and insta patterns
 
 **Key Findings**:
+
 - Re-export commonly used items to reduce imports
 - Provide helper structs for common patterns (e.g., `CommandOutput`)
 - Use macros for concise test syntax
@@ -69,6 +75,7 @@ settings.bind(|| {
 - Make the common case easy, advanced cases possible
 
 **Recommended Approach**:
+
 ```rust
 // Simple re-exports
 pub use insta::{assert_snapshot, Settings};
@@ -96,6 +103,7 @@ impl CommandOutput {
 **Source**: Review of `automation/tests/integration_tests.rs`
 
 **Key Findings**:
+
 - Tests use `TestWorkspace` helper for isolated test environments
 - Tests create temporary directories with `TempDir`
 - Tests use helper methods like `create_file()`, `read_file()`, `file_exists()`
@@ -103,6 +111,7 @@ impl CommandOutput {
 - Tests use `assert_cmd` for CLI testing (already present)
 
 **Integration Points**:
+
 - Snapshot API should work with existing `TestWorkspace` pattern
 - Should integrate with `assert_cmd` for CLI command execution
 - Should maintain isolation between tests
@@ -113,12 +122,14 @@ impl CommandOutput {
 **Source**: Rust macro best practices
 
 **Key Findings**:
+
 - Macros should have clear, predictable behavior
 - Error messages should be helpful and actionable
 - Macros should work in both module and integration tests
 - Re-exporting macros requires `#[macro_export]` and proper module structure
 
 **Design Decisions**:
+
 - Re-export `insta::assert_snapshot` directly (no wrapper needed)
 - Create custom macros only for specialized use cases (file/dir snapshots)
 - Use `#[macro_export]` for custom macros
@@ -129,6 +140,7 @@ impl CommandOutput {
 Based on design, requirements, and research findings:
 
 ### 1. Module Structure
+
 ```rust
 // src/testing/mod.rs
 pub mod snapshot;
@@ -140,6 +152,7 @@ pub use error::SnapshotError;
 ```
 
 ### 2. Snapshot API (src/testing/snapshot.rs)
+
 ```rust
 // Re-export insta macros and types
 pub use insta::{assert_snapshot, Settings};
@@ -169,6 +182,7 @@ impl CommandOutput {
 ```
 
 ### 3. Usage Pattern
+
 ```rust
 #[test]
 fn test_cli_command() {

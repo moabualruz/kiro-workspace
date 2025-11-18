@@ -45,9 +45,11 @@ This document defines the requirements for M4: Standards System milestone. The g
 ## Feature Overview
 
 ### Feature M4-1: Standards Validation
+
 **Detailed Requirements**: See `features/standards-validation/requirements.md`
 
 ### Feature M4-2: Standards Enforcement
+
 **Detailed Requirements**: See `features/standards-enforcement/requirements.md`
 
 ## Traceability

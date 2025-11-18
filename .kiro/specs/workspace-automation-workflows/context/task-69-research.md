@@ -27,6 +27,7 @@
 **Sources**: Stoplight, DreamFactory, Swagger, Daily.dev, freeCodeCamp, liblab
 
 **Key Findings**:
+
 - **Clear Language**: Write in simple, unambiguous language avoiding jargon
 - **Show, Don't Tell**: Include practical code examples and step-by-step walkthroughs
 - **Multiple Formats**: Provide examples in multiple programming languages/formats
@@ -36,6 +37,7 @@
 - **Consistency**: Use consistent terminology and formatting throughout
 
 **Code Example Patterns**:
+
 - Request/response pairs showing actual usage
 - Real-world scenarios and use cases
 - Error handling examples
@@ -48,6 +50,7 @@
 **Sources**: Command Line Interface Guidelines (clig.dev), Node.js CLI Best Practices, Medium articles
 
 **Key Findings**:
+
 - **Clear Command Names**: Use descriptive, intuitive command names
 - **Consistent Structure**: Follow UNIX conventions (command subcommand options arguments)
 - **Help System**: Provide `--help` and `-h` flags for all commands
@@ -58,6 +61,7 @@
 - **Progressive Disclosure**: Show basic help by default, detailed help with `--help`
 
 **CLI Documentation Structure**:
+
 ```
 Command: wst project create
 Description: Create a new project in the workspace
@@ -79,6 +83,7 @@ Examples:
 **Sources**: OpenAI API, Speakeasy, Postman, MDN, REST API Tutorial
 
 **Key Findings**:
+
 - **HTTP Status Codes**: Use standard HTTP status codes (200, 400, 401, 403, 404, 500, etc.)
 - **Application Error Codes**: Define custom error codes for domain-specific errors
 - **Error Objects**: Include error code, message, and remediation suggestions
@@ -87,6 +92,7 @@ Examples:
 - **Actionable Messages**: Provide clear guidance on how to fix the error
 
 **Error Code Documentation Format**:
+
 ```
 Error Code: INVALID_PROJECT_NAME
 HTTP Status: 400 Bad Request
@@ -108,6 +114,7 @@ Example Response:
 **Sources**: OpenAI API documentation, AWS CLI documentation, Model Context Protocol standards
 
 **Key Findings**:
+
 - **Structured Definitions**: Define tools with clear input/output schemas
 - **JSON Schema**: Use JSON Schema for parameter validation
 - **Examples**: Provide request/response examples for each tool
@@ -116,6 +123,7 @@ Example Response:
 - **Capabilities**: Clearly state what each tool can and cannot do
 
 **MCP Tool Documentation Structure**:
+
 ```json
 {
   "name": "create_project",
@@ -162,6 +170,7 @@ Example Response:
 **Sources**: freeCodeCamp, liblab, Swagger, Stoplight
 
 **Key Findings**:
+
 - **Progressive Complexity**: Start with simple examples, progress to complex scenarios
 - **Real-World Scenarios**: Use realistic use cases that developers will encounter
 - **Multiple Languages**: Provide examples in JavaScript, Python, Rust, Go, etc.
@@ -171,6 +180,7 @@ Example Response:
 - **Consistency**: Use consistent style across all examples
 
 **Example Code Pattern**:
+
 ```rust
 // Example: Create a project
 use autohelper::workspace::ProjectBuilder;
@@ -189,6 +199,7 @@ println!("Project created: {}", project.id);
 Based on design sections, requirements, and research findings, API documentation for AutoHelper should include:
 
 ### 1. CLI Command Documentation
+
 - **Location**: `automation/docs/cli-commands.md`
 - **Content**: All CLI commands with options, flags, examples, and exit codes
 - **Format**: Structured markdown with command reference sections
@@ -196,6 +207,7 @@ Based on design sections, requirements, and research findings, API documentation
 - **Error Codes**: CLI-specific error codes and their meanings
 
 ### 2. MCP Tool Documentation
+
 - **Location**: `automation/docs/mcp-tools.md`
 - **Content**: All MCP tools with input/output schemas, examples, and error handling
 - **Format**: JSON Schema definitions with markdown descriptions
@@ -203,6 +215,7 @@ Based on design sections, requirements, and research findings, API documentation
 - **Error Codes**: MCP-specific error codes and remediation
 
 ### 3. Error Code Reference
+
 - **Location**: `automation/docs/error-codes.md`
 - **Content**: Comprehensive error code reference with HTTP status codes, descriptions, and remediation
 - **Format**: Organized by error category (validation, authorization, not found, etc.)
@@ -210,6 +223,7 @@ Based on design sections, requirements, and research findings, API documentation
 - **Remediation**: Clear guidance on how to fix each error
 
 ### 4. Code Examples
+
 - **Location**: `automation/docs/examples/`
 - **Content**: Runnable examples in multiple languages
 - **Format**: Organized by use case (project creation, entity addition, generation, etc.)
@@ -217,6 +231,7 @@ Based on design sections, requirements, and research findings, API documentation
 - **Error Handling**: Examples showing error handling patterns
 
 ### 5. API Reference
+
 - **Location**: `automation/docs/api-reference.md`
 - **Content**: Complete reference for all CLI commands and MCP tools
 - **Format**: Structured reference with quick lookup
@@ -243,34 +258,34 @@ Based on design sections, requirements, and research findings, API documentation
 
 ## Sources
 
-1. **Command Line Interface Guidelines** - https://clig.dev/
+1. **Command Line Interface Guidelines** - <https://clig.dev/>
    - Comprehensive guide for CLI design and documentation
 
-2. **Stoplight API Documentation Guide** - https://stoplight.io/api-documentation-guide
+2. **Stoplight API Documentation Guide** - <https://stoplight.io/api-documentation-guide>
    - Best practices for API documentation
 
-3. **DreamFactory API Documentation Examples** - https://blog.dreamfactory.com/8-api-documentation-examples
+3. **DreamFactory API Documentation Examples** - <https://blog.dreamfactory.com/8-api-documentation-examples>
    - Real-world examples of good API documentation
 
-4. **Swagger API Documentation Best Practices** - https://swagger.io/blog/api-documentation/best-practices-in-api-documentation/
+4. **Swagger API Documentation Best Practices** - <https://swagger.io/blog/api-documentation/best-practices-in-api-documentation/>
    - Industry standards for API documentation
 
-5. **Daily.dev API Documentation Best Practices** - https://daily.dev/blog/api-documentation-best-practices-11-tips-for-2024
+5. **Daily.dev API Documentation Best Practices** - <https://daily.dev/blog/api-documentation-best-practices-11-tips-for-2024>
    - 2024 best practices and tips
 
-6. **Speakeasy API Error Handling** - https://www.speakeasy.com/api-design/errors
+6. **Speakeasy API Error Handling** - <https://www.speakeasy.com/api-design/errors>
    - Error handling and error code documentation standards
 
-7. **Postman API Error Handling** - https://blog.postman.com/best-practices-for-api-error-handling/
+7. **Postman API Error Handling** - <https://blog.postman.com/best-practices-for-api-error-handling/>
    - Best practices for error documentation
 
-8. **Node.js CLI Best Practices** - https://github.com/lirantal/nodejs-cli-apps-best-practices
+8. **Node.js CLI Best Practices** - <https://github.com/lirantal/nodejs-cli-apps-best-practices>
    - Comprehensive guide for CLI application development
 
-9. **freeCodeCamp API Documentation Guide** - https://www.freecodecamp.org/news/how-to-write-good-api-docs/
+9. **freeCodeCamp API Documentation Guide** - <https://www.freecodecamp.org/news/how-to-write-good-api-docs/>
    - Practical guide to writing API documentation
 
-10. **liblab API Documentation Best Practices** - https://liblab.com/blog/api-documentation-best-practices
+10. **liblab API Documentation Best Practices** - <https://liblab.com/blog/api-documentation-best-practices>
     - Best practices for code examples and documentation
 
 ## Next Steps

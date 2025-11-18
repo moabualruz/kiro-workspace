@@ -22,6 +22,7 @@ This document guides the systematic creation of specifications using industry-st
 ## When to Use SDD
 
 **Use SDD for**:
+
 - ✅ New features (5+ user stories)
 - ✅ Complex functionality
 - ✅ Projects with multiple milestones
@@ -29,6 +30,7 @@ This document guides the systematic creation of specifications using industry-st
 - ✅ Multi-team coordination
 
 **Don't use SDD for**:
+
 - ❌ Bug fixes
 - ❌ Minor tweaks
 - ❌ Urgent hotfixes
@@ -46,6 +48,7 @@ This document guides the systematic creation of specifications using industry-st
 #### Step 1: Understand Problem Space
 
 **Actions**:
+
 1. **Define Core Problem**
    - What problem are we solving?
    - Who experiences this problem?
@@ -69,6 +72,7 @@ This document guides the systematic creation of specifications using industry-st
 #### Step 2: Competitive Analysis
 
 **Actions**:
+
 1. **Identify Competitors**
    - Direct competitors (same problem, same market)
    - Indirect competitors (similar problem, different approach)
@@ -109,6 +113,7 @@ This document guides the systematic creation of specifications using industry-st
 #### Step 3: Research and Elicitation
 
 **Actions**:
+
 1. **Conduct Interviews**
    - Current state questions
    - Future state questions
@@ -147,6 +152,7 @@ This document guides the systematic creation of specifications using industry-st
 #### Step 4: Synthesize and Prioritize
 
 **Actions**:
+
 1. **Create Discovery Document**
    - Executive summary
    - Problem space analysis
@@ -190,6 +196,7 @@ This document guides the systematic creation of specifications using industry-st
 5. **Optional**: WHERE [option], THE [System] SHALL [action]
 
 **Apply INCOSE Quality Rules**:
+
 - ✅ Active voice
 - ✅ No vague terms
 - ✅ No escape clauses
@@ -320,6 +327,7 @@ _Priority_: [Must/Should/Could/Won't]
 **File**: `specs/<feature-name>/tasks.md`
 
 **Format**:
+
 ```markdown
 # Implementation Plan
 
@@ -345,6 +353,7 @@ _Priority_: [Must/Should/Could/Won't]
 ```
 
 **Important**: When a task has sub-tasks (1.1, 1.2, etc.), you MUST:
+
 1. Create a parent task (1.) that groups them
 2. Indent sub-tasks with 2 spaces under the parent
 3. Indent sub-task details with 4 spaces total
@@ -382,6 +391,7 @@ This allows executing all sub-tasks together by clicking the parent.
 **Reference**: [knowledge-base/specification-driven-development/hierarchical-specs.md](../../knowledge-base/specification-driven-development/hierarchical-specs.md)
 
 **Use hierarchical structure when**:
+
 - ✅ 5+ features
 - ✅ Multiple milestones/releases
 - ✅ Complex dependencies
@@ -417,6 +427,7 @@ specs/project-name/
 #### Dependency Tracking
 
 **Document**:
+
 - Finish-to-Start (FS): B starts after A finishes
 - Start-to-Start (SS): B starts when A starts
 - Finish-to-Finish (FF): B finishes when A finishes
@@ -587,9 +598,11 @@ specs/project-name/
 ## Templates and References
 
 All templates and detailed guidance available in:
+
 - [knowledge-base/specification-driven-development/](../../knowledge-base/specification-driven-development/)
 
 **Key Documents**:
+
 - [requirements-discovery.md](../../knowledge-base/specification-driven-development/requirements-discovery.md) - Discovery process and competitive analysis
 - [spec-file-formats.md](../../knowledge-base/specification-driven-development/spec-file-formats.md) - Templates for all spec files
 - [spec-workflow-guide.md](../../knowledge-base/specification-driven-development/spec-workflow-guide.md) - Visual workflow diagrams
@@ -659,6 +672,7 @@ All templates and detailed guidance available in:
 ## Success Criteria
 
 **Discovery Phase**:
+
 - ✅ Problem space understood
 - ✅ Competitive analysis complete
 - ✅ Edges identified (theirs and ours)
@@ -667,6 +681,7 @@ All templates and detailed guidance available in:
 - ✅ User approved findings
 
 **Requirements Phase**:
+
 - ✅ All EARS patterns used correctly
 - ✅ All INCOSE rules followed
 - ✅ Glossary complete
@@ -675,6 +690,7 @@ All templates and detailed guidance available in:
 - ✅ User approved requirements
 
 **Design Phase**:
+
 - ✅ All requirements addressed
 - ✅ Architecture defined
 - ✅ Components specified
@@ -683,6 +699,7 @@ All templates and detailed guidance available in:
 - ✅ User approved design
 
 **Tasks Phase**:
+
 - ✅ Research steps included
 - ✅ Requirements traced
 - ✅ Design sections referenced

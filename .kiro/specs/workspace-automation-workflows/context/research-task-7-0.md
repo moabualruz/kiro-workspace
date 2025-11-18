@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Design Section 8: Metadata Lifecycle and Mutation Rules
+
 - **Key Insight**: Metadata versioning uses semantic versioning with schema compatibility tracking
 - **Mutation Strategy**: Metadata migrations transform data when schema changes
 - **Inheritance**: Grouped projects inherit metadata from product level
@@ -10,6 +11,7 @@
 - **Conflict Resolution**: Identify conflict source, analyze impact, apply rules, require approval if unresolvable
 
 ### Design Section 10: Security Model
+
 - **Threat Model**: Unauthorized access, unintended modification, cross-project contamination, sensitive data exposure
 - **Allowed Operations**: Read metadata, generate code, apply boilerplates, validate, update metadata, create audit entries
 - **Forbidden Operations**: Modify workspace rules without approval, access private projects, generate outside workspace, modify sensitive files, bypass validation, delete audit entries
@@ -17,6 +19,7 @@
 - **Local LLM Sandboxing**: Isolated execution, limited scope, no network, no direct file system access, validation, logging
 
 ### Design Section 11: Workspace Lifecycle and Evolution
+
 - **Workspace States**: Creation → Operational → Evolution → Locked → Operational → Deprecation
 - **State Transitions**: Backup before upgrade, validate compatibility, migrate data, test, verify, rollback if issues
 - **Upgrade Process**: Backup, validate, migrate, test, verify, rollback, commit
@@ -25,6 +28,7 @@
 ## Requirements Reviewed
 
 ### Requirement 30: Metadata Read-Write Atomicity
+
 - **Constraint**: All actions begin by reading metadata and end by updating metadata
 - **Behavior**: Metadata updates must be atomic (all-or-nothing)
 - **Metadata Updates**: Include timestamp and rationale
@@ -32,6 +36,7 @@
 - **Acceptance**: Metadata store ensures atomicity, includes timestamp/rationale, audit trail tracks updates
 
 ### Requirement 40: Metadata Synchronization
+
 - **Constraint**: Metadata must stay synchronized with code
 - **Behavior**: Metadata store reflects all code changes
 - **Atomicity**: Metadata updates are atomic
@@ -39,6 +44,7 @@
 - **Validation**: Validation engine validates consistency and detects inconsistencies
 
 ### Requirement 84: Backup, Restore, and Disaster Recovery
+
 - **Constraint**: Comprehensive backup and recovery capabilities required
 - **Backup Policy**: Define workspace backup policy
 - **Backup Scope**: Back up templates, boilerplates, metadata, specs, project-level backups
@@ -47,6 +53,7 @@
 - **Acceptance**: System defines policy, backs up all components, maintains separate project backups, provides automation, documents procedures
 
 ### Requirement 85: Audit and Legal Traceability
+
 - **Constraint**: Comprehensive audit trails for legal compliance
 - **Audit Policy**: Define audit retention policies
 - **Audit Scope**: Log code generation, metadata changes, template evolution, developer approvals
@@ -54,6 +61,7 @@
 - **Acceptance**: System defines retention policies, logs all operations, maintains legal trails
 
 ### Requirement 70: Research-First Implementation
+
 - **Constraint**: Implementations must be based on current best practices
 - **Documentation**: Research findings must be documented
 - **Application**: AI and automation must use research to inform decisions
@@ -66,6 +74,7 @@
 **Finding**: File system abstraction enables portability, testability, and flexibility across different storage backends.
 
 **Sources**:
+
 - Rust `std::fs` module design
 - Java NIO FileSystem abstraction
 - Python `pathlib` and `os.path` abstractions
@@ -73,6 +82,7 @@
 - POSIX file system interface (IEEE Std 1003.1)
 
 **Application**: Implement file system abstraction with:
+
 - Trait-based design for pluggable implementations
 - Support for local file system, in-memory, and cloud storage
 - Consistent error handling across implementations
@@ -84,6 +94,7 @@
 **Finding**: Database operations require careful transaction management, connection pooling, and error recovery.
 
 **Sources**:
+
 - ACID properties (Haerder & Reuter, 1983)
 - Transaction isolation levels (SQL standard)
 - Connection pooling patterns (Apache Commons DBCP)
@@ -91,6 +102,7 @@
 - Liquibase/Flyway migration patterns
 
 **Application**: Implement database operations with:
+
 - Connection pooling for performance
 - Transaction support for atomicity
 - Prepared statements for security
@@ -103,6 +115,7 @@
 **Finding**: Effective backup strategies require multiple backup types, retention policies, and tested recovery procedures.
 
 **Sources**:
+
 - 3-2-1 backup rule (Veeam)
 - Incremental vs full backup strategies
 - Point-in-time recovery (PITR) patterns
@@ -111,6 +124,7 @@
 - Database backup strategies (mysqldump, pg_dump, mongodump)
 
 **Application**: Implement backup strategy with:
+
 - Full backups on schedule (e.g., weekly)
 - Incremental backups between full backups (e.g., daily)
 - Off-site backup copies (geographic redundancy)
@@ -125,6 +139,7 @@
 **Finding**: Audit logs require immutability, efficient querying, and long-term retention.
 
 **Sources**:
+
 - Append-only log design (Event Sourcing)
 - Write-once-read-many (WORM) storage
 - Blockchain audit trail patterns
@@ -133,6 +148,7 @@
 - Kubernetes audit logging
 
 **Application**: Implement audit logging with:
+
 - Append-only log structure (immutable)
 - Structured logging format (JSON or similar)
 - Timestamp and actor tracking
@@ -148,6 +164,7 @@
 **Finding**: Transaction logs enable recovery, rollback, and consistency verification.
 
 **Sources**:
+
 - Write-ahead logging (WAL) pattern
 - Redo/undo logs (database systems)
 - Git object database design
@@ -155,6 +172,7 @@
 - Event sourcing patterns
 
 **Application**: Implement transaction log with:
+
 - Sequential transaction IDs
 - Timestamp for each transaction
 - Operation type and parameters
@@ -169,6 +187,7 @@
 **Finding**: Snapshots enable point-in-time recovery and version management.
 
 **Sources**:
+
 - Git commit snapshots
 - Docker image layers
 - Kubernetes persistent volume snapshots
@@ -176,6 +195,7 @@
 - Filesystem snapshots (ZFS, Btrfs)
 
 **Application**: Implement snapshots with:
+
 - Full snapshots at regular intervals
 - Incremental snapshots between full snapshots
 - Snapshot metadata (timestamp, description, creator)
@@ -189,6 +209,7 @@
 **Finding**: Atomic file operations prevent corruption and ensure consistency.
 
 **Sources**:
+
 - POSIX atomic operations
 - Write-then-rename pattern
 - Temporary file handling
@@ -196,6 +217,7 @@
 - Journaling file systems
 
 **Application**: Implement atomic operations with:
+
 - Write to temporary file
 - Verify content integrity
 - Atomic rename to final location
@@ -209,6 +231,7 @@
 **Finding**: Metadata synchronization requires conflict detection, resolution, and consistency verification.
 
 **Sources**:
+
 - Operational transformation (Google Docs)
 - Conflict-free replicated data types (CRDTs)
 - Vector clocks for causality
@@ -216,6 +239,7 @@
 - Git merge strategies
 
 **Application**: Implement synchronization with:
+
 - Version tracking for metadata
 - Conflict detection (concurrent modifications)
 - Conflict resolution strategies (last-write-wins, manual, merge)
@@ -228,6 +252,7 @@
 **Finding**: Robust error recovery requires classification, retry strategies, and fallback mechanisms.
 
 **Sources**:
+
 - Exponential backoff retry pattern
 - Circuit breaker pattern
 - Bulkhead pattern
@@ -235,6 +260,7 @@
 - Error classification (transient vs permanent)
 
 **Application**: Implement error recovery with:
+
 - Error classification (transient, permanent, unknown)
 - Retry logic with exponential backoff
 - Maximum retry limits
@@ -248,6 +274,7 @@
 **Finding**: Sensitive data requires encryption at rest and in transit.
 
 **Sources**:
+
 - AES-256 encryption standard
 - TLS/SSL for transport security
 - Key management best practices (NIST SP 800-57)
@@ -255,6 +282,7 @@
 - Secrets management (HashiCorp Vault, AWS Secrets Manager)
 
 **Application**: Implement encryption with:
+
 - AES-256 for data at rest
 - TLS 1.3 for data in transit
 - Key management and rotation
@@ -350,36 +378,42 @@ impl TransactionLog {
 ## Implementation Considerations
 
 ### 1. Performance
+
 - File operations should be O(1) for small files
 - Metadata queries should be O(1) with indexing
 - Backup operations should be incremental for speed
 - Audit log queries should be efficient with date indexing
 
 ### 2. Atomicity
+
 - All metadata updates must be atomic
 - File writes must use write-then-rename pattern
 - Transaction log must be append-only
 - Backup operations must be consistent
 
 ### 3. Durability
+
 - Use fsync for critical operations
 - Implement write-ahead logging
 - Verify backups regularly
 - Test recovery procedures
 
 ### 4. Consistency
+
 - Validate metadata after updates
 - Verify file integrity with checksums
 - Detect and resolve conflicts
 - Maintain audit trail
 
 ### 5. Scalability
+
 - Support large workspaces (100+ projects)
 - Handle large files efficiently
 - Implement incremental backups
 - Archive old audit logs
 
 ### 6. Security
+
 - Encrypt sensitive data at rest
 - Use TLS for network operations
 - Implement access control
@@ -388,22 +422,27 @@ impl TransactionLog {
 ## Gaps or Concerns
 
 ### 1. Cloud Storage Integration
+
 - Design doesn't specify cloud storage support
 - Recommendation: Support S3, Azure Blob, GCS with pluggable backends
 
 ### 2. Backup Encryption
+
 - Design doesn't specify backup encryption
 - Recommendation: Encrypt backups with separate keys
 
 ### 3. Disaster Recovery Testing
+
 - Design doesn't specify recovery testing procedures
 - Recommendation: Implement automated recovery testing
 
 ### 4. Audit Log Retention
+
 - Design doesn't specify retention duration
 - Recommendation: Configurable retention (e.g., 7 years for legal compliance)
 
 ### 5. Concurrent Access
+
 - Design doesn't address concurrent metadata updates
 - Recommendation: Implement optimistic locking with version tracking
 

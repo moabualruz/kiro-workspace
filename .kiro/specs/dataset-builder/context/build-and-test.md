@@ -86,6 +86,7 @@ cargo test --target x86_64-pc-windows-gnu 2>&1 | tee logs/test-results-$(date +%
 ### Common Windows Build Issues
 
 Native Windows builds often fail with:
+
 ```
 error: linking with `link.exe` failed: exit code: 1
 = note: link: extra operand 'file.o'
@@ -149,6 +150,7 @@ sudo apt install mingw-w64
 ### Slow builds
 
 Copy project to WSL native filesystem:
+
 ```bash
 cp -r /mnt/d/work/Kiro\ Workspace ~/kiro-workspace
 cd ~/kiro-workspace/automation

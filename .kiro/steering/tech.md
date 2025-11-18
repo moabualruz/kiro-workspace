@@ -15,7 +15,7 @@ inclusion: always
 The workspace uses MCP for extended AI capabilities:
 
 - **MCP Configuration**: Located at `~/.kiro/settings/mcp.json` (user-level)
-- **Active Servers**: 
+- **Active Servers**:
   - `fetch`: Provides web fetching capabilities via `mcp-server-fetch`
 
 ## Common Commands

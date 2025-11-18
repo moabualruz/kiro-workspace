@@ -2076,6 +2076,7 @@ The system balances automation with human control, ensures reproducibility and a
 **Tool Location**: AutoHelper is implemented in the `/automation/` folder and evolves from the existing `wst` (Workspace Tools) CLI tool.
 
 **Workspace Structure**: Standards are organized as follows:
+
 - `/style-guides/` - Language-specific naming conventions and coding standards
 - `/best-practices/` - Architecture patterns, API design, security, testing, and project structures
 - `/templates/` - Code templates for generation

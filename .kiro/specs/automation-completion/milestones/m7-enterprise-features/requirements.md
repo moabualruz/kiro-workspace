@@ -45,9 +45,11 @@ This document defines the requirements for M7: Enterprise Features milestone. Th
 ## Feature Overview
 
 ### Feature M7-1: Business Document Collection
+
 **Detailed Requirements**: See `features/business-document-collection/requirements.md`
 
 ### Feature M7-2: Enterprise Boilerplates
+
 **Detailed Requirements**: See `features/enterprise-boilerplates/requirements.md`
 
 ## Traceability

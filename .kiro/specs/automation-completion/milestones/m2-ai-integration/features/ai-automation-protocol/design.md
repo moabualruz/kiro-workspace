@@ -5,6 +5,7 @@
 The AI-Automation Protocol is a structured communication framework enabling reliable collaboration between AI and Automation components. It provides phase-specific message types, confidence scoring, disagreement resolution, and comprehensive logging to ensure transparent, auditable AI-Automation interactions.
 
 **Design Principles**:
+
 - **Structured Communication**: JSON schema-validated messages for reliability
 - **Phase Awareness**: Message types tailored to workflow phases
 - **Transparency**: Confidence scoring and comprehensive logging
@@ -53,24 +54,28 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 ### Component Responsibilities
 
 **Message Validator**:
+
 - Validates incoming messages against JSON schema
 - Rejects malformed messages before processing
 - Provides detailed validation error messages
 - Maintains schema registry for all message types
 
 **Message Router**:
+
 - Routes messages to appropriate handlers based on phase
 - Manages phase-specific message types
 - Handles message sequencing and ordering
 - Supports message queuing for out-of-order arrivals
 
 **Timeout Manager**:
+
 - Enforces timeout limits (default 30 seconds)
 - Cancels long-running requests
 - Logs timeout events with context
 - Triggers fallback mechanisms on timeout
 
 **Interaction Logger**:
+
 - Records all AI-Automation interactions
 - Captures timestamps, message content, outcomes
 - Maintains audit trail for compliance
@@ -85,6 +90,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 **Purpose**: AI analyzes requirements and provides initial insights
 
 **AnalysisRequest**:
+
 ```json
 {
   "type": "AnalysisRequest",
@@ -105,6 +111,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 ```
 
 **AnalysisResponse**:
+
 ```json
 {
   "type": "AnalysisResponse",
@@ -131,6 +138,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 **Purpose**: AI clarifies ambiguous requirements
 
 **ClarificationRequest**:
+
 ```json
 {
   "type": "ClarificationRequest",
@@ -153,6 +161,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 ```
 
 **ClarificationResponse**:
+
 ```json
 {
   "type": "ClarificationResponse",
@@ -180,6 +189,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 **Purpose**: AI refines generated code or artifacts
 
 **RefinementRequest**:
+
 ```json
 {
   "type": "RefinementRequest",
@@ -202,6 +212,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 ```
 
 **RefinementResponse**:
+
 ```json
 {
   "type": "RefinementResponse",
@@ -228,6 +239,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 **Purpose**: AI validates generated artifacts against requirements
 
 **ValidationRequest**:
+
 ```json
 {
   "type": "ValidationRequest",
@@ -252,6 +264,7 @@ The AI-Automation Protocol is a structured communication framework enabling reli
 ```
 
 **ValidationResponse**:
+
 ```json
 {
   "type": "ValidationResponse",
@@ -576,22 +589,26 @@ impl Display for ProtocolError {
 ### Unit Tests
 
 **Message Validator Tests**:
+
 - Valid message passes validation
 - Invalid message fails validation
 - Schema validation errors are detailed
 - Unknown message types are rejected
 
 **Message Router Tests**:
+
 - Messages route to correct handler
 - Unknown phases are rejected
 - Handlers are called with correct messages
 
 **Timeout Manager Tests**:
+
 - Timeouts trigger after duration
 - Timeouts can be cancelled
 - Timeout events are logged
 
 **Interaction Logger Tests**:
+
 - Requests are logged
 - Responses are logged
 - Errors are logged
@@ -600,12 +617,14 @@ impl Display for ProtocolError {
 ### Integration Tests
 
 **End-to-End Protocol Tests**:
+
 - Complete request-response cycle
 - Timeout handling with fallback
 - Disagreement resolution workflow
 - Interaction logging and querying
 
 **Phase-Specific Tests**:
+
 - Analysis phase workflow
 - Clarification phase workflow
 - Refinement phase workflow

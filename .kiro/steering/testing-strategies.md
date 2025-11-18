@@ -24,12 +24,14 @@ This workspace provides comprehensive testing strategies and quality assurance p
 **Purpose**: Test individual components in isolation
 
 **Characteristics**:
+
 - Fast execution (< 100ms per test)
 - No external dependencies
 - High code coverage (80%+)
 - Test single responsibility
 
 **When to Write**:
+
 - ✅ Business logic
 - ✅ Domain models
 - ✅ Utility functions
@@ -37,6 +39,7 @@ This workspace provides comprehensive testing strategies and quality assurance p
 - ✅ Calculations and algorithms
 
 **When to Skip**:
+
 - ❌ Simple getters/setters
 - ❌ Framework code
 - ❌ Configuration files
@@ -47,12 +50,14 @@ This workspace provides comprehensive testing strategies and quality assurance p
 **Purpose**: Test component interactions
 
 **Characteristics**:
+
 - Moderate execution time (< 5s per test)
 - Real dependencies (database, message queue)
 - Test integration points
 - Verify contracts
 
 **When to Write**:
+
 - ✅ Repository implementations
 - ✅ API endpoints
 - ✅ Message handlers
@@ -64,12 +69,14 @@ This workspace provides comprehensive testing strategies and quality assurance p
 **Purpose**: Test complete user workflows
 
 **Characteristics**:
+
 - Slow execution (10s+ per test)
 - Full system deployment
 - User perspective
 - Critical paths only
 
 **When to Write**:
+
 - ✅ Critical user journeys
 - ✅ Payment flows
 - ✅ Authentication flows
@@ -82,6 +89,7 @@ This workspace provides comprehensive testing strategies and quality assurance p
 **Guide**: [best-practices/testing/offline-first-testing.md](../../best-practices/testing/offline-first-testing.md)
 
 **Key Scenarios**:
+
 - Network disconnection during operation
 - Sync conflict resolution
 - Local storage persistence
@@ -89,6 +97,7 @@ This workspace provides comprehensive testing strategies and quality assurance p
 - Reconnection handling
 
 **Test Cases**:
+
 ```typescript
 // Test offline operation
 test('should queue command when offline', async () => {
@@ -116,12 +125,14 @@ test('should resolve conflict with last-write-wins', async () => {
 **Purpose**: Verify API contracts between services
 
 **When to Use**:
+
 - Microservices architecture
 - Multiple teams
 - External API integrations
 - Consumer-driven contracts
 
 **Tools**:
+
 - Pact (consumer-driven)
 - Spring Cloud Contract
 - Postman Contract Testing
@@ -131,6 +142,7 @@ test('should resolve conflict with last-write-wins', async () => {
 **Guide**: [knowledge-base/real-time-communication/testing-strategies.md](../../knowledge-base/real-time-communication/testing-strategies.md)
 
 **Key Scenarios**:
+
 - WebSocket connection lifecycle
 - Message delivery guarantees
 - Reconnection logic
@@ -142,21 +154,25 @@ test('should resolve conflict with last-write-wins', async () => {
 ### Automation Tool
 
 **Run All Tests**:
+
 ```bash
 wst test
 ```
 
 **Filter by Project**:
+
 ```bash
 wst test --filter my-api
 ```
 
 **Verbose Output**:
+
 ```bash
 wst test --verbose
 ```
 
 **Stop on Failure**:
+
 ```bash
 wst test --stop-on-failure
 ```
@@ -181,16 +197,19 @@ The workspace automation tool automatically detects and runs tests for:
 ### Linting
 
 **Run All Linters**:
+
 ```bash
 wst lint
 ```
 
 **Auto-Fix Issues**:
+
 ```bash
 wst lint --fix
 ```
 
 **Supported Linters**:
+
 - **Node.js**: ESLint
 - **Rust**: Clippy
 - **Go**: golangci-lint, go vet
@@ -210,6 +229,7 @@ getDiagnostics(['src/services/user.service.ts'])
 ```
 
 **Supported Languages**:
+
 - TypeScript: `tsc --noEmit`
 - Python: `mypy`
 - Kotlin: Built into compiler
@@ -371,6 +391,7 @@ pytest --cov=src
 ### What to Cover
 
 **High Priority**:
+
 - ✅ Business logic
 - ✅ Domain models
 - ✅ Validation rules
@@ -378,6 +399,7 @@ pytest --cov=src
 - ✅ Security checks
 
 **Low Priority**:
+
 - ⚠️ Configuration files
 - ⚠️ Simple DTOs
 - ⚠️ Framework boilerplate
@@ -426,6 +448,7 @@ jobs:
 **Checklist**: [checklists/code-review.md](../../checklists/code-review.md)
 
 **Key Points**:
+
 - [ ] All new code has tests
 - [ ] Tests follow naming conventions
 - [ ] No flaky tests
@@ -438,6 +461,7 @@ jobs:
 **Checklist**: [checklists/security-review.md](../../checklists/security-review.md)
 
 **Key Points**:
+
 - [ ] Authentication tested
 - [ ] Authorization tested
 - [ ] Input validation tested
@@ -504,12 +528,14 @@ const saveSpy = jest.spyOn(userRepository, 'save');
 ### Load Testing
 
 **Tools**:
+
 - k6 (JavaScript)
 - Gatling (Scala)
 - JMeter (Java)
 - Locust (Python)
 
 **Example (k6)**:
+
 ```javascript
 import http from 'k6/http';
 import { check } from 'k6';
@@ -547,12 +573,14 @@ fn bench_user_creation(b: &mut Bencher) {
 ### Flaky Tests
 
 **Causes**:
+
 - Time-dependent logic
 - Race conditions
 - External dependencies
 - Shared state
 
 **Solutions**:
+
 - Use fake timers
 - Add proper synchronization
 - Mock external dependencies
@@ -561,12 +589,14 @@ fn bench_user_creation(b: &mut Bencher) {
 ### Slow Tests
 
 **Causes**:
+
 - Too many E2E tests
 - No test database optimization
 - Unnecessary setup/teardown
 - Real external calls
 
 **Solutions**:
+
 - Move to unit/integration tests
 - Use in-memory database
 - Share setup across tests
@@ -588,4 +618,3 @@ fn bench_user_creation(b: &mut Bencher) {
 | E2E | Slow (10s+) | Full system | Critical paths | User journeys, payment flows |
 | Contract | Fast | Schema | 100% of contracts | Microservices, external APIs |
 | Performance | Varies | Production-like | N/A | Load testing, benchmarking |
-

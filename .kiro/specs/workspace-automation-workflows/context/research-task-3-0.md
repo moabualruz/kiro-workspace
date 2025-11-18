@@ -3,12 +3,14 @@
 ## Design Sections Reviewed
 
 ### Design Section 1: Workspace Identity Model
+
 - Workspace types (Personal, Commercial, Open-Source) fundamentally affect behavior
 - Workspace identity declaration includes type, name, organization/community
 - Identity-driven behavior configuration affects learning, licensing, namespace, IP boundaries
 - **Key Insight**: Project metadata must be aware of workspace identity and adapt accordingly
 
 ### Design Section 2: Namespace Strategy and Lifecycle
+
 - Namespaces operate at multiple levels: Organization → Product → Project → Module → Component
 - Namespace generation rules differ by workspace type (personal.*, com.org.*, org.community.*)
 - Namespace collision prevention requires uniqueness validation and reservation system
@@ -17,6 +19,7 @@
 - **Key Insight**: Project metadata must track namespace and support inheritance for grouped projects
 
 ### Design Section 8: Metadata Lifecycle and Mutation Rules
+
 - Metadata versioning strategy uses semantic versioning
 - Metadata migration strategy handles schema version changes
 - Metadata inheritance for grouped projects (product-level metadata)
@@ -28,12 +31,14 @@
 ## Requirements Reviewed
 
 ### Requirement 2: Metadata-Driven Architecture
+
 - Metadata_Store serves as single source of truth for Project configuration
 - Metadata must track versions of applied Templates and Boilerplates
 - Metadata must include compliance requirements and non-functional requirements
 - **Implication**: Project metadata store must support versioning and compliance tracking
 
 ### Requirement 18: Project Grouping and Product Consistency
+
 - Workspace_System SHALL allow Projects to be grouped into product suites
 - WHERE Projects are grouped, Workspace_System SHALL enable resource sharing when explicitly instructed
 - Workspace_System SHALL enforce group-level consistency rules
@@ -41,6 +46,7 @@
 - **Implication**: Project metadata must support inheritance from product-level metadata
 
 ### Requirement 30: Metadata Read-Write Atomicity
+
 - All actions begin by reading Metadata
 - All actions end by updating Metadata
 - Metadata updates must be atomic (all-or-nothing)
@@ -49,11 +55,13 @@
 - **Implication**: Project metadata operations must be atomic and auditable
 
 ### Requirement 40: Metadata Completeness
+
 - Metadata must be complete and consistent
 - Metadata must track all project configuration
 - **Implication**: Project metadata validation is critical
 
 ### Requirement 70: Research-First Implementation
+
 - Developer SHALL research best practices before implementation
 - Workspace_System SHALL document research findings
 - AI_Component SHALL use research to inform design decisions
@@ -64,6 +72,7 @@
 ### Project Metadata Schema Design (from Domain-Driven Design and Software Architecture)
 
 **Key Findings**:
+
 - **Canonical Schema**: Define a single canonical schema for all projects
 - **Extensibility**: Support custom metadata fields beyond canonical schema
 - **Validation**: Validate metadata against schema at read/write time
@@ -71,6 +80,7 @@
 - **Inheritance**: Support metadata inheritance from parent (product-level) metadata
 
 **Application to AutoHelper**:
+
 - Define ProjectMetadataSchema with canonical fields (name, description, entities, events, APIs, integrations, compliance, non-functional requirements)
 - Support custom metadata fields via HashMap<String, Value>
 - Implement validation for all metadata fields
@@ -80,12 +90,14 @@
 ### Inheritance Patterns for Grouped Projects (from Object-Oriented Design and Configuration Management)
 
 **Key Findings**:
+
 - **Prototype Pattern**: Clone parent metadata and override specific fields
 - **Composition Pattern**: Reference parent metadata and merge at runtime
 - **Delegation Pattern**: Delegate to parent for missing fields
 - **Merge Strategies**: Define how to merge parent and child metadata (override, merge, error)
 
 **Application to AutoHelper**:
+
 - For grouped projects, support parent_id field in project metadata
 - Implement metadata inheritance through composition (reference parent, merge at runtime)
 - Define merge strategies: override (child wins), merge (combine), error (conflict)
@@ -95,6 +107,7 @@
 ### Metadata Normalization Techniques (from Database Design and Data Quality)
 
 **Key Findings**:
+
 - **Deduplication**: Identify and remove duplicate metadata entries
 - **Standardization**: Normalize field values to standard formats
 - **Consistency**: Ensure related metadata fields are consistent
@@ -102,6 +115,7 @@
 - **Completeness**: Ensure all required fields are present
 
 **Application to AutoHelper**:
+
 - Implement deduplication for entity names, API names, integration names
 - Standardize field values (e.g., technology stack, architecture type)
 - Validate consistency between related fields (e.g., entity relationships reference valid entities)
@@ -111,6 +125,7 @@
 ### CRUD Operation Patterns (from REST API Design and Database Operations)
 
 **Key Findings**:
+
 - **Create**: Validate input, generate ID, store metadata, return created metadata
 - **Read**: Load metadata, apply inheritance, validate, return
 - **Update**: Load metadata, validate changes, apply atomically, update audit trail
@@ -118,6 +133,7 @@
 - **List**: Query metadata store, apply filters, return results
 
 **Application to AutoHelper**:
+
 - Implement CRUD operations for project metadata
 - Create: Validate project name, generate project ID, initialize metadata, store
 - Read: Load metadata, apply inheritance from parent if grouped, validate
@@ -128,6 +144,7 @@
 ### Metadata Conflict Resolution (from Version Control and Distributed Systems)
 
 **Key Findings**:
+
 - **Three-Way Merge**: Compare base, current, and incoming versions
 - **Conflict Detection**: Identify conflicting changes
 - **Resolution Strategies**: Manual resolution, automatic merge, error
@@ -135,6 +152,7 @@
 - **Audit Trail**: Record conflicts and resolutions
 
 **Application to AutoHelper**:
+
 - Detect conflicts when updating metadata (version mismatch)
 - Support three-way merge for complex conflicts
 - Provide resolution strategies: override, merge, error
@@ -304,25 +322,25 @@ pub trait ProjectMetadataStore {
 ## Sources
 
 - Domain-Driven Design by Eric Evans
-  https://www.domainlanguage.com/ddd/
+  <https://www.domainlanguage.com/ddd/>
 
 - Software Architecture in Practice by Bass, Clements, Kazman
-  https://www.sei.cmu.edu/publications/
+  <https://www.sei.cmu.edu/publications/>
 
 - Designing Data-Intensive Applications by Martin Kleppmann
-  https://dataintensive.net/
+  <https://dataintensive.net/>
 
 - Object-Oriented Design Patterns by Gang of Four
-  https://en.wikipedia.org/wiki/Design_Patterns
+  <https://en.wikipedia.org/wiki/Design_Patterns>
 
 - Configuration Management Best Practices
-  https://www.atlassian.com/git/tutorials/comparing-workflows
+  <https://www.atlassian.com/git/tutorials/comparing-workflows>
 
 - Metadata Management in Data Warehouses
-  https://en.wikipedia.org/wiki/Metadata_management
+  <https://en.wikipedia.org/wiki/Metadata_management>
 
 - Three-Way Merge Algorithm
-  https://en.wikipedia.org/wiki/Merge_(version_control)
+  <https://en.wikipedia.org/wiki/Merge_(version_control)>
 
 - Referential Integrity in Databases
-  https://en.wikipedia.org/wiki/Referential_integrity
+  <https://en.wikipedia.org/wiki/Referential_integrity>

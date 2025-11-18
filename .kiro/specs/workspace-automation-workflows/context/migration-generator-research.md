@@ -17,6 +17,7 @@
 ### 1. Migration Schema Generation Approaches
 
 **Schema-as-Code Pattern** (Atlas, Liquibase)
+
 - Define desired schema state declaratively
 - Tool calculates diff between current and desired state
 - Automatically generates migration scripts
@@ -24,12 +25,14 @@
 - Disadvantages: Requires schema definition format
 
 **SQL-Based Pattern** (Flyway)
+
 - Developers write raw SQL migration files
 - Tool executes in order with version tracking
 - Advantages: Simple, flexible, explicit control
 - Disadvantages: Manual effort, error-prone
 
 **Hybrid Pattern** (Recommended for AutoHelper)
+
 - Generate migration templates from entity metadata
 - Allow customization and manual refinement
 - Validate before execution
@@ -38,17 +41,20 @@
 ### 2. Migration Ordering Strategies
 
 **Timestamp-Based Ordering**
+
 - Use ISO 8601 timestamps: `V20240115_143022__create_users_table.sql`
 - Ensures deterministic ordering across environments
 - Prevents conflicts from concurrent development
 - Industry standard (Flyway convention)
 
 **Semantic Versioning**
+
 - Use version numbers: `V1.0__initial_schema.sql`, `V1.1__add_users_table.sql`
 - Requires manual coordination
 - Less suitable for automated generation
 
 **Dependency-Based Ordering**
+
 - Track dependencies between migrations
 - Execute in dependency order
 - More complex but handles complex scenarios
@@ -58,12 +64,14 @@
 ### 3. Migration Validation Approaches
 
 **Pre-Execution Validation**
+
 - Syntax validation (SQL parsing)
 - Schema validation (check for conflicts)
 - Compatibility validation (check with existing schema)
 - Idempotency validation (can run multiple times safely)
 
 **Post-Execution Validation**
+
 - Verify schema matches expected state
 - Check data integrity
 - Validate constraints and indexes
@@ -73,17 +81,20 @@
 ### 4. Rollback Migration Generation Patterns
 
 **Automatic Rollback Generation**
+
 - For CREATE TABLE: Generate DROP TABLE
 - For ADD COLUMN: Generate DROP COLUMN
 - For ADD INDEX: Generate DROP INDEX
 - Limitations: Cannot reverse data transformations
 
 **Manual Rollback Specification**
+
 - Developers specify rollback logic explicitly
 - More control and safety
 - Required for complex data transformations
 
 **Undo Migration Pattern**
+
 - Create inverse migration files
 - Example: `V20240115_143022__create_users_table.sql` → `U20240115_143022__drop_users_table.sql`
 - Explicit and traceable
@@ -93,21 +104,25 @@
 ### 5. Migration Validation Strategies
 
 **Syntax Validation**
+
 - Parse SQL for syntax errors
 - Check for unsupported operations
 - Validate against target database dialect
 
 **Schema Validation**
+
 - Check for naming conflicts
 - Verify column types match entity definitions
 - Check constraint compatibility
 
 **Compliance Validation**
+
 - Verify encryption requirements
 - Check audit trail requirements
 - Validate data retention policies
 
 **Performance Validation**
+
 - Check for missing indexes
 - Validate query performance impact
 - Check for table locks on large tables
@@ -166,27 +181,32 @@ migrations/
 ## Implementation Considerations
 
 ### 1. Database Dialect Support
+
 - PostgreSQL: Native support for most operations
 - MySQL: Limited support for some operations
 - SQLite: Limited support for ALTER TABLE
 - SQL Server: Different syntax for some operations
 
 ### 2. Idempotency
+
 - Use `IF NOT EXISTS` / `IF EXISTS` clauses
 - Ensure migrations can run multiple times safely
 - Critical for reliability
 
 ### 3. Atomicity
+
 - Wrap migrations in transactions where possible
 - Ensure all-or-nothing execution
 - Handle transaction limitations per database
 
 ### 4. Performance
+
 - Avoid locking tables during migrations
 - Use online schema change techniques where available
 - Consider impact on production systems
 
 ### 5. Testing
+
 - Generate test migrations for validation
 - Test rollback procedures
 - Test with realistic data volumes
@@ -239,10 +259,10 @@ migrations/
 
 ## Sources
 
-- Atlas: https://atlasgo.io/blog/2024/10/09/strategies-for-reliable-migrations
-- Flyway: https://www.baeldung.com/database-migrations-with-flyway
-- Liquibase: https://www.liquibase.com/resources/guides/database-schema-migration
-- Comparison: https://sergiolema.dev/2025/08/18/flyway-vs-liquibase-which-database-migration-tool-is-right-for-you/
+- Atlas: <https://atlasgo.io/blog/2024/10/09/strategies-for-reliable-migrations>
+- Flyway: <https://www.baeldung.com/database-migrations-with-flyway>
+- Liquibase: <https://www.liquibase.com/resources/guides/database-schema-migration>
+- Comparison: <https://sergiolema.dev/2025/08/18/flyway-vs-liquibase-which-database-migration-tool-is-right-for-you/>
 
 ## Next Steps
 

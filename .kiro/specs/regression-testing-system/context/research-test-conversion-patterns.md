@@ -5,12 +5,14 @@
 ### Migration Strategy Phase 1 (Design Document)
 
 **Key Insights**:
+
 - Goal: Basic snapshot testing infrastructure with 2-3 simple test conversions
 - Success criteria: `cargo test` runs with snapshots, `cargo insta review` works, basic normalization functional
 - Focus on simple tests first to validate the approach before tackling complex scenarios
 - Incremental migration approach - mix of old and new tests is acceptable
 
 **Migration Approach**:
+
 1. Start with simple, isolated tests
 2. Focus on tests with predictable output
 3. Avoid tests with complex state or side effects initially
@@ -21,6 +23,7 @@
 ### Requirement 21: Migration from Existing Tests
 
 **Key Constraints**:
+
 - System SHALL provide migration examples for common test patterns
 - System SHALL support gradual migration (mix of old and new tests)
 - System SHALL NOT break existing tests during migration
@@ -28,6 +31,7 @@
 - System SHALL include before/after examples
 
 **Acceptance Criteria**:
+
 1. Migration examples for common test patterns provided
 2. Gradual migration supported (old and new tests coexist)
 3. Existing tests not broken during migration
@@ -41,6 +45,7 @@
 Based on industry best practices for snapshot testing migration:
 
 **1. Identify Candidate Tests**:
+
 - **Simple tests first**: Tests with straightforward assertions and minimal setup
 - **Predictable output**: Tests where output doesn't vary between runs (or can be normalized)
 - **Isolated tests**: Tests that don't depend on external state or other tests
@@ -49,18 +54,21 @@ Based on industry best practices for snapshot testing migration:
 **2. Test Categories for Conversion Priority**:
 
 **High Priority (Convert First)**:
+
 - Simple CLI version/help output tests
 - Tests with string equality assertions
 - Tests verifying file content
 - Tests with predictable, structured output
 
 **Medium Priority (Convert Second)**:
+
 - Tests with timestamps or UUIDs (require normalization)
 - Tests generating multiple files
 - Tests with formatted output (JSON, YAML)
 - Integration tests with database state
 
 **Low Priority (Convert Last)**:
+
 - Tests with complex state management
 - Tests with random or non-deterministic output
 - Tests with external API calls
@@ -69,6 +77,7 @@ Based on industry best practices for snapshot testing migration:
 **3. Conversion Pattern**:
 
 **Before (Manual Assertions)**:
+
 ```rust
 #[test]
 fn test_version_output() {
@@ -80,6 +89,7 @@ fn test_version_output() {
 ```
 
 **After (Snapshot Testing)**:
+
 ```rust
 #[test]
 fn test_version_output() {
@@ -90,6 +100,7 @@ fn test_version_output() {
 ```
 
 **Benefits**:
+
 - Captures complete output, not just specific assertions
 - Easier to review changes visually
 - Detects unexpected changes automatically
@@ -98,12 +109,14 @@ fn test_version_output() {
 ### Existing Test Structure Analysis
 
 **Current Test Files**:
+
 - `integration_tests.rs`: Dataset generation tests (not CLI-focused)
 - `workspace_extension_test.rs`: Already uses snapshot testing (our implementation)
 - Various generator tests: CRUD, GraphQL, migration generators
 - End-to-end workflow tests
 
 **Observations**:
+
 1. Most existing tests use `TestWorkspace` helper, not CLI execution
 2. Tests focus on file generation and validation
 3. No existing tests use `assert_cmd` for CLI testing
@@ -112,6 +125,7 @@ fn test_version_output() {
 **Candidate Tests for Initial Conversion**:
 
 Since we don't have traditional CLI output tests, we should:
+
 1. Create simple CLI tests specifically for conversion demonstration
 2. Convert existing file-based tests to use file snapshots (Phase 2)
 3. Focus on demonstrating the conversion pattern with minimal examples
@@ -119,18 +133,21 @@ Since we don't have traditional CLI output tests, we should:
 ### Recommended Approach
 
 **For Task 5.1 (Simple CLI Output Test)**:
+
 - Create a new simple test that executes `wst --version` or `wst --help`
 - Convert it to use `assert_command_snapshot()`
 - This demonstrates the basic conversion pattern
 - Validates that the snapshot infrastructure works end-to-end
 
 **For Task 5.2 (Test with Normalization)**:
+
 - Create a test that generates output with timestamps or UUIDs
 - Apply normalization rules
 - Convert to snapshot testing
 - Validates that normalization works correctly
 
 **For Task 5.3 (Documentation)**:
+
 - Document the conversion process with before/after examples
 - Include common patterns and troubleshooting tips
 - Provide guidance for different test types
@@ -140,6 +157,7 @@ Since we don't have traditional CLI output tests, we should:
 ### 1. Test File Organization
 
 **Current Structure**:
+
 ```
 automation/tests/
 ├── common/mod.rs              # E2ETestWorkspace with snapshot extensions
@@ -149,6 +167,7 @@ automation/tests/
 ```
 
 **Recommended**:
+
 - Keep existing tests unchanged initially
 - Add new tests to demonstrate conversion patterns
 - Use `snapshots/` directory for all approved snapshots
@@ -157,6 +176,7 @@ automation/tests/
 ### 2. Conversion Workflow
 
 **Step-by-Step Process**:
+
 1. Identify test to convert
 2. Understand what the test validates
 3. Replace manual assertions with `assert_command_snapshot()`
@@ -169,6 +189,7 @@ automation/tests/
 ### 3. Common Patterns
 
 **Pattern 1: Simple Output Verification**
+
 ```rust
 // Before
 assert_eq!(output.stdout, "expected output");
@@ -178,6 +199,7 @@ workspace.assert_command_snapshot("test_name", &["command", "args"]);
 ```
 
 **Pattern 2: Multiple Assertions**
+
 ```rust
 // Before
 assert!(output.stdout.contains("success"));
@@ -190,6 +212,7 @@ workspace.assert_command_snapshot("test_name", &["command"]);
 ```
 
 **Pattern 3: File Content Verification**
+
 ```rust
 // Before
 let content = workspace.read_file("output.txt");
@@ -202,12 +225,14 @@ workspace.assert_file_snapshot("test_name", "output.txt");
 ### 4. Normalization Patterns
 
 **Common Volatile Data**:
+
 - Timestamps: `2024-11-18T10:30:00Z` → `[timestamp]`
 - UUIDs: `550e8400-e29b-41d4-a716-446655440000` → `[uuid]`
 - Paths: `/home/user/project` → `[home]/project`
 - Temp dirs: `/tmp/abc123` → `[temp]`
 
 **Application**:
+
 ```rust
 // Normalization is applied automatically by assert_command_snapshot
 // Custom rules can be added if needed
@@ -238,6 +263,7 @@ workspace.assert_file_snapshot("test_name", "output.txt");
 ### Phase 1 Implementation Plan
 
 **Task 5.1: Convert Simple CLI Output Test**
+
 1. Create a new test file: `tests/snapshot_conversion_examples.rs`
 2. Add a simple test that executes `wst --version`
 3. Convert it to use `assert_command_snapshot()`
@@ -245,12 +271,14 @@ workspace.assert_file_snapshot("test_name", "output.txt");
 5. Verify the test passes with the approved snapshot
 
 **Task 5.2: Convert Test with Normalization**
+
 1. Create a test that generates output with timestamps
 2. Apply normalization rules
 3. Convert to snapshot testing
 4. Verify normalization works correctly
 
 **Task 5.3: Document Conversion Process**
+
 1. Create `context/migration-guide.md`
 2. Include before/after examples from tasks 5.1 and 5.2
 3. Document common patterns and troubleshooting
@@ -261,5 +289,5 @@ workspace.assert_file_snapshot("test_name", "output.txt");
 - Design Document: `.kiro/specs/regression-testing-system/design.md` (Migration Strategy)
 - Requirements Document: `.kiro/specs/regression-testing-system/requirements.md` (Requirement 21)
 - Existing Tests: `automation/tests/` (Current test structure)
-- Insta Documentation: https://insta.rs/ (Snapshot testing best practices)
-- Jest Snapshot Testing: https://jestjs.io/docs/snapshot-testing (Industry patterns)
+- Insta Documentation: <https://insta.rs/> (Snapshot testing best practices)
+- Jest Snapshot Testing: <https://jestjs.io/docs/snapshot-testing> (Industry patterns)

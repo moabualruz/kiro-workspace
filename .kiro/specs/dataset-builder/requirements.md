@@ -324,4 +324,3 @@ This specification defines a dataset builder subcommand for the Rust automation 
 4. THE Dataset Builder SHALL document category assignment rules in code comments and configuration files
 
 5. THE Dataset Builder SHALL validate that all file types have assigned categories during configuration validation
-

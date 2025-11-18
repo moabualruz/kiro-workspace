@@ -18,6 +18,7 @@
 ### Existing MCP Server (automation/src/mcp/server.rs)
 
 ✅ **Completed**:
+
 - HTTP server with Axum framework
 - JSON-RPC 2.0 compliance layer
 - Tool listing endpoint (`/tools/list`)
@@ -28,11 +29,13 @@
 - Lifecycle management (initialize method)
 
 ✅ **Tool Definitions Partially Implemented**:
+
 - Basic tool metadata (name, description, input_schema)
 - Input schema for all 8 tools
 - Parameter extraction and validation
 
 ⚠️ **Needs Enhancement**:
+
 - Response schema definitions for all tools
 - Comprehensive parameter validation against schemas
 - Response validation before returning to client
@@ -42,12 +45,14 @@
 ### Existing Tools Module (automation/src/mcp/tools.rs)
 
 ✅ **Completed**:
+
 - Tool execution dispatcher
 - Parameter extraction from JSON
 - Basic parameter validation (required fields)
 - Tool-specific implementations
 
 ⚠️ **Needs Enhancement**:
+
 - Structured parameter validation using JSON Schema
 - Response schema validation
 - Detailed error messages with validation context
@@ -103,6 +108,7 @@ Input Validation → Tool Execution → Response Validation → Return Result
 ### 5. Tool Metadata Enrichment
 
 Each tool should include:
+
 - `name`: Unique identifier (kebab-case)
 - `description`: Clear, concise description
 - `category`: Tool category (e.g., "project", "generation", "validation")
@@ -146,6 +152,7 @@ All tool responses should follow:
 **Purpose**: Discover all projects in the workspace
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -159,6 +166,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -184,6 +192,7 @@ All tool responses should follow:
 **Purpose**: List all available boilerplates
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -192,6 +201,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -210,6 +220,7 @@ All tool responses should follow:
 **Purpose**: List all available templates
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -223,6 +234,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -249,6 +261,7 @@ All tool responses should follow:
 **Purpose**: Scaffold a new project from a boilerplate
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -281,6 +294,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -297,6 +311,7 @@ All tool responses should follow:
 **Purpose**: Generate code from a template
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -323,6 +338,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -339,6 +355,7 @@ All tool responses should follow:
 **Purpose**: Run tests across all projects
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -362,6 +379,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -380,6 +398,7 @@ All tool responses should follow:
 **Purpose**: Run linters across all projects
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -408,6 +427,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -425,6 +445,7 @@ All tool responses should follow:
 **Purpose**: Validate shared schemas
 
 **Input Schema**:
+
 ```json
 {
   "type": "object",
@@ -453,6 +474,7 @@ All tool responses should follow:
 ```
 
 **Output Schema**:
+
 ```json
 {
   "type": "object",
@@ -497,9 +519,9 @@ All tool responses should follow:
 
 ## Sources
 
-- Model Context Protocol Official Documentation: https://modelcontextprotocol.io/docs/learn/architecture
-- JSON Schema Specification: https://json-schema.org/
-- Rust jsonschema crate: https://docs.rs/jsonschema/
+- Model Context Protocol Official Documentation: <https://modelcontextprotocol.io/docs/learn/architecture>
+- JSON Schema Specification: <https://json-schema.org/>
+- Rust jsonschema crate: <https://docs.rs/jsonschema/>
 - MCP Best Practices: Professional guidelines for MCP servers
 
 ## Key Insights

@@ -11,6 +11,7 @@ Task 55 implements a legacy project migration system that allows developers to a
 **User Story**: As a developer, I want to migrate legacy projects into the workspace.
 
 **Acceptance Criteria**:
+
 1. THE Workspace_System SHALL analyze legacy codebases
 2. THE Workspace_System SHALL extract domain models and APIs from legacy code
 3. THE Workspace_System SHALL allow the Developer to select target technology stack
@@ -18,6 +19,7 @@ Task 55 implements a legacy project migration system that allows developers to a
 5. THE Workspace_System SHALL generate a new workspace Project from the migration
 
 **Key Constraints**:
+
 - Must analyze existing codebases without modifying them
 - Must extract domain models and APIs accurately
 - Must allow developer choice in target technology and architecture
@@ -28,6 +30,7 @@ Task 55 implements a legacy project migration system that allows developers to a
 **User Story**: As a workspace administrator, I want comprehensive analytics and reporting.
 
 **Acceptance Criteria**:
+
 1. THE Workspace_System SHALL track project creation metrics
 2. THE Workspace_System SHALL track code generation metrics
 3. THE Workspace_System SHALL track template usage metrics
@@ -41,6 +44,7 @@ Task 55 implements a legacy project migration system that allows developers to a
 **User Story**: As a development team, I want implementations based on current best practices.
 
 **Acceptance Criteria**:
+
 1. THE Developer SHALL research best practices before implementation
 2. THE Workspace_System SHALL document research findings
 3. THE AI_Component SHALL use research to inform design decisions
@@ -64,18 +68,21 @@ The task references design sections but does not specify which ones. Based on th
 ### 1. Legacy Codebase Analysis Approaches
 
 **Pattern Recognition Analysis**:
+
 - Scan for common patterns (MVC, layered architecture, microservices)
 - Identify framework usage (Spring, Django, Express, etc.)
 - Detect database patterns (ORM usage, migrations, schemas)
 - Recognize API patterns (REST, GraphQL, gRPC)
 
 **Static Code Analysis**:
+
 - Parse source code to extract structure
 - Build dependency graphs
 - Identify entry points and main components
 - Extract configuration files
 
 **Heuristic-Based Detection**:
+
 - File naming conventions indicate architecture
 - Folder structure reveals layering
 - Import patterns show dependencies
@@ -86,18 +93,21 @@ The task references design sections but does not specify which ones. Based on th
 ### 2. Domain Model Extraction Techniques
 
 **Entity Identification**:
+
 - Scan for class/struct definitions
 - Look for database models (ORM entities)
 - Identify data transfer objects (DTOs)
 - Extract validation rules
 
 **Relationship Detection**:
+
 - Analyze foreign key relationships
 - Identify one-to-many, many-to-many patterns
 - Detect inheritance hierarchies
 - Find composition patterns
 
 **Attribute Extraction**:
+
 - Extract field names and types
 - Identify required vs optional fields
 - Detect validation constraints
@@ -108,24 +118,28 @@ The task references design sections but does not specify which ones. Based on th
 ### 3. API Extraction Strategies
 
 **REST API Detection**:
+
 - Scan for HTTP route definitions
 - Extract endpoint paths and methods
 - Identify request/response models
 - Extract authentication/authorization patterns
 
 **GraphQL Detection**:
+
 - Parse GraphQL schema files
 - Extract query and mutation definitions
 - Identify type definitions
 - Extract resolver implementations
 
 **gRPC Detection**:
+
 - Parse .proto files
 - Extract service definitions
 - Identify message types
 - Extract method signatures
 
 **Event-Driven Detection**:
+
 - Identify message queue usage
 - Extract event definitions
 - Detect event handlers
@@ -136,22 +150,26 @@ The task references design sections but does not specify which ones. Based on th
 ### 4. Migration to Workspace Project Approaches
 
 **Two-Phase Migration**:
+
 1. **Analysis Phase**: Extract metadata without modifying source
 2. **Generation Phase**: Create new workspace project with extracted metadata
 
 **Metadata Generation**:
+
 - Create project metadata from analysis
 - Generate entity definitions
 - Create API specifications
 - Generate initial boilerplate
 
 **Technology Stack Selection**:
+
 - Detect current technology stack
 - Offer target technology options
 - Allow developer to choose
 - Generate appropriate boilerplate
 
 **Architecture Selection**:
+
 - Detect current architecture pattern
 - Offer target architecture options
 - Allow developer to choose
@@ -164,6 +182,7 @@ The task references design sections but does not specify which ones. Based on th
 ### 1. Codebase Analyzer Component
 
 **Responsibilities**:
+
 - Scan legacy codebase
 - Detect technology stack
 - Identify architecture pattern
@@ -171,12 +190,14 @@ The task references design sections but does not specify which ones. Based on th
 - Generate analysis report
 
 **Key Features**:
+
 - Support multiple languages (TypeScript, Python, Java, Go, Rust, etc.)
 - Detect framework usage
 - Identify database patterns
 - Extract configuration
 
 **Challenges**:
+
 - Different languages have different patterns
 - Frameworks vary significantly
 - Custom code patterns are unpredictable
@@ -185,6 +206,7 @@ The task references design sections but does not specify which ones. Based on th
 ### 2. Domain Model Extractor Component
 
 **Responsibilities**:
+
 - Parse source code
 - Extract entity definitions
 - Identify relationships
@@ -192,12 +214,14 @@ The task references design sections but does not specify which ones. Based on th
 - Generate metadata
 
 **Key Features**:
+
 - AST-based parsing
 - Support multiple languages
 - Handle inheritance and composition
 - Extract constraints and validations
 
 **Challenges**:
+
 - Language-specific syntax
 - Complex type systems
 - Implicit relationships
@@ -206,6 +230,7 @@ The task references design sections but does not specify which ones. Based on th
 ### 3. API Extractor Component
 
 **Responsibilities**:
+
 - Identify API definitions
 - Extract endpoints/operations
 - Extract request/response models
@@ -213,12 +238,14 @@ The task references design sections but does not specify which ones. Based on th
 - Generate API specifications
 
 **Key Features**:
+
 - Support REST, GraphQL, gRPC
 - Extract OpenAPI/Swagger specs
 - Identify authentication methods
 - Extract rate limiting rules
 
 **Challenges**:
+
 - Multiple API styles
 - Implicit API definitions
 - Custom authentication
@@ -227,6 +254,7 @@ The task references design sections but does not specify which ones. Based on th
 ### 4. Migration Executor Component
 
 **Responsibilities**:
+
 - Create new workspace project
 - Generate project metadata
 - Create entity definitions
@@ -234,12 +262,14 @@ The task references design sections but does not specify which ones. Based on th
 - Create initial specs
 
 **Key Features**:
+
 - Non-destructive migration
 - Developer choice in technology/architecture
 - Iterative refinement support
 - Audit trail creation
 
 **Challenges**:
+
 - Mapping old architecture to new
 - Handling technology differences
 - Preserving business logic
@@ -248,6 +278,7 @@ The task references design sections but does not specify which ones. Based on th
 ## Recommended Approach
 
 ### Phase 1: Analysis
+
 1. Scan legacy codebase structure
 2. Detect technology stack and framework
 3. Identify architecture pattern
@@ -255,6 +286,7 @@ The task references design sections but does not specify which ones. Based on th
 5. Generate analysis report
 
 ### Phase 2: Extraction
+
 1. Parse source code using language-specific parsers
 2. Extract entity definitions and relationships
 3. Extract API definitions and operations
@@ -262,6 +294,7 @@ The task references design sections but does not specify which ones. Based on th
 5. Generate metadata from extraction
 
 ### Phase 3: Selection
+
 1. Present detected technology stack to developer
 2. Offer target technology options
 3. Present detected architecture to developer
@@ -269,6 +302,7 @@ The task references design sections but does not specify which ones. Based on th
 5. Collect developer selections
 
 ### Phase 4: Generation
+
 1. Create new workspace project
 2. Generate project metadata
 3. Create entity definitions in metadata
@@ -277,6 +311,7 @@ The task references design sections but does not specify which ones. Based on th
 6. Create initial specs (requirements, design, tasks)
 
 ### Phase 5: Refinement
+
 1. Allow developer to review generated metadata
 2. Support iterative refinement
 3. Allow entity/API adjustments
@@ -286,43 +321,52 @@ The task references design sections but does not specify which ones. Based on th
 ## Gaps and Concerns
 
 ### 1. Language Support
+
 - **Gap**: Different languages require different parsing approaches
 - **Mitigation**: Start with TypeScript/JavaScript, Python, Java. Extend incrementally.
 
 ### 2. Accuracy of Extraction
+
 - **Gap**: Automatic extraction may miss implicit relationships or custom patterns
 - **Mitigation**: Provide developer review and refinement phase. Allow manual adjustments.
 
 ### 3. Technology Stack Mapping
+
 - **Gap**: Old technology stack may not map cleanly to new options
 - **Mitigation**: Provide mapping guidance. Allow developer to choose closest match.
 
 ### 4. Business Logic Preservation
+
 - **Gap**: Automatic migration may not preserve all business logic
 - **Mitigation**: Generate code structure, but require developer to implement business logic.
 
 ### 5. Data Migration
+
 - **Gap**: Database schema and data migration not covered in this task
 - **Mitigation**: Focus on code structure. Data migration is separate concern.
 
 ## Sources and References
 
 ### Codebase Analysis
+
 - AST parsing libraries: tree-sitter, Roslyn, Babel
 - Static analysis tools: SonarQube, Checkmarx
 - Architecture detection: ArchUnit, Dependency Cruiser
 
 ### Domain Model Extraction
+
 - ORM frameworks: Hibernate, SQLAlchemy, TypeORM, Sequelize
 - Schema analysis: Database introspection tools
 - Type extraction: Language-specific type systems
 
 ### API Extraction
+
 - OpenAPI/Swagger: API specification standards
 - GraphQL: Schema introspection
 - gRPC: Protocol buffer definitions
 
 ### Migration Patterns
+
 - Strangler Fig Pattern: Incremental migration
 - Big Bang Migration: Complete replacement
 - Parallel Run: Running old and new systems together

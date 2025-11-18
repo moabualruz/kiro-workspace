@@ -17,6 +17,7 @@
 ### 1. Intent Extraction Patterns
 
 **Key Findings:**
+
 - **Natural Language Processing (NLP)**: Use NLP techniques to parse developer input and extract key concepts
 - **Entity Recognition**: Identify domain entities, relationships, and operations from text
 - **Semantic Analysis**: Understand meaning beyond surface-level keywords
@@ -24,6 +25,7 @@
 - **Assumption Tracking**: Explicitly track assumptions made during extraction
 
 **Sources:**
+
 - Stanford NLP Group - Intent detection and semantic role labeling
 - NLTK (Natural Language Toolkit) - Python NLP library with entity recognition
 - spaCy - Industrial-strength NLP library with pre-trained models
@@ -32,6 +34,7 @@
 ### 2. Domain Logic Extraction Strategies
 
 **Key Findings:**
+
 - **Domain-Driven Design (DDD)**: Use DDD concepts (entities, value objects, aggregates, events) to structure domain logic
 - **Event Storming**: Collaborative technique to discover domain events and business processes
 - **Ubiquitous Language**: Extract and standardize domain vocabulary from developer input
@@ -39,6 +42,7 @@
 - **Use Case Analysis**: Extract business operations and workflows
 
 **Sources:**
+
 - "Domain-Driven Design" by Eric Evans - Foundational DDD concepts
 - "Event Storming" by Alberto Brandolini - Domain discovery technique
 - "Implementing Domain-Driven Design" by Vaughn Vernon - Practical DDD patterns
@@ -47,6 +51,7 @@
 ### 3. Assumption Identification Patterns
 
 **Key Findings:**
+
 - **Implicit vs Explicit**: Distinguish between explicitly stated and implicitly assumed requirements
 - **Assumption Validation**: Validate assumptions against workspace rules and constraints
 - **Assumption Documentation**: Track all assumptions for later verification
@@ -54,6 +59,7 @@
 - **Clarification Triggers**: Identify assumptions that require clarification
 
 **Sources:**
+
 - "Thinking, Fast and Slow" by Daniel Kahneman - Cognitive biases and assumptions
 - "Crucial Conversations" by Patterson et al. - Assumption validation techniques
 - SWEBOK (Software Engineering Body of Knowledge) - Requirements analysis best practices
@@ -62,6 +68,7 @@
 ### 4. Confidence Scoring Approaches
 
 **Key Findings:**
+
 - **Multi-Factor Scoring**: Combine multiple factors (clarity, completeness, consistency, alignment with rules)
 - **Bayesian Inference**: Use Bayesian networks to combine evidence for confidence calculation
 - **Fuzzy Logic**: Handle uncertainty and partial information in scoring
@@ -69,6 +76,7 @@
 - **Explainability**: Provide reasoning for confidence scores
 
 **Sources:**
+
 - "Probabilistic Graphical Models" by Koller & Friedman - Bayesian networks
 - "Fuzzy Logic and Its Applications" by Nguyen et al. - Fuzzy logic techniques
 - "Explainable AI" by Samek et al. - Making AI decisions interpretable
@@ -77,6 +85,7 @@
 ### 5. Analysis Phase Architecture
 
 **Key Findings:**
+
 - **Pipeline Architecture**: Chain analysis steps (parsing → entity extraction → relationship discovery → validation)
 - **Modular Components**: Separate concerns (intent extraction, domain logic extraction, assumption identification, confidence scoring)
 - **Extensibility**: Design for adding new analysis techniques without modifying existing code
@@ -84,6 +93,7 @@
 - **Audit Trail**: Track all analysis decisions for debugging and learning
 
 **Sources:**
+
 - "Software Architecture in Practice" by Bass et al. - Architecture patterns
 - "Building Microservices" by Newman - Modular design principles
 - "Release It!" by Nygard - Error handling and resilience patterns
@@ -156,15 +166,14 @@ AnalysisPhaseHandler
 
 ## Sources
 
-- Stanford NLP Group - https://nlp.stanford.edu/
-- spaCy - https://spacy.io/
-- NLTK - https://www.nltk.org/
+- Stanford NLP Group - <https://nlp.stanford.edu/>
+- spaCy - <https://spacy.io/>
+- NLTK - <https://www.nltk.org/>
 - "Domain-Driven Design" by Eric Evans - Addison-Wesley, 2003
-- "Event Storming" by Alberto Brandolini - https://www.eventstorming.com/
+- "Event Storming" by Alberto Brandolini - <https://www.eventstorming.com/>
 - "Implementing Domain-Driven Design" by Vaughn Vernon - Addison-Wesley, 2013
-- IEEE 830 - https://standards.ieee.org/standard/830-1998.html
-- SWEBOK - https://www.computer.org/education/bodies-of-knowledge/software-engineering
+- IEEE 830 - <https://standards.ieee.org/standard/830-1998.html>
+- SWEBOK - <https://www.computer.org/education/bodies-of-knowledge/software-engineering>
 - "Probabilistic Graphical Models" by Koller & Friedman - MIT Press, 2009
 - "Explainable AI" by Samek et al. - Springer, 2019
-- scikit-learn - https://scikit-learn.org/
-
+- scikit-learn - <https://scikit-learn.org/>

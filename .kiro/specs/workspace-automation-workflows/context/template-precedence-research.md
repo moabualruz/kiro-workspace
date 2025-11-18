@@ -96,6 +96,7 @@ Metadata conflict resolution when conflicts detected:
 **Concept**: Templates are evaluated in priority order, first match wins.
 
 **Algorithm**:
+
 ```
 for each template in priority_order:
     if template.matches(file):
@@ -104,12 +105,14 @@ return default_template
 ```
 
 **Advantages**:
+
 - Simple to understand and implement
 - Deterministic (always same result)
 - Fast (O(n) where n is number of templates)
 - Easy to debug
 
 **Disadvantages**:
+
 - No merging capability
 - All-or-nothing selection
 - Doesn't support partial overrides
@@ -121,6 +124,7 @@ return default_template
 **Concept**: Templates form inheritance hierarchy, child overrides parent.
 
 **Algorithm**:
+
 ```
 template = load_base_template()
 for each specialization in specialization_chain:
@@ -129,12 +133,14 @@ return template
 ```
 
 **Advantages**:
+
 - Supports code reuse
 - Clear inheritance chain
 - Supports partial overrides
 - Flexible specialization
 
 **Disadvantages**:
+
 - More complex implementation
 - Potential for deep inheritance chains
 - Merge conflicts possible
@@ -147,6 +153,7 @@ return template
 **Concept**: Each template has a weight/score, highest score wins.
 
 **Algorithm**:
+
 ```
 scores = {}
 for each template:
@@ -156,12 +163,14 @@ return template_with_highest_score(scores)
 ```
 
 **Advantages**:
+
 - Flexible scoring system
 - Can consider multiple factors
 - Supports complex selection logic
 - Extensible
 
 **Disadvantages**:
+
 - More complex to implement
 - Scoring logic can be opaque
 - Harder to debug
@@ -174,6 +183,7 @@ return template_with_highest_score(scores)
 **Concept**: Multiple templates are merged together to create final output.
 
 **Algorithm**:
+
 ```
 templates = find_all_matching_templates(file)
 result = {}
@@ -183,12 +193,14 @@ return result
 ```
 
 **Advantages**:
+
 - Supports multiple templates
 - Flexible composition
 - Supports partial overrides
 - Reusable components
 
 **Disadvantages**:
+
 - Complex merge logic
 - Potential for conflicts
 - Harder to understand
@@ -203,6 +215,7 @@ return result
 **Strategy**: Use first matching template, ignore others.
 
 **Conflict Resolution**:
+
 ```
 if template_a.matches(file) and template_b.matches(file):
     use template_a (higher priority)
@@ -210,11 +223,13 @@ if template_a.matches(file) and template_b.matches(file):
 ```
 
 **Advantages**:
+
 - Simple, deterministic
 - No merge logic needed
 - Fast
 
 **Disadvantages**:
+
 - Loses information from lower-priority templates
 - No partial overrides
 - All-or-nothing
@@ -226,6 +241,7 @@ if template_a.matches(file) and template_b.matches(file):
 **Strategy**: Recursively merge templates, child overrides parent.
 
 **Conflict Resolution**:
+
 ```
 result = {}
 for each template in priority_order:
@@ -241,11 +257,13 @@ deep_merge(parent, child):
 ```
 
 **Advantages**:
+
 - Supports partial overrides
 - Preserves non-conflicting content
 - Flexible
 
 **Disadvantages**:
+
 - Complex merge logic
 - Potential for unexpected merges
 - Harder to debug
@@ -257,6 +275,7 @@ deep_merge(parent, child):
 **Strategy**: Use explicit markers to indicate overrides.
 
 **Conflict Resolution**:
+
 ```
 if template_a has @override marker:
     use template_a
@@ -269,11 +288,13 @@ else:
 ```
 
 **Advantages**:
+
 - Explicit, clear intent
 - Prevents accidental overrides
 - Supports both merge and override
 
 **Disadvantages**:
+
 - Requires markers in templates
 - More verbose
 - Requires discipline
@@ -285,6 +306,7 @@ else:
 **Strategy**: Define rules for resolving specific conflicts.
 
 **Conflict Resolution**:
+
 ```
 if conflict detected:
     for each rule in conflict_resolution_rules:
@@ -295,11 +317,13 @@ if conflict detected:
 ```
 
 **Advantages**:
+
 - Flexible, customizable
 - Can handle complex scenarios
 - Supports domain-specific logic
 
 **Disadvantages**:
+
 - Complex to implement
 - Requires rule definition
 - Harder to debug
@@ -311,6 +335,7 @@ if conflict detected:
 **Strategy**: When conflicts can't be resolved automatically, require human approval.
 
 **Conflict Resolution**:
+
 ```
 if conflict detected:
     try automatic_resolution()
@@ -321,11 +346,13 @@ if conflict detected:
 ```
 
 **Advantages**:
+
 - Safe, prevents wrong choices
 - Supports complex scenarios
 - Maintains human control
 
 **Disadvantages**:
+
 - Requires user interaction
 - Slows down generation
 - Not suitable for automation
@@ -339,6 +366,7 @@ if conflict detected:
 **Pattern**: Each template can inherit from one base template.
 
 **Structure**:
+
 ```
 Base Template
     ↓
@@ -350,11 +378,13 @@ Project-Specific Template
 ```
 
 **Advantages**:
+
 - Simple, linear
 - Easy to understand
 - No diamond problem
 
 **Disadvantages**:
+
 - Limited code reuse
 - Can't combine multiple specializations
 
@@ -365,6 +395,7 @@ Project-Specific Template
 **Pattern**: Each template can inherit from multiple base templates.
 
 **Structure**:
+
 ```
 Base Template A    Base Template B
         ↓                ↓
@@ -372,10 +403,12 @@ Base Template A    Base Template B
 ```
 
 **Advantages**:
+
 - Flexible code reuse
 - Can combine multiple specializations
 
 **Disadvantages**:
+
 - Complex (diamond problem)
 - Merge conflicts possible
 - Harder to understand
@@ -387,6 +420,7 @@ Base Template A    Base Template B
 **Pattern**: Templates are composed from mixins (small, focused templates).
 
 **Structure**:
+
 ```
 Base Template
     + Error Handling Mixin
@@ -396,11 +430,13 @@ Base Template
 ```
 
 **Advantages**:
+
 - Modular, reusable
 - Clear separation of concerns
 - Flexible composition
 
 **Disadvantages**:
+
 - More complex
 - Requires mixin management
 - Potential for conflicts
@@ -412,6 +448,7 @@ Base Template
 **Pattern**: Templates implement traits that define required structure.
 
 **Structure**:
+
 ```
 Template Trait (defines interface)
     ↑
@@ -421,11 +458,13 @@ Template Trait (defines interface)
 ```
 
 **Advantages**:
+
 - Type-safe
 - Clear contracts
 - Flexible implementations
 
 **Disadvantages**:
+
 - More complex
 - Requires trait definition
 - Harder to debug
@@ -446,6 +485,7 @@ Use **Hierarchical Inheritance** with **Linear Priority Stack** for template sel
    - Default templates
 
 2. **Selection Algorithm**:
+
    ```rust
    fn select_template(file: &str, context: &TemplateContext) -> Result<Template> {
        for priority_level in PRIORITY_ORDER {

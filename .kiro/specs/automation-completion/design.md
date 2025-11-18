@@ -11,6 +11,7 @@ This design document provides the technical architecture for completing the auto
 **Current Status**: 13 errors, 27 warnings
 
 **Fix Strategy**:
+
 1. Add missing imports to 4 files
 2. Add testing feature to Cargo.toml
 3. Remove unused imports
@@ -465,48 +466,56 @@ pub enum DocumentType {
 ## Implementation Phases
 
 ### Phase 1: Build Fix (30 minutes)
+
 - Add missing imports
 - Add testing feature
 - Clean up warnings
 - Verify build succeeds
 
 ### Phase 2: AI-Automation Protocol (1-2 weeks)
+
 - Define message types
 - Implement message validation
 - Implement communication handlers
 - Add logging and debugging
 
 ### Phase 3: LLM Integration (1-2 weeks)
+
 - Implement LLM client interface
 - Implement execution order enforcement
 - Implement output validation
 - Add error handling
 
 ### Phase 4: Learning System (1 week)
+
 - Implement approval workflow
 - Implement change application
 - Implement history tracking
 - Add rollback support
 
 ### Phase 5: Regression Testing (1-2 weeks)
+
 - Implement file system snapshots
 - Implement approval workflow
 - Implement CI/CD integration
 - Add performance optimization
 
 ### Phase 6: Standards System (1 week)
+
 - Enable standards commands
 - Implement validation
 - Implement enforcement
 - Add clear reporting
 
 ### Phase 7: CLI Commands (1-2 weeks)
+
 - Implement interactive prompts
 - Implement approval workflows
 - Implement review workflows
 - Add help documentation
 
 ### Phase 8: Business Documents (1 week)
+
 - Implement document collection
 - Implement document storage
 - Implement document reference

@@ -9,6 +9,7 @@ All `#[allow(dead_code)]` and `#[allow(unused_imports)]` attributes in this modu
 All `#[allow(dead_code)]` attributes have been removed from classifier.rs, config.rs, models.rs, scanner.rs, and writer.rs. Only `#[allow(unused_imports)]` attributes remain in mod.rs pending Task 7 completion.
 
 **Task 6 Implementation Complete:**
+
 - ✅ writer.rs fully implemented with split-mode support
 - ✅ DatasetCategory enum with from_file_type() mapping
 - ✅ Combined mode: writes to training-data.jsonl
@@ -23,11 +24,13 @@ All `#[allow(dead_code)]` attributes have been removed from classifier.rs, confi
 ### Module: `src/commands/dataset_builder/mod.rs`
 
 **Attributes**:
+
 - `#[allow(unused_imports)]` on 4 `pub use` statements
 
 **Remove When**: Task 6 (Command handler implementation) is complete
 
 **Verification**:
+
 ```bash
 # After removal, this should show no warnings:
 cargo build --target x86_64-pc-windows-gnu
@@ -38,6 +41,7 @@ cargo build --target x86_64-pc-windows-gnu
 ### Module: `src/commands/dataset_builder/classifier.rs`
 
 **Attributes**:
+
 - `#[allow(dead_code)]` on `FileClassifier` struct
 - `#[allow(dead_code)]` on `ClassifiedFile` struct
 - `#[allow(dead_code)]` on `ClassificationResult` struct
@@ -52,6 +56,7 @@ cargo build --target x86_64-pc-windows-gnu
 ### Module: `src/commands/dataset_builder/config.rs`
 
 **Attributes**:
+
 - `#[allow(dead_code)]` on `ClassificationRule` struct
 - `#[allow(dead_code)]` on `DatasetConfig` struct
 - `#[allow(dead_code)]` on `PartialConfig` struct
@@ -66,6 +71,7 @@ cargo build --target x86_64-pc-windows-gnu
 ### Module: `src/commands/dataset_builder/models.rs`
 
 **Attributes**:
+
 - `#[allow(dead_code)]` on `FileType` enum
 - `#[allow(dead_code)]` on `DatasetEntry` struct
 - `#[allow(dead_code)]` on `EntryMetadata` struct
@@ -83,6 +89,7 @@ cargo build --target x86_64-pc-windows-gnu
 ### Module: `src/commands/dataset_builder/scanner.rs`
 
 **Attributes**:
+
 - `#[allow(dead_code)]` on `ScannedFile` struct
 - `#[allow(dead_code)]` on `ScanResult` struct
 - `#[allow(dead_code)]` on `ScanError` struct
@@ -129,12 +136,14 @@ cargo build --target x86_64-pc-windows-gnu
 Add this to your task completion checklist:
 
 **Before marking Task 5 complete**:
+
 ```bash
 # Check this file and remove Phase 1 attributes
 cat .kiro/specs/dataset-builder/ALLOW-ATTRIBUTES-TRACKER.md
 ```
 
 **Before marking Task 6 complete**:
+
 ```bash
 # Check this file and remove Phase 2 attributes
 cat .kiro/specs/dataset-builder/ALLOW-ATTRIBUTES-TRACKER.md
@@ -143,6 +152,7 @@ cat .kiro/specs/dataset-builder/ALLOW-ATTRIBUTES-TRACKER.md
 ## Quick Reference Commands
 
 ### Find All Allow Attributes
+
 ```bash
 # From automation directory
 grep -r "#\[allow(dead_code)\]" src/commands/dataset_builder/
@@ -150,12 +160,14 @@ grep -r "#\[allow(unused_imports)\]" src/commands/dataset_builder/
 ```
 
 ### Count Remaining Attributes
+
 ```bash
 # Should be 0 when complete
 grep -r "#\[allow" src/commands/dataset_builder/ | wc -l
 ```
 
 ### Verify Clean Build
+
 ```bash
 cargo build --target x86_64-pc-windows-gnu 2>&1 | grep -E "warning|error"
 # Expected: No output (zero warnings, zero errors)

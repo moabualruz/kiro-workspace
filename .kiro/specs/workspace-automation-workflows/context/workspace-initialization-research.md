@@ -18,18 +18,21 @@
 ### 1. Workspace Directory Structure Design Patterns
 
 **Pattern: Hierarchical Organization**
+
 - Organize workspace into logical layers: workspace root → projects → modules → components
 - Separate concerns: projects (code), shared (resources), templates (patterns), boilerplates (scaffolding)
 - Maintain clear boundaries between isolated projects and shared resources
 - Source: Industry standard project organization (Maven, Gradle, npm workspaces)
 
 **Pattern: Configuration Centralization**
+
 - Store all workspace configuration in `.kiro/` directory
 - Use YAML/JSON for configuration files (human-readable, version-controllable)
 - Separate concerns: specs (features), steering (guidance), settings (configuration)
 - Source: Kubernetes, Docker Compose, and other infrastructure-as-code tools
 
 **Pattern: Idempotent Initialization**
+
 - Initialization should be safe to run multiple times
 - Check for existing files before creating
 - Merge configurations rather than overwrite
@@ -38,18 +41,21 @@
 ### 2. Default Governance Document Generation
 
 **Pattern: Template-Based Generation**
+
 - Use templates for governance documents
 - Customize based on workspace type (Personal, Commercial, Open-Source)
 - Include placeholders for organization/community names
 - Source: GitHub repository templates, project scaffolding tools
 
 **Pattern: Minimal but Complete**
+
 - Generate only essential governance documents initially
 - Include: GOVERNANCE.md, CONTRIBUTING.md, CONFLICT-RESOLUTION.md
 - Allow workspace administrators to extend with additional documents
 - Source: Open-source project best practices
 
 **Pattern: Type-Specific Defaults**
+
 - Personal workspace: Flexible governance, minimal compliance
 - Commercial workspace: Strict governance, IP protection, compliance focus
 - Open-source workspace: Community-driven governance, licensing focus
@@ -58,18 +64,21 @@
 ### 3. Workspace Metadata Initialization Strategies
 
 **Pattern: Canonical Schema**
+
 - Define canonical metadata schema upfront
 - Include: workspace identity, version, projects registry, compatibility matrix
 - Validate metadata against schema during initialization
 - Source: JSON Schema, OpenAPI specifications
 
 **Pattern: Atomic Initialization**
+
 - Create all metadata in single atomic operation
 - Ensure consistency across all metadata files
 - Rollback on any failure
 - Source: Database transaction patterns
 
 **Pattern: Versioning from Start**
+
 - Initialize with version 1.0.0 (semantic versioning)
 - Track schema version separately from workspace version
 - Enable future migrations
@@ -78,6 +87,7 @@
 ### 4. Workspace Versioning Initialization Approaches
 
 **Pattern: Semantic Versioning**
+
 - Use MAJOR.MINOR.PATCH format
 - MAJOR: Breaking changes (incompatible migrations)
 - MINOR: New features (backward compatible)
@@ -85,12 +95,14 @@
 - Source: Semantic Versioning 2.0.0 specification
 
 **Pattern: Compatibility Matrix**
+
 - Track which boilerplate/template versions are compatible
 - Enable safe upgrades and migrations
 - Document breaking changes
 - Source: npm package management, Maven dependency resolution
 
 **Pattern: Migration Path Documentation**
+
 - Document upgrade path from each version to next
 - Provide migration scripts for automated upgrades
 - Include rollback procedures
@@ -106,6 +118,7 @@
    - Organization/community name (if required by type)
 
 2. **Create Directory Structure**
+
    ```
    workspace/
    ├── projects/
@@ -163,8 +176,8 @@
 
 ## Sources
 
-- Semantic Versioning 2.0.0: https://semver.org/
-- Kubernetes Configuration: https://kubernetes.io/docs/concepts/configuration/
-- Maven Project Structure: https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
-- Terraform State Management: https://www.terraform.io/language/state
-- Database Migration Best Practices: https://www.liquibase.org/get-started/best-practices
+- Semantic Versioning 2.0.0: <https://semver.org/>
+- Kubernetes Configuration: <https://kubernetes.io/docs/concepts/configuration/>
+- Maven Project Structure: <https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html>
+- Terraform State Management: <https://www.terraform.io/language/state>
+- Database Migration Best Practices: <https://www.liquibase.org/get-started/best-practices>

@@ -67,6 +67,7 @@ Requirement 55 relates to CRUD operation generation and quality requirements for
 #### Standard CRUD Operations
 
 **Create (POST)**
+
 ```
 POST /api/v1/{resource}
 Request: { entity_data }
@@ -75,6 +76,7 @@ Status: 201 Created
 ```
 
 **Read (GET)**
+
 ```
 GET /api/v1/{resource}/{id}
 Response: { id, entity_data, created_at, updated_at }
@@ -82,6 +84,7 @@ Status: 200 OK
 ```
 
 **Update (PUT/PATCH)**
+
 ```
 PUT /api/v1/{resource}/{id}
 Request: { entity_data }
@@ -95,6 +98,7 @@ Status: 200 OK
 ```
 
 **Delete (DELETE)**
+
 ```
 DELETE /api/v1/{resource}/{id}
 Response: { success: true }
@@ -102,6 +106,7 @@ Status: 204 No Content
 ```
 
 **List (GET)**
+
 ```
 GET /api/v1/{resource}?page=1&limit=20&sort=created_at&order=desc
 Response: { items: [...], total: N, page: 1, limit: 20 }
@@ -128,6 +133,7 @@ Status: 200 OK
 **Approach**: Use templates for each CRUD operation type.
 
 **Templates**:
+
 - `create.template.ts` - POST endpoint template
 - `read.template.ts` - GET endpoint template
 - `update.template.ts` - PUT/PATCH endpoint template
@@ -135,12 +141,14 @@ Status: 200 OK
 - `list.template.ts` - GET list endpoint template
 
 **Advantages**:
+
 - Consistent code generation
 - Easy to maintain
 - Supports customization
 - Reusable across projects
 
 **Disadvantages**:
+
 - Template complexity
 - Merge conflicts possible
 - Hard to handle special cases
@@ -150,6 +158,7 @@ Status: 200 OK
 **Approach**: Generate code from entity metadata.
 
 **Metadata**:
+
 ```yaml
 entity:
   name: "User"
@@ -185,12 +194,14 @@ entity:
 ```
 
 **Advantages**:
+
 - Flexible, data-driven
 - Easy to customize
 - Supports complex logic
 - Reusable across frameworks
 
 **Disadvantages**:
+
 - More complex implementation
 - Requires metadata schema
 - Harder to debug
@@ -200,6 +211,7 @@ entity:
 **Approach**: Combine templates with metadata-driven generation.
 
 **Process**:
+
 1. Load entity metadata
 2. Select appropriate templates based on metadata
 3. Apply metadata substitutions to templates
@@ -207,12 +219,14 @@ entity:
 5. Output final code
 
 **Advantages**:
+
 - Combines benefits of both approaches
 - Flexible and maintainable
 - Supports customization
 - Reusable
 
 **Disadvantages**:
+
 - More complex
 - Requires both templates and metadata
 
@@ -221,12 +235,14 @@ entity:
 #### Syntax Validation
 
 **Checks**:
+
 - Valid TypeScript/JavaScript syntax
 - Proper imports and exports
 - Correct function signatures
 - Valid decorators (if using framework)
 
 **Tools**:
+
 - TypeScript compiler
 - ESLint
 - Prettier
@@ -234,12 +250,14 @@ entity:
 #### Schema Validation
 
 **Checks**:
+
 - Request schema matches entity fields
 - Response schema includes required fields
 - Validation rules applied correctly
 - Error responses have correct structure
 
 **Tools**:
+
 - JSON Schema validators
 - OpenAPI validators
 - Custom schema validators
@@ -247,12 +265,14 @@ entity:
 #### Business Logic Validation
 
 **Checks**:
+
 - CRUD operations follow business rules
 - Relationships handled correctly
 - Permissions enforced
 - Audit trail created
 
 **Tools**:
+
 - Custom validators
 - Integration tests
 - Business rule engines
@@ -260,6 +280,7 @@ entity:
 #### Security Validation
 
 **Checks**:
+
 - SQL injection prevention (parameterized queries)
 - XSS prevention (input sanitization)
 - CSRF protection
@@ -267,6 +288,7 @@ entity:
 - Rate limiting
 
 **Tools**:
+
 - Security scanners
 - OWASP validators
 - Custom security checks
@@ -725,4 +747,3 @@ impl EndpointValidator {
 6. Add comprehensive tests for CRUD generation
 7. Document generated API endpoints
 8. Implement quality gate validation
-

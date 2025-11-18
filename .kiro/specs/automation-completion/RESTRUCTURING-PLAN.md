@@ -11,6 +11,7 @@ The spec has been created with milestones and features, but needs to be restruct
 **File**: `.kiro/specs/automation-completion/context/discovery.md`
 
 **Contents**:
+
 - Problem space analysis
   - What problem are we solving? (Build failures, incomplete AI integration, missing features)
   - Who experiences this? (Developers, maintainers, users)
@@ -34,6 +35,7 @@ The spec has been created with milestones and features, but needs to be restruct
 **File**: `.kiro/specs/automation-completion/context/competitive-analysis.md`
 
 **Contents**:
+
 - Competitors
   - Direct: Other workspace automation tools
   - Indirect: Code generation tools, scaffolding tools
@@ -68,6 +70,7 @@ The spec has been created with milestones and features, but needs to be restruct
 **File**: `.kiro/specs/automation-completion/requirements.md`
 
 **Changes needed**:
+
 - Add introduction linking to discovery
 - Add comprehensive glossary with all terms
 - Convert all requirements to EARS patterns
@@ -77,6 +80,7 @@ The spec has been created with milestones and features, but needs to be restruct
 - Add traceability to competitive analysis
 
 **EARS Pattern Examples**:
+
 - "WHEN `cargo build` is executed, THE system SHALL complete with 0 errors"
 - "WHILE the project is building, THE system SHALL provide progress feedback"
 - "IF a build error occurs, THEN THE system SHALL provide clear error messages"
@@ -87,6 +91,7 @@ The spec has been created with milestones and features, but needs to be restruct
 **File**: `.kiro/specs/automation-completion/design.md`
 
 **Changes needed**:
+
 - Add section: "How We Leverage Our Edges"
   - Metadata-driven approach for build stability
   - Multi-stage workflow for AI integration
@@ -111,6 +116,7 @@ The spec has been created with milestones and features, but needs to be restruct
 **File**: `.kiro/specs/automation-completion/tasks.md`
 
 **Changes needed**:
+
 - Add X.0 research step for each phase
   - Review design sections
   - Review requirements
@@ -164,6 +170,7 @@ specs/automation-completion/
 **File**: `.kiro/specs/automation-completion/dependencies.md`
 
 **Contents**:
+
 - Milestone dependencies
   - Milestone 1 → Milestone 2 (FS: Build must succeed before AI integration)
   - Milestone 2 → Milestone 3 (FS: AI integration before learning system)
@@ -183,6 +190,7 @@ specs/automation-completion/
 **File**: `.kiro/specs/automation-completion/traceability-matrix.md`
 
 **Contents**:
+
 - Discovery → Requirements mapping
 - Requirements → Design mapping
 - Design → Tasks mapping
@@ -255,6 +263,7 @@ specs/automation-completion/
 ## Notes
 
 This restructuring will make the spec fully compliant with SDD methodology and provide:
+
 - Clear traceability from discovery to implementation
 - Competitive context for all decisions
 - Research-grounded design

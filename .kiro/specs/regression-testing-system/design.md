@@ -25,6 +25,7 @@ This document provides the technical design for a snapshot-based regression test
 **Hybrid Solution**: Combine `insta` for value/text snapshots with custom file system snapshot handling.
 
 **Rationale**:
+
 - `insta` is mature and proven for value snapshots
 - Custom code needed for directory tree snapshots
 - Leverage existing `assert_cmd` and `E2ETestWorkspace`
@@ -76,49 +77,55 @@ This document provides the technical design for a snapshot-based regression test
 ### Component Responsibilities
 
 **Test Layer**:
+
 - Execute CLI commands via `assert_cmd`
 - Capture outputs
 - Call snapshot assertion APIs
 - Define test scenarios
 
 **Snapshot Test API**:
+
 - Provide ergonomic macros for snapshot assertions
 - Route to appropriate snapshot handler (value vs. file)
 - Apply normalization rules
 - Trigger comparison
 
 **Value Snapshots (insta)**:
+
 - Handle stdout/stderr snapshots
 - Store snapshots in `.snap` files
 - Generate diffs
 - Integrate with cargo
 
 **File System Snapshots (custom)**:
+
 - Capture directory trees
 - Store file snapshots
 - Compare file contents and structure
 - Handle binary files
 
 **Normalization Layer**:
+
 - Apply regex-based replacements
 - Handle timestamps, UUIDs, paths
 - Support custom rules per test
 - Preserve readability
 
 **Comparison Engine**:
+
 - Generate unified diffs
 - Detect changes
 - Report differences
 - Calculate statistics
 
 **Approval Workflow**:
+
 - Review pending changes
 - Accept/reject snapshots
 - Update approved baselines
 - Log approval history
 
 ---
-
 
 ## Components and Interfaces
 
@@ -492,7 +499,6 @@ impl FileSystemSnapshot {
 ```
 
 ---
-
 
 ### 4. Test Workspace Integration
 
@@ -971,12 +977,14 @@ normalizer.add_rule(
 **Goal**: Basic snapshot testing infrastructure
 
 **Tasks**:
+
 1. Add `insta` dependency to `Cargo.toml`
 2. Create `src/testing/snapshot.rs` module
 3. Implement basic normalization
 4. Convert 2-3 simple tests
 
 **Success Criteria**:
+
 - `cargo test` runs with snapshots
 - `cargo insta review` works
 - Basic normalization functional
@@ -986,12 +994,14 @@ normalizer.add_rule(
 **Goal**: Directory and file snapshots
 
 **Tasks**:
+
 1. Implement `FileSystemSnapshot`
 2. Extend `E2ETestWorkspace`
 3. Add file format validation
 4. Convert 5+ tests with file generation
 
 **Success Criteria**:
+
 - File snapshots work
 - Directory structure captured
 - Validation catches format errors
@@ -1001,12 +1011,14 @@ normalizer.add_rule(
 **Goal**: Production-ready system
 
 **Tasks**:
+
 1. Performance optimization
 2. Comprehensive documentation
 3. Migration guide
 4. Convert remaining tests
 
 **Success Criteria**:
+
 - < 10% performance overhead
 - Complete documentation
 - All tests migrated
@@ -1131,4 +1143,3 @@ This design provides a comprehensive snapshot-based regression testing system th
 6. **Scales Gracefully**: Supports growing test suite
 
 The hybrid approach leveraging `insta` for value snapshots and custom code for file system snapshots provides the best balance of maturity, flexibility, and maintainability.
-

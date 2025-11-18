@@ -55,10 +55,12 @@ This document defines the requirements for M2: AI Integration milestone. The goa
 ## Feature Overview
 
 ### Feature M2-1: AI-Automation Protocol
+
 **Goal**: Implement structured communication protocol
 **Detailed Requirements**: See `features/ai-automation-protocol/requirements.md`
 
 ### Feature M2-2: LLM Integration
+
 **Goal**: Integrate local LLM for code refinement
 **Detailed Requirements**: See `features/llm-integration/requirements.md`
 

@@ -23,6 +23,7 @@ The dataset_builder module currently has allow attributes because it's being bui
 **Primary Tracker**: `.kiro/specs/dataset-builder/ALLOW-ATTRIBUTES-TRACKER.md`
 
 This tracker contains:
+
 - Complete list of all attributes
 - Exact file locations
 - Removal conditions
@@ -32,14 +33,18 @@ This tracker contains:
 ## When to Remove
 
 ### Phase 1: After Task 5 (Writer Module)
+
 Remove from:
+
 - `classifier.rs`
 - `config.rs`
 - `models.rs`
 - `scanner.rs`
 
 ### Phase 2: After Task 6 (Command Handler)
+
 Remove from:
+
 - `mod.rs`
 
 ## How to Verify Removal
@@ -60,6 +65,7 @@ cargo test --target x86_64-pc-windows-gnu
 ## Consequences of Forgetting
 
 If attributes are not removed:
+
 - ❌ Code quality standards violated
 - ❌ Potential issues hidden
 - ❌ Feature not truly complete
@@ -103,6 +109,7 @@ Before closing the dataset-builder feature:
 ## Questions?
 
 If unsure about removing an attribute:
+
 1. Check the tracker file for context
 2. Review the steering rule for guidelines
 3. Run the verification commands

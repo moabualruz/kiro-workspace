@@ -169,6 +169,7 @@ pub struct PartialConfig {
 Based on Requirements 1.3, 1.4, and 2.2, the default configuration includes:
 
 **Allowlist (Requirement 1.3):**
+
 - `boilerplates/` → Classified as "boilerplate"
 - `language_ecosystem_boilerplate_templates/` → Classified as "framework_template"
 - `best-practices/` → Classified as "best_practice"
@@ -180,10 +181,12 @@ Based on Requirements 1.3, 1.4, and 2.2, the default configuration includes:
 - `docs/analysis/` → Classified as "design_analysis"
 
 **Blocklist (Requirement 1.4):**
+
 - `.kiro/hooks/` - Completely ignored
 - `projects/` - Completely ignored
 
 **Ignored Extensions (Requirement 2.2):**
+
 - `.log`, `.lock`, `.exe`, `.dll`, `.o`, `.so`, `.png`, `.jpg`, `.jpeg`, `.gif`, `.zip`
 
 **Design Rationale - Configuration Structure:**
@@ -268,6 +271,7 @@ enum ScanDecision {
 **Design Rationale - Unknown Detection:**
 
 The scanner tracks two types of unknown content:
+
 1. **Unknown Directories:** Directories that are neither allowlisted nor blocklisted (Requirement 1.5)
 2. **Unknown Files:** Files with extensions not in the ignore list but also not explicitly handled (Requirement 2.3)
 
@@ -327,6 +331,7 @@ impl FileClassifier {
 **Design Rationale - Classification Strategy:**
 
 The classifier uses simple path pattern matching (e.g., `contains("/boilerplates/")`) rather than complex regex patterns. This design decision prioritizes:
+
 1. **Performance:** Simple string matching is faster than regex for large file sets (Requirement 9.5)
 2. **Maintainability:** Clear, readable patterns that developers can easily modify (Requirement 11.6)
 3. **Cross-platform compatibility:** Normalized paths ensure consistent behavior on Windows and Unix systems
@@ -473,6 +478,7 @@ impl DatasetCategory {
 **Split-Mode Logic:**
 
 When `split_mode` is enabled:
+
 1. Categorize each entry using `DatasetCategory::from_file_type()`
 2. Partition entries into three vectors: shared, planner, coder
 3. Write each category to its own file: `shared.jsonl`, `planner.jsonl`, `coder.jsonl`
@@ -480,6 +486,7 @@ When `split_mode` is enabled:
 5. Do NOT create `training-data.jsonl` (Requirement 13.4)
 
 When `split_mode` is disabled (default):
+
 1. Write all entries to single file: `training-data.jsonl`
 2. Do NOT create split-mode files (Requirement 13.5)
 3. Maintain backward compatibility (Requirement 13.6)
@@ -535,6 +542,7 @@ The split-mode design supports training specialized AI models while maintaining 
 **Design Rationale - Regeneration Behavior:**
 
 The writer always overwrites existing output files rather than appending or merging (Requirements 7.1-7.4, 15.5). This design ensures:
+
 1. **Consistency:** Each run produces a complete, self-contained dataset
 2. **Simplicity:** No need to track previous state or handle merge conflicts
 3. **Reproducibility:** Running on unchanged content produces identical output (Requirements 7.5, 16.1)
@@ -608,6 +616,7 @@ The requirements specify output files should be written to the "workspace root" 
 ```
 
 **Note:** The `dataset_category` field (Requirement 14.6) indicates which specialized dataset this entry belongs to in split mode:
+
 - `"shared"` - Universal knowledge for both planner and coder
 - `"planner"` - Requirements, design, analysis tasks
 - `"coder"` - Implementation, examples, code patterns
@@ -953,6 +962,7 @@ wst dataset-builder ~/projects/my-workspace --config dataset-config.yaml --outpu
 ```
 
 The output provides clear feedback on:
+
 - Files processed and directories scanned
 - Issues encountered (unreadable files, unknown directories)
 - Classification breakdown by type

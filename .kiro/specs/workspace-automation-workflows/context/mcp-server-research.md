@@ -28,12 +28,14 @@
 ### Two-Layer Architecture
 
 **Data Layer** (JSON-RPC 2.0 based):
+
 - Lifecycle management: Connection initialization, capability negotiation, termination
 - Server features: Tools, resources, prompts
 - Client features: Sampling, elicitation, logging
 - Notifications: Real-time updates
 
 **Transport Layer**:
+
 - Stdio transport: Standard input/output for local processes
 - Streamable HTTP transport: HTTP POST with optional Server-Sent Events for remote servers
 
@@ -72,6 +74,7 @@ Client Request → Validate Input → Execute Operation → Format Response → 
 ### 2. Response Formatting
 
 All responses must follow standardized schema:
+
 ```json
 {
   "result": { /* operation result */ },
@@ -89,6 +92,7 @@ All responses must follow standardized schema:
 ### 4. Tool Definition Schema
 
 Each tool must define:
+
 - `name`: Unique identifier
 - `description`: Human-readable description
 - `input_schema`: JSON Schema for parameters
@@ -97,6 +101,7 @@ Each tool must define:
 ### 5. Lifecycle Management
 
 MCP servers must handle:
+
 1. **Initialization**: Exchange capabilities with client
 2. **Tool Discovery**: Respond to `tools/list` requests
 3. **Tool Execution**: Handle `tools/call` requests
@@ -106,12 +111,14 @@ MCP servers must handle:
 ### 6. Transport Considerations
 
 **Stdio Transport** (Current Implementation):
+
 - Optimal for local processes
 - No network overhead
 - Direct process communication
 - Best for CLI tools
 
 **HTTP Transport** (Future):
+
 - Enables remote servers
 - Requires authentication (bearer tokens, API keys)
 - Supports Server-Sent Events for streaming
@@ -122,6 +129,7 @@ MCP servers must handle:
 The existing MCP server implementation in `automation/src/mcp/` provides:
 
 ✅ **Completed**:
+
 - HTTP server with Axum framework
 - Tool listing endpoint (`/tools/list`)
 - Tool execution endpoint (`/tools/call`)
@@ -130,6 +138,7 @@ The existing MCP server implementation in `automation/src/mcp/` provides:
 - CORS support
 
 ⚠️ **Needs Enhancement**:
+
 - Stdio transport support (for local MCP integration)
 - Standardized error codes and messages
 - Input validation against schemas
@@ -143,6 +152,7 @@ The existing MCP server implementation in `automation/src/mcp/` provides:
 ### 1. Standardized Error Handling
 
 Implement JSON-RPC 2.0 error codes:
+
 - `-32700`: Parse error
 - `-32600`: Invalid request
 - `-32601`: Method not found
@@ -159,6 +169,7 @@ Implement JSON-RPC 2.0 error codes:
 ### 3. Response Formatting
 
 Standardize all responses to JSON-RPC 2.0 format:
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -168,6 +179,7 @@ Standardize all responses to JSON-RPC 2.0 format:
 ```
 
 Or for errors:
+
 ```json
 {
   "jsonrpc": "2.0",
@@ -183,6 +195,7 @@ Or for errors:
 ### 4. Lifecycle Management
 
 Implement initialization handshake:
+
 - Client sends `initialize` request with capabilities
 - Server responds with its capabilities
 - Both sides negotiate supported features
@@ -190,6 +203,7 @@ Implement initialization handshake:
 ### 5. Tool Discovery Enhancement
 
 Make tool discovery dynamic:
+
 - Scan available commands at runtime
 - Include version information
 - Include compatibility information
@@ -198,6 +212,7 @@ Make tool discovery dynamic:
 ### 6. Stdio Transport Support
 
 Add support for stdio-based communication:
+
 - Read JSON-RPC messages from stdin
 - Write responses to stdout
 - Handle message framing
@@ -206,6 +221,7 @@ Add support for stdio-based communication:
 ## Implementation Approach
 
 ### Phase 1: Enhance HTTP Server (Task 48)
+
 1. Implement JSON-RPC 2.0 compliance
 2. Add standardized error handling
 3. Implement request validation
@@ -213,12 +229,14 @@ Add support for stdio-based communication:
 5. Implement lifecycle management
 
 ### Phase 2: Add Stdio Transport (Future)
+
 1. Implement stdio message reader
 2. Implement message framing
 3. Add process lifecycle management
 4. Support for streaming responses
 
 ### Phase 3: Tool Definitions (Task 49)
+
 1. Define schemas for all tools
 2. Implement parameter validation
 3. Implement response validation
@@ -226,7 +244,7 @@ Add support for stdio-based communication:
 
 ## Sources
 
-- Model Context Protocol Official Documentation: https://modelcontextprotocol.io/docs/learn/architecture
+- Model Context Protocol Official Documentation: <https://modelcontextprotocol.io/docs/learn/architecture>
 - MCP Specification: JSON-RPC 2.0 based protocol
 - Production MCP Patterns: Enterprise-ready implementation strategies
 - MCP Best Practices: Professional guidelines for MCP servers

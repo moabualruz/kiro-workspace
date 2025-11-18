@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Design Section 60: Error Recovery and Rollback Architecture
+
 - **Key Insights**:
   - Automatic error recovery with multiple strategies (retry, fallback, rollback, manual intervention)
   - Transaction log system for tracking all operations with before/after snapshots
@@ -13,6 +14,7 @@
   - Rollback verification and audit trail creation for all recovery operations
 
 ### Design Section 61: Dynamic Standards Loading
+
 - **Key Insights**:
   - Standards are loaded dynamically from workspace configuration files at runtime
   - No hardcoding of naming conventions, folder structures, or coding standards
@@ -23,6 +25,7 @@
 ## Requirements Reviewed
 
 ### Requirement 36: Error Handling and Failure Management
+
 - **Key Constraints**:
   - System must define error categories
   - Implement retry strategies
@@ -31,6 +34,7 @@
   - Audit trail must log and audit all failures
 
 ### Requirement 50: Execution Sandbox and Safety
+
 - **Key Constraints**:
   - Automation component must enforce allowed mutation scope
   - Prevent escaping the workspace
@@ -39,6 +43,7 @@
   - Limit file read/write scope
 
 ### Requirement 60: Historical Snapshots and Rollback
+
 - **Key Constraints**:
   - Capture project state in snapshots
   - Create snapshots before destructive operations
@@ -47,6 +52,7 @@
   - Create audit trail for rollback operations
 
 ### Requirement 118: Workspace Error Recovery and Rollback
+
 - **Key Constraints**:
   - **118.1**: Automatic rollback on generation failure, maintain transaction logs, preserve workspace integrity
   - **118.2**: Transaction logs for all operations with before/after snapshots
@@ -55,6 +61,7 @@
   - **118.5**: Record all recovery and rollback operations in audit trail
 
 ### Requirement 70: Research-First Implementation
+
 - **Key Constraints**:
   - Research best practices before implementation
   - Document research findings
@@ -65,9 +72,11 @@
 ## Best Practices Researched
 
 ### 1. Transaction Log Design Patterns
+
 **Finding**: Transaction logs are fundamental to error recovery and rollback systems.
 
 **Best Practice Pattern**:
+
 - Each transaction captures state before and after
 - Transactions are immutable once committed
 - Transaction log is append-only for audit trail integrity
@@ -75,30 +84,36 @@
 - Transaction IDs are globally unique and timestamped
 
 **Sources**:
+
 - Database transaction management (ACID principles)
 - Event sourcing patterns
 - Git commit history model
 - Kubernetes etcd transaction logs
 
 ### 2. Automatic Error Recovery Strategies
+
 **Finding**: Multiple recovery strategies are needed for different failure types.
 
 **Best Practice Pattern**:
+
 - **Retry Strategy**: For transient failures (network timeouts, temporary unavailability)
 - **Fallback Strategy**: For degraded mode (use simpler generation when advanced features unavailable)
 - **Rollback Strategy**: For unrecoverable failures (restore to last known good state)
 - **Manual Intervention**: For ambiguous failures (require human decision)
 
 **Sources**:
+
 - Resilience4j library patterns
 - AWS Lambda retry policies
 - Kubernetes pod restart policies
 - Circuit breaker pattern
 
 ### 3. Snapshot and Rollback Architecture
+
 **Finding**: Snapshots must be efficient and support multiple rollback scopes.
 
 **Best Practice Pattern**:
+
 - Snapshots capture complete project state (files, metadata, configuration)
 - Snapshots are immutable and timestamped
 - Snapshots support multiple rollback scopes:
@@ -110,15 +125,18 @@
 - Rollback preview shows what will be restored before execution
 
 **Sources**:
+
 - Git stash and reset mechanisms
 - Docker container snapshots
 - Virtual machine snapshots
 - Database backup and restore patterns
 
 ### 4. Atomic Operations and Integrity Preservation
+
 **Finding**: Atomicity is critical for maintaining workspace consistency.
 
 **Best Practice Pattern**:
+
 - All operations are atomic (all-or-nothing)
 - Transactions ensure consistency
 - Rollback available for all operations
@@ -127,15 +145,18 @@
 - Metadata consistency checked before and after operations
 
 **Sources**:
+
 - ACID database transactions
 - Two-phase commit protocol
 - Kubernetes resource versioning
 - Git atomic commits
 
 ### 5. Audit Trail and Compliance
+
 **Finding**: Complete audit trails are essential for compliance and debugging.
 
 **Best Practice Pattern**:
+
 - All operations logged with timestamp, actor, action, and result
 - Rollback operations logged separately with reason
 - Audit trail is immutable and append-only
@@ -144,15 +165,18 @@
 - Audit trail retention policies defined
 
 **Sources**:
+
 - SOC 2 compliance requirements
 - HIPAA audit trail requirements
 - Git commit history
 - Kubernetes audit logs
 
 ### 6. Error Categories and Classification
+
 **Finding**: Errors must be categorized for appropriate handling.
 
 **Best Practice Pattern**:
+
 - **Transient Errors**: Network timeouts, temporary unavailability (retry)
 - **Validation Errors**: Invalid input, schema violations (fix and retry)
 - **Integrity Errors**: Metadata corruption, file system inconsistency (rollback)
@@ -161,15 +185,18 @@
 - **System Errors**: Out of memory, disk full (manual intervention)
 
 **Sources**:
+
 - HTTP status codes (4xx vs 5xx)
 - Exception hierarchies in programming languages
 - Kubernetes error codes
 - AWS error classifications
 
 ### 7. Dry-Run and Preview Modes
+
 **Finding**: Preview modes are essential for safety and user confidence.
 
 **Best Practice Pattern**:
+
 - Dry-run mode shows what would happen without making changes
 - Preview mode shows changes before confirmation
 - Dry-run and preview use same code paths as actual execution
@@ -177,6 +204,7 @@
 - Dry-run mode is read-only (no side effects)
 
 **Sources**:
+
 - Terraform plan/apply pattern
 - Git diff before commit
 - Docker compose dry-run
@@ -245,9 +273,9 @@ Based on design sections 60-61, requirements 36, 50, 60, and 118, and best pract
 
 ## Sources
 
-- ACID Database Transactions: https://en.wikipedia.org/wiki/ACID
-- Event Sourcing Pattern: https://martinfowler.com/eaaDev/EventSourcing.html
-- Resilience4j: https://resilience4j.readme.io/
-- Git Internals: https://git-scm.com/book/en/v2/Git-Internals
-- Kubernetes Audit Logs: https://kubernetes.io/docs/tasks/debug-application-cluster/audit/
-- Terraform State Management: https://www.terraform.io/language/state
+- ACID Database Transactions: <https://en.wikipedia.org/wiki/ACID>
+- Event Sourcing Pattern: <https://martinfowler.com/eaaDev/EventSourcing.html>
+- Resilience4j: <https://resilience4j.readme.io/>
+- Git Internals: <https://git-scm.com/book/en/v2/Git-Internals>
+- Kubernetes Audit Logs: <https://kubernetes.io/docs/tasks/debug-application-cluster/audit/>
+- Terraform State Management: <https://www.terraform.io/language/state>

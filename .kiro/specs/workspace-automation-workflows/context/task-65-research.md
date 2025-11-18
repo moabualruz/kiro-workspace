@@ -3,11 +3,13 @@
 ## Design Sections Reviewed
 
 ### Design Section: Upgrade Process (from design.md)
+
 - **Key Insight**: Upgrade process follows a 7-step procedure: Backup → Validate → Migrate → Test → Verify → Rollback (if needed) → Commit
 - **Key Insight**: Workspace has defined lifecycle states (Creation, Operational, Evolution, Deprecation) with specific state transitions
 - **Key Insight**: Locking rules during evolution prevent new generations, entity additions, metadata changes, but allow review and approval
 
 ### Design Section: Workspace Lifecycle and Evolution
+
 - **Key Insight**: Workspace states control what operations are allowed at each phase
 - **Key Insight**: Evolution mode locks workspace for updates while allowing review and approval
 - **Key Insight**: Template/Boilerplate addition requires validation, testing, documentation, announcement, enablement, and optional migration
@@ -15,12 +17,14 @@
 ## Requirements Reviewed
 
 ### Requirement 37: Workspace-Level Versioning
+
 - **Constraint**: Workspace SHALL track version compatibility across all components
 - **Constraint**: Workspace_System SHALL assign version identifiers to each Boilerplate and Template
 - **Constraint**: Metadata_Store SHALL maintain a compatibility matrix tracking version relationships
 - **Constraint**: Metadata_Store SHALL track version identifiers used by each Project
 
 ### Requirement 96: Workspace Migration Tools
+
 - **Constraint**: Workspace_System SHALL provide migration scripts for version upgrades
 - **Constraint**: Workspace_System SHALL validate compatibility before migration
 - **Constraint**: Workspace_System SHALL backup workspace state before migration
@@ -28,6 +32,7 @@
 - **Constraint**: Audit_Trail SHALL track all migration operations
 
 ### Requirement 106: Workspace Sustainability Metrics
+
 - **Constraint**: Workspace_System SHALL track template update frequency
 - **Constraint**: Workspace_System SHALL track boilerplate usage patterns
 - **Constraint**: Workspace_System SHALL identify unused or deprecated components
@@ -35,6 +40,7 @@
 - **Constraint**: Workspace_System SHALL provide sustainability recommendations
 
 ### Requirement 70: Research-First Implementation
+
 - **Constraint**: Developer SHALL research best practices before implementation
 - **Constraint**: Workspace_System SHALL document research findings
 - **Constraint**: AI_Component SHALL use research to inform design decisions
@@ -42,7 +48,9 @@
 ## Best Practices Researched
 
 ### 1. Database Migration Patterns
+
 **Finding**: Industry best practices for database migrations include:
+
 - **Versioning**: Each migration has a unique version identifier (timestamp or sequential)
 - **Idempotency**: Migrations should be idempotent (safe to run multiple times)
 - **Rollback Support**: Each migration should have a corresponding rollback script
@@ -53,7 +61,9 @@
 **Source**: Industry standard practices from Flyway, Liquibase, Alembic
 
 ### 2. Backup and Recovery Strategies
+
 **Finding**: Effective backup strategies include:
+
 - **Full Backup**: Complete snapshot of workspace state before migration
 - **Incremental Backup**: Only changed files since last backup
 - **Backup Verification**: Verify backup integrity before proceeding
@@ -64,7 +74,9 @@
 **Source**: Industry standard practices from AWS, Azure, GCP backup services
 
 ### 3. Version Compatibility Management
+
 **Finding**: Semantic versioning best practices:
+
 - **MAJOR.MINOR.PATCH**: Clear versioning scheme
 - **Compatibility Matrix**: Track which versions work together
 - **Deprecation Warnings**: Warn before removing features
@@ -75,7 +87,9 @@
 **Source**: Semantic Versioning 2.0.0 specification, npm/cargo/maven practices
 
 ### 4. State Machine Patterns for Upgrades
+
 **Finding**: Upgrade state machines should include:
+
 - **Pre-Upgrade State**: Validate and prepare
 - **In-Progress State**: Executing migration
 - **Post-Upgrade State**: Verify and commit
@@ -86,7 +100,9 @@
 **Source**: Enterprise software upgrade patterns, Kubernetes upgrade procedures
 
 ### 5. Validation Strategies
+
 **Finding**: Pre-upgrade validation should check:
+
 - **Compatibility**: All components compatible with new version
 - **Dependencies**: All required dependencies available
 - **Disk Space**: Sufficient space for migration
@@ -97,7 +113,9 @@
 **Source**: Software deployment best practices, infrastructure-as-code tools
 
 ### 6. Rollback Capabilities
+
 **Finding**: Effective rollback strategies:
+
 - **Snapshot-Based**: Restore from pre-upgrade snapshot
 - **Transaction-Based**: Reverse individual operations
 - **Incremental Rollback**: Rollback specific components
@@ -108,7 +126,9 @@
 **Source**: Database transaction patterns, Kubernetes rollback procedures
 
 ### 7. Migration Script Design
+
 **Finding**: Effective migration scripts:
+
 - **Declarative**: Describe desired state, not steps
 - **Idempotent**: Safe to run multiple times
 - **Reversible**: Can be rolled back
@@ -195,9 +215,9 @@ Based on design sections, requirements, and research findings, the workspace upg
 
 ## Sources
 
-- Semantic Versioning 2.0.0: https://semver.org/
-- Flyway Database Migrations: https://flywaydb.org/
-- Liquibase: https://www.liquibase.org/
-- Kubernetes Upgrade Procedures: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/
-- AWS Backup Best Practices: https://docs.aws.amazon.com/aws-backup/latest/devguide/best-practices.html
-- Infrastructure as Code Best Practices: https://www.terraform.io/docs/language/state/index.html
+- Semantic Versioning 2.0.0: <https://semver.org/>
+- Flyway Database Migrations: <https://flywaydb.org/>
+- Liquibase: <https://www.liquibase.org/>
+- Kubernetes Upgrade Procedures: <https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade/>
+- AWS Backup Best Practices: <https://docs.aws.amazon.com/aws-backup/latest/devguide/best-practices.html>
+- Infrastructure as Code Best Practices: <https://www.terraform.io/docs/language/state/index.html>

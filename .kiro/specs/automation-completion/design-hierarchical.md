@@ -44,6 +44,7 @@ This document defines the technical architecture and design decisions for comple
 **Current State**: 13 compilation errors, 27 warnings
 
 **Design**:
+
 - Audit all dependencies for compatibility
 - Update incompatible versions
 - Remove unused dependencies
@@ -51,10 +52,12 @@ This document defines the technical architecture and design decisions for comple
 - Document dependency rationale
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven dependency management enables intelligent resolution
 - Deterministic builds ensure reproducibility
 
 **How We Address Their Edges**:
+
 - Match competitor build stability
 - Exceed competitors with zero warnings
 
@@ -63,6 +66,7 @@ This document defines the technical architecture and design decisions for comple
 **Current State**: Clippy warnings, code style issues
 
 **Design**:
+
 - Fix all clippy warnings
 - Apply consistent code style
 - Add documentation comments
@@ -70,10 +74,12 @@ This document defines the technical architecture and design decisions for comple
 - Optimize performance
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven code generation enables consistent style
 - Deterministic generation ensures reproducibility
 
 **How We Address Their Edges**:
+
 - Match competitor code quality standards
 - Exceed competitors with comprehensive documentation
 
@@ -82,6 +88,7 @@ This document defines the technical architecture and design decisions for comple
 **Current State**: Some tests failing
 
 **Design**:
+
 - Fix failing tests
 - Add missing test coverage
 - Improve test organization
@@ -89,10 +96,12 @@ This document defines the technical architecture and design decisions for comple
 - Add performance tests
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven testing enables comprehensive coverage
 - Deterministic generation enables reliable tests
 
 **How We Address Their Edges**:
+
 - Match competitor test coverage (>80%)
 - Exceed competitors with integration tests
 
@@ -146,6 +155,7 @@ TestResults {
 #### 2.1 AI-Automation Protocol
 
 **Design**:
+
 - Define structured message format (JSON schema)
 - Implement request/response types for each phase
 - Add confidence scoring
@@ -155,15 +165,18 @@ TestResults {
 - Implement fallback behavior
 
 **How We Leverage Our Edges**:
+
 - Structured protocol enables governance and validation
 - Deterministic message handling ensures reliability
 - Metadata-driven protocol enables extensibility
 
 **How We Address Their Edges**:
+
 - More sophisticated than GitHub Copilot's simple prompt/response
 - Better governance than competitors' black-box AI
 
 **Open-Source Patterns Applied**:
+
 - Language Server Protocol (LSP) for structured communication
 - JSON Schema for message validation
 - Async/await for non-blocking communication
@@ -171,6 +184,7 @@ TestResults {
 #### 2.2 LLM Integration
 
 **Design**:
+
 - Support local LLM execution (Ollama, LM Studio)
 - Implement LLM request/response handling
 - Add output validation
@@ -179,15 +193,18 @@ TestResults {
 - Implement caching for performance
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven LLM prompts enable consistent quality
 - Validation ensures LLM output meets requirements
 - Fallback ensures system reliability
 
 **How We Address Their Edges**:
+
 - Local LLM provides better privacy than cloud-based competitors
 - Validation provides better quality assurance than competitors
 
 **Open-Source Patterns Applied**:
+
 - Ollama API for local LLM execution
 - Streaming responses for better UX
 - Context window management for efficiency
@@ -259,6 +276,7 @@ LLMResponse {
 #### 3.1 Pattern Extraction
 
 **Design**:
+
 - Extract naming patterns (conventions, prefixes, suffixes)
 - Extract architectural patterns (layering, dependencies)
 - Extract domain patterns (entities, relationships)
@@ -267,14 +285,17 @@ LLMResponse {
 - Analyze pattern frequency and confidence
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven pattern extraction enables comprehensive analysis
 - Deterministic extraction ensures reproducibility
 - Learning system is unique competitive advantage
 
 **How We Address Their Edges**:
+
 - No competitor has learning capabilities - this is unique
 
 **Open-Source Patterns Applied**:
+
 - Abstract Syntax Tree (AST) analysis for code patterns
 - Graph databases for relationship analysis
 - Machine learning for pattern clustering
@@ -282,6 +303,7 @@ LLMResponse {
 #### 3.2 Improvement Proposals
 
 **Design**:
+
 - Analyze extracted patterns for improvements
 - Generate improvement proposals with rationale
 - Present proposals to administrator for approval
@@ -290,14 +312,17 @@ LLMResponse {
 - Track improvement impact
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven improvement proposals enable consistent quality
 - Governance-first approach ensures human oversight
 - Learning system enables continuous improvement
 
 **How We Address Their Edges**:
+
 - No competitor has learning capabilities - this is unique
 
 **Open-Source Patterns Applied**:
+
 - Recommendation engines for improvement suggestions
 - Approval workflows for governance
 - Change tracking for audit trails
@@ -367,6 +392,7 @@ ProposalStatus {
 #### 4.1 Standards Validation
 
 **Design**:
+
 - Define standards in metadata
 - Validate generated code against standards
 - Report violations with location and severity
@@ -374,15 +400,18 @@ ProposalStatus {
 - Block generation on critical violations
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven standards enable consistent enforcement
 - Governance-first approach ensures compliance
 - Deterministic validation ensures reproducibility
 
 **How We Address Their Edges**:
+
 - Match competitor standards capabilities
 - Exceed competitors with automatic suggestions
 
 **Open-Source Patterns Applied**:
+
 - Linting tools (ESLint, Clippy) for code analysis
 - Rule engines for standards definition
 - AST analysis for code validation
@@ -390,6 +419,7 @@ ProposalStatus {
 #### 4.2 Standards Enforcement
 
 **Design**:
+
 - Apply standards to all code generation
 - Update standards dynamically
 - Log all enforcement actions
@@ -397,15 +427,18 @@ ProposalStatus {
 - Support standards versioning
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven enforcement enables consistent application
 - Governance-first approach ensures compliance
 - Deterministic enforcement ensures reproducibility
 
 **How We Address Their Edges**:
+
 - Match competitor standards enforcement
 - Exceed competitors with audit trails
 
 **Open-Source Patterns Applied**:
+
 - Configuration management for standards
 - Versioning for standards evolution
 - Audit logging for compliance
@@ -474,6 +507,7 @@ StandardsReport {
 #### 5.1 Snapshot Testing Phase 2
 
 **Design**:
+
 - Create snapshots of generated code
 - Compare snapshots for differences
 - Normalize differences to reduce false positives
@@ -481,15 +515,18 @@ StandardsReport {
 - Track snapshot history
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven snapshot creation enables comprehensive coverage
 - Deterministic generation ensures reproducible snapshots
 - Normalization reduces false positives
 
 **How We Address Their Edges**:
+
 - Match competitor snapshot testing
 - Exceed competitors with normalization
 
 **Open-Source Patterns Applied**:
+
 - Snapshot testing frameworks (insta, jest)
 - Diff algorithms for comparison
 - Normalization rules for false positive reduction
@@ -497,6 +534,7 @@ StandardsReport {
 #### 5.2 Snapshot Testing Phase 3
 
 **Design**:
+
 - Support snapshot versioning
 - Support custom comparison rules
 - Log all snapshot updates
@@ -504,15 +542,18 @@ StandardsReport {
 - Support snapshot analysis and reporting
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven snapshot management enables flexibility
 - Deterministic generation ensures reproducible tests
 - Versioning enables history tracking
 
 **How We Address Their Edges**:
+
 - Match competitor advanced snapshot features
 - Exceed competitors with custom comparison rules
 
 **Open-Source Patterns Applied**:
+
 - Version control for snapshots
 - Custom comparison rules
 - CI/CD integration
@@ -577,6 +618,7 @@ SnapshotReport {
 #### 6.1 Complete CLI Commands
 
 **Design**:
+
 - Implement all CLI commands
 - Provide comprehensive help and usage information
 - Add clear error messages and remediation steps
@@ -584,14 +626,17 @@ SnapshotReport {
 - Add progress feedback for long operations
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven CLI enables intelligent command generation
 - Deterministic behavior ensures predictable CLI experience
 
 **How We Address Their Edges**:
+
 - Match competitor CLI capabilities
 - Exceed competitors with metadata-driven commands
 
 **Open-Source Patterns Applied**:
+
 - CLI frameworks (clap, structopt)
 - Shell completion generation
 - Progress indicators (indicatif)
@@ -599,6 +644,7 @@ SnapshotReport {
 #### 6.2 Interactive Workflows
 
 **Design**:
+
 - Support interactive command prompts
 - Provide input validation and error messages
 - Add progress feedback
@@ -606,14 +652,17 @@ SnapshotReport {
 - Support workflow templates
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven workflows enable flexible interactions
 - Deterministic behavior ensures predictable workflows
 
 **How We Address Their Edges**:
+
 - Match competitor interactive workflows
 - Exceed competitors with metadata-driven workflows
 
 **Open-Source Patterns Applied**:
+
 - Interactive CLI frameworks (dialoguer, inquire)
 - Input validation
 - Progress indicators
@@ -683,6 +732,7 @@ WorkflowStep {
 #### 7.1 Business Document Collection
 
 **Design**:
+
 - Support collection of business documents (requirements, diagrams, samples)
 - Store documents in project metadata
 - Use documents as context for generation
@@ -690,13 +740,16 @@ WorkflowStep {
 - Support document versioning
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven document management enables flexible storage
 - Deterministic generation ensures consistent document usage
 
 **How We Address Their Edges**:
+
 - Exceed most competitors with business document support
 
 **Open-Source Patterns Applied**:
+
 - Document storage and retrieval
 - Metadata management
 - Audit logging
@@ -704,6 +757,7 @@ WorkflowStep {
 #### 7.2 Enterprise Boilerplates
 
 **Design**:
+
 - Provide enterprise-specific boilerplates
 - Include enterprise-grade features (security, compliance, monitoring)
 - Apply enterprise standards and governance
@@ -711,15 +765,18 @@ WorkflowStep {
 - Support boilerplate customization
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven boilerplates enable customization
 - Governance-first approach ensures compliance
 - Learning system enables continuous improvement
 
 **How We Address Their Edges**:
+
 - Match competitor enterprise boilerplates
 - Exceed competitors with governance and learning
 
 **Open-Source Patterns Applied**:
+
 - Boilerplate templates
 - Customization frameworks
 - Enterprise patterns
@@ -778,6 +835,7 @@ EnterpriseFeature {
 ### Security
 
 **Design**:
+
 - Implement role-based access control (RBAC)
 - Encrypt sensitive data at rest and in transit
 - Implement audit logging for all operations
@@ -785,12 +843,14 @@ EnterpriseFeature {
 - Implement secrets management
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven security enables flexible policies
 - Governance-first approach ensures compliance
 
 ### Observability
 
 **Design**:
+
 - Implement structured logging
 - Add metrics collection
 - Support distributed tracing
@@ -798,12 +858,14 @@ EnterpriseFeature {
 - Add performance monitoring
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven observability enables comprehensive monitoring
 - Deterministic behavior enables reliable metrics
 
 ### Error Handling
 
 **Design**:
+
 - Implement comprehensive error handling
 - Provide clear error messages
 - Support error recovery
@@ -811,12 +873,14 @@ EnterpriseFeature {
 - Support error reporting
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven error handling enables consistent behavior
 - Deterministic error handling ensures reproducibility
 
 ### Performance
 
 **Design**:
+
 - Implement caching for frequently accessed data
 - Optimize code generation performance
 - Support parallel processing
@@ -824,6 +888,7 @@ EnterpriseFeature {
 - Support performance optimization
 
 **How We Leverage Our Edges**:
+
 - Metadata-driven caching enables intelligent optimization
 - Deterministic generation enables reliable performance
 

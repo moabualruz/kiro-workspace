@@ -3,16 +3,19 @@
 ## Design Sections Reviewed
 
 ### Section 5: Human Experience Model - CLI User Experience
+
 - **Project Creation Flow**: Interactive prompts for project name, architecture type, technology stack, workspace type, compliance requirements, and business documents
 - **Key Insight**: CLI should guide users through structured workflows with clear feedback and next steps
 - **Pattern**: Commands follow: input → processing → confirmation → next steps
 
 ### Section 13: Project Lifecycle States
+
 - **State Definitions**: Projects move through Creation → Active → Evolution → Archived states
 - **Key Insight**: CLI commands must respect project state and block invalid operations
 - **Pattern**: Commands should check project state and provide helpful error messages
 
 ### Section 12: Role-Based Access Control Model
+
 - **Permission Matrix**: Different roles have different permissions for CLI commands
 - **Key Insight**: CLI must enforce role-based access control
 - **Pattern**: Commands should validate user permissions before execution
@@ -20,6 +23,7 @@
 ## Requirements Reviewed
 
 ### Requirement 16: Project Creation with Architecture Selection
+
 - **Acceptance Criteria**:
   1. WHEN creating a Project, THE Workspace_System SHALL request architecture type from the Developer
   2. WHEN creating a Project, THE Workspace_System SHALL request technology stack from the Developer
@@ -30,6 +34,7 @@
 - **Key Constraint**: Must request all information explicitly, no inference
 
 ### Requirement 21: Automation Tool Multiple Execution Interfaces
+
 - **Acceptance Criteria**:
   1. THE Automation_Component SHALL provide command-line interface for automation execution
   2. THE Automation_Component SHALL provide programmatic interface for automation execution
@@ -39,6 +44,7 @@
 - **Key Constraint**: CLI must produce identical results to programmatic interface
 
 ### Requirement 64: CLI Command Specification
+
 - **Acceptance Criteria**:
   1. THE Automation_Component SHALL provide well-defined CLI commands
   2. THE Automation_Component SHALL document options and flags
@@ -52,14 +58,16 @@
 ### 1. Project Command Design Patterns
 
 **Create Command Pattern**
+
 - Interactive prompts for required information
 - Sensible defaults where appropriate
 - Validation of user input
 - Clear confirmation of what was created
 - Next steps guidance
-- Source: CLI Guidelines (https://clig.dev/)
+- Source: CLI Guidelines (<https://clig.dev/>)
 
 **List Command Pattern**
+
 - Show all items by default
 - Support filtering by name/pattern
 - Support detailed vs. summary view
@@ -68,6 +76,7 @@
 - Source: CLI Guidelines
 
 **Info Command Pattern**
+
 - Show detailed information about single item
 - Use structured format (key-value pairs)
 - Include related information
@@ -75,6 +84,7 @@
 - Source: CLI Guidelines
 
 **Delete/Archive Command Pattern**
+
 - Require confirmation for destructive operations
 - Support --force flag to skip confirmation
 - Show what will be deleted
@@ -84,6 +94,7 @@
 ### 2. Interactive Prompt Best Practices
 
 **Dialoguer Library Patterns**
+
 - Use `Input` for text input with validation
 - Use `Select` for choosing from options
 - Use `Confirm` for yes/no decisions
@@ -92,6 +103,7 @@
 - Source: Dialoguer documentation
 
 **Validation Patterns**
+
 - Validate input before accepting
 - Provide clear error messages
 - Allow retry on validation failure
@@ -101,6 +113,7 @@
 ### 3. Project Information Display
 
 **Structured Output Format**
+
 - Use key-value pairs for metadata
 - Use tables for lists of items
 - Use indentation for hierarchy
@@ -108,6 +121,7 @@
 - Source: CLI Guidelines
 
 **Metadata to Display**
+
 - Project name and path
 - Architecture type
 - Technology stack
@@ -121,6 +135,7 @@
 ### 4. Error Handling Patterns
 
 **Validation Errors**
+
 - Check if project exists before operations
 - Check project state before operations
 - Check permissions before operations
@@ -129,6 +144,7 @@
 - Source: CLI Guidelines
 
 **Exit Codes**
+
 - 0 for success
 - 1 for general error
 - 2 for command-line syntax error
@@ -137,6 +153,7 @@
 ### 5. Command Consistency
 
 **Flag Naming**
+
 - Use --force for skipping confirmations
 - Use --detailed for verbose output
 - Use --filter for filtering
@@ -144,6 +161,7 @@
 - Source: CLI Guidelines
 
 **Output Consistency**
+
 - All commands should follow same patterns
 - Error handling should be consistent
 - Help format should be consistent
@@ -153,6 +171,7 @@
 ## Recommended Approach
 
 ### Project Create Command
+
 1. Prompt for project name (required, kebab-case validation)
 2. Prompt for architecture type (microservices, monolith, serverless)
 3. Prompt for technology stack (rust, typescript, python, go)
@@ -168,6 +187,7 @@
 13. Show confirmation and next steps
 
 ### Project List Command
+
 1. Scan projects directory
 2. Load metadata for each project
 3. Filter by name pattern if provided
@@ -176,6 +196,7 @@
 6. Support --detailed flag for more information
 
 ### Project Info Command
+
 1. Validate project exists
 2. Load project metadata
 3. Display structured information:
@@ -190,6 +211,7 @@
 4. Show related information (entities, APIs, etc.)
 
 ### Project Delete/Archive Command
+
 1. Validate project exists
 2. Check project state (cannot delete if Active)
 3. Show what will be deleted
@@ -216,7 +238,7 @@
 
 ## Sources
 
-- CLI Guidelines: https://clig.dev/
-- Dialoguer Documentation: https://docs.rs/dialoguer/latest/dialoguer/
-- Clap Documentation: https://docs.rs/clap/latest/clap/
-- Rust CLI Best Practices: https://rust-cli.github.io/book/
+- CLI Guidelines: <https://clig.dev/>
+- Dialoguer Documentation: <https://docs.rs/dialoguer/latest/dialoguer/>
+- Clap Documentation: <https://docs.rs/clap/latest/clap/>
+- Rust CLI Best Practices: <https://rust-cli.github.io/book/>

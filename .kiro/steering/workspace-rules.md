@@ -9,12 +9,14 @@ inclusion: always
 This is a multi-project workspace designed to support isolated, independent projects with optional grouping for related products.
 
 **Purpose**:
+
 - Support multiple independent projects under `/projects/`
 - Enable optional project grouping for related products
 - Provide shared resources (best practices, boilerplates, templates) that can be applied per-project
 - Maintain clear separation between unrelated projects
 
 **Key Principles**:
+
 - **Isolation by Default**: Each top-level project under `/projects/` is completely independent
 - **Explicit Grouping**: Projects grouped in subfolders (e.g., `/projects/product-1/`) may share logic when explicitly instructed
 - **No Automatic Sharing**: Shared logic, schemas, or assets are only used when explicitly requested
@@ -36,6 +38,7 @@ Projects directly under `/projects/` (e.g., `/projects/project-A/`, `/projects/p
 - ❌ **Never Assume**: Cross-project relationships, shared domains, or multi-platform setups
 
 **Default Assumptions:**
+
 - No shared logic
 - No shared schemas
 - No shared assets
@@ -170,12 +173,14 @@ Kiro: "I'll create shared authentication logic in `/shared/product-1/auth/` and 
 **Agent Hook Available**: AI File Migration Hook automatically handles this when files are added to `/projects/`.
 
 When adding projects manually or if hook doesn't trigger:
+
 - Scan for AI files (`.cursorrules`, `.windsurfrules`, AI `.md` files)
 - Migrate to `.kiro/specs/<project-name>/context/`
 - Convert to clean Markdown
 - Delete originals
 
 **Migration Process**:
+
 - Scan for AI files (`.cursorrules`, `.windsurfrules`, AI `.md` files)
 - Migrate to `.kiro/specs/<project-name>/context/`
 - Convert to clean Markdown
@@ -186,6 +191,7 @@ When adding projects manually or if hook doesn't trigger:
 **Agent Hook Available**: Boilerplate Auto-Correction Hook automatically handles this after file saves.
 
 When correcting issues manually:
+
 - Fix the generated file immediately
 - Identify and update the source (boilerplate/template/rule)
 - Ensure forward propagation
@@ -197,10 +203,12 @@ See [automatic-correction.md](./automatic-correction.md) for detailed rules.
 Several workspace rules can be automated using agent hooks:
 
 **Recommended Automatic Hooks:**
+
 - **AI File Migration**: Auto-migrate AI files when projects are added
 - **Boilerplate Correction**: Auto-fix and update templates after generation
 
 **Recommended Manual Hooks:**
+
 - **Test Runner**: Run tests with automatic logging
 - **Build with Logging**: Build with output to log files
 - **Project Setup**: Initialize project structure
@@ -237,6 +245,7 @@ See [.kiro/hooks/README.md](../.kiro/hooks/README.md) for detailed hook configur
 ### Configuration Files
 
 **Kiro Configuration**:
+
 - **Steering Rules**: `.kiro/steering/*.md` - Markdown files that guide AI assistant behavior
   - Always included by default unless front-matter specifies otherwise
   - Support file references via `#[[file:<relative_file_name>]]`
@@ -249,11 +258,13 @@ See [.kiro/hooks/README.md](../.kiro/hooks/README.md) for detailed hook configur
   - Never merged across unrelated projects
 
 **MCP Configuration**:
+
 - **User-level**: `~/.kiro/settings/mcp.json` - Global MCP server configuration
 - **Workspace-level**: `.kiro/settings/mcp.json` - Project-specific MCP settings (if exists)
   - Workspace config takes precedence over user config for conflicting server names
 
 **VS Code Settings**:
+
 - **Workspace Settings**: `.vscode/settings.json` - Workspace-wide editor configuration
 
 ### Conventions

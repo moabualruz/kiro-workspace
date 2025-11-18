@@ -55,12 +55,14 @@ The M1 milestone follows a three-phase approach across two features:
 **Purpose**: Orchestrate the build process and error resolution
 
 **Responsibilities**:
+
 - Execute cargo build and capture output
 - Parse compilation errors and warnings
 - Coordinate dependency resolution
 - Verify build success across platforms
 
 **Key Operations**:
+
 - `cargo build` - Compile the project
 - `cargo test` - Run test suite
 - `cargo clippy` - Check code quality
@@ -71,12 +73,14 @@ The M1 milestone follows a three-phase approach across two features:
 **Purpose**: Resolve and manage project dependencies
 
 **Responsibilities**:
+
 - Analyze Cargo.toml and Cargo.lock
 - Identify version conflicts
 - Update dependencies to compatible versions
 - Verify API compatibility
 
 **Key Files**:
+
 - `Cargo.toml` - Dependency declarations
 - `Cargo.lock` - Locked dependency versions
 - `rust-toolchain.toml` - Rust version specification
@@ -86,12 +90,14 @@ The M1 milestone follows a three-phase approach across two features:
 **Purpose**: Categorize and track compilation errors
 
 **Responsibilities**:
+
 - Parse cargo build output
 - Classify errors by type
 - Prioritize errors by impact
 - Track resolution progress
 
 **Error Categories**:
+
 - Dependency API changes
 - Type mismatches
 - Deprecated APIs
@@ -104,6 +110,7 @@ The M1 milestone follows a three-phase approach across two features:
 **Purpose**: Apply targeted fixes to resolve errors
 
 **Responsibilities**:
+
 - Update code to match new APIs
 - Replace deprecated functions
 - Add missing imports
@@ -115,6 +122,7 @@ The M1 milestone follows a three-phase approach across two features:
 **Purpose**: Validate that all issues are resolved
 
 **Responsibilities**:
+
 - Execute full build process
 - Run test suite
 - Check for warnings
@@ -199,22 +207,27 @@ struct TestResults {
 ### Common Error Patterns
 
 **Pattern 1: Dependency API Changes**
+
 - Method signatures changed in updated dependencies
 - Solution: Update method calls to match new signatures
 
 **Pattern 2: Type Mismatches**
+
 - Type system changes in dependencies
 - Solution: Add explicit type annotations or adjust code
 
 **Pattern 3: Deprecated APIs**
+
 - Functions marked as deprecated in dependencies
 - Solution: Replace with current alternatives
 
 **Pattern 4: Missing Imports**
+
 - API changes require new imports
 - Solution: Add necessary use statements
 
 **Pattern 5: Lifetime Issues**
+
 - Lifetime annotations required after API changes
 - Solution: Add or adjust lifetime parameters
 
@@ -223,17 +236,20 @@ struct TestResults {
 ### Build Verification
 
 **Compilation Test**:
+
 - Execute `cargo build`
 - Assert exit code is 0
 - Assert no compilation errors
 
 **Warning Check**:
+
 - Execute `cargo build`
 - Assert no compiler warnings
 - Execute `cargo clippy`
 - Assert no clippy warnings
 
 **Test Suite Execution**:
+
 - Execute `cargo test --all`
 - Assert all tests pass
 - Assert no test failures
@@ -241,16 +257,19 @@ struct TestResults {
 ### Cross-Platform Verification
 
 **Windows Build**:
+
 - Compile on Windows platform
 - Run test suite
 - Verify no platform-specific errors
 
 **macOS Build**:
+
 - Compile on macOS platform
 - Run test suite
 - Verify no platform-specific errors
 
 **Linux Build**:
+
 - Compile on Linux platform
 - Run test suite
 - Verify no platform-specific errors
@@ -258,11 +277,13 @@ struct TestResults {
 ### Performance Validation
 
 **Build Time**:
+
 - Measure build time
 - Assert build completes in < 120 seconds
 - Track build time trends
 
 **Reproducibility**:
+
 - Build multiple times without code changes
 - Assert identical build output
 - Verify deterministic builds
@@ -441,8 +462,8 @@ struct TestResults {
 - **Requirements**: `requirements.md`
 - **Feature M1-1 Design**: `features/fix-compilation-errors/design.md`
 - **Feature M1-2 Design**: `features/establish-build-baseline/design.md`
-- **Rust Documentation**: https://doc.rust-lang.org/
-- **Cargo Book**: https://doc.rust-lang.org/cargo/
+- **Rust Documentation**: <https://doc.rust-lang.org/>
+- **Cargo Book**: <https://doc.rust-lang.org/cargo/>
 - **Existing Codebase**: `automation/src/`
 
 ---

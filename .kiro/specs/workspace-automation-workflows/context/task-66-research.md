@@ -24,18 +24,21 @@
 ### 1. Backup Scheduling Patterns
 
 **Time-Based Scheduling**
+
 - Cron-like scheduling for regular backups
 - Full backups on schedule (e.g., weekly)
 - Incremental backups between full backups (e.g., daily)
 - Retention policies based on age and count
 
 **Event-Based Scheduling**
+
 - Backup before major operations (upgrades, migrations)
 - Backup on significant changes (new projects, major updates)
 - Backup on demand by administrators
 - Backup on schedule with event triggers
 
 **Recommended Approach**: Hybrid scheduling with:
+
 - Regular full backups (weekly)
 - Daily incremental backups
 - Event-triggered backups before critical operations
@@ -44,18 +47,21 @@
 ### 2. Backup Verification Strategies
 
 **Integrity Verification**
+
 - Checksum validation (SHA-256)
 - File count verification
 - Size validation
 - Metadata consistency checks
 
 **Restoration Testing**
+
 - Test restore to temporary location
 - Verify restored data integrity
 - Validate metadata consistency
 - Check for data corruption
 
 **Recommended Approach**: Multi-level verification
+
 - Immediate checksum validation after backup
 - Weekly test restore to verify recoverability
 - Automated integrity checks on backup access
@@ -64,24 +70,28 @@
 ### 3. Recovery Procedure Design Patterns
 
 **Recovery Point Management**
+
 - Create recovery points from verified backups
 - Tag recovery points with metadata (version, timestamp, description)
 - Support multiple recovery points per backup
 - Track recovery point lineage
 
 **Recovery Execution**
+
 - Full recovery: restore entire workspace
 - Partial recovery: restore specific components
 - Point-in-time recovery: restore to specific timestamp
 - Selective recovery: restore specific projects/files
 
 **Recovery Validation**
+
 - Verify restored data integrity
 - Validate metadata consistency
 - Check for missing or corrupted files
 - Validate workspace state after recovery
 
 **Recommended Approach**: Staged recovery with validation
+
 1. Create recovery point from backup
 2. Validate recovery point integrity
 3. Execute recovery to staging area
@@ -92,18 +102,21 @@
 ### 4. Recovery Testing Approaches
 
 **Automated Testing**
+
 - Scheduled test recoveries (monthly)
 - Test recovery to isolated environment
 - Validate restored workspace functionality
 - Document test results
 
 **Manual Testing**
+
 - Administrator-initiated test recoveries
 - Validation of specific components
 - Performance testing of recovery process
 - Documentation of recovery procedures
 
 **Recommended Approach**: Quarterly automated test recoveries
+
 - Monthly full recovery tests
 - Quarterly partial recovery tests
 - Documented procedures for manual recovery
@@ -112,16 +125,19 @@
 ### 5. Backup Storage Strategies
 
 **Local Storage**
+
 - Fast access for recovery
 - Limited capacity
 - Suitable for recent backups
 
 **Remote Storage**
+
 - Disaster recovery capability
 - Redundancy and durability
 - Suitable for long-term retention
 
 **Recommended Approach**: Tiered storage
+
 - Recent backups (1 week): local storage
 - Medium-term backups (1 month): local + remote
 - Long-term backups (1 year): remote only
@@ -129,6 +145,7 @@
 ### 6. Disaster Recovery Scenarios
 
 **Scenarios to Handle**
+
 1. Single file corruption
 2. Project deletion
 3. Metadata corruption
@@ -137,6 +154,7 @@
 6. Partial data loss
 
 **Recovery Procedures**
+
 - Identify affected components
 - Select appropriate recovery point
 - Execute targeted recovery
@@ -227,10 +245,10 @@ pub struct RecoveryProcedure {
 
 ## Sources
 
-- AWS Backup Best Practices: https://docs.aws.amazon.com/aws-backup/latest/devguide/best-practices.html
-- Disaster Recovery Planning: https://en.wikipedia.org/wiki/Disaster_recovery
-- Backup Strategies: https://www.backblaze.com/blog/backup-strategies/
-- Recovery Point Objective (RPO) and Recovery Time Objective (RTO): https://en.wikipedia.org/wiki/Disaster_recovery#Recovery_objectives
+- AWS Backup Best Practices: <https://docs.aws.amazon.com/aws-backup/latest/devguide/best-practices.html>
+- Disaster Recovery Planning: <https://en.wikipedia.org/wiki/Disaster_recovery>
+- Backup Strategies: <https://www.backblaze.com/blog/backup-strategies/>
+- Recovery Point Objective (RPO) and Recovery Time Objective (RTO): <https://en.wikipedia.org/wiki/Disaster_recovery#Recovery_objectives>
 
 ## Recommended Implementation Order
 

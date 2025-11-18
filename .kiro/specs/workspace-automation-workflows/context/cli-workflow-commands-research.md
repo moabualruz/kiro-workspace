@@ -87,7 +87,7 @@
 - Request user feedback
 - Support iterative refinement
 - Track review history
-- Source: CLI Guidelines (https://clig.dev/)
+- Source: CLI Guidelines (<https://clig.dev/>)
 
 #### Spec Display Format
 
@@ -325,10 +325,10 @@
 
 ## Sources
 
-- CLI Guidelines: https://clig.dev/
-- Dialoguer Documentation: https://docs.rs/dialoguer/latest/dialoguer/
-- Clap Documentation: https://docs.rs/clap/latest/clap/
-- Rust CLI Best Practices: https://rust-cli.github.io/book/
+- CLI Guidelines: <https://clig.dev/>
+- Dialoguer Documentation: <https://docs.rs/dialoguer/latest/dialoguer/>
+- Clap Documentation: <https://docs.rs/clap/latest/clap/>
+- Rust CLI Best Practices: <https://rust-cli.github.io/book/>
 - Design Section 5: Human Experience Model
 - Design Section 6: Multi-Stage Workflow
 - Design Section 8: Metadata Lifecycle

@@ -45,9 +45,11 @@ This document defines the requirements for M6: CLI Enhancement milestone. The go
 ## Feature Overview
 
 ### Feature M6-1: Complete CLI Commands
+
 **Detailed Requirements**: See `features/complete-cli-commands/requirements.md`
 
 ### Feature M6-2: Interactive Workflows
+
 **Detailed Requirements**: See `features/interactive-workflows/requirements.md`
 
 ## Traceability

@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 ### Design Section 11: Code Generation System
+
 - Boilerplate application is core to deterministic code generation
 - Boilerplates provide pre-built project scaffolding for specific technology stacks
 - Boilerplate versioning is required for compatibility tracking
@@ -10,12 +11,14 @@
 - Boilerplate inheritance enables code reuse and specialization
 
 ### Design Section 19: Template and Boilerplate Registry
+
 - Registry maintains all boilerplates with version information
 - Registry includes compatibility information
 - Registry is automatically updated when boilerplates are added
 - Registry supports queries and searches
 
 ### Design Section 7: Template Generation Semantics
+
 - Boilerplate precedence rules: Project-specific > Product-level > Workspace-level > Language/framework > Default
 - Boilerplate inheritance enables specialization
 - Conflict resolution when multiple boilerplates apply
@@ -24,6 +27,7 @@
 ## Requirements Reviewed
 
 ### Requirement 4: Deterministic Code Generation
+
 - Generation_Engine SHALL produce deterministic and reproducible results
 - Generation_Engine SHALL generate code using consistent patterns
 - Generation_Engine SHALL respect workspace rules during generation
@@ -31,24 +35,28 @@
 - Generation_Engine SHALL update Metadata to track what was generated
 
 ### Requirement 37: Workspace-Level Versioning
+
 - Workspace SHALL track version compatibility across all components
 - Workspace_System SHALL assign version identifiers to each Boilerplate
 - Metadata_Store SHALL maintain compatibility matrix tracking version relationships
 - Metadata_Store SHALL track version identifiers used by each Project
 
 ### Requirement 43: Template and Boilerplate Registry
+
 - Workspace_System SHALL maintain registry tracking all Boilerplates
 - Workspace_System SHALL include version information in registry
 - Workspace_System SHALL include compatibility information in registry
 - Workspace_System SHALL automatically update registry
 
 ### Requirement 101: Template and Boilerplate Inheritance
+
 - Workspace_System SHALL allow Boilerplates to extend base Boilerplates
 - Workspace_System SHALL resolve inheritance chains correctly
 - Workspace_System SHALL allow overrides at each inheritance level
 - Metadata_Store SHALL track inheritance relationships
 
 ### Requirement 70: Research-First Implementation
+
 - Developer SHALL research best practices before implementation
 - Workspace_System SHALL document research findings
 - AI_Component SHALL use research to inform design decisions
@@ -265,9 +273,9 @@ pub struct BoilerplateInheritance {
 
 ## Sources
 
-- Yeoman generator framework: https://yeoman.io/
-- Plop micro-generator framework: https://plopjs.com/
-- Scaffolder tool: https://github.com/scaffolder-templates/scaffolder
+- Yeoman generator framework: <https://yeoman.io/>
+- Plop micro-generator framework: <https://plopjs.com/>
+- Scaffolder tool: <https://github.com/scaffolder-templates/scaffolder>
 - Rust project templates: Cargo templates
 - Best practices from existing code generation tools
 

@@ -24,14 +24,16 @@
 
 ### 1. Architecture Documentation Frameworks
 
-**arc42 Template** (https://www.arc42.de/overview)
+**arc42 Template** (<https://www.arc42.de/overview>)
+
 - 12-chapter template for comprehensive architecture documentation
 - Covers: Introduction & Goals, Constraints, Context & Scope, Solution Strategy, Building Blocks, Runtime View, Deployment View, Cross-Cutting Concepts, Architecture Decisions, Quality Requirements, Risks & Technical Debt, Glossary
 - Provides practical, structured approach to communicating architecture
 - Adaptable to specific organizational needs
 - Core sections: Context (Ch. 3), Three Views (Ch. 5-7), Cross-Cutting Concepts (Ch. 8)
 
-**C4 Model** (https://c4model.com/)
+**C4 Model** (<https://c4model.com/>)
+
 - Hierarchical abstraction levels: System Context, Container, Component, Code
 - Developer-friendly approach to architecture visualization
 - Notation and tooling independent
@@ -40,7 +42,8 @@
 
 ### 2. Diagram Design Patterns
 
-**Mermaid Diagram Support** (https://mermaid.js.org/)
+**Mermaid Diagram Support** (<https://mermaid.js.org/>)
+
 - Native C4 diagram support (System Context, Container, Component, Code)
 - Architecture diagram support for services and resources
 - Flowchart, sequence, state, and other diagram types
@@ -48,6 +51,7 @@
 - Supports styling and customization
 
 **Key Diagram Types for Architecture Documentation**:
+
 1. **System Context Diagram**: Shows system boundaries and external interactions
 2. **Container Diagram**: Shows major containers/services and their interactions
 3. **Component Diagram**: Shows internal structure of containers
@@ -57,12 +61,14 @@
 ### 3. Data Model Documentation Strategies
 
 **Entity-Relationship Diagrams (ERDs)**
+
 - Visual representation of data entities and relationships
 - Shows cardinality and constraints
 - Supports multiple notations (Chen, Crow's Foot, UML)
 - Mermaid supports ERD syntax
 
 **Domain Model Documentation**
+
 - Document entities with attributes and types
 - Show relationships and cardinality
 - Include validation rules and constraints
@@ -71,6 +77,7 @@
 ### 4. Integration Guide Design Patterns
 
 **Integration Architecture Documentation**
+
 - Document external systems and integration points
 - Show data flow and protocols
 - Include authentication and security requirements
@@ -78,6 +85,7 @@
 - Include performance and SLA requirements
 
 **API Documentation**
+
 - Document endpoints, methods, and parameters
 - Show request/response schemas
 - Include authentication requirements
@@ -87,18 +95,21 @@
 ### 5. Documentation Organization Best Practices
 
 **Hierarchical Structure**
+
 - Overview/Introduction at top level
 - Progressive detail levels (System → Container → Component)
 - Cross-references between sections
 - Glossary for terminology
 
 **Consistency**
+
 - Standardized diagram notation
 - Consistent naming conventions
 - Unified styling and formatting
 - Version tracking
 
 **Maintainability**
+
 - Keep documentation close to code
 - Use code generation where possible
 - Automate diagram generation from metadata
@@ -164,9 +175,9 @@ Based on design sections and requirements, the architecture documentation should
 
 ## Sources
 
-1. arc42 Template - https://www.arc42.de/overview
-2. C4 Model - https://c4model.com/
-3. Mermaid Documentation - https://mermaid.js.org/
-4. FreeCodeCamp: System Architecture Documentation Best Practices - https://www.freecodecamp.org/news/system-architecture-documentation-best-practices-and-tools/
-5. Document360: Software Architecture Documentation Guide - https://document360.com/blog/software-architecture-documentation/
-6. Medium: How to Document Software Architecture - https://lucamezzalira.medium.com/how-to-document-software-architecture-techniques-and-best-practices-2556b1915850
+1. arc42 Template - <https://www.arc42.de/overview>
+2. C4 Model - <https://c4model.com/>
+3. Mermaid Documentation - <https://mermaid.js.org/>
+4. FreeCodeCamp: System Architecture Documentation Best Practices - <https://www.freecodecamp.org/news/system-architecture-documentation-best-practices-and-tools/>
+5. Document360: Software Architecture Documentation Guide - <https://document360.com/blog/software-architecture-documentation/>
+6. Medium: How to Document Software Architecture - <https://lucamezzalira.medium.com/how-to-document-software-architecture-techniques-and-best-practices-2556b1915850>

@@ -5,6 +5,7 @@
 ### Components 4: Test Workspace Integration
 
 **Key Insights**:
+
 - The design specifies extending the existing `E2ETestWorkspace` struct with snapshot capabilities
 - Integration should be done by adding new methods to the existing implementation
 - The extension should provide three main capabilities:
@@ -18,6 +19,7 @@
 ### Requirement 8: Isolated Test Execution
 
 **Key Constraints**:
+
 - Each test must run in a unique temporary workspace
 - CLI binary must execute with test workspace as working directory
 - Test workspaces must be cleaned up after completion
@@ -25,6 +27,7 @@
 - Tests must be prevented from accessing files outside workspace
 
 **Current Implementation**: The existing `E2ETestWorkspace` already provides:
+
 - Temporary directory creation via `TempDir`
 - Workspace initialization with standard structure
 - File creation and reading utilities
@@ -33,6 +36,7 @@
 ### Requirement 9: Real CLI Execution
 
 **Key Constraints**:
+
 - Must execute the compiled `wst` binary (not mocks)
 - Must use real input files and datasets
 - Must capture actual exit codes
@@ -45,15 +49,18 @@
 ### 1. Rust Test Helper Extension Patterns
 
 **Pattern: Trait-based Extension**
+
 - Rust commonly uses traits to extend existing types
 - However, for test helpers, direct `impl` blocks are more ergonomic
 - No need for trait abstraction since this is test-only code
 
 **Pattern: Builder Pattern for Configuration**
+
 - Could use builder pattern for complex command configurations
 - For this use case, simple method parameters are sufficient
 
 **Pattern: Result vs Panic in Tests**
+
 - Test helpers typically use `.expect()` for clearer error messages
 - Panicking in tests is acceptable and expected behavior
 - Provides immediate feedback on what went wrong
@@ -61,16 +68,19 @@
 ### 2. Command Execution in Tests
 
 **Best Practice: Use assert_cmd**
+
 - `assert_cmd` provides `Command::cargo_bin()` to find the compiled binary
 - Automatically handles debug vs release builds
 - Provides ergonomic assertions on command output
 
 **Best Practice: Capture All Output**
+
 - Always capture stdout, stderr, and exit code
 - Use `output()` method instead of `status()` to get all data
 - Convert bytes to UTF-8 strings with `String::from_utf8_lossy()`
 
 **Best Practice: Working Directory**
+
 - Set working directory with `.current_dir()` before execution
 - Ensures CLI operates in the test workspace context
 - Prevents tests from affecting the actual workspace
@@ -78,16 +88,19 @@
 ### 3. Snapshot Integration Patterns
 
 **Pattern: Normalize Before Snapshot**
+
 - Apply normalization to output before creating snapshot
 - Ensures volatile data doesn't cause false failures
 - Use the `Normalizer` struct created in Task 3
 
 **Pattern: Combined Output Format**
+
 - Format exit code, stdout, and stderr into single snapshot
 - Use clear delimiters (e.g., "--- STDOUT ---")
 - Makes it easy to see all command results in one place
 
 **Pattern: Descriptive Snapshot Names**
+
 - Use test-specific names that describe what's being tested
 - Include command or feature name in snapshot identifier
 - Helps with debugging when snapshots fail
@@ -95,11 +108,13 @@
 ### 4. Error Handling in Test Helpers
 
 **Best Practice: Fail Fast with Expect**
+
 - Use `.expect()` with descriptive messages
 - Don't try to recover from errors in test helpers
 - Clear error messages help developers understand failures
 
 **Best Practice: Provide Context**
+
 - Include relevant information in error messages
 - Show what command was being executed
 - Display the working directory if relevant
@@ -111,6 +126,7 @@ Based on the design, requirements, and research findings:
 ### 1. Create Common Module Structure
 
 Since the existing `E2ETestWorkspace` is defined in `end_to_end_workflows_test.rs`, we should:
+
 - Create a `tests/common/mod.rs` file for shared test utilities
 - Move `E2ETestWorkspace` to the common module
 - Make it public so all test files can use it
@@ -147,6 +163,7 @@ pub fn run_command(&self, args: &[&str]) -> CommandOutput {
 ```
 
 Key decisions:
+
 - Use `cargo_bin("wst")` to find the compiled binary
 - Set working directory to test workspace root
 - Capture all output streams
@@ -176,6 +193,7 @@ pub fn assert_command_snapshot(&self, name: &str, args: &[&str]) {
 ```
 
 Key decisions:
+
 - Apply normalization automatically to all output
 - Format as single combined snapshot
 - Use clear section delimiters
@@ -197,6 +215,7 @@ automation/tests/
 ### Dependencies
 
 The implementation will need:
+
 - `assert_cmd` - Already in Cargo.toml
 - `insta` - Added in Task 1
 - Access to `Normalizer` from `workspace_tools::testing::normalization`
@@ -218,6 +237,7 @@ use insta::assert_snapshot;
 ### Testing the Extension
 
 The integration tests (subtask 4.3) will verify:
+
 - Command execution works correctly
 - Output is captured properly
 - Snapshots are created and compared
@@ -248,5 +268,5 @@ Rust requires specific setup for common test modules.
 - Design Document: `.kiro/specs/regression-testing-system/design.md` (Components 4)
 - Requirements Document: `.kiro/specs/regression-testing-system/requirements.md` (Req 8, 9)
 - Existing Implementation: `automation/tests/end_to_end_workflows_test.rs`
-- assert_cmd documentation: https://docs.rs/assert_cmd/
-- Rust test organization: https://doc.rust-lang.org/book/ch11-03-test-organization.html
+- assert_cmd documentation: <https://docs.rs/assert_cmd/>
+- Rust test organization: <https://doc.rust-lang.org/book/ch11-03-test-organization.html>

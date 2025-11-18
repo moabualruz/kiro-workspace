@@ -110,6 +110,7 @@ pub struct ConflictDetectionResult {
 ### 1. Priority-Based Selection
 
 The implementation uses a linear priority stack for template selection. This ensures:
+
 - **Determinism**: Same input always produces same output
 - **Simplicity**: Easy to understand and debug
 - **Performance**: O(n) where n is number of templates
@@ -117,6 +118,7 @@ The implementation uses a linear priority stack for template selection. This ens
 ### 2. Hierarchical Inheritance
 
 Templates support inheritance chains:
+
 ```
 Base Template
     ↓
@@ -132,6 +134,7 @@ This enables code reuse and specialization while maintaining clarity.
 ### 3. Explicit Override Markers
 
 Templates can include explicit markers to control conflict resolution:
+
 - `@override`: Use this template, ignore others
 - `@merge`: Merge with other templates
 - `@skip`: Skip this template
@@ -141,6 +144,7 @@ This provides explicit control over template behavior.
 ### 4. Deep Merge Strategy
 
 When merging templates, the implementation:
+
 - Concatenates content
 - Merges required placeholders
 - Merges optional placeholders (child overrides parent)
@@ -154,6 +158,7 @@ This ensures all information is preserved while allowing specialization.
 ### Unit Tests (in source files)
 
 **precedence.rs**: 15 tests covering:
+
 - Priority ordering and comparison
 - Template registration and selection
 - Matching templates
@@ -162,6 +167,7 @@ This ensures all information is preserved while allowing specialization.
 - Template inheritance
 
 **conflict_resolver.rs**: 13 tests covering:
+
 - Strategy parsing and conversion
 - Conflict resolution rules
 - Template merging
@@ -171,6 +177,7 @@ This ensures all information is preserved while allowing specialization.
 ### Integration Tests
 
 **template_precedence_test.rs**: 18 tests covering:
+
 - Engine creation and registration
 - Priority-based selection
 - Multiple templates at same priority
@@ -178,6 +185,7 @@ This ensures all information is preserved while allowing specialization.
 - Override marker handling
 
 **conflict_resolver_test.rs**: 23 tests covering:
+
 - Strategy selection
 - Rule matching and priority
 - Template merging with placeholders
@@ -191,6 +199,7 @@ This ensures all information is preserved while allowing specialization.
 ### Template System
 
 The precedence engine integrates with the existing `Template` type:
+
 - Uses `Template` for storage and rendering
 - Respects template validation
 - Supports template context and placeholders
@@ -198,6 +207,7 @@ The precedence engine integrates with the existing `Template` type:
 ### Boilerplate System
 
 The conflict resolver can be used with boilerplates:
+
 - Resolve conflicts between boilerplate files
 - Merge boilerplate inheritance chains
 - Support boilerplate specialization
@@ -205,6 +215,7 @@ The conflict resolver can be used with boilerplates:
 ### Registry System
 
 The precedence engine can be integrated with `TemplateRegistry`:
+
 - Register templates with priority information
 - Query templates by priority
 - Track template versions

@@ -3,6 +3,7 @@
 ## Design Sections to Review
 
 This research will inform the following design sections:
+
 - Build configuration and optimization strategies
 - Quality reporting mechanisms
 - CI/CD integration patterns
@@ -11,21 +12,25 @@ This research will inform the following design sections:
 ## Requirements Reviewed
 
 ### REQ-F1-2-1.1 & REQ-F1-2-1.2: Zero Warnings
+
 - **Constraint**: Build System must report 0 warnings from both `cargo build` and `cargo clippy`
 - **Acceptance**: Professional code quality standards require clean compilation output
 - **Challenge**: Maintaining zero warnings as Rust toolchain evolves with new lints
 
 ### REQ-F1-2-2.1: Build Performance (< 120 seconds)
+
 - **Constraint**: Build System must complete within 120 seconds
 - **Acceptance**: Developer productivity requires rapid feedback cycles
 - **Challenge**: Balancing optimization with compilation speed
 
 ### REQ-F1-2-2.2: Reproducible Builds
+
 - **Constraint**: Identical inputs must produce identical output artifacts
 - **Acceptance**: Reliable CI/CD pipelines require deterministic build processes
 - **Challenge**: Rust compiler doesn't guarantee reproducibility by default
 
 ### REQ-F1-2-3.1 & REQ-F1-2-3.2: Quality Reporting
+
 - **Constraint**: Generate machine-readable Build Reports with metrics
 - **Acceptance**: Quality tracking enables continuous improvement measurement
 - **Challenge**: Designing useful metrics that drive actionable insights
@@ -44,16 +49,19 @@ This research will inform the following design sections:
    - Better: Configure via RUSTFLAGS or Cargo.toml
 
 2. **Use RUSTFLAGS in CI only**
+
    ```bash
    # CI configuration
    RUSTFLAGS="-D warnings" cargo build
    RUSTFLAGS="-D warnings" cargo clippy
    ```
+
    - Keeps local development flexible
    - Enforces strictness in CI/CD
    - Prevents build breakage for contributors
 
 3. **Workspace-level lint configuration**
+
    ```toml
    # Cargo.toml (workspace root)
    [workspace.lints.rust]
@@ -63,16 +71,19 @@ This research will inform the following design sections:
    all = "deny"
    pedantic = "warn"
    ```
+
    - Centralized configuration
    - Inherited by all workspace members
    - Version-controlled policy
 
 4. **Clippy configuration file**
+
    ```toml
    # clippy.toml
    cognitive-complexity-threshold = 30
    too-many-arguments-threshold = 8
    ```
+
    - Fine-tune specific lints
    - Project-specific thresholds
    - Documented exceptions
@@ -86,15 +97,18 @@ This research will inform the following design sections:
 **Key Findings**:
 
 1. **Compilation Profiling**
+
    ```bash
    cargo build --timings
    ```
+
    - Generates HTML Gantt chart
    - Identifies bottleneck crates
    - Shows parallelism opportunities
    - **Impact**: Visualizes where to focus optimization efforts
 
 2. **Dependency Management**
+
    ```bash
    # Remove unused dependencies
    cargo install cargo-machete && cargo machete
@@ -106,15 +120,18 @@ This research will inform the following design sections:
    cargo outdated -wR
    cargo tree --duplicate
    ```
+
    - Unused deps add compile time
    - Duplicate versions serialize compilation
    - **Impact**: 10-30% compile time reduction
 
 3. **Feature Flag Optimization**
+
    ```bash
    cargo install cargo-features-manager
    cargo features prune
    ```
+
    - Disable unused crate features
    - Example: tokio has many optional features
    - **Impact**: 5-15% compile time reduction
@@ -126,15 +143,18 @@ This research will inform the following design sections:
    - **Impact**: 2-5x speedup for incremental builds
 
 5. **LLVM IR Optimization**
+
    ```bash
    cargo install cargo-llvm-lines
    cargo llvm-lines | head -20
    ```
+
    - Identifies code bloat from generics
    - Shows which functions generate most IR
    - **Impact**: Targeted optimization of hot spots
 
 6. **Compiler Configuration**
+
    ```toml
    # .cargo/config.toml
    [build]
@@ -147,6 +167,7 @@ This research will inform the following design sections:
    [profile.dev.package."*"]
    opt-level = 2  # Optimize dependencies
    ```
+
    - Incremental compilation for dev builds
    - Optimize dependencies, not local code
    - **Impact**: 30-50% faster dev builds
@@ -172,6 +193,7 @@ This research will inform the following design sections:
    - Target triple (explicit specification)
 
 3. **Best Practices**
+
    ```toml
    # rust-toolchain.toml
    [toolchain]
@@ -179,7 +201,7 @@ This research will inform the following design sections:
    components = ["rustfmt", "clippy"]
    targets = ["x86_64-unknown-linux-gnu"]
    ```
-   
+
    ```dockerfile
    # Dockerfile for reproducible builds
    FROM rust:1.75.0-slim
@@ -191,6 +213,7 @@ This research will inform the following design sections:
    ```
 
 4. **Verification**
+
    ```bash
    # Build twice and compare
    cargo clean && cargo build --release
@@ -218,6 +241,7 @@ This research will inform the following design sections:
    - Code coverage percentage
 
 2. **Report Format**
+
    ```json
    {
      "timestamp": "2025-11-18T10:30:00Z",
@@ -270,12 +294,14 @@ This research will inform the following design sections:
 Based on the research findings, the design should include:
 
 ### 1. Warning Elimination Strategy
+
 - Workspace-level lint configuration in Cargo.toml
 - RUSTFLAGS="-D warnings" in CI environment
 - clippy.toml for project-specific thresholds
 - Gradual migration path for existing warnings
 
 ### 2. Build Performance Optimization
+
 - Implement cargo --timings analysis
 - Dependency audit and cleanup (cargo-machete, cargo-udeps)
 - Feature flag optimization (cargo-features-manager)
@@ -283,6 +309,7 @@ Based on the research findings, the design should include:
 - Incremental compilation for development
 
 ### 3. Reproducible Build System
+
 - Pin Rust version with rust-toolchain.toml
 - Commit Cargo.lock to version control
 - Document build environment requirements
@@ -290,6 +317,7 @@ Based on the research findings, the design should include:
 - Consider Docker-based builds for CI
 
 ### 4. Quality Reporting Infrastructure
+
 - JSON-formatted build reports
 - Metrics: compile time, warnings, errors, dependencies, binary size
 - Time-series storage for trend analysis
@@ -299,17 +327,20 @@ Based on the research findings, the design should include:
 ## Implementation Considerations
 
 ### Phased Approach
+
 1. **Phase 1**: Fix existing warnings (separate feature)
 2. **Phase 2**: Implement zero-warning enforcement (this feature)
 3. **Phase 3**: Optimize build performance
 4. **Phase 4**: Add quality reporting
 
 ### Trade-offs
+
 - **Strictness vs Flexibility**: CI enforcement vs local development freedom
 - **Speed vs Optimization**: Fast dev builds vs optimized release builds
 - **Reproducibility vs Convenience**: Pinned versions vs latest toolchain
 
 ### Risks
+
 - New Rust versions may introduce new lints
 - Dependency updates may break builds
 - Build time optimization may conflict with code quality

@@ -45,9 +45,11 @@ This document defines the requirements for M3: Learning System milestone. The go
 ## Feature Overview
 
 ### Feature M3-1: Pattern Extraction
+
 **Detailed Requirements**: See `features/pattern-extraction/requirements.md`
 
 ### Feature M3-2: Improvement Proposals
+
 **Detailed Requirements**: See `features/improvement-proposals/requirements.md`
 
 ## Traceability

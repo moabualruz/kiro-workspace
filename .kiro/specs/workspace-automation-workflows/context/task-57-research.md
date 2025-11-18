@@ -38,29 +38,34 @@ Standard lifecycle stages:
 ### 3. Feature Flag Best Practices
 
 **Naming Conventions**:
+
 - Use clear, descriptive names: `experimental_domain_discovery`, `feature_learning_v2`
 - Include feature type prefix: `exp_`, `beta_`, `stable_`
 - Avoid generic names: `new_feature`, `test_flag`
 
 **Short-Lived Flags**:
+
 - Set removal deadline at creation time
 - Track flag age and usage metrics
 - Automatically flag flags unused for 30+ days
 - Prevent flag debt accumulation
 
 **Centralized Management**:
+
 - Single source of truth for all flags
 - Version flag configurations
 - Track flag history and changes
 - Audit all flag modifications
 
 **Server-Side Evaluation**:
+
 - Evaluate flags server-side, not client-side
 - Prevents PII exposure
 - Ensures consistent behavior
 - Enables real-time flag changes
 
 **Minimal Complexity**:
+
 - Keep flags independent (no flag interactions)
 - Use flags only to disable features, not enable complex logic
 - Avoid nested or conditional flags
@@ -69,17 +74,20 @@ Standard lifecycle stages:
 ### 4. Feature Flag Management Strategies
 
 **Opt-In vs Opt-Out**:
+
 - **Opt-In**: Feature OFF by default, developers enable for testing
 - **Opt-Out**: Feature ON by default, developers disable if issues
 - AutoHelper should support both modes
 
 **Gradual Rollout**:
+
 - Start with small percentage of users/projects
 - Monitor metrics and errors
 - Gradually increase percentage
 - Rollback if issues detected
 
 **Graduation Criteria**:
+
 - Feature is stable and tested
 - No critical bugs reported
 - Performance metrics acceptable
@@ -89,6 +97,7 @@ Standard lifecycle stages:
 ### 5. Feature Flag Storage and Metadata
 
 **Metadata to Track**:
+
 - Flag name and description
 - Flag type (release, experiment, ops, permissioning)
 - Current status (experimental, beta, stable, deprecated)
@@ -99,6 +108,7 @@ Standard lifecycle stages:
 - Graduation criteria and status
 
 **Storage Approach**:
+
 - Store in metadata store alongside project/workspace config
 - Version flag configurations
 - Maintain audit trail of changes
@@ -221,8 +231,8 @@ fn get_graduation_progress(flag_name: &str) -> Result<GraduationProgress, Error>
 
 ## Sources
 
-- Martin Fowler: Feature Toggles (https://martinfowler.com/articles/feature-toggles.html)
-- CloudBees: Feature Flag Lifecycle Best Practices (https://www.cloudbees.com/blog/feature-flag-lifecycle)
-- Unleash: Feature Flag Best Practices (https://docs.getunleash.io/topics/feature-flags/feature-flag-best-practices)
-- LaunchDarkly: Feature Flags 101 (https://launchdarkly.com/blog/what-are-feature-flags/)
-- Octopus Deploy: 12 Commandments of Feature Flags (https://octopus.com/devops/feature-flags/feature-flag-best-practices/)
+- Martin Fowler: Feature Toggles (<https://martinfowler.com/articles/feature-toggles.html>)
+- CloudBees: Feature Flag Lifecycle Best Practices (<https://www.cloudbees.com/blog/feature-flag-lifecycle>)
+- Unleash: Feature Flag Best Practices (<https://docs.getunleash.io/topics/feature-flags/feature-flag-best-practices>)
+- LaunchDarkly: Feature Flags 101 (<https://launchdarkly.com/blog/what-are-feature-flags/>)
+- Octopus Deploy: 12 Commandments of Feature Flags (<https://octopus.com/devops/feature-flags/feature-flag-best-practices/>)
