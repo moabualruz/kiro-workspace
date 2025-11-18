@@ -82,12 +82,14 @@ Every FHIR resource follows a consistent structure:
 FHIR defines primitive and complex data types:
 
 **Primitive Types**:
+
 - `string`, `boolean`, `integer`, `decimal`
 - `date`, `dateTime`, `instant`, `time`
 - `uri`, `url`, `canonical`, `oid`, `uuid`
 - `code`, `id`, `markdown`
 
 **Complex Types**:
+
 - `Identifier`: Unique identifier for resources
 - `HumanName`: Person's name with use and period
 - `Address`: Physical/postal address
@@ -119,6 +121,7 @@ Content-Type: application/fhir+json
 ```
 
 Response:
+
 ```http
 HTTP/1.1 201 Created
 Location: /fhir/Patient/123
@@ -135,6 +138,7 @@ Accept: application/fhir+json
 ```
 
 Response:
+
 ```json
 {
   "resourceType": "Patient",

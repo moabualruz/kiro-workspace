@@ -4,46 +4,46 @@ version: 1.0.0
 publish_to: none
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
-  flutter: '>=3.24.0'
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  
+
   # Web3 blockchain interaction
   web3dart: ^2.7.3
-  
+
   # WalletConnect v2 (now Reown)
   walletconnect_flutter_v2: ^2.2.2
-  
+
   # QR code generation and scanning
   qr_flutter: ^4.1.0
   qr_code_scanner: ^1.0.1
-  
+
   # Deep linking
   uni_links: ^0.0.2
   app_links: ^3.4.5
-  
+
   # HTTP client for RPC calls
   http: ^1.2.2
-  
+
   # Secure storage for private keys
   flutter_secure_storage: ^9.2.2
-  
+
   # Crypto utilities
   crypto: ^3.0.5
-  
+
   # JSON serialization
   json_annotation: ^4.8.1
-  
+
   # Logging
   logger: ^2.4.0
-  
+
   # State management (Riverpod)
   riverpod_annotation: ^2.3.5
   flutter_riverpod: ^2.4.10
-  
+
   # Shared models
   models:
     path: ../models

@@ -87,17 +87,20 @@ npm run migration:run
 ### 5. Start the Application
 
 Development mode:
+
 ```bash
 npm run start:dev
 ```
 
 Production mode:
+
 ```bash
 npm run build
 npm run start:prod
 ```
 
 With Docker:
+
 ```bash
 docker-compose up
 ```
@@ -107,22 +110,26 @@ docker-compose up
 ### Domain Layer
 
 **Entities** (`domain/model/entity/`):
+
 - Pure TypeScript classes
 - No framework dependencies
 - Business logic and validation
 - Emit domain events
 
 **Value Objects** (`domain/model/value-object/`):
+
 - Immutable objects
 - Validation in constructor
 - Equality by value
 
 **Ports** (`domain/port/`):
+
 - TypeScript interfaces
 - Input ports: Command/Query handler interfaces
 - Output ports: Repository interfaces
 
 **Domain Services** (`domain/service/`):
+
 - Stateless operations
 - Complex business logic
 - Coordinate multiple entities
@@ -130,18 +137,21 @@ docker-compose up
 ### Application Layer
 
 **Command Handlers** (`application/command/`):
+
 - Implement command processing
 - Write operations
 - Use @CommandHandler decorator
 - Transaction boundaries
 
 **Query Handlers** (`application/query/`):
+
 - Implement query processing
 - Read operations
 - Use @QueryHandler decorator
 - Return DTOs
 
 **DTOs** (`application/dto/`):
+
 - Data transfer objects
 - Used for API responses
 - Separate from domain entities
@@ -149,11 +159,13 @@ docker-compose up
 ### Infrastructure Layer
 
 **Persistence** (`infrastructure/persistence/`):
+
 - TypeORM entities (separate from domain)
 - Repository implementations
 - Entity mappers (domain ↔ TypeORM)
 
 **Configuration** (`infrastructure/config/`):
+
 - NestJS modules
 - Database configuration
 - CQRS configuration
@@ -161,6 +173,7 @@ docker-compose up
 ### Interfaces Layer
 
 **HTTP Controllers** (`interfaces/http/`):
+
 - Handle HTTP requests
 - Use NestJS decorators
 - Dispatch commands/queries
@@ -232,6 +245,7 @@ npm run test:cov
 ### Dependency Rule
 
 Dependencies point inward:
+
 - Domain has no dependencies on other layers
 - Application depends only on domain
 - Infrastructure and interfaces depend on application and domain
@@ -282,6 +296,7 @@ docker-compose up
 ```
 
 This starts:
+
 - Application on port 3000
 - PostgreSQL on port 5432
 

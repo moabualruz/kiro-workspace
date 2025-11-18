@@ -19,6 +19,7 @@ All project structures follow these core principles:
 ### 1. Layered Architecture
 
 Projects are organized into distinct layers:
+
 - **Presentation Layer**: Controllers/Handlers - HTTP request handling
 - **Business Logic Layer**: Services - Domain logic and operations
 - **Data Access Layer**: Repositories - Database operations
@@ -27,6 +28,7 @@ Projects are organized into distinct layers:
 ### 2. Separation of Concerns
 
 Each module has a specific responsibility:
+
 - Controllers handle HTTP concerns
 - Services handle business logic
 - Repositories handle data access
@@ -35,6 +37,7 @@ Each module has a specific responsibility:
 ### 3. Modularity
 
 Code is organized into logical modules:
+
 - Feature-based organization (users, orders, etc.)
 - Clear module boundaries
 - Minimal cross-module dependencies
@@ -42,6 +45,7 @@ Code is organized into logical modules:
 ### 4. Testability
 
 Structure supports easy testing:
+
 - Unit tests for services and repositories
 - Integration tests for controllers
 - Test fixtures and factories
@@ -50,6 +54,7 @@ Structure supports easy testing:
 ### 5. Scalability
 
 Structure supports growing projects:
+
 - Easy to add new features
 - Clear patterns for new modules
 - Consistent organization
@@ -105,30 +110,35 @@ project-root/
 ## When to Use Each Structure
 
 ### Rust/Axum
+
 - High-performance APIs
 - Systems programming
 - Memory-safe concurrent applications
 - Microservices requiring extreme performance
 
 ### TypeScript/NestJS
+
 - Enterprise Node.js applications
 - Full-featured web frameworks
 - Team-based development
 - Strong typing requirements
 
 ### Python/FastAPI
+
 - Rapid API development
 - Data science integration
 - Machine learning pipelines
 - Async Python applications
 
 ### Kotlin/Spring Boot
+
 - Enterprise Java applications
 - Existing Spring ecosystem
 - JVM-based systems
 - Large team projects
 
 ### Go/Gin
+
 - Microservices
 - Cloud-native applications
 - High-concurrency systems

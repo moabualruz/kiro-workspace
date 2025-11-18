@@ -29,6 +29,7 @@ This guide covers strategies for sharing schemas and data models across platform
 ### Validate Data
 
 **TypeScript:**
+
 ```typescript
 import Ajv from 'ajv';
 import taskSchema from './schemas/task.json';
@@ -298,4 +299,3 @@ Key takeaways:
 5. Generate SDKs from schemas
 6. Version schemas carefully
 7. Share domain event schemas across systems
-

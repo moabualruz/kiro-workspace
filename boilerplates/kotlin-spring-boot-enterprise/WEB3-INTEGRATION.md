@@ -83,7 +83,9 @@ modules/web3/
 ### Key Services
 
 #### Web3Service
+
 Handles blockchain interaction:
+
 - Wallet balance queries
 - Transaction count (nonce)
 - Gas price estimation
@@ -91,14 +93,18 @@ Handles blockchain interaction:
 - Network information
 
 #### SmartContractService
+
 Handles smart contract interaction:
+
 - ERC-20 token balance queries
 - Token metadata (name, symbol, decimals)
 - Transaction preparation (transfer, approve)
 - ERC-721 NFT support (extensible)
 
 #### HybridAuthService
+
 Handles authentication:
+
 - SIWE message generation
 - Signature verification
 - Nonce management
@@ -107,27 +113,33 @@ Handles authentication:
 ## Authentication Modes
 
 ### Web2 Mode (Default)
+
 ```bash
 export WEB3_MODE=web2
 ```
+
 - Traditional email/password authentication
 - No blockchain interaction
 - Suitable for enterprise applications
 - Web3 endpoints disabled
 
 ### Web3 Mode
+
 ```bash
 export WEB3_MODE=web3
 ```
+
 - Wallet-only authentication
 - Users sign messages with their wallet
 - No email/password required
 - Suitable for crypto-native applications
 
 ### Hybrid Mode
+
 ```bash
 export WEB3_MODE=hybrid
 ```
+
 - Both email/password and wallet authentication
 - Users choose their preferred method
 - Gradual migration path from Web2 to Web3
@@ -225,17 +237,20 @@ val arbBalance = web3Service.getWalletBalance(address, BlockchainNetwork.ARBITRU
 ### Authentication Endpoints
 
 #### Generate Nonce
+
 ```
 POST /api/v1/web3/auth/nonce
 ```
 
 #### Create SIWE Message
+
 ```
 POST /api/v1/web3/auth/siwe-message
 ?walletAddress=0x...&nonce=...&domain=example.com&chainId=1
 ```
 
 #### Verify Signature
+
 ```
 POST /api/v1/web3/auth/verify-signature
 Content-Type: application/json
@@ -249,6 +264,7 @@ Content-Type: application/json
 ```
 
 #### Get Auth Mode
+
 ```
 GET /api/v1/web3/auth/mode
 ```
@@ -256,16 +272,19 @@ GET /api/v1/web3/auth/mode
 ### Wallet Endpoints
 
 #### Get Balance
+
 ```
 GET /api/v1/web3/wallet/{address}/balance?network=ETHEREUM
 ```
 
 #### Get Nonce
+
 ```
 GET /api/v1/web3/wallet/{address}/nonce?network=ETHEREUM
 ```
 
 #### Validate Address
+
 ```
 GET /api/v1/web3/wallet/validate/{address}
 ```
@@ -273,11 +292,13 @@ GET /api/v1/web3/wallet/validate/{address}
 ### Network Endpoints
 
 #### Get Network Info
+
 ```
 GET /api/v1/web3/network/{network}/info
 ```
 
 #### Get Gas Price
+
 ```
 GET /api/v1/web3/network/{network}/gas-price
 ```
@@ -285,16 +306,19 @@ GET /api/v1/web3/network/{network}/gas-price
 ### Smart Contract Endpoints
 
 #### Get ERC-20 Balance
+
 ```
 GET /api/v1/web3/contract/erc20/{contractAddress}/balance/{walletAddress}?network=ETHEREUM
 ```
 
 #### Get ERC-20 Info
+
 ```
 GET /api/v1/web3/contract/erc20/{contractAddress}/info?network=ETHEREUM
 ```
 
 #### Prepare Transfer
+
 ```
 POST /api/v1/web3/contract/erc20/transfer/prepare
 Content-Type: application/json
@@ -347,26 +371,31 @@ class Web3IntegrationTest {
 ## Security Considerations
 
 ### 1. Private Key Management
+
 - Never store private keys in code
 - Use environment variables or secret managers
 - Use hardware wallets for production
 
 ### 2. Signature Verification
+
 - Always verify signatures on backend
 - Never trust frontend verification
 - Use cryptographically secure libraries
 
 ### 3. Rate Limiting
+
 - Implement rate limiting on authentication endpoints
 - Prevent brute force attacks
 - Log suspicious activity
 
 ### 4. Address Validation
+
 - Validate address format before processing
 - Use checksum addresses for consistency
 - Prevent address spoofing
 
 ### 5. RPC Security
+
 - Use HTTPS for RPC endpoints
 - Implement API key rotation
 - Monitor RPC usage for anomalies

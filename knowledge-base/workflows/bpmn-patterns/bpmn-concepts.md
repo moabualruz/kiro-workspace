@@ -11,12 +11,14 @@ Business Process Model and Notation (BPMN) 2.0 is the industry standard for mode
 A **process model** represents a sequence of activities that accomplish a business goal. In BPMN, processes are contained within pools and can be subdivided into lanes.
 
 **Key Characteristics:**
+
 - **Start Event**: Every process must have at least one start event
 - **End Event**: Every process must have at least one end event
 - **Flow**: Activities are connected by sequence flows showing execution order
 - **Pools and Lanes**: Organize activities by participants or roles
 
 **Example Process Structure:**
+
 ```
 [Start Event] → [Task 1] → [Gateway] → [Task 2] → [End Event]
 ```
@@ -26,75 +28,90 @@ A **process model** represents a sequence of activities that accomplish a busine
 Tasks represent work that needs to be performed. BPMN 2.0 defines several task types:
 
 #### User Task
+
 Work performed by a human participant.
 
 **Characteristics:**
+
 - Requires human interaction
 - Can have forms for data input
 - Supports assignment strategies (user, group, role)
 - Can be claimed, delegated, or escalated
 
 **Use Cases:**
+
 - Approval workflows
 - Data entry forms
 - Review processes
 - Manual verification
 
 #### Service Task
+
 Automated work performed by a system or service.
 
 **Characteristics:**
+
 - No human interaction required
 - Executes programmatically
 - Can call external services (REST, SOAP, gRPC)
 - Supports retry and error handling
 
 **Use Cases:**
+
 - API calls
 - Database operations
 - Email notifications
 - File processing
 
 #### Script Task
+
 Executes a script in a specified language.
 
 **Characteristics:**
+
 - Runs inline code
 - Supports multiple scripting languages (JavaScript, Groovy, Python)
 - Has access to process variables
 - Executes synchronously
 
 **Use Cases:**
+
 - Data transformation
 - Simple calculations
 - Variable manipulation
 - Conditional logic
 
 #### Business Rule Task
+
 Evaluates business rules using a rules engine.
 
 **Characteristics:**
+
 - Integrates with DMN (Decision Model and Notation)
 - Separates business logic from process flow
 - Supports complex decision tables
 - Enables business user rule management
 
 **Use Cases:**
+
 - Pricing calculations
 - Eligibility checks
 - Risk assessment
 - Policy evaluation
 
 #### Send/Receive Tasks
+
 Handle message exchange between processes.
 
 **Characteristics:**
+
 - **Send Task**: Sends a message to an external participant
 - **Receive Task**: Waits for a message from an external participant
 - Supports asynchronous communication
 - Can correlate messages to process instances
 
 **Use Cases:**
+
 - Inter-process communication
 - External system integration
 - Event-driven workflows
@@ -105,9 +122,11 @@ Handle message exchange between processes.
 Gateways control the flow of execution by splitting or merging paths.
 
 #### Exclusive Gateway (XOR)
+
 Routes the flow to exactly one outgoing path based on conditions.
 
 **Characteristics:**
+
 - Evaluates conditions in order
 - First true condition wins
 - Requires a default path
@@ -116,6 +135,7 @@ Routes the flow to exactly one outgoing path based on conditions.
 **Symbol:** Diamond with an "X"
 
 **Example:**
+
 ```
 [Task] → <XOR Gateway>
               ├─[amount > 1000]→ [Manager Approval]
@@ -124,9 +144,11 @@ Routes the flow to exactly one outgoing path based on conditions.
 ```
 
 #### Parallel Gateway (AND)
+
 Splits flow into multiple concurrent paths or synchronizes multiple paths.
 
 **Characteristics:**
+
 - **Split**: Creates parallel execution paths
 - **Join**: Waits for all incoming paths to complete
 - No conditions evaluated
@@ -135,6 +157,7 @@ Splits flow into multiple concurrent paths or synchronizes multiple paths.
 **Symbol:** Diamond with a "+"
 
 **Example:**
+
 ```
 [Order Received] → <AND Split>
                       ├→ [Check Inventory]
@@ -144,9 +167,11 @@ Splits flow into multiple concurrent paths or synchronizes multiple paths.
 ```
 
 #### Inclusive Gateway (OR)
+
 Routes flow to one or more outgoing paths based on conditions.
 
 **Characteristics:**
+
 - Evaluates all conditions
 - Multiple paths can be true
 - At least one path must be taken
@@ -155,6 +180,7 @@ Routes flow to one or more outgoing paths based on conditions.
 **Symbol:** Diamond with an "O"
 
 **Example:**
+
 ```
 [Application] → <OR Gateway>
                    ├─[credit_check_required]→ [Credit Check]
@@ -164,9 +190,11 @@ Routes flow to one or more outgoing paths based on conditions.
 ```
 
 #### Event-Based Gateway
+
 Routes flow based on which event occurs first.
 
 **Characteristics:**
+
 - Waits for one of multiple events
 - First event to occur determines the path
 - Other events are discarded
@@ -175,6 +203,7 @@ Routes flow based on which event occurs first.
 **Symbol:** Diamond with a pentagon inside
 
 **Example:**
+
 ```
 [Wait for Response] → <Event Gateway>
                          ├→ [Message Received] → [Process Response]
@@ -186,9 +215,11 @@ Routes flow based on which event occurs first.
 Events represent something that happens during process execution.
 
 #### Start Events
+
 Trigger the beginning of a process.
 
 **Types:**
+
 - **None Start Event**: Manual or programmatic start
 - **Timer Start Event**: Scheduled start (cron, interval)
 - **Message Start Event**: Started by receiving a message
@@ -196,6 +227,7 @@ Trigger the beginning of a process.
 - **Conditional Start Event**: Started when a condition becomes true
 
 **Example:**
+
 ```kotlin
 // Timer Start Event - Daily at 9 AM
 @Scheduled(cron = "0 0 9 * * *")
@@ -205,9 +237,11 @@ fun startDailyReport() {
 ```
 
 #### Intermediate Events
+
 Occur during process execution.
 
 **Types:**
+
 - **Timer Intermediate Event**: Wait for a duration or until a date
 - **Message Intermediate Event**: Wait for or send a message
 - **Signal Intermediate Event**: Wait for or broadcast a signal
@@ -215,10 +249,12 @@ Occur during process execution.
 - **Link Intermediate Event**: Navigate to another part of the process
 
 **Catching vs Throwing:**
+
 - **Catching**: Waits for the event to occur (pause execution)
 - **Throwing**: Triggers the event (continues execution)
 
 **Example:**
+
 ```kotlin
 // Timer Intermediate Event - Wait 2 days
 workflowEngine.waitForDuration(
@@ -228,9 +264,11 @@ workflowEngine.waitForDuration(
 ```
 
 #### End Events
+
 Terminate a process or subprocess.
 
 **Types:**
+
 - **None End Event**: Normal completion
 - **Terminate End Event**: Immediately ends all active paths
 - **Message End Event**: Sends a message before ending
@@ -240,6 +278,7 @@ Terminate a process or subprocess.
 - **Compensation End Event**: Triggers compensation
 
 **Example:**
+
 ```kotlin
 // Error End Event
 throw BpmnError("PAYMENT_FAILED", "Payment processing failed")
@@ -250,15 +289,18 @@ throw BpmnError("PAYMENT_FAILED", "Payment processing failed")
 Subprocesses encapsulate a set of activities within a process.
 
 #### Embedded Subprocess
+
 A subprocess that is part of the parent process.
 
 **Characteristics:**
+
 - Shares the same process instance
 - Can access parent variables
 - Useful for grouping related activities
 - Can have boundary events
 
 **Example:**
+
 ```
 [Start] → [Subprocess: Order Fulfillment]
             ├→ [Check Inventory]
@@ -268,15 +310,18 @@ A subprocess that is part of the parent process.
 ```
 
 #### Call Activity
+
 Calls an independent, reusable process.
 
 **Characteristics:**
+
 - Separate process instance
 - Reusable across multiple processes
 - Can pass variables in/out
 - Supports versioning
 
 **Example:**
+
 ```kotlin
 // Call Activity - Reusable Credit Check
 val creditCheckResult = workflowEngine.callActivity(
@@ -286,18 +331,22 @@ val creditCheckResult = workflowEngine.callActivity(
 ```
 
 #### Event Subprocess
+
 A subprocess triggered by an event.
 
 **Characteristics:**
+
 - Triggered by start events (timer, message, error, escalation)
 - Can be interrupting or non-interrupting
 - Used for exception handling and parallel flows
 
 **Types:**
+
 - **Interrupting**: Cancels the main process flow
 - **Non-Interrupting**: Runs in parallel with the main flow
 
 **Example:**
+
 ```
 [Main Process]
   └─[Event Subprocess: Error Handler] (triggered by error event)
@@ -305,15 +354,18 @@ A subprocess triggered by an event.
 ```
 
 #### Transaction Subprocess
+
 A subprocess that supports compensation and rollback.
 
 **Characteristics:**
+
 - All-or-nothing execution
 - Supports compensation handlers
 - Can be cancelled
 - Used for distributed transactions
 
 **Example:**
+
 ```
 [Transaction: Book Travel]
   ├→ [Book Flight] (compensation: Cancel Flight)
@@ -328,6 +380,7 @@ A subprocess that supports compensation and rollback.
 Events attached to activities that can interrupt or run in parallel.
 
 **Types:**
+
 - **Timer Boundary Event**: Timeout handling
 - **Error Boundary Event**: Error handling
 - **Message Boundary Event**: External interruption
@@ -336,10 +389,12 @@ Events attached to activities that can interrupt or run in parallel.
 - **Conditional Boundary Event**: Condition-based interruption
 
 **Interrupting vs Non-Interrupting:**
+
 - **Interrupting**: Cancels the activity (solid border)
 - **Non-Interrupting**: Runs in parallel (dashed border)
 
 **Example:**
+
 ```kotlin
 // Timer Boundary Event - SLA timeout
 @BoundaryEvent(
@@ -357,16 +412,19 @@ fun handleSlaTimeout(processInstanceId: String) {
 Execute an activity multiple times (loop).
 
 **Types:**
+
 - **Sequential Multi-Instance**: Execute one at a time
 - **Parallel Multi-Instance**: Execute all simultaneously
 
 **Characteristics:**
+
 - Iterate over a collection
 - Can have completion conditions
 - Supports loop cardinality
 - Useful for batch processing
 
 **Example:**
+
 ```kotlin
 // Parallel Multi-Instance - Process all items
 @MultiInstance(
@@ -384,12 +442,14 @@ fun processOrderItem(item: OrderItem) {
 Undo completed work when a process fails or is cancelled.
 
 **Characteristics:**
+
 - Defined using compensation handlers
 - Triggered by compensation events
 - Executes in reverse order
 - Used for saga patterns
 
 **Example:**
+
 ```kotlin
 // Compensation Handler
 @CompensationHandler(activityId = "reserve-inventory")
@@ -435,6 +495,7 @@ workflowEngine.triggerCompensation(processInstanceId)
 ## Common Patterns
 
 ### Approval Workflow
+
 ```
 [Start] → [Submit Request] → [Manager Approval]
             → <XOR Gateway>
@@ -443,6 +504,7 @@ workflowEngine.triggerCompensation(processInstanceId)
 ```
 
 ### Parallel Processing with Synchronization
+
 ```
 [Start] → <AND Split>
             ├→ [Task A]
@@ -452,12 +514,14 @@ workflowEngine.triggerCompensation(processInstanceId)
 ```
 
 ### Timeout with Escalation
+
 ```
 [User Task: Approval]
   └─[Timer Boundary Event: 2 days] → [Escalate to Manager]
 ```
 
 ### Error Handling with Retry
+
 ```
 [Service Task: API Call]
   └─[Error Boundary Event] → [Wait 1 minute] → [Retry API Call]

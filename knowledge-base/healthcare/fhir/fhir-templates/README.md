@@ -5,9 +5,11 @@ This directory contains example FHIR resource templates in JSON format. These te
 ## Available Templates
 
 ### Patient.json
+
 Example patient resource conforming to US Core Patient profile.
 
 **Key Elements:**
+
 - Medical Record Number (MRN) identifier
 - Official name with prefix
 - Contact information (phone, email)
@@ -17,9 +19,11 @@ Example patient resource conforming to US Core Patient profile.
 - Preferred language
 
 ### Practitioner.json
+
 Example practitioner resource conforming to US Core Practitioner profile.
 
 **Key Elements:**
+
 - National Provider Identifier (NPI)
 - Professional name with prefix
 - Work contact information
@@ -27,9 +31,11 @@ Example practitioner resource conforming to US Core Practitioner profile.
 - Specialty (Internal Medicine)
 
 ### Observation.json
+
 Example laboratory observation conforming to US Core Laboratory Result Observation profile.
 
 **Key Elements:**
+
 - LOINC code for observation type
 - Numeric value with units (UCUM)
 - Reference range
@@ -37,9 +43,11 @@ Example laboratory observation conforming to US Core Laboratory Result Observati
 - Performer reference
 
 ### Medication.json
+
 Example medication resource with RxNorm coding.
 
 **Key Elements:**
+
 - RxNorm code for medication
 - Dosage form (tablet)
 - Active ingredients with strength

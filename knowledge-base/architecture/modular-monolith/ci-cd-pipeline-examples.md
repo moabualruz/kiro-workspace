@@ -433,50 +433,59 @@ jobs:
 ## Pipeline Stages Explained
 
 ### Stage 1: Unit Tests (Monolith Mode)
+
 - **Duration**: 2-3 minutes
 - **Profile**: `ci` (monolith mode)
 - **Purpose**: Fast feedback on code changes
 - **Parallelization**: Can run in parallel with other stages
 
 ### Stage 2: Component Tests (Monolith Mode)
+
 - **Duration**: 3-5 minutes
 - **Profile**: `ci` (monolith mode)
 - **Purpose**: Verify module functionality
 - **Depends on**: Unit tests pass
 
 ### Stage 3: Code Quality
+
 - **Duration**: 2-3 minutes
 - **Purpose**: SonarQube analysis
 - **Parallelization**: Can run in parallel with component tests
 
 ### Stage 4: Build Docker Image
+
 - **Duration**: 5-10 minutes
 - **Purpose**: Build and push Docker image
 - **Depends on**: All previous stages pass
 
 ### Stage 5: Integration Tests (Microservices Mode)
+
 - **Duration**: 10-15 minutes
 - **Profile**: `staging` (microservices mode)
 - **Purpose**: Test service-to-service communication
 - **Services**: PostgreSQL, Kafka, Redis
 
 ### Stage 6: Contract Tests
+
 - **Duration**: 5-10 minutes
 - **Purpose**: Verify service contracts
 - **Parallelization**: Can run in parallel with integration tests
 
 ### Stage 7: E2E Tests (Microservices Mode)
+
 - **Duration**: 15-20 minutes
 - **Profile**: `staging` (microservices mode)
 - **Purpose**: Test complete user workflows
 - **Depends on**: Integration and contract tests pass
 
 ### Stage 8: Deploy to Staging
+
 - **Duration**: 5-10 minutes
 - **Purpose**: Deploy to staging environment
 - **Depends on**: E2E tests pass
 
 ### Stage 9: Deploy to Production
+
 - **Duration**: 5-10 minutes
 - **Purpose**: Deploy to production environment
 - **Depends on**: Staging deployment successful

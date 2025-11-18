@@ -76,6 +76,7 @@ Use pre-release versions for unstable releases:
 ```
 
 **Rules**:
+
 - Pre-release versions have lower precedence than release versions
 - Pre-release versions should not be used in production
 - Pre-release versions are useful for early adopters and testing

@@ -1163,4 +1163,3 @@ class User
 - Use PHP CS Fixer and PHPStan for code quality
 - Document public APIs with PHPDoc
 - Prefer immutability and explicit code over magic
-

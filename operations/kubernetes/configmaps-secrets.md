@@ -9,6 +9,7 @@ ConfigMaps and Secrets are Kubernetes objects for managing configuration and sen
 ### Creating ConfigMaps
 
 **From literal values**:
+
 ```bash
 kubectl create configmap app-config \
   --from-literal=database.host=postgres.default.svc.cluster.local \
@@ -17,6 +18,7 @@ kubectl create configmap app-config \
 ```
 
 **From files**:
+
 ```bash
 kubectl create configmap app-config \
   --from-file=config/application.properties \
@@ -24,6 +26,7 @@ kubectl create configmap app-config \
 ```
 
 **From YAML**:
+
 ```yaml
 apiVersion: v1
 kind: ConfigMap
@@ -44,6 +47,7 @@ data:
 ### Using ConfigMaps in Pods
 
 **As environment variables**:
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -67,6 +71,7 @@ spec:
 ```
 
 **As volume mounts**:
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -130,6 +135,7 @@ metadata:
 ### Secret Types
 
 **Opaque** (default): Arbitrary user-defined data
+
 ```yaml
 apiVersion: v1
 kind: Secret
@@ -152,6 +158,7 @@ data:
 ### Creating Secrets
 
 **From literal values**:
+
 ```bash
 kubectl create secret generic db-credentials \
   --from-literal=username=admin \
@@ -159,6 +166,7 @@ kubectl create secret generic db-credentials \
 ```
 
 **From files**:
+
 ```bash
 kubectl create secret generic tls-cert \
   --from-file=tls.crt=path/to/cert.crt \
@@ -166,6 +174,7 @@ kubectl create secret generic tls-cert \
 ```
 
 **TLS Secret**:
+
 ```bash
 kubectl create secret tls my-tls-secret \
   --cert=path/to/cert.crt \
@@ -173,6 +182,7 @@ kubectl create secret tls my-tls-secret \
 ```
 
 **Docker Registry Secret**:
+
 ```bash
 kubectl create secret docker-registry regcred \
   --docker-server=myregistry.azurecr.io \
@@ -184,6 +194,7 @@ kubectl create secret docker-registry regcred \
 ### Using Secrets in Pods
 
 **As environment variables**:
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -207,6 +218,7 @@ spec:
 ```
 
 **As volume mounts**:
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -228,6 +240,7 @@ spec:
 ```
 
 **Image pull secrets**:
+
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -312,6 +325,7 @@ helm install external-secrets external-secrets/external-secrets \
 ### SecretStore Configuration
 
 **AWS Secrets Manager**:
+
 ```yaml
 apiVersion: external-secrets.io/v1beta1
 kind: SecretStore
@@ -330,6 +344,7 @@ spec:
 ```
 
 **HashiCorp Vault**:
+
 ```yaml
 apiVersion: external-secrets.io/v1beta1
 kind: SecretStore
@@ -349,6 +364,7 @@ spec:
 ```
 
 **Azure Key Vault**:
+
 ```yaml
 apiVersion: external-secrets.io/v1beta1
 kind: SecretStore
@@ -436,6 +452,7 @@ kubectl apply -f https://github.com/bitnami-labs/sealed-secrets/releases/downloa
 ### Creating Sealed Secrets
 
 **Create a secret**:
+
 ```bash
 echo -n mypassword | kubectl create secret generic db-password \
   --dry-run=client \
@@ -444,11 +461,13 @@ echo -n mypassword | kubectl create secret generic db-password \
 ```
 
 **Seal the secret**:
+
 ```bash
 kubeseal -f secret.yaml -w sealed-secret.yaml
 ```
 
 **Apply sealed secret**:
+
 ```bash
 kubectl apply -f sealed-secret.yaml
 ```

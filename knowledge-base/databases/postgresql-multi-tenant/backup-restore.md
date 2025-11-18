@@ -7,18 +7,21 @@ Multi-tenant applications require specialized backup and restore strategies to h
 ## Backup Strategies
 
 ### Full Platform Backup
+
 - Backs up entire database including all tenants
 - Simplest approach
 - Longest backup/restore time
 - Used for disaster recovery
 
 ### Per-Tenant Backup
+
 - Backs up individual tenant data
 - Enables selective restore
 - Required for tenant migration
 - Supports compliance requirements (data portability)
 
 ### Incremental Backup
+
 - Only backs up changes since last backup
 - Faster and more storage-efficient
 - Requires base backup + increments

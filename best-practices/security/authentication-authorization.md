@@ -30,6 +30,7 @@ When no access control rules are explicitly matched, the application must deny a
 ### Token Structure and Signing
 
 **Use Strong Signing Algorithms**
+
 - Use RS256 (RSA with SHA-256) or ES256 (ECDSA with SHA-256) for production
 - Avoid HS256 for public-facing APIs (symmetric key can be compromised)
 - Never use the "none" algorithm
@@ -46,11 +47,13 @@ jwt.verify(token, publicKey);
 ### Token Expiration and Lifecycle
 
 **Implement Proper Expiration Times**
+
 - Access tokens: 15-30 minutes maximum
 - Refresh tokens: 7-30 days (depending on security requirements)
 - ID tokens: 5-15 minutes
 
 **Token Refresh Strategy**
+
 - Use refresh tokens to obtain new access tokens
 - Implement refresh token rotation (issue new refresh token with each use)
 - Invalidate old refresh tokens after rotation
@@ -72,6 +75,7 @@ const accessToken = jwt.sign(payload, privateKey, {
 ### Token Validation
 
 **Validate on Every Request**
+
 - Verify signature using public key
 - Check expiration (`exp` claim)
 - Validate issuer (`iss` claim)
@@ -105,6 +109,7 @@ function validateToken(token: string): TokenPayload {
 ### Token Storage
 
 **Client-Side Storage**
+
 - Never store tokens in localStorage (vulnerable to XSS)
 - Use httpOnly, secure cookies for web applications
 - Use secure storage APIs for mobile (Keychain on iOS, KeyStore on Android)
@@ -123,11 +128,13 @@ res.cookie('refreshToken', refreshToken, {
 ### Claims and Payload
 
 **Minimize Sensitive Data**
+
 - Don't include passwords, credit card numbers, or other sensitive data
 - Include only necessary claims
 - Use token introspection for sensitive operations
 
 **Standard Claims to Include**
+
 - `sub` (subject): User identifier
 - `iss` (issuer): Token issuer
 - `aud` (audience): Intended recipient
@@ -140,18 +147,21 @@ res.cookie('refreshToken', refreshToken, {
 ### OAuth 2.0 Flow Selection
 
 **Authorization Code Flow with PKCE** (Recommended for all clients)
+
 - Most secure flow for web and mobile applications
 - PKCE (Proof Key for Code Exchange) prevents authorization code injection
 - Required for public clients (SPAs, mobile apps)
 - Recommended for confidential clients as additional security layer
 
 **Never Use**
+
 - Implicit Flow (deprecated due to security concerns)
 - Resource Owner Password Credentials Flow (except for legacy migration)
 
 ### PKCE Implementation
 
 **Always Use PKCE** (RFC 7636)
+
 - Generate cryptographically random code verifier (43-128 characters)
 - Create code challenge using SHA-256
 - Send code challenge with authorization request
@@ -176,6 +186,7 @@ function generatePKCE() {
 ### Redirect URI Validation
 
 **Strict Validation Required**
+
 - Use exact string matching (no wildcards)
 - Register all redirect URIs with authorization server
 - Validate redirect URI on both authorization and token endpoints
@@ -191,6 +202,7 @@ function validateRedirectUri(requestedUri: string, registeredUris: string[]): bo
 ### State Parameter
 
 **Always Use State Parameter**
+
 - Prevents CSRF attacks
 - Generate cryptographically random state value
 - Store state in session before redirect
@@ -210,6 +222,7 @@ if (req.query.state !== session.oauthState) {
 ### Token Endpoint Authentication
 
 **Client Authentication Methods** (in order of preference)
+
 1. `private_key_jwt`: Asymmetric key authentication
 2. `client_secret_jwt`: Symmetric key with JWT
 3. `client_secret_post`: Client secret in POST body
@@ -218,6 +231,7 @@ if (req.query.state !== session.oauthState) {
 ### Scope Management
 
 **Principle of Least Privilege**
+
 - Request only necessary scopes
 - Implement scope-based access control
 - Validate scopes on resource server
@@ -228,6 +242,7 @@ if (req.query.state !== session.oauthState) {
 ### Session Creation
 
 **Secure Session Establishment**
+
 - Generate cryptographically random session IDs (minimum 128 bits)
 - Set session timeout based on risk level (15-30 minutes for high-risk)
 - Regenerate session ID after authentication
@@ -251,6 +266,7 @@ const sessionConfig = {
 ### Session Termination
 
 **Proper Logout Implementation**
+
 - Clear session data on server
 - Invalidate session token
 - Clear client-side cookies
@@ -260,6 +276,7 @@ const sessionConfig = {
 ### Concurrent Session Management
 
 **Session Limits**
+
 - Limit number of concurrent sessions per user
 - Provide session management UI for users
 - Notify users of new session creation
@@ -270,12 +287,14 @@ const sessionConfig = {
 ### RBAC Design Principles
 
 **Role Definition**
+
 - Define roles based on job functions
 - Keep role hierarchy simple (avoid deep nesting)
 - Separate roles from permissions
 - Allow users to have multiple roles
 
 **Permission Assignment**
+
 - Assign permissions to roles, not directly to users
 - Use positive permissions (grant access) rather than negative (deny access)
 - Document all permissions clearly
@@ -328,6 +347,7 @@ function requirePermission(resource: string, action: string) {
 ### ABAC Concepts
 
 ABAC evaluates access based on attributes of:
+
 - **Subject**: User attributes (role, department, clearance level)
 - **Resource**: Resource attributes (classification, owner, type)
 - **Action**: Operation being performed (read, write, delete)
@@ -404,6 +424,7 @@ function evaluatePolicy(
 ### Combining RBAC and ABAC
 
 **Layered Approach**
+
 - Use RBAC for coarse-grained access control
 - Use ABAC for fine-grained, context-dependent decisions
 - Evaluate RBAC first (faster), then ABAC if needed
@@ -425,6 +446,7 @@ function authorize(user, resource, action, context) {
 ### API Authentication
 
 **API Key Management**
+
 - Never embed API keys in client-side code
 - Rotate API keys regularly
 - Use different keys for different environments
@@ -432,6 +454,7 @@ function authorize(user, resource, action, context) {
 - Rate limit per API key
 
 **Bearer Token Authentication**
+
 - Use OAuth 2.0 access tokens
 - Validate token on every request
 - Check token expiration
@@ -441,6 +464,7 @@ function authorize(user, resource, action, context) {
 ### API Authorization
 
 **Endpoint Protection**
+
 - Require authentication for all non-public endpoints
 - Validate authorization on every request
 - Implement resource-level authorization
@@ -467,6 +491,7 @@ app.get('/api/documents/:id', authenticate, async (req, res) => {
 ### Rate Limiting
 
 **Implement Rate Limiting**
+
 - Limit requests per IP address
 - Limit requests per user/API key
 - Use sliding window or token bucket algorithms
@@ -491,11 +516,13 @@ app.use('/api/', limiter);
 ### Secure Token Storage
 
 **Mobile Applications**
+
 - iOS: Use Keychain Services
 - Android: Use Android Keystore System
 - Never store tokens in SharedPreferences or UserDefaults unencrypted
 
 **Web Applications**
+
 - Use IndexedDB with encryption for offline token storage
 - Implement token refresh before expiration
 - Clear tokens on logout
@@ -503,6 +530,7 @@ app.use('/api/', limiter);
 ### Sync Authentication
 
 **Authenticated Sync**
+
 - Include access token in sync requests
 - Validate token on server before processing sync
 - Implement conflict resolution with user context
@@ -511,6 +539,7 @@ app.use('/api/', limiter);
 ### Offline Authorization
 
 **Local Permission Caching**
+
 - Cache user permissions for offline use
 - Set expiration on cached permissions
 - Re-validate permissions when online
@@ -568,6 +597,7 @@ app.use((req, res, next) => {
 ### Broken Access Control
 
 **Prevention**
+
 - Deny by default
 - Validate on server-side (never trust client)
 - Implement proper authorization checks
@@ -577,6 +607,7 @@ app.use((req, res, next) => {
 ### Insecure Direct Object References (IDOR)
 
 **Prevention**
+
 - Use indirect references (UUIDs instead of sequential IDs)
 - Validate ownership before access
 - Implement access control checks
@@ -598,6 +629,7 @@ app.get('/api/users/:id/profile', authenticate, async (req, res) => {
 ### Session Fixation
 
 **Prevention**
+
 - Regenerate session ID after authentication
 - Use secure session configuration
 - Implement session timeout
@@ -606,6 +638,7 @@ app.get('/api/users/:id/profile', authenticate, async (req, res) => {
 ### Cross-Site Request Forgery (CSRF)
 
 **Prevention**
+
 - Use CSRF tokens for state-changing operations
 - Validate Origin and Referer headers
 - Use SameSite cookie attribute

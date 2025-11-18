@@ -9,12 +9,14 @@ This module provides comprehensive tenant feature flags, usage metering, quota e
 Tenant-aware feature flags with multiple scopes and gradual rollout support.
 
 **Scopes:**
+
 - **GLOBAL**: Enabled for all tenants
 - **TENANT**: Specific to a single tenant
 - **PLAN**: All tenants on a specific plan (free, pro, enterprise)
 - **ENVIRONMENT**: Environment-specific (dev, staging, production)
 
 **Capabilities:**
+
 - Multi-level caching (Caffeine L1 + Redis L2)
 - Rollout percentage for gradual feature releases
 - User-specific rollout (consistent per user)
@@ -43,6 +45,7 @@ class MyService(private val featureFlagService: FeatureFlagService) {
 Track tenant resource consumption for billing and analytics.
 
 **Metrics Tracked:**
+
 - API calls (REST/GraphQL)
 - Storage usage (database and object storage)
 - Kafka messages (event publishing)
@@ -50,6 +53,7 @@ Track tenant resource consumption for billing and analytics.
 - Network data transfer
 
 **Real-time Tracking:**
+
 - Prometheus metrics for monitoring
 - Redis for hourly aggregation
 - Database for historical tracking
@@ -83,6 +87,7 @@ class ApiService(private val usageMeteringService: UsageMeteringService) {
 Prevent tenants from exceeding plan limits using token bucket algorithm.
 
 **Quota Types:**
+
 - API calls per hour
 - Storage (GB)
 - Maximum users
@@ -90,6 +95,7 @@ Prevent tenants from exceeding plan limits using token bucket algorithm.
 - Kafka messages per day
 
 **Enforcement Methods:**
+
 - Automatic via `@CheckQuota` annotation
 - Manual via `quotaEnforcementService.enforceQuota()`
 - Rate limiting via `@RateLimit` annotation
@@ -113,6 +119,7 @@ class DataController(private val dataService: DataService) {
 Calculate infrastructure costs attributed to each tenant.
 
 **Cost Categories:**
+
 - Database (storage and IOPS)
 - Messaging (Kafka throughput)
 - Storage (MinIO usage)
@@ -120,6 +127,7 @@ Calculate infrastructure costs attributed to each tenant.
 - Network (egress bytes)
 
 **Features:**
+
 - Monthly cost calculation
 - Cost trend analysis (12-month history)
 - Dynamic cost rate updates
@@ -147,6 +155,7 @@ class BillingService(private val costAllocationService: CostAllocationService) {
 Automatically detect unusual usage patterns.
 
 **Detects:**
+
 - API call spikes (10x normal)
 - Unusual storage growth (100GB+ in 1 hour)
 - High error rates (>50%)
@@ -154,6 +163,7 @@ Automatically detect unusual usage patterns.
 - Geographic anomalies
 
 **Features:**
+
 - Scheduled detection (every 5 minutes)
 - Severity levels (LOW, MEDIUM, HIGH, CRITICAL)
 - Alert integration
@@ -370,17 +380,20 @@ CREATE INDEX idx_anomalies_tenant_detected
 ## Caching Strategy
 
 ### L1 Cache (Caffeine)
+
 - **TTL**: 5 minutes
 - **Size**: 1000 entries
 - **Use**: Feature flags, quota limits
 - **Scope**: Single instance
 
 ### L2 Cache (Redis)
+
 - **TTL**: 1 hour
 - **Use**: Feature flags, usage aggregation
 - **Scope**: Distributed across instances
 
 ### L3 (Database)
+
 - **Use**: Source of truth
 - **Scope**: Persistent storage
 
@@ -405,6 +418,7 @@ rate(anomalies_detected_total[5m])
 ### Grafana Dashboards
 
 Create dashboards for:
+
 - Feature flag adoption
 - Tenant usage trends
 - Quota utilization

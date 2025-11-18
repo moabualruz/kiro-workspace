@@ -61,6 +61,7 @@ The workflow schema (`workflow-schema.json`) defines the structure for workflow 
 Workflows support a simple expression language for dynamic values:
 
 ### Variable References
+
 ```json
 "${variableName}"
 "${object.property}"
@@ -68,6 +69,7 @@ Workflows support a simple expression language for dynamic values:
 ```
 
 ### Functions
+
 ```json
 "${now()}"                          // Current timestamp
 "${duration('P2D')}"                // ISO 8601 duration
@@ -77,6 +79,7 @@ Workflows support a simple expression language for dynamic values:
 ```
 
 ### Operators
+
 ```json
 "${amount > 1000}"                  // Comparison
 "${status == 'approved'}"           // Equality
@@ -153,6 +156,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Expense report approval with amount-based routing
 
 **Features**:
+
 - Validation service task
 - Exclusive gateway for amount thresholds
 - Auto-approval for low amounts
@@ -168,6 +172,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Customer onboarding with progressive data collection
 
 **Features**:
+
 - Sequential user tasks for each step
 - Validation after each step
 - Address normalization service
@@ -181,6 +186,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Order fulfillment with concurrent operations
 
 **Features**:
+
 - Parallel gateway for concurrent tasks
 - Inventory check
 - Payment processing
@@ -196,6 +202,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Support ticket with SLA-based escalation
 
 **Features**:
+
 - SLA deadline calculation
 - Auto-assignment to agents
 - Timeout-based escalation

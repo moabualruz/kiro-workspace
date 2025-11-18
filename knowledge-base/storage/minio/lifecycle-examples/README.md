@@ -5,33 +5,41 @@ This directory contains example lifecycle policy configurations for common use c
 ## Examples
 
 ### delete-old-logs.json
+
 Automatically deletes log files older than 30 days.
 
 **Usage**:
+
 ```bash
 mc ilm import myminio/my-bucket < delete-old-logs.json
 ```
 
 ### cleanup-temp-files.json
+
 Deletes temporary files after 7 days.
 
 **Usage**:
+
 ```bash
 mc ilm import myminio/my-bucket < cleanup-temp-files.json
 ```
 
 ### delete-old-versions.json
+
 Removes non-current object versions after 30 days.
 
 **Usage**:
+
 ```bash
 mc ilm import myminio/my-bucket < delete-old-versions.json
 ```
 
 ### cleanup-multipart-uploads.json
+
 Aborts incomplete multipart uploads after 7 days.
 
 **Usage**:
+
 ```bash
 mc ilm import myminio/my-bucket < cleanup-multipart-uploads.json
 ```

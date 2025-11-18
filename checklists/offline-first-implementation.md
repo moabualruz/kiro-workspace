@@ -229,6 +229,7 @@ Use this checklist when implementing offline-first capabilities in your applicat
 ## 19. Platform-Specific Considerations
 
 ### Web (SvelteKit, React, etc.)
+
 - [ ] Implement service worker for offline support
 - [ ] Add cache strategies for static assets
 - [ ] Configure IndexedDB properly
@@ -236,6 +237,7 @@ Use this checklist when implementing offline-first capabilities in your applicat
 - [ ] Handle browser storage limits
 
 ### Mobile (Flutter, React Native, etc.)
+
 - [ ] Implement background sync
 - [ ] Handle app backgrounding/foregrounding
 - [ ] Optimize battery usage
@@ -243,6 +245,7 @@ Use this checklist when implementing offline-first capabilities in your applicat
 - [ ] Handle OS-specific storage limits
 
 ### Desktop (Electron, GPUI, etc.)
+
 - [ ] Implement file system storage
 - [ ] Handle multi-window scenarios
 - [ ] Add auto-update support

@@ -7,11 +7,13 @@ For large projects with multiple features and milestones, specifications should 
 ## Hierarchy Levels
 
 ### Level 1: Project
+
 **Purpose**: Top-level specification for the entire project
 
 **Location**: `specs/project-name/`
 
 **Files**:
+
 - `requirements.md` - High-level project requirements
 - `design.md` - Overall system architecture
 - `tasks.md` - Major milestones and phases
@@ -21,6 +23,7 @@ For large projects with multiple features and milestones, specifications should 
 **Scope**: Strategic goals, system-wide requirements, architectural decisions
 
 **Example**:
+
 ```
 specs/e-commerce-platform/
 ├── requirements.md          # Project-level requirements
@@ -32,11 +35,13 @@ specs/e-commerce-platform/
 ```
 
 ### Level 2: Milestone
+
 **Purpose**: Major project phases or releases
 
 **Location**: `specs/project-name/milestones/milestone-name/`
 
 **Files**:
+
 - `requirements.md` - Milestone-specific requirements
 - `design.md` - Milestone architecture and integration
 - `tasks.md` - Features within this milestone
@@ -46,6 +51,7 @@ specs/e-commerce-platform/
 **Scope**: Release goals, phase objectives, integration points
 
 **Example**:
+
 ```
 specs/e-commerce-platform/milestones/v1.0-mvp/
 ├── requirements.md          # MVP requirements
@@ -57,11 +63,13 @@ specs/e-commerce-platform/milestones/v1.0-mvp/
 ```
 
 ### Level 3: Feature
+
 **Purpose**: Specific functionality or capability
 
 **Location**: `specs/project-name/milestones/milestone-name/features/feature-name/`
 
 **Files**:
+
 - `requirements.md` - Feature requirements (user stories)
 - `design.md` - Feature design
 - `tasks.md` - Implementation tasks
@@ -71,6 +79,7 @@ specs/e-commerce-platform/milestones/v1.0-mvp/
 **Scope**: User-facing functionality, business capabilities
 
 **Example**:
+
 ```
 specs/e-commerce-platform/milestones/v1.0-mvp/features/user-authentication/
 ├── requirements.md          # Authentication requirements
@@ -82,21 +91,23 @@ specs/e-commerce-platform/milestones/v1.0-mvp/features/user-authentication/
 ```
 
 ### Level 4: Task (within feature tasks.md)
+
 **Purpose**: Specific implementation work
 
 **Format**: Numbered list within `tasks.md`
 
 **Scope**: Actionable coding work (4-40 hours each)
 
-
 ## Dependency Types
 
 ### 1. Finish-to-Start (FS)
+
 **Definition**: Task B cannot start until Task A finishes
 
 **Example**: Design must finish before implementation starts
 
 **Format**:
+
 ```yaml
 task_id: 2.1
 depends_on:
@@ -106,11 +117,13 @@ depends_on:
 ```
 
 ### 2. Start-to-Start (SS)
+
 **Definition**: Task B cannot start until Task A starts
 
 **Example**: Testing can start when implementation starts
 
 **Format**:
+
 ```yaml
 task_id: 3.1
 depends_on:
@@ -120,11 +133,13 @@ depends_on:
 ```
 
 ### 3. Finish-to-Finish (FF)
+
 **Definition**: Task B cannot finish until Task A finishes
 
 **Example**: Documentation must finish when implementation finishes
 
 **Format**:
+
 ```yaml
 task_id: 4.1
 depends_on:
@@ -134,11 +149,13 @@ depends_on:
 ```
 
 ### 4. Start-to-Finish (SF)
+
 **Definition**: Task B cannot finish until Task A starts
 
 **Example**: Old system shutdown after new system starts
 
 **Format**:
+
 ```yaml
 task_id: 5.1
 depends_on:
@@ -150,6 +167,7 @@ depends_on:
 ## Traceability Matrix
 
 ### Purpose
+
 Track requirements from project level down to individual tasks and back up.
 
 ### Format
@@ -183,7 +201,6 @@ Track requirements from project level down to individual tasks and back up.
 - Average: 35%
 - Target: 80%
 ```
-
 
 ## Rollup Mechanism
 
@@ -296,7 +313,6 @@ Track requirements from project level down to individual tasks and back up.
 ## Updated: 2024-11-18
 ```
 
-
 ## Dependency Tracking
 
 ### Dependencies File Format
@@ -348,7 +364,9 @@ Track requirements from project level down to individual tasks and back up.
 
 ## Critical Path
 ```
+
 1.2 (DB Setup) → 2.1 (Password Hash) → 2.2 (JWT) → 3.3 (Middleware) → 4.1 (Testing)
+
 ```
 
 ## Updated: 2024-11-18
@@ -389,6 +407,7 @@ graph TD
 ```
 
 ## Critical Path Features
+
 1. user-authentication (foundation)
 2. product-catalog (core functionality)
 3. shopping-cart (depends on catalog)
@@ -396,10 +415,12 @@ graph TD
 5. payment-integration (depends on checkout)
 
 ## Parallel Tracks
+
 - Track 1: Auth → Profile → History
 - Track 2: Catalog → Cart → Checkout → Payment
 
 ## Updated: 2024-11-18
+
 ```
 
 
@@ -425,18 +446,24 @@ graph TD
 
 **Feature Progress**:
 ```
+
 Feature % = (Requirements % × 0.2) + (Design % × 0.3) + (Tasks % × 0.5)
+
 ```
 
 **Milestone Progress**:
 ```
+
 Milestone % = Average of all feature percentages
+
 ```
 
 **Project Progress**:
 ```
+
 Project % = Weighted average of milestone percentages
 (MVP milestones weighted higher than future milestones)
+
 ```
 
 ### Status Indicators
@@ -454,6 +481,7 @@ Project % = Weighted average of milestone percentages
 ### 1. Keep Specs Close to Code
 
 ```
+
 project-root/
 ├── specs/                    # All specifications
 │   └── project-name/
@@ -480,6 +508,7 @@ project-root/
 └── src/                      # Implementation code
     └── features/
         └── feature-name/     # Matches spec structure
+
 ```
 
 ### 2. Update Frequency
@@ -523,12 +552,12 @@ project-root/
 ```
 
 **In tasks.md**, link to requirements:
+
 ```markdown
 - [ ] 2.1 Implement password hashing
   - _Requirements: F-1.2, M1-1.1, P-1.1_
   - _Design Sections: 4, 7_
 ```
-
 
 ## Example: Complete Hierarchy
 
@@ -605,11 +634,13 @@ specs/e-commerce-platform/
 **Format**: `[Level]-[Number].[Subnumber]`
 
 **Examples**:
+
 - `P-1.1` = Project requirement 1.1
 - `M1-1.1` = Milestone 1, requirement 1.1
 - `F-1.1` = Feature requirement 1.1
 
 **Full Traceability**:
+
 ```
 P-1.1 (Project: User must authenticate)
   └─ M1-1.1 (MVP: Basic authentication)
@@ -677,15 +708,18 @@ fi
 ### From Flat to Hierarchical
 
 **Step 1**: Identify project scope
+
 - Is this a single feature or a project with multiple features?
 - Will there be multiple releases/milestones?
 
 **Step 2**: Create hierarchy
+
 - If single feature: Keep flat structure
 - If multiple features: Create milestone structure
 - If multiple milestones: Create full project hierarchy
 
 **Step 3**: Migrate existing specs
+
 ```bash
 # Move existing spec to feature level
 mkdir -p specs/project/milestones/v1.0/features/feature-name
@@ -693,11 +727,13 @@ mv specs/feature-name/* specs/project/milestones/v1.0/features/feature-name/
 ```
 
 **Step 4**: Create rollup files
+
 - Add `status.md` to each feature
 - Add `rollup.md` to each milestone
 - Add `traceability-matrix.md` to project
 
 **Step 5**: Establish dependencies
+
 - Document feature dependencies
 - Document milestone dependencies
 - Create dependency diagrams
@@ -714,6 +750,7 @@ Hierarchical specification management provides:
 6. **Flexibility**: Works for single features or complex projects
 
 **When to use**:
+
 - ✅ Projects with 5+ features
 - ✅ Multiple milestones/releases
 - ✅ Complex dependencies
@@ -721,6 +758,7 @@ Hierarchical specification management provides:
 - ✅ Long-term projects (6+ months)
 
 **When not to use**:
+
 - ❌ Single, simple features
 - ❌ Proof of concepts
 - ❌ Quick prototypes

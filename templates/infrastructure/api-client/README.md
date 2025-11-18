@@ -572,4 +572,3 @@ println("API Response: ${response.code}") // ✅ Only log status code
 - [Circuit Breaker Pattern](https://martinfowler.com/bliki/CircuitBreaker.html)
 - [API Security Best Practices](../../best-practices/security/authentication-authorization.md)
 - [Testing Strategy](../../best-practices/testing/testing-strategy.md)
-

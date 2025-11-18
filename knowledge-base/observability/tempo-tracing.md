@@ -7,6 +7,7 @@ This guide covers Grafana Tempo for distributed tracing, including span design, 
 ## Tempo Fundamentals
 
 Tempo is a high-scale, cost-effective distributed tracing backend that:
+
 - Stores traces efficiently using object storage (S3, GCS, Azure Blob)
 - Integrates seamlessly with Grafana, Loki, and Prometheus
 - Supports OpenTelemetry, Jaeger, and Zipkin formats
@@ -31,6 +32,7 @@ Root Span: HTTP GET /api/orders/123
 ### Span Attributes
 
 **Required Attributes**:
+
 ```kotlin
 span.setAttribute(SemanticAttributes.HTTP_METHOD, "GET")
 span.setAttribute(SemanticAttributes.HTTP_URL, "/api/orders/123")
@@ -39,6 +41,7 @@ span.setAttribute(SemanticAttributes.SERVICE_NAME, "order-service")
 ```
 
 **Business Context**:
+
 ```kotlin
 span.setAttribute("order.id", orderId)
 span.setAttribute("order.type", orderType)
@@ -47,6 +50,7 @@ span.setAttribute("user.id", userId)
 ```
 
 **Performance Metrics**:
+
 ```kotlin
 span.setAttribute("db.query.duration_ms", queryDuration)
 span.setAttribute("cache.hit", cacheHit)
@@ -129,6 +133,7 @@ otel:
 Sample based on trace characteristics (errors, latency):
 
 **Tempo Configuration** (`tempo.yaml`):
+
 ```yaml
 overrides:
   defaults:
@@ -202,21 +207,25 @@ class AdaptiveSampler(
 ### Basic Queries
 
 **Find Traces by Service**:
+
 ```traceql
 {service.name="order-service"}
 ```
 
 **Find Traces with Errors**:
+
 ```traceql
 {status=error}
 ```
 
 **Find Slow Traces**:
+
 ```traceql
 {duration > 1s}
 ```
 
 **Combine Conditions**:
+
 ```traceql
 {service.name="order-service" && status=error && duration > 500ms}
 ```
@@ -224,16 +233,19 @@ class AdaptiveSampler(
 ### Span Queries
 
 **Find Spans by Name**:
+
 ```traceql
 {span.name="GET /api/orders"}
 ```
 
 **Find Spans with Specific Attribute**:
+
 ```traceql
 {span.http.status_code=500}
 ```
 
 **Find Database Queries**:
+
 ```traceql
 {span.db.system="postgresql"}
 ```
@@ -241,16 +253,19 @@ class AdaptiveSampler(
 ### Multi-Tenant Queries
 
 **Traces for Specific Tenant**:
+
 ```traceql
 {resource.tenant.id="tenant-123"}
 ```
 
 **Top Tenants by Trace Count**:
+
 ```traceql
 {} | count() by (resource.tenant.id)
 ```
 
 **Tenant Error Rate**:
+
 ```traceql
 {resource.tenant.id="tenant-123" && status=error}
 ```
@@ -258,6 +273,7 @@ class AdaptiveSampler(
 ### Advanced Queries
 
 **Find Traces with Specific User Journey**:
+
 ```traceql
 {
   resource.service.name="api-gateway" &&
@@ -267,11 +283,13 @@ class AdaptiveSampler(
 ```
 
 **Find Traces with Cache Misses**:
+
 ```traceql
 {span.cache.hit=false}
 ```
 
 **Find Traces with Retries**:
+
 ```traceql
 {span.retry.count > 0}
 ```
@@ -283,6 +301,7 @@ class AdaptiveSampler(
 Tempo can generate RED metrics from spans:
 
 **Tempo Configuration**:
+
 ```yaml
 metrics_generator:
   registry:
@@ -314,16 +333,19 @@ metrics_generator:
 ### Generated Metrics
 
 **Request Rate**:
+
 ```promql
 rate(traces_spanmetrics_calls_total{service="order-service"}[5m])
 ```
 
 **Error Rate**:
+
 ```promql
 rate(traces_spanmetrics_calls_total{service="order-service", status_code="STATUS_CODE_ERROR"}[5m])
 ```
 
 **Latency (p95)**:
+
 ```promql
 histogram_quantile(0.95,
   rate(traces_spanmetrics_latency_bucket{service="order-service"}[5m])
@@ -361,6 +383,7 @@ class OrderService(
 ```
 
 **Query with Exemplars in Grafana**:
+
 ```promql
 histogram_quantile(0.95,
   rate(order_processing_duration_bucket[5m])
@@ -483,6 +506,7 @@ otel:
 ### 3. Storage Configuration
 
 **Tempo Configuration**:
+
 ```yaml
 storage:
   trace:
@@ -527,6 +551,7 @@ storage:
 ### Traces Not Appearing
 
 1. **Check OTLP endpoint**:
+
 ```bash
 curl -v http://tempo:4318/v1/traces
 ```
@@ -534,6 +559,7 @@ curl -v http://tempo:4318/v1/traces
 2. **Verify sampling** (ensure not set to `always_off`)
 
 3. **Check Tempo logs**:
+
 ```bash
 docker logs tempo
 ```
@@ -541,12 +567,14 @@ docker logs tempo
 ### Missing Spans
 
 1. **Verify context propagation**:
+
 ```kotlin
 val context = Context.current()
 logger.debug("Current context: ${context}")
 ```
 
 2. **Check parent-child relationships**:
+
 ```kotlin
 val span = Span.current()
 logger.debug("Span context: ${span.spanContext}")
@@ -556,6 +584,7 @@ logger.debug("Span context: ${span.spanContext}")
 
 1. **Reduce sampling rate**
 2. **Configure retention**:
+
 ```yaml
 compactor:
   compaction:
@@ -563,6 +592,7 @@ compactor:
 ```
 
 3. **Enable compression**:
+
 ```yaml
 storage:
   trace:

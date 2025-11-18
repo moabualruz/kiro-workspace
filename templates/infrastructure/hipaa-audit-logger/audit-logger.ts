@@ -1,5 +1,5 @@
-import { createHash } from 'crypto';
-import { v4 as uuidv4 } from 'uuid';
+import { createHash } from "crypto";
+import { v4 as uuidv4 } from "uuid";
 
 /**
  * HIPAA-compliant audit logger for tracking PHI access and security events.
@@ -9,8 +9,16 @@ export interface AuditLogger {
   logPhiAccess(entry: PhiAccessEntry): Promise<AuditLogEntry>;
   logAuthentication(entry: AuthenticationEntry): Promise<AuditLogEntry>;
   logSystemEvent(entry: SystemEventEntry): Promise<AuditLogEntry>;
-  queryByUser(userId: string, startDate: Date, endDate: Date): Promise<AuditLogEntry[]>;
-  queryByPatient(patientId: string, startDate: Date, endDate: Date): Promise<AuditLogEntry[]>;
+  queryByUser(
+    userId: string,
+    startDate: Date,
+    endDate: Date
+  ): Promise<AuditLogEntry[]>;
+  queryByPatient(
+    patientId: string,
+    startDate: Date,
+    endDate: Date
+  ): Promise<AuditLogEntry[]>;
   queryFailedAttempts(since: Date): Promise<AuditLogEntry[]>;
   verifyIntegrity(): Promise<IntegrityCheckResult>;
 }
@@ -39,26 +47,26 @@ export interface AuditLogEntry {
 }
 
 export enum AuditAction {
-  VIEW = 'VIEW',
-  CREATE = 'CREATE',
-  UPDATE = 'UPDATE',
-  DELETE = 'DELETE',
-  EXPORT = 'EXPORT',
-  LOGIN = 'LOGIN',
-  LOGOUT = 'LOGOUT',
-  LOGIN_FAILED = 'LOGIN_FAILED',
-  PASSWORD_CHANGE = 'PASSWORD_CHANGE',
-  CONFIG_CHANGE = 'CONFIG_CHANGE',
-  PERMISSION_CHANGE = 'PERMISSION_CHANGE',
-  ROLE_ASSIGNMENT = 'ROLE_ASSIGNMENT',
-  BACKUP = 'BACKUP',
-  RESTORE = 'RESTORE',
-  KEY_ROTATION = 'KEY_ROTATION',
+  VIEW = "VIEW",
+  CREATE = "CREATE",
+  UPDATE = "UPDATE",
+  DELETE = "DELETE",
+  EXPORT = "EXPORT",
+  LOGIN = "LOGIN",
+  LOGOUT = "LOGOUT",
+  LOGIN_FAILED = "LOGIN_FAILED",
+  PASSWORD_CHANGE = "PASSWORD_CHANGE",
+  CONFIG_CHANGE = "CONFIG_CHANGE",
+  PERMISSION_CHANGE = "PERMISSION_CHANGE",
+  ROLE_ASSIGNMENT = "ROLE_ASSIGNMENT",
+  BACKUP = "BACKUP",
+  RESTORE = "RESTORE",
+  KEY_ROTATION = "KEY_ROTATION",
 }
 
 export enum AuditResult {
-  SUCCESS = 'SUCCESS',
-  FAILURE = 'FAILURE',
+  SUCCESS = "SUCCESS",
+  FAILURE = "FAILURE",
 }
 
 /**
@@ -121,8 +129,16 @@ export interface IntegrityCheckResult {
  */
 export interface AuditLogRepository {
   save(entry: AuditLogEntry): Promise<AuditLogEntry>;
-  findByUser(userId: string, startDate: Date, endDate: Date): Promise<AuditLogEntry[]>;
-  findByPatient(patientId: string, startDate: Date, endDate: Date): Promise<AuditLogEntry[]>;
+  findByUser(
+    userId: string,
+    startDate: Date,
+    endDate: Date
+  ): Promise<AuditLogEntry[]>;
+  findByPatient(
+    patientId: string,
+    startDate: Date,
+    endDate: Date
+  ): Promise<AuditLogEntry[]>;
   findFailedAttempts(since: Date): Promise<AuditLogEntry[]>;
   findLastEntry(): Promise<AuditLogEntry | null>;
   findAll(limit?: number): Promise<AuditLogEntry[]>;
@@ -138,13 +154,13 @@ export function calculateEntryHash(entry: AuditLogEntry): string {
     entry.timestamp.toISOString(),
     entry.userId,
     entry.action,
-    entry.resourceType || '',
-    entry.resourceId || '',
+    entry.resourceType || "",
+    entry.resourceId || "",
     entry.result,
-    entry.previousHash || '',
-  ].join('|');
+    entry.previousHash || "",
+  ].join("|");
 
-  return createHash('sha256').update(data).digest('hex');
+  return createHash("sha256").update(data).digest("hex");
 }
 
 /**
@@ -172,9 +188,9 @@ export class HipaaAuditLogger implements AuditLogger {
   async logAuthentication(entry: AuthenticationEntry): Promise<AuditLogEntry> {
     return this.createAndSaveEntry({
       userId: entry.userId,
-      userRole: 'AUTHENTICATING',
+      userRole: "AUTHENTICATING",
       action: entry.action,
-      resourceType: 'Authentication',
+      resourceType: "Authentication",
       description: `Auth method: ${entry.authMethod}`,
       ipAddress: entry.ipAddress,
       userAgent: entry.userAgent,
@@ -198,11 +214,19 @@ export class HipaaAuditLogger implements AuditLogger {
     });
   }
 
-  async queryByUser(userId: string, startDate: Date, endDate: Date): Promise<AuditLogEntry[]> {
+  async queryByUser(
+    userId: string,
+    startDate: Date,
+    endDate: Date
+  ): Promise<AuditLogEntry[]> {
     return this.repository.findByUser(userId, startDate, endDate);
   }
 
-  async queryByPatient(patientId: string, startDate: Date, endDate: Date): Promise<AuditLogEntry[]> {
+  async queryByPatient(
+    patientId: string,
+    startDate: Date,
+    endDate: Date
+  ): Promise<AuditLogEntry[]> {
     return this.repository.findByPatient(patientId, startDate, endDate);
   }
 
@@ -238,7 +262,7 @@ export class HipaaAuditLogger implements AuditLogger {
       invalidEntries,
       message:
         invalidEntries.length === 0
-          ? 'All audit log entries verified successfully'
+          ? "All audit log entries verified successfully"
           : `Found ${invalidEntries.length} tampered entries`,
     };
   }
@@ -279,7 +303,7 @@ export class HipaaAuditLogger implements AuditLogger {
       phiFields: params.phiFields,
       description: params.description,
       previousHash: previousEntry?.entryHash,
-      entryHash: '', // Temporary
+      entryHash: "", // Temporary
     };
 
     // Calculate and set hash

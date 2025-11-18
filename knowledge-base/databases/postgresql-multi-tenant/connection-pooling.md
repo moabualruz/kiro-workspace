@@ -41,6 +41,7 @@ pool_mode = session
 ```
 
 **Characteristics:**
+
 - Connection assigned when client connects
 - Released when client disconnects
 - Supports all PostgreSQL features (prepared statements, LISTEN/NOTIFY, etc.)
@@ -57,6 +58,7 @@ pool_mode = transaction
 ```
 
 **Characteristics:**
+
 - Connection assigned at BEGIN
 - Released at COMMIT/ROLLBACK
 - Higher connection reuse
@@ -74,6 +76,7 @@ pool_mode = statement
 ```
 
 **Characteristics:**
+
 - Highest connection reuse
 - Very restrictive (no transactions, no prepared statements)
 - Rarely used in practice
@@ -165,11 +168,13 @@ connection.createStatement().use { statement ->
 ```
 
 **Pros:**
+
 - Simple configuration
 - Efficient connection sharing
 - Works well with transaction pooling
 
 **Cons:**
+
 - All tenants share same connection pool
 - No per-tenant connection limits
 
@@ -190,11 +195,13 @@ max_client_conn = 10000
 ```
 
 **Pros:**
+
 - Strong isolation
 - Per-tenant connection limits
 - Easy to backup/restore individual tenants
 
 **Cons:**
+
 - Configuration complexity (one entry per tenant)
 - Less efficient connection sharing
 - Requires dynamic configuration updates
@@ -224,11 +231,13 @@ val dataSource = HikariDataSource().apply {
 ```
 
 **Pros:**
+
 - No configuration per tenant
 - Automatic routing
 - Per-tenant connection pools
 
 **Cons:**
+
 - Requires database-per-tenant architecture
 - More complex application logic
 
@@ -464,11 +473,13 @@ class PgBouncerHealthCheck : HealthIndicator {
 ### Issue 1: Connection Pool Exhaustion
 
 **Symptoms:**
+
 - Clients waiting for connections
 - `query_wait_timeout` errors
 - Slow response times
 
 **Solutions:**
+
 ```ini
 # Increase pool size
 default_pool_size = 30
@@ -483,12 +494,15 @@ max_client_conn = 5000
 ### Issue 2: Prepared Statement Errors
 
 **Symptoms:**
+
 - "prepared statement does not exist" errors
 
 **Cause:**
+
 - Using transaction pooling with prepared statements
 
 **Solution:**
+
 ```kotlin
 // Disable prepared statements in JDBC
 val dataSource = HikariDataSource().apply {
@@ -499,10 +513,12 @@ val dataSource = HikariDataSource().apply {
 ### Issue 3: Long-Running Transactions
 
 **Symptoms:**
+
 - Connections held for long periods
 - Pool starvation
 
 **Solution:**
+
 ```ini
 # Set query timeout
 query_timeout = 30  # 30 seconds
@@ -576,6 +592,7 @@ For web applications, transaction pooling provides the best balance of features 
 ### 2. Monitor Pool Metrics
 
 Set up monitoring and alerting for:
+
 - Pool utilization (> 80% = warning)
 - Waiting clients (> 0 = investigate)
 - Average wait time (> 100ms = warning)

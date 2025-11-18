@@ -95,52 +95,62 @@ project-root/
 ## Module Organization
 
 ### `src/main.rs`
+
 - Application entry point
 - Initializes logging and configuration
 - Sets up database connection
 - Starts the Axum server
 
 ### `src/config/`
+
 - Application configuration management
 - Environment variable loading
 - Configuration validation
 
 ### `src/models/`
+
 - **entities/**: Domain models representing database tables
 - **dto/**: Data transfer objects for API requests/responses
 - **errors.rs**: Custom error types and error handling
 
 ### `src/handlers/`
+
 - HTTP request handlers organized by resource
 - Each resource has CRUD operations in separate files
 - Handlers delegate to services for business logic
 
 ### `src/services/`
+
 - Business logic implementation
 - Service layer between handlers and repositories
 - Transaction management
 
 ### `src/repositories/`
+
 - Data access layer
 - Database queries and operations
 - Repository pattern implementation
 
 ### `src/middleware/`
+
 - Request/response middleware
 - Authentication and authorization
 - Logging and error handling
 
 ### `src/utils/`
+
 - Shared utility functions
 - Validators, formatters, helpers
 - Cross-cutting concerns
 
 ### `src/db/`
+
 - Database connection management
 - Migration utilities
 - Database initialization
 
 ### `tests/`
+
 - **integration/**: End-to-end tests
 - **unit/**: Unit tests (can be co-located with source)
 - **fixtures/**: Test data and factories
@@ -164,6 +174,7 @@ project-root/
 ## Dependencies
 
 Typical Cargo.toml dependencies:
+
 - `axum`: Web framework
 - `tokio`: Async runtime
 - `sqlx`: Database access

@@ -26,7 +26,7 @@
     dest: /etc/grafana/grafana.ini
     owner: grafana
     group: grafana
-    mode: '0640'
+    mode: "0640"
   notify: restart grafana
   tags: config
 
@@ -36,7 +36,7 @@
     state: directory
     owner: grafana
     group: grafana
-    mode: '0755'
+    mode: "0755"
   loop:
     - /etc/grafana/provisioning/datasources
     - /etc/grafana/provisioning/dashboards
@@ -48,7 +48,7 @@
     dest: /etc/grafana/provisioning/datasources/prometheus.yml
     owner: grafana
     group: grafana
-    mode: '0644'
+    mode: "0644"
   notify: restart grafana
   tags: config
 
@@ -58,7 +58,7 @@
     dest: /etc/grafana/provisioning/datasources/loki.yml
     owner: grafana
     group: grafana
-    mode: '0644'
+    mode: "0644"
   notify: restart grafana
   tags: config
 
@@ -68,7 +68,7 @@
     dest: /etc/grafana/provisioning/datasources/tempo.yml
     owner: grafana
     group: grafana
-    mode: '0644'
+    mode: "0644"
   notify: restart grafana
   tags: config
 

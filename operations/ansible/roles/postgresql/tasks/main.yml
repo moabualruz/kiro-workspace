@@ -99,10 +99,10 @@
     query: |
       ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_{{ item.id }}
       GRANT ALL ON TABLES TO tenant_{{ item.id }}_user;
-      
+
       ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_{{ item.id }}
       GRANT ALL ON SEQUENCES TO tenant_{{ item.id }}_user;
-      
+
       ALTER DEFAULT PRIVILEGES IN SCHEMA tenant_{{ item.id }}
       GRANT EXECUTE ON FUNCTIONS TO tenant_{{ item.id }}_user;
   loop: "{{ tenants }}"
@@ -124,7 +124,7 @@
         details JSONB,
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
       );
-      
+
       CREATE INDEX IF NOT EXISTS idx_tenant_audit_tenant_id ON public.tenant_audit(tenant_id);
       CREATE INDEX IF NOT EXISTS idx_tenant_audit_created_at ON public.tenant_audit(created_at);
   tags: audit

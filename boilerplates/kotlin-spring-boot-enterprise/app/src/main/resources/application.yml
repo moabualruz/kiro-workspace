@@ -1,10 +1,10 @@
 spring:
   application:
     name: enterprise-app
-  
+
   profiles:
     active: local
-  
+
   datasource:
     url: jdbc:postgresql://localhost:5432/enterprise_db
     username: postgres
@@ -14,7 +14,7 @@ spring:
       maximum-pool-size: 10
       minimum-idle: 5
       connection-timeout: 30000
-  
+
   jpa:
     hibernate:
       ddl-auto: validate
@@ -27,24 +27,24 @@ spring:
           batch_size: 20
         order_inserts: true
         order_updates: true
-  
+
   flyway:
     enabled: true
     baseline-on-migrate: true
     locations: classpath:db/migration
     schemas: public
-  
+
   cache:
     type: caffeine
     caffeine:
       spec: maximumSize=1000,expireAfterWrite=600s
-  
+
   data:
     redis:
       host: localhost
       port: 6379
       timeout: 2000ms
-  
+
   kafka:
     bootstrap-servers: localhost:9092
     consumer:
@@ -55,7 +55,7 @@ spring:
     producer:
       key-serializer: org.apache.kafka.common.serialization.StringSerializer
       value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
-  
+
   graphql:
     graphiql:
       enabled: true
@@ -90,12 +90,12 @@ management:
 
 # Application configuration
 app:
-  deployment-mode: monolith  # monolith or microservices
-  event-bus: spring-events   # spring-events or kafka
+  deployment-mode: monolith # monolith or microservices
+  event-bus: spring-events # spring-events or kafka
   security:
     jwt:
       secret: change-this-secret-in-production
-      expiration: 86400000  # 24 hours
+      expiration: 86400000 # 24 hours
     argon2:
       iterations: 10
       memory: 65536

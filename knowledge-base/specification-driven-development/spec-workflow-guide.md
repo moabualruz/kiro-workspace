@@ -37,6 +37,7 @@ stateDiagram-v2
 ## Phase 1: Requirements Gathering
 
 ### Input
+
 - Rough idea or feature request
 - Business documents (optional)
 - Stakeholder input
@@ -79,11 +80,13 @@ graph LR
    - Move to design phase
 
 ### Output
+
 - `specs/<feature-name>/requirements.md`
 - Approved by user
 - Ready for design phase
 
 ### Example Timeline
+
 - Simple feature: 1-2 hours
 - Medium feature: 2-4 hours
 - Complex feature: 4-8 hours
@@ -93,6 +96,7 @@ graph LR
 ## Phase 2: Design Document
 
 ### Input
+
 - Approved requirements.md
 - Technical constraints
 - Architecture guidelines
@@ -144,11 +148,13 @@ graph LR
    - Move to tasks phase
 
 ### Output
+
 - `specs/<feature-name>/design.md`
 - Approved by user
 - Ready for task breakdown
 
 ### Example Timeline
+
 - Simple feature: 2-4 hours
 - Medium feature: 4-8 hours
 - Complex feature: 8-16 hours
@@ -158,6 +164,7 @@ graph LR
 ## Phase 3: Implementation Tasks
 
 ### Input
+
 - Approved requirements.md
 - Approved design.md
 - Implementation constraints
@@ -208,11 +215,13 @@ graph LR
    - Ready for execution
 
 ### Output
+
 - `specs/<feature-name>/tasks.md`
 - Approved by user
 - Ready for implementation
 
 ### Example Timeline
+
 - Simple feature: 1-2 hours
 - Medium feature: 2-4 hours
 - Complex feature: 4-8 hours
@@ -222,6 +231,7 @@ graph LR
 ## Task Execution Phase
 
 ### Input
+
 - Approved tasks.md
 - Approved requirements.md
 - Approved design.md
@@ -277,11 +287,13 @@ graph TD
    - Repeat for next task
 
 ### Output
+
 - Implemented code
 - Updated task status
 - Context files (research, implementation notes)
 
 ### Example Timeline per Task
+
 - Simple task: 1-4 hours
 - Medium task: 4-8 hours
 - Complex task: 8-16 hours
@@ -295,6 +307,7 @@ graph TD
 **Question**: "Do the requirements look good? If so, we can move on to the design."
 
 **Options**:
+
 - ✅ "Yes" / "Approved" / "Looks good" → Proceed to design
 - ❌ "No" / "Changes needed" → Refine requirements
 - 💬 Specific feedback → Address feedback, then ask again
@@ -306,6 +319,7 @@ graph TD
 **Question**: "Does the design look good? If so, we can move on to the implementation plan."
 
 **Options**:
+
 - ✅ "Yes" / "Approved" / "Looks good" → Proceed to tasks
 - ❌ "No" / "Changes needed" → Refine design
 - 💬 Specific feedback → Address feedback, then ask again
@@ -317,6 +331,7 @@ graph TD
 **Question**: "The current task list marks some tasks (e.g. unit tests, documentation) as optional to focus on core features first."
 
 **Options**:
+
 - "Keep optional tasks (faster MVP)" → Keep `*` markers
 - "Make all tasks required (comprehensive from start)" → Remove `*` markers
 - 💬 Specific feedback → Address feedback, then ask again
@@ -340,6 +355,7 @@ graph LR
 ```
 
 **Common Issues**:
+
 - Vague language
 - Missing requirements
 - Ambiguous criteria
@@ -359,6 +375,7 @@ graph LR
 ```
 
 **Common Issues**:
+
 - Missing components
 - Unclear architecture
 - Incomplete data models
@@ -378,6 +395,7 @@ graph LR
 ```
 
 **Common Issues**:
+
 - Tasks too large
 - Tasks too small
 - Missing requirements tracing
@@ -433,6 +451,7 @@ specs/<feature-name>/
 ### When to Create a Spec?
 
 ✅ **Create a spec when**:
+
 - Building a new feature
 - Making significant changes
 - Adding complex functionality
@@ -441,6 +460,7 @@ specs/<feature-name>/
 - Compliance required
 
 ❌ **Don't create a spec for**:
+
 - Bug fixes
 - Minor tweaks
 - Obvious changes
@@ -450,6 +470,7 @@ specs/<feature-name>/
 ### When to Update a Spec?
 
 ✅ **Update when**:
+
 - Requirements change
 - Design evolves
 - New tasks needed
@@ -457,6 +478,7 @@ specs/<feature-name>/
 - Approach changes
 
 ❌ **Don't update for**:
+
 - Implementation details
 - Code refactoring
 - Bug fixes
@@ -465,6 +487,7 @@ specs/<feature-name>/
 ### When to Skip Optional Tasks?
 
 ✅ **Skip optional tasks when**:
+
 - Building MVP
 - Time constrained
 - Prototyping
@@ -472,6 +495,7 @@ specs/<feature-name>/
 - Rapid iteration
 
 ❌ **Don't skip when**:
+
 - Production release
 - Critical features
 - Compliance required
@@ -483,6 +507,7 @@ specs/<feature-name>/
 ## Success Metrics
 
 ### Requirements Phase
+
 - ✅ All terms defined in Glossary
 - ✅ All requirements use EARS patterns
 - ✅ All criteria pass INCOSE quality rules
@@ -490,6 +515,7 @@ specs/<feature-name>/
 - ✅ No ambiguous language
 
 ### Design Phase
+
 - ✅ All requirements addressed
 - ✅ Architecture clearly defined
 - ✅ Components specified
@@ -499,6 +525,7 @@ specs/<feature-name>/
 - ✅ User explicitly approves
 
 ### Tasks Phase
+
 - ✅ All tasks trace to requirements
 - ✅ Research steps present
 - ✅ Design sections referenced
@@ -507,6 +534,7 @@ specs/<feature-name>/
 - ✅ User explicitly approves
 
 ### Execution Phase
+
 - ✅ Research completed first
 - ✅ Findings documented
 - ✅ Code implements design
@@ -519,26 +547,32 @@ specs/<feature-name>/
 ## Common Pitfalls
 
 ### ❌ Skipping Approval Gates
+
 **Problem**: Moving to next phase without explicit approval
 **Solution**: Always ask and wait for explicit "yes"
 
 ### ❌ Vague Requirements
+
 **Problem**: Using ambiguous language in requirements
 **Solution**: Use EARS patterns and INCOSE quality rules
 
 ### ❌ Design Without Requirements
+
 **Problem**: Creating design before requirements approved
 **Solution**: Follow the workflow strictly
 
 ### ❌ Tasks Without Tracing
+
 **Problem**: Tasks don't reference requirements
 **Solution**: Add `_Requirements: X, Y_` to every task
 
 ### ❌ Skipping Research
+
 **Problem**: Implementing without research step
 **Solution**: Always execute X.0 research step first
 
 ### ❌ Auto-Proceeding
+
 **Problem**: Moving to next task without user approval
 **Solution**: Stop after each task for user review
 

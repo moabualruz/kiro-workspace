@@ -48,30 +48,35 @@ flutter-monorepo/
 ### Core Packages
 
 #### api_client
+
 - **REST Client**: Dio-based HTTP client with interceptors
 - **GraphQL Client**: GraphQL Flutter with code generation support
 - **Interceptors**: Auth, tenant, and logging interceptors
 - **Error Handling**: Unified API response and error models
 
 #### auth
+
 - **OAuth2 PKCE**: Secure authentication flow for public clients
 - **Token Management**: Secure storage with flutter_secure_storage
 - **Token Refresh**: Automatic token refresh handling
 - **User Info**: JWT decoding and user information extraction
 
 #### storage
+
 - **Drift (SQLite)**: Type-safe SQL database
 - **Offline-First**: Local-first data persistence
 - **Sync Queue**: Queue operations for background sync
 - **Conflict Resolution**: Last-write-wins strategy (customizable)
 
 #### ui_kit
+
 - **Material 3**: Modern design system
 - **Design Tokens**: Consistent spacing, sizing, and elevation
 - **White-Label Theming**: Runtime brand configuration
 - **Reusable Widgets**: Buttons, cards, inputs, and more
 
 #### web3
+
 - **WalletConnect v2**: Connect to MetaMask, Trust Wallet, Coinbase Wallet
 - **Wallet Signatures**: Sign messages for authentication
 - **Transaction Signing**: Send transactions to blockchain
@@ -90,17 +95,20 @@ flutter-monorepo/
 ### Installation
 
 1. **Install Melos globally**:
+
    ```bash
    dart pub global activate melos
    ```
 
 2. **Clone the repository**:
+
    ```bash
    git clone <repository-url>
    cd flutter-monorepo
    ```
 
 3. **Bootstrap the monorepo**:
+
    ```bash
    melos bootstrap
    ```
@@ -240,6 +248,7 @@ class MyWidget extends ConsumerWidget {
 If you prefer **Bloc** for its explicit event-driven architecture:
 
 **Add dependencies**:
+
 ```yaml
 dependencies:
   flutter_bloc: ^8.1.6
@@ -282,12 +291,14 @@ class MyWidget extends StatelessWidget {
 ```
 
 **When to use Bloc**:
+
 - Large teams needing strict architecture
 - Complex business logic with many events
 - Need for explicit event tracking and debugging
 - Preference for separation of concerns
 
 **When to use Riverpod**:
+
 - Faster development velocity
 - Less boilerplate
 - Simpler state management needs
@@ -409,6 +420,7 @@ Future<void> syncWithConflictResolution(SyncOperation op) async {
 ### Setup
 
 1. **Create ARB files** in `lib/l10n/`:
+
    ```
    lib/l10n/
    ├── app_en.arb
@@ -417,12 +429,14 @@ Future<void> syncWithConflictResolution(SyncOperation op) async {
    ```
 
 2. **Add l10n configuration** to `pubspec.yaml`:
+
    ```yaml
    flutter:
      generate: true
    ```
 
 3. **Create `l10n.yaml`**:
+
    ```yaml
    arb-dir: lib/l10n
    template-arb-file: app_en.arb
@@ -430,6 +444,7 @@ Future<void> syncWithConflictResolution(SyncOperation op) async {
    ```
 
 4. **Generate localization files**:
+
    ```bash
    melos run generate:l10n
    ```
@@ -640,6 +655,7 @@ jobs:
 ### When to Create a New Package
 
 Create a new package when:
+
 - ✅ Code is reusable across multiple apps
 - ✅ You want to enforce clear boundaries
 - ✅ The feature is domain-specific (e.g., healthcare, education)
@@ -680,12 +696,14 @@ melos generate
 ### Platform-Specific Issues
 
 **iOS**:
+
 ```bash
 cd apps/mobile_app/ios
 pod install
 ```
 
 **Android**:
+
 ```bash
 cd apps/mobile_app/android
 ./gradlew clean

@@ -5,6 +5,7 @@ This guide documents best practices for implementing and managing feature flags 
 ## Overview
 
 Feature flags enable runtime control of features without code deployment. They support:
+
 - Gradual rollout to users
 - A/B testing
 - Kill switches for problematic features
@@ -30,14 +31,17 @@ When checking if a feature is enabled, the system evaluates scopes in order and 
 ### Scope Types
 
 #### GLOBAL Scope
+
 Applies to all tenants, all plans, all environments.
 
 **Use Cases:**
+
 - Infrastructure features (logging, monitoring)
 - Security features (authentication, encryption)
 - Core platform features
 
 **Example:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.structured-logging",
@@ -47,14 +51,17 @@ val flag = FeatureFlag(
 ```
 
 #### ENVIRONMENT Scope
+
 Applies to specific environments (dev, staging, production).
 
 **Use Cases:**
+
 - Beta features in staging only
 - Debug features in dev only
 - Performance optimizations in production
 
 **Example:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.debug-endpoints",
@@ -65,14 +72,17 @@ val flag = FeatureFlag(
 ```
 
 #### PLAN Scope
+
 Applies to all tenants on a specific plan (free, pro, enterprise).
 
 **Use Cases:**
+
 - Premium features for paid plans
 - Advanced analytics for enterprise
 - API rate limits by plan
 
 **Example:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.advanced-analytics",
@@ -83,14 +93,17 @@ val flag = FeatureFlag(
 ```
 
 #### TENANT Scope
+
 Applies to a specific tenant only.
 
 **Use Cases:**
+
 - Early access for specific customers
 - Custom features for enterprise clients
 - Tenant-specific bug fixes
 
 **Example:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.custom-branding",
@@ -107,12 +120,14 @@ val flag = FeatureFlag(
 Gradually roll out features to a percentage of users.
 
 **Benefits:**
+
 - Detect issues with small user base first
 - Minimize blast radius of bugs
 - Gather feedback before full rollout
 - A/B testing capabilities
 
 **Implementation:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.new-dashboard",
@@ -130,6 +145,7 @@ val enabled = featureFlagService.isEnabled(
 ```
 
 **Rollout Schedule:**
+
 ```
 Day 1:  10% rollout
 Day 3:  25% rollout
@@ -142,12 +158,14 @@ Day 7:  100% rollout
 Deploy to a small subset of infrastructure first.
 
 **Process:**
+
 1. Deploy to canary environment (10% of traffic)
 2. Monitor metrics and errors
 3. If healthy, increase to 25%
 4. Continue until 100%
 
 **Feature Flag Integration:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.new-api-version",
@@ -163,12 +181,14 @@ val flag = FeatureFlag(
 Run two identical environments and switch traffic.
 
 **Process:**
+
 1. Deploy new version to "green" environment
 2. Run smoke tests
 3. Switch traffic from "blue" to "green"
 4. Keep "blue" as rollback target
 
 **Feature Flag Integration:**
+
 ```kotlin
 val flag = FeatureFlag(
     key = "feature.use-green-environment",
@@ -188,6 +208,7 @@ Use clear, hierarchical naming for feature flags.
 **Format:** `feature.{domain}.{feature-name}`
 
 **Examples:**
+
 ```
 feature.analytics.advanced-reporting
 feature.billing.usage-metering
@@ -198,6 +219,7 @@ feature.infrastructure.structured-logging
 ```
 
 **Avoid:**
+
 - Generic names: `feature.new-thing`, `feature.beta`
 - Abbreviations: `feature.adv-rpt` (use `feature.analytics.advanced-reporting`)
 - Unclear domains: `feature.x`, `feature.temp`
@@ -303,6 +325,7 @@ rate(feature_errors_total{flag="feature.new-dashboard"}[5m])
 ### Grafana Dashboard
 
 Create a dashboard showing:
+
 - Feature flag status (enabled/disabled)
 - Rollout percentage
 - Adoption rate
@@ -361,6 +384,7 @@ Day 5:  50% → 100%
 ### Monitoring
 
 Monitor metrics during rollout:
+
 - Error rate
 - Latency
 - User complaints
@@ -369,6 +393,7 @@ Monitor metrics during rollout:
 ### Completion
 
 Once at 100% rollout:
+
 1. Remove feature flag checks from code
 2. Simplify code to use new implementation only
 3. Delete feature flag from database
@@ -420,6 +445,7 @@ val flag = FeatureFlag(
 **Problem:** Accumulating old feature flags that are never cleaned up.
 
 **Solution:**
+
 - Set removal dates when creating flags
 - Regularly audit and remove completed flags
 - Document flag lifecycle
@@ -429,6 +455,7 @@ val flag = FeatureFlag(
 **Problem:** Same user gets different flag values on different requests.
 
 **Solution:**
+
 - Use user ID for consistent hashing
 - Cache flag decisions
 - Use sticky sessions if needed
@@ -438,6 +465,7 @@ val flag = FeatureFlag(
 **Problem:** Feature flag service goes down, breaking entire application.
 
 **Solution:**
+
 - Cache flag values locally
 - Default to safe behavior if service unavailable
 - Use circuit breakers
@@ -447,6 +475,7 @@ val flag = FeatureFlag(
 **Problem:** Feature flag checks add latency.
 
 **Solution:**
+
 - Use multi-level caching (L1 + L2)
 - Batch flag checks
 - Use async flag updates
@@ -456,6 +485,7 @@ val flag = FeatureFlag(
 **Problem:** Flags not working as expected due to scope priority.
 
 **Solution:**
+
 - Document scope hierarchy clearly
 - Test flag combinations
 - Use logging to debug scope resolution

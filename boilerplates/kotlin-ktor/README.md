@@ -117,16 +117,19 @@ kotlin-ktor/
 1. **Clone or copy this boilerplate**
 
 2. **Start the database**
+
    ```bash
    docker-compose up -d
    ```
 
 3. **Run the application**
+
    ```bash
    ./gradlew run
    ```
 
 4. **Run tests**
+
    ```bash
    ./gradlew test
    ```
@@ -162,6 +165,7 @@ database {
 ### Tasks API
 
 - **POST /tasks** - Create a new task
+
   ```json
   {
     "title": "Complete project",
@@ -170,6 +174,7 @@ database {
   ```
 
 - **GET /tasks/{id}** - Get a task by ID
+
   ```json
   {
     "id": "550e8400-e29b-41d4-a716-446655440000",
@@ -181,6 +186,7 @@ database {
   ```
 
 - **GET /tasks** - List all tasks
+
   ```json
   [
     {
@@ -200,7 +206,9 @@ database {
 ## Testing Strategy
 
 ### Unit Tests
+
 Test domain entities and use cases in isolation:
+
 ```kotlin
 class CreateTaskUseCaseTest {
     @Test
@@ -216,7 +224,9 @@ class CreateTaskUseCaseTest {
 ```
 
 ### Integration Tests
+
 Test HTTP routes with in-memory database:
+
 ```kotlin
 class TaskRoutesTest {
     @Test
@@ -231,11 +241,13 @@ class TaskRoutesTest {
 ## Docker Support
 
 ### Build Docker Image
+
 ```bash
 docker build -t kotlin-ktor-app .
 ```
 
 ### Run with Docker Compose
+
 ```bash
 docker-compose up
 ```
@@ -245,23 +257,29 @@ This starts both the application and PostgreSQL database.
 ## Key Design Patterns
 
 ### Repository Pattern
+
 Abstracts data access behind interfaces defined in the domain layer.
 
 ### Use Case Pattern
+
 Each use case represents a single business operation with clear inputs and outputs.
 
 ### Dependency Injection
+
 Koin provides lightweight DI without reflection overhead.
 
 ### Value Objects
+
 Immutable objects that represent domain concepts (TaskId, TaskStatus).
 
 ### Domain Events
+
 (Optional) Emit events when important domain changes occur.
 
 ## Adding New Features
 
 ### 1. Define Domain Entity
+
 ```kotlin
 // domain/entities/YourEntity.kt
 data class YourEntity(
@@ -276,6 +294,7 @@ data class YourEntity(
 ```
 
 ### 2. Create Repository Interface
+
 ```kotlin
 // domain/repositories/YourEntityRepository.kt
 interface YourEntityRepository {
@@ -285,6 +304,7 @@ interface YourEntityRepository {
 ```
 
 ### 3. Implement Use Case
+
 ```kotlin
 // application/usecases/YourUseCase.kt
 class YourUseCase(
@@ -298,6 +318,7 @@ class YourUseCase(
 ```
 
 ### 4. Implement Repository
+
 ```kotlin
 // infrastructure/persistence/YourEntityRepositoryImpl.kt
 class YourEntityRepositoryImpl : YourEntityRepository {
@@ -308,6 +329,7 @@ class YourEntityRepositoryImpl : YourEntityRepository {
 ```
 
 ### 5. Add HTTP Routes
+
 ```kotlin
 // interfaces/http/YourRoutes.kt
 fun Route.yourRoutes(useCase: YourUseCase) {
@@ -322,6 +344,7 @@ fun Route.yourRoutes(useCase: YourUseCase) {
 ```
 
 ### 6. Register in DI Container
+
 ```kotlin
 // infrastructure/di/AppModule.kt
 val appModule = module {

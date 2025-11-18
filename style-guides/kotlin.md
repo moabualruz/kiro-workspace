@@ -116,6 +116,7 @@ class Task(
 ### Import Organization
 
 Group imports in this order:
+
 1. Standard library imports
 2. Third-party library imports
 3. Project imports
@@ -963,6 +964,7 @@ detekt {
 ### IntelliJ IDEA Settings
 
 Enable Kotlin coding conventions:
+
 - Settings → Editor → Code Style → Kotlin
 - Set from... → Kotlin style guide
 
@@ -1019,4 +1021,3 @@ class UserService {
 - Use appropriate tools (ktlint, detekt) for code quality
 - Document public APIs with KDoc
 - Follow framework-specific patterns (Spring Boot, Ktor)
-

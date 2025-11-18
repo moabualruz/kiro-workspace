@@ -7,6 +7,7 @@ Use this checklist to ensure your educational institution or service provider me
 FERPA is a federal law that protects the privacy of student education records. It applies to all schools that receive funds under an applicable program of the U.S. Department of Education. FERPA gives parents certain rights with respect to their children's education records, and these rights transfer to the student when they reach 18 years of age or attend a school beyond the high school level.
 
 **Key FERPA Concepts**:
+
 - **Education Records**: Records directly related to a student maintained by an educational agency or institution
 - **Eligible Student**: Student who has reached 18 years of age or attends a postsecondary institution
 - **Parent**: Natural parent, guardian, or individual acting as parent in absence of parent/guardian
@@ -430,11 +431,11 @@ FERPA is a federal law that protects the privacy of student education records. I
 
 ## Resources
 
-- U.S. Department of Education - Student Privacy: https://studentprivacy.ed.gov/
+- U.S. Department of Education - Student Privacy: <https://studentprivacy.ed.gov/>
 - FERPA Regulations: 34 CFR Part 99
-- FERPA General Guidance for Students: https://studentprivacy.ed.gov/resources/ferpa-general-guidance-students
-- FERPA General Guidance for Parents: https://studentprivacy.ed.gov/resources/ferpa-general-guidance-parents
-- Model Notification of Rights: https://studentprivacy.ed.gov/resources/model-notification-rights-under-ferpa-postsecondary-institutions
-- Data Security Checklist: https://studentprivacy.ed.gov/resources/data-security-checklist
+- FERPA General Guidance for Students: <https://studentprivacy.ed.gov/resources/ferpa-general-guidance-students>
+- FERPA General Guidance for Parents: <https://studentprivacy.ed.gov/resources/ferpa-general-guidance-parents>
+- Model Notification of Rights: <https://studentprivacy.ed.gov/resources/model-notification-rights-under-ferpa-postsecondary-institutions>
+- Data Security Checklist: <https://studentprivacy.ed.gov/resources/data-security-checklist>
 
 **Disclaimer**: This checklist provides general guidance and does not constitute legal advice. Consult with qualified FERPA compliance professionals and legal counsel for your specific situation.

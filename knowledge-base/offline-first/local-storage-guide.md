@@ -30,22 +30,24 @@ This guide provides practical guidance for implementing local storage in offline
 ### When to Use Each
 
 **SQLite:**
+
 - Complex queries needed
 - Relational data
 - Large datasets
 - Mobile/desktop apps
 
 **IndexedDB:**
+
 - Web applications
 - Structured data with indexes
 - Moderate data size
 
 **Protocol Buffers:**
+
 - Cross-platform data exchange
 - Efficient serialization
 - Schema evolution
 - Combined with SQLite or IndexedDB
-
 
 ## SQLite
 
@@ -441,7 +443,6 @@ export class SqliteWebStorage {
 }
 ```
 
-
 ## IndexedDB
 
 ### Basic Usage (TypeScript)
@@ -726,16 +727,19 @@ println!("{}", deserialized_task.title); // "Buy milk"
 ### Platform Limits
 
 **Web (IndexedDB):**
+
 - Chrome: ~60% of available disk space
 - Firefox: ~50% of available disk space
 - Safari: ~1GB (prompts user for more)
 - Minimum guaranteed: ~50MB
 
 **Mobile:**
+
 - Android: Limited by device storage
 - iOS: Limited by device storage (but can be cleared by OS)
 
 **Desktop:**
+
 - SQLite: Limited by file system (typically TB+)
 
 ### Checking Available Space
@@ -803,7 +807,6 @@ class StorageChecker {
     }
 }
 ```
-
 
 ## Migration Strategies
 
@@ -1358,4 +1361,3 @@ Key takeaways:
 5. Plan for schema migrations from the start
 6. Monitor storage usage and handle limits
 7. Optimize queries with prepared statements and pagination
-

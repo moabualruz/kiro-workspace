@@ -22,6 +22,7 @@ Spec-driven development is a structured approach to building complex features by
 **Format**: EARS (Easy Approach to Requirements Syntax) + INCOSE Quality Rules
 
 **Structure**:
+
 ```markdown
 # Requirements Document
 
@@ -44,6 +45,7 @@ Spec-driven development is a structured approach to building complex features by
 ```
 
 **EARS Patterns** (must use exactly one per criterion):
+
 - **Ubiquitous**: THE <system> SHALL <response>
 - **Event-driven**: WHEN <trigger>, THE <system> SHALL <response>
 - **State-driven**: WHILE <condition>, THE <system> SHALL <response>
@@ -52,6 +54,7 @@ Spec-driven development is a structured approach to building complex features by
 - **Complex**: [WHERE] [WHILE] [WHEN/IF] THE <system> SHALL <response>
 
 **INCOSE Quality Rules**:
+
 - ✅ Active voice (who does what)
 - ✅ No vague terms ("quickly", "adequate")
 - ✅ No escape clauses ("where possible")
@@ -70,6 +73,7 @@ Spec-driven development is a structured approach to building complex features by
 **Purpose**: Create a comprehensive technical design that addresses all requirements
 
 **Structure**:
+
 ```markdown
 # Design Document
 
@@ -93,6 +97,7 @@ Spec-driven development is a structured approach to building complex features by
 ```
 
 **Key Sections**:
+
 1. **Overview**: High-level solution description
 2. **Architecture**: System structure and relationships
 3. **Components**: Detailed component specifications
@@ -101,6 +106,7 @@ Spec-driven development is a structured approach to building complex features by
 6. **Testing Strategy**: Testing approach
 
 **Design Principles**:
+
 - Address all requirements from Phase 1
 - Include diagrams when helpful (Mermaid format)
 - Highlight design decisions and rationales
@@ -116,6 +122,7 @@ Spec-driven development is a structured approach to building complex features by
 **Format**: Numbered checkbox list with two-level hierarchy
 
 **Structure**:
+
 ```markdown
 # Implementation Plan
 
@@ -140,6 +147,7 @@ Spec-driven development is a structured approach to building complex features by
 ```
 
 **Task Guidelines**:
+
 - **Top-level tasks**: Major implementation steps (epics)
 - **Sub-tasks**: Specific coding activities (numbered 1.1, 1.2, etc.)
 - **Optional tasks**: Marked with `*` suffix (e.g., `- [ ]* 2.3 Write unit tests`)
@@ -148,6 +156,7 @@ Spec-driven development is a structured approach to building complex features by
 - **Code-focused**: Only tasks involving writing, modifying, or testing code
 
 **Optional Task Pattern**:
+
 - Testing tasks are marked optional (`*`) to focus on core functionality first
 - Optional tasks can be skipped during execution
 - Only sub-tasks can be optional, never top-level tasks
@@ -248,11 +257,13 @@ Every task begins with a research step (X.0) that is **grounded in requirements 
 ### Task Status Management
 
 Tasks use status markers:
+
 - `- [ ]` Not started
 - `- [-]` In progress
 - `- [x]` Completed
 
 Update task status as you work:
+
 1. Mark task as in progress when starting
 2. Mark task as completed when finished
 3. Update parent task when all sub-tasks complete
@@ -355,6 +366,7 @@ See `specs/workspace-automation-workflows/` for a comprehensive example:
 - **context/**: Research findings and implementation notes
 
 This example demonstrates:
+
 - EARS pattern usage
 - INCOSE quality compliance
 - Comprehensive design coverage
@@ -374,6 +386,7 @@ This example demonstrates:
 ### Working with your development environment
 
 **Creating a Spec**:
+
 ```
 You: "Create a spec for user authentication"
 your development environment: [Generates requirements.md]
@@ -389,6 +402,7 @@ your development environment: ✅ Spec complete, ready for implementation
 ```
 
 **Executing Tasks**:
+
 1. Open `specs/<feature-name>/tasks.md`
 2. Click "Start task" next to a task
 3. your development environment executes the task

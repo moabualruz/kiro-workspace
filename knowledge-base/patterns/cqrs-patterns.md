@@ -54,17 +54,18 @@ CQRS separates read and write operations into different models:
 ### When to Use
 
 ✅ Use CQRS when:
+
 - Read and write patterns differ significantly
 - Need to scale reads and writes independently
 - Complex business logic on writes
 - Multiple read representations needed
 
 ❌ Avoid CQRS when:
+
 - Simple CRUD operations
 - Read and write patterns are similar
 - Small applications
 - Team unfamiliar with pattern
-
 
 ## Command Patterns
 
@@ -550,4 +551,3 @@ Key takeaways:
 5. Use projections to denormalize data
 6. Implement sagas for distributed transactions
 7. Consider event sourcing for complete audit trail
-

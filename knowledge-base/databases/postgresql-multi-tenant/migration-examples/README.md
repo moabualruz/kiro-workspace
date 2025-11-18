@@ -229,17 +229,20 @@ EXECUTE FUNCTION update_updated_at_column();
 If a migration fails:
 
 1. Check Flyway schema history:
+
 ```sql
 SELECT * FROM flyway_schema_history ORDER BY installed_rank DESC;
 ```
 
 2. Fix the issue in the migration file
 3. Repair Flyway state:
+
 ```kotlin
 flyway.repair()
 ```
 
 4. Re-run migration:
+
 ```kotlin
 flyway.migrate()
 ```

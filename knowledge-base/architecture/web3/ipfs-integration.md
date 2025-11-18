@@ -9,6 +9,7 @@ This guide covers integrating IPFS (InterPlanetary File System) for decentralize
 ### What is IPFS?
 
 IPFS is a peer-to-peer file system that:
+
 - Uses content addressing (hash-based) instead of location addressing
 - Enables decentralized file storage and retrieval
 - Provides censorship resistance
@@ -18,16 +19,19 @@ IPFS is a peer-to-peer file system that:
 ### Key Concepts
 
 **Content Addressing**:
+
 - Files are identified by their content hash (IPFS hash)
 - Same content always produces same hash
 - Enables deduplication and verification
 
 **Pinning**:
+
 - Ensures files remain available on the network
 - Pinning services keep files permanently stored
 - Essential for production applications
 
 **Gateways**:
+
 - HTTP interfaces to access IPFS content
 - Allow browsers to retrieve IPFS files
 - Can be public or private
@@ -39,6 +43,7 @@ IPFS is a peer-to-peer file system that:
 **Overview**: Leading IPFS pinning service with developer-friendly API
 
 **Features**:
+
 - Easy file uploads via API or web UI
 - Automatic pinning and replication
 - CDN integration for fast retrieval
@@ -47,6 +52,7 @@ IPFS is a peer-to-peer file system that:
 - Flexible pricing plans
 
 **Pricing**:
+
 - Free: 500 files, 1GB storage
 - Picnic: $20/month, unlimited files, 1TB storage
 - Fiesta: $100/month, unlimited files, 5TB storage
@@ -102,6 +108,7 @@ class PinataService(private val apiKey: String, private val apiSecret: String) {
 **Overview**: Specialized service for NFT metadata storage
 
 **Features**:
+
 - Free tier with generous limits
 - Automatic Filecoin backup
 - NFT-optimized metadata handling
@@ -115,12 +122,14 @@ class PinataService(private val apiKey: String, private val apiSecret: String) {
 **Overview**: Alternative permanent storage solution
 
 **Features**:
+
 - Permanent storage (one-time payment)
 - Blockchain-based verification
 - Different pricing model
 - Growing ecosystem
 
 **Use Cases**:
+
 - Permanent NFT metadata
 - Historical data archival
 - Immutable records
@@ -227,11 +236,13 @@ https://dweb.link/ipfs/{hash}
 ### Private Gateways
 
 **Pinata Private Gateway**:
+
 ```
 https://{subdomain}.mypinata.cloud/ipfs/{hash}
 ```
 
 **Benefits**:
+
 - Faster retrieval
 - Better reliability
 - Rate limiting control

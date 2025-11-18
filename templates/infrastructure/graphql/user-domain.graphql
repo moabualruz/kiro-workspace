@@ -123,11 +123,7 @@ type Query {
   user(id: ID!): User
 
   # List users with pagination and filtering
-  users(
-    first: Int
-    after: String
-    filter: UserFilterInput
-  ): UserConnection!
+  users(first: Int, after: String, filter: UserFilterInput): UserConnection!
 
   # Search users
   searchUsers(query: String!, first: Int, after: String): UserConnection!

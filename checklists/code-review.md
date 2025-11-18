@@ -256,6 +256,7 @@ Use this checklist when reviewing code to ensure quality, maintainability, secur
 ## Review Process
 
 ### Before Submitting PR
+
 - [ ] Run all tests locally
 - [ ] Run linter and fix issues
 - [ ] Review your own code first
@@ -264,6 +265,7 @@ Use this checklist when reviewing code to ensure quality, maintainability, secur
 - [ ] Verify no secrets are committed
 
 ### During Review
+
 - [ ] Understand the context and requirements
 - [ ] Review code thoroughly (don't rush)
 - [ ] Test the changes locally if needed
@@ -272,6 +274,7 @@ Use this checklist when reviewing code to ensure quality, maintainability, secur
 - [ ] Approve only if all concerns are addressed
 
 ### After Review
+
 - [ ] Address all feedback
 - [ ] Re-request review if significant changes
 - [ ] Merge only after approval

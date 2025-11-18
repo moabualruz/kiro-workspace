@@ -9,16 +9,19 @@ Kafka Streams is a client library for building stream processing applications th
 ### Streams vs Tables
 
 **KStream**: Unbounded sequence of events (insert-only)
+
 - Represents a changelog of events
 - Each record is independent
 - Example: Order events, payment transactions
 
 **KTable**: Changelog stream with latest value per key
+
 - Represents current state
 - Updates overwrite previous values
 - Example: User profiles, product inventory
 
 **GlobalKTable**: Replicated KTable across all instances
+
 - Fully replicated on every application instance
 - Used for reference data joins
 - Example: Product catalog, configuration

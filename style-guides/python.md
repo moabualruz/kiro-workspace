@@ -516,4 +516,3 @@ max-line-length = 88
 - Write comprehensive tests with pytest
 - Use mypy for static type checking
 - Document with Google-style docstrings
-

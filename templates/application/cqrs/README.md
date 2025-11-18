@@ -372,7 +372,7 @@ class GetUserQueryHandler {
 
 ## When to Use Commands vs Queries
 
-### Use Commands When:
+### Use Commands When
 
 - Changing system state
 - Creating, updating, or deleting entities
@@ -380,7 +380,7 @@ class GetUserQueryHandler {
 - Emitting domain events
 - Requiring transactions
 
-### Use Queries When:
+### Use Queries When
 
 - Reading data without side effects
 - Displaying information to users

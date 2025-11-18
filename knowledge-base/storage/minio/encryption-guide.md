@@ -11,6 +11,7 @@ MinIO provides comprehensive encryption capabilities to protect data both at res
 Protects data stored on disk from unauthorized access.
 
 **Methods**:
+
 - **Server-Side Encryption (SSE)**: MinIO encrypts objects before writing to disk
 - **Client-Side Encryption**: Client encrypts data before sending to MinIO
 
@@ -19,6 +20,7 @@ Protects data stored on disk from unauthorized access.
 Protects data during transmission between client and server.
 
 **Methods**:
+
 - **TLS/SSL**: HTTPS connections encrypt all network traffic
 - **Certificate-based authentication**: Mutual TLS for enhanced security
 
@@ -31,12 +33,14 @@ MinIO supports three SSE modes compatible with AWS S3:
 MinIO manages encryption keys automatically.
 
 **Enable SSE-S3 for Bucket**:
+
 ```bash
 # Using MinIO Client
 mc encrypt set sse-s3 myminio/my-bucket
 ```
 
 **Upload with SSE-S3 (Kotlin)**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.*
@@ -65,6 +69,7 @@ fun uploadWithSSES3(
 Client provides encryption key with each request.
 
 **Upload with SSE-C**:
+
 ```kotlin
 import java.security.MessageDigest
 import java.util.Base64
@@ -130,6 +135,7 @@ fun generateEncryptionKey(): ByteArray {
 Uses external KMS for key management (MinIO KMS or compatible services).
 
 **Upload with SSE-KMS**:
+
 ```kotlin
 fun uploadWithSSEKMS(
     s3Client: S3Client,
@@ -179,6 +185,7 @@ MinIO KMS is a high-performance key management system optimized for object stora
 ### KMS Configuration
 
 **MinIO Server Configuration**:
+
 ```bash
 # Set KMS endpoint
 export MINIO_KMS_KES_ENDPOINT=https://kes.example.com:7373
@@ -215,6 +222,7 @@ Master Key (KMS)
 ### Key Rotation
 
 **Automatic Key Rotation**:
+
 ```kotlin
 class KeyRotationManager(
     private val s3Client: S3Client,
@@ -272,6 +280,7 @@ class KeyRotationManager(
 ### Enabling TLS
 
 **Generate Self-Signed Certificate** (for testing):
+
 ```bash
 # Generate private key
 openssl genrsa -out private.key 2048
@@ -287,11 +296,13 @@ cp public.crt ~/.minio/certs/
 ```
 
 **Start MinIO with TLS**:
+
 ```bash
 minio server --certs-dir ~/.minio/certs /data
 ```
 
 **Connect with TLS (Kotlin)**:
+
 ```kotlin
 import software.amazon.awssdk.http.apache.ApacheHttpClient
 import javax.net.ssl.SSLContext
@@ -359,6 +370,7 @@ private fun createSSLContext(caCertPath: String): SSLContext {
 For enhanced security, require client certificates:
 
 **MinIO Configuration**:
+
 ```bash
 # Enable client certificate verification
 export MINIO_OPTS="--certs-dir ~/.minio/certs"
@@ -368,6 +380,7 @@ cp client-ca.crt ~/.minio/certs/CAs/
 ```
 
 **Client Configuration with mTLS**:
+
 ```kotlin
 import javax.net.ssl.KeyManagerFactory
 import java.security.KeyStore
@@ -588,22 +601,26 @@ class SecureObjectStorage(
 ### Encryption Strategy Selection
 
 **Use SSE-S3 when**:
+
 - Simple encryption requirements
 - MinIO manages all keys
 - No external KMS needed
 
 **Use SSE-C when**:
+
 - Full control over encryption keys required
 - Keys managed by application
 - No KMS infrastructure available
 
 **Use SSE-KMS when**:
+
 - Enterprise key management required
 - Centralized key governance needed
 - Audit trail for key usage required
 - Key rotation automation needed
 
 **Use Client-Side Encryption when**:
+
 - Maximum security required
 - Zero-trust architecture
 - Data must be encrypted before leaving client
@@ -671,6 +688,7 @@ interface KMSClient {
 ### Compliance Considerations
 
 **HIPAA Compliance**:
+
 ```kotlin
 class HIPAACompliantStorage(private val s3Client: S3Client) {
     

@@ -7,6 +7,7 @@ Use this checklist to ensure your organization meets PCI DSS (Payment Card Indus
 PCI DSS v4.0 is the latest version of the Payment Card Industry Data Security Standard, effective March 31, 2024. All requirements became mandatory on March 31, 2025. PCI DSS applies to all entities that store, process, or transmit cardholder data (CHD) or sensitive authentication data (SAD).
 
 **PCI DSS v4.0 Key Changes**:
+
 - Customized approach introduced alongside defined approach
 - Enhanced authentication requirements
 - Expanded multi-factor authentication (MFA) requirements
@@ -15,6 +16,7 @@ PCI DSS v4.0 is the latest version of the Payment Card Industry Data Security St
 - Targeted risk analysis requirements
 
 **Validation Levels**:
+
 - **Level 1**: 6M+ transactions/year - Annual onsite assessment by QSA
 - **Level 2**: 1M-6M transactions/year - Annual Self-Assessment Questionnaire (SAQ)
 - **Level 3**: 20K-1M e-commerce transactions/year - Annual SAQ
@@ -47,7 +49,6 @@ PCI DSS v4.0 is the latest version of the Payment Card Industry Data Security St
 - [ ] CAV2/CVC2/CVV2/CID NOT stored after authorization
 - [ ] PIN/PIN Block NOT stored after authorization
 - [ ] Evidence: Data retention policy, data storage inventory
-
 
 ## Requirement 1: Install and Maintain Network Security Controls
 
@@ -172,7 +173,6 @@ PCI DSS v4.0 is the latest version of the Payment Card Industry Data Security St
 - [ ] Security controls implemented on portable devices accessing CDE
 - [ ] Portable device security policy established
 - [ ] Evidence: Portable device policy, security controls
-
 
 ## Requirement 2: Apply Secure Configurations to All System Components
 
@@ -400,10 +400,10 @@ PCI DSS v4.0 is the latest version of the Payment Card Industry Data Security St
 
 ## Resources
 
-- PCI Security Standards Council: https://www.pcisecuritystandards.org/
-- PCI DSS v4.0 Documentation: https://www.pcisecuritystandards.org/document_library/
-- Approved Scanning Vendors (ASVs): https://www.pcisecuritystandards.org/assessors_and_solutions/approved_scanning_vendors
-- Qualified Security Assessors (QSAs): https://www.pcisecuritystandards.org/assessors_and_solutions/qualified_security_assessors
-- PCI DSS Quick Reference Guide: https://www.pcisecuritystandards.org/
+- PCI Security Standards Council: <https://www.pcisecuritystandards.org/>
+- PCI DSS v4.0 Documentation: <https://www.pcisecuritystandards.org/document_library/>
+- Approved Scanning Vendors (ASVs): <https://www.pcisecuritystandards.org/assessors_and_solutions/approved_scanning_vendors>
+- Qualified Security Assessors (QSAs): <https://www.pcisecuritystandards.org/assessors_and_solutions/qualified_security_assessors>
+- PCI DSS Quick Reference Guide: <https://www.pcisecuritystandards.org/>
 
 **Disclaimer**: This checklist provides general guidance and does not constitute audit or legal advice. Consult with qualified PCI DSS QSAs and compliance professionals for your specific situation.

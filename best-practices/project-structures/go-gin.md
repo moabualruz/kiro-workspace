@@ -98,68 +98,81 @@ project-root/
 ## Module Organization
 
 ### `cmd/app/main.go`
+
 - Application entry point
 - Initializes configuration
 - Sets up database connection
 - Starts the Gin server
 
 ### `internal/config/`
+
 - Configuration management
 - Environment variable loading
 - Configuration validation
 
 ### `internal/handler/`
+
 - HTTP request handlers
 - Request/response handling
 - Delegates to services
 
 ### `internal/service/`
+
 - Business logic layer
 - Service implementations
 - Transaction management
 
 ### `internal/repository/`
+
 - Data access layer
 - Database queries
 - Repository pattern implementation
 
 ### `internal/model/`
+
 - Domain models
 - Data structures
 - Error models
 
 ### `internal/dto/`
+
 - Data transfer objects
 - Request/response models
 - Validation tags
 
 ### `internal/middleware/`
+
 - Gin middleware
 - Authentication and authorization
 - Logging and error handling
 
 ### `internal/util/`
+
 - Utility functions
 - Validators and formatters
 - Helper functions
 
 ### `internal/db/`
+
 - Database connection management
 - Migration utilities
 - Database initialization
 
 ### `internal/router/`
+
 - Route definitions
 - Route grouping
 - Middleware attachment
 
 ### `pkg/`
+
 - Reusable packages
 - Logging utilities
 - Validation utilities
 - Error handling
 
 ### `test/`
+
 - **unit/**: Unit tests for services and repositories
 - **integration/**: Integration tests for handlers and database
 - **fixture/**: Test data and factories
@@ -187,6 +200,7 @@ project-root/
 ## Dependencies
 
 Typical go.mod dependencies:
+
 - `github.com/gin-gonic/gin`: Web framework
 - `gorm.io/gorm`: ORM
 - `gorm.io/driver/postgres`: PostgreSQL driver

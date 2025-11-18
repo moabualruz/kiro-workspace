@@ -37,6 +37,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 ### Detection Methods
 
 **Automated Monitoring**:
+
 - Intrusion detection systems (IDS)
 - Security information and event management (SIEM)
 - Audit log analysis
@@ -44,6 +45,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 - Data loss prevention (DLP) alerts
 
 **Manual Discovery**:
+
 - Employee reports
 - Patient complaints
 - Business Associate notifications
@@ -54,12 +56,14 @@ This Breach Response Plan provides procedures for responding to suspected or con
 ### Reporting Channels
 
 **Internal Reporting**:
+
 - Email: security@[organization].com
 - Phone: [SECURITY HOTLINE]
 - Web form: [INCIDENT REPORT URL]
 - Anonymous hotline: [ANONYMOUS HOTLINE]
 
 **External Reporting** (for Business Associates):
+
 - Contact: [PRIVACY OFFICER NAME]
 - Email: privacy@[organization].com
 - Phone: [PRIVACY OFFICER PHONE]
@@ -70,6 +74,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 ### Step 1: Contain the Breach
 
 **Immediate Actions**:
+
 - [ ] Isolate affected systems from network
 - [ ] Disable compromised user accounts
 - [ ] Revoke access credentials
@@ -78,6 +83,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 - [ ] Notify Breach Response Team
 
 **Containment Checklist**:
+
 - [ ] Affected systems identified and isolated
 - [ ] Network segments quarantined if necessary
 - [ ] Malware removed or systems taken offline
@@ -88,6 +94,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 ### Step 2: Assess the Situation
 
 **Initial Assessment Questions**:
+
 - What type of PHI was involved?
 - How many individuals are affected?
 - How did the breach occur?
@@ -98,6 +105,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 - Who has been notified?
 
 **Document Initial Findings**:
+
 ```markdown
 ## Incident Report
 
@@ -120,12 +128,14 @@ This Breach Response Plan provides procedures for responding to suspected or con
 ### Step 3: Notify Key Personnel
 
 **Immediate Notifications** (within 1 hour):
+
 - Privacy Officer
 - Security Officer
 - IT Director
 - Executive Leadership
 
 **Secondary Notifications** (within 4 hours):
+
 - Legal Counsel
 - Compliance Officer
 - Communications Director
@@ -136,6 +146,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 ### Step 1: Conduct Forensic Investigation
 
 **Investigation Tasks**:
+
 - [ ] Analyze system logs and audit trails
 - [ ] Review access logs for affected systems
 - [ ] Identify root cause of breach
@@ -146,6 +157,7 @@ This Breach Response Plan provides procedures for responding to suspected or con
 - [ ] Document chain of custody for evidence
 
 **Forensic Analysis Checklist**:
+
 - [ ] Preserve disk images of affected systems
 - [ ] Collect and analyze network traffic logs
 - [ ] Review authentication and access logs
@@ -161,11 +173,13 @@ Use the **4-Factor Risk Assessment** to determine if notification is required:
 #### Factor 1: Nature and Extent of PHI Involved
 
 **Low Risk**:
+
 - Limited data elements (name only, no sensitive info)
 - No financial or clinical information
 - No Social Security numbers
 
 **High Risk**:
+
 - Full medical records
 - Social Security numbers
 - Financial information
@@ -174,11 +188,13 @@ Use the **4-Factor Risk Assessment** to determine if notification is required:
 #### Factor 2: Unauthorized Person Who Used or Received PHI
 
 **Low Risk**:
+
 - Another covered entity or business associate
 - Person with confidentiality obligations
 - Person unlikely to retain or further disclose
 
 **High Risk**:
+
 - Unknown third party
 - Person with malicious intent
 - Public disclosure (internet, media)
@@ -186,11 +202,13 @@ Use the **4-Factor Risk Assessment** to determine if notification is required:
 #### Factor 3: Whether PHI Was Actually Acquired or Viewed
 
 **Low Risk**:
+
 - PHI was not actually viewed
 - Brief inadvertent exposure
 - Recipient confirms deletion without viewing
 
 **High Risk**:
+
 - PHI was definitely viewed or acquired
 - PHI was downloaded or copied
 - Evidence of malicious intent
@@ -198,12 +216,14 @@ Use the **4-Factor Risk Assessment** to determine if notification is required:
 #### Factor 4: Extent to Which Risk Has Been Mitigated
 
 **Low Risk**:
+
 - PHI was recovered before viewing
 - Recipient signed confidentiality agreement
 - PHI was encrypted or otherwise unreadable
 - Recipient confirmed deletion
 
 **High Risk**:
+
 - PHI cannot be recovered
 - No mitigation possible
 - PHI was unencrypted
@@ -226,6 +246,7 @@ Is this a security incident involving PHI?
 ### Step 3: Document Risk Assessment
 
 **Risk Assessment Template**:
+
 ```markdown
 ## Breach Risk Assessment
 
@@ -268,11 +289,13 @@ Is this a security incident involving PHI?
 **Timeline**: Within 60 days of discovery
 
 **Method**:
+
 - First-class mail to last known address
 - Email if individual agreed to electronic notice
 - Substitute notice if contact information insufficient
 
 **Required Content**:
+
 1. Brief description of what happened
 2. Date of breach and date of discovery
 3. Types of PHI involved
@@ -281,6 +304,7 @@ Is this a security incident involving PHI?
 6. Contact information for questions
 
 **Individual Notification Letter Template**:
+
 ```
 [DATE]
 
@@ -326,6 +350,7 @@ Sincerely,
 **Method**: Prominent media outlets serving the affected area
 
 **Media Statement Template**:
+
 ```
 FOR IMMEDIATE RELEASE
 
@@ -351,12 +376,14 @@ Contact:
 #### HHS Notification
 
 **Timeline**:
+
 - **500+ individuals**: Within 60 days of discovery via HHS Breach Portal
 - **< 500 individuals**: Annual notification (within 60 days of end of calendar year)
 
-**Method**: HHS Breach Notification Portal at https://ocrportal.hhs.gov/ocr/breach/wizard_breach.jsf
+**Method**: HHS Breach Notification Portal at <https://ocrportal.hhs.gov/ocr/breach/wizard_breach.jsf>
 
 **Required Information**:
+
 - Name and contact information of covered entity
 - Business Associate involved (if applicable)
 - Date of breach and date of discovery
@@ -370,6 +397,7 @@ Contact:
 ### Immediate Remediation
 
 **Technical Remediation**:
+
 - [ ] Patch vulnerabilities that led to breach
 - [ ] Implement additional security controls
 - [ ] Enhance monitoring and alerting
@@ -379,6 +407,7 @@ Contact:
 - [ ] Improve backup and recovery procedures
 
 **Administrative Remediation**:
+
 - [ ] Update policies and procedures
 - [ ] Conduct additional staff training
 - [ ] Review and update Business Associate Agreements
@@ -387,6 +416,7 @@ Contact:
 - [ ] Conduct additional risk assessments
 
 **Physical Remediation**:
+
 - [ ] Improve facility access controls
 - [ ] Enhance device security
 - [ ] Implement secure disposal procedures
@@ -396,6 +426,7 @@ Contact:
 ### Post-Incident Review
 
 **Review Meeting** (within 30 days of incident closure):
+
 - [ ] Review timeline of events
 - [ ] Assess effectiveness of response
 - [ ] Identify lessons learned
@@ -404,6 +435,7 @@ Contact:
 - [ ] Document improvements
 
 **Post-Incident Report Template**:
+
 ```markdown
 ## Post-Incident Review Report
 
@@ -500,6 +532,7 @@ Notification is **NOT required** if:
 ## Breach Response Checklist
 
 ### Immediate Response (0-24 hours)
+
 - [ ] Contain the breach
 - [ ] Preserve evidence
 - [ ] Notify Breach Response Team
@@ -507,6 +540,7 @@ Notification is **NOT required** if:
 - [ ] Begin investigation
 
 ### Investigation (24-72 hours)
+
 - [ ] Conduct forensic analysis
 - [ ] Identify affected individuals
 - [ ] Determine scope of PHI exposure
@@ -514,6 +548,7 @@ Notification is **NOT required** if:
 - [ ] Document decision on notification requirement
 
 ### Notification (Within 60 days)
+
 - [ ] Notify affected individuals
 - [ ] Notify media (if 500+ in state)
 - [ ] Notify HHS via Breach Portal
@@ -521,6 +556,7 @@ Notification is **NOT required** if:
 - [ ] Document all notifications
 
 ### Remediation
+
 - [ ] Implement technical fixes
 - [ ] Update policies and procedures
 - [ ] Conduct additional training
@@ -531,6 +567,6 @@ Notification is **NOT required** if:
 ## References
 
 - HIPAA Breach Notification Rule: 45 CFR §§ 164.400-414
-- HHS Breach Notification Guidance: https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html
-- HHS Breach Portal: https://ocrportal.hhs.gov/ocr/breach/wizard_breach.jsf
-- OCR Breach Notification FAQs: https://www.hhs.gov/hipaa/for-professionals/breach-notification/breach-notification-faqs/index.html
+- HHS Breach Notification Guidance: <https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html>
+- HHS Breach Portal: <https://ocrportal.hhs.gov/ocr/breach/wizard_breach.jsf>
+- OCR Breach Notification FAQs: <https://www.hhs.gov/hipaa/for-professionals/breach-notification/breach-notification-faqs/index.html>

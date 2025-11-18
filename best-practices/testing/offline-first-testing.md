@@ -1502,4 +1502,3 @@ Testing offline-first applications requires:
 8. **Platform-Specific Considerations**: Web, mobile, and desktop testing approaches
 
 Remember: **Offline-first apps must work perfectly offline**. Test extensively with the network disabled, not just with mocked responses.
-

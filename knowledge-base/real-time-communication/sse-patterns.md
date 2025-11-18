@@ -9,6 +9,7 @@ This guide covers Server-Sent Events implementation, automatic reconnection, use
 Server-Sent Events (SSE) is a unidirectional communication protocol where the server pushes updates to clients over HTTP.
 
 **Key Characteristics**:
+
 - Server-to-client only (unidirectional)
 - HTTP-based (works with existing infrastructure)
 - Automatic reconnection
@@ -549,6 +550,7 @@ class BatchedSseEmitter(
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - MDN Server-Sent Events Documentation
 - Spring SseEmitter Documentation
 - Baeldung SSE Guide

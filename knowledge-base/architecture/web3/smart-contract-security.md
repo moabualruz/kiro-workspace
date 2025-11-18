@@ -11,6 +11,7 @@ This guide covers security best practices and audit checklists for Solidity smar
 **Description**: Attacker calls back into contract before state is updated
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function withdraw(uint amount) public {
@@ -22,6 +23,7 @@ function withdraw(uint amount) public {
 ```
 
 **Fix - Checks-Effects-Interactions Pattern**:
+
 ```solidity
 // SECURE
 function withdraw(uint amount) public {
@@ -33,6 +35,7 @@ function withdraw(uint amount) public {
 ```
 
 **Prevention**:
+
 - Update state before external calls
 - Use ReentrancyGuard from OpenZeppelin
 - Implement mutex locks
@@ -43,6 +46,7 @@ function withdraw(uint amount) public {
 **Description**: Integer values wrap around at boundaries
 
 **Example Vulnerability** (Solidity < 0.8.0):
+
 ```solidity
 // VULNERABLE (pre-0.8.0)
 uint8 x = 255;
@@ -50,6 +54,7 @@ x++; // Wraps to 0
 ```
 
 **Fix - Use Solidity 0.8.0+**:
+
 ```solidity
 // SECURE (0.8.0+)
 pragma solidity ^0.8.0;
@@ -58,6 +63,7 @@ x++; // Reverts with overflow error
 ```
 
 **Prevention**:
+
 - Use Solidity 0.8.0 or higher
 - Use SafeMath library for older versions
 - Validate input ranges
@@ -68,6 +74,7 @@ x++; // Reverts with overflow error
 **Description**: Missing or incorrect permission checks
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function transferOwnership(address newOwner) public {
@@ -76,6 +83,7 @@ function transferOwnership(address newOwner) public {
 ```
 
 **Fix - Use Access Control**:
+
 ```solidity
 // SECURE
 function transferOwnership(address newOwner) public onlyOwner {
@@ -89,6 +97,7 @@ modifier onlyOwner() {
 ```
 
 **Prevention**:
+
 - Use OpenZeppelin AccessControl
 - Implement role-based permissions
 - Check msg.sender in sensitive functions
@@ -99,6 +108,7 @@ modifier onlyOwner() {
 **Description**: Attacker sees pending transaction and places their own first
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function buyToken(uint price) public {
@@ -108,6 +118,7 @@ function buyToken(uint price) public {
 ```
 
 **Prevention**:
+
 - Use commit-reveal scheme
 - Implement slippage protection
 - Use private mempools
@@ -118,6 +129,7 @@ function buyToken(uint price) public {
 **Description**: Relying on block.timestamp for critical logic
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function isExpired() public view returns (bool) {
@@ -126,6 +138,7 @@ function isExpired() public view returns (bool) {
 ```
 
 **Prevention**:
+
 - Use block.number instead of timestamp
 - Accept timestamp variance
 - Don't use for critical logic
@@ -136,6 +149,7 @@ function isExpired() public view returns (bool) {
 **Description**: Delegatecall executes code in caller's context
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function delegateCall(address target, bytes memory data) public {
@@ -144,6 +158,7 @@ function delegateCall(address target, bytes memory data) public {
 ```
 
 **Prevention**:
+
 - Validate delegatecall targets
 - Use proxy patterns carefully
 - Implement access control
@@ -154,6 +169,7 @@ function delegateCall(address target, bytes memory data) public {
 **Description**: Not checking return values of external calls
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function transfer(address to, uint amount) public {
@@ -162,6 +178,7 @@ function transfer(address to, uint amount) public {
 ```
 
 **Fix**:
+
 ```solidity
 // SECURE
 function transfer(address to, uint amount) public {
@@ -174,6 +191,7 @@ function transfer(address to, uint amount) public {
 **Description**: Operations that consume unbounded gas
 
 **Example Vulnerability**:
+
 ```solidity
 // VULNERABLE
 function distribute() public {
@@ -184,6 +202,7 @@ function distribute() public {
 ```
 
 **Prevention**:
+
 - Limit loop iterations
 - Use pull over push pattern
 - Implement batch operations

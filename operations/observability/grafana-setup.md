@@ -5,6 +5,7 @@
 Grafana is an open-source analytics and monitoring platform that integrates with multiple data sources. This guide covers installation, datasource configuration, dashboard provisioning, and best practices for multi-tenant environments.
 
 **Research Sources:**
+
 - [Grafana Official Documentation](https://grafana.com/docs/grafana/latest/)
 - [Grafana Provisioning Tutorial (2024)](https://grafana.com/tutorials/provision-dashboards-and-data-sources/)
 - [Grafana v12.0 Features](https://grafana.com/docs/grafana/latest/whatsnew/whats-new-in-v12-0/)
@@ -54,7 +55,8 @@ docker-compose up -d grafana
 ```
 
 **Access Grafana:**
-- URL: http://localhost:3000
+
+- URL: <http://localhost:3000>
 - Default credentials: admin/admin (change on first login)
 
 ### 2. Kubernetes Installation (Production)

@@ -127,11 +127,13 @@ class InventoryReservedEventHandler(
 ```
 
 **Pros:**
+
 - Loose coupling between services
 - Simple to understand
 - No central coordinator
 
 **Cons:**
+
 - Hard to track saga flow
 - Difficult to debug
 - Circular dependencies possible
@@ -243,11 +245,13 @@ class PlaceOrderSagaOrchestrator(
 ```
 
 **Pros:**
+
 - Clear saga flow
 - Easy to debug
 - Centralized control
 
 **Cons:**
+
 - Central orchestrator is a bottleneck
 - Tighter coupling
 - More complex to implement

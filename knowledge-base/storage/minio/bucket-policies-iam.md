@@ -7,12 +7,14 @@ MinIO uses AWS-style Identity and Access Management (IAM) and Policy-Based Acces
 ## IAM vs Bucket Policies
 
 ### IAM Policies
+
 - Attached to **users, groups, or roles**
 - Define what actions an identity can perform
 - Centrally managed
 - Apply across multiple buckets
 
 ### Bucket Policies
+
 - Attached to **buckets**
 - Define who can access the bucket and what actions they can perform
 - Bucket-specific
@@ -62,6 +64,7 @@ MinIO policies follow AWS IAM policy syntax:
 ## Common S3 Actions
 
 ### Bucket Operations
+
 - `s3:CreateBucket`
 - `s3:DeleteBucket`
 - `s3:ListBucket`
@@ -71,6 +74,7 @@ MinIO policies follow AWS IAM policy syntax:
 - `s3:GetBucketTagging` / `s3:PutBucketTagging`
 
 ### Object Operations
+
 - `s3:GetObject`
 - `s3:PutObject`
 - `s3:DeleteObject`
@@ -81,6 +85,7 @@ MinIO policies follow AWS IAM policy syntax:
 - `s3:GetObjectTagging` / `s3:PutObjectTagging`
 
 ### Advanced Operations
+
 - `s3:GetObjectRetention` / `s3:PutObjectRetention`
 - `s3:GetObjectLegalHold` / `s3:PutObjectLegalHold`
 - `s3:BypassGovernanceRetention`
@@ -104,11 +109,13 @@ MinIO policies follow AWS IAM policy syntax:
 ```
 
 **Apply with mc**:
+
 ```bash
 mc anonymous set download myminio/public-bucket
 ```
 
 **Apply with Kotlin**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.PutBucketPolicyRequest
@@ -286,6 +293,7 @@ fun setPublicReadPolicy(s3Client: S3Client, bucketName: String) {
 ### Creating Users
 
 **Using MinIO Client (mc)**:
+
 ```bash
 # Create user
 mc admin user add myminio newuser secretpassword
@@ -304,6 +312,7 @@ mc admin user remove myminio newuser
 ```
 
 **Using Kotlin (Admin API)**:
+
 ```kotlin
 class MinIOUserManager(
     private val adminEndpoint: String,
@@ -330,6 +339,7 @@ class MinIOUserManager(
 ### IAM Policy Management
 
 **Create Custom Policy**:
+
 ```bash
 # Create policy file
 cat > readonly-policy.json <<EOF
@@ -378,6 +388,7 @@ MinIO provides several built-in policies:
 Groups simplify policy management for multiple users.
 
 **Create Group**:
+
 ```bash
 # Create group
 mc admin group add myminio developers
@@ -651,27 +662,35 @@ enum class S3Operation {
 ## Best Practices
 
 ### 1. Principle of Least Privilege
+
 Grant only the minimum permissions required for each user or application.
 
 ### 2. Use Groups for User Management
+
 Manage permissions through groups rather than individual users.
 
 ### 3. Separate Policies by Environment
+
 Use different policies for development, staging, and production.
 
 ### 4. Regular Audit
+
 Periodically review and audit bucket policies and IAM permissions.
 
 ### 5. Use Conditions
+
 Leverage policy conditions for fine-grained access control (IP, time, metadata).
 
 ### 6. Deny by Default
+
 Explicitly deny sensitive operations unless specifically allowed.
 
 ### 7. Service Accounts
+
 Use dedicated service accounts for applications with minimal permissions.
 
 ### 8. Policy Versioning
+
 Maintain version control for policy documents.
 
 ## Troubleshooting

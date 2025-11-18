@@ -563,4 +563,3 @@ const allActive = users.every((u) => u.isActive);
 - Write comprehensive tests with Jest/Vitest
 - Document public APIs with TSDoc
 - Leverage TypeScript's type system fully
-

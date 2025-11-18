@@ -38,6 +38,7 @@ This document describes the architecture of a workflow execution engine capable 
 ### Component Responsibilities
 
 #### Process Repository
+
 - Store and version workflow definitions
 - Parse BPMN XML and JSON workflows
 - Validate workflow definitions
@@ -45,6 +46,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Manage workflow versions
 
 #### Execution Service
+
 - Create and manage process instances
 - Execute workflow nodes
 - Handle transitions between nodes
@@ -52,6 +54,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Coordinate parallel and inclusive gateways
 
 #### Task Service
+
 - Manage user tasks
 - Handle task assignment and claiming
 - Support task delegation and escalation
@@ -59,6 +62,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Store task forms and data
 
 #### State Store
+
 - Persist process instance state
 - Store execution tokens
 - Track active nodes
@@ -66,6 +70,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Enable recovery after failures
 
 #### Event Bus
+
 - Publish and subscribe to workflow events
 - Handle message correlation
 - Support signal broadcasting
@@ -73,6 +78,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Integrate with external message brokers (Kafka, RabbitMQ)
 
 #### Timer Service
+
 - Schedule timer events
 - Execute scheduled tasks
 - Handle cron-based triggers
@@ -80,6 +86,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Manage timer cancellation
 
 #### Variable Service
+
 - Store and retrieve process variables
 - Support variable scoping (global, local)
 - Handle variable serialization
@@ -87,6 +94,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Support transient variables
 
 #### Expression Engine
+
 - Evaluate expressions in conditions
 - Support variable interpolation
 - Execute inline scripts
@@ -94,6 +102,7 @@ This document describes the architecture of a workflow execution engine capable 
 - Support custom function registration
 
 #### History Service
+
 - Record workflow execution history
 - Track completed activities
 - Store variable changes
@@ -128,6 +137,7 @@ This document describes the architecture of a workflow execution engine capable 
 ```
 
 **States:**
+
 - `CREATED`: Instance created but not started
 - `RUNNING`: Actively executing
 - `SUSPENDED`: Paused (waiting for external event)
@@ -138,6 +148,7 @@ This document describes the architecture of a workflow execution engine capable 
 Execution tokens represent the current position in the workflow.
 
 **Token Properties:**
+
 - `id`: Unique token identifier
 - `processInstanceId`: Parent process instance
 - `nodeId`: Current node
@@ -145,6 +156,7 @@ Execution tokens represent the current position in the workflow.
 - `state`: ACTIVE, WAITING, COMPLETED
 
 **Token Behavior:**
+
 - **Sequential Flow**: Token moves from node to node
 - **Parallel Split**: Token creates child tokens
 - **Parallel Join**: Child tokens merge into parent
@@ -427,6 +439,7 @@ class PostgresStateStore(
 ### Horizontal Scaling
 
 **Job Queue Pattern:**
+
 ```kotlin
 class JobQueueExecutionService(
     private val jobQueue: JobQueue,
@@ -488,6 +501,7 @@ class JobQueueExecutionService(
 ### Partitioning Strategy
 
 **Tenant-Based Partitioning:**
+
 ```kotlin
 class PartitionedStateStore(
     private val partitions: Map<String, StateStore>

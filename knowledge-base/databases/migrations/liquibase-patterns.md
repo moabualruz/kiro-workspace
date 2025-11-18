@@ -18,6 +18,7 @@ Liquibase is an open-source database change management solution that provides mo
 ### Changelog Formats
 
 **YAML Format** (Recommended for readability):
+
 ```yaml
 databaseChangeLog:
   - changeSet:
@@ -35,6 +36,7 @@ databaseChangeLog:
 ```
 
 **XML Format** (Traditional):
+
 ```xml
 <databaseChangeLog>
   <changeSet id="1" author="dev-team">
@@ -48,6 +50,7 @@ databaseChangeLog:
 ```
 
 **SQL Format** (Simple):
+
 ```sql
 --liquibase formatted sql
 --changeset dev-team:1
@@ -490,12 +493,15 @@ liquibase status --format=json > migration-status.json
 ### Common Issues
 
 **Issue**: Changeset checksum mismatch
+
 - **Solution**: Use `liquibase clearCheckSums` to recalculate checksums (use with caution)
 
 **Issue**: Rollback fails
+
 - **Solution**: Ensure rollback SQL is defined and tested. Use `liquibase rollback-sql` to preview.
 
 **Issue**: Precondition prevents changeset execution
+
 - **Solution**: Check precondition logic and database state. Use `onFail: MARK_RAN` to skip on failure.
 
 ### Debugging

@@ -44,15 +44,18 @@ API v1 was designed for an earlier version of our platform. API v2 provides:
 ### What You Need to Do
 
 **Step 1: Review the Migration Guide**
+
 - Read our comprehensive migration guide: [https://docs.example.com/migration-v1-to-v2](https://docs.example.com/migration-v1-to-v2)
 - Review code examples: [https://github.com/example/api-examples](https://github.com/example/api-examples)
 
 **Step 2: Update Your Integration**
+
 - Change API endpoint from `/api/v1/` to `/api/v2/`
 - Update request/response handling for new format
 - Test thoroughly in your development environment
 
 **Step 3: Deploy Your Changes**
+
 - Deploy updated code before June 1, 2025
 - Monitor for any issues
 - Contact support if you encounter problems
@@ -60,11 +63,13 @@ API v1 was designed for an earlier version of our platform. API v2 provides:
 ### Migration Example
 
 **Before (v1):**
+
 ```bash
 curl -X GET https://api.example.com/api/v1/users
 ```
 
 **After (v2):**
+
 ```bash
 curl -X GET https://api.example.com/api/v2/users \
   -H "Accept-Version: 2"

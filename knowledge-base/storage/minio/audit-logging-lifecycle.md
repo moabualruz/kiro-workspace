@@ -9,6 +9,7 @@ This guide covers MinIO's audit logging capabilities for compliance and security
 ### Purpose
 
 Audit logging provides a comprehensive record of all API operations performed on MinIO, essential for:
+
 - Security monitoring and incident response
 - Compliance requirements (HIPAA, SOC 2, GDPR)
 - Forensic analysis
@@ -56,6 +57,7 @@ MinIO audit logs are JSON-formatted records containing:
 ### Enabling Audit Logging
 
 **Environment Variables**:
+
 ```bash
 # Enable audit logging to webhook
 export MINIO_AUDIT_WEBHOOK_ENABLE_target1="on"
@@ -72,6 +74,7 @@ minio server /data
 ```
 
 **Using mc admin config**:
+
 ```bash
 # Configure webhook target
 mc admin config set myminio audit_webhook:target1 \
@@ -314,6 +317,7 @@ data class UsageReport(
 ### Purpose
 
 Lifecycle policies automate:
+
 - **Expiration**: Automatically delete objects after a specified time
 - **Transition**: Move objects to different storage tiers
 - **Version cleanup**: Delete old object versions
@@ -339,6 +343,7 @@ Lifecycle policies automate:
 ### Creating Lifecycle Rules
 
 **Using MinIO Client (mc)**:
+
 ```bash
 # Expire objects after 90 days
 mc ilm add --expiry-days 90 myminio/my-bucket
@@ -360,6 +365,7 @@ mc ilm rm --id "rule-id" myminio/my-bucket
 ```
 
 **Using Kotlin**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.*
@@ -403,6 +409,7 @@ fun setExpirationRule(
 ### Common Lifecycle Patterns
 
 **1. Log Retention (30 days)**:
+
 ```kotlin
 fun setLogRetentionPolicy(s3Client: S3Client, bucketName: String) {
     setExpirationRule(
@@ -416,6 +423,7 @@ fun setLogRetentionPolicy(s3Client: S3Client, bucketName: String) {
 ```
 
 **2. Temporary Files (7 days)**:
+
 ```kotlin
 fun setTempFilePolicy(s3Client: S3Client, bucketName: String) {
     setExpirationRule(
@@ -429,6 +437,7 @@ fun setTempFilePolicy(s3Client: S3Client, bucketName: String) {
 ```
 
 **3. Version Cleanup**:
+
 ```kotlin
 fun setVersionCleanupPolicy(
     s3Client: S3Client,
@@ -459,6 +468,7 @@ fun setVersionCleanupPolicy(
 ```
 
 **4. Multipart Upload Cleanup**:
+
 ```kotlin
 fun setMultipartCleanupPolicy(
     s3Client: S3Client,

@@ -3,8 +3,8 @@
 spring:
   websocket:
     enabled: true
-    heartbeat: 15000  # 15 seconds
-    
+    heartbeat: 15000 # 15 seconds
+
   redis:
     host: localhost
     port: 6379
@@ -22,7 +22,7 @@ grpc:
     keep-alive-time: 30s
     keep-alive-timeout: 5s
     max-concurrent-streams: 100
-    max-inbound-message-size: 4194304  # 4MB
+    max-inbound-message-size: 4194304 # 4MB
 
 # Real-Time Module Configuration
 realtime:
@@ -36,20 +36,20 @@ realtime:
     broadcast:
       capacity: 5
       duration: 1m
-  
+
   websocket:
     max-connections-per-tenant: 1000
-    connection-timeout: 300000  # 5 minutes
-    heartbeat-interval: 15000   # 15 seconds
-  
+    connection-timeout: 300000 # 5 minutes
+    heartbeat-interval: 15000 # 15 seconds
+
   sse:
     max-emitters-per-tenant: 500
-    emitter-timeout: 300000  # 5 minutes
-    reconnect-time: 5000     # 5 seconds
-  
+    emitter-timeout: 300000 # 5 minutes
+    reconnect-time: 5000 # 5 seconds
+
   grpc:
     max-streams-per-tenant: 100
-    stream-timeout: 600000   # 10 minutes
+    stream-timeout: 600000 # 10 minutes
 
 # Observability
 management:

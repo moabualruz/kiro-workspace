@@ -16,7 +16,7 @@ groups:
           summary: "Node {{ $labels.instance }} is down"
           description: "Node exporter on {{ $labels.instance }} has been down for more than 3 minutes."
           runbook_url: "https://runbooks.example.com/NodeDown"
-      
+
       - alert: HighNodeCPU
         expr: (100 - (avg by (instance) (rate(node_cpu_seconds_total{mode="idle"}[5m])) * 100)) > 80
         for: 10m
@@ -27,7 +27,7 @@ groups:
           summary: "High CPU usage on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} has CPU usage of {{ $value }}% (threshold: 80%)."
           runbook_url: "https://runbooks.example.com/HighNodeCPU"
-      
+
       - alert: HighNodeMemory
         expr: |
           (
@@ -43,7 +43,7 @@ groups:
           summary: "High memory usage on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} has memory usage of {{ $value | humanizePercentage }} (threshold: 85%)."
           runbook_url: "https://runbooks.example.com/HighNodeMemory"
-      
+
       - alert: NodeDiskSpaceLow
         expr: |
           (
@@ -57,7 +57,7 @@ groups:
           summary: "Low disk space on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} has {{ $value | humanizePercentage }} disk space remaining on {{ $labels.mountpoint }}."
           runbook_url: "https://runbooks.example.com/NodeDiskSpaceLow"
-      
+
       - alert: NodeDiskSpaceCritical
         expr: |
           (
@@ -71,7 +71,7 @@ groups:
           summary: "Critical disk space on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} has only {{ $value | humanizePercentage }} disk space remaining on {{ $labels.mountpoint }}."
           runbook_url: "https://runbooks.example.com/NodeDiskSpaceCritical"
-      
+
       - alert: HighDiskIOWait
         expr: rate(node_cpu_seconds_total{mode="iowait"}[5m]) > 0.1
         for: 10m
@@ -82,7 +82,7 @@ groups:
           summary: "High disk I/O wait on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} has high I/O wait time of {{ $value | humanizePercentage }}."
           runbook_url: "https://runbooks.example.com/HighDiskIOWait"
-      
+
       - alert: HighInodeUsage
         expr: |
           (
@@ -113,7 +113,7 @@ groups:
           summary: "High network errors on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} interface {{ $labels.device }} has {{ $value }} receive errors/sec."
           runbook_url: "https://runbooks.example.com/HighNetworkErrors"
-      
+
       - alert: HighNetworkDrops
         expr: rate(node_network_receive_drop_total[5m]) > 10
         for: 5m
@@ -124,7 +124,7 @@ groups:
           summary: "High network packet drops on {{ $labels.instance }}"
           description: "Node {{ $labels.instance }} interface {{ $labels.device }} is dropping {{ $value }} packets/sec."
           runbook_url: "https://runbooks.example.com/HighNetworkDrops"
-      
+
       - alert: HighNetworkBandwidth
         expr: |
           (
@@ -153,7 +153,7 @@ groups:
           summary: "PostgreSQL instance {{ $labels.instance }} is down"
           description: "PostgreSQL on {{ $labels.instance }} has been down for more than 2 minutes."
           runbook_url: "https://runbooks.example.com/PostgreSQLDown"
-      
+
       - alert: PostgreSQLTooManyConnections
         expr: |
           (
@@ -169,7 +169,7 @@ groups:
           summary: "PostgreSQL {{ $labels.instance }} has too many connections"
           description: "PostgreSQL on {{ $labels.instance }} is using {{ $value | humanizePercentage }} of max connections."
           runbook_url: "https://runbooks.example.com/PostgreSQLTooManyConnections"
-      
+
       - alert: PostgreSQLSlowQueries
         expr: pg_stat_activity_max_tx_duration > 300
         for: 5m
@@ -180,7 +180,7 @@ groups:
           summary: "PostgreSQL {{ $labels.instance }} has slow queries"
           description: "PostgreSQL on {{ $labels.instance }} has queries running for more than {{ $value }}s."
           runbook_url: "https://runbooks.example.com/PostgreSQLSlowQueries"
-      
+
       - alert: PostgreSQLReplicationLag
         expr: pg_replication_lag > 30
         for: 5m
@@ -191,7 +191,7 @@ groups:
           summary: "PostgreSQL replication lag on {{ $labels.instance }}"
           description: "PostgreSQL replica {{ $labels.instance }} is {{ $value }}s behind primary."
           runbook_url: "https://runbooks.example.com/PostgreSQLReplicationLag"
-      
+
       - alert: PostgreSQLDeadlocks
         expr: rate(pg_stat_database_deadlocks[5m]) > 0.1
         for: 5m
@@ -202,7 +202,7 @@ groups:
           summary: "PostgreSQL deadlocks on {{ $labels.instance }}"
           description: "PostgreSQL on {{ $labels.instance }} database {{ $labels.datname }} has {{ $value }} deadlocks/sec."
           runbook_url: "https://runbooks.example.com/PostgreSQLDeadlocks"
-      
+
       - alert: PostgreSQLHighCacheHitRatio
         expr: |
           (
@@ -232,7 +232,7 @@ groups:
           summary: "Redis instance {{ $labels.instance }} is down"
           description: "Redis on {{ $labels.instance }} has been down for more than 2 minutes."
           runbook_url: "https://runbooks.example.com/RedisDown"
-      
+
       - alert: RedisHighMemoryUsage
         expr: |
           (
@@ -248,7 +248,7 @@ groups:
           summary: "High Redis memory usage on {{ $labels.instance }}"
           description: "Redis on {{ $labels.instance }} is using {{ $value | humanizePercentage }} of max memory."
           runbook_url: "https://runbooks.example.com/RedisHighMemoryUsage"
-      
+
       - alert: RedisHighEvictionRate
         expr: rate(redis_evicted_keys_total[5m]) > 100
         for: 5m
@@ -259,7 +259,7 @@ groups:
           summary: "High Redis eviction rate on {{ $labels.instance }}"
           description: "Redis on {{ $labels.instance }} is evicting {{ $value }} keys/sec."
           runbook_url: "https://runbooks.example.com/RedisHighEvictionRate"
-      
+
       - alert: RedisReplicationBroken
         expr: redis_connected_slaves == 0
         for: 5m
@@ -285,7 +285,7 @@ groups:
           summary: "Kafka broker {{ $labels.instance }} is down"
           description: "Kafka broker {{ $labels.instance }} is not in running state."
           runbook_url: "https://runbooks.example.com/KafkaBrokerDown"
-      
+
       - alert: KafkaUnderReplicatedPartitions
         expr: kafka_server_replicamanager_underreplicatedpartitions > 0
         for: 10m
@@ -296,7 +296,7 @@ groups:
           summary: "Kafka has under-replicated partitions on {{ $labels.instance }}"
           description: "Kafka broker {{ $labels.instance }} has {{ $value }} under-replicated partitions."
           runbook_url: "https://runbooks.example.com/KafkaUnderReplicatedPartitions"
-      
+
       - alert: KafkaOfflinePartitions
         expr: kafka_controller_kafkacontroller_offlinepartitionscount > 0
         for: 5m
@@ -307,7 +307,7 @@ groups:
           summary: "Kafka has offline partitions"
           description: "Kafka cluster has {{ $value }} offline partitions."
           runbook_url: "https://runbooks.example.com/KafkaOfflinePartitions"
-      
+
       - alert: KafkaISRShrink
         expr: rate(kafka_server_replicamanager_isrshrinks_total[5m]) > 0
         for: 5m
@@ -333,7 +333,7 @@ groups:
           summary: "MinIO cluster has offline nodes"
           description: "MinIO cluster has {{ $value }} nodes offline."
           runbook_url: "https://runbooks.example.com/MinIODown"
-      
+
       - alert: MinIOHighDiskUsage
         expr: |
           (
@@ -349,7 +349,7 @@ groups:
           summary: "High MinIO disk usage"
           description: "MinIO cluster is using {{ $value | humanizePercentage }} of usable capacity."
           runbook_url: "https://runbooks.example.com/MinIOHighDiskUsage"
-      
+
       - alert: MinIOHighErrorRate
         expr: rate(minio_s3_requests_errors_total[5m]) > 10
         for: 5m
@@ -375,7 +375,7 @@ groups:
           summary: "Kubernetes node {{ $labels.node }} not ready"
           description: "Node {{ $labels.node }} has been in NotReady state for more than 5 minutes."
           runbook_url: "https://runbooks.example.com/KubernetesNodeNotReady"
-      
+
       - alert: KubernetesPodCrashLooping
         expr: rate(kube_pod_container_status_restarts_total[15m]) > 0.1
         for: 5m
@@ -386,7 +386,7 @@ groups:
           summary: "Pod {{ $labels.pod }} is crash looping"
           description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is restarting frequently."
           runbook_url: "https://runbooks.example.com/KubernetesPodCrashLooping"
-      
+
       - alert: KubernetesPodNotReady
         expr: kube_pod_status_phase{phase!~"Running|Succeeded"} > 0
         for: 10m
@@ -397,7 +397,7 @@ groups:
           summary: "Pod {{ $labels.pod }} not ready"
           description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} has been in {{ $labels.phase }} state for more than 10 minutes."
           runbook_url: "https://runbooks.example.com/KubernetesPodNotReady"
-      
+
       - alert: KubernetesDeploymentReplicasMismatch
         expr: kube_deployment_spec_replicas != kube_deployment_status_replicas_available
         for: 10m

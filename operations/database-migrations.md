@@ -679,11 +679,13 @@ V3__add_orders_table.sql
 ```
 
 **Pros:**
+
 - Clear history
 - Easy to track
 - Predictable order
 
 **Cons:**
+
 - Merge conflicts in version numbers
 - Requires coordination in teams
 
@@ -697,11 +699,13 @@ Migrations named with timestamps:
 ```
 
 **Pros:**
+
 - No merge conflicts
 - Works well with multiple developers
 - Natural ordering
 
 **Cons:**
+
 - Harder to read version numbers
 - Potential race conditions
 
@@ -1092,6 +1096,7 @@ else:
 ### PostgreSQL
 
 **Advantages:**
+
 - CONCURRENT index creation
 - Transactional DDL
 - Rich data types
@@ -1113,6 +1118,7 @@ CHECK (email ~* '^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}$');
 ### MySQL
 
 **Considerations:**
+
 - No transactional DDL
 - Online DDL available in 5.6+
 - Use ALGORITHM and LOCK clauses
@@ -1132,6 +1138,7 @@ CREATE INDEX idx_users_email ON users(email) ALGORITHM=INPLACE, LOCK=NONE;
 ### SQL Server
 
 **Considerations:**
+
 - Use online index operations
 - Consider table partitioning for large tables
 
@@ -1232,6 +1239,7 @@ V3__fix.sql
 ### Common Issues
 
 **Migration fails midway:**
+
 ```bash
 # Check migration status
 alembic current
@@ -1241,18 +1249,21 @@ alembic upgrade head
 ```
 
 **Dirty database state:**
+
 ```bash
 # Mark migration as complete manually (use with caution)
 alembic stamp head
 ```
 
 **Merge conflicts in migrations:**
+
 ```bash
 # Create merge migration
 alembic merge -m "merge heads" head1 head2
 ```
 
 **Performance issues:**
+
 ```sql
 -- Add index concurrently
 CREATE INDEX CONCURRENTLY idx_name ON table(column);
@@ -1262,6 +1273,7 @@ CREATE INDEX CONCURRENTLY idx_name ON table(column);
 ```
 
 **Rollback not working:**
+
 - Ensure down migration is properly written
 - Check for data dependencies
 - May need manual intervention for data migrations

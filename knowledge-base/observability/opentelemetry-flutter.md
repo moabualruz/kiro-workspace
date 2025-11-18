@@ -92,6 +92,7 @@ Future<void> main() async {
 #### Automatic Transaction Tracking
 
 Sentry automatically tracks:
+
 - **App Start**: Cold and warm start times
 - **Navigation**: Route changes
 - **HTTP Requests**: When using Sentry's HTTP client
@@ -222,6 +223,7 @@ class TracePropagationInterceptor extends Interceptor {
 #### Automatic Error Capture
 
 Sentry automatically captures:
+
 - Unhandled exceptions
 - Flutter framework errors
 - Platform-specific crashes

@@ -15,7 +15,7 @@
     state: directory
     owner: loki
     group: loki
-    mode: '0755'
+    mode: "0755"
   loop:
     - /etc/loki
     - /var/lib/loki
@@ -45,7 +45,7 @@
     path: /usr/local/bin/loki
     owner: loki
     group: loki
-    mode: '0755'
+    mode: "0755"
   tags: install
 
 - name: Copy Loki configuration
@@ -54,7 +54,7 @@
     dest: /etc/loki/loki-config.yml
     owner: loki
     group: loki
-    mode: '0644'
+    mode: "0644"
   notify: restart loki
   tags: config
 
@@ -62,7 +62,7 @@
   ansible.builtin.template:
     src: loki.service.j2
     dest: /etc/systemd/system/loki.service
-    mode: '0644'
+    mode: "0644"
   notify: restart loki
   tags: service
 

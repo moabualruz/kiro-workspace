@@ -13,6 +13,7 @@ GET /api/themes/active
 Returns the currently active theme for the tenant.
 
 **Response:**
+
 ```json
 {
   "id": "theme-uuid",
@@ -52,11 +53,13 @@ GET /api/themes
 Returns all available themes for the tenant.
 
 **Query Parameters:**
+
 - `status`: Filter by status (active, draft, archived)
 - `limit`: Number of results (default: 20)
 - `offset`: Pagination offset (default: 0)
 
 **Response:**
+
 ```json
 {
   "data": [
@@ -90,6 +93,7 @@ GET /api/themes/{themeId}
 Returns a specific theme.
 
 **Response:**
+
 ```json
 {
   "id": "theme-uuid",
@@ -112,6 +116,7 @@ POST /api/themes
 Creates a new theme for the tenant.
 
 **Request Body:**
+
 ```json
 {
   "name": "Acme Corp Theme - Dark",
@@ -136,6 +141,7 @@ Creates a new theme for the tenant.
 ```
 
 **Response:** (201 Created)
+
 ```json
 {
   "id": "theme-uuid",
@@ -159,6 +165,7 @@ PUT /api/themes/{themeId}
 Updates an existing theme.
 
 **Request Body:**
+
 ```json
 {
   "name": "Acme Corp Theme - Dark v2",
@@ -169,6 +176,7 @@ Updates an existing theme.
 ```
 
 **Response:**
+
 ```json
 {
   "id": "theme-uuid",
@@ -187,6 +195,7 @@ POST /api/themes/{themeId}/activate
 Sets a theme as the active theme for the tenant.
 
 **Response:**
+
 ```json
 {
   "id": "theme-uuid",
@@ -204,6 +213,7 @@ POST /api/themes/{themeId}/publish
 Publishes a draft theme, making it available for activation.
 
 **Response:**
+
 ```json
 {
   "id": "theme-uuid",
@@ -231,6 +241,7 @@ GET /api/themes/{themeId}/versions
 Returns all versions of a theme.
 
 **Response:**
+
 ```json
 {
   "data": [
@@ -259,6 +270,7 @@ POST /api/themes/{themeId}/rollback
 Rolls back to a previous version of a theme.
 
 **Request Body:**
+
 ```json
 {
   "version": "0.9.0"
@@ -266,6 +278,7 @@ Rolls back to a previous version of a theme.
 ```
 
 **Response:**
+
 ```json
 {
   "id": "theme-uuid",
@@ -380,6 +393,7 @@ Theme API endpoints are rate limited:
 - **Public Endpoints**: 10 requests per minute
 
 Rate limit headers:
+
 ```
 X-RateLimit-Limit: 100
 X-RateLimit-Remaining: 95
@@ -403,6 +417,7 @@ Theme changes trigger webhooks:
 ```
 
 Webhook events:
+
 - `theme.created`
 - `theme.updated`
 - `theme.published`

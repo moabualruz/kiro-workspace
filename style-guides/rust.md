@@ -183,6 +183,7 @@ pub mod interfaces {
 ### Import Organization
 
 Group imports in this order:
+
 1. Standard library
 2. External crates
 3. Internal modules (absolute paths)
@@ -1197,4 +1198,3 @@ while let Some(item) = iterator.next() {
 - Use clippy for code quality
 - Document public APIs with doc comments
 - Follow framework-specific patterns (Axum, Actix)
-

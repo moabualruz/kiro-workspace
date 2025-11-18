@@ -19,6 +19,7 @@ Before writing requirements, you must first understand the problem space through
 ### 1.1 Define the Core Problem
 
 **Questions to Answer**:
+
 - What problem are we trying to solve?
 - Who experiences this problem?
 - When does this problem occur?
@@ -26,6 +27,7 @@ Before writing requirements, you must first understand the problem space through
 - What happens if we don't solve it?
 
 **Example**:
+
 ```
 Idea: "We need user authentication"
 
@@ -40,6 +42,7 @@ Problem Space Analysis:
 ### 1.2 Identify Stakeholders
 
 **Stakeholder Categories**:
+
 1. **Primary Users**: Who will directly use the feature?
 2. **Secondary Users**: Who will be indirectly affected?
 3. **Business Stakeholders**: Who has business interest?
@@ -47,6 +50,7 @@ Problem Space Analysis:
 5. **Compliance Stakeholders**: Who ensures regulatory compliance?
 
 **For Each Stakeholder, Document**:
+
 - Role and responsibilities
 - Goals and objectives
 - Pain points and frustrations
@@ -54,6 +58,7 @@ Problem Space Analysis:
 - Constraints and limitations
 
 **Example**:
+
 ```
 Feature: User Authentication
 
@@ -76,10 +81,10 @@ Technical Stakeholders:
 - Security team (audit implementation)
 ```
 
-
 ### 1.3 Analyze the Domain
 
 **Domain Analysis Questions**:
+
 - What industry/domain are we in?
 - What are the standard practices in this domain?
 - What terminology is used in this domain?
@@ -87,6 +92,7 @@ Technical Stakeholders:
 - What are common patterns in this domain?
 
 **Research Activities**:
+
 1. **Industry Research**
    - Read industry publications
    - Study competitor solutions
@@ -106,6 +112,7 @@ Technical Stakeholders:
    - Learn from best practices
 
 **Example**:
+
 ```
 Domain: E-Commerce Authentication
 
@@ -140,6 +147,7 @@ Domain Vocabulary:
 **Purpose**: Gather detailed information from stakeholders
 
 **Best Practices**:
+
 - Prepare questions in advance
 - Ask open-ended questions
 - Listen more than you talk
@@ -149,24 +157,28 @@ Domain Vocabulary:
 **Question Framework**:
 
 **Current State Questions**:
+
 - How do you currently handle [process]?
 - What tools do you use today?
 - What works well in the current system?
 - What frustrates you about the current approach?
 
 **Future State Questions**:
+
 - What would an ideal solution look like?
 - What must the system do?
 - What should the system do?
 - What could the system do?
 
 **Constraint Questions**:
+
 - What are the technical constraints?
 - What are the budget constraints?
 - What are the timeline constraints?
 - What are the regulatory constraints?
 
 **Example Interview**:
+
 ```
 Interviewing: Product Manager
 
@@ -189,12 +201,12 @@ Q: What are the constraints?
 A: Must launch in 3 months, budget for standard solutions only, must work on mobile.
 ```
 
-
 ### 2.2 Document Analysis
 
 **Purpose**: Learn from existing documentation
 
 **Documents to Review**:
+
 - Business requirements documents
 - Existing system documentation
 - User manuals and guides
@@ -204,6 +216,7 @@ A: Must launch in 3 months, budget for standard solutions only, must work on mob
 - Industry standards and regulations
 
 **What to Extract**:
+
 - Explicit requirements (stated directly)
 - Implicit requirements (implied but not stated)
 - Constraints and limitations
@@ -211,6 +224,7 @@ A: Must launch in 3 months, budget for standard solutions only, must work on mob
 - Common issues and pain points
 
 **Example**:
+
 ```
 Analyzing: Support Tickets
 
@@ -229,6 +243,7 @@ Implication: Must use industry-standard encryption (bcrypt)
 **Purpose**: Understand actual user behavior
 
 **Techniques**:
+
 1. **User Observation**
    - Watch users perform tasks
    - Note pain points and workarounds
@@ -250,6 +265,7 @@ Implication: Must use industry-standard encryption (bcrypt)
    - Learn from competitor mistakes
 
 **Example**:
+
 ```
 Observing: User trying to access account
 
@@ -273,6 +289,7 @@ Insights:
 **Purpose**: Generate ideas collaboratively
 
 **Workshop Structure**:
+
 1. **Problem Definition** (15 min)
    - Present the problem
    - Align on goals
@@ -300,6 +317,7 @@ Insights:
    - Schedule next steps
 
 **Example Output**:
+
 ```
 Workshop: Authentication Features
 
@@ -320,7 +338,6 @@ Could-Have (P2):
 - Passwordless login (magic links)
 ```
 
-
 ## Step 3: Competitive and Market Analysis
 
 ### 3.1 Competitive Analysis Framework
@@ -328,6 +345,7 @@ Could-Have (P2):
 **Purpose**: Learn from existing solutions to inform your requirements
 
 **Why It Matters**:
+
 - Avoid reinventing the wheel
 - Learn from others' mistakes
 - Identify market expectations
@@ -340,26 +358,31 @@ Could-Have (P2):
 **Categories of Competitors**:
 
 **1. Direct Competitors**
+
 - Same problem, same market
 - Direct feature overlap
 - Same target users
 
 **2. Indirect Competitors**
+
 - Similar problem, different approach
 - Partial feature overlap
 - Adjacent markets
 
 **3. Open-Source Alternatives**
+
 - Free/open solutions
 - Community-driven
 - Often well-documented
 
 **4. Legacy/Incumbent Solutions**
+
 - Established players
 - Large market share
 - May be outdated
 
 **Example**:
+
 ```
 Feature: User Authentication
 
@@ -404,6 +427,7 @@ Legacy Solutions:
 | Community | Large | Large | Medium | Large | Important |
 
 **Analysis**:
+
 - Auth0/Firebase: Feature-rich but expensive and not self-hosted
 - Keycloak: Good balance, open-source, but complex setup
 - Passport.js: Maximum flexibility, requires more development
@@ -414,36 +438,42 @@ Legacy Solutions:
 **For Each Major Competitor, Document**:
 
 **1. Strengths**
+
 - What do they do well?
 - What features are innovative?
 - What do users love?
 - What is their competitive advantage?
 
 **2. Weaknesses**
+
 - What do they do poorly?
 - What features are missing?
 - What do users complain about?
 - What are their limitations?
 
 **3. User Experience**
+
 - How easy is onboarding?
 - How intuitive is the interface?
 - How good is the documentation?
 - How responsive is support?
 
 **4. Technical Implementation**
+
 - What technologies do they use?
 - How is it architected?
 - What are the performance characteristics?
 - How do they handle edge cases?
 
 **5. Pricing and Business Model**
+
 - How do they charge?
 - What are the pricing tiers?
 - What's included in free tier?
 - What are the hidden costs?
 
 **Example Deep Dive**:
+
 ```
 Competitor: Auth0
 
@@ -491,6 +521,7 @@ Lessons for Our Requirements:
 #### 3.1.4 Open-Source Investigation
 
 **Why Open-Source Matters**:
+
 - See actual implementation code
 - Learn architectural patterns
 - Understand edge case handling
@@ -501,6 +532,7 @@ Lessons for Our Requirements:
 **How to Investigate**:
 
 **1. Find Relevant Projects**
+
 ```
 Search on:
 - GitHub (code search, trending)
@@ -511,6 +543,7 @@ Search on:
 ```
 
 **2. Evaluate Project Quality**
+
 ```
 Check:
 - Stars/Forks (popularity)
@@ -524,6 +557,7 @@ Check:
 ```
 
 **3. Study the Code**
+
 ```
 Look for:
 - Architecture patterns
@@ -536,6 +570,7 @@ Look for:
 ```
 
 **4. Read Issues and Discussions**
+
 ```
 Learn from:
 - Common problems users face
@@ -546,6 +581,7 @@ Learn from:
 ```
 
 **Example Open-Source Analysis**:
+
 ```
 Project: Passport.js (Node.js authentication)
 
@@ -590,6 +626,7 @@ Lessons Learned:
 **What to Analyze**:
 
 **1. User Flows**
+
 ```
 For each major feature:
 - Map the complete user journey
@@ -600,6 +637,7 @@ For each major feature:
 ```
 
 **Example: Password Reset Flow**
+
 ```
 Auth0 Flow:
 1. User clicks "Forgot Password"
@@ -632,6 +670,7 @@ Edge Cases Handled:
 ```
 
 **2. Data Models**
+
 ```
 Reverse engineer:
 - What data is stored?
@@ -642,6 +681,7 @@ Reverse engineer:
 ```
 
 **3. Business Logic**
+
 ```
 Understand:
 - Validation rules
@@ -652,6 +692,7 @@ Understand:
 ```
 
 **4. Error Handling**
+
 ```
 Document:
 - What errors can occur?
@@ -662,6 +703,7 @@ Document:
 ```
 
 **5. Security Measures**
+
 ```
 Identify:
 - Authentication mechanisms
@@ -677,6 +719,7 @@ Identify:
 **Understand User Expectations**:
 
 **1. Table Stakes Features**
+
 ```
 Features users expect as standard:
 - Email/password authentication
@@ -687,6 +730,7 @@ Features users expect as standard:
 ```
 
 **2. Competitive Features**
+
 ```
 Features that differentiate:
 - Social login
@@ -697,6 +741,7 @@ Features that differentiate:
 ```
 
 **3. Emerging Trends**
+
 ```
 New expectations forming:
 - Passkeys (WebAuthn)
@@ -706,6 +751,7 @@ New expectations forming:
 ```
 
 **4. User Experience Standards**
+
 ```
 UX expectations:
 - One-click social login
@@ -720,30 +766,35 @@ UX expectations:
 **Research Areas**:
 
 **1. Existing Solutions**
+
 - What solutions already exist?
 - What are their strengths and weaknesses?
 - What can we learn from them?
 - What should we avoid?
 
 **2. Technology Options**
+
 - What technologies are available?
 - What are the trade-offs?
 - What is the learning curve?
 - What is the community support?
 
 **3. Integration Points**
+
 - What systems must we integrate with?
 - What APIs are available?
 - What are the integration constraints?
 - What are the data formats?
 
 **4. Security and Compliance**
+
 - What security standards apply?
 - What compliance requirements exist?
 - What are the audit requirements?
 - What are the data protection needs?
 
 **Example Research**:
+
 ```
 Technical Research: Authentication
 
@@ -775,6 +826,7 @@ Compliance:
 **Identify Constraints**:
 
 **1. Technical Constraints**
+
 - Platform limitations
 - Technology stack restrictions
 - Performance requirements
@@ -782,6 +834,7 @@ Compliance:
 - Integration requirements
 
 **2. Business Constraints**
+
 - Budget limitations
 - Timeline requirements
 - Resource availability
@@ -789,6 +842,7 @@ Compliance:
 - Competitive pressure
 
 **3. Regulatory Constraints**
+
 - Legal requirements
 - Industry standards
 - Compliance mandates
@@ -796,6 +850,7 @@ Compliance:
 - Accessibility requirements
 
 **4. User Constraints**
+
 - User technical literacy
 - Device capabilities
 - Network conditions
@@ -803,6 +858,7 @@ Compliance:
 - Cultural considerations
 
 **Example**:
+
 ```
 Constraints: Authentication System
 
@@ -831,24 +887,26 @@ User:
 - Global user base (multiple languages)
 ```
 
-
 ### 3.3 Risk Analysis
 
 **Identify Risks**:
 
 **1. Technical Risks**
+
 - Technology may not scale
 - Integration may be complex
 - Performance may be inadequate
 - Security vulnerabilities
 
 **2. Business Risks**
+
 - Budget overruns
 - Timeline delays
 - Resource unavailability
 - Market changes
 
 **3. User Risks**
+
 - Poor user adoption
 - Usability issues
 - Accessibility problems
@@ -918,30 +976,35 @@ User:
 **MoSCoW Method**:
 
 **Must Have (M)**:
+
 - Critical for launch
 - Legal/regulatory requirements
 - Core functionality
 - Without these, solution fails
 
 **Should Have (S)**:
+
 - Important but not critical
 - Significant value
 - Can be delayed if needed
 - Workarounds exist
 
 **Could Have (C)**:
+
 - Nice to have
 - Small value add
 - Easy to implement
 - Low priority
 
 **Won't Have (W)**:
+
 - Out of scope
 - Future consideration
 - Not valuable enough
 - Too complex/expensive
 
 **Example**:
+
 ```
 Authentication Feature Prioritization
 
@@ -973,7 +1036,6 @@ Won't Have (this release):
 - Custom OAuth provider
 ```
 
-
 ## Step 5: Transform to Requirements
 
 ### 5.1 From Findings to User Stories
@@ -983,6 +1045,7 @@ Won't Have (this release):
 **Finding** → **User Story** → **Acceptance Criteria**
 
 **Example 1**:
+
 ```
 Finding: Users forget passwords frequently (from support tickets)
 
@@ -1000,6 +1063,7 @@ Acceptance Criteria:
 ```
 
 **Example 2**:
+
 ```
 Finding: Security requirement for password storage (from compliance research)
 
@@ -1021,6 +1085,7 @@ Acceptance Criteria:
 **Purpose**: Define all domain terms used in requirements
 
 **Format**:
+
 ```markdown
 ## Glossary
 
@@ -1041,30 +1106,35 @@ Acceptance Criteria:
 **Validation Checklist**:
 
 **Completeness**:
+
 - [ ] All stakeholder needs addressed?
 - [ ] All constraints documented?
 - [ ] All risks mitigated?
 - [ ] All edge cases considered?
 
 **Consistency**:
+
 - [ ] No contradictions between requirements?
 - [ ] Terminology used consistently?
 - [ ] Priorities aligned?
 - [ ] Dependencies clear?
 
 **Feasibility**:
+
 - [ ] Technically achievable?
 - [ ] Within budget?
 - [ ] Within timeline?
 - [ ] Resources available?
 
 **Testability**:
+
 - [ ] Can each requirement be tested?
 - [ ] Success criteria measurable?
 - [ ] Acceptance criteria clear?
 - [ ] Test scenarios identifiable?
 
 **Traceability**:
+
 - [ ] Each requirement traces to business need?
 - [ ] Each requirement has unique ID?
 - [ ] Dependencies documented?
@@ -1116,7 +1186,6 @@ Acceptance Criteria:
   - [ ] Success criteria defined
   - [ ] Glossary created
 
-
 ## Common Pitfalls
 
 ### 1. Jumping to Solutions
@@ -1124,6 +1193,7 @@ Acceptance Criteria:
 **Problem**: Defining solutions instead of problems
 
 **Example**:
+
 - ❌ "We need a React login form"
 - ✅ "Users need to securely access their accounts"
 
@@ -1134,6 +1204,7 @@ Acceptance Criteria:
 **Problem**: Assuming everyone understands domain terms
 
 **Example**:
+
 - ❌ "Implement OAuth flow"
 - ✅ "Implement OAuth 2.0 authorization flow (see Glossary)"
 
@@ -1144,6 +1215,7 @@ Acceptance Criteria:
 **Problem**: Not involving all affected parties
 
 **Example**:
+
 - Missing legal team → compliance issues discovered late
 - Missing support team → unusable password reset flow
 
@@ -1154,6 +1226,7 @@ Acceptance Criteria:
 **Problem**: Writing requirements without understanding domain
 
 **Example**:
+
 - Inventing custom authentication instead of using standards
 - Missing regulatory requirements (GDPR, CCPA)
 
@@ -1164,6 +1237,7 @@ Acceptance Criteria:
 **Problem**: Requirements that can't be tested or measured
 
 **Example**:
+
 - ❌ "System should be secure"
 - ✅ "THE System SHALL hash passwords using bcrypt with cost factor 12"
 
@@ -1353,6 +1427,7 @@ Acceptance Criteria:
 ### User Flow: [Feature Name]
 
 **Happy Path**:
+
 ```
 1. [Step 1]
 2. [Step 2]
@@ -1361,6 +1436,7 @@ Acceptance Criteria:
 ```
 
 **Error Paths**:
+
 ```
 Error 1: [Condition]
 - Handling: [How handled]
@@ -1374,12 +1450,14 @@ Error 2: [Condition]
 ```
 
 **Edge Cases**:
+
 ```
 1. [Edge case]: [How handled]
 2. [Edge case]: [How handled]
 ```
 
 ### Data Model
+
 ```
 [Entity]:
 - Field 1: [Type] - [Constraints]
@@ -1388,32 +1466,29 @@ Error 2: [Condition]
 ```
 
 ### Business Rules
-1. [Rule 1]: [Description]
-2. [Rule 2]: [Description]
 
 ### Security Measures
-- [Measure 1]: [Implementation]
-- [Measure 2]: [Implementation]
 
 ---
 
 ## Market Expectations
 
 ### Table Stakes (Must Have)
+
 - [Feature 1]: Expected by 100% of users
 - [Feature 2]: Expected by 100% of users
 
 ### Competitive (Should Have)
+
 - [Feature 1]: Offered by 80% of competitors
 - [Feature 2]: Offered by 60% of competitors
 
 ### Differentiators (Could Have)
+
 - [Feature 1]: Offered by 20% of competitors
 - [Feature 2]: Emerging trend
 
 ### UX Standards
-- [Standard 1]: [Description]
-- [Standard 2]: [Description]
 
 ---
 
@@ -1432,6 +1507,7 @@ Error 2: [Condition]
 #### Competitor A: [Name]
 
 **Edge 1: [Specific Advantage]**
+
 - **What they have**: [Description]
 - **Why it's powerful**: [Impact on users/market]
 - **Evidence**: [Metrics, reviews, market data]
@@ -1444,6 +1520,7 @@ Error 2: [Condition]
 - **Requirements impact**: [What requirements this creates]
 
 **Edge 2: [Specific Advantage]**
+
 - **What they have**: [Description]
 - **Why it's powerful**: [Impact]
 - **Evidence**: [Source]
@@ -1456,6 +1533,7 @@ Error 2: [Condition]
 #### Competitor B: [Name]
 
 **Edge 1: [Specific Advantage]**
+
 - [Same structure as above]
 
 ### Our Edges Over Them
@@ -1470,32 +1548,38 @@ Error 2: [Condition]
 #### Our Edge 1: [Specific Advantage]
 
 **What we have/will have**:
+
 - [Description of our capability]
 - [Why we can do this]
 - [Technical/business reason for advantage]
 
 **Who lacks it**:
+
 - Competitor A: [Why they don't have it]
 - Competitor B: [Why they don't have it]
 - Competitor C: [Why they don't have it]
 
 **Value to users**:
+
 - Primary benefit: [Main value]
 - Secondary benefits: [Additional value]
 - Target users: [Who cares most]
 - Quantified impact: [Metrics if possible]
 
 **Evidence of demand**:
+
 - User requests: [From competitor reviews/forums]
 - Market research: [Data]
 - Industry trends: [Trends supporting this]
 
 **How to leverage**:
+
 - Marketing message: [How to communicate]
 - Feature priority: [Must/Should/Could]
 - Requirements: [Specific requirements to capture this]
 
 **Sustainability**:
+
 - Can competitors copy?: [Yes/No and timeline]
 - Our moat: [Why we can maintain advantage]
 - Evolution plan: [How to stay ahead]
@@ -1503,15 +1587,19 @@ Error 2: [Condition]
 #### Our Edge 2: [Specific Advantage]
 
 **What we have/will have**:
+
 - [Description]
 
 **Who lacks it**:
+
 - [Analysis]
 
 **Value to users**:
+
 - [Benefits]
 
 **How to leverage**:
+
 - [Strategy]
 
 ### Competitive Positioning Matrix
@@ -1531,6 +1619,7 @@ Low Cost ----------------------------- High Cost
 ```
 
 **Our Position**:
+
 - **Target**: [Where we want to be]
 - **Differentiation**: [How we're different]
 - **Rationale**: [Why this position]
@@ -1567,6 +1656,7 @@ Low Cost ----------------------------- High Cost
 ### Gap Analysis
 
 ### What Competitors Do Well (Learn From)
+
 1. [Capability 1]
    - Who does it: [Competitors]
    - Why it matters: [Impact]
@@ -1574,6 +1664,7 @@ Low Cost ----------------------------- High Cost
    - Requirements: [What to add]
 
 ### What Competitors Miss (Opportunity)
+
 1. [Gap 1]
    - Evidence: [User complaints, missing features]
    - Opportunity: [How we can fill]
@@ -1582,6 +1673,7 @@ Low Cost ----------------------------- High Cost
    - Requirements: [What to add]
 
 ### What We'll Do Better (Differentiation)
+
 1. [Differentiator 1]
    - Competitor approach: [How they do it]
    - Our approach: [How we'll do it better]
@@ -1594,21 +1686,25 @@ Low Cost ----------------------------- High Cost
 ## Recommendations
 
 ### Must Adopt
+
 1. [Practice/Feature 1]
    - Reason: [Why]
    - Source: [Who does this well]
 
 ### Should Consider
+
 1. [Practice/Feature 1]
    - Reason: [Why]
    - Trade-offs: [Considerations]
 
 ### Should Avoid
+
 1. [Practice/Feature 1]
    - Reason: [Why]
    - Evidence: [What went wrong]
 
 ### Innovation Opportunities
+
 1. [Opportunity 1]
    - Gap: [What's missing]
    - Approach: [How to address]
@@ -1625,9 +1721,10 @@ Low Cost ----------------------------- High Cost
 **Auth0's Edges**:
 
 **Edge 1: Instant Setup (< 1 hour)**
+
 - **What they have**: Pre-built UI components, SDKs for all platforms, one-click integrations
 - **Why it's powerful**: Developers can launch in hours vs. weeks
-- **Evidence**: 
+- **Evidence**:
   - "Setup took 30 minutes" - 500+ reviews
   - Market leader with 10M+ developers
   - 99.99% uptime SLA
@@ -1643,6 +1740,7 @@ Low Cost ----------------------------- High Cost
   - Should: CLI tool for quick setup
 
 **Edge 2: Enterprise Features (SSO, SAML, LDAP)**
+
 - **What they have**: Full enterprise identity integration
 - **Why it's powerful**: Required for enterprise sales
 - **Evidence**: 50% of enterprise deals require SSO
@@ -1657,6 +1755,7 @@ Low Cost ----------------------------- High Cost
   - Must (v2.0): Enterprise features roadmap
 
 **Firebase's Edge: Mobile-First Experience**
+
 - **What they have**: Native mobile SDKs, offline support, real-time sync
 - **Why it's powerful**: Best mobile developer experience
 - **Evidence**: #1 choice for mobile apps (40% market share)
@@ -1676,6 +1775,7 @@ Low Cost ----------------------------- High Cost
 **Edge 1: Full Self-Hosting + Customization**
 
 **What we have/will have**:
+
 - Complete source code access
 - Self-hosted deployment option
 - Full UI customization
@@ -1683,22 +1783,26 @@ Low Cost ----------------------------- High Cost
 - Data sovereignty
 
 **Who lacks it**:
+
 - Auth0: Cloud-only, limited customization
 - Firebase: Cloud-only, Google ecosystem lock-in
 - Okta: Cloud-only, expensive
 
 **Value to users**:
+
 - Primary: Data stays in their infrastructure (compliance)
 - Secondary: No per-user pricing (cost savings at scale)
 - Target users: Regulated industries, privacy-conscious, cost-sensitive
 - Quantified impact: Save $50k/year at 10k users vs. Auth0
 
 **Evidence of demand**:
+
 - "Need self-hosted auth" - 200+ GitHub issues on Auth0 alternatives
 - GDPR/HIPAA requirements driving self-hosting
 - 30% of developers prefer self-hosted (Stack Overflow survey)
 
 **How to leverage**:
+
 - Marketing: "Your auth, your infrastructure, your control"
 - Feature priority: Must Have (MVP)
 - Requirements:
@@ -1708,6 +1812,7 @@ Low Cost ----------------------------- High Cost
   - Should: One-click cloud deployment option
 
 **Sustainability**:
+
 - Can competitors copy?: Auth0 unlikely (business model conflict)
 - Our moat: Open-source community, self-hosting expertise
 - Evolution: Add managed hosting option for revenue
@@ -1715,28 +1820,33 @@ Low Cost ----------------------------- High Cost
 **Edge 2: Transparent, Predictable Pricing**
 
 **What we have/will have**:
+
 - Open-source (free)
 - Optional managed hosting (flat rate)
 - No per-user fees
 - No surprise costs
 
 **Who lacks it**:
+
 - Auth0: Complex pricing, expensive at scale
 - Okta: Enterprise pricing (opaque)
 - Firebase: Usage-based (unpredictable)
 
 **Value to users**:
+
 - Primary: Predictable costs (budget planning)
 - Secondary: No penalty for growth
 - Target: Startups, scale-ups, cost-conscious enterprises
 - Quantified: 10x cheaper at 100k users
 
 **Evidence of demand**:
+
 - "Auth0 pricing killed us" - common complaint
 - #1 reason for switching from Auth0 (per reviews)
 - Pricing transparency = #2 buying factor (Gartner)
 
 **How to leverage**:
+
 - Marketing: "Authentication that doesn't punish success"
 - Pricing page: Show cost comparison calculator
 - Requirements:
@@ -1745,6 +1855,7 @@ Low Cost ----------------------------- High Cost
   - Must: Public, transparent pricing
 
 **Sustainability**:
+
 - Can competitors copy?: Unlikely (revenue model)
 - Our moat: Open-source + optional services model
 - Evolution: Add premium support, consulting
@@ -1752,6 +1863,7 @@ Low Cost ----------------------------- High Cost
 **Edge 3: Developer-First Experience**
 
 **What we have/will have**:
+
 - Built by developers, for developers
 - Excellent documentation
 - Active community support
@@ -1759,22 +1871,26 @@ Low Cost ----------------------------- High Cost
 - Open roadmap
 
 **Who lacks it**:
+
 - Auth0: Corporate, slower iteration
 - Okta: Enterprise-focused, complex
 - Firebase: Google ecosystem, limited flexibility
 
 **Value to users**:
+
 - Primary: Faster problem resolution
 - Secondary: Influence product direction
 - Target: Developer-led organizations
 - Quantified: 50% faster issue resolution
 
 **Evidence of demand**:
+
 - Developer experience = #1 tool selection factor
 - "Auth0 support is slow" - common complaint
 - Community-driven projects growing faster
 
 **How to leverage**:
+
 - Marketing: "Built with developers, not just for them"
 - Community: Active Discord, GitHub discussions
 - Requirements:
@@ -1784,6 +1900,7 @@ Low Cost ----------------------------- High Cost
   - Should: Contribution guidelines
 
 **Sustainability**:
+
 - Can competitors copy?: Hard to change culture
 - Our moat: Community, open-source ethos
 - Evolution: Developer advocacy program
@@ -1813,17 +1930,20 @@ Low Cost ----------------------------- High Cost
 ### Feature Strategy
 
 **Must Match (Parity)**:
+
 - Email/password auth - All competitors have it - MVP
 - Password reset - All competitors have it - MVP
 - Social login - 90% have it - MVP
 - 2FA - 80% have it - v1.1
 
 **Should Differentiate**:
+
 - Self-hosting - Only Keycloak has it - Our version easier - MVP
 - Customization - Limited in competitors - Full control - MVP
 - Pricing - Transparent vs. complex - Clear advantage - MVP
 
 **Must Innovate**:
+
 - Developer experience - Better docs, faster support - MVP
 - Privacy-first - No tracking, full data control - MVP
 - Community-driven - Public roadmap, open governance - MVP
@@ -1833,6 +1953,7 @@ Low Cost ----------------------------- High Cost
 **From Competitive Analysis**:
 
 **Must Have (to compete)**:
+
 - Email/password authentication
 - Password reset via email
 - Social login (Google, GitHub)
@@ -1841,6 +1962,7 @@ Low Cost ----------------------------- High Cost
 - Transparent pricing
 
 **Should Have (to differentiate)**:
+
 - Full UI customization
 - No per-user limits
 - Active community support
@@ -1848,12 +1970,14 @@ Low Cost ----------------------------- High Cost
 - Privacy-first defaults
 
 **Could Have (to innovate)**:
+
 - Developer CLI tool
 - Migration tools from Auth0/Firebase
 - Cost comparison calculator
 - Community plugins system
 
 **Won't Have (v1.0)**:
+
 - Enterprise SSO/SAML
 - LDAP integration
 - Hardware token support
@@ -1864,24 +1988,18 @@ Low Cost ----------------------------- High Cost
 ## References
 
 ### Competitor Websites
-- [Competitor 1]: [URL]
-- [Competitor 2]: [URL]
 
 ### Open-Source Repositories
+
 - [Project 1]: [GitHub URL]
 - [Project 2]: [GitHub URL]
 
 ### User Reviews
-- [Review site 1]: [URL]
-- [Review site 2]: [URL]
 
 ### Technical Documentation
-- [Doc 1]: [URL]
-- [Doc 2]: [URL]
 
 ### Industry Reports
-- [Report 1]: [URL]
-- [Report 2]: [URL]
+
 ```
 
 ---

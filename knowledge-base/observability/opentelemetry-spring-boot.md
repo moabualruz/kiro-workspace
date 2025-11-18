@@ -98,6 +98,7 @@ management:
 ### Environment-Specific Configuration
 
 **Development (`application-local.yml`)**:
+
 ```yaml
 otel:
   traces:
@@ -108,6 +109,7 @@ otel:
 ```
 
 **Production (`application-prod.yml`)**:
+
 ```yaml
 otel:
   traces:
@@ -489,11 +491,13 @@ otel:
 ### Traces Not Appearing
 
 1. **Check OTLP endpoint connectivity**:
+
 ```bash
 curl -v http://localhost:4318/v1/traces
 ```
 
 2. **Enable debug logging**:
+
 ```yaml
 logging:
   level:

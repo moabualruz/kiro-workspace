@@ -4,13 +4,13 @@ version: 1.0.0+1
 publish_to: none
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
-  flutter: '>=3.24.0'
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  
+
   # Core packages
   api_client:
     path: ../../packages/core/api_client
@@ -18,13 +18,13 @@ dependencies:
     path: ../../packages/core/auth
   ui_kit:
     path: ../../packages/core/ui_kit
-  
+
   # State management
   flutter_riverpod: ^2.6.1
-  
+
   # Logging
   logger: ^2.4.0
-  
+
   # Observability
   sentry_flutter: ^8.9.0
 

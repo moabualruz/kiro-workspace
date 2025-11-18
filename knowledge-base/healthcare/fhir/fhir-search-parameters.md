@@ -11,6 +11,7 @@ GET [base]/[resourceType]?[parameter]=[value]
 ```
 
 Example:
+
 ```http
 GET /fhir/Patient?family=Smith&birthdate=ge1980-01-01
 ```
@@ -130,6 +131,7 @@ GET /fhir/Patient?address=main street
 ```
 
 Modifiers:
+
 - `:exact` - Exact match (case-sensitive)
 - `:contains` - Contains substring
 
@@ -154,6 +156,7 @@ GET /fhir/Patient?identifier=http://hospital.org/patients|
 ```
 
 Modifiers:
+
 - `:text` - Search in display text
 - `:not` - Negation
 - `:above` - Hierarchical search (includes descendants)
@@ -173,6 +176,7 @@ GET /fhir/Observation?value-quantity=5.4
 ```
 
 Prefixes:
+
 - `eq` - Equal (default)
 - `ne` - Not equal
 - `gt` - Greater than

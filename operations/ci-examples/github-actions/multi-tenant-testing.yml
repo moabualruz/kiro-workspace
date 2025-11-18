@@ -5,19 +5,19 @@ name: Multi-Tenant Testing
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 env:
-  JAVA_VERSION: '21'
+  JAVA_VERSION: "21"
 
 jobs:
   # Multi-tenant integration tests
   multi-tenant-tests:
     name: Multi-Tenant Integration Tests
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -31,7 +31,7 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-      
+
       kafka:
         image: confluentinc/cp-kafka:7.5.0
         env:
@@ -43,7 +43,7 @@ jobs:
           KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
         ports:
           - 9092:9092
-      
+
       redis:
         image: redis:7-alpine
         options: >-
@@ -53,65 +53,65 @@ jobs:
           --health-retries 5
         ports:
           - 6379:6379
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Set up JDK ${{ env.JAVA_VERSION }}
-      uses: actions/setup-java@v4
-      with:
-        java-version: ${{ env.JAVA_VERSION }}
-        distribution: 'temurin'
-        cache: 'gradle'
-    
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    
-    - name: Create test tenants
-      run: |
-        echo "Creating test tenant schemas..."
-        psql -h localhost -U postgres -d test_db -c "
-          CREATE SCHEMA IF NOT EXISTS tenant_1;
-          CREATE SCHEMA IF NOT EXISTS tenant_2;
-          CREATE SCHEMA IF NOT EXISTS tenant_3;
-        "
-      env:
-        PGPASSWORD: postgres
-    
-    - name: Load test fixtures
-      run: ./gradlew loadTestFixtures --no-daemon
-      env:
-        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
-        SPRING_DATASOURCE_USERNAME: postgres
-        SPRING_DATASOURCE_PASSWORD: postgres
-    
-    - name: Run multi-tenant tests
-      run: ./gradlew test -Dtest.type=multi-tenant --no-daemon
-      env:
-        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
-        SPRING_DATASOURCE_USERNAME: postgres
-        SPRING_DATASOURCE_PASSWORD: postgres
-        KAFKA_BOOTSTRAP_SERVERS: localhost:9092
-        REDIS_HOST: localhost
-        REDIS_PORT: 6379
-        MULTI_TENANT_ENABLED: 'true'
-        TENANT_ISOLATION_STRATEGY: 'schema-per-tenant'
-        TEST_TENANTS: 'tenant_1,tenant_2,tenant_3'
-    
-    - name: Archive test results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: multi-tenant-test-results
-        path: build/test-results/test/
-        retention-days: 7
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Create test tenants
+        run: |
+          echo "Creating test tenant schemas..."
+          psql -h localhost -U postgres -d test_db -c "
+            CREATE SCHEMA IF NOT EXISTS tenant_1;
+            CREATE SCHEMA IF NOT EXISTS tenant_2;
+            CREATE SCHEMA IF NOT EXISTS tenant_3;
+          "
+        env:
+          PGPASSWORD: postgres
+
+      - name: Load test fixtures
+        run: ./gradlew loadTestFixtures --no-daemon
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+
+      - name: Run multi-tenant tests
+        run: ./gradlew test -Dtest.type=multi-tenant --no-daemon
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          REDIS_HOST: localhost
+          REDIS_PORT: 6379
+          MULTI_TENANT_ENABLED: "true"
+          TENANT_ISOLATION_STRATEGY: "schema-per-tenant"
+          TEST_TENANTS: "tenant_1,tenant_2,tenant_3"
+
+      - name: Archive test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-tenant-test-results
+          path: build/test-results/test/
+          retention-days: 7
 
   # Tenant isolation tests
   tenant-isolation-tests:
     name: Tenant Isolation Tests
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -125,54 +125,54 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Set up JDK ${{ env.JAVA_VERSION }}
-      uses: actions/setup-java@v4
-      with:
-        java-version: ${{ env.JAVA_VERSION }}
-        distribution: 'temurin'
-        cache: 'gradle'
-    
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    
-    - name: Create test tenants
-      run: |
-        psql -h localhost -U postgres -d test_db -c "
-          CREATE SCHEMA IF NOT EXISTS tenant_isolation_1;
-          CREATE SCHEMA IF NOT EXISTS tenant_isolation_2;
-        "
-      env:
-        PGPASSWORD: postgres
-    
-    - name: Run tenant isolation tests
-      run: ./gradlew test -Dtest.type=tenant-isolation --no-daemon
-      env:
-        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
-        SPRING_DATASOURCE_USERNAME: postgres
-        SPRING_DATASOURCE_PASSWORD: postgres
-        MULTI_TENANT_ENABLED: 'true'
-        TENANT_ISOLATION_STRATEGY: 'schema-per-tenant'
-    
-    - name: Verify data isolation
-      run: |
-        echo "Verifying tenant data isolation..."
-        psql -h localhost -U postgres -d test_db -c "
-          SELECT schema_name FROM information_schema.schemata 
-          WHERE schema_name LIKE 'tenant_isolation_%';
-        "
-      env:
-        PGPASSWORD: postgres
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Create test tenants
+        run: |
+          psql -h localhost -U postgres -d test_db -c "
+            CREATE SCHEMA IF NOT EXISTS tenant_isolation_1;
+            CREATE SCHEMA IF NOT EXISTS tenant_isolation_2;
+          "
+        env:
+          PGPASSWORD: postgres
+
+      - name: Run tenant isolation tests
+        run: ./gradlew test -Dtest.type=tenant-isolation --no-daemon
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          MULTI_TENANT_ENABLED: "true"
+          TENANT_ISOLATION_STRATEGY: "schema-per-tenant"
+
+      - name: Verify data isolation
+        run: |
+          echo "Verifying tenant data isolation..."
+          psql -h localhost -U postgres -d test_db -c "
+            SELECT schema_name FROM information_schema.schemata 
+            WHERE schema_name LIKE 'tenant_isolation_%';
+          "
+        env:
+          PGPASSWORD: postgres
 
   # Tenant provisioning tests
   tenant-provisioning-tests:
     name: Tenant Provisioning Tests
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -186,44 +186,44 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Set up JDK ${{ env.JAVA_VERSION }}
-      uses: actions/setup-java@v4
-      with:
-        java-version: ${{ env.JAVA_VERSION }}
-        distribution: 'temurin'
-        cache: 'gradle'
-    
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    
-    - name: Run tenant provisioning tests
-      run: ./gradlew test -Dtest.type=tenant-provisioning --no-daemon
-      env:
-        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
-        SPRING_DATASOURCE_USERNAME: postgres
-        SPRING_DATASOURCE_PASSWORD: postgres
-        MULTI_TENANT_ENABLED: 'true'
-    
-    - name: Verify provisioning
-      run: |
-        echo "Verifying tenant provisioning..."
-        psql -h localhost -U postgres -d test_db -c "
-          SELECT COUNT(*) as schema_count FROM information_schema.schemata 
-          WHERE schema_name LIKE 'tenant_%';
-        "
-      env:
-        PGPASSWORD: postgres
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run tenant provisioning tests
+        run: ./gradlew test -Dtest.type=tenant-provisioning --no-daemon
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          MULTI_TENANT_ENABLED: "true"
+
+      - name: Verify provisioning
+        run: |
+          echo "Verifying tenant provisioning..."
+          psql -h localhost -U postgres -d test_db -c "
+            SELECT COUNT(*) as schema_count FROM information_schema.schemata 
+            WHERE schema_name LIKE 'tenant_%';
+          "
+        env:
+          PGPASSWORD: postgres
 
   # Tenant context propagation tests
   tenant-context-tests:
     name: Tenant Context Propagation Tests
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -237,7 +237,7 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-      
+
       kafka:
         image: confluentinc/cp-kafka:7.5.0
         env:
@@ -249,52 +249,52 @@ jobs:
           KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
         ports:
           - 9092:9092
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Set up JDK ${{ env.JAVA_VERSION }}
-      uses: actions/setup-java@v4
-      with:
-        java-version: ${{ env.JAVA_VERSION }}
-        distribution: 'temurin'
-        cache: 'gradle'
-    
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    
-    - name: Create test tenants
-      run: |
-        psql -h localhost -U postgres -d test_db -c "
-          CREATE SCHEMA IF NOT EXISTS tenant_context_1;
-          CREATE SCHEMA IF NOT EXISTS tenant_context_2;
-        "
-      env:
-        PGPASSWORD: postgres
-    
-    - name: Run tenant context propagation tests
-      run: ./gradlew test -Dtest.type=tenant-context --no-daemon
-      env:
-        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
-        SPRING_DATASOURCE_USERNAME: postgres
-        SPRING_DATASOURCE_PASSWORD: postgres
-        KAFKA_BOOTSTRAP_SERVERS: localhost:9092
-        MULTI_TENANT_ENABLED: 'true'
-    
-    - name: Archive test results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: tenant-context-test-results
-        path: build/test-results/test/
-        retention-days: 7
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Create test tenants
+        run: |
+          psql -h localhost -U postgres -d test_db -c "
+            CREATE SCHEMA IF NOT EXISTS tenant_context_1;
+            CREATE SCHEMA IF NOT EXISTS tenant_context_2;
+          "
+        env:
+          PGPASSWORD: postgres
+
+      - name: Run tenant context propagation tests
+        run: ./gradlew test -Dtest.type=tenant-context --no-daemon
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          KAFKA_BOOTSTRAP_SERVERS: localhost:9092
+          MULTI_TENANT_ENABLED: "true"
+
+      - name: Archive test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tenant-context-test-results
+          path: build/test-results/test/
+          retention-days: 7
 
   # Performance tests for multi-tenant
   performance-tests:
     name: Multi-Tenant Performance Tests
     runs-on: ubuntu-latest
-    
+
     services:
       postgres:
         image: postgres:16-alpine
@@ -308,82 +308,89 @@ jobs:
           --health-retries 5
         ports:
           - 5432:5432
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
-    
-    - name: Set up JDK ${{ env.JAVA_VERSION }}
-      uses: actions/setup-java@v4
-      with:
-        java-version: ${{ env.JAVA_VERSION }}
-        distribution: 'temurin'
-        cache: 'gradle'
-    
-    - name: Grant execute permission for gradlew
-      run: chmod +x gradlew
-    
-    - name: Create test tenants
-      run: |
-        psql -h localhost -U postgres -d test_db -c "
-          CREATE SCHEMA IF NOT EXISTS tenant_perf_1;
-          CREATE SCHEMA IF NOT EXISTS tenant_perf_2;
-          CREATE SCHEMA IF NOT EXISTS tenant_perf_3;
-          CREATE SCHEMA IF NOT EXISTS tenant_perf_4;
-          CREATE SCHEMA IF NOT EXISTS tenant_perf_5;
-        "
-      env:
-        PGPASSWORD: postgres
-    
-    - name: Run performance tests
-      run: ./gradlew test -Dtest.type=performance --no-daemon
-      env:
-        SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
-        SPRING_DATASOURCE_USERNAME: postgres
-        SPRING_DATASOURCE_PASSWORD: postgres
-        MULTI_TENANT_ENABLED: 'true'
-        TEST_TENANTS: 'tenant_perf_1,tenant_perf_2,tenant_perf_3,tenant_perf_4,tenant_perf_5'
-    
-    - name: Archive performance results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: performance-test-results
-        path: build/test-results/test/
-        retention-days: 7
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK ${{ env.JAVA_VERSION }}
+        uses: actions/setup-java@v4
+        with:
+          java-version: ${{ env.JAVA_VERSION }}
+          distribution: "temurin"
+          cache: "gradle"
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Create test tenants
+        run: |
+          psql -h localhost -U postgres -d test_db -c "
+            CREATE SCHEMA IF NOT EXISTS tenant_perf_1;
+            CREATE SCHEMA IF NOT EXISTS tenant_perf_2;
+            CREATE SCHEMA IF NOT EXISTS tenant_perf_3;
+            CREATE SCHEMA IF NOT EXISTS tenant_perf_4;
+            CREATE SCHEMA IF NOT EXISTS tenant_perf_5;
+          "
+        env:
+          PGPASSWORD: postgres
+
+      - name: Run performance tests
+        run: ./gradlew test -Dtest.type=performance --no-daemon
+        env:
+          SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/test_db
+          SPRING_DATASOURCE_USERNAME: postgres
+          SPRING_DATASOURCE_PASSWORD: postgres
+          MULTI_TENANT_ENABLED: "true"
+          TEST_TENANTS: "tenant_perf_1,tenant_perf_2,tenant_perf_3,tenant_perf_4,tenant_perf_5"
+
+      - name: Archive performance results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-test-results
+          path: build/test-results/test/
+          retention-days: 7
 
   # Report results
   report:
     name: Report Test Results
     runs-on: ubuntu-latest
-    needs: [multi-tenant-tests, tenant-isolation-tests, tenant-provisioning-tests, tenant-context-tests, performance-tests]
+    needs:
+      [
+        multi-tenant-tests,
+        tenant-isolation-tests,
+        tenant-provisioning-tests,
+        tenant-context-tests,
+        performance-tests,
+      ]
     if: always()
-    
+
     steps:
-    - name: Download all test results
-      uses: actions/download-artifact@v4
-      with:
-        path: test-results/
-    
-    - name: Publish test results
-      uses: EnricoMi/publish-unit-test-result-action@v2
-      if: always()
-      with:
-        files: test-results/**/*.xml
-        check_name: Multi-Tenant Test Results
-    
-    - name: Notify Slack on success
-      if: success()
-      uses: rtCamp/action-slack-notify@v2
-      env:
-        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-        SLACK_MESSAGE: 'Multi-tenant tests passed! ✅'
-        SLACK_COLOR: good
-    
-    - name: Notify Slack on failure
-      if: failure()
-      uses: rtCamp/action-slack-notify@v2
-      env:
-        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-        SLACK_MESSAGE: 'Multi-tenant tests failed! ❌'
-        SLACK_COLOR: danger
+      - name: Download all test results
+        uses: actions/download-artifact@v4
+        with:
+          path: test-results/
+
+      - name: Publish test results
+        uses: EnricoMi/publish-unit-test-result-action@v2
+        if: always()
+        with:
+          files: test-results/**/*.xml
+          check_name: Multi-Tenant Test Results
+
+      - name: Notify Slack on success
+        if: success()
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_MESSAGE: "Multi-tenant tests passed! ✅"
+          SLACK_COLOR: good
+
+      - name: Notify Slack on failure
+        if: failure()
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_MESSAGE: "Multi-tenant tests failed! ❌"
+          SLACK_COLOR: danger

@@ -5,6 +5,7 @@
 Grafana Loki is a horizontally scalable, highly available log aggregation system inspired by Prometheus. This guide covers installation, configuration, log shipping with Promtail (and Grafana Alloy), and log retention strategies.
 
 **Research Sources:**
+
 - [Grafana Loki Official Documentation](https://grafana.com/docs/loki/latest/)
 - [Loki Retention with Compactor (2024)](https://medium.com/@aditya.hilman_10961/enabling-log-retention-in-loki-with-compactor-fe3de2002b47)
 - [Promtail Deprecation Notice](https://grafana.com/docs/loki/latest/send-data/promtail/) - Promtail enters LTS Feb 2025, EOL March 2026

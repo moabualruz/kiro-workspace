@@ -3,6 +3,7 @@
 ## Starting a New Spec
 
 **Create these three documents**:
+
 1. `requirements.md` - What needs to be built
 2. `design.md` - How it will be built
 3. `tasks.md` - Step-by-step implementation plan
@@ -10,18 +11,21 @@
 ## The Three Phases
 
 ### 1️⃣ Requirements
+
 - **You write**: Structured requirements using EARS patterns
 - **You review**: Check if requirements capture all needs
 - **Approval**: Finalize before moving to design
 - **Output**: `specs/<feature-name>/requirements.md`
 
 ### 2️⃣ Design
+
 - **You write**: Technical design addressing all requirements
 - **You review**: Check architecture and technical decisions
 - **Approval**: Finalize before moving to tasks
 - **Output**: `specs/<feature-name>/design.md`
 
 ### 3️⃣ Tasks
+
 - **You write**: Actionable coding tasks with research steps
 - **You review**: Check task breakdown and optional tasks
 - **Approval**: Finalize before implementation
@@ -67,7 +71,8 @@
     - _Requirements: X.3_
 ```
 
-**Key Rules**: 
+**Key Rules**:
+
 - Create parent task when you have sub-tasks
 - Indent sub-tasks 2 spaces under parent
 - Indent details 4 spaces total
@@ -123,16 +128,19 @@ Requirements → Review → Finalize → Design → Review → Finalize → Task
 ## Optional Tasks
 
 Tasks marked with `*` are optional:
+
 ```
 - [ ]* 2.3 Write unit tests
 ```
 
 **When to keep optional**:
+
 - Building MVP
 - Time constrained
 - Prototyping
 
 **When to make required**:
+
 - Production release
 - Critical features
 - Compliance needed
@@ -140,6 +148,7 @@ Tasks marked with `*` are optional:
 ## Research Steps
 
 Every major task starts with X.0:
+
 ```
 - [ ] 8.0 Research rules engine patterns
   - Review Design Section 31
@@ -151,6 +160,7 @@ Every major task starts with X.0:
 ## Design Sections
 
 Designs are numbered for easy reference:
+
 ```
 ## 1. Core Architecture
 ## 2. Data Models
@@ -160,6 +170,7 @@ Designs are numbered for easy reference:
 ```
 
 Tasks reference these:
+
 ```
 - Review Design Section 3 (API Design)
 ```
@@ -167,6 +178,7 @@ Tasks reference these:
 ## Requirements Tracing
 
 Every task references requirements:
+
 ```
 - [ ] 2.1 Create User model
   - _Requirements: 1.2, 3.3, 5.1_
@@ -186,6 +198,7 @@ graph LR
 ## Tips
 
 ### Do's
+
 ✅ Be specific in requirements
 ✅ Document all decisions
 ✅ Iterate until satisfied
@@ -193,6 +206,7 @@ graph LR
 ✅ Research thoroughly
 
 ### Don'ts
+
 ❌ Rush through phases
 ❌ Skip documentation
 ❌ Make assumptions
@@ -240,6 +254,7 @@ Step 7: Implement
 ## Real Example
 
 See `specs/workspace-automation-workflows/` for a complete example:
+
 - 35 requirements
 - 60+ design sections
 - 80+ tasks
@@ -270,18 +285,21 @@ For each requirement, verify:
 ## Common Patterns
 
 ### Simple Feature
+
 - Requirements: 5-10 user stories
 - Design: 3-5 pages
 - Tasks: 10-20 tasks
 - Timeline: 1-2 weeks
 
 ### Medium Feature
+
 - Requirements: 10-20 user stories
 - Design: 5-10 pages
 - Tasks: 20-40 tasks
 - Timeline: 2-4 weeks
 
 ### Complex Feature
+
 - Requirements: 20-35 user stories
 - Design: 10-20 pages
 - Tasks: 40-80 tasks

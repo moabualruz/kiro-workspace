@@ -500,6 +500,7 @@ class StructuredLogging {
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - Micrometer Documentation
 - OpenTelemetry Documentation
 - Prometheus Best Practices

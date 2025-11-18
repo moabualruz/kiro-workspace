@@ -11,12 +11,14 @@ This guide covers secure private key management strategies for Web3 applications
 **Use Case**: Local development and testing
 
 **Approach**:
+
 - Use test accounts with no real funds
 - Store keys in `.env` files (never commit)
 - Use Hardhat's built-in accounts
 - Use Ganache for local testing
 
 **Example**:
+
 ```bash
 # .env (never commit)
 PRIVATE_KEY=0x1234567890123456789012345678901234567890123456789012345678901234
@@ -27,12 +29,14 @@ PRIVATE_KEY=0x1234567890123456789012345678901234567890123456789012345678901234
 **Use Case**: Testing on public testnets (Sepolia, Goerli)
 
 **Approach**:
+
 - Use dedicated testnet accounts
 - Store keys in environment variables
 - Use CI/CD secrets management
 - Rotate keys regularly
 
 **Example**:
+
 ```bash
 # GitHub Actions secrets
 TESTNET_PRIVATE_KEY=0x...
@@ -43,6 +47,7 @@ TESTNET_PRIVATE_KEY=0x...
 **Use Case**: Mainnet operations
 
 **Approach**:
+
 - Use Hardware Security Modules (HSM)
 - Use cloud key management services
 - Implement multi-signature schemes
@@ -55,22 +60,26 @@ TESTNET_PRIVATE_KEY=0x...
 **Best for**: High-value transactions, long-term storage
 
 **Options**:
+
 - Ledger Nano S/X
 - Trezor
 - KeepKey
 
 **Advantages**:
+
 - Private keys never leave device
 - Immune to software attacks
 - User-controlled
 - Widely supported
 
 **Disadvantages**:
+
 - Requires physical device
 - Slower for automated transactions
 - Not suitable for server-side operations
 
 **Implementation**:
+
 ```kotlin
 // Kotlin example using Ledger
 import com.ledger.lib.LedgerJavaSDK
@@ -92,23 +101,27 @@ class LedgerKeyManager {
 **Best for**: Enterprise, high-security requirements
 
 **Options**:
+
 - AWS CloudHSM
 - Azure Dedicated HSM
 - Thales Luna HSM
 - YubiHSM
 
 **Advantages**:
+
 - FIPS 140-2 certified
 - Tamper-resistant
 - Audit trails
 - Enterprise support
 
 **Disadvantages**:
+
 - Expensive
 - Complex setup
 - Vendor lock-in
 
 **Implementation**:
+
 ```kotlin
 // Kotlin example using AWS CloudHSM
 import software.amazon.awssdk.services.cloudhsmv2.CloudHsmV2Client
@@ -130,23 +143,27 @@ class CloudHSMKeyManager {
 **Best for**: Cloud-native applications
 
 **Options**:
+
 - AWS KMS
 - Google Cloud KMS
 - Azure Key Vault
 - HashiCorp Vault
 
 **Advantages**:
+
 - Managed service
 - Automatic rotation
 - Audit logging
 - Access control
 
 **Disadvantages**:
+
 - Cloud provider dependency
 - Potential latency
 - Cost per operation
 
 **Implementation**:
+
 ```kotlin
 // Kotlin example using AWS KMS
 import software.amazon.awssdk.services.kms.KmsClient
@@ -176,12 +193,14 @@ class AwsKmsKeyManager(private val keyId: String) {
 **Best for**: Development, testing
 
 **Approach**:
+
 - Encrypt keys with strong password
 - Use AES-256 encryption
 - Store encrypted keys in secure location
 - Decrypt only when needed
 
 **Implementation**:
+
 ```kotlin
 // Kotlin example
 import javax.crypto.Cipher
@@ -231,22 +250,26 @@ class EncryptedKeyStore(private val password: String) {
 **Best for**: Shared control, governance
 
 **Options**:
+
 - Gnosis Safe
 - Multisig.org
 - Argent
 
 **Advantages**:
+
 - Distributed control
 - Requires multiple approvals
 - Reduces single point of failure
 - Transparent governance
 
 **Disadvantages**:
+
 - Slower transactions
 - Higher gas costs
 - Coordination required
 
 **Implementation**:
+
 ```solidity
 // Solidity example
 pragma solidity ^0.8.0;

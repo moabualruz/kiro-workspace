@@ -4,33 +4,33 @@ version: 1.0.0
 publish_to: none
 
 environment:
-  sdk: '>=3.5.0 <4.0.0'
-  flutter: '>=3.24.0'
+  sdk: ">=3.5.0 <4.0.0"
+  flutter: ">=3.24.0"
 
 dependencies:
   flutter:
     sdk: flutter
-  
+
   # WebSocket support
   web_socket_channel: ^3.0.0
   socket_io_client: ^2.0.2
-  
+
   # WebRTC support
   flutter_webrtc: ^0.9.52
-  
+
   # HTTP client for SSE
   http: ^1.2.2
-  
+
   # Logging
   logger: ^2.4.0
-  
+
   # State management
   riverpod: ^2.6.1
   riverpod_generator: ^2.4.0
-  
+
   # Serialization
   json_serializable: ^6.8.0
-  
+
   # Connectivity
   connectivity_plus: ^6.1.0
 

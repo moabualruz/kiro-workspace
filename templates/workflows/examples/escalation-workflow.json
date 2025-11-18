@@ -106,7 +106,12 @@
             "id": "status",
             "type": "enum",
             "label": "Status",
-            "options": ["in_progress", "waiting_customer", "resolved", "escalate"],
+            "options": [
+              "in_progress",
+              "waiting_customer",
+              "resolved",
+              "escalate"
+            ],
             "required": true
           },
           {

@@ -11,6 +11,7 @@ These components form the foundation and should be kept in all projects:
 **Purpose**: Domain-agnostic components used across all modules
 
 **Contents**:
+
 - `events/` - Domain event interfaces and base classes
 - `types/` - Reusable value objects (Email, Money, PhoneNumber, etc.)
 - `tenant/` - Multi-tenant context management
@@ -22,6 +23,7 @@ These components form the foundation and should be kept in all projects:
 **Purpose**: Application entry point and infrastructure configuration
 
 **Contents**:
+
 - `Application.kt` - Spring Boot main class with @Modulith annotation
 - `config/` - Infrastructure configuration (multi-tenancy, web, security, etc.)
 - `resources/application.yml` - Configuration files
@@ -33,6 +35,7 @@ These components form the foundation and should be kept in all projects:
 ### 3. Build Configuration
 
 **Required Files**:
+
 - `build.gradle.kts` - Root build configuration
 - `settings.gradle.kts` - Module declarations
 - `modules/shared/build.gradle.kts` - Shared module dependencies
@@ -43,6 +46,7 @@ These components form the foundation and should be kept in all projects:
 ### 4. Infrastructure Files
 
 **Required Files**:
+
 - `docker-compose.yml` - Local development infrastructure
 - `docker-compose.microservices.yml` - Microservices mode infrastructure
 - `Dockerfile.monolith` - Monolith deployment
@@ -60,6 +64,7 @@ These modules demonstrate patterns but are NOT required for your project:
 **Purpose**: Demonstrates authentication, user management, and security patterns
 
 **What It Shows**:
+
 - User entity with multi-tenant isolation
 - Argon2id password hashing
 - JWT-ready user management
@@ -69,11 +74,13 @@ These modules demonstrate patterns but are NOT required for your project:
 - Use case pattern (CreateUserUseCase)
 
 **When to Keep**:
+
 - ✅ Your app needs user authentication
 - ✅ You want to learn the patterns
 - ✅ You're building a similar domain
 
 **When to Remove**:
+
 - ❌ Using external authentication (Auth0, Keycloak, etc.)
 - ❌ Want a completely clean start
 - ❌ Your domain is very different
@@ -83,6 +90,7 @@ These modules demonstrate patterns but are NOT required for your project:
 **Purpose**: Demonstrates business domain modeling and inter-module communication
 
 **What It Shows**:
+
 - Order entity with multi-tenant isolation
 - Money value object usage
 - Event-driven communication (listening to UserCreatedEvent)
@@ -90,11 +98,13 @@ These modules demonstrate patterns but are NOT required for your project:
 - Domain events (OrderCreatedEvent)
 
 **When to Keep**:
+
 - ✅ You want to see inter-module communication patterns
 - ✅ You're learning event-driven architecture
 - ✅ You need a reference implementation
 
 **When to Remove**:
+
 - ❌ You don't need order management
 - ❌ Want a minimal starting point
 - ❌ Your domain is completely different
@@ -215,12 +225,14 @@ Even if you remove the example modules, study them first to understand:
 ## 🎓 Recommended Approach
 
 **For Learning:**
+
 1. Keep example modules initially
 2. Study the patterns and architecture
 3. Build your first module alongside the examples
 4. Remove examples once you're comfortable
 
 **For Production:**
+
 1. Clone the boilerplate
 2. Remove example modules immediately
 3. Keep only the framework (shared + app)

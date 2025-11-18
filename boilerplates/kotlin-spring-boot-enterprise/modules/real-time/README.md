@@ -146,6 +146,7 @@ Run tests with:
 ```
 
 Tests include:
+
 - WebSocket connection tracking
 - SSE emitter management
 - Rate limiting enforcement
@@ -182,16 +183,19 @@ rate(realtime_connection_errors_total[1m])
 ## Troubleshooting
 
 ### WebSocket Connection Fails
+
 - Check CORS configuration
 - Verify JWT token
 - Ensure endpoint is accessible
 
 ### SSE Events Not Received
+
 - Verify subscription endpoint
 - Check network timeouts
 - Ensure server is sending events
 
 ### gRPC Connection Issues
+
 - Check gRPC port is open
 - Verify proto definitions
 - Check TLS certificates

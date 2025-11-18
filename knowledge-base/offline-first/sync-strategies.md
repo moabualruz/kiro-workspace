@@ -20,16 +20,19 @@ This guide provides practical strategies for implementing synchronization in off
 ### Core Concepts
 
 **Sync Direction:**
+
 - **Pull**: Client fetches data from server
 - **Push**: Client sends data to server
 - **Bidirectional**: Both pull and push
 
 **Sync Triggers:**
+
 - **Manual**: User-initiated
 - **Automatic**: Time-based or event-based
 - **Opportunistic**: When network becomes available
 
 **Sync Scope:**
+
 - **Full Sync**: All data
 - **Incremental Sync**: Only changes since last sync
 - **Selective Sync**: User-chosen data subsets
@@ -68,10 +71,12 @@ This guide provides practical strategies for implementing synchronization in off
 Client periodically checks for updates.
 
 **Pros:**
+
 - Simple to implement
 - Works with any server
 
 **Cons:**
+
 - Inefficient (many empty responses)
 - Delayed updates
 - Battery drain on mobile
@@ -196,10 +201,12 @@ class PollingSync {
 Client keeps connection open until server has updates.
 
 **Pros:**
+
 - Near real-time updates
 - More efficient than polling
 
 **Cons:**
+
 - Requires server support
 - Connection management complexity
 
@@ -264,10 +271,12 @@ export class LongPollingSync {
 Server pushes updates to client via HTTP callbacks.
 
 **Pros:**
+
 - Real-time updates
 - Efficient
 
 **Cons:**
+
 - Requires publicly accessible client endpoint
 - Not suitable for mobile apps
 - Complex setup
@@ -308,11 +317,13 @@ async function storeUpdate(update: any): Promise<void> {
 Server pushes updates over persistent HTTP connection.
 
 **Pros:**
+
 - Real-time updates
 - Simpler than WebSockets
 - Auto-reconnection
 
 **Cons:**
+
 - One-way only (server to client)
 - Limited browser support
 
@@ -1062,4 +1073,3 @@ Key takeaways:
 5. Handle conflicts gracefully
 6. Queue operations for offline resilience
 7. Test sync under various network conditions
-

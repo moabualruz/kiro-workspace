@@ -267,6 +267,7 @@ tenant_{tenant_id}
 ```
 
 Examples:
+
 - `tenant_acme`
 - `tenant_globex`
 - `tenant_initech`
@@ -429,6 +430,7 @@ val users = jdbcTemplate.query(
 ## When to Use Schema-Per-Tenant
 
 **Use schema-per-tenant when:**
+
 - You have < 1000 tenants
 - Tenants have large datasets (> 100K rows per tenant)
 - Strong data isolation is required (compliance, security)
@@ -437,6 +439,7 @@ val users = jdbcTemplate.query(
 - Cross-tenant queries are rare
 
 **Consider RLS instead when:**
+
 - You have > 1000 tenants
 - Tenants have small datasets (< 10K rows per tenant)
 - Cross-tenant analytics are common

@@ -11,7 +11,7 @@ processors:
   batch:
     timeout: 10s
     send_batch_size: 1024
-  
+
   attributes:
     actions:
       - key: tenant.id
@@ -24,11 +24,11 @@ exporters:
     endpoint: jaeger:4317
     tls:
       insecure: true
-  
+
   # Export metrics to Prometheus
   prometheus:
     endpoint: "0.0.0.0:8889"
-  
+
   # Logging exporter for debugging
   logging:
     loglevel: info
@@ -39,7 +39,7 @@ service:
       receivers: [otlp]
       processors: [batch, attributes]
       exporters: [otlp/jaeger, logging]
-    
+
     metrics:
       receivers: [otlp]
       processors: [batch]

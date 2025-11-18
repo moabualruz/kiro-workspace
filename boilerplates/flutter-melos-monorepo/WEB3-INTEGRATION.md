@@ -91,6 +91,7 @@ abstract class WalletAdapter {
 ```
 
 Built-in adapters:
+
 - `MetaMaskAdapter`
 - `TrustWalletAdapter`
 - `CoinbaseWalletAdapter`
@@ -400,7 +401,7 @@ class TransactionService {
 
 ### WalletConnect Project ID
 
-1. Go to https://cloud.walletconnect.com
+1. Go to <https://cloud.walletconnect.com>
 2. Create a new project
 3. Copy the Project ID
 4. Add to your app configuration:
@@ -419,20 +420,20 @@ final walletServiceProvider = Provider<WalletService>((ref) {
 
 Use a reliable RPC provider:
 
-- **Alchemy**: https://www.alchemy.com/
-- **Infura**: https://infura.io/
-- **QuickNode**: https://www.quicknode.com/
-- **Ankr**: https://www.ankr.com/
+- **Alchemy**: <https://www.alchemy.com/>
+- **Infura**: <https://infura.io/>
+- **QuickNode**: <https://www.quicknode.com/>
+- **Ankr**: <https://www.ankr.com/>
 
 ### Supported Networks
 
 | Network | Chain ID | RPC URL |
 |---------|----------|---------|
-| Ethereum Mainnet | 1 | https://eth-mainnet.g.alchemy.com/v2/{key} |
-| Sepolia Testnet | 11155111 | https://eth-sepolia.g.alchemy.com/v2/{key} |
-| Polygon | 137 | https://polygon-mainnet.g.alchemy.com/v2/{key} |
-| Arbitrum | 42161 | https://arb-mainnet.g.alchemy.com/v2/{key} |
-| Optimism | 10 | https://opt-mainnet.g.alchemy.com/v2/{key} |
+| Ethereum Mainnet | 1 | <https://eth-mainnet.g.alchemy.com/v2/{key}> |
+| Sepolia Testnet | 11155111 | <https://eth-sepolia.g.alchemy.com/v2/{key}> |
+| Polygon | 137 | <https://polygon-mainnet.g.alchemy.com/v2/{key}> |
+| Arbitrum | 42161 | <https://arb-mainnet.g.alchemy.com/v2/{key}> |
+| Optimism | 10 | <https://opt-mainnet.g.alchemy.com/v2/{key}> |
 
 ## Security Considerations
 
@@ -562,6 +563,7 @@ void main() {
 ### Issue: WalletConnect Connection Fails
 
 **Solution:**
+
 1. Verify Project ID is valid
 2. Check RPC URL is accessible
 3. Ensure wallet app is installed
@@ -570,6 +572,7 @@ void main() {
 ### Issue: Deep Linking Not Working
 
 **Solution:**
+
 1. Configure deep links in `AndroidManifest.xml` and `Info.plist`
 2. Test with: `adb shell am start -W -a android.intent.action.VIEW -d "metamask://wc?uri=..."`
 3. Ensure wallet app supports deep linking
@@ -577,6 +580,7 @@ void main() {
 ### Issue: Balance Not Updating
 
 **Solution:**
+
 1. Manually refresh: `ref.refresh(walletBalanceProvider(address))`
 2. Check RPC rate limits
 3. Verify address format (should be checksummed)

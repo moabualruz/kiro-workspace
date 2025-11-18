@@ -27,13 +27,8 @@
     {
       "use": "official",
       "family": "Jones",
-      "given": [
-        "Robert",
-        "Alan"
-      ],
-      "prefix": [
-        "Dr."
-      ]
+      "given": ["Robert", "Alan"],
+      "prefix": ["Dr."]
     }
   ],
   "telecom": [
@@ -51,9 +46,7 @@
   "address": [
     {
       "use": "work",
-      "line": [
-        "456 Medical Plaza"
-      ],
+      "line": ["456 Medical Plaza"],
       "city": "Springfield",
       "state": "IL",
       "postalCode": "62701",

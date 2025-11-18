@@ -479,12 +479,15 @@ class MigrationHealthIndicator(
 ### Common Issues
 
 **Issue**: Migration fails on one tenant but not others
+
 - **Solution**: Check tenant-specific data or schema differences. Use conditional migrations for tenant-specific logic.
 
 **Issue**: Schema history table conflicts
+
 - **Solution**: Ensure each tenant schema has its own `flyway_schema_history` table. Use `flyway.table` property to customize table name per tenant.
 
 **Issue**: Slow migrations on large tables
+
 - **Solution**: Use `CONCURRENTLY` for index creation, batch data updates, and consider zero-downtime migration patterns.
 
 ### Debugging

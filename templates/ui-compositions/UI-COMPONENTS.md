@@ -9,6 +9,7 @@ The UI composition system provides a comprehensive set of components that can be
 ### Input Components
 
 #### Text Input
+
 ```json
 {
   "id": "email-input",
@@ -33,15 +34,18 @@ The UI composition system provides a comprehensive set of components that can be
 ```
 
 **Properties**:
+
 - `placeholder`: Placeholder text
 - `autocomplete`: HTML autocomplete attribute
 - `maxLength`: Maximum character length
 - `disabled`: Whether input is disabled
 
 #### Email Input
+
 Specialized text input with email validation and keyboard type.
 
 #### Password Input
+
 ```json
 {
   "id": "password-input",
@@ -56,10 +60,12 @@ Specialized text input with email validation and keyboard type.
 ```
 
 **Properties**:
+
 - `showStrengthIndicator`: Display password strength meter
 - `showToggle`: Show/hide password toggle button
 
 #### Number Input
+
 ```json
 {
   "id": "age-input",
@@ -75,6 +81,7 @@ Specialized text input with email validation and keyboard type.
 ```
 
 #### Textarea
+
 ```json
 {
   "id": "description-input",
@@ -91,6 +98,7 @@ Specialized text input with email validation and keyboard type.
 ### Selection Components
 
 #### Select (Dropdown)
+
 ```json
 {
   "id": "country-select",
@@ -110,11 +118,13 @@ Specialized text input with email validation and keyboard type.
 ```
 
 **Properties**:
+
 - `options`: Array of {value, label} objects
 - `searchable`: Enable search/filter
 - `multiple`: Allow multiple selections (use `multi-select` type instead)
 
 #### Multi-Select
+
 ```json
 {
   "id": "skills-select",
@@ -133,6 +143,7 @@ Specialized text input with email validation and keyboard type.
 ```
 
 #### Radio Group
+
 ```json
 {
   "id": "plan-select",
@@ -158,10 +169,12 @@ Specialized text input with email validation and keyboard type.
 ```
 
 **Properties**:
+
 - `layout`: "horizontal" or "vertical"
 - `options`: Array with optional description field
 
 #### Checkbox
+
 ```json
 {
   "id": "terms-checkbox",
@@ -178,6 +191,7 @@ Specialized text input with email validation and keyboard type.
 ### Date/Time Components
 
 #### Date Picker
+
 ```json
 {
   "id": "dob-picker",
@@ -193,12 +207,14 @@ Specialized text input with email validation and keyboard type.
 ```
 
 **Properties**:
+
 - `minDate`: Minimum selectable date
 - `maxDate`: Maximum selectable date
 - `format`: Date format string
 - `yearRange`: Range of years to display
 
 #### Time Picker
+
 ```json
 {
   "id": "appointment-time",
@@ -213,6 +229,7 @@ Specialized text input with email validation and keyboard type.
 ```
 
 #### DateTime Picker
+
 Combined date and time picker.
 
 ### File Upload
@@ -233,6 +250,7 @@ Combined date and time picker.
 ```
 
 **Properties**:
+
 - `accept`: MIME types to accept
 - `maxSize`: Maximum file size in bytes
 - `multiple`: Allow multiple files
@@ -241,6 +259,7 @@ Combined date and time picker.
 ### Display Components
 
 #### Label
+
 ```json
 {
   "id": "total-label",
@@ -256,6 +275,7 @@ Combined date and time picker.
 ```
 
 **Format Options**:
+
 - `number`: Format as number with thousands separator
 - `currency`: Format as currency
 - `percentage`: Format as percentage
@@ -263,6 +283,7 @@ Combined date and time picker.
 - `datetime`: Format as date and time
 
 #### Heading
+
 ```json
 {
   "id": "page-title",
@@ -275,10 +296,12 @@ Combined date and time picker.
 ```
 
 **Properties**:
+
 - `level`: 1-6 (h1-h6)
 - `text`: Heading text (supports expressions)
 
 #### Paragraph
+
 ```json
 {
   "id": "description",
@@ -292,6 +315,7 @@ Combined date and time picker.
 ```
 
 #### Divider
+
 ```json
 {
   "id": "section-divider",
@@ -307,6 +331,7 @@ Combined date and time picker.
 ### Layout Components
 
 #### Container
+
 ```json
 {
   "id": "form-row",
@@ -324,6 +349,7 @@ Combined date and time picker.
 ```
 
 **Layout Types**:
+
 - `vertical`: Stack children vertically (default)
 - `horizontal`: Arrange children horizontally
 - `grid`: CSS Grid layout
@@ -331,6 +357,7 @@ Combined date and time picker.
 - `absolute`: Absolute positioning
 
 **Properties**:
+
 - `gap`: Space between children
 - `padding`: Internal padding
 - `justifyContent`: Main axis alignment
@@ -338,6 +365,7 @@ Combined date and time picker.
 - `wrap`: Whether to wrap children
 
 #### Card
+
 ```json
 {
   "id": "stats-card",
@@ -355,6 +383,7 @@ Combined date and time picker.
 ```
 
 **Properties**:
+
 - `title`: Card title
 - `icon`: Icon name
 - `hoverable`: Show hover effect
@@ -364,6 +393,7 @@ Combined date and time picker.
 ### Data Display Components
 
 #### Table
+
 ```json
 {
   "id": "users-table",
@@ -399,6 +429,7 @@ Combined date and time picker.
 ```
 
 **Column Properties**:
+
 - `field`: Data field name
 - `header`: Column header text
 - `sortable`: Enable sorting
@@ -407,6 +438,7 @@ Combined date and time picker.
 - `align`: Text alignment (left, center, right)
 
 #### List
+
 ```json
 {
   "id": "notifications-list",
@@ -421,6 +453,7 @@ Combined date and time picker.
 ```
 
 #### Grid
+
 ```json
 {
   "id": "products-grid",
@@ -437,6 +470,7 @@ Combined date and time picker.
 ### Interactive Components
 
 #### Button
+
 ```json
 {
   "id": "submit-button",
@@ -456,6 +490,7 @@ Combined date and time picker.
 ```
 
 **Variants**:
+
 - `primary`: Primary action button
 - `secondary`: Secondary action button
 - `outline`: Outlined button
@@ -463,11 +498,13 @@ Combined date and time picker.
 - `danger`: Destructive action button
 
 **Sizes**:
+
 - `small`: Compact button
 - `medium`: Default size
 - `large`: Large button
 
 #### Tabs
+
 ```json
 {
   "id": "settings-tabs",
@@ -487,6 +524,7 @@ Combined date and time picker.
 ```
 
 #### Accordion
+
 ```json
 {
   "id": "faq-accordion",
@@ -507,6 +545,7 @@ Combined date and time picker.
 ### Chart Components
 
 #### Chart
+
 ```json
 {
   "id": "revenue-chart",
@@ -525,6 +564,7 @@ Combined date and time picker.
 ```
 
 **Chart Types**:
+
 - `line`: Line chart
 - `bar`: Bar chart
 - `pie`: Pie chart

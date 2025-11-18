@@ -21,6 +21,7 @@ Identify all systems, applications, databases, devices, and data flows that cont
 #### Asset Categories
 
 **Information Systems**:
+
 - Electronic Health Record (EHR) systems
 - Practice management systems
 - Billing and claims systems
@@ -32,6 +33,7 @@ Identify all systems, applications, databases, devices, and data flows that cont
 - Backup systems
 
 **Devices**:
+
 - Servers (physical and virtual)
 - Workstations and laptops
 - Mobile devices (smartphones, tablets)
@@ -40,6 +42,7 @@ Identify all systems, applications, databases, devices, and data flows that cont
 - Printers, scanners, fax machines
 
 **Network Infrastructure**:
+
 - Routers and switches
 - Firewalls
 - VPN concentrators
@@ -47,6 +50,7 @@ Identify all systems, applications, databases, devices, and data flows that cont
 - Network attached storage (NAS)
 
 **Data Flows**:
+
 - ePHI transmission between systems
 - ePHI transmission to/from Business Associates
 - Backup and disaster recovery processes
@@ -67,6 +71,7 @@ Identify potential threats to ePHI confidentiality, integrity, and availability.
 #### Internal Threats
 
 **Human Threats**:
+
 - Unauthorized access by employees
 - Accidental disclosure by staff
 - Malicious insider (disgruntled employee)
@@ -75,6 +80,7 @@ Identify potential threats to ePHI confidentiality, integrity, and availability.
 - Lack of training leading to errors
 
 **Technical Threats**:
+
 - Malware and ransomware
 - Unpatched software vulnerabilities
 - Weak passwords and authentication
@@ -83,6 +89,7 @@ Identify potential threats to ePHI confidentiality, integrity, and availability.
 - Lack of encryption
 
 **Physical Threats**:
+
 - Theft of devices (laptops, mobile devices)
 - Unauthorized physical access to facilities
 - Loss of portable media
@@ -92,6 +99,7 @@ Identify potential threats to ePHI confidentiality, integrity, and availability.
 #### External Threats
 
 **Cyber Threats**:
+
 - Hacking and unauthorized access
 - Distributed Denial of Service (DDoS) attacks
 - Advanced Persistent Threats (APTs)
@@ -100,12 +108,14 @@ Identify potential threats to ePHI confidentiality, integrity, and availability.
 - Cross-site scripting (XSS)
 
 **Third-Party Threats**:
+
 - Business Associate breaches
 - Vendor security failures
 - Supply chain attacks
 - Cloud service provider incidents
 
 **Environmental Threats**:
+
 - Power outages
 - Network outages
 - Hardware failures
@@ -126,6 +136,7 @@ Identify weaknesses that could be exploited by threats.
 #### Technical Vulnerabilities
 
 **Access Control Weaknesses**:
+
 - No multi-factor authentication (MFA)
 - Weak password policies
 - Shared accounts
@@ -134,6 +145,7 @@ Identify weaknesses that could be exploited by threats.
 - Inadequate session management
 
 **Encryption Gaps**:
+
 - ePHI not encrypted at rest
 - ePHI not encrypted in transit
 - Weak encryption algorithms
@@ -141,12 +153,14 @@ Identify weaknesses that could be exploited by threats.
 - No encryption for backups
 
 **Audit and Monitoring Deficiencies**:
+
 - No audit logging
 - Insufficient log retention
 - No log monitoring or alerting
 - Logs not protected from tampering
 
 **System Vulnerabilities**:
+
 - Unpatched operating systems
 - Unpatched applications
 - End-of-life software
@@ -156,6 +170,7 @@ Identify weaknesses that could be exploited by threats.
 #### Administrative Vulnerabilities
 
 **Policy Gaps**:
+
 - No written security policies
 - Policies not updated regularly
 - Policies not enforced
@@ -163,12 +178,14 @@ Identify weaknesses that could be exploited by threats.
 - No disaster recovery plan
 
 **Training Deficiencies**:
+
 - No security awareness training
 - No HIPAA training for staff
 - No phishing awareness training
 - Training not documented
 
 **Workforce Management Issues**:
+
 - No background checks
 - No termination procedures
 - No access review process
@@ -177,6 +194,7 @@ Identify weaknesses that could be exploited by threats.
 #### Physical Vulnerabilities
 
 **Facility Security Weaknesses**:
+
 - No access controls (locks, badges)
 - No visitor logs
 - No security cameras
@@ -184,6 +202,7 @@ Identify weaknesses that could be exploited by threats.
 - No secure storage for devices
 
 **Device Security Issues**:
+
 - No device encryption
 - No remote wipe capability
 - No mobile device management (MDM)
@@ -242,6 +261,7 @@ Develop controls to reduce risk to acceptable levels.
 #### Control Types
 
 **Administrative Controls**:
+
 - Policies and procedures
 - Security awareness training
 - Access authorization processes
@@ -250,6 +270,7 @@ Develop controls to reduce risk to acceptable levels.
 - Workforce sanctions
 
 **Technical Controls**:
+
 - Multi-factor authentication (MFA)
 - Encryption (at rest and in transit)
 - Audit logging and monitoring
@@ -259,6 +280,7 @@ Develop controls to reduce risk to acceptable levels.
 - Backup and recovery systems
 
 **Physical Controls**:
+
 - Facility access controls (locks, badges)
 - Security cameras
 - Secure device storage
@@ -281,6 +303,7 @@ Document all findings, decisions, and remediation plans.
 #### Required Documentation
 
 **Risk Assessment Report** must include:
+
 - Executive summary
 - Scope and methodology
 - Asset inventory
@@ -292,6 +315,7 @@ Document all findings, decisions, and remediation plans.
 - Sign-off by management
 
 **Supporting Documentation**:
+
 - Asset inventory spreadsheet
 - Vulnerability scan reports
 - Penetration test results
@@ -376,6 +400,7 @@ Conduct regular reviews to ensure ongoing compliance.
 **Risk Score**: 20 (Critical)
 
 **Mitigations**:
+
 - Implement MFA on all systems
 - Deploy endpoint detection and response (EDR)
 - Maintain offline backups (3-2-1 rule)
@@ -391,6 +416,7 @@ Conduct regular reviews to ensure ongoing compliance.
 **Risk Score**: 16 (High)
 
 **Mitigations**:
+
 - Implement role-based access control (RBAC)
 - Enforce strong password policies
 - Enable MFA for all users
@@ -406,6 +432,7 @@ Conduct regular reviews to ensure ongoing compliance.
 **Risk Score**: 12 (High)
 
 **Mitigations**:
+
 - Execute Business Associate Agreements (BAAs)
 - Conduct vendor security assessments
 - Require encryption for data in transit and at rest
@@ -421,6 +448,7 @@ Conduct regular reviews to ensure ongoing compliance.
 **Risk Score**: 12 (High)
 
 **Mitigations**:
+
 - Enable full disk encryption on all devices
 - Implement mobile device management (MDM)
 - Enable remote wipe capability
@@ -436,6 +464,7 @@ Conduct regular reviews to ensure ongoing compliance.
 **Risk Score**: 12 (High)
 
 **Mitigations**:
+
 - Implement comprehensive audit logging
 - Retain logs for at least 6 years
 - Protect logs from tampering (append-only)
@@ -448,9 +477,9 @@ Conduct regular reviews to ensure ongoing compliance.
 
 ### Recommended Tools
 
-- **NIST Cybersecurity Framework**: https://www.nist.gov/cyberframework
-- **HITRUST CSF**: https://hitrustalliance.net/
-- **HHS Security Risk Assessment Tool**: https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool
+- **NIST Cybersecurity Framework**: <https://www.nist.gov/cyberframework>
+- **HITRUST CSF**: <https://hitrustalliance.net/>
+- **HHS Security Risk Assessment Tool**: <https://www.healthit.gov/topic/privacy-security-and-hipaa/security-risk-assessment-tool>
 - **Vulnerability Scanners**: Nessus, Qualys, OpenVAS
 - **Penetration Testing**: Metasploit, Burp Suite
 

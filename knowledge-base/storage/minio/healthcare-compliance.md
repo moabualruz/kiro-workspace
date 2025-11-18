@@ -9,12 +9,14 @@ This guide covers MinIO configuration and best practices for healthcare complian
 ### HIPAA Requirements for Object Storage
 
 **Technical Safeguards (§164.312)**:
+
 1. **Access Control**: Unique user identification, emergency access, automatic logoff, encryption
 2. **Audit Controls**: Hardware, software, and procedural mechanisms to record and examine activity
 3. **Integrity**: Mechanisms to ensure PHI is not improperly altered or destroyed
 4. **Transmission Security**: Encryption of PHI during transmission
 
 **Physical Safeguards (§164.310)**:
+
 1. **Facility Access Controls**: Procedures to limit physical access
 2. **Workstation Security**: Policies for workstation use
 3. **Device and Media Controls**: Policies for hardware and electronic media
@@ -22,6 +24,7 @@ This guide covers MinIO configuration and best practices for healthcare complian
 ### MinIO HIPAA Configuration
 
 **1. Encryption at Rest**:
+
 ```bash
 # Enable server-side encryption with KMS
 export MINIO_KMS_KES_ENDPOINT=https://kes.example.com:7373
@@ -34,6 +37,7 @@ minio server /data
 ```
 
 **2. Encryption in Transit**:
+
 ```bash
 # Generate TLS certificates
 openssl req -new -x509 -days 365 -key private.key -out public.crt
@@ -48,6 +52,7 @@ minio server /data
 ```
 
 **3. Access Control**:
+
 ```bash
 # Create HIPAA-compliant IAM policy
 cat > hipaa-policy.json <<EOF
@@ -75,6 +80,7 @@ mc admin policy create myminio hipaa-policy hipaa-policy.json
 ```
 
 **4. Audit Logging**:
+
 ```bash
 # Enable audit logging to Kafka
 export MINIO_AUDIT_KAFKA_ENABLE_target1="on"
@@ -86,6 +92,7 @@ minio server /data
 ```
 
 **5. Object Locking (Data Integrity)**:
+
 ```bash
 # Create bucket with object locking
 mc mb --with-lock myminio/hipaa-records
@@ -412,6 +419,7 @@ data class AuditEntry(
 ### GDPR Requirements for Object Storage
 
 **Key Principles**:
+
 1. **Lawfulness, Fairness, Transparency**: Clear consent and purpose
 2. **Purpose Limitation**: Data used only for specified purposes
 3. **Data Minimization**: Only necessary data collected
@@ -421,6 +429,7 @@ data class AuditEntry(
 7. **Accountability**: Demonstrate compliance
 
 **Data Subject Rights**:
+
 1. **Right to Access**: Provide copy of personal data
 2. **Right to Rectification**: Correct inaccurate data
 3. **Right to Erasure** ("Right to be Forgotten"): Delete personal data

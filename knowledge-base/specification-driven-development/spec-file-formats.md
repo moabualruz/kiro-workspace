@@ -82,31 +82,37 @@ This document provides templates and examples for each spec file format.
 ### EARS Pattern Examples
 
 **Ubiquitous** (always true):
+
 ```
 THE User_Service SHALL validate email format before creating accounts
 ```
 
 **Event-driven** (triggered by event):
+
 ```
 WHEN a User submits a registration form, THE User_Service SHALL create a new account
 ```
 
 **State-driven** (while in a state):
+
 ```
 WHILE a User is authenticated, THE API_Gateway SHALL include authentication tokens in requests
 ```
 
 **Unwanted event** (error handling):
+
 ```
 IF database connection fails, THEN THE User_Service SHALL retry up to 3 times
 ```
 
 **Optional feature** (conditional):
+
 ```
 WHERE premium features are enabled, THE User_Service SHALL provide advanced analytics
 ```
 
 **Complex** (multiple conditions):
+
 ```
 WHERE premium features are enabled, WHILE a User is authenticated, WHEN a User requests analytics, THE Dashboard SHALL display advanced metrics
 ```
@@ -192,10 +198,12 @@ graph TD
 **Purpose**: [What it does]
 
 **Responsibilities**:
+
 - Responsibility 1
 - Responsibility 2
 
 **Interfaces**:
+
 ```[language]
 interface ComponentInterface {
   method1(): ReturnType;
@@ -204,6 +212,7 @@ interface ComponentInterface {
 ```
 
 **Dependencies**:
+
 - Dependency 1
 - Dependency 2
 
@@ -222,10 +231,12 @@ type Entity1 = {
 ```
 
 **Relationships**:
+
 - Entity1 has many Entity2
 - Entity1 belongs to Entity3
 
 **Validation Rules**:
+
 - field1 must be unique
 - field2 must match pattern [regex]
 
@@ -236,6 +247,7 @@ type Entity1 = {
 ### Error Categories
 
 **Category 1: [Name]**
+
 - Error type 1: [How handled]
 - Error type 2: [How handled]
 
@@ -276,6 +288,7 @@ type Entity1 = {
 ## Deployment Strategy
 
 [How the feature will be deployed]
+
 ```
 
 ### Design Section Numbering
@@ -291,6 +304,7 @@ Use numbered sections for major components:
 ```
 
 This allows tasks to reference specific design sections:
+
 ```markdown
 - Review Design Section 3 (API Design) for endpoint structure
 ```
@@ -363,6 +377,7 @@ This allows tasks to reference specific design sections:
 ### Task Numbering Rules
 
 **Parent tasks**: Required when you have sub-tasks
+
 ```markdown
 ### 1. Task Group Name
 
@@ -388,6 +403,7 @@ This allows tasks to reference specific design sections:
 ```
 
 **Key Points**:
+
 - Sub-tasks are indented with 2 spaces under the parent
 - Sub-task details are indented with 4 spaces total
 - Optional tasks marked with `*` suffix (sub-tasks only)
@@ -421,6 +437,7 @@ Every task group with sub-tasks must have a parent task:
 ```
 
 **Key Points**:
+
 - Parent task (8.) summarizes what the group accomplishes
 - Parent task references all relevant requirements
 - Sub-tasks (8.1, 8.2, 8.3) are indented 2 spaces under parent
@@ -616,6 +633,7 @@ Based on the design sections, requirements, and research findings:
 ## File Naming Conventions
 
 ### Spec Files (Required)
+
 ```
 specs/<feature-name>/requirements.md
 specs/<feature-name>/design.md
@@ -623,6 +641,7 @@ specs/<feature-name>/tasks.md
 ```
 
 ### Context Files (Optional)
+
 ```
 specs/<feature-name>/context/research-<task-number>.md
 specs/<feature-name>/context/implementation-<task-number>.md
@@ -632,6 +651,7 @@ specs/<feature-name>/context/<descriptive-name>.md
 ## Validation Checklist
 
 ### Requirements Document
+
 - [ ] Has Introduction section
 - [ ] Has Glossary with all terms defined
 - [ ] Each requirement has a user story
@@ -641,6 +661,7 @@ specs/<feature-name>/context/<descriptive-name>.md
 - [ ] All terms are defined in Glossary
 
 ### Design Document
+
 - [ ] Has Overview section
 - [ ] Has Architecture section
 - [ ] Has Components and Interfaces section
@@ -651,6 +672,7 @@ specs/<feature-name>/context/<descriptive-name>.md
 - [ ] Addresses all requirements
 
 ### Tasks Document
+
 - [ ] Has Overview section
 - [ ] Tasks are numbered correctly
 - [ ] Each task has sub-tasks
@@ -669,6 +691,7 @@ See `specs/workspace-automation-workflows/` for comprehensive examples of all th
 ### Creating Specs
 
 Simply ask your development environment in the chat:
+
 - "Create a spec for [feature name]"
 - "I want to build [feature description]"
 - "Help me spec out [feature idea]"
@@ -685,6 +708,7 @@ your development environment will guide you through the three-phase workflow.
 ### Validation
 
 your development environment automatically validates:
+
 - Requirements format (EARS patterns, INCOSE rules)
 - Design completeness (all requirements addressed)
 - Task traceability (requirements references)

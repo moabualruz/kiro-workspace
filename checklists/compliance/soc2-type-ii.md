@@ -7,10 +7,12 @@ Use this checklist to ensure your organization meets SOC 2 Type II requirements 
 SOC 2 (Service Organization Control 2) is an auditing standard developed by the American Institute of Certified Public Accountants (AICPA) for service providers storing customer data in the cloud. Type II reports evaluate the operational effectiveness of controls over a period of time (typically 6-12 months), not just their design.
 
 **SOC 2 Type I vs Type II**:
+
 - **Type I**: Evaluates the design of controls at a specific point in time
 - **Type II**: Evaluates the operational effectiveness of controls over a period (6-12 months)
 
 **Trust Services Criteria (TSC)**:
+
 - **Security** (Common Criteria - Required for all SOC 2 reports)
 - **Availability** (Optional)
 - **Processing Integrity** (Optional)
@@ -654,9 +656,9 @@ SOC 2 (Service Organization Control 2) is an auditing standard developed by the 
 
 ## Resources
 
-- AICPA Trust Services Criteria: https://www.aicpa.org/
-- SOC 2 Compliance Guide: https://www.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome.html
-- SOC 2 Auditor Directory: https://www.aicpa.org/
+- AICPA Trust Services Criteria: <https://www.aicpa.org/>
+- SOC 2 Compliance Guide: <https://www.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome.html>
+- SOC 2 Auditor Directory: <https://www.aicpa.org/>
 - Compliance Automation Tools: Vanta, Drata, Secureframe, Tugboat Logic
 
 **Disclaimer**: This checklist provides general guidance and does not constitute audit or legal advice. Consult with qualified SOC 2 auditors and compliance professionals for your specific situation.

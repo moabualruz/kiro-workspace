@@ -35,6 +35,7 @@ These templates provide HIPAA-compliant access control implementations for all s
 Implement role-based access control to enforce the minimum necessary standard:
 
 **Common Roles**:
+
 - **Admin**: Full system access, user management, configuration
 - **Provider**: Access to patient PHI for treatment purposes
 - **Staff**: Limited access to specific PHI fields for administrative tasks

@@ -18,12 +18,14 @@ deployment-examples/
 **Use Case**: Traditional centralized backend with optional blockchain integration
 
 **Components**:
+
 - Web2 backend (Node.js, Python, Java)
 - Traditional database (PostgreSQL, MongoDB)
 - Optional blockchain integration (read-only)
 - Centralized authentication
 
 **Deployment**:
+
 ```bash
 # Deploy backend
 docker build -t my-app:latest .
@@ -38,12 +40,14 @@ kubectl apply -f deployment.yaml
 **Use Case**: Pure blockchain-based application
 
 **Components**:
+
 - Smart contracts on blockchain
 - IPFS for storage
 - Wallet-based authentication
 - Decentralized frontend (IPFS, Arweave)
 
 **Deployment**:
+
 ```bash
 # Deploy smart contracts
 npx hardhat run scripts/deploy.js --network mainnet
@@ -61,12 +65,14 @@ arweave deploy dist/
 **Use Case**: Web2 backend with Web3 features
 
 **Components**:
+
 - Web2 backend with blockchain integration
 - Smart contracts for specific features
 - Hybrid authentication (traditional + wallet)
 - IPFS for decentralized storage
 
 **Deployment**:
+
 ```bash
 # Deploy backend
 docker build -t my-app:latest .
@@ -85,12 +91,14 @@ npm run deploy
 **Use Case**: Supporting multiple blockchains
 
 **Chains**:
+
 - Ethereum (mainnet)
 - Polygon (L2)
 - Arbitrum (L2)
 - Base (L2)
 
 **Deployment Strategy**:
+
 1. Deploy to Ethereum first
 2. Deploy identical contracts to Layer 2s
 3. Maintain contract registry

@@ -18,6 +18,7 @@ By the end of this training, developers will be able to:
 ## Module 1: Requirements Engineering (4 hours)
 
 ### Learning Objectives
+
 - Understand the purpose of requirements
 - Master EARS (Easy Approach to Requirements Syntax) patterns
 - Apply INCOSE quality rules
@@ -26,6 +27,7 @@ By the end of this training, developers will be able to:
 ### Key Concepts
 
 **What Makes a Good Requirement?**
+
 - **Unambiguous**: Only one interpretation possible
 - **Measurable**: Can be verified objectively
 - **Testable**: Can be validated through testing
@@ -36,11 +38,13 @@ By the end of this training, developers will be able to:
 ### EARS Patterns Deep Dive
 
 #### 1. Ubiquitous Requirements (Always True)
+
 **Format**: THE [System] SHALL [action]
 
 **When to Use**: For requirements that apply at all times
 
 **Examples**:
+
 ```
 ✅ THE Authentication_Service SHALL encrypt passwords using bcrypt
 ✅ THE API SHALL respond within 200 milliseconds for 95% of requests
@@ -48,6 +52,7 @@ By the end of this training, developers will be able to:
 ```
 
 **Common Mistakes**:
+
 ```
 ❌ The system should be fast (vague)
 ❌ Passwords must be secure (not measurable)
@@ -55,11 +60,13 @@ By the end of this training, developers will be able to:
 ```
 
 #### 2. Event-Driven Requirements
+
 **Format**: WHEN [trigger], THE [System] SHALL [response]
 
 **When to Use**: For requirements triggered by specific events
 
 **Examples**:
+
 ```
 ✅ WHEN a User submits invalid credentials, THE System SHALL display an error message
 ✅ WHEN a payment fails, THE System SHALL send a notification to the administrator
@@ -67,11 +74,13 @@ By the end of this training, developers will be able to:
 ```
 
 #### 3. State-Driven Requirements
+
 **Format**: WHILE [condition], THE [System] SHALL [action]
 
 **When to Use**: For requirements that apply during specific states
 
 **Examples**:
+
 ```
 ✅ WHILE a User is authenticated, THE API SHALL include the JWT token in all requests
 ✅ WHILE the system is in maintenance mode, THE System SHALL display a maintenance page
@@ -79,11 +88,13 @@ By the end of this training, developers will be able to:
 ```
 
 #### 4. Unwanted Event Requirements
+
 **Format**: IF [undesired condition], THEN THE [System] SHALL [response]
 
 **When to Use**: For error handling and recovery
 
 **Examples**:
+
 ```
 ✅ IF database connection fails, THEN THE System SHALL retry up to 3 times with exponential backoff
 ✅ IF API rate limit is exceeded, THEN THE System SHALL return HTTP 429 status code
@@ -91,11 +102,13 @@ By the end of this training, developers will be able to:
 ```
 
 #### 5. Optional Feature Requirements
+
 **Format**: WHERE [feature option], THE [System] SHALL [action]
 
 **When to Use**: For conditional or configurable features
 
 **Examples**:
+
 ```
 ✅ WHERE premium subscription is active, THE System SHALL enable advanced analytics
 ✅ WHERE multi-factor authentication is enabled, THE System SHALL require a second factor
@@ -122,6 +135,7 @@ For each requirement, verify:
 **Scenario**: You're building a user registration system.
 
 **Task**: Write requirements for:
+
 1. Email validation
 2. Password strength requirements
 3. Account activation
@@ -147,6 +161,7 @@ For each requirement, verify:
 ## Module 2: Design Specification (4 hours)
 
 ### Learning Objectives
+
 - Translate requirements into technical design
 - Define system architecture
 - Specify components and interfaces
@@ -155,6 +170,7 @@ For each requirement, verify:
 ### Key Concepts
 
 **What Makes a Good Design?**
+
 - **Complete**: Addresses all requirements
 - **Coherent**: Components work together logically
 - **Feasible**: Can be implemented with available technology
@@ -165,15 +181,18 @@ For each requirement, verify:
 ### Design Document Structure
 
 #### 1. Overview Section
+
 **Purpose**: High-level description of the solution
 
 **Contents**:
+
 - Problem statement
 - Solution approach
 - Key design decisions
 - Technology choices
 
 **Example**:
+
 ```markdown
 ## Overview
 
@@ -188,21 +207,25 @@ Key decisions:
 ```
 
 #### 2. Architecture Section
+
 **Purpose**: System structure and component relationships
 
 **Contents**:
+
 - Architecture diagram
 - Component descriptions
 - Communication patterns
 - Data flow
 
 **Example**:
+
 ```markdown
 ## Architecture
 
 ### Layered Architecture
 
 ```
+
 ┌─────────────────────────────────────┐
 │         API Layer                   │
 │  (Controllers, Routes, Middleware)  │
@@ -217,6 +240,7 @@ Key decisions:
 │      Data Access Layer              │
 │  (Repositories, Database)           │
 └─────────────────────────────────────┘
+
 ```
 
 **Component Responsibilities**:
@@ -226,36 +250,44 @@ Key decisions:
 ```
 
 #### 3. Components and Interfaces
+
 **Purpose**: Detailed component specifications
 
 **Contents**:
+
 - Component responsibilities
 - Public interfaces
 - Dependencies
 - Configuration
 
 #### 4. Data Models
+
 **Purpose**: Data structures and relationships
 
 **Contents**:
+
 - Entity definitions
 - Relationships
 - Validation rules
 - Constraints
 
 #### 5. Error Handling
+
 **Purpose**: How errors are managed
 
 **Contents**:
+
 - Error categories
 - Recovery strategies
 - Logging approach
 - User feedback
 
 #### 6. Testing Strategy
+
 **Purpose**: How the system will be tested
 
 **Contents**:
+
 - Unit testing approach
 - Integration testing approach
 - Test coverage goals
@@ -274,6 +306,7 @@ Key decisions:
 **Scenario**: Using the requirements from Exercise 1
 
 **Task**: Create a design document including:
+
 1. System architecture
 2. Component specifications
 3. Data models
@@ -284,6 +317,7 @@ Key decisions:
 ### Exercise 4: Design Review (1 hour)
 
 **Task**: Review a sample design and:
+
 1. Verify all requirements are addressed
 2. Identify missing components
 3. Suggest improvements
@@ -292,6 +326,7 @@ Key decisions:
 ## Module 3: Work Breakdown Structure (4 hours)
 
 ### Learning Objectives
+
 - Apply WBS principles to software development
 - Break down design into implementation tasks
 - Create actionable, traceable tasks
@@ -304,6 +339,7 @@ Key decisions:
 A hierarchical decomposition of work into smaller, manageable components. In software development, this means breaking down features into tasks that can be implemented incrementally.
 
 **WBS Principles**:
+
 1. **100% Rule**: WBS includes 100% of work, nothing more, nothing less
 2. **Mutually Exclusive**: No overlap between tasks
 3. **Outcome-Oriented**: Focus on deliverables, not activities
@@ -313,9 +349,11 @@ A hierarchical decomposition of work into smaller, manageable components. In sof
 ### Task Breakdown Approach
 
 #### Level 1: Epics (Top-Level)
+
 Major implementation phases or components
 
 **Example**:
+
 ```
 1. Set up project structure and core interfaces
 2. Implement authentication logic
@@ -326,9 +364,11 @@ Major implementation phases or components
 ```
 
 #### Level 2: Tasks
+
 Specific implementation work within each epic
 
 **Example** (for Epic 2):
+
 ```
 2. Implement authentication logic
    2.1 Create password hashing service
@@ -338,9 +378,11 @@ Specific implementation work within each epic
 ```
 
 #### Level 3: Sub-Tasks
+
 Detailed steps for each task
 
 **Example** (for Task 2.1):
+
 ```
 2.1 Create password hashing service
     - Define PasswordHasher interface
@@ -378,12 +420,14 @@ Each task should include:
 Every major task should start with a research step (X.0):
 
 **Purpose**:
+
 - Understand the problem domain
 - Review relevant design sections
 - Research best practices
 - Document findings
 
 **Format**:
+
 ```markdown
 - [ ] 2.0 Research password hashing and JWT best practices
   - Review Design Section 4 (Authentication Architecture)
@@ -401,12 +445,14 @@ Every major task should start with a research step (X.0):
 Mark tasks as optional (`*`) when they're not critical for MVP:
 
 **Optional Tasks**:
+
 - Unit tests (if time-constrained)
 - Documentation (if can be added later)
 - Performance optimization (if not critical initially)
 - Additional logging (if basic logging suffices)
 
 **Required Tasks**:
+
 - Core functionality
 - Security features
 - Data integrity
@@ -414,6 +460,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 - Integration points
 
 **Example**:
+
 ```markdown
 - [ ] 2.1 Implement password hashing
   - Core implementation
@@ -433,6 +480,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 **Scenario**: Using the design from Exercise 3
 
 **Task**: Create a complete task list including:
+
 1. Top-level epics (5-8)
 2. Tasks for each epic (2-5 per epic)
 3. Research steps (X.0)
@@ -444,6 +492,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ### Exercise 6: Task Estimation (1 hour)
 
 **Task**: For each task in Exercise 5:
+
 1. Estimate effort (hours)
 2. Identify dependencies
 3. Determine critical path
@@ -456,6 +505,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 **Scenario**: Build a complete spec for a blog post management system
 
 **Requirements**:
+
 - Users can create, read, update, delete blog posts
 - Posts have title, content, author, publish date
 - Posts can be published or draft
@@ -463,6 +513,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 - Comments require moderation
 
 **Deliverables**:
+
 1. requirements.md (10-15 requirements)
 2. design.md (complete design)
 3. tasks.md (20-30 tasks)
@@ -472,6 +523,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ### Peer Review Exercise
 
 **Task**: Exchange specs with another trainee and:
+
 1. Review requirements for EARS compliance
 2. Check design completeness
 3. Verify task traceability
@@ -482,6 +534,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ## Best Practices Summary
 
 ### Requirements
+
 1. Always use EARS patterns
 2. Define all terms in Glossary
 3. One requirement per acceptance criterion
@@ -489,6 +542,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 5. Avoid solution details
 
 ### Design
+
 1. Address all requirements
 2. Use diagrams for clarity
 3. Document design decisions
@@ -496,6 +550,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 5. Consider scalability
 
 ### Tasks
+
 1. Start with research (X.0)
 2. Break down to 4-40 hour tasks
 3. Trace to requirements
@@ -505,6 +560,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ## Common Pitfalls
 
 ### Requirements
+
 ❌ Vague language ("user-friendly", "fast")
 ❌ Solution-focused ("using React")
 ❌ Missing acceptance criteria
@@ -512,6 +568,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ❌ Undefined terms
 
 ### Design
+
 ❌ Missing error handling
 ❌ No architecture diagram
 ❌ Incomplete component specs
@@ -519,6 +576,7 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ❌ Over-engineering
 
 ### Tasks
+
 ❌ Tasks too large (>40 hours)
 ❌ Missing requirements tracing
 ❌ No research steps
@@ -528,18 +586,21 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ## Assessment Criteria
 
 ### Requirements Quality (30%)
+
 - EARS pattern compliance
 - INCOSE quality rules
 - Completeness
 - Traceability
 
 ### Design Quality (35%)
+
 - Addresses all requirements
 - Clear architecture
 - Complete specifications
 - Feasibility
 
 ### Task Quality (35%)
+
 - Appropriate granularity
 - Requirements tracing
 - Research steps included
@@ -549,16 +610,19 @@ Mark tasks as optional (`*`) when they're not critical for MVP:
 ## Additional Resources
 
 ### Books
+
 - "Writing Effective Use Cases" by Alistair Cockburn
 - "Software Requirements" by Karl Wiegers
 - "Design Patterns" by Gang of Four
 
 ### Online Resources
+
 - INCOSE Guide to Writing Requirements
 - EARS Notation Documentation
 - Work Breakdown Structure Guide (PMI)
 
 ### Tools
+
 - Requirements management: Jama, Doors, Visure
 - Design tools: Lucidchart, Draw.io, PlantUML
 - Task management: Jira, Azure DevOps, Linear

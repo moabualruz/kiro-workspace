@@ -156,6 +156,7 @@ Use JSON Schema for data validation across platforms.
 ```
 
 **Usage**:
+
 - Validate API requests/responses
 - Generate TypeScript types
 - Generate documentation
@@ -220,6 +221,7 @@ components:
 ```
 
 **Usage**:
+
 - Generate client SDKs
 - Generate server stubs
 - API documentation
@@ -297,6 +299,7 @@ scalar DateTime
 ```
 
 **Usage**:
+
 - Generate TypeScript types
 - Generate client code
 - Schema validation
@@ -348,6 +351,7 @@ service UserService {
 ```
 
 **Usage**:
+
 - Generate code for multiple languages
 - Efficient binary serialization
 - gRPC service definitions
@@ -441,6 +445,7 @@ Define domain events for cross-platform communication.
 ```
 
 **Usage**:
+
 - Event-driven architecture
 - Cross-service communication
 - Event sourcing
@@ -453,6 +458,7 @@ Define domain events for cross-platform communication.
 **Tool**: `openapi-generator` or `@openapitools/openapi-generator-cli`
 
 **Command**:
+
 ```bash
 npx @openapitools/openapi-generator-cli generate \
   -i shared/product-1/schemas/openapi/api.v1.yaml \
@@ -462,6 +468,7 @@ npx @openapitools/openapi-generator-cli generate \
 ```
 
 **Generated Structure**:
+
 ```
 shared/product-1/sdk/typescript/
 ├── package.json
@@ -476,6 +483,7 @@ shared/product-1/sdk/typescript/
 ```
 
 **Usage in Projects**:
+
 ```typescript
 import { UserApi, Configuration } from '@product-1/api-client';
 
@@ -493,6 +501,7 @@ const user = await userApi.getUserById('user-id');
 **Tool**: `openapi-generator`
 
 **Command**:
+
 ```bash
 openapi-generator generate \
   -i shared/product-1/schemas/openapi/api.v1.yaml \
@@ -502,6 +511,7 @@ openapi-generator generate \
 ```
 
 **Generated Structure**:
+
 ```
 shared/product-1/sdk/python/
 ├── setup.py
@@ -517,6 +527,7 @@ shared/product-1/sdk/python/
 ```
 
 **Usage in Projects**:
+
 ```python
 from product_api_client import ApiClient, Configuration, UserApi
 
@@ -535,6 +546,7 @@ with ApiClient(config) as api_client:
 **Tool**: `prost` (Protocol Buffers compiler for Rust)
 
 **Cargo.toml**:
+
 ```toml
 [dependencies]
 prost = "0.12"
@@ -545,6 +557,7 @@ prost-build = "0.12"
 ```
 
 **build.rs**:
+
 ```rust
 fn main() {
     prost_build::compile_protos(
@@ -555,6 +568,7 @@ fn main() {
 ```
 
 **Usage in Projects**:
+
 ```rust
 use product::v1::User;
 
@@ -571,6 +585,7 @@ let user = User {
 **Tool**: `graphql-code-generator`
 
 **Configuration**: `codegen.yml`
+
 ```yaml
 schema: shared/product-1/schemas/graphql/schema.graphql
 generates:
@@ -585,11 +600,13 @@ generates:
 ```
 
 **Command**:
+
 ```bash
 npx graphql-code-generator --config codegen.yml
 ```
 
 **Usage in Projects**:
+
 ```typescript
 import { useUserQuery } from '@product-1/graphql-client';
 
@@ -616,6 +633,7 @@ Use semantic versioning (MAJOR.MINOR.PATCH) for all shared schemas and SDKs:
 - **PATCH**: Bug fixes (backward-compatible fixes)
 
 **Example**:
+
 ```
 shared/product-1/schemas/openapi/
 ├── api.v1.yaml          # Version 1.x.x
@@ -693,6 +711,7 @@ Provide migration guides for breaking changes.
 ```
 
 **After (v2.0.0)**:
+
 ```json
 {
   "id": "123",
@@ -709,6 +728,7 @@ Provide migration guides for breaking changes.
 **Code Changes**:
 
 TypeScript:
+
 ```typescript
 // Before
 const username = user.username;
@@ -718,6 +738,7 @@ const email = user.email;
 ```
 
 Python:
+
 ```python
 # Before
 username = user.username
@@ -729,6 +750,7 @@ email = user.email
 #### 2. Order Status Enum
 
 **Before (v1.x.x)**:
+
 ```json
 {
   "status": "pending"
@@ -736,6 +758,7 @@ email = user.email
 ```
 
 **After (v2.0.0)**:
+
 ```json
 {
   "status": "PENDING"
@@ -749,6 +772,7 @@ email = user.email
 3. Regenerate SDKs to get new enum types
 
 **Valid Status Values**:
+
 - `PENDING`
 - `PROCESSING`
 - `SHIPPED`
@@ -764,6 +788,7 @@ email = user.email
 ### Support
 
 For migration assistance, contact the platform team or open an issue.
+
 ```
 
 ## Tooling Recommendations

@@ -983,6 +983,7 @@ Migrate one feature at a time:
 ### E-Commerce Order System
 
 **Domain Layer:**
+
 - `Order` entity with business rules
 - `OrderItem` value object
 - `Money`, `Quantity` value objects
@@ -990,22 +991,26 @@ Migrate one feature at a time:
 - `PaymentGateway` port
 
 **Application Layer:**
+
 - `PlaceOrderUseCase`
 - `CancelOrderUseCase`
 - `ProcessPaymentUseCase`
 
 **Infrastructure Layer:**
+
 - `PostgresOrderRepository` (secondary adapter)
 - `StripePaymentGateway` (secondary adapter)
 - `EmailNotificationService` (secondary adapter)
 
 **Interfaces Layer:**
+
 - `OrderRestController` (primary adapter)
 - `OrderEventListener` (primary adapter for async events)
 
 ### Banking Transaction System
 
 **Domain Layer:**
+
 - `Account` entity with balance management
 - `Transaction` entity
 - `Money` value object with currency
@@ -1013,16 +1018,19 @@ Migrate one feature at a time:
 - `TransactionRepository` port
 
 **Application Layer:**
+
 - `TransferMoneyUseCase`
 - `DepositUseCase`
 - `WithdrawUseCase`
 
 **Infrastructure Layer:**
+
 - `JpaAccountRepository`
 - `JpaTransactionRepository`
 - `AuditLogger`
 
 **Interfaces Layer:**
+
 - `AccountRestController`
 - `TransactionRestController`
 
@@ -1044,4 +1052,3 @@ Key takeaways:
 5. Keep dependencies pointing inward
 6. Test each layer independently
 7. Migrate gradually from existing architectures
-

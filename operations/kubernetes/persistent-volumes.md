@@ -27,6 +27,7 @@ reclaimPolicy: Delete
 ### Storage Class Parameters
 
 **AWS EBS**:
+
 ```yaml
 provisioner: kubernetes.io/aws-ebs
 parameters:
@@ -38,6 +39,7 @@ parameters:
 ```
 
 **Azure Disk**:
+
 ```yaml
 provisioner: kubernetes.io/azure-disk
 parameters:
@@ -46,6 +48,7 @@ parameters:
 ```
 
 **Google Persistent Disk**:
+
 ```yaml
 provisioner: kubernetes.io/gce-pd
 parameters:
@@ -54,6 +57,7 @@ parameters:
 ```
 
 **NFS**:
+
 ```yaml
 provisioner: nfs.io/nfs
 parameters:

@@ -124,17 +124,20 @@ project-root/
 ## Module Organization
 
 ### `src/main.ts`
+
 - Application bootstrap
 - Initializes NestJS application
 - Configures global middleware and pipes
 - Starts the server
 
 ### `src/config/`
+
 - Configuration management
 - Environment variable loading and validation
 - Configuration factories
 
 ### `src/common/`
+
 - **decorators/**: Custom decorators for routes and parameters
 - **filters/**: Exception filters for error handling
 - **guards/**: Route guards for authentication/authorization
@@ -144,6 +147,7 @@ project-root/
 - **utils/**: Shared utility functions
 
 ### `src/modules/`
+
 - Feature modules organized by domain
 - Each module contains:
   - Controller: HTTP request handling
@@ -154,14 +158,17 @@ project-root/
   - Tests: Unit and integration tests
 
 ### `src/types/`
+
 - TypeScript type definitions
 - Shared interfaces and types
 
 ### `src/constants/`
+
 - Application constants
 - Error codes and messages
 
 ### `test/`
+
 - End-to-end tests
 - Test fixtures and factories
 
@@ -186,6 +193,7 @@ project-root/
 ## Dependencies
 
 Typical package.json dependencies:
+
 - `@nestjs/core`: Core framework
 - `@nestjs/common`: Common utilities
 - `@nestjs/typeorm`: ORM integration

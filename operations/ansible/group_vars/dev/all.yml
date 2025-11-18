@@ -24,7 +24,7 @@ kafka_bootstrap_servers: "{{ groups['kafka'] | map('extract', hostvars, 'ansible
 kafka_replication_factor: 2
 kafka_min_insync_replicas: 1
 kafka_retention_days: 7
-kafka_retention_bytes: 1073741824  # 1GB
+kafka_retention_bytes: 1073741824 # 1GB
 kafka_admin_user: admin
 kafka_admin_password: "{{ vault_kafka_admin_password }}"
 

@@ -261,6 +261,7 @@ Date: \_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_\_
 ### For Cloud Service Providers (AWS, Azure, Google Cloud)
 
 Add specific provisions for:
+
 - Data residency requirements
 - Encryption standards (AES-256)
 - Access controls and authentication
@@ -270,6 +271,7 @@ Add specific provisions for:
 ### For SaaS Vendors
 
 Add specific provisions for:
+
 - Multi-tenancy safeguards
 - Data segregation
 - API security
@@ -279,6 +281,7 @@ Add specific provisions for:
 ### For IT Consultants
 
 Add specific provisions for:
+
 - Remote access procedures
 - Device security requirements
 - Confidentiality obligations
@@ -287,6 +290,7 @@ Add specific provisions for:
 ### For Billing Companies
 
 Add specific provisions for:
+
 - Payment information handling
 - Claims processing procedures
 - Minimum necessary access
@@ -319,7 +323,7 @@ Add specific provisions for:
 
 ## References
 
-- HHS Model Business Associate Agreement: https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html
+- HHS Model Business Associate Agreement: <https://www.hhs.gov/hipaa/for-professionals/covered-entities/sample-business-associate-agreement-provisions/index.html>
 - HIPAA Privacy Rule: 45 CFR Part 164, Subpart E
 - HIPAA Security Rule: 45 CFR Part 164, Subpart C
 - HITECH Act Breach Notification Rule: 45 CFR §§ 164.400-414

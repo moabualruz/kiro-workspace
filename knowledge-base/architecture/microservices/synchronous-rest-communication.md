@@ -24,18 +24,21 @@ Synchronous REST communication is the most common pattern for microservices inte
 ### 1. API Design
 
 **Use RESTful Conventions**:
+
 - `GET /users/{id}` - Retrieve a user
 - `POST /users` - Create a user
 - `PUT /users/{id}` - Update a user
 - `DELETE /users/{id}` - Delete a user
 
 **Versioning Strategy**:
+
 ```
 /api/v1/users
 /api/v2/users
 ```
 
 **Consistent Response Format**:
+
 ```json
 {
   "data": { /* resource */ },

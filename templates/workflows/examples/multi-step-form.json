@@ -207,7 +207,13 @@
             "id": "industry",
             "type": "select",
             "label": "Industry",
-            "options": ["Technology", "Healthcare", "Finance", "Retail", "Other"],
+            "options": [
+              "Technology",
+              "Healthcare",
+              "Finance",
+              "Retail",
+              "Other"
+            ],
             "required": true
           },
           {

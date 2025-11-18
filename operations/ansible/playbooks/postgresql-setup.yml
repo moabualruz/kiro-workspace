@@ -3,10 +3,10 @@
   hosts: postgresql
   become: yes
   gather_facts: yes
-  
+
   vars:
-    tenants: []  # Override with -e "tenants=[{id: 'tenant1', name: 'Tenant One'}]"
-  
+    tenants: [] # Override with -e "tenants=[{id: 'tenant1', name: 'Tenant One'}]"
+
   pre_tasks:
     - name: Validate tenant list
       ansible.builtin.assert:
@@ -16,11 +16,11 @@
         fail_msg: "No tenants defined. Use -e 'tenants=[{id: tenant1, name: Tenant One}]'"
       when: tenants | length == 0
       tags: always
-  
+
   roles:
     - role: postgresql
       tags: postgresql
-    
+
     - role: pgbouncer
       tags: pgbouncer
 
@@ -33,14 +33,14 @@
           Host: {{ postgresql_host }}
           Port: {{ postgresql_port }}
           PgBouncer Port: {{ pgbouncer_port }}
-          
+
           Tenants Provisioned:
           {% for tenant in tenants %}
           - {{ tenant.name }} ({{ tenant.id }})
             Schema: tenant_{{ tenant.id }}
             User: tenant_{{ tenant.id }}_user
           {% endfor %}
-          
+
           Connection String Example:
           postgresql://tenant_{{ tenants[0].id }}_user:PASSWORD@{{ postgresql_host }}:{{ pgbouncer_port }}/main?options=-c%20search_path=tenant_{{ tenants[0].id }}
       tags: always

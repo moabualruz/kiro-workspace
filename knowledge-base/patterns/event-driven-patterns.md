@@ -11,6 +11,7 @@ This guide covers event-driven architecture patterns including domain events vs 
 **Purpose**: Communicate changes within a bounded context
 
 **Characteristics**:
+
 - Internal to the application
 - Rich domain language
 - Can be changed freely
@@ -35,6 +36,7 @@ export class TaskCompletedEvent implements DomainEvent {
 **Purpose**: Communicate between bounded contexts or systems
 
 **Characteristics**:
+
 - Cross-boundary communication
 - Versioned and stable
 - Backward compatible
@@ -248,4 +250,3 @@ Key takeaways:
 4. Implement event replay for recovery
 5. Embrace eventual consistency
 6. Use event sourcing for complete audit trail
-

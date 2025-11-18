@@ -62,22 +62,27 @@ CREATE TABLE projection_state (
 ### Key Design Decisions
 
 **Event ID**: Unique identifier for each event
+
 - Use UUID for distributed systems
 - Enables deduplication
 
 **Aggregate ID**: Identifies which aggregate the event belongs to
+
 - Enables efficient retrieval of aggregate history
 - Partitioning key for scaling
 
 **Sequence Number**: Global ordering of all events
+
 - Enables efficient projection updates
 - Supports event replay in order
 
 **Event Data**: Serialized event payload
+
 - Use JSON for flexibility
 - Include all data needed to understand the event
 
 **Metadata**: Additional context
+
 - Correlation IDs for tracing
 - User information for audit
 - Source system information

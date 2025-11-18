@@ -15,6 +15,7 @@ Start events initiate workflow instances.
 Manual or programmatic workflow start.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "start",
@@ -27,6 +28,7 @@ Manual or programmatic workflow start.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @StartEvent(id = "start")
 fun startProcess(@Variable orderId: String): Map<String, Any> {
@@ -43,6 +45,7 @@ fun startProcess(@Variable orderId: String): Map<String, Any> {
 Scheduled workflow start using cron expressions or intervals.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "start-daily",
@@ -57,6 +60,7 @@ Scheduled workflow start using cron expressions or intervals.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @StartEvent(id = "start-daily")
 @Scheduled(cron = "0 0 9 * * *")
@@ -70,6 +74,7 @@ fun startDailyReport() {
 ```
 
 **Timer Types:**
+
 - `cycle`: Recurring (cron expression)
 - `duration`: Start after a delay (ISO 8601 duration)
 - `date`: Start at a specific date/time
@@ -79,6 +84,7 @@ fun startDailyReport() {
 Started by receiving a message.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "start-on-order",
@@ -93,6 +99,7 @@ Started by receiving a message.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @StartEvent(id = "start-on-order")
 @MessageEventSubscription(messageName = "OrderCreated")
@@ -114,6 +121,7 @@ End events terminate workflow instances.
 Normal workflow completion.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "end-success",
@@ -126,6 +134,7 @@ Normal workflow completion.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @EndEvent(id = "end-success")
 fun completeProcess(@Variable orderId: String) {
@@ -139,6 +148,7 @@ fun completeProcess(@Variable orderId: String) {
 Ends with an error, triggering error handling.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "end-error",
@@ -153,6 +163,7 @@ Ends with an error, triggering error handling.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @EndEvent(id = "end-error")
 fun endWithError(@Variable orderId: String, @Variable errorMessage: String) {
@@ -169,6 +180,7 @@ Events that occur during workflow execution.
 Waits for a duration or until a date.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "wait-2-days",
@@ -182,6 +194,7 @@ Waits for a duration or until a date.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @IntermediateEvent(id = "wait-2-days", type = EventType.TIMER)
 fun waitTwoDays() {
@@ -195,6 +208,7 @@ fun waitTwoDays() {
 Waits for a message.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "wait-payment-confirmation",
@@ -209,6 +223,7 @@ Waits for a message.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @IntermediateEvent(id = "wait-payment-confirmation", type = EventType.MESSAGE)
 @MessageEventSubscription(messageName = "PaymentConfirmed")
@@ -224,6 +239,7 @@ fun waitForPaymentConfirmation(@Payload payment: PaymentConfirmation) {
 Sends a message.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "send-notification",
@@ -242,6 +258,7 @@ Sends a message.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @IntermediateEvent(id = "send-notification", type = EventType.MESSAGE)
 fun sendNotification(@Variable orderId: String, @Variable approver: String) {
@@ -261,6 +278,7 @@ fun sendNotification(@Variable orderId: String, @Variable approver: String) {
 Work performed by a human.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "approve-request",
@@ -305,6 +323,7 @@ Work performed by a human.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @UserTask(
     id = "approve-request",
@@ -338,6 +357,7 @@ class ApproveRequestTask {
 ```
 
 **Assignment Strategies:**
+
 - `assignee`: Assign to a specific user
 - `candidateUsers`: Pool of users who can claim the task
 - `candidateGroups`: Groups whose members can claim the task
@@ -350,6 +370,7 @@ Automated work performed by a service.
 #### HTTP Service Task
 
 **JSON Definition:**
+
 ```json
 {
   "id": "call-payment-api",
@@ -388,6 +409,7 @@ Automated work performed by a service.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @ServiceTask(id = "call-payment-api", implementation = "http")
 class PaymentServiceTask(
@@ -434,6 +456,7 @@ class PaymentServiceTask(
 #### Delegate Service Task
 
 **JSON Definition:**
+
 ```json
 {
   "id": "validate-order",
@@ -447,6 +470,7 @@ class PaymentServiceTask(
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @Component("validateOrderDelegate")
 class ValidateOrderDelegate(
@@ -478,6 +502,7 @@ class ValidateOrderDelegate(
 Executes inline code.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "calculate-total",
@@ -492,6 +517,7 @@ Executes inline code.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @ScriptTask(id = "calculate-total", language = "kotlin")
 fun calculateTotal(execution: DelegateExecution) {
@@ -506,6 +532,7 @@ fun calculateTotal(execution: DelegateExecution) {
 Evaluates business rules using DMN.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "evaluate-loan-eligibility",
@@ -532,6 +559,7 @@ Evaluates business rules using DMN.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 @BusinessRuleTask(id = "evaluate-loan-eligibility", decisionRef = "loan-eligibility")
 class LoanEligibilityTask(
@@ -563,6 +591,7 @@ class LoanEligibilityTask(
 Routes to exactly one path.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "check-amount",
@@ -575,6 +604,7 @@ Routes to exactly one path.
 ```
 
 **Outgoing Edges:**
+
 ```json
 [
   {
@@ -603,6 +633,7 @@ Routes to exactly one path.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 // Exclusive gateways are handled by the engine based on edge conditions
 // No explicit implementation needed
@@ -613,6 +644,7 @@ Routes to exactly one path.
 Splits or joins parallel paths.
 
 **JSON Definition (Split):**
+
 ```json
 {
   "id": "parallel-split",
@@ -625,6 +657,7 @@ Splits or joins parallel paths.
 ```
 
 **JSON Definition (Join):**
+
 ```json
 {
   "id": "parallel-join",
@@ -637,6 +670,7 @@ Splits or joins parallel paths.
 ```
 
 **Kotlin Implementation:**
+
 ```kotlin
 // Parallel gateways are handled by the engine
 // Split: Creates parallel execution tokens
@@ -648,6 +682,7 @@ Splits or joins parallel paths.
 Routes to one or more paths.
 
 **JSON Definition:**
+
 ```json
 {
   "id": "check-requirements",
@@ -660,6 +695,7 @@ Routes to one or more paths.
 ```
 
 **Outgoing Edges:**
+
 ```json
 [
   {

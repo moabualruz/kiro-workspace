@@ -15,7 +15,7 @@
     state: directory
     owner: prometheus
     group: prometheus
-    mode: '0755'
+    mode: "0755"
   loop:
     - /etc/prometheus
     - /var/lib/prometheus
@@ -40,7 +40,7 @@
     dest: "/usr/local/bin/{{ item }}"
     owner: prometheus
     group: prometheus
-    mode: '0755'
+    mode: "0755"
     remote_src: yes
   loop:
     - prometheus
@@ -53,7 +53,7 @@
     dest: /etc/prometheus/prometheus.yml
     owner: prometheus
     group: prometheus
-    mode: '0644'
+    mode: "0644"
   notify: restart prometheus
   tags: config
 
@@ -61,7 +61,7 @@
   ansible.builtin.template:
     src: prometheus.service.j2
     dest: /etc/systemd/system/prometheus.service
-    mode: '0644'
+    mode: "0644"
   notify: restart prometheus
   tags: service
 

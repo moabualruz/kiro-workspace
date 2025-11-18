@@ -20,6 +20,7 @@ tenant-789abc12.payments.payment.processed
 ```
 
 **Pros**:
+
 - Complete isolation (separate topics per tenant)
 - Easy to apply tenant-specific configurations
 - Simple ACL management
@@ -27,18 +28,21 @@ tenant-789abc12.payments.payment.processed
 - Easy to delete tenant data (delete topics)
 
 **Cons**:
+
 - Topic proliferation (many tenants = many topics)
 - Higher broker overhead
 - More complex consumer management
 - Harder to implement cross-tenant analytics
 
 **When to Use**:
+
 - High-security requirements (healthcare, finance)
 - Compliance requirements (GDPR, HIPAA)
 - Tenants with different SLAs
 - Small to medium number of tenants (< 1000)
 
 **Implementation**:
+
 ```kotlin
 class TenantAwareProducer(
     private val tenantContext: TenantContext,
@@ -70,6 +74,7 @@ payments.payment.processed  (all tenants)
 **Message Key**: `<tenant-id>:<aggregate-id>`
 
 **Pros**:
+
 - Fewer topics to manage
 - Lower broker overhead
 - Easier cross-tenant analytics
@@ -77,18 +82,21 @@ payments.payment.processed  (all tenants)
 - Better for large number of tenants
 
 **Cons**:
+
 - Shared resources (noisy neighbor problem)
 - More complex ACL management
 - Harder to apply tenant-specific configurations
 - Cannot easily delete tenant data
 
 **When to Use**:
+
 - Large number of tenants (> 1000)
 - Similar SLAs across tenants
 - Lower security requirements
 - Need for cross-tenant analytics
 
 **Implementation**:
+
 ```kotlin
 class SharedTopicProducer(
     private val tenantContext: TenantContext,
@@ -130,6 +138,7 @@ standard.orders.order.created
 ```
 
 **When to Use**:
+
 - Mixed tenant tiers (enterprise vs. standard)
 - Different SLA requirements
 - Cost optimization

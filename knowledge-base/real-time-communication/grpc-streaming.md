@@ -9,6 +9,7 @@ This guide covers gRPC streaming patterns, reactive gRPC with Spring WebFlux, fl
 gRPC is a high-performance RPC framework using HTTP/2 and Protocol Buffers. It supports bidirectional streaming with built-in flow control.
 
 **Key Characteristics**:
+
 - Binary protocol (Protocol Buffers)
 - HTTP/2 multiplexing
 - Bidirectional streaming
@@ -565,6 +566,7 @@ val server = ServerBuilder
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - gRPC Official Documentation
 - gRPC Performance Best Practices
 - Reactive gRPC with Spring WebFlux

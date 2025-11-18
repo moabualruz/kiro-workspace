@@ -9,6 +9,7 @@ Module boundary enforcement ensures that modules maintain clear separation of co
 ### What is Spring Modulith?
 
 Spring Modulith is a Spring project that helps build modular monoliths by:
+
 - Defining module boundaries
 - Enforcing module isolation
 - Managing inter-module communication
@@ -141,6 +142,7 @@ class ModularityTests {
 ### What is ArchUnit?
 
 ArchUnit is a Java library for testing architecture rules:
+
 - Enforce package structure
 - Verify dependency rules
 - Test layer isolation

@@ -9,18 +9,21 @@ A service mesh is a dedicated infrastructure layer that handles service-to-servi
 ### Istio
 
 **Strengths**:
+
 - Feature-rich (traffic management, security, observability)
 - Powerful traffic routing and load balancing
 - Advanced security policies (mTLS, authorization)
 - Comprehensive observability integration
 
 **Weaknesses**:
+
 - Complex to operate and configure
 - Higher resource consumption
 - Steep learning curve
 - Requires significant operational expertise
 
 **Use Cases**:
+
 - Large-scale microservices deployments
 - Complex traffic management requirements
 - Advanced security policies needed
@@ -29,17 +32,20 @@ A service mesh is a dedicated infrastructure layer that handles service-to-servi
 ### Linkerd
 
 **Strengths**:
+
 - Lightweight and simple to operate
 - Fast and efficient (written in Rust)
 - Easy to understand and debug
 - Lower resource overhead
 
 **Weaknesses**:
+
 - Fewer features than Istio
 - Smaller ecosystem
 - Less mature for some use cases
 
 **Use Cases**:
+
 - Smaller to medium deployments
 - Simplicity and operational ease prioritized
 - Resource-constrained environments

@@ -44,6 +44,7 @@ data class OrderData(
 Every event should include standard metadata fields.
 
 **Required Metadata**:
+
 - `eventId`: Unique identifier for the event (UUID)
 - `eventType`: Type of event (e.g., "OrderCreated")
 - `eventVersion`: Schema version number
@@ -52,10 +53,12 @@ Every event should include standard metadata fields.
 - `aggregateType`: Type of aggregate (e.g., "Order")
 
 **Multi-Tenant Metadata**:
+
 - `tenantId`: Tenant identifier for isolation
 - `tenantSchema`: Database schema name (if schema-per-tenant)
 
 **Tracing Metadata**:
+
 - `correlationId`: ID to trace related events
 - `causationId`: ID of the event that caused this event
 - `userId`: User who triggered the event (if applicable)
@@ -176,11 +179,13 @@ data class UserCreatedEventV2(
 ```
 
 **Benefits**:
+
 - Backward compatible (old consumers can read new events)
 - Forward compatible (new consumers can read old events)
 - No migration required
 
 **Limitations**:
+
 - Schema grows over time
 - Cannot remove obsolete fields
 
@@ -235,11 +240,13 @@ users.user.created.v3
 ```
 
 **Benefits**:
+
 - Clean separation between versions
 - Easy to deprecate old versions
 - No version handling in consumer code
 
 **Limitations**:
+
 - Topic proliferation
 - Consumers must subscribe to multiple topics
 - Harder to maintain
@@ -266,6 +273,7 @@ users.user.created.v3
 ```
 
 **Compatibility Modes**:
+
 - **BACKWARD**: New schema can read old data
 - **FORWARD**: Old schema can read new data
 - **FULL**: Both backward and forward compatible
@@ -276,12 +284,14 @@ users.user.created.v3
 ### JSON Schema
 
 **Pros**:
+
 - Human-readable
 - Easy to debug
 - Wide language support
 - Flexible
 
 **Cons**:
+
 - Larger payload size
 - No built-in schema evolution
 - Slower serialization
@@ -307,12 +317,14 @@ users.user.created.v3
 ### Avro
 
 **Pros**:
+
 - Compact binary format
 - Built-in schema evolution
 - Schema registry integration
 - Fast serialization
 
 **Cons**:
+
 - Not human-readable
 - Requires schema registry
 - More complex setup
@@ -338,12 +350,14 @@ users.user.created.v3
 ### Protocol Buffers (Protobuf)
 
 **Pros**:
+
 - Very compact
 - Fast serialization
 - Strong typing
 - Good for gRPC integration
 
 **Cons**:
+
 - Not human-readable
 - Requires code generation
 - Less flexible than JSON
@@ -416,6 +430,7 @@ data class OrderDeliveredEvent(...)
 ```
 
 **Benefits**:
+
 - Clear intent
 - Easy to subscribe to specific events
 - Better for event sourcing
@@ -440,6 +455,7 @@ data class OrderChange(
 ```
 
 **Drawbacks**:
+
 - Unclear intent
 - Consumers must filter changes
 - Harder to version
@@ -450,6 +466,7 @@ data class OrderChange(
 ### Keep Events Small
 
 **Guidelines**:
+
 - Aim for < 1MB per event
 - Include only essential data
 - Use references for large objects

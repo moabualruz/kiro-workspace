@@ -9,14 +9,17 @@ This guide covers implementing NFT (ERC-721, ERC-1155) and token (ERC-20) integr
 ### Token Standards
 
 **ERC-20**: Fungible tokens (identical, interchangeable)
+
 - Used for: Cryptocurrencies, utility tokens, governance tokens
 - Standard functions: transfer, approve, balanceOf
 
 **ERC-721**: Non-fungible tokens (unique, individual)
+
 - Used for: Digital art, collectibles, ownership certificates
 - Standard functions: mint, burn, transfer, ownerOf
 
 **ERC-1155**: Multi-token standard (fungible and non-fungible)
+
 - Used for: Gaming items, mixed collections
 - Standard functions: mint, burn, transfer (batch operations)
 

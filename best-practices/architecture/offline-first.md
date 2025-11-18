@@ -19,6 +19,7 @@ UI → Local DB → Sync Engine → Network
 ```
 
 **Benefits**:
+
 - Instant UI responsiveness (no network latency)
 - Consistent behavior regardless of connectivity
 - Simplified data flow and state management
@@ -77,30 +78,35 @@ Accept that local and remote data may temporarily diverge:
 ### Component Responsibilities
 
 #### UI Layer
+
 - Displays data from local database
 - Captures user input
 - Never directly accesses network
 - Reacts to local data changes
 
 #### Presentation Layer
+
 - Manages UI state
 - Coordinates optimistic updates
 - Transforms data for display
 - Handles user actions
 
 #### Repository Layer
+
 - Abstracts data sources
 - Provides unified API for data access
 - Coordinates local and sync operations
 - Enforces business rules
 
 #### Local Data Source
+
 - Stores all application data
 - Provides reactive queries (Flow, Observable)
 - Tracks sync status and metadata
 - Maintains data integrity
 
 #### Sync Engine
+
 - Runs in background
 - Pushes local changes to server
 - Pulls remote updates
@@ -116,6 +122,7 @@ Accept that local and remote data may temporarily diverge:
 **Platforms**: Android (Room), iOS (Core Data, GRDB), Desktop (SQLite)
 
 **Schema Design**:
+
 ```sql
 CREATE TABLE tasks (
   id TEXT PRIMARY KEY,
@@ -134,6 +141,7 @@ CREATE INDEX idx_tasks_modified ON tasks(last_modified);
 ```
 
 **Key Features**:
+
 - ACID transactions
 - Complex queries with SQL
 - Mature ecosystem
@@ -146,6 +154,7 @@ CREATE INDEX idx_tasks_modified ON tasks(last_modified);
 **Platforms**: Web (all modern browsers)
 
 **Example with Dexie.js**:
+
 ```typescript
 import Dexie from 'dexie';
 
@@ -169,6 +178,7 @@ const unsyncedTasks = await db.tasks
 ```
 
 **Key Features**:
+
 - Asynchronous API
 - Indexed queries
 - Large storage capacity (50MB+)
@@ -181,6 +191,7 @@ const unsyncedTasks = await db.tasks
 **Platforms**: All (language-agnostic)
 
 **Example**:
+
 ```protobuf
 syntax = "proto3";
 
@@ -197,6 +208,7 @@ message Task {
 ```
 
 **Key Features**:
+
 - Compact binary format
 - Strong typing
 - Cross-platform compatibility
@@ -209,6 +221,7 @@ message Task {
 **Platforms**: iOS, Android, React Native
 
 **Example**:
+
 ```swift
 class Task: Object {
   @Persisted(primaryKey: true) var id: String
@@ -228,6 +241,7 @@ let tasks = realm.objects(Task.self)
 ```
 
 **Key Features**:
+
 - Object-oriented API
 - Live queries
 - Built-in sync (Realm Sync)
@@ -240,11 +254,13 @@ let tasks = realm.objects(Task.self)
 **Pattern**: Client periodically fetches updates from server
 
 **When to Use**:
+
 - Read-heavy applications
 - Infrequent updates
 - Simple conflict scenarios
 
 **Implementation**:
+
 ```typescript
 async function pullSync() {
   const lastSync = await getLastSyncTimestamp();
@@ -271,6 +287,7 @@ async function pullSync() {
 ```
 
 **Strategies**:
+
 - **Polling**: Check for updates at fixed intervals
 - **Long-Polling**: Keep connection open until updates available
 - **Webhooks**: Server notifies client of changes (requires persistent connection)
@@ -280,11 +297,13 @@ async function pullSync() {
 **Pattern**: Client sends local changes to server
 
 **When to Use**:
+
 - Write-heavy applications
 - Real-time collaboration
 - Critical data must reach server quickly
 
 **Implementation**:
+
 ```typescript
 async function pushSync() {
   // Get unsynced local changes
@@ -314,6 +333,7 @@ async function pushSync() {
 ```
 
 **Strategies**:
+
 - **Immediate**: Push on every change
 - **Batched**: Accumulate changes and push periodically
 - **Opportunistic**: Push when network conditions are optimal
@@ -323,11 +343,13 @@ async function pushSync() {
 **Pattern**: Combine pull and push for full synchronization
 
 **When to Use**:
+
 - Multi-device applications
 - Collaborative features
 - Complex data models
 
 **Implementation**:
+
 ```typescript
 async function bidirectionalSync() {
   // 1. Push local changes first
@@ -346,11 +368,13 @@ async function bidirectionalSync() {
 **Pattern**: Only sync changes since last sync
 
 **Benefits**:
+
 - Reduced bandwidth
 - Faster sync times
 - Lower battery consumption
 
 **Implementation**:
+
 ```typescript
 interface SyncDelta {
   since: number;
@@ -379,11 +403,13 @@ async function deltaSync() {
 **Strategy**: Most recent change takes precedence
 
 **When to Use**:
+
 - Simple data models
 - Single-user scenarios
 - Non-critical data
 
 **Implementation**:
+
 ```typescript
 function resolveConflict(local: Task, remote: Task): Task {
   return local.lastModified > remote.lastModified 
@@ -393,11 +419,13 @@ function resolveConflict(local: Task, remote: Task): Task {
 ```
 
 **Pros**:
+
 - Simple to implement
 - No user intervention needed
 - Predictable behavior
 
 **Cons**:
+
 - Data loss possible
 - Not suitable for collaborative editing
 
@@ -406,11 +434,13 @@ function resolveConflict(local: Task, remote: Task): Task {
 **Strategy**: First change is preserved, later changes rejected
 
 **When to Use**:
+
 - Reservation systems
 - Inventory management
 - Resource allocation
 
 **Implementation**:
+
 ```typescript
 function resolveConflict(local: Task, remote: Task): Task {
   return local.version < remote.version 
@@ -424,11 +454,13 @@ function resolveConflict(local: Task, remote: Task): Task {
 **Strategy**: Application-specific rules for merging changes
 
 **When to Use**:
+
 - Complex business rules
 - Field-level merging needed
 - Collaborative editing
 
 **Implementation**:
+
 ```typescript
 function mergeTask(local: Task, remote: Task): Task {
   return {
@@ -447,17 +479,20 @@ function mergeTask(local: Task, remote: Task): Task {
 **Strategy**: Mathematical structures that guarantee convergence
 
 **When to Use**:
+
 - Real-time collaboration
 - Distributed systems
 - Complex conflict scenarios
 
 **Types**:
+
 - **G-Counter**: Grow-only counter
 - **PN-Counter**: Positive-negative counter
 - **LWW-Element-Set**: Last-write-wins set
 - **OR-Set**: Observed-remove set
 
 **Example (Simplified)**:
+
 ```typescript
 class LWWRegister<T> {
   constructor(
@@ -484,11 +519,13 @@ class LWWRegister<T> {
 **Strategy**: Transform operations to maintain consistency
 
 **When to Use**:
+
 - Text editing
 - Real-time collaboration
 - Order-dependent operations
 
 **Example**:
+
 ```typescript
 function transform(op1: Operation, op2: Operation): Operation {
   // Transform op1 against op2
@@ -508,11 +545,13 @@ function transform(op1: Operation, op2: Operation): Operation {
 **Strategy**: Present conflicts to user for manual resolution
 
 **When to Use**:
+
 - Critical data
 - Complex conflicts
 - User context needed
 
 **Implementation**:
+
 ```typescript
 async function resolveConflict(
   local: Task, 
@@ -543,6 +582,7 @@ async function resolveConflict(
 **Purpose**: Track pending operations for reliable sync
 
 **Schema**:
+
 ```sql
 CREATE TABLE sync_queue (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -559,6 +599,7 @@ CREATE INDEX idx_queue_created ON sync_queue(created_at);
 ```
 
 **Implementation**:
+
 ```typescript
 class SyncQueue {
   async enqueue(operation: SyncOperation) {
@@ -636,6 +677,7 @@ async function enqueue(operation: SyncOperation) {
 ### Connectivity Monitoring
 
 **Web**:
+
 ```typescript
 // Listen for online/offline events
 window.addEventListener('online', () => {
@@ -653,6 +695,7 @@ const isOnline = navigator.onLine;
 ```
 
 **React Native**:
+
 ```typescript
 import NetInfo from '@react-native-community/netinfo';
 
@@ -668,6 +711,7 @@ const unsubscribe = NetInfo.addEventListener(state => {
 ```
 
 **Flutter**:
+
 ```dart
 import 'package:connectivity_plus/connectivity_plus.dart';
 
@@ -853,6 +897,7 @@ Apply changes locally immediately, then sync in background. Roll back only if sy
 ### 4. Track Sync Metadata
 
 Every entity should have:
+
 - `synced` flag
 - `lastModified` timestamp
 - `version` number
@@ -924,6 +969,7 @@ Show users when data is syncing, synced, or has conflicts. Build trust through t
 Offline-first architecture treats the local database as the single source of truth, with network synchronization happening asynchronously in the background. This approach delivers superior performance, reliability, and user experience across all network conditions.
 
 **Key Principles**:
+
 - Local database is the source of truth
 - Network enhances but never blocks
 - Eventual consistency is acceptable
@@ -931,6 +977,7 @@ Offline-first architecture treats the local database as the single source of tru
 - Sync happens in background
 
 **Essential Components**:
+
 - Local storage (SQLite, IndexedDB, Realm)
 - Sync engine (background tasks)
 - Operation queue (reliable delivery)

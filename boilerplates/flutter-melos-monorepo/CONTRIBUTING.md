@@ -6,11 +6,14 @@ Thank you for your interest in contributing! This document provides guidelines f
 
 1. **Fork the repository**
 2. **Clone your fork**:
+
    ```bash
    git clone https://github.com/your-username/flutter-monorepo.git
    cd flutter-monorepo
    ```
+
 3. **Install dependencies**:
+
    ```bash
    melos bootstrap
    ```
@@ -24,6 +27,7 @@ git checkout -b feature/your-feature-name
 ```
 
 Branch naming conventions:
+
 - `feature/` - New features
 - `fix/` - Bug fixes
 - `docs/` - Documentation updates
@@ -68,6 +72,7 @@ footer
 ```
 
 **Types**:
+
 - `feat`: New feature
 - `fix`: Bug fix
 - `docs`: Documentation changes
@@ -77,6 +82,7 @@ footer
 - `chore`: Build process or auxiliary tool changes
 
 **Examples**:
+
 ```
 feat(api_client): add retry logic for failed requests
 
@@ -110,6 +116,7 @@ Then create a pull request on GitHub.
 Follow the [Dart Style Guide](https://dart.dev/guides/language/effective-dart/style) and [Flutter Style Guide](https://github.com/flutter/flutter/wiki/Style-guide-for-Flutter-repo).
 
 Key points:
+
 - Use `lowerCamelCase` for variables, functions, and parameters
 - Use `UpperCamelCase` for classes and types
 - Use `lowercase_with_underscores` for file names

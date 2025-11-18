@@ -5,6 +5,7 @@
 Prometheus is an open-source monitoring and alerting toolkit designed for reliability and scalability. This guide covers installation, configuration, scrape targets, and alerting rules for multi-tenant enterprise environments.
 
 **Research Sources:**
+
 - [Prometheus Official Documentation](https://prometheus.io/docs/)
 - [Prometheus Best Practices - Better Stack (2025)](https://betterstack.com/community/guides/monitoring/prometheus-best-practices/)
 - [Prometheus Best Practices - CloudRaft (2024)](https://www.cloudraft.io/blog/prometheus-best-practices)
@@ -28,11 +29,13 @@ cd prometheus-2.48.0.linux-amd64
 ```
 
 **Pros:**
+
 - Quick setup for development
 - Easy to test configurations
 - No container overhead
 
 **Cons:**
+
 - Manual updates required
 - Not suitable for production
 - No automatic restart on failure
@@ -285,6 +288,7 @@ http_requests_total{user_id="12345", request_id="abc-def-ghi"}
 ```
 
 **Key Rules:**
+
 - Keep label cardinality low (< 10 values per label)
 - Never use user IDs, request IDs, or timestamps as labels
 - Use tenant_id for multi-tenancy (limited number of tenants)
@@ -466,6 +470,7 @@ Memory = (ingested_samples_per_second * scrape_interval * retention_time * 2 byt
 ```
 
 **Example:**
+
 - 1M samples/sec
 - 15s scrape interval
 - 30 days retention
@@ -615,6 +620,7 @@ promtool tsdb analyze /prometheus/data
 ```
 
 **Solution:**
+
 - Reduce label cardinality
 - Decrease retention time
 - Use recording rules
@@ -628,6 +634,7 @@ promtool tsdb analyze /prometheus/data
 ```
 
 **Solution:**
+
 - Use recording rules for complex queries
 - Limit query time range
 - Optimize PromQL expressions
@@ -644,6 +651,7 @@ prometheus_target_scrape_duration_seconds > 10
 ```
 
 **Solution:**
+
 - Increase scrape timeout
 - Check network connectivity
 - Verify target endpoints

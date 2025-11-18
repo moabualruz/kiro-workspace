@@ -26,6 +26,7 @@ Consider migrating when you experience:
 5. **Fault Isolation**: Failures in one module shouldn't affect others
 
 **Don't migrate if:**
+
 - Application is small/medium size
 - Single team maintains the codebase
 - Vertical scaling is sufficient
@@ -42,6 +43,7 @@ Before migrating, ensure modules are properly isolated:
 ```
 
 This verifies:
+
 - No cyclic dependencies
 - Modules only communicate via events or APIs
 - Clear module boundaries
@@ -49,6 +51,7 @@ This verifies:
 ### Step 2: Enable Kafka
 
 1. Update `application-prod.yml`:
+
 ```yaml
 spring:
   kafka:
@@ -61,6 +64,7 @@ app:
 ```
 
 2. Start Kafka:
+
 ```bash
 docker-compose -f docker-compose.microservices.yml up -d kafka zookeeper
 ```
@@ -118,6 +122,7 @@ class UserCreatedKafkaConsumer(
 For true data isolation, give each service its own database:
 
 1. Create separate databases:
+
 ```sql
 CREATE DATABASE identity_db;
 CREATE DATABASE orders_db;
@@ -126,6 +131,7 @@ CREATE DATABASE orders_db;
 2. Update service configurations:
 
 **Identity Service** (`application-identity.yml`):
+
 ```yaml
 spring:
   datasource:
@@ -133,6 +139,7 @@ spring:
 ```
 
 **Orders Service** (`application-orders.yml`):
+
 ```yaml
 spring:
   datasource:
@@ -160,6 +167,7 @@ docker build -f Dockerfile.service \
 Create Kubernetes manifests or Docker Compose for services:
 
 **docker-compose.services.yml**:
+
 ```yaml
 version: '3.8'
 
@@ -207,6 +215,7 @@ services:
 ```
 
 **nginx.conf**:
+
 ```nginx
 http {
     upstream identity {
@@ -253,11 +262,13 @@ If issues arise, rollback to monolith mode:
 
 1. Stop microservices
 2. Update configuration:
+
 ```yaml
 app:
   deployment-mode: monolith
   event-bus: spring-events
 ```
+
 3. Deploy monolith
 4. Verify functionality
 
@@ -330,7 +341,8 @@ class OrderSaga(
 
 **Problem**: Inter-service calls add latency
 
-**Solution**: 
+**Solution**:
+
 - Use async communication (Kafka) where possible
 - Implement caching
 - Optimize database queries
@@ -341,6 +353,7 @@ class OrderSaga(
 **Problem**: Harder to debug across services
 
 **Solution**:
+
 - Implement distributed tracing (OpenTelemetry)
 - Use correlation IDs
 - Centralize logging (ELK stack)
@@ -349,6 +362,7 @@ class OrderSaga(
 ## Testing Strategy
 
 ### Monolith Mode Tests
+
 ```kotlin
 @SpringBootTest
 @TestPropertySource(properties = [
@@ -361,6 +375,7 @@ class MonolithModeTest {
 ```
 
 ### Microservices Mode Tests
+
 ```kotlin
 @SpringBootTest
 @Testcontainers

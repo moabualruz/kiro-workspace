@@ -82,8 +82,10 @@ Clearly document which header to use:
 All requests should include the `Accept-Version` header:
 
 ```
+
 GET /api/users
 Accept-Version: 2.1.0
+
 ```
 
 If no version is specified, the default version (v1) will be used.

@@ -50,6 +50,7 @@ contract Efficient {
 ```
 
 **Packing Strategy**:
+
 ```solidity
 // EFFICIENT - Optimal packing
 contract OptimalPacking {
@@ -130,6 +131,7 @@ contract MostEfficient {
 ```
 
 **Gas Savings**:
+
 - `constant`: ~200 gas per read
 - `immutable`: ~100 gas per read
 - Regular state variable: ~2,100 gas per read

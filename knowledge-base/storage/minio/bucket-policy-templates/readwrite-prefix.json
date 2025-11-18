@@ -3,17 +3,13 @@
   "Statement": [
     {
       "Effect": "Allow",
-      "Principal": {"AWS": ["arn:aws:iam::*:user/USERNAME"]},
-      "Action": [
-        "s3:GetObject",
-        "s3:PutObject",
-        "s3:DeleteObject"
-      ],
+      "Principal": { "AWS": ["arn:aws:iam::*:user/USERNAME"] },
+      "Action": ["s3:GetObject", "s3:PutObject", "s3:DeleteObject"],
       "Resource": ["arn:aws:s3:::BUCKET_NAME/PREFIX/*"]
     },
     {
       "Effect": "Allow",
-      "Principal": {"AWS": ["arn:aws:iam::*:user/USERNAME"]},
+      "Principal": { "AWS": ["arn:aws:iam::*:user/USERNAME"] },
       "Action": ["s3:ListBucket"],
       "Resource": ["arn:aws:s3:::BUCKET_NAME"],
       "Condition": {

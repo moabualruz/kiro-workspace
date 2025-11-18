@@ -143,6 +143,7 @@ HIPAA compliance requires implementing Administrative, Physical, and Technical S
 ### 3.1 Access Control (Required)
 
 #### 3.1.1 Unique User Identification (Required)
+
 - [ ] Unique user IDs assigned to each user
 - [ ] No shared user accounts
 - [ ] User ID format standardized
@@ -150,6 +151,7 @@ HIPAA compliance requires implementing Administrative, Physical, and Technical S
 - [ ] Terminated user IDs disabled immediately
 
 #### 3.1.2 Emergency Access Procedure (Required)
+
 - [ ] Emergency access procedures documented
 - [ ] Break-glass accounts established
 - [ ] Emergency access logged and monitored
@@ -157,6 +159,7 @@ HIPAA compliance requires implementing Administrative, Physical, and Technical S
 - [ ] Emergency access justification required
 
 #### 3.1.3 Automatic Logoff (Addressable)
+
 - [ ] Automatic session timeout implemented
 - [ ] Timeout duration appropriate (typically 15-30 minutes)
 - [ ] Timeout applies to all PHI access points
@@ -164,6 +167,7 @@ HIPAA compliance requires implementing Administrative, Physical, and Technical S
 - [ ] Timeout configuration documented
 
 #### 3.1.4 Encryption and Decryption (Addressable)
+
 - [ ] PHI encrypted at rest (AES-256 or equivalent)
 - [ ] PHI encrypted in transit (TLS 1.2+ or equivalent)
 - [ ] Encryption key management implemented
@@ -522,7 +526,7 @@ HIPAA compliance requires implementing Administrative, Physical, and Technical S
 
 ## Resources
 
-- HHS HIPAA Website: https://www.hhs.gov/hipaa
+- HHS HIPAA Website: <https://www.hhs.gov/hipaa>
 - HIPAA Security Rule: 45 CFR §164.308-316
 - HIPAA Privacy Rule: 45 CFR §164.500-534
 - Breach Notification Rule: 45 CFR §164.400-414

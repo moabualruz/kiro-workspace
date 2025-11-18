@@ -139,7 +139,19 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["string", "number", "integer", "boolean", "array", "object", "date", "datetime", "email", "url", "phone"]
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "array",
+            "object",
+            "date",
+            "datetime",
+            "email",
+            "url",
+            "phone"
+          ]
         },
         "required": {
           "type": "boolean",
@@ -337,7 +349,17 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["required", "pattern", "min", "max", "minLength", "maxLength", "email", "url", "custom"]
+          "enum": [
+            "required",
+            "pattern",
+            "min",
+            "max",
+            "minLength",
+            "maxLength",
+            "email",
+            "url",
+            "custom"
+          ]
         },
         "value": {
           "description": "Rule value (pattern, min/max value, etc.)"
@@ -363,7 +385,14 @@
         },
         "type": {
           "type": "string",
-          "enum": ["submit", "cancel", "reset", "navigate", "api-call", "custom"],
+          "enum": [
+            "submit",
+            "cancel",
+            "reset",
+            "navigate",
+            "api-call",
+            "custom"
+          ],
           "description": "Action type"
         },
         "label": {

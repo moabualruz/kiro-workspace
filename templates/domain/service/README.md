@@ -145,6 +145,7 @@ class PricingService {
 ### 2. Use Domain Services When Logic Doesn't Fit in Entities
 
 Use domain services for operations that:
+
 - Involve multiple entities
 - Don't naturally belong to one entity
 - Represent domain processes
@@ -208,12 +209,14 @@ class TransferService {
 ### 5. Don't Confuse with Application Services
 
 **Domain Service** (Domain Layer):
+
 - Contains business logic
 - Works with domain entities
 - Stateless
 - No infrastructure concerns
 
 **Application Service** (Application Layer):
+
 - Orchestrates use cases
 - Coordinates domain services and repositories
 - Handles transactions
@@ -496,12 +499,14 @@ class UserService {
 ## When to Use Domain Services
 
 Use domain services when:
+
 - ✅ Logic involves multiple entities
 - ✅ Logic doesn't naturally belong to one entity
 - ✅ Operation represents a domain process
 - ✅ Logic requires coordination between aggregates
 
 Don't use domain services when:
+
 - ❌ Logic belongs to a single entity
 - ❌ Operation is just CRUD
 - ❌ Logic is application orchestration (use application service)

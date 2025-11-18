@@ -109,61 +109,73 @@ project-root/
 ## Module Organization
 
 ### `app/main.py`
+
 - Application entry point
 - FastAPI app initialization
 - Middleware and exception handler setup
 - Server startup
 
 ### `app/config.py`
+
 - Configuration management
 - Environment variable loading
 - Settings validation
 
 ### `app/api/`
+
 - API route definitions
 - Organized by API version
 - Endpoints grouped by resource
 
 ### `app/core/`
+
 - Core application logic
 - Security utilities
 - Constants and exceptions
 
 ### `app/models/`
+
 - SQLAlchemy ORM models
 - Database table definitions
 - Model relationships
 
 ### `app/schemas/`
+
 - Pydantic models for request/response validation
 - Separate schemas for Create, Update, Read operations
 - Nested schemas for relationships
 
 ### `app/crud/`
+
 - CRUD operations for database models
 - Base CRUD class for common operations
 - Model-specific CRUD implementations
 
 ### `app/services/`
+
 - Business logic layer
 - Service classes for domain operations
 - Transaction management
 
 ### `app/db/`
+
 - Database connection management
 - Session management
 - Database initialization
 
 ### `app/middleware/`
+
 - Request/response middleware
 - Logging and error handling
 
 ### `app/utils/`
+
 - Shared utility functions
 - Validators and formatters
 - Helper functions
 
 ### `tests/`
+
 - **unit/**: Unit tests for services and utilities
 - **integration/**: API endpoint tests
 - **fixtures/**: Test data and factories
@@ -188,6 +200,7 @@ project-root/
 ## Dependencies
 
 Typical requirements.txt dependencies:
+
 - `fastapi`: Web framework
 - `uvicorn`: ASGI server
 - `sqlalchemy`: ORM

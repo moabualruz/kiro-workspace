@@ -283,21 +283,25 @@ docker-compose exec app flask db downgrade
 ## Best Practices
 
 ### Domain Layer
+
 - Keep entities focused on business logic
 - Use value objects for domain concepts
 - Define repository interfaces (ports) without implementation details
 
 ### Application Layer
+
 - Use cases should be thin orchestrators
 - Handle transactions at this layer
 - Convert between domain entities and DTOs
 
 ### Infrastructure Layer
+
 - Implement repository interfaces
 - Handle database-specific concerns
 - Manage external service integrations
 
 ### Interfaces Layer
+
 - Handle HTTP concerns (routing, serialization)
 - Validate input
 - Map DTOs to/from JSON

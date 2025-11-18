@@ -95,7 +95,17 @@
       "properties": {
         "type": {
           "type": "string",
-          "enum": ["string", "number", "integer", "boolean", "array", "object", "date", "datetime", "duration"]
+          "enum": [
+            "string",
+            "number",
+            "integer",
+            "boolean",
+            "array",
+            "object",
+            "date",
+            "datetime",
+            "duration"
+          ]
         },
         "required": {
           "type": "boolean",

@@ -32,6 +32,7 @@ Elastic Common Schema provides a standard structure for logs:
 ### Spring Boot Logback Configuration
 
 `logback-spring.xml`:
+
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
@@ -149,16 +150,19 @@ class UserService {
 ### Basic Log Queries
 
 **Stream Selector**:
+
 ```logql
 {service_name="auth-service"}
 ```
 
 **Multiple Labels**:
+
 ```logql
 {service_name="auth-service", log_level="ERROR"}
 ```
 
 **Regex Matching**:
+
 ```logql
 {service_name=~"auth-.*"}
 {log_level=~"ERROR|WARN"}
@@ -168,22 +172,26 @@ class UserService {
 ### Line Filters
 
 **Contains**:
+
 ```logql
 {service_name="auth-service"} |= "login"
 ```
 
 **Does Not Contain**:
+
 ```logql
 {service_name="auth-service"} != "health check"
 ```
 
 **Regex**:
+
 ```logql
 {service_name="auth-service"} |~ "user-[0-9]+"
 {service_name="auth-service"} !~ "test-.*"
 ```
 
 **Case Insensitive**:
+
 ```logql
 {service_name="auth-service"} |= `(?i)error`
 ```
@@ -191,11 +199,13 @@ class UserService {
 ### JSON Parsing
 
 **Extract JSON Fields**:
+
 ```logql
 {service_name="auth-service"} | json
 ```
 
 **Filter by JSON Field**:
+
 ```logql
 {service_name="auth-service"} 
   | json 
@@ -203,6 +213,7 @@ class UserService {
 ```
 
 **Extract Specific Fields**:
+
 ```logql
 {service_name="auth-service"} 
   | json user_id, tenant_id, event_action
@@ -212,6 +223,7 @@ class UserService {
 ### Label Extraction
 
 **Extract as Label**:
+
 ```logql
 {service_name="auth-service"} 
   | json 
@@ -219,6 +231,7 @@ class UserService {
 ```
 
 **Pattern Extraction**:
+
 ```logql
 {service_name="auth-service"} 
   | pattern `<_> user_id=<user_id> tenant_id=<tenant_id>`
@@ -228,16 +241,19 @@ class UserService {
 ### Aggregations
 
 **Count Logs**:
+
 ```logql
 count_over_time({service_name="auth-service"}[5m])
 ```
 
 **Rate (logs per second)**:
+
 ```logql
 rate({service_name="auth-service"}[5m])
 ```
 
 **Sum by Label**:
+
 ```logql
 sum by (tenant_id) (
   count_over_time({service_name="auth-service"}[5m])
@@ -245,6 +261,7 @@ sum by (tenant_id) (
 ```
 
 **Top N**:
+
 ```logql
 topk(10,
   sum by (user_id) (
@@ -256,6 +273,7 @@ topk(10,
 ### Error Rate Queries
 
 **Error Count**:
+
 ```logql
 sum(
   count_over_time({service_name="auth-service", log_level="ERROR"}[5m])
@@ -263,6 +281,7 @@ sum(
 ```
 
 **Error Rate**:
+
 ```logql
 sum(rate({service_name="auth-service", log_level="ERROR"}[5m])) 
 / 
@@ -270,6 +289,7 @@ sum(rate({service_name="auth-service"}[5m]))
 ```
 
 **Errors by Type**:
+
 ```logql
 sum by (error_type) (
   count_over_time(
@@ -321,6 +341,7 @@ sum by (tenant_id) (
 ### Trace ID Correlation
 
 **Find Logs for Trace**:
+
 ```logql
 {service_name="api-service"} 
   | json 
@@ -328,6 +349,7 @@ sum by (tenant_id) (
 ```
 
 **Logs with Traces (any trace ID)**:
+
 ```logql
 {service_name="api-service"} 
   | json 
@@ -337,6 +359,7 @@ sum by (tenant_id) (
 ### Correlation ID Queries
 
 **Find All Logs for Request**:
+
 ```logql
 {service_name=~".*"} 
   | json 
@@ -344,6 +367,7 @@ sum by (tenant_id) (
 ```
 
 **Cross-Service Request Flow**:
+
 ```logql
 {service_name=~"api-service|payment-service|notification-service"} 
   | json 
@@ -353,6 +377,7 @@ sum by (tenant_id) (
 ### User Journey Tracking
 
 **All Actions by User**:
+
 ```logql
 {service_name=~".*"} 
   | json 
@@ -361,6 +386,7 @@ sum by (tenant_id) (
 ```
 
 **User Actions in Time Range**:
+
 ```logql
 {service_name=~".*"} 
   | json 
@@ -502,6 +528,7 @@ MDC.put("tenant_id", tenantId)
 ### 3. Use Consistent Field Names
 
 Follow ECS naming conventions:
+
 - `user.id`, `user.name`, `user.email`
 - `event.action`, `event.outcome`, `event.category`
 - `error.type`, `error.message`, `error.stack_trace`

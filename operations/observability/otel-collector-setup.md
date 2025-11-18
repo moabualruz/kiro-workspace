@@ -5,6 +5,7 @@
 The OpenTelemetry Collector is a vendor-agnostic way to receive, process, and export telemetry data. This guide covers deployment patterns, configuration, and best practices.
 
 **Research Sources:**
+
 - [OpenTelemetry Collector Official Documentation](https://opentelemetry.io/docs/collector/)
 - [Collector Deployment Patterns (2024)](https://opentelemetry.io/docs/collector/deployment/)
 - [Collector Configuration Best Practices](https://opentelemetry.io/docs/security/config-best-practices/)

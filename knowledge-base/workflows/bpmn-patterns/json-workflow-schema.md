@@ -45,6 +45,7 @@ The root object representing a complete workflow.
 ```
 
 **Properties:**
+
 - `$schema`: Schema version URL for validation
 - `id`: Unique workflow identifier (kebab-case)
 - `name`: Human-readable workflow name
@@ -101,6 +102,7 @@ Defines typed variables with validation rules.
 ```
 
 **Supported Types:**
+
 - `string`, `number`, `integer`, `boolean`
 - `array`, `object`
 - `date`, `datetime`, `duration`
@@ -143,6 +145,7 @@ Represents a workflow node (activity, event, or gateway).
 ```
 
 **Common Properties:**
+
 - `id`: Unique node identifier
 - `type`: Node type (see Node Types section)
 - `name`: Display name
@@ -168,6 +171,7 @@ Connects nodes to define execution flow.
 ```
 
 **Properties:**
+
 - `id`: Unique edge identifier
 - `source`: Source node ID
 - `target`: Target node ID
@@ -180,6 +184,7 @@ Connects nodes to define execution flow.
 The schema uses a simple expression language for dynamic values.
 
 **Variable References:**
+
 ```json
 "${variableName}"
 "${object.property}"
@@ -187,6 +192,7 @@ The schema uses a simple expression language for dynamic values.
 ```
 
 **Functions:**
+
 ```json
 "${now()}"                          // Current timestamp
 "${duration('P2D')}"                // ISO 8601 duration
@@ -197,6 +203,7 @@ The schema uses a simple expression language for dynamic values.
 ```
 
 **Operators:**
+
 ```json
 "${amount > 1000}"                  // Comparison
 "${status == 'approved'}"           // Equality
@@ -206,6 +213,7 @@ The schema uses a simple expression language for dynamic values.
 ```
 
 **Conditional Expressions:**
+
 ```json
 "${amount > 1000 ? 'high' : 'normal'}"  // Ternary operator
 ```
@@ -230,6 +238,7 @@ Initiates a workflow instance.
 ```
 
 **Trigger Types:**
+
 - `none`: Manual or programmatic start
 - `message`: Started by message
 - `timer`: Scheduled start (cron or interval)
@@ -253,6 +262,7 @@ Terminates a workflow instance.
 ```
 
 **Properties:**
+
 - `result`: Outcome type (success, error, cancelled)
 - `terminateAll`: Terminate all active paths (default: false)
 
@@ -328,6 +338,7 @@ Automated work performed by a service.
 ```
 
 **Implementation Types:**
+
 - `http`: HTTP/REST API call
 - `grpc`: gRPC service call
 - `kafka`: Kafka message publish
@@ -352,6 +363,7 @@ Executes inline code.
 ```
 
 **Supported Languages:**
+
 - `javascript`, `groovy`, `python`, `kotlin`
 
 ### Business Rule Task
@@ -396,6 +408,7 @@ Routes to one path based on conditions.
 ```
 
 **Outgoing Edges:**
+
 ```json
 [
   {
@@ -439,6 +452,7 @@ Splits or joins parallel paths.
 ```
 
 **Direction:**
+
 - `diverging`: Split into parallel paths
 - `converging`: Join parallel paths
 
@@ -474,6 +488,7 @@ Waits for a duration or until a date.
 ```
 
 **Timer Types:**
+
 - `duration`: Wait for a duration (ISO 8601)
 - `date`: Wait until a specific date
 - `cycle`: Repeat at intervals (cron expression)
@@ -496,6 +511,7 @@ Waits for or sends a message.
 ```
 
 **Direction:**
+
 - `catching`: Wait for message
 - `throwing`: Send message
 

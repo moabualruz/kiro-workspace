@@ -5,6 +5,7 @@ A comprehensive Flutter package for real-time bidirectional communication suppor
 ## Features
 
 ### WebSocket Service
+
 - ✅ Full-duplex bidirectional communication
 - ✅ Automatic reconnection with exponential backoff
 - ✅ Message queuing during disconnection
@@ -14,6 +15,7 @@ A comprehensive Flutter package for real-time bidirectional communication suppor
 - ✅ Connectivity monitoring
 
 ### WebRTC Service
+
 - ✅ Peer-to-peer audio/video communication
 - ✅ Data channels for low-latency messaging
 - ✅ Screen sharing support
@@ -22,6 +24,7 @@ A comprehensive Flutter package for real-time bidirectional communication suppor
 - ✅ STUN/TURN server configuration
 
 ### SSE Service
+
 - ✅ Server-sent events for unidirectional streaming
 - ✅ Automatic reconnection with event ID tracking
 - ✅ Multi-tenant support
@@ -115,6 +118,7 @@ await sse.disconnect();
 Full-duplex bidirectional communication with automatic reconnection.
 
 **Constructor:**
+
 ```dart
 WebSocketService({
   required String url,
@@ -127,6 +131,7 @@ WebSocketService({
 ```
 
 **Methods:**
+
 - `Future<void> connect()` - Connect to WebSocket server
 - `Future<void> disconnect()` - Disconnect from server
 - `Future<void> send(WebSocketMessage message)` - Send message
@@ -136,6 +141,7 @@ WebSocketService({
 - `void dispose()` - Cleanup resources
 
 **Streams:**
+
 - `Stream<WebSocketState> stateStream` - Connection state changes
 - `Stream<WebSocketMessage> messageStream` - Incoming messages
 - `Stream<String> errorStream` - Errors
@@ -145,6 +151,7 @@ WebSocketService({
 Peer-to-peer audio/video communication.
 
 **Constructor:**
+
 ```dart
 WebRTCService({
   Logger? logger,
@@ -153,6 +160,7 @@ WebRTCService({
 ```
 
 **Methods:**
+
 - `Future<void> initialize()` - Initialize WebRTC
 - `Future<MediaStream> getLocalStream({bool audio, bool video})` - Get local media stream
 - `Future<RTCSessionDescription> createOffer(String peerId)` - Create offer
@@ -166,6 +174,7 @@ WebRTCService({
 - `Future<void> dispose()` - Cleanup resources
 
 **Streams:**
+
 - `Stream<WebRTCState> stateStream` - Connection state changes
 - `Stream<MediaStream> remoteStreamStream` - Remote media streams
 - `Stream<String> errorStream` - Errors
@@ -177,6 +186,7 @@ WebRTCService({
 Server-sent events for unidirectional streaming.
 
 **Constructor:**
+
 ```dart
 SSEService({
   required String url,
@@ -189,11 +199,13 @@ SSEService({
 ```
 
 **Methods:**
+
 - `Future<void> connect()` - Connect to SSE endpoint
 - `Future<void> disconnect()` - Disconnect from endpoint
 - `void dispose()` - Cleanup resources
 
 **Streams:**
+
 - `Stream<SSEState> stateStream` - Connection state changes
 - `Stream<SSEEvent> eventStream` - Incoming events
 - `Stream<String> errorStream` - Errors
@@ -261,6 +273,7 @@ sse.errorStream.listen((error) {
 ## Connection States
 
 ### WebSocket
+
 - `disconnected` - Not connected
 - `connecting` - Attempting to connect
 - `connected` - Successfully connected
@@ -268,6 +281,7 @@ sse.errorStream.listen((error) {
 - `error` - Connection error
 
 ### WebRTC
+
 - `idle` - Not initialized
 - `connecting` - Attempting to connect
 - `connected` - Successfully connected
@@ -275,6 +289,7 @@ sse.errorStream.listen((error) {
 - `failed` - Connection failed
 
 ### SSE
+
 - `disconnected` - Not connected
 - `connecting` - Attempting to connect
 - `connected` - Successfully connected
@@ -314,18 +329,21 @@ testWidgets('Chat displays messages', (tester) async {
 ## Performance Tips
 
 ### WebSocket
+
 - Use message queuing for offline scenarios
 - Implement heartbeat to detect stale connections
 - Use compression for large payloads
 - Limit message rate with rate limiting
 
 ### WebRTC
+
 - Use adaptive bitrate for video
 - Implement bandwidth estimation
 - Use data channels for low-latency messaging
 - Monitor connection quality metrics
 
 ### SSE
+
 - Use event IDs for resume on reconnect
 - Implement exponential backoff for reconnection
 - Use compression for large payloads

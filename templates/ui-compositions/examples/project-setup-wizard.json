@@ -199,10 +199,26 @@
               "binding": "projectType",
               "properties": {
                 "options": [
-                  { "value": "web", "label": "Web Application", "description": "Build a web-based application" },
-                  { "value": "mobile", "label": "Mobile App", "description": "Build for iOS and Android" },
-                  { "value": "desktop", "label": "Desktop Application", "description": "Build for Windows, Mac, Linux" },
-                  { "value": "api", "label": "API Service", "description": "Build a backend API" }
+                  {
+                    "value": "web",
+                    "label": "Web Application",
+                    "description": "Build a web-based application"
+                  },
+                  {
+                    "value": "mobile",
+                    "label": "Mobile App",
+                    "description": "Build for iOS and Android"
+                  },
+                  {
+                    "value": "desktop",
+                    "label": "Desktop Application",
+                    "description": "Build for Windows, Mac, Linux"
+                  },
+                  {
+                    "value": "api",
+                    "label": "API Service",
+                    "description": "Build a backend API"
+                  }
                 ],
                 "layout": "vertical"
               },
@@ -355,8 +371,16 @@
               "binding": "repository.visibility",
               "properties": {
                 "options": [
-                  { "value": "public", "label": "Public", "description": "Anyone can see this repository" },
-                  { "value": "private", "label": "Private", "description": "Only you and collaborators can see this repository" }
+                  {
+                    "value": "public",
+                    "label": "Public",
+                    "description": "Anyone can see this repository"
+                  },
+                  {
+                    "value": "private",
+                    "label": "Private",
+                    "description": "Only you and collaborators can see this repository"
+                  }
                 ],
                 "layout": "vertical"
               },
@@ -413,7 +437,10 @@
                   { "value": "us-east-1", "label": "US East (N. Virginia)" },
                   { "value": "us-west-2", "label": "US West (Oregon)" },
                   { "value": "eu-west-1", "label": "EU (Ireland)" },
-                  { "value": "ap-southeast-1", "label": "Asia Pacific (Singapore)" }
+                  {
+                    "value": "ap-southeast-1",
+                    "label": "Asia Pacific (Singapore)"
+                  }
                 ]
               },
               "validation": {

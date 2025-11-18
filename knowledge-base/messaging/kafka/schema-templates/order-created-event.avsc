@@ -127,7 +127,14 @@
             "type": {
               "type": "enum",
               "name": "OrderStatus",
-              "symbols": ["PENDING", "CONFIRMED", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"]
+              "symbols": [
+                "PENDING",
+                "CONFIRMED",
+                "PAID",
+                "SHIPPED",
+                "DELIVERED",
+                "CANCELLED"
+              ]
             }
           },
           {

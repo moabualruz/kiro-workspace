@@ -94,21 +94,25 @@ docker-compose up
 ### Domain Layer
 
 **Entities** (`domain/model/entity/`):
+
 - Contain business logic and validation
 - Have unique identifiers
 - Emit domain events when state changes
 
 **Value Objects** (`domain/model/valueobject/`):
+
 - Immutable objects defined by their values
 - No identity
 - Validation in constructor
 
 **Ports** (`domain/port/`):
+
 - Interfaces defining contracts
 - Input ports: Use case interfaces
 - Output ports: Repository interfaces, external service interfaces
 
 **Domain Services** (`domain/service/`):
+
 - Stateless operations
 - Coordinate multiple entities
 - Complex business logic that doesn't belong to a single entity
@@ -116,17 +120,20 @@ docker-compose up
 ### Application Layer
 
 **Use Cases** (`application/usecase/`):
+
 - Implement input ports
 - Orchestrate domain logic
 - Transaction boundaries
 - Call output ports (repositories, external services)
 
 **Commands** (`application/command/`):
+
 - Immutable command objects
 - Represent write operations
 - Validated before execution
 
 **Queries** (`application/query/`):
+
 - Immutable query objects
 - Represent read operations
 - Return DTOs
@@ -134,17 +141,20 @@ docker-compose up
 ### Infrastructure Layer
 
 **Persistence** (`infrastructure/persistence/`):
+
 - JPA entities (separate from domain entities)
 - Repository implementations
 - Entity mappers (domain ↔ JPA)
 
 **Configuration** (`infrastructure/config/`):
+
 - Spring Bean configurations
 - Dependency injection setup
 
 ### Interfaces Layer
 
 **REST Controllers** (`interfaces/rest/`):
+
 - Handle HTTP requests
 - Validate input
 - Call use cases
@@ -188,6 +198,7 @@ Run all tests:
 ```
 
 The boilerplate includes:
+
 - Unit tests for domain logic
 - Integration tests for repositories
 - API tests for controllers
@@ -197,6 +208,7 @@ The boilerplate includes:
 ### Dependency Rule
 
 Dependencies point inward:
+
 - Domain has no dependencies on other layers
 - Application depends only on domain
 - Infrastructure and interfaces depend on application and domain
@@ -245,6 +257,7 @@ docker-compose up
 ```
 
 This starts:
+
 - Application on port 8080
 - PostgreSQL on port 5432
 

@@ -26,6 +26,7 @@ Think of your application as a hexagon:
 **Purpose**: Contains pure business logic and domain models
 
 **Responsibilities**:
+
 - Define entities and value objects
 - Implement business rules and invariants
 - Define domain services for complex operations
@@ -33,6 +34,7 @@ Think of your application as a hexagon:
 - Define repository interfaces (ports)
 
 **Rules**:
+
 - ✅ No framework dependencies
 - ✅ No infrastructure code
 - ✅ No annotations from external libraries
@@ -41,6 +43,7 @@ Think of your application as a hexagon:
 - ❌ No database or HTTP concerns
 
 **Example** (Pseudo-code):
+
 ```
 class BankAccount {
   id: AccountId
@@ -65,6 +68,7 @@ class BankAccount {
 **Purpose**: Orchestrates domain objects to fulfill use cases
 
 **Responsibilities**:
+
 - Define use case interfaces (primary ports)
 - Coordinate domain objects
 - Manage transactions
@@ -72,6 +76,7 @@ class BankAccount {
 - Transform between domain models and DTOs
 
 **Rules**:
+
 - ✅ Depends on domain layer only
 - ✅ Defines interfaces for infrastructure needs
 - ✅ Technology-agnostic
@@ -79,6 +84,7 @@ class BankAccount {
 - ❌ No framework-specific code
 
 **Example** (Pseudo-code):
+
 ```
 interface DepositMoneyUseCase {
   execute(accountId: string, amount: number): Result
@@ -103,6 +109,7 @@ class DepositMoneyService implements DepositMoneyUseCase {
 **Purpose**: Implements technical details and external integrations
 
 **Responsibilities**:
+
 - Implement repository interfaces (driven adapters)
 - Integrate with databases, APIs, file systems
 - Handle persistence mapping
@@ -110,6 +117,7 @@ class DepositMoneyService implements DepositMoneyUseCase {
 - Manage external service clients
 
 **Rules**:
+
 - ✅ Implements ports defined in domain/application
 - ✅ Contains all framework-specific code
 - ✅ Handles data transformation
@@ -117,6 +125,7 @@ class DepositMoneyService implements DepositMoneyUseCase {
 - ❌ Never called directly by domain
 
 **Example** (Pseudo-code):
+
 ```
 class PostgresAccountRepository implements AccountRepository {
   constructor(private db: DatabaseClient) {}
@@ -138,6 +147,7 @@ class PostgresAccountRepository implements AccountRepository {
 **Purpose**: Provides entry points for external actors
 
 **Responsibilities**:
+
 - Implement REST/GraphQL controllers (driving adapters)
 - Handle CLI commands
 - Process message queue events
@@ -146,6 +156,7 @@ class PostgresAccountRepository implements AccountRepository {
 - Format responses
 
 **Rules**:
+
 - ✅ Calls application layer use cases
 - ✅ Handles protocol-specific concerns
 - ✅ Performs input validation
@@ -153,6 +164,7 @@ class PostgresAccountRepository implements AccountRepository {
 - ❌ No direct domain access
 
 **Example** (Pseudo-code):
+
 ```
 class AccountController {
   constructor(private depositUseCase: DepositMoneyUseCase) {}
@@ -190,6 +202,7 @@ Infrastructure → Application → Domain
 ```
 
 **Never:**
+
 ```
 Domain → Application ❌
 Domain → Infrastructure ❌
@@ -222,12 +235,14 @@ Infrastructure Layer:
 **Purpose**: Define what the application can do
 
 **Examples**:
+
 - Use case interfaces
 - Command handlers
 - Query handlers
 - Service interfaces
 
 **Pattern**:
+
 ```
 // Application layer defines the port
 interface CreateOrderUseCase {
@@ -254,12 +269,14 @@ class RestOrderController {
 **Purpose**: Define what the application needs from the outside
 
 **Examples**:
+
 - Repository interfaces
 - External service interfaces
 - Event publisher interfaces
 - Notification interfaces
 
 **Pattern**:
+
 ```
 // Domain layer defines the port
 interface OrderRepository {
@@ -568,6 +585,7 @@ async def complete_task(
 ### 1. Leaking Infrastructure into Domain
 
 ❌ **Wrong**:
+
 ```
 class User {
   @Column("email")  // Database annotation in domain!
@@ -576,6 +594,7 @@ class User {
 ```
 
 ✅ **Correct**:
+
 ```
 // Domain
 class User {
@@ -597,6 +616,7 @@ class UserEntity {
 ### 2. Business Logic in Controllers
 
 ❌ **Wrong**:
+
 ```
 @POST("/orders")
 createOrder(request: CreateOrderRequest) {
@@ -612,6 +632,7 @@ createOrder(request: CreateOrderRequest) {
 ```
 
 ✅ **Correct**:
+
 ```
 @POST("/orders")
 createOrder(request: CreateOrderRequest) {
@@ -624,6 +645,7 @@ createOrder(request: CreateOrderRequest) {
 ### 3. Domain Depending on Application
 
 ❌ **Wrong**:
+
 ```
 // Domain layer
 class Order {
@@ -635,6 +657,7 @@ class Order {
 ```
 
 ✅ **Correct**:
+
 ```
 // Application layer calls domain
 class CreateOrderService {
@@ -648,6 +671,7 @@ class CreateOrderService {
 ### 4. Anemic Domain Model
 
 ❌ **Wrong**:
+
 ```
 class Order {
   items: OrderItem[]
@@ -665,6 +689,7 @@ class OrderService {
 ```
 
 ✅ **Correct**:
+
 ```
 class Order {
   private items: OrderItem[]
@@ -681,6 +706,7 @@ class Order {
 ### 5. Tight Coupling to Frameworks
 
 ❌ **Wrong**:
+
 ```
 // Domain depends on Spring
 class UserService {
@@ -690,6 +716,7 @@ class UserService {
 ```
 
 ✅ **Correct**:
+
 ```
 // Domain is framework-agnostic
 class UserService {
@@ -801,6 +828,7 @@ describe("Account API", () => {
 ## When to Use
 
 **Use Hexagonal Architecture when:**
+
 - Building long-lived applications
 - Multiple clients need the same business logic
 - Technology stack may change over time
@@ -808,6 +836,7 @@ describe("Account API", () => {
 - Domain logic is complex and valuable
 
 **Consider alternatives when:**
+
 - Building simple CRUD applications
 - Prototyping or MVPs with short lifespan
 - Team is unfamiliar with the pattern and time is limited
@@ -818,6 +847,7 @@ describe("Account API", () => {
 Hexagonal Architecture isolates business logic from infrastructure through ports and adapters, creating maintainable, testable, and flexible applications. By enforcing strict dependency rules and separating concerns, it enables your core domain to remain stable while infrastructure evolves.
 
 **Key Takeaways:**
+
 - Domain layer contains pure business logic
 - Application layer orchestrates use cases
 - Infrastructure implements technical details

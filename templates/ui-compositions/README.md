@@ -50,6 +50,7 @@ The UI composition schema (`ui-composition-schema.json`) defines the structure f
 ## Component Types
 
 ### Input Components
+
 - `text-input`: Single-line text input
 - `email-input`: Email input with validation
 - `password-input`: Password input with strength indicator
@@ -65,24 +66,28 @@ The UI composition schema (`ui-composition-schema.json`) defines the structure f
 - `file-upload`: File upload with preview
 
 ### Display Components
+
 - `label`: Text label with formatting
 - `heading`: Heading (h1-h6)
 - `paragraph`: Paragraph text
 - `divider`: Visual separator
 
 ### Layout Components
+
 - `container`: Generic container with layout
 - `card`: Card with title and content
 - `tabs`: Tabbed interface
 - `accordion`: Collapsible sections
 
 ### Data Display
+
 - `table`: Data table with sorting and pagination
 - `list`: List of items
 - `grid`: Grid of items
 - `chart`: Charts (line, bar, pie, etc.)
 
 ### Interactive
+
 - `button`: Action button
 
 See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
@@ -90,6 +95,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ## Data Binding
 
 ### Simple Binding
+
 ```json
 {
   "id": "email-input",
@@ -99,6 +105,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ```
 
 ### Nested Binding
+
 ```json
 {
   "id": "street-input",
@@ -108,6 +115,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ```
 
 ### Expression Binding
+
 ```json
 {
   "id": "full-name",
@@ -119,6 +127,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ```
 
 ### Conditional Visibility
+
 ```json
 {
   "id": "premium-section",
@@ -133,6 +142,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ## Validation
 
 ### Field Validation
+
 ```json
 {
   "id": "email-input",
@@ -156,6 +166,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ```
 
 ### Form Validation
+
 ```json
 {
   "validation": {
@@ -174,6 +185,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ## Actions
 
 ### API Call
+
 ```json
 {
   "id": "submit-form",
@@ -198,6 +210,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ```
 
 ### Navigation
+
 ```json
 {
   "id": "go-back",
@@ -209,6 +222,7 @@ See [UI-COMPONENTS.md](./UI-COMPONENTS.md) for detailed component documentation.
 ```
 
 ### Custom Action
+
 ```json
 {
   "id": "custom-handler",
@@ -288,6 +302,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: User registration with validation
 
 **Features**:
+
 - Email and password inputs with validation
 - Password strength indicator
 - Confirm password matching
@@ -304,6 +319,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Real-time analytics dashboard
 
 **Features**:
+
 - Date range picker
 - Metric cards (users, revenue, conversion)
 - Line chart for user growth
@@ -319,6 +335,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Filterable product catalog
 
 **Features**:
+
 - Search input with debouncing
 - Category filter dropdown
 - Price range filters
@@ -335,6 +352,7 @@ Templates use Handlebars syntax with these variables:
 **Use Case**: Multi-step project creation
 
 **Features**:
+
 - 5-step wizard with progress indicator
 - Step validation before proceeding
 - Basic info (name, type)

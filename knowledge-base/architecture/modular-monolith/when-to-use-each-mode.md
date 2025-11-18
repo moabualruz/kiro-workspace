@@ -6,9 +6,10 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 
 ## Decision Framework
 
-### Use Monolith Mode When:
+### Use Monolith Mode When
 
 #### 1. **Local Development**
+
 - **Reason**: Faster startup, simpler debugging, no Docker overhead
 - **Startup Time**: ~5-10 seconds vs 30-60 seconds for microservices
 - **Memory**: ~500MB-1GB vs 2-4GB for multiple containers
@@ -17,6 +18,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Always use monolith mode for local development
 
 #### 2. **Unit and Component Testing**
+
 - **Reason**: Faster test execution, simpler test setup
 - **Test Speed**: 2-3x faster than microservices mode
 - **Test Setup**: No Docker, no service startup required
@@ -24,6 +26,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use monolith mode for unit and component tests
 
 #### 3. **CI/CD Pipelines**
+
 - **Reason**: Faster pipeline execution, lower resource usage
 - **Pipeline Speed**: 50-70% faster than microservices mode
 - **Resource Usage**: Lower CPU and memory requirements
@@ -32,6 +35,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use monolith mode for unit test stages
 
 #### 4. **Developer Onboarding**
+
 - **Reason**: Simpler setup, easier to understand
 - **Setup Time**: 5-10 minutes vs 30-60 minutes for microservices
 - **Learning Curve**: Single codebase, single process
@@ -39,6 +43,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use monolith mode for new developers
 
 #### 5. **Troubleshooting and Debugging**
+
 - **Reason**: Single log stream, easier to trace issues
 - **Log Aggregation**: No need for centralized logging
 - **Tracing**: Single debug session for entire request
@@ -46,15 +51,17 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use monolith mode for debugging
 
 #### 6. **Early-Stage Development**
+
 - **Reason**: Faster iteration, simpler architecture
 - **Time to Market**: Faster feature development
 - **Complexity**: Lower operational complexity
 - **Team Size**: Works well with small teams (1-5 developers)
 - **Recommendation**: Start with monolith mode
 
-### Use Microservices Mode When:
+### Use Microservices Mode When
 
 #### 1. **Production Deployment**
+
 - **Reason**: Independent scaling, fault isolation
 - **Scaling**: Scale individual services based on demand
 - **Resilience**: One service failure doesn't crash others
@@ -62,6 +69,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Always use microservices mode for production
 
 #### 2. **Staging Environment**
+
 - **Reason**: Production-like testing
 - **Validation**: Test in production-like environment
 - **Performance**: Identify performance issues before production
@@ -69,6 +77,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use microservices mode for staging
 
 #### 3. **Load Testing**
+
 - **Reason**: Test individual service scaling
 - **Bottleneck Identification**: Identify which services need scaling
 - **Capacity Planning**: Plan infrastructure needs
@@ -76,6 +85,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use microservices mode for load testing
 
 #### 4. **Integration and E2E Testing**
+
 - **Reason**: Test service-to-service communication
 - **Contract Testing**: Validate service contracts
 - **Async Communication**: Test Kafka-based communication
@@ -83,6 +93,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use microservices mode for integration tests
 
 #### 5. **Multi-Team Development**
+
 - **Reason**: Team autonomy and independent deployment
 - **Team Size**: Works well with large teams (10+ developers)
 - **Deployment**: Different teams deploy independently
@@ -90,6 +101,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use microservices mode for large teams
 
 #### 6. **High-Scalability Requirements**
+
 - **Reason**: Independent scaling of services
 - **Traffic**: Different services have different traffic patterns
 - **Resources**: Different services have different resource needs
@@ -97,6 +109,7 @@ The modular monolith architecture supports two deployment modes: **monolith mode
 - **Recommendation**: Use microservices mode for high-scalability systems
 
 #### 7. **Regulatory or Compliance Requirements**
+
 - **Reason**: Isolate sensitive services
 - **Isolation**: Separate services for different compliance domains
 - **Security**: Isolate security-sensitive services
@@ -216,30 +229,35 @@ Start with monolith mode and migrate to microservices mode as needed:
 ## Recommendations by Scenario
 
 ### Scenario 1: Startup Phase (0-6 months)
+
 - **Mode**: Monolith mode
 - **Reason**: Fast development, simple operations
 - **Team Size**: 1-3 developers
 - **Recommendation**: Focus on feature development
 
 ### Scenario 2: Growth Phase (6-18 months)
+
 - **Mode**: Hybrid (monolith for dev, microservices for staging)
 - **Reason**: Prepare for scaling
 - **Team Size**: 3-10 developers
 - **Recommendation**: Add microservices mode tests
 
 ### Scenario 3: Scale Phase (18+ months)
+
 - **Mode**: Microservices mode
 - **Reason**: Independent scaling, team autonomy
 - **Team Size**: 10+ developers
 - **Recommendation**: Full microservices deployment
 
 ### Scenario 4: High-Traffic System
+
 - **Mode**: Microservices mode
 - **Reason**: Independent scaling of hot services
 - **Team Size**: 10+ developers
 - **Recommendation**: Implement service mesh
 
 ### Scenario 5: Compliance-Heavy System
+
 - **Mode**: Microservices mode
 - **Reason**: Isolate sensitive services
 - **Team Size**: 5+ developers

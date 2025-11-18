@@ -517,6 +517,7 @@ class RlsPolicyTest {
 ## When to Use RLS
 
 **Use RLS when:**
+
 - You have > 1,000 tenants
 - Tenants have small to medium datasets
 - Cross-tenant analytics are required
@@ -525,6 +526,7 @@ class RlsPolicyTest {
 - Schema changes need to be simple
 
 **Consider Schema-Per-Tenant instead when:**
+
 - You have < 1,000 tenants
 - Strong physical isolation is required
 - Per-tenant backup/restore is critical

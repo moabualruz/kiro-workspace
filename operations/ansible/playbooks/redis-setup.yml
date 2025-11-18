@@ -3,7 +3,7 @@
   hosts: redis
   become: yes
   gather_facts: yes
-  
+
   roles:
     - role: redis
       tags: redis
@@ -19,8 +19,8 @@
           Max Memory: {{ redis_maxmemory }}
           Eviction Policy: {{ redis_maxmemory_policy }}
           Persistence: {{ redis_persistence_enabled }}
-          
+
           Tenant Namespace Pattern: tenant:{tenant_id}:*
-          
+
           Connection String: redis://:PASSWORD@{{ redis_host }}:{{ redis_port }}
       tags: always

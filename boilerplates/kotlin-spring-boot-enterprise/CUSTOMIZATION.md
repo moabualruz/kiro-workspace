@@ -7,12 +7,14 @@ This boilerplate includes example modules (`identity` and `orders`) to demonstra
 ### Required Components (Keep These)
 
 **`modules/shared/`** - Core framework
+
 - `TenantContext` - Multi-tenant context management
 - `DomainEvent` - Base event interface
 - Value objects (`EmailAddress`, `PhoneNumber`, `Money`)
 - Common types and utilities
 
 **`app/`** - Application entry point
+
 - `Application.kt` - Main Spring Boot application
 - Configuration classes (multi-tenancy, web, security)
 - Application properties
@@ -22,6 +24,7 @@ This boilerplate includes example modules (`identity` and `orders`) to demonstra
 ### Example Components (Optional)
 
 **`modules/identity/`** - Example authentication module
+
 - User entity with multi-tenant support
 - Argon2id password hashing
 - JWT-ready authentication
@@ -29,6 +32,7 @@ This boilerplate includes example modules (`identity` and `orders`) to demonstra
 - REST and GraphQL APIs
 
 **`modules/orders/`** - Example business domain module
+
 - Order entity with Money value object
 - Event-driven communication
 - Inter-module event handlers
@@ -43,6 +47,7 @@ This boilerplate includes example modules (`identity` and `orders`) to demonstra
 **Steps:**
 
 1. **Remove example modules:**
+
 ```bash
 # Windows
 rmdir /s /q modules\identity
@@ -53,6 +58,7 @@ rm -rf modules/identity modules/orders
 ```
 
 2. **Update `settings.gradle.kts`:**
+
 ```kotlin
 rootProject.name = "my-app"
 
@@ -63,6 +69,7 @@ include("app")
 ```
 
 3. **Update `app/build.gradle.kts`:**
+
 ```kotlin
 dependencies {
     // Modules
@@ -77,6 +84,7 @@ dependencies {
 4. **Clean database migrations:**
 
 Edit `app/src/main/resources/db/migration/V1__initial_schema.sql`:
+
 ```sql
 -- Remove users, user_roles, and orders tables
 -- Add your own tables here
@@ -85,6 +93,7 @@ Edit `app/src/main/resources/db/migration/V1__initial_schema.sql`:
 5. **Clean GraphQL schema:**
 
 Edit `app/src/main/resources/graphql/schema.graphqls`:
+
 ```graphql
 # Remove User types
 # Add your own types
@@ -98,6 +107,7 @@ type Mutation {
 ```
 
 6. **Remove example tests:**
+
 ```bash
 # Windows
 del app\src\test\kotlin\com\example\integration\UserIntegrationTest.kt
@@ -115,6 +125,7 @@ rm app/src/test/kotlin/com/example/integration/UserIntegrationTest.kt
 **Steps:**
 
 1. **Keep identity, remove orders:**
+
 ```bash
 # Windows
 rmdir /s /q modules\orders
@@ -124,6 +135,7 @@ rm -rf modules/orders
 ```
 
 2. **Update `settings.gradle.kts`:**
+
 ```kotlin
 include("modules:shared")
 include("modules:identity")
@@ -132,6 +144,7 @@ include("app")
 ```
 
 3. **Update `app/build.gradle.kts`:**
+
 ```kotlin
 dependencies {
     implementation(project(":modules:shared"))
@@ -144,12 +157,14 @@ dependencies {
 4. **Clean database migrations:**
 
 Edit `app/src/main/resources/db/migration/V1__initial_schema.sql`:
+
 ```sql
 -- Keep users and user_roles tables
 -- Remove orders table
 ```
 
 5. **Update GraphQL schema:**
+
 ```graphql
 # Keep User types
 # Remove Order types (if any)
@@ -165,6 +180,7 @@ Edit `app/src/main/resources/db/migration/V1__initial_schema.sql`:
 
 1. **Keep everything as-is**
 2. **Run the application:**
+
 ```bash
 docker-compose up -d
 ./gradlew :app:bootRun
@@ -177,6 +193,7 @@ docker-compose up -d
    - Review tests to understand testing strategies
 
 4. **Add your modules alongside:**
+
 ```bash
 mkdir -p modules/your-module/src/main/kotlin/com/example/yourmodule
 ```
@@ -238,6 +255,7 @@ dependencies {
 ### Step 5: Create Domain Entity
 
 `modules/catalog/src/main/kotlin/com/example/catalog/domain/Product.kt`:
+
 ```kotlin
 package com.example.catalog.domain
 
@@ -291,6 +309,7 @@ class Product(
 ### Step 6: Create Domain Event
 
 `modules/catalog/src/main/kotlin/com/example/catalog/domain/ProductCreatedEvent.kt`:
+
 ```kotlin
 package com.example.catalog.domain
 
@@ -310,6 +329,7 @@ data class ProductCreatedEvent(
 ### Step 7: Create Repository
 
 `modules/catalog/src/main/kotlin/com/example/catalog/infrastructure/ProductRepository.kt`:
+
 ```kotlin
 package com.example.catalog.infrastructure
 
@@ -326,6 +346,7 @@ interface ProductRepository : JpaRepository<Product, String> {
 ### Step 8: Create Use Case
 
 `modules/catalog/src/main/kotlin/com/example/catalog/application/CreateProductUseCase.kt`:
+
 ```kotlin
 package com.example.catalog.application
 
@@ -380,6 +401,7 @@ data class CreateProductCommand(
 ### Step 9: Create REST Controller
 
 `modules/catalog/src/main/kotlin/com/example/catalog/interfaces/rest/ProductController.kt`:
+
 ```kotlin
 package com.example.catalog.interfaces.rest
 
@@ -452,6 +474,7 @@ private fun com.example.catalog.domain.Product.toResponse() = ProductResponse(
 ### Step 10: Create Migration
 
 `app/src/main/resources/db/migration/V2__add_products.sql`:
+
 ```sql
 CREATE TABLE IF NOT EXISTS products (
     id VARCHAR(255) PRIMARY KEY,
@@ -475,6 +498,7 @@ CREATE INDEX idx_product_tenant ON products(tenant_id);
 ```
 
 Test the API:
+
 ```bash
 curl -X POST http://localhost:8080/api/v1/products \
   -H "Content-Type: application/json" \
@@ -503,11 +527,13 @@ Replace `com.example` with your package:
 Replace PostgreSQL with MySQL/MariaDB:
 
 1. Update `app/build.gradle.kts`:
+
 ```kotlin
 implementation("com.mysql:mysql-connector-j")
 ```
 
 2. Update `application.yml`:
+
 ```yaml
 spring:
   datasource:
@@ -810,7 +836,8 @@ fun listProducts(
 
 **Error**: Circular dependency between modules
 
-**Solution**: 
+**Solution**:
+
 - Remove direct module dependencies
 - Use events for communication
 - Move shared code to `modules/shared/`
@@ -820,6 +847,7 @@ fun listProducts(
 **Error**: `Tenant context not set`
 
 **Solution**:
+
 - Ensure `X-Tenant-ID` header is sent
 - Check `TenantInterceptor` is registered
 - Verify interceptor path patterns
@@ -829,6 +857,7 @@ fun listProducts(
 **Error**: Schema "tenant_xyz" does not exist
 
 **Solution**:
+
 - Create schema manually: `CREATE SCHEMA tenant_xyz;`
 - Run migrations for the schema
 - Ensure tenant is properly registered

@@ -7,18 +7,21 @@ This guide explains how to implement Web3 authentication (Sign-In with Ethereum 
 The boilerplate supports three authentication modes:
 
 ### 1. Web2 Mode (Default)
+
 - Traditional email/password authentication
 - No blockchain interaction
 - Suitable for traditional enterprise applications
 - Set `WEB3_MODE=web2` or omit the variable
 
 ### 2. Web3 Mode
+
 - Wallet-only authentication using SIWE (Sign-In with Ethereum)
 - Users authenticate by signing a message with their wallet
 - No email/password required
 - Set `WEB3_MODE=web3`
 
 ### 3. Hybrid Mode
+
 - Both email/password and wallet authentication
 - Users can choose their preferred method
 - Allows gradual migration from Web2 to Web3
@@ -65,6 +68,7 @@ curl -X POST http://localhost:8080/api/v1/web3/auth/nonce
 ```
 
 Response:
+
 ```json
 {
   "nonce": "550e8400-e29b-41d4-a716-446655440000"
@@ -78,6 +82,7 @@ curl -X POST "http://localhost:8080/api/v1/web3/auth/siwe-message?walletAddress=
 ```
 
 Response:
+
 ```json
 {
   "message": "example.com wants you to sign in with your Ethereum account:\n0x1234...\n\nSign in with Ethereum to the app.\n\nURI: https://example.com\nVersion: 1\nChain ID: 1\nNonce: 550e8400-e29b-41d4-a716-446655440000\nIssued At: 2024-11-16T10:30:00Z\nExpiration Time: 2024-11-16T10:40:00Z"
@@ -108,6 +113,7 @@ curl -X POST http://localhost:8080/api/v1/web3/auth/verify-signature \
 ```
 
 Response:
+
 ```json
 {
   "userId": "0x1234...",
@@ -193,30 +199,35 @@ data class TokenInfo(val name: String, val symbol: String, val decimals: Int)
 ## Security Best Practices
 
 ### 1. Nonce Management
+
 - Generate unique nonce for each authentication attempt
 - Store nonce temporarily (e.g., in Redis) with expiration
 - Verify nonce matches during signature verification
 - Prevents replay attacks
 
 ### 2. Message Validation
+
 - Include domain, chain ID, and expiration time in message
 - Verify message format matches expected structure
 - Check expiration time hasn't passed
 - Prevents cross-domain attacks
 
 ### 3. Signature Verification
+
 - Always verify signature on backend
 - Never trust frontend signature verification
 - Use cryptographically secure libraries (Web3j)
 - Log failed verification attempts
 
 ### 4. Address Validation
+
 - Validate address format before processing
 - Convert to checksum address for consistency
 - Store addresses in lowercase for database queries
 - Prevent address spoofing
 
 ### 5. Rate Limiting
+
 - Implement rate limiting on authentication endpoints
 - Limit nonce generation per IP/wallet
 - Prevent brute force attacks

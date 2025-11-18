@@ -11,16 +11,19 @@ In multi-tenant systems with schema-per-tenant architecture, managing schema ver
 All tenants run the same schema version:
 
 **Advantages**:
+
 - Simple to manage
 - Consistent behavior across tenants
 - Easier debugging and support
 
 **Disadvantages**:
+
 - Cannot customize per tenant
 - Must coordinate all tenant migrations
 - Risky for large deployments
 
 **Implementation**:
+
 ```kotlin
 // UnifiedVersioningService.kt
 @Service
@@ -45,16 +48,19 @@ class UnifiedVersioningService(
 Migrate tenants in waves to reduce risk:
 
 **Advantages**:
+
 - Reduces risk of widespread issues
 - Allows monitoring between waves
 - Can rollback individual waves
 
 **Disadvantages**:
+
 - More complex to manage
 - Temporary schema inconsistency
 - Requires careful coordination
 
 **Implementation**:
+
 ```kotlin
 // GradualRolloutService.kt
 @Service
@@ -104,16 +110,19 @@ class GradualRolloutService(
 Different tenants can run different schema versions:
 
 **Advantages**:
+
 - Maximum flexibility
 - Can customize per tenant
 - Allows A/B testing
 
 **Disadvantages**:
+
 - Complex to manage
 - Difficult to debug
 - High maintenance burden
 
 **Implementation**:
+
 ```kotlin
 // TenantSpecificVersioningService.kt
 @Service

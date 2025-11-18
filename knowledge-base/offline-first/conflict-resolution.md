@@ -59,11 +59,13 @@ T3      [ONLINE]
 The most recent change (by timestamp) wins.
 
 **Pros:**
+
 - Simple to implement
 - Deterministic
 - No user intervention needed
 
 **Cons:**
+
 - Data loss possible
 - Timestamp synchronization required
 - Not suitable for collaborative editing
@@ -253,10 +255,12 @@ const resolved = resolver.resolve(local, remote);
 The first change (by timestamp) wins, later changes are rejected.
 
 **Pros:**
+
 - Preserves original intent
 - Useful for immutable data
 
 **Cons:**
+
 - Later changes lost
 - Less intuitive for users
 
@@ -1016,4 +1020,3 @@ Key takeaways:
 5. Use vector clocks to detect true conflicts
 6. Consider user-prompted resolution for critical data
 7. Test conflict resolution thoroughly
-

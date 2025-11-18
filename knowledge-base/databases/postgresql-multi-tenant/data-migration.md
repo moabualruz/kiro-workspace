@@ -7,18 +7,21 @@ Tenant data migrations involve moving or transforming data for individual tenant
 ## Migration Types
 
 ### 1. Schema Migrations
+
 - Adding/removing columns
 - Changing data types
 - Adding indexes or constraints
 - Refactoring table structures
 
 ### 2. Data Migrations
+
 - Backfilling new columns
 - Transforming existing data
 - Moving data between tables
 - Cleaning up invalid data
 
 ### 3. Tenant Migrations
+
 - Moving tenant to different database
 - Changing tenant isolation strategy (RLS → Schema-per-tenant)
 - Migrating tenant to different region
@@ -36,6 +39,7 @@ The expand-contract pattern enables schema changes without downtime:
 ### Example: Renaming a Column
 
 **Current State:**
+
 ```sql
 CREATE TABLE users (
     id UUID PRIMARY KEY,
@@ -45,6 +49,7 @@ CREATE TABLE users (
 ```
 
 **Phase 1: Expand** (Add new column)
+
 ```sql
 -- Migration V1__add_username_column.sql
 ALTER TABLE users ADD COLUMN username VARCHAR(255);
@@ -54,6 +59,7 @@ UPDATE users SET username = user_name WHERE username IS NULL;
 ```
 
 **Phase 2: Dual-Write** (Application writes to both)
+
 ```kotlin
 // Update application code to write to both columns
 @Entity
@@ -80,6 +86,7 @@ data class User(
 ```
 
 **Phase 3: Contract** (Remove old column)
+
 ```sql
 -- Migration V2__remove_user_name_column.sql
 -- After all applications are updated

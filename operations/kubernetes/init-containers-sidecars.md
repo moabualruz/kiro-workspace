@@ -9,6 +9,7 @@ Init containers and sidecars are specialized pod patterns for handling setup tas
 ### Purpose
 
 Init containers run before application containers start, used for:
+
 - Database migrations
 - Configuration setup
 - Dependency checks
@@ -153,6 +154,7 @@ spec:
 ### Purpose
 
 Sidecars run alongside application containers for:
+
 - Logging and log aggregation
 - Monitoring and metrics collection
 - Service mesh proxies
@@ -409,6 +411,7 @@ kubectl get events --field-selector involvedObject.name=app-pod
 ### Common Issues
 
 **Init container stuck**:
+
 ```bash
 # Check logs
 kubectl logs app-pod -c init-db
@@ -418,6 +421,7 @@ kubectl set env pod app-pod INIT_TIMEOUT=300
 ```
 
 **Sidecar consuming resources**:
+
 ```bash
 # Set resource limits
 kubectl set resources pod app-pod -c sidecar --limits=cpu=100m,memory=128Mi

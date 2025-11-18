@@ -15,22 +15,26 @@ Every service dashboard should include:
 - **Duration**: Latency (p50, p95, p99)
 
 **Additional Signals**:
+
 - **Saturation**: Resource utilization (CPU, memory, connections)
 
 ### 2. Dashboard Hierarchy
 
 **Level 1: Overview Dashboard**
+
 - High-level metrics across all services
 - Quick health check
 - Links to detailed dashboards
 
 **Level 2: Service Dashboard**
+
 - Detailed metrics for specific service
 - RED metrics
 - Resource utilization
 - Error breakdown
 
 **Level 3: Deep Dive Dashboard**
+
 - Specific component analysis
 - Database queries
 - Cache performance
@@ -43,6 +47,7 @@ Every service dashboard should include:
 **Bottom Rows**: Resource utilization, logs
 
 **Panel Sizing**:
+
 - Full width for time series (24 units)
 - Half width for stats (12 units)
 - Quarter width for single stats (6 units)
@@ -97,6 +102,7 @@ Every service dashboard should include:
 Variables make dashboards reusable across services, environments, and tenants.
 
 **Common Variables**:
+
 ```json
 {
   "templating": {
@@ -206,16 +212,19 @@ up{environment="$environment", job="$service"}
 ### Tenant-Aware Panels
 
 **Request Rate by Tenant**:
+
 ```promql
 sum(rate(tenant_requests_total{tenant_id=~"$tenant_id"}[5m])) by (tenant_id)
 ```
 
 **Top 10 Tenants by Request Volume**:
+
 ```promql
 topk(10, sum(rate(tenant_requests_total[5m])) by (tenant_id))
 ```
 
 **Tenant Resource Usage**:
+
 ```promql
 sum(tenant_resource_usage{tenant_id=~"$tenant_id"}) by (tenant_id, resource_type)
 ```
@@ -269,6 +278,7 @@ grafana/
 ### Datasource Provisioning
 
 `provisioning/datasources/prometheus.yml`:
+
 ```yaml
 apiVersion: 1
 
@@ -308,6 +318,7 @@ datasources:
 ### Dashboard Provisioning
 
 `provisioning/dashboards/dashboards.yml`:
+
 ```yaml
 apiVersion: 1
 
@@ -592,6 +603,7 @@ Best for: Latency distribution
 ```
 
 Common units:
+
 - `reqps`: requests per second
 - `percent`: percentage (0-100)
 - `percentunit`: ratio (0-1)

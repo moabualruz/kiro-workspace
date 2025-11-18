@@ -55,6 +55,7 @@ This directory contains comprehensive guides for designing, versioning, and main
 ## Implementation Examples
 
 All guides include Kotlin/Spring Boot code examples for:
+
 - Version routing and detection
 - Deprecation header handling
 - Version-specific request/response mapping

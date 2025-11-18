@@ -5,193 +5,193 @@ name: Flutter + Melos CI/CD
 
 on:
   push:
-    branches: [ main, develop ]
+    branches: [main, develop]
   pull_request:
-    branches: [ main ]
+    branches: [main]
 
 env:
-  FLUTTER_VERSION: '3.24.x'
+  FLUTTER_VERSION: "3.24.x"
 
 jobs:
   # Code analysis and formatting
   analyze-and-format:
     name: Analyze & Format
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Run analyzer
-      run: melos analyze
-    
-    - name: Run format check
-      run: melos format --set-exit-if-changed
-    
-    - name: Run linter
-      run: melos lint
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Run analyzer
+        run: melos analyze
+
+      - name: Run format check
+        run: melos format --set-exit-if-changed
+
+      - name: Run linter
+        run: melos lint
 
   # Unit tests with coverage
   unit-tests:
     name: Unit Tests
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Run unit tests
-      run: melos test
-    
-    - name: Generate coverage report
-      run: melos coverage
-    
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v4
-      with:
-        files: ./coverage/lcov.info
-        flags: flutter-unittests
-        name: codecov-flutter
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Run unit tests
+        run: melos test
+
+      - name: Generate coverage report
+        run: melos coverage
+
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v4
+        with:
+          files: ./coverage/lcov.info
+          flags: flutter-unittests
+          name: codecov-flutter
 
   # Widget tests
   widget-tests:
     name: Widget Tests
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Run widget tests
-      run: melos test:widget
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Run widget tests
+        run: melos test:widget
 
   # Integration tests
   integration-tests:
     name: Integration Tests
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Run integration tests
-      run: melos test:integration
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Run integration tests
+        run: melos test:integration
 
   # Build web
   build-web:
     name: Build Web
     runs-on: ubuntu-latest
     needs: [analyze-and-format, unit-tests, widget-tests]
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Build web
-      run: melos build:web
-    
-    - name: Archive web build
-      uses: actions/upload-artifact@v4
-      with:
-        name: flutter-web-build
-        path: apps/web_app/build/web/
-        retention-days: 7
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Build web
+        run: melos build:web
+
+      - name: Archive web build
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-web-build
+          path: apps/web_app/build/web/
+          retention-days: 7
 
   # Build mobile (Android and iOS)
   build-mobile:
     name: Build Mobile
     runs-on: ubuntu-latest
     needs: [analyze-and-format, unit-tests, widget-tests]
-    
+
     strategy:
       matrix:
         platform: [android, ios]
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Build ${{ matrix.platform }}
-      run: melos build:mobile -- --${{ matrix.platform }}
-    
-    - name: Archive ${{ matrix.platform }} build
-      uses: actions/upload-artifact@v4
-      with:
-        name: flutter-${{ matrix.platform }}-build
-        path: apps/mobile_app/build/${{ matrix.platform }}/
-        retention-days: 7
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Build ${{ matrix.platform }}
+        run: melos build:mobile -- --${{ matrix.platform }}
+
+      - name: Archive ${{ matrix.platform }} build
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-${{ matrix.platform }}-build
+          path: apps/mobile_app/build/${{ matrix.platform }}/
+          retention-days: 7
 
   # Security scanning
   security-scan:
     name: Security Scanning
     runs-on: ubuntu-latest
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Set up Flutter
-      uses: subosito/flutter-action@v2
-      with:
-        flutter-version: ${{ env.FLUTTER_VERSION }}
-        cache: true
-    
-    - name: Get dependencies
-      run: melos bootstrap
-    
-    - name: Run Snyk security scan
-      uses: snyk/actions/flutter@master
-      env:
-        SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
-      with:
-        args: --severity-threshold=high
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Get dependencies
+        run: melos bootstrap
+
+      - name: Run Snyk security scan
+        uses: snyk/actions/flutter@master
+        env:
+          SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
+        with:
+          args: --severity-threshold=high
 
   # Deploy web to production
   deploy-web:
@@ -199,45 +199,45 @@ jobs:
     runs-on: ubuntu-latest
     needs: [build-web, security-scan]
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    
+
     steps:
-    - uses: actions/checkout@v4
-    
-    - name: Download web build
-      uses: actions/download-artifact@v4
-      with:
-        name: flutter-web-build
-        path: ./build/web
-    
-    - name: Configure AWS credentials
-      uses: aws-actions/configure-aws-credentials@v4
-      with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        aws-region: us-east-1
-    
-    - name: Deploy to S3
-      run: |
-        aws s3 sync ./build/web s3://my-flutter-app-bucket/ --delete
-    
-    - name: Invalidate CloudFront cache
-      run: |
-        aws cloudfront create-invalidation \
-          --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
-          --paths "/*"
-    
-    - name: Notify Slack on success
-      if: success()
-      uses: rtCamp/action-slack-notify@v2
-      env:
-        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-        SLACK_MESSAGE: 'Flutter web deployment succeeded! 🚀'
-        SLACK_COLOR: good
-    
-    - name: Notify Slack on failure
-      if: failure()
-      uses: rtCamp/action-slack-notify@v2
-      env:
-        SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
-        SLACK_MESSAGE: 'Flutter web deployment failed! ❌'
-        SLACK_COLOR: danger
+      - uses: actions/checkout@v4
+
+      - name: Download web build
+        uses: actions/download-artifact@v4
+        with:
+          name: flutter-web-build
+          path: ./build/web
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Deploy to S3
+        run: |
+          aws s3 sync ./build/web s3://my-flutter-app-bucket/ --delete
+
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id ${{ secrets.CLOUDFRONT_DISTRIBUTION_ID }} \
+            --paths "/*"
+
+      - name: Notify Slack on success
+        if: success()
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_MESSAGE: "Flutter web deployment succeeded! 🚀"
+          SLACK_COLOR: good
+
+      - name: Notify Slack on failure
+        if: failure()
+        uses: rtCamp/action-slack-notify@v2
+        env:
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          SLACK_MESSAGE: "Flutter web deployment failed! ❌"
+          SLACK_COLOR: danger

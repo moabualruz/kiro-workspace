@@ -25,6 +25,7 @@ fun createOrder(command: CreateOrderCommand) {
 ```
 
 **Failure Scenarios**:
+
 - Database succeeds, Kafka fails → Data inconsistency
 - Kafka succeeds, database fails → Orphaned events
 - Network partition between operations → Partial failure

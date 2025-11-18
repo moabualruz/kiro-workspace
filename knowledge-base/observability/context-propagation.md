@@ -329,6 +329,7 @@ class TracedWebSocketChannel {
 Baggage is for cross-service context that doesn't fit in span attributes:
 
 **✅ Good Uses**:
+
 - Tenant ID
 - User ID (hashed/anonymized)
 - Request priority
@@ -337,6 +338,7 @@ Baggage is for cross-service context that doesn't fit in span attributes:
 - Business transaction ID
 
 **❌ Avoid**:
+
 - Large payloads (baggage adds overhead to every request)
 - Sensitive data (PII, passwords, tokens)
 - High-cardinality values (unique per request)
@@ -529,6 +531,7 @@ class CoroutineService {
 ### 1. Always Propagate Context
 
 Ensure context flows through all service boundaries:
+
 - HTTP requests
 - Message queues
 - gRPC calls
@@ -538,6 +541,7 @@ Ensure context flows through all service boundaries:
 ### 2. Use Standard Headers
 
 Stick to W3C Trace Context standard:
+
 - `traceparent` for trace context
 - `tracestate` for vendor-specific data
 - `baggage` for cross-service context
@@ -545,6 +549,7 @@ Stick to W3C Trace Context standard:
 ### 3. Keep Baggage Small
 
 Baggage adds overhead to every request:
+
 - Limit to essential context (< 1KB)
 - Use short keys and values
 - Avoid high-cardinality data
@@ -589,17 +594,20 @@ fun processRequest(request: Request) {
 ### Context Not Propagating
 
 1. **Check propagator configuration**:
+
 ```yaml
 otel:
   propagators: tracecontext,baggage  # Ensure both are enabled
 ```
 
 2. **Verify headers in HTTP requests**:
+
 ```kotlin
 logger.debug("Outgoing headers: ${request.headers}")
 ```
 
 3. **Check async context handling**:
+
 ```kotlin
 // Ensure context is made current in async operations
 Context.current().makeCurrent().use {
@@ -610,6 +618,7 @@ Context.current().makeCurrent().use {
 ### Baggage Not Available
 
 1. **Verify baggage is set**:
+
 ```kotlin
 val baggage = Baggage.current()
 logger.debug("Baggage entries: ${baggage.asMap()}")
@@ -618,6 +627,7 @@ logger.debug("Baggage entries: ${baggage.asMap()}")
 2. **Check baggage size limits** (some systems limit baggage size)
 
 3. **Ensure baggage propagator is enabled**:
+
 ```yaml
 otel:
   propagators: tracecontext,baggage  # Must include 'baggage'

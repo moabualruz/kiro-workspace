@@ -77,6 +77,7 @@ cd my-project
 ### 2. Update Project Configuration
 
 Edit `pom.xml` to change:
+
 - `<groupId>` to your organization
 - `<artifactId>` to your project name
 - `<name>` to your project name
@@ -92,6 +93,7 @@ The application will be available at `http://localhost:8080`
 ### 4. Run Locally
 
 Start PostgreSQL:
+
 ```bash
 docker run -d \
   --name postgres \
@@ -103,6 +105,7 @@ docker run -d \
 ```
 
 Run the application:
+
 ```bash
 ./mvnw quarkus:dev
 ```
@@ -149,6 +152,7 @@ docker run -p 8080:8080 my-app-native
 ## API Endpoints
 
 ### Create Task
+
 ```bash
 POST /api/tasks
 Content-Type: application/json
@@ -160,21 +164,25 @@ Content-Type: application/json
 ```
 
 ### Get Task
+
 ```bash
 GET /api/tasks/{id}
 ```
 
 ### List All Tasks
+
 ```bash
 GET /api/tasks
 ```
 
 ### Complete Task
+
 ```bash
 PUT /api/tasks/{id}/complete
 ```
 
 ### Delete Task
+
 ```bash
 DELETE /api/tasks/{id}
 ```
@@ -213,51 +221,61 @@ QUARKUS_DATASOURCE_PASSWORD=prodpass
 ### Domain Layer
 
 **Entities** (`domain/model/entity/`):
+
 - Contain business logic and invariants
 - Use value objects for properties
 - Factory methods for creation
 
 **Value Objects** (`domain/model/valueobject/`):
+
 - Immutable
 - Validated in constructor
 - Equality by value
 
 **Repository Ports** (`domain/port/`):
+
 - Interfaces defining persistence contracts
 - No implementation details
 
 ### Application Layer
 
 **Use Cases** (`application/usecase/`):
+
 - Orchestrate domain logic
 - Transaction boundaries
 - Return DTOs
 
 **Commands** (`application/command/`):
+
 - Immutable command objects
 - CQRS pattern
 
 **DTOs** (`application/dto/`):
+
 - Data transfer across boundaries
 - Conversion from domain entities
 
 ### Infrastructure Layer
 
 **Panache Entities** (`infrastructure/persistence/entity/`):
+
 - JPA entities using Panache
 - Database table mapping
 
 **Mappers** (`infrastructure/persistence/mapper/`):
+
 - Convert between domain and persistence models
 - Bidirectional mapping
 
 **Repository Adapters** (`infrastructure/persistence/repository/`):
+
 - Implement domain repository ports
 - Use Panache for database access
 
 ### Interfaces Layer
 
 **REST Resources** (`interfaces/rest/`):
+
 - Handle HTTP requests
 - Validate input
 - Delegate to use cases
@@ -284,16 +302,19 @@ All beans are automatically discovered and injected.
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test domain logic in isolation
 - No framework dependencies
 - Fast execution
 
 ### Integration Tests
+
 - Test with real database (H2 in-memory)
 - Use `@QuarkusTest` annotation
 - Test REST endpoints with REST Assured
 
 Example:
+
 ```java
 @QuarkusTest
 class TaskResourceTest {
@@ -343,6 +364,7 @@ docker run -p 8080:8080 my-app-native
 ```
 
 Native images:
+
 - Start in milliseconds
 - Use minimal memory
 - Optimal for containers and serverless
@@ -350,23 +372,27 @@ Native images:
 ## Best Practices
 
 ### Domain Layer
+
 - Keep domain logic pure (no framework dependencies)
 - Use value objects for validation
 - Emit domain events for side effects
 - Factory methods for entity creation
 
 ### Application Layer
+
 - One use case per operation
 - Use `@Transactional` for database operations
 - Return DTOs, not domain entities
 - Handle exceptions appropriately
 
 ### Infrastructure Layer
+
 - Implement domain ports
 - Map between domain and persistence models
 - Handle technical concerns (caching, logging)
 
 ### Interfaces Layer
+
 - Validate input with Bean Validation
 - Delegate to use cases immediately
 - Return appropriate HTTP status codes

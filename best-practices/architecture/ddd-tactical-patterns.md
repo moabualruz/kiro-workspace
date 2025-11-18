@@ -39,6 +39,7 @@ Domain Model
 ### When to Use
 
 Use entities when:
+
 - Object has a lifecycle
 - Identity matters more than attributes
 - Object needs to be tracked over time
@@ -249,6 +250,7 @@ impl Eq for Customer {}
 ### When to Use
 
 Use value objects when:
+
 - Identity doesn't matter
 - Object is defined by its attributes
 - Immutability is desired
@@ -463,6 +465,7 @@ impl Add for Money {
 ### When to Use
 
 Use aggregates to:
+
 - Define consistency boundaries
 - Enforce business invariants
 - Control access to related entities
@@ -657,6 +660,7 @@ data class OrderItem private constructor(
 **Keep aggregates small:**
 
 ❌ **Too Large**:
+
 ```
 Order Aggregate:
 ├── Order (root)
@@ -670,6 +674,7 @@ Order Aggregate:
 ```
 
 ✅ **Right Size**:
+
 ```
 Order Aggregate:
 ├── Order (root)
@@ -708,6 +713,7 @@ Customer Aggregate:
 ### When to Use
 
 Use domain services when:
+
 - Operation involves multiple aggregates
 - Logic doesn't belong to any single entity
 - Operation is a significant domain concept
@@ -804,6 +810,7 @@ class PricingService(
 ### When to Use
 
 Use domain events when:
+
 - Something significant happens in the domain
 - Other parts of the system need to react
 - Audit trail is needed
@@ -991,6 +998,7 @@ class PostgresOrderRepository implements OrderRepository {
 ### When to Use
 
 Use factories when:
+
 - Object creation is complex
 - Multiple steps required
 - Validation logic is extensive
@@ -1044,6 +1052,7 @@ class OrderFactory {
 ### When to Use
 
 Use specifications for:
+
 - Complex business rules
 - Reusable validation logic
 - Query criteria
@@ -1111,6 +1120,7 @@ DDD tactical patterns provide building blocks for rich domain models:
 - **Specifications**: Reusable business rules
 
 **Key Principles**:
+
 - Keep aggregates small
 - Reference other aggregates by ID
 - Make value objects immutable

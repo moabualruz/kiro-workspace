@@ -125,6 +125,7 @@ class UserCreatedEventContractTest {
 ### Best Practices
 
 1. **Define clear contracts**
+
    ```kotlin
    // Document API contract
    /**
@@ -140,6 +141,7 @@ class UserCreatedEventContractTest {
    ```
 
 2. **Test both directions**
+
    ```kotlin
    // Consumer test (OrderService consuming UserService)
    @PactTestFor(providerName = "UserService")
@@ -149,6 +151,7 @@ class UserCreatedEventContractTest {
    ```
 
 3. **Use Pact Broker for contract sharing**
+
    ```bash
    # Publish consumer contract
    ./gradlew pactPublish
@@ -293,6 +296,7 @@ class UserAuditKafkaIntegrationTest {
 ### Best Practices
 
 1. **Use TestContainers for services**
+
    ```kotlin
    @Container
    static PostgreSQLContainer<?> postgres = 
@@ -304,6 +308,7 @@ class UserAuditKafkaIntegrationTest {
    ```
 
 2. **Test async communication**
+
    ```kotlin
    // Publish event
    kafkaTemplate.send("topic", event)
@@ -317,6 +322,7 @@ class UserAuditKafkaIntegrationTest {
    ```
 
 3. **Test resilience patterns**
+
    ```kotlin
    @Test
    fun testCircuitBreaker() {
@@ -331,6 +337,7 @@ class UserAuditKafkaIntegrationTest {
    ```
 
 4. **Use WireMock for HTTP mocking**
+
    ```kotlin
    @RegisterExtension
    static WireMockExtension wireMock = 
@@ -455,12 +462,14 @@ class UserOrderWorkflowE2ETest {
 ### Best Practices
 
 1. **Test complete workflows**
+
    ```kotlin
    // Create user → Create order → Verify audit
    // Test entire user journey
    ```
 
 2. **Test error scenarios**
+
    ```kotlin
    @Test
    fun testErrorHandling() {
@@ -472,12 +481,14 @@ class UserOrderWorkflowE2ETest {
    ```
 
 3. **Use realistic data**
+
    ```kotlin
    // Use actual business scenarios
    // Test with production-like data volumes
    ```
 
 4. **Test performance**
+
    ```kotlin
    @Test
    fun testPerformanceUnderLoad() {

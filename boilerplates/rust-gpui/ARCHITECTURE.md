@@ -39,17 +39,20 @@ The application is organized into four distinct layers:
 **Purpose**: Contains core business logic and rules, completely independent of frameworks and external concerns.
 
 **Components**:
+
 - **Entities**: Rich domain objects with behavior (e.g., `Task`)
 - **Value Objects**: Immutable objects defined by their values
 - **Repository Interfaces**: Ports defining data access contracts
 
 **Rules**:
+
 - No dependencies on other layers
 - No framework dependencies
 - Pure business logic only
 - Highly testable
 
 **Example**:
+
 ```rust
 // src/domain/entities/task.rs
 pub struct Task {
@@ -72,17 +75,20 @@ impl Task {
 **Purpose**: Orchestrates use cases and coordinates between domain and infrastructure.
 
 **Components**:
+
 - **Use Cases**: Application-specific business rules
 - **Command Handlers**: Process commands
 - **Query Handlers**: Retrieve data
 
 **Rules**:
+
 - Depends on domain layer
 - No direct infrastructure dependencies (uses interfaces)
 - Coordinates workflows
 - Transaction boundaries
 
 **Example**:
+
 ```rust
 // src/application/use_cases/create_task.rs
 pub struct CreateTask {
@@ -103,18 +109,21 @@ impl CreateTask {
 **Purpose**: Implements technical concerns and adapters for external systems.
 
 **Components**:
+
 - **Repository Implementations**: Concrete data access (SQLite)
 - **Sync Engine**: Offline-first synchronization
 - **Network Detection**: Connectivity monitoring
 - **Conflict Resolution**: Data conflict handling
 
 **Rules**:
+
 - Implements domain interfaces (adapters)
 - Handles external systems (database, network)
 - No business logic
 - Technology-specific code
 
 **Example**:
+
 ```rust
 // src/infrastructure/storage/sqlite_task_repository.rs
 pub struct SqliteTaskRepository {
@@ -133,18 +142,21 @@ impl TaskRepository for SqliteTaskRepository {
 **Purpose**: User interface and interaction using GPUI.
 
 **Components**:
+
 - **Views**: GPUI view components
 - **Components**: Reusable UI elements
 - **State Management**: Application state
 - **Event Handlers**: User interaction
 
 **Rules**:
+
 - Depends on application layer
 - GPU-accelerated rendering
 - Handles user input
 - Updates UI based on state
 
 **Example**:
+
 ```rust
 // src/presentation/task_item.rs
 pub struct TaskItem {
@@ -202,6 +214,7 @@ pub struct SyncQueue {
 ```
 
 **Features**:
+
 - Persistent queue in SQLite
 - FIFO ordering
 - Retry tracking
@@ -224,6 +237,7 @@ pub enum NetworkState {
 ```
 
 **Features**:
+
 - Real-time state tracking
 - Connectivity checks
 - State change notifications
@@ -245,6 +259,7 @@ pub struct ConflictResolver {
 ```
 
 **Strategies**:
+
 - **Last Write Wins**: Use timestamp to determine winner
 - **Local Wins**: Always prefer local changes
 - **Remote Wins**: Always prefer remote changes
@@ -263,6 +278,7 @@ pub struct SyncEngine {
 ```
 
 **Features**:
+
 - Automatic retry logic
 - Configurable max retries
 - Batch processing
@@ -316,6 +332,7 @@ pub struct AppState {
 ```
 
 **Features**:
+
 - Thread-safe state with `Arc<RwLock<T>>`
 - Reactive updates
 - Shared across components
@@ -370,6 +387,7 @@ Presentation → Application → Domain ← Infrastructure
 ```
 
 **Rules**:
+
 - Outer layers depend on inner layers
 - Inner layers never depend on outer layers
 - Infrastructure implements domain interfaces

@@ -5,6 +5,7 @@
 Grafana Tempo is an open-source, high-scale distributed tracing backend. It integrates with Grafana, Prometheus, and Loki to provide complete observability. This guide covers installation, configuration, trace ingestion, and storage strategies.
 
 **Research Sources:**
+
 - [Grafana Tempo Official Documentation](https://grafana.com/docs/tempo/latest/)
 - [Tempo Setup Guide (Last9, 2025)](https://last9.io/blog/grafana-tempo-setup-configuration-and-best-practices/)
 - [Tempo Monolithic Mode (Red Hat, 2024)](https://developers.redhat.com/articles/2024/08/14/introducing-tempo-monolithic-mode)

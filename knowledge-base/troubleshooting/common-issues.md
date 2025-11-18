@@ -13,6 +13,7 @@ Components depend on each other creating a cycle.
 ### Solution (Dependency Inversion)
 
 **TypeScript:**
+
 ```typescript
 // ❌ Wrong: Circular dependency
 // OrderService depends on CustomerService
@@ -39,6 +40,7 @@ Loading a collection triggers N additional queries.
 ### Solution (Eager Loading)
 
 **TypeScript with TypeORM:**
+
 ```typescript
 // ❌ Wrong: N+1 queries
 const orders = await orderRepository.find();
@@ -53,6 +55,7 @@ const orders = await orderRepository.find({
 ```
 
 **SQL:**
+
 ```sql
 -- ✅ Use JOIN
 SELECT o.*, c.name as customer_name
@@ -173,4 +176,3 @@ Common issues and solutions:
 - **Sync Conflicts**: Implement conflict resolution
 - **Performance**: Add indexes and pagination
 - **Testing**: Proper cleanup and in-memory databases
-

@@ -9,6 +9,7 @@ Ingress controllers manage external access to services, while service meshes pro
 ### NGINX Ingress Controller
 
 **Installation**:
+
 ```bash
 helm repo add ingress-nginx https://kubernetes.github.io/ingress-nginx
 helm install ingress-nginx ingress-nginx/ingress-nginx \
@@ -18,6 +19,7 @@ helm install ingress-nginx ingress-nginx/ingress-nginx \
 ```
 
 **Basic Ingress**:
+
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
@@ -49,6 +51,7 @@ spec:
 ### Ingress Annotations
 
 **Rate Limiting**:
+
 ```yaml
 annotations:
   nginx.ingress.kubernetes.io/limit-rps: "100"
@@ -56,6 +59,7 @@ annotations:
 ```
 
 **Authentication**:
+
 ```yaml
 annotations:
   nginx.ingress.kubernetes.io/auth-type: basic
@@ -64,6 +68,7 @@ annotations:
 ```
 
 **CORS**:
+
 ```yaml
 annotations:
   nginx.ingress.kubernetes.io/enable-cors: "true"
@@ -72,6 +77,7 @@ annotations:
 ```
 
 **Rewrite**:
+
 ```yaml
 annotations:
   nginx.ingress.kubernetes.io/rewrite-target: /$2
@@ -81,18 +87,21 @@ annotations:
 ### Other Ingress Controllers
 
 **Traefik**:
+
 ```bash
 helm repo add traefik https://traefik.github.io/charts
 helm install traefik traefik/traefik -n traefik --create-namespace
 ```
 
 **HAProxy**:
+
 ```bash
 helm repo add haproxytech https://haproxytech.github.io/helm-charts
 helm install haproxy haproxytech/kubernetes-ingress -n haproxy --create-namespace
 ```
 
 **Kong**:
+
 ```bash
 helm repo add kong https://charts.konghq.com
 helm install kong kong/kong -n kong --create-namespace
@@ -236,6 +245,7 @@ spec:
 ### Request Routing
 
 **Canary Deployment**:
+
 ```yaml
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
@@ -267,6 +277,7 @@ spec:
 ### Traffic Management
 
 **Circuit Breaker**:
+
 ```yaml
 apiVersion: networking.istio.io/v1beta1
 kind: DestinationRule
@@ -284,6 +295,7 @@ spec:
 ```
 
 **Retry Policy**:
+
 ```yaml
 apiVersion: networking.istio.io/v1beta1
 kind: VirtualService
@@ -507,16 +519,19 @@ spec:
 ### Prometheus Queries
 
 **Ingress request rate**:
+
 ```
 sum(rate(nginx_ingress_controller_requests[5m])) by (ingress)
 ```
 
 **Service mesh request latency**:
+
 ```
 histogram_quantile(0.95, rate(istio_request_duration_milliseconds_bucket[5m]))
 ```
 
 **Error rate**:
+
 ```
 sum(rate(istio_requests_total{response_code=~"5.."}[5m])) by (destination_service)
 ```

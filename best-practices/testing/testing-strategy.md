@@ -91,12 +91,14 @@ TDD is a development approach where tests are written before implementation code
 ### When to Use TDD
 
 **Good fit:**
+
 - Complex business logic
 - Critical algorithms
 - New features with clear requirements
 - Bug fixes (write test that reproduces bug first)
 
 **Less suitable:**
+
 - Exploratory prototyping
 - UI layout and styling
 - Simple CRUD operations
@@ -228,6 +230,7 @@ Hexagonal architecture (ports and adapters) provides clear boundaries for testin
 #### Domain Layer (60% of tests)
 
 **What to test:**
+
 - Business logic and rules
 - Entity behavior
 - Value object validation
@@ -235,6 +238,7 @@ Hexagonal architecture (ports and adapters) provides clear boundaries for testin
 - Domain events
 
 **How to test:**
+
 - Pure unit tests
 - No mocks needed (pure functions)
 - Fast and reliable
@@ -262,12 +266,14 @@ describe('Order', () => {
 #### Application Layer (15% of tests)
 
 **What to test:**
+
 - Use case orchestration
 - Command/query handlers
 - Application services
 - Transaction boundaries
 
 **How to test:**
+
 - Test through ports (interfaces)
 - Use test doubles for dependencies
 - Focus on orchestration logic
@@ -296,12 +302,14 @@ describe('CreateUserUseCase', () => {
 #### Adapter Tests (20% of tests)
 
 **What to test:**
+
 - Adapter implementations
 - Data mapping/transformation
 - Protocol handling
 - Error translation
 
 **How to test:**
+
 - Contract tests for ports
 - Integration tests with real systems
 - Narrow tests (mock external system)
@@ -336,11 +344,13 @@ describe('PostgresUserRepository', () => {
 #### Journey Tests (4% of tests)
 
 **What to test:**
+
 - Critical user paths
 - End-to-end workflows
 - Integration of all layers
 
 **How to test:**
+
 - Test through driving adapters
 - Use real implementations where possible
 - Stub only external systems
@@ -482,12 +492,14 @@ Snapshot testing captures the output of a component and compares it to a stored 
 ### When to Use Snapshots
 
 **Good for:**
+
 - Component rendering output
 - API response structures
 - Configuration files
 - Generated code
 
 **Not good for:**
+
 - Dynamic data (timestamps, IDs)
 - Large objects with frequent changes
 - Business logic validation

@@ -9,6 +9,7 @@ This guide provides testing strategies across multiple technologies including un
 ### TypeScript/JavaScript (Jest/Vitest)
 
 **Unit Test:**
+
 ```typescript
 // domain/entities/Task.test.ts
 describe('Task', () => {
@@ -29,6 +30,7 @@ describe('Task', () => {
 ```
 
 **Integration Test:**
+
 ```typescript
 // infrastructure/persistence/TaskRepository.test.ts
 describe('TaskRepository', () => {
@@ -57,6 +59,7 @@ describe('TaskRepository', () => {
 ### Python (pytest)
 
 **Unit Test:**
+
 ```python
 # tests/unit/domain/test_task.py
 def test_create_task_with_pending_status():
@@ -74,6 +77,7 @@ def test_cannot_complete_cancelled_task():
 ```
 
 **Integration Test:**
+
 ```python
 # tests/integration/test_task_repository.py
 @pytest.fixture
@@ -91,6 +95,7 @@ async def test_save_and_retrieve_task(repository):
 ### Kotlin (JUnit)
 
 **Unit Test:**
+
 ```kotlin
 // domain/entities/TaskTest.kt
 class TaskTest {
@@ -119,6 +124,7 @@ class TaskTest {
 ### Consumer-Driven Contracts (Pact)
 
 **Consumer Test:**
+
 ```typescript
 // tests/contract/task-api.pact.test.ts
 import { Pact } from '@pact-foundation/pact';
@@ -163,6 +169,7 @@ describe('Task API Contract', () => {
 ### Test Doubles
 
 **Stub:**
+
 ```typescript
 class StubTaskRepository implements TaskRepository {
     async findById(id: string): Promise<Task | null> {
@@ -176,6 +183,7 @@ class StubTaskRepository implements TaskRepository {
 ```
 
 **Mock:**
+
 ```typescript
 const mockRepository = {
     findById: jest.fn(),
@@ -188,6 +196,7 @@ expect(mockRepository.save).toHaveBeenCalledWith(task);
 ```
 
 **Spy:**
+
 ```typescript
 const repository = new TaskRepository(db);
 const spy = jest.spyOn(repository, 'save');
@@ -213,4 +222,3 @@ Key takeaways:
 4. Use appropriate test doubles
 5. Follow testing pyramid (more unit, fewer integration)
 6. Test behavior, not implementation
-

@@ -17,6 +17,7 @@ API deprecation is the process of phasing out an API version or endpoint that is
 - Announce in API documentation
 
 **Actions**:
+
 - Add deprecation headers to API responses
 - Update API documentation
 - Send email to active API users
@@ -33,6 +34,7 @@ API deprecation is the process of phasing out an API version or endpoint that is
 - Extend timeline if needed
 
 **Actions**:
+
 - Maintain full functionality in deprecated version
 - Provide migration assistance
 - Track usage metrics
@@ -48,6 +50,7 @@ API deprecation is the process of phasing out an API version or endpoint that is
 - Monitor remaining users
 
 **Actions**:
+
 - Reduce support response times
 - Increase deprecation warnings
 - Send final migration reminders
@@ -63,6 +66,7 @@ API deprecation is the process of phasing out an API version or endpoint that is
 - Archive old documentation
 
 **Actions**:
+
 - Remove endpoints
 - Return 410 Gone for removed endpoints
 - Archive documentation

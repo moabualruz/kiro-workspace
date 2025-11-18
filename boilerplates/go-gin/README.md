@@ -47,22 +47,26 @@ internal/
 ### Setup
 
 1. **Start the database**
+
    ```bash
    docker-compose up -d
    ```
 
 2. **Configure environment**
+
    ```bash
    cp .env .env.local
    # Edit .env.local with your database credentials
    ```
 
 3. **Run the application** (auto-migration runs on startup)
+
    ```bash
    go run cmd/api/main.go
    ```
 
 4. **Run tests**
+
    ```bash
    go test ./...
    ```
@@ -82,6 +86,7 @@ The application will be available at `http://localhost:8080`.
 ### Example Requests
 
 **Create a task**:
+
 ```bash
 curl -X POST http://localhost:8080/api/tasks \
   -H "Content-Type: application/json" \
@@ -89,11 +94,13 @@ curl -X POST http://localhost:8080/api/tasks \
 ```
 
 **List all tasks**:
+
 ```bash
 curl http://localhost:8080/api/tasks
 ```
 
 **Complete a task**:
+
 ```bash
 curl -X PATCH http://localhost:8080/api/tasks/{id}/complete
 ```

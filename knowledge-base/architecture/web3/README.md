@@ -45,6 +45,7 @@ This knowledge base provides comprehensive guidance for building Web3 applicatio
 ### Multi-Chain Strategy
 
 Modern Web3 applications support multiple chains:
+
 - **Ethereum**: Mainnet, high security, higher gas costs
 - **Polygon**: L2 scaling, lower costs, EVM-compatible
 - **Arbitrum**: Optimistic rollup, high throughput
@@ -54,6 +55,7 @@ Modern Web3 applications support multiple chains:
 ### Smart Contract Security
 
 Critical areas:
+
 - Reentrancy attacks
 - Integer overflow/underflow
 - Access control vulnerabilities
@@ -96,6 +98,7 @@ All documentation is based on current best practices (2024-2025):
 ## Integration with Boilerplates
 
 This knowledge base complements:
+
 - **Kotlin Spring Boot Enterprise**: Web3 module with wallet authentication and smart contract interaction
 - **Flutter Melos Monorepo**: Web3 package with wallet adapters and blockchain integration
 

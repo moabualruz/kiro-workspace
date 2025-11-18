@@ -16,6 +16,7 @@ helm install my-service ./microservice \
 ```
 
 **Features**:
+
 - Deployment with health checks
 - Service and Ingress
 - ConfigMap and Secret management
@@ -35,6 +36,7 @@ helm install postgres ./database \
 ```
 
 **Features**:
+
 - StatefulSet with persistent storage
 - Backup and restore jobs
 - Monitoring integration
@@ -51,6 +53,7 @@ helm install redis ./cache \
 ```
 
 **Features**:
+
 - Redis cluster setup
 - Persistence configuration
 - Monitoring and alerting

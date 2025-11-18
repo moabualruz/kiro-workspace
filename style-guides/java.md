@@ -518,4 +518,3 @@ public class User {
 - Write comprehensive tests with JUnit 5
 - Document public APIs with Javadoc
 - Follow framework-specific patterns (Spring Boot, Quarkus, Micronaut)
-

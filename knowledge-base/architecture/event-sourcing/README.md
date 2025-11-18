@@ -18,9 +18,11 @@ Event sourcing and CQRS are powerful architectural patterns that enable building
 ## Key Concepts
 
 ### Event Sourcing
+
 Event sourcing is an architectural pattern where all changes to application state are stored as a sequence of immutable events. Instead of storing the current state, you store the history of state changes.
 
 **Benefits:**
+
 - Complete audit trail of all changes
 - Ability to replay events to reconstruct state at any point in time
 - Natural fit for event-driven architectures
@@ -28,15 +30,18 @@ Event sourcing is an architectural pattern where all changes to application stat
 - Debugging and troubleshooting
 
 **Challenges:**
+
 - Eventual consistency
 - Event versioning and schema evolution
 - Increased storage requirements
 - Complexity in querying
 
 ### CQRS (Command Query Responsibility Segregation)
+
 CQRS separates the responsibility of handling commands (writes) from queries (reads). Commands modify state, while queries read state. Each can be optimized independently.
 
 **Benefits:**
+
 - Independent scaling of read and write models
 - Optimized data structures for different access patterns
 - Simplified business logic in command handlers
@@ -44,6 +49,7 @@ CQRS separates the responsibility of handling commands (writes) from queries (re
 - Better separation of concerns
 
 **Challenges:**
+
 - Eventual consistency between models
 - Increased complexity
 - Requires careful design of read models
@@ -62,6 +68,7 @@ CQRS separates the responsibility of handling commands (writes) from queries (re
 ## Code Examples
 
 All guides include Kotlin code examples demonstrating:
+
 - Event store implementations
 - Aggregate patterns
 - Command handlers
@@ -73,6 +80,7 @@ All guides include Kotlin code examples demonstrating:
 ## Event Store Templates
 
 The `event-store-templates/` directory contains:
+
 - PostgreSQL event store schema
 - Event table design patterns
 - Snapshot table design
@@ -121,6 +129,7 @@ Consider alternatives for:
 ## Tools and Frameworks
 
 Popular implementations:
+
 - **Marten** (.NET): PostgreSQL-based event store
 - **Axon Framework** (Java): Comprehensive event sourcing framework
 - **EventStoreDB**: Dedicated event store database

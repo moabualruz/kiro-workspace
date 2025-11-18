@@ -62,6 +62,7 @@ spec:
 ### Metrics Types
 
 **Resource Metrics** (CPU, Memory):
+
 ```yaml
 metrics:
   - type: Resource
@@ -73,6 +74,7 @@ metrics:
 ```
 
 **Custom Metrics** (application-specific):
+
 ```yaml
 metrics:
   - type: Pods
@@ -85,6 +87,7 @@ metrics:
 ```
 
 **External Metrics** (from external systems):
+
 ```yaml
 metrics:
   - type: External
@@ -269,6 +272,7 @@ spec:
 ### Common KEDA Scalers
 
 **Kafka**:
+
 ```yaml
 triggers:
   - type: kafka
@@ -280,6 +284,7 @@ triggers:
 ```
 
 **AWS SQS**:
+
 ```yaml
 triggers:
   - type: aws-sqs-queue
@@ -290,6 +295,7 @@ triggers:
 ```
 
 **RabbitMQ**:
+
 ```yaml
 triggers:
   - type: rabbitmq
@@ -300,6 +306,7 @@ triggers:
 ```
 
 **PostgreSQL**:
+
 ```yaml
 triggers:
   - type: postgresql
@@ -310,6 +317,7 @@ triggers:
 ```
 
 **HTTP**:
+
 ```yaml
 triggers:
   - type: external
@@ -534,6 +542,7 @@ kubectl describe hpa app-hpa -n prod-tenant-1
 ### Common Issues
 
 **Metrics not available**:
+
 ```bash
 # Check Metrics Server
 kubectl get deployment metrics-server -n kube-system
@@ -544,6 +553,7 @@ kubectl top pods -n prod-tenant-1
 ```
 
 **HPA not scaling**:
+
 ```bash
 # Check HPA conditions
 kubectl get hpa app-hpa -n prod-tenant-1 -o yaml
@@ -553,6 +563,7 @@ kubectl get events -n prod-tenant-1 --sort-by='.lastTimestamp'
 ```
 
 **Rapid scaling (flapping)**:
+
 - Increase stabilization window
 - Adjust target utilization
 - Use multiple metrics

@@ -925,4 +925,3 @@ Key takeaways:
 5. Publish domain events for cross-aggregate communication
 6. Protect your domain with anti-corruption layers
 7. Maintain ubiquitous language in code and conversations
-

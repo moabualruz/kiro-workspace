@@ -646,4 +646,3 @@ linter:
 - Use dart analyze for code quality
 - Document public APIs with doc comments
 - Prefer immutability and const constructors
-

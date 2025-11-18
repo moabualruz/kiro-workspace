@@ -11,12 +11,14 @@ Reliable workflow execution requires robust state persistence and recovery mecha
 Store all state changes as a sequence of events.
 
 **Advantages:**
+
 - Complete audit trail
 - Time-travel debugging
 - Easy replay and recovery
 - Supports CQRS patterns
 
 **Implementation:**
+
 ```kotlin
 sealed class WorkflowEvent {
     abstract val processInstanceId: String
@@ -61,11 +63,13 @@ class EventSourcedStateStore(
 Periodically snapshot state and store deltas between snapshots.
 
 **Advantages:**
+
 - Faster recovery than pure event sourcing
 - Reduced storage for long-running processes
 - Balance between performance and auditability
 
 **Implementation:**
+
 ```kotlin
 data class StateSnapshot(
     val processInstanceId: String,
@@ -109,16 +113,19 @@ class SnapshotStateStore(
 Store current state directly in database.
 
 **Advantages:**
+
 - Simple implementation
 - Fast reads
 - Lower storage requirements
 
 **Disadvantages:**
+
 - No built-in audit trail
 - Harder to debug
 - No time-travel capability
 
 **Implementation:**
+
 ```kotlin
 class DirectStateStore(
     private val dataSource: DataSource

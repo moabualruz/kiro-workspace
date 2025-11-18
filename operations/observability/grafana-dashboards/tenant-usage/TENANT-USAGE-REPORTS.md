@@ -9,6 +9,7 @@ This document provides guidance on generating comprehensive tenant usage reports
 **Purpose**: Track daily usage metrics for each tenant
 
 **Metrics Included**:
+
 - API requests (count, rate, latency p95/p99)
 - Storage usage (current, growth)
 - Active users
@@ -18,6 +19,7 @@ This document provides guidance on generating comprehensive tenant usage reports
 **Generation Frequency**: Daily at 00:00 UTC
 
 **Query Template**:
+
 ```promql
 # Daily API requests
 sum(increase(tenant_api_requests_total{tenant_id=~"$tenant_id"}[1d])) by (tenant_id)
@@ -37,6 +39,7 @@ max_over_time(sum(tenant_active_users{tenant_id=~"$tenant_id"}) by (tenant_id)[1
 **Purpose**: Provide weekly summaries for trend analysis
 
 **Metrics Included**:
+
 - Weekly API requests and trends
 - Weekly storage growth
 - Weekly cost and category breakdown
@@ -48,6 +51,7 @@ max_over_time(sum(tenant_active_users{tenant_id=~"$tenant_id"}) by (tenant_id)[1
 **Generation Frequency**: Weekly on Monday at 08:00 UTC
 
 **Query Template**:
+
 ```promql
 # Weekly API requests
 sum(increase(tenant_api_requests_total{tenant_id=~"$tenant_id"}[7d])) by (tenant_id)
@@ -66,6 +70,7 @@ sum(increase(tenant_api_requests_total{tenant_id=~"$tenant_id"}[7d] offset 7d)) 
 **Purpose**: Generate invoices and billing statements
 
 **Metrics Included**:
+
 - Total monthly cost
 - Cost breakdown by category (compute, storage, network, database)
 - Cost per service/module
@@ -77,6 +82,7 @@ sum(increase(tenant_api_requests_total{tenant_id=~"$tenant_id"}[7d] offset 7d)) 
 **Generation Frequency**: Monthly on the 1st at 00:00 UTC
 
 **Query Template**:
+
 ```promql
 # Monthly cost
 sum(increase(tenant_cost_total{tenant_id=~"$tenant_id"}[30d])) by (tenant_id)
@@ -98,6 +104,7 @@ max_over_time(
 **Purpose**: Identify unusual usage patterns and potential issues
 
 **Metrics Included**:
+
 - Anomaly scores and trends
 - Spike detection (API requests, storage, cost)
 - Deviation from baseline
@@ -107,6 +114,7 @@ max_over_time(
 **Generation Frequency**: Daily at 06:00 UTC
 
 **Query Template**:
+
 ```promql
 # Tenants with high anomaly scores
 sum(tenant_anomaly_score{tenant_id=~"$tenant_id"}) by (tenant_id) > 70
@@ -125,6 +133,7 @@ sum(tenant_anomaly_score{tenant_id=~"$tenant_id"}) by (tenant_id) > 70
 **Purpose**: Monitor quota adherence and identify violations
 
 **Metrics Included**:
+
 - Quota utilization by type (API, storage, users, cost)
 - Tenants exceeding quotas
 - Projected quota violations
@@ -134,6 +143,7 @@ sum(tenant_anomaly_score{tenant_id=~"$tenant_id"}) by (tenant_id) > 70
 **Generation Frequency**: Daily at 12:00 UTC
 
 **Query Template**:
+
 ```promql
 # Quota utilization
 (sum(tenant_api_requests_total{tenant_id=~"$tenant_id"}) by (tenant_id) / 
@@ -156,6 +166,7 @@ sum(tenant_quota_api_requests{tenant_id=~"$tenant_id"}) by (tenant_id)
 **Purpose**: Track API performance and reliability
 
 **Metrics Included**:
+
 - API latency (p50, p95, p99)
 - Error rates
 - Request success rate
@@ -166,6 +177,7 @@ sum(tenant_quota_api_requests{tenant_id=~"$tenant_id"}) by (tenant_id)
 **Generation Frequency**: Weekly on Friday at 17:00 UTC
 
 **Query Template**:
+
 ```promql
 # API latency percentiles
 histogram_quantile(0.95, 
@@ -408,6 +420,7 @@ curl -X POST "$WEBHOOK_URL" \
 ## Compliance and Audit
 
 All reports should include:
+
 - Generation timestamp
 - Report period
 - Tenant identification

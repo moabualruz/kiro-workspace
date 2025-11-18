@@ -7,6 +7,7 @@ Dead Letter Queues (DLQs) are a critical pattern for handling messages that cann
 ## When to Use DLQs
 
 ### Use Cases
+
 - **Poison messages**: Messages that cause consumer crashes
 - **Validation failures**: Messages that don't match expected schema
 - **Business logic errors**: Messages that violate business rules
@@ -14,6 +15,7 @@ Dead Letter Queues (DLQs) are a critical pattern for handling messages that cann
 - **Data quality issues**: Malformed or incomplete data
 
 ### When NOT to Use DLQs
+
 - **Transient network errors**: Use retries instead
 - **Expected business exceptions**: Handle in normal flow
 - **Rate limiting**: Use backpressure mechanisms

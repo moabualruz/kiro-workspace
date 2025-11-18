@@ -16,7 +16,7 @@ groups:
           summary: "Service {{ $labels.job }} is down"
           description: "Service {{ $labels.job }} on instance {{ $labels.instance }} has been down for more than 2 minutes."
           runbook_url: "https://runbooks.example.com/ServiceDown"
-      
+
       - alert: ServiceFlapping
         expr: changes(up{job=~".*-service"}[10m]) > 5
         for: 5m
@@ -27,7 +27,7 @@ groups:
           summary: "Service {{ $labels.job }} is flapping"
           description: "Service {{ $labels.job }} has restarted {{ $value }} times in the last 10 minutes."
           runbook_url: "https://runbooks.example.com/ServiceFlapping"
-      
+
       - alert: HighRestartRate
         expr: rate(kube_pod_container_status_restarts_total{namespace=~".*-service"}[15m]) > 0.1
         for: 5m
@@ -57,7 +57,7 @@ groups:
           summary: "High error rate on {{ $labels.job }}"
           description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) has an error rate of {{ $value | humanizePercentage }} (threshold: 5%)."
           runbook_url: "https://runbooks.example.com/HighErrorRate"
-      
+
       - alert: HighLatency
         expr: |
           histogram_quantile(0.95,
@@ -71,7 +71,7 @@ groups:
           summary: "High latency on {{ $labels.job }}"
           description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) has p95 latency of {{ $value }}s (threshold: 1s)."
           runbook_url: "https://runbooks.example.com/HighLatency"
-      
+
       - alert: VeryHighLatency
         expr: |
           histogram_quantile(0.95,
@@ -85,7 +85,7 @@ groups:
           summary: "Very high latency on {{ $labels.job }}"
           description: "Service {{ $labels.job }} (tenant: {{ $labels.tenant }}) has p95 latency of {{ $value }}s (threshold: 5s)."
           runbook_url: "https://runbooks.example.com/VeryHighLatency"
-      
+
       - alert: HighRequestRate
         expr: sum(rate(http_requests_total[5m])) by (job, tenant) > 1000
         for: 10m
@@ -116,7 +116,7 @@ groups:
           summary: "High CPU usage on {{ $labels.pod }}"
           description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of CPU (threshold: 80%)."
           runbook_url: "https://runbooks.example.com/HighCPUUsage"
-      
+
       - alert: HighMemoryUsage
         expr: |
           (
@@ -132,7 +132,7 @@ groups:
           summary: "High memory usage on {{ $labels.pod }}"
           description: "Pod {{ $labels.pod }} in namespace {{ $labels.namespace }} is using {{ $value | humanizePercentage }} of memory (threshold: 85%)."
           runbook_url: "https://runbooks.example.com/HighMemoryUsage"
-      
+
       - alert: PodMemoryOOM
         expr: container_memory_working_set_bytes{container!=""} / container_spec_memory_limit_bytes{container!=""} > 0.95
         for: 2m
@@ -163,7 +163,7 @@ groups:
           summary: "Database connection pool {{ $labels.pool }} nearly exhausted"
           description: "Connection pool {{ $labels.pool }} (tenant: {{ $labels.tenant }}) is {{ $value | humanizePercentage }} full."
           runbook_url: "https://runbooks.example.com/DatabaseConnectionPoolExhausted"
-      
+
       - alert: SlowDatabaseQueries
         expr: |
           histogram_quantile(0.95,
@@ -177,7 +177,7 @@ groups:
           summary: "Slow database queries on {{ $labels.repository }}"
           description: "Repository {{ $labels.repository }} (tenant: {{ $labels.tenant }}) has p95 query time of {{ $value }}s."
           runbook_url: "https://runbooks.example.com/SlowDatabaseQueries"
-      
+
       - alert: HighDatabaseErrorRate
         expr: |
           (
@@ -207,7 +207,7 @@ groups:
           summary: "High Kafka consumer lag on {{ $labels.consumer_group }}"
           description: "Consumer group {{ $labels.consumer_group }} has lag of {{ $value }} messages on topic {{ $labels.topic }}."
           runbook_url: "https://runbooks.example.com/KafkaConsumerLag"
-      
+
       - alert: KafkaConsumerLagCritical
         expr: kafka_consumer_lag_messages > 100000
         for: 5m
@@ -218,7 +218,7 @@ groups:
           summary: "Critical Kafka consumer lag on {{ $labels.consumer_group }}"
           description: "Consumer group {{ $labels.consumer_group }} has critical lag of {{ $value }} messages on topic {{ $labels.topic }}."
           runbook_url: "https://runbooks.example.com/KafkaConsumerLagCritical"
-      
+
       - alert: KafkaProducerErrors
         expr: rate(kafka_producer_record_error_total[5m]) > 0.1
         for: 5m
@@ -249,7 +249,7 @@ groups:
           summary: "High JVM heap usage on {{ $labels.job }}"
           description: "Service {{ $labels.job }} on {{ $labels.instance }} (tenant: {{ $labels.tenant }}) is using {{ $value | humanizePercentage }} of heap memory."
           runbook_url: "https://runbooks.example.com/HighJVMMemoryUsage"
-      
+
       - alert: HighGCTime
         expr: rate(jvm_gc_pause_seconds_sum[5m]) > 0.1
         for: 10m
@@ -260,7 +260,7 @@ groups:
           summary: "High GC time on {{ $labels.job }}"
           description: "Service {{ $labels.job }} is spending {{ $value | humanizePercentage }} of time in GC."
           runbook_url: "https://runbooks.example.com/HighGCTime"
-      
+
       - alert: ThreadPoolExhausted
         expr: |
           (
@@ -295,7 +295,7 @@ groups:
           summary: "High error rate for tenant {{ $labels.tenant }}"
           description: "Tenant {{ $labels.tenant }} has error rate of {{ $value | humanizePercentage }}."
           runbook_url: "https://runbooks.example.com/TenantHighErrorRate"
-      
+
       - alert: TenantQuotaExceeded
         expr: tenant_api_requests_total > tenant_api_quota_limit
         for: 1m
@@ -306,7 +306,7 @@ groups:
           summary: "Tenant {{ $labels.tenant }} exceeded quota"
           description: "Tenant {{ $labels.tenant }} has exceeded their API quota of {{ $labels.quota_limit }} requests."
           runbook_url: "https://runbooks.example.com/TenantQuotaExceeded"
-      
+
       - alert: TenantStorageQuotaWarning
         expr: |
           (
@@ -343,7 +343,7 @@ groups:
           summary: "Error budget burning fast for {{ $labels.job }}"
           description: "Service {{ $labels.job }} is burning error budget at {{ $value | humanizePercentage }} (SLO: 99.9%)."
           runbook_url: "https://runbooks.example.com/ErrorBudgetBurn"
-      
+
       - alert: LatencySLOViolation
         expr: |
           histogram_quantile(0.95,

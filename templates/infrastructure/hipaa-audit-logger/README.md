@@ -304,5 +304,5 @@ When using these templates, replace the following placeholders:
 
 - HIPAA Security Rule §164.312(b) - Audit Controls
 - HIPAA Security Rule §164.316(b)(2)(i) - Retention Requirements
-- HHS Audit Protocol: https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/audit/protocol/index.html
+- HHS Audit Protocol: <https://www.hhs.gov/hipaa/for-professionals/compliance-enforcement/audit/protocol/index.html>
 - NIST SP 800-92: Guide to Computer Security Log Management

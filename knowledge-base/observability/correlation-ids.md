@@ -20,6 +20,7 @@ A correlation ID is a unique identifier assigned to a request that flows through
 Unique identifier for the entire request flow across all services.
 
 **Format**: UUID v4
+
 ```
 correlation_id: 550e8400-e29b-41d4-a716-446655440000
 ```
@@ -29,6 +30,7 @@ correlation_id: 550e8400-e29b-41d4-a716-446655440000
 OpenTelemetry trace identifier (32 hex characters).
 
 **Format**: 32 hex characters
+
 ```
 trace_id: 0af7651916cd43dd8448eb211c80319c
 ```
@@ -38,6 +40,7 @@ trace_id: 0af7651916cd43dd8448eb211c80319c
 OpenTelemetry span identifier (16 hex characters).
 
 **Format**: 16 hex characters
+
 ```
 span_id: b7ad6b7169203331
 ```
@@ -47,6 +50,7 @@ span_id: b7ad6b7169203331
 Service-specific request identifier.
 
 **Format**: UUID v4 or custom format
+
 ```
 request_id: req_1234567890abcdef
 ```
@@ -305,6 +309,7 @@ class OrderService {
 ### Loki Queries
 
 **Find all logs for a request**:
+
 ```logql
 {service_name=~".*"} 
   | json 
@@ -312,6 +317,7 @@ class OrderService {
 ```
 
 **Cross-service request flow**:
+
 ```logql
 {service_name=~"api-service|payment-service|notification-service"} 
   | json 
@@ -320,6 +326,7 @@ class OrderService {
 ```
 
 **Count requests by correlation ID**:
+
 ```logql
 sum by (correlation_id) (
   count_over_time({service_name="api-service"} | json [1h])
@@ -329,11 +336,13 @@ sum by (correlation_id) (
 ### Tempo Queries
 
 **Find trace by correlation ID**:
+
 ```traceql
 {span.correlation.id="550e8400-e29b-41d4-a716-446655440000"}
 ```
 
 **Find all traces with correlation IDs**:
+
 ```traceql
 {span.correlation.id != ""}
 ```
@@ -476,6 +485,7 @@ val correlationId = request.headers.getFirst("X-Correlation-ID")
 ### 2. Propagate Everywhere
 
 Include correlation ID in:
+
 - HTTP headers
 - Message queue headers
 - Log entries (MDC)
@@ -519,17 +529,20 @@ val correlationId = MDC.get("correlation_id") ?: "unknown"
 ### Correlation ID Not Propagating
 
 1. **Check filter order** (should be first):
+
 ```kotlin
 @Order(Ordered.HIGHEST_PRECEDENCE)
 class CorrelationIdFilter : WebFilter
 ```
 
 2. **Verify headers in HTTP requests**:
+
 ```kotlin
 logger.debug("Outgoing headers: ${request.headers}")
 ```
 
 3. **Check MDC in async operations**:
+
 ```kotlin
 MDC.getCopyOfContextMap()?.let { contextMap ->
     MDC.setContextMap(contextMap)

@@ -7,17 +7,20 @@ Event Sourcing is a pattern where state changes are stored as a sequence of even
 ## Core Concepts
 
 ### Event Store
+
 - Kafka topics serve as the event store
 - Events are immutable and append-only
 - Complete history is preserved
 - State is derived by replaying events
 
 ### Aggregate
+
 - Domain entity whose state is built from events
 - Each aggregate has its own event stream (partition)
 - Aggregate ID is the partition key
 
 ### Event
+
 - Represents a state change that occurred
 - Immutable once published
 - Contains all data needed to reconstruct state

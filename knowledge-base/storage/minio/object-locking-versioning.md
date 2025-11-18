@@ -27,6 +27,7 @@ A bucket can be in one of three versioning states:
 ### Enabling Versioning
 
 **Using MinIO Client (mc)**:
+
 ```bash
 # Enable versioning
 mc version enable myminio/my-bucket
@@ -39,6 +40,7 @@ mc version suspend myminio/my-bucket
 ```
 
 **Using Kotlin AWS SDK**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.*
@@ -70,6 +72,7 @@ fun getVersioningStatus(s3Client: S3Client, bucketName: String): String {
 ### Working with Versioned Objects
 
 **Upload Object (creates new version)**:
+
 ```kotlin
 fun uploadVersionedObject(
     s3Client: S3Client,
@@ -91,6 +94,7 @@ fun uploadVersionedObject(
 ```
 
 **List Object Versions**:
+
 ```kotlin
 fun listObjectVersions(
     s3Client: S3Client,
@@ -125,6 +129,7 @@ data class ObjectVersion(
 ```
 
 **Get Specific Version**:
+
 ```kotlin
 fun getObjectVersion(
     s3Client: S3Client,
@@ -143,6 +148,7 @@ fun getObjectVersion(
 ```
 
 **Delete Specific Version (permanent)**:
+
 ```kotlin
 fun deleteObjectVersion(
     s3Client: S3Client,
@@ -162,6 +168,7 @@ fun deleteObjectVersion(
 ```
 
 **Delete Object (creates delete marker)**:
+
 ```kotlin
 fun deleteObject(
     s3Client: S3Client,
@@ -182,6 +189,7 @@ fun deleteObject(
 ```
 
 **Restore Deleted Object (remove delete marker)**:
+
 ```kotlin
 fun restoreDeletedObject(
     s3Client: S3Client,
@@ -202,10 +210,12 @@ Object locking provides Write-Once-Read-Many (WORM) protection to prevent object
 ### Key Concepts
 
 **Retention Modes**:
+
 1. **Governance Mode**: Users with special permissions can override retention
 2. **Compliance Mode**: No one, including root user, can delete or modify the object
 
 **Retention Types**:
+
 1. **Retention Period**: Time-based protection (days or years)
 2. **Legal Hold**: Indefinite protection until explicitly removed
 
@@ -218,6 +228,7 @@ Object locking provides Write-Once-Read-Many (WORM) protection to prevent object
 ### Creating Bucket with Object Locking
 
 **Using MinIO Client (mc)**:
+
 ```bash
 # Create bucket with object locking enabled
 mc mb --with-lock myminio/locked-bucket
@@ -227,6 +238,7 @@ mc version info myminio/locked-bucket
 ```
 
 **Using Kotlin AWS SDK**:
+
 ```kotlin
 fun createBucketWithLocking(s3Client: S3Client, bucketName: String) {
     val request = CreateBucketRequest.builder()
@@ -281,6 +293,7 @@ fun setDefaultRetention(
 Apply retention to individual objects:
 
 **Upload with Retention**:
+
 ```kotlin
 import java.time.Instant
 import java.time.temporal.ChronoUnit
@@ -310,6 +323,7 @@ fun uploadWithRetention(
 ```
 
 **Set Retention on Existing Object**:
+
 ```kotlin
 fun setObjectRetention(
     s3Client: S3Client,
@@ -339,6 +353,7 @@ fun setObjectRetention(
 ```
 
 **Get Object Retention**:
+
 ```kotlin
 fun getObjectRetention(
     s3Client: S3Client,
@@ -390,6 +405,7 @@ fun deleteWithGovernanceBypass(
 Legal hold provides indefinite WORM protection independent of retention periods:
 
 **Set Legal Hold**:
+
 ```kotlin
 fun setLegalHold(
     s3Client: S3Client,
@@ -415,6 +431,7 @@ fun setLegalHold(
 ```
 
 **Get Legal Hold Status**:
+
 ```kotlin
 fun getLegalHoldStatus(
     s3Client: S3Client,
@@ -434,6 +451,7 @@ fun getLegalHoldStatus(
 ```
 
 **Upload with Legal Hold**:
+
 ```kotlin
 fun uploadWithLegalHold(
     s3Client: S3Client,
@@ -746,15 +764,19 @@ class MultiTenantVersioningManager(private val s3Client: S3Client) {
 ### Common Issues
 
 **Issue**: Cannot delete object with retention
+
 ```
 Error: Access Denied - Object is under retention
 ```
+
 **Solution**: Wait for retention period to expire or use governance bypass if applicable
 
 **Issue**: Cannot enable object locking on existing bucket
+
 ```
 Error: Object locking can only be enabled at bucket creation
 ```
+
 **Solution**: Create new bucket with locking enabled and migrate data
 
 **Issue**: Versioning increases storage costs

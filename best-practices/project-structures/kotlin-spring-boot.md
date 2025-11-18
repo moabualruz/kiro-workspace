@@ -105,64 +105,77 @@ project-root/
 ## Module Organization
 
 ### `Application.kt`
+
 - Application entry point
 - Spring Boot application class
 - Main method
 
 ### `config/`
+
 - Spring configuration classes
 - Bean definitions
 - Application settings
 
 ### `controller/`
+
 - REST controllers
 - HTTP request handling
 - Request/response mapping
 
 ### `service/`
+
 - Business logic layer
 - Service classes for domain operations
 - Transaction management
 
 ### `repository/`
+
 - Data access layer
 - Spring Data JPA repositories
 - Custom query methods
 
 ### `entity/`
+
 - JPA entity classes
 - Database table mappings
 - Entity relationships
 
 ### `dto/`
+
 - Data transfer objects
 - Request/response models
 - Separate DTOs for Create, Update, Read operations
 
 ### `exception/`
+
 - Custom exception classes
 - Exception handling
 
 ### `util/`
+
 - Utility functions
 - Validators and formatters
 - Helper functions
 
 ### `security/`
+
 - Security-related classes
 - JWT token handling
 - Authentication filters
 
 ### `constant/`
+
 - Application constants
 - Error codes and messages
 
 ### `resources/`
+
 - Application configuration files
 - Database migrations
 - Logging configuration
 
 ### `test/`
+
 - Unit tests
 - Integration tests
 - Test fixtures
@@ -188,6 +201,7 @@ project-root/
 ## Dependencies
 
 Typical build.gradle.kts dependencies:
+
 - `spring-boot-starter-web`: Web framework
 - `spring-boot-starter-data-jpa`: JPA support
 - `spring-boot-starter-security`: Security

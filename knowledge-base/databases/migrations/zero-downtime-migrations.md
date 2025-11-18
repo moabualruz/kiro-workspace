@@ -30,6 +30,7 @@ CREATE INDEX idx_users_email_new ON users(email_new);
 ```
 
 **Application Code** (Phase 1):
+
 ```kotlin
 // Write to both old and new columns
 @Entity
@@ -69,6 +70,7 @@ LIMIT 10000;
 ```
 
 **Background Job** (for large tables):
+
 ```kotlin
 @Component
 class DataMigrationJob(
@@ -110,6 +112,7 @@ DROP INDEX idx_users_email_old;
 ```
 
 **Application Code** (Phase 3):
+
 ```kotlin
 // Remove dual-write logic
 @Entity

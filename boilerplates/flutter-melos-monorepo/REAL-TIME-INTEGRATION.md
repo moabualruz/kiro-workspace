@@ -311,6 +311,7 @@ ChatScreen(
 ```
 
 Features:
+
 - Send and receive messages
 - User identification
 - Timestamp display
@@ -333,6 +334,7 @@ VideoCallScreen(
 ```
 
 Features:
+
 - Audio/video streaming
 - Picture-in-picture local video
 - Mute/unmute audio
@@ -354,6 +356,7 @@ LiveFeedScreen(
 ```
 
 Features:
+
 - Real-time feed updates
 - Image support
 - Category tags

@@ -9,12 +9,14 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 ### Web2 (Traditional Centralized)
 
 **Architecture**:
+
 - Centralized backend servers
 - Traditional relational databases
 - Client-server model
 - Single point of control
 
 **Characteristics**:
+
 - **Data Ownership**: Company owns all user data
 - **Authentication**: Username/password, OAuth, SSO
 - **Transactions**: Processed through centralized payment gateways
@@ -23,6 +25,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - **Cost**: Infrastructure costs, payment processing fees
 
 **Advantages**:
+
 - Familiar user experience
 - Mature tooling and frameworks
 - Easier compliance and regulation
@@ -31,6 +34,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - Established security practices
 
 **Disadvantages**:
+
 - Single point of failure
 - Data privacy concerns
 - Censorship risk
@@ -39,6 +43,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - Requires trust in centralized entity
 
 **Use Cases**:
+
 - Traditional SaaS applications
 - Enterprise systems
 - Content platforms
@@ -48,12 +53,14 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 ### Web3 (Decentralized Blockchain-Based)
 
 **Architecture**:
+
 - Decentralized blockchain network
 - Smart contracts for business logic
 - Distributed consensus
 - User-controlled wallets
 
 **Characteristics**:
+
 - **Data Ownership**: Users own their data and assets
 - **Authentication**: Wallet-based (private key cryptography)
 - **Transactions**: Blockchain transactions with cryptographic verification
@@ -62,6 +69,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - **Cost**: Gas fees, transaction costs
 
 **Advantages**:
+
 - User ownership of assets
 - Censorship resistance
 - Transparency (on-chain transactions)
@@ -70,6 +78,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - Interoperability between protocols
 
 **Disadvantages**:
+
 - Complex user experience
 - Irreversible transactions
 - High gas costs (Layer 1)
@@ -79,6 +88,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - Smart contract security risks
 
 **Use Cases**:
+
 - DeFi (Decentralized Finance)
 - NFT platforms
 - DAOs (Decentralized Autonomous Organizations)
@@ -89,12 +99,14 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 ### Hybrid (Web2.5)
 
 **Architecture**:
+
 - Web2 backend for user experience and performance
 - Web3 components for specific features (wallets, tokens, smart contracts)
 - Bridges between centralized and decentralized systems
 - Gradual Web3 adoption
 
 **Characteristics**:
+
 - **Data Ownership**: Hybrid (some centralized, some user-controlled)
 - **Authentication**: Traditional + wallet-based options
 - **Transactions**: Mix of centralized and blockchain transactions
@@ -103,6 +115,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - **Cost**: Infrastructure + gas fees for blockchain operations
 
 **Advantages**:
+
 - Familiar UX with Web3 benefits
 - Lower barrier to entry
 - Gradual migration path
@@ -112,6 +125,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - Leverages Web2 maturity
 
 **Disadvantages**:
+
 - Complexity of dual systems
 - Partial decentralization (not true Web3)
 - Requires managing both systems
@@ -120,6 +134,7 @@ This guide compares Web2 (traditional centralized), Web3 (decentralized blockcha
 - Ongoing maintenance of two stacks
 
 **Use Cases**:
+
 - Gaming platforms with NFT integration
 - Social platforms with token rewards
 - E-commerce with crypto payments
@@ -159,6 +174,7 @@ Blockchain (Ethereum, Polygon, etc.)
 ```
 
 **Use Case**: Gaming platform with NFT marketplace
+
 - Web2 handles user accounts, matchmaking, progression
 - Web3 handles NFT ownership, trading, rewards
 
@@ -173,6 +189,7 @@ Blockchain Features (Tokens, NFTs, Smart Contracts)
 ```
 
 **Use Case**: E-commerce platform adding crypto payments
+
 - Traditional checkout remains primary
 - Crypto payment as alternative option
 - Gradual feature expansion
@@ -190,6 +207,7 @@ Blockchain
 ```
 
 **Use Case**: Enterprise blockchain integration
+
 - Abstraction layer hides blockchain complexity
 - Users interact with familiar Web2 interface
 - Blockchain operations transparent to users
@@ -207,6 +225,7 @@ Phase 4: Pure Web3 (Optional)
 ```
 
 **Use Case**: Gradual migration strategy
+
 - Start with Web2 for stability
 - Add Web3 features incrementally
 - Allow users to choose decentralization level
@@ -316,6 +335,7 @@ Indexing: The Graph for blockchain data
 ## Recommendation Framework
 
 **Choose Web2 if**:
+
 - You need excellent performance and scalability
 - User experience is critical
 - Regulatory compliance is important
@@ -323,6 +343,7 @@ Indexing: The Graph for blockchain data
 - Your use case doesn't require decentralization
 
 **Choose Web3 if**:
+
 - Decentralization is core to your value proposition
 - Users need to own their assets
 - Censorship resistance is important
@@ -330,6 +351,7 @@ Indexing: The Graph for blockchain data
 - You have blockchain expertise
 
 **Choose Hybrid if**:
+
 - You want Web3 benefits with Web2 UX
 - You're migrating from Web2 to Web3
 - You need both performance and decentralization

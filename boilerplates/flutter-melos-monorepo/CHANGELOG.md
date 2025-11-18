@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 #### Core Packages
+
 - **api_client**: REST and GraphQL client with interceptors
   - Dio-based REST client with error handling
   - GraphQL client with code generation support
@@ -40,6 +41,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Code generation setup
 
 #### Apps
+
 - **mobile_app**: iOS and Android application
   - Riverpod state management
   - Sentry error tracking
@@ -56,6 +58,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - Riverpod state management
 
 #### Infrastructure
+
 - **Melos**: Monorepo management
   - Bootstrap script
   - Test, lint, and format scripts

@@ -3,7 +3,9 @@
 ## Version Management
 
 ### Externalize Versions
+
 ✅ **DO**: Store all dependency versions in `gradle.properties`
+
 ```kotlin
 // gradle.properties
 ktor_version=3.0.1
@@ -16,17 +18,20 @@ implementation("io.ktor:ktor-server-core-jvm:$ktor_version")
 ```
 
 ❌ **DON'T**: Hardcode versions in build.gradle.kts
+
 ```kotlin
 implementation("io.ktor:ktor-server-core-jvm:3.0.1")
 ```
 
 ### Version Variable Naming
+
 - Use snake_case for version variables: `ktor_version`, `kotlin_version`
 - Match the library name: `exposed_version` for Exposed ORM
 
 ## Dependency Organization
 
 ### Group Dependencies with Comments
+
 ```kotlin
 dependencies {
     // Ktor Server
@@ -43,6 +48,7 @@ dependencies {
 ```
 
 ### Dependency Order
+
 1. Framework/Server dependencies
 2. ORM/Database dependencies
 3. Dependency Injection
@@ -53,6 +59,7 @@ dependencies {
 ## Plugin Configuration
 
 ### Plugin Declaration
+
 ```kotlin
 plugins {
     kotlin("jvm") version "2.0.21"
@@ -62,6 +69,7 @@ plugins {
 ```
 
 ### Recommended Plugins for Code Quality
+
 ```kotlin
 plugins {
     // ... existing plugins
@@ -73,6 +81,7 @@ plugins {
 ## Application Configuration
 
 ### Main Class
+
 ```kotlin
 application {
     mainClass.set("com.example.ApplicationKt")
@@ -85,6 +94,7 @@ application {
 ## Testing Configuration
 
 ### JUnit Platform
+
 ```kotlin
 tasks.test {
     useJUnitPlatform()
@@ -92,6 +102,7 @@ tasks.test {
 ```
 
 ### Test Dependencies
+
 - Use `testImplementation` for test-only dependencies
 - Include in-memory database (H2) for integration tests
 - Include mocking library (MockK)
@@ -99,6 +110,7 @@ tasks.test {
 ## Repository Configuration
 
 ### Maven Central
+
 ```kotlin
 repositories {
     mavenCentral()
@@ -108,6 +120,7 @@ repositories {
 ## Project Metadata
 
 ### Group and Version
+
 ```kotlin
 group = "com.example"
 version = "0.0.1"
@@ -127,6 +140,7 @@ Use semantic versioning: MAJOR.MINOR.PATCH
 ## Common Patterns
 
 ### Ktor Server Setup
+
 ```kotlin
 dependencies {
     implementation("io.ktor:ktor-server-core-jvm")
@@ -137,6 +151,7 @@ dependencies {
 ```
 
 ### Exposed ORM Setup
+
 ```kotlin
 dependencies {
     implementation("org.jetbrains.exposed:exposed-core:$exposed_version")
@@ -147,6 +162,7 @@ dependencies {
 ```
 
 ### Koin Dependency Injection
+
 ```kotlin
 dependencies {
     implementation("io.insert-koin:koin-ktor:$koin_version")
@@ -158,11 +174,13 @@ dependencies {
 ## Validation
 
 Run Gradle validation:
+
 ```bash
 ./gradlew tasks --dry-run
 ```
 
 Check for dependency updates:
+
 ```bash
 ./gradlew dependencyUpdates
 ```

@@ -11,11 +11,13 @@ Workflow versioning enables safe evolution of business processes while maintaini
 Use MAJOR.MINOR.PATCH versioning for workflows.
 
 **Version Components:**
+
 - **MAJOR**: Breaking changes (incompatible with previous versions)
 - **MINOR**: New features (backward compatible)
 - **PATCH**: Bug fixes (backward compatible)
 
 **Example:**
+
 ```kotlin
 data class WorkflowVersion(
     val major: Int,
@@ -339,6 +341,7 @@ class DeprecationManager(
 Changes that don't break existing instances.
 
 **Safe Changes:**
+
 - Adding new optional nodes
 - Adding new variables with defaults
 - Adding new outgoing edges from gateways
@@ -346,6 +349,7 @@ Changes that don't break existing instances.
 - Adding compensation handlers
 
 **Example:**
+
 ```kotlin
 // Version 1.0.0
 {
@@ -373,6 +377,7 @@ Changes that don't break existing instances.
 Changes that require migration.
 
 **Breaking Changes:**
+
 - Removing nodes
 - Removing variables
 - Changing variable types
@@ -381,6 +386,7 @@ Changes that require migration.
 - Changing gateway logic
 
 **Example:**
+
 ```kotlin
 // Version 1.0.0
 {

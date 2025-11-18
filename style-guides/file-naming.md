@@ -476,6 +476,7 @@ tests/e2e/
 ## Naming Anti-Patterns
 
 ❌ **Avoid:**
+
 - `UserServiceImpl.ts` - Use `user.service.ts` instead
 - `IUserRepository.ts` - Use `user.repository.ts` instead
 - `user_service_v2.ts` - Use version control instead
@@ -486,6 +487,7 @@ tests/e2e/
 - `user service.ts` - Avoid spaces
 
 ✅ **Prefer:**
+
 - `user.service.ts` - Clear, concise, follows convention
 - `user.repository.ts` - Descriptive, follows pattern
 - `user.service.ts` - Version control handles versions

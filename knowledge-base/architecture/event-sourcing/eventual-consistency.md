@@ -15,10 +15,12 @@ Write → Immediate visibility to all reads
 ```
 
 **Pros:**
+
 - Simple to reason about
 - No stale data
 
 **Cons:**
+
 - Requires synchronous coordination
 - Limits scalability
 - Higher latency
@@ -32,11 +34,13 @@ Write → Event → Async Propagation → Read Model Update
 ```
 
 **Pros:**
+
 - Better scalability
 - Higher availability
 - Lower latency for writes
 
 **Cons:**
+
 - Temporary inconsistency
 - More complex to reason about
 - Requires handling stale data

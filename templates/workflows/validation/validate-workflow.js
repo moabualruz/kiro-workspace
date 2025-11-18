@@ -1,21 +1,21 @@
 /**
  * Workflow Definition Validator
- * 
+ *
  * Validates workflow JSON files against the workflow schema and performs
  * semantic validation checks.
  */
 
-const Ajv = require('ajv');
-const addFormats = require('ajv-formats');
-const fs = require('fs');
-const path = require('path');
+const Ajv = require("ajv");
+const addFormats = require("ajv-formats");
+const fs = require("fs");
+const path = require("path");
 
 class WorkflowValidator {
   constructor(schemaPath) {
     this.ajv = new Ajv({ allErrors: true, verbose: true });
     addFormats(this.ajv);
-    
-    const schemaContent = fs.readFileSync(schemaPath, 'utf8');
+
+    const schemaContent = fs.readFileSync(schemaPath, "utf8");
     this.schema = JSON.parse(schemaContent);
     this.validate = this.ajv.compile(this.schema);
   }
@@ -27,16 +27,18 @@ class WorkflowValidator {
    */
   validateFile(workflowPath) {
     try {
-      const workflowContent = fs.readFileSync(workflowPath, 'utf8');
+      const workflowContent = fs.readFileSync(workflowPath, "utf8");
       const workflow = JSON.parse(workflowContent);
       return this.validateWorkflow(workflow);
     } catch (error) {
       return {
         valid: false,
-        errors: [{
-          type: 'parse-error',
-          message: `Failed to parse workflow file: ${error.message}`
-        }]
+        errors: [
+          {
+            type: "parse-error",
+            message: `Failed to parse workflow file: ${error.message}`,
+          },
+        ],
       };
     }
   }
@@ -52,12 +54,14 @@ class WorkflowValidator {
     // JSON Schema validation
     const valid = this.validate(workflow);
     if (!valid) {
-      errors.push(...this.validate.errors.map(err => ({
-        type: 'schema-error',
-        path: err.instancePath,
-        message: err.message,
-        params: err.params
-      })));
+      errors.push(
+        ...this.validate.errors.map((err) => ({
+          type: "schema-error",
+          path: err.instancePath,
+          message: err.message,
+          params: err.params,
+        }))
+      );
     }
 
     // Semantic validation
@@ -66,7 +70,7 @@ class WorkflowValidator {
 
     return {
       valid: errors.length === 0,
-      errors
+      errors,
     };
   }
 
@@ -79,91 +83,97 @@ class WorkflowValidator {
     const errors = [];
 
     // Check for at least one start event
-    const startEvents = workflow.nodes.filter(n => n.type === 'startEvent');
+    const startEvents = workflow.nodes.filter((n) => n.type === "startEvent");
     if (startEvents.length === 0) {
       errors.push({
-        type: 'semantic-error',
-        message: 'Workflow must have at least one start event'
+        type: "semantic-error",
+        message: "Workflow must have at least one start event",
       });
     }
 
     // Check for at least one end event
-    const endEvents = workflow.nodes.filter(n => n.type === 'endEvent');
+    const endEvents = workflow.nodes.filter((n) => n.type === "endEvent");
     if (endEvents.length === 0) {
       errors.push({
-        type: 'semantic-error',
-        message: 'Workflow must have at least one end event'
+        type: "semantic-error",
+        message: "Workflow must have at least one end event",
       });
     }
 
     // Check for duplicate node IDs
-    const nodeIds = workflow.nodes.map(n => n.id);
-    const duplicateIds = nodeIds.filter((id, index) => nodeIds.indexOf(id) !== index);
+    const nodeIds = workflow.nodes.map((n) => n.id);
+    const duplicateIds = nodeIds.filter(
+      (id, index) => nodeIds.indexOf(id) !== index
+    );
     if (duplicateIds.length > 0) {
       errors.push({
-        type: 'semantic-error',
-        message: `Duplicate node IDs found: ${duplicateIds.join(', ')}`
+        type: "semantic-error",
+        message: `Duplicate node IDs found: ${duplicateIds.join(", ")}`,
       });
     }
 
     // Validate edge references
-    workflow.edges.forEach(edge => {
+    workflow.edges.forEach((edge) => {
       if (!nodeIds.includes(edge.source)) {
         errors.push({
-          type: 'semantic-error',
-          message: `Edge ${edge.id} references unknown source node: ${edge.source}`
+          type: "semantic-error",
+          message: `Edge ${edge.id} references unknown source node: ${edge.source}`,
         });
       }
       if (!nodeIds.includes(edge.target)) {
         errors.push({
-          type: 'semantic-error',
-          message: `Edge ${edge.id} references unknown target node: ${edge.target}`
+          type: "semantic-error",
+          message: `Edge ${edge.id} references unknown target node: ${edge.target}`,
         });
       }
     });
 
     // Check for unreachable nodes
     const reachableNodes = this.findReachableNodes(workflow);
-    workflow.nodes.forEach(node => {
-      if (node.type !== 'startEvent' && !reachableNodes.has(node.id)) {
+    workflow.nodes.forEach((node) => {
+      if (node.type !== "startEvent" && !reachableNodes.has(node.id)) {
         errors.push({
-          type: 'semantic-warning',
-          message: `Node ${node.id} is unreachable from any start event`
+          type: "semantic-warning",
+          message: `Node ${node.id} is unreachable from any start event`,
         });
       }
     });
 
     // Check for nodes with no outgoing edges (except end events)
-    const nodesWithOutgoing = new Set(workflow.edges.map(e => e.source));
-    workflow.nodes.forEach(node => {
-      if (node.type !== 'endEvent' && !nodesWithOutgoing.has(node.id)) {
+    const nodesWithOutgoing = new Set(workflow.edges.map((e) => e.source));
+    workflow.nodes.forEach((node) => {
+      if (node.type !== "endEvent" && !nodesWithOutgoing.has(node.id)) {
         errors.push({
-          type: 'semantic-warning',
-          message: `Node ${node.id} has no outgoing edges`
+          type: "semantic-warning",
+          message: `Node ${node.id} has no outgoing edges`,
         });
       }
     });
 
     // Validate gateway conditions
-    const gateways = workflow.nodes.filter(n => 
-      n.type === 'exclusiveGateway' || n.type === 'inclusiveGateway'
+    const gateways = workflow.nodes.filter(
+      (n) => n.type === "exclusiveGateway" || n.type === "inclusiveGateway"
     );
-    gateways.forEach(gateway => {
-      const outgoingEdges = workflow.edges.filter(e => e.source === gateway.id);
+    gateways.forEach((gateway) => {
+      const outgoingEdges = workflow.edges.filter(
+        (e) => e.source === gateway.id
+      );
       if (outgoingEdges.length === 0) {
         errors.push({
-          type: 'semantic-error',
-          message: `Gateway ${gateway.id} has no outgoing edges`
+          type: "semantic-error",
+          message: `Gateway ${gateway.id} has no outgoing edges`,
         });
       }
-      
+
       // Check for default edge if specified
       if (gateway.properties?.default) {
-        const defaultEdge = outgoingEdges.find(e => e.id === gateway.properties.default);
+        const defaultEdge = outgoingEdges.find(
+          (e) => e.id === gateway.properties.default
+        );
         if (!defaultEdge) {
           errors.push({
-            type: 'semantic-error',
-            message: `Gateway ${gateway.id} specifies non-existent default edge: ${gateway.properties.default}`
+            type: "semantic-error",
+            message: `Gateway ${gateway.id} specifies non-existent default edge: ${gateway.properties.default}`,
           });
         }
       }
@@ -179,17 +189,17 @@ class WorkflowValidator {
    */
   findReachableNodes(workflow) {
     const reachable = new Set();
-    const startEvents = workflow.nodes.filter(n => n.type === 'startEvent');
-    
+    const startEvents = workflow.nodes.filter((n) => n.type === "startEvent");
+
     const visit = (nodeId) => {
       if (reachable.has(nodeId)) return;
       reachable.add(nodeId);
-      
-      const outgoingEdges = workflow.edges.filter(e => e.source === nodeId);
-      outgoingEdges.forEach(edge => visit(edge.target));
+
+      const outgoingEdges = workflow.edges.filter((e) => e.source === nodeId);
+      outgoingEdges.forEach((edge) => visit(edge.target));
     };
 
-    startEvents.forEach(start => visit(start.id));
+    startEvents.forEach((start) => visit(start.id));
     return reachable;
   }
 }
@@ -198,22 +208,22 @@ class WorkflowValidator {
 if (require.main === module) {
   const args = process.argv.slice(2);
   if (args.length === 0) {
-    console.error('Usage: node validate-workflow.js <workflow-file.json>');
+    console.error("Usage: node validate-workflow.js <workflow-file.json>");
     process.exit(1);
   }
 
-  const schemaPath = path.join(__dirname, '../workflow-schema.json');
+  const schemaPath = path.join(__dirname, "../workflow-schema.json");
   const validator = new WorkflowValidator(schemaPath);
-  
-  args.forEach(workflowPath => {
+
+  args.forEach((workflowPath) => {
     console.log(`\nValidating: ${workflowPath}`);
     const result = validator.validateFile(workflowPath);
-    
+
     if (result.valid) {
-      console.log('✓ Workflow is valid');
+      console.log("✓ Workflow is valid");
     } else {
-      console.log('✗ Workflow validation failed:');
-      result.errors.forEach(err => {
+      console.log("✗ Workflow validation failed:");
+      result.errors.forEach((err) => {
         console.log(`  - [${err.type}] ${err.message}`);
         if (err.path) console.log(`    Path: ${err.path}`);
       });

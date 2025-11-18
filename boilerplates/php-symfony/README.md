@@ -104,28 +104,33 @@ php-symfony/
 ### Setup
 
 1. **Install dependencies**
+
    ```bash
    composer install
    ```
 
 2. **Configure environment**
+
    ```bash
    cp .env .env.local
    # Edit .env.local with your database credentials
    ```
 
 3. **Start the database**
+
    ```bash
    docker-compose up -d
    ```
 
 4. **Create database schema**
+
    ```bash
    php bin/console doctrine:database:create
    php bin/console doctrine:schema:create
    ```
 
 5. **Run the application**
+
    ```bash
    symfony server:start
    # or
@@ -133,6 +138,7 @@ php-symfony/
    ```
 
 6. **Run tests**
+
    ```bash
    php bin/phpunit
    ```
@@ -142,6 +148,7 @@ php-symfony/
 ### Tasks API
 
 - **POST /api/tasks** - Create a new task
+
   ```json
   {
     "title": "Complete project",
@@ -150,6 +157,7 @@ php-symfony/
   ```
 
 - **GET /api/tasks/{id}** - Get a task by ID
+
   ```json
   {
     "id": "550e8400-e29b-41d4-a716-446655440000",
@@ -170,7 +178,9 @@ php-symfony/
 ## Testing Strategy
 
 ### Unit Tests
+
 Test domain entities and use cases in isolation:
+
 ```php
 class TaskTest extends TestCase
 {
@@ -185,7 +195,9 @@ class TaskTest extends TestCase
 ```
 
 ### Functional Tests
+
 Test HTTP endpoints with test database:
+
 ```php
 class TaskControllerTest extends WebTestCase
 {
@@ -205,11 +217,13 @@ class TaskControllerTest extends WebTestCase
 ## Docker Support
 
 ### Build Docker Image
+
 ```bash
 docker build -t php-symfony-app .
 ```
 
 ### Run with Docker Compose
+
 ```bash
 docker-compose up
 ```
@@ -219,23 +233,29 @@ This starts both the application and PostgreSQL database.
 ## Key Design Patterns
 
 ### Repository Pattern
+
 Abstracts data access behind interfaces defined in the domain layer.
 
 ### Use Case Pattern
+
 Each use case represents a single business operation with clear inputs and outputs.
 
 ### Dependency Injection
+
 Symfony's DI container provides automatic wiring and service configuration.
 
 ### Value Objects
+
 Immutable objects that represent domain concepts (TaskId, TaskStatus).
 
 ### Doctrine XML Mapping
+
 Keeps domain entities free from ORM annotations.
 
 ## Adding New Features
 
 ### 1. Define Domain Entity
+
 ```php
 // src/Domain/Entity/YourEntity.php
 class YourEntity
@@ -260,6 +280,7 @@ class YourEntity
 ```
 
 ### 2. Create Repository Interface
+
 ```php
 // src/Domain/Repository/YourEntityRepositoryInterface.php
 interface YourEntityRepositoryInterface
@@ -270,6 +291,7 @@ interface YourEntityRepositoryInterface
 ```
 
 ### 3. Implement Use Case
+
 ```php
 // src/Application/UseCase/YourUseCase.php
 class YourUseCase
@@ -287,6 +309,7 @@ class YourUseCase
 ```
 
 ### 4. Implement Repository
+
 ```php
 // src/Infrastructure/Persistence/DoctrineYourEntityRepository.php
 class DoctrineYourEntityRepository implements YourEntityRepositoryInterface
@@ -304,6 +327,7 @@ class DoctrineYourEntityRepository implements YourEntityRepositoryInterface
 ```
 
 ### 5. Add Controller
+
 ```php
 // src/UserInterface/Controller/YourController.php
 #[Route('/api/your-resource')]
@@ -324,6 +348,7 @@ class YourController extends AbstractController
 ```
 
 ### 6. Configure Service
+
 ```yaml
 # config/services.yaml
 services:

@@ -9,6 +9,7 @@ This guide covers WebSocket implementation patterns, STOMP protocol, multi-tenan
 WebSocket is a protocol that provides full-duplex communication over a single TCP connection. It starts as an HTTP upgrade request and then switches to the WebSocket protocol.
 
 **Key Characteristics**:
+
 - Persistent bidirectional connection
 - Low latency (50-200ms typical)
 - Text or binary frames
@@ -46,6 +47,7 @@ WebSocket is a protocol that provides full-duplex communication over a single TC
 STOMP (Simple Text Oriented Messaging Protocol) is a text-based protocol that runs on top of WebSocket, providing a messaging abstraction layer.
 
 **STOMP Advantages**:
+
 - Text-based (easy to debug)
 - Publish-subscribe model
 - Message acknowledgment
@@ -650,6 +652,7 @@ class WebSocketErrorHandler {
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - Spring WebSocket Documentation
 - STOMP Protocol Specification
 - WebSocket.org Best Practices

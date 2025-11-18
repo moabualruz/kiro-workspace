@@ -59,6 +59,7 @@ packages/core/web3/
 #### 1. WalletService (wallet_service.dart)
 
 **Responsibilities:**
+
 - Initialize Web3 client with RPC provider
 - Initialize WalletConnect v2
 - Connect to wallets (MetaMask, Trust Wallet, Coinbase Wallet)
@@ -70,6 +71,7 @@ packages/core/web3/
 - Manage session lifecycle
 
 **Key Methods:**
+
 - `initializeWalletConnect()` - Setup WalletConnect
 - `connectWallet()` - Connect to wallet
 - `disconnectWallet()` - Disconnect from wallet
@@ -80,6 +82,7 @@ packages/core/web3/
 - `getTransactionReceipt()` - Get transaction confirmation
 
 **Features:**
+
 - Supports multiple wallet types
 - Deep linking for mobile wallets
 - Session management
@@ -91,16 +94,19 @@ packages/core/web3/
 **Purpose:** Extensible pattern for adding new wallet support
 
 **Built-in Adapters:**
+
 - `MetaMaskAdapter` - MetaMask wallet
 - `TrustWalletAdapter` - Trust Wallet
 - `CoinbaseWalletAdapter` - Coinbase Wallet
 
 **Extensibility:**
+
 - Create custom adapters by extending `WalletAdapter`
 - Register adapters with `WalletAdapterRegistry`
 - Query installed adapters
 
 **Example Custom Adapter:**
+
 ```dart
 class MyCustomWalletAdapter extends WalletAdapter {
   @override
@@ -118,11 +124,13 @@ class MyCustomWalletAdapter extends WalletAdapter {
 #### 3. Web3 Authentication Provider (web3_auth_provider.dart)
 
 **State Management:**
+
 - Uses Riverpod for reactive state management
 - Tracks authentication state (authenticated, address, signature, etc.)
 - Supports both wallet and traditional authentication
 
 **Key Providers:**
+
 - `walletServiceProvider` - Singleton WalletService
 - `authModeProvider` - Authentication mode (web2, web3, hybrid)
 - `web3AuthProvider` - Main authentication state
@@ -130,6 +138,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - `currentWalletAddressProvider` - Current wallet address
 
 **Authentication Flow:**
+
 1. Connect wallet
 2. Sign authentication message
 3. Verify signature on backend
@@ -139,24 +148,28 @@ class MyCustomWalletAdapter extends WalletAdapter {
 #### 4. UI Components
 
 **WalletConnectButton** (wallet_connect_button.dart)
+
 - Connect/disconnect button
 - Wallet selection sheet
 - QR code display for WalletConnect
 - Error handling and feedback
 
 **WalletBalanceWidget** (wallet_balance_widget.dart)
+
 - Display wallet balance in ETH
 - Show wallet address (shortened)
 - Refresh balance on demand
 - Error handling
 
 **NFTGalleryWidget** (wallet_balance_widget.dart)
+
 - Grid-based NFT display
 - NFT card with image and metadata
 - Placeholder for NFT API integration
 - Customizable grid layout
 
 **WalletAssetsWidget** (wallet_balance_widget.dart)
+
 - Combined balance and NFT display
 - Summary view of wallet assets
 - Refresh functionality
@@ -164,32 +177,39 @@ class MyCustomWalletAdapter extends WalletAdapter {
 ### Dependencies
 
 **Core Web3:**
+
 - `web3dart: ^2.7.3` - Ethereum blockchain interaction
 - `walletconnect_flutter_v2: ^2.2.2` - WalletConnect v2 protocol
 
 **UI & QR:**
+
 - `qr_flutter: ^4.1.0` - QR code generation
 - `qr_code_scanner: ^1.0.1` - QR code scanning
 
 **Deep Linking:**
+
 - `uni_links: ^0.0.2` - Universal deep linking
 - `app_links: ^3.4.5` - App links handling
 
 **State Management:**
+
 - `flutter_riverpod: ^2.4.10` - Riverpod state management
 - `riverpod_annotation: ^2.3.5` - Riverpod annotations
 
 **Security & Storage:**
+
 - `flutter_secure_storage: ^9.2.2` - Secure key storage
 - `crypto: ^3.0.5` - Cryptographic utilities
 
 **HTTP & Logging:**
+
 - `http: ^1.2.2` - HTTP client
 - `logger: ^2.4.0` - Logging
 
 ## Features Implemented
 
 ### ✅ Wallet Connection
+
 - [x] WalletConnect v2 integration
 - [x] MetaMask support
 - [x] Trust Wallet support
@@ -199,6 +219,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - [x] Session management
 
 ### ✅ Authentication
+
 - [x] Message signing for authentication
 - [x] Wallet signature verification (backend)
 - [x] Hybrid authentication (Web2 + Web3)
@@ -206,6 +227,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - [x] Automatic reconnection
 
 ### ✅ Blockchain Interaction
+
 - [x] Get wallet balance (Wei and Ether)
 - [x] Send transactions
 - [x] Get transaction receipts
@@ -213,6 +235,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - [x] Multi-chain support (configurable)
 
 ### ✅ UI Components
+
 - [x] Wallet connect button
 - [x] Wallet selection sheet
 - [x] Balance display widget
@@ -221,6 +244,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - [x] QR code display
 
 ### ✅ State Management
+
 - [x] Riverpod providers
 - [x] Authentication state tracking
 - [x] Wallet connection state
@@ -228,12 +252,14 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - [x] NFT list caching
 
 ### ✅ Extensibility
+
 - [x] Wallet adapter pattern
 - [x] Adapter registry
 - [x] Custom adapter support
 - [x] Pluggable NFT API integration
 
 ### ✅ Documentation
+
 - [x] Package README with examples
 - [x] WEB3-INTEGRATION.md guide
 - [x] Code comments and documentation
@@ -246,7 +272,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 ### Required Setup
 
 1. **WalletConnect Project ID**
-   - Get from https://cloud.walletconnect.com
+   - Get from <https://cloud.walletconnect.com>
    - Add to `walletServiceProvider`
 
 2. **RPC Provider**
@@ -270,6 +296,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 ## Security Considerations
 
 ### ✅ Implemented
+
 - [x] Secure storage for sensitive data
 - [x] HTTPS-only RPC calls
 - [x] Message signing with timestamps
@@ -277,6 +304,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
 - [x] Error handling
 
 ### ⚠️ Backend Verification Required
+
 - [ ] Signature verification on backend
 - [ ] JWT token issuance
 - [ ] Rate limiting
@@ -285,18 +313,21 @@ class MyCustomWalletAdapter extends WalletAdapter {
 ## Testing
 
 ### Unit Tests
+
 - WalletService initialization
 - Balance fetching
 - Message signing
 - Transaction sending
 
 ### Integration Tests
+
 - Wallet connection flow
 - Authentication flow
 - Balance display
 - NFT gallery
 
 ### Manual Testing
+
 - MetaMask connection (mobile)
 - Trust Wallet connection (mobile)
 - WalletConnect QR code (desktop)
@@ -306,18 +337,21 @@ class MyCustomWalletAdapter extends WalletAdapter {
 ## Future Enhancements
 
 ### Phase 1 (Recommended)
+
 - [ ] NFT API integration (Moralis, Alchemy, OpenSea)
 - [ ] ERC-20 token support
 - [ ] Smart contract interaction templates
 - [ ] Gas estimation and optimization
 
 ### Phase 2
+
 - [ ] Multi-chain support (Polygon, Arbitrum, etc.)
 - [ ] Additional wallet adapters (Ledger, Trezor)
 - [ ] Token swap integration
 - [ ] DeFi protocol integration
 
 ### Phase 3
+
 - [ ] ENS domain resolution
 - [ ] IPFS integration
 - [ ] NFT minting support
@@ -328,17 +362,20 @@ class MyCustomWalletAdapter extends WalletAdapter {
 ### How to Use
 
 1. **Add to your app**:
+
    ```dart
    import 'package:web3/web3.dart';
    ```
 
 2. **Initialize WalletConnect**:
+
    ```dart
    final walletService = ref.read(walletServiceProvider);
    await walletService.initializeWalletConnect();
    ```
 
 3. **Add UI components**:
+
    ```dart
    WalletConnectButton()
    WalletBalanceWidget()
@@ -346,6 +383,7 @@ class MyCustomWalletAdapter extends WalletAdapter {
    ```
 
 4. **Handle authentication**:
+
    ```dart
    final authNotifier = ref.read(web3AuthProvider.notifier);
    await authNotifier.connectAndAuthenticate(

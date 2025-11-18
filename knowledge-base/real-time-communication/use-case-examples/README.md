@@ -9,6 +9,7 @@ This directory contains practical examples of real-time communication implementa
 **Protocol**: WebSocket + STOMP
 **Architecture**: Monolith with Redis pub/sub for scaling
 **Features**:
+
 - Real-time message delivery
 - User presence tracking
 - Typing indicators
@@ -16,6 +17,7 @@ This directory contains practical examples of real-time communication implementa
 - Multi-tenant support
 
 **Files**:
+
 - `chat-app/` - Complete chat application example
 
 ### 2. Video Conferencing
@@ -23,6 +25,7 @@ This directory contains practical examples of real-time communication implementa
 **Protocol**: WebRTC + Signaling Server
 **Architecture**: SFU (Selective Forwarding Unit)
 **Features**:
+
 - Peer-to-peer audio/video
 - Screen sharing
 - Recording
@@ -30,6 +33,7 @@ This directory contains practical examples of real-time communication implementa
 - Multi-participant support
 
 **Files**:
+
 - `video-conferencing/` - Video conferencing implementation
 
 ### 3. IoT Dashboard
@@ -37,6 +41,7 @@ This directory contains practical examples of real-time communication implementa
 **Protocol**: MQTT + WebSocket Bridge
 **Architecture**: IoT devices → MQTT Broker → Web Dashboard
 **Features**:
+
 - Real-time sensor data
 - Device status monitoring
 - Alert notifications
@@ -44,6 +49,7 @@ This directory contains practical examples of real-time communication implementa
 - Multi-tenant device management
 
 **Files**:
+
 - `iot-dashboard/` - IoT monitoring dashboard
 
 ### 4. Collaborative Editing
@@ -51,6 +57,7 @@ This directory contains practical examples of real-time communication implementa
 **Protocol**: WebSocket + Operational Transformation
 **Architecture**: Central server with conflict resolution
 **Features**:
+
 - Real-time document editing
 - Cursor tracking
 - Presence awareness
@@ -58,6 +65,7 @@ This directory contains practical examples of real-time communication implementa
 - Version history
 
 **Files**:
+
 - `collaborative-editing/` - Collaborative editor example
 
 ---
@@ -199,6 +207,7 @@ docker-compose up -d
 ### 1. Multi-Tenancy
 
 All examples implement tenant isolation:
+
 - Tenant-specific topics/channels
 - Data isolation at database level
 - Tenant context propagation
@@ -207,6 +216,7 @@ All examples implement tenant isolation:
 ### 2. Scalability
 
 Examples show scaling patterns:
+
 - Redis pub/sub for WebSocket scaling
 - Kafka for high-volume messaging
 - Connection pooling
@@ -215,6 +225,7 @@ Examples show scaling patterns:
 ### 3. Reliability
 
 Implementations include:
+
 - Automatic reconnection
 - Message acknowledgment
 - Error handling and recovery
@@ -223,6 +234,7 @@ Implementations include:
 ### 4. Observability
 
 All examples include:
+
 - Metrics collection
 - Distributed tracing
 - Structured logging
@@ -231,6 +243,7 @@ All examples include:
 ### 5. Security
 
 Security patterns demonstrated:
+
 - JWT authentication
 - Message validation
 - Rate limiting
@@ -280,21 +293,25 @@ http://localhost:16686
 Typical performance metrics for each use case:
 
 ### Chat Application
+
 - Message latency: 50-100ms (P95)
 - Throughput: 10,000+ messages/sec
 - Concurrent connections: 10,000+
 
 ### Video Conferencing
+
 - Audio latency: 20-50ms
 - Video latency: 50-100ms
 - Participants per call: 50+
 
 ### IoT Dashboard
+
 - Data ingestion: 100,000+ messages/sec
 - Dashboard update latency: 100-500ms
 - Concurrent devices: 1,000,000+
 
 ### Collaborative Editing
+
 - Edit latency: 50-200ms
 - Concurrent editors: 100+
 - Document size: 10MB+

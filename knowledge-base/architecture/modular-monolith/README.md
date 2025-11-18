@@ -36,6 +36,7 @@ This knowledge base provides comprehensive guidance on implementing modular mono
 A modular monolith is a single deployable application with strict module boundaries, clear separation of concerns, and the ability to evolve into microservices. It combines the simplicity of monoliths with the structure of microservices.
 
 **Key Characteristics:**
+
 - Single JVM process (monolith mode) or multiple processes (microservices mode)
 - Strict module boundaries enforced by Spring Modulith and ArchUnit
 - Domain-driven design with bounded contexts
@@ -48,6 +49,7 @@ A modular monolith is a single deployable application with strict module boundar
 Running all modules in a single JVM process for development, testing, and CI/CD.
 
 **Benefits:**
+
 - Faster startup time (~5-10 seconds vs 30-60 seconds)
 - Lower memory usage (~500MB-1GB vs 2-4GB)
 - Simpler debugging (single debug session)
@@ -56,6 +58,7 @@ Running all modules in a single JVM process for development, testing, and CI/CD.
 - Faster test execution
 
 **Use Cases:**
+
 - Local development
 - Unit and component testing
 - CI/CD pipelines
@@ -67,6 +70,7 @@ Running all modules in a single JVM process for development, testing, and CI/CD.
 Running each module as a separate process/container for production-like environments.
 
 **Benefits:**
+
 - Independent scaling
 - Fault isolation
 - Technology diversity per service
@@ -74,6 +78,7 @@ Running each module as a separate process/container for production-like environm
 - Production-ready deployment
 
 **Use Cases:**
+
 - Production deployment
 - Staging environment
 - Load testing
@@ -104,11 +109,13 @@ modules/
 ### Communication Patterns
 
 **Monolith Mode:**
+
 - Spring Events (in-process, synchronous)
 - Direct method calls (within module boundaries)
 - Shared database with service-specific schemas
 
 **Microservices Mode:**
+
 - Kafka (asynchronous, distributed)
 - REST/gRPC (synchronous, distributed)
 - Separate databases per service
@@ -116,11 +123,13 @@ modules/
 ### Testing Strategy
 
 **Monolith Mode:**
+
 - Unit tests (single module)
 - Component tests (module + dependencies)
 - Integration tests (all modules in single process)
 
 **Microservices Mode:**
+
 - Contract tests (service boundaries)
 - Integration tests (service + external dependencies)
 - E2E tests (full system)
@@ -128,6 +137,7 @@ modules/
 ## Spring Modulith Integration
 
 Spring Modulith provides:
+
 - Module boundary enforcement at compile time
 - Automatic documentation generation
 - Event publication and listener management
@@ -136,6 +146,7 @@ Spring Modulith provides:
 ## ArchUnit Integration
 
 ArchUnit provides:
+
 - Architecture rule enforcement
 - Package structure validation
 - Dependency rule checking

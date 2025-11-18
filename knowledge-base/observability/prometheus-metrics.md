@@ -11,12 +11,14 @@ This guide covers Prometheus metric types, custom metrics in Spring Boot, naming
 Monotonically increasing value (only goes up or resets to zero).
 
 **Use Cases**:
+
 - Request counts
 - Error counts
 - Task completions
 - Events processed
 
 **Spring Boot Example**:
+
 ```kotlin
 import io.micrometer.core.instrument.MeterRegistry
 import org.springframework.stereotype.Service
@@ -42,6 +44,7 @@ class OrderService(
 ```
 
 **PromQL Queries**:
+
 ```promql
 # Rate of orders created per second (5m window)
 rate(orders_created_total[5m])
@@ -58,12 +61,14 @@ sum by (type) (rate(orders_created_total[5m]))
 Current value that can go up or down.
 
 **Use Cases**:
+
 - Current memory usage
 - Queue size
 - Active connections
 - Temperature readings
 
 **Spring Boot Example**:
+
 ```kotlin
 @Service
 class QueueMonitor(
@@ -96,6 +101,7 @@ class QueueMonitor(
 ```
 
 **PromQL Queries**:
+
 ```promql
 # Current queue size
 order_queue_size
@@ -112,11 +118,13 @@ max_over_time(order_queue_size[1h])
 Samples observations and counts them in configurable buckets.
 
 **Use Cases**:
+
 - Request durations
 - Response sizes
 - Query execution times
 
 **Spring Boot Example**:
+
 ```kotlin
 import io.micrometer.core.instrument.Timer
 import org.springframework.stereotype.Service
@@ -148,6 +156,7 @@ class PaymentService(
 ```
 
 **PromQL Queries**:
+
 ```promql
 # p95 latency
 histogram_quantile(0.95, rate(payment_processing_duration_seconds_bucket[5m]))
@@ -178,6 +187,7 @@ Similar to histogram but calculates quantiles on client side.
 ```
 
 **Examples**:
+
 ```
 http_requests_total
 http_request_duration_seconds
@@ -411,6 +421,7 @@ groups:
 Format: `level:metric:operations`
 
 **Examples**:
+
 ```
 job:http_requests:rate5m
 instance:cpu_usage:avg
@@ -584,6 +595,7 @@ meterRegistry.timer("http_duration_seconds", "method", "GET", "endpoint", "/api/
 ### 4. Use Recording Rules for Expensive Queries
 
 Precompute complex aggregations:
+
 ```yaml
 - record: job:http_request_duration:p99
   expr: histogram_quantile(0.99, sum by (job, le) (rate(http_request_duration_seconds_bucket[5m])))

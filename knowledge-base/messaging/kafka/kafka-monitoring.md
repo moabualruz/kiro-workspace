@@ -9,20 +9,24 @@ Effective monitoring is essential for maintaining healthy Kafka clusters and ens
 ### Broker Metrics
 
 **UnderReplicatedPartitions**
+
 - Number of partitions not fully replicated
 - Should be 0 in healthy cluster
 - Alert if > 0 for more than 5 minutes
 
 **OfflinePartitionsCount**
+
 - Partitions without a leader
 - Critical metric - should always be 0
 - Immediate alert if > 0
 
 **ActiveControllerCount**
+
 - Should be exactly 1 across cluster
 - Alert if 0 or > 1
 
 **RequestHandlerAvgIdlePercent**
+
 - Percentage of time request handlers are idle
 - Low values indicate high load
 - Alert if < 20%
@@ -30,37 +34,45 @@ Effective monitoring is essential for maintaining healthy Kafka clusters and ens
 ### Producer Metrics
 
 **record-send-rate**
+
 - Messages sent per second
 - Track throughput trends
 
 **record-error-rate**
+
 - Failed sends per second
 - Alert if > 1% of send rate
 
 **request-latency-avg**
+
 - Average request latency
 - Alert if > 100ms
 
 **buffer-available-bytes**
+
 - Available buffer space
 - Alert if consistently low
 
 ### Consumer Metrics
 
 **records-lag-max**
+
 - Maximum lag across all partitions
 - Critical for real-time processing
 - Alert based on SLA requirements
 
 **records-consumed-rate**
+
 - Messages consumed per second
 - Track processing throughput
 
 **fetch-latency-avg**
+
 - Average fetch latency
 - Alert if > 100ms
 
 **commit-latency-avg**
+
 - Average commit latency
 - Alert if > 500ms
 

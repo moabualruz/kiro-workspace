@@ -4,7 +4,7 @@
 
 Sentry is an error tracking and performance monitoring platform. This guide covers self-hosted deployment for complete control over your data.
 
-**Official Repository:** https://github.com/getsentry/self-hosted
+**Official Repository:** <https://github.com/getsentry/self-hosted>
 
 ## Prerequisites
 
@@ -30,6 +30,7 @@ cd self-hosted
 ```
 
 This script will:
+
 - Generate secret keys
 - Create initial configuration
 - Build Docker images
@@ -43,7 +44,8 @@ docker-compose up -d
 ```
 
 **Access Sentry:**
-- URL: http://localhost:9000
+
+- URL: <http://localhost:9000>
 - Login with credentials created during installation
 
 ## Configuration

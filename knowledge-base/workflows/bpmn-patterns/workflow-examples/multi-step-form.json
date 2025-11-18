@@ -12,27 +12,27 @@
     "personalInfo": {
       "type": "object",
       "properties": {
-        "firstName": {"type": "string"},
-        "lastName": {"type": "string"},
-        "email": {"type": "string"},
-        "phone": {"type": "string"}
+        "firstName": { "type": "string" },
+        "lastName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" }
       }
     },
     "addressInfo": {
       "type": "object",
       "properties": {
-        "street": {"type": "string"},
-        "city": {"type": "string"},
-        "state": {"type": "string"},
-        "zipCode": {"type": "string"}
+        "street": { "type": "string" },
+        "city": { "type": "string" },
+        "state": { "type": "string" },
+        "zipCode": { "type": "string" }
       }
     },
     "employmentInfo": {
       "type": "object",
       "properties": {
-        "employer": {"type": "string"},
-        "position": {"type": "string"},
-        "annualIncome": {"type": "number"}
+        "employer": { "type": "string" },
+        "position": { "type": "string" },
+        "annualIncome": { "type": "number" }
       }
     },
     "needsCorrection": {

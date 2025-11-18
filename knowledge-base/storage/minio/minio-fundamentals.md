@@ -22,6 +22,7 @@ MinIO implements the Amazon S3 API, making it a drop-in replacement for S3-compa
 ### Supported Operations
 
 **Bucket Operations**:
+
 - `CreateBucket` / `DeleteBucket`
 - `ListBuckets`
 - `HeadBucket`
@@ -33,6 +34,7 @@ MinIO implements the Amazon S3 API, making it a drop-in replacement for S3-compa
 - `GetBucketTagging` / `PutBucketTagging` / `DeleteBucketTagging`
 
 **Object Operations**:
+
 - `PutObject` / `GetObject` / `DeleteObject`
 - `HeadObject`
 - `CopyObject`
@@ -42,6 +44,7 @@ MinIO implements the Amazon S3 API, making it a drop-in replacement for S3-compa
 - `GetObjectLegalHold` / `PutObjectLegalHold`
 
 **Multipart Upload**:
+
 - `CreateMultipartUpload`
 - `UploadPart` / `UploadPartCopy`
 - `CompleteMultipartUpload`
@@ -50,6 +53,7 @@ MinIO implements the Amazon S3 API, making it a drop-in replacement for S3-compa
 - `ListParts`
 
 **Advanced Features**:
+
 - `SelectObjectContent` (S3 Select for querying data)
 - Presigned URLs for temporary access
 - Byte-range requests for partial object retrieval
@@ -59,12 +63,14 @@ MinIO implements the Amazon S3 API, making it a drop-in replacement for S3-compa
 ### Buckets
 
 Buckets are containers for storing objects. Each bucket:
+
 - Has a globally unique name within the MinIO deployment
 - Can contain unlimited objects
 - Supports versioning, encryption, and lifecycle policies
 - Has configurable access policies
 
 **Bucket Naming Rules**:
+
 - 3-63 characters long
 - Lowercase letters, numbers, hyphens, and periods
 - Must start and end with a letter or number
@@ -73,12 +79,14 @@ Buckets are containers for storing objects. Each bucket:
 ### Objects
 
 Objects are the fundamental entities stored in MinIO:
+
 - Consist of data (file content) and metadata (key-value pairs)
 - Identified by a unique key within a bucket
 - Can be up to 5TB in size
 - Support custom metadata and tags
 
 **Object Key Structure**:
+
 ```
 bucket-name/path/to/object/filename.ext
 ```
@@ -88,6 +96,7 @@ bucket-name/path/to/object/filename.ext
 MinIO supports two types of metadata:
 
 **System Metadata** (automatically managed):
+
 - `Content-Type`
 - `Content-Length`
 - `Last-Modified`
@@ -95,6 +104,7 @@ MinIO supports two types of metadata:
 - `x-amz-version-id` (when versioning is enabled)
 
 **User Metadata** (custom key-value pairs):
+
 - Prefixed with `x-amz-meta-`
 - Example: `x-amz-meta-tenant-id: tenant-123`
 
@@ -103,11 +113,13 @@ MinIO supports two types of metadata:
 ### Creating a Bucket
 
 Using MinIO Client (mc):
+
 ```bash
 mc mb myminio/my-bucket
 ```
 
 Using AWS SDK (Kotlin):
+
 ```kotlin
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.CreateBucketRequest
@@ -156,6 +168,7 @@ fun deleteBucket(s3Client: S3Client, bucketName: String) {
 ### Uploading Objects
 
 **Simple Upload** (for objects < 5GB):
+
 ```kotlin
 import software.amazon.awssdk.core.sync.RequestBody
 import software.amazon.awssdk.services.s3.model.PutObjectRequest
@@ -183,6 +196,7 @@ fun uploadObject(
 ```
 
 **Upload with Custom Metadata**:
+
 ```kotlin
 fun uploadWithMetadata(
     s3Client: S3Client,
@@ -224,6 +238,7 @@ fun downloadObject(
 ```
 
 **Download with Byte Range**:
+
 ```kotlin
 fun downloadPartialObject(
     s3Client: S3Client,
@@ -264,6 +279,7 @@ fun listObjects(
 ```
 
 **Paginated Listing**:
+
 ```kotlin
 fun listAllObjects(
     s3Client: S3Client,
@@ -298,6 +314,7 @@ fun listAllObjects(
 ### Deleting Objects
 
 **Single Object**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.model.DeleteObjectRequest
 
@@ -317,6 +334,7 @@ fun deleteObject(
 ```
 
 **Multiple Objects**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.model.Delete
 import software.amazon.awssdk.services.s3.model.DeleteObjectsRequest

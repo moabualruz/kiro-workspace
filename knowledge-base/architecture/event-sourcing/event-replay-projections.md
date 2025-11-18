@@ -119,6 +119,7 @@ class AggregateRepository(private val eventStore: EventStore) {
 Projections are read models built from events. They transform events into optimized data structures for specific queries.
 
 **Benefits:**
+
 - Optimized for read performance
 - Denormalized data structure
 - Can be rebuilt from events

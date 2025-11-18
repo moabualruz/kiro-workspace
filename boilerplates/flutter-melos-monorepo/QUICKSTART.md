@@ -37,6 +37,7 @@ melos bootstrap
 ```
 
 This will:
+
 - Install dependencies for all packages
 - Link local packages together
 - Set up the workspace
@@ -281,12 +282,14 @@ melos generate
 ### Platform-Specific Issues
 
 **iOS**:
+
 ```bash
 cd apps/mobile_app/ios
 pod install
 ```
 
 **Android**:
+
 ```bash
 cd apps/mobile_app/android
 ./gradlew clean

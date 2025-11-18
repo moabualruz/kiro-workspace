@@ -86,6 +86,7 @@ api_client/
 ```
 
 **Responsibilities**:
+
 - HTTP communication (REST & GraphQL)
 - Request/response interceptors
 - Error handling
@@ -109,6 +110,7 @@ auth/
 ```
 
 **Responsibilities**:
+
 - OAuth2 PKCE authentication
 - Token management (access & refresh)
 - Secure token storage
@@ -129,6 +131,7 @@ storage/
 ```
 
 **Responsibilities**:
+
 - Local data persistence (SQLite with drift)
 - Sync queue management
 - Offline-first support
@@ -153,6 +156,7 @@ ui_kit/
 ```
 
 **Responsibilities**:
+
 - Material 3 theming
 - Design tokens
 - Reusable UI components
@@ -171,6 +175,7 @@ models/
 ```
 
 **Responsibilities**:
+
 - Shared data models
 - JSON serialization
 - Type definitions

@@ -24,6 +24,7 @@ export JAVA_OPTS="-Xmx2g -Xms1g"
 ```
 
 **Prevention**:
+
 - Monitor memory usage during development
 - Use profiler to identify memory leaks
 - Optimize caching strategies
@@ -48,6 +49,7 @@ spring:
 ```
 
 **Prevention**:
+
 - Profile startup time
 - Identify slow bean initialization
 - Use conditional bean loading
@@ -85,6 +87,7 @@ class BService(private val commonService: CommonService)
 ```
 
 **Prevention**:
+
 - Use ArchUnit to detect circular dependencies
 - Design modules with clear dependencies
 - Use event-driven communication instead of direct calls
@@ -131,6 +134,7 @@ class UserServiceTest {
 ```
 
 **Prevention**:
+
 - Use `@DirtiesContext` to reset context between tests
 - Clean up test data in `@AfterEach`
 - Use Testcontainers for isolated databases
@@ -182,6 +186,7 @@ class AsyncConfiguration
 ```
 
 **Prevention**:
+
 - Add logging to verify event publication
 - Add logging to verify listener invocation
 - Use `@Async` for long-running listeners
@@ -212,6 +217,7 @@ docker-compose restart service-name
 ```
 
 **Prevention**:
+
 - Validate configuration on startup
 - Use health checks
 - Monitor service logs
@@ -240,6 +246,7 @@ docker-compose exec kafka kafka-broker-api-versions.sh \
 ```
 
 **Prevention**:
+
 - Use health checks for Kafka
 - Validate bootstrap servers on startup
 - Monitor Kafka broker health
@@ -272,6 +279,7 @@ management:
 ```
 
 **Prevention**:
+
 - Monitor connection pool metrics
 - Set appropriate pool size
 - Close connections properly
@@ -313,6 +321,7 @@ class EventListener {
 ```
 
 **Prevention**:
+
 - Monitor consumer lag
 - Optimize message processing
 - Scale consumers as needed
@@ -378,6 +387,7 @@ spring:
 ```
 
 **Prevention**:
+
 - Implement circuit breakers
 - Add retry logic
 - Set appropriate timeouts
@@ -443,6 +453,7 @@ class OrderSaga {
 ```
 
 **Prevention**:
+
 - Design for eventual consistency
 - Implement idempotent operations
 - Use saga pattern for distributed transactions
@@ -471,6 +482,7 @@ jconsole
 ```
 
 **Prevention**:
+
 - Monitor memory metrics
 - Use profiler regularly
 - Implement proper caching strategies
@@ -498,6 +510,7 @@ logging:
 ```
 
 **Prevention**:
+
 - Monitor CPU metrics
 - Profile regularly
 - Optimize algorithms
@@ -550,6 +563,7 @@ class UserService(
 ```
 
 **Prevention**:
+
 - Monitor response times
 - Profile slow endpoints
 - Implement caching

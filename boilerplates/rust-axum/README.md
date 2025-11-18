@@ -59,11 +59,13 @@ src/
 ### Setup
 
 1. **Start the database**
+
    ```bash
    docker-compose up -d
    ```
 
 2. **Configure environment**
+
    ```bash
    cp .env .env.local
    # Edit .env.local with your database credentials
@@ -71,11 +73,13 @@ src/
    ```
 
 3. **Run the application** (migrations run automatically)
+
    ```bash
    cargo run
    ```
 
 4. **Run tests**
+
    ```bash
    cargo test
    ```
@@ -95,6 +99,7 @@ The application will be available at `http://localhost:8080`.
 ### Example Requests
 
 **Create a task**:
+
 ```bash
 curl -X POST http://localhost:8080/api/tasks \
   -H "Content-Type: application/json" \
@@ -102,21 +107,25 @@ curl -X POST http://localhost:8080/api/tasks \
 ```
 
 **List all tasks**:
+
 ```bash
 curl http://localhost:8080/api/tasks
 ```
 
 **Get a specific task**:
+
 ```bash
 curl http://localhost:8080/api/tasks/{id}
 ```
 
 **Complete a task**:
+
 ```bash
 curl -X PATCH http://localhost:8080/api/tasks/{id}/complete
 ```
 
 **Delete a task**:
+
 ```bash
 curl -X DELETE http://localhost:8080/api/tasks/{id}
 ```
@@ -132,7 +141,6 @@ docker-compose up
 
 MIT License
 
-
 ## Project Structure
 
 ### Domain Layer (`src/domain/`)
@@ -144,6 +152,7 @@ Contains the core business logic, independent of frameworks and infrastructure:
 - **Repository Traits**: `TaskRepository` - Ports for data access
 
 **Key Principles**:
+
 - No framework dependencies
 - Pure Rust business logic
 - Enforces invariants and business rules

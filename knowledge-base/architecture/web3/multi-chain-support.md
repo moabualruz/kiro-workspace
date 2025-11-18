@@ -11,12 +11,14 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Ethereum Mainnet
 
 **Characteristics**:
+
 - Highest security and decentralization
 - Largest ecosystem and liquidity
 - Highest gas costs
 - Longest transaction finality (~15 seconds)
 
 **Use Cases**:
+
 - High-value transactions
 - Critical DeFi protocols
 - Established projects
@@ -27,12 +29,14 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Solana
 
 **Characteristics**:
+
 - High throughput (65,000+ TPS)
 - Low latency (~400ms)
 - Lower gas costs
 - Different programming model (Rust)
 
 **Use Cases**:
+
 - High-frequency trading
 - Gaming and NFTs
 - Real-time applications
@@ -45,6 +49,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Polygon (PoS)
 
 **Characteristics**:
+
 - EVM-compatible
 - ~7,000 TPS
 - ~2 second finality
@@ -52,6 +57,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Mature ecosystem
 
 **Use Cases**:
+
 - DeFi applications
 - NFT marketplaces
 - Gaming platforms
@@ -62,6 +68,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Arbitrum (Optimistic Rollup)
 
 **Characteristics**:
+
 - EVM-compatible
 - ~40,000 TPS
 - ~7 day withdrawal period
@@ -69,6 +76,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Growing ecosystem
 
 **Use Cases**:
+
 - High-throughput DeFi
 - Complex smart contracts
 - Enterprise applications
@@ -79,6 +87,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Optimism (Optimistic Rollup)
 
 **Characteristics**:
+
 - EVM-compatible
 - ~4,000 TPS
 - ~7 day withdrawal period
@@ -86,6 +95,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Established ecosystem
 
 **Use Cases**:
+
 - DeFi applications
 - NFT platforms
 - Enterprise applications
@@ -96,6 +106,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Base (Optimistic Rollup)
 
 **Characteristics**:
+
 - EVM-compatible
 - Built on Optimism stack
 - Low gas costs
@@ -103,6 +114,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Growing adoption
 
 **Use Cases**:
+
 - Coinbase ecosystem integration
 - DeFi applications
 - NFT platforms
@@ -113,6 +125,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Linea (zkEVM)
 
 **Characteristics**:
+
 - EVM-compatible
 - Zero-knowledge proofs
 - ~1,000 TPS
@@ -120,6 +133,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Privacy-focused
 
 **Use Cases**:
+
 - Privacy-sensitive applications
 - Enterprise applications
 - DeFi with privacy
@@ -132,6 +146,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Binance Smart Chain (BSC)
 
 **Characteristics**:
+
 - EVM-compatible
 - ~1,000 TPS
 - Low gas costs
@@ -139,6 +154,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Centralized validators
 
 **Use Cases**:
+
 - DeFi applications
 - NFT platforms
 - Gaming
@@ -149,6 +165,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 #### Avalanche
 
 **Characteristics**:
+
 - EVM-compatible
 - ~4,500 TPS
 - Low gas costs
@@ -156,6 +173,7 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 - Growing ecosystem
 
 **Use Cases**:
+
 - DeFi applications
 - Enterprise applications
 - Gaming platforms
@@ -179,30 +197,35 @@ This guide covers patterns for supporting multiple blockchains in your Web3 appl
 ### Selection Framework
 
 **Start with Ethereum if**:
+
 - Security is paramount
 - Liquidity is critical
 - Enterprise/institutional users
 - Regulatory compliance important
 
 **Add Polygon if**:
+
 - Cost optimization needed
 - High transaction volume
 - Established ecosystem preferred
 - EVM compatibility required
 
 **Add Arbitrum if**:
+
 - Very high throughput needed
 - Complex smart contracts
 - Enterprise applications
 - Growing ecosystem acceptable
 
 **Add Base if**:
+
 - Coinbase ecosystem integration
 - Consumer applications
 - Growing adoption acceptable
 - Cost optimization needed
 
 **Add Solana if**:
+
 - Highest throughput needed
 - Real-time applications
 - Cost is critical
@@ -267,6 +290,7 @@ User Application
 ```
 
 **Deployment Strategy**:
+
 1. Deploy to Ethereum first (mainnet)
 2. Deploy identical contracts to Layer 2s
 3. Maintain contract registry
@@ -287,6 +311,7 @@ User on Chain B
 ```
 
 **Popular Bridges**:
+
 - Stargate Finance (LayerZero)
 - Across Protocol
 - Connext
@@ -307,6 +332,7 @@ Execute on Best Chain
 ```
 
 **Tools**:
+
 - 1inch
 - 0x Protocol
 - Uniswap V3
@@ -408,21 +434,25 @@ class MultiChainTransactionHandler(
 ### Chain-Specific Gas Strategies
 
 **Ethereum**:
+
 - Use Layer 2 for frequent transactions
 - Batch transactions when possible
 - Optimize contract code for bytecode size
 
 **Polygon**:
+
 - Use standard gas optimization
 - Leverage low gas costs for complex operations
 - Batch multiple operations
 
 **Arbitrum**:
+
 - Optimize for L2 gas model
 - Use calldata efficiently
 - Leverage high throughput
 
 **Solana**:
+
 - Minimize account access
 - Optimize instruction count
 - Use parallel processing
@@ -535,6 +565,7 @@ contract OmniChainApp is OApp {
 ### Multi-Chain Dashboard
 
 Track across all chains:
+
 - Transaction volume and costs
 - User activity per chain
 - Liquidity distribution

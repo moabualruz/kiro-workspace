@@ -7,11 +7,13 @@ This directory contains example workflow definitions demonstrating common patter
 ### 1. Approval Workflow (`approval-workflow.json`)
 
 Multi-level approval workflow that routes requests based on amount:
+
 - **< $1,000**: Auto-approved
 - **$1,000 - $10,000**: Supervisor approval required
 - **>= $10,000**: Manager approval required
 
 **Demonstrates:**
+
 - Exclusive gateways for conditional routing
 - User tasks with assignment strategies
 - Service tasks for automation
@@ -22,6 +24,7 @@ Multi-level approval workflow that routes requests based on amount:
 Process multiple tasks in parallel and aggregate results.
 
 **Demonstrates:**
+
 - Parallel gateways (split and join)
 - Concurrent task execution
 - Result aggregation
@@ -32,6 +35,7 @@ Process multiple tasks in parallel and aggregate results.
 Travel booking workflow with automatic compensation on failure.
 
 **Demonstrates:**
+
 - Compensation handlers
 - Saga pattern
 - Error handling
@@ -42,6 +46,7 @@ Travel booking workflow with automatic compensation on failure.
 Multi-step form workflow with validation and review.
 
 **Demonstrates:**
+
 - Sequential user tasks
 - Form definitions
 - Validation logic
@@ -208,6 +213,7 @@ fun `test complete approval workflow`() {
 ## Contributing
 
 When adding new examples:
+
 1. Follow the JSON schema structure
 2. Include comprehensive variable definitions
 3. Add comments explaining the workflow logic

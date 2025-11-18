@@ -519,12 +519,14 @@ class OrderPlacedHandler {
 ## Domain Events vs Integration Events
 
 **Domain Events** (Internal):
+
 - Used within a bounded context
 - Can contain domain objects
 - Handled synchronously or asynchronously
 - Part of domain layer
 
 **Integration Events** (External):
+
 - Used between bounded contexts or services
 - Contain only primitive data (serializable)
 - Always handled asynchronously

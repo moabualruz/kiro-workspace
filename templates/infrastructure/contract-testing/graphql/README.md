@@ -112,6 +112,7 @@ graphql-inspector diff schema-v1.0.0.graphql schema.graphql
 ```
 
 Output:
+
 ```
 Breaking Changes:
   - Field 'User.email' was removed

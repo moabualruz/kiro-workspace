@@ -691,4 +691,3 @@ svelte-check --watch
 - Use svelte-check for type checking
 - Keep components simple and composable
 - Use stores for shared state
-

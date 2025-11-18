@@ -2,7 +2,7 @@
 - name: Tenant Onboarding Workflow
   hosts: localhost
   gather_facts: no
-  
+
   vars:
     tenant_id: ""
     tenant_name: ""
@@ -11,7 +11,7 @@
     tenant_region: "us-east-1"
     tenant_features: []
     tenant_quotas: "{{ default_tenant_quotas }}"
-  
+
   pre_tasks:
     - name: Validate required tenant information
       ansible.builtin.assert:
@@ -21,7 +21,7 @@
           - tenant_email is defined and tenant_email | length > 0
         fail_msg: "Required: tenant_id, tenant_name, tenant_email"
       tags: always
-    
+
     - name: Display tenant onboarding information
       ansible.builtin.debug:
         msg: |
@@ -44,19 +44,19 @@
             name: "{{ tenant_name }}"
       delegate_to: "{{ groups['postgresql'][0] }}"
       tags: postgresql
-    
+
     - name: Create Kafka topics
       ansible.builtin.include_role:
         name: kafka-topics
       delegate_to: "{{ groups['kafka'][0] }}"
       tags: kafka
-    
+
     - name: Provision MinIO buckets
       ansible.builtin.include_role:
         name: minio-buckets
       delegate_to: "{{ groups['minio'][0] }}"
       tags: minio
-    
+
     - name: Create tenant configuration file
       ansible.builtin.copy:
         content: |
@@ -71,13 +71,13 @@
           environment: {{ environment }}
         dest: "/tmp/tenant-{{ tenant_id }}-config.yml"
       tags: config
-    
+
     - name: Save tenant credentials
       ansible.builtin.copy:
         content: |
           Tenant: {{ tenant_name }} ({{ tenant_id }})
           ==========================================
-          
+
           PostgreSQL:
             Host: {{ postgresql_host }}
             Port: {{ pgbouncer_port }}
@@ -86,7 +86,7 @@
             User: tenant_{{ tenant_id }}_user
             Password: {{ lookup('password', '/tmp/tenant_' + tenant_id + '_password chars=ascii_letters,digits length=32') }}
             Connection String: postgresql://tenant_{{ tenant_id }}_user:PASSWORD@{{ postgresql_host }}:{{ pgbouncer_port }}/postgres?options=-c%20search_path=tenant_{{ tenant_id }}
-          
+
           Kafka:
             Bootstrap Servers: {{ kafka_bootstrap_servers }}
             Topics:
@@ -99,7 +99,7 @@
             User: tenant_{{ tenant_id }}
             Password: {{ lookup('password', '/tmp/kafka_tenant_' + tenant_id + '_password chars=ascii_letters,digits length=32') }}
             {% endif %}
-          
+
           MinIO:
             Endpoint: {{ minio_endpoint }}
             Buckets:
@@ -110,7 +110,7 @@
             User: tenant_{{ tenant_id }}
             Access Key: tenant_{{ tenant_id }}
             Secret Key: {{ lookup('password', '/tmp/minio_tenant_' + tenant_id + '_password chars=ascii_letters,digits length=32') }}
-          
+
           Redis:
             Host: {{ redis_host }}
             Port: {{ redis_port }}
@@ -118,7 +118,7 @@
             Password: {{ redis_password }}
         dest: "/tmp/tenant-{{ tenant_id }}-credentials.txt"
       tags: credentials
-  
+
   post_tasks:
     - name: Display onboarding completion
       ansible.builtin.debug:
@@ -126,10 +126,10 @@
           Tenant Onboarding Complete!
           ============================
           Tenant: {{ tenant_name }} ({{ tenant_id }})
-          
+
           Credentials saved to: /tmp/tenant-{{ tenant_id }}-credentials.txt
           Configuration saved to: /tmp/tenant-{{ tenant_id }}-config.yml
-          
+
           Next Steps:
           1. Securely share credentials with tenant
           2. Configure application with tenant credentials

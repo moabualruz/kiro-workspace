@@ -27,16 +27,19 @@ Never trust, always verify. Assume breach and verify every access request.
 ### Recommended Algorithms
 
 **Symmetric Encryption**
+
 - AES-256-GCM (Galois/Counter Mode) - Preferred for most use cases
 - AES-256-CBC (Cipher Block Chaining) - Legacy systems
 - ChaCha20-Poly1305 - Alternative for mobile/embedded systems
 
 **Asymmetric Encryption**
+
 - RSA-4096 or RSA-2048 (minimum)
 - ECDSA with P-256, P-384, or P-521 curves
 - Ed25519 for digital signatures
 
 **Hashing**
+
 - SHA-256 or SHA-512 for general hashing
 - Argon2id for password hashing (preferred)
 - bcrypt or scrypt as alternatives for passwords
@@ -45,6 +48,7 @@ Never trust, always verify. Assume breach and verify every access request.
 ### Deprecated/Insecure Algorithms
 
 **Never Use**
+
 - DES, 3DES
 - MD5, SHA-1 for security purposes
 - RSA-1024 or smaller
@@ -56,11 +60,13 @@ Never trust, always verify. Assume breach and verify every access request.
 ### Database Encryption
 
 **Full Database Encryption**
+
 - Use Transparent Data Encryption (TDE) when available
 - Encrypt entire database files
 - Protect encryption keys separately from data
 
 **Column-Level Encryption**
+
 - Encrypt sensitive columns (PII, PHI, financial data)
 - Use deterministic encryption for searchable fields
 - Use probabilistic encryption for non-searchable fields
@@ -103,11 +109,13 @@ function decrypt(ciphertext: string): string {
 ### File System Encryption
 
 **Operating System Level**
+
 - Linux: LUKS (dm-crypt)
 - Windows: BitLocker
 - macOS: FileVault
 
 **Application Level**
+
 - Encrypt files before writing to disk
 - Use authenticated encryption (AES-GCM)
 - Store encryption keys separately
@@ -116,11 +124,13 @@ function decrypt(ciphertext: string): string {
 ### Cloud Storage Encryption
 
 **Server-Side Encryption (SSE)**
+
 - AWS S3: SSE-KMS (preferred) or SSE-S3
 - Azure: Storage Service Encryption with customer-managed keys
 - GCP: Customer-managed encryption keys (CMEK)
 
 **Client-Side Encryption**
+
 - Encrypt data before uploading
 - Manage keys independently from cloud provider
 - Use envelope encryption for large files
@@ -130,12 +140,14 @@ function decrypt(ciphertext: string): string {
 ### TLS/SSL Configuration
 
 **Minimum Requirements**
+
 - TLS 1.2 or higher (TLS 1.3 preferred)
 - Strong cipher suites only
 - Perfect Forward Secrecy (PFS)
 - Valid certificates from trusted CA
 
 **Recommended Cipher Suites** (in order of preference)
+
 ```
 TLS_AES_256_GCM_SHA384
 TLS_CHACHA20_POLY1305_SHA256
@@ -145,6 +157,7 @@ ECDHE-RSA-AES128-GCM-SHA256
 ```
 
 **Disable Insecure Protocols**
+
 - SSL v2, SSL v3
 - TLS 1.0, TLS 1.1
 - Weak cipher suites (RC4, DES, 3DES, MD5)
@@ -163,6 +176,7 @@ ssl_stapling_verify on;
 ### API Communication
 
 **HTTPS Everywhere**
+
 - Use HTTPS for all API endpoints
 - Redirect HTTP to HTTPS
 - Use HSTS (HTTP Strict Transport Security)
@@ -188,6 +202,7 @@ app.use((req, res, next) => {
 ### Internal Communication
 
 **Service-to-Service**
+
 - Use mutual TLS (mTLS) for service mesh
 - Implement service identity verification
 - Encrypt all internal traffic
@@ -198,6 +213,7 @@ app.use((req, res, next) => {
 ### Key Generation
 
 **Cryptographically Secure Random Numbers**
+
 - Use OS-provided CSPRNG (crypto.randomBytes in Node.js)
 - Never use Math.random() for security purposes
 - Generate keys with sufficient entropy (256 bits for AES-256)
@@ -220,12 +236,14 @@ const { publicKey, privateKey } = crypto.generateKeyPairSync('rsa', {
 ### Key Storage
 
 **Never Hardcode Keys**
+
 - Use environment variables for development
 - Use key management services for production
 - Separate keys from application code
 - Use different keys for different environments
 
 **Key Management Services**
+
 - AWS KMS (Key Management Service)
 - Azure Key Vault
 - Google Cloud KMS
@@ -251,12 +269,14 @@ async function encryptWithKMS(plaintext: string, keyId: string): Promise<string>
 ### Key Rotation
 
 **Regular Rotation Schedule**
+
 - Encryption keys: Every 90 days
 - API keys: Every 90 days
 - Certificates: Before expiration (typically 1 year)
 - Master keys: Annually
 
 **Rotation Process**
+
 1. Generate new key
 2. Re-encrypt data with new key
 3. Update key references
@@ -267,6 +287,7 @@ async function encryptWithKMS(plaintext: string, keyId: string): Promise<string>
 ### Key Hierarchy
 
 **Envelope Encryption**
+
 - Use master key to encrypt data encryption keys (DEKs)
 - Store encrypted DEKs with data
 - Rotate DEKs frequently
@@ -296,6 +317,7 @@ async function envelopeEncrypt(data: string, masterKeyId: string) {
 ### Mobile Applications
 
 **iOS - Keychain Services**
+
 ```swift
 // Store sensitive data in Keychain
 import Security
@@ -314,6 +336,7 @@ func saveToKeychain(key: String, data: Data) -> Bool {
 ```
 
 **Android - Keystore System**
+
 ```kotlin
 // Store encryption keys in Android Keystore
 import android.security.keystore.KeyGenParameterSpec
@@ -344,6 +367,7 @@ fun generateKey(keyAlias: String) {
 ### Web Applications
 
 **IndexedDB with Encryption**
+
 ```typescript
 // Encrypt data before storing in IndexedDB
 import Dexie from 'dexie';
@@ -390,6 +414,7 @@ class EncryptedDatabase extends Dexie {
 ### Desktop Applications
 
 **Secure Storage Libraries**
+
 - Electron: electron-store with encryption
 - .NET: Data Protection API (DPAPI)
 - Java: Java Cryptography Extension (JCE)
@@ -399,6 +424,7 @@ class EncryptedDatabase extends Dexie {
 ### PII Classification
 
 **Direct Identifiers**
+
 - Full name
 - Social Security Number (SSN)
 - Driver's license number
@@ -409,6 +435,7 @@ class EncryptedDatabase extends Dexie {
 - Biometric data
 
 **Indirect Identifiers**
+
 - Date of birth
 - ZIP code
 - Gender
@@ -419,22 +446,26 @@ class EncryptedDatabase extends Dexie {
 ### PII Protection Strategies
 
 **Data Minimization**
+
 - Collect only necessary PII
 - Delete PII when no longer needed
 - Anonymize or pseudonymize when possible
 
 **Encryption**
+
 - Encrypt all PII at rest
 - Encrypt PII in transit
 - Use field-level encryption for databases
 
 **Access Control**
+
 - Implement role-based access to PII
 - Log all PII access
 - Require justification for PII access
 - Implement data access audits
 
 **Masking and Redaction**
+
 ```typescript
 // PII masking functions
 function maskEmail(email: string): string {
@@ -459,6 +490,7 @@ function maskPhoneNumber(phone: string): string {
 ### Data Retention
 
 **Retention Policies**
+
 - Define retention periods for each data type
 - Automatically delete data after retention period
 - Implement secure deletion (overwrite, not just mark as deleted)
@@ -487,36 +519,43 @@ async function enforceRetentionPolicy() {
 ### Core GDPR Principles
 
 **Lawfulness, Fairness, and Transparency**
+
 - Obtain explicit consent for data processing
 - Provide clear privacy notices
 - Explain how data will be used
 
 **Purpose Limitation**
+
 - Collect data for specified, explicit purposes
 - Don't use data for incompatible purposes
 - Document purpose for each data collection
 
 **Data Minimization**
+
 - Collect only necessary data
 - Don't collect "just in case" data
 - Regularly review data collection practices
 
 **Accuracy**
+
 - Keep personal data accurate and up-to-date
 - Provide mechanisms for users to correct data
 - Implement data validation
 
 **Storage Limitation**
+
 - Don't keep data longer than necessary
 - Implement automated deletion
 - Document retention periods
 
 **Integrity and Confidentiality**
+
 - Implement appropriate security measures
 - Encrypt personal data
 - Protect against unauthorized access
 
 **Accountability**
+
 - Document compliance measures
 - Conduct Data Protection Impact Assessments (DPIAs)
 - Maintain records of processing activities
@@ -524,6 +563,7 @@ async function enforceRetentionPolicy() {
 ### GDPR Rights Implementation
 
 **Right to Access**
+
 ```typescript
 // Implement data export
 async function exportUserData(userId: string): Promise<any> {
@@ -539,6 +579,7 @@ async function exportUserData(userId: string): Promise<any> {
 ```
 
 **Right to Erasure (Right to be Forgotten)**
+
 ```typescript
 // Implement data deletion
 async function deleteUserData(userId: string): Promise<void> {
@@ -555,6 +596,7 @@ async function deleteUserData(userId: string): Promise<void> {
 ```
 
 **Right to Data Portability**
+
 ```typescript
 // Export data in machine-readable format
 async function exportUserDataPortable(userId: string): Promise<string> {
@@ -564,6 +606,7 @@ async function exportUserDataPortable(userId: string): Promise<string> {
 ```
 
 **Right to Rectification**
+
 ```typescript
 // Allow users to update their data
 async function updateUserData(userId: string, updates: Partial<UserData>): Promise<void> {
@@ -576,6 +619,7 @@ async function updateUserData(userId: string, updates: Partial<UserData>): Promi
 ### Consent Management
 
 **Explicit Consent**
+
 - Use clear, plain language
 - Separate consent for different purposes
 - Make consent as easy to withdraw as to give
@@ -609,6 +653,7 @@ async function withdrawConsent(userId: string, purpose: string): Promise<void> {
 ### Data Breach Notification
 
 **72-Hour Notification Rule**
+
 - Detect breaches quickly
 - Assess severity
 - Notify supervisory authority within 72 hours
@@ -648,6 +693,7 @@ HIPAA (Health Insurance Portability and Accountability Act) protects Protected H
 ### Protected Health Information (PHI)
 
 **PHI Includes**
+
 - Names
 - Dates (birth, admission, discharge, death)
 - Telephone/fax numbers
@@ -666,6 +712,7 @@ HIPAA (Health Insurance Portability and Accountability Act) protects Protected H
 - Any other unique identifying number or code
 
 **PHI Categories**
+
 - Demographic information
 - Medical history
 - Test results
@@ -678,6 +725,7 @@ HIPAA (Health Insurance Portability and Accountability Act) protects Protected H
 **Access Controls (§164.312(a)(1))**
 
 *Unique User Identification (Required)*
+
 ```typescript
 // Implement unique user IDs for PHI access
 interface HIPAAUser {
@@ -704,6 +752,7 @@ async function accessPHI(userId: string, patientId: string, reason: string): Pro
 ```
 
 *Emergency Access Procedure (Required)*
+
 ```typescript
 // Break-glass emergency access
 async function emergencyPHIAccess(
@@ -734,6 +783,7 @@ async function emergencyPHIAccess(
 ```
 
 *Automatic Logoff (Addressable)*
+
 ```typescript
 // Implement automatic session timeout
 const SESSION_TIMEOUT = 15 * 60 * 1000; // 15 minutes
@@ -757,6 +807,7 @@ function setupAutoLogoff() {
 ```
 
 *Encryption and Decryption (Addressable)*
+
 ```typescript
 // PHI encryption at rest
 async function encryptPHI(phi: string, patientId: string): Promise<string> {
@@ -780,6 +831,7 @@ async function encryptPHI(phi: string, patientId: string): Promise<string> {
 **Audit Controls (§164.312(b))**
 
 *Audit Logging (Required)*
+
 ```typescript
 // Comprehensive PHI audit logging
 interface PHIAuditLog {
@@ -823,6 +875,7 @@ async function enforceAuditLogRetention(): Promise<void> {
 **Integrity (§164.312(c)(1))**
 
 *Data Integrity (Addressable)*
+
 ```typescript
 // Ensure PHI is not improperly altered or destroyed
 async function updatePHI(
@@ -854,11 +907,13 @@ async function updatePHI(
 **Transmission Security (§164.312(e)(1))**
 
 *Integrity Controls (Addressable)*
+
 - Use TLS 1.2 or higher for all PHI transmission
 - Implement message authentication codes (MAC)
 - Use digital signatures for critical data
 
 *Encryption (Addressable)*
+
 ```typescript
 // PHI transmission encryption
 async function transmitPHI(phi: PHIData, destination: string): Promise<void> {
@@ -897,6 +952,7 @@ async function transmitPHI(phi: PHIData, destination: string): Promise<void> {
 **Security Management Process (§164.308(a)(1))**
 
 *Risk Analysis (Required)*
+
 - Conduct annual risk assessments
 - Identify threats and vulnerabilities
 - Assess current security measures
@@ -904,12 +960,14 @@ async function transmitPHI(phi: PHIData, destination: string): Promise<void> {
 - Document findings and remediation plans
 
 *Risk Management (Required)*
+
 - Implement security measures to reduce risks
 - Document risk management decisions
 - Regular security updates and patches
 - Incident response procedures
 
 *Sanction Policy (Required)*
+
 ```typescript
 // Enforce sanctions for HIPAA violations
 interface HIPAAViolation {
@@ -942,6 +1000,7 @@ async function handleHIPAAViolation(violation: HIPAAViolation): Promise<void> {
 ```
 
 *Information System Activity Review (Required)*
+
 ```typescript
 // Regular review of audit logs
 async function reviewSystemActivity(): Promise<void> {
@@ -973,6 +1032,7 @@ async function reviewSystemActivity(): Promise<void> {
 **Workforce Security (§164.308(a)(3))**
 
 *Authorization and Supervision (Addressable)*
+
 ```typescript
 // Implement role-based access for PHI
 interface HIPAARole {
@@ -1014,12 +1074,14 @@ async function accessPHIWithMinimumNecessary(
 ```
 
 *Workforce Clearance Procedure (Addressable)*
+
 - Background checks before PHI access
 - Security clearance levels
 - Regular access reviews
 - Termination procedures
 
 *Termination Procedures (Addressable)*
+
 ```typescript
 // Revoke access upon termination
 async function terminateEmployeeAccess(userId: string): Promise<void> {
@@ -1054,6 +1116,7 @@ async function terminateEmployeeAccess(userId: string): Promise<void> {
 ### HIPAA Breach Notification Rule
 
 **Breach Assessment**
+
 ```typescript
 // Assess if incident constitutes a breach
 interface BreachAssessment {
@@ -1084,6 +1147,7 @@ async function assessBreach(incident: SecurityIncident): Promise<BreachAssessmen
 ```
 
 **Notification Requirements**
+
 ```typescript
 // HIPAA breach notification workflow
 async function handleHIPAABreach(breach: BreachAssessment): Promise<void> {
@@ -1118,6 +1182,7 @@ async function handleHIPAABreach(breach: BreachAssessment): Promise<void> {
 ### Business Associate Agreements (BAA)
 
 **BAA Requirements**
+
 - Implement appropriate safeguards
 - Report breaches to covered entity
 - Ensure subcontractors have BAAs
@@ -1162,16 +1227,19 @@ async function monitorBAACompliance(): Promise<void> {
 ### Backup Strategy
 
 **3-2-1 Backup Rule**
+
 - 3 copies of data
 - 2 different storage media
 - 1 offsite backup
 
 **Backup Types**
+
 - Full backups: Weekly
 - Incremental backups: Daily
 - Continuous backups: For critical systems
 
 **Backup Encryption**
+
 ```typescript
 // Encrypt backups before storage
 async function createEncryptedBackup(data: any): Promise<void> {
@@ -1199,16 +1267,19 @@ async function createEncryptedBackup(data: any): Promise<void> {
 ### Disaster Recovery
 
 **Recovery Time Objective (RTO)**
+
 - Critical systems: < 1 hour
 - Important systems: < 4 hours
 - Standard systems: < 24 hours
 
 **Recovery Point Objective (RPO)**
+
 - Critical data: < 15 minutes
 - Important data: < 1 hour
 - Standard data: < 24 hours
 
 **Recovery Testing**
+
 - Test recovery procedures quarterly
 - Document recovery steps
 - Train staff on recovery procedures
@@ -1219,6 +1290,7 @@ async function createEncryptedBackup(data: any): Promise<void> {
 ### Data Sanitization Methods
 
 **Overwriting**
+
 - Use DoD 5220.22-M standard (3 passes minimum)
 - Use cryptographic erasure for encrypted data
 - Verify deletion completion
@@ -1248,6 +1320,7 @@ async function secureDelete(filePath: string): Promise<void> {
 ```
 
 **Cryptographic Erasure**
+
 - Delete encryption keys instead of data
 - Faster for large datasets
 - Renders data unrecoverable
@@ -1272,12 +1345,14 @@ async function cryptographicErasure(dataId: string): Promise<void> {
 ### Physical Media Destruction
 
 **Methods**
+
 - Hard drives: Degaussing or physical destruction
 - SSDs: Cryptographic erasure + physical destruction
 - Optical media: Shredding or incineration
 - Paper records: Cross-cut shredding
 
 **Certificate of Destruction**
+
 - Document all media destruction
 - Maintain destruction logs
 - Use certified destruction services
@@ -1288,6 +1363,7 @@ async function cryptographicErasure(dataId: string): Promise<void> {
 ### Security Monitoring
 
 **Real-Time Monitoring**
+
 ```typescript
 // Security event monitoring
 interface SecurityEvent {
@@ -1318,6 +1394,7 @@ async function monitorSecurityEvents(): Promise<void> {
 ```
 
 **Anomaly Detection**
+
 - Multiple failed login attempts
 - Access from unusual locations
 - Large data exports
@@ -1328,6 +1405,7 @@ async function monitorSecurityEvents(): Promise<void> {
 ### Alerting
 
 **Alert Priorities**
+
 - Critical: Immediate response required (page on-call)
 - High: Response within 1 hour
 - Medium: Response within 4 hours
@@ -1362,6 +1440,7 @@ const alertRules = [
 ### Audit Preparation
 
 **Documentation Required**
+
 - Security policies and procedures
 - Risk assessments
 - Audit logs

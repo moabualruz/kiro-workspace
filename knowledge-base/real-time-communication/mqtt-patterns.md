@@ -9,6 +9,7 @@ This guide covers MQTT protocol patterns, QoS levels, topic design, broker clust
 MQTT (Message Queuing Telemetry Transport) is a lightweight publish-subscribe protocol designed for IoT and mobile applications.
 
 **Key Characteristics**:
+
 - Lightweight (minimal overhead)
 - Publish-subscribe model
 - QoS levels (0, 1, 2)
@@ -48,6 +49,7 @@ Publisher ──PUBLISH──> Broker ──PUBLISH──> Subscriber
 ```
 
 **Use Cases**:
+
 - Sensor readings (non-critical)
 - Stock tickers
 - Weather updates
@@ -65,6 +67,7 @@ Publisher ──PUBLISH──> Broker ──PUBLISH──> Subscriber
 ```
 
 **Use Cases**:
+
 - Important notifications
 - Order confirmations
 - Alerts
@@ -85,6 +88,7 @@ Publisher ──PUBLISH──> Broker ──PUBLISH──> Subscriber
 ```
 
 **Use Cases**:
+
 - Financial transactions
 - Critical commands
 - Billing events
@@ -560,6 +564,7 @@ data class PublishMessage(
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - MQTT.org Specification
 - HiveMQ MQTT Essentials
 - EMQX Documentation

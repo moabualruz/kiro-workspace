@@ -114,39 +114,46 @@ Entry points to the application (adapters).
 ### Installation
 
 1. **Clone or copy this boilerplate**:
+
    ```bash
    cp -r boilerplates/python-django/ projects/my-django-app/
    cd projects/my-django-app/
    ```
 
 2. **Create virtual environment**:
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 3. **Install dependencies**:
+
    ```bash
    pip install -r requirements.txt
    ```
 
 4. **Set up environment variables**:
+
    ```bash
    cp .env.example .env
    # Edit .env with your configuration
    ```
 
 5. **Run database migrations**:
+
    ```bash
    python manage.py migrate
    ```
 
 6. **Create superuser** (for admin access):
+
    ```bash
    python manage.py createsuperuser
    ```
 
 7. **Start the development server**:
+
    ```bash
    python manage.py runserver
    ```
@@ -158,16 +165,19 @@ Admin interface: `http://localhost:8000/admin`
 ### Using Docker
 
 1. **Build and run with docker-compose**:
+
    ```bash
    docker-compose up --build
    ```
 
 2. **Run migrations in container**:
+
    ```bash
    docker-compose exec web python manage.py migrate
    ```
 
 3. **Create superuser in container**:
+
    ```bash
    docker-compose exec web python manage.py createsuperuser
    ```
@@ -278,6 +288,7 @@ Key environment variables (see `.env.example`):
 Access the admin interface at `/admin` after creating a superuser.
 
 The Task model is registered in `apps/tasks/infrastructure/admin.py` with:
+
 - List display customization
 - Search functionality
 - Filtering options
@@ -332,6 +343,7 @@ To adapt this boilerplate for your project:
 
 1. Create app: `python manage.py startapp <app_name> apps/<app_name>`
 2. Restructure to hexagonal architecture:
+
    ```
    apps/<app_name>/
    ├── domain/
@@ -341,6 +353,7 @@ To adapt this boilerplate for your project:
    ├── tests/
    └── apps.py
    ```
+
 3. Register in `INSTALLED_APPS` in settings
 4. Create URL patterns and include in root `urls.py`
 

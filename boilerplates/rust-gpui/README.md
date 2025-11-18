@@ -77,7 +77,7 @@ src/
 ### System Requirements
 
 - **Rust**: 1.70 or later (install via [rustup](https://rustup.rs/))
-- **Operating System**: 
+- **Operating System**:
   - macOS (primary support)
   - Linux (supported)
   - Windows (experimental)
@@ -85,10 +85,13 @@ src/
 ### Platform-Specific Dependencies
 
 #### macOS
+
 No additional dependencies required.
 
 #### Linux
+
 Install required system libraries:
+
 ```bash
 # Ubuntu/Debian
 sudo apt-get install libxcb-shape0-dev libxcb-xfixes0-dev libxkbcommon-dev
@@ -98,7 +101,9 @@ sudo dnf install libxcb-devel libxkbcommon-devel
 ```
 
 #### Windows
+
 GPUI support on Windows is experimental. Ensure you have:
+
 - Visual Studio Build Tools
 - Windows SDK
 
@@ -355,6 +360,7 @@ GPUI provides GPU-accelerated rendering for smooth, high-performance UIs:
 - **Hybrid Approach**: Combine both for optimal results
 
 **Note**: The GPUI API is actively evolving. The component placeholders demonstrate the architectural structure. For actual implementation, refer to:
+
 - [Zed Repository Examples](https://github.com/zed-industries/zed/tree/main/crates)
 - [GPUI Tutorial](https://github.com/hedge-ops/gpui-tutorial)
 - Latest GPUI documentation
@@ -376,11 +382,13 @@ GPUI provides GPU-accelerated rendering for smooth, high-performance UIs:
 - **Component Tests**: Test GPUI components (to be added)
 
 Run tests with:
+
 ```bash
 cargo test
 ```
 
 Run tests with output:
+
 ```bash
 cargo test -- --nocapture
 ```
@@ -388,11 +396,13 @@ cargo test -- --nocapture
 ### Code Quality
 
 Format code:
+
 ```bash
 cargo fmt
 ```
 
 Run linter:
+
 ```bash
 cargo clippy
 ```
@@ -417,12 +427,14 @@ cargo clippy
 ## Roadmap
 
 ### Phase 1: Core Architecture ✅
+
 - [x] Domain entities and repositories
 - [x] SQLite storage implementation
 - [x] Use cases for task management
 - [x] Comprehensive tests
 
 ### Phase 2: Sync Engine and GPUI Structure ✅
+
 - [x] Sync engine with queue management
 - [x] Network state detection
 - [x] Conflict resolution strategies
@@ -430,6 +442,7 @@ cargo clippy
 - [x] Integration tests for sync
 
 ### Phase 3: Full GPUI Implementation (Next)
+
 - [ ] Complete GPUI views with actual rendering
 - [ ] GPU-accelerated rendering patterns
 - [ ] Interactive components with event handling
@@ -437,6 +450,7 @@ cargo clippy
 - [ ] Animations and transitions
 
 ### Phase 3: Advanced Features
+
 - [ ] Background sync
 - [ ] Push notifications
 - [ ] Multi-window support
@@ -448,11 +462,13 @@ cargo clippy
 ### Build Errors
 
 **Issue**: GPUI compilation fails
+
 ```
 Solution: Ensure you have the latest Rust toolchain and platform-specific dependencies installed.
 ```
 
 **Issue**: SQLite bundled feature fails
+
 ```
 Solution: Install SQLite development libraries or use the bundled feature (already enabled).
 ```
@@ -460,6 +476,7 @@ Solution: Install SQLite development libraries or use the bundled feature (alrea
 ### Runtime Errors
 
 **Issue**: Database locked
+
 ```
 Solution: Ensure only one connection is accessing the database at a time. The repository uses Arc<Mutex<Connection>> for thread safety.
 ```

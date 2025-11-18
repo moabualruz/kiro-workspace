@@ -7,6 +7,7 @@ Use this checklist to ensure your application implements comprehensive audit log
 Audit logging is a critical security control required by virtually all compliance frameworks (HIPAA, GDPR, SOC 2, ISO 27001, PCI DSS, FERPA, etc.). Proper audit logging enables detection of security incidents, supports forensic investigations, demonstrates compliance, and provides accountability for user actions.
 
 **Key Principles**:
+
 - **Completeness**: Log all security-relevant events
 - **Integrity**: Protect logs from tampering
 - **Confidentiality**: Protect sensitive information in logs
@@ -489,7 +490,7 @@ Audit logging is a critical security control required by virtually all complianc
 ## Resources
 
 - NIST SP 800-92: Guide to Computer Security Log Management
-- OWASP Logging Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html
+- OWASP Logging Cheat Sheet: <https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html>
 - CIS Controls: Audit Log Management
 - ISO/IEC 27001: A.12.4 Logging and Monitoring
 - PCI DSS Requirement 10: Log and Monitor All Access

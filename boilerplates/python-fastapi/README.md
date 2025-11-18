@@ -102,34 +102,40 @@ Entry points to the application (adapters).
 ### Installation
 
 1. **Clone or copy this boilerplate**:
+
    ```bash
    cp -r boilerplates/python-fastapi/ projects/my-api/
    cd projects/my-api/
    ```
 
 2. **Create virtual environment**:
+
    ```bash
    python -m venv venv
    source venv/bin/activate  # On Windows: venv\Scripts\activate
    ```
 
 3. **Install dependencies**:
+
    ```bash
    pip install -r requirements.txt
    ```
 
 4. **Set up environment variables**:
+
    ```bash
    cp .env.example .env
    # Edit .env with your configuration
    ```
 
 5. **Run database migrations**:
+
    ```bash
    alembic upgrade head
    ```
 
 6. **Start the development server**:
+
    ```bash
    uvicorn src.main:app --reload
    ```
@@ -141,11 +147,13 @@ API documentation (Swagger UI): `http://localhost:8000/docs`
 ### Using Docker
 
 1. **Build and run with docker-compose**:
+
    ```bash
    docker-compose up --build
    ```
 
 2. **Run migrations in container**:
+
    ```bash
    docker-compose exec api alembic upgrade head
    ```

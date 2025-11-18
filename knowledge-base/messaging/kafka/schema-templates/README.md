@@ -19,6 +19,7 @@ This directory contains schema templates for defining event structures in differ
 ## Schema Evolution
 
 All templates support backward and forward compatibility through:
+
 - Adding optional fields
 - Never removing required fields
 - Never changing field types

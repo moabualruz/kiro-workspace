@@ -111,6 +111,7 @@ cp ci-examples/jenkins/Jenkinsfile.spring-boot Jenkinsfile
 Set up the following secrets in your CI/CD platform:
 
 **GitHub Actions:**
+
 - `DOCKERHUB_USERNAME` - Docker Hub username
 - `DOCKERHUB_TOKEN` - Docker Hub access token
 - `AWS_ACCESS_KEY_ID` - AWS access key

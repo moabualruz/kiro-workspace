@@ -9,6 +9,7 @@ Design tokens are the visual design atoms of a design system—the smallest, ind
 ### Token Categories
 
 **Primitive Tokens**: Raw, uncontextualized values
+
 ```json
 {
   "color": {
@@ -23,6 +24,7 @@ Design tokens are the visual design atoms of a design system—the smallest, ind
 ```
 
 **Semantic Tokens**: Contextual, purpose-driven tokens
+
 ```json
 {
   "color": {
@@ -34,6 +36,7 @@ Design tokens are the visual design atoms of a design system—the smallest, ind
 ```
 
 **Component Tokens**: Component-specific tokens
+
 ```json
 {
   "button": {

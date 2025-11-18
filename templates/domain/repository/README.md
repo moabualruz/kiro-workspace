@@ -402,12 +402,14 @@ await userRepository.save(user);
 ## Repository vs DAO
 
 **Repository** (Domain-Driven Design):
+
 - Works with domain entities
 - Collection-like interface
 - Domain-focused methods
 - Part of domain layer
 
 **DAO** (Data Access Object):
+
 - Works with database records
 - CRUD-focused
 - Database-focused methods

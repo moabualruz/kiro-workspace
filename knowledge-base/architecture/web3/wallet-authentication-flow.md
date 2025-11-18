@@ -9,6 +9,7 @@ This guide covers implementing wallet-based authentication using Sign-In with Et
 ### What is SIWE?
 
 SIWE (EIP-4361) is a standard for wallet-based authentication that:
+
 - Uses wallet signatures for authentication
 - Eliminates need for passwords
 - Provides cryptographic proof of ownership

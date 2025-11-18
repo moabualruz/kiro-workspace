@@ -12,7 +12,7 @@ datasources:
     password: micronaut
     dialect: POSTGRES
     schema-generate: CREATE_DROP
-    
+
 jpa:
   default:
     properties:

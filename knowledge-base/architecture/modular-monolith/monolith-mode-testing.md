@@ -97,6 +97,7 @@ class UserServiceUnitTest {
 ### Best Practices
 
 1. **Test one thing per test**
+
    ```kotlin
    // Good
    @Test
@@ -113,6 +114,7 @@ class UserServiceUnitTest {
    ```
 
 2. **Use descriptive test names**
+
    ```kotlin
    // Good
    fun testCreateUserWithValidDataReturnsUserWithId() { }
@@ -122,6 +124,7 @@ class UserServiceUnitTest {
    ```
 
 3. **Follow AAA pattern** (Arrange, Act, Assert)
+
    ```kotlin
    @Test
    fun testCreateUser() {
@@ -137,6 +140,7 @@ class UserServiceUnitTest {
    ```
 
 4. **Mock external dependencies**
+
    ```kotlin
    // Mock repository
    whenever(userRepository.save(any())).thenReturn(user)
@@ -225,6 +229,7 @@ class UserModuleComponentTest {
 ### Best Practices
 
 1. **Use Testcontainers for databases**
+
    ```kotlin
    @Testcontainers
    class UserModuleComponentTest {
@@ -235,6 +240,7 @@ class UserModuleComponentTest {
    ```
 
 2. **Load only necessary beans**
+
    ```kotlin
    @SpringBootTest(
        classes = [UserModule::class],  // Only load UserModule
@@ -243,6 +249,7 @@ class UserModuleComponentTest {
    ```
 
 3. **Use TestRestTemplate for HTTP testing**
+
    ```kotlin
    @Autowired
    private lateinit var testRestTemplate: TestRestTemplate
@@ -255,6 +262,7 @@ class UserModuleComponentTest {
    ```
 
 4. **Test module boundaries**
+
    ```kotlin
    @Test
    fun testUserModuleCannotAccessOrdersModule() {
@@ -352,6 +360,7 @@ class UserOrdersIntegrationTest {
 ### Best Practices
 
 1. **Test module interactions**
+
    ```kotlin
    @Test
    fun testUserCreationTriggersAuditLogging() {
@@ -361,6 +370,7 @@ class UserOrdersIntegrationTest {
    ```
 
 2. **Use ApplicationEventPublisher for events**
+
    ```kotlin
    @Autowired
    private lateinit var applicationEventPublisher: ApplicationEventPublisher
@@ -369,6 +379,7 @@ class UserOrdersIntegrationTest {
    ```
 
 3. **Verify side effects across modules**
+
    ```kotlin
    @Test
    fun testUserCreationSideEffects() {

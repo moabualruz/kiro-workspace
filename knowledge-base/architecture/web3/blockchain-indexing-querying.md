@@ -19,6 +19,7 @@ This guide covers indexing and querying blockchain data using The Graph, Moralis
 ### What is The Graph?
 
 The Graph is a decentralized indexing protocol that:
+
 - Indexes blockchain data using subgraphs
 - Provides GraphQL API for querying
 - Uses GRT tokens for incentives

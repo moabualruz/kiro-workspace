@@ -9,6 +9,7 @@ FHIR validation ensures that resources conform to the FHIR specification and any
 ### What is Validation?
 
 Validation checks that a FHIR resource:
+
 - Has correct structure (valid JSON/XML)
 - Contains required elements
 - Uses valid data types
@@ -207,6 +208,7 @@ fun createValidatorWithCustomRules(): FhirValidator {
 ### What is a Profile?
 
 A profile (StructureDefinition) defines constraints on a FHIR resource:
+
 - Make optional elements required
 - Restrict cardinality (e.g., 0..* to 1..1)
 - Constrain value sets
@@ -578,9 +580,9 @@ fun `patient should conform to US Core profile`() {
 
 ### Online Validators
 
-- **FHIR Validator**: https://validator.fhir.org/
-- **Inferno**: https://inferno.healthit.gov/
-- **Touchstone**: https://touchstone.aegis.net/
+- **FHIR Validator**: <https://validator.fhir.org/>
+- **Inferno**: <https://inferno.healthit.gov/>
+- **Touchstone**: <https://touchstone.aegis.net/>
 
 ### Libraries
 

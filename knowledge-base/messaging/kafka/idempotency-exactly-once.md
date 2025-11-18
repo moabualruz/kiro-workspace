@@ -7,16 +7,19 @@ Idempotency and exactly-once semantics are critical for building reliable event-
 ## Message Delivery Semantics
 
 ### At-Most-Once
+
 - Messages may be lost but never duplicated
 - Fastest but least reliable
 - Use case: Metrics, logs where occasional loss is acceptable
 
 ### At-Least-Once (Default)
+
 - Messages are never lost but may be duplicated
 - Requires idempotent processing
 - Most common in production systems
 
 ### Exactly-Once
+
 - Messages are neither lost nor duplicated
 - Highest reliability but more complex
 - Required for financial transactions, inventory management
@@ -46,12 +49,14 @@ val producer = KafkaProducer<String, DomainEvent>(props)
 ```
 
 **How It Works**:
+
 - Producer assigns a sequence number to each message
 - Broker tracks sequence numbers per producer
 - Duplicate messages (same sequence number) are rejected
 - Guarantees exactly-once delivery to a single partition
 
 **Limitations**:
+
 - Only prevents duplicates from producer retries
 - Does not prevent application-level duplicates
 - Only works within a single producer session

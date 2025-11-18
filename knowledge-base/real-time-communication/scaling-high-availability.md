@@ -7,12 +7,14 @@ This guide covers horizontal scaling strategies, load balancing, session affinit
 ### Stateful vs Stateless
 
 **Stateful Protocols** (WebSocket, WebRTC):
+
 - Maintain connection state on server
 - Require sticky sessions
 - Memory usage grows with connections
 - Horizontal scaling challenging
 
 **Stateless Protocols** (gRPC, MQTT, SSE):
+
 - No connection state on server
 - Easy horizontal scaling
 - Load balancing straightforward

@@ -197,6 +197,7 @@ myapp/
 ### Import Organization
 
 Group imports in this order:
+
 1. Standard library
 2. External packages
 3. Internal packages
@@ -1045,4 +1046,3 @@ linters:
 - Document exported identifiers
 - Use context for cancellation and timeouts
 - Follow framework-specific patterns (Gin, Echo, Fiber)
-

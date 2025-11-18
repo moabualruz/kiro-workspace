@@ -2,9 +2,9 @@
 - name: Provision MinIO Buckets for Multi-Tenant Environment
   hosts: minio[0]
   gather_facts: yes
-  
+
   vars:
-    tenant_id: ""  # Override with -e "tenant_id=acme_corp"
+    tenant_id: "" # Override with -e "tenant_id=acme_corp"
     tenant_buckets:
       - name: "documents"
         versioning: true
@@ -22,7 +22,7 @@
         versioning: false
         encryption: false
         lifecycle_days: 7
-  
+
   pre_tasks:
     - name: Validate tenant_id
       ansible.builtin.assert:
@@ -31,7 +31,7 @@
           - tenant_id | length > 0
         fail_msg: "tenant_id is required. Use -e 'tenant_id=acme_corp'"
       tags: always
-  
+
   roles:
     - role: minio-buckets
       tags: minio
@@ -48,6 +48,6 @@
             Encryption: {{ bucket.encryption }}
             Lifecycle: {{ bucket.lifecycle_days }} days
           {% endfor %}
-          
+
           MinIO Endpoint: {{ minio_endpoint }}
       tags: always

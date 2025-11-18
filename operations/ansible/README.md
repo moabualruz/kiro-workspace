@@ -26,16 +26,19 @@ ansible/
 ## Installation
 
 1. Install Ansible:
+
 ```bash
 pip install ansible>=2.15
 ```
 
 2. Install required collections:
+
 ```bash
 ansible-galaxy collection install -r requirements.yml
 ```
 
 3. Configure inventory for your environment:
+
 ```bash
 cp inventories/dev/hosts.example inventories/dev/hosts
 # Edit inventories/dev/hosts with your infrastructure details
@@ -236,6 +239,7 @@ monitor-prod-01 ansible_host=10.0.5.10
 Provisions PostgreSQL schemas, users, and PgBouncer configuration for multi-tenant isolation.
 
 **Variables:**
+
 - `tenants`: List of tenant objects with `id` and `name`
 - `postgresql_host`: PostgreSQL server hostname
 - `postgresql_port`: PostgreSQL server port
@@ -247,6 +251,7 @@ Provisions PostgreSQL schemas, users, and PgBouncer configuration for multi-tena
 Creates Kafka topics with tenant prefixes, configures ACLs, and sets retention policies.
 
 **Variables:**
+
 - `tenant_id`: Tenant identifier
 - `kafka_bootstrap_servers`: Kafka broker addresses
 - `kafka_replication_factor`: Topic replication factor
@@ -257,6 +262,7 @@ Creates Kafka topics with tenant prefixes, configures ACLs, and sets retention p
 Provisions MinIO buckets per tenant with policies, encryption, and lifecycle rules.
 
 **Variables:**
+
 - `tenant_id`: Tenant identifier
 - `minio_endpoint`: MinIO server endpoint
 - `minio_access_key`: MinIO access key

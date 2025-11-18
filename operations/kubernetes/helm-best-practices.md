@@ -149,6 +149,7 @@ postgresql:
 ```
 
 **Installation**:
+
 ```bash
 helm install my-release my-chart -f values-prod.yaml
 ```
@@ -361,6 +362,7 @@ spec:
 ```
 
 Run tests:
+
 ```bash
 helm test my-release
 ```
@@ -476,6 +478,7 @@ spec:
 ```
 
 Hook types:
+
 - `pre-install`: Before chart installation
 - `post-install`: After chart installation
 - `pre-upgrade`: Before chart upgrade

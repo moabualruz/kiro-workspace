@@ -25,6 +25,7 @@ Distributed across drives
 ```
 
 **Key Concepts**:
+
 - **Data Shards**: Original data split into N parts
 - **Parity Shards**: Calculated redundancy information
 - **Erasure Set**: Group of drives storing shards
@@ -42,6 +43,7 @@ MinIO supports various EC configurations:
 | EC:4         | N-4         | 4             | N            | 4 drives        | ~60%              |
 
 **Example**: 16-drive deployment with EC:4
+
 - 12 data shards + 4 parity shards
 - Can lose any 4 drives without data loss
 - 75% storage efficiency (12/16)
@@ -49,6 +51,7 @@ MinIO supports various EC configurations:
 ### Configuring Erasure Coding
 
 **Environment Variable**:
+
 ```bash
 # Set storage class for standard objects (EC:4)
 export MINIO_STORAGE_CLASS_STANDARD="EC:4"
@@ -61,6 +64,7 @@ minio server /data{1...16}
 ```
 
 **Using mc**:
+
 ```bash
 # Set bucket storage class
 mc admin config set myminio storage_class \
@@ -78,6 +82,7 @@ mc admin service restart myminio
 Deploy MinIO across multiple nodes for high availability:
 
 **4-Node Deployment (16 drives total)**:
+
 ```bash
 # On each node, run:
 minio server \
@@ -86,6 +91,7 @@ minio server \
 ```
 
 **Directory Structure**:
+
 ```
 node1: /data1, /data2, /data3, /data4
 node2: /data1, /data2, /data3, /data4
@@ -177,6 +183,7 @@ volumes:
 ```
 
 **nginx.conf**:
+
 ```nginx
 events {
     worker_connections 1024;
@@ -238,6 +245,7 @@ http {
 Replicate data between MinIO deployments for disaster recovery:
 
 **Configure Replication**:
+
 ```bash
 # Add remote target
 mc admin bucket remote add myminio/source-bucket \
@@ -256,6 +264,7 @@ mc replicate status myminio/source-bucket
 ```
 
 **Replication Types**:
+
 1. **One-way replication**: Source → Target
 2. **Two-way replication**: Bidirectional sync
 3. **Multi-site replication**: Multiple targets
@@ -289,11 +298,13 @@ mc admin replicate status site1
 ### Backup Strategies
 
 **1. Bucket Replication**:
+
 - Continuous replication to secondary site
 - Near real-time recovery
 - Automatic failover capability
 
 **2. Periodic Snapshots**:
+
 ```bash
 # Create snapshot using mc mirror
 mc mirror --preserve myminio/production-bucket /backup/snapshot-$(date +%Y%m%d)
@@ -303,12 +314,14 @@ mc mirror /backup/snapshot-20241116 myminio/production-bucket
 ```
 
 **3. Versioning + Lifecycle**:
+
 - Enable versioning for point-in-time recovery
 - Use lifecycle policies to manage old versions
 
 ### Recovery Procedures
 
 **Scenario 1: Single Drive Failure**:
+
 ```bash
 # MinIO automatically heals using erasure coding
 # Monitor healing progress
@@ -319,6 +332,7 @@ mc admin info myminio
 ```
 
 **Scenario 2: Node Failure**:
+
 ```bash
 # MinIO continues operating with remaining nodes
 # Replace failed node and restart
@@ -328,6 +342,7 @@ minio server http://node{1...4}/data{1...4}
 ```
 
 **Scenario 3: Site Failure**:
+
 ```bash
 # Failover to secondary site
 # Update DNS or load balancer to point to secondary site
@@ -439,6 +454,7 @@ data class FailoverTestResult(
 See nginx.conf example above for basic load balancing.
 
 **Advanced Configuration**:
+
 ```nginx
 upstream minio_servers {
     least_conn;

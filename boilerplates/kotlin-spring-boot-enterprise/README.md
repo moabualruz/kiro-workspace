@@ -7,10 +7,12 @@ A production-ready, enterprise-grade boilerplate for building modular monolith a
 This boilerplate includes **example modules** (`identity` and `orders`) to demonstrate architecture patterns. These are **NOT required** for your project and can be removed.
 
 **What's Required:**
+
 - ✅ `modules/shared/` - Core framework (events, value objects, tenant context)
 - ✅ `app/` - Application entry point and configuration
 
 **What's Optional (Examples):**
+
 - 📘 `modules/identity/` - Example authentication/user management module
 - 📘 `modules/orders/` - Example business domain module
 
@@ -19,6 +21,7 @@ See [Customizing for Your Project](#-customizing-for-your-project) for removal i
 ## 🎯 Key Features
 
 ### Architecture
+
 - **Modular Monolith by Default**: Fast development with clear module boundaries
 - **Microservices Ready**: Same codebase can be deployed as separate services
 - **Spring Modulith**: Enforces module boundaries and validates architecture
@@ -26,18 +29,21 @@ See [Customizing for Your Project](#-customizing-for-your-project) for removal i
 - **Event-Driven**: Unified event interface supporting Spring Events (monolith) and Kafka (microservices)
 
 ### Multi-Tenancy
+
 - **Schema-per-Tenant**: Isolated data per tenant using PostgreSQL schemas
 - **Tenant Context Propagation**: Automatic tenant context across requests, events, and async tasks
 - **Tenant-Aware Queries**: Repository methods automatically filter by tenant
 - **Header/JWT-based Routing**: Extract tenant ID from `X-Tenant-ID` header or JWT claims
 
 ### APIs
+
 - **Dual API Support**: REST (OpenAPI 3.1) and GraphQL
 - **GraphQL Persisted Queries**: Security and performance optimization
 - **Springdoc OpenAPI**: Interactive API documentation at `/swagger-ui.html`
 - **GraphiQL**: GraphQL playground at `/graphiql`
 
 ### Security
+
 - **Argon2id Password Hashing**: Industry-standard secure password storage
 - **JWT Authentication**: Stateless authentication with configurable expiration
 - **RBAC**: Role-based access control
@@ -45,22 +51,26 @@ See [Customizing for Your Project](#-customizing-for-your-project) for removal i
 - **WebAuthn Ready**: Passwordless authentication support (optional)
 
 ### Observability
+
 - **OpenTelemetry**: Distributed tracing with OTLP exporter
 - **Micrometer**: Metrics with Prometheus export
 - **Structured Logging**: JSON logs for easy parsing
 - **Actuator Endpoints**: Health checks, metrics, and more
 
 ### Caching
+
 - **Two-Level Caching**: Caffeine (L1) + Redis (L2)
 - **Tenant-Aware Keys**: Cache isolation per tenant
 
 ### Database
+
 - **PostgreSQL 16**: Modern relational database
 - **Flyway Migrations**: Version-controlled schema changes
 - **Multi-Schema Support**: Automatic schema switching per tenant
 - **Connection Pooling**: HikariCP for optimal performance
 
 ### Testing
+
 - **Testcontainers**: Integration tests with real databases
 - **Mode-Aware Tests**: Unit tests in monolith mode, integration tests in microservices mode
 - **Spring Modulith Tests**: Verify module boundaries and architecture
@@ -113,14 +123,17 @@ kotlin-spring-boot-enterprise/
 ### Module Types
 
 **✅ Required Modules:**
+
 - `modules/shared/` - Core framework components (events, value objects, tenant context)
 - `app/` - Application entry point and infrastructure configuration
 
 **📘 Example Modules (Can be removed/replaced):**
+
 - `modules/identity/` - Demonstrates authentication, user management, and security patterns
 - `modules/orders/` - Demonstrates business domain, inter-module communication, and event handling
 
 **💡 Your Custom Modules:**
+
 - Replace example modules with your own business domains
 - Follow the same hexagonal architecture pattern
 - Use the shared kernel for common functionality
@@ -128,6 +141,7 @@ kotlin-spring-boot-enterprise/
 ## 🚀 Quick Start
 
 ### Prerequisites
+
 - JDK 21+
 - Docker & Docker Compose
 - Gradle 8.11+ (or use included wrapper)
@@ -135,11 +149,13 @@ kotlin-spring-boot-enterprise/
 ### 1. Start Infrastructure
 
 For local development (monolith mode):
+
 ```bash
 docker-compose up -d
 ```
 
 For microservices mode:
+
 ```bash
 docker-compose -f docker-compose.microservices.yml up -d
 ```
@@ -154,11 +170,11 @@ The application will start on `http://localhost:8080`
 
 ### 3. Access APIs
 
-- **REST API**: http://localhost:8080/api/v1/users
-- **Swagger UI**: http://localhost:8080/swagger-ui.html
-- **GraphQL**: http://localhost:8080/graphql
-- **GraphiQL**: http://localhost:8080/graphiql
-- **Actuator**: http://localhost:8080/actuator
+- **REST API**: <http://localhost:8080/api/v1/users>
+- **Swagger UI**: <http://localhost:8080/swagger-ui.html>
+- **GraphQL**: <http://localhost:8080/graphql>
+- **GraphiQL**: <http://localhost:8080/graphiql>
+- **Actuator**: <http://localhost:8080/actuator>
 
 ### 4. Test with Tenant Header
 
@@ -183,6 +199,7 @@ curl http://localhost:8080/api/v1/users \
 ### Monolith Mode (Default)
 
 **When to use:**
+
 - Local development (faster startup, easier debugging)
 - CI/CD pipelines (faster test execution)
 - Unit and component tests
@@ -190,6 +207,7 @@ curl http://localhost:8080/api/v1/users \
 - Early-stage products
 
 **Characteristics:**
+
 - All modules run in single JVM process
 - Inter-module communication via Spring Events (in-process)
 - Startup time: ~5-10 seconds
@@ -198,6 +216,7 @@ curl http://localhost:8080/api/v1/users \
 - Breakpoints work across all modules
 
 **Configuration:**
+
 ```yaml
 app:
   deployment-mode: monolith
@@ -207,12 +226,14 @@ app:
 ### Microservices Mode
 
 **When to use:**
+
 - Production deployment (independent scaling)
 - Staging environment (production-like testing)
 - Load testing (test individual service scaling)
 - Large applications with multiple teams
 
 **Characteristics:**
+
 - Each module runs as separate process/container
 - Inter-module communication via Kafka (asynchronous)
 - Independent scaling and deployment
@@ -220,6 +241,7 @@ app:
 - Distributed tracing required
 
 **Configuration:**
+
 ```yaml
 app:
   deployment-mode: microservices
@@ -229,21 +251,25 @@ app:
 ## 🧪 Testing
 
 ### Run All Tests
+
 ```bash
 ./gradlew test
 ```
 
 ### Run Module Tests
+
 ```bash
 ./gradlew :modules:identity:test
 ```
 
 ### Run Integration Tests
+
 ```bash
 ./gradlew :app:test --tests "*IntegrationTest"
 ```
 
 ### Verify Module Boundaries
+
 ```bash
 ./gradlew :app:test --tests "ModulithTests"
 ```
@@ -251,16 +277,19 @@ app:
 ## 🏗️ Building
 
 ### Build JAR
+
 ```bash
 ./gradlew :app:bootJar
 ```
 
 ### Build Docker Image (Monolith)
+
 ```bash
 docker build -f Dockerfile.monolith -t enterprise-app:latest .
 ```
 
 ### Build Docker Image (Service)
+
 ```bash
 docker build -f Dockerfile.service --build-arg MODULE_NAME=identity -t identity-service:latest .
 ```
@@ -268,22 +297,27 @@ docker build -f Dockerfile.service --build-arg MODULE_NAME=identity -t identity-
 ## 📊 Observability
 
 ### Metrics
-- Prometheus metrics: http://localhost:8080/actuator/prometheus
-- Application metrics: http://localhost:8080/actuator/metrics
+
+- Prometheus metrics: <http://localhost:8080/actuator/prometheus>
+- Application metrics: <http://localhost:8080/actuator/metrics>
 
 ### Tracing
-- Jaeger UI: http://localhost:16686
+
+- Jaeger UI: <http://localhost:16686>
 - Traces exported via OTLP to OpenTelemetry Collector
 
 ### Health Checks
-- Health endpoint: http://localhost:8080/actuator/health
-- Liveness: http://localhost:8080/actuator/health/liveness
-- Readiness: http://localhost:8080/actuator/health/readiness
+
+- Health endpoint: <http://localhost:8080/actuator/health>
+- Liveness: <http://localhost:8080/actuator/health/liveness>
+- Readiness: <http://localhost:8080/actuator/health/readiness>
 
 ## 🔐 Security
 
 ### Password Hashing
+
 Uses Argon2id with configurable parameters:
+
 ```yaml
 app:
   security:
@@ -294,6 +328,7 @@ app:
 ```
 
 ### JWT Configuration
+
 ```yaml
 app:
   security:
@@ -309,6 +344,7 @@ app:
 ### Multi-Tenant Schema Management
 
 Each tenant gets its own schema:
+
 ```sql
 -- Tenant 1
 CREATE SCHEMA tenant_1;
@@ -321,12 +357,14 @@ CREATE SCHEMA tenant_2;
 Flyway migrations are applied to all tenant schemas automatically.
 
 Add new migrations in `app/src/main/resources/db/migration/`:
+
 ```
 V1__initial_schema.sql
 V2__add_user_preferences.sql
 ```
 
 ### Manual Schema Creation
+
 ```sql
 CREATE SCHEMA tenant_new;
 SET search_path TO tenant_new;
@@ -340,11 +378,13 @@ SET search_path TO tenant_new;
 If you want to start with a clean slate:
 
 1. **Remove example modules:**
+
 ```bash
 rm -rf modules/identity modules/orders
 ```
 
 2. **Update `settings.gradle.kts`:**
+
 ```kotlin
 rootProject.name = "your-app-name"
 
@@ -355,6 +395,7 @@ include("app")
 ```
 
 3. **Update `app/build.gradle.kts`:**
+
 ```kotlin
 dependencies {
     implementation(project(":modules:shared"))
@@ -365,12 +406,14 @@ dependencies {
 ```
 
 4. **Clean up migrations:**
+
 ```bash
 # Remove example tables from V1__initial_schema.sql
 # Keep only the structure you need
 ```
 
 5. **Update GraphQL schema:**
+
 ```bash
 # Remove or modify app/src/main/resources/graphql/schema.graphqls
 ```
@@ -384,6 +427,7 @@ Keep the example modules to learn from, then add your own:
    - `orders/` - Business domain, event-driven communication
 
 2. **Add your modules alongside:**
+
 ```bash
 mkdir -p modules/your-module/src/main/kotlin/com/example/yourmodule
 ```
@@ -393,16 +437,19 @@ mkdir -p modules/your-module/src/main/kotlin/com/example/yourmodule
 ### Adding New Modules
 
 1. **Create module directory:**
+
 ```bash
 mkdir -p modules/new-module/src/main/kotlin/com/example/newmodule
 ```
 
 2. **Add to `settings.gradle.kts`:**
+
 ```kotlin
 include("modules:new-module")
 ```
 
 3. **Create `build.gradle.kts` in module:**
+
 ```kotlin
 plugins {
     kotlin("jvm")
@@ -421,6 +468,7 @@ dependencies {
 ```
 
 4. **Follow hexagonal architecture:**
+
 ```
 newmodule/
 ├── domain/           # Entities, value objects, domain events
@@ -440,6 +488,7 @@ newmodule/
 ```
 
 5. **Add to app dependencies:**
+
 ```kotlin
 // In app/build.gradle.kts
 dependencies {
@@ -449,6 +498,7 @@ dependencies {
 ```
 
 6. **Create database migrations:**
+
 ```sql
 -- app/src/main/resources/db/migration/V2__add_your_module.sql
 CREATE TABLE your_table (
@@ -461,6 +511,7 @@ CREATE TABLE your_table (
 ### Example Module Purposes
 
 **Identity Module (`modules/identity/`):**
+
 - Shows authentication and authorization patterns
 - Demonstrates Argon2id password hashing
 - Examples of JWT-ready user management
@@ -468,6 +519,7 @@ CREATE TABLE your_table (
 - Tenant-aware user isolation
 
 **Orders Module (`modules/orders/`):**
+
 - Shows business domain modeling
 - Demonstrates inter-module event communication
 - Examples of event handlers listening to other modules
@@ -475,11 +527,13 @@ CREATE TABLE your_table (
 - Tenant-aware business entities
 
 **When to Remove Examples:**
+
 - ✅ You don't need authentication (using external auth service)
 - ✅ You want a completely clean start
 - ✅ Your domain is very different from the examples
 
 **When to Keep Examples:**
+
 - ✅ You need authentication in your app
 - ✅ You want to learn the patterns
 - ✅ You're building a similar domain

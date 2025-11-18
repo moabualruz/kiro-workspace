@@ -37,6 +37,7 @@ templates/domain/events/
 Events should be named in **past tense** to indicate that something has already happened:
 
 ✅ **Good Examples:**
+
 - `UserCreated` (not `CreateUser` or `UserCreate`)
 - `OrderPlaced` (not `PlaceOrder`)
 - `PaymentProcessed` (not `ProcessPayment`)
@@ -44,6 +45,7 @@ Events should be named in **past tense** to indicate that something has already 
 - `EmailSent` (not `SendEmail`)
 
 ❌ **Bad Examples:**
+
 - `CreateUser` (imperative, sounds like a command)
 - `UserCreate` (awkward grammar)
 - `ProcessPayment` (imperative)
@@ -426,16 +428,20 @@ class UserCreatedV1ToV2Upcaster : EventUpcaster<UserCreatedEvent, UserCreatedEve
 ### Multi-Tenant Topics
 
 Option 1: Single topic per event type (recommended):
+
 ```
 events.user.usercreated
 ```
+
 - Partition by tenantId for isolation
 - Simpler topic management
 
 Option 2: Topic per tenant:
+
 ```
 events.tenant-123.user.usercreated
 ```
+
 - Stronger isolation
 - More topics to manage
 

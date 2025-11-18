@@ -314,6 +314,7 @@ metadata:
 ```
 
 Pod Security Standards levels:
+
 - **Privileged**: No restrictions
 - **Baseline**: Minimal restrictions, prevents known privilege escalations
 - **Restricted**: Enforces hardened pod security practices
@@ -407,6 +408,7 @@ spec:
 ```
 
 Install for new tenant:
+
 ```bash
 helm install tenant-acme tenant-namespace-chart \
   --set tenant.id=acme \

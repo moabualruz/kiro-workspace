@@ -5,9 +5,19 @@
     "refresh": "30s",
     "templating": {
       "list": [
-        {"name": "datasource", "type": "datasource", "query": "prometheus"},
-        {"name": "service", "type": "query", "datasource": "$datasource", "query": "label_values(up, job)"},
-        {"name": "interval", "type": "interval", "query": "1m,5m,10m,30m,1h", "auto": true}
+        { "name": "datasource", "type": "datasource", "query": "prometheus" },
+        {
+          "name": "service",
+          "type": "query",
+          "datasource": "$datasource",
+          "query": "label_values(up, job)"
+        },
+        {
+          "name": "interval",
+          "type": "interval",
+          "query": "1m,5m,10m,30m,1h",
+          "auto": true
+        }
       ]
     },
     "panels": [
@@ -15,40 +25,53 @@
         "id": 1,
         "title": "Error Rate",
         "type": "timeseries",
-        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 0},
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
         "targets": [
-          {"expr": "sum(rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval])) / sum(rate(http_requests_total{job=\"$service\"}[$interval]))", "legendFormat": "Error Rate"}
+          {
+            "expr": "sum(rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval])) / sum(rate(http_requests_total{job=\"$service\"}[$interval]))",
+            "legendFormat": "Error Rate"
+          }
         ],
-        "fieldConfig": {"defaults": {"unit": "percentunit"}}
+        "fieldConfig": { "defaults": { "unit": "percentunit" } }
       },
       {
         "id": 2,
         "title": "Error Count",
         "type": "timeseries",
-        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 0},
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
         "targets": [
-          {"expr": "sum by (status) (rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval]))", "legendFormat": "{{status}}"}
+          {
+            "expr": "sum by (status) (rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval]))",
+            "legendFormat": "{{status}}"
+          }
         ],
-        "fieldConfig": {"defaults": {"unit": "reqps"}}
+        "fieldConfig": { "defaults": { "unit": "reqps" } }
       },
       {
         "id": 3,
         "title": "Errors by Endpoint",
         "type": "table",
-        "gridPos": {"h": 8, "w": 12, "x": 0, "y": 8},
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
         "targets": [
-          {"expr": "topk(10, sum by (endpoint, status) (rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval])))", "format": "table", "instant": true}
+          {
+            "expr": "topk(10, sum by (endpoint, status) (rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval])))",
+            "format": "table",
+            "instant": true
+          }
         ]
       },
       {
         "id": 4,
         "title": "Error Rate by Endpoint",
         "type": "timeseries",
-        "gridPos": {"h": 8, "w": 12, "x": 12, "y": 8},
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
         "targets": [
-          {"expr": "sum by (endpoint) (rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval])) / sum by (endpoint) (rate(http_requests_total{job=\"$service\"}[$interval]))", "legendFormat": "{{endpoint}}"}
+          {
+            "expr": "sum by (endpoint) (rate(http_requests_total{job=\"$service\",status=~\"5..\"}[$interval])) / sum by (endpoint) (rate(http_requests_total{job=\"$service\"}[$interval]))",
+            "legendFormat": "{{endpoint}}"
+          }
         ],
-        "fieldConfig": {"defaults": {"unit": "percentunit"}}
+        "fieldConfig": { "defaults": { "unit": "percentunit" } }
       }
     ]
   }

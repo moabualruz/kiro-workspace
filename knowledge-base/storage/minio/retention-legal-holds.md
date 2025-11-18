@@ -11,12 +11,14 @@ Retention policies enforce Write-Once-Read-Many (WORM) protection for a specifie
 ### Retention Modes
 
 **1. Governance Mode**
+
 - Users with special permissions can override retention
 - Suitable for operational flexibility
 - Can be shortened or removed with `s3:BypassGovernanceRetention` permission
 - Use case: Internal data retention policies
 
 **2. Compliance Mode**
+
 - No one can override retention, including root user
 - Strictest protection level
 - Cannot be shortened or removed until expiration
@@ -25,6 +27,7 @@ Retention policies enforce Write-Once-Read-Many (WORM) protection for a specifie
 ### Setting Retention Policies
 
 **Bucket-Level Default Retention**:
+
 ```bash
 # Set default 7-year retention in compliance mode
 mc retention set --default COMPLIANCE "7y" myminio/compliance-bucket
@@ -37,6 +40,7 @@ mc retention info myminio/my-bucket
 ```
 
 **Object-Level Retention (Kotlin)**:
+
 ```kotlin
 import software.amazon.awssdk.services.s3.S3Client
 import software.amazon.awssdk.services.s3.model.*
@@ -193,6 +197,7 @@ Legal holds provide indefinite WORM protection independent of retention periods.
 ### Managing Legal Holds
 
 **Set Legal Hold (mc)**:
+
 ```bash
 # Enable legal hold
 mc legalhold set myminio/my-bucket/object.txt
@@ -205,6 +210,7 @@ mc legalhold info myminio/my-bucket/object.txt
 ```
 
 **Legal Hold Management (Kotlin)**:
+
 ```kotlin
 class LegalHoldManager(private val s3Client: S3Client) {
     
@@ -770,21 +776,27 @@ data class TenantRetentionConfig(
 ### Common Issues
 
 **Issue**: Cannot delete object with retention
+
 ```
 Error: Access Denied - Object is under retention
 ```
+
 **Solution**: Wait for retention period to expire or use governance bypass if applicable
 
 **Issue**: Cannot shorten compliance retention
+
 ```
 Error: Cannot shorten compliance mode retention
 ```
+
 **Solution**: Compliance retention can only be extended, never shortened
 
 **Issue**: Legal hold prevents deletion
+
 ```
 Error: Object is under legal hold
 ```
+
 **Solution**: Remove legal hold before attempting deletion
 
 ## References

@@ -18,6 +18,7 @@ Contract testing is a software testing methodology that validates the interactio
 **Best for**: REST APIs, asynchronous messaging, microservices
 
 **Key Features**:
+
 - Consumer-driven approach (consumers define contracts)
 - Generates mock providers for consumer testing
 - Publishes contracts to Pact Broker for provider verification
@@ -25,12 +26,14 @@ Contract testing is a software testing methodology that validates the interactio
 - Language-agnostic (Java, Kotlin, JavaScript, Python, Go, Rust, etc.)
 
 **When to Use**:
+
 - Multiple independent consumer teams
 - Frequent API changes
 - Need for consumer-driven design
 - Distributed teams
 
 **Files**:
+
 - `pact/pact-consumer-rest.kt` - Pact consumer test for REST API
 - `pact/pact-provider-rest.kt` - Pact provider test for REST API
 - `pact/pact-consumer-async.kt` - Pact consumer test for async messaging
@@ -41,6 +44,7 @@ Contract testing is a software testing methodology that validates the interactio
 **Best for**: Spring Boot microservices, provider-driven contracts
 
 **Key Features**:
+
 - Provider-driven approach (providers define contracts)
 - Generates consumer stubs automatically
 - Supports REST, messaging, and gRPC
@@ -48,12 +52,14 @@ Contract testing is a software testing methodology that validates the interactio
 - Contract-as-code in Groovy or YAML
 
 **When to Use**:
+
 - Provider-centric architecture
 - Spring Boot ecosystem
 - Need for automatic stub generation
 - Centralized contract management
 
 **Files**:
+
 - `spring-cloud-contract/rest-contract.groovy` - REST API contract
 - `spring-cloud-contract/rest-provider-test.kt` - Provider test
 - `spring-cloud-contract/messaging-contract.groovy` - Messaging contract
@@ -64,23 +70,27 @@ Contract testing is a software testing methodology that validates the interactio
 **Best for**: GraphQL APIs, schema compatibility testing
 
 **Key Features**:
+
 - Schema-based contract testing
 - Detects breaking changes (removed fields, type changes)
 - Validates query/mutation compatibility
 - Supports schema composition and federation
 
 **Tools**:
+
 - GraphQL Inspector - Schema comparison and validation
 - Apollo Schema Validation - Apollo-specific validation
 - Specmatic - GraphQL contract testing
 
 **When to Use**:
+
 - GraphQL APIs with multiple consumers
 - Need to detect breaking schema changes
 - Schema federation scenarios
 - API versioning and deprecation
 
 **Files**:
+
 - `graphql/graphql-schema-validation.kt` - Schema validation test
 - `graphql/graphql-schema-contract.graphql` - Example schema
 - `graphql/graphql-breaking-changes-test.kt` - Breaking change detection
@@ -90,23 +100,27 @@ Contract testing is a software testing methodology that validates the interactio
 **Best for**: Event-driven architectures, async messaging
 
 **Key Features**:
+
 - Schema Registry integration (Avro, Protobuf, JSON Schema)
 - Message format validation
 - Schema evolution compatibility checking
 - Topic-level contracts
 
 **Tools**:
+
 - Confluent Schema Registry - Schema management and validation
 - Pact for Kafka - Consumer-driven contract testing for Kafka
 - Specmatic - AsyncAPI-based contract testing
 
 **When to Use**:
+
 - Kafka-based event-driven systems
 - Multiple event consumers
 - Need for schema evolution tracking
 - Data contract enforcement
 
 **Files**:
+
 - `kafka/kafka-message-contract.kt` - Kafka message contract test
 - `kafka/kafka-schema-registry-test.kt` - Schema Registry validation
 - `kafka/kafka-avro-schema.avsc` - Example Avro schema
@@ -117,18 +131,21 @@ Contract testing is a software testing methodology that validates the interactio
 **Best for**: Healthcare applications, FHIR API contracts
 
 **Key Features**:
+
 - FHIR resource profile validation
 - Conformance statement verification
 - CapabilityStatement validation
 - Resource-level contracts
 
 **When to Use**:
+
 - Healthcare applications using FHIR
 - Multi-provider FHIR ecosystems
 - SMART on FHIR implementations
 - Interoperability testing
 
 **Files**:
+
 - `fhir/fhir-resource-validation.kt` - FHIR resource validation
 - `fhir/fhir-profile-contract.kt` - FHIR profile contract test
 - `fhir/fhir-capability-statement-test.kt` - CapabilityStatement validation
@@ -218,26 +235,31 @@ jobs:
 ## Best Practices
 
 ### 1. Contract Scope
+
 - **Focus on interactions**: Test only what affects the consumer
 - **Avoid implementation details**: Don't test internal logic
 - **Test behavior**: Verify request/response contracts, not implementation
 
 ### 2. Contract Maintenance
+
 - **Keep contracts simple**: One contract per interaction
 - **Version contracts**: Track contract changes over time
 - **Document contracts**: Explain the business context
 
 ### 3. CI/CD Integration
+
 - **Run early**: Execute contract tests before integration tests
 - **Fail fast**: Catch contract violations immediately
 - **Publish results**: Track contract verification over time
 
 ### 4. Multi-Tenant Considerations
+
 - **Tenant isolation**: Ensure contracts don't leak tenant data
 - **Tenant context**: Include tenant ID in contract definitions
 - **Tenant-specific contracts**: Support per-tenant contract variations
 
 ### 5. Schema Evolution
+
 - **Backward compatibility**: Ensure new schemas work with old consumers
 - **Forward compatibility**: Ensure old schemas work with new consumers
 - **Breaking changes**: Detect and document breaking changes

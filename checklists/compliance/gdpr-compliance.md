@@ -553,11 +553,11 @@ The GDPR is a comprehensive data protection law that came into effect on May 25,
 
 ## Resources
 
-- Official GDPR Text: https://gdpr.eu/
-- European Data Protection Board (EDPB): https://edpb.europa.eu/
-- GDPR Checklist: https://gdpr.eu/checklist/
-- Standard Contractual Clauses: https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en
-- Data Protection Impact Assessment Template: https://edpb.europa.eu/
-- National Supervisory Authorities: https://edpb.europa.eu/about-edpb/about-edpb/members_en
+- Official GDPR Text: <https://gdpr.eu/>
+- European Data Protection Board (EDPB): <https://edpb.europa.eu/>
+- GDPR Checklist: <https://gdpr.eu/checklist/>
+- Standard Contractual Clauses: <https://ec.europa.eu/info/law/law-topic/data-protection/international-dimension-data-protection/standard-contractual-clauses-scc_en>
+- Data Protection Impact Assessment Template: <https://edpb.europa.eu/>
+- National Supervisory Authorities: <https://edpb.europa.eu/about-edpb/about-edpb/members_en>
 
 **Disclaimer**: This checklist provides general guidance and does not constitute legal advice. Consult with qualified GDPR compliance professionals and legal counsel for your specific situation.

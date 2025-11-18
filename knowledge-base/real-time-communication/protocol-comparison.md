@@ -9,6 +9,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **What it is**: Full-duplex communication protocol over TCP, providing persistent bidirectional connection.
 
 **Key Characteristics**:
+
 - Bidirectional communication
 - Persistent connection (stateful)
 - Text or binary frames
@@ -20,6 +21,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **Throughput**: Medium (thousands of concurrent connections per server)
 
 **Use Cases**:
+
 - Real-time chat applications
 - Live notifications
 - Collaborative editing
@@ -27,6 +29,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Multiplayer games
 
 **Pros**:
+
 - Simple to implement
 - Wide browser support
 - Good for bidirectional communication
@@ -34,6 +37,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Mature ecosystem
 
 **Cons**:
+
 - Stateful (scaling challenges)
 - Higher memory per connection
 - Requires sticky sessions
@@ -48,6 +52,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **What it is**: Peer-to-peer communication protocol for audio, video, and arbitrary data.
 
 **Key Characteristics**:
+
 - Peer-to-peer (direct connection)
 - UDP-based (lower latency than TCP)
 - Media optimization (audio/video codecs)
@@ -59,6 +64,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **Throughput**: High (optimized for media streams)
 
 **Use Cases**:
+
 - Video conferencing
 - Audio calls
 - Screen sharing
@@ -66,6 +72,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Live streaming
 
 **Pros**:
+
 - Very low latency
 - Optimized for media
 - Peer-to-peer (no server bottleneck)
@@ -73,6 +80,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Bandwidth efficient
 
 **Cons**:
+
 - Complex setup (signaling, STUN/TURN)
 - Requires signaling server
 - NAT traversal complexity
@@ -88,6 +96,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **What it is**: High-performance RPC framework using HTTP/2 with Protocol Buffers.
 
 **Key Characteristics**:
+
 - Bidirectional streaming
 - HTTP/2 multiplexing
 - Binary protocol (Protocol Buffers)
@@ -99,6 +108,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **Throughput**: Very High (optimized for microservices)
 
 **Use Cases**:
+
 - Microservice communication
 - Real-time data streaming
 - High-frequency trading systems
@@ -106,6 +116,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Internal service communication
 
 **Pros**:
+
 - Extremely fast (binary protocol)
 - Built-in streaming
 - Excellent for microservices
@@ -114,6 +125,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Multiplexing support
 
 **Cons**:
+
 - Requires HTTP/2 support
 - Steeper learning curve
 - Less suitable for browser clients
@@ -129,6 +141,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **What it is**: Lightweight publish-subscribe protocol designed for IoT and mobile.
 
 **Key Characteristics**:
+
 - Publish-subscribe model
 - Lightweight (minimal overhead)
 - QoS levels (0, 1, 2)
@@ -140,6 +153,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **Throughput**: High (millions of messages per second)
 
 **Use Cases**:
+
 - IoT device communication
 - Sensor data collection
 - Mobile push notifications
@@ -147,6 +161,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Industrial monitoring
 
 **Pros**:
+
 - Very lightweight
 - Excellent for IoT
 - Flexible QoS levels
@@ -155,6 +170,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Stateless (easy to scale)
 
 **Cons**:
+
 - Publish-subscribe only (not request-response)
 - Requires broker
 - Less suitable for real-time bidirectional
@@ -170,6 +186,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **What it is**: Unidirectional communication from server to client over HTTP.
 
 **Key Characteristics**:
+
 - Server-to-client only
 - HTTP-based
 - Automatic reconnection
@@ -181,6 +198,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 **Throughput**: Medium (thousands of concurrent connections)
 
 **Use Cases**:
+
 - Live notifications
 - Real-time feeds
 - Stock tickers
@@ -188,6 +206,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Server-side events
 
 **Pros**:
+
 - Very simple to implement
 - Automatic reconnection
 - Works with existing HTTP infrastructure
@@ -196,6 +215,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - Stateless (easy to scale)
 
 **Cons**:
+
 - Unidirectional only
 - Not suitable for bidirectional communication
 - Limited to text data
@@ -227,7 +247,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 
 ## Decision Matrix
 
-### Choose WebSocket if:
+### Choose WebSocket if
 
 - You need bidirectional communication between client and server
 - You're building a chat, notification, or live update system
@@ -235,7 +255,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - You can handle stateful connections
 - Latency is important but not critical
 
-### Choose WebRTC if:
+### Choose WebRTC if
 
 - You need audio/video communication
 - You want peer-to-peer data transfer
@@ -243,7 +263,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - You can manage signaling complexity
 - You're building video conferencing or screen sharing
 
-### Choose gRPC if:
+### Choose gRPC if
 
 - You're building microservice communication
 - You need very high performance
@@ -251,7 +271,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - You want strong typing with Protobuf
 - You're not targeting browsers
 
-### Choose MQTT if:
+### Choose MQTT if
 
 - You're building IoT or sensor systems
 - You need lightweight protocol
@@ -259,7 +279,7 @@ This guide provides a comprehensive comparison of real-time communication protoc
 - You're dealing with unreliable networks
 - You need to scale to millions of devices
 
-### Choose SSE if:
+### Choose SSE if
 
 - You only need server-to-client communication
 - You want simplicity and easy debugging
@@ -456,7 +476,8 @@ High Memory:
 ---
 
 **Last Updated**: November 2025
-**Research Sources**: 
+**Research Sources**:
+
 - WebSocket.org Protocol Comparisons
 - gRPC Official Documentation
 - WebRTC.org Standards

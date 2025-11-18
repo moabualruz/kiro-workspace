@@ -405,6 +405,7 @@ class LatencyTest {
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - Testcontainers Documentation
 - Gatling Load Testing
 - Pact Contract Testing

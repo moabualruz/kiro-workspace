@@ -11,6 +11,7 @@ SMART (Substitutable Medical Applications, Reusable Technologies) on FHIR is an 
 User launches app from within EHR context.
 
 **Flow:**
+
 1. EHR redirects to app with `launch` and `iss` parameters
 2. App discovers authorization endpoints from `iss`
 3. App redirects to authorization endpoint with `launch` parameter
@@ -24,6 +25,7 @@ User launches app from within EHR context.
 User launches app independently.
 
 **Flow:**
+
 1. App discovers authorization endpoints from FHIR server
 2. App redirects to authorization endpoint
 3. User selects patient context (if needed)
@@ -41,6 +43,7 @@ GET /.well-known/smart-configuration
 ```
 
 Response:
+
 ```json
 {
   "authorization_endpoint": "https://auth.example.org/authorize",
@@ -67,15 +70,18 @@ Response:
 `<context>/<resource>.<permission>`
 
 **Context:**
+
 - `patient`: Patient-specific resources
 - `user`: User-specific resources
 - `system`: System-level access (backend services)
 
 **Resource:**
+
 - Specific resource type (e.g., `Patient`, `Observation`)
 - `*` for all resources
 
 **Permission:**
+
 - `read`: Read access
 - `write`: Write access
 - `*`: All permissions

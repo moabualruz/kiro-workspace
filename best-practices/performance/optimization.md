@@ -55,6 +55,7 @@ async function getUsersWithOrders() {
 ### Eager Loading vs Lazy Loading
 
 **Eager Loading**: Load related data upfront
+
 ```typescript
 // TypeORM eager loading
 @Entity()
@@ -65,6 +66,7 @@ class User {
 ```
 
 **Lazy Loading**: Load related data on demand
+
 ```typescript
 // Load only when needed
 const user = await userRepository.findOne(id);
@@ -74,6 +76,7 @@ if (needsOrders) {
 ```
 
 **When to Use**
+
 - Eager loading: When you always need related data
 - Lazy loading: When related data is rarely needed
 - Selective eager loading: Use query-specific includes
@@ -81,6 +84,7 @@ if (needsOrders) {
 ### Query Optimization Techniques
 
 **Use Indexes Effectively**
+
 ```sql
 -- Create indexes on frequently queried columns
 CREATE INDEX idx_users_email ON users(email);
@@ -92,6 +96,7 @@ CREATE INDEX idx_orders_user_status ON orders(user_id, status);
 ```
 
 **Avoid SELECT ***
+
 ```typescript
 // ❌ Bad: Fetches all columns
 const users = await db.query('SELECT * FROM users');
@@ -101,6 +106,7 @@ const users = await db.query('SELECT id, name, email FROM users');
 ```
 
 **Use Query Limits**
+
 ```typescript
 // Always limit query results
 const recentOrders = await db.orders.findAll({
@@ -110,6 +116,7 @@ const recentOrders = await db.orders.findAll({
 ```
 
 **Optimize JOINs**
+
 ```sql
 -- Use INNER JOIN when possible (faster than LEFT JOIN)
 SELECT u.id, u.name, o.total
@@ -124,6 +131,7 @@ WHERE o.status = 'completed';
 ### Query Analysis and Monitoring
 
 **Use EXPLAIN to Analyze Queries**
+
 ```sql
 -- PostgreSQL
 EXPLAIN ANALYZE
@@ -135,6 +143,7 @@ SELECT * FROM orders WHERE user_id = 123;
 ```
 
 **Monitor Slow Queries**
+
 ```typescript
 // Log slow queries
 const slowQueryThreshold = 1000; // 1 second
@@ -153,6 +162,7 @@ db.on('query', (query, duration) => {
 ### Batch Operations
 
 **Batch Inserts**
+
 ```typescript
 // ❌ Bad: Individual inserts
 for (const user of users) {
@@ -164,6 +174,7 @@ await db.users.insertMany(users);
 ```
 
 **Batch Updates**
+
 ```typescript
 // ❌ Bad: Individual updates
 for (const id of userIds) {
@@ -180,6 +191,7 @@ await db.users.updateMany(
 ### Database Connection Pooling
 
 **Connection Pool Configuration**
+
 ```typescript
 // PostgreSQL connection pool
 import { Pool } from 'pg';
@@ -210,6 +222,7 @@ async function queryDatabase(sql: string) {
 ```
 
 **Pool Size Calculation**
+
 ```
 Optimal Pool Size = ((Core Count * 2) + Effective Spindle Count)
 
@@ -218,6 +231,7 @@ For I/O-bound applications: Core Count * 2
 ```
 
 **Monitor Connection Pool**
+
 ```typescript
 // Monitor pool health
 setInterval(() => {
@@ -234,6 +248,7 @@ setInterval(() => {
 ### Cache Levels
 
 **1. Application-Level Cache (In-Memory)**
+
 ```typescript
 // Simple in-memory cache
 class MemoryCache {
@@ -265,6 +280,7 @@ class MemoryCache {
 ```
 
 **2. Distributed Cache (Redis/Memcached)**
+
 ```typescript
 // Redis caching
 import Redis from 'ioredis';
@@ -298,6 +314,7 @@ async function getCachedData<T>(
 ```
 
 **3. CDN Cache (Static Assets)**
+
 - Use CDN for static assets (images, CSS, JS)
 - Set appropriate Cache-Control headers
 - Use versioned URLs for cache busting
@@ -305,6 +322,7 @@ async function getCachedData<T>(
 ### Caching Patterns
 
 **Cache-Aside (Lazy Loading)**
+
 ```typescript
 async function getUser(userId: string): Promise<User> {
   const cacheKey = `user:${userId}`;
@@ -324,6 +342,7 @@ async function getUser(userId: string): Promise<User> {
 ```
 
 **Write-Through Cache**
+
 ```typescript
 async function updateUser(userId: string, data: Partial<User>): Promise<User> {
   // Update database
@@ -338,6 +357,7 @@ async function updateUser(userId: string, data: Partial<User>): Promise<User> {
 ```
 
 **Write-Behind Cache (Write-Back)**
+
 ```typescript
 // Queue writes for batch processing
 const writeQueue = new Queue();
@@ -359,6 +379,7 @@ setInterval(async () => {
 ```
 
 **Cache Invalidation**
+
 ```typescript
 // Invalidate cache on update
 async function updateUser(userId: string, data: Partial<User>): Promise<User> {
@@ -387,12 +408,14 @@ async function invalidateUserCaches(userId: string): Promise<void> {
 ### Cache Best Practices
 
 **Set Appropriate TTL**
+
 - Frequently changing data: 5-15 minutes
 - Moderately changing data: 1-6 hours
 - Rarely changing data: 24 hours+
 - Static data: 7-30 days
 
 **Cache Key Naming**
+
 ```typescript
 // Use consistent, hierarchical naming
 const cacheKeys = {
@@ -404,6 +427,7 @@ const cacheKeys = {
 ```
 
 **Handle Cache Failures Gracefully**
+
 ```typescript
 async function getCachedData<T>(
   key: string,
@@ -431,6 +455,7 @@ async function getCachedData<T>(
 ```
 
 **Avoid Cache Stampede**
+
 ```typescript
 // Use locking to prevent multiple simultaneous fetches
 import { Mutex } from 'async-mutex';
@@ -471,6 +496,7 @@ async function getCachedDataWithLock<T>(
 ### Pagination Strategies
 
 **Offset-Based Pagination**
+
 ```typescript
 // Simple but can be slow for large offsets
 async function getUsers(page: number, limit: number = 20) {
@@ -485,6 +511,7 @@ async function getUsers(page: number, limit: number = 20) {
 ```
 
 **Cursor-Based Pagination (Keyset Pagination)**
+
 ```typescript
 // More efficient for large datasets
 async function getUsersAfter(cursor: string | null, limit: number = 20) {
@@ -510,6 +537,7 @@ async function getUsersAfter(cursor: string | null, limit: number = 20) {
 ```
 
 **Seek Method (Best for Large Datasets)**
+
 ```typescript
 // Most efficient for deep pagination
 async function getUsersSeek(lastId: string | null, lastCreatedAt: Date | null, limit: number = 20) {
@@ -541,6 +569,7 @@ async function getUsersSeek(lastId: string | null, lastCreatedAt: Date | null, l
 ### Pagination Best Practices
 
 **Enforce Maximum Limit**
+
 ```typescript
 const MAX_PAGE_SIZE = 100;
 
@@ -550,6 +579,7 @@ function validatePageSize(limit: number): number {
 ```
 
 **Lazy Load Total Count**
+
 ```typescript
 // Only compute total when explicitly requested
 async function getUsersPaginated(page: number, limit: number, includeTotalCount: boolean = false) {
@@ -570,6 +600,7 @@ async function getUsersPaginated(page: number, limit: number, includeTotalCount:
 ```
 
 **Index for Pagination**
+
 ```sql
 -- Create composite index for efficient pagination
 CREATE INDEX idx_users_created_id ON users(created_at DESC, id DESC);
@@ -578,6 +609,7 @@ CREATE INDEX idx_users_created_id ON users(created_at DESC, id DESC);
 ### Lazy Loading Patterns
 
 **Infinite Scroll**
+
 ```typescript
 // Frontend: Load more as user scrolls
 class InfiniteScroll {
@@ -609,6 +641,7 @@ class InfiniteScroll {
 ```
 
 **Virtual Scrolling**
+
 ```typescript
 // Render only visible items
 class VirtualList {
@@ -640,6 +673,7 @@ class VirtualList {
 ### Async Job Queues
 
 **Job Queue Implementation**
+
 ```typescript
 import Bull from 'bull';
 
@@ -682,6 +716,7 @@ emailQueue.on('failed', (job, err) => {
 ### Background Task Patterns
 
 **Fire and Forget**
+
 ```typescript
 // Don't wait for non-critical operations
 async function createUser(userData: UserData) {
@@ -697,6 +732,7 @@ async function createUser(userData: UserData) {
 ```
 
 **Scheduled Jobs**
+
 ```typescript
 import cron from 'node-cron';
 
@@ -716,6 +752,7 @@ cron.schedule('0 * * * *', async () => {
 ### Thread/Worker Pools
 
 **Worker Pool for CPU-Intensive Tasks**
+
 ```typescript
 import { Worker, isMainThread, parentPort, workerData } from 'worker_threads';
 
@@ -767,6 +804,7 @@ class WorkerPool {
 ### HTTP Connection Pooling
 
 **HTTP Agent Configuration**
+
 ```typescript
 import http from 'http';
 import https from 'https';
@@ -802,6 +840,7 @@ const api = axios.create({
 ### Memory Leak Prevention
 
 **Avoid Memory Leaks**
+
 ```typescript
 // ❌ Bad: Event listener not removed
 class Component {
@@ -832,6 +871,7 @@ class Component {
 ```
 
 **Stream Large Files**
+
 ```typescript
 // ❌ Bad: Load entire file into memory
 async function processLargeFile(filePath: string) {
@@ -856,6 +896,7 @@ async function processLargeFile(filePath: string) {
 ### Garbage Collection Optimization
 
 **Reduce Object Creation**
+
 ```typescript
 // ❌ Bad: Creates new object on every call
 function formatUser(user: User) {
@@ -878,6 +919,7 @@ const userFormatter = {
 ```
 
 **Monitor Memory Usage**
+
 ```typescript
 // Monitor heap usage
 setInterval(() => {
@@ -900,6 +942,7 @@ setInterval(() => {
 ### Response Compression
 
 **Enable Gzip/Brotli Compression**
+
 ```typescript
 import compression from 'compression';
 
@@ -918,6 +961,7 @@ app.use(compression({
 ### Response Optimization
 
 **Minimize Payload Size**
+
 ```typescript
 // ❌ Bad: Return entire object with unnecessary fields
 async function getUser(id: string) {
@@ -940,6 +984,7 @@ async function getUser(id: string, fields?: string[]) {
 ```
 
 **Use ETags for Caching**
+
 ```typescript
 import etag from 'etag';
 
@@ -961,6 +1006,7 @@ app.get('/api/users/:id', async (req, res) => {
 ### Rate Limiting
 
 **Implement Rate Limiting**
+
 ```typescript
 import rateLimit from 'express-rate-limit';
 
@@ -994,6 +1040,7 @@ app.post('/api/auth/login', authLimiter, loginHandler);
 ### Code Splitting
 
 **Dynamic Imports**
+
 ```typescript
 // Lazy load components
 const Dashboard = lazy(() => import('./Dashboard'));
@@ -1014,6 +1061,7 @@ function App() {
 ### Asset Optimization
 
 **Image Optimization**
+
 - Use WebP format with fallbacks
 - Implement lazy loading for images
 - Use responsive images (srcset)
@@ -1033,6 +1081,7 @@ function App() {
 ### Bundle Optimization
 
 **Webpack Configuration**
+
 ```javascript
 module.exports = {
   optimization: {
@@ -1062,6 +1111,7 @@ module.exports = {
 ### Performance Metrics
 
 **Key Metrics to Track**
+
 - Response time (p50, p95, p99)
 - Throughput (requests per second)
 - Error rate
@@ -1071,6 +1121,7 @@ module.exports = {
 - CPU usage
 
 **Application Performance Monitoring**
+
 ```typescript
 import { performance } from 'perf_hooks';
 
@@ -1113,6 +1164,7 @@ const users = await measurePerformance('getUsers', () => db.users.findAll());
 ### Profiling Tools
 
 **Node.js Profiling**
+
 ```bash
 # CPU profiling
 node --prof app.js
@@ -1124,6 +1176,7 @@ node --inspect app.js
 ```
 
 **Database Query Profiling**
+
 ```typescript
 // Log all queries with execution time
 db.on('query', (sql, duration) => {
@@ -1138,6 +1191,7 @@ db.on('query', (sql, duration) => {
 ### Load Testing Tools
 
 **Artillery**
+
 ```yaml
 # load-test.yml
 config:
@@ -1162,6 +1216,7 @@ scenarios:
 ```
 
 **k6**
+
 ```javascript
 import http from 'k6/http';
 import { check, sleep } from 'k6';
@@ -1191,6 +1246,7 @@ export default function () {
 ## Performance Checklist
 
 ### Database
+
 - [ ] Indexes on frequently queried columns
 - [ ] No N+1 queries
 - [ ] Connection pooling configured
@@ -1199,6 +1255,7 @@ export default function () {
 - [ ] Batch operations for bulk updates
 
 ### Caching
+
 - [ ] Redis/Memcached for distributed caching
 - [ ] Appropriate TTL values set
 - [ ] Cache invalidation strategy implemented
@@ -1206,6 +1263,7 @@ export default function () {
 - [ ] CDN for static assets
 
 ### API
+
 - [ ] Response compression enabled
 - [ ] Pagination implemented
 - [ ] Rate limiting configured
@@ -1214,6 +1272,7 @@ export default function () {
 - [ ] API response times monitored
 
 ### Frontend
+
 - [ ] Code splitting implemented
 - [ ] Images optimized and lazy loaded
 - [ ] Bundle size optimized
@@ -1221,6 +1280,7 @@ export default function () {
 - [ ] Critical CSS inlined
 
 ### Infrastructure
+
 - [ ] Horizontal scaling configured
 - [ ] Load balancer in place
 - [ ] Auto-scaling policies defined

@@ -1,22 +1,22 @@
 type Query {
-    users: [User!]!
-    user(id: ID!): User
+  users: [User!]!
+  user(id: ID!): User
 }
 
 type Mutation {
-    createUser(input: CreateUserInput!): User!
+  createUser(input: CreateUserInput!): User!
 }
 
 type User {
-    id: ID!
-    email: String!
-    roles: [String!]!
-    enabled: Boolean!
-    mfaEnabled: Boolean!
+  id: ID!
+  email: String!
+  roles: [String!]!
+  enabled: Boolean!
+  mfaEnabled: Boolean!
 }
 
 input CreateUserInput {
-    email: String!
-    password: String!
-    roles: [String!]
+  email: String!
+  password: String!
+  roles: [String!]
 }

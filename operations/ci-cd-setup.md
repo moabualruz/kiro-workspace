@@ -1534,6 +1534,7 @@ cache:
 ### Dependency Scanning
 
 **Node.js:**
+
 ```yaml
 - name: Run npm audit
   run: npm audit --audit-level=moderate
@@ -1545,6 +1546,7 @@ cache:
 ```
 
 **Python:**
+
 ```yaml
 - name: Run safety check
   run: |
@@ -1558,6 +1560,7 @@ cache:
 ```
 
 **Rust:**
+
 ```yaml
 - name: Run cargo audit
   run: |
@@ -1566,6 +1569,7 @@ cache:
 ```
 
 **Go:**
+
 ```yaml
 - name: Run govulncheck
   run: |
@@ -1656,6 +1660,7 @@ CMD ["nginx", "-g", "daemon off;"]
 ### Docker Image Scanning in CI/CD
 
 **Trivy Scanning:**
+
 ```yaml
 - name: Run Trivy vulnerability scanner
   uses: aquasecurity/trivy-action@master
@@ -1673,6 +1678,7 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 
 **Snyk Container Scanning:**
+
 ```yaml
 - name: Build Docker image
   run: docker build -t myapp:${{ github.sha }} .
@@ -1687,6 +1693,7 @@ CMD ["nginx", "-g", "daemon off;"]
 ```
 
 **Grype Scanning:**
+
 ```yaml
 - name: Run Grype vulnerability scanner
   uses: anchore/scan-action@v3
@@ -2159,24 +2166,28 @@ post {
 ### Common Issues
 
 **Slow builds:**
+
 - Enable caching for dependencies
 - Use parallel execution
 - Optimize Docker layer caching
 - Consider self-hosted runners
 
 **Flaky tests:**
+
 - Increase timeouts
 - Add retry logic
 - Fix non-deterministic tests
 - Use test isolation
 
 **Out of memory:**
+
 - Increase runner resources
 - Optimize build process
 - Split large jobs
 - Clean up artifacts
 
 **Authentication failures:**
+
 - Verify secrets are set correctly
 - Check token expiration
 - Ensure proper permissions
@@ -2210,12 +2221,14 @@ ci-examples/
 ### Monolith Mode for Unit Tests
 
 **Benefits:**
+
 - Faster test execution (single JVM process)
 - Simpler debugging (single log stream)
 - Lower resource usage
 - Easier CI/CD setup
 
 **Configuration:**
+
 ```yaml
 # .github/workflows/unit-tests.yml
 - name: Run unit tests (Monolith Mode)
@@ -2228,12 +2241,14 @@ ci-examples/
 ### Microservices Mode for Integration Tests
 
 **Benefits:**
+
 - Tests production-like deployment
 - Validates inter-service communication
 - Tests Kafka event handling
 - Validates distributed tracing
 
 **Configuration:**
+
 ```yaml
 # .github/workflows/integration-tests.yml
 - name: Run integration tests (Microservices Mode)

@@ -163,6 +163,7 @@ Client responds by resending the query with the full query string, which the ser
 ### Mobile Applications
 
 Mobile clients benefit most from persisted queries due to:
+
 - Limited bandwidth
 - Slower networks
 - Battery constraints
@@ -171,6 +172,7 @@ Mobile clients benefit most from persisted queries due to:
 ### Web Applications
 
 Web applications benefit from:
+
 - HTTP caching with GET requests
 - CDN integration
 - Reduced initial load time
@@ -179,6 +181,7 @@ Web applications benefit from:
 ### Public APIs
 
 Public APIs can use persisted queries to:
+
 - Prevent arbitrary query execution
 - Implement query whitelisting
 - Reduce abuse potential
@@ -187,6 +190,7 @@ Public APIs can use persisted queries to:
 ### Federated Architectures
 
 Federated services can use persisted queries to:
+
 - Coordinate queries across services
 - Reduce inter-service communication
 - Improve federation performance

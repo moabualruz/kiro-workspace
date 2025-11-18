@@ -564,6 +564,7 @@ groups:
 ### Tenant-Specific Alert Routing
 
 **Alertmanager Configuration**:
+
 ```yaml
 route:
   receiver: 'default'
@@ -689,6 +690,7 @@ class TenantUsageTracker(
 ### 1. Always Include Tenant Context
 
 Ensure tenant ID is in:
+
 - Logs (MDC)
 - Metrics (labels)
 - Traces (span attributes)

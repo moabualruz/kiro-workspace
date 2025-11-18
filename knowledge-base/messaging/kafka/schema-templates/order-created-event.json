@@ -19,7 +19,13 @@
         },
         "order": {
           "type": "object",
-          "required": ["orderId", "customerId", "items", "totalAmount", "status"],
+          "required": [
+            "orderId",
+            "customerId",
+            "items",
+            "totalAmount",
+            "status"
+          ],
           "properties": {
             "orderId": {
               "type": "string",
@@ -34,7 +40,12 @@
               "minItems": 1,
               "items": {
                 "type": "object",
-                "required": ["productId", "quantity", "unitPrice", "totalPrice"],
+                "required": [
+                  "productId",
+                  "quantity",
+                  "unitPrice",
+                  "totalPrice"
+                ],
                 "properties": {
                   "productId": {
                     "type": "string",
@@ -94,7 +105,14 @@
             },
             "status": {
               "type": "string",
-              "enum": ["PENDING", "CONFIRMED", "PAID", "SHIPPED", "DELIVERED", "CANCELLED"]
+              "enum": [
+                "PENDING",
+                "CONFIRMED",
+                "PAID",
+                "SHIPPED",
+                "DELIVERED",
+                "CANCELLED"
+              ]
             },
             "shippingAddress": {
               "type": "object",

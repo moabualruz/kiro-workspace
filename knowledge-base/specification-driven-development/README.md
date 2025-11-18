@@ -68,6 +68,7 @@ If you're new to Specification-Driven Development:
 ## Real-World Example
 
 See `specs/workspace-automation-workflows/` for a comprehensive example:
+
 - **requirements.md**: 35 requirements with 100+ acceptance criteria
 - **design.md**: 60+ design sections covering all aspects
 - **tasks.md**: 80+ tasks organized into 13 phases
@@ -78,6 +79,7 @@ See `specs/workspace-automation-workflows/` for a comprehensive example:
 ### Phase 1: Requirements Specification
 
 Create structured requirements using EARS (Easy Approach to Requirements Syntax) patterns and INCOSE quality rules. Each requirement includes:
+
 - User stories describing the business need
 - Acceptance criteria in EARS format
 - Glossary defining all terms
@@ -85,6 +87,7 @@ Create structured requirements using EARS (Easy Approach to Requirements Syntax)
 ### Phase 2: Design Specification
 
 Develop comprehensive technical design addressing all requirements:
+
 - System architecture
 - Component specifications
 - Data models
@@ -94,6 +97,7 @@ Develop comprehensive technical design addressing all requirements:
 ### Phase 3: Implementation Planning
 
 Break down the design into actionable tasks:
+
 - Numbered task hierarchy
 - Research steps for each major task
 - Requirements tracing
@@ -103,18 +107,21 @@ Break down the design into actionable tasks:
 ## Who Should Use This?
 
 ### Individual Developers
+
 - Building complex features
 - Need clear requirements before coding
 - Want to reduce rework
 - Prefer systematic approach
 
 ### Development Teams
+
 - Multiple developers working together
 - Need shared understanding
 - Require traceability
 - Building production systems
 
 ### Organizations
+
 - Compliance requirements
 - Quality standards
 - Documentation needs
@@ -190,6 +197,7 @@ Developed by Rolls-Royce and adopted widely in aerospace and automotive industri
 ### INCOSE (International Council on Systems Engineering)
 
 Provides quality rules for requirements to ensure they are:
+
 - Unambiguous
 - Measurable
 - Testable

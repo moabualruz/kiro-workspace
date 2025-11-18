@@ -7,6 +7,7 @@ Use this checklist to ensure your application implements appropriate encryption 
 Data encryption is a fundamental security control required by most compliance frameworks (HIPAA, GDPR, SOC 2, ISO 27001, PCI DSS, FERPA, etc.). Encryption protects sensitive data from unauthorized access, both when stored and when transmitted over networks.
 
 **Key Concepts**:
+
 - **Encryption at Rest**: Protecting data stored on disk, databases, backups
 - **Encryption in Transit**: Protecting data transmitted over networks
 - **Key Management**: Secure generation, storage, rotation, and destruction of encryption keys
@@ -422,10 +423,10 @@ Data encryption is a fundamental security control required by most compliance fr
 
 ## Resources
 
-- NIST Cryptographic Standards: https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines
-- OWASP Cryptographic Storage Cheat Sheet: https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html
-- SSL Labs: https://www.ssllabs.com/
-- Mozilla SSL Configuration Generator: https://ssl-config.mozilla.org/
+- NIST Cryptographic Standards: <https://csrc.nist.gov/projects/cryptographic-standards-and-guidelines>
+- OWASP Cryptographic Storage Cheat Sheet: <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
+- SSL Labs: <https://www.ssllabs.com/>
+- Mozilla SSL Configuration Generator: <https://ssl-config.mozilla.org/>
 - NIST SP 800-175B: Guideline for Using Cryptographic Standards
 - NIST SP 800-57: Recommendation for Key Management
 

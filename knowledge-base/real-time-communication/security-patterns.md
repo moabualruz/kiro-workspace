@@ -421,6 +421,7 @@ class ValidatedChatController {
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - OWASP WebSocket Security
 - Spring Security Documentation
 - JWT Best Practices

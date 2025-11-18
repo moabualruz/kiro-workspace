@@ -11,12 +11,14 @@ Monolith mode runs all modules in a single JVM process, providing significant be
 **Benefit**: Reduced time from code change to running application
 
 **Monolith Mode**:
+
 - Single JVM startup: 5-10 seconds
 - No container orchestration overhead
 - No service discovery delays
 - Immediate feedback loop
 
 **Microservices Mode**:
+
 - Multiple containers: 30-60 seconds
 - Docker startup overhead
 - Service discovery initialization
@@ -29,12 +31,14 @@ Monolith mode runs all modules in a single JVM process, providing significant be
 **Benefit**: Run on resource-constrained machines
 
 **Monolith Mode**:
+
 - Single JVM: 500MB-1GB
 - Shared libraries and dependencies
 - Efficient memory usage
 - Works on laptops with 8GB RAM
 
 **Microservices Mode**:
+
 - Multiple JVMs: 2-4GB
 - Duplicate libraries per service
 - Container overhead
@@ -47,18 +51,21 @@ Monolith mode runs all modules in a single JVM process, providing significant be
 **Benefit**: Debug entire request flow in single session
 
 **Monolith Mode**:
+
 ```
 Request → Controller → Service → Repository → Database
          ↑ Single debug session, all breakpoints work
 ```
 
 **Microservices Mode**:
+
 ```
 Request → API Gateway → Service 1 → Service 2 → Database
          ↑ Multiple debug sessions, network calls, timeouts
 ```
 
 **Advantages**:
+
 - Single IDE debug session
 - All breakpoints work across modules
 - Step through entire request flow
@@ -66,6 +73,7 @@ Request → API Gateway → Service 1 → Service 2 → Database
 - Inspect shared state easily
 
 **Example**: Debugging a user creation flow
+
 ```kotlin
 // Monolith mode: Single debug session
 @PostMapping("/users")
@@ -101,12 +109,14 @@ fun logUserCreation(@RequestBody event: UserCreatedEvent) {
 **Benefit**: Instant inter-service communication
 
 **Monolith Mode**:
+
 - In-process method calls: <1ms
 - Spring Events: <1ms
 - No network overhead
 - No timeout issues
 
 **Microservices Mode**:
+
 - REST calls: 10-100ms
 - Kafka messages: 10-50ms
 - Network latency: 5-20ms
@@ -119,6 +129,7 @@ fun logUserCreation(@RequestBody event: UserCreatedEvent) {
 **Benefit**: Easy request tracing without log aggregation
 
 **Monolith Mode**:
+
 ```
 [2024-11-16 10:30:45] INFO  [correlation-id: abc123] UserController - Creating user
 [2024-11-16 10:30:45] INFO  [correlation-id: abc123] UserService - Validating user
@@ -127,6 +138,7 @@ fun logUserCreation(@RequestBody event: UserCreatedEvent) {
 ```
 
 **Microservices Mode**:
+
 ```
 Service 1 logs:
 [2024-11-16 10:30:45] INFO  [correlation-id: abc123] UserController - Creating user
@@ -140,6 +152,7 @@ Service 3 logs (separate):
 ```
 
 **Advantages**:
+
 - No log aggregation needed
 - Follow request flow in single terminal
 - Easier to spot issues
@@ -150,6 +163,7 @@ Service 3 logs (separate):
 **Benefit**: Debug event-driven flows without distributed tracing
 
 **Monolith Mode**:
+
 ```kotlin
 // Spring Events - same JVM
 @EventListener
@@ -166,6 +180,7 @@ fun onUserCreated(event: UserCreatedEvent) {
 ```
 
 **Microservices Mode**:
+
 ```kotlin
 // Kafka - distributed
 @KafkaListener(topics = ["user-events"])
@@ -181,12 +196,14 @@ fun onUserCreated(event: UserCreatedEvent) {
 **Benefit**: Quick feedback loop during development
 
 **Monolith Mode**:
+
 - Unit tests: 30 seconds
 - Component tests: 1 minute
 - Integration tests: 2-3 minutes
 - Total: ~4 minutes
 
 **Microservices Mode**:
+
 - Unit tests: 30 seconds
 - Component tests: 5-10 minutes (start services)
 - Integration tests: 10-15 minutes (full system)
@@ -199,6 +216,7 @@ fun onUserCreated(event: UserCreatedEvent) {
 **Benefit**: Simpler data management during development
 
 **Monolith Mode**:
+
 ```
 Single database with service-specific schemas
 - Easy to inspect data
@@ -208,6 +226,7 @@ Single database with service-specific schemas
 ```
 
 **Microservices Mode**:
+
 ```
 Separate databases per service
 - Data synchronization challenges
@@ -221,12 +240,14 @@ Separate databases per service
 **Benefit**: Develop without Docker Desktop
 
 **Monolith Mode**:
+
 - No Docker Desktop required
 - No container startup overhead
 - No volume mounting issues
 - Works on any machine
 
 **Microservices Mode**:
+
 - Docker Desktop required
 - Container startup overhead
 - Volume mounting performance issues
@@ -237,12 +258,14 @@ Separate databases per service
 **Benefit**: New developers get productive faster
 
 **Monolith Mode**:
+
 - Clone repo
 - Run `./gradlew bootRun`
 - Application starts in 5-10 seconds
 - Ready to develop
 
 **Microservices Mode**:
+
 - Clone repo
 - Install Docker Desktop
 - Run `docker-compose up`
@@ -257,6 +280,7 @@ Separate databases per service
 **Scenario**: User creation is failing silently
 
 **Monolith Mode**:
+
 1. Set breakpoint in UserController
 2. Set breakpoint in UserService
 3. Set breakpoint in UserRepository
@@ -266,6 +290,7 @@ Separate databases per service
 7. Identify issue in 2-3 minutes
 
 **Microservices Mode**:
+
 1. Set breakpoint in UserService
 2. Run UserService in debug mode
 3. Make request to API Gateway
@@ -282,6 +307,7 @@ Separate databases per service
 **Scenario**: User creation is slow
 
 **Monolith Mode**:
+
 1. Add timing logs to each layer
 2. Run application
 3. Make request
@@ -289,6 +315,7 @@ Separate databases per service
 5. Identify slow layer in 1-2 minutes
 
 **Microservices Mode**:
+
 1. Add timing logs to each service
 2. Run all services
 3. Make request
@@ -301,6 +328,7 @@ Separate databases per service
 **Scenario**: Verify user creation triggers audit logging
 
 **Monolith Mode**:
+
 ```kotlin
 @Test
 fun testUserCreationTriggersAudit() {
@@ -313,6 +341,7 @@ fun testUserCreationTriggersAudit() {
 ```
 
 **Microservices Mode**:
+
 ```kotlin
 @Test
 fun testUserCreationTriggersAudit() {
@@ -352,6 +381,7 @@ dependencies {
 ```
 
 **Benefits**:
+
 - Automatic restart on file changes
 - Live reload for static resources
 - Faster feedback loop
@@ -405,11 +435,13 @@ class UserServiceIntegrationTest {
 When you're ready to test microservices mode:
 
 1. **Add microservices mode configuration**
+
    ```yaml
    spring.profiles.active=microservices
    ```
 
 2. **Start services separately**
+
    ```bash
    # Terminal 1
    ./gradlew :modules:identity:bootRun
@@ -419,11 +451,13 @@ When you're ready to test microservices mode:
    ```
 
 3. **Use Docker Compose**
+
    ```bash
    docker-compose -f docker-compose.microservices.yml up
    ```
 
 4. **Run integration tests**
+
    ```bash
    ./gradlew integrationTest
    ```

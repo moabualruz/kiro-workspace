@@ -457,11 +457,13 @@ spring:
 ### IDE Configuration
 
 **IntelliJ IDEA:**
+
 1. Run → Edit Configurations
 2. Add VM options: `-Dspring.profiles.active=local`
 3. Or set environment variable: `SPRING_PROFILES_ACTIVE=local`
 
 **VS Code:**
+
 ```json
 {
   "launch": {

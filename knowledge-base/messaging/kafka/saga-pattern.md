@@ -7,12 +7,14 @@ The Saga pattern manages distributed transactions across multiple services by br
 ## Saga Types
 
 ### Choreography-Based Saga
+
 - Services react to events from other services
 - No central coordinator
 - Loosely coupled
 - Harder to track and debug
 
 ### Orchestration-Based Saga
+
 - Central orchestrator coordinates the saga
 - Explicit workflow definition
 - Easier to track and debug

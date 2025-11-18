@@ -413,7 +413,7 @@ void main() {
 
 ### WalletConnect Connection Issues
 
-1. **Ensure Project ID is valid**: Get from https://cloud.walletconnect.com
+1. **Ensure Project ID is valid**: Get from <https://cloud.walletconnect.com>
 2. **Check RPC URL**: Verify RPC endpoint is accessible
 3. **Verify Chain ID**: Ensure chain ID matches your network
 

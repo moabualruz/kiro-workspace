@@ -9,6 +9,7 @@ This guide covers WebRTC implementation patterns for peer-to-peer audio/video co
 WebRTC (Web Real-Time Communication) is a peer-to-peer protocol for audio, video, and arbitrary data transmission. It uses UDP for low-latency communication and includes built-in NAT traversal.
 
 **Key Characteristics**:
+
 - Peer-to-peer communication (direct connection)
 - UDP-based (lower latency than TCP)
 - Media optimization (audio/video codecs)
@@ -643,6 +644,7 @@ class RtcStatsMonitor {
 
 **Last Updated**: November 2025
 **Research Sources**:
+
 - WebRTC.org Official Documentation
 - Mediasoup Documentation
 - LiveKit Architecture Guide

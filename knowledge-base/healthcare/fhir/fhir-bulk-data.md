@@ -31,6 +31,7 @@ Authorization: Bearer {access_token}
 ```
 
 Response:
+
 ```http
 HTTP/1.1 202 Accepted
 Content-Location: https://fhir.example.org/bulkstatus/job123
@@ -44,6 +45,7 @@ Authorization: Bearer {access_token}
 ```
 
 In-progress response:
+
 ```http
 HTTP/1.1 202 Accepted
 X-Progress: 50% complete
@@ -51,6 +53,7 @@ Retry-After: 120
 ```
 
 Completed response:
+
 ```http
 HTTP/1.1 200 OK
 Content-Type: application/json
@@ -83,6 +86,7 @@ Authorization: Bearer {access_token}
 ```
 
 Response (NDJSON format):
+
 ```
 {"resourceType":"Patient","id":"1","name":[{"family":"Smith","given":["John"]}]}
 {"resourceType":"Patient","id":"2","name":[{"family":"Jones","given":["Jane"]}]}

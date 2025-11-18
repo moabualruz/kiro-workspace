@@ -84,16 +84,19 @@ spring:
 ### 5. Run the Application
 
 **Option 1: Using Maven**
+
 ```bash
 ./mvnw spring-boot:run
 ```
 
 **Option 2: Using Docker Compose**
+
 ```bash
 docker-compose up
 ```
 
 This starts:
+
 - Application on port 8080
 - PostgreSQL on port 5432
 
@@ -102,12 +105,14 @@ This starts:
 ### Domain Layer
 
 **Entities** (`domain/model/entity/`):
+
 - Contain business logic and validation
 - Have unique identifiers (value objects)
 - Immutable (use builder pattern for modifications)
 - No framework annotations
 
 Example: `Task.java`
+
 ```java
 public class Task {
     private final TaskId id;
@@ -118,12 +123,14 @@ public class Task {
 ```
 
 **Value Objects** (`domain/model/valueobject/`):
+
 - Immutable objects defined by their values
 - No identity
 - Validation in constructor
 - Examples: `TaskId`, `TaskTitle`, `TaskDescription`
 
 **Ports** (`domain/port/`):
+
 - Interfaces defining contracts
 - Repository interfaces (output ports)
 - No implementations in domain layer
@@ -131,6 +138,7 @@ public class Task {
 ### Application Layer
 
 **Use Cases** (`application/usecase/`):
+
 - Implement business workflows
 - Orchestrate domain logic
 - Transaction boundaries (`@Transactional`)
@@ -138,6 +146,7 @@ public class Task {
 - Return DTOs, not domain entities
 
 Example: `CreateTaskUseCase.java`
+
 ```java
 @Service
 public class CreateTaskUseCase {
@@ -150,11 +159,13 @@ public class CreateTaskUseCase {
 ```
 
 **Commands** (`application/command/`):
+
 - Immutable command objects (Java records)
 - Represent write operations
 - Validated before execution
 
 **DTOs** (`application/dto/`):
+
 - Data Transfer Objects
 - Used to transfer data between layers
 - Prevent exposing domain entities
@@ -162,15 +173,18 @@ public class CreateTaskUseCase {
 ### Infrastructure Layer
 
 **JPA Entities** (`infrastructure/persistence/entity/`):
+
 - Separate from domain entities
 - JPA/Hibernate annotations
 - Mutable for ORM requirements
 
 **Mappers** (`infrastructure/persistence/mapper/`):
+
 - Convert between domain and JPA entities
 - Keep domain pure
 
 **Repository Adapters** (`infrastructure/persistence/repository/`):
+
 - Implement domain repository ports
 - Use Spring Data JPA
 - Handle persistence concerns
@@ -178,6 +192,7 @@ public class CreateTaskUseCase {
 ### Interfaces Layer
 
 **REST Controllers** (`interfaces/rest/`):
+
 - Handle HTTP requests
 - Validate input
 - Call use cases
@@ -185,6 +200,7 @@ public class CreateTaskUseCase {
 - Exception handling
 
 Example: `TaskController.java`
+
 ```java
 @RestController
 @RequestMapping("/api/tasks")
@@ -249,16 +265,19 @@ DELETE http://localhost:8080/api/tasks/{id}
 The boilerplate includes:
 
 **Unit Tests** (`domain/model/entity/`, `domain/model/valueobject/`):
+
 - Test business logic in isolation
 - No external dependencies
 - Fast execution
 
 **Integration Tests** (`infrastructure/persistence/repository/`):
+
 - Test repository implementations
 - Use H2 in-memory database
 - `@DataJpaTest` annotation
 
 Example:
+
 ```java
 @DataJpaTest
 @Import({JpaTaskRepositoryAdapter.class, TaskMapper.class})
@@ -273,6 +292,7 @@ class JpaTaskRepositoryAdapterTest {
 ### Dependency Rule
 
 Dependencies point inward:
+
 - **Domain** has no dependencies on other layers
 - **Application** depends only on domain
 - **Infrastructure** and **Interfaces** depend on application and domain
@@ -329,6 +349,7 @@ docker-compose up
 ```
 
 This starts:
+
 - Application on port 8080
 - PostgreSQL on port 5432
 
@@ -352,6 +373,7 @@ Located in `src/main/resources/application.yml`:
 ### Environment-Specific Configuration
 
 Create additional profiles:
+
 - `application-dev.yml` for development
 - `application-prod.yml` for production
 

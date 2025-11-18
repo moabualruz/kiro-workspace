@@ -19,18 +19,21 @@ CQRS separates read and write operations into distinct models:
 CQRS-Lite is a simplified approach that provides the benefits of CQRS without full event sourcing:
 
 **Characteristics:**
+
 - Separate command and query models in the same database
 - Simpler than full CQRS with event sourcing
 - Suitable for most applications
 - Lower complexity and operational overhead
 
 **When to Use CQRS-Lite:**
+
 - Different read and write performance requirements
 - Complex queries that don't map well to write models
 - Need to optimize reads independently from writes
 - Want CQRS benefits without event sourcing complexity
 
 **When to Avoid:**
+
 - Simple CRUD applications
 - Tight coupling between reads and writes is acceptable
 - Team lacks experience with CQRS patterns
@@ -38,6 +41,7 @@ CQRS-Lite is a simplified approach that provides the benefits of CQRS without fu
 ### Command/Query Separation
 
 **Commands:**
+
 - Represent user intent (CreateOrder, UpdateProfile)
 - Validate business rules
 - Modify state
@@ -45,6 +49,7 @@ CQRS-Lite is a simplified approach that provides the benefits of CQRS without fu
 - Should be idempotent when possible
 
 **Queries:**
+
 - Retrieve data without side effects
 - Can be cached aggressively
 - Optimized for specific use cases
@@ -216,17 +221,20 @@ Event sourcing stores the state of an entity as a sequence of events rather than
 ### Core Concepts
 
 **Event Store:**
+
 - Append-only log of events
 - Source of truth for entity state
 - Enables time travel and audit trails
 - Events are immutable
 
 **Event Replay:**
+
 - Reconstruct entity state by replaying events
 - Build projections for different views
 - Recover from failures
 
 **Snapshots:**
+
 - Periodic state captures to optimize replay
 - Trade-off between storage and performance
 - Useful for entities with many events
@@ -234,6 +242,7 @@ Event sourcing stores the state of an entity as a sequence of events rather than
 ### When to Use Event Sourcing
 
 **Good Fit:**
+
 - Audit requirements are critical
 - Need to analyze historical data
 - Complex business logic with state transitions
@@ -241,6 +250,7 @@ Event sourcing stores the state of an entity as a sequence of events rather than
 - Event-driven architecture already in place
 
 **Poor Fit:**
+
 - Simple CRUD operations
 - No audit or history requirements
 - Team lacks event sourcing experience
@@ -310,6 +320,7 @@ Understanding the distinction between domain and integration events is crucial f
 **Purpose:** Communicate changes within a bounded context
 
 **Characteristics:**
+
 - Internal to a service/bounded context
 - Rich domain language
 - Can contain domain objects
@@ -317,6 +328,7 @@ Understanding the distinction between domain and integration events is crucial f
 - Not published to external systems
 
 **Use Cases:**
+
 - Trigger side effects within the same service
 - Maintain consistency within a bounded context
 - Implement domain logic reactions
@@ -348,6 +360,7 @@ class SendOrderConfirmationHandler {
 **Purpose:** Communicate changes across bounded contexts/services
 
 **Characteristics:**
+
 - Published to external systems via message broker
 - Simple DTOs (no domain objects)
 - Versioned for backward compatibility
@@ -355,6 +368,7 @@ class SendOrderConfirmationHandler {
 - Published after transaction commits (outbox pattern)
 
 **Use Cases:**
+
 - Notify other services of changes
 - Trigger workflows across services
 - Maintain eventual consistency
@@ -479,6 +493,7 @@ Event buses facilitate communication between components in event-driven architec
 **Use Case:** Domain events within a single service
 
 **Characteristics:**
+
 - Fast, low latency
 - No external dependencies
 - Lost on service restart
@@ -518,6 +533,7 @@ await eventBus.publish('OrderCreated', new OrderCreatedEvent(orderId));
 **Use Case:** Integration events across services
 
 **Characteristics:**
+
 - Durable, persistent
 - Supports multiple consumers
 - Decouples producers and consumers
@@ -659,12 +675,14 @@ Sagas manage distributed transactions across multiple services by coordinating a
 **Approach:** Services react to events and publish new events, creating a chain of reactions.
 
 **Characteristics:**
+
 - Decentralized coordination
 - Services are loosely coupled
 - No single point of failure
 - Harder to understand and debug
 
 **When to Use:**
+
 - Simple workflows with few steps
 - Services are highly autonomous
 - Prefer loose coupling over centralized control
@@ -751,12 +769,14 @@ class InventoryService {
 **Approach:** A central orchestrator coordinates the saga by sending commands to services and handling responses.
 
 **Characteristics:**
+
 - Centralized coordination
 - Easier to understand and debug
 - Single point of failure (orchestrator)
 - Tighter coupling to orchestrator
 
 **When to Use:**
+
 - Complex workflows with many steps
 - Need visibility into saga state
 - Prefer centralized control over loose coupling

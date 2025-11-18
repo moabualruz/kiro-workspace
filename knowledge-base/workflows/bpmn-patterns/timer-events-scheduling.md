@@ -371,6 +371,7 @@ enum class DeadlineAction {
 ## Common Patterns
 
 ### Reminder Pattern
+
 ```
 [User Task] ──┬─→ [Complete]
               │
@@ -378,6 +379,7 @@ enum class DeadlineAction {
 ```
 
 ### Timeout with Escalation
+
 ```
 [User Task] ──┬─→ [Complete]
               │
@@ -385,11 +387,13 @@ enum class DeadlineAction {
 ```
 
 ### Scheduled Batch Processing
+
 ```
 [Timer Start: Daily 2 AM] ─→ [Fetch Records] ─→ [Process Batch] ─→ [Send Report]
 ```
 
 ### Delayed Notification
+
 ```
 [Order Placed] ─→ [Wait 7 Days] ─→ [Send Review Request]
 ```

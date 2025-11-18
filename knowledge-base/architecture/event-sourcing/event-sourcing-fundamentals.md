@@ -99,6 +99,7 @@ Events are projected into read models optimized for queries.
 ### 1. Immutability
 
 Events are immutable. Once created, they cannot be changed. This ensures:
+
 - Complete audit trail
 - Ability to replay history
 - Temporal queries
@@ -139,6 +140,7 @@ data class Update(val id: String, val changes: Map<String, Any>)
 ### Event Content
 
 Events should contain:
+
 - **Aggregate ID**: Identifies which aggregate the event belongs to
 - **Event ID**: Unique identifier for the event
 - **Timestamp**: When the event occurred
