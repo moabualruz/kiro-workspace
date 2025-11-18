@@ -1,6 +1,6 @@
 ---
 source: src/build/report.rs
-assertion_line: 922
+assertion_line: 946
 expression: html
 ---
 <!DOCTYPE html>

@@ -1,6 +1,6 @@
 ---
 source: src/build/report.rs
-assertion_line: 872
+assertion_line: 892
 expression: json_value
 ---
 {
