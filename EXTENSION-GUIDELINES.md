@@ -1,419 +1,481 @@
 # Extension Guidelines
 
+This document provides guidelines for developing, validating, and distributing extensions for the workspace automation system.
+
+## Table of Contents
+
+1. [Overview](#overview)
+2. [Extension Types](#extension-types)
+3. [Extension Development](#extension-development)
+4. [Extension Validation](#extension-validation)
+5. [Extension Distribution](#extension-distribution)
+6. [Extension Lifecycle](#extension-lifecycle)
+7. [Best Practices](#best-practices)
+
 ## Overview
 
-This document provides guidelines for safely extending the workspace without introducing breaking changes or conflicts. Extensions include new boilerplates, templates, documentation, and features.
+### What Are Extensions?
 
-## Core Principles
+Extensions are custom components that enhance workspace capabilities beyond the core system. They allow teams to:
 
-1. **Backward Compatibility**: Extensions must not break existing functionality
-2. **Isolation**: Extensions should be self-contained and not affect other areas
-3. **Consistency**: Extensions should follow workspace conventions
-4. **Documentation**: Extensions must be well-documented
-5. **Testing**: Extensions must be tested and verified
-6. **Discoverability**: Extensions must be discoverable and easy to find
+- Create custom code generators for domain-specific patterns
+- Implement custom validators for project-specific rules
+- Develop custom templates for specialized use cases
+- Build custom pipelines for complex workflows
+- Create custom learning analyzers for workspace improvement
 
-## Types of Extensions
+### Extension Philosophy
 
-### Type 1: New Boilerplates
+Extensions follow these principles:
 
-**Purpose**: Project templates for new frameworks or domains
+- **Composability**: Extensions work seamlessly with core system
+- **Isolation**: Extensions don't interfere with other extensions
+- **Security**: Extensions are sandboxed and validated
+- **Governance**: Extensions respect workspace rules
+- **Discoverability**: Extensions are easy to find and understand
 
-**Guidelines**:
-- [ ] Follow modular monolith architecture (if applicable)
-- [ ] Include comprehensive README
-- [ ] Include example features
-- [ ] Include tests
-- [ ] Include Docker support
-- [ ] Document architecture decisions
-- [ ] Provide migration path to microservices (if applicable)
-- [ ] Use latest stable framework versions
-- [ ] Include security best practices
-- [ ] Include observability integration
+### When to Build an Extension
 
-**Naming Convention**:
-```
-boilerplates/[language]-[framework]-[optional-domain]/
-Examples:
-- boilerplates/kotlin-spring-boot-enterprise/
-- boilerplates/flutter-melos-monorepo/
-- boilerplates/python-fastapi-healthcare/
-```
+Build an extension when you need to:
 
-**Checklist**:
-```markdown
-## New Boilerplate Checklist
+- Implement domain-specific code generation
+- Enforce project-specific validation rules
+- Create specialized templates for your tech stack
+- Automate custom workflows
+- Analyze workspace patterns for improvement
 
-- [ ] Project structure follows conventions
-- [ ] README is comprehensive
-- [ ] Code follows style guide
-- [ ] Tests pass and cover core functionality
-- [ ] Documentation is complete
-- [ ] No hardcoded credentials
-- [ ] Dependencies are up-to-date
-- [ ] Docker/deployment config included
-- [ ] Examples demonstrate key features
-- [ ] Architecture decisions documented
-- [ ] Security best practices implemented
-- [ ] Observability integrated
-```
+Don't build an extension if you can:
 
-### Type 2: New Knowledge Base Articles
+- Use existing templates or boilerplates
+- Configure workspace rules
+- Use steering files for AI guidance
+- Modify project metadata
 
-**Purpose**: Technical documentation and guides
+## Extension Types
 
-**Guidelines**:
-- [ ] Clear, well-structured Markdown
-- [ ] Code examples in relevant languages
-- [ ] Links to authoritative sources
-- [ ] Practical, actionable content
-- [ ] Tested examples (if applicable)
-- [ ] Related articles linked
-- [ ] No duplication of existing content
-- [ ] Consistent with existing documentation style
+### 1. Custom Generators
 
-**Naming Convention**:
-```
-knowledge-base/[category]/[topic].md
-Examples:
-- knowledge-base/architecture/multi-tenancy.md
-- knowledge-base/databases/postgresql-multi-tenant.md
-- knowledge-base/healthcare/fhir-fundamentals.md
+**Purpose**: Generate code for domain-specific patterns
+
+**Examples**:
+- GraphQL schema generator for specific domain models
+- REST API generator for specific architecture
+- Database migration generator for specific ORM
+- Configuration generator for specific framework
+
+**Interface**:
+```rust
+pub trait CustomGenerator {
+    fn name(&self) -> &str;
+    fn description(&self) -> &str;
+    fn generate(&self, context: GenerationContext) -> Result<GeneratedCode>;
+    fn validate(&self, code: &str) -> Result<ValidationResult>;
+}
 ```
 
-**Checklist**:
-```markdown
-## New Knowledge Base Article Checklist
+**Constraints**:
+- Must respect workspace rules
+- Must validate output before returning
+- Must handle errors gracefully
+- Must be deterministic and reproducible
 
-- [ ] Article is well-organized
-- [ ] Code examples are correct
-- [ ] Links to sources included
-- [ ] Content is practical
-- [ ] Markdown formatting is consistent
-- [ ] No typos or errors
-- [ ] Examples follow conventions
-- [ ] Related articles linked
-- [ ] No duplication of existing content
+### 2. Custom Validators
+
+**Purpose**: Validate generated code against project-specific rules
+
+**Examples**:
+- Domain-specific naming convention validator
+- Architecture pattern validator
+- Security constraint validator
+- Performance requirement validator
+
+**Interface**:
+```rust
+pub trait CustomValidator {
+    fn name(&self) -> &str;
+    fn description(&self) -> &str;
+    fn validate(&self, code: &str, context: ValidationContext) -> Result<ValidationResult>;
+}
 ```
 
-### Type 3: New Templates
+**Constraints**:
+- Must provide clear error messages
+- Must suggest corrections when possible
+- Must be fast (< 1 second for typical files)
+- Must not modify code
 
-**Purpose**: Reusable code templates
+### 3. Custom Templates
 
-**Guidelines**:
-- [ ] Clear purpose and use case
-- [ ] Well-commented code
-- [ ] README explaining usage
-- [ ] Example output or result
-- [ ] Customization instructions
-- [ ] No hardcoded values (use placeholders)
-- [ ] Follows workspace conventions
-- [ ] Tested and verified
+**Purpose**: Provide specialized code templates for specific use cases
 
-**Naming Convention**:
-```
-templates/[category]/[template-name]/
-Examples:
-- templates/domain/events/
-- templates/infrastructure/kafka/
-- templates/workflows/approval-workflow/
-```
+**Examples**:
+- Microservice template for specific framework
+- React component template for specific design system
+- Database schema template for specific ORM
+- API endpoint template for specific architecture
 
-**Checklist**:
-```markdown
-## New Template Checklist
+**Format**: Markdown with embedded code blocks and placeholders
 
-- [ ] Template has clear purpose
-- [ ] Code is well-commented
-- [ ] README explains usage
-- [ ] Example output provided
-- [ ] Customization instructions included
-- [ ] Follows conventions
-- [ ] No hardcoded values
-- [ ] Tested and verified
-```
+**Constraints**:
+- Must follow template syntax
+- Must include documentation
+- Must be versioned
+- Must be tested with sample projects
 
-### Type 4: New Best Practices
+### 4. Custom Pipelines
 
-**Purpose**: Guidelines and patterns
+**Purpose**: Automate complex multi-step workflows
 
-**Guidelines**:
-- [ ] Practical, actionable advice
-- [ ] Real-world examples
-- [ ] Trade-offs and considerations
-- [ ] Links to authoritative sources
-- [ ] Common pitfalls and solutions
-- [ ] Consistent with existing practices
-- [ ] No duplication of existing content
+**Examples**:
+- Multi-service deployment pipeline
+- Cross-project consistency enforcement pipeline
+- Automated testing and validation pipeline
+- Documentation generation pipeline
 
-**Naming Convention**:
-```
-best-practices/[category]/[topic].md
-Examples:
-- best-practices/api-design/semantic-versioning.md
-- best-practices/white-labeling/runtime-theme-configuration.md
+**Interface**:
+```rust
+pub trait CustomPipeline {
+    fn name(&self) -> &str;
+    fn description(&self) -> &str;
+    fn execute(&self, context: PipelineContext) -> Result<PipelineResult>;
+}
 ```
 
-**Checklist**:
-```markdown
-## New Best Practice Checklist
+**Constraints**:
+- Must be idempotent (safe to run multiple times)
+- Must handle failures gracefully
+- Must provide progress feedback
+- Must be reversible or include rollback
 
-- [ ] Advice is practical and actionable
-- [ ] Real-world examples included
-- [ ] Trade-offs discussed
-- [ ] Sources linked
-- [ ] Common pitfalls covered
-- [ ] Consistent with existing practices
-- [ ] No duplication
+### 5. Custom Learning Analyzers
+
+**Purpose**: Analyze workspace patterns for improvement suggestions
+
+**Examples**:
+- Naming convention analyzer
+- Architecture pattern analyzer
+- Code duplication analyzer
+- Template usage analyzer
+
+**Interface**:
+```rust
+pub trait CustomAnalyzer {
+    fn name(&self) -> &str;
+    fn description(&self) -> &str;
+    fn analyze(&self, context: AnalysisContext) -> Result<AnalysisResult>;
+}
 ```
 
-### Type 5: New Checklists
+**Constraints**:
+- Must not access sensitive data
+- Must respect privacy boundaries
+- Must provide actionable insights
+- Must include confidence scores
 
-**Purpose**: Quality and compliance checklists
+## Extension Development
 
-**Guidelines**:
-- [ ] Clear, actionable items
-- [ ] Organized by category
-- [ ] Links to detailed guides
-- [ ] Examples and templates
-- [ ] Verification procedures
-- [ ] Consistent with existing checklists
+### Extension SDK
 
-**Naming Convention**:
+The Extension SDK provides:
+
+- **Interfaces**: Traits for each extension type
+- **Utilities**: Common functions for file handling, validation, etc.
+- **Testing Framework**: Tools for testing extensions
+- **Documentation**: API documentation and examples
+
+### Development Workflow
+
+1. **Setup**: Create extension project using SDK template
+2. **Implement**: Implement extension interface
+3. **Test**: Write tests for extension functionality
+4. **Document**: Document extension usage and API
+5. **Validate**: Run validation checks
+6. **Submit**: Submit for review and approval
+
+### Extension Project Structure
+
 ```
-checklists/[category]/[checklist-name].md
-Examples:
-- checklists/compliance/hipaa-compliance.md
-- checklists/deployment-preparation.md
+my-extension/
+├── Cargo.toml                 # Extension metadata
+├── src/
+│   ├── lib.rs               # Extension implementation
+│   ├── generator.rs         # Generator implementation (if applicable)
+│   └── tests/               # Tests
+├── examples/                # Usage examples
+├── docs/
+│   ├── README.md           # Extension documentation
+│   ├── API.md              # API documentation
+│   └── EXAMPLES.md         # Usage examples
+├── tests/                  # Integration tests
+└── EXTENSION.yaml          # Extension manifest
 ```
 
-**Checklist**:
-```markdown
-## New Checklist Checklist
+### Extension Manifest
 
-- [ ] Items are clear and actionable
-- [ ] Well-organized by category
-- [ ] Links to guides included
-- [ ] Examples provided
-- [ ] Verification procedures clear
-- [ ] Consistent with existing checklists
+Each extension includes a manifest file:
+
+```yaml
+name: "my-extension"
+version: "1.0.0"
+description: "Description of what the extension does"
+author: "Your Name"
+license: "MIT"
+
+type: "generator|validator|template|pipeline|analyzer"
+
+compatibility:
+  workspace_version: ">=1.0.0"
+  rust_version: ">=1.70.0"
+
+dependencies:
+  - name: "dependency-name"
+    version: ">=1.0.0"
+
+permissions:
+  - "read_projects"
+  - "read_metadata"
+  - "write_generated_code"
+
+documentation:
+  readme: "docs/README.md"
+  api: "docs/API.md"
+  examples: "docs/EXAMPLES.md"
+
+security:
+  sandbox: true
+  network_access: false
+  file_system_access: "read_only"
 ```
 
-## Safety Guidelines
+### Development Best Practices
 
-### Avoiding Breaking Changes
-
-**Do**:
-- Add new files and directories
-- Add new sections to existing documents
-- Add new properties to configuration (with defaults)
-- Add new optional features
-- Deprecate before removing
-
-**Don't**:
-- Remove existing files or directories
-- Remove existing sections from documents
-- Remove required configuration properties
-- Change existing behavior
-- Remove features without deprecation
-
-### Avoiding Conflicts
-
-**Do**:
-- Use unique, descriptive names
-- Follow naming conventions
-- Check for existing similar content
-- Link to related content
-- Organize logically
-
-**Don't**:
-- Use generic names that might conflict
-- Duplicate existing content
-- Create conflicting patterns
-- Ignore existing organization
-- Create isolated content
-
-### Ensuring Consistency
-
-**Do**:
-- Follow workspace conventions
-- Use consistent formatting
-- Follow style guides
-- Use consistent terminology
-- Link to related content
-
-**Don't**:
-- Introduce new conventions
-- Use inconsistent formatting
-- Ignore style guides
-- Use inconsistent terminology
-- Create isolated content
+1. **Start Simple**: Begin with minimal functionality
+2. **Test Thoroughly**: Write comprehensive tests
+3. **Document Well**: Include examples and API docs
+4. **Handle Errors**: Provide clear error messages
+5. **Performance**: Optimize for speed
+6. **Security**: Follow security guidelines
+7. **Compatibility**: Test with multiple workspace versions
 
 ## Extension Validation
 
-### Pre-Submission Checklist
+### Validation Checklist
 
-Before submitting an extension:
+Before submitting an extension, verify:
 
-1. **Completeness**
-   - [ ] All required files included
-   - [ ] Documentation complete
-   - [ ] Examples working
-   - [ ] Tests passing
+- [ ] **Functionality**: Extension works as documented
+- [ ] **Testing**: All tests pass
+- [ ] **Documentation**: Complete and clear
+- [ ] **Security**: No unauthorized access
+- [ ] **Performance**: Completes within time limits
+- [ ] **Compatibility**: Works with supported versions
+- [ ] **Governance**: Respects workspace rules
+- [ ] **Licensing**: Compatible with workspace license
 
-2. **Quality**
-   - [ ] Code follows style guide
-   - [ ] Documentation is clear
-   - [ ] No typos or errors
-   - [ ] Consistent formatting
+### Validation Process
 
-3. **Compatibility**
-   - [ ] No breaking changes
-   - [ ] Works with supported versions
-   - [ ] No conflicts with existing content
-   - [ ] Backward compatible
+1. **Automated Checks**:
+   - Security scanning for vulnerabilities
+   - Performance testing for speed
+   - Compatibility testing with supported versions
+   - Documentation review for completeness
 
-4. **Conventions**
-   - [ ] Follows naming conventions
-   - [ ] Follows directory structure
-   - [ ] Follows documentation style
-   - [ ] Follows code style
+2. **Manual Review**:
+   - Code review for quality and best practices
+   - Architecture review for design patterns
+   - Security review for potential issues
+   - Governance review for rule compliance
 
-### Review Process
+3. **Testing**:
+   - Unit tests pass
+   - Integration tests pass
+   - Sample project tests pass
+   - Edge case tests pass
 
-Extensions go through review:
+### Validation Timeline
 
-1. **Automated Checks**
-   - Linting and formatting
-   - Link validation
-   - Spell checking
+- **Automated Checks**: 1 hour
+- **Manual Review**: 2-3 days
+- **Testing**: 1-2 days
+- **Total**: 3-5 days
 
-2. **Maintainer Review**
-   - Completeness check
-   - Quality assessment
-   - Compatibility verification
-   - Convention compliance
+## Extension Distribution
 
-3. **Community Feedback**
-   - Open for comments
-   - Feedback incorporated
-   - Revisions made
+### Extension Categories
 
-4. **Approval**
-   - Merged into workspace
-   - Announced to community
+**Official Extensions**
+- Maintained by workspace team
+- Guaranteed compatibility
+- Full support and updates
+- Included in default installation
 
-## Extension Maintenance
+**Verified Extensions**
+- Community-contributed
+- Reviewed and approved
+- Limited support
+- Available in extension registry
 
-### Keeping Extensions Current
+**Experimental Extensions**
+- Early-stage extensions
+- May have breaking changes
+- Community support
+- Available in experimental registry
 
-**Monthly**:
-- Review for errors
-- Update examples if needed
-- Fix documentation issues
+### Extension Registry
 
-**Quarterly**:
-- Review framework versions
-- Update for new versions
-- Expand documentation
+Extensions are distributed through registries:
 
-**Annually**:
-- Comprehensive review
-- Update best practices
-- Refresh examples
-- Plan enhancements
+**Official Registry**
+- URL: `https://extensions.workspace.local/official`
+- Contains official extensions
+- Automatically updated
 
-### Deprecating Extensions
+**Community Registry**
+- URL: `https://extensions.workspace.local/community`
+- Contains verified community extensions
+- Peer-reviewed
 
-If an extension becomes obsolete:
+**Experimental Registry**
+- URL: `https://extensions.workspace.local/experimental`
+- Contains experimental extensions
+- Use at your own risk
 
-1. **Announcement** (MINOR release)
-   - Mark as deprecated
-   - Provide migration path
-   - Set sunset date (minimum 6 months)
+### Installation
 
-2. **Transition Period** (2-3 MINOR releases)
-   - Keep available
-   - Provide migration guides
-   - Gather feedback
+Install extensions using the CLI:
 
-3. **Removal** (MAJOR release)
-   - Archive materials
-   - Document in BREAKING-CHANGES.md
-   - Provide final migration guide
+```bash
+# Install from official registry
+wst extension install my-extension
 
-## Extension Examples
+# Install from community registry
+wst extension install community/my-extension
 
-### Example 1: New Boilerplate
+# Install from experimental registry
+wst extension install experimental/my-extension
 
-**Name**: `kotlin-spring-boot-healthcare`
-
-**Structure**:
-```
-boilerplates/kotlin-spring-boot-healthcare/
-├── README.md
-├── ARCHITECTURE.md
-├── src/
-│   ├── main/kotlin/com/example/healthcare/
-│   │   ├── domain/
-│   │   ├── application/
-│   │   ├── infrastructure/
-│   │   └── interfaces/
-│   └── test/
-├── build.gradle.kts
-├── docker-compose.yml
-└── docs/
+# Install from local path
+wst extension install ./my-extension
 ```
 
-**Key Features**:
-- FHIR resource models
-- HL7 v2 integration
-- HIPAA compliance
-- Patient data security
-- Audit logging
+### Publishing
 
-### Example 2: New Knowledge Base Article
+To publish an extension:
 
-**Name**: `knowledge-base/healthcare/fhir-fundamentals.md`
+1. **Prepare**: Ensure extension meets validation checklist
+2. **Submit**: Submit extension to registry
+3. **Review**: Extension is reviewed by maintainers
+4. **Approve**: Extension is approved and published
+5. **Announce**: Extension is announced to community
 
-**Sections**:
-- FHIR Overview
-- Resource Models
-- RESTful API Patterns
-- Search Parameters
-- Code Examples
-- References
+## Extension Lifecycle
 
-### Example 3: New Template
+### Version Management
 
-**Name**: `templates/healthcare/fhir-patient/`
+Extensions use semantic versioning:
 
-**Contents**:
-- Patient resource template
-- Validation examples
-- Search examples
-- Integration examples
+- **MAJOR**: Breaking changes (e.g., API changes)
+- **MINOR**: New features (backward compatible)
+- **PATCH**: Bug fixes
 
-## Getting Help
+### Deprecation Process
 
-### Questions About Extensions
+When deprecating an extension:
 
-1. Review this guide
-2. Check existing extensions
-3. Create an issue with questions
-4. Contact maintainers
+1. **Announce**: Announce deprecation with timeline
+2. **Migrate**: Provide migration path to replacement
+3. **Support**: Continue supporting for grace period
+4. **Remove**: Remove from registry after grace period
 
-### Feedback on Extensions
+### Update Process
 
-- Create issues for improvements
-- Suggest enhancements
-- Share use cases
-- Contribute improvements
+To update an extension:
 
-## References
+1. **Develop**: Develop and test changes
+2. **Document**: Document changes in changelog
+3. **Submit**: Submit new version for review
+4. **Review**: Extension is reviewed
+5. **Approve**: New version is approved
+6. **Publish**: New version is published
+7. **Notify**: Users are notified of update
 
-- [CONTRIBUTING.md](./CONTRIBUTING.md) - Contribution guidelines
-- [GOVERNANCE.md](./GOVERNANCE.md) - Governance model
-- [BREAKING-CHANGES.md](./BREAKING-CHANGES.md) - Breaking change policy
-- [DOMAIN-ONBOARDING.md](./DOMAIN-ONBOARDING.md) - Domain onboarding
-- [Style Guides](./style-guides/) - Language-specific guidelines
+## Best Practices
+
+### Code Quality
+
+- Follow Rust best practices and idioms
+- Use meaningful variable and function names
+- Include inline documentation
+- Write comprehensive tests
+- Handle errors gracefully
+
+### Performance
+
+- Optimize for speed
+- Avoid unnecessary allocations
+- Cache results when appropriate
+- Profile and benchmark
+- Document performance characteristics
+
+### Security
+
+- Validate all inputs
+- Avoid unsafe code
+- Don't access sensitive data
+- Respect sandbox boundaries
+- Follow principle of least privilege
+
+### Documentation
+
+- Include README with overview
+- Document all public APIs
+- Provide usage examples
+- Include troubleshooting guide
+- Keep documentation updated
+
+### Testing
+
+- Write unit tests for all functions
+- Write integration tests for workflows
+- Test error cases
+- Test edge cases
+- Test with sample projects
+
+### Compatibility
+
+- Support multiple workspace versions
+- Test with different configurations
+- Document compatibility matrix
+- Provide migration guides
+- Maintain backward compatibility
+
+## Support and Resources
+
+### Getting Help
+
+- **Documentation**: See docs/ directory in extension SDK
+- **Examples**: See examples/ directory in extension SDK
+- **Community**: Ask in workspace community channels
+- **Issues**: Report issues in extension repository
+
+### Extension SDK Resources
+
+- **API Documentation**: https://docs.workspace.local/extension-sdk
+- **Examples**: https://github.com/workspace/extension-examples
+- **Templates**: https://github.com/workspace/extension-templates
+- **Community**: https://community.workspace.local/extensions
+
+### Feedback and Contributions
+
+We welcome feedback and contributions:
+
+- **Report Issues**: Use GitHub issues
+- **Suggest Features**: Use GitHub discussions
+- **Contribute**: Submit pull requests
+- **Share**: Share your extensions with community
+
+---
+
+**Last Updated**: 2024-01-01
+**Version**: 1.0.0
+**Maintained By**: Workspace Architects

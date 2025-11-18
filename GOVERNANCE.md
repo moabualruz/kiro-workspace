@@ -1,484 +1,373 @@
-# Workspace Governance Model
+# Workspace Governance
 
-## Overview
+This document defines the governance framework for the workspace, including roles, responsibilities, rules, and enforcement mechanisms.
 
-This document defines the governance structure, roles, responsibilities, and decision-making processes for the workspace.
+## Table of Contents
 
-## Governance Principles
+1. [Purpose and Principles](#purpose-and-principles)
+2. [Governance Structure](#governance-structure)
+3. [Roles and Responsibilities](#roles-and-responsibilities)
+4. [Workspace Rules](#workspace-rules)
+5. [Rule Enforcement](#rule-enforcement)
+6. [Conflict Resolution](#conflict-resolution)
+7. [Change Management](#change-management)
+8. [Compliance and Auditing](#compliance-and-auditing)
 
-1. **Transparency**: All decisions and processes are documented and accessible
-2. **Inclusivity**: All contributors are welcome and valued
-3. **Meritocracy**: Decisions based on technical merit and community input
-4. **Sustainability**: Processes designed for long-term maintenance
-5. **Pragmatism**: Balance between ideals and practical constraints
+## Purpose and Principles
 
-## Organizational Structure
+### Purpose
 
-### Roles
+The workspace governance framework ensures:
 
-#### Maintainers
+- **Consistency**: All projects follow consistent patterns and standards
+- **Quality**: Generated code meets quality standards and best practices
+- **Compliance**: All projects meet regulatory and security requirements
+- **Sustainability**: Workspace remains maintainable and evolvable
+- **Transparency**: All decisions and changes are documented and auditable
 
-**Responsibilities**:
-- Review and merge pull requests
-- Manage releases and versioning
-- Maintain project roadmap
-- Enforce quality standards
-- Resolve conflicts and disputes
-- Mentor contributors
+### Core Principles
 
-**Qualifications**:
-- Deep understanding of workspace architecture
-- Consistent high-quality contributions
-- Demonstrated commitment to project
-- Good communication skills
+The workspace operates on five core governance principles:
 
-**Privileges**:
-- Merge pull requests
-- Create releases
-- Manage issues and discussions
-- Assign labels and milestones
-- Manage repository settings
+1. **Responsibility**: Clear ownership and accountability for all decisions
+2. **Accountability**: All actions are traceable and auditable
+3. **Awareness**: All stakeholders understand rules and expectations
+4. **Impartiality**: Rules apply consistently across all projects
+5. **Transparency**: All governance decisions are documented and communicated
 
-**Term**: Indefinite, subject to performance review
+## Governance Structure
 
-#### Core Contributors
+### Governance Hierarchy
 
-**Responsibilities**:
-- Contribute significant features or documentation
-- Review pull requests
-- Help with issue triage
-- Mentor new contributors
-- Participate in design discussions
+```
+Workspace Level
+├── Workspace Rules (apply to all projects)
+├── Steering Rules (guide AI behavior)
+└── Compliance Requirements (regulatory and security)
 
-**Qualifications**:
-- Multiple high-quality contributions
-- Understanding of workspace conventions
-- Active participation in community
+Product Level (for grouped projects)
+├── Product Rules (apply to product suite)
+├── Shared Resources (SDKs, schemas, logic)
+└── Product Governance (product-specific policies)
 
-**Privileges**:
-- Request reviews on PRs
-- Participate in design discussions
-- Help with issue triage
-- Mentor new contributors
-
-**Term**: Indefinite, based on continued participation
-
-#### Contributors
-
-**Responsibilities**:
-- Submit pull requests
-- Report issues
-- Participate in discussions
-- Follow contribution guidelines
-
-**Qualifications**:
-- Willingness to follow guidelines
-- Respectful communication
-
-**Privileges**:
-- Submit pull requests
-- Create issues
-- Participate in discussions
-
-#### Community Members
-
-**Responsibilities**:
-- Use the workspace
-- Provide feedback
-- Report issues
-- Participate in discussions
-
-**Privileges**:
-- Use all workspace resources
-- Create issues
-- Participate in discussions
-
-### Role Transitions
-
-#### Becoming a Core Contributor
-
-1. **Demonstrate Commitment**
-   - 5+ high-quality contributions
-   - Consistent participation over 3+ months
-   - Understanding of workspace conventions
-
-2. **Nomination**
-   - Existing maintainer nominates contributor
-   - Nomination includes rationale
-   - Community feedback period (1 week)
-
-3. **Approval**
-   - Majority vote by maintainers
-   - Contributor accepts role
-
-#### Becoming a Maintainer
-
-1. **Demonstrate Leadership**
-   - 10+ high-quality contributions
-   - Active participation for 6+ months
-   - Mentored other contributors
-   - Participated in design decisions
-
-2. **Nomination**
-   - Existing maintainer nominates contributor
-   - Nomination includes rationale
-   - Community feedback period (2 weeks)
-
-3. **Approval**
-   - Unanimous vote by maintainers
-   - Contributor accepts role
-
-#### Stepping Down
-
-Contributors can step down at any time:
-
-1. **Notification**
-   - Inform maintainers
-   - Provide notice period (2 weeks recommended)
-
-2. **Transition**
-   - Document knowledge
-   - Help find replacement
-   - Ensure continuity
-
-#### Removal
-
-Contributors may be removed for:
-
-- Violation of code of conduct
-- Consistent failure to follow guidelines
-- Inactivity (6+ months without contribution)
-- Conflict of interest
-
-**Process**:
-1. Discussion with contributor
-2. Opportunity to respond
-3. Maintainer vote
-4. Notification and transition
-
-## Decision-Making Process
-
-### Decision Types
-
-#### Type 1: Routine Decisions (Low Impact)
-
-**Examples**:
-- Bug fixes
-- Documentation updates
-- Minor improvements
-- Dependency updates
-
-**Process**:
-1. Contributor submits PR
-2. Reviewer approves
-3. Merge
-
-**Timeline**: 1-3 days
-
-#### Type 2: Feature Decisions (Medium Impact)
-
-**Examples**:
-- New boilerplate
-- New knowledge base section
-- New template
-- Significant enhancement
-
-**Process**:
-1. Create issue or discussion
-2. Community feedback (1 week)
-3. Design review by maintainers
-4. Implementation
-5. Code review
-6. Merge
-
-**Timeline**: 2-4 weeks
-
-#### Type 3: Strategic Decisions (High Impact)
-
-**Examples**:
-- Major version release
-- Breaking changes
-- Architectural changes
-- Governance changes
-- Roadmap updates
-
-**Process**:
-1. Create RFC (Request for Comments)
-2. Community discussion (2 weeks)
-3. Maintainer deliberation
-4. Decision announcement
-5. Implementation
-
-**Timeline**: 4-8 weeks
-
-### Voting Process
-
-#### Voting Eligibility
-
-- Maintainers: Full voting rights
-- Core contributors: Advisory vote (considered but not binding)
-- Contributors: Can participate in discussion
-
-#### Voting Rules
-
-- **Simple Majority**: 50% + 1 of maintainers
-- **Supermajority**: 2/3 of maintainers (for strategic decisions)
-- **Unanimous**: All maintainers (for governance changes)
-
-#### Voting Timeline
-
-- **Announcement**: Clear voting period (minimum 1 week)
-- **Discussion**: Time for questions and debate
-- **Voting**: Recorded votes
-- **Result**: Announced with rationale
-
-### Conflict Resolution
-
-#### Level 1: Discussion
-
-- Parties discuss issue directly
-- Try to reach consensus
-- Document discussion
-
-#### Level 2: Mediation
-
-- Core contributor mediates
-- Facilitates discussion
-- Proposes compromise
-
-#### Level 3: Arbitration
-
-- Maintainers review issue
-- Hear both sides
-- Make binding decision
-- Document decision
-
-#### Level 4: Escalation
-
-- If unresolved, escalate to project lead
-- Final decision made
-- Documented in governance record
-
-## Roadmap and Planning
-
-### Roadmap Development
-
-1. **Community Input** (Ongoing)
-   - Issues and discussions
-   - Feature requests
-   - User feedback
-
-2. **Planning** (Quarterly)
-   - Maintainers review input
-   - Prioritize features
-   - Estimate effort
-   - Create roadmap
-
-3. **Communication** (Quarterly)
-   - Publish roadmap
-   - Explain priorities
-   - Invite feedback
-
-### Roadmap Format
-
-```markdown
-## Workspace Roadmap
-
-### Q4 2024 (Oct-Dec)
-- [ ] Feature 1 (Priority: High)
-- [ ] Feature 2 (Priority: Medium)
-- [ ] Bug fixes and improvements
-
-### Q1 2025 (Jan-Mar)
-- [ ] Feature 3 (Priority: High)
-- [ ] Feature 4 (Priority: Low)
-
-### Future (Planned)
-- [ ] Major feature (Priority: High)
-- [ ] Long-term initiative
+Project Level
+├── Project Configuration (metadata, architecture)
+├── Project Rules (project-specific overrides)
+└── Project Compliance (project-specific requirements)
 ```
 
-### Roadmap Changes
+### Rule Precedence
 
-- Roadmap can be adjusted based on community feedback
-- Major changes require discussion
-- Changes documented with rationale
+When rules conflict, the following precedence applies:
 
-## Release Management
+1. **Workspace Rules** (highest priority) - Apply to all projects
+2. **Product Rules** - Apply to grouped projects
+3. **Project Rules** - Apply to individual projects
+4. **Steering Rules** - Guide AI behavior
+5. **Best Practices** (lowest priority) - General recommendations
 
-### Release Process
+## Roles and Responsibilities
 
-1. **Planning** (1 month before)
-   - Identify features for release
-   - Set release date
-   - Create release branch
+### Administrator
 
-2. **Development** (3 weeks)
-   - Implement features
-   - Code review
-   - Testing
+**Responsibilities:**
+- Define and maintain workspace rules
+- Manage user roles and permissions
+- Approve major workspace changes
+- Oversee compliance and governance
+- Manage workspace lifecycle and versioning
 
-3. **Stabilization** (1 week)
-   - Bug fixes only
-   - Final testing
-   - Documentation
+**Permissions:**
+- Create and modify workspace rules
+- Approve all significant changes
+- Manage user access and roles
+- Configure workspace settings
+- Archive or deprecate projects
 
-4. **Release** (Release day)
-   - Tag release
-   - Create release notes
-   - Publish announcement
+### Architect
 
-5. **Post-Release** (Ongoing)
-   - Monitor for issues
-   - Patch critical bugs
-   - Gather feedback
+**Responsibilities:**
+- Design system architecture
+- Enforce architectural consistency
+- Review and approve architectural decisions
+- Maintain templates and boilerplates
+- Ensure compliance with architectural standards
 
-### Release Cadence
+**Permissions:**
+- Create and modify templates and boilerplates
+- Approve architectural decisions
+- Enforce consistency across projects
+- Review and approve code generation
+- Modify product-level rules
 
-- **PATCH releases**: As needed (weekly or more)
-- **MINOR releases**: Monthly
-- **MAJOR releases**: Annually or as needed
+### Developer
 
-### Release Criteria
+**Responsibilities:**
+- Create and maintain projects
+- Follow workspace rules and standards
+- Request approvals for significant changes
+- Contribute to templates and boilerplates
+- Maintain project documentation
 
-Before releasing:
+**Permissions:**
+- Create new projects
+- Add entities and features
+- Generate code
+- Request approvals
+- Contribute to workspace resources
 
-- [ ] All tests pass
-- [ ] Code review complete
-- [ ] Documentation updated
-- [ ] CHANGELOG.md updated
-- [ ] No known critical issues
-- [ ] Performance acceptable
-- [ ] Security review complete
+### Reviewer
 
-## Communication
+**Responsibilities:**
+- Review generated code
+- Validate compliance with rules
+- Suggest improvements
+- Approve code changes
+- Maintain code quality
 
-### Communication Channels
+**Permissions:**
+- Review generated code
+- Approve code changes
+- Suggest improvements
+- Access audit trails
+- View workspace metrics
 
-1. **GitHub Issues**: Bug reports and feature requests
-2. **GitHub Discussions**: Questions and ideas
-3. **Pull Requests**: Code review and discussion
-4. **CHANGELOG.md**: Release notes and changes
-5. **Documentation**: Guides and best practices
+## Workspace Rules
 
-### Communication Standards
+### Rule Categories
 
-- **Respectful**: Professional and courteous
-- **Clear**: Concise and well-organized
-- **Timely**: Respond within reasonable timeframe
-- **Transparent**: Explain decisions and rationale
-- **Inclusive**: Welcome diverse perspectives
+#### 1. Project Isolation Rules
 
-### Response Time Expectations
+- **Rule 1.1**: Each project under `/projects/` is completely independent by default
+- **Rule 1.2**: No cross-project dependencies without explicit approval
+- **Rule 1.3**: Shared resources only created when explicitly requested
+- **Rule 1.4**: Project grouping does not automatically enable sharing
 
-- **Critical Issues**: 24 hours
-- **Bug Reports**: 3-5 business days
-- **Feature Requests**: 1 week
-- **General Questions**: 1 week
+#### 2. Metadata Rules
 
-## Transparency and Accountability
+- **Rule 2.1**: All projects must have complete metadata
+- **Rule 2.2**: Metadata must be updated atomically with code changes
+- **Rule 2.3**: Metadata changes must include timestamp and rationale
+- **Rule 2.4**: Metadata versions must be tracked and auditable
 
-### Public Records
+#### 3. Code Generation Rules
 
-Maintained in repository:
+- **Rule 3.1**: All code generation must be deterministic and reproducible
+- **Rule 3.2**: Generated code must pass validation before acceptance
+- **Rule 3.3**: Code generation must respect workspace rules and constraints
+- **Rule 3.4**: Local LLM mode only runs after static generation completes
 
-- CHANGELOG.md - Version history
-- GOVERNANCE.md - This document
-- CONTRIBUTING.md - Contribution guidelines
-- Issues and discussions - Public record
-- Pull requests - Code review history
+#### 4. Approval Rules
 
-### Decision Documentation
+- **Rule 4.1**: Significant changes require explicit approval
+- **Rule 4.2**: Approvals must be documented in audit trail
+- **Rule 4.3**: Approval workflows are customizable per project type
+- **Rule 4.4**: Multi-stage approvals supported for complex changes
 
-All significant decisions documented:
+#### 5. Compliance Rules
 
-- **What**: Decision made
-- **Why**: Rationale
-- **Who**: Decision makers
-- **When**: Date decided
-- **Impact**: Affected areas
+- **Rule 5.1**: All projects must meet declared compliance requirements
+- **Rule 5.2**: Security constraints must be enforced during generation
+- **Rule 5.3**: Compliance violations block generation
+- **Rule 5.4**: Compliance status must be tracked and reported
 
-### Accountability
+#### 6. Documentation Rules
 
-- Maintainers accountable to community
-- Decisions subject to review
-- Feedback mechanisms available
-- Regular governance review
+- **Rule 6.1**: All projects must have complete documentation
+- **Rule 6.2**: Generated code must include inline documentation
+- **Rule 6.3**: Architecture decisions must be documented
+- **Rule 6.4**: Changes must be documented in changelog
 
-## Governance Review
+#### 7. Testing Rules
 
-### Annual Review
+- **Rule 7.1**: All generated code must include tests
+- **Rule 7.2**: Tests must pass before code acceptance
+- **Rule 7.3**: Test coverage must meet minimum thresholds
+- **Rule 7.4**: Integration tests required for APIs and integrations
 
-Once per year:
+### Rule Enforcement Levels
 
-1. **Review Process**
-   - Assess governance effectiveness
-   - Gather community feedback
-   - Identify improvements
+Rules are enforced at different levels:
 
-2. **Community Input** (2 weeks)
-   - Open discussion
-   - Collect suggestions
-   - Vote on changes
+- **STRICT**: Violations block operations (e.g., compliance violations)
+- **REQUIRED**: Violations require approval to proceed (e.g., architectural changes)
+- **RECOMMENDED**: Violations generate warnings (e.g., best practices)
+- **INFORMATIONAL**: Violations are logged but don't block operations (e.g., metrics)
 
-3. **Updates** (As needed)
-   - Update governance document
-   - Communicate changes
-   - Implement improvements
+## Rule Enforcement
 
-### Governance Changes
+### Enforcement Process
 
-Changes to governance require:
+1. **Detection**: Validation engine detects rule violations
+2. **Classification**: Violation classified by severity and type
+3. **Reporting**: Violation reported to developer with remediation steps
+4. **Resolution**: Developer fixes violation or requests override
+5. **Approval**: Override approved by appropriate role
+6. **Logging**: Violation and resolution logged in audit trail
 
-- **Proposal**: Clear description of change
-- **Discussion**: 2-week community discussion
-- **Voting**: Unanimous maintainer vote
-- **Documentation**: Update GOVERNANCE.md
-- **Communication**: Announce to community
+### Automatic Enforcement
 
-## Code of Conduct
+The following rules are automatically enforced:
 
-### Expected Behavior
+- Project isolation (no cross-project contamination)
+- Metadata atomicity (all-or-nothing updates)
+- Code generation validation (syntax, schema, rules)
+- Compliance requirements (security, regulatory)
+- Approval requirements (significant changes)
 
-- Be respectful and inclusive
-- Welcome diverse perspectives
-- Provide constructive feedback
-- Acknowledge mistakes
-- Focus on what's best for community
+### Manual Enforcement
 
-### Unacceptable Behavior
+The following rules require manual review:
 
-- Harassment or discrimination
-- Disrespectful or hostile communication
-- Deliberate disruption
-- Violation of privacy
-- Illegal activity
+- Architectural consistency (requires architect review)
+- Code quality (requires reviewer approval)
+- Documentation completeness (requires developer verification)
+- Best practices (requires developer judgment)
 
-### Enforcement
+## Conflict Resolution
 
-1. **Report**: Contact maintainers
-2. **Investigation**: Maintainers review
-3. **Action**: Appropriate response
-4. **Appeal**: Process for appeal
+### Conflict Types
 
-## Appendix: Current Maintainers
+**Rule Conflicts**: When two rules contradict each other
 
-[To be filled in with actual maintainers]
+**Assumption Conflicts**: When implicit assumptions conflict with explicit rules
 
-- [Maintainer Name] - [Role/Focus Area]
-- [Maintainer Name] - [Role/Focus Area]
+**Priority Conflicts**: When rules at different precedence levels conflict
 
-## Appendix: Decision History
+**Stakeholder Conflicts**: When different roles have conflicting requirements
 
-[To be filled in with significant decisions]
+### Conflict Resolution Process
 
-| Date | Decision | Outcome | Rationale |
-|------|----------|---------|-----------|
-| [Date] | [Decision] | [Outcome] | [Rationale] |
+1. **Identify Conflict**: Determine which rules/assumptions conflict
+2. **Analyze Impact**: Assess impact of each option
+3. **Apply Precedence**: Use rule precedence hierarchy
+4. **Require Approval**: If unresolvable, require human decision
+5. **Document**: Log conflict and resolution in audit trail
+6. **Update**: Clarify rules to prevent future conflicts
 
-## References
+### Escalation Path
 
-- [CONTRIBUTING.md](./CONTRIBUTING.md) - Contribution guidelines
-- [WORKSPACE-VERSIONING.md](./WORKSPACE-VERSIONING.md) - Versioning strategy
-- [BREAKING-CHANGES.md](./BREAKING-CHANGES.md) - Breaking change policy
-- [Open Source Guides](https://opensource.guide/) - General governance resources
+- **Level 1**: Developer and Reviewer resolve
+- **Level 2**: Architect reviews and decides
+- **Level 3**: Administrator makes final decision
+
+## Change Management
+
+### Change Types
+
+**Minor Changes**: Clarifications, documentation updates, non-breaking improvements
+
+**Patch Changes**: Bug fixes, edge case handling, performance improvements
+
+**Major Changes**: Behavior changes, new constraints, breaking changes
+
+### Change Process
+
+1. **Proposal**: Change is proposed with documentation and rationale
+2. **Review**: Appropriate roles review the change
+3. **Approval**: Required approvals are obtained
+4. **Implementation**: Change is applied
+5. **Validation**: Change is validated with sample projects
+6. **Documentation**: Change is documented in changelog
+7. **Notification**: Users are notified of change
+
+### Change Documentation
+
+All changes must include:
+
+- **What Changed**: Clear description of the change
+- **Why**: Rationale and business justification
+- **Impact**: Affected projects and components
+- **Migration**: Steps for existing projects to adopt change
+- **Rollback**: Plan for rolling back if issues occur
+
+### Change Approval Requirements
+
+| Change Type | Approver | Timeline |
+|-------------|----------|----------|
+| Minor | Developer | Immediate |
+| Patch | Reviewer | 1 day |
+| Major | Architect + Admin | 3 days |
+| Breaking | Admin + Architect + Affected Developers | 5 days |
+
+## Compliance and Auditing
+
+### Audit Trail
+
+All significant operations are logged in the audit trail:
+
+- Project creation and modification
+- Code generation and validation
+- Approval decisions
+- Rule violations and resolutions
+- Metadata changes
+- User actions
+
+### Audit Trail Contents
+
+Each audit entry includes:
+
+- **Timestamp**: When the action occurred
+- **Actor**: Who performed the action
+- **Action**: What action was performed
+- **Resource**: What was affected
+- **Result**: Success or failure
+- **Details**: Additional context and rationale
+
+### Compliance Verification
+
+Regular compliance verification ensures:
+
+- All projects meet declared compliance requirements
+- All rules are being enforced consistently
+- All changes are properly documented
+- All approvals are properly obtained
+- Audit trail is complete and accurate
+
+### Compliance Reporting
+
+Compliance reports include:
+
+- **Status**: Overall compliance status
+- **Violations**: Any detected violations
+- **Trends**: Compliance trends over time
+- **Recommendations**: Suggested improvements
+- **Audit Trail**: Summary of recent changes
+
+## Governance Evolution
+
+### Rule Evolution Process
+
+1. **Proposal**: New rule or change is proposed
+2. **Feedback**: Stakeholders provide feedback
+3. **Refinement**: Rule is refined based on feedback
+4. **Pilot**: Rule is tested with sample projects
+5. **Deployment**: Rule is deployed with grace period
+6. **Monitoring**: Rule effectiveness is monitored
+7. **Adjustment**: Rule is adjusted based on monitoring
+
+### Developer Overrides
+
+Developers can request exceptions to rules:
+
+1. **Request**: Submit override request with justification
+2. **Review**: Governance team reviews request
+3. **Approve/Deny**: Decision made with rationale
+4. **Document**: Override documented in audit trail
+5. **Monitor**: Impact of override is tracked
+6. **Sunset**: Override expires after set period
+
+## Questions and Support
+
+For questions about workspace governance:
+
+- **Governance Questions**: Contact workspace administrator
+- **Architectural Questions**: Contact architect
+- **Compliance Questions**: Contact compliance officer
+- **General Questions**: See CONTRIBUTING.md for support channels
+
+---
+
+**Last Updated**: 2024-01-01
+**Version**: 1.0.0
+**Maintained By**: Workspace Administrators

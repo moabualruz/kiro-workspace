@@ -1,0 +1,187 @@
+{
+  "examples": [
+    {
+      "title": "Example 1: Generate code with all phases",
+      "description": "Generate code with validation and approval",
+      "request": {
+        "tool": "generate_code",
+        "input": {
+          "project": "my-api",
+          "skip_validation": false,
+          "skip_approval": false
+        }
+      },
+      "response": {
+        "status": "pending_approval",
+        "files_generated": 3,
+        "files_modified": 2,
+        "validation_errors": [],
+        "message": "Code generated successfully. Awaiting approval."
+      }
+    },
+    {
+      "title": "Example 2: Generate code without validation",
+      "description": "Generate code and skip validation phase",
+      "request": {
+        "tool": "generate_code",
+        "input": {
+          "project": "my-api",
+          "skip_validation": true,
+          "skip_approval": false
+        }
+      },
+      "response": {
+        "status": "pending_approval",
+        "files_generated": 3,
+        "files_modified": 2,
+        "validation_errors": [],
+        "message": "Code generated successfully (validation skipped). Awaiting approval."
+      }
+    },
+    {
+      "title": "Example 3: Generate code without approval",
+      "description": "Generate code and skip approval checkpoint",
+      "request": {
+        "tool": "generate_code",
+        "input": {
+          "project": "my-api",
+          "skip_validation": false,
+          "skip_approval": true
+        }
+      },
+      "response": {
+        "status": "generated",
+        "files_generated": 3,
+        "files_modified": 2,
+        "validation_errors": [],
+        "message": "Code generated and applied successfully (approval skipped)."
+      }
+    },
+    {
+      "title": "Example 4: Validate code",
+      "description": "Validate generated code for a project",
+      "request": {
+        "tool": "validate_code",
+        "input": {
+          "project": "my-api"
+        }
+      },
+      "response": {
+        "status": "passed",
+        "errors": [],
+        "warnings": [
+          {
+            "file": "src/services/user.service.ts",
+            "line": 42,
+            "message": "Unused variable 'temp'"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Example 5: Validate code with errors",
+      "description": "Validate code that has validation errors",
+      "request": {
+        "tool": "validate_code",
+        "input": {
+          "project": "my-api"
+        }
+      },
+      "response": {
+        "status": "failed",
+        "errors": [
+          {
+            "file": "src/services/user.service.ts",
+            "line": 15,
+            "message": "Missing semicolon"
+          },
+          {
+            "file": "src/controllers/user.controller.ts",
+            "line": 42,
+            "message": "Unused variable 'temp'"
+          }
+        ],
+        "warnings": [
+          {
+            "file": "src/entities/user.entity.ts",
+            "line": 10,
+            "message": "Missing JSDoc comment"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Example 6: Approve changes",
+      "description": "Approve pending generation changes",
+      "request": {
+        "tool": "approve_changes",
+        "input": {
+          "project": "my-api"
+        }
+      },
+      "response": {
+        "status": "approved",
+        "message": "Changes approved and applied successfully"
+      }
+    },
+    {
+      "title": "Error Example: Validation failed",
+      "description": "Generate code when validation fails",
+      "request": {
+        "tool": "generate_code",
+        "input": {
+          "project": "my-api",
+          "skip_validation": false,
+          "skip_approval": false
+        }
+      },
+      "response": {
+        "status": "failed",
+        "files_generated": 0,
+        "files_modified": 0,
+        "validation_errors": [
+          "Entity 'User' missing required field 'created_at'",
+          "API endpoint missing error handling",
+          "Database migration syntax error"
+        ],
+        "message": "Code generation failed due to validation errors"
+      }
+    },
+    {
+      "title": "Error Example: Project not found",
+      "description": "Attempt to generate code for non-existent project",
+      "request": {
+        "tool": "generate_code",
+        "input": {
+          "project": "non-existent"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "PROJECT_NOT_FOUND",
+          "message": "Project 'non-existent' not found",
+          "details": "No project with name 'non-existent' exists in the workspace",
+          "suggestion": "Check the project name or list all projects with 'wst project list'"
+        }
+      }
+    },
+    {
+      "title": "Error Example: No pending changes",
+      "description": "Attempt to approve when no pending changes exist",
+      "request": {
+        "tool": "approve_changes",
+        "input": {
+          "project": "my-api"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "NO_PENDING_CHANGES",
+          "message": "No pending changes for project 'my-api'",
+          "details": "There are no pending changes to approve",
+          "suggestion": "Generate code first with 'wst generate-code my-api'"
+        }
+      }
+    }
+  ]
+}

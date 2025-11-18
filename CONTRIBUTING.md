@@ -1,461 +1,571 @@
 # Contributing to the Workspace
 
-Thank you for your interest in contributing to this workspace! This document provides guidelines for contributing boilerplates, templates, documentation, and improvements.
+Thank you for your interest in contributing to the workspace! This document provides guidelines for contributing to workspace resources including templates, boilerplates, rules, and documentation.
+
+## Table of Contents
+
+1. [Code of Conduct](#code-of-conduct)
+2. [Getting Started](#getting-started)
+3. [Contribution Types](#contribution-types)
+4. [Contribution Process](#contribution-process)
+5. [Coding Standards](#coding-standards)
+6. [Testing Requirements](#testing-requirements)
+7. [Documentation Requirements](#documentation-requirements)
+8. [Review Process](#review-process)
+9. [Feedback and Support](#feedback-and-support)
 
 ## Code of Conduct
 
-We are committed to providing a welcoming and inclusive environment for all contributors. Please:
+### Our Commitment
+
+We are committed to providing a welcoming and inclusive environment for all contributors. We expect all contributors to:
 
 - Be respectful and professional
-- Welcome diverse perspectives
+- Welcome diverse perspectives and experiences
 - Provide constructive feedback
-- Report inappropriate behavior to maintainers
+- Focus on what is best for the community
+- Show empathy towards other community members
+
+### Unacceptable Behavior
+
+The following behaviors are unacceptable:
+
+- Harassment or discrimination
+- Offensive comments or language
+- Personal attacks
+- Trolling or inflammatory comments
+- Unwelcome sexual attention
+- Any form of abuse
+
+### Reporting Issues
+
+If you experience or witness unacceptable behavior, please report it to the workspace administrators at [governance@workspace.local](mailto:governance@workspace.local).
 
 ## Getting Started
 
 ### Prerequisites
 
-- Git knowledge
-- Understanding of the workspace structure
-- Familiarity with relevant technologies (Spring Boot, Flutter, PostgreSQL, etc.)
+Before contributing, ensure you have:
+
+- Access to the workspace repository
+- Rust toolchain installed (for code contributions)
+- Git installed and configured
+- Understanding of workspace structure and conventions
 
 ### Setting Up Your Environment
 
-1. **Fork the Repository**
+1. **Clone the Repository**:
    ```bash
-   git clone https://github.com/your-username/workspace.git
-   cd workspace
+   git clone https://github.com/workspace/automation.git
+   cd automation
    ```
 
-2. **Create a Feature Branch**
+2. **Install Dependencies**:
+   ```bash
+   cargo build
+   ```
+
+3. **Run Tests**:
+   ```bash
+   cargo test
+   ```
+
+4. **Create a Branch**:
    ```bash
    git checkout -b feature/your-feature-name
    ```
 
-3. **Make Your Changes**
-   - Follow the guidelines below
-   - Test your changes
-   - Update documentation
-
-4. **Commit Your Changes**
-   ```bash
-   git add .
-   git commit -m "feat: add new feature"
-   ```
-
-5. **Push to Your Fork**
-   ```bash
-   git push origin feature/your-feature-name
-   ```
-
-6. **Create a Pull Request**
-   - Provide clear description
-   - Reference related issues
-   - Include testing information
-
-## Contribution Types
-
-### 1. New Boilerplates
-
-**When to Contribute**:
-- New framework or language support
-- New architectural pattern
-- New domain-specific template
-
-**Requirements**:
-- [ ] Complete project structure
-- [ ] README.md with setup instructions
-- [ ] Example code demonstrating key features
-- [ ] Tests for core functionality
-- [ ] Documentation of architecture decisions
-- [ ] Compatibility matrix (frameworks, versions)
-- [ ] Docker/deployment configuration
-
-**Checklist**:
-```markdown
-## Boilerplate Contribution Checklist
-
-- [ ] Project structure follows workspace conventions
-- [ ] README.md is comprehensive and clear
-- [ ] Code follows style guide for the language
-- [ ] Tests pass and cover core functionality
-- [ ] Documentation is complete
-- [ ] No hardcoded credentials or secrets
-- [ ] Dependencies are up-to-date
-- [ ] Dockerfile/deployment config included
-- [ ] Examples demonstrate key features
-```
-
-### 2. Knowledge Base Articles
-
-**When to Contribute**:
-- New technical pattern or best practice
-- Integration guide for new technology
-- Troubleshooting guide
-- Architecture decision record
-
-**Requirements**:
-- [ ] Clear, well-structured Markdown
-- [ ] Code examples in relevant languages
-- [ ] Links to authoritative sources
-- [ ] Practical, actionable content
-- [ ] Tested examples (if applicable)
-
-**Checklist**:
-```markdown
-## Knowledge Base Contribution Checklist
-
-- [ ] Article is well-organized with clear sections
-- [ ] Code examples are correct and tested
-- [ ] Links to sources are included
-- [ ] Content is practical and actionable
-- [ ] Markdown formatting is consistent
-- [ ] No typos or grammatical errors
-- [ ] Examples follow workspace conventions
-- [ ] Related articles are linked
-```
-
-### 3. Templates and Examples
-
-**When to Contribute**:
-- New code template
-- New configuration example
-- New workflow or process template
-
-**Requirements**:
-- [ ] Clear purpose and use case
-- [ ] Well-commented code
-- [ ] README explaining usage
-- [ ] Example output or result
-- [ ] Customization instructions
-
-**Checklist**:
-```markdown
-## Template Contribution Checklist
-
-- [ ] Template has clear purpose
-- [ ] Code is well-commented
-- [ ] README explains how to use
-- [ ] Example output is provided
-- [ ] Customization instructions included
-- [ ] Follows workspace conventions
-- [ ] No hardcoded values (use placeholders)
-```
-
-### 4. Bug Fixes
-
-**When to Contribute**:
-- Fix in boilerplate code
-- Documentation error
-- Broken example
-- Security issue
-
-**Requirements**:
-- [ ] Clear description of the bug
-- [ ] Steps to reproduce
-- [ ] Expected vs actual behavior
-- [ ] Fix with tests
-- [ ] Updated documentation if needed
-
-**Checklist**:
-```markdown
-## Bug Fix Contribution Checklist
-
-- [ ] Bug is clearly described
-- [ ] Reproduction steps provided
-- [ ] Fix is minimal and focused
-- [ ] Tests verify the fix
-- [ ] No new issues introduced
-- [ ] Documentation updated if needed
-- [ ] Changelog entry added
-```
-
-### 5. Documentation Improvements
-
-**When to Contribute**:
-- Clarify existing documentation
-- Add missing information
-- Fix typos or errors
-- Improve examples
-
-**Requirements**:
-- [ ] Clear, concise writing
-- [ ] Consistent with existing style
-- [ ] Accurate and tested
-- [ ] Properly formatted
-
-**Checklist**:
-```markdown
-## Documentation Contribution Checklist
-
-- [ ] Writing is clear and concise
-- [ ] Consistent with existing documentation
-- [ ] Technically accurate
-- [ ] Properly formatted Markdown
-- [ ] No typos or grammatical errors
-- [ ] Examples are correct
-- [ ] Links are working
-```
-
-## Quality Standards
-
-### Code Quality
-
-**Requirements**:
-- Follow language-specific style guide (see `/style-guides/`)
-- Use meaningful variable and function names
-- Include comments for complex logic
-- Keep functions small and focused
-- DRY principle (Don't Repeat Yourself)
-- SOLID principles where applicable
-
-**Tools**:
-- Use linters (eslint, pylint, ktlint, etc.)
-- Use formatters (prettier, black, ktfmt, etc.)
-- Run type checkers (TypeScript, mypy, etc.)
-
-### Testing
-
-**Requirements**:
-- Unit tests for core functionality
-- Integration tests for complex features
-- Tests pass locally before submitting PR
-- Test coverage for new code
-
-**Guidelines**:
-- Tests should be focused and minimal
-- Use descriptive test names
-- Test both happy path and error cases
-- Mock external dependencies
-- Use fixtures for test data
-
-### Documentation
-
-**Requirements**:
-- README for new boilerplates
-- Code comments for complex logic
-- Architecture decision records for major changes
-- Examples demonstrating usage
-- Links to related resources
-
-**Guidelines**:
-- Use clear, concise language
-- Include code examples
-- Provide step-by-step instructions
-- Link to authoritative sources
-- Keep documentation up-to-date
-
-## Code Review Process
-
-### Review Criteria
-
-Reviewers will check:
-
-1. **Alignment with Workspace Goals**
-   - Fits workspace purpose
-   - Follows workspace conventions
-   - Doesn't duplicate existing content
-
-2. **Quality**
-   - Code quality and style
-   - Test coverage
-   - Documentation completeness
-
-3. **Correctness**
-   - No bugs or security issues
-   - Examples work correctly
-   - Documentation is accurate
-
-4. **Compatibility**
-   - Works with supported versions
-   - No breaking changes (unless intentional)
-   - Backward compatible where possible
-
-### Review Timeline
-
-- **Initial Review**: 3-5 business days
-- **Feedback Response**: 2-3 business days
-- **Final Approval**: 1-2 business days
-
-### Addressing Feedback
-
-1. **Understand the Feedback**
-   - Ask clarifying questions if needed
-   - Review related guidelines
-
-2. **Make Changes**
-   - Update your branch
-   - Commit with clear messages
-   - Push changes
-
-3. **Respond to Comments**
-   - Explain your changes
-   - Link to relevant documentation
-   - Ask for re-review
-
-## Commit Message Guidelines
-
-### Format
-
-```
-<type>(<scope>): <subject>
-
-<body>
-
-<footer>
-```
-
-### Types
-
-- `feat`: New feature or boilerplate
-- `fix`: Bug fix
-- `docs`: Documentation changes
-- `style`: Code style changes (formatting, etc.)
-- `refactor`: Code refactoring
-- `test`: Test additions or changes
-- `chore`: Build, dependencies, etc.
-
-### Examples
-
-```
-feat(boilerplate): add Spring Boot 3.4 enterprise boilerplate
-
-- Modular monolith architecture
-- Multi-tenancy support
-- Event-driven architecture
-- Comprehensive observability
-
-Closes #123
-```
-
-```
-fix(docs): correct PostgreSQL multi-tenant example
-
-The schema-per-tenant example had incorrect SQL syntax.
-
-Fixes #456
-```
-
-## Pull Request Guidelines
-
-### PR Title
-
-- Clear and descriptive
-- Use conventional commit format
-- Reference issue number if applicable
-
-### PR Description
-
-```markdown
-## Description
-[Brief description of changes]
-
-## Type of Change
-- [ ] New boilerplate
-- [ ] New documentation
-- [ ] Bug fix
-- [ ] Enhancement
-- [ ] Breaking change
-
-## Related Issues
-Closes #[issue number]
-
-## Testing
-[Describe how you tested this]
-
-## Checklist
-- [ ] Code follows style guidelines
-- [ ] Tests pass locally
-- [ ] Documentation is updated
-- [ ] No new warnings generated
-- [ ] Changes are backward compatible
-```
-
-### PR Size
-
-- Keep PRs focused and reasonably sized
-- Large changes should be broken into multiple PRs
-- Aim for 200-400 lines of changes per PR
-
-## Workspace Conventions
-
-### Directory Structure
-
-Follow the workspace directory structure:
+### Workspace Structure
 
 ```
 workspace/
-├── boilerplates/          # Project templates
+├── boilerplates/          # Project scaffolding templates
+├── templates/             # Code and documentation templates
+├── best-practices/        # Universal best practices
+├── style-guides/          # Coding standards
 ├── knowledge-base/        # Technical documentation
-├── templates/             # Code templates
-├── best-practices/        # Guidelines and patterns
 ├── operations/            # Operational procedures
 ├── checklists/            # Development checklists
-├── style-guides/          # Language-specific guides
-└── .kiro/                 # Workspace configuration
+├── automation/            # AutoHelper implementation
+│   └── src/              # Rust source code
+└── .kiro/                # Kiro configuration
+    ├── steering/         # AI guidance files
+    └── specs/            # Feature specifications
 ```
 
-### Naming Conventions
+## Contribution Types
 
-- **Directories**: kebab-case (e.g., `kotlin-spring-boot-enterprise`)
-- **Files**: kebab-case for documentation (e.g., `multi-tenant-patterns.md`)
-- **Code**: Follow language conventions (camelCase for Java/Kotlin, snake_case for Python, etc.)
+### 1. Template Contributions
 
-### Documentation Format
+**What**: Code templates for specific components or patterns
 
+**Where**: `/templates/` directory
+
+**Examples**:
+- REST API endpoint template
+- React component template
+- Database migration template
+- Configuration file template
+
+**Requirements**:
+- Clear placeholder syntax
+- Comprehensive documentation
+- Usage examples
+- Tested with sample projects
+
+### 2. Boilerplate Contributions
+
+**What**: Complete project scaffolding for specific tech stacks
+
+**Where**: `/boilerplates/` directory
+
+**Examples**:
+- NestJS microservice boilerplate
+- React web app boilerplate
+- Python FastAPI boilerplate
+- Go microservice boilerplate
+
+**Requirements**:
+- Complete and functional
+- Includes all necessary files
+- Tested and verified
+- Comprehensive documentation
+
+### 3. Best Practice Contributions
+
+**What**: Universal best practices and patterns
+
+**Where**: `/best-practices/` directory
+
+**Examples**:
+- API design best practices
+- Security best practices
+- Performance optimization practices
+- Testing best practices
+
+**Requirements**:
+- Evidence-based and well-researched
+- Applicable across projects
+- Clear examples and rationale
+- Links to authoritative sources
+
+### 4. Style Guide Contributions
+
+**What**: Coding standards and conventions
+
+**Where**: `/style-guides/` directory
+
+**Examples**:
+- TypeScript style guide
+- Python style guide
+- Rust style guide
+- Go style guide
+
+**Requirements**:
+- Comprehensive and detailed
+- Consistent with language conventions
+- Includes examples
+- Covers edge cases
+
+### 5. Documentation Contributions
+
+**What**: Technical documentation and guides
+
+**Where**: `/knowledge-base/` or `/operations/` directories
+
+**Examples**:
+- Architecture documentation
+- Operational procedures
+- Troubleshooting guides
+- Integration guides
+
+**Requirements**:
+- Clear and well-organized
+- Includes examples and diagrams
+- Covers common use cases
+- Includes troubleshooting section
+
+### 6. Rule Contributions
+
+**What**: Workspace rules and governance
+
+**Where**: `.kiro/steering/` directory
+
+**Examples**:
+- Naming convention rules
+- Architecture pattern rules
+- Security constraint rules
+- Compliance requirement rules
+
+**Requirements**:
+- Clear and unambiguous
+- Justified with rationale
+- Tested with sample projects
+- Includes enforcement mechanism
+
+### 7. Code Contributions
+
+**What**: Enhancements to AutoHelper implementation
+
+**Where**: `/automation/src/` directory
+
+**Examples**:
+- New generator implementation
+- New validator implementation
+- Bug fixes
+- Performance improvements
+
+**Requirements**:
+- Follows Rust best practices
+- Comprehensive tests
+- Documentation and comments
+- Passes all checks
+
+## Contribution Process
+
+### Step 1: Identify Contribution
+
+Determine what you want to contribute:
+
+- Is it a new template, boilerplate, or best practice?
+- Is it a bug fix or enhancement?
+- Is it documentation or a guide?
+- Is it a new rule or governance change?
+
+### Step 2: Check for Duplicates
+
+Before starting, check if similar contribution exists:
+
+- Search existing templates and boilerplates
+- Check best practices and style guides
+- Review open pull requests
+- Ask in community channels if unsure
+
+### Step 3: Create an Issue (Optional)
+
+For significant contributions, create an issue first:
+
+- Describe what you want to contribute
+- Explain why it's needed
+- Link to related issues or discussions
+- Get feedback before starting work
+
+### Step 4: Create a Branch
+
+Create a feature branch for your work:
+
+```bash
+git checkout -b feature/your-feature-name
+```
+
+Use descriptive branch names:
+- `feature/add-graphql-template`
+- `fix/improve-error-handling`
+- `docs/add-deployment-guide`
+- `style/update-typescript-guide`
+
+### Step 5: Make Changes
+
+Implement your contribution:
+
+- Follow coding standards (see below)
+- Include tests (see below)
+- Include documentation (see below)
+- Commit with clear messages
+
+### Step 6: Test Your Changes
+
+Thoroughly test your contribution:
+
+- Run all tests: `cargo test`
+- Test with sample projects
+- Verify documentation builds
+- Check for linting errors
+
+### Step 7: Submit a Pull Request
+
+Submit your changes for review:
+
+1. Push your branch: `git push origin feature/your-feature-name`
+2. Create a pull request on GitHub
+3. Fill out the PR template completely
+4. Link related issues
+5. Request reviewers
+
+### Step 8: Address Feedback
+
+Respond to reviewer feedback:
+
+- Make requested changes
+- Explain any disagreements
+- Update tests and documentation
+- Push updates to your branch
+
+### Step 9: Merge
+
+Once approved, your contribution is merged:
+
+- Maintainer merges your PR
+- Your contribution is published
+- You're credited as contributor
+
+## Coding Standards
+
+### Rust Code Standards
+
+**Formatting**:
+- Use `rustfmt` for formatting
+- Run `cargo fmt` before committing
+- Follow Rust naming conventions
+
+**Style**:
+- Use meaningful variable names
+- Keep functions focused and small
+- Use type system effectively
+- Avoid unsafe code unless necessary
+
+**Documentation**:
+- Include doc comments for public items
+- Provide examples in doc comments
+- Document error cases
+- Include rationale for complex logic
+
+**Error Handling**:
+- Use `Result` for fallible operations
+- Provide context in error messages
+- Don't panic in library code
+- Handle all error cases
+
+**Testing**:
+- Write tests for all public functions
+- Test error cases
+- Test edge cases
+- Aim for >80% code coverage
+
+### Template Standards
+
+**Syntax**:
+- Use `{{placeholder}}` for substitutions
+- Use `{{#if condition}}...{{/if}}` for conditionals
+- Use `{{#each items}}...{{/each}}` for loops
+- Document all placeholders
+
+**Structure**:
+- Organize logically
+- Include comments
+- Follow language conventions
+- Provide complete examples
+
+**Documentation**:
+- Include usage instructions
+- Document all placeholders
+- Provide example output
+- Include troubleshooting
+
+### Documentation Standards
+
+**Format**:
 - Use Markdown for all documentation
-- Include clear section headers
-- Use code blocks with language specification
-- Include links to related resources
-- Keep line length reasonable (80-100 characters)
+- Use clear headings and structure
+- Include table of contents for long docs
+- Use code blocks for examples
 
-## Licensing
+**Content**:
+- Write clearly and concisely
+- Use active voice
+- Avoid jargon or explain it
+- Include examples
+- Provide links to related docs
 
-By contributing to this workspace, you agree that your contributions will be licensed under the same license as the workspace (typically MIT or Apache 2.0).
+**Organization**:
+- Group related content
+- Use consistent structure
+- Include navigation
+- Keep files focused
 
-## Getting Help
+## Testing Requirements
 
-### Questions
+### Unit Tests
 
-- Check existing documentation
-- Search closed issues for similar questions
-- Create a discussion or issue with your question
+All code contributions must include unit tests:
 
-### Issues
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
 
-- Search for existing issues first
-- Provide clear reproduction steps
-- Include relevant configuration and versions
-- Include error messages and logs
+    #[test]
+    fn test_basic_functionality() {
+        // Test implementation
+    }
 
-### Discussions
+    #[test]
+    fn test_error_handling() {
+        // Test error cases
+    }
 
-- Use discussions for questions and ideas
-- Use issues for bugs and feature requests
+    #[test]
+    fn test_edge_cases() {
+        // Test edge cases
+    }
+}
+```
 
-## Recognition
+### Integration Tests
 
-Contributors will be recognized in:
+For significant features, include integration tests:
 
-- CHANGELOG.md (for significant contributions)
-- Contributors list (if maintained)
-- Release notes (for major contributions)
+```bash
+tests/
+├── integration_test.rs
+└── fixtures/
+    └── sample_data.json
+```
 
-## Additional Resources
+### Template Testing
 
-- [GOVERNANCE.md](./GOVERNANCE.md) - Governance model
-- [WORKSPACE-VERSIONING.md](./WORKSPACE-VERSIONING.md) - Versioning strategy
-- [BREAKING-CHANGES.md](./BREAKING-CHANGES.md) - Breaking change policy
-- [Style Guides](./style-guides/) - Language-specific guidelines
-- [Best Practices](./best-practices/) - Architectural patterns
+Test templates with sample projects:
+
+1. Create sample project
+2. Apply template
+3. Verify output
+4. Check for errors
+5. Document results
+
+### Running Tests
+
+```bash
+# Run all tests
+cargo test
+
+# Run specific test
+cargo test test_name
+
+# Run with output
+cargo test -- --nocapture
+
+# Run with coverage
+cargo tarpaulin
+```
+
+## Documentation Requirements
+
+### Code Documentation
+
+All code must include:
+
+- **Module Documentation**: Describe module purpose
+- **Function Documentation**: Describe what function does
+- **Parameter Documentation**: Describe parameters
+- **Return Documentation**: Describe return value
+- **Error Documentation**: Describe error cases
+- **Examples**: Include usage examples
+
+### Template Documentation
+
+All templates must include:
+
+- **README**: Overview and usage
+- **Placeholders**: Document all placeholders
+- **Examples**: Show example output
+- **Troubleshooting**: Common issues and solutions
+
+### Contribution Documentation
+
+Include in your PR:
+
+- **Description**: What does this contribute?
+- **Motivation**: Why is this needed?
+- **Testing**: How was it tested?
+- **Documentation**: What documentation was added?
+- **Breaking Changes**: Any breaking changes?
+
+## Review Process
+
+### Review Criteria
+
+Contributions are reviewed for:
+
+1. **Correctness**: Does it work as intended?
+2. **Quality**: Does it follow standards?
+3. **Testing**: Is it adequately tested?
+4. **Documentation**: Is it well documented?
+5. **Governance**: Does it respect workspace rules?
+6. **Performance**: Is it performant?
+7. **Security**: Are there security concerns?
+
+### Review Timeline
+
+- **Initial Review**: 1-2 days
+- **Feedback Response**: 1-2 days
+- **Final Approval**: 1 day
+- **Total**: 3-5 days
+
+### Reviewer Roles
+
+- **Code Reviewer**: Reviews code quality and correctness
+- **Architect Reviewer**: Reviews architecture and design
+- **Maintainer**: Approves and merges
+
+### Feedback Guidelines
+
+Reviewers provide constructive feedback:
+
+- Be respectful and professional
+- Explain the reasoning
+- Suggest improvements
+- Acknowledge good work
+- Ask questions if unclear
+
+## Feedback and Support
+
+### Getting Help
+
+If you need help:
+
+- **Questions**: Ask in community channels
+- **Issues**: Report issues on GitHub
+- **Discussions**: Join GitHub discussions
+- **Mentoring**: Request mentoring from maintainers
+
+### Community Channels
+
+- **Slack**: #workspace-contributors
+- **Discord**: Workspace Community Server
+- **GitHub Discussions**: https://github.com/workspace/automation/discussions
+- **Email**: contributors@workspace.local
+
+### Recognition
+
+We recognize and credit all contributors:
+
+- Listed in CONTRIBUTORS.md
+- Mentioned in release notes
+- Recognized in community
+- Invited to contributor meetings
+
+### Contributor License Agreement
+
+By contributing, you agree that:
+
+- Your contribution is your original work
+- You grant the workspace a license to use your contribution
+- You understand the workspace license terms
+- You have the right to make this contribution
 
 ## Questions?
 
-If you have questions about contributing, please:
+If you have questions about contributing:
 
 1. Check this document
-2. Review related documentation
-3. Create an issue with your question
+2. Check existing issues and PRs
+3. Ask in community channels
 4. Contact maintainers
 
-Thank you for contributing!
+---
+
+**Last Updated**: 2024-01-01
+**Version**: 1.0.0
+**Maintained By**: Workspace Maintainers
+
+Thank you for contributing to the workspace!
