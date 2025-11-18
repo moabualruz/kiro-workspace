@@ -277,12 +277,12 @@ impl IssueTracker {
 
         self.by_category
             .entry(category)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(issue_id.clone());
 
         self.by_severity
             .entry(severity)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(issue_id);
     }
 

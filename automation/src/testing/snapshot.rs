@@ -4,6 +4,7 @@
 //! It re-exports `insta` functionality and adds custom helpers for CLI testing.
 
 // Re-export insta macros and types
+#[cfg(any(test, feature = "testing"))]
 pub use insta::{assert_snapshot, Settings};
 
 /// Represents the output of a CLI command execution

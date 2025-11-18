@@ -385,7 +385,7 @@ impl DashboardFormatter {
                 component.name, component.score, component.issue_count, component.critical_issues
             ));
         }
-        output.push_str("\n");
+        output.push('\n');
 
         // Active alerts
         output.push_str("Active Alerts:\n");
@@ -398,7 +398,7 @@ impl DashboardFormatter {
             dashboard.active_alerts.medium_count,
             dashboard.active_alerts.low_count
         ));
-        output.push_str("\n");
+        output.push('\n');
 
         // Recent trends
         output.push_str("Recent Trends:\n");

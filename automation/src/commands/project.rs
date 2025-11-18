@@ -9,7 +9,7 @@ use chrono::Local;
 use dialoguer::{Confirm, Input, Select};
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Project metadata structure
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -503,7 +503,7 @@ impl ProjectCommandHandler {
         Ok(())
     }
 
-    fn load_project_metadata(&self, project_path: &PathBuf) -> Result<ProjectMetadata> {
+    fn load_project_metadata(&self, project_path: &Path) -> Result<ProjectMetadata> {
         let metadata_path = project_path.join(".kiro/project.json");
 
         if !metadata_path.exists() {

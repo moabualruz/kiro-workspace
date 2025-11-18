@@ -11,6 +11,12 @@ pub struct SemanticVersion {
     pub patch: u32,
 }
 
+impl std::fmt::Display for SemanticVersion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}.{}.{}", self.major, self.minor, self.patch)
+    }
+}
+
 impl SemanticVersion {
     /// Parse a semantic version string
     pub fn parse(version_str: &str) -> Result<Self> {
@@ -26,10 +32,7 @@ impl SemanticVersion {
         })
     }
 
-    /// Convert to string
-    pub fn to_string(&self) -> String {
-        format!("{}.{}.{}", self.major, self.minor, self.patch)
-    }
+
 
     /// Check if this version is compatible with a requirement
     pub fn is_compatible_with(&self, requirement: &str) -> Result<bool> {

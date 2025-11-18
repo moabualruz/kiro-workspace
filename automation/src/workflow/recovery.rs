@@ -247,7 +247,7 @@ pub struct RollbackResult {
 }
 
 /// Integrity check result
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IntegrityCheck {
     /// Metadata consistency check
     pub metadata_consistent: bool,
@@ -268,15 +268,7 @@ pub struct IntegrityCheck {
 impl IntegrityCheck {
     /// Create a new integrity check
     pub fn new() -> Self {
-        IntegrityCheck {
-            metadata_consistent: true,
-            file_system_consistent: true,
-            references_valid: true,
-            versions_consistent: true,
-            audit_trail_valid: true,
-            overall_valid: true,
-            issues: Vec::new(),
-        }
+        Self::default()
     }
 
     /// Add an issue to the integrity check

@@ -44,7 +44,7 @@ impl PrivacyProtector {
     }
 
     /// Create with default settings (Hashed level)
-    pub fn default() -> Self {
+    pub fn with_defaults() -> Self {
         Self::new(PrivacyLevel::Hashed, "workspace-telemetry")
     }
 
@@ -203,7 +203,7 @@ impl RetentionPolicy {
     }
 
     /// Create default policy (7 days raw, 30 days hourly, 365 days daily, indefinite yearly)
-    pub fn default() -> Self {
+    pub fn with_defaults() -> Self {
         Self::new(7, 30, 365, true)
     }
 
@@ -260,7 +260,7 @@ mod tests {
 
     #[test]
     fn test_validate_metric() {
-        let protector = PrivacyProtector::default();
+        let protector = PrivacyProtector::with_defaults();
         let mut metric = Metric::counter("test", 42);
         metric
             .tags
@@ -272,7 +272,7 @@ mod tests {
 
     #[test]
     fn test_retention_policy() {
-        let policy = RetentionPolicy::default();
+        let policy = RetentionPolicy::with_defaults();
         assert!(policy.should_retain(5, "raw"));
         assert!(!policy.should_retain(10, "raw"));
         assert!(policy.should_retain(365, "yearly"));

@@ -733,7 +733,7 @@ mod tests {
         let result = MessageValidator::validate(&message);
         assert!(result.is_err());
         let errors = result.unwrap_err();
-        assert!(errors.len() > 0);
+        assert!(!errors.is_empty());
     }
 
     #[test]

@@ -18,6 +18,12 @@ pub struct MetadataVersion {
     pub patch: u32,
 }
 
+impl std::fmt::Display for MetadataVersion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}.{}.{}", self.major, self.minor, self.patch)
+    }
+}
+
 impl MetadataVersion {
     /// Create a new metadata version
     pub fn new(major: u32, minor: u32, patch: u32) -> Self {
@@ -64,20 +70,11 @@ impl MetadataVersion {
         })
     }
 
-    /// Convert to string
-    pub fn to_string(&self) -> String {
-        format!("{}.{}.{}", self.major, self.minor, self.patch)
-    }
+
 
     /// Check if this version is compatible with another
     pub fn is_compatible_with(&self, other: &MetadataVersion) -> bool {
         self.major == other.major
-    }
-}
-
-impl std::fmt::Display for MetadataVersion {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}.{}.{}", self.major, self.minor, self.patch)
     }
 }
 

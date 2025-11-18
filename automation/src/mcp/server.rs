@@ -183,42 +183,38 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
 
     // Handle special MCP methods
     match request.method.as_str() {
-        "initialize" => {
-            return (
-                StatusCode::OK,
-                Json(JsonRpcResponse {
-                    jsonrpc: "2.0".to_string(),
-                    result: Some(serde_json::json!({
-                        "protocolVersion": "2024-11-05",
-                        "capabilities": {
-                            "tools": true,
-                            "resources": false,
-                            "prompts": false,
-                            "logging": true
-                        },
-                        "serverInfo": {
-                            "name": "AutoHelper MCP Server",
-                            "version": env!("CARGO_PKG_VERSION")
-                        }
-                    })),
-                    error: None,
-                    id: request.id,
-                }),
-            );
-        }
-        "tools/list" => {
-            return (
-                StatusCode::OK,
-                Json(JsonRpcResponse {
-                    jsonrpc: "2.0".to_string(),
-                    result: Some(serde_json::json!({
-                        "tools": get_tool_definitions()
-                    })),
-                    error: None,
-                    id: request.id,
-                }),
-            );
-        }
+        "initialize" => (
+            StatusCode::OK,
+            Json(JsonRpcResponse {
+                jsonrpc: "2.0".to_string(),
+                result: Some(serde_json::json!({
+                    "protocolVersion": "2024-11-05",
+                    "capabilities": {
+                        "tools": true,
+                        "resources": false,
+                        "prompts": false,
+                        "logging": true
+                    },
+                    "serverInfo": {
+                        "name": "AutoHelper MCP Server",
+                        "version": env!("CARGO_PKG_VERSION")
+                    }
+                })),
+                error: None,
+                id: request.id,
+            }),
+        ),
+        "tools/list" => (
+            StatusCode::OK,
+            Json(JsonRpcResponse {
+                jsonrpc: "2.0".to_string(),
+                result: Some(serde_json::json!({
+                    "tools": get_tool_definitions()
+                })),
+                error: None,
+                id: request.id,
+            }),
+        ),
         "tools/call" => {
             // Validate params
             let params = match request.params {

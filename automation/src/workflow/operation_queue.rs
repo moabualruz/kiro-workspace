@@ -135,7 +135,7 @@ impl QueuedOperation {
     /// Calculate backoff delay in seconds
     pub fn backoff_delay(&self) -> u64 {
         // Exponential backoff: 2^retries seconds
-        2_u64.pow(self.retries as u32)
+        2_u64.pow(self.retries)
     }
 }
 

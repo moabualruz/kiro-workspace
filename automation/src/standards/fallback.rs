@@ -6,8 +6,10 @@ pub struct FallbackProvider;
 impl FallbackProvider {
     /// Get minimal default naming conventions
     pub fn default_naming_conventions(language: &str) -> NamingConventions {
-        let mut conventions = NamingConventions::default();
-        conventions.language = language.to_string();
+        let mut conventions = NamingConventions {
+            language: language.to_string(),
+            ..Default::default()
+        };
 
         // Set language-specific defaults
         match language {
@@ -98,9 +100,11 @@ impl FallbackProvider {
 
     /// Get minimal default folder structures
     pub fn default_folder_structures(language: &str, framework: Option<&str>) -> FolderStructures {
-        let mut structures = FolderStructures::default();
-        structures.language = language.to_string();
-        structures.framework = framework.map(|s| s.to_string());
+        let mut structures = FolderStructures {
+            language: language.to_string(),
+            framework: framework.map(|s| s.to_string()),
+            ..Default::default()
+        };
 
         // Set language-specific defaults
         match language {
@@ -178,32 +182,28 @@ impl FallbackProvider {
 
     /// Get minimal default coding standards
     pub fn default_coding_standards(language: &str) -> CodingStandards {
-        let mut standards = CodingStandards::default();
-        standards.language = language.to_string();
-
-        // Add minimal quality rules
-        standards.quality_rules = vec![
-            "Use consistent naming conventions".to_string(),
-            "Keep functions small and focused".to_string(),
-            "Add comments for complex logic".to_string(),
-            "Avoid deeply nested code".to_string(),
-        ];
-
-        // Add minimal security rules
-        standards.security_rules = vec![
-            "Validate all inputs".to_string(),
-            "Use parameterized queries".to_string(),
-            "Never hardcode secrets".to_string(),
-            "Use HTTPS for external communication".to_string(),
-        ];
-
-        // Add minimal API design rules
-        standards.api_design_rules = vec![
-            "Use consistent HTTP methods".to_string(),
-            "Return appropriate status codes".to_string(),
-            "Document all endpoints".to_string(),
-            "Version your APIs".to_string(),
-        ];
+        let mut standards = CodingStandards {
+            language: language.to_string(),
+            quality_rules: vec![
+                "Use consistent naming conventions".to_string(),
+                "Keep functions small and focused".to_string(),
+                "Add comments for complex logic".to_string(),
+                "Avoid deeply nested code".to_string(),
+            ],
+            security_rules: vec![
+                "Validate all inputs".to_string(),
+                "Use parameterized queries".to_string(),
+                "Never hardcode secrets".to_string(),
+                "Use HTTPS for external communication".to_string(),
+            ],
+            api_design_rules: vec![
+                "Use consistent HTTP methods".to_string(),
+                "Return appropriate status codes".to_string(),
+                "Document all endpoints".to_string(),
+                "Version your APIs".to_string(),
+            ],
+            ..Default::default()
+        };
 
         standards
     }

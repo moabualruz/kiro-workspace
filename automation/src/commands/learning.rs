@@ -437,7 +437,7 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
     for entry in entries {
         let entry = entry?;
         let path = entry.path();
-        if path.extension().map_or(false, |ext| ext == "json") {
+        if path.extension().is_some_and(|ext| ext == "json") {
             let session_json = fs::read_to_string(&path)?;
             if let Ok(session) = serde_json::from_str::<LearningSession>(&session_json) {
                 sessions.push((
@@ -571,7 +571,7 @@ fn propose_improvements(patterns: &[DiscoveredPattern]) -> Result<Vec<ProposedIm
     for pattern in patterns {
         if pattern.frequency > 0.80 {
             let improvement_id =
-                format!("imp-{}", uuid::Uuid::new_v4().to_string()[0..8].to_string());
+                format!("imp-{}", &uuid::Uuid::new_v4().to_string()[0..8]);
 
             improvements.push(ProposedImprovement {
                 improvement_id,

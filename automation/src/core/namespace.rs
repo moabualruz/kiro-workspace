@@ -174,10 +174,10 @@ impl NamespaceValidator {
 
     /// Check if namespace is reserved
     pub fn is_reserved(namespace: &str) -> bool {
-        let reserved = vec![
+        const RESERVED: &[&str] = &[
             "system", "admin", "root", "internal", "reserved", "test", "tmp",
         ];
-        reserved.iter().any(|r| namespace.starts_with(r))
+        RESERVED.iter().any(|r| namespace.starts_with(r))
     }
 
     /// Validate complete namespace

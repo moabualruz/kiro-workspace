@@ -761,7 +761,7 @@ impl DomainModelRefiner {
         let mut refinements = Vec::new();
 
         // Process each clarification answer
-        for (_question_id, answer) in clarification_answers {
+        for answer in clarification_answers.values() {
             let answer_lower = answer.to_lowercase();
 
             // Extract entity names from answer
@@ -1161,7 +1161,7 @@ impl RuleValidator {
         mut results: ValidationResults,
     ) -> ValidationResults {
         // Check each workspace rule
-        for (rule_name, _rule_description) in workspace_rules {
+        for rule_name in workspace_rules.keys() {
             match rule_name.as_str() {
                 "require_aggregate_roots" => {
                     if domain_logic.entities.iter().any(|e| e.is_aggregate_root) {
@@ -1207,10 +1207,10 @@ impl RuleValidator {
         let mut rec_stack = std::collections::HashSet::new();
 
         for entity in &domain_logic.entities {
-            if !visited.contains(&entity.name) {
-                if Self::has_cycle_dfs(&entity.name, domain_logic, &mut visited, &mut rec_stack) {
-                    return true;
-                }
+            if !visited.contains(&entity.name)
+                && Self::has_cycle_dfs(&entity.name, domain_logic, &mut visited, &mut rec_stack)
+            {
+                return true;
             }
         }
 

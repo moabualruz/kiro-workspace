@@ -27,7 +27,7 @@ impl MetricsAggregator {
             let key = metric.name.clone();
             let value = metric.value.as_f64();
 
-            groups.entry(key).or_insert_with(Vec::new).push(value);
+            groups.entry(key).or_default().push(value);
         }
 
         // Create aggregated metrics
@@ -93,7 +93,7 @@ impl MetricsAggregator {
             let std_dev = variance.sqrt();
 
             // Check if current mean is outside threshold
-            if std_dev > 0.0 && (agg.mean - agg.mean).abs() > threshold_std_dev * std_dev {
+            if std_dev > 0.0 && agg.mean.abs() > threshold_std_dev * std_dev {
                 anomalies.push((agg.name.clone(), agg.mean));
             }
         }
@@ -112,7 +112,7 @@ impl MetricsAggregator {
         for agg in aggregated {
             let interval_start = (agg.period_start / target_interval) * target_interval;
             let key = (agg.name.clone(), interval_start);
-            downsampled.entry(key).or_insert_with(Vec::new).push(agg);
+            downsampled.entry(key).or_default().push(agg);
         }
 
         // Merge metrics in each interval

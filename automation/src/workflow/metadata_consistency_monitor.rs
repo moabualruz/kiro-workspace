@@ -272,7 +272,7 @@ impl CircularDependencyDetector {
         }
 
         // Detect cycles using DFS
-        for (project, _) in &dependencies {
+        for project in dependencies.keys() {
             if Self::has_cycle(
                 project,
                 &dependencies,

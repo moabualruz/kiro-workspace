@@ -9,7 +9,7 @@ use chrono::Local;
 use dialoguer::{Confirm, Input, Select};
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Entity field type
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
@@ -201,7 +201,7 @@ impl EntityCommandHandler {
             let entry = entry?;
             let path = entry.path();
 
-            if path.is_file() && path.extension().map_or(false, |ext| ext == "json") {
+            if path.is_file() && path.extension().is_some_and(|ext| ext == "json") {
                 if let Ok(metadata) = self.load_entity_metadata(&path) {
                     entities.push(metadata);
                 }
@@ -359,7 +359,7 @@ impl EntityCommandHandler {
         if !name
             .chars()
             .next()
-            .map_or(false, |c| c.is_ascii_uppercase())
+            .is_some_and(|c| c.is_ascii_uppercase())
         {
             return Err(anyhow!(
                 "Entity name must start with uppercase letter (PascalCase)"
@@ -383,7 +383,7 @@ impl EntityCommandHandler {
                 if !input
                     .chars()
                     .next()
-                    .map_or(false, |c| c.is_ascii_uppercase())
+                    .is_some_and(|c| c.is_ascii_uppercase())
                 {
                     return Err("Must start with uppercase letter (PascalCase)");
                 }
@@ -527,7 +527,7 @@ impl EntityCommandHandler {
         Ok(relationships)
     }
 
-    fn entity_exists(&self, project_path: &PathBuf, entity_name: &str) -> Result<bool> {
+    fn entity_exists(&self, project_path: &Path, entity_name: &str) -> Result<bool> {
         let entity_path = project_path
             .join(".kiro/entities")
             .join(format!("{}.json", entity_name));
@@ -536,7 +536,7 @@ impl EntityCommandHandler {
 
     fn save_entity_metadata(
         &self,
-        project_path: &PathBuf,
+        project_path: &Path,
         metadata: &EntityMetadata,
     ) -> Result<()> {
         let entities_dir = project_path.join(".kiro/entities");

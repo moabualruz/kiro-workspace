@@ -273,7 +273,7 @@ mod tests {
         assert!(!loader.cache().is_empty());
 
         // Reload should clear cache
-        let _ = loader.reload_standards().unwrap();
+        loader.reload_standards().unwrap();
         assert!(loader.cache().is_empty());
     }
 }

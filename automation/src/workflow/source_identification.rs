@@ -229,7 +229,7 @@ impl SourceIdentificationEngine {
         // Try pattern matching against templates
         let mut candidates = Vec::new();
 
-        for (_, template) in &self.templates {
+        for template in self.templates.values() {
             for pattern in &template.patterns {
                 if code_pattern.contains(pattern) {
                     candidates.push(IdentificationCandidate::new(
@@ -243,7 +243,7 @@ impl SourceIdentificationEngine {
             }
         }
 
-        for (_, boilerplate) in &self.boilerplates {
+        for boilerplate in self.boilerplates.values() {
             for pattern in &boilerplate.patterns {
                 if code_pattern.contains(pattern) {
                     candidates.push(IdentificationCandidate::new(
@@ -283,7 +283,7 @@ impl SourceIdentificationEngine {
     pub fn get_candidates(&self, code_pattern: String) -> Vec<IdentificationCandidate> {
         let mut candidates = Vec::new();
 
-        for (_, template) in &self.templates {
+        for template in self.templates.values() {
             for pattern in &template.patterns {
                 if code_pattern.contains(pattern) {
                     candidates.push(IdentificationCandidate::new(
@@ -297,7 +297,7 @@ impl SourceIdentificationEngine {
             }
         }
 
-        for (_, boilerplate) in &self.boilerplates {
+        for boilerplate in self.boilerplates.values() {
             for pattern in &boilerplate.patterns {
                 if code_pattern.contains(pattern) {
                     candidates.push(IdentificationCandidate::new(

@@ -6,9 +6,13 @@
 
 pub mod error;
 pub mod normalization;
+
+#[cfg(any(test, feature = "testing"))]
 pub mod snapshot;
 
 // Re-export commonly used items
 pub use error::{SnapshotError, SnapshotResult};
 pub use normalization::Normalizer;
+
+#[cfg(any(test, feature = "testing"))]
 pub use snapshot::*;

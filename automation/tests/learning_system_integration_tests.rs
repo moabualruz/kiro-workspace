@@ -1,4 +1,5 @@
 use workspace_tools::learning::prelude::*;
+use chrono::Utc;
 
 // ============================================================================
 // PATTERN EXTRACTION INTEGRATION TESTS
@@ -418,11 +419,21 @@ fn test_approval_workflow_decision() {
         "approval-1".to_string(),
         ApprovalRole::Architect,
         "alice".to_string(),
-        ApprovalDecision::Approved,
-        Some("Aligns with project standards".to_string()),
+        ApprovalDecision::Approve,
+        "Aligns with project standards".to_string(),
+        Some("Additional comment".to_string()),
+        chrono::Utc::now().to_rfc3339(),
     );
 
-    let result = manager.record_decision(decision);
+    let result = manager.process_decision(
+        "approval-1",
+        ApprovalRole::Architect,
+        "alice".to_string(),
+        ApprovalDecision::Approve,
+        "Aligns with project standards".to_string(),
+        None,
+        Utc::now().to_rfc3339(),
+    );
     assert!(result.is_ok());
 }
 
@@ -442,28 +453,30 @@ fn test_approval_workflow_multiple_approvers() {
     manager.create_approval_request(request).unwrap();
 
     // First approval from Architect
-    let decision1 = ApprovalDecisionRecord::new(
-        "approval-1".to_string(),
+    manager.process_decision(
+        "approval-1",
         ApprovalRole::Architect,
         "alice".to_string(),
-        ApprovalDecision::Approved,
-        Some("Good improvement".to_string()),
-    );
-    manager.record_decision(decision1).unwrap();
+        ApprovalDecision::Approve,
+        "Good improvement".to_string(),
+        None,
+        Utc::now().to_rfc3339(),
+    ).unwrap();
 
     // Second approval from Developer
-    let decision2 = ApprovalDecisionRecord::new(
-        "approval-1".to_string(),
+    manager.process_decision(
+        "approval-1",
         ApprovalRole::Developer,
         "bob".to_string(),
-        ApprovalDecision::Approved,
-        Some("Looks good".to_string()),
-    );
-    manager.record_decision(decision2).unwrap();
+        ApprovalDecision::Approve,
+        "Looks good".to_string(),
+        None,
+        Utc::now().to_rfc3339(),
+    ).unwrap();
 
     let stats = manager.get_statistics();
-    assert_eq!(stats.total_approvals, 2);
-    assert_eq!(stats.approved_count, 2);
+    assert_eq!(stats.total, 1);
+    assert_eq!(stats.approved, 2);
 }
 
 #[test]
@@ -481,18 +494,18 @@ fn test_approval_workflow_rejection() {
 
     manager.create_approval_request(request).unwrap();
 
-    let decision = ApprovalDecisionRecord::new(
-        "approval-1".to_string(),
+    manager.process_decision(
+        "approval-1",
         ApprovalRole::Architect,
         "alice".to_string(),
-        ApprovalDecision::Rejected,
-        Some("Needs more analysis".to_string()),
-    );
-
-    manager.record_decision(decision).unwrap();
+        ApprovalDecision::Reject,
+        "Needs more analysis".to_string(),
+        None,
+        Utc::now().to_rfc3339(),
+    ).unwrap();
 
     let stats = manager.get_statistics();
-    assert_eq!(stats.rejected_count, 1);
+    assert_eq!(stats.rejected, 1);
 }
 
 #[test]
@@ -513,15 +526,15 @@ fn test_approval_workflow_status_tracking() {
     let status = manager.get_approval_status("approval-1").unwrap();
     assert_eq!(status, LearningApprovalStatus::Pending);
 
-    let decision = ApprovalDecisionRecord::new(
-        "approval-1".to_string(),
+    manager.process_decision(
+        "approval-1",
         ApprovalRole::Architect,
         "alice".to_string(),
-        ApprovalDecision::Approved,
+        ApprovalDecision::Approve,
+        "Approved".to_string(),
         None,
-    );
-
-    manager.record_decision(decision).unwrap();
+        Utc::now().to_rfc3339(),
+    ).unwrap();
 
     let status = manager.get_approval_status("approval-1").unwrap();
     assert_eq!(status, LearningApprovalStatus::Approved);
@@ -544,8 +557,8 @@ fn test_approval_workflow_statistics() {
     }
 
     let stats = manager.get_statistics();
-    assert_eq!(stats.total_approvals, 0); // No decisions yet
-    assert_eq!(stats.pending_count, 5);
+    assert_eq!(stats.total, 5); // 5 requests created
+    assert_eq!(stats.pending, 5); // All pending
 }
 
 // ============================================================================
@@ -772,21 +785,21 @@ fn test_complete_learning_workflow() {
 
     // Step 5: Record approvals
     for proposal in &high_confidence_proposals {
-        let decision = ApprovalDecisionRecord::new(
-            format!("approval-{}", proposal.id),
+        let result = manager.process_decision(
+            &format!("approval-{}", proposal.id),
             ApprovalRole::Architect,
             "alice".to_string(),
-            ApprovalDecision::Approved,
-            Some("Approved for application".to_string()),
+            ApprovalDecision::Approve,
+            "Approved for application".to_string(),
+            None,
+            Utc::now().to_rfc3339(),
         );
-
-        let result = manager.record_decision(decision);
         assert!(result.is_ok());
     }
 
     // Step 6: Verify approval statistics
     let stats = manager.get_statistics();
-    assert!(stats.approved_count > 0);
+    assert!(stats.approved > 0);
 }
 
 #[test]
@@ -826,20 +839,20 @@ fn test_learning_workflow_with_rejection() {
 
     // Record rejection
     for proposal in &proposals {
-        let decision = ApprovalDecisionRecord::new(
-            format!("approval-{}", proposal.id),
+        manager.process_decision(
+            &format!("approval-{}", proposal.id),
             ApprovalRole::Architect,
             "alice".to_string(),
-            ApprovalDecision::Rejected,
-            Some("Needs more analysis".to_string()),
-        );
-
-        manager.record_decision(decision).unwrap();
+            ApprovalDecision::Reject,
+            "Needs more analysis".to_string(),
+            None,
+            Utc::now().to_rfc3339(),
+        ).unwrap();
     }
 
     // Verify rejections
     let stats = manager.get_statistics();
-    assert!(stats.rejected_count > 0);
+    assert!(stats.rejected > 0);
 }
 
 #[test]
@@ -893,29 +906,31 @@ fn test_learning_workflow_with_mixed_decisions() {
 
     // Record mixed decisions
     for (i, proposal) in proposals.iter().enumerate() {
-        let decision = if i % 2 == 0 {
-            ApprovalDecisionRecord::new(
-                format!("approval-{}", proposal.id),
+        if i % 2 == 0 {
+            manager.process_decision(
+                &format!("approval-{}", proposal.id),
                 ApprovalRole::Architect,
                 "alice".to_string(),
-                ApprovalDecision::Approved,
-                Some("Good improvement".to_string()),
-            )
+                ApprovalDecision::Approve,
+                "Good improvement".to_string(),
+                None,
+                Utc::now().to_rfc3339(),
+            ).unwrap();
         } else {
-            ApprovalDecisionRecord::new(
-                format!("approval-{}", proposal.id),
+            manager.process_decision(
+                &format!("approval-{}", proposal.id),
                 ApprovalRole::Architect,
                 "alice".to_string(),
-                ApprovalDecision::Rejected,
-                Some("Needs revision".to_string()),
-            )
-        };
-
-        manager.record_decision(decision).unwrap();
+                ApprovalDecision::Reject,
+                "Needs revision".to_string(),
+                None,
+                Utc::now().to_rfc3339(),
+            ).unwrap();
+        }
     }
 
     // Verify mixed decisions
     let stats = manager.get_statistics();
-    assert!(stats.approved_count > 0);
-    assert!(stats.rejected_count > 0);
+    assert!(stats.approved > 0);
+    assert!(stats.rejected > 0);
 }

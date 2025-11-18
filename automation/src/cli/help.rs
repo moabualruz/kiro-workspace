@@ -27,7 +27,7 @@ impl HelpFormatter {
             for (option, desc) in options {
                 help.push_str(&format!("  {}  {}\n", option, desc));
             }
-            help.push_str("\n");
+            help.push('\n');
         }
 
         // Examples
@@ -95,7 +95,7 @@ For more information, visit: https://github.com/autohelper/workspace-automation
             for (i, suggestion) in suggestions.iter().enumerate() {
                 help.push_str(&format!("  {}. {}\n", i + 1, suggestion));
             }
-            help.push_str("\n");
+            help.push('\n');
         }
 
         help.push_str("Use --help for more information.\n");

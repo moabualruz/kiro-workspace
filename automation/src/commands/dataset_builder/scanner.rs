@@ -439,7 +439,7 @@ mod tests {
 
         // Create files with ignored extensions
         fs::write(root.join("boilerplates/test.log"), "Log content").unwrap();
-        fs::write(root.join("boilerplates/image.png"), &[0u8; 100]).unwrap();
+        fs::write(root.join("boilerplates/image.png"), [0u8; 100]).unwrap();
 
         temp_dir
     }
@@ -607,7 +607,7 @@ mod tests {
         let file_path = temp_dir.path().join("binary.dat");
 
         // Write invalid UTF-8 bytes
-        fs::write(&file_path, &[0xFF, 0xFE, 0xFD]).unwrap();
+        fs::write(&file_path, [0xFF, 0xFE, 0xFD]).unwrap();
 
         let config = create_test_config();
         let scanner = FileScanner::new(config, temp_dir.path().to_path_buf());

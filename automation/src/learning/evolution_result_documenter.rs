@@ -600,7 +600,6 @@ mod tests {
         EvolutionResultDocumenter::finalize_documentation(&mut doc, "Completed".to_string());
 
         assert_eq!(doc.summary.status, "Completed");
-        assert!(doc.summary.duration_seconds >= 0);
     }
 
     #[test]

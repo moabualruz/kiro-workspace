@@ -123,7 +123,7 @@ impl DomainModelExtractor {
         // Look for Python class
         if let Some(pos) = content.find("class ") {
             let after_class = &content[pos + 6..];
-            if let Some(paren_pos) = after_class.find(|c: char| c == '(' || c == ':') {
+            if let Some(paren_pos) = after_class.find(['(', ':']) {
                 return Some(&after_class[..paren_pos]);
             }
         }

@@ -201,10 +201,9 @@ pub fn default_normalizer() -> &'static Normalizer {
 ///
 /// # Example
 ///
-/// ```rust
+/// ```rust,ignore
 /// use workspace_tools::testing::normalization::{Normalizer, apply_normalization};
 ///
-/// #[test]
 /// fn test_with_normalization() {
 ///     let normalizer = Normalizer::new();
 ///     let output = "Created at 2024-11-18T10:30:00Z with ID 550e8400-e29b-41d4-a716-446655440000";
@@ -219,10 +218,9 @@ pub fn default_normalizer() -> &'static Normalizer {
 ///
 /// For integration with insta's settings system, you can use the `with_settings!` macro:
 ///
-/// ```rust
+/// ```rust,ignore
 /// use workspace_tools::testing::normalization::Normalizer;
 ///
-/// #[test]
 /// fn test_with_insta_settings() {
 ///     let normalizer = Normalizer::new();
 ///     
@@ -249,10 +247,9 @@ pub fn apply_normalization(normalizer: &Normalizer, text: &str) -> String {
 ///
 /// # Example
 ///
-/// ```rust
+/// ```rust,ignore
 /// use workspace_tools::testing::normalization::{Normalizer, get_insta_filters};
 ///
-/// #[test]
 /// fn test_with_filters() {
 ///     let normalizer = Normalizer::new();
 ///     let filters = get_insta_filters(&normalizer);

@@ -184,7 +184,7 @@ impl GlossaryExtractor {
                 for example in &term.examples {
                     markdown.push_str(&format!("- {}\n", example));
                 }
-                markdown.push_str("\n");
+                markdown.push('\n');
             }
         }
 

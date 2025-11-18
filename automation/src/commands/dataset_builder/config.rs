@@ -543,7 +543,7 @@ mod tests {
     #[test]
     fn test_default_split_mode() {
         let config = DatasetConfig::default();
-        assert_eq!(config.split_mode, false);
+        assert!(!config.split_mode);
     }
 
     #[test]
@@ -558,7 +558,7 @@ mod tests {
         };
 
         let config = DatasetConfig::merge_with_defaults(partial);
-        assert_eq!(config.split_mode, true);
+        assert!(config.split_mode);
     }
 
     #[test]
@@ -573,7 +573,7 @@ mod tests {
         };
 
         let config = DatasetConfig::merge_with_defaults(partial);
-        assert_eq!(config.split_mode, false);
+        assert!(!config.split_mode);
     }
 
     #[test]
@@ -607,7 +607,7 @@ instruction_templates:
         assert_eq!(config.allowlist, vec!["custom-dir/", "another-dir/"]);
         assert_eq!(config.blocklist, vec!["ignore-this/"]);
         assert_eq!(config.ignore_extensions, vec![".tmp", ".bak"]);
-        assert_eq!(config.split_mode, true);
+        assert!(config.split_mode);
         assert_eq!(config.classification_rules.len(), 1);
         assert_eq!(config.instruction_templates.len(), 1);
 
@@ -642,7 +642,7 @@ boilerplate = "Custom instruction for {path}"
         assert_eq!(config.allowlist, vec!["custom-dir/", "another-dir/"]);
         assert_eq!(config.blocklist, vec!["ignore-this/"]);
         assert_eq!(config.ignore_extensions, vec![".tmp", ".bak"]);
-        assert_eq!(config.split_mode, true);
+        assert!(config.split_mode);
         assert_eq!(config.classification_rules.len(), 1);
         assert_eq!(config.instruction_templates.len(), 1);
 
@@ -675,7 +675,7 @@ allowlist:
             config.ignore_extensions,
             DatasetConfig::default().ignore_extensions
         );
-        assert_eq!(config.split_mode, false);
+        assert!(!config.split_mode);
 
         std::fs::remove_file(&temp_path).ok();
     }

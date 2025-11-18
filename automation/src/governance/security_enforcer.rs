@@ -586,7 +586,7 @@ impl SecurityEnforcer {
     ) -> Result<bool, GovernanceError> {
         // Check if resource is within workspace boundaries
         // Resources should be under /projects/, /shared/, /templates/, etc.
-        let allowed_prefixes = vec![
+        const ALLOWED_PREFIXES: &[&str] = &[
             "/projects/",
             "/shared/",
             "/templates/",
@@ -595,7 +595,7 @@ impl SecurityEnforcer {
             ".kiro/",
         ];
 
-        Ok(allowed_prefixes
+        Ok(ALLOWED_PREFIXES
             .iter()
             .any(|prefix| resource.starts_with(prefix)))
     }

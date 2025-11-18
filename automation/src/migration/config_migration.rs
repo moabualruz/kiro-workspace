@@ -5,7 +5,7 @@ use chrono::Utc;
 /// Handles detection, backup, conversion, and validation of legacy configuration
 /// during the migration from `wst` to `autohelper`.
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Legacy configuration format
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -213,16 +213,16 @@ impl ConfigMigrator {
 
     /// Create migration report
     pub fn create_migration_report(
-        source: &PathBuf,
-        backup: &PathBuf,
-        target: &PathBuf,
+        source: &Path,
+        backup: &Path,
+        target: &Path,
     ) -> MigrationResult {
         MigrationResult {
             success: true,
             message: "Configuration migration completed successfully".to_string(),
-            source_config: Some(source.clone()),
-            new_config: Some(target.clone()),
-            backup_config: Some(backup.clone()),
+            source_config: Some(source.to_path_buf()),
+            new_config: Some(target.to_path_buf()),
+            backup_config: Some(backup.to_path_buf()),
             warnings: vec![
                 "Please review the new configuration file".to_string(),
                 "Some settings may need manual adjustment".to_string(),

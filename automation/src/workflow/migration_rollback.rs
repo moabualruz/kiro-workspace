@@ -210,7 +210,7 @@ impl ProjectRollbackSystem {
 
         self.snapshots
             .entry(project_name)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(snapshot.clone());
 
         Ok(snapshot)

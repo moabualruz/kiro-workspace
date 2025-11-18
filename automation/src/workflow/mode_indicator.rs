@@ -146,7 +146,7 @@ impl DashboardDisplay {
     /// Get CLI display string
     pub fn cli_display(&self) -> String {
         let mut output = String::new();
-        output.push_str(&format!("┌─────────────────────────────────────┐\n"));
+        output.push_str("┌─────────────────────────────────────┐\n");
         output.push_str(&format!("│ Workspace: {:<25} │\n", self.workspace_name));
         output.push_str(&format!(
             "│ Mode: {:<31} │\n",
@@ -162,7 +162,7 @@ impl DashboardDisplay {
             output.push_str(&format!("│ Last Sync: {:<26} │\n", last_sync));
         }
 
-        output.push_str(&format!("└─────────────────────────────────────┘\n"));
+        output.push_str("└─────────────────────────────────────┘\n");
 
         // Add service status
         output.push_str("\nService Status:\n");

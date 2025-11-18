@@ -162,8 +162,8 @@ impl SafeRegenerationEngine {
         }
 
         // Check for required files
-        let required_patterns = vec!["src/", "tests/", "Cargo.toml"];
-        let has_required = required_patterns
+        const REQUIRED_PATTERNS: &[&str] = &["src/", "tests/", "Cargo.toml"];
+        let has_required = REQUIRED_PATTERNS
             .iter()
             .any(|pattern| generated_files.iter().any(|f| f.contains(pattern)));
 

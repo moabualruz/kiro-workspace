@@ -427,7 +427,7 @@ impl SnapshotStorageManager {
             stats
                 .projects
                 .entry(entry.project.clone())
-                .or_insert_with(ProjectSnapshotStats::new)
+                .or_default()
                 .add_snapshot(entry.size_bytes, entry.archived);
         }
 

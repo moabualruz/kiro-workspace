@@ -457,7 +457,7 @@ impl ValidationPhaseHandler {
         rules: &HashMap<String, String>,
     ) -> ValidationPhaseResult {
         // Validate against workspace rules
-        for (rule_name, _rule_description) in rules {
+        for rule_name in rules.keys() {
             // Check if code violates this rule
             match rule_name.as_str() {
                 "naming_convention" => {
@@ -503,7 +503,7 @@ impl ValidationPhaseHandler {
         requirements: &HashMap<String, String>,
     ) -> ValidationPhaseResult {
         // Validate against compliance requirements
-        for (requirement_name, _requirement_description) in requirements {
+        for requirement_name in requirements.keys() {
             match requirement_name.as_str() {
                 "documentation" => {
                     // Check if code has documentation
@@ -546,7 +546,7 @@ impl ValidationPhaseHandler {
         constraints: &HashMap<String, String>,
     ) -> ValidationPhaseResult {
         // Validate against security constraints
-        for (constraint_name, _constraint_description) in constraints {
+        for constraint_name in constraints.keys() {
             match constraint_name.as_str() {
                 "no_hardcoded_secrets" => {
                     // Check for hardcoded secrets

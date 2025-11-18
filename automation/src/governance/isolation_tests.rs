@@ -401,7 +401,7 @@ mod tests {
         enforcer.register_project(scope1).unwrap();
         enforcer.register_project(scope2).unwrap();
 
-        let types = vec![
+        let types = [
             SharingType::Service,
             SharingType::Schema,
             SharingType::Utility,
@@ -435,7 +435,7 @@ mod tests {
         enforcer.register_project(scope1).unwrap();
         enforcer.register_project(scope2).unwrap();
 
-        let types = vec![
+        let types = [
             ReferenceType::Import,
             ReferenceType::Dependency,
             ReferenceType::ApiCall,

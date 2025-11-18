@@ -177,9 +177,7 @@ impl SynchronizationEngine {
     }
 
     /// Detect conflicts for an operation
-    pub fn detect_conflicts(&self, operation: &QueuedOperation) -> Vec<SyncConflict> {
-        let mut conflicts = Vec::new();
-
+    pub fn detect_conflicts(&self, _operation: &QueuedOperation) -> Vec<SyncConflict> {
         // In a real implementation, this would check:
         // 1. If the operation was already completed remotely
         // 2. If metadata has been modified
@@ -187,7 +185,7 @@ impl SynchronizationEngine {
         // 4. Version mismatches
 
         // For now, we return empty conflicts (no conflicts detected)
-        conflicts
+        Vec::new()
     }
 
     /// Resolve conflict

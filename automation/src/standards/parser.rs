@@ -7,8 +7,10 @@ pub struct StandardsParser;
 impl StandardsParser {
     /// Parse naming conventions from markdown content
     pub fn parse_naming_conventions(content: &str, language: &str) -> Result<NamingConventions> {
-        let mut conventions = NamingConventions::default();
-        conventions.language = language.to_string();
+        let mut conventions = NamingConventions {
+            language: language.to_string(),
+            ..Default::default()
+        };
 
         // Extract patterns using regex
         if let Some(entity_pattern) = Self::extract_pattern(content, "Entities", "Pattern") {
@@ -62,9 +64,11 @@ impl StandardsParser {
         language: &str,
         framework: Option<&str>,
     ) -> Result<FolderStructures> {
-        let mut structures = FolderStructures::default();
-        structures.language = language.to_string();
-        structures.framework = framework.map(|s| s.to_string());
+        let mut structures = FolderStructures {
+            language: language.to_string(),
+            framework: framework.map(|s| s.to_string()),
+            ..Default::default()
+        };
 
         // Extract folder paths from structure diagram
         if let Some(entity_folder) = Self::extract_folder_path(content, "entities") {
@@ -96,16 +100,16 @@ impl StandardsParser {
 
     /// Parse coding standards from markdown content
     pub fn parse_coding_standards(content: &str, language: &str) -> Result<CodingStandards> {
-        let mut standards = CodingStandards::default();
-        standards.language = language.to_string();
-
-        // Extract quality rules
-        standards.quality_rules = Self::extract_rules(content, "Code Quality");
-        standards.security_rules = Self::extract_rules(content, "Security");
-        standards.api_design_rules = Self::extract_rules(content, "API Design");
-        standards.testing_rules = Self::extract_rules(content, "Testing");
-        standards.documentation_rules = Self::extract_rules(content, "Documentation");
-        standards.performance_rules = Self::extract_rules(content, "Performance");
+        let mut standards = CodingStandards {
+            language: language.to_string(),
+            quality_rules: Self::extract_rules(content, "Code Quality"),
+            security_rules: Self::extract_rules(content, "Security"),
+            api_design_rules: Self::extract_rules(content, "API Design"),
+            testing_rules: Self::extract_rules(content, "Testing"),
+            documentation_rules: Self::extract_rules(content, "Documentation"),
+            performance_rules: Self::extract_rules(content, "Performance"),
+            ..Default::default()
+        };
 
         Ok(standards)
     }
@@ -272,9 +276,9 @@ impl StandardsParser {
 
             if in_section {
                 // Check if we've exited the section
-                if line.starts_with("##") && section_depth == 2 {
-                    break;
-                } else if line.starts_with("###") && section_depth == 3 {
+                if (line.starts_with("##") && section_depth == 2)
+                    || (line.starts_with("###") && section_depth == 3)
+                {
                     break;
                 }
 

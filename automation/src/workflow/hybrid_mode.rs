@@ -3,9 +3,10 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
 /// Migration level representing adoption of AutoHelper features
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize, Hash, Default)]
 pub enum MigrationLevel {
     /// Level 0: Unmanaged - No AutoHelper features
+    #[default]
     Unmanaged = 0,
     /// Level 1: Metadata - Metadata tracking only
     Metadata = 1,
@@ -57,11 +58,7 @@ impl MigrationLevel {
     }
 }
 
-impl Default for MigrationLevel {
-    fn default() -> Self {
-        MigrationLevel::Unmanaged
-    }
-}
+
 
 impl std::fmt::Display for MigrationLevel {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -76,18 +73,13 @@ impl std::fmt::Display for MigrationLevel {
 }
 
 /// Project type indicating management status
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Default)]
 pub enum ProjectType {
     /// Managed by AutoHelper
     Managed,
     /// Not managed by AutoHelper
+    #[default]
     Unmanaged,
-}
-
-impl Default for ProjectType {
-    fn default() -> Self {
-        ProjectType::Unmanaged
-    }
 }
 
 impl std::fmt::Display for ProjectType {
@@ -327,7 +319,7 @@ impl AdoptionStats {
         if self.total_projects == 0 {
             0.0
         } else {
-            let total_level = (self.metadata_count * 1)
+            let total_level = self.metadata_count
                 + (self.generation_count * 2)
                 + (self.automation_count * 3)
                 + (self.full_count * 4);

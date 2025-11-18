@@ -33,7 +33,7 @@ impl MetricsCollector {
     }
 
     /// Create with default settings (10,000 metrics, 1,000 batch size)
-    pub fn default() -> Self {
+    pub fn with_defaults() -> Self {
         Self::new(10_000, 1_000)
     }
 
