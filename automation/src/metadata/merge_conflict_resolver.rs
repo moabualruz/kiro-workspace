@@ -410,6 +410,7 @@ impl MergeConflictResolver {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
     fn create_metadata(name: &str, version: &str) -> VersionedMetadata {
         let mut content = HashMap::new();

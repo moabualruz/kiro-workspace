@@ -43,6 +43,9 @@ pub mod mcp;
 #[cfg(any(test, feature = "testing"))]
 pub mod testing;
 
+// Build system and metrics
+pub mod build;
+
 // Re-export commonly used types
 pub mod prelude {
     pub use crate::core::prelude::*;
