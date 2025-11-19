@@ -12,6 +12,7 @@ pub mod data_filter;
 pub mod error;
 pub mod evolution_result_documenter;
 pub mod evolution_state_manager;
+pub mod improvement_proposals;
 pub mod ip_boundary_enforcer;
 pub mod pattern_analyzer;
 pub mod rule_learner;
@@ -20,6 +21,12 @@ pub mod template_optimizer;
 pub use approval_manager::{
     ApprovalDecision, ApprovalDecisionRecord, ApprovalRole, ApprovalStatistics,
     LearningApprovalManager, LearningApprovalRequest, LearningApprovalStatus, ProposalType,
+};
+pub use improvement_proposals::{
+    ApprovalDecision as ImprovementApprovalDecision, ApprovalRecord as ImprovementApprovalRecord,
+    AuditEventType, AuditLogEntry, ImprovementProposal as ImprovementProposalModel,
+    ImprovementProposalError, ImprovementProposalResult, ProposalStatus as ImprovementProposalStatus,
+    ResourceType,
 };
 pub use boilerplate_improver::{
     BoilerplateImpactAssessment, BoilerplateImprovementDetector, BoilerplateImprovementProposal,
@@ -77,6 +84,8 @@ pub mod prelude {
         ApprovalRole,
         ApprovalStatistics,
         ArchitecturalPatternExtractor,
+        AuditEventType,
+        AuditLogEntry,
         BoilerplateImpactAssessment,
         BoilerplateImprovementDetector,
         BoilerplateImprovementProposal,
@@ -114,8 +123,13 @@ pub mod prelude {
         IPBoundaryViolation,
         IPBoundaryViolationType,
         ImpactAssessment,
+        ImprovementApprovalDecision,
+        ImprovementApprovalRecord,
         ImprovementDetector,
-        ImprovementProposal,
+        ImprovementProposalError,
+        ImprovementProposalModel,
+        ImprovementProposalResult,
+        ImprovementProposalStatus,
         ImprovementType,
         LearningApprovalManager,
         LearningApprovalRequest,
@@ -134,10 +148,10 @@ pub mod prelude {
         Priority,
         ProjectData,
         ProjectType,
-        ProposalStatus,
         ProposalType,
         ProposalValidator,
         ProposedImprovementRecord,
+        ResourceType,
         RiskLevel,
         RollbackInfo,
         RuleImpactAssessment,
