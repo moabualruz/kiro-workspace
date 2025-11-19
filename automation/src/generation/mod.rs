@@ -17,6 +17,7 @@ pub mod error;
 pub mod github_actions_generator;
 pub mod graphql_generator;
 pub mod kubernetes_generator;
+pub mod llm_refinement_integration;
 pub mod migration_generator;
 pub mod mode2_executor;
 pub mod mode2_sandbox;
@@ -67,12 +68,15 @@ pub use graphql_generator::{
     GraphQLSchemaConfig, GraphQLSchemaType, GraphQLSchemaValidator,
 };
 pub use kubernetes_generator::{KubernetesConfig, KubernetesGenerator};
+pub use llm_refinement_integration::{
+    FileRefinementResult, LLMRefinementConfig, LLMRefinementIntegration,
+};
 pub use migration_generator::{
     DatabaseDialect, GeneratedMigration, MigrationConfig, MigrationGenerator, MigrationOperation,
     MigrationQualityGateChecks, MigrationValidator,
 };
 pub use mode2_executor::{
-    FileRefinementResult, LLMClient, Mode2Config, Mode2Context, Mode2Executor, Mode2Result,
+    LLMClient, Mode2Config, Mode2Context, Mode2Executor, Mode2Result,
 };
 pub use mode2_sandbox::{AuditEntry, Mode2Sandbox, ResourceLimits, SandboxConfig, SandboxContext};
 pub use mode2_validation::{FileValidationResult, Mode2ValidationConfig, Mode2Validator};

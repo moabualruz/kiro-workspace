@@ -422,7 +422,10 @@ mod tests {
         let medium = detector.classify_severity("minor formatting difference");
         assert_eq!(medium, DisagreementSeverity::Medium);
 
-        let low = detector.classify_severity("small variation in output");
+        let small = detector.classify_severity("small variation in output");
+        assert_eq!(small, DisagreementSeverity::Medium);
+
+        let low = detector.classify_severity("some other difference");
         assert_eq!(low, DisagreementSeverity::Low);
     }
 

@@ -196,13 +196,19 @@ pub mod error;
 pub mod examples;
 pub mod fallback;
 pub mod handlers;
+pub mod integration;
+pub mod llm_health_check;
+pub mod llm_output_validation;
+pub mod llm_refinement_handler;
 pub mod logger;
+pub mod low_confidence_handler;
 pub mod metrics;
 pub mod router;
 pub mod schemas;
 pub mod timeout;
 pub mod types;
 pub mod validator;
+pub mod validation_error;
 
 // ============================================================================
 // Public API Exports
@@ -210,26 +216,51 @@ pub mod validator;
 
 // Core Types
 pub use types::{
-    Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse, Artifact,
-    Clarification, ClarificationRequest, ClarificationResponse, ConfidenceFactor, ConfidenceScore,
-    Message, MessageMetadata, RefinedArtifact, RefinementRequest, RefinementResponse, Validation,
-    ValidationIssue, ValidationRequest, ValidationRequirements, ValidationResponse,
+    AIMessageType, Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse,
+    Artifact, AutomationMessageType, Clarification, ClarificationRequest, ClarificationResponse,
+    ConfidenceFactor, ConfidenceScore, Message, MessageMetadata, RefinedArtifact,
+    RefinementRequest, RefinementResponse, Validation, ValidationIssue, ValidationRequest,
+    ValidationRequirements, ValidationResponse, WorkflowPhase,
 };
 
 // Error Types
 pub use error::{ProtocolError, ProtocolResult};
 
 // Traits
-pub use validator::MessageValidator;
+pub use validator::{MessageValidator, JsonSchemaValidator};
 pub use router::MessageRouter;
 pub use timeout::TimeoutManager;
 pub use logger::InteractionLogger;
 pub use fallback::FallbackHandler;
 
+// Validation Error Handling
+pub use validation_error::{ValidationError, ValidationErrorHandler, ValidationFailure};
+
+// LLM Health Check and Unavailability Handling
+pub use llm_health_check::{
+    LLMHealthStatus, HealthCheckResult, HealthCheckConfig, LLMHealthCheckManager,
+    LLMUnavailabilityHandler,
+};
+
+// LLM Output Validation Error Handling
+pub use llm_output_validation::{
+    ValidationIssueSeverity, ValidationIssue as LLMValidationIssue, LLMOutputValidationResult,
+    LLMOutputValidationErrorHandler,
+};
+
+// Low Confidence Response Handling
+pub use low_confidence_handler::{
+    ConfidenceThresholdConfig, LowConfidenceHandler,
+};
+
+// Protocol and LLM Integration
+pub use integration::ProtocolLLMIntegration;
+
 // Handlers
 pub use handlers::{
     AnalysisHandler, ClarificationHandler, PhaseHandler, RefinementHandler, ValidationHandler,
 };
+pub use llm_refinement_handler::LLMRefinementHandler;
 
 // Coordinator
 pub use coordinator::ProtocolCoordinator;

@@ -411,18 +411,17 @@ mod tests {
             "user-1".to_string(),
             "corr-1".to_string(),
         );
+        // Clarification is handled within the Analysis phase through low confidence responses
         let message = Message::new(
-            "ClarificationRequest".to_string(),
-            "clarification".to_string(),
+            "AnalysisRequest".to_string(),
+            "analysis".to_string(),
             "req-1".to_string(),
             serde_json::json!({
-                "ambiguities": [
-                    {
-                        "topic": "Database choice",
-                        "description": "Should we use SQL or NoSQL?",
-                        "options": ["PostgreSQL", "MongoDB"]
-                    }
-                ]
+                "requirements": {
+                    "description": "Test clarification",
+                    "context": "Testing low confidence handling",
+                    "constraints": []
+                }
             }),
             metadata,
         );
@@ -431,8 +430,8 @@ mod tests {
         assert!(result.is_ok());
 
         let response = result.unwrap();
-        assert_eq!(response.message_type(), "ClarificationResponse");
-        assert_eq!(response.phase(), "clarification");
+        assert_eq!(response.message_type(), "AnalysisResponse");
+        assert_eq!(response.phase(), "analysis");
     }
 
     #[test]

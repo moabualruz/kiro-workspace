@@ -52,6 +52,18 @@ This document defines the requirements for M4: Standards System milestone. The g
 
 **Detailed Requirements**: See `features/standards-enforcement/requirements.md`
 
+### Feature M4-3: Standards Configuration Management
+
+**Detailed Requirements**: See `features/standards-configuration/requirements.md`
+
+### Feature M4-4: Standards Compliance Reporting
+
+**Detailed Requirements**: See `features/standards-compliance-reporting/requirements.md`
+
+### Feature M4-5: Standards Exception Management
+
+**Detailed Requirements**: See `features/standards-exception-management/requirements.md`
+
 ## Traceability
 
 **Project Requirements**: Traces to REQ-P-3 (Enterprise Governance)

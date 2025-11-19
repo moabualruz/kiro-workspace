@@ -57,6 +57,9 @@ pub mod build;
 // AI-Automation Protocol
 pub mod protocol;
 
+// LLM Integration system
+pub mod llm_integration;
+
 // Re-export commonly used types
 #[allow(ambiguous_glob_reexports)]
 pub mod prelude {

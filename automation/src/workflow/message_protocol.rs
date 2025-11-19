@@ -684,7 +684,8 @@ mod tests {
         );
 
         let json = message.to_json().expect("Failed to serialize");
-        assert!(json.contains("AnalysisComplete"));
+        // MessageType is serialized as snake_case due to #[serde(rename_all = "snake_case")]
+        assert!(json.contains("analysis_complete"));
         assert!(json.contains("analysis"));
     }
 
