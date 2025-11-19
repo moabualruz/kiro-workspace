@@ -170,9 +170,9 @@ pub enum ResourceType {
 impl std::fmt::Display for ResourceType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ResourceType::Boilerplate => write!(f, "Boilerplate"),
-            ResourceType::Template => write!(f, "Template"),
-            ResourceType::Standard => write!(f, "Standard"),
+            ResourceType::Boilerplate => write!(f, "boilerplate"),
+            ResourceType::Template => write!(f, "template"),
+            ResourceType::Standard => write!(f, "standard"),
         }
     }
 }

@@ -836,6 +836,22 @@ mod tests {
         assert!(result.is_ok());
 
         let request = manager.get_request(&request_id).unwrap();
+        assert_eq!(request.status, LearningApprovalStatus::Pending);
+
+        // Now add Architect approval to complete the approval
+        let result = manager.process_decision(
+            &request_id,
+            ApprovalRole::Architect,
+            "jane".to_string(),
+            ApprovalDecision::Approve,
+            "Looks good".to_string(),
+            None,
+            "2024-01-01T00:00:00Z".to_string(),
+        );
+
+        assert!(result.is_ok());
+
+        let request = manager.get_request(&request_id).unwrap();
         assert_eq!(request.status, LearningApprovalStatus::Approved);
     }
 
@@ -858,6 +874,16 @@ mod tests {
             &request_id,
             ApprovalRole::Developer,
             "john".to_string(),
+            ApprovalDecision::Approve,
+            "Approved".to_string(),
+            None,
+            "2024-01-01T00:00:00Z".to_string(),
+        );
+
+        let _ = manager.process_decision(
+            &request_id,
+            ApprovalRole::Architect,
+            "jane".to_string(),
             ApprovalDecision::Approve,
             "Approved".to_string(),
             None,
@@ -890,6 +916,16 @@ mod tests {
             &request_id,
             ApprovalRole::Developer,
             "john".to_string(),
+            ApprovalDecision::Approve,
+            "Approved".to_string(),
+            None,
+            "2024-01-01T00:00:00Z".to_string(),
+        );
+
+        let _ = manager.process_decision(
+            &request_id,
+            ApprovalRole::Architect,
+            "jane".to_string(),
             ApprovalDecision::Approve,
             "Approved".to_string(),
             None,

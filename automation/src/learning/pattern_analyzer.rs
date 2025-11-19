@@ -557,7 +557,7 @@ mod tests {
             "test_pattern",
             "A test pattern",
             0.8,
-            vec!["project1".to_string(), "project2".to_string()],
+            vec!["project1".to_string(), "project2".to_string(), "project3".to_string()],
             "example",
         );
 
