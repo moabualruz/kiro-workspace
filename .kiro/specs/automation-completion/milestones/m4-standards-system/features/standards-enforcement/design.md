@@ -575,39 +575,69 @@ pub enum StandardsError {
 
 A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
-**Property 1: Violation Detection Completeness**
+**Property 1: Standards Application Consistency**
 
-*For any* generated code that violates a standard, the validation process should detect and report that violation.
+*For any* configured standards and any generated code, the standards should be applied to all subsequent generation operations consistently.
 
-**Validates: Requirements F4-2-1.2, F4-2-1.3**
+**Validates: Requirements F4-2-1.1**
 
-**Property 2: Enforcement Policy Consistency**
+**Property 2: Validation Before Return**
 
-*For any* set of violations and enforcement policy, the enforcement decision should be consistent with the policy configuration.
+*For any* generated code, the system should validate the code against all active standards before returning it to the user.
 
-**Validates: Requirements F4-2-1.1, F4-2-1.3**
+**Validates: Requirements F4-2-1.2**
 
-**Property 3: Audit Log Accuracy**
+**Property 3: Critical Violation Blocking**
 
-*For any* enforcement action, the audit log should contain accurate information about the violations, enforcement decision, and timestamp.
+*For any* generated code that violates critical standards, the system should block generation and report violations before code is written to disk.
 
-**Validates: Requirements F4-2-3.1, F4-2-3.2**
+**Validates: Requirements F4-2-1.3**
 
-**Property 4: Error Message Clarity**
+**Property 4: Dynamic Standard Application**
 
-*For any* set of violations, the error message should include the standard name, violation description, location, and remediation steps.
-
-**Validates: Requirements F4-2-4.1, F4-2-4.2**
-
-**Property 5: Dynamic Update Isolation**
-
-*For any* standard update, previously generated code should not be affected, and only future generation should use updated standards.
+*For any* standard update, the system should apply updated standards to all subsequent generation operations without affecting previously generated code.
 
 **Validates: Requirements F4-2-2.1, F4-2-2.2**
 
-**Property 6: Multi-Violation Reporting**
+**Property 5: Standard Removal Enforcement**
 
-*For any* code with multiple standard violations, all violations should be reported in a single error message organized by severity.
+*For any* removed standard, the system should stop enforcing that standard for future generation operations.
+
+**Validates: Requirements F4-2-2.3**
+
+**Property 6: Audit Log Completeness**
+
+*For any* enforcement action, the audit log should contain timestamp, standard name, violation details, and resolution status.
+
+**Validates: Requirements F4-2-3.1**
+
+**Property 7: Blocking Action Logging**
+
+*For any* code generation blocked due to standard violations, the audit log should contain the blocking action with specific violations that caused the block.
+
+**Validates: Requirements F4-2-3.2**
+
+**Property 8: Audit Log Filtering**
+
+*For any* audit log query with filters (standard, date range, severity), the system should return only logs matching all specified filters.
+
+**Validates: Requirements F4-2-3.3**
+
+**Property 9: Error Message Content**
+
+*For any* enforcement failure, the error message should include the standard name, violation description, and location in generated code.
+
+**Validates: Requirements F4-2-4.1**
+
+**Property 10: Remediation Suggestions**
+
+*For any* enforcement failure, the error message should provide remediation steps or suggestions for resolving the violation.
+
+**Validates: Requirements F4-2-4.2**
+
+**Property 11: Multi-Violation Reporting**
+
+*For any* code with multiple standard violations, all violations should be reported in a single error message organized by severity (critical first, then warnings, then info).
 
 **Validates: Requirements F4-2-4.3**
 

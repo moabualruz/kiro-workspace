@@ -10,30 +10,25 @@ The design follows a modular architecture with clear separation between validati
 
 ### High-Level Flow
 
-```
-Generated Code
-    ↓
-Standards Configuration Loader
-    ↓
-Language-Specific Validators
-    ├─ Syntax Validator
-    ├─ Style Validator
-    ├─ Complexity Validator
-    └─ Security Validator
-    ↓
-Violation Aggregator
-    ↓
-Severity Classifier
-    ↓
-Correction Suggester
-    ↓
-Report Generator
-    ↓
-Violation Report (with suggestions)
-    ↓
-Critical Violation Check
-    ├─ If Critical → Block Generation
-    └─ If Non-Critical → Allow with Warnings
+```mermaid
+graph TD
+    A["Generated Code"] --> B["Standards Configuration Loader"]
+    B --> C["Language-Specific Validators"]
+    C --> C1["Syntax Validator"]
+    C --> C2["Style Validator"]
+    C --> C3["Complexity Validator"]
+    C --> C4["Security Validator"]
+    C1 --> D["Violation Aggregator"]
+    C2 --> D
+    C3 --> D
+    C4 --> D
+    D --> E["Severity Classifier"]
+    E --> F["Correction Suggester"]
+    F --> G["Report Generator"]
+    G --> H["Violation Report"]
+    H --> I{"Critical Violations?"}
+    I -->|Yes| J["Block Generation"]
+    I -->|No| K["Allow with Warnings"]
 ```
 
 ### Core Components
@@ -257,39 +252,36 @@ pub trait StandardsValidationService {
 
 Standards validation integrates into the code generation workflow:
 
-```
-Generate Code
-    ↓
-Validate Against Standards
-    ↓
-Check for Critical Violations
-    ├─ Critical Found → Return Error
-    └─ No Critical → Return Code + Report
+```mermaid
+graph TD
+    A["Generate Code"] --> B["Validate Against Standards"]
+    B --> C{"Critical Violations?"}
+    C -->|Yes| D["Return Error"]
+    C -->|No| E["Return Code + Report"]
 ```
 
 #### 2. Configuration Management
 
 Standards configuration is loaded from workspace settings:
 
-```
-Workspace Config
-    ↓
-Standards Section
-    ├─ Language-Specific Rules
-    ├─ Severity Mappings
-    └─ Critical Rules List
+```mermaid
+graph TD
+    A["Workspace Config"] --> B["Standards Section"]
+    B --> C["Language-Specific Rules"]
+    B --> D["Severity Mappings"]
+    B --> E["Critical Rules List"]
 ```
 
 #### 3. Reporting System
 
 Violation reports are integrated with the broader reporting system:
 
-```
-Violation Report
-    ├─ CLI Output
-    ├─ Log Files
-    ├─ Dashboard Display
-    └─ Developer Notifications
+```mermaid
+graph TD
+    A["Violation Report"] --> B["CLI Output"]
+    A --> C["Log Files"]
+    A --> D["Dashboard Display"]
+    A --> E["Developer Notifications"]
 ```
 
 ## Data Models
@@ -484,45 +476,81 @@ A property is a characteristic or behavior that should hold true across all vali
 
 ### Property 1: Validation Completeness
 
-*For any* generated code and standards configuration, the validation system SHALL detect all violations that match the configured rules and report them with accurate location information.
+For any generated code and standards configuration, the validation system SHALL detect all violations that match the configured rules and report them with accurate location information.
 
 **Validates: Requirements F4-1-1.1, F4-1-2.1**
 
 ### Property 2: Violation Accuracy
 
-*For any* violation detected, the reported file path, line number, and column number SHALL correspond to the exact location of the violation in the source code.
+For any violation detected, the reported file path, line number, and column number SHALL correspond to the exact location of the violation in the source code.
 
 **Validates: Requirements F4-1-2.1, F4-1-2.2**
 
-### Property 3: Correction Determinism
+### Property 3: Violation Report Completeness
 
-*For any* correction suggestion marked as deterministic, applying the suggested fix SHALL result in code that no longer violates the original rule.
+For any validation result, the generated report SHALL include all detected violations, categorized by severity and file, with violation count matching the actual violations found.
+
+**Validates: Requirements F4-1-1.2, F4-1-2.3**
+
+### Property 4: Violation Metadata Inclusion
+
+For any violation reported, the system SHALL include the violated standard rule name, rule identifier, and description of the violation.
+
+**Validates: Requirements F4-1-2.2**
+
+### Property 5: Deterministic Correction Availability
+
+For any violation with a deterministic fix, the system SHALL provide an automated correction suggestion including the corrected code snippet, transformation applied, and rationale.
 
 **Validates: Requirements F4-1-3.1, F4-1-3.2**
 
-### Property 4: Configuration Validation
+### Property 6: Non-Deterministic Guidance Provision
 
-*For any* standards configuration, the system SHALL either accept it as valid and apply it to all subsequent validations, or reject it with specific error messages indicating which elements are invalid.
+For any violation lacking a deterministic fix, the system SHALL provide guidance on manual resolution with examples or references to the standard rule.
 
-**Validates: Requirements F4-1-5.1, F4-1-5.2, F4-1-5.3**
+**Validates: Requirements F4-1-3.3**
 
-### Property 5: Critical Violation Blocking
+### Property 7: Critical Violation Blocking
 
-*For any* code with critical violations, the system SHALL prevent generation from completing and return an error status, regardless of non-critical violations present.
+For any code with critical violations, the system SHALL prevent generation from completing and return a non-zero exit status, regardless of non-critical violations present.
 
 **Validates: Requirements F4-1-4.1, F4-1-4.2**
 
-### Property 6: Standards Application Consistency
+### Property 8: Critical Violation Error Messaging
 
-*For any* standards configuration update, all subsequent code generation operations SHALL apply the new standards consistently without requiring system restart or reconfiguration.
+For any generation blocked due to critical violations, the system SHALL provide a clear error message indicating which violations must be resolved before generation can proceed.
 
-**Validates: Requirements F4-1-1.3, F4-1-5.1**
+**Validates: Requirements F4-1-4.2**
 
-### Property 7: Violation Report Completeness
+### Property 9: Critical Violation Resolution Round-Trip
 
-*For any* validation result, the generated report SHALL include all detected violations, categorized by severity and file, with violation count matching the actual violations found.
+For any code with critical violations, once all critical violations are fixed, the system SHALL allow generation to proceed on the next attempt without requiring configuration changes.
 
-**Validates: Requirements F4-1-1.2, F4-1-2.3**
+**Validates: Requirements F4-1-4.3**
+
+### Property 10: Standards Configuration Application Consistency
+
+For any standards configuration update, all subsequent code generation operations SHALL apply the new standards consistently without requiring system restart.
+
+**Validates: Requirements F4-1-1.3**
+
+### Property 11: Configuration Format Support
+
+For any standards configuration in JSON or YAML format, the system SHALL successfully load and apply the configuration to validation operations.
+
+**Validates: Requirements F4-1-5.1**
+
+### Property 12: Configuration Validation Completeness
+
+For any standards configuration, the system SHALL validate that all referenced standards are available, properly formatted, and compatible with the target language.
+
+**Validates: Requirements F4-1-5.2**
+
+### Property 13: Configuration Error Reporting
+
+For any invalid standards configuration, the system SHALL report configuration errors with specific guidance for correction and references to the configuration schema.
+
+**Validates: Requirements F4-1-5.3**
 
 ## Security Considerations
 

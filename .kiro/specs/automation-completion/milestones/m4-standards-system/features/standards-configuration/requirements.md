@@ -24,21 +24,25 @@ This document defines the requirements for the "Standards Configuration Manageme
 
 **Acceptance Criteria**:
 
-1. **REQ-F4-3-1.1**: THE system SHALL support defining standards in YAML or JSON format
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+1. THE system SHALL support defining standards in YAML or JSON format
+   - _Requirement ID: REQ-F4-3-1.1_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-2. **REQ-F4-3-1.2**: WHEN a standard is defined, THE system SHALL validate the standard definition against a schema
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+2. WHEN a standard is defined, THE system SHALL validate the standard definition against a schema
+   - _Requirement ID: REQ-F4-3-1.2_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-3. **REQ-F4-3-1.3**: WHERE a standard definition is invalid, THE system SHALL report validation errors with guidance for correction
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+3. WHERE a standard definition is invalid, THE system SHALL report validation errors with guidance for correction
+   - _Requirement ID: REQ-F4-3-1.3_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-4. **REQ-F4-3-1.4**: WHEN a standard is defined, THE system SHALL support naming conventions, formatting rules, architectural patterns, security rules, performance rules, and testing rules
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+4. WHEN a standard is defined, THE system SHALL support naming conventions, formatting rules, architectural patterns, security rules, performance rules, and testing rules
+   - _Requirement ID: REQ-F4-3-1.4_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
 ### Requirement F4-3-2: Manage Standard Versions
 
@@ -46,21 +50,25 @@ This document defines the requirements for the "Standards Configuration Manageme
 
 **Acceptance Criteria**:
 
-1. **REQ-F4-3-2.1**: WHEN a standard is updated, THE system SHALL create a new version with change tracking
-   - Priority: Must Have
-   - Traceability: REQ-M4-2.1
+1. WHEN a standard is updated, THE system SHALL create a new version with change tracking
+   - _Requirement ID: REQ-F4-3-2.1_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-2.1_
 
-2. **REQ-F4-3-2.2**: WHERE standards are versioned, THE system SHALL maintain a changelog documenting what changed between versions
-   - Priority: Must Have
-   - Traceability: REQ-M4-2.1
+2. WHERE standards are versioned, THE system SHALL maintain a changelog documenting what changed between versions
+   - _Requirement ID: REQ-F4-3-2.2_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-2.1_
 
-3. **REQ-F4-3-2.3**: WHEN a project uses a standard, THE system SHALL allow pinning to a specific version
-   - Priority: Must Have
-   - Traceability: REQ-M4-2.1
+3. WHEN a project uses a standard, THE system SHALL allow pinning to a specific version
+   - _Requirement ID: REQ-F4-3-2.3_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-2.1_
 
-4. **REQ-F4-3-2.4**: WHERE a standard version is deprecated, THE system SHALL provide migration guidance to newer versions
-   - Priority: Should Have
-   - Traceability: REQ-M4-2.1
+4. WHERE a standard version is deprecated, THE system SHALL provide migration guidance to newer versions
+   - _Requirement ID: REQ-F4-3-2.4_
+   - _Priority: Should Have_
+   - _Traceability: REQ-M4-2.1_
 
 ### Requirement F4-3-3: Create Standard Profiles
 
@@ -68,21 +76,25 @@ This document defines the requirements for the "Standards Configuration Manageme
 
 **Acceptance Criteria**:
 
-1. **REQ-F4-3-3.1**: THE system SHALL support creating profiles that combine multiple standards
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+1. THE system SHALL support creating profiles that combine multiple standards
+   - _Requirement ID: REQ-F4-3-3.1_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-2. **REQ-F4-3-3.2**: WHEN a profile is created, THE system SHALL allow specifying which standards are included and their severity levels
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+2. WHEN a profile is created, THE system SHALL allow specifying which standards are included and their severity levels
+   - _Requirement ID: REQ-F4-3-3.2_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-3. **REQ-F4-3-3.3**: WHERE profiles are defined, THE system SHALL support profiles for different technology stacks (TypeScript, Python, Rust, Go, Kotlin, Java, PHP)
-   - Priority: Must Have
-   - Traceability: REQ-P-2.1
+3. WHERE profiles are defined, THE system SHALL support profiles for different technology stacks (TypeScript, Python, Rust, Go, Kotlin, Java, PHP)
+   - _Requirement ID: REQ-F4-3-3.3_
+   - _Priority: Must Have_
+   - _Traceability: REQ-P-2.1_
 
-4. **REQ-F4-3-3.4**: WHEN a project is created, THE system SHALL allow selecting a profile to apply standards automatically
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+4. WHEN a project is created, THE system SHALL allow selecting a profile to apply standards automatically
+   - _Requirement ID: REQ-F4-3-3.4_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
 ### Requirement F4-3-4: Import Standards from Libraries
 
@@ -90,21 +102,25 @@ This document defines the requirements for the "Standards Configuration Manageme
 
 **Acceptance Criteria**:
 
-1. **REQ-F4-3-4.1**: THE system SHALL support importing standards from local files, remote repositories, and standard libraries
-   - Priority: Should Have
-   - Traceability: REQ-M4-1.1
+1. THE system SHALL support importing standards from local files, remote repositories, and standard libraries
+   - _Requirement ID: REQ-F4-3-4.1_
+   - _Priority: Should Have_
+   - _Traceability: REQ-M4-1.1_
 
-2. **REQ-F4-3-4.2**: WHEN standards are imported, THE system SHALL validate compatibility with the workspace
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+2. WHEN standards are imported, THE system SHALL validate compatibility with the workspace
+   - _Requirement ID: REQ-F4-3-4.2_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-3. **REQ-F4-3-4.3**: WHERE imported standards conflict with existing standards, THE system SHALL provide conflict resolution options
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+3. WHERE imported standards conflict with existing standards, THE system SHALL provide conflict resolution options
+   - _Requirement ID: REQ-F4-3-4.3_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-4. **REQ-F4-3-4.4**: WHEN standards are imported, THE system SHALL track the source and version for audit purposes
-   - Priority: Must Have
-   - Traceability: REQ-P-3.3
+4. WHEN standards are imported, THE system SHALL track the source and version for audit purposes
+   - _Requirement ID: REQ-F4-3-4.4_
+   - _Priority: Must Have_
+   - _Traceability: REQ-P-3.3_
 
 ### Requirement F4-3-5: Export Standards for Sharing
 
@@ -112,21 +128,25 @@ This document defines the requirements for the "Standards Configuration Manageme
 
 **Acceptance Criteria**:
 
-1. **REQ-F4-3-5.1**: THE system SHALL support exporting standards in standard formats (YAML, JSON)
-   - Priority: Should Have
-   - Traceability: REQ-M4-1.1
+1. THE system SHALL support exporting standards in standard formats (YAML, JSON)
+   - _Requirement ID: REQ-F4-3-5.1_
+   - _Priority: Should Have_
+   - _Traceability: REQ-M4-1.1_
 
-2. **REQ-F4-3-5.2**: WHEN standards are exported, THE system SHALL include metadata (version, author, description, license)
-   - Priority: Must Have
-   - Traceability: REQ-M4-1.1
+2. WHEN standards are exported, THE system SHALL include metadata (version, author, description, license)
+   - _Requirement ID: REQ-F4-3-5.2_
+   - _Priority: Must Have_
+   - _Traceability: REQ-M4-1.1_
 
-3. **REQ-F4-3-5.3**: WHERE standards are exported, THE system SHALL support publishing to standard libraries or repositories
-   - Priority: Should Have
-   - Traceability: REQ-M4-1.1
+3. WHERE standards are exported, THE system SHALL support publishing to standard libraries or repositories
+   - _Requirement ID: REQ-F4-3-5.3_
+   - _Priority: Should Have_
+   - _Traceability: REQ-M4-1.1_
 
-4. **REQ-F4-3-5.4**: WHEN standards are exported, THE system SHALL include documentation and examples
-   - Priority: Should Have
-   - Traceability: REQ-M4-1.1
+4. WHEN standards are exported, THE system SHALL include documentation and examples
+   - _Requirement ID: REQ-F4-3-5.4_
+   - _Priority: Should Have_
+   - _Traceability: REQ-M4-1.1_
 
 ---
 

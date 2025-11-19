@@ -32,7 +32,7 @@ This document defines the requirements for the "Standards Compliance Reporting" 
    - Priority: Must Have
    - Traceability: REQ-P-3.3
 
-3. **REQ-F4-4-1.3**: WHERE compliance reports are generated, THE system SHALL include remediation status (resolved, pending, blocked)
+3. **REQ-F4-4-1.3**: WHERE compliance reports are generated, THE system SHALL include remediation status for each violation (resolved, pending, blocked)
    - Priority: Must Have
    - Traceability: REQ-P-3.3
 
@@ -58,7 +58,7 @@ This document defines the requirements for the "Standards Compliance Reporting" 
    - Priority: Must Have
    - Traceability: REQ-P-3.3
 
-4. **REQ-F4-4-2.4**: WHEN trends are analyzed, THE system SHALL identify projects with improving or declining compliance
+4. **REQ-F4-4-2.4**: WHEN trends are analyzed, THE system SHALL identify and flag projects with improving or declining compliance trajectories
    - Priority: Should Have
    - Traceability: REQ-P-3.3
 
