@@ -1,580 +1,431 @@
-   Compiling workspace-tools v0.1.0 (D:\work\Kiro Workspace\automation)
-warning: unused import: `serde_json::json`
-   --> src\metadata\sync_engine.rs:219:9
-    |
-219 |     use serde_json::json;
-    |         ^^^^^^^^^^^^^^^^
-    |
-    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+warning: unused imports: `StandardDefinition`, `StandardRuleDefinition`, `StandardViolation`, and `ValidationResult`
+  --> src\generation\standards_validation_integration.rs:12:50
+   |
+12 |     GenerationBlockerConfig, StandardsValidator, StandardDefinition, StandardRuleDefinition,
+   |                                                  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+13 |     StandardViolation, ValidationResult,
+   |     ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused import: `crate::core::versioning::SemanticVersion`
- --> src\metadata\backup_scheduler.rs:5:5
+warning: unused import: `crate::standards::errors::StandardsEnforcementResult`
+  --> src\generation\standards_validation_integration.rs:15:5
+   |
+15 | use crate::standards::errors::StandardsEnforcementResult;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `StandardDefinition`, `StandardRuleDefinition`, and `StandardViolation`
+  --> src\generation\standards_validation_pipeline.rs:10:24
+   |
+10 |     ViolationSeverity, StandardDefinition, StandardRuleDefinition, StandardViolation,
+   |                        ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::standards::errors::StandardsEnforcementResult`
+  --> src\generation\standards_validation_pipeline.rs:12:5
+   |
+12 | use crate::standards::errors::StandardsEnforcementResult;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `ViolationSeverity`
+ --> src\standards\compliance.rs:1:39
   |
-5 | use crate::core::versioning::SemanticVersion;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+1 | use crate::standards::{AuditLogEntry, ViolationSeverity};
+  |                                       ^^^^^^^^^^^^^^^^^
 
-warning: unused import: `Duration`
- --> src\metadata\backup_scheduler.rs:9:29
+warning: unused import: `StandardReference`
+ --> src\standards\config.rs:2:42
   |
-9 | use chrono::{DateTime, Utc, Duration};
-  |                             ^^^^^^^^
+2 |     StandardDefinition, StandardProfile, StandardReference, StandardVersion, VersionChange,
+  |                                          ^^^^^^^^^^^^^^^^^
 
-warning: unused import: `MetadataError`
- --> src\metadata\backup_verification.rs:5:30
+warning: unused import: `StandardRuleDefinition`
+ --> src\standards\conflict_resolver.rs:1:44
   |
-5 | use crate::metadata::error::{MetadataError, MetadataResult};
-  |                              ^^^^^^^^^^^^^
+1 | use crate::standards::{StandardDefinition, StandardRuleDefinition};
+  |                                            ^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `crate::metadata::prelude::*`
-   --> src\metadata\tests.rs:483:9
-    |
-483 |     use crate::metadata::prelude::*;
-    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+warning: unused import: `RequestStatus`
+ --> src\standards\exception_management\request_handler.rs:3:24
+  |
+3 |     ExceptionDuration, RequestStatus,
+  |                        ^^^^^^^^^^^^^
+
+warning: unused import: `ExceptionManagementError`
+ --> src\standards\exception_management\dashboard.rs:2:5
+  |
+2 |     ExceptionManagementError, ExceptionManagementResult, ExceptionRequest, RequestStatus,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unused import: `std::collections::HashMap`
- --> src\generation\conflict_resolver.rs:6:5
+ --> src\standards\exception_management\auditor.rs:3:5
   |
-6 | use std::collections::HashMap;
+3 | use std::collections::HashMap;
   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `TemplateRenderer`
- --> src\generation\migration_generator.rs:8:60
+warning: unused import: `ExceptionManagementError`
+ --> src\standards\exception_management\auditor.rs:9:21
   |
-8 | use crate::generation::{GenerationError, GenerationResult, TemplateRenderer};
-  |                                                            ^^^^^^^^^^^^^^^^
+9 | use super::errors::{ExceptionManagementError, ExceptionManagementResult};
+  |                     ^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `GenerationError`
- --> src\generation\kubernetes_generator.rs:6:25
-  |
-6 | use crate::generation::{GenerationError, GenerationResult};
-  |                         ^^^^^^^^^^^^^^^
-
-warning: unused import: `GenerationError`
- --> src\generation\observability_generator.rs:5:25
-  |
-5 | use crate::generation::{GenerationError, GenerationResult};
-  |                         ^^^^^^^^^^^^^^^
-
-warning: unused import: `GenerationError`
- --> src\generation\cicd_orchestrator.rs:7:26
-  |
-7 |     GeneratedCicdConfig, GenerationError, GenerationResult, GitHubActionsConfig,
-  |                          ^^^^^^^^^^^^^^^
-
-warning: unused import: `std::cmp::Ordering`
-   --> src\governance\compliance.rs:105:13
-    |
-105 |         use std::cmp::Ordering;
-    |             ^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `HashSet`
- --> src\governance\rules_tests.rs:8:37
-  |
-8 |     use std::collections::{HashMap, HashSet};
-  |                                     ^^^^^^^
-
-warning: unused import: `LearningError`
-  --> src\learning\pattern_analyzer.rs:12:20
+warning: unused imports: `InMemoryExceptionRegistry` and `InMemoryExceptionRequestRepository`
+  --> src\standards\exception_management\admin_api.rs:11:32
    |
-12 | use super::error::{LearningError, LearningResult};
-   |                    ^^^^^^^^^^^^^
+11 |     ExceptionApprovalWorkflow, InMemoryExceptionRegistry,
+   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^
+12 |     InMemoryExceptionRequestRepository,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused imports: `MessageType` and `PhaseTransition`
- --> src\workflow\engine.rs:4:41
+warning: unused import: `DateRange`
+  --> src\standards\exception_management\reporting_api.rs:11:5
+   |
+11 |     DateRange, ExceptionReporter, ReportQuery,
+   |     ^^^^^^^^^
+
+warning: unused imports: `ExceptionDuration`, `ExceptionScope`, and `RequestStatus`
+ --> src\standards\exceptions.rs:4:50
   |
-4 |     ApprovalGate, CollaborationMessage, MessageType, PhaseContext, PhaseHandler, PhaseOutput,
-  |                                         ^^^^^^^^^^^
-5 |     PhaseTransition, WorkflowContext, WorkflowError, WorkflowId, WorkflowPhase, WorkflowPersistence,
+4 |     ExceptionApprovalWorkflow, ExceptionAuditor, ExceptionDuration, ExceptionMatcher,
+  |                                                  ^^^^^^^^^^^^^^^^^
+...
+7 |     ExceptionScope, InMemoryExceptionAuditor, InMemoryExceptionRegistry,
+  |     ^^^^^^^^^^^^^^
+8 |     InMemoryExceptionRequestRepository, RequestStatus,
+  |                                         ^^^^^^^^^^^^^
+
+warning: unused import: `CodeLocation`
+  --> src\standards\exceptions.rs:10:43
+   |
+10 | use crate::standards::enforcement_types::{CodeLocation, StandardViolation};
+   |                                           ^^^^^^^^^^^^
+
+warning: unused import: `ProjectCompliance`
+ --> src\standards\export.rs:6:66
+  |
+6 | use crate::standards::{ComplianceExportFormat, ComplianceReport, ProjectCompliance};
+  |                                                                  ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `StandardCategory` and `StandardRuleDefinition`
+ --> src\standards\profile_builder.rs:2:71
+  |
+2 |     Severity, StandardDefinition, StandardProfile, StandardReference, StandardRuleDefinition,
+  |                                                                       ^^^^^^^^^^^^^^^^^^^^^^
+3 |     StandardCategory,
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `ViolationSeverity`
+ --> src\standards\remediation_engine.rs:1:62
+  |
+1 | use crate::standards::enforcement_types::{StandardViolation, ViolationSeverity};
+  |                                                              ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Severity` and `StandardCategory`
+ --> src\standards\schema_validator.rs:2:66
+  |
+2 |     StandardDefinition, StandardProfile, StandardRuleDefinition, StandardCategory, Severity,
+  |                                                                  ^^^^^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `StandardsRegistry`
+ --> src\standards\standards_loader.rs:4:50
+  |
+4 | use super::registry::{InMemoryStandardsRegistry, StandardsRegistry};
+  |                                                  ^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ViolationOrganizer`, `ViolationsByFile`, `ViolationsBySeverity`, and `ViolationsByStandard`
+ --> src\standards\summary_generator.rs:3:32
+  |
+3 |     DefaultViolationOrganizer, ViolationOrganizer, ViolationStatistics, ViolationsByFile,
+  |                                ^^^^^^^^^^^^^^^^^^                       ^^^^^^^^^^^^^^^^
+4 |     ViolationsBySeverity, ViolationsByStandard,
+  |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `StandardDefinition` and `StandardRuleDefinition`
+ --> src\standards\validation_config_manager.rs:1:39
+  |
+1 | use crate::standards::configuration::{StandardDefinition, StandardRuleDefinition, Severity};
+  |                                       ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::standards::config_parser::ConfigurationParser`
+ --> src\standards\validation_config_manager.rs:2:5
+  |
+2 | use crate::standards::config_parser::ConfigurationParser;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::standards::schema_validator::StandardSchemaValidator`
+ --> src\standards\validation_config_manager.rs:3:5
+  |
+3 | use crate::standards::schema_validator::StandardSchemaValidator;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `Severity`
+ --> src\standards\version_manager.rs:2:81
+  |
+2 |     ProjectStandardBinding, StandardDefinition, StandardVersion, VersionChange, Severity,
+  |                                                                                 ^^^^^^^^
+
+warning: unused import: `super::models::InputPrompt`
+   --> src\cli\interactive\help_integration.rs:225:5
+    |
+225 | use super::models::InputPrompt;
+    |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::models::InputPrompt`
+ --> src\cli\interactive\workflow_registry.rs:7:5
+  |
+7 | use super::models::InputPrompt;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::testing::SnapshotResult`
+  --> src\testing\validation.rs:19:5
+   |
+19 | use crate::testing::SnapshotResult;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `SnapshotResult`, `ValidationError`, and `ValidatorRegistry`
+  --> src\testing\fs_snapshot_optimized.rs:11:22
+   |
+11 | use crate::testing::{SnapshotResult, ValidatorRegistry, ValidationError};
+   |                      ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused import: `std::path::Path`
+ --> src\testing\snapshot.rs:6:5
+  |
+6 | use std::path::Path;
   |     ^^^^^^^^^^^^^^^
 
-warning: unused import: `WorkflowId`
-  --> src\workflow\recovery.rs:12:69
+warning: unused import: `ValidationError`
+  --> src\testing\fs_snapshot.rs:19:57
    |
-12 | use crate::workflow::{WorkflowError, WorkflowResult, WorkflowPhase, WorkflowId};
-   |                                                                     ^^^^^^^^^^
+19 | use crate::testing::{SnapshotResult, ValidatorRegistry, ValidationError};
+   |                                                         ^^^^^^^^^^^^^^^
 
-warning: unused import: `std::collections::HashMap`
-  --> src\workflow\automatic_rollback.rs:12:5
-   |
-12 | use std::collections::HashMap;
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `Snapshot`
-  --> src\workflow\automatic_rollback.rs:14:68
-   |
-14 | use super::recovery::{Transaction, RollbackReason, RollbackResult, Snapshot};
-   |                                                                    ^^^^^^^^
-
-warning: unused imports: `RollbackReason` and `Transaction`
-  --> src\workflow\manual_rollback.rs:14:23
-   |
-14 | use super::recovery::{Transaction, RollbackScope, RollbackReason, RollbackResult, Snapshot};
-   |                       ^^^^^^^^^^^                 ^^^^^^^^^^^^^^
-
-warning: unused import: `super::validation::*`
- --> src\workflow\correction_propagation.rs:6:5
+warning: unused import: `crate::core::workspace::WorkspaceIdentity`
+ --> src\document_management\models.rs:3:5
   |
-6 | use super::validation::*;
-  |     ^^^^^^^^^^^^^^^^^^^^
+3 | use crate::core::workspace::WorkspaceIdentity;
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `std::collections::HashMap`
- --> src\workflow\correction_propagation.rs:9:5
+warning: unused imports: `DocumentContent` and `DocumentMetadata`
+ --> src\document_management\storage.rs:3:34
   |
-9 | use std::collections::HashMap;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+3 | use crate::document_management::{DocumentContent, DocumentError, DocumentMetadata, DocumentResult};
+  |                                  ^^^^^^^^^^^^^^^                 ^^^^^^^^^^^^^^^^
 
-warning: unused import: `Path`
- --> src\workflow\context.rs:3:17
+warning: unused import: `DocumentError`
+ --> src\document_management\lifecycle.rs:4:18
   |
-3 | use std::path::{Path, PathBuf};
-  |                 ^^^^
+4 |     AuditLogger, DocumentError, DocumentManagementService, DocumentMetadata, DocumentResult,
+  |                  ^^^^^^^^^^^^^
 
-warning: unused import: `chrono::Utc`
- --> src\workflow\context_loader.rs:4:5
-  |
-4 | use chrono::Utc;
-  |     ^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:577:13
+warning: unused variable: `config`
+   --> src\generation\standards_workflow_integration.rs:274:9
     |
-577 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:615:13
-    |
-615 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:650:13
-    |
-650 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:678:13
-    |
-678 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:704:13
-    |
-704 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:730:13
-    |
-730 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: unused import: `std::io::Write`
-   --> src\commands\dataset_builder\config.rs:766:13
-    |
-766 |         use std::io::Write;
-    |             ^^^^^^^^^^^^^^
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:35:13
-   |
-35 |     pub use crate::core::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^ the name `WorkspaceType` in the type namespace is first re-exported here
-...
-39 |     pub use crate::learning::prelude::*;
-   |             --------------------------- but the name `WorkspaceType` in the type namespace is also re-exported here
-   |
-   = note: `#[warn(ambiguous_glob_reexports)]` on by default
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:35:13
-   |
-35 |     pub use crate::core::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^ the name `ProjectMetadata` in the type namespace is first re-exported here
-36 |     pub use crate::metadata::prelude::*;
-   |             --------------------------- but the name `ProjectMetadata` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictDetector` in the type namespace is first re-exported here
-37 |     pub use crate::generation::prelude::*;
-   |             ----------------------------- but the name `ConflictDetector` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictDetector` in the value namespace is first re-exported here
-37 |     pub use crate::generation::prelude::*;
-   |             ----------------------------- but the name `ConflictDetector` in the value namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ConflictResolver` in the type namespace is first re-exported here
-37 |     pub use crate::generation::prelude::*;
-   |             ----------------------------- but the name `ConflictResolver` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AuditEntry` in the type namespace is first re-exported here
-...
-40 |     pub use crate::storage::prelude::*;
-   |             -------------------------- but the name `AuditEntry` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `StateTransition` in the type namespace is first re-exported here
-...
-39 |     pub use crate::learning::prelude::*;
-   |             --------------------------- but the name `StateTransition` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ValidationError` in the type namespace is first re-exported here
-37 |     pub use crate::generation::prelude::*;
-   |             ----------------------------- but the name `ValidationError` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ValidationWarning` in the type namespace is first re-exported here
-37 |     pub use crate::generation::prelude::*;
-   |             ----------------------------- but the name `ValidationWarning` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `BackupType` in the type namespace is first re-exported here
-...
-40 |     pub use crate::storage::prelude::*;
-   |             -------------------------- but the name `BackupType` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:36:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `RetentionPolicy` in the type namespace is first re-exported here
-...
-40 |     pub use crate::storage::prelude::*;
-   |             -------------------------- but the name `RetentionPolicy` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:38:13
-   |
-35 |     pub use crate::core::prelude::*;
-   |             ----------------------- but the name `AccessControlManager` in the type namespace is also re-exported here
-...
-38 |     pub use crate::governance::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `AccessControlManager` in the type namespace is first re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:38:13
-   |
-38 |     pub use crate::governance::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `ValidationResult` in the type namespace is first re-exported here
-39 |     pub use crate::learning::prelude::*;
-   |             --------------------------- but the name `ValidationResult` in the type namespace is also re-exported here
-
-warning: ambiguous glob re-exports
-  --> src\lib.rs:40:13
-   |
-36 |     pub use crate::metadata::prelude::*;
-   |             --------------------------- but the name `BackupManager` in the type namespace is also re-exported here
-...
-40 |     pub use crate::storage::prelude::*;
-   |             ^^^^^^^^^^^^^^^^^^^^^^^^^^ the name `BackupManager` in the type namespace is first re-exported here
-
-warning: unused variable: `project`
-   --> src\commands\generation.rs:116:28
-    |
-116 | async fn validate_internal(project: &str) -> Result<()> {
-    |                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_project`
+274 |         config: &StandardsWorkflowConfig,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_config`
     |
     = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
-error[E0308]: mismatched types
-   --> src\learning\boilerplate_improver.rs:729:64
-    |
-729 |         assert_eq!(improver.workspace_identity.workspace_type, "personal");
-    |                                                                ^^^^^^^^^^ expected `WorkspaceType`, found `&str`
-
-error[E0560]: struct `data_filter::FilteredDataResult` has no field named `sensitive_content_removed`
-   --> src\learning\bulk_learning_coordinator.rs:504:13
-    |
-504 |             sensitive_content_removed: vec!["password".to_string()],
-    |             ^^^^^^^^^^^^^^^^^^^^^^^^^ `data_filter::FilteredDataResult` does not have this field
-    |
-    = note: available fields are: `filtered_out`, `anonymized`, `reason`
-
-error[E0560]: struct `data_filter::FilteredDataResult` has no field named `business_logic_removed`
-   --> src\learning\bulk_learning_coordinator.rs:505:13
-    |
-505 |             business_logic_removed: vec![],
-    |             ^^^^^^^^^^^^^^^^^^^^^^ `data_filter::FilteredDataResult` does not have this field
-    |
-    = note: available fields are: `filtered_out`, `anonymized`, `reason`
-
-error[E0560]: struct `data_filter::FilteredDataResult` has no field named `compliance_sensitive_removed`
-   --> src\learning\bulk_learning_coordinator.rs:506:13
-    |
-506 |             compliance_sensitive_removed: vec![],
-    |             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `data_filter::FilteredDataResult` does not have this field
-    |
-    = note: available fields are: `filtered_out`, `anonymized`, `reason`
-
-warning: unused import: `clap::Parser`
-  --> src\cli\mod.rs:29:5
+warning: unused variable: `request`
+  --> src\standards\exception_management\admin_api.rs:59:9
    |
-29 | use clap::Parser;
-   |     ^^^^^^^^^^^^
+59 |     let request = match state.request_repository.get_by_id(&request_id) {
+   |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_request`
 
-warning: unused import: `crate::core::prelude`
- --> src\learning\rule_learner.rs:8:5
-  |
-8 | use crate::core::prelude::*;
-  |     ^^^^^^^^^^^^^^^^^^^^
+warning: unused import: `ExceptionApprovalWorkflow`
+  --> src\standards\exception_management\admin_api.rs:11:5
+   |
+11 |     ExceptionApprovalWorkflow, InMemoryExceptionRegistry,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `crate::storage::filesystem::FileSystem`
- --> src\workflow\context_loader.rs:7:5
+warning: unused import: `ExceptionReporter`
+  --> src\standards\exception_management\reporting_api.rs:11:16
+   |
+11 |     DateRange, ExceptionReporter, ReportQuery,
+   |                ^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `conflict`
+  --> src\standards\conflict_resolver.rs:92:35
+   |
+92 |     pub fn get_resolution_options(conflict: &StandardConflict) -> Vec<ResolutionStrategy> {
+   |                                   ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_conflict`
+
+warning: unused variable: `json_export`
+   --> src\standards\export_handler.rs:465:13
+    |
+465 |         let json_export = self
+    |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_json_export`
+
+warning: unused variable: `raw_url`
+  --> src\standards\import_handler.rs:83:13
+   |
+83 |         let raw_url = if repo_url.contains("github.com") {
+   |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_raw_url`
+
+warning: unused variable: `audit_entry`
+   --> src\standards\middleware.rs:101:13
+    |
+101 |         let audit_entry = AuditLogEntry {
+    |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_audit_entry`
+
+warning: unused variable: `indent`
+   --> src\testing\fs_snapshot.rs:282:25
+    |
+282 |                     let indent = "  ".repeat(depth);
+    |                         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_indent`
+
+warning: `workspace-tools` (lib) generated 43 warnings (run `cargo fix --lib -p workspace-tools` to apply 34 suggestions)
+   Compiling workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
+error[E0432]: unresolved import `crate::document_management::DefaultDocumentManagementService`
+   --> src\document_management\lifecycle.rs:149:61
+    |
+149 |         audit::InMemoryAuditLogger, storage::MemoryStorage, DefaultDocumentManagementService,
+    |                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |                                                             |
+    |                                                             no `DefaultDocumentManagementService` in `document_management`
+    |                                                             help: a similar name exists in the module: `DocumentManagementService`
+    |
+    = help: consider importing one of these structs instead:
+            crate::document_management::service::DefaultDocumentManagementService
+            workspace_tools::document_management::service::DefaultDocumentManagementService
+
+warning: unused import: `super::*`
+   --> src\generation\llm_refinement_integration.rs:257:9
+    |
+257 |     use super::*;
+    |         ^^^^^^^^
+    |
+    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `ValidationResult`
+  --> src\generation\standards_validation_integration.rs:13:24
+   |
+13 |     StandardViolation, ValidationResult,
+   |                        ^^^^^^^^^^^^^^^^
+
+warning: unused import: `crate::standards::CodeLocation`
+   --> src\generation\standards_validation_pipeline.rs:286:9
+    |
+286 |     use crate::standards::CodeLocation;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `chrono::Utc`
+   --> src\learning\improvement_proposals\validation.rs:241:9
+    |
+241 |     use chrono::Utc;
+    |         ^^^^^^^^^^^
+
+warning: unused import: `RuleExample`
+   --> src\standards\config.rs:391:43
+    |
+391 |     use crate::standards::configuration::{RuleExample, StandardCategory, StandardRuleDefinition, Severity};
+    |                                           ^^^^^^^^^^^
+
+warning: unused import: `RuleExample`
+   --> src\standards\conflict_resolver.rs:208:28
+    |
+208 |     use crate::standards::{RuleExample, StandardCategory, Severity, StandardRuleDefinition, StandardDefinition};
+    |                            ^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+   --> src\standards\export.rs:307:9
+    |
+307 |     use std::collections::HashMap;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Severity`, `StandardCategory`, and `StandardRuleDefinition`
+   --> src\standards\hot_reload.rs:179:43
+    |
+179 |     use crate::standards::configuration::{StandardCategory, StandardRuleDefinition, Severity};
+    |                                           ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `std::thread::sleep`
+   --> src\standards\hot_reload.rs:181:9
+    |
+181 |     use std::thread::sleep;
+    |         ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `StandardCategory`
+ --> src\standards\profile_builder.rs:3:5
   |
-7 | use crate::storage::filesystem::FileSystem;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+3 |     StandardCategory,
+  |     ^^^^^^^^^^^^^^^^
+
+warning: unused import: `RuleExample`
+   --> src\standards\profile_builder.rs:305:28
+    |
+305 |     use crate::standards::{RuleExample, StandardCategory};
+    |                            ^^^^^^^^^^^
+
+warning: unused import: `crate::standards::configuration::RuleExample`
+   --> src\standards\schema_validator.rs:314:9
+    |
+314 |     use crate::standards::configuration::RuleExample;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Severity`, `StandardCategory`, and `StandardRuleDefinition`
+   --> src\standards\standards_loader.rs:162:43
+    |
+162 |     use crate::standards::configuration::{StandardCategory, StandardRuleDefinition, Severity};
+    |                                           ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^
+
+warning: unused import: `RuleExample`
+   --> src\standards\version_manager.rs:271:28
+    |
+271 |     use crate::standards::{RuleExample, StandardCategory, StandardRuleDefinition};
+    |                            ^^^^^^^^^^^
+
+warning: unused import: `crate::cli::interactive::models::InputType`
+   --> src\cli\interactive\orchestrator.rs:350:9
+    |
+350 |     use crate::cli::interactive::models::InputType;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `DefaultPromptEngine`
+ --> src\cli\interactive\orchestrator_tests.rs:9:9
+  |
+9 |         DefaultPromptEngine, DefaultValidationEngine, ErrorHandler, ErrorHandlingConfig,
+  |         ^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `std::collections::HashMap`
+  --> src\cli\interactive\orchestrator_tests.rs:13:9
+   |
+13 |     use std::collections::HashMap;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `super::*`
+   --> src\commands\snapshot.rs:178:9
+    |
+178 |     use super::*;
+    |         ^^^^^^^^
+
+warning: unused variable: `engine`
+   --> src\cli\interactive\prompt_engine.rs:568:13
+    |
+568 |         let engine = DefaultPromptEngine::new();
+    |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_engine`
+
+warning: unused variable: `manager`
+   --> src\document_management\property_tests.rs:399:13
+    |
+399 |         let manager = Arc::new(InMemoryProjectMetadataManager::new());
+    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_manager`
+
+warning: unused variable: `project_id`
+   --> src\document_management\property_tests.rs:400:13
+    |
+400 |         let project_id = "proj-1";
+    |             ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_project_id`
 
 warning: variable does not need to be mutable
-   --> src\metadata\transaction.rs:328:13
+   --> src\document_management\metadata_tests.rs:465:13
     |
-328 |         let mut tx2 = log.begin_transaction();
-    |             ----^^^
+465 |         let mut metadata = DocumentMetadata::new(
+    |             ----^^^^^^^^
     |             |
     |             help: remove this `mut`
     |
     = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused variable: `store`
-   --> src\metadata\file_store.rs:215:13
-    |
-215 |         let store = FileMetadataStore::new(temp_dir.path()).unwrap();
-    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_store`
-
-warning: unused variable: `base`
-   --> src\metadata\sync.rs:267:9
-    |
-267 |         base: &VersionedMetadata,
-    |         ^^^^ help: if this is intentional, prefix it with an underscore: `_base`
-
-warning: unused variable: `remote`
-   --> src\metadata\sync.rs:269:9
-    |
-269 |         remote: &VersionedMetadata,
-    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_remote`
-
-warning: unused variable: `new_metadata`
-   --> src\metadata\sync_engine.rs:105:9
-    |
-105 |         new_metadata: VersionedMetadata,
-    |         ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_new_metadata`
-
-warning: unused variable: `engine`
-   --> src\metadata\sync_engine.rs:226:13
-    |
-226 |         let engine = MetadataSyncEngine::new(store, audit_trail);
-    |             ^^^^^^ help: if this is intentional, prefix it with an underscore: `_engine`
-
-warning: unused variable: `duration_ms`
-   --> src\metadata\scheduled_operations_executor.rs:120:13
-    |
-120 |         let duration_ms = (end_time - start_time).num_milliseconds() as u64;
-    |             ^^^^^^^^^^^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-120 |         let _duration_ms = (end_time - start_time).num_milliseconds() as u64;
-    |             +
-help: you might have meant to pattern match on the similarly named constant `MAX_FILE_SIZE`
-    |
-120 -         let duration_ms = (end_time - start_time).num_milliseconds() as u64;
-120 +         let commands::dataset_builder::scanner::MAX_FILE_SIZE = (end_time - start_time).num_milliseconds() as u64;
-    |
-
-warning: unused variable: `entity_lower`
-   --> src\generation\graphql_generator.rs:567:13
-    |
-567 |         let entity_lower = config.entity_name.to_lowercase();
-    |             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_entity_lower`
-
-warning: unused variable: `framework`
-   --> src\generation\github_actions_generator.rs:172:39
-    |
-172 |     fn get_build_step(language: &str, framework: &str) -> GenerationResult<String> {
-    |                                       ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_framework`
-
-warning: unused variable: `project_id`
-   --> src\generation\orchestrator.rs:472:9
-    |
-472 |         project_id: &str,
-    |         ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_project_id`
-
-warning: variable does not need to be mutable
-   --> src\governance\steering_engine.rs:316:13
-    |
-316 |         let mut rule1 = create_test_rule("rule1", "Rule 1");
-    |             ----^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: unused variable: `rule_exists`
-   --> src\learning\rule_learner.rs:392:17
-    |
-392 |             let rule_exists = existing_rules.iter().any(|r| r == &rule_name);
-    |                 ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_rule_exists`
-
-warning: unused variable: `context`
-   --> src\workflow\phase.rs:186:28
-    |
-186 |     fn on_enter(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
-    |                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
-
-warning: unused variable: `context`
-   --> src\workflow\phase.rs:194:27
-    |
-194 |     fn on_exit(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
-    |                           ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
-
-warning: unused variable: `context`
-   --> src\workflow\phase.rs:199:30
-    |
-199 |     fn can_transition(&self, context: &PhaseContext) -> WorkflowResult<bool> {
-    |                              ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
-
-warning: unused variable: `context`
-   --> src\workflow\phase.rs:204:28
-    |
-204 |     fn rollback(&mut self, context: &PhaseContext) -> WorkflowResult<()> {
-    |                            ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
-
-warning: unused variable: `context`
-   --> src\workflow\engine.rs:109:13
-    |
-109 |         let context = PhaseContext::new(WorkflowContext {
-    |             ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_context`
-
-warning: unused variable: `workflow_id`
-   --> src\workflow\engine.rs:309:9
-    |
-309 |         workflow_id: &WorkflowId,
-    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_workflow_id`
-
-warning: unused variable: `workflow_id`
-   --> src\workflow\engine.rs:352:46
-    |
-352 |     pub fn get_workflow_disagreements(&self, workflow_id: &WorkflowId) -> Vec<Disagreement> {
-    |                                              ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_workflow_id`
-
-warning: unused variable: `archive_path`
-   --> src\workflow\transaction_log.rs:343:37
-    |
-343 | ...                   let archive_path = self.base_path.join(archive_name);
-    |                           ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_archive_path`
-
-warning: unused variable: `restoration_result`
-   --> src\workflow\automatic_rollback.rs:195:13
-    |
-195 |         let restoration_result = self.restore_state(transaction)?;
-    |             ^^^^^^^^^^^^^^^^^^
-    |
-help: if this is intentional, prefix it with an underscore
-    |
-195 |         let _restoration_result = self.restore_state(transaction)?;
-    |             +
-help: you might have meant to pattern match on the similarly named constant `_`
-    |
-195 -         let restoration_result = self.restore_state(transaction)?;
-195 +         let mcp::tool_definitions::_ = self.restore_state(transaction)?;
-    |
-
-warning: unused variable: `approved_by`
-   --> src\workflow\manual_rollback.rs:238:9
-    |
-238 |         approved_by: String,
-    |         ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_approved_by`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:597:13
-    |
-597 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:632:13
-    |
-632 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:658:13
-    |
-658 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:685:13
-    |
-685 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:714:13
-    |
-714 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:738:13
-    |
-738 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: variable does not need to be mutable
-   --> src\commands\dataset_builder\config.rs:769:13
-    |
-769 |         let mut temp_file = NamedTempFile::new().unwrap();
-    |             ----^^^^^^^^^
-    |             |
-    |             help: remove this `mut`
-
-warning: unused variable: `dataset_paths`
-   --> src\commands\dataset_builder\writer.rs:575:13
-    |
-575 |         let dataset_paths = writer.write_dataset(entries).unwrap();
-    |             ^^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_dataset_paths`
-
-Some errors have detailed explanations: E0308, E0560.
-For more information about an error, try `rustc --explain E0308`.
-warning: `workspace-tools` (lib test) generated 77 warnings
-error: could not compile `workspace-tools` (lib test) due to 4 previous errors; 77 warnings emitted
+For more information about this error, try `rustc --explain E0432`.
+warning: `workspace-tools` (lib test) generated 49 warnings (27 duplicates)
+error: could not compile `workspace-tools` (lib test) due to 1 previous error; 49 warnings emitted

@@ -589,6 +589,16 @@ mod tests {
             )
                 .prop_map(|(name, category, description, options)| {
                     let usage = format!("{} [OPTIONS]", name);
+                    
+                    // Deduplicate options by long name to ensure valid command metadata
+                    let mut seen_long = std::collections::HashSet::new();
+                    let mut unique_options = Vec::new();
+                    for opt in options {
+                        if seen_long.insert(opt.long.clone()) {
+                            unique_options.push(opt);
+                        }
+                    }
+                    
                     CommandMetadata {
                         name,
                         category,
@@ -596,7 +606,7 @@ mod tests {
                         long_description: None,
                         usage,
                         examples: vec![],
-                        options,
+                        options: unique_options,
                     }
                 })
         }

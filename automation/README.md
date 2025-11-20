@@ -601,6 +601,58 @@ The dataset-builder command generates:
 
 These reports can be parsed for further analysis or integration with other tools.
 
+## Snapshot Testing
+
+The workspace includes a comprehensive snapshot-based regression testing system for the `wst` CLI tool. This system enables developers to capture, compare, and approve test outputs with minimal manual assertions.
+
+### Quick Start
+
+```bash
+# Write a snapshot test
+#[test]
+fn test_scaffold_command() {
+    let output = run_command("scaffold", &["--name", "test-api"]);
+    assert_snapshot!("scaffold_output", output);
+}
+
+# Run tests
+cargo test
+
+# Review snapshot changes
+cargo insta review
+
+# Approve snapshots
+cargo insta accept
+```
+
+### Features
+
+- **Automatic Capture**: Capture CLI output, generated files, and directory structures
+- **Normalization**: Automatically normalize timestamps, UUIDs, and paths
+- **Approval Workflow**: Interactive review and approval of snapshot changes
+- **CI/CD Integration**: GitHub Actions and GitLab CI examples included
+- **Performance**: < 10% overhead vs. current tests
+- **Security**: Built-in normalization for sensitive data
+
+### Documentation
+
+- [Snapshot Testing Guide](docs/snapshot-testing-guide.md)
+- [API Reference](docs/snapshot-testing-api-reference.md)
+- [Normalization Guide](docs/snapshot-testing-normalization-guide.md)
+- [Approval Workflow](docs/snapshot-approval-workflow.md)
+- [CI/CD Integration](docs/ci-cd-integration-guide.md)
+- [Release Notes](RELEASE_NOTES_SNAPSHOT_TESTING.md)
+- [Upgrade Guide](UPGRADE_GUIDE_SNAPSHOT_TESTING.md)
+
+### Examples
+
+See [tests/examples/](tests/examples/) for complete examples:
+- `snapshot_basic_example.rs` - Basic snapshot testing
+- `snapshot_file_example.rs` - File snapshot testing
+- `snapshot_directory_example.rs` - Directory snapshot testing
+- `snapshot_normalization_example.rs` - Custom normalization
+- `snapshot_approval_example.rs` - Approval workflow
+
 ## Requirements
 
 - Rust 1.70+ (for building from source)

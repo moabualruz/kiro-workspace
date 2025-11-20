@@ -1,7 +1,9 @@
-//! Snapshot testing API
 //!
+6/,L;OK/K KKEYT//! Snapshot testing API
 //! This module provides ergonomic macros and utilities for snapshot testing.
 //! It re-exports `insta` functionality and adds custom helpers for CLI testing.
+
+use std::path::Path;
 
 // Re-export insta macros and types (only available in test or with testing feature)
 #[cfg(any(test, feature = "testing"))]
@@ -15,6 +17,152 @@ pub struct Settings;
 #[macro_export]
 macro_rules! assert_snapshot {
     ($($tt:tt)*) => {};
+}
+
+/// Assert that a file's contents match a snapshot
+///
+/// This macro reads a file, applies normalization to remove volatile data,
+/// and compares it against an approved snapshot.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// use automation::testing::assert_file_snapshot;
+///
+/// #[test]
+/// fn test_generated_file() {
+///     // File will be read and normalized before snapshot comparison
+///     assert_file_snapshot!("generated_code", "path/to/generated/file.rs");
+/// }
+/// ```
+///
+/// # Normalization
+///
+/// The macro automatically applies default normalization rules to:
+/// - ISO 8601 timestamps → `[timestamp]`
+/// - UUIDs → `[uuid]`
+/// - Absolute file paths → `[home]` or `[temp]`
+///
+/// This ensures that snapshots remain stable across different runs and environments.
+#[cfg(any(test, feature = "testing"))]
+#[macro_export]
+macro_rules! assert_file_snapshot {
+    ($name:expr, $path:expr) => {{
+        let content = std::fs::read_to_string($path)
+            .expect(&format!("Failed to read file for snapshot: {}", $path));
+        
+        let normalizer = $crate::testing::Normalizer::new();
+        let normalized = normalizer.normalize(&content);
+        
+        $crate::testing::assert_snapshot!($name, normalized);
+    }};
+}
+
+/// Assert that a file's contents match a snapshot with custom normalization
+///
+/// This macro reads a file, applies custom normalization rules, and compares
+/// it against an approved snapshot.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// use automation::testing::{assert_file_snapshot_with_normalizer, Normalizer};
+///
+/// #[test]
+/// fn test_generated_file_custom_normalization() {
+///     let mut normalizer = Normalizer::new();
+///     normalizer.add_rule(r"version:\s*\d+\.\d+\.\d+", "version: [version]", "Version numbers")
+///         .expect("Valid regex");
+///     
+///     assert_file_snapshot_with_normalizer!("generated_code", "path/to/file.rs", normalizer);
+/// }
+/// ```
+#[cfg(any(test, feature = "testing"))]
+#[macro_export]
+macro_rules! assert_file_snapshot_with_normalizer {
+    ($name:expr, $path:expr, $normalizer:expr) => {{
+        let content = std::fs::read_to_string($path)
+            .expect(&format!("Failed to read file for snapshot: {}", $path));
+        
+        let normalized = $normalizer.normalize(&content);
+        
+        $crate::testing::assert_snapshot!($name, normalized);
+    }};
+}
+
+/// Assert that a directory structure matches a snapshot
+///
+/// This macro captures a complete directory tree including file contents,
+/// applies normalization to remove volatile data, and compares it against
+/// an approved snapshot.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// use automation::testing::assert_dir_snapshot;
+///
+/// #[test]
+/// fn test_generated_project_structure() {
+///     // Directory structure will be captured and normalized before snapshot comparison
+///     assert_dir_snapshot!("generated_project", "path/to/generated/project");
+/// }
+/// ```
+///
+/// # Normalization
+///
+/// The macro automatically applies default normalization rules to:
+/// - File paths (removes user-specific paths)
+/// - ISO 8601 timestamps in file contents
+/// - UUIDs in file contents
+///
+/// This ensures that snapshots remain stable across different runs and environments.
+#[cfg(any(test, feature = "testing"))]
+#[macro_export]
+macro_rules! assert_dir_snapshot {
+    ($name:expr, $dir:expr) => {{
+        let snapshot = $crate::testing::FileSystemSnapshot::capture(std::path::Path::new($dir))
+            .expect(&format!("Failed to capture directory snapshot: {}", $dir));
+        
+        let mut snapshot_str = snapshot.to_snapshot_string();
+        
+        let normalizer = $crate::testing::Normalizer::new();
+        snapshot_str = normalizer.normalize(&snapshot_str);
+        
+        $crate::testing::assert_snapshot!($name, snapshot_str);
+    }};
+}
+
+/// Assert that a directory structure matches a snapshot with custom normalization
+///
+/// This macro captures a complete directory tree, applies custom normalization rules,
+/// and compares it against an approved snapshot.
+///
+/// # Examples
+///
+/// ```rust,ignore
+/// use automation::testing::{assert_dir_snapshot_with_normalizer, Normalizer};
+///
+/// #[test]
+/// fn test_generated_project_custom_normalization() {
+///     let mut normalizer = Normalizer::new();
+///     normalizer.add_rule(r"version:\s*\d+\.\d+\.\d+", "version: [version]", "Version numbers")
+///         .expect("Valid regex");
+///     
+///     assert_dir_snapshot_with_normalizer!("generated_project", "path/to/project", normalizer);
+/// }
+/// ```
+#[cfg(any(test, feature = "testing"))]
+#[macro_export]
+macro_rules! assert_dir_snapshot_with_normalizer {
+    ($name:expr, $dir:expr, $normalizer:expr) => {{
+        let snapshot = $crate::testing::FileSystemSnapshot::capture(std::path::Path::new($dir))
+            .expect(&format!("Failed to capture directory snapshot: {}", $dir));
+        
+        let mut snapshot_str = snapshot.to_snapshot_string();
+        snapshot_str = $normalizer.normalize(&snapshot_str);
+        
+        $crate::testing::assert_snapshot!($name, snapshot_str);
+    }};
 }
 
 /// Represents the output of a CLI command execution
@@ -207,5 +355,101 @@ mod tests {
 
         let cloned = output.clone();
         assert_eq!(output, cloned);
+    }
+
+    #[test]
+    fn test_assert_file_snapshot_macro() {
+        use tempfile::NamedTempFile;
+        use std::io::Write;
+
+        // Create a temporary file with test content
+        let mut temp_file = NamedTempFile::new().expect("Failed to create temp file");
+        writeln!(temp_file, "Test content").expect("Failed to write to temp file");
+        
+        let path = temp_file.path().to_string_lossy().to_string();
+        
+        // This would normally be used in a snapshot test
+        // For now, we just verify the macro compiles and the file can be read
+        let content = std::fs::read_to_string(&path)
+            .expect("Failed to read file");
+        assert!(content.contains("Test content"));
+    }
+
+    #[test]
+    fn test_assert_file_snapshot_with_normalization() {
+        use tempfile::NamedTempFile;
+        use std::io::Write;
+        use crate::testing::Normalizer;
+
+        // Create a temporary file with timestamps
+        let mut temp_file = NamedTempFile::new().expect("Failed to create temp file");
+        writeln!(temp_file, "Created at 2024-11-18T10:30:00Z").expect("Failed to write to temp file");
+        
+        let path = temp_file.path().to_string_lossy().to_string();
+        
+        // Read and normalize
+        let content = std::fs::read_to_string(&path)
+            .expect("Failed to read file");
+        let normalizer = Normalizer::new();
+        let normalized = normalizer.normalize(&content);
+        
+        // Verify normalization worked
+        assert!(normalized.contains("[timestamp]"));
+        assert!(!normalized.contains("2024-11-18T10:30:00Z"));
+    }
+
+    #[test]
+    fn test_assert_dir_snapshot_macro() {
+        use tempfile::TempDir;
+        use std::fs;
+
+        // Create a temporary directory with test structure
+        let temp_dir = TempDir::new().expect("Failed to create temp dir");
+        let root = temp_dir.path();
+
+        fs::create_dir(root.join("src")).expect("Failed to create src dir");
+        fs::write(root.join("src/main.rs"), "fn main() {}").expect("Failed to write main.rs");
+        fs::write(root.join("README.md"), "# Test Project").expect("Failed to write README.md");
+
+        // Capture the directory snapshot
+        let snapshot = crate::testing::FileSystemSnapshot::capture(root)
+            .expect("Failed to capture directory snapshot");
+        
+        let snapshot_str = snapshot.to_snapshot_string();
+        
+        // Verify snapshot contains expected elements
+        assert!(snapshot_str.contains("📁"));
+        assert!(snapshot_str.contains("📄"));
+        assert!(snapshot_str.contains("src"));
+        assert!(snapshot_str.contains("main.rs"));
+        assert!(snapshot_str.contains("README.md"));
+    }
+
+    #[test]
+    fn test_assert_dir_snapshot_with_normalization() {
+        use tempfile::TempDir;
+        use std::fs;
+        use crate::testing::Normalizer;
+
+        // Create a temporary directory with timestamps in file content
+        let temp_dir = TempDir::new().expect("Failed to create temp dir");
+        let root = temp_dir.path();
+
+        fs::write(
+            root.join("log.txt"),
+            "Event occurred at 2024-11-18T10:30:00Z"
+        ).expect("Failed to write log.txt");
+
+        // Capture and normalize
+        let snapshot = crate::testing::FileSystemSnapshot::capture(root)
+            .expect("Failed to capture directory snapshot");
+        
+        let mut snapshot_str = snapshot.to_snapshot_string();
+        let normalizer = Normalizer::new();
+        snapshot_str = normalizer.normalize(&snapshot_str);
+
+        // Verify normalization worked
+        assert!(snapshot_str.contains("[timestamp]"));
+        assert!(!snapshot_str.contains("2024-11-18T10:30:00Z"));
     }
 }

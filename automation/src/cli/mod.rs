@@ -18,6 +18,7 @@ pub mod help_command;
 /// - Comprehensive help system
 /// - Standardized error codes and messages
 pub mod integration;
+pub mod interactive;
 pub mod parser;
 pub mod prompts;
 pub mod registry;

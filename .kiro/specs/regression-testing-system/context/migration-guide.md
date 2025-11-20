@@ -890,3 +890,599 @@ For questions or issues, refer to:
 - Design document: `.kiro/specs/regression-testing-system/design.md`
 - Requirements: `.kiro/specs/regression-testing-system/requirements.md`
 - Examples: `automation/tests/snapshot_conversion_examples.rs`
+
+
+---
+
+## Phase 2: File Snapshot Migration Guide
+
+### Overview
+
+File snapshots extend snapshot testing to capture generated files and directory structures. This is essential for testing code generation, project scaffolding, and other file-producing workflows.
+
+### When to Use File Snapshots
+
+**Good Candidates**:
+
+- ✅ Code generation tests
+- ✅ Project scaffolding tests
+- ✅ File generation workflows
+- ✅ Directory structure verification
+- ✅ Multi-file output validation
+
+**Examples**:
+
+- Entity generation (CRUD endpoints, GraphQL schema, migrations)
+- Project creation (metadata, specs, configuration)
+- Template-based code generation
+- Configuration file generation
+
+### File Snapshot Patterns
+
+#### Pattern 1: Single File Snapshot
+
+**Before**:
+
+```rust
+#[test]
+fn test_generate_entity() {
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate code
+    workspace.run_command(&["generate", "entity", "User"]);
+    
+    // Manual verification
+    let code = workspace.read_file("src/entities/user.rs");
+    assert!(code.contains("pub struct User"));
+    assert!(code.contains("pub id: String"));
+}
+```
+
+**After**:
+
+```rust
+#[test]
+fn test_generate_entity() {
+    use automation::testing::assert_file_snapshot;
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate code
+    workspace.run_command(&["generate", "entity", "User"]);
+    
+    // Snapshot the generated file
+    assert_file_snapshot!("generated_user_entity", workspace.path("src/entities/user.rs"));
+}
+```
+
+**Snapshot** (`tests/snapshots/examples__generated_user_entity.snap`):
+
+```yaml
+---
+source: tests/snapshot_conversion_examples.rs
+expression: content
+---
+// Generated User entity
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct User {
+    pub id: String,
+    pub name: String,
+    pub created_at: DateTime<Utc>,
+}
+
+impl User {
+    pub fn new(name: String) -> Self {
+        Self {
+            id: uuid::Uuid::new_v4().to_string(),
+            name,
+            created_at: Utc::now(),
+        }
+    }
+}
+```
+
+#### Pattern 2: Directory Structure Snapshot
+
+**Before**:
+
+```rust
+#[test]
+fn test_project_creation() {
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Create project
+    workspace.run_command(&["create", "project", "test-api"]);
+    
+    // Manual verification
+    assert!(workspace.file_exists("projects/test-api/.kiro/project.json"));
+    assert!(workspace.file_exists("projects/test-api/src/main.rs"));
+    assert!(workspace.file_exists(".kiro/specs/test-api/requirements.md"));
+}
+```
+
+**After**:
+
+```rust
+#[test]
+fn test_project_creation() {
+    use automation::testing::assert_dir_snapshot;
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Create project
+    workspace.run_command(&["create", "project", "test-api"]);
+    
+    // Snapshot the entire project structure
+    assert_dir_snapshot!("created_project_structure", workspace.path("projects/test-api"));
+    
+    // Snapshot the specifications
+    assert_dir_snapshot!("created_project_specs", workspace.path(".kiro/specs/test-api"));
+}
+```
+
+**Snapshot Output**:
+
+```
+📁 projects/test-api/
+  📁 .kiro/
+    📄 project.json (245 bytes)
+      | {
+      |   "project": {
+      |     "name": "test-api",
+      |     "type": "microservice"
+      |   }
+      | }
+  📁 src/
+    📄 main.rs (156 bytes)
+      | fn main() {
+      |     println!("Hello, world!");
+      | }
+  📄 Cargo.toml (312 bytes)
+    | [package]
+    | name = "test-api"
+    | version = "0.1.0"
+```
+
+#### Pattern 3: Multi-Format Generation
+
+**Before**:
+
+```rust
+#[test]
+fn test_entity_generation() {
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate entity
+    workspace.run_command(&["generate", "entity", "User"]);
+    
+    // Verify multiple files
+    assert!(workspace.file_exists("src/handlers/user.rs"));
+    assert!(workspace.file_exists("schema/user.graphql"));
+    assert!(workspace.file_exists("migrations/001_create_users.sql"));
+    
+    // Manual content checks
+    let crud = workspace.read_file("src/handlers/user.rs");
+    assert!(crud.contains("create_user"));
+}
+```
+
+**After**:
+
+```rust
+#[test]
+fn test_entity_generation() {
+    use automation::testing::assert_dir_snapshot;
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate entity
+    workspace.run_command(&["generate", "entity", "User"]);
+    
+    // Snapshot each component
+    assert_dir_snapshot!("entity_handlers", workspace.path("src/handlers"));
+    assert_dir_snapshot!("entity_schema", workspace.path("schema"));
+    assert_dir_snapshot!("entity_migrations", workspace.path("migrations"));
+}
+```
+
+### File Format Validation
+
+File snapshots automatically validate file formats during capture:
+
+#### Supported Formats
+
+- **JSON**: Validates syntax, reports errors
+- **YAML**: Validates syntax, reports errors
+- **SQL**: Basic syntax validation
+- **GraphQL**: Schema validation
+- **Rust**: Syntax validation (if enabled)
+
+#### Validation in Snapshots
+
+When a file has validation errors, they appear in the snapshot:
+
+```
+📄 config.json (245 bytes)
+  ✗ Validation Error: Invalid JSON: expected value at line 2 column 5
+  | {
+  |   "key": invalid
+  | }
+```
+
+#### Disabling Validation
+
+If validation is too strict:
+
+```rust
+// Capture without validation
+let snapshot = FileSystemSnapshot::capture_with_validation(root, false)?;
+```
+
+### Normalization for Generated Code
+
+Generated code often contains volatile data that needs normalization:
+
+#### Common Patterns
+
+**Generated UUIDs**:
+
+```rust
+// Input
+id: "550e8400-e29b-41d4-a716-446655440000"
+
+// Output (normalized)
+id: "[uuid]"
+```
+
+**Generated Timestamps**:
+
+```rust
+// Input
+created_at: "2024-11-18T10:30:00Z"
+
+// Output (normalized)
+created_at: "[timestamp]"
+```
+
+**Generated Paths**:
+
+```rust
+// Input
+path: "/home/user/projects/test-api"
+
+// Output (normalized)
+path: "[home]/projects/test-api"
+```
+
+#### Custom Normalization for Generated Code
+
+```rust
+#[test]
+fn test_generate_entity_with_normalization() {
+    use automation::testing::{assert_file_snapshot_with_normalizer, Normalizer};
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate code
+    workspace.run_command(&["generate", "entity", "User"]);
+    
+    // Create normalizer with custom rules
+    let mut normalizer = Normalizer::new();
+    let _ = normalizer.add_rule(
+        r#"id: "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}""#,
+        r#"id: "[uuid]""#,
+        "Generated UUIDs"
+    );
+    
+    // Snapshot with custom normalization
+    assert_file_snapshot_with_normalizer!(
+        "generated_user_entity",
+        workspace.path("src/entities/user.rs"),
+        normalizer
+    );
+}
+```
+
+### Troubleshooting File Snapshots
+
+#### Issue: Snapshot Too Large
+
+**Cause**: Capturing too many files or large files
+
+**Solution**:
+
+1. Use glob patterns to filter files (future enhancement)
+2. Snapshot subdirectories separately
+3. Exclude binary files or large assets
+
+**Example**:
+
+```rust
+// Instead of capturing entire project
+assert_dir_snapshot!("entire_project", workspace.path("projects/test-api"));
+
+// Capture specific directories
+assert_dir_snapshot!("project_src", workspace.path("projects/test-api/src"));
+assert_dir_snapshot!("project_specs", workspace.path(".kiro/specs/test-api"));
+```
+
+#### Issue: Validation Errors in Snapshot
+
+**Cause**: Generated file has syntax errors
+
+**Solution**:
+
+1. Fix the code generation logic
+2. Verify generated code is valid
+3. Re-run test to regenerate snapshot
+4. Review and approve
+
+**Example**:
+
+```
+📄 config.json (245 bytes)
+  ✗ Validation Error: Invalid JSON: expected value at line 2 column 5
+```
+
+This indicates the generated JSON is malformed. Fix the generator before approving.
+
+#### Issue: Binary Files in Snapshot
+
+**Cause**: Generated binary files (images, archives, etc.)
+
+**Solution**:
+
+Binary files are automatically handled:
+
+```
+📄 image.png (1.2 MB)
+  [hash: a1b2c3d4e5f6...]
+```
+
+Large binary files are stored as hashes to avoid snapshot bloat.
+
+#### Issue: Paths Not Normalized
+
+**Cause**: Generated paths don't match normalization patterns
+
+**Solution**:
+
+Add custom normalization rules:
+
+```rust
+let mut normalizer = Normalizer::new();
+let _ = normalizer.add_rule(
+    r"/home/[^/]+/projects",
+    "[home]/projects",
+    "Project paths"
+);
+```
+
+### Best Practices for File Snapshots
+
+#### 1. Snapshot Incrementally
+
+Don't snapshot the entire project at once:
+
+```rust
+// ❌ Too broad
+assert_dir_snapshot!("entire_project", workspace.path("."));
+
+// ✅ Better: Snapshot by component
+assert_dir_snapshot!("generated_code", workspace.path("src"));
+assert_dir_snapshot!("generated_specs", workspace.path(".kiro/specs"));
+assert_dir_snapshot!("generated_config", workspace.path(".kiro"));
+```
+
+#### 2. Use Descriptive Names
+
+```rust
+// ❌ Generic
+assert_dir_snapshot!("output", workspace.path("src"));
+
+// ✅ Descriptive
+assert_dir_snapshot!("entity_crud_handlers", workspace.path("src/handlers"));
+assert_dir_snapshot!("entity_graphql_schema", workspace.path("schema"));
+```
+
+#### 3. Validate File Formats
+
+Ensure generated files are valid:
+
+```rust
+// Validation happens automatically during snapshot capture
+// Check snapshot output for validation results
+assert_dir_snapshot!("generated_config", workspace.path(".kiro"));
+// If validation errors appear, fix the generator
+```
+
+#### 4. Handle Volatile Data
+
+Always normalize generated IDs and timestamps:
+
+```rust
+// Use custom normalizer for generated code
+let mut normalizer = Normalizer::new();
+// Add rules for generated patterns
+assert_file_snapshot_with_normalizer!(
+    "generated_entity",
+    path,
+    normalizer
+);
+```
+
+#### 5. Test Stability
+
+Run tests multiple times to ensure stability:
+
+```bash
+# Run test multiple times
+for i in {1..5}; do
+    cargo test test_entity_generation || break
+done
+```
+
+If tests fail intermittently, add more normalization rules.
+
+### Migration Checklist
+
+- [ ] Identify file generation tests
+- [ ] Understand what files are generated
+- [ ] Plan snapshot strategy (single file vs. directory)
+- [ ] Add normalization rules for volatile data
+- [ ] Convert test to use `assert_file_snapshot!()` or `assert_dir_snapshot!()`
+- [ ] Run test to generate initial snapshot
+- [ ] Review snapshot for:
+  - [ ] Correct file structure
+  - [ ] Valid file formats
+  - [ ] Normalized volatile data
+  - [ ] No sensitive data
+- [ ] Approve snapshot
+- [ ] Verify test passes
+- [ ] Commit test and snapshot
+- [ ] Document any special considerations
+
+### Examples
+
+#### Example 1: Entity Generation
+
+**Test**:
+
+```rust
+#[test]
+fn test_entity_addition_workflow() {
+    use automation::testing::assert_dir_snapshot;
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate entity
+    workspace.run_command(&["generate", "entity", "User"]);
+    
+    // Snapshot generated files
+    assert_dir_snapshot!("entity_metadata", workspace.path(".kiro/specs/test-api/entities"));
+    assert_dir_snapshot!("entity_handlers", workspace.path("src/handlers"));
+    assert_dir_snapshot!("entity_schema", workspace.path("schema"));
+    assert_dir_snapshot!("entity_migrations", workspace.path("migrations"));
+}
+```
+
+#### Example 2: Project Creation
+
+**Test**:
+
+```rust
+#[test]
+fn test_project_creation_workflow() {
+    use automation::testing::assert_dir_snapshot;
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Create project
+    workspace.run_command(&["create", "project", "test-api"]);
+    
+    // Snapshot project structure
+    assert_dir_snapshot!("project_structure", workspace.path("projects/test-api"));
+    assert_dir_snapshot!("project_specs", workspace.path(".kiro/specs/test-api"));
+}
+```
+
+#### Example 3: Code Generation with Normalization
+
+**Test**:
+
+```rust
+#[test]
+fn test_code_generation_workflow() {
+    use automation::testing::{assert_file_snapshot_with_normalizer, Normalizer};
+    
+    let workspace = E2ETestWorkspace::new();
+    workspace.init();
+    
+    // Generate code
+    workspace.run_command(&["generate", "entity", "Product"]);
+    
+    // Create normalizer
+    let mut normalizer = Normalizer::new();
+    let _ = normalizer.add_rule(
+        r#"id: "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}""#,
+        r#"id: "[uuid]""#,
+        "Generated UUIDs"
+    );
+    
+    // Snapshot with normalization
+    assert_file_snapshot_with_normalizer!(
+        "generated_product_entity",
+        workspace.path("src/entities/product.rs"),
+        normalizer
+    );
+}
+```
+
+### Performance Tips
+
+#### 1. Snapshot Only What Matters
+
+```rust
+// ❌ Snapshots entire project (slow)
+assert_dir_snapshot!("project", workspace.path("."));
+
+// ✅ Snapshots specific directories (fast)
+assert_dir_snapshot!("generated_code", workspace.path("src"));
+```
+
+#### 2. Use Separate Snapshots for Large Outputs
+
+```rust
+// ❌ One large snapshot
+assert_dir_snapshot!("everything", workspace.path("."));
+
+// ✅ Multiple focused snapshots
+assert_dir_snapshot!("code", workspace.path("src"));
+assert_dir_snapshot!("specs", workspace.path(".kiro/specs"));
+assert_dir_snapshot!("config", workspace.path(".kiro"));
+```
+
+#### 3. Exclude Large Files
+
+```rust
+// Future enhancement: glob pattern support
+// For now, snapshot subdirectories that don't contain large files
+assert_dir_snapshot!("source_code", workspace.path("src"));
+// Don't snapshot node_modules, target/, etc.
+```
+
+### Summary
+
+File snapshots enable:
+
+- ✅ Complete file structure verification
+- ✅ Multi-file output validation
+- ✅ Format validation (JSON, YAML, SQL, GraphQL)
+- ✅ Automatic normalization of volatile data
+- ✅ Easy change detection and approval
+
+Use file snapshots for:
+
+- Code generation tests
+- Project scaffolding tests
+- File generation workflows
+- Directory structure verification
+- Multi-file output validation
+
+Follow this guide to:
+
+1. Convert file generation tests
+2. Validate generated file formats
+3. Normalize volatile data
+4. Maintain test quality
+5. Ensure reproducibility
+

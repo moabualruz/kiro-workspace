@@ -3,11 +3,12 @@
 /// Routes parsed commands to appropriate handlers.
 /// Implements hierarchical command routing with support for nested subcommands.
 use crate::cli::parser::{
-    Commands, DevCommands, EntityCommands, GenerateCommands, LearnCommands, ProjectCommands,
-    SpecCommands, WorkspaceCommands,
+    Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands, LearnCommands,
+    ProjectCommands, SpecCommands, WorkspaceCommands,
 };
 use crate::cli::compliance_commands::ComplianceCommands;
 use crate::cli::validation_commands::ValidationCommands;
+use crate::commands::document::DocumentCommandHandler;
 use crate::commands::entity::EntityCommandHandler;
 use crate::commands::project::ProjectCommandHandler;
 use anyhow::Result;
@@ -34,6 +35,7 @@ impl CommandRouter {
             Commands::Dev(cmd) => self.route_dev(cmd).await,
             Commands::Spec(cmd) => self.route_spec(cmd).await,
             Commands::Learn(cmd) => self.route_learn(cmd).await,
+            Commands::Document(cmd) => self.route_document(cmd).await,
             Commands::Compliance(cmd) => self.route_compliance(cmd).await,
             Commands::Standards(cmd) => self.route_standards(cmd).await,
             Commands::Exception(cmd) => self.route_exception(cmd).await,
@@ -471,6 +473,122 @@ impl CommandRouter {
     async fn handle_learn_history(&self, filter: Option<String>, detailed: bool) -> Result<()> {
         crate::commands::learning::learn_history(filter, detailed).await
     }
+
+    /// Route document commands
+    async fn route_document(&self, command: DocumentCommands) -> Result<()> {
+        match command {
+            DocumentCommands::Upload {
+                project,
+                file,
+                document_type,
+                description,
+            } => {
+                self.handle_document_upload(&project, &file, &document_type, description)
+                    .await
+            }
+            DocumentCommands::List {
+                project,
+                document_type,
+                detailed,
+            } => {
+                self.handle_document_list(&project, document_type, detailed)
+                    .await
+            }
+            DocumentCommands::Get {
+                document_id,
+                output,
+            } => {
+                self.handle_document_get(&document_id, output).await
+            }
+            DocumentCommands::Update {
+                document_id,
+                file,
+            } => {
+                self.handle_document_update(&document_id, &file).await
+            }
+            DocumentCommands::Delete {
+                document_id,
+                force,
+            } => {
+                self.handle_document_delete(&document_id, force).await
+            }
+            DocumentCommands::AuditTrail {
+                project,
+                start_date,
+                end_date,
+                event_type,
+            } => {
+                self.handle_document_audit_trail(&project, start_date, end_date, event_type)
+                    .await
+            }
+        }
+    }
+
+    // Document command handlers
+
+    async fn handle_document_upload(
+        &self,
+        project: &str,
+        file: &str,
+        document_type: &str,
+        description: Option<String>,
+    ) -> Result<()> {
+        let handler = DocumentCommandHandler::new();
+        handler
+            .upload(project, file, document_type, description)
+            .await
+    }
+
+    async fn handle_document_list(
+        &self,
+        project: &str,
+        document_type: Option<String>,
+        _detailed: bool,
+    ) -> Result<()> {
+        let handler = DocumentCommandHandler::new();
+        handler.list(project, document_type).await
+    }
+
+    async fn handle_document_get(
+        &self,
+        document_id: &str,
+        output: Option<String>,
+    ) -> Result<()> {
+        let handler = DocumentCommandHandler::new();
+        handler.retrieve(document_id, output).await
+    }
+
+    async fn handle_document_update(
+        &self,
+        document_id: &str,
+        file: &str,
+    ) -> Result<()> {
+        let handler = DocumentCommandHandler::new();
+        handler.update(document_id, file).await
+    }
+
+    async fn handle_document_delete(
+        &self,
+        document_id: &str,
+        force: bool,
+    ) -> Result<()> {
+        let handler = DocumentCommandHandler::new();
+        handler.delete(document_id, force).await
+    }
+
+    async fn handle_document_audit_trail(
+        &self,
+        project: &str,
+        start_date: Option<String>,
+        end_date: Option<String>,
+        event_type: Option<String>,
+    ) -> Result<()> {
+        let handler = DocumentCommandHandler::new();
+        handler
+            .audit_trail(project, start_date, end_date, event_type)
+            .await
+    }
+
     /// Route compliance commands
     async fn route_compliance(&self, command: ComplianceCommands) -> Result<()> {
         match command {

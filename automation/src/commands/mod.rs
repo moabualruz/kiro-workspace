@@ -1,5 +1,6 @@
 pub mod build;
 pub mod dataset_builder;
+pub mod document;
 pub mod entity;
 pub mod generate;
 pub mod generation;
@@ -7,6 +8,7 @@ pub mod learning;
 pub mod lint;
 pub mod project;
 pub mod scaffold;
+pub mod snapshot;
 pub mod spec;
 pub mod standards;
 pub mod standards_cli;

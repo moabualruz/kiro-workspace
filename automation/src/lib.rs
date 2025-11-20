@@ -60,6 +60,9 @@ pub mod protocol;
 // LLM Integration system
 pub mod llm_integration;
 
+// Document Management system
+pub mod document_management;
+
 // Re-export commonly used types
 #[allow(ambiguous_glob_reexports)]
 pub mod prelude {

@@ -37,7 +37,7 @@
     - Generate random command sets, invoke CLI, verify all commands appear in output
     - **Validates: Requirements REQ-F6-1-1.1, REQ-F6-1-1.2**
 
-  - [ ] 1.5 Write unit tests for Command Registry
+  - [x] 1.5 Write unit tests for Command Registry
     - Test command registration and retrieval
     - Test category-based listing
 
@@ -153,7 +153,7 @@
     - Test missing options reporting
     - _Requirements: REQ-F6-1-3.1, REQ-F6-1-3.2, REQ-F6-1-3.3_
 
-- [ ] 4. Implement Shell Completion Generator
+- [x] 4. Implement Shell Completion Generator
 
   - Create shell completion script generation
   - Implement completion request handling

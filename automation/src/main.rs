@@ -498,6 +498,89 @@ enum Commands {
         #[arg(short, long)]
         verbose: bool,
     },
+
+    /// Manage snapshot testing and approvals
+    ///
+    /// Provides commands for reviewing, approving, and rejecting snapshot changes.
+    /// Snapshots are used for regression testing to verify that CLI output and
+    /// generated files match expected results.
+    ///
+    /// EXAMPLES:
+    ///
+    ///   # Review pending snapshot changes interactively
+    ///   wst snapshot review
+    ///
+    ///   # Review only snapshots matching a pattern
+    ///   wst snapshot review --test-name "scaffold*"
+    ///
+    ///   # Approve all pending snapshots
+    ///   wst snapshot accept
+    ///
+    ///   # Approve only snapshots matching a pattern
+    ///   wst snapshot accept --pattern "scaffold*"
+    ///
+    ///   # Reject all pending snapshots
+    ///   wst snapshot reject
+    ///
+    ///   # Run snapshot tests
+    ///   wst snapshot test
+    ///
+    /// WORKFLOW:
+    ///
+    ///   1. Run tests: cargo test
+    ///   2. Review changes: wst snapshot review
+    ///   3. Approve or reject each snapshot
+    ///   4. Verify: cargo test
+    ///
+    /// REQUIREMENTS:
+    ///
+    ///   - Requirement 6: Explicit Approval Workflow
+    ///   - Requirement 22: Snapshot Review Tool
+    #[command(subcommand)]
+    Snapshot(SnapshotCommands),
+}
+
+#[derive(Subcommand)]
+enum SnapshotCommands {
+    /// Review pending snapshot changes interactively
+    ///
+    /// Launches an interactive tool to review and approve/reject snapshot changes.
+    /// This is the primary way to manage snapshot approvals.
+    Review {
+        /// Filter by test name pattern (e.g., "scaffold*")
+        #[arg(short, long)]
+        test_name: Option<String>,
+    },
+
+    /// Approve (accept) pending snapshot changes
+    ///
+    /// Approves all pending snapshots or snapshots matching a pattern.
+    /// Use with caution - this approves without interactive review.
+    Accept {
+        /// Filter by test name pattern (e.g., "scaffold*")
+        #[arg(short, long)]
+        pattern: Option<String>,
+    },
+
+    /// Reject (discard) pending snapshot changes
+    ///
+    /// Rejects all pending snapshots or snapshots matching a pattern.
+    /// This keeps the current approved snapshots and discards pending changes.
+    Reject {
+        /// Filter by test name pattern (e.g., "scaffold*")
+        #[arg(short, long)]
+        pattern: Option<String>,
+    },
+
+    /// Run snapshot tests
+    ///
+    /// Runs snapshot tests and reports results.
+    /// Tests will fail if snapshots don't match approved versions.
+    Test {
+        /// Filter tests by name
+        #[arg(short, long)]
+        filter: Option<String>,
+    },
 }
 
 #[tokio::main]
@@ -632,6 +715,13 @@ async fn main() -> Result<()> {
             MigrateCommands::Run => commands::migrate::run_migration().await,
             MigrateCommands::Rollback => commands::migrate::rollback_migration().await,
             MigrateCommands::Status => commands::migrate::show_migration_status().await,
+        },
+
+        Commands::Snapshot(command) => match command {
+            SnapshotCommands::Review { test_name } => commands::snapshot::review(test_name),
+            SnapshotCommands::Accept { pattern } => commands::snapshot::accept(pattern),
+            SnapshotCommands::Reject { pattern } => commands::snapshot::reject(pattern),
+            SnapshotCommands::Test { filter } => commands::snapshot::test(filter),
         },
     }
 }

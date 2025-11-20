@@ -1,0 +1,88 @@
+name: Snapshot Testing
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  snapshot-tests:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Install Rust 1.75.0
+        uses: actions-rs/toolchain@v1
+        with:
+          profile: minimal
+          toolchain: 1.75.0
+          override: true
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/registry
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-registry-
+      
+      - name: Cache cargo index
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/git
+          key: ${{ runner.os }}-cargo-index-${{ hashFiles('**/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-cargo-index-
+      
+      - name: Cache target directory
+        uses: actions/cache@v3
+        with:
+          path: automation/target
+          key: ${{ runner.os }}-target-${{ hashFiles('automation/Cargo.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-target-
+
+      - name: Run all tests
+        run: |
+          cd automation
+          cargo test --all-features
+        env:
+          CARGO_TERM_COLOR: always
+          INSTA_UPDATE: no
+
+      - name: Check snapshots are approved
+        run: |
+          cd automation
+          cargo insta test --check
+        env:
+          CARGO_TERM_COLOR: always
+          INSTA_UPDATE: no
+
+      - name: Report snapshot status
+        if: success()
+        run: |
+          echo "✓ All snapshots are approved and tests passed"
+
+      - name: Report snapshot failures
+        if: failure()
+        run: |
+          echo "::error::Snapshot changes detected or tests failed"
+          echo "To approve snapshot changes locally:"
+          echo "  1. Run: cargo insta review"
+          echo "  2. Review each snapshot change"
+          echo "  3. Approve or reject changes"
+          echo "  4. Commit the updated snapshots"
+          echo "  5. Push to your branch"
+          exit 1
+
+      - name: Upload test results
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results
+          path: automation/logs/
+          if-no-files-found: warn

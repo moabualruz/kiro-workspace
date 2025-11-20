@@ -91,6 +91,10 @@ pub enum Commands {
     #[command(subcommand)]
     Learn(LearnCommands),
 
+    /// Document management commands
+    #[command(subcommand)]
+    Document(DocumentCommands),
+
     /// Compliance reporting commands
     #[command(subcommand)]
     Compliance(crate::cli::compliance_commands::ComplianceCommands),
@@ -431,6 +435,96 @@ pub enum LearnCommands {
         /// Show detailed information
         #[arg(short, long)]
         detailed: bool,
+    },
+}
+
+/// Document management subcommands
+#[derive(Subcommand, Debug)]
+pub enum DocumentCommands {
+    /// Upload a document to a project
+    Upload {
+        /// Project ID
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Path to the document file
+        #[arg(short, long)]
+        file: String,
+
+        /// Document type (requirement, diagram, specification, sample, pattern)
+        #[arg(short, long)]
+        document_type: String,
+
+        /// Optional description
+        #[arg(short, long)]
+        description: Option<String>,
+    },
+
+    /// List documents for a project
+    List {
+        /// Project ID
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Filter by document type
+        #[arg(short, long)]
+        document_type: Option<String>,
+
+        /// Show detailed information
+        #[arg(short, long)]
+        detailed: bool,
+    },
+
+    /// Retrieve a document
+    Get {
+        /// Document ID
+        #[arg(value_name = "DOCUMENT")]
+        document_id: String,
+
+        /// Output file path
+        #[arg(short, long)]
+        output: Option<String>,
+    },
+
+    /// Update a document
+    Update {
+        /// Document ID
+        #[arg(value_name = "DOCUMENT")]
+        document_id: String,
+
+        /// Path to the new document file
+        #[arg(short, long)]
+        file: String,
+    },
+
+    /// Delete a document
+    Delete {
+        /// Document ID
+        #[arg(value_name = "DOCUMENT")]
+        document_id: String,
+
+        /// Skip confirmation
+        #[arg(long)]
+        force: bool,
+    },
+
+    /// Show audit trail for a project
+    AuditTrail {
+        /// Project ID
+        #[arg(value_name = "PROJECT")]
+        project: String,
+
+        /// Start date filter (YYYY-MM-DD)
+        #[arg(short, long)]
+        start_date: Option<String>,
+
+        /// End date filter (YYYY-MM-DD)
+        #[arg(short, long)]
+        end_date: Option<String>,
+
+        /// Event type filter (upload, access, usage, deletion)
+        #[arg(short, long)]
+        event_type: Option<String>,
     },
 }
 
