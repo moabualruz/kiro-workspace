@@ -261,7 +261,7 @@ mod tests {
 
     #[test]
     fn test_validate_proposal_invalid_confidence() {
-        let mut proposal = ImprovementProposal::new(
+        let proposal = ImprovementProposal::new(
             "prop-1".to_string(),
             "pattern-1".to_string(),
             "Add error handling".to_string(),

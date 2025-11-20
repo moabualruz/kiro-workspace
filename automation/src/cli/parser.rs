@@ -98,6 +98,14 @@ pub enum Commands {
     /// Standards management commands
     #[command(subcommand)]
     Standards(crate::cli::standards_commands::StandardsCommands),
+
+    /// Exception management commands
+    #[command(subcommand)]
+    Exception(crate::cli::exception_commands::ExceptionCommands),
+
+    /// Code validation commands
+    #[command(subcommand)]
+    Validate(crate::cli::validation_commands::ValidationCommands),
 }
 
 /// Project management subcommands

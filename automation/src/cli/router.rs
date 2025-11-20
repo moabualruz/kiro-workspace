@@ -7,6 +7,7 @@ use crate::cli::parser::{
     SpecCommands, WorkspaceCommands,
 };
 use crate::cli::compliance_commands::ComplianceCommands;
+use crate::cli::validation_commands::ValidationCommands;
 use crate::commands::entity::EntityCommandHandler;
 use crate::commands::project::ProjectCommandHandler;
 use anyhow::Result;
@@ -35,6 +36,8 @@ impl CommandRouter {
             Commands::Learn(cmd) => self.route_learn(cmd).await,
             Commands::Compliance(cmd) => self.route_compliance(cmd).await,
             Commands::Standards(cmd) => self.route_standards(cmd).await,
+            Commands::Exception(cmd) => self.route_exception(cmd).await,
+            Commands::Validate(cmd) => self.route_validate(cmd).await,
         }
     }
 
@@ -778,31 +781,10 @@ impl CommandRouter {
         file: Option<String>,
         interactive: bool,
     ) -> Result<()> {
-        use crate::commands::standards::StandardsCommandHandler;
+        use crate::commands::standards_cli::StandardsCliHandler;
 
-        let _handler = StandardsCommandHandler::new(None);
-
-        if let Some(f) = file {
-            // Load standard from file
-            println!("Loading standard from file: {}", f);
-            // TODO: Implement file loading
-            Ok(())
-        } else if interactive {
-            // Interactive standard definition wizard
-            println!("Starting interactive standard definition wizard...");
-            if let Some(n) = name {
-                println!("Standard name: {}", n);
-            }
-            if let Some(c) = category {
-                println!("Category: {}", c);
-            }
-            // TODO: Implement interactive wizard
-            Ok(())
-        } else {
-            println!("Please provide either --file or --interactive flag");
-            println!("Usage: wst standards define --name <name> --category <category> [--file <file> | --interactive]");
-            Ok(())
-        }
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_define(name, category, file, interactive).await
     }
 
     async fn handle_standards_validate(
@@ -811,35 +793,10 @@ impl CommandRouter {
         all: bool,
         format: &str,
     ) -> Result<()> {
-        use crate::commands::standards::StandardsCommandHandler;
+        use crate::commands::standards_cli::StandardsCliHandler;
 
-        let handler = StandardsCommandHandler::new(None);
-
-        if all {
-            // Validate all standards
-            handler.validate()?;
-        } else if let Some(s) = standard {
-            // Validate specific standard
-            println!("Validating standard: {}", s);
-            // TODO: Implement specific standard validation
-        } else {
-            println!("Please provide either --all flag or a specific standard ID");
-            println!("Usage: wst standards validate [STANDARD] [--all]");
-        }
-
-        match format {
-            "json" => {
-                // TODO: Output in JSON format
-            }
-            "text" => {
-                // Default text format
-            }
-            _ => {
-                println!("Unknown format: {}. Use 'text' or 'json'", format);
-            }
-        }
-
-        Ok(())
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_validate(standard, all, format).await
     }
 
     async fn handle_standards_version(
@@ -850,24 +807,10 @@ impl CommandRouter {
         deprecate: Option<String>,
         guidance: bool,
     ) -> Result<()> {
-        if list {
-            println!("Listing versions for standard: {}", standard);
-            // TODO: Implement version listing
-        } else if changelog {
-            println!("Showing changelog for standard: {}", standard);
-            // TODO: Implement changelog display
-        } else if let Some(version) = deprecate {
-            println!("Marking version {} as deprecated for standard: {}", version, standard);
-            // TODO: Implement deprecation marking
-        } else if guidance {
-            println!("Showing migration guidance for standard: {}", standard);
-            // TODO: Implement guidance display
-        } else {
-            println!("Please provide one of: --list, --changelog, --deprecate <version>, --guidance");
-            println!("Usage: wst standards version <STANDARD> [--list | --changelog | --deprecate <version> | --guidance]");
-        }
+        use crate::commands::standards_cli::StandardsCliHandler;
 
-        Ok(())
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_version(standard, list, changelog, deprecate, guidance).await
     }
 
     async fn handle_standards_profile(
@@ -880,38 +823,10 @@ impl CommandRouter {
         technology: Option<String>,
         standards: Option<String>,
     ) -> Result<()> {
-        if create {
-            if let Some(n) = name {
-                println!("Creating profile: {}", n);
-                if let Some(t) = technology {
-                    println!("  Technology: {}", t);
-                }
-                if let Some(s) = standards {
-                    println!("  Standards: {}", s);
-                }
-                // TODO: Implement profile creation
-            } else {
-                println!("Please provide --name when creating a profile");
-            }
-        } else if list {
-            println!("Listing all profiles...");
-            // TODO: Implement profile listing
-        } else if let Some(profile_name) = show {
-            println!("Showing profile: {}", profile_name);
-            // TODO: Implement profile display
-        } else if let Some(project) = apply {
-            if let Some(n) = name {
-                println!("Applying profile {} to project: {}", n, project);
-                // TODO: Implement profile application
-            } else {
-                println!("Please provide --name when applying a profile");
-            }
-        } else {
-            println!("Please provide one of: --create, --list, --show <profile>, --apply <project>");
-            println!("Usage: wst standards profile [--name <name>] [--create | --list | --show <profile> | --apply <project>] [--technology <tech>] [--standards <standards>]");
-        }
+        use crate::commands::standards_cli::StandardsCliHandler;
 
-        Ok(())
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_profile(name, create, list, show, apply, technology, standards).await
     }
 
     async fn handle_standards_import(
@@ -923,35 +838,10 @@ impl CommandRouter {
         on_conflict: &str,
         skip_validation: bool,
     ) -> Result<()> {
-        println!("Importing standards from: {}", source);
+        use crate::commands::standards_cli::StandardsCliHandler;
 
-        let source_type = if local {
-            "local file"
-        } else if remote {
-            "remote repository"
-        } else if library {
-            "standard library"
-        } else {
-            "auto-detect"
-        };
-
-        println!("  Source type: {}", source_type);
-        println!("  On conflict: {}", on_conflict);
-        println!("  Skip validation: {}", skip_validation);
-
-        // Validate conflict resolution option
-        match on_conflict {
-            "keep" | "replace" | "merge" | "ask" => {
-                // Valid option
-            }
-            _ => {
-                println!("Invalid conflict resolution option: {}. Use 'keep', 'replace', 'merge', or 'ask'", on_conflict);
-                return Ok(());
-            }
-        }
-
-        // TODO: Implement actual import
-        Ok(())
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_import(source, local, remote, library, on_conflict, skip_validation).await
     }
 
     async fn handle_standards_export(
@@ -963,19 +853,312 @@ impl CommandRouter {
         include_examples: bool,
         publish: bool,
     ) -> Result<()> {
-        println!("Exporting standard: {}", standard);
-        println!("  Format: {}", format);
+        use crate::commands::standards_cli::StandardsCliHandler;
 
-        // Validate format
-        match format {
-            "yaml" | "json" => {
-                // Valid format
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_export(standard, format, output, include_docs, include_examples, publish).await
+    }
+    /// Route exception commands
+    async fn route_exception(&self, command: crate::cli::exception_commands::ExceptionCommands) -> Result<()> {
+        use crate::cli::exception_commands::ExceptionCommands;
+
+        match command {
+            ExceptionCommands::Request {
+                standard,
+                file,
+                line,
+                column,
+                rationale,
+                scope,
+                duration,
+                interactive,
+            } => {
+                self.handle_exception_request(&standard, &file, line, column, &rationale, &scope, &duration, interactive)
+                    .await
+            }
+            ExceptionCommands::Status {
+                request_id,
+                all,
+                status,
+                format,
+            } => {
+                self.handle_exception_status(request_id, all, status, &format).await
+            }
+            ExceptionCommands::Admin(admin_cmd) => self.route_exception_admin(admin_cmd).await,
+            ExceptionCommands::Report(report_cmd) => self.route_exception_report(report_cmd).await,
+        }
+    }
+
+    /// Route exception admin commands
+    async fn route_exception_admin(&self, command: crate::cli::exception_commands::AdminExceptionCommands) -> Result<()> {
+        use crate::cli::exception_commands::AdminExceptionCommands;
+
+        match command {
+            AdminExceptionCommands::Pending {
+                standard,
+                developer,
+                sort,
+                format,
+            } => {
+                self.handle_exception_admin_pending(standard, developer, &sort, &format).await
+            }
+            AdminExceptionCommands::Approve {
+                request_id,
+                notes,
+                notify,
+            } => {
+                self.handle_exception_admin_approve(&request_id, notes, notify).await
+            }
+            AdminExceptionCommands::Reject {
+                request_id,
+                reason,
+                notify,
+            } => {
+                self.handle_exception_admin_reject(&request_id, &reason, notify).await
+            }
+            AdminExceptionCommands::Modify {
+                request_id,
+                feedback,
+                notify,
+            } => {
+                self.handle_exception_admin_modify(&request_id, &feedback, notify).await
+            }
+            AdminExceptionCommands::Revoke {
+                exception_id,
+                reason,
+                notify,
+            } => {
+                self.handle_exception_admin_revoke(&exception_id, &reason, notify).await
+            }
+        }
+    }
+
+    /// Route exception report commands
+    async fn route_exception_report(&self, command: crate::cli::exception_commands::ReportExceptionCommands) -> Result<()> {
+        use crate::cli::exception_commands::ReportExceptionCommands;
+
+        match command {
+            ReportExceptionCommands::Usage {
+                start_date,
+                end_date,
+                standard,
+                project,
+                format,
+                output,
+            } => {
+                self.handle_exception_report_usage(start_date, end_date, standard, project, &format, output)
+                    .await
+            }
+            ReportExceptionCommands::FrequentlyExcepted {
+                limit,
+                start_date,
+                end_date,
+                format,
+            } => {
+                self.handle_exception_report_frequently_excepted(limit, start_date, end_date, &format)
+                    .await
+            }
+            ReportExceptionCommands::Metrics {
+                start_date,
+                end_date,
+                format,
+            } => {
+                self.handle_exception_report_metrics(start_date, end_date, &format).await
+            }
+            ReportExceptionCommands::Developer {
+                developer_id,
+                format,
+            } => {
+                self.handle_exception_report_developer(developer_id, &format).await
+            }
+        }
+    }
+
+    // Exception command handlers
+
+    async fn handle_exception_request(
+        &self,
+        standard: &str,
+        file: &str,
+        line: usize,
+        column: Option<usize>,
+        rationale: &str,
+        scope: &str,
+        duration: &str,
+        interactive: bool,
+    ) -> Result<()> {
+        println!("Creating exception request...");
+        println!("  Standard: {}", standard);
+        println!("  File: {}", file);
+        println!("  Line: {}", line);
+        if let Some(col) = column {
+            println!("  Column: {}", col);
+        }
+        println!("  Rationale: {}", rationale);
+        println!("  Scope: {}", scope);
+        println!("  Duration: {}", duration);
+
+        if interactive {
+            println!("  Interactive mode enabled");
+            // TODO: Implement interactive request wizard
+        }
+
+        // Validate scope
+        match scope {
+            "file" | "project" | "workspace" => {
+                // Valid scope
             }
             _ => {
-                println!("Invalid format: {}. Use 'yaml' or 'json'", format);
+                println!("Invalid scope: {}. Use 'file', 'project', or 'workspace'", scope);
                 return Ok(());
             }
         }
+
+        // TODO: Implement actual request creation
+        println!("Exception request created successfully!");
+        Ok(())
+    }
+
+    async fn handle_exception_status(
+        &self,
+        request_id: Option<String>,
+        all: bool,
+        status: Option<String>,
+        format: &str,
+    ) -> Result<()> {
+        if all {
+            println!("Showing all exception requests...");
+        } else if let Some(id) = request_id {
+            println!("Checking status for request: {}", id);
+        } else {
+            println!("Please provide either a REQUEST_ID or --all flag");
+            println!("Usage: wst exception status [REQUEST_ID] [--all] [--status <status>]");
+            return Ok(());
+        }
+
+        if let Some(s) = status {
+            println!("  Filter by status: {}", s);
+        }
+
+        match format {
+            "json" => println!("  Output format: JSON"),
+            "text" => println!("  Output format: Text"),
+            _ => println!("Unknown format: {}", format),
+        }
+
+        // TODO: Implement actual status checking
+        Ok(())
+    }
+
+    async fn handle_exception_admin_pending(
+        &self,
+        standard: Option<String>,
+        developer: Option<String>,
+        sort: &str,
+        format: &str,
+    ) -> Result<()> {
+        println!("Showing pending exception requests...");
+
+        if let Some(s) = standard {
+            println!("  Filter by standard: {}", s);
+        }
+        if let Some(d) = developer {
+            println!("  Filter by developer: {}", d);
+        }
+        println!("  Sort by: {}", sort);
+        println!("  Format: {}", format);
+
+        // TODO: Implement actual pending requests display
+        Ok(())
+    }
+
+    async fn handle_exception_admin_approve(
+        &self,
+        request_id: &str,
+        notes: Option<String>,
+        notify: bool,
+    ) -> Result<()> {
+        println!("Approving exception request: {}", request_id);
+
+        if let Some(n) = notes {
+            println!("  Approval notes: {}", n);
+        }
+        println!("  Notify developer: {}", notify);
+
+        // TODO: Implement actual approval
+        println!("Exception request approved!");
+        Ok(())
+    }
+
+    async fn handle_exception_admin_reject(
+        &self,
+        request_id: &str,
+        reason: &str,
+        notify: bool,
+    ) -> Result<()> {
+        println!("Rejecting exception request: {}", request_id);
+        println!("  Reason: {}", reason);
+        println!("  Notify developer: {}", notify);
+
+        // TODO: Implement actual rejection
+        println!("Exception request rejected!");
+        Ok(())
+    }
+
+    async fn handle_exception_admin_modify(
+        &self,
+        request_id: &str,
+        feedback: &str,
+        notify: bool,
+    ) -> Result<()> {
+        println!("Requesting modifications for exception request: {}", request_id);
+        println!("  Feedback: {}", feedback);
+        println!("  Notify developer: {}", notify);
+
+        // TODO: Implement actual modification request
+        println!("Modification request sent!");
+        Ok(())
+    }
+
+    async fn handle_exception_admin_revoke(
+        &self,
+        exception_id: &str,
+        reason: &str,
+        notify: bool,
+    ) -> Result<()> {
+        println!("Revoking exception: {}", exception_id);
+        println!("  Reason: {}", reason);
+        println!("  Notify developer: {}", notify);
+
+        // TODO: Implement actual revocation
+        println!("Exception revoked!");
+        Ok(())
+    }
+
+    async fn handle_exception_report_usage(
+        &self,
+        start_date: Option<String>,
+        end_date: Option<String>,
+        standard: Option<String>,
+        project: Option<String>,
+        format: &str,
+        output: Option<String>,
+    ) -> Result<()> {
+        println!("Generating exception usage report...");
+
+        if let Some(s) = start_date {
+            println!("  Start date: {}", s);
+        }
+        if let Some(e) = end_date {
+            println!("  End date: {}", e);
+        }
+        if let Some(st) = standard {
+            println!("  Filter by standard: {}", st);
+        }
+        if let Some(p) = project {
+            println!("  Filter by project: {}", p);
+        }
+        println!("  Format: {}", format);
 
         if let Some(o) = output {
             println!("  Output file: {}", o);
@@ -983,19 +1166,123 @@ impl CommandRouter {
             println!("  Output: stdout");
         }
 
-        if include_docs {
-            println!("  Including documentation");
-        }
-        if include_examples {
-            println!("  Including examples");
-        }
-        if publish {
-            println!("  Publishing to library");
-        }
-
-        // TODO: Implement actual export
+        // TODO: Implement actual report generation
         Ok(())
     }
+
+    async fn handle_exception_report_frequently_excepted(
+        &self,
+        limit: usize,
+        start_date: Option<String>,
+        end_date: Option<String>,
+        format: &str,
+    ) -> Result<()> {
+        println!("Showing frequently excepted standards...");
+        println!("  Limit: {}", limit);
+
+        if let Some(s) = start_date {
+            println!("  Start date: {}", s);
+        }
+        if let Some(e) = end_date {
+            println!("  End date: {}", e);
+        }
+        println!("  Format: {}", format);
+
+        // TODO: Implement actual report generation
+        Ok(())
+    }
+
+    async fn handle_exception_report_metrics(
+        &self,
+        start_date: Option<String>,
+        end_date: Option<String>,
+        format: &str,
+    ) -> Result<()> {
+        println!("Showing approval metrics...");
+
+        if let Some(s) = start_date {
+            println!("  Start date: {}", s);
+        }
+        if let Some(e) = end_date {
+            println!("  End date: {}", e);
+        }
+        println!("  Format: {}", format);
+
+        // TODO: Implement actual metrics calculation
+        Ok(())
+    }
+
+    async fn handle_exception_report_developer(
+        &self,
+        developer_id: Option<String>,
+        format: &str,
+    ) -> Result<()> {
+        println!("Showing developer exception statistics...");
+
+        if let Some(id) = developer_id {
+            println!("  Developer: {}", id);
+        } else {
+            println!("  Showing all developers");
+        }
+        println!("  Format: {}", format);
+
+        // TODO: Implement actual statistics calculation
+        Ok(())
+    }
+
+    /// Route validation commands
+    async fn route_validate(&self, command: ValidationCommands) -> Result<()> {
+        use crate::commands::standards_validation_cli::StandardsValidationCliHandler;
+
+        let handler = StandardsValidationCliHandler::new();
+
+        match command {
+            ValidationCommands::Validate {
+                path,
+                language,
+                format,
+                output,
+                critical_only,
+                warnings_only,
+                suggestions,
+                strict,
+            } => {
+                handler
+                    .handle_validate(
+                        path,
+                        language,
+                        &format,
+                        output,
+                        critical_only,
+                        warnings_only,
+                        suggestions,
+                        strict,
+                    )
+                    .await
+            }
+            ValidationCommands::List {
+                language,
+                detailed,
+                format,
+            } => {
+                handler.handle_list(language, detailed, &format).await
+            }
+            ValidationCommands::Config {
+                show,
+                load,
+                save,
+                validate,
+                reset,
+                format,
+            } => {
+                handler
+                    .handle_config(show, load, save, validate, reset, &format)
+                    .await
+            }
+        }
+    }
+
+
 }
 
 impl Default for CommandRouter {

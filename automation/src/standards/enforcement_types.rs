@@ -184,6 +184,8 @@ pub struct EnforcementResult {
     pub action: EnforcementAction,
     pub message: String,
     pub suggestions: Vec<String>,
+    /// Information about exceptions that were applied
+    pub exceptions_applied: Vec<String>,
 }
 
 impl EnforcementResult {
@@ -193,6 +195,7 @@ impl EnforcementResult {
             action: EnforcementAction::Reported,
             message,
             suggestions: Vec::new(),
+            exceptions_applied: Vec::new(),
         }
     }
 
@@ -202,6 +205,7 @@ impl EnforcementResult {
             action: EnforcementAction::Blocked,
             message,
             suggestions,
+            exceptions_applied: Vec::new(),
         }
     }
 
@@ -211,11 +215,17 @@ impl EnforcementResult {
             action: EnforcementAction::Warned,
             message,
             suggestions,
+            exceptions_applied: Vec::new(),
         }
     }
 
     pub fn with_suggestion(mut self, suggestion: String) -> Self {
         self.suggestions.push(suggestion);
+        self
+    }
+
+    pub fn with_exception_applied(mut self, exception_info: String) -> Self {
+        self.exceptions_applied.push(exception_info);
         self
     }
 }

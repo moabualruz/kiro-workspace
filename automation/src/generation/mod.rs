@@ -29,6 +29,10 @@ pub mod registry;
 pub mod renderer;
 pub mod spec_generator;
 pub mod standards_integration;
+pub mod standards_validation_integration;
+pub mod standards_validation_metrics;
+pub mod standards_validation_pipeline;
+pub mod standards_workflow_integration;
 pub mod template;
 pub mod template_activation;
 pub mod template_test_executor;
@@ -96,6 +100,18 @@ pub use spec_generator::{
     SpecGeneratorConfig, SpecificationGenerator, SpecificationMetadata, TaskListGenerator,
 };
 pub use standards_integration::StandardsIntegration;
+pub use standards_validation_integration::{
+    StandardsValidationExtension, StandardsValidationIntegration,
+};
+pub use standards_validation_metrics::{
+    MetricsCollector, MetricsSummary, ValidationMetrics,
+};
+pub use standards_validation_pipeline::{
+    PipelineValidationResult, StandardsValidationPipeline,
+};
+pub use standards_workflow_integration::{
+    StandardsWorkflowConfig, StandardsWorkflowIntegration, StandardsWorkflowResult,
+};
 pub use template::{Template, TemplateCompatibility, TemplateContext};
 pub use template_activation::{
     ActivationAuditTrail, ActivationStatus, ActivationStatusTracker, TemplateActivationManager,
@@ -137,7 +153,10 @@ pub mod prelude {
         QualityGateChecks, RegistryEntry, ReportFormat, RequirementsGenerator, ResourceLimits,
         SampleProjectType, SandboxConfig, SandboxConfig as TemplateSandboxConfig, SandboxContext,
         SandboxEnvironment, SandboxState, SpecGenerationResult, SpecGeneratorConfig,
-        SpecificationGenerator, SpecificationMetadata, TaskListGenerator, Template,
+        SpecificationGenerator, SpecificationMetadata, StandardsValidationExtension,
+        StandardsValidationIntegration, StandardsValidationPipeline, StandardsWorkflowConfig,
+        StandardsWorkflowIntegration, StandardsWorkflowResult, TaskListGenerator,
+        MetricsCollector, MetricsSummary, ValidationMetrics, Template,
         TemplateActivation, TemplateActivationManager, TemplateActivationWorkflow, TemplateCache,
         TemplateCompatibility, TemplateConflict, TemplateContext, TemplatePrecedenceEngine,
         TemplatePriority, TemplateRegistry, TemplateRenderer, TemplateTestExecutor,

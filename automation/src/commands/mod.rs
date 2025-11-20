@@ -10,6 +10,7 @@ pub mod scaffold;
 pub mod spec;
 pub mod standards;
 pub mod standards_cli;
+pub mod standards_validation_cli;
 pub mod test;
 pub mod validate_schemas;
 // pub mod archival;  // Disabled: requires metadata modules not yet implemented

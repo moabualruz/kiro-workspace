@@ -450,7 +450,7 @@ mod tests {
 
     #[test]
     fn test_validate_profile_empty_technology_stack() {
-        let mut profile = StandardProfile {
+        let profile = StandardProfile {
             id: "typescript-strict".to_string(),
             name: "TypeScript Strict".to_string(),
             description: "Strict standards for TypeScript".to_string(),
@@ -473,7 +473,7 @@ mod tests {
 
     #[test]
     fn test_validate_profile_empty_standards() {
-        let mut profile = StandardProfile {
+        let profile = StandardProfile {
             id: "typescript-strict".to_string(),
             name: "TypeScript Strict".to_string(),
             description: "Strict standards for TypeScript".to_string(),

@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 401062da1fd0832ac6400e3a82549319a548beab36508ed08a83bd7700f4f48b # shrinks to violations = [Violation { id: "_-86-1", rule_id: "_", rule_name: "a", severity: Critical, location: CodeLocation { file: "src/_.rs", line: 86, column: 1, context: "a=0" }, message: "a", code_snippet: "a", suggestion: None, metadata: {} }, Violation { id: "a-1-1", rule_id: "a", rule_name: "a", severity: Error, location: CodeLocation { file: "src/_.rs", line: 1, column: 1, context: "_=0" }, message: "a", code_snippet: "_", suggestion: None, metadata: {} }]

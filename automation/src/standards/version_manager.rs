@@ -1,6 +1,5 @@
 use crate::standards::{
     ProjectStandardBinding, StandardDefinition, StandardVersion, VersionChange, Severity,
-    StandardCategory, StandardRuleDefinition,
 };
 use anyhow::{anyhow, Result};
 use chrono::Utc;

@@ -1,4 +1,4 @@
-use crate::standards::{StandardDefinition, StandardRuleDefinition, Severity};
+use crate::standards::{StandardDefinition, StandardRuleDefinition};
 use thiserror::Error;
 
 /// Errors that can occur during conflict resolution
@@ -205,7 +205,7 @@ impl ConflictResolver {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::{RuleExample, StandardCategory};
+    use crate::standards::{RuleExample, StandardCategory, Severity, StandardRuleDefinition, StandardDefinition};
 
     fn create_test_standard(
         id: &str,

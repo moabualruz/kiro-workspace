@@ -1,6 +1,7 @@
 pub mod backward_compat;
 pub mod compliance_commands;
 pub mod error;
+pub mod exception_commands;
 pub mod help;
 /// CLI Framework Module
 ///
@@ -16,6 +17,7 @@ pub mod parser;
 pub mod prompts;
 pub mod router;
 pub mod standards_commands;
+pub mod validation_commands;
 
 pub use backward_compat::{
     check_legacy_flag_requirement, show_deprecation_warning, CommandName, DeprecationConfig,

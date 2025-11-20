@@ -223,7 +223,7 @@ mod tests {
 
     #[test]
     fn test_middleware_creation() {
-        let registry = Arc::new(InMemoryStandardsRegistry::new());
+        let _registry = Arc::new(InMemoryStandardsRegistry::new());
         let validator = Arc::new(crate::standards::BasicStandardsValidator::new());
         let config = EnforcementConfig::new();
         let enforcer = Arc::new(DefaultStandardsEnforcer::new(config));
@@ -237,7 +237,7 @@ mod tests {
 
     #[test]
     fn test_get_correlation_id() {
-        let registry = Arc::new(InMemoryStandardsRegistry::new());
+        let _registry = Arc::new(InMemoryStandardsRegistry::new());
         let validator = Arc::new(crate::standards::BasicStandardsValidator::new());
         let config = EnforcementConfig::new();
         let enforcer = Arc::new(DefaultStandardsEnforcer::new(config));
