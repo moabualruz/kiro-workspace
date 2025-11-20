@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 1cb7b4ecfcb7d2a7022093526eec3be04bc5b08bccd295407466fff3d1adfaa5 # shrinks to cmd = CommandMetadata { name: "a00", category: "Aaaa", description: "aaaaa", long_description: None, usage: "a00 [OPTIONS]", examples: [], options: [OptionMetadata { short: Some('a'), long: "a", description: "aA AA", required: false, value_type: Flag, default_value: None }] }, shell = Bash
+cc cf601ffeccb7275bd4f59e2060556f31a16367fd06b8dac7855cf7c8f7c2ce67 # shrinks to cmd = CommandMetadata { name: "a0a", category: "Aaaa", description: "aAAa ", long_description: None, usage: "a0a [OPTIONS]", examples: [], options: [OptionMetadata { short: Some('a'), long: "a", description: "aaA  ", required: false, value_type: Flag, default_value: None }] }, shell = Bash
+cc 08a2d4752ebf09394a8dc884723a3d28f5f078407a8916959fa6025f576c99c1 # shrinks to cmds = [CommandMetadata { name: "aaa", category: "Aaaa", description: "AAAA ", long_description: None, usage: "aaa [OPTIONS]", examples: [], options: [OptionMetadata { short: None, long: "a", description: "  aA ", required: false, value_type: Flag, default_value: None }] }], shell = Fish

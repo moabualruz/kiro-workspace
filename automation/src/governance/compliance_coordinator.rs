@@ -6,11 +6,9 @@
 
 use crate::governance::compliance_reporting::*;
 use crate::governance::compliance_storage::*;
-use crate::governance::report_generator::*;
-use crate::governance::trend_analyzer::*;
-use crate::governance::project_ranker::*;
-use crate::governance::export_engine::*;
-use crate::governance::audit_logger::*;
+use crate::governance::{
+    ReportGenerator, TrendAnalyzer, ProjectRanker, ExportEngine, ComplianceAuditLogger,
+};
 
 use chrono::Utc;
 use std::sync::Arc;
@@ -347,7 +345,7 @@ mod tests {
             &self,
             _violations: Vec<Violation>,
             _filters: ReportFilters,
-        ) -> Result<ComplianceReport, report_generator::ReportGenerationError> {
+        ) -> Result<ComplianceReport, crate::governance::ReportGenerationError> {
             Ok(ComplianceReport::new("report-1".to_string(), "admin".to_string()))
         }
 
@@ -386,7 +384,7 @@ mod tests {
         async fn record_snapshot(
             &self,
             _snapshot: &ComplianceSnapshot,
-        ) -> Result<(), trend_analyzer::TrendAnalysisError> {
+        ) -> Result<(), crate::governance::TrendAnalysisError> {
             Ok(())
         }
 
@@ -396,7 +394,7 @@ mod tests {
             _start: chrono::DateTime<chrono::Utc>,
             _end: chrono::DateTime<chrono::Utc>,
             _granularity: TimeGranularity,
-        ) -> Result<ComplianceTrends, trend_analyzer::TrendAnalysisError> {
+        ) -> Result<ComplianceTrends, crate::governance::TrendAnalysisError> {
             Ok(ComplianceTrends {
                 project_id: project_id.to_string(),
                 data_points: vec![],
@@ -408,21 +406,21 @@ mod tests {
 
         async fn identify_trends(
             &self,
-        ) -> Result<Vec<ProjectTrend>, trend_analyzer::TrendAnalysisError> {
+        ) -> Result<Vec<ProjectTrend>, crate::governance::TrendAnalysisError> {
             Ok(vec![])
         }
 
         async fn get_latest_snapshot(
             &self,
             _project_id: &str,
-        ) -> Result<Option<ComplianceSnapshot>, trend_analyzer::TrendAnalysisError> {
+        ) -> Result<Option<ComplianceSnapshot>, crate::governance::TrendAnalysisError> {
             Ok(None)
         }
 
         async fn get_project_snapshots(
             &self,
             _project_id: &str,
-        ) -> Result<Vec<ComplianceSnapshot>, trend_analyzer::TrendAnalysisError> {
+        ) -> Result<Vec<ComplianceSnapshot>, crate::governance::TrendAnalysisError> {
             Ok(vec![])
         }
     }
@@ -435,7 +433,7 @@ mod tests {
             &self,
             projects: Vec<ProjectCompliance>,
             _sort_by: RankingCriteria,
-        ) -> Result<Vec<RankedProject>, project_ranker::ProjectRankingError> {
+        ) -> Result<Vec<RankedProject>, crate::governance::ProjectRankingError> {
             Ok(projects
                 .into_iter()
                 .enumerate()
@@ -456,14 +454,14 @@ mod tests {
             _project_id: &str,
             _violations: Vec<Violation>,
             _filters: ViolationFilters,
-        ) -> Result<Vec<ViolationDetail>, project_ranker::ProjectRankingError> {
+        ) -> Result<Vec<ViolationDetail>, crate::governance::ProjectRankingError> {
             Ok(vec![])
         }
 
         async fn get_remediation_guidance(
             &self,
             _violation: &Violation,
-        ) -> Result<RemediationGuidance, project_ranker::ProjectRankingError> {
+        ) -> Result<RemediationGuidance, crate::governance::ProjectRankingError> {
             Ok(RemediationGuidance {
                 steps: vec![],
                 estimated_effort: "10 minutes".to_string(),
@@ -504,78 +502,78 @@ mod tests {
         async fn log_enforcement(
             &self,
             _event: EnforcementAuditEvent,
-        ) -> Result<String, audit_logger::AuditLoggingError> {
+        ) -> Result<String, crate::governance::AuditLoggingError> {
             Ok("event-1".to_string())
         }
 
         async fn log_report_generation(
             &self,
             _event: ReportGenerationEvent,
-        ) -> Result<String, audit_logger::AuditLoggingError> {
+        ) -> Result<String, crate::governance::AuditLoggingError> {
             Ok("event-2".to_string())
         }
 
         async fn query_logs(
             &self,
             _filters: &AuditFilters,
-        ) -> Result<Vec<AuditEvent>, audit_logger::AuditLoggingError> {
+        ) -> Result<Vec<AuditEvent>, crate::governance::AuditLoggingError> {
             Ok(vec![])
         }
 
-        async fn verify_integrity(&self) -> Result<bool, audit_logger::AuditLoggingError> {
+        async fn verify_integrity(&self) -> Result<bool, crate::governance::AuditLoggingError> {
             Ok(true)
         }
 
         async fn enforce_retention_policy(
             &self,
             _policy: &RetentionPolicy,
-        ) -> Result<usize, audit_logger::AuditLoggingError> {
+        ) -> Result<usize, crate::governance::AuditLoggingError> {
             Ok(0)
         }
 
         async fn get_project_logs(
             &self,
             _project_id: &str,
-        ) -> Result<Vec<AuditEvent>, audit_logger::AuditLoggingError> {
+        ) -> Result<Vec<AuditEvent>, crate::governance::AuditLoggingError> {
             Ok(vec![])
         }
 
         async fn get_user_logs(
             &self,
             _user: &str,
-        ) -> Result<Vec<AuditEvent>, audit_logger::AuditLoggingError> {
+        ) -> Result<Vec<AuditEvent>, crate::governance::AuditLoggingError> {
             Ok(vec![])
         }
 
         async fn get_standard_logs(
             &self,
             _standard_id: &str,
-        ) -> Result<Vec<AuditEvent>, audit_logger::AuditLoggingError> {
+        ) -> Result<Vec<AuditEvent>, crate::governance::AuditLoggingError> {
             Ok(vec![])
         }
 
         async fn count_logs(
             &self,
             _filters: &AuditFilters,
-        ) -> Result<usize, audit_logger::AuditLoggingError> {
+        ) -> Result<usize, crate::governance::AuditLoggingError> {
             Ok(0)
         }
 
-        async fn verify_hash_chain(&self) -> Result<bool, audit_logger::AuditLoggingError> {
+        async fn verify_hash_chain(&self) -> Result<bool, crate::governance::AuditLoggingError> {
             Ok(true)
         }
 
         async fn get_hash_chain(
             &self,
             _event_id: &str,
-        ) -> Result<Vec<String>, audit_logger::AuditLoggingError> {
+        ) -> Result<Vec<String>, crate::governance::AuditLoggingError> {
             Ok(vec![])
         }
 
         async fn archive_logs(
             &self,
             _before_date: chrono::DateTime<chrono::Utc>,
-        ) -> Result<usize, audit_logger::AuditLoggingError> {
+        ) -> Result<usize, crate::governance::AuditLoggingError> {
             Ok(0)
         }
     }
