@@ -6,6 +6,7 @@ use crate::cli::parser::{
     Commands, DevCommands, EntityCommands, GenerateCommands, LearnCommands, ProjectCommands,
     SpecCommands, WorkspaceCommands,
 };
+use crate::cli::compliance_commands::ComplianceCommands;
 use crate::commands::entity::EntityCommandHandler;
 use crate::commands::project::ProjectCommandHandler;
 use anyhow::Result;
@@ -32,6 +33,8 @@ impl CommandRouter {
             Commands::Dev(cmd) => self.route_dev(cmd).await,
             Commands::Spec(cmd) => self.route_spec(cmd).await,
             Commands::Learn(cmd) => self.route_learn(cmd).await,
+            Commands::Compliance(cmd) => self.route_compliance(cmd).await,
+            Commands::Standards(cmd) => self.route_standards(cmd).await,
         }
     }
 
@@ -464,6 +467,534 @@ impl CommandRouter {
 
     async fn handle_learn_history(&self, filter: Option<String>, detailed: bool) -> Result<()> {
         crate::commands::learning::learn_history(filter, detailed).await
+    }
+    /// Route compliance commands
+    async fn route_compliance(&self, command: ComplianceCommands) -> Result<()> {
+        match command {
+            ComplianceCommands::Report {
+                projects,
+                standards,
+                start_date,
+                end_date,
+                format,
+                output,
+            } => {
+                self.handle_compliance_report(projects, standards, start_date, end_date, format, output)
+                    .await
+            }
+            ComplianceCommands::Trends {
+                project,
+                start_date,
+                end_date,
+                granularity,
+                format,
+                output,
+            } => {
+                self.handle_compliance_trends(&project, start_date, end_date, &granularity, &format, output)
+                    .await
+            }
+            ComplianceCommands::Projects {
+                sort_by,
+                standards,
+                min_compliance,
+                format,
+                output,
+            } => {
+                self.handle_compliance_projects(&sort_by, standards, min_compliance, &format, output)
+                    .await
+            }
+            ComplianceCommands::Export {
+                report_id,
+                format,
+                projects,
+                standards,
+                start_date,
+                end_date,
+                include_audit,
+                output,
+            } => {
+                self.handle_compliance_export(
+                    report_id,
+                    &format,
+                    projects,
+                    standards,
+                    start_date,
+                    end_date,
+                    include_audit,
+                    &output,
+                )
+                .await
+            }
+            ComplianceCommands::Audit {
+                projects,
+                users,
+                standards,
+                action_type,
+                start_date,
+                end_date,
+                format,
+                output,
+                limit,
+            } => {
+                self.handle_compliance_audit(
+                    projects, users, standards, action_type, start_date, end_date, &format, output, limit,
+                )
+                .await
+            }
+            ComplianceCommands::Verify {
+                hash_chain,
+                storage,
+                format,
+            } => {
+                self.handle_compliance_verify(hash_chain, storage, &format)
+                    .await
+            }
+            ComplianceCommands::Stats { format, output } => {
+                self.handle_compliance_stats(&format, output).await
+            }
+        }
+    }
+
+    // Compliance command handlers
+    async fn handle_compliance_report(
+        &self,
+        _projects: Option<String>,
+        _standards: Option<String>,
+        _start_date: Option<String>,
+        _end_date: Option<String>,
+        _format: String,
+        _output: Option<String>,
+    ) -> Result<()> {
+        println!("Generating compliance report...");
+        Ok(())
+    }
+
+    async fn handle_compliance_trends(
+        &self,
+        _project: &str,
+        _start_date: Option<String>,
+        _end_date: Option<String>,
+        _granularity: &str,
+        _format: &str,
+        _output: Option<String>,
+    ) -> Result<()> {
+        println!("Analyzing compliance trends...");
+        Ok(())
+    }
+
+    async fn handle_compliance_projects(
+        &self,
+        _sort_by: &str,
+        _standards: Option<String>,
+        _min_compliance: Option<f32>,
+        _format: &str,
+        _output: Option<String>,
+    ) -> Result<()> {
+        println!("Listing and ranking projects...");
+        Ok(())
+    }
+
+    async fn handle_compliance_export(
+        &self,
+        _report_id: Option<String>,
+        _format: &str,
+        _projects: Option<String>,
+        _standards: Option<String>,
+        _start_date: Option<String>,
+        _end_date: Option<String>,
+        _include_audit: bool,
+        _output: &str,
+    ) -> Result<()> {
+        println!("Exporting compliance data...");
+        Ok(())
+    }
+
+    async fn handle_compliance_audit(
+        &self,
+        _projects: Option<String>,
+        _users: Option<String>,
+        _standards: Option<String>,
+        _action_type: Option<String>,
+        _start_date: Option<String>,
+        _end_date: Option<String>,
+        _format: &str,
+        _output: Option<String>,
+        _limit: Option<usize>,
+    ) -> Result<()> {
+        println!("Querying audit logs...");
+        Ok(())
+    }
+
+    async fn handle_compliance_verify(
+        &self,
+        _hash_chain: bool,
+        _storage: bool,
+        _format: &str,
+    ) -> Result<()> {
+        println!("Verifying audit trail integrity...");
+        Ok(())
+    }
+
+    async fn handle_compliance_stats(
+        &self,
+        _format: &str,
+        _output: Option<String>,
+    ) -> Result<()> {
+        println!("Getting compliance statistics...");
+        Ok(())
+    }
+
+    /// Route standards commands
+    async fn route_standards(&self, command: crate::cli::standards_commands::StandardsCommands) -> Result<()> {
+        use crate::cli::standards_commands::StandardsCommands;
+        match command {
+            StandardsCommands::List { language } => {
+                self.handle_standards_list(language).await
+            }
+            StandardsCommands::Enable { standard } => {
+                self.handle_standards_enable(&standard).await
+            }
+            StandardsCommands::Disable { standard } => {
+                self.handle_standards_disable(&standard).await
+            }
+            StandardsCommands::Audit {
+                standard,
+                start_date,
+                end_date,
+                severity,
+            } => {
+                self.handle_standards_audit(standard, start_date, end_date, severity)
+                    .await
+            }
+            StandardsCommands::Report { format, output } => {
+                self.handle_standards_report(&format, output).await
+            }
+            StandardsCommands::Define {
+                name,
+                category,
+                file,
+                interactive,
+            } => {
+                self.handle_standards_define(name, category, file, interactive)
+                    .await
+            }
+            StandardsCommands::Validate { standard, all, format } => {
+                self.handle_standards_validate(standard, all, &format).await
+            }
+            StandardsCommands::Version {
+                standard,
+                list,
+                changelog,
+                deprecate,
+                guidance,
+            } => {
+                self.handle_standards_version(&standard, list, changelog, deprecate, guidance)
+                    .await
+            }
+            StandardsCommands::Profile {
+                name,
+                create,
+                list,
+                show,
+                apply,
+                technology,
+                standards,
+            } => {
+                self.handle_standards_profile(name, create, list, show, apply, technology, standards)
+                    .await
+            }
+            StandardsCommands::Import {
+                source,
+                local,
+                remote,
+                library,
+                on_conflict,
+                skip_validation,
+            } => {
+                self.handle_standards_import(&source, local, remote, library, &on_conflict, skip_validation)
+                    .await
+            }
+            StandardsCommands::Export {
+                standard,
+                format,
+                output,
+                include_docs,
+                include_examples,
+                publish,
+            } => {
+                self.handle_standards_export(&standard, &format, output, include_docs, include_examples, publish)
+                    .await
+            }
+        }
+    }
+
+    // Standards command handlers
+
+    async fn handle_standards_list(&self, language: Option<String>) -> Result<()> {
+        use crate::commands::standards_cli::StandardsCliHandler;
+
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_list(language).await
+    }
+
+    async fn handle_standards_enable(&self, standard: &str) -> Result<()> {
+        use crate::commands::standards_cli::StandardsCliHandler;
+
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_enable(standard).await
+    }
+
+    async fn handle_standards_disable(&self, standard: &str) -> Result<()> {
+        use crate::commands::standards_cli::StandardsCliHandler;
+
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_disable(standard).await
+    }
+
+    async fn handle_standards_audit(
+        &self,
+        standard: Option<String>,
+        start_date: Option<String>,
+        end_date: Option<String>,
+        _severity: Option<String>,
+    ) -> Result<()> {
+        use crate::commands::standards_cli::StandardsCliHandler;
+
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_audit_query(standard, start_date, end_date, _severity).await
+    }
+
+    async fn handle_standards_report(&self, format: &str, output: Option<String>) -> Result<()> {
+        use crate::commands::standards_cli::StandardsCliHandler;
+
+        let handler = StandardsCliHandler::new(None);
+        handler.handle_compliance_report(format.to_string(), output).await
+    }
+
+    async fn handle_standards_define(
+        &self,
+        name: Option<String>,
+        category: Option<String>,
+        file: Option<String>,
+        interactive: bool,
+    ) -> Result<()> {
+        use crate::commands::standards::StandardsCommandHandler;
+
+        let _handler = StandardsCommandHandler::new(None);
+
+        if let Some(f) = file {
+            // Load standard from file
+            println!("Loading standard from file: {}", f);
+            // TODO: Implement file loading
+            Ok(())
+        } else if interactive {
+            // Interactive standard definition wizard
+            println!("Starting interactive standard definition wizard...");
+            if let Some(n) = name {
+                println!("Standard name: {}", n);
+            }
+            if let Some(c) = category {
+                println!("Category: {}", c);
+            }
+            // TODO: Implement interactive wizard
+            Ok(())
+        } else {
+            println!("Please provide either --file or --interactive flag");
+            println!("Usage: wst standards define --name <name> --category <category> [--file <file> | --interactive]");
+            Ok(())
+        }
+    }
+
+    async fn handle_standards_validate(
+        &self,
+        standard: Option<String>,
+        all: bool,
+        format: &str,
+    ) -> Result<()> {
+        use crate::commands::standards::StandardsCommandHandler;
+
+        let handler = StandardsCommandHandler::new(None);
+
+        if all {
+            // Validate all standards
+            handler.validate()?;
+        } else if let Some(s) = standard {
+            // Validate specific standard
+            println!("Validating standard: {}", s);
+            // TODO: Implement specific standard validation
+        } else {
+            println!("Please provide either --all flag or a specific standard ID");
+            println!("Usage: wst standards validate [STANDARD] [--all]");
+        }
+
+        match format {
+            "json" => {
+                // TODO: Output in JSON format
+            }
+            "text" => {
+                // Default text format
+            }
+            _ => {
+                println!("Unknown format: {}. Use 'text' or 'json'", format);
+            }
+        }
+
+        Ok(())
+    }
+
+    async fn handle_standards_version(
+        &self,
+        standard: &str,
+        list: bool,
+        changelog: bool,
+        deprecate: Option<String>,
+        guidance: bool,
+    ) -> Result<()> {
+        if list {
+            println!("Listing versions for standard: {}", standard);
+            // TODO: Implement version listing
+        } else if changelog {
+            println!("Showing changelog for standard: {}", standard);
+            // TODO: Implement changelog display
+        } else if let Some(version) = deprecate {
+            println!("Marking version {} as deprecated for standard: {}", version, standard);
+            // TODO: Implement deprecation marking
+        } else if guidance {
+            println!("Showing migration guidance for standard: {}", standard);
+            // TODO: Implement guidance display
+        } else {
+            println!("Please provide one of: --list, --changelog, --deprecate <version>, --guidance");
+            println!("Usage: wst standards version <STANDARD> [--list | --changelog | --deprecate <version> | --guidance]");
+        }
+
+        Ok(())
+    }
+
+    async fn handle_standards_profile(
+        &self,
+        name: Option<String>,
+        create: bool,
+        list: bool,
+        show: Option<String>,
+        apply: Option<String>,
+        technology: Option<String>,
+        standards: Option<String>,
+    ) -> Result<()> {
+        if create {
+            if let Some(n) = name {
+                println!("Creating profile: {}", n);
+                if let Some(t) = technology {
+                    println!("  Technology: {}", t);
+                }
+                if let Some(s) = standards {
+                    println!("  Standards: {}", s);
+                }
+                // TODO: Implement profile creation
+            } else {
+                println!("Please provide --name when creating a profile");
+            }
+        } else if list {
+            println!("Listing all profiles...");
+            // TODO: Implement profile listing
+        } else if let Some(profile_name) = show {
+            println!("Showing profile: {}", profile_name);
+            // TODO: Implement profile display
+        } else if let Some(project) = apply {
+            if let Some(n) = name {
+                println!("Applying profile {} to project: {}", n, project);
+                // TODO: Implement profile application
+            } else {
+                println!("Please provide --name when applying a profile");
+            }
+        } else {
+            println!("Please provide one of: --create, --list, --show <profile>, --apply <project>");
+            println!("Usage: wst standards profile [--name <name>] [--create | --list | --show <profile> | --apply <project>] [--technology <tech>] [--standards <standards>]");
+        }
+
+        Ok(())
+    }
+
+    async fn handle_standards_import(
+        &self,
+        source: &str,
+        local: bool,
+        remote: bool,
+        library: bool,
+        on_conflict: &str,
+        skip_validation: bool,
+    ) -> Result<()> {
+        println!("Importing standards from: {}", source);
+
+        let source_type = if local {
+            "local file"
+        } else if remote {
+            "remote repository"
+        } else if library {
+            "standard library"
+        } else {
+            "auto-detect"
+        };
+
+        println!("  Source type: {}", source_type);
+        println!("  On conflict: {}", on_conflict);
+        println!("  Skip validation: {}", skip_validation);
+
+        // Validate conflict resolution option
+        match on_conflict {
+            "keep" | "replace" | "merge" | "ask" => {
+                // Valid option
+            }
+            _ => {
+                println!("Invalid conflict resolution option: {}. Use 'keep', 'replace', 'merge', or 'ask'", on_conflict);
+                return Ok(());
+            }
+        }
+
+        // TODO: Implement actual import
+        Ok(())
+    }
+
+    async fn handle_standards_export(
+        &self,
+        standard: &str,
+        format: &str,
+        output: Option<String>,
+        include_docs: bool,
+        include_examples: bool,
+        publish: bool,
+    ) -> Result<()> {
+        println!("Exporting standard: {}", standard);
+        println!("  Format: {}", format);
+
+        // Validate format
+        match format {
+            "yaml" | "json" => {
+                // Valid format
+            }
+            _ => {
+                println!("Invalid format: {}. Use 'yaml' or 'json'", format);
+                return Ok(());
+            }
+        }
+
+        if let Some(o) = output {
+            println!("  Output file: {}", o);
+        } else {
+            println!("  Output: stdout");
+        }
+
+        if include_docs {
+            println!("  Including documentation");
+        }
+        if include_examples {
+            println!("  Including examples");
+        }
+        if publish {
+            println!("  Publishing to library");
+        }
+
+        // TODO: Implement actual export
+        Ok(())
     }
 }
 

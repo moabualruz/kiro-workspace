@@ -8,9 +8,10 @@ pub mod lint;
 pub mod project;
 pub mod scaffold;
 pub mod spec;
+pub mod standards;
+pub mod standards_cli;
 pub mod test;
 pub mod validate_schemas;
 // pub mod archival;  // Disabled: requires metadata modules not yet implemented
-// pub mod standards;  // Disabled: requires standards module not yet implemented
 // pub mod portability;  // Disabled: requires storage modules not yet implemented
 pub mod migrate;

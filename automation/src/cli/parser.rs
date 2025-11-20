@@ -90,6 +90,14 @@ pub enum Commands {
     /// Learning and evolution commands
     #[command(subcommand)]
     Learn(LearnCommands),
+
+    /// Compliance reporting commands
+    #[command(subcommand)]
+    Compliance(crate::cli::compliance_commands::ComplianceCommands),
+
+    /// Standards management commands
+    #[command(subcommand)]
+    Standards(crate::cli::standards_commands::StandardsCommands),
 }
 
 /// Project management subcommands

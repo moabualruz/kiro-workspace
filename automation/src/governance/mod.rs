@@ -10,20 +10,33 @@
 
 pub mod access_control;
 pub mod access_control_manager;
+pub mod audit_logger;
 pub mod compliance;
+pub mod compliance_coordinator;
+pub mod compliance_error_handler;
 pub mod compliance_reporter;
+pub mod compliance_reporting;
+pub mod compliance_schema;
+pub mod compliance_storage;
 pub mod compliance_validator;
 pub mod error;
 pub mod evaluator;
+pub mod export_engine;
 pub mod feature_flag;
 pub mod isolation;
+pub mod project_ranker;
 pub mod registry;
+pub mod remediation_tracker;
+pub mod report_filter;
+pub mod report_generator;
+pub mod report_metadata;
 pub mod rule;
 pub mod security;
 pub mod security_enforcer;
 pub mod steering;
 pub mod steering_engine;
 pub mod steering_loader;
+pub mod trend_analyzer;
 
 #[cfg(test)]
 mod steering_tests;
@@ -39,6 +52,15 @@ pub use access_control::{
     ApprovalStatus, Permission, Role, RolePermissions, User,
 };
 pub use access_control_manager::AccessControlManager;
+pub use audit_logger::{
+    AuditLoggingError, AuditLoggingResult, ComplianceAuditLogger, DefaultAuditLogger,
+};
+pub use compliance_coordinator::{
+    ComplianceCoordinationError, ComplianceCoordinationResult, ComplianceReportingCoordinator,
+};
+pub use compliance_error_handler::{
+    ComplianceError, ComplianceErrorHandler, ComplianceResult,
+};
 pub use compliance::{
     CodeExample, ComplianceCategory, ComplianceContext, ComplianceCriterion, ComplianceMetrics,
     ComplianceRequirement, ComplianceSeverity, ComplianceViolation, ComplianceWarning,
@@ -46,9 +68,41 @@ pub use compliance::{
     RequirementCriteria, RequirementScope, ScopeType, ValidationResult, ViolationLocation,
 };
 pub use compliance_reporter::ComplianceViolationReporter;
+pub use compliance_reporting::{
+    AuditEvent, AuditFilters, CodeLocation, ComplianceDataPoint, ComplianceReport,
+    ComplianceSnapshot, ComplianceTrends, DateRange, EnforcementAction, EnforcementAuditEvent,
+    EnforcementResult, ExportFilters, ExportFormat, ExportMetadata, ProjectCompliance,
+    ProjectTrend, RankedProject, RankingCriteria, RemediationGuidance, RemediationStatus,
+    RemediationStatusType, RemediationSummary, ReportFilters, ReportGenerationEvent,
+    RetentionPolicy, Severity, TimeGranularity, TrendDirection, Violation, ViolationDetail,
+    ViolationFilters,
+};
+pub use remediation_tracker::{
+    DefaultRemediationTracker, RemediationRecord, RemediationStatistics, RemediationTracker,
+    RemediationTrackingError, RemediationTrackingResult,
+};
+pub use report_generator::{
+    DefaultReportGenerator, ReportGenerator, ReportGenerationError, ReportGenerationResult,
+};
+pub use report_filter::{FilterError, FilterResult, ReportFilter};
+pub use project_ranker::{
+    DefaultProjectRanker, ProjectRanker, ProjectRankingError, ProjectRankingResult,
+};
+pub use report_metadata::{
+    ImmutableReportMetadata, MetadataError, MetadataResult, MetadataSummary,
+    ReportMetadataManager,
+};
+pub use compliance_schema::{ComplianceSchema, SchemaMigration};
+pub use compliance_storage::{
+    AuditEventRepository, CleanupResult, ComplianceReportRepository, ComplianceSnapshotRepository,
+    ComplianceStorageManager, ComplianceTransaction, EnforcementAuditEventRepository,
+    InMemoryComplianceStorage, ReportGenerationEventRepository, StorageError, StorageResult,
+    StorageStatistics,
+};
 pub use compliance_validator::ComplianceValidator;
 pub use error::{GovernanceError, GovernanceResult};
 pub use evaluator::RuleEvaluator;
+pub use export_engine::{DefaultExportEngine, ExportEngine};
 pub use feature_flag::{
     FeatureFlag, FeatureFlagManager, FeatureStatus, FlagType, GraduationProgress, GraduationStatus,
 };
@@ -81,15 +135,19 @@ pub use steering::{
 };
 pub use steering_engine::{RuleStatistics, SteeringRuleEngine};
 pub use steering_loader::SteeringRuleLoader;
+pub use trend_analyzer::{
+    DefaultTrendAnalyzer, TrendAnalysisError, TrendAnalysisResult, TrendAnalyzer,
+};
 
 /// Re-export commonly used types
 pub mod prelude {
     pub use crate::governance::{
         AccessControlContext, AccessControlManager, AccessControlResult, AccessDecision,
         AccessLogEntry, Action, ActionType, AppliedSteeringRules, ApprovalRequest, ApprovalStatus,
-        ComplianceCategory, ComplianceContext, ComplianceRequirement, ComplianceSeverity,
-        ComplianceValidator, ComplianceViolation, ComplianceViolationReporter, Condition,
-        ConditionOperator, CrossProjectReference, EvaluationContext, EvaluationResult, Exception,
+        AuditLoggingError, AuditLoggingResult, ComplianceAuditLogger, ComplianceCategory,
+        ComplianceContext, ComplianceRequirement, ComplianceSeverity, ComplianceValidator,
+        ComplianceViolation, ComplianceViolationReporter, Condition, ConditionOperator,
+        CrossProjectReference, DefaultAuditLogger, EvaluationContext, EvaluationResult, Exception,
         FeatureFlag, FeatureFlagManager, FeatureStatus, FlagType, GovernanceError,
         GovernanceResult, GraduationProgress, GraduationStatus, InclusionStrategy,
         IsolationValidationResult, IsolationViolation, Permission, ProjectIsolationEnforcer,
