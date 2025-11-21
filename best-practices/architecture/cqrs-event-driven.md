@@ -1093,6 +1093,126 @@ func (o *OrderSagaOrchestrator) compensate(sagaState *SagaState) error {
    - Test event replay regularly
    - Have a disaster recovery plan
 
+## Rust Event-Driven Implementation
+
+Rust's async/await and trait system make it excellent for event-driven architectures. The type system ensures type-safe event handling.
+
+### Event-Driven with Tokio Channels
+
+```rust
+use tokio::sync::mpsc;
+
+// Domain Event
+#[derive(Debug, Clone)]
+pub enum OrderEvent {
+    Created { order_id: String, customer_id: String },
+    Paid { order_id: String, amount: i64 },
+    Shipped { order_id: String, tracking: String },
+}
+
+// Event Handler Trait
+#[async_trait]
+pub trait EventHandler {
+    async fn handle(&self, event: OrderEvent) -> Result<(), Error>;
+}
+
+// Event Bus
+pub struct EventBus {
+    tx: mpsc::UnboundedSender<OrderEvent>,
+}
+
+impl EventBus {
+    pub fn new(handlers: Vec<Arc<dyn EventHandler>>) -> Self {
+        let (tx, mut rx) = mpsc::unbounded_channel();
+        
+        tokio::spawn(async move {
+            while let Some(event) = rx.recv().await {
+                for handler in &handlers {
+                    let _ = handler.handle(event.clone()).await;
+                }
+            }
+        });
+        
+        Self { tx }
+    }
+    
+    pub fn publish(&self, event: OrderEvent) -> Result<(), Error> {
+        self.tx.send(event)?;
+        Ok(())
+    }
+}
+```
+
+### CQRS with Separate Models
+
+```rust
+// Command Model - optimized for writes
+pub struct Order {
+    id: OrderId,
+    items: Vec<OrderItem>,
+    status: OrderStatus,
+}
+
+impl Order {
+    pub fn add_item(&mut self, item: OrderItem) -> Result<(), Error> {
+        if self.status != OrderStatus::Draft {
+            return Err(Error::OrderNotDraft);
+        }
+        self.items.push(item);
+        Ok(())
+    }
+}
+
+// Query Model - optimized for reads
+#[derive(Debug, Clone)]
+pub struct OrderSummary {
+    pub id: String,
+    pub customer_id: String,
+    pub total: i64,
+    pub item_count: usize,
+    pub status: String,
+}
+
+// Command Handler
+pub struct CreateOrderHandler {
+    repository: Arc<dyn OrderRepository>,
+    event_bus: Arc<EventBus>,
+}
+
+impl CreateOrderHandler {
+    pub async fn handle(&self, cmd: CreateOrderCommand) -> Result<OrderId, Error> {
+        let mut order = Order::new(cmd.customer_id);
+        
+        for item in cmd.items {
+            order.add_item(item)?;
+        }
+        
+        let order_id = order.id().clone();
+        self.repository.save(&order).await?;
+        
+        self.event_bus.publish(OrderEvent::Created {
+            order_id: order_id.to_string(),
+            customer_id: cmd.customer_id,
+        })?;
+        
+        Ok(order_id)
+    }
+}
+
+// Query Handler
+pub struct GetOrderSummaryHandler {
+    query_repository: Arc<dyn OrderSummaryRepository>,
+}
+
+impl GetOrderSummaryHandler {
+    pub async fn handle(&self, query: GetOrderSummaryQuery) -> Result<OrderSummary, Error> {
+        self.query_repository.find_by_id(&query.order_id).await
+    }
+}
+```
+
+For comprehensive Rust event-driven patterns, see [best-practices/rust/async-concurrency.md](../../best-practices/rust/async-concurrency.md) and [architecture-patterns/rust/event-driven-architecture.md](../../architecture-patterns/rust/event-driven-architecture.md).
+
 ## Common Pitfalls
 
 1. **Over-engineering**

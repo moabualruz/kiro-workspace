@@ -842,6 +842,179 @@ describe("Account API", () => {
 - Team is unfamiliar with the pattern and time is limited
 - Domain logic is trivial
 
+## Rust Hexagonal Architecture
+
+Rust's trait system and ownership model make it ideal for implementing hexagonal architecture. Traits naturally define ports, and the compiler enforces dependency rules.
+
+### Ports as Traits
+
+In Rust, ports are simply trait definitions:
+
+```rust
+// Domain Layer - Port Definition
+pub trait UserRepository {
+    async fn save(&self, user: &User) -> Result<(), RepositoryError>;
+    async fn find_by_id(&self, id: &UserId) -> Result<Option<User>, RepositoryError>;
+}
+
+pub trait EmailService {
+    async fn send(&self, email: Email) -> Result<(), EmailError>;
+}
+
+// Application Layer - Use Case
+pub struct CreateUserService {
+    repository: Arc<dyn UserRepository>,
+    email_service: Arc<dyn EmailService>,
+}
+
+impl CreateUserService {
+    pub async fn execute(&self, command: CreateUserCommand) -> Result<UserId, Error> {
+        let user = User::create(command.email, command.name)?;
+        let user_id = user.id().clone();
+        
+        self.repository.save(&user).await?;
+        self.email_service.send(Email::welcome(&user)).await?;
+        
+        Ok(user_id)
+    }
+}
+```
+
+### Adapters Implementing Ports
+
+Infrastructure adapters implement port traits:
+
+```rust
+// Infrastructure Layer - Adapter
+pub struct PostgresUserRepository {
+    pool: PgPool,
+}
+
+#[async_trait]
+impl UserRepository for PostgresUserRepository {
+    async fn save(&self, user: &User) -> Result<(), RepositoryError> {
+        sqlx::query(
+            "INSERT INTO users (id, email, name) VALUES ($1, $2, $3)"
+        )
+        .bind(user.id().to_string())
+        .bind(user.email().to_string())
+        .bind(user.name())
+        .execute(&self.pool)
+        .await?;
+        
+        Ok(())
+    }
+    
+    async fn find_by_id(&self, id: &UserId) -> Result<Option<User>, RepositoryError> {
+        let row = sqlx::query_as::<_, UserRow>(
+            "SELECT * FROM users WHERE id = $1"
+        )
+        .bind(id.to_string())
+        .fetch_optional(&self.pool)
+        .await?;
+        
+        Ok(row.map(|r| r.to_domain()))
+    }
+}
+
+// Another adapter for the same port
+pub struct InMemoryUserRepository {
+    users: Arc<Mutex<HashMap<String, User>>>,
+}
+
+#[async_trait]
+impl UserRepository for InMemoryUserRepository {
+    async fn save(&self, user: &User) -> Result<(), RepositoryError> {
+        let mut users = self.users.lock().await;
+        users.insert(user.id().to_string(), user.clone());
+        Ok(())
+    }
+    
+    async fn find_by_id(&self, id: &UserId) -> Result<Option<User>, RepositoryError> {
+        let users = self.users.lock().await;
+        Ok(users.get(&id.to_string()).cloned())
+    }
+}
+```
+
+### Dependency Injection in Rust
+
+Rust's type system enables compile-time dependency verification:
+
+```rust
+// Configuration - wires up dependencies
+pub struct AppConfig;
+
+impl AppConfig {
+    pub fn create_user_service(
+        db_pool: PgPool,
+    ) -> Arc<CreateUserService> {
+        let repository = Arc::new(PostgresUserRepository { pool: db_pool });
+        let email_service = Arc::new(SmtpEmailService::new());
+        
+        Arc::new(CreateUserService {
+            repository,
+            email_service,
+        })
+    }
+}
+
+// REST Adapter - Driving Adapter
+#[post("/users")]
+async fn create_user(
+    service: web::Data<Arc<CreateUserService>>,
+    req: web::Json<CreateUserRequest>,
+) -> Result<HttpResponse, ApiError> {
+    let command = CreateUserCommand {
+        email: req.email.clone(),
+        name: req.name.clone(),
+    };
+    
+    let user_id = service.execute(command).await?;
+    Ok(HttpResponse::Created().json(json!({ "userId": user_id })))
+}
+```
+
+### Testing with Hexagonal Architecture
+
+Hexagonal architecture makes testing straightforward in Rust:
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn test_create_user() {
+        // Arrange - use test doubles
+        let repository = Arc::new(InMemoryUserRepository::new());
+        let email_service = Arc::new(MockEmailService::new());
+        
+        let service = CreateUserService {
+            repository: repository.clone(),
+            email_service: email_service.clone(),
+        };
+        
+        // Act
+        let result = service.execute(CreateUserCommand {
+            email: "test@example.com".to_string(),
+            name: "Test User".to_string(),
+        }).await;
+        
+        // Assert
+        assert!(result.is_ok());
+        let user_id = result.unwrap();
+        
+        let user = repository.find_by_id(&user_id).await.unwrap();
+        assert!(user.is_some());
+        
+        assert_eq!(email_service.sent_count(), 1);
+    }
+}
+```
+
+For comprehensive Rust hexagonal patterns, see [architecture-patterns/rust/](../../architecture-patterns/rust/).
+
 ## Summary
 
 Hexagonal Architecture isolates business logic from infrastructure through ports and adapters, creating maintainable, testable, and flexible applications. By enforcing strict dependency rules and separating concerns, it enables your core domain to remain stable while infrastructure evolves.

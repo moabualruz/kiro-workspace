@@ -1,0 +1,1 @@
+D:\work\Kiro\ Workspace\projects\rust-event-driven-demo\target\release\rust-event-driven-demo.exe: D:\work\Kiro\ Workspace\projects\rust-event-driven-demo\src\lib.rs D:\work\Kiro\ Workspace\projects\rust-event-driven-demo\src\main.rs

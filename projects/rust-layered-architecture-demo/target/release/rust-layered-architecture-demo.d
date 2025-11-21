@@ -1,0 +1,1 @@
+D:\work\Kiro\ Workspace\projects\rust-layered-architecture-demo\target\release\rust-layered-architecture-demo.exe: D:\work\Kiro\ Workspace\projects\rust-layered-architecture-demo\src\lib.rs D:\work\Kiro\ Workspace\projects\rust-layered-architecture-demo\src\main.rs

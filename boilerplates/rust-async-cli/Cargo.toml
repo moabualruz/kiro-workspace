@@ -1,0 +1,17 @@
+[package]
+name = "rust-async-cli"
+version = "0.1.0"
+edition = "2024"
+authors = ["Your Name <you@example.com>"]
+description = "Async CLI application with concurrent operations"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4.4", features = ["derive"] }
+anyhow = "1.0"
+tokio = { version = "1.35", features = ["full"] }
+futures = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = true

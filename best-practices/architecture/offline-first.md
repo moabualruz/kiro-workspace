@@ -964,6 +964,217 @@ Show users when data is syncing, synced, or has conflicts. Build trust through t
 ❌ **Wrong**: Let sync queue grow indefinitely
 ✅ **Correct**: Implement queue limits and dead letter handling
 
+## Rust Offline-First Patterns
+
+Rust's type system and async capabilities make it excellent for offline-first applications. SQLite provides robust local storage with strong ACID guarantees.
+
+### Local Storage with SQLite
+
+```rust
+use sqlx::sqlite::SqlitePool;
+
+// Define schema
+pub struct Task {
+    pub id: String,
+    pub title: String,
+    pub completed: bool,
+    pub synced: bool,
+    pub last_modified: i64,
+}
+
+// Repository with sync metadata
+pub struct TaskRepository {
+    pool: SqlitePool,
+}
+
+impl TaskRepository {
+    pub async fn create(&self, task: &Task) -> Result<(), Error> {
+        sqlx::query(
+            "INSERT INTO tasks (id, title, completed, synced, last_modified) 
+             VALUES (?, ?, ?, ?, ?)"
+        )
+        .bind(&task.id)
+        .bind(&task.title)
+        .bind(task.completed)
+        .bind(false) // Not synced initially
+        .bind(chrono::Utc::now().timestamp())
+        .execute(&self.pool)
+        .await?;
+        
+        Ok(())
+    }
+    
+    pub async fn get_unsynced(&self) -> Result<Vec<Task>, Error> {
+        sqlx::query_as::<_, Task>(
+            "SELECT * FROM tasks WHERE synced = false"
+        )
+        .fetch_all(&self.pool)
+        .await
+        .map_err(Into::into)
+    }
+}
+```
+
+### Sync Engine with Tokio
+
+```rust
+use tokio::time::{interval, Duration};
+
+pub struct SyncEngine {
+    repository: Arc<TaskRepository>,
+    api_client: Arc<ApiClient>,
+}
+
+impl SyncEngine {
+    pub async fn start_background_sync(self: Arc<Self>) {
+        let mut ticker = interval(Duration::from_secs(30));
+        
+        loop {
+            ticker.tick().await;
+            
+            if let Err(e) = self.sync().await {
+                eprintln!("Sync error: {}", e);
+                // Retry on next interval
+            }
+        }
+    }
+    
+    pub async fn sync(&self) -> Result<(), Error> {
+        // Push local changes
+        self.push_changes().await?;
+        
+        // Pull remote changes
+        self.pull_changes().await?;
+        
+        Ok(())
+    }
+    
+    async fn push_changes(&self) -> Result<(), Error> {
+        let unsynced = self.repository.get_unsynced().await?;
+        
+        for task in unsynced {
+            self.api_client.push_task(&task).await?;
+            self.repository.mark_synced(&task.id).await?;
+        }
+        
+        Ok(())
+    }
+    
+    async fn pull_changes(&self) -> Result<(), Error> {
+        let remote_tasks = self.api_client.fetch_changes().await?;
+        
+        for remote_task in remote_tasks {
+            let local = self.repository.get(&remote_task.id).await?;
+            
+            let resolved = match local {
+                Some(local_task) => self.resolve_conflict(&local_task, &remote_task)?,
+                None => remote_task,
+            };
+            
+            self.repository.upsert(&resolved).await?;
+        }
+        
+        Ok(())
+    }
+    
+    fn resolve_conflict(&self, local: &Task, remote: &Task) -> Result<Task, Error> {
+        // Last-write-wins strategy
+        if remote.last_modified > local.last_modified {
+            Ok(remote.clone())
+        } else {
+            Ok(local.clone())
+        }
+    }
+}
+```
+
+### Operation Queue
+
+```rust
+pub struct OperationQueue {
+    pool: SqlitePool,
+}
+
+#[derive(Debug, Clone)]
+pub struct QueuedOperation {
+    pub id: i64,
+    pub operation_type: String,
+    pub entity_id: String,
+    pub payload: String,
+    pub retry_count: i32,
+}
+
+impl OperationQueue {
+    pub async fn enqueue(&self, op: &QueuedOperation) -> Result<(), Error> {
+        sqlx::query(
+            "INSERT INTO sync_queue (operation_type, entity_id, payload, retry_count) 
+             VALUES (?, ?, ?, ?)"
+        )
+        .bind(&op.operation_type)
+        .bind(&op.entity_id)
+        .bind(&op.payload)
+        .bind(0)
+        .execute(&self.pool)
+        .await?;
+        
+        Ok(())
+    }
+    
+    pub async fn process_all(&self, max_retries: i32) -> Result<(), Error> {
+        loop {
+            let ops = sqlx::query_as::<_, QueuedOperation>(
+                "SELECT * FROM sync_queue ORDER BY id LIMIT 10"
+            )
+            .fetch_all(&self.pool)
+            .await?;
+            
+            if ops.is_empty() {
+                break;
+            }
+            
+            for op in ops {
+                match self.process_operation(&op).await {
+                    Ok(()) => {
+                        sqlx::query("DELETE FROM sync_queue WHERE id = ?")
+                            .bind(op.id)
+                            .execute(&self.pool)
+                            .await?;
+                    }
+                    Err(_) if op.retry_count < max_retries => {
+                        sqlx::query("UPDATE sync_queue SET retry_count = ? WHERE id = ?")
+                            .bind(op.retry_count + 1)
+                            .bind(op.id)
+                            .execute(&self.pool)
+                            .await?;
+                    }
+                    Err(_) => {
+                        // Move to dead letter queue
+                        sqlx::query("UPDATE sync_queue SET status = 'failed' WHERE id = ?")
+                            .bind(op.id)
+                            .execute(&self.pool)
+                            .await?;
+                    }
+                }
+            }
+        }
+        
+        Ok(())
+    }
+    
+    async fn process_operation(&self, op: &QueuedOperation) -> Result<(), Error> {
+        // Process based on operation type
+        match op.operation_type.as_str() {
+            "create" => self.process_create(op).await,
+            "update" => self.process_update(op).await,
+            "delete" => self.process_delete(op).await,
+            _ => Err(Error::UnknownOperation),
+        }
+    }
+}
+```
+
+For comprehensive Rust offline-first patterns, see [best-practices/architecture/offline-first.md](../../best-practices/architecture/offline-first.md) and [best-practices/rust/](../../best-practices/rust/).
+
 ## Summary
 
 Offline-first architecture treats the local database as the single source of truth, with network synchronization happening asynchronously in the background. This approach delivers superior performance, reliability, and user experience across all network conditions.

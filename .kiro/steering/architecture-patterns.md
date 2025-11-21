@@ -278,6 +278,206 @@ This workspace provides comprehensive architecture patterns and implementation g
 - Form builders
 - Configuration-driven UIs
 
+## Rust-Specific Architecture Patterns
+
+### Trait-Based Polymorphism
+
+**Guide**: [architecture-patterns/rust/trait-based-polymorphism.md](../../architecture-patterns/rust/trait-based-polymorphism.md)
+
+**When to Use**:
+
+- Replacing OOP inheritance patterns
+- Building extensible systems
+- Implementing strategy patterns
+- Creating flexible APIs
+
+**Key Concepts**:
+
+- Trait objects vs generics
+- Blanket implementations
+- Associated types
+- Sealed traits
+
+### Event-Driven Architecture in Rust
+
+**Guide**: [architecture-patterns/rust/event-driven-architecture.md](../../architecture-patterns/rust/event-driven-architecture.md)
+
+**When to Use**:
+
+- Loosely-coupled systems
+- Async/await workflows
+- Pub/sub patterns
+- Event sourcing
+
+**Key Tools**:
+
+- tokio channels
+- crossbeam
+- async-trait
+- Event buses
+
+### Plugin Architecture
+
+**Guide**: [architecture-patterns/rust/plugin-architecture.md](../../architecture-patterns/rust/plugin-architecture.md)
+
+**When to Use**:
+
+- Extensible CLI tools
+- Dynamic loading requirements
+- Third-party integrations
+- Modular systems
+
+**Key Concepts**:
+
+- Dynamic library loading
+- Trait-based plugin contracts
+- Plugin discovery
+- Versioning strategies
+
+### ECS (Entity-Component-System) Patterns
+
+**Guide**: [architecture-patterns/rust/ecs-patterns.md](../../architecture-patterns/rust/ecs-patterns.md)
+
+**When to Use**:
+
+- High-performance systems
+- Data-oriented design
+- Game engines
+- Simulation systems
+
+**Key Concepts**:
+
+- Entity management
+- Component storage
+- System scheduling
+- Query systems
+
+### Domain-Driven Design in Rust
+
+**Guide**: [architecture-patterns/rust/domain-driven-design.md](../../architecture-patterns/rust/domain-driven-design.md)
+
+**When to Use**:
+
+- Complex business domains
+- Type-driven modeling
+- Aggregate design
+- Bounded contexts
+
+**Key Concepts**:
+
+- Type-driven domain modeling
+- Entities and value objects
+- Aggregates
+- Domain events
+
+### Modular Composition
+
+**Guide**: [architecture-patterns/rust/modular-composition.md](../../architecture-patterns/rust/modular-composition.md)
+
+**When to Use**:
+
+- Large projects
+- Workspace organization
+- Clear module boundaries
+- Dependency management
+
+**Key Concepts**:
+
+- Module hierarchies
+- Visibility rules
+- Workspace structure
+- Feature flags
+
+### Dependency Inversion
+
+**Guide**: [architecture-patterns/rust/dependency-inversion.md](../../architecture-patterns/rust/dependency-inversion.md)
+
+**When to Use**:
+
+- Testable code
+- Loose coupling
+- Flexible architectures
+- Trait-based design
+
+**Key Concepts**:
+
+- Trait-based dependencies
+- Inversion of control
+- Dependency injection
+- Mock implementations
+
+### Command Bus Pattern
+
+**Guide**: [architecture-patterns/rust/command-bus.md](../../architecture-patterns/rust/command-bus.md)
+
+**When to Use**:
+
+- Command handling
+- CQRS patterns
+- Event sourcing
+- Workflow orchestration
+
+**Key Concepts**:
+
+- Command definitions
+- Command handlers
+- Async dispatch
+- Error handling
+
+### State Machines
+
+**Guide**: [architecture-patterns/rust/state-machines.md](../../architecture-patterns/rust/state-machines.md)
+
+**When to Use**:
+
+- Complex state management
+- Workflow engines
+- Protocol implementations
+- Validation workflows
+
+**Key Concepts**:
+
+- Enum-based states
+- Type-safe transitions
+- State invariants
+- Error handling
+
+### CLI Architecture Patterns
+
+**Guide**: [architecture-patterns/rust/cli-architecture-patterns.md](../../architecture-patterns/rust/cli-architecture-patterns.md)
+
+**When to Use**:
+
+- Building CLI applications
+- Command hierarchies
+- Configuration management
+- Output formatting
+
+**Key Concepts**:
+
+- Command dispatch
+- Argument parsing
+- Configuration layers
+- Error handling
+
+### Microservice Patterns
+
+**Guide**: [architecture-patterns/rust/microservice-patterns.md](../../architecture-patterns/rust/microservice-patterns.md)
+
+**When to Use**:
+
+- Distributed systems
+- CLI workers
+- Service-oriented architecture
+- Async communication
+
+**Key Concepts**:
+
+- Service boundaries
+- Async messaging
+- Error handling
+- Observability
+
 ## Architecture Decision Guidelines
 
 ### Choosing an Architecture Pattern

@@ -502,12 +502,167 @@ function redact(email: string): string {
 - Sample traces
 - Compress data
 
+## Rust Observability Patterns
+
+### Structured Logging in Rust
+
+**Guide**: [logging-and-observability/rust/structured-logging.md](../../logging-and-observability/rust/structured-logging.md)
+
+**Key Tools**:
+
+- `tracing` crate - Structured logging and tracing
+- `log` crate - Traditional logging
+- `slog` - Composable structured logging
+
+**Example**:
+
+```rust
+use tracing::{info, warn, error, span, Level};
+
+let span = span!(Level::DEBUG, "user_creation", user_id = 42);
+let _enter = span.enter();
+
+info!("Creating user");
+warn!("User email not verified");
+error!("Failed to create user");
+```
+
+### Metrics Collection in Rust
+
+**Guide**: [logging-and-observability/rust/metrics-collection.md](../../logging-and-observability/rust/metrics-collection.md)
+
+**Key Tools**:
+
+- `prometheus` crate - Prometheus metrics
+- `metrics` crate - Metrics abstraction
+- `opentelemetry` - OpenTelemetry integration
+
+**Example**:
+
+```rust
+use prometheus::{Counter, Gauge, Histogram, Registry};
+
+let counter = Counter::new("requests_total", "Total requests").unwrap();
+let gauge = Gauge::new("active_connections", "Active connections").unwrap();
+let histogram = Histogram::new("request_duration_seconds", "Request duration").unwrap();
+
+counter.inc();
+gauge.set(42.0);
+histogram.observe(0.5);
+```
+
+### Distributed Tracing in Rust
+
+**Guide**: [logging-and-observability/rust/tracing.md](../../logging-and-observability/rust/tracing.md)
+
+**Key Tools**:
+
+- `tracing` crate - Tracing framework
+- `opentelemetry` - OpenTelemetry SDK
+- `tracing-opentelemetry` - Integration
+
+**Example**:
+
+```rust
+use tracing::{instrument, info};
+
+#[instrument]
+async fn create_user(email: &str) -> Result<User> {
+    info!("Creating user with email: {}", email);
+    
+    let user = User::new(email)?;
+    info!("User created successfully");
+    
+    Ok(user)
+}
+```
+
+### CLI Logging in Rust
+
+**Guide**: [logging-and-observability/rust/cli-logging.md](../../logging-and-observability/rust/cli-logging.md)
+
+**Key Patterns**:
+
+- Structured logging for machine parsing
+- Colored output for human readability
+- Verbosity levels (quiet, normal, verbose, debug)
+- Progress indicators
+
+**Example**:
+
+```rust
+use tracing_subscriber::fmt;
+
+fn setup_logging(verbosity: u8) {
+    let level = match verbosity {
+        0 => "warn",
+        1 => "info",
+        2 => "debug",
+        _ => "trace",
+    };
+    
+    fmt()
+        .with_max_level(level.parse().unwrap())
+        .with_writer(std::io::stderr)
+        .init();
+}
+```
+
+### Debugging Workflows in Rust
+
+**Guide**: [logging-and-observability/rust/debugging-workflows.md](../../logging-and-observability/rust/debugging-workflows.md)
+
+**Key Tools**:
+
+- `tokio-console` - Async runtime debugging
+- `gdb` - GNU debugger
+- `lldb` - LLVM debugger
+- `cargo-expand` - Macro expansion
+
+**Example**:
+
+```bash
+# Enable tokio-console
+TOKIO_CONSOLE=1 cargo run
+
+# Debug with gdb
+rust-gdb ./target/debug/myapp
+
+# Expand macros
+cargo expand
+```
+
+### Performance Profiling in Rust
+
+**Guide**: [logging-and-observability/rust/profiling.md](../../logging-and-observability/rust/profiling.md)
+
+**Key Tools**:
+
+- `flamegraph` - Flame graph generation
+- `perf` - Linux performance profiler
+- `criterion` - Benchmarking framework
+
+**Example**:
+
+```bash
+# Generate flame graph
+cargo flamegraph
+
+# Run benchmarks
+cargo bench
+
+# Profile with perf
+perf record ./target/release/myapp
+perf report
+```
+
 ## Related Documentation
 
 - **Architecture Patterns**: [.kiro/steering/architecture-patterns.md](./architecture-patterns.md)
 - **Testing Strategies**: [.kiro/steering/testing-strategies.md](./testing-strategies.md)
 - **Security & Compliance**: [.kiro/steering/security-compliance.md](./security-compliance.md)
 - **Real-Time Communication**: [knowledge-base/real-time-communication/README.md](../../knowledge-base/real-time-communication/README.md)
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
 
 ## Quick Reference
 

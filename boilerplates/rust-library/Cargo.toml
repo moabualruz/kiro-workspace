@@ -1,0 +1,29 @@
+[package]
+name = "rust-library"
+version = "0.1.0"
+edition = "2024"
+authors = ["Your Name <you@example.com>"]
+description = "A Rust library demonstrating best practices for public APIs"
+license = "MIT"
+repository = "https://github.com/yourusername/rust-library"
+documentation = "https://docs.rs/rust-library"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"], optional = true }
+thiserror = "1.0"
+
+[dev-dependencies]
+serde_json = "1.0"
+
+[features]
+default = []
+serde = ["dep:serde"]
+
+[[example]]
+name = "basic_usage"
+path = "examples/basic_usage.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

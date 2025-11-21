@@ -629,12 +629,148 @@ await alertSecurityTeam({
 });
 ```
 
+## Rust Security Patterns
+
+### Secure String Handling
+
+**Guide**: [best-practices/rust/security.md](../../best-practices/rust/security.md)
+
+**Key Patterns**:
+
+- Use `zeroize` crate for sensitive data
+- Clear memory after use
+- Avoid string allocations for secrets
+- Use `secrecy` crate for type-level secrets
+
+**Example**:
+
+```rust
+use zeroize::Zeroize;
+
+fn handle_password(password: &str) {
+    let mut secret = password.to_string();
+    // Use secret...
+    secret.zeroize(); // Clear from memory
+}
+
+// Or use secrecy crate
+use secrecy::{Secret, ExposeSecret};
+
+let password = Secret::new("my_password".to_string());
+let exposed = password.expose_secret();
+// Secret is automatically zeroized when dropped
+```
+
+### Input Validation in Rust
+
+**Key Patterns**:
+
+- Use type system for validation
+- Leverage Rust's strong typing
+- Validate at boundaries
+- Use `Result` for error handling
+
+**Example**:
+
+```rust
+pub fn create_user(email: &str, name: &str) -> Result<User, UserError> {
+    if email.is_empty() || !email.contains('@') {
+        return Err(UserError::InvalidEmail(email.to_string()));
+    }
+    
+    if name.is_empty() || name.len() > 100 {
+        return Err(UserError::InvalidName(name.to_string()));
+    }
+    
+    Ok(User { email: email.to_string(), name: name.to_string() })
+}
+```
+
+### Cryptography in Rust
+
+**Recommended Crates**:
+
+- `ring` - Cryptographic operations
+- `rustls` - TLS implementation
+- `argon2` - Password hashing
+- `sha2` - Hashing algorithms
+
+**Example**:
+
+```rust
+use ring::pbkdf2;
+use std::num::NonZeroU32;
+
+const CREDENTIAL_LEN: usize = 32;
+const N_ITERATIONS: u32 = 100_000;
+
+fn hash_password(password: &str, salt: &[u8]) -> Vec<u8> {
+    let mut hash = vec![0; CREDENTIAL_LEN];
+    pbkdf2::derive(
+        pbkdf2::PBKDF2_HMAC_SHA256,
+        NonZeroU32::new(N_ITERATIONS).unwrap(),
+        salt,
+        password.as_bytes(),
+        &mut hash,
+    );
+    hash
+}
+```
+
+### Dependency Security in Rust
+
+**Tools**:
+
+- `cargo audit` - Check for known vulnerabilities
+- `cargo-deny` - Enforce dependency policies
+- `cargo-outdated` - Check for outdated dependencies
+
+**Example**:
+
+```bash
+# Check for vulnerabilities
+cargo audit
+
+# Deny specific crates or licenses
+cargo deny check
+
+# Check for outdated dependencies
+cargo outdated
+```
+
+### Memory Safety
+
+**Key Principles**:
+
+- Leverage Rust's ownership system
+- Avoid `unsafe` code when possible
+- Document safety invariants when using `unsafe`
+- Use `#[forbid(unsafe_code)]` when possible
+
+**Example**:
+
+```rust
+// Prefer safe abstractions
+let data = vec![1, 2, 3];
+for item in &data {
+    println!("{}", item);
+}
+
+// Only use unsafe when necessary
+// SAFETY: The pointer is guaranteed to be valid by the caller
+#[allow(unsafe_code)]
+unsafe {
+    ffi_function(ptr)
+}
+```
+
 ## Related Documentation
 
 - **Architecture Patterns**: [.kiro/steering/architecture-patterns.md](./architecture-patterns.md)
 - **Testing Strategies**: [.kiro/steering/testing-strategies.md](./testing-strategies.md)
 - **Observability**: [.kiro/steering/observability.md](./observability.md)
 - **API Design**: [best-practices/api-design/README.md](../../best-practices/api-design/README.md)
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
 
 ## Quick Reference
 

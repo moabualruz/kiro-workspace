@@ -1488,6 +1488,109 @@ describe('Conflict Resolution Debugging', () => {
 });
 ```
 
+## Rust Offline-First Testing
+
+Rust's type system and async capabilities make testing offline-first applications robust and reliable.
+
+### Testing Sync with Tokio
+
+```rust
+#[tokio::test]
+async fn test_bidirectional_sync() {
+    // Arrange
+    let local_db = setup_test_database().await;
+    let api_client = Arc::new(MockApiClient::new());
+    let sync_engine = SyncEngine::new(local_db.clone(), api_client.clone());
+    
+    // Create local change
+    local_db.create_task("Local Task").await.unwrap();
+    
+    // Set remote data
+    api_client.set_remote_data(vec![
+        Task { id: "2".to_string(), title: "Remote Task".to_string() }
+    ]);
+    
+    // Act
+    sync_engine.sync().await.unwrap();
+    
+    // Assert - both local and remote data present
+    let tasks = local_db.get_all_tasks().await.unwrap();
+    assert_eq!(tasks.len(), 2);
+}
+```
+
+### Testing Conflict Resolution
+
+```rust
+#[test]
+fn test_last_write_wins_conflict_resolution() {
+    let local = Task {
+        id: "1".to_string(),
+        title: "Local".to_string(),
+        modified_at: 1000,
+    };
+    
+    let remote = Task {
+        id: "1".to_string(),
+        title: "Remote".to_string(),
+        modified_at: 2000,
+    };
+    
+    let resolver = LastWriteWinsResolver;
+    let resolved = resolver.resolve(&local, &remote).unwrap();
+    
+    assert_eq!(resolved.title, "Remote");
+    assert_eq!(resolved.modified_at, 2000);
+}
+```
+
+### Testing Operation Queue
+
+```rust
+#[tokio::test]
+async fn test_operation_queue_processing() {
+    let queue = OperationQueue::new(setup_test_database().await);
+    
+    // Enqueue operations
+    queue.enqueue(&QueuedOperation {
+        operation_type: "create".to_string(),
+        entity_id: "1".to_string(),
+        payload: "{}".to_string(),
+        retry_count: 0,
+    }).await.unwrap();
+    
+    // Process queue
+    queue.process_all(3).await.unwrap();
+    
+    // Verify queue is empty
+    let pending = queue.get_pending().await.unwrap();
+    assert_eq!(pending.len(), 0);
+}
+```
+
+### Simulating Network Conditions
+
+```rust
+#[tokio::test]
+async fn test_offline_operation() {
+    let network = MockNetworkMonitor::new();
+    network.set_offline();
+    
+    let sync_engine = SyncEngine::new(
+        setup_test_database().await,
+        Arc::new(MockApiClient::new()),
+    );
+    
+    // Should queue operation instead of syncing
+    sync_engine.create_task("Offline Task").await.unwrap();
+    
+    let pending = sync_engine.get_pending_operations().await.unwrap();
+    assert_eq!(pending.len(), 1);
+}
+```
+
+For comprehensive Rust offline-first testing patterns, see [testing/rust/](../../testing/rust/).
+
 ## Summary
 
 Testing offline-first applications requires:

@@ -1,0 +1,1 @@
+D:\work\Kiro\ Workspace\projects\rust-plugin-loader-demo\target\release\rust-plugin-loader-demo.exe: D:\work\Kiro\ Workspace\projects\rust-plugin-loader-demo\src\lib.rs D:\work\Kiro\ Workspace\projects\rust-plugin-loader-demo\src\main.rs

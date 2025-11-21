@@ -1008,6 +1008,102 @@ it('should process order', async () => {
 });
 ```
 
+## Rust Testing Pyramid
+
+Rust's testing infrastructure supports the full testing pyramid with excellent tooling and patterns.
+
+### Unit Testing in Rust
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_money_addition() {
+        let m1 = Money::new(100, Currency::USD).unwrap();
+        let m2 = Money::new(50, Currency::USD).unwrap();
+        
+        let result = m1.add(&m2).unwrap();
+        
+        assert_eq!(result.amount(), 150);
+    }
+    
+    #[test]
+    fn test_money_currency_mismatch() {
+        let m1 = Money::new(100, Currency::USD).unwrap();
+        let m2 = Money::new(50, Currency::EUR).unwrap();
+        
+        let result = m1.add(&m2);
+        
+        assert!(result.is_err());
+    }
+}
+```
+
+### Integration Testing with Tokio
+
+```rust
+#[tokio::test]
+async fn test_user_creation_flow() {
+    // Arrange
+    let db = setup_test_database().await;
+    let repository = Arc::new(PostgresUserRepository::new(db.clone()));
+    let service = CreateUserService::new(repository.clone());
+    
+    // Act
+    let result = service.execute(CreateUserCommand {
+        email: "test@example.com".to_string(),
+        name: "Test User".to_string(),
+    }).await;
+    
+    // Assert
+    assert!(result.is_ok());
+    let user_id = result.unwrap();
+    
+    let user = repository.find_by_id(&user_id).await.unwrap();
+    assert!(user.is_some());
+}
+```
+
+### Property-Based Testing with Proptest
+
+```rust
+use proptest::prelude::*;
+
+proptest! {
+    #[test]
+    fn test_money_addition_commutative(
+        a in 0i64..1_000_000,
+        b in 0i64..1_000_000
+    ) {
+        let m1 = Money::new(a, Currency::USD).unwrap();
+        let m2 = Money::new(b, Currency::USD).unwrap();
+        
+        let sum1 = m1.add(&m2).unwrap();
+        let sum2 = m2.add(&m1).unwrap();
+        
+        prop_assert_eq!(sum1, sum2);
+    }
+}
+```
+
+### Snapshot Testing with Insta
+
+```rust
+#[test]
+fn test_order_serialization() {
+    let order = Order::create(
+        OrderId::new("123"),
+        CustomerId::new("456"),
+    );
+    
+    insta::assert_json_snapshot!(order);
+}
+```
+
+For comprehensive Rust testing patterns, see [testing/rust/](../../testing/rust/).
+
 ## Summary
 
 A comprehensive testing strategy includes:

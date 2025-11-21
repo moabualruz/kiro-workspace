@@ -1,0 +1,33 @@
+[package]
+name = "rust-simple-cli"
+version = "0.1.0"
+edition = "2024"
+authors = ["Your Name <you@example.com>"]
+description = "A simple CLI application demonstrating basic Rust patterns"
+license = "MIT"
+
+[dependencies]
+# CLI argument parsing with derive macros
+clap = { version = "4.4", features = ["derive"] }
+
+# Error handling with context
+anyhow = "1.0"
+
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Colored output
+colored = "2.1"
+
+[dev-dependencies]
+# Testing utilities
+tokio-test = "0.4"
+
+[[bin]]
+name = "simple-cli"
+path = "src/main.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1

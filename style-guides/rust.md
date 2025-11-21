@@ -1188,6 +1188,539 @@ while let Some(item) = iterator.next() {
 }
 ```
 
+## CLI Application Patterns
+
+### Clap v4 Derive Macros
+
+Use clap v4 derive macros for modern, declarative CLI argument parsing:
+
+```rust
+// ✅ Good - clap v4 derive macros
+use clap::{Parser, Subcommand};
+
+#[derive(Parser)]
+#[command(name = "myapp")]
+#[command(about = "A powerful CLI tool", long_about = None)]
+#[command(version = "1.0.0")]
+#[command(author = "Your Name")]
+struct Cli {
+    /// Enable verbose output
+    #[arg(short, long)]
+    verbose: bool,
+
+    /// Configuration file path
+    #[arg(short, long)]
+    config: Option<String>,
+
+    /// Number of threads to use
+    #[arg(short, long, default_value = "4")]
+    threads: usize,
+
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Process files
+    Process {
+        /// Input file path
+        #[arg(value_name = "FILE")]
+        input: String,
+
+        /// Output file path
+        #[arg(short, long)]
+        output: Option<String>,
+
+        /// Force overwrite existing files
+        #[arg(short, long)]
+        force: bool,
+    },
+
+    /// Show configuration
+    Config {
+        /// Show all settings
+        #[arg(long)]
+        all: bool,
+    },
+}
+
+fn main() {
+    let cli = Cli::parse();
+
+    match cli.command {
+        Commands::Process { input, output, force } => {
+            process_files(&input, output, force, cli.verbose);
+        }
+        Commands::Config { all } => {
+            show_config(all);
+        }
+    }
+}
+```
+
+### Command Hierarchies and Subcommands
+
+```rust
+// ✅ Good - nested subcommands
+#[derive(Parser)]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// User management commands
+    User {
+        #[command(subcommand)]
+        command: UserCommands,
+    },
+
+    /// Task management commands
+    Task {
+        #[command(subcommand)]
+        command: TaskCommands,
+    },
+}
+
+#[derive(Subcommand)]
+enum UserCommands {
+    /// Create a new user
+    Create {
+        #[arg(value_name = "EMAIL")]
+        email: String,
+
+        #[arg(value_name = "NAME")]
+        name: String,
+    },
+
+    /// List all users
+    List {
+        #[arg(short, long)]
+        format: Option<String>,
+    },
+
+    /// Delete a user
+    Delete {
+        #[arg(value_name = "ID")]
+        id: String,
+    },
+}
+
+#[derive(Subcommand)]
+enum TaskCommands {
+    /// Create a new task
+    Create {
+        #[arg(value_name = "TITLE")]
+        title: String,
+    },
+
+    /// List tasks
+    List,
+}
+```
+
+### Argument Validation
+
+```rust
+// ✅ Good - validate arguments
+use clap::Parser;
+
+#[derive(Parser)]
+struct Args {
+    /// Port number (1-65535)
+    #[arg(short, long, value_parser = clap::value_parser!(u16).range(1..))]
+    port: u16,
+
+    /// Log level
+    #[arg(short, long, value_parser = ["debug", "info", "warn", "error"])]
+    log_level: String,
+
+    /// Number of workers
+    #[arg(short, long, value_parser = clap::value_parser!(u32).range(1..=1000))]
+    workers: u32,
+}
+
+// ✅ Good - custom validation
+use clap::Parser;
+
+#[derive(Parser)]
+struct Args {
+    /// Input file (must exist)
+    #[arg(value_name = "FILE", value_parser = clap::builder::PathBufValueParser::new())]
+    input: std::path::PathBuf,
+}
+
+fn main() {
+    let args = Args::parse();
+    if !args.input.exists() {
+        eprintln!("Error: Input file does not exist: {:?}", args.input);
+        std::process::exit(1);
+    }
+}
+```
+
+### Shell Completion Generation
+
+```rust
+// ✅ Good - generate shell completions
+use clap::{Parser, Subcommand};
+use clap_complete::{generate, Generator};
+use std::io;
+
+#[derive(Parser)]
+struct Cli {
+    #[command(subcommand)]
+    command: Commands,
+}
+
+#[derive(Subcommand)]
+enum Commands {
+    /// Generate shell completions
+    Completions {
+        /// Shell type
+        #[arg(value_parser = ["bash", "zsh", "fish", "powershell"])]
+        shell: String,
+    },
+}
+
+fn print_completions<G: Generator>(gen: G, cmd: &mut clap::Command) {
+    generate(gen, cmd, cmd.get_name().to_string(), &mut io::stdout());
+}
+
+fn main() {
+    let cli = Cli::parse();
+
+    match cli.command {
+        Commands::Completions { shell } => {
+            let mut cmd = Cli::command();
+            match shell.as_str() {
+                "bash" => print_completions(clap_complete::shells::Bash, &mut cmd),
+                "zsh" => print_completions(clap_complete::shells::Zsh, &mut cmd),
+                "fish" => print_completions(clap_complete::shells::Fish, &mut cmd),
+                "powershell" => print_completions(clap_complete::shells::PowerShell, &mut cmd),
+                _ => eprintln!("Unknown shell: {}", shell),
+            }
+        }
+    }
+}
+
+// Usage in Cargo.toml:
+// [build]
+// script = "build.rs"
+//
+// In build.rs:
+// use clap_complete::{generate, shells};
+// use std::env;
+// use std::path::PathBuf;
+//
+// fn main() {
+//     let outdir = PathBuf::from(env::var("OUT_DIR").unwrap());
+//     let mut cmd = Cli::command();
+//     generate(shells::Bash, &mut cmd, "myapp", &outdir);
+// }
+```
+
+### Interactive Prompts
+
+```rust
+// ✅ Good - interactive prompts with inquire
+use inquire::{Text, Confirm, Select};
+
+fn interactive_user_creation() -> Result<(), Box<dyn std::error::Error>> {
+    let email = Text::new("Email:")
+        .with_validator(|input: &str| {
+            if input.contains('@') {
+                Ok(())
+            } else {
+                Err("Invalid email format")
+            }
+        })
+        .prompt()?;
+
+    let name = Text::new("Name:").prompt()?;
+
+    let is_admin = Confirm::new("Is admin?")
+        .with_default(false)
+        .prompt()?;
+
+    let role = Select::new(
+        "Select role:",
+        vec!["user", "moderator", "admin"],
+    )
+    .prompt()?;
+
+    println!("Creating user: {} ({}) - Role: {}", name, email, role);
+    Ok(())
+}
+
+// ✅ Good - interactive prompts with dialoguer
+use dialoguer::{Input, Confirm, Select};
+
+fn interactive_config() -> Result<(), Box<dyn std::error::Error>> {
+    let port: u16 = Input::new()
+        .with_prompt("Port")
+        .default(8080)
+        .interact_text()?;
+
+    let enable_tls = Confirm::new()
+        .with_prompt("Enable TLS?")
+        .default(false)
+        .interact()?;
+
+    let log_level = Select::new()
+        .with_prompt("Log level")
+        .items(&["debug", "info", "warn", "error"])
+        .default(1)
+        .interact()?;
+
+    println!("Configuration: port={}, tls={}, log_level={}", port, enable_tls, log_level);
+    Ok(())
+}
+```
+
+### Configuration Management
+
+```rust
+// ✅ Good - configuration with config crate
+use config::{Config, ConfigError, Environment, File};
+use serde::{Deserialize, Serialize};
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct AppConfig {
+    pub server: ServerConfig,
+    pub database: DatabaseConfig,
+    pub logging: LoggingConfig,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct ServerConfig {
+    pub host: String,
+    pub port: u16,
+    pub workers: usize,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct DatabaseConfig {
+    pub url: String,
+    pub pool_size: u32,
+}
+
+#[derive(Debug, Serialize, Deserialize, Clone)]
+pub struct LoggingConfig {
+    pub level: String,
+    pub format: String,
+}
+
+impl AppConfig {
+    pub fn from_file(path: &str) -> Result<Self, ConfigError> {
+        let config = Config::builder()
+            // Load from file
+            .add_source(File::with_name(path))
+            // Override with environment variables
+            .add_source(Environment::with_prefix("APP").try_parsing(true).separator("_"))
+            .build()?;
+
+        config.try_deserialize()
+    }
+
+    pub fn from_env() -> Result<Self, ConfigError> {
+        let config = Config::builder()
+            .add_source(Environment::with_prefix("APP").try_parsing(true).separator("_"))
+            .build()?;
+
+        config.try_deserialize()
+    }
+}
+
+// Usage
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let config = AppConfig::from_file("config.toml")
+        .or_else(|_| AppConfig::from_env())?;
+
+    println!("Server: {}:{}", config.server.host, config.server.port);
+    Ok(())
+}
+```
+
+### Output Formatting
+
+```rust
+// ✅ Good - colored output
+use colored::*;
+
+fn print_status(status: &str, message: &str) {
+    match status {
+        "success" => println!("{} {}", "✓".green(), message.green()),
+        "error" => println!("{} {}", "✗".red(), message.red()),
+        "warning" => println!("{} {}", "⚠".yellow(), message.yellow()),
+        "info" => println!("{} {}", "ℹ".blue(), message.blue()),
+        _ => println!("{}", message),
+    }
+}
+
+// ✅ Good - JSON output
+use serde_json::json;
+
+fn output_json<T: serde::Serialize>(data: &T) -> Result<(), Box<dyn std::error::Error>> {
+    let json = serde_json::to_string_pretty(data)?;
+    println!("{}", json);
+    Ok(())
+}
+
+// ✅ Good - progress bars with indicatif
+use indicatif::{ProgressBar, ProgressStyle};
+
+fn process_items(items: Vec<String>) {
+    let pb = ProgressBar::new(items.len() as u64);
+    pb.set_style(
+        ProgressStyle::default_bar()
+            .template("{spinner:.green} [{elapsed_precise}] [{bar:40.cyan/blue}] {pos}/{len} ({eta})")
+            .unwrap()
+            .progress_chars("#>-"),
+    );
+
+    for item in items {
+        // Process item
+        pb.inc(1);
+    }
+
+    pb.finish_with_message("Done!");
+}
+
+// ✅ Good - tables with prettytable
+use prettytable::{Table, cell, row};
+
+fn print_users_table(users: &[User]) {
+    let mut table = Table::new();
+    table.add_row(row!["ID", "Name", "Email", "Status"]);
+
+    for user in users {
+        table.add_row(row![user.id, user.name, user.email, user.status]);
+    }
+
+    table.printstd();
+}
+```
+
+### Error Message Patterns
+
+```rust
+// ✅ Good - user-friendly error messages
+use std::fmt;
+
+#[derive(Debug)]
+pub enum CliError {
+    FileNotFound(String),
+    InvalidFormat(String),
+    ProcessingFailed(String),
+    ConfigError(String),
+}
+
+impl fmt::Display for CliError {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            CliError::FileNotFound(path) => {
+                write!(f, "Error: File not found: {}", path)
+            }
+            CliError::InvalidFormat(format) => {
+                write!(f, "Error: Invalid format: {}. Supported formats: json, yaml, toml", format)
+            }
+            CliError::ProcessingFailed(reason) => {
+                write!(f, "Error: Processing failed: {}", reason)
+            }
+            CliError::ConfigError(reason) => {
+                write!(f, "Error: Configuration error: {}", reason)
+            }
+        }
+    }
+}
+
+impl std::error::Error for CliError {}
+
+// ✅ Good - exit codes
+fn main() {
+    match run() {
+        Ok(_) => std::process::exit(0),
+        Err(e) => {
+            eprintln!("{}", e);
+            match e {
+                CliError::FileNotFound(_) => std::process::exit(2),
+                CliError::InvalidFormat(_) => std::process::exit(3),
+                CliError::ProcessingFailed(_) => std::process::exit(1),
+                CliError::ConfigError(_) => std::process::exit(4),
+            }
+        }
+    }
+}
+
+// ✅ Good - error context with anyhow
+use anyhow::{Context, Result};
+
+fn load_and_process(path: &str) -> Result<()> {
+    let content = std::fs::read_to_string(path)
+        .context(format!("Failed to read file: {}", path))?;
+
+    let data: serde_json::Value = serde_json::from_str(&content)
+        .context("Failed to parse JSON. Ensure the file contains valid JSON")?;
+
+    process_data(&data)
+        .context("Failed to process data")?;
+
+    Ok(())
+}
+```
+
+### REPL-like Interfaces
+
+```rust
+// ✅ Good - REPL with rustyline
+use rustyline::error::ReadlineError;
+use rustyline::DefaultEditor;
+
+fn run_repl() -> rustyline::Result<()> {
+    let mut rl = DefaultEditor::new()?;
+
+    loop {
+        let readline = rl.readline(">> ");
+        match readline {
+            Ok(line) => {
+                rl.add_history_entry(line.as_str())?;
+                match process_command(&line) {
+                    Ok(output) => println!("{}", output),
+                    Err(e) => eprintln!("Error: {}", e),
+                }
+            }
+            Err(ReadlineError::Interrupted) => {
+                println!("^C");
+                break;
+            }
+            Err(ReadlineError::Eof) => {
+                println!("^D");
+                break;
+            }
+            Err(err) => {
+                println!("Error: {:?}", err);
+                break;
+            }
+        }
+    }
+
+    Ok(())
+}
+
+fn process_command(input: &str) -> Result<String, String> {
+    let parts: Vec<&str> = input.split_whitespace().collect();
+    match parts.as_slice() {
+        ["help"] => Ok("Available commands: help, exit, process <file>".to_string()),
+        ["exit"] => std::process::exit(0),
+        ["process", file] => process_file(file),
+        _ => Err("Unknown command".to_string()),
+    }
+}
+```
+
 ## Summary
 
 - Follow official Rust style guide and use rustfmt
@@ -1198,3 +1731,9 @@ while let Some(item) = iterator.next() {
 - Use clippy for code quality
 - Document public APIs with doc comments
 - Follow framework-specific patterns (Axum, Actix)
+- Use clap v4 derive macros for CLI argument parsing
+- Implement shell completion generation for better UX
+- Use interactive prompts for user-friendly CLIs
+- Manage configuration with config crate and environment variables
+- Format output with colored, prettytable, and indicatif
+- Provide clear, actionable error messages with proper exit codes

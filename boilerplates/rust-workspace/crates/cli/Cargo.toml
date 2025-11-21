@@ -1,0 +1,12 @@
+[package]
+name = "workspace-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tokio.workspace = true
+workspace-lib = { path = "../lib" }

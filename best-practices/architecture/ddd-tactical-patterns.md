@@ -1106,6 +1106,203 @@ if (eligibleForDiscount.isSatisfiedBy(customer)) {
 3. **Keep specifications focused**
 4. **Use for both validation and querying**
 
+## Rust DDD Implementation
+
+Rust's type system provides unique advantages for implementing DDD patterns. The language's ownership model, trait system, and pattern matching make it ideal for expressing domain concepts.
+
+### Type-Driven Domain Modeling
+
+Rust enables type-driven domain modeling where invalid states are unrepresentable:
+
+```rust
+// Value Object - immutable, validated at construction
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct Money {
+    amount: i64, // Store as cents to avoid floating point issues
+    currency: Currency,
+}
+
+impl Money {
+    pub fn new(amount: i64, currency: Currency) -> Result<Self, DomainError> {
+        if amount < 0 {
+            return Err(DomainError::NegativeAmount);
+        }
+        Ok(Self { amount, currency })
+    }
+    
+    pub fn add(&self, other: &Money) -> Result<Money, DomainError> {
+        if self.currency != other.currency {
+            return Err(DomainError::CurrencyMismatch);
+        }
+        Money::new(self.amount + other.amount, self.currency)
+    }
+}
+
+// Entity - has identity, mutable but controlled
+pub struct Order {
+    id: OrderId,
+    items: Vec<OrderItem>,
+    status: OrderStatus,
+    total: Money,
+}
+
+impl Order {
+    pub fn create(id: OrderId, customer_id: CustomerId) -> Self {
+        Self {
+            id,
+            items: Vec::new(),
+            status: OrderStatus::Draft,
+            total: Money::new(0, Currency::USD).unwrap(),
+        }
+    }
+    
+    pub fn add_item(&mut self, item: OrderItem) -> Result<(), DomainError> {
+        if self.status == OrderStatus::Completed {
+            return Err(DomainError::OrderAlreadyCompleted);
+        }
+        self.items.push(item);
+        self.recalculate_total();
+        Ok(())
+    }
+    
+    fn recalculate_total(&mut self) {
+        self.total = self.items.iter()
+            .fold(Money::new(0, Currency::USD).unwrap(), |sum, item| {
+                sum.add(&item.subtotal()).unwrap()
+            });
+    }
+}
+
+// Aggregate Root - controls access to children
+pub struct OrderAggregate {
+    order: Order,
+    events: Vec<DomainEvent>,
+}
+
+impl OrderAggregate {
+    pub fn complete(&mut self) -> Result<(), DomainError> {
+        if self.order.items.is_empty() {
+            return Err(DomainError::EmptyOrder);
+        }
+        self.order.status = OrderStatus::Completed;
+        self.events.push(DomainEvent::OrderCompleted(self.order.id.clone()));
+        Ok(())
+    }
+    
+    pub fn take_events(&mut self) -> Vec<DomainEvent> {
+        std::mem::take(&mut self.events)
+    }
+}
+```
+
+### Trait-Based Domain Services
+
+Domain services in Rust use traits for abstraction:
+
+```rust
+// Domain Service - stateless operations on domain objects
+pub trait PricingService {
+    fn calculate_total(&self, order: &Order, customer: &Customer) -> Result<Money, DomainError>;
+}
+
+pub struct DefaultPricingService;
+
+impl PricingService for DefaultPricingService {
+    fn calculate_total(&self, order: &Order, customer: &Customer) -> Result<Money, DomainError> {
+        let subtotal = order.items().iter()
+            .try_fold(Money::new(0, Currency::USD)?, |sum, item| {
+                sum.add(&item.subtotal())
+            })?;
+        
+        let discount = self.calculate_discount(customer, &subtotal)?;
+        let discounted = subtotal.subtract(&discount)?;
+        
+        let tax = self.calculate_tax(&discounted, customer)?;
+        discounted.add(&tax)
+    }
+}
+```
+
+### Repository Pattern in Rust
+
+Repositories provide persistence abstraction:
+
+```rust
+// Domain Layer - Port
+pub trait OrderRepository {
+    async fn save(&self, order: &Order) -> Result<(), RepositoryError>;
+    async fn find_by_id(&self, id: &OrderId) -> Result<Option<Order>, RepositoryError>;
+}
+
+// Infrastructure Layer - Adapter
+pub struct PostgresOrderRepository {
+    pool: PgPool,
+}
+
+impl OrderRepository for PostgresOrderRepository {
+    async fn save(&self, order: &Order) -> Result<(), RepositoryError> {
+        sqlx::query(
+            "INSERT INTO orders (id, status, total) VALUES ($1, $2, $3)"
+        )
+        .bind(order.id.to_string())
+        .bind(order.status.to_string())
+        .bind(order.total.amount())
+        .execute(&self.pool)
+        .await?;
+        
+        Ok(())
+    }
+    
+    async fn find_by_id(&self, id: &OrderId) -> Result<Option<Order>, RepositoryError> {
+        let row = sqlx::query_as::<_, OrderRow>(
+            "SELECT * FROM orders WHERE id = $1"
+        )
+        .bind(id.to_string())
+        .fetch_optional(&self.pool)
+        .await?;
+        
+        Ok(row.map(|r| r.to_domain()))
+    }
+}
+```
+
+### Specifications in Rust
+
+Specifications as reusable business rules:
+
+```rust
+// Specification trait
+pub trait Specification<T> {
+    fn is_satisfied_by(&self, candidate: &T) -> bool;
+}
+
+// Concrete specification
+pub struct PremiumCustomerSpecification;
+
+impl Specification<Customer> for PremiumCustomerSpecification {
+    fn is_satisfied_by(&self, customer: &Customer) -> bool {
+        customer.total_spent() > Money::new(10000_00, Currency::USD).unwrap()
+    }
+}
+
+// Composite specifications
+pub struct AndSpecification<T, S1: Specification<T>, S2: Specification<T>> {
+    left: S1,
+    right: S2,
+    _phantom: std::marker::PhantomData<T>,
+}
+
+impl<T, S1: Specification<T>, S2: Specification<T>> Specification<T> 
+    for AndSpecification<T, S1, S2> 
+{
+    fn is_satisfied_by(&self, candidate: &T) -> bool {
+        self.left.is_satisfied_by(candidate) && self.right.is_satisfied_by(candidate)
+    }
+}
+```
+
+For comprehensive Rust DDD guidance, see [architecture-patterns/rust/domain-driven-design.md](../../architecture-patterns/rust/domain-driven-design.md).
+
 ## Summary
 
 DDD tactical patterns provide building blocks for rich domain models:

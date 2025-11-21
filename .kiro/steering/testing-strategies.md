@@ -566,6 +566,173 @@ fn bench_user_creation(b: &mut Bencher) {
 }
 ```
 
+## Rust Testing Strategies
+
+### Unit Testing in Rust
+
+**Guide**: [testing/rust/unit-testing.md](../../testing/rust/unit-testing.md)
+
+**Key Patterns**:
+
+- Use `#[test]` attribute for unit tests
+- Co-locate tests with source code
+- Use `assert!`, `assert_eq!`, `assert_ne!` macros
+- Test organization with modules
+
+**Example**:
+
+```rust
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_create_user_with_valid_email() {
+        let user = create_user("user@example.com", "John").unwrap();
+        assert_eq!(user.email, "user@example.com");
+    }
+
+    #[test]
+    fn test_create_user_with_invalid_email() {
+        let result = create_user("invalid", "John");
+        assert!(result.is_err());
+    }
+}
+```
+
+### Integration Testing in Rust
+
+**Guide**: [testing/rust/integration-testing.md](../../testing/rust/integration-testing.md)
+
+**Key Patterns**:
+
+- Place tests in `tests/` directory
+- Test multiple components together
+- Use real dependencies (databases, services)
+- Test public API
+
+**Example**:
+
+```rust
+// tests/integration_test.rs
+#[tokio::test]
+async fn test_user_creation_flow() {
+    let db = setup_test_database().await;
+    let user = create_user_in_db(&db, "user@example.com").await.unwrap();
+    assert!(user.id > 0);
+}
+```
+
+### Property-Based Testing in Rust
+
+**Guide**: [testing/rust/property-based-testing.md](../../testing/rust/property-based-testing.md)
+
+**Tools**:
+
+- `proptest` - Property-based testing framework
+- `quickcheck` - Alternative PBT framework
+
+**Example**:
+
+```rust
+use proptest::prelude::*;
+
+proptest! {
+    #[test]
+    fn test_user_email_always_valid(email in ".*@.*\\..*") {
+        let result = create_user(&email, "John");
+        prop_assert!(result.is_ok());
+    }
+}
+```
+
+### Snapshot Testing in Rust
+
+**Guide**: [testing/rust/snapshot-testing.md](../../testing/rust/snapshot-testing.md)
+
+**Tools**:
+
+- `insta` - Snapshot testing framework
+- `snapbox` - Alternative snapshot testing
+
+**Example**:
+
+```rust
+#[test]
+fn test_user_serialization() {
+    let user = User { id: 1, name: "John".to_string() };
+    insta::assert_json_snapshot!(user);
+}
+```
+
+### Async Testing in Rust
+
+**Guide**: [testing/rust/async-testing.md](../../testing/rust/async-testing.md)
+
+**Key Patterns**:
+
+- Use `#[tokio::test]` for async tests
+- Handle timeouts with `tokio::time::timeout`
+- Test concurrent behavior
+- Verify cancel-safety
+
+**Example**:
+
+```rust
+#[tokio::test]
+async fn test_async_user_creation() {
+    let user = create_user_async("user@example.com").await.unwrap();
+    assert_eq!(user.email, "user@example.com");
+}
+
+#[tokio::test]
+async fn test_timeout_handling() {
+    let result = tokio::time::timeout(
+        Duration::from_millis(100),
+        slow_operation()
+    ).await;
+    assert!(result.is_err());
+}
+```
+
+### CLI Testing in Rust
+
+**Guide**: [testing/rust/cli-testing.md](../../testing/rust/cli-testing.md)
+
+**Tools**:
+
+- `assert_cmd` - Command execution testing
+- `predicates` - Output assertions
+
+**Example**:
+
+```rust
+#[test]
+fn test_cli_help() {
+    let mut cmd = Command::cargo_bin("myapp").unwrap();
+    cmd.arg("--help")
+        .assert().success()
+        .stdout(predicate::str::contains("Usage:"));
+}
+```
+
+### Test Organization in Rust
+
+**Guide**: [testing/rust/test-organization.md](../../testing/rust/test-organization.md)
+
+**Directory Structure**:
+
+```
+src/
+├── lib.rs
+├── user.rs
+│   └── #[cfg(test)] mod tests
+└── tests/
+    ├── integration_test.rs
+    └── fixtures/
+        └── users.json
+```
+
 ## Troubleshooting
 
 **Common Issues**: [knowledge-base/troubleshooting/common-issues.md](../../knowledge-base/troubleshooting/common-issues.md)
