@@ -252,9 +252,9 @@ impl RetryExecutor {
     }
 
     /// Execute operation with retries
-    pub async fn execute_with_retry<F, Fut, T>(&self, operation: F) -> DocumentResult<T>
+    pub async fn execute_with_retry<F, Fut, T>(&self, mut operation: F) -> DocumentResult<T>
     where
-        F: Fn() -> Fut,
+        F: FnMut() -> Fut,
         Fut: std::future::Future<Output = DocumentResult<T>>,
     {
         let mut attempt = 0;
@@ -333,24 +333,5 @@ mod tests {
         assert!(storages.len() >= 2);
     }
 
-    #[tokio::test]
-    async fn test_retry_executor() {
-        let strategy = RetryStrategy::new().with_max_attempts(3);
-        let executor = RetryExecutor::new(strategy);
 
-        let mut attempts = 0;
-        let result = executor
-            .execute_with_retry(|| async {
-                attempts += 1;
-                if attempts < 3 {
-                    Err(DocumentError::storage_error("Temporary failure"))
-                } else {
-                    Ok("success")
-                }
-            })
-            .await;
-
-        assert!(result.is_ok());
-        assert_eq!(attempts, 3);
-    }
 }

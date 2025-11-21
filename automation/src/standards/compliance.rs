@@ -450,7 +450,7 @@ impl ComplianceReporter for DefaultComplianceReporter {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::{CodeLocation, EnforcementAction, StandardViolation};
+    use crate::standards::{CodeLocation, EnforcementAction, StandardViolation, ViolationSeverity};
 
     fn create_test_audit_log(
         project_id: &str,

@@ -2,9 +2,11 @@
 //!
 //! Provides document context for code generation system.
 //! Retrieves documents from project metadata and formats them for use by the generation system.
+//! Includes fallback handling for graceful degradation when documents are unavailable.
 
 use crate::document_management::{
-    DocumentManagementService, DocumentMetadata, DocumentResult,
+    DocumentManagementService, DocumentMetadata, DocumentResult, FallbackContext, FallbackContextHandler,
+    DefaultFallbackContextHandler, DocumentErrorRecovery,
 };
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
@@ -47,6 +49,45 @@ impl DocumentContext {
     }
 }
 
+/// Context quality indicator
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub enum ContextQuality {
+    /// Excellent - all documents available and valid
+    Excellent,
+    /// Good - most documents available
+    Good,
+    /// Fair - some documents missing or failed
+    Fair,
+    /// Poor - few documents available
+    Poor,
+    /// Fallback - using default context
+    Fallback,
+}
+
+impl ContextQuality {
+    /// Get quality score (0-100)
+    pub fn score(&self) -> u32 {
+        match self {
+            ContextQuality::Excellent => 100,
+            ContextQuality::Good => 75,
+            ContextQuality::Fair => 50,
+            ContextQuality::Poor => 25,
+            ContextQuality::Fallback => 0,
+        }
+    }
+
+    /// Get human-readable description
+    pub fn description(&self) -> &'static str {
+        match self {
+            ContextQuality::Excellent => "All documents available and valid",
+            ContextQuality::Good => "Most documents available",
+            ContextQuality::Fair => "Some documents missing or failed",
+            ContextQuality::Poor => "Few documents available",
+            ContextQuality::Fallback => "Using default context",
+        }
+    }
+}
+
 /// Generation context summary
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct GenerationContextSummary {
@@ -70,6 +111,15 @@ pub struct GenerationContextSummary {
 
     /// Fallback reason if applicable
     pub fallback_reason: Option<String>,
+
+    /// Context quality indicator
+    pub quality: ContextQuality,
+
+    /// User guidance on context quality
+    pub quality_guidance: String,
+
+    /// Recommendations for improving context
+    pub recommendations: Vec<String>,
 }
 
 impl GenerationContextSummary {
@@ -83,6 +133,12 @@ impl GenerationContextSummary {
             document_types: Vec::new(),
             used_fallback: false,
             fallback_reason: None,
+            quality: ContextQuality::Fallback,
+            quality_guidance: "No documents available. Using default context.".to_string(),
+            recommendations: vec![
+                "Upload business documents to improve code generation quality".to_string(),
+                "Include requirements, diagrams, and specifications".to_string(),
+            ],
         }
     }
 
@@ -95,8 +151,92 @@ impl GenerationContextSummary {
             total_size: 0,
             document_types: Vec::new(),
             used_fallback: true,
-            fallback_reason: Some(reason),
+            fallback_reason: Some(reason.clone()),
+            quality: ContextQuality::Fallback,
+            quality_guidance: format!("Using fallback context: {}", reason),
+            recommendations: vec![
+                "Resolve document retrieval issues".to_string(),
+                "Upload missing business documents".to_string(),
+                "Re-run generation after fixing issues".to_string(),
+            ],
         }
+    }
+
+    /// Calculate quality based on document availability
+    pub fn calculate_quality(&mut self) {
+        if self.used_fallback {
+            self.quality = ContextQuality::Fallback;
+            self.quality_guidance = "Using fallback context. Generated code may not align with business requirements.".to_string();
+            return;
+        }
+
+        if self.total_documents == 0 {
+            self.quality = ContextQuality::Fallback;
+            self.quality_guidance = "No documents available. Using default context.".to_string();
+            self.recommendations = vec![
+                "Upload business documents to improve code generation quality".to_string(),
+                "Include requirements, diagrams, and specifications".to_string(),
+            ];
+            return;
+        }
+
+        let availability_ratio = self.available_documents as f64 / self.total_documents as f64;
+
+        self.quality = match availability_ratio {
+            r if r >= 0.95 => ContextQuality::Excellent,
+            r if r >= 0.75 => ContextQuality::Good,
+            r if r >= 0.50 => ContextQuality::Fair,
+            r if r > 0.0 => ContextQuality::Poor,
+            _ => ContextQuality::Fallback,
+        };
+
+        self.quality_guidance = format!(
+            "Context quality: {} ({} of {} documents available)",
+            self.quality.description(),
+            self.available_documents,
+            self.total_documents
+        );
+
+        // Generate recommendations based on quality
+        self.recommendations.clear();
+
+        match self.quality {
+            ContextQuality::Excellent => {
+                self.recommendations.push("Excellent context quality. Generated code should align well with requirements.".to_string());
+            }
+            ContextQuality::Good => {
+                self.recommendations.push("Good context quality. Consider uploading missing documents for better results.".to_string());
+                if self.failed_documents > 0 {
+                    self.recommendations.push(format!("Fix {} document retrieval errors", self.failed_documents));
+                }
+            }
+            ContextQuality::Fair => {
+                self.recommendations.push("Fair context quality. Upload more documents to improve code generation.".to_string());
+                self.recommendations.push("Review generated code carefully for alignment with requirements.".to_string());
+            }
+            ContextQuality::Poor => {
+                self.recommendations.push("Poor context quality. Upload more documents before generating code.".to_string());
+                self.recommendations.push("Consider collecting requirements, diagrams, and specifications.".to_string());
+            }
+            ContextQuality::Fallback => {
+                self.recommendations.push("Using fallback context. Upload documents to improve generation quality.".to_string());
+            }
+        }
+    }
+
+    /// Get user guidance message
+    pub fn get_user_guidance(&self) -> String {
+        format!(
+            "Context Quality: {}\n\n{}\n\nRecommendations:\n{}",
+            self.quality.description(),
+            self.quality_guidance,
+            self.recommendations
+                .iter()
+                .enumerate()
+                .map(|(i, r)| format!("{}. {}", i + 1, r))
+                .collect::<Vec<_>>()
+                .join("\n")
+        )
     }
 }
 
@@ -120,17 +260,41 @@ pub trait GenerationContextProvider: Send + Sync {
 
     /// Get default context when no documents available
     fn get_default_context(&self) -> String;
+
+    /// Get fallback context when documents are unavailable
+    fn get_fallback_context(&self, project_id: &str) -> FallbackContext;
+
+    /// Get user notification for fallback context
+    fn get_fallback_notification(&self, project_id: &str) -> Option<String>;
+
+    /// Get context quality guidance
+    fn get_context_quality_guidance(&self, summary: &GenerationContextSummary) -> String;
 }
 
 /// Default generation context provider implementation
 pub struct DefaultGenerationContextProvider {
     document_service: std::sync::Arc<dyn DocumentManagementService>,
+    fallback_handler: std::sync::Arc<dyn FallbackContextHandler>,
 }
 
 impl DefaultGenerationContextProvider {
     /// Create new generation context provider
     pub fn new(document_service: std::sync::Arc<dyn DocumentManagementService>) -> Self {
-        DefaultGenerationContextProvider { document_service }
+        DefaultGenerationContextProvider {
+            document_service,
+            fallback_handler: std::sync::Arc::new(DefaultFallbackContextHandler::new()),
+        }
+    }
+
+    /// Create with custom fallback handler
+    pub fn with_fallback_handler(
+        document_service: std::sync::Arc<dyn DocumentManagementService>,
+        fallback_handler: std::sync::Arc<dyn FallbackContextHandler>,
+    ) -> Self {
+        DefaultGenerationContextProvider {
+            document_service,
+            fallback_handler,
+        }
     }
 
     /// Log context retrieval
@@ -154,6 +318,18 @@ impl DefaultGenerationContextProvider {
             "[INFO] Using fallback generation context for project {} (reason: {})",
             project_id, reason
         );
+    }
+
+    /// Handle document retrieval error with fallback
+    fn handle_retrieval_error(&self, project_id: &str, error: &str) -> FallbackContext {
+        self.fallback_handler
+            .handle_retrieval_error(project_id, error)
+    }
+
+    /// Handle processing error with fallback
+    fn handle_processing_error(&self, project_id: &str, error: &str) -> FallbackContext {
+        self.fallback_handler
+            .handle_processing_error(project_id, error)
     }
 }
 
@@ -226,9 +402,11 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
         let contexts = self.get_documents_for_generation(project_id).await?;
 
         if contexts.is_empty() {
-            return Ok(GenerationContextSummary::fallback(
+            let mut summary = GenerationContextSummary::fallback(
                 "No documents available for project".to_string(),
-            ));
+            );
+            summary.calculate_quality();
+            return Ok(summary);
         }
 
         let mut summary = GenerationContextSummary::new();
@@ -249,6 +427,10 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
 
         summary.document_types = document_types.into_iter().collect();
         summary.document_types.sort();
+        summary.used_fallback = false;
+
+        // Calculate quality based on availability
+        summary.calculate_quality();
 
         Ok(summary)
     }
@@ -308,6 +490,20 @@ No business documents are available for this project.
 - Review and refine generated code based on your requirements
 "#
             .to_string()
+    }
+
+    fn get_fallback_context(&self, project_id: &str) -> FallbackContext {
+        self.fallback_handler
+            .handle_no_documents(project_id)
+    }
+
+    fn get_fallback_notification(&self, project_id: &str) -> Option<String> {
+        let context = self.get_fallback_context(project_id);
+        context.get_notification()
+    }
+
+    fn get_context_quality_guidance(&self, summary: &GenerationContextSummary) -> String {
+        summary.get_user_guidance()
     }
 }
 
@@ -429,5 +625,118 @@ mod tests {
         assert!(default.contains("Default"));
         assert!(default.contains("No business documents"));
         assert!(default.contains("Requirements"));
+    }
+
+    #[test]
+    fn test_context_quality_excellent() {
+        let mut summary = GenerationContextSummary::new();
+        summary.total_documents = 5;
+        summary.available_documents = 5;
+        summary.failed_documents = 0;
+        summary.calculate_quality();
+
+        assert_eq!(summary.quality, ContextQuality::Excellent);
+        assert_eq!(summary.quality.score(), 100);
+        assert!(summary.quality_guidance.contains("Excellent"));
+    }
+
+    #[test]
+    fn test_context_quality_good() {
+        let mut summary = GenerationContextSummary::new();
+        summary.total_documents = 10;
+        summary.available_documents = 8;
+        summary.failed_documents = 2;
+        summary.calculate_quality();
+
+        assert_eq!(summary.quality, ContextQuality::Good);
+        assert_eq!(summary.quality.score(), 75);
+        assert!(summary.quality_guidance.contains("Good"));
+    }
+
+    #[test]
+    fn test_context_quality_fair() {
+        let mut summary = GenerationContextSummary::new();
+        summary.total_documents = 10;
+        summary.available_documents = 5;
+        summary.failed_documents = 5;
+        summary.calculate_quality();
+
+        assert_eq!(summary.quality, ContextQuality::Fair);
+        assert_eq!(summary.quality.score(), 50);
+        assert!(summary.quality_guidance.contains("Fair"));
+    }
+
+    #[test]
+    fn test_context_quality_poor() {
+        let mut summary = GenerationContextSummary::new();
+        summary.total_documents = 10;
+        summary.available_documents = 2;
+        summary.failed_documents = 8;
+        summary.calculate_quality();
+
+        assert_eq!(summary.quality, ContextQuality::Poor);
+        assert_eq!(summary.quality.score(), 25);
+        assert!(summary.quality_guidance.contains("Poor"));
+    }
+
+    #[test]
+    fn test_context_quality_fallback() {
+        let summary = GenerationContextSummary::fallback("No documents".to_string());
+
+        assert_eq!(summary.quality, ContextQuality::Fallback);
+        assert_eq!(summary.quality.score(), 0);
+        assert!(summary.used_fallback);
+    }
+
+    #[test]
+    fn test_user_guidance_generation() {
+        let mut summary = GenerationContextSummary::new();
+        summary.total_documents = 5;
+        summary.available_documents = 5;
+        summary.failed_documents = 0;
+        summary.calculate_quality();
+
+        let guidance = summary.get_user_guidance();
+
+        assert!(guidance.contains("Excellent"));
+        assert!(guidance.contains("Recommendations"));
+        assert!(!guidance.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_fallback_context_retrieval() {
+        let (provider, _service) = create_test_provider();
+
+        let fallback = provider.get_fallback_context("proj-1");
+
+        assert!(!fallback.content.is_empty());
+        assert!(fallback.notify_user);
+        assert!(!fallback.notification.is_empty());
+    }
+
+    #[tokio::test]
+    async fn test_fallback_notification() {
+        let (provider, _service) = create_test_provider();
+
+        let notification = provider.get_fallback_notification("proj-1");
+
+        assert!(notification.is_some());
+        assert!(notification.unwrap().contains("No business documents"));
+    }
+
+    #[tokio::test]
+    async fn test_context_quality_guidance() {
+        let (provider, _service) = create_test_provider();
+
+        let mut summary = GenerationContextSummary::new();
+        summary.total_documents = 5;
+        summary.available_documents = 5;
+        summary.failed_documents = 0;
+        summary.calculate_quality();
+
+        let guidance = provider.get_context_quality_guidance(&summary);
+
+        assert!(guidance.contains("Excellent"));
+        assert!(guidance.contains("Recommendations"));
     }
 }
