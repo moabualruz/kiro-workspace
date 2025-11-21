@@ -1,6 +1,6 @@
 //! Document caching layer for performance optimization
 
-use crate::document_management::{DocumentContent, DocumentMetadata, DocumentResult};
+use crate::document_management::{DocumentMetadata, DocumentResult};
 use lru::LruCache;
 use std::num::NonZeroUsize;
 use std::sync::Arc;

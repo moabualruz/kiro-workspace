@@ -259,4 +259,12 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
 
         // Log audit event
         self.audit_logger
-            .log_acce
+            .log_access(document_id, &metadata.project_id, updated_by)
+            .await?;
+
+        let duration = timer.elapsed_ms();
+        self.performance_tracker.record_storage_operation(duration, true).await;
+
+        Ok(metadata)
+    }
+}

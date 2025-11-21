@@ -32,6 +32,9 @@ pub mod deletion;
 pub mod error_recovery_integration;
 pub mod cache;
 pub mod performance;
+pub mod optimized_service;
+pub mod audit_batching;
+pub mod audit_archival;
 
 #[cfg(test)]
 pub mod test_fixtures;
@@ -129,6 +132,9 @@ pub use cache::{
 pub use performance::{
     PerformanceMetrics, OperationMetrics, PerformanceTracker, OperationTimer,
 };
+pub use optimized_service::OptimizedDocumentManagementService;
+pub use audit_batching::{BatchedAuditLogger, BatchingConfig};
+pub use audit_archival::{AuditLogArchivalManager, ArchivalConfig, ArchivedAuditLog, ArchiveStatistics};
 
 /// Supported document types
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, serde::Serialize, serde::Deserialize)]

@@ -21,13 +21,17 @@ pub mod compliance_reporting;
 pub mod compliance_schema;
 pub mod compliance_storage;
 pub mod compliance_validator;
+pub mod csrf_protection;
 pub mod enterprise_models;
 pub mod error;
 pub mod evaluator;
 pub mod export_engine;
 pub mod feature_flag;
+pub mod input_validation;
 pub mod isolation;
+pub mod output_encoding;
 pub mod project_ranker;
+pub mod rate_limiter;
 pub mod registry;
 pub mod remediation_tracker;
 pub mod report_filter;
@@ -109,9 +113,15 @@ pub use compliance_storage::{
     StorageStatistics,
 };
 pub use compliance_validator::ComplianceValidator;
+pub use csrf_protection::{
+    CsrfConfig, CsrfProtection, CsrfStats, CsrfToken, CsrfValidationResult,
+};
 pub use error::{GovernanceError, GovernanceResult};
 pub use evaluator::RuleEvaluator;
 pub use export_engine::{DefaultExportEngine, ExportEngine};
+pub use input_validation::{InputValidator, ValidationError as InputValidationError, ValidationResult as InputValidationResult};
+pub use output_encoding::{EncodingFormat, EncodingResult, OutputEncoder};
+pub use rate_limiter::{RateLimitConfig, RateLimiter, RateLimitStats, RateLimitStatus};
 pub use feature_flag::{
     FeatureFlag, FeatureFlagManager, FeatureStatus, FlagType, GraduationProgress, GraduationStatus,
 };

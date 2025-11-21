@@ -12,6 +12,9 @@ pub mod test_fixtures;
 pub mod standards_applier;
 pub mod documentation_generator;
 pub mod document_integration;
+pub mod cache;
+pub mod performance;
+pub mod optimized_service;
 
 #[cfg(test)]
 pub mod mock_storage;
@@ -33,3 +36,6 @@ pub use standards_applier::StandardsApplier;
 pub use documentation_generator::DocumentationGenerator;
 pub use document_integration::{DocumentIntegrationService, DocumentIntegrationConfig, DocumentIntegrationResult};
 pub use error::{BoilerplateError, BoilerplateResult};
+pub use cache::{BoilerplateCache, BoilerplateCacheConfig};
+pub use performance::{GenerationMetrics, BoilerplatePerformanceTracker, GenerationTimer};
+pub use optimized_service::OptimizedBoilerplateManagementService;

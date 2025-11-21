@@ -1,6 +1,6 @@
 //! Performance optimization for document operations
 
-use crate::document_management::{DocumentResult, DocumentError};
+
 use std::sync::Arc;
 use tokio::sync::RwLock;
 use std::collections::HashMap;
