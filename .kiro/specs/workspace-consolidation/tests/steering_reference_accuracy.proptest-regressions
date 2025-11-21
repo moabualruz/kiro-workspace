@@ -1,0 +1,10 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 6c8490478ab2d3f393c3fe773d94ad3fe6d2809f25b012ec8545a340974ad9e0 # shrinks to target_path = "testing/A"
+cc 88869cca156f6f2ed39a4d6c6d0a22a1247262fef5f80cdd97209c9d414ceb87 # shrinks to content = "# Test Steering File\n\n[Link 0](../../best-practices/architecture/pattern-0.md)\n"
+cc 66958bb0992d550d0fd3b35c0c08b8c19ce1a72baddf9cf34374a684c016b64a # shrinks to content = "# Test Steering File\n\n[Link 0](../../best-practices/architecture/pattern-0.md)\n[Link 1](../../best-practices/architecture/pattern-1.md)\n[Link 2](../../best-practices/architecture/pattern-2.md)\n[Link 3](../../best-practices/architecture/pattern-3.md)\n"
+cc d47dc26cb95cc7f8d83adebb567f70f2baf2dd06698e64b4e1fb1d07dbd81803 # shrinks to content = "# Test Steering File\n\n[Link 0](../../best-practices/architecture/pattern-0.md)\n[Link 1](../../best-practices/architecture/pattern-1.md)\n[Link 2](../../best-practices/architecture/pattern-2.md)\n[Link 3](../../best-practices/architecture/pattern-3.md)\n[Link 4](../../best-practices/architecture/pattern-4.md)\n[Outdated](../../logging-and-observability/metrics.md)\n"

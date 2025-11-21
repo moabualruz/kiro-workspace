@@ -1,0 +1,165 @@
+# Standard: Dependency Injection
+
+## Description
+
+Dependency Injection (DI) is a design pattern that deals with how components get hold of their dependencies. The pattern advocates that a component should not acquire its dependencies by itself; rather, the dependencies should be provided to it.
+
+## Applicability
+
+This standard applies to:
+
+- All projects with complex dependencies
+- Applications requiring loose coupling between components
+- Systems where testing with mocks is important
+- Projects using frameworks with built-in DI support
+- Large codebases with many interdependent services
+
+## Requirements
+
+1. **Invert Control of Dependency Creation**
+   - Components should not create their own dependencies
+   - Dependencies should be provided externally
+   - Use constructor injection as primary method
+   - Support property injection where appropriate
+
+2. **Use DI Containers Where Appropriate**
+   - Leverage framework DI containers (Spring, NestJS, etc.)
+   - Configure dependencies declaratively
+   - Support automatic wiring
+   - Handle dependency resolution
+
+3. **Avoid Service Locator Pattern**
+   - Don't use global service locators
+   - Prefer explicit dependency declaration
+   - Make dependencies visible in constructors
+   - Support static analysis of dependencies
+
+4. **Support Constructor Injection**
+   - Inject dependencies through constructors
+   - Make dependencies immutable
+   - Enable easy testing with different implementations
+   - Support required vs optional dependencies
+
+## Implementation
+
+### Step 1: Configure DI Container
+
+Set up your framework's DI container with all services and their dependencies.
+
+### Step 2: Define Dependency Scopes
+
+- **Singleton**: Single instance for entire application
+- **Transient**: New instance for each request
+- **Scoped**: Single instance per request/scope
+
+### Step 3: Handle Circular Dependencies
+
+- Identify circular dependencies early
+- Refactor to break cycles
+- Use lazy initialization if necessary
+- Document why cycles exist
+
+### Step 4: Provide Factory Patterns
+
+For complex object creation, use factory patterns:
+- Factory methods
+- Builder patterns
+- Abstract factories
+
+## Examples
+
+### TypeScript/NestJS DI
+
+```typescript
+// Define services
+@Injectable()
+export class UserRepository {
+  // Implementation
+}
+
+@Injectable()
+export class UserService {
+  constructor(private userRepository: UserRepository) {}
+}
+
+@Controller('users')
+export class UserController {
+  constructor(private userService: UserService) {}
+}
+
+// Configure module
+@Module({
+  providers: [UserRepository, UserService, UserController],
+})
+export class UserModule {}
+```
+
+### Kotlin/Spring Boot DI
+
+```kotlin
+@Repository
+class UserRepository {
+    // Implementation
+}
+
+@Service
+class UserService(private val userRepository: UserRepository) {
+    // Implementation
+}
+
+@RestController
+@RequestMapping("/users")
+class UserController(private val userService: UserService) {
+    // Implementation
+}
+```
+
+### Rust Manual DI
+
+```rust
+pub struct UserRepository {
+    db: Arc<Database>,
+}
+
+pub struct UserService {
+    repository: Arc<UserRepository>,
+}
+
+pub struct UserController {
+    service: Arc<UserService>,
+}
+
+// In main
+let db = Arc::new(Database::new());
+let repository = Arc::new(UserRepository::new(db));
+let service = Arc::new(UserService::new(repository));
+let controller = UserController::new(service);
+```
+
+## Related Standards
+
+- [Layered Architecture](./layered-architecture.md)
+- [Service Layer](./service-layer.md)
+- [Repository Pattern](./repository-pattern.md)
+
+## Sources
+
+- **Pattern**: Dependency Injection (Gang of Four Patterns)
+- **Extracted from**: 6 workspace documents
+- **Industry Standard**: Fundamental pattern in modern frameworks
+- **References**:
+  - Dependency Injection Principles, Practices, and Patterns by Steven van Deursen
+  - Spring Framework Documentation
+  - NestJS Documentation
+
+## Traceability
+
+**Source Requirements**:
+- Requirement 3.2: Generalize patterns into reusable standards
+- Requirement 3.3: Convert specific requirements into best practices
+- Requirement 3.4: Ensure standards are measurable and actionable
+
+**Related Acceptance Criteria**:
+- 3.2.1: Patterns identified and generalized
+- 3.3.1: Standards converted to best practices
+- 3.4.1: Standards are traceable to source requirements
