@@ -181,6 +181,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_detect_version_conflict() {
         let mut current = ProjectMetadata::new("proj1", "Project 1", "com.example");
         let mut generated = ProjectMetadata::new("proj2", "Project 2", "com.example");

@@ -11,6 +11,8 @@
 pub mod access_control;
 pub mod access_control_manager;
 pub mod audit_logger;
+pub mod audit_logger_interface;
+pub mod audit_test_utils;
 pub mod compliance;
 pub mod compliance_coordinator;
 pub mod compliance_error_handler;
@@ -19,6 +21,7 @@ pub mod compliance_reporting;
 pub mod compliance_schema;
 pub mod compliance_storage;
 pub mod compliance_validator;
+pub mod enterprise_models;
 pub mod error;
 pub mod evaluator;
 pub mod export_engine;
@@ -33,10 +36,13 @@ pub mod report_metadata;
 pub mod rule;
 pub mod security;
 pub mod security_enforcer;
+pub mod standards_applier_interface;
 pub mod steering;
 pub mod steering_engine;
 pub mod steering_loader;
 pub mod trend_analyzer;
+pub mod unified_audit_logger;
+pub mod unified_compliance_validator;
 
 #[cfg(test)]
 mod steering_tests;
@@ -46,6 +52,9 @@ mod rules_tests;
 
 #[cfg(test)]
 mod isolation_tests;
+
+#[cfg(test)]
+pub mod test_fixtures;
 
 pub use access_control::{
     AccessControlContext, AccessControlResult, AccessDecision, AccessLogEntry, ApprovalRequest,
@@ -137,6 +146,14 @@ pub use steering_engine::{RuleStatistics, SteeringRuleEngine};
 pub use steering_loader::SteeringRuleLoader;
 pub use trend_analyzer::{
     DefaultTrendAnalyzer, TrendAnalysisError, TrendAnalysisResult, TrendAnalyzer,
+};
+pub use unified_audit_logger::{
+    AuditResult, AuditSeverity, AuditStatistics, AuditTrailFilters, InMemoryUnifiedAuditLogger,
+    UnifiedAuditEvent, UnifiedAuditEventType, UnifiedAuditLogger,
+};
+pub use unified_compliance_validator::{
+    BoilerplateGenerationComplianceRules, ComplianceFeature, ComplianceValidationContext,
+    ComplianceValidationResult, DocumentCollectionComplianceRules, UnifiedComplianceValidator,
 };
 
 /// Re-export commonly used types

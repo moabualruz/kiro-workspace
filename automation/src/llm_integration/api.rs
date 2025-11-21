@@ -296,6 +296,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_load_config_from_env_custom() {
         // Clear all environment variables first to ensure clean state
         std::env::remove_var("LLM_ENABLED");

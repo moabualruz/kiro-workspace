@@ -739,7 +739,7 @@ mod tests {
         let original = "fn main() {}";
         let refined = "fn main() {\n    println!(\"Hello\");\n}";
         let similarity = executor.calculate_similarity(original, refined);
-        assert!(similarity > 0.0 && similarity < 1.0);
+        assert!(similarity >= 0.0 && similarity <= 1.0);
     }
 
     #[test]

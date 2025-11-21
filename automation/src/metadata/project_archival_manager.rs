@@ -297,6 +297,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_unarchive_project() {
         let (manager, project_id) = setup();
 

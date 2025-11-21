@@ -399,11 +399,13 @@ mod tests {
 
     #[test]
     fn test_aggregate_by_granularity_weekly() {
-        let now = Utc::now();
+        // Use a fixed Monday to ensure both snapshots are in the same week
+        use chrono::TimeZone;
+        let monday = Utc.with_ymd_and_hms(2024, 1, 1, 0, 0, 0).unwrap();
         let snapshots = vec![
             ComplianceSnapshot {
                 id: "snap-1".to_string(),
-                timestamp: now,
+                timestamp: monday,
                 project_id: "proj-1".to_string(),
                 compliance_percentage: 80.0,
                 violation_count: 5,
@@ -411,7 +413,7 @@ mod tests {
             },
             ComplianceSnapshot {
                 id: "snap-2".to_string(),
-                timestamp: now + Duration::days(3),
+                timestamp: monday + Duration::days(3),
                 project_id: "proj-1".to_string(),
                 compliance_percentage: 82.0,
                 violation_count: 4,

@@ -637,7 +637,7 @@ mod tests {
 
         assert_eq!(summary.quality, ContextQuality::Excellent);
         assert_eq!(summary.quality.score(), 100);
-        assert!(summary.quality_guidance.contains("Excellent"));
+        assert!(summary.quality_guidance.contains("All documents available and valid"));
     }
 
     #[test]
@@ -650,7 +650,7 @@ mod tests {
 
         assert_eq!(summary.quality, ContextQuality::Good);
         assert_eq!(summary.quality.score(), 75);
-        assert!(summary.quality_guidance.contains("Good"));
+        assert!(summary.quality_guidance.contains("Most documents available"));
     }
 
     #[test]
@@ -663,7 +663,7 @@ mod tests {
 
         assert_eq!(summary.quality, ContextQuality::Fair);
         assert_eq!(summary.quality.score(), 50);
-        assert!(summary.quality_guidance.contains("Fair"));
+        assert!(summary.quality_guidance.contains("Some documents missing or failed"));
     }
 
     #[test]
@@ -676,7 +676,7 @@ mod tests {
 
         assert_eq!(summary.quality, ContextQuality::Poor);
         assert_eq!(summary.quality.score(), 25);
-        assert!(summary.quality_guidance.contains("Poor"));
+        assert!(summary.quality_guidance.contains("Few documents available"));
     }
 
     #[test]

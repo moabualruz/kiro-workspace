@@ -237,11 +237,12 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let storage = JsonFileStorage::new(temp_dir.path()).unwrap();
 
-        // Save multiple metrics
+        // Save multiple metrics with different timestamps
+        let base_time = Utc::now();
         for i in 0..5 {
             let mut metrics = create_test_metrics();
+            metrics.timestamp = base_time - chrono::Duration::seconds((5 - i) as i64);
             metrics.build_duration_seconds = 80.0 + i as f64;
-            std::thread::sleep(std::time::Duration::from_millis(10)); // Ensure different timestamps
             storage.save(&metrics).unwrap();
         }
 
@@ -257,18 +258,19 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let storage = JsonFileStorage::new(temp_dir.path()).unwrap();
 
-        let start_time = Utc::now();
+        let base_time = Utc::now();
+        let start_time = base_time - chrono::Duration::seconds(10);
 
-        // Save metrics
-        let metrics1 = create_test_metrics();
+        // Save metrics with explicit timestamps
+        let mut metrics1 = create_test_metrics();
+        metrics1.timestamp = base_time - chrono::Duration::seconds(5);
         storage.save(&metrics1).unwrap();
 
-        std::thread::sleep(std::time::Duration::from_millis(100));
-
-        let metrics2 = create_test_metrics();
+        let mut metrics2 = create_test_metrics();
+        metrics2.timestamp = base_time;
         storage.save(&metrics2).unwrap();
 
-        let end_time = Utc::now();
+        let end_time = base_time + chrono::Duration::seconds(10);
 
         // Query all metrics in range
         let results = storage.query_by_date_range(start_time, end_time).unwrap();

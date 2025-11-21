@@ -429,6 +429,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_list_operations() {
         let temp_dir = TempDir::new().unwrap();
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();

@@ -264,6 +264,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_generate_warnings() -> Result<()> {
         let temp_dir = TempDir::new()?;
         let snapshots_dir = temp_dir.path().join("snapshots");

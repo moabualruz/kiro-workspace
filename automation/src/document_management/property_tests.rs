@@ -6,15 +6,15 @@
 mod tests {
     use crate::document_management::{
         audit::InMemoryAuditLogger,
-        service::DefaultDocumentManagementService,
+        service::{DefaultDocumentManagementService, DocumentManagementService},
         storage::MemoryStorage,
         DocumentMetadata, DocumentType,
     };
     use std::sync::Arc;
 
     async fn setup_service() -> DefaultDocumentManagementService {
-        let storage = Arc::new(MemoryStorage::new());
-        let audit_logger: Arc<dyn crate::document_management::AuditLogger> = Arc::new(InMemoryAuditLogger::new());
+        let storage = std::sync::Arc::new(MemoryStorage::new());
+        let audit_logger: std::sync::Arc<dyn crate::document_management::AuditLogger> = std::sync::Arc::new(InMemoryAuditLogger::new());
         DefaultDocumentManagementService::new(storage, audit_logger)
     }
 
@@ -132,11 +132,11 @@ mod tests {
     // logged with the operation type, timestamp, and relevant identifiers.
     #[tokio::test]
     async fn prop_audit_trail_completeness() {
-        let storage = Arc::new(MemoryStorage::new());
-        let audit_logger = Arc::new(InMemoryAuditLogger::new());
+        let storage = std::sync::Arc::new(MemoryStorage::new());
+        let audit_logger = std::sync::Arc::new(InMemoryAuditLogger::new());
         let service = DefaultDocumentManagementService::new(
             storage,
-            audit_logger.clone() as Arc<dyn crate::document_management::AuditLogger>,
+            audit_logger.clone() as std::sync::Arc<dyn crate::document_management::AuditLogger>,
         );
 
         let project_id = "proj-1";
@@ -266,11 +266,11 @@ mod tests {
     // non-administrative users after creation.
     #[tokio::test]
     async fn prop_audit_events_logged_with_timestamps() {
-        let storage = Arc::new(MemoryStorage::new());
-        let audit_logger = Arc::new(InMemoryAuditLogger::new());
+        let storage = std::sync::Arc::new(MemoryStorage::new());
+        let audit_logger = std::sync::Arc::new(InMemoryAuditLogger::new());
         let service = DefaultDocumentManagementService::new(
             storage,
-            audit_logger.clone() as Arc<dyn crate::document_management::AuditLogger>,
+            audit_logger.clone() as std::sync::Arc<dyn crate::document_management::AuditLogger>,
         );
 
         // Upload document
@@ -578,7 +578,7 @@ mod tests {
             DefaultGenerationContextProvider, GenerationContextProvider,
         };
 
-        let service = Arc::new(setup_service().await);
+        let service = std::sync::Arc::new(setup_service().await);
         let provider = DefaultGenerationContextProvider::new(service.clone());
 
         // Test with various document counts
@@ -692,7 +692,7 @@ mod tests {
             DefaultGenerationContextProvider, GenerationContextProvider,
         };
 
-        let service = Arc::new(setup_service().await);
+        let service = std::sync::Arc::new(setup_service().await);
         let provider = DefaultGenerationContextProvider::new(service);
 
         // Test with projects that have no documents
@@ -1791,8 +1791,6 @@ mod tests {
 
         verifier.stop_scheduled_checks().await.ok();
     }
-}
-
 
     // Property 8: Fallback Generation
     // **Feature: business-document-collection, Property 8: Fallback Generation**
@@ -1807,7 +1805,7 @@ mod tests {
             DefaultGenerationContextProvider, GenerationContextProvider, ContextQuality,
         };
 
-        let service = Arc::new(setup_service().await);
+        let service = std::sync::Arc::new(setup_service().await);
         let provider = DefaultGenerationContextProvider::new(service);
 
         let project_id = "proj-empty";
@@ -1875,7 +1873,7 @@ mod tests {
             DefaultGenerationContextProvider, GenerationContextProvider, ContextQuality,
         };
 
-        let service = Arc::new(setup_service().await);
+        let service = std::sync::Arc::new(setup_service().await);
         let provider = DefaultGenerationContextProvider::new(service.clone());
 
         let project_id = "proj-partial";
@@ -2080,7 +2078,7 @@ mod tests {
             DefaultGenerationContextProvider, GenerationContextProvider,
         };
 
-        let service = Arc::new(setup_service().await);
+        let service = std::sync::Arc::new(setup_service().await);
         let provider = DefaultGenerationContextProvider::new(service);
 
         // Test multiple projects with varying document availability
@@ -2119,3 +2117,4 @@ mod tests {
             // (All above operations succeeded without errors)
         }
     }
+}

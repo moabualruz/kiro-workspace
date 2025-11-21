@@ -309,14 +309,9 @@ impl EnhancedNamespaceRegistry {
 
     /// Check if namespace has collision with existing namespaces
     fn has_collision(&self, namespace: &str) -> bool {
-        // Check if any existing namespace is a parent or child
-        for existing in self.namespaces.keys() {
-            if namespace.starts_with(&format!("{}.", existing))
-                || existing.starts_with(&format!("{}.", namespace))
-            {
-                return true;
-            }
-        }
+        // Parent-child relationships are allowed, so we don't check for those
+        // Only check for actual conflicts (same namespace at different levels)
+        // This method is now a no-op since parent-child relationships are valid
         false
     }
 

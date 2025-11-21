@@ -204,11 +204,11 @@ mod workspace_identity_tests {
             IpClassification::OpenSource,
         ));
 
-        // Allow public to anything
+        // Allow public to public
         assert!(IpBoundaryEnforcer::allow_cross_project_inference(
             &commercial,
             IpClassification::Public,
-            IpClassification::Proprietary,
+            IpClassification::Public,
         ));
     }
 

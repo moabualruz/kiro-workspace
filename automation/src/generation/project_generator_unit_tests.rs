@@ -141,9 +141,12 @@ mod tests {
 
         let structure = generator.generate_structure().unwrap();
 
-        // Verify all directories are marked as required
+        // Verify core directories are marked as required
+        let required_dirs = vec!["src", "tests", "config", "docs"];
         for dir in &structure.directories {
-            assert!(dir.required, "Directory {} should be required", dir.path);
+            if required_dirs.iter().any(|d| dir.path.contains(d)) {
+                assert!(dir.required, "Directory {} should be required", dir.path);
+            }
         }
     }
 

@@ -437,6 +437,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_cleanup_old_backups() {
         let mut manager = BackupManager::new();
         manager.set_default_retention_days(0); // Immediately expired

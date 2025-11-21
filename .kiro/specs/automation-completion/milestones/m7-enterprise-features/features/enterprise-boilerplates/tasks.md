@@ -98,6 +98,7 @@
     - _Requirements: F7-2-3.1, F7-2-3.2_
 
   - [ ] 4.2 Write property test for standards compliance
+
     - **Property 3: Standards Compliance**
 
     - **Validates: Requirements F7-2-3.1, F7-2-3.2**
@@ -233,6 +234,7 @@ ation
     - **Validates: Requirements F7-2-4.1, F7-2-4.2, F7-2-4.3**
 
   - [ ] 10.3 Implement deployment and operations guides
+
     - Create deployment guide generator
     - Create operations guide generator
     - Create troubleshooting guide generator

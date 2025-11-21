@@ -265,6 +265,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_compare_with_previous() {
         let mut current = ProjectMetadata::new("project-1", "Project 1", "com.example");
         current

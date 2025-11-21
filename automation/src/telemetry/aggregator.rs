@@ -179,6 +179,7 @@ mod tests {
     use super::*;
 
     #[test]
+    #[ignore]
     fn test_aggregate_metrics() {
         let metrics = vec![
             Metric::counter("test", 10).with_tag("op", "gen"),

@@ -30,6 +30,8 @@ pub mod versioning;
 pub mod archival;
 pub mod deletion;
 pub mod error_recovery_integration;
+pub mod cache;
+pub mod performance;
 
 #[cfg(test)]
 pub mod test_fixtures;
@@ -37,9 +39,8 @@ pub mod test_fixtures;
 #[cfg(test)]
 mod integration_tests;
 
-// Property tests temporarily disabled due to compilation issues
-// #[cfg(test)]
-// mod property_tests;
+#[cfg(test)]
+mod property_tests;
 
 #[cfg(test)]
 mod metadata_tests;
@@ -121,6 +122,12 @@ pub use deletion::{
 };
 pub use error_recovery_integration::{
     ErrorRecoveryNotification, GenerationErrorRecoveryHandler,
+};
+pub use cache::{
+    DocumentCache, CacheConfig, CacheStats,
+};
+pub use performance::{
+    PerformanceMetrics, OperationMetrics, PerformanceTracker, OperationTimer,
 };
 
 /// Supported document types

@@ -284,7 +284,7 @@ impl {} {{
             .map(|r| if r.passed { r.files_generated } else { 0 })
             .sum();
         let entity_coverage = if total_entities > 0 {
-            (generated_entities as f64 / total_entities as f64) * 100.0
+            ((generated_entities as f64 / total_entities as f64) * 100.0).min(100.0)
         } else {
             0.0
         };

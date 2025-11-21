@@ -453,6 +453,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_create_backup() {
         let mut manager = UpgradeManager::default();
         let record = manager

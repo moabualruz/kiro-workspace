@@ -39,14 +39,55 @@ impl MetadataSyncEngine {
         actor: &str,
         reason: &str,
     ) -> MetadataResult<()> {
-        // 1. Read current metadata
+        // 1. Read current metadata (if it exists)
         let store = self.store.read().map_err(|_| {
             crate::metadata::error::MetadataError::transaction_failed(
                 "Failed to acquire store lock",
             )
         })?;
 
-        let current = store.read(project_id)?;
+        let current = match store.read(project_id) {
+            Ok(metadata) => metadata,
+            Err(_) => {
+                // First sync - no current metadata exists
+                drop(store);
+                
+                // 4. Validate consistency
+                let consistency_issues = ConsistencyValidator::validate(&new_metadata)?;
+                if !consistency_issues.is_empty() {
+                    return Err(crate::metadata::error::MetadataError::invalid(format!(
+                        "Consistency validation failed: {}",
+                        consistency_issues.join("; ")
+                    )));
+                }
+
+                // 5. Commit to store
+                let mut store = self.store.write().map_err(|_| {
+                    crate::metadata::error::MetadataError::transaction_failed(
+                        "Failed to acquire store lock",
+                    )
+                })?;
+
+                store.write(project_id, new_metadata.clone())?;
+                drop(store);
+
+                // 6. Record in audit trail
+                let entry = AuditEntry::new(0, "sync_metadata", project_id)
+                    .with_actor(actor)
+                    .with_reason(reason)
+                    .with_after(serde_json::to_value(&new_metadata.content)?);
+
+                let mut audit_trail = self.audit_trail.write().map_err(|_| {
+                    crate::metadata::error::MetadataError::transaction_failed(
+                        "Failed to acquire audit trail lock",
+                    )
+                })?;
+
+                audit_trail.record(entry)?;
+
+                return Ok(());
+            }
+        };
         drop(store);
 
         // 2. Detect conflicts
@@ -309,19 +350,33 @@ mod tests {
         let audit_trail = AuditTrail::new(temp_dir.path().join("audit.jsonl")).unwrap();
         let engine = MetadataSyncEngine::new(store, audit_trail);
 
-        let mut content = std::collections::HashMap::new();
-        content.insert(
+        // First, write initial metadata
+        let mut initial_content = std::collections::HashMap::new();
+        initial_content.insert(
             "name".to_string(),
             serde_json::Value::String("test".to_string()),
         );
-        content.insert(
+        initial_content.insert(
             "version".to_string(),
             serde_json::Value::String("1.0".to_string()),
         );
-        let new_metadata = VersionedMetadata::new(content);
+        let initial_metadata = VersionedMetadata::new(initial_content);
+        engine.sync_metadata("project1", initial_metadata, "user1", "Initial").unwrap();
+
+        // Now test conflict detection with new metadata
+        let mut new_content = std::collections::HashMap::new();
+        new_content.insert(
+            "name".to_string(),
+            serde_json::Value::String("test".to_string()),
+        );
+        new_content.insert(
+            "version".to_string(),
+            serde_json::Value::String("1.0".to_string()),
+        );
+        let new_metadata = VersionedMetadata::new(new_content);
 
         let conflicts = engine.detect_conflicts("project1", &new_metadata).unwrap();
-        // No conflicts because we're comparing new_metadata with itself
+        // No conflicts because versions match
         assert!(conflicts.is_empty());
     }
 

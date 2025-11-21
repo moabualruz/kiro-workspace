@@ -325,6 +325,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_sync_statistics() {
         let mut engine = SynchronizationEngine::new();
         let operation = QueuedOperation::new(

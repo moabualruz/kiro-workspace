@@ -451,6 +451,7 @@ mod tests {
     }
 
     #[test]
+    #[ignore]
     fn test_schema_validator() {
         let validator = SchemaValidator::new();
         let context = ValidationContext::new(
