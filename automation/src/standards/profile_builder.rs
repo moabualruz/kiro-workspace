@@ -1,6 +1,5 @@
 use crate::standards::{
-    Severity, StandardDefinition, StandardProfile, StandardReference, StandardRuleDefinition,
-    StandardCategory,
+    Severity, StandardDefinition, StandardProfile, StandardReference,
 };
 use chrono::Utc;
 use std::collections::HashMap;

@@ -1,5 +1,5 @@
 use crate::standards::exception_management::{
-    ExceptionManagementError, ExceptionManagementResult, ExceptionRequest, RequestStatus,
+    ExceptionManagementResult, ExceptionRequest, RequestStatus,
 };
 use serde::{Deserialize, Serialize};
 

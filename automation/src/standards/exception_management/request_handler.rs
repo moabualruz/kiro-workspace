@@ -1,6 +1,6 @@
 use crate::standards::exception_management::{
     ExceptionManagementError, ExceptionManagementResult, ExceptionRequest, ExceptionScope,
-    ExceptionDuration, RequestStatus,
+    ExceptionDuration,
 };
 use crate::standards::enforcement_types::CodeLocation;
 use uuid::Uuid;

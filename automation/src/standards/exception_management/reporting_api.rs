@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
 use crate::standards::exception_management::{
-    DateRange, ExceptionReporter, ReportQuery,
+    ExceptionReporter, ReportQuery,
 };
 
 use super::api::{ErrorResponse, ExceptionManagementState};

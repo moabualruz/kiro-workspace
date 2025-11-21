@@ -3,7 +3,7 @@
 //! This module provides functionality to export compliance reports in multiple formats
 //! (CSV, JSON, PDF) with support for filtering and metadata inclusion.
 
-use crate::standards::{ComplianceExportFormat, ComplianceReport, ProjectCompliance};
+use crate::standards::{ComplianceExportFormat, ComplianceReport};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::error::Error;

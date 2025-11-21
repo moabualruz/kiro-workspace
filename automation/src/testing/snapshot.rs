@@ -1,5 +1,4 @@
-//!
-6/,L;OK/K KKEYT//! Snapshot testing API
+//! Snapshot testing API
 //! This module provides ergonomic macros and utilities for snapshot testing.
 //! It re-exports `insta` functionality and adds custom helpers for CLI testing.
 

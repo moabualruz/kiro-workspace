@@ -4,11 +4,10 @@
 //! Retrieves documents from project metadata and formats them for use by the generation system.
 
 use crate::document_management::{
-    DocumentContent, DocumentManagementService, DocumentMetadata, DocumentResult, DocumentError,
+    DocumentManagementService, DocumentMetadata, DocumentResult,
 };
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 
 /// Document context for generation
 #[derive(Debug, Clone, Serialize, Deserialize)]

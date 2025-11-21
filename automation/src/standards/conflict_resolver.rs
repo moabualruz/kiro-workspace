@@ -1,4 +1,4 @@
-use crate::standards::{StandardDefinition, StandardRuleDefinition};
+use crate::standards::StandardDefinition;
 use thiserror::Error;
 
 /// Errors that can occur during conflict resolution

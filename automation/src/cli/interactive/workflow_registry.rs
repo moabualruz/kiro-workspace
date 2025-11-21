@@ -4,7 +4,6 @@
 //! Provides centralized access to all available interactive workflows.
 
 use super::command_wrapper::InteractiveCommand;
-use super::models::InputPrompt;
 use super::orchestrator::WorkflowStep;
 use std::collections::HashMap;
 

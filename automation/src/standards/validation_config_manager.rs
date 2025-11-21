@@ -1,6 +1,4 @@
-use crate::standards::configuration::{StandardDefinition, StandardRuleDefinition, Severity};
-use crate::standards::config_parser::ConfigurationParser;
-use crate::standards::schema_validator::StandardSchemaValidator;
+use crate::standards::configuration::Severity;
 use anyhow::{anyhow, Result};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;

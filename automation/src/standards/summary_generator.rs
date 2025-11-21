@@ -1,7 +1,6 @@
 use crate::standards::enforcement_types::{StandardViolation, ViolationSeverity};
 use crate::standards::organization::{
-    DefaultViolationOrganizer, ViolationOrganizer, ViolationStatistics, ViolationsByFile,
-    ViolationsBySeverity, ViolationsByStandard,
+    DefaultViolationOrganizer, ViolationStatistics,
 };
 use std::collections::HashMap;
 

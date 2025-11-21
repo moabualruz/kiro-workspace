@@ -221,5 +221,4 @@ mod tests {
     }
 }
 
-// Re-export InputPrompt for use in tests
-use super::models::InputPrompt;
+

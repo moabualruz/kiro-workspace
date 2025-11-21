@@ -1,4 +1,4 @@
-use crate::standards::enforcement_types::{StandardViolation, ViolationSeverity};
+use crate::standards::enforcement_types::StandardViolation;
 use std::collections::HashMap;
 
 /// Trait for generating remediation suggestions for violations

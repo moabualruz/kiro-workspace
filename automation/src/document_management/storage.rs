@@ -1,6 +1,6 @@
 //! Document Storage Interface and Implementations
 
-use crate::document_management::{DocumentContent, DocumentError, DocumentMetadata, DocumentResult};
+use crate::document_management::{DocumentError, DocumentResult};
 use async_trait::async_trait;
 use std::path::PathBuf;
 use tokio::fs;

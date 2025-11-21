@@ -1,7 +1,7 @@
 use super::config_parser::ConfigurationParser;
 use super::configuration::StandardDefinition;
 use super::errors::{StandardsEnforcementError, StandardsEnforcementResult};
-use super::registry::{InMemoryStandardsRegistry, StandardsRegistry};
+use super::registry::InMemoryStandardsRegistry;
 use std::path::{Path, PathBuf};
 
 /// Loads standards from YAML configuration files

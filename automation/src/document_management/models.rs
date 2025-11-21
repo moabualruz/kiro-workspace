@@ -1,6 +1,5 @@
 //! Document Management Data Models
 
-use crate::core::workspace::WorkspaceIdentity;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use uuid::Uuid;

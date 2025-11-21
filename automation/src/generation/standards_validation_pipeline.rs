@@ -7,9 +7,9 @@
 use crate::generation::{GeneratedFile, GenerationError, GenerationResult};
 use crate::standards::{
     GenerationBlocker, GenerationBlockerConfig, StandardsValidator, ValidationResult,
-    ViolationSeverity, StandardDefinition, StandardRuleDefinition, StandardViolation,
+    ViolationSeverity, StandardDefinition, StandardViolation, StandardRuleDefinition,
+    StandardsEnforcementResult,
 };
-use crate::standards::errors::StandardsEnforcementResult;
 use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::Arc;

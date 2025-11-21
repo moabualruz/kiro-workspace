@@ -1,12 +1,11 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use std::collections::HashMap;
 use std::sync::Arc;
 use tokio::sync::RwLock;
 use uuid::Uuid;
 
 use crate::standards::enforcement_types::CodeLocation;
-use super::errors::{ExceptionManagementError, ExceptionManagementResult};
+use super::errors::ExceptionManagementResult;
 
 /// Type of audit event
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]

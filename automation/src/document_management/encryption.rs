@@ -2,7 +2,7 @@
 
 use crate::document_management::{DocumentError, DocumentResult};
 use aes_gcm::{
-    aead::{Aead, KeyInit, Payload},
+    aead::{Aead, KeyInit},
     Aes256Gcm, Nonce,
 };
 use async_trait::async_trait;

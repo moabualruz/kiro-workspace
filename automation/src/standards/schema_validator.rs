@@ -1,5 +1,5 @@
 use crate::standards::configuration::{
-    StandardDefinition, StandardProfile, StandardRuleDefinition, StandardCategory, Severity,
+    StandardDefinition, StandardProfile, StandardRuleDefinition,
 };
 use anyhow::{anyhow, Result};
 use regex::Regex;

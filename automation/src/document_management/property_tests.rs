@@ -736,4 +736,426 @@ mod tests {
             );
         }
     }
+
+    // Property 4: Document Validation - Large Files
+    // **Feature: business-document-collection, Property 4: Document Validation**
+    // **Validates: Requirements F7-1-1.3, F7-1-1.4**
+    //
+    // For any large file upload, the system should handle it gracefully with streaming
+    // and progress tracking, and reject files that exceed the maximum size limit.
+    #[tokio::test]
+    async fn prop_large_file_handling() {
+        use crate::document_management::LargeFileHandler;
+
+        let handler = LargeFileHandler::new()
+            .with_max_file_size(10 * 1024 * 1024); // 10MB
+
+        // Test various file sizes
+        let test_sizes = vec![
+            1024,                    // 1KB
+            1024 * 1024,             // 1MB
+            5 * 1024 * 1024,         // 5MB
+            10 * 1024 * 1024,        // 10MB (max)
+        ];
+
+        for size in test_sizes {
+            // Property: Valid file sizes should be accepted
+            assert!(
+                handler.validate_file_size(size).is_ok(),
+                "File size {} should be valid",
+                size
+            );
+
+            // Property: Session should be created successfully
+            let session = handler
+                .create_session("doc-1", size)
+                .await
+                .expect("Session creation should succeed");
+
+            assert_eq!(session.total_size, size);
+            assert_eq!(session.bytes_uploaded, 0);
+            assert!(!session.is_complete());
+            assert_eq!(session.remaining_bytes(), size);
+        }
+
+        // Property: Files exceeding max size should be rejected
+        let oversized = 11 * 1024 * 1024; // 11MB
+        assert!(
+            handler.validate_file_size(oversized).is_err(),
+            "File size {} should be rejected",
+            oversized
+        );
+
+        // Property: Empty files should be rejected
+        assert!(
+            handler.validate_file_size(0).is_err(),
+            "Empty file should be rejected"
+        );
+    }
+
+    // Property 4: Document Validation - Upload Resumption
+    // **Feature: business-document-collection, Property 4: Document Validation**
+    // **Validates: Requirements F7-1-1.3, F7-1-1.4**
+    //
+    // For any upload session, chunks can be uploaded incrementally and the session
+    // should track progress accurately.
+    #[tokio::test]
+    async fn prop_upload_session_progress_tracking() {
+        use crate::document_management::LargeFileHandler;
+
+        let handler = LargeFileHandler::new();
+        let total_size = 10 * 1024 * 1024; // 10MB
+
+        // Create session
+        let session = handler
+            .create_session("doc-1", total_size)
+            .await
+            .expect("Session creation should succeed");
+
+        let session_id = session.session_id.clone();
+
+        // Simulate uploading chunks
+        let chunk_size = 1024 * 1024; // 1MB chunks
+        let num_chunks = (total_size / chunk_size) as u64;
+
+        for chunk_idx in 0..num_chunks {
+            // Property: Each chunk should be added successfully
+            handler
+                .add_chunk(
+                    &session_id,
+                    chunk_idx,
+                    format!("checksum-{}", chunk_idx),
+                    chunk_size,
+                )
+                .await
+                .expect("Chunk addition should succeed");
+
+            // Property: Session should track progress
+            let updated_session = handler
+                .get_session(&session_id)
+                .await
+                .expect("Session retrieval should succeed");
+
+            let expected_uploaded = (chunk_idx + 1) * chunk_size;
+            assert_eq!(
+                updated_session.bytes_uploaded,
+                expected_uploaded,
+                "Bytes uploaded should match sum of chunks"
+            );
+
+            // Property: Remaining bytes should decrease
+            assert_eq!(
+                updated_session.remaining_bytes(),
+                total_size - expected_uploaded,
+                "Remaining bytes should decrease with each chunk"
+            );
+
+            // Property: Session should not be complete until all chunks uploaded
+            if expected_uploaded < total_size {
+                assert!(
+                    !updated_session.is_complete(),
+                    "Session should not be complete until all chunks uploaded"
+                );
+            }
+        }
+
+        // Property: Session should be complete after all chunks
+        let final_session = handler
+            .get_session(&session_id)
+            .await
+            .expect("Session retrieval should succeed");
+
+        assert!(
+            final_session.is_complete(),
+            "Session should be complete after all chunks uploaded"
+        );
+
+        // Property: Complete session should be removable
+        let completed = handler
+            .complete_session(&session_id)
+            .await
+            .expect("Session completion should succeed");
+
+        assert!(completed.is_complete());
+
+        // Property: Completed session should not be retrievable
+        let result = handler.get_session(&session_id).await;
+        assert!(result.is_err(), "Completed session should not be retrievable");
+    }
+
+    // Property: Concurrent Operation Locking
+    // **Feature: business-document-collection, Property 4: Document Validation**
+    // **Validates: Requirements F7-1-1.3, F7-1-1.4**
+    //
+    // For any document, concurrent write operations should be prevented through locking,
+    // while multiple read operations should be allowed.
+    #[tokio::test]
+    async fn prop_concurrent_operation_locking() {
+        use crate::document_management::{ConcurrentOperationHandler, LockType};
+
+        let handler = ConcurrentOperationHandler::new();
+
+        // Property: Write lock should prevent other write locks
+        let lock1 = handler
+            .acquire_lock("doc-1", LockType::Write, "user-1")
+            .await
+            .expect("First write lock should succeed");
+
+        assert_eq!(lock1.lock_type, LockType::Write);
+
+        let result = handler
+            .acquire_lock("doc-1", LockType::Write, "user-2")
+            .await;
+
+        assert!(
+            result.is_err(),
+            "Second write lock should be rejected"
+        );
+
+        // Property: Write lock should prevent read locks
+        let result = handler
+            .acquire_lock("doc-1", LockType::Read, "user-3")
+            .await;
+
+        assert!(
+            result.is_err(),
+            "Read lock should be rejected when write lock exists"
+        );
+
+        // Property: Releasing lock should allow new locks
+        handler
+            .release_lock("doc-1", "user-1")
+            .await
+            .expect("Lock release should succeed");
+
+        let lock2 = handler
+            .acquire_lock("doc-1", LockType::Write, "user-2")
+            .await
+            .expect("Write lock should succeed after release");
+
+        assert_eq!(lock2.lock_type, LockType::Write);
+
+        // Property: Multiple read locks should be allowed
+        handler
+            .release_lock("doc-1", "user-2")
+            .await
+            .expect("Lock release should succeed");
+
+        let read_lock1 = handler
+            .acquire_lock("doc-1", LockType::Read, "user-1")
+            .await
+            .expect("First read lock should succeed");
+
+        let read_lock2 = handler
+            .acquire_lock("doc-1", LockType::Read, "user-2")
+            .await
+            .expect("Second read lock should succeed");
+
+        assert_eq!(read_lock1.lock_type, LockType::Read);
+        assert_eq!(read_lock2.lock_type, LockType::Read);
+    }
+
+    // Property: Transaction State Management
+    // **Feature: business-document-collection, Property 4: Document Validation**
+    // **Validates: Requirements F7-1-1.3, F7-1-1.4**
+    //
+    // For any transaction, state transitions should be valid and transactions should
+    // track their lifecycle accurately.
+    #[tokio::test]
+    async fn prop_transaction_state_management() {
+        use crate::document_management::{ConcurrentOperationHandler, TransactionState};
+
+        let handler = ConcurrentOperationHandler::new();
+
+        // Create transaction
+        let mut tx = handler
+            .start_transaction("doc-1")
+            .await
+            .expect("Transaction creation should succeed");
+
+        // Property: Initial state should be Started
+        assert_eq!(tx.state, TransactionState::Started);
+
+        // Property: State transitions should be valid
+        tx.mark_in_progress();
+        assert_eq!(tx.state, TransactionState::InProgress);
+
+        tx.mark_committed();
+        assert_eq!(tx.state, TransactionState::Committed);
+
+        // Property: Completed transaction should have duration
+        let duration = tx.duration_seconds();
+        assert!(duration >= 0.0, "Transaction duration should be non-negative");
+
+        // Property: Rollback should work from InProgress state
+        let mut tx2 = handler
+            .start_transaction("doc-2")
+            .await
+            .expect("Transaction creation should succeed");
+
+        tx2.mark_in_progress();
+        tx2.mark_rolled_back();
+        assert_eq!(tx2.state, TransactionState::RolledBack);
+    }
+
+    // Property: Storage Failure Recovery
+    // **Feature: business-document-collection, Property 4: Document Validation**
+    // **Validates: Requirements F7-1-1.3, F7-1-1.4**
+    //
+    // For any storage failure, the system should record the failure, support retries
+    // with exponential backoff, and provide fallback options.
+    #[tokio::test]
+    async fn prop_storage_failure_recovery() {
+        use crate::document_management::{FailureRecoveryHandler, RetryStrategy};
+
+        let strategy = RetryStrategy::new()
+            .with_max_attempts(3)
+            .with_initial_backoff(10)
+            .with_max_backoff(100);
+
+        let handler = FailureRecoveryHandler::new()
+            .with_retry_strategy(strategy);
+
+        // Property: Failure should be recorded
+        let failure = handler
+            .record_failure("doc-1", "Connection timeout")
+            .await
+            .expect("Failure recording should succeed");
+
+        assert_eq!(failure.retry_attempts, 0);
+        assert_eq!(failure.document_id, "doc-1");
+
+        // Property: Should retry while attempts remain
+        assert!(handler.should_retry(&failure));
+
+        // Property: Backoff should increase exponentially
+        let backoff1 = handler.get_next_backoff(&failure);
+
+        handler
+            .record_retry_attempt(&failure.failure_id, "Still failing")
+            .await
+            .expect("Retry recording should succeed");
+
+        let updated_failure = handler
+            .get_failure(&failure.failure_id)
+            .await
+            .expect("Failure retrieval should succeed");
+
+        let backoff2 = handler.get_next_backoff(&updated_failure);
+
+        assert!(
+            backoff2 > backoff1,
+            "Backoff should increase exponentially"
+        );
+
+        // Property: Should stop retrying after max attempts
+        for _ in 0..3 {
+            handler
+                .record_retry_attempt(&updated_failure.failure_id, "Still failing")
+                .await
+                .ok();
+        }
+
+        let exhausted_failure = handler
+            .get_failure(&failure.failure_id)
+            .await
+            .expect("Failure retrieval should succeed");
+
+        assert!(
+            !handler.should_retry(&exhausted_failure),
+            "Should not retry after max attempts"
+        );
+
+        // Property: Fallback storages should be available
+        let fallbacks = handler.get_fallback_storages();
+        assert!(
+            !fallbacks.is_empty(),
+            "Fallback storages should be available"
+        );
+
+        // Property: Failure should be recoverable
+        handler
+            .mark_recovered(&failure.failure_id)
+            .await
+            .expect("Mark recovered should succeed");
+
+        let result = handler.get_failure(&failure.failure_id).await;
+        assert!(result.is_err(), "Recovered failure should not be retrievable");
+    }
+
+    // Property: Retry Executor
+    // **Feature: business-document-collection, Property 4: Document Validation**
+    // **Validates: Requirements F7-1-1.3, F7-1-1.4**
+    //
+    // For any operation with retries, the executor should retry on failure and
+    // eventually succeed or exhaust retries.
+    #[tokio::test]
+    async fn prop_retry_executor() {
+        use crate::document_management::{RetryExecutor, RetryStrategy};
+        use std::sync::Arc;
+        use tokio::sync::Mutex;
+
+        let strategy = RetryStrategy::new()
+            .with_max_attempts(3)
+            .with_initial_backoff(1)
+            .with_max_backoff(10);
+
+        let executor = RetryExecutor::new(strategy);
+
+        // Property: Should succeed on first attempt
+        let attempts = Arc::new(Mutex::new(0));
+        let attempts_clone = attempts.clone();
+        let result = executor
+            .execute_with_retry(|| {
+                let attempts = attempts_clone.clone();
+                async move {
+                    let mut a = attempts.lock().await;
+                    *a += 1;
+                    Ok::<_, crate::document_management::DocumentError>("success")
+                }
+            })
+            .await;
+
+        assert!(result.is_ok());
+        assert_eq!(*attempts.lock().await, 1, "Should succeed on first attempt");
+
+        // Property: Should retry on failure and eventually succeed
+        let attempts = Arc::new(Mutex::new(0));
+        let attempts_clone = attempts.clone();
+        let result = executor
+            .execute_with_retry(|| {
+                let attempts = attempts_clone.clone();
+                async move {
+                    let mut a = attempts.lock().await;
+                    *a += 1;
+                    let current = *a;
+                    if current < 3 {
+                        Err(crate::document_management::DocumentError::storage_error("Temporary failure"))
+                    } else {
+                        Ok::<_, crate::document_management::DocumentError>("success")
+                    }
+                }
+            })
+            .await;
+
+        assert!(result.is_ok());
+        assert_eq!(*attempts.lock().await, 3, "Should retry until success");
+
+        // Property: Should fail after max attempts
+        let attempts = Arc::new(Mutex::new(0));
+        let attempts_clone = attempts.clone();
+        let result = executor
+            .execute_with_retry(|| {
+                let attempts = attempts_clone.clone();
+                async move {
+                    let mut a = attempts.lock().await;
+                    *a += 1;
+                    Err::<String, _>(crate::document_management::DocumentError::storage_error("Persistent failure"))
+                }
+            })
+            .await;
+
+        assert!(result.is_err());
+        assert_eq!(*attempts.lock().await, 3, "Should exhaust max attempts");
+    }
 }

@@ -22,6 +22,9 @@ pub mod audit_security;
 pub mod metrics;
 pub mod logging;
 pub mod health;
+pub mod large_file_handler;
+pub mod concurrent_handler;
+pub mod failure_recovery;
 
 #[cfg(test)]
 pub mod test_fixtures;
@@ -84,6 +87,15 @@ pub use health::{
     HealthStatus, ComponentHealth, SystemHealth, HealthCheckProvider,
     HealthAlert, AlertSeverity, HealthAlertHandler, InMemoryHealthAlertHandler,
     MockHealthCheckProvider,
+};
+pub use large_file_handler::{
+    LargeFileHandler, UploadProgress, UploadSession,
+};
+pub use concurrent_handler::{
+    ConcurrentOperationHandler, DocumentLock, LockType, DocumentTransaction, TransactionState,
+};
+pub use failure_recovery::{
+    FailureRecoveryHandler, RetryStrategy, StorageFailure, FallbackStorage, RetryExecutor,
 };
 
 /// Supported document types

@@ -9,10 +9,9 @@ use crate::generation::{
     ValidationError, ValidationResults, ValidationWarning,
 };
 use crate::standards::{
-    GenerationBlockerConfig, StandardsValidator, StandardDefinition, StandardRuleDefinition,
-    StandardViolation, ValidationResult,
+    GenerationBlockerConfig, StandardsValidator, StandardDefinition, StandardViolation,
+    StandardRuleDefinition, StandardsEnforcementResult,
 };
-use crate::standards::errors::StandardsEnforcementResult;
 use std::collections::HashMap;
 use std::sync::Arc;
 

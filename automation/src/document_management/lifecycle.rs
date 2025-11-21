@@ -1,7 +1,7 @@
 //! Document Lifecycle Management
 
 use crate::document_management::{
-    AuditLogger, DocumentError, DocumentManagementService, DocumentMetadata, DocumentResult,
+    AuditLogger, DocumentManagementService, DocumentMetadata, DocumentResult,
     ProjectMetadataManager,
 };
 use async_trait::async_trait;

@@ -7,10 +7,7 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::standards::exception_management::{
-    ExceptionApprovalWorkflow, InMemoryExceptionRegistry,
-    InMemoryExceptionRequestRepository,
-};
+use crate::standards::exception_management::ExceptionApprovalWorkflow;
 use crate::standards::exception_management::repository::ExceptionRequestRepository;
 use crate::standards::exception_management::registry::ExceptionRegistry;
 
