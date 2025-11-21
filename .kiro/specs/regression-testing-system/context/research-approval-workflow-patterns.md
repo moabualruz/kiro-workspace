@@ -14,6 +14,7 @@ This research document explores approval workflow patterns for snapshot testing 
 ### Requirement 6: Explicit Approval Workflow
 
 **Acceptance Criteria**:
+
 1. THE System SHALL provide a command to review pending snapshot changes
 2. THE System SHALL display diffs for each changed snapshot
 3. THE System SHALL allow approving individual snapshots
@@ -24,6 +25,7 @@ This research document explores approval workflow patterns for snapshot testing 
 ### Requirement 22: Snapshot Review Tool
 
 **Acceptance Criteria**:
+
 1. THE System SHALL provide a command to launch interactive review
 2. THE Review Tool SHALL display diffs for each changed snapshot
 3. THE Review Tool SHALL allow accepting or rejecting each snapshot
@@ -431,11 +433,11 @@ pub mod snapshot {
 
 ## Sources
 
-1. **insta Crate Documentation**: https://insta.rs/
-2. **insta GitHub Repository**: https://github.com/mitsuhiko/insta
-3. **Rust Testing Best Practices**: https://doc.rust-lang.org/book/ch11-00-testing.html
-4. **Jest Snapshot Testing**: https://jestjs.io/docs/snapshot-testing
-5. **Vitest Snapshot Testing**: https://vitest.dev/guide/snapshot.html
+1. **insta Crate Documentation**: <https://insta.rs/>
+2. **insta GitHub Repository**: <https://github.com/mitsuhiko/insta>
+3. **Rust Testing Best Practices**: <https://doc.rust-lang.org/book/ch11-00-testing.html>
+4. **Jest Snapshot Testing**: <https://jestjs.io/docs/snapshot-testing>
+5. **Vitest Snapshot Testing**: <https://vitest.dev/guide/snapshot.html>
 
 ## Key Takeaways
 

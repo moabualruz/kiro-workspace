@@ -5,6 +5,7 @@
 Feature F1 tasks for extracting test code from source files.
 
 ## Exit Criteria
+
 - [ ] All 27,000+ lines of test code extracted
 - [ ] Test directory structure created
 - [ ] All tests passing (`cargo test --all` exit code 0)
@@ -13,6 +14,7 @@ Feature F1 tasks for extracting test code from source files.
 ## Tasks
 
 ### F1.1: Scan and Identify Test Code (5 hours)
+
 - [ ] Scan all 398 source files for test modules
 - [ ] Identify inline tests with `#[cfg(test)]`
 - [ ] Classify test types (unit, integration, property-based)
@@ -20,6 +22,7 @@ Feature F1 tasks for extracting test code from source files.
 - [ ] Create inventory of test code
 
 ### F1.2: Design Test Directory Structure (5 hours)
+
 - [ ] Create `tests/` directory
 - [ ] Design subdirectory hierarchy
 - [ ] Plan test file organization
@@ -27,6 +30,7 @@ Feature F1 tasks for extracting test code from source files.
 - [ ] Document structure rationale
 
 ### F1.3: Extract and Migrate Test Code (15 hours)
+
 - [ ] Create target directory structure
 - [ ] Extract test modules from source files
 - [ ] Create standalone test files
@@ -34,6 +38,7 @@ Feature F1 tasks for extracting test code from source files.
 - [ ] Verify file organization
 
 ### F1.4: Validate and Verify Extraction (5 hours)
+
 - [ ] Run full test suite (`cargo test --all`)
 - [ ] Compare test counts before/after
 - [ ] Verify test output matches

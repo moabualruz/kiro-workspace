@@ -1,6 +1,7 @@
 # Requirements: M1.F2 - Directory Reorganization
 
 ## Parent Requirements
+
 - **Milestone**: M1 (Project Restructuring & Test Extraction)
 - **Feature**: F2 (Directory Reorganization)
 

@@ -1,6 +1,7 @@
 # Requirements: Milestone 3 - Deep Architectural Redesign
 
 ## Parent Requirements
+
 - **Project Requirement**: P-3.1 (Deep Architectural Redesign)
 - **Milestone**: M3 (Deep Architectural Redesign)
 

@@ -7,24 +7,28 @@ Feature F26 creates distribution packages and verifies reproducibility.
 ## Architecture
 
 ### Distribution Directory
+
 - Directory structure
 - File organization
 - Metadata storage
 - Verification setup
 
 ### Package Generation
+
 - Archive creation
 - Platform-specific packaging
 - Compression configuration
 - Artifact collection
 
 ### Checksum Creation
+
 - Hash calculation
 - Checksum generation
 - Verification setup
 - Documentation
 
 ### Reproducibility Verification
+
 - Build repetition
 - Output comparison
 - Consistency verification

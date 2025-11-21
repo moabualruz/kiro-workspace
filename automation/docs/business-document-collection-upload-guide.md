@@ -51,18 +51,21 @@
 **Purpose**: Capture project requirements and specifications
 
 **Examples**:
+
 - requirements.md
 - user-stories.txt
 - acceptance-criteria.md
 - business-rules.json
 
 **Best Practices**:
+
 - Use clear, structured format
 - Include acceptance criteria
 - Specify constraints and assumptions
 - Include examples
 
 **Example Content**:
+
 ```markdown
 # Project Requirements
 
@@ -82,18 +85,21 @@
 **Purpose**: Provide visual representations of architecture and design
 
 **Examples**:
+
 - architecture.png
 - system-design.svg
 - database-schema.png
 - workflow-diagram.svg
 
 **Best Practices**:
+
 - Use clear, readable diagrams
 - Include labels and legends
 - Use consistent styling
 - Provide high resolution
 
 **Supported Diagram Types**:
+
 - Architecture diagrams
 - System design diagrams
 - Database schemas
@@ -106,18 +112,21 @@
 **Purpose**: Define technical specifications and interfaces
 
 **Examples**:
+
 - api-specification.json
 - openapi.yaml
 - data-model.json
 - system-spec.md
 
 **Best Practices**:
+
 - Use structured format (JSON, YAML)
 - Include all endpoints/operations
 - Specify request/response formats
 - Document error codes
 
 **Example Content**:
+
 ```json
 {
   "openapi": "3.0.0",
@@ -145,18 +154,21 @@
 **Purpose**: Provide reference implementations and examples
 
 **Examples**:
+
 - sample-controller.ts
 - example-service.py
 - reference-implementation.java
 - code-examples.md
 
 **Best Practices**:
+
 - Include complete, working examples
 - Add comments explaining code
 - Show best practices
 - Include error handling
 
 **Example Content**:
+
 ```typescript
 // Example User Controller
 export class UserController {
@@ -178,18 +190,21 @@ export class UserController {
 **Purpose**: Document design patterns and best practices
 
 **Examples**:
+
 - design-patterns.md
 - coding-guidelines.md
 - architecture-patterns.md
 - best-practices.txt
 
 **Best Practices**:
+
 - Document patterns clearly
 - Include examples
 - Explain when to use
 - Provide rationale
 
 **Example Content**:
+
 ```markdown
 # Design Patterns
 
@@ -211,6 +226,7 @@ export class UserController {
 ### Step-by-Step Upload
 
 1. **Navigate to Documents**
+
    ```
    Project → Documents → Upload Document
    ```
@@ -259,6 +275,7 @@ The system validates documents during upload:
 ### Naming Conventions
 
 **Good Names**:
+
 - requirements-v2.md
 - api-specification-2024.json
 - architecture-diagram.svg
@@ -266,6 +283,7 @@ The system validates documents during upload:
 - design-patterns-guide.md
 
 **Poor Names**:
+
 - document.pdf
 - file1.txt
 - spec.json
@@ -302,12 +320,14 @@ Project Documents
 ### Version Management
 
 **Versioning Strategy**:
+
 - Include version in filename: `requirements-v2.md`
 - Update version when content changes
 - Keep previous versions for reference
 - Document changes in description
 
 **Version Naming**:
+
 - v1, v2, v3 for major versions
 - v1.1, v1.2 for minor versions
 - Include date if helpful: `requirements-2024-11-21.md`
@@ -397,6 +417,7 @@ Project Documents
 **Problem**: "File too large" error
 
 **Solution**:
+
 - Check file size (max 50 MB)
 - Reduce file size if needed
 - Split large documents
@@ -407,6 +428,7 @@ Project Documents
 **Problem**: "Unsupported format" error
 
 **Solution**:
+
 - Check file extension
 - Convert to supported format
 - Supported: PDF, MD, JSON, YAML, PNG, SVG, TXT
@@ -417,6 +439,7 @@ Project Documents
 **Problem**: "Empty file" error
 
 **Solution**:
+
 - Verify file has content
 - Check file is not corrupted
 - Ensure file saved properly
@@ -427,6 +450,7 @@ Project Documents
 **Problem**: Upload fails or times out
 
 **Solution**:
+
 - Check internet connection
 - Try smaller file
 - Try different file format
@@ -440,6 +464,7 @@ Project Documents
 **Problem**: Uploaded document doesn't appear in list
 
 **Solution**:
+
 - Refresh page
 - Check correct project
 - Verify upload completed
@@ -451,6 +476,7 @@ Project Documents
 **Problem**: Document not included in generation
 
 **Solution**:
+
 - Verify document uploaded
 - Check document format
 - Review generation report
@@ -462,6 +488,7 @@ Project Documents
 **Problem**: Cannot delete document
 
 **Solution**:
+
 - Check permissions
 - Verify document exists
 - Try refreshing page
@@ -474,6 +501,7 @@ Project Documents
 **Scenario**: Upload project requirements
 
 **Steps**:
+
 1. Create requirements.md file
 2. Navigate to Documents
 3. Click "Upload Document"
@@ -484,6 +512,7 @@ Project Documents
 8. Verify document appears
 
 **File Content**:
+
 ```markdown
 # Project Requirements
 
@@ -503,6 +532,7 @@ Project Documents
 **Scenario**: Upload OpenAPI specification
 
 **Steps**:
+
 1. Create api-spec.json file
 2. Navigate to Documents
 3. Click "Upload Document"
@@ -513,6 +543,7 @@ Project Documents
 8. Verify document appears
 
 **File Content**:
+
 ```json
 {
   "openapi": "3.0.0",
@@ -540,6 +571,7 @@ Project Documents
 **Scenario**: Upload system architecture diagram
 
 **Steps**:
+
 1. Create architecture.svg file
 2. Navigate to Documents
 3. Click "Upload Document"

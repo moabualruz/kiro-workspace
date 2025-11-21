@@ -9,6 +9,7 @@ The Workspace Tools CLI now includes full MCP (Model Context Protocol) support, 
 ### 1. MCP Server Module
 
 **Files Created:**
+
 - `src/mcp/mod.rs` - Module exports
 - `src/mcp/server.rs` - HTTP server implementation with Axum
 - `src/mcp/tools.rs` - Tool execution handlers
@@ -16,6 +17,7 @@ The Workspace Tools CLI now includes full MCP (Model Context Protocol) support, 
 ### 2. Dependencies Added
 
 Added to `Cargo.toml`:
+
 - `tokio` - Async runtime for server
 - `axum` - Web framework for HTTP API
 - `tower` - Middleware support
@@ -28,10 +30,12 @@ Added to `Cargo.toml`:
 Starts an MCP server that exposes all tools via HTTP API.
 
 **Options:**
+
 - `--port, -p`: Port to listen on (default: 3000)
 - `--host`: Host to bind to (default: 127.0.0.1)
 
 **Usage:**
+
 ```bash
 # Start with defaults
 wst mcp
@@ -46,17 +50,21 @@ wst mcp --host 0.0.0.0 --port 3000
 ### 4. API Endpoints
 
 #### GET /
+
 Server information and capabilities
 
 #### GET /tools/list
+
 List all available tools with JSON schemas
 
 #### POST /tools/call
+
 Execute a tool with JSON parameters
 
 ### 5. Exposed Tools
 
 **Core Commands (5):**
+
 1. `scaffold` - Scaffold new project from boilerplate
 2. `generate` - Generate code from template
 3. `test` - Run tests across projects
@@ -71,6 +79,7 @@ Execute a tool with JSON parameters
 ### 6. Documentation
 
 **Created:**
+
 - `automation/MCP.md` - Complete MCP documentation
   - What is MCP
   - Starting the server
@@ -82,6 +91,7 @@ Execute a tool with JSON parameters
   - Troubleshooting
 
 **Updated:**
+
 - `automation/README.md` - Added MCP section
 - `automation/RUST_IMPLEMENTATION.md` - Added MCP dependencies and command
 - `.kiro/specs/workspace-population/requirements.md` - Added requirement 8.11
@@ -113,6 +123,7 @@ Return JSON response
 ### Tool Execution
 
 Each tool handler:
+
 1. Extracts parameters from JSON
 2. Validates required parameters
 3. Calls the corresponding command function
@@ -121,6 +132,7 @@ Each tool handler:
 ### Example Request/Response
 
 **Request:**
+
 ```json
 POST /tools/call
 {
@@ -132,6 +144,7 @@ POST /tools/call
 ```
 
 **Response:**
+
 ```json
 {
   "result": {
@@ -205,7 +218,6 @@ response = requests.post(
         "method": "discover_projects",
         "params": {"filter": "api"}
     }
-)
 result = response.json()
 print(result["result"])
 ```
@@ -385,11 +397,14 @@ Typical response times on modern hardware:
 ## Specification Updates
 
 ### Requirements
+
 Added requirement 8.11:
 > THE Workspace SHALL provide MCP (Model Context Protocol) server capability to expose all tool functions via HTTP API for AI assistant integration
 
 ### Design
+
 Added MCP command documentation with:
+
 - Functionality description
 - Options
 - Endpoints
@@ -397,6 +412,7 @@ Added MCP command documentation with:
 - Integration example
 
 ### Tasks
+
 Added task 13.9:
 > Add MCP (Model Context Protocol) support
 

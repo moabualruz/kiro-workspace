@@ -175,9 +175,6 @@ This implementation plan breaks down the Standards Enforcement feature into acti
     - **Validates: Requirements F4-2-1.1, F4-2-1.3**
 - [x] 5. Implement StandardsAuditor for audit logging
 
-
-
-
 - [ ] 5. Implement StandardsAuditor for audit logging
 
   - Log enforcement actions with full context
@@ -228,8 +225,6 @@ This implementation plan breaks down the Standards Enforcement feature into acti
     - _Requirements: F4-2-3.1, F4-2-3.2_
 
   - [x] 5.6 Write property test for audit log accuracy
-
-
 
     - **Property 3: Audit Log Accuracy**
     - **Validates: Requirements F4-2-3.1, F4-2-3.2**
@@ -370,11 +365,6 @@ This implementation plan breaks down the Standards Enforcement feature into acti
   - Ensure all tests pass, ask the user if questions arise.
 - [x] 10. Implement CLI commands for standards management
 
-
-
-
-
-
 - [ ] 10. Implement CLI commands for standards management
 
   - Add commands to view configured standards
@@ -382,7 +372,6 @@ This implementation plan breaks down the Standards Enforcement feature into acti
   - Add commands to query audit logs
   - Add commands to generate compliance reports
   - _Requirements: F4-2-2.1, F4-2-3.3_
-
 
   - [x] 10.1 Implement standards list command
 

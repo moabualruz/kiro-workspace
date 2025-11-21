@@ -20,6 +20,7 @@ wsl bash automation/build-windows.sh --release
 **Output:** `automation/target/x86_64-pc-windows-gnu/debug/wst.exe`
 
 **Run it:**
+
 ```powershell
 .\automation\target\x86_64-pc-windows-gnu\debug\wst.exe --help
 ```

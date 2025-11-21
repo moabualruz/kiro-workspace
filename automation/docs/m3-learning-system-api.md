@@ -525,4 +525,3 @@ The M3 Learning System API provides:
 - **Audit Logging**: Complete immutable audit trail
 
 All operations are async, error-aware, and designed for production use.
-

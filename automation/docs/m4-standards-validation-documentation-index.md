@@ -7,11 +7,13 @@ This index provides a comprehensive guide to all Standards Validation documentat
 ## Documentation Files
 
 ### 1. Configuration Examples and Schema
+
 **File**: `m4-standards-validation-configuration-examples.md`
 
 Comprehensive examples of standards validation configuration for different languages and use cases.
 
 **Contents**:
+
 - Configuration file locations and structure
 - Standards configuration schema (JSON and YAML)
 - Language-specific standards (TypeScript, Rust, Python, Go, Kotlin)
@@ -22,6 +24,7 @@ Comprehensive examples of standards validation configuration for different langu
 - Multi-language workspace setup
 
 **Use When**:
+
 - Setting up standards validation for your workspace
 - Creating language-specific validation rules
 - Configuring severity levels and critical rules
@@ -29,6 +32,7 @@ Comprehensive examples of standards validation configuration for different langu
 - Understanding the configuration schema
 
 **Key Sections**:
+
 - Configuration File Structure
 - Standards Configuration Schema
 - Language-Specific Examples
@@ -39,11 +43,13 @@ Comprehensive examples of standards validation configuration for different langu
 ---
 
 ### 2. API Documentation and Usage
+
 **File**: `m4-standards-validation-api.md`
 
 Complete API reference for the Standards Validation system.
 
 **Contents**:
+
 - Core interfaces (StandardsValidationService, CodeValidator, ViolationReport)
 - Configuration Manager API for loading and validating standards
 - Validator Engine API for code validation
@@ -56,6 +62,7 @@ Complete API reference for the Standards Validation system.
 - Usage examples and code samples
 
 **Use When**:
+
 - Integrating standards validation into your code
 - Understanding the API interfaces
 - Implementing custom validators
@@ -63,6 +70,7 @@ Complete API reference for the Standards Validation system.
 - Generating custom reports
 
 **Key Sections**:
+
 - Core Interfaces
 - Configuration Manager API
 - Validator Engine API
@@ -77,11 +85,13 @@ Complete API reference for the Standards Validation system.
 ---
 
 ### 3. CLI Commands Reference
+
 **File**: `m4-standards-validation-cli-commands.md`
 
 Complete reference for Standards Validation CLI commands.
 
 **Contents**:
+
 - `standards validate` command for validating code
 - `standards list` command for listing available standards
 - `standards config` command for managing configuration
@@ -94,6 +104,7 @@ Complete reference for Standards Validation CLI commands.
 - Integration with code generation workflow
 
 **Use When**:
+
 - Running validation from the command line
 - Automating validation in CI/CD pipelines
 - Checking configuration validity
@@ -101,6 +112,7 @@ Complete reference for Standards Validation CLI commands.
 - Viewing standard details and rules
 
 **Key Sections**:
+
 - Validate Command
 - List Command
 - Config Command
@@ -113,11 +125,13 @@ Complete reference for Standards Validation CLI commands.
 ---
 
 ### 4. Troubleshooting Guide
+
 **File**: `m4-standards-validation-troubleshooting.md`
 
 Solutions for common issues and problems.
 
 **Contents**:
+
 - Configuration issues (file not found, invalid YAML, unknown standards)
 - Validation issues (slow validation, false positives, missed violations)
 - Correction suggestion issues (incorrect suggestions, missing suggestions)
@@ -129,6 +143,7 @@ Solutions for common issues and problems.
 - Performance optimization tips
 
 **Use When**:
+
 - Encountering errors or unexpected behavior
 - Debugging validation issues
 - Optimizing performance
@@ -136,6 +151,7 @@ Solutions for common issues and problems.
 - Understanding error messages
 
 **Key Sections**:
+
 - Configuration Issues
 - Validation Issues
 - Correction Suggestion Issues
@@ -149,11 +165,13 @@ Solutions for common issues and problems.
 ---
 
 ### 5. Best Practices and Guidelines
+
 **File**: `m4-standards-validation-best-practices.md`
 
 Best practices for implementing and using Standards Validation.
 
 **Contents**:
+
 - Configuration best practices (organization, naming, versioning)
 - Rule design best practices (clarity, specificity, maintainability)
 - Severity level guidelines (when to use error vs warning vs info)
@@ -166,6 +184,7 @@ Best practices for implementing and using Standards Validation.
 - Common pitfalls and how to avoid them
 
 **Use When**:
+
 - Designing standards for your team
 - Setting up validation in a new project
 - Improving existing validation configuration
@@ -173,6 +192,7 @@ Best practices for implementing and using Standards Validation.
 - Establishing standards governance
 
 **Key Sections**:
+
 - Configuration Best Practices
 - Rule Design Best Practices
 - Severity Level Guidelines
@@ -234,6 +254,7 @@ Best practices for implementing and using Standards Validation.
 ### Core Components
 
 **Standards Configuration Manager**
+
 - Loads standards from workspace configuration files
 - Validates configuration syntax and references
 - Provides standards lookup by language and category
@@ -241,6 +262,7 @@ Best practices for implementing and using Standards Validation.
 - Caches validated configurations for performance
 
 **Validator Engine**
+
 - Parses code into AST or token stream
 - Applies language-specific validators
 - Collects violations with precise location information
@@ -248,6 +270,7 @@ Best practices for implementing and using Standards Validation.
 - Handles language-specific syntax and semantics
 
 **Violation Aggregator**
+
 - Aggregates violations from multiple validators
 - Deduplicates violations
 - Sorts violations by severity and location
@@ -255,6 +278,7 @@ Best practices for implementing and using Standards Validation.
 - Calculates violation statistics
 
 **Correction Suggester**
+
 - Analyzes violation patterns
 - Generates deterministic fixes (formatting, naming)
 - Provides guidance for non-deterministic fixes
@@ -262,6 +286,7 @@ Best practices for implementing and using Standards Validation.
 - Prioritizes suggestions by impact and ease
 
 **Report Generator**
+
 - Formats violation reports in multiple formats
 - Supports human-readable and machine-readable output
 - Includes violation details, suggestions, and statistics
@@ -343,15 +368,19 @@ automation/docs/
 ## Related Documentation
 
 ### Requirements
+
 - `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/requirements.md`
 
 ### Design
+
 - `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/design.md`
 
 ### Implementation Tasks
+
 - `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-validation/tasks.md`
 
 ### Related Features
+
 - Standards Enforcement: `m4-standards-enforcement-documentation-index.md`
 - Standards Exception Management: `standards-exception-admin-guide.md`
 
@@ -360,27 +389,35 @@ automation/docs/
 ## Key Concepts
 
 ### Standard
+
 A coding rule or guideline that generated code must follow (e.g., naming conventions, formatting rules).
 
 ### Violation
+
 A generated code element that does not comply with a configured standard.
 
 ### Severity Level
+
 The classification of a violation (error, warning, info) that determines how it's handled.
 
 ### Critical Violation
+
 A violation that prevents code generation from completing (e.g., security issues, compilation errors).
 
 ### Correction Suggestion
+
 An automated recommendation for fixing a detected violation.
 
 ### Deterministic Fix
+
 A fix that can be automatically applied without ambiguity (e.g., formatting, naming conventions).
 
 ### Non-Deterministic Fix
+
 A fix that requires manual intervention or decision-making (e.g., complexity reduction).
 
 ### Violation Report
+
 A formatted output containing all detected violations with details and suggestions.
 
 ---
@@ -403,6 +440,7 @@ A formatted output containing all detected violations with details and suggestio
 ## Support and Resources
 
 ### Documentation Files
+
 - Configuration Examples: `m4-standards-validation-configuration-examples.md`
 - API Reference: `m4-standards-validation-api.md`
 - CLI Commands: `m4-standards-validation-cli-commands.md`
@@ -410,6 +448,7 @@ A formatted output containing all detected violations with details and suggestio
 - Best Practices: `m4-standards-validation-best-practices.md`
 
 ### CLI Commands
+
 ```bash
 # Validate code
 wst standards validate src/main.ts
@@ -428,6 +467,7 @@ wst standards validate src/main.ts --config .kiro/standards.yaml
 ```
 
 ### API Usage
+
 ```rust
 // Create validation service
 let service = StandardsValidationService::new(config).await?;
@@ -466,4 +506,3 @@ The Standards Validation documentation provides:
 5. **Best Practices**: Guidelines for effective standards validation
 
 Use these documents to configure, implement, troubleshoot, and optimize standards validation in your workspace.
-

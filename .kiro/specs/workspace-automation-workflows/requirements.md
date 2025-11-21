@@ -115,7 +115,7 @@ All development follows a consistent seven-phase workflow:
 
 ## Workspace Directory Structure
 
-```text
+```
 workspace/
 ├── projects/                    # All project code (isolated by default)
 ├── shared/                      # Shared resources (opt-in only)

@@ -291,7 +291,7 @@ regression-testing-system
 
 ### Short Term (This Week)
 
-2. **Complete Regression Testing** (1-2 weeks)
+1. **Complete Regression Testing** (1-2 weeks)
    - Implement Phase 2 (file system snapshots)
    - Implement Phase 3 (approval workflow)
    - Integrate with existing tests
@@ -299,20 +299,20 @@ regression-testing-system
 
 ### Medium Term (Next 2-4 Weeks)
 
-3. **Implement Dataset Builder** (1 week)
+1. **Implement Dataset Builder** (1 week)
    - Implement all 6 requirements
    - Integrate with CLI
    - Test with workspace files
 
 ### Long Term (Next 4-8 Weeks)
 
-4. **Implement Enterprise Features** (4-6 weeks)
+1. **Implement Enterprise Features** (4-6 weeks)
    - Research current best practices
    - Create boilerplates
    - Create templates
    - Document patterns
 
-5. **Implement Workspace Population** (4-6 weeks)
+2. **Implement Workspace Population** (4-6 weeks)
    - Create best practices documentation
    - Create boilerplates
    - Create templates

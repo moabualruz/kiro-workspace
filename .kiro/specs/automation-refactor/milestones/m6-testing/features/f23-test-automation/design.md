@@ -7,24 +7,28 @@ Feature F23 automates test execution including unit tests, integration tests, pr
 ## Architecture
 
 ### Unit Test Execution
+
 - Test discovery
 - Test execution
 - Result reporting
 - Coverage measurement
 
 ### Integration Test Execution
+
 - Integration test setup
 - Test execution
 - Result reporting
 - Coverage measurement
 
 ### Property-Based Test Execution
+
 - Property test setup
 - Test execution
 - Counterexample reporting
 - Iteration configuration
 
 ### Benchmark Execution
+
 - Benchmark setup
 - Performance measurement
 - Result reporting

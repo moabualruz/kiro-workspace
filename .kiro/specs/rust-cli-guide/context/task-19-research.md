@@ -34,6 +34,7 @@ Key requirements that drive integration:
 ### 1. Linking Strategy
 
 **Approach**: Add Rust-specific sections to existing generic documents that:
+
 - Reference the comprehensive Rust guides in `best-practices/rust/`, `architecture-patterns/rust/`, `testing/rust/`, and `logging-and-observability/rust/`
 - Provide Rust-specific examples and patterns
 - Link back to generic concepts for context
@@ -86,6 +87,7 @@ Each Rust section should include:
 ### 4. Cross-Referencing
 
 **Bidirectional linking**:
+
 - Generic documents link to Rust-specific guides
 - Rust guides reference generic concepts
 - Steering documents link to both
@@ -151,6 +153,7 @@ Each Rust section should include:
 ## Linking Conventions
 
 **Format for cross-references**:
+
 - Generic to Rust: `See [Rust DDD Implementation](#rust-ddd-implementation) for language-specific patterns. For comprehensive guidance, see [architecture-patterns/rust/domain-driven-design.md](../../architecture-patterns/rust/domain-driven-design.md)`
 - Rust to Generic: `This builds on the [hexagonal architecture pattern](../hexagonal-architecture.md) with Rust-specific implementation details.`
 
@@ -165,6 +168,7 @@ The integration strategy focuses on:
 5. **Completeness**: Ensure all major patterns have Rust implementations
 
 This approach allows developers to:
+
 - Learn generic patterns from existing documents
 - Find Rust-specific implementations easily
 - Navigate between generic and language-specific content

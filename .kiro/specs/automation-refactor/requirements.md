@@ -48,6 +48,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [filesystem-structure/rust/small-project-layout.md](../../filesystem-structure/rust/small-project-layout.md)
 - [filesystem-structure/rust/large-project-layout.md](../../filesystem-structure/rust/large-project-layout.md)
 - [filesystem-structure/rust/cli-project-layout.md](../../filesystem-structure/rust/cli-project-layout.md)
@@ -81,6 +82,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md)
 - [best-practices/rust/ownership-and-borrowing.md](../../best-practices/rust/ownership-and-borrowing.md)
 - [best-practices/rust/pattern-matching.md](../../best-practices/rust/pattern-matching.md)
@@ -113,6 +115,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [architecture-patterns/rust/modular-composition.md](../../architecture-patterns/rust/modular-composition.md)
 - [architecture-patterns/rust/dependency-inversion.md](../../architecture-patterns/rust/dependency-inversion.md)
 - [architecture-patterns/rust/command-bus.md](../../architecture-patterns/rust/command-bus.md)
@@ -146,6 +149,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: SHOULD
 
 **Related Context Files**:
+
 - [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
 - [best-practices/rust/functional-programming.md](../../best-practices/rust/functional-programming.md)
 - [testing/rust/](../../testing/rust/)
@@ -175,6 +179,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [best-practices/rust/security.md](../../best-practices/rust/security.md)
 - [security-compliance.md](../../.kiro/steering/security-compliance.md)
 - [logging-and-observability/rust/cli-logging.md](../../logging-and-observability/rust/cli-logging.md)
@@ -204,6 +209,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: SHOULD
 
 **Related Context Files**:
+
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [testing-strategies.md](../../.kiro/steering/testing-strategies.md)
 - [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
@@ -233,6 +239,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: SHOULD
 
 **Related Context Files**:
+
 - [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md)
 - [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
 - [operations/rust/cli-distribution.md](../../operations/rust/cli-distribution.md)
@@ -262,6 +269,7 @@ The transformation is guided exclusively by previously documented Rust standards
 **Priority**: COULD
 
 **Related Context Files**:
+
 - [operations/rust/release-automation.md](../../operations/rust/release-automation.md)
 - [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
 - [knowledge-base/rust/](../../knowledge-base/rust/)
@@ -289,6 +297,7 @@ M8: Open-Source Release Preparation
 ```
 
 **Dependency Rules**:
+
 - No milestone can begin until all dependencies are marked COMPLETE
 - Exit code validation required after each milestone
 - All tests must pass before milestone completion
@@ -321,6 +330,7 @@ cargo bench
 All tasks reference and adhere to these workspace standards:
 
 ### Steering Documents
+
 - **[rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)** - Code quality standards and clippy configuration
 - **[rust-cli-patterns.md](../../.kiro/steering/rust-cli-patterns.md)** - CLI-specific patterns and best practices
 - **[security-compliance.md](../../.kiro/steering/security-compliance.md)** - Security guidelines
@@ -329,27 +339,35 @@ All tasks reference and adhere to these workspace standards:
 - **[command-logging.md](../../.kiro/steering/command-logging.md)** - Command output logging
 
 ### Architecture Patterns
+
 - **[architecture-patterns/rust/](../../architecture-patterns/rust/)** - All Rust architectural patterns
 
 ### Best Practices
+
 - **[best-practices/rust/](../../best-practices/rust/)** - Comprehensive Rust best practices
 
 ### Testing
+
 - **[testing/rust/](../../testing/rust/)** - Testing strategies and patterns
 
 ### Style Guides
+
 - **[style-guides/rust.md](../../style-guides/rust.md)** - Naming conventions and code style
 
 ### Operations
+
 - **[operations/rust/](../../operations/rust/)** - Build, release, and deployment guidance
 
 ### Project Structure
+
 - **[filesystem-structure/rust/](../../filesystem-structure/rust/)** - Project organization guidelines
 
 ### Knowledge Base
+
 - **[knowledge-base/rust/](../../knowledge-base/rust/)** - Deep technical explanations
 
 ### Observability
+
 - **[logging-and-observability/rust/](../../logging-and-observability/rust/)** - Logging, metrics, and debugging
 
 ## Success Criteria

@@ -19,6 +19,7 @@
 ### 1. Release Checklist Best Practices
 
 **Key Items**:
+
 - Pre-release testing (unit, integration, E2E)
 - Documentation completeness (README, CHANGELOG, API docs)
 - Version bumping (semantic versioning)
@@ -29,13 +30,15 @@
 - Security review completion
 
 **Sources**:
-- Rust Release Process: https://doc.rust-lang.org/cargo/
-- Semantic Versioning: https://semver.org/
-- Cargo Release: https://github.com/crate-ci/cargo-release
+
+- Rust Release Process: <https://doc.rust-lang.org/cargo/>
+- Semantic Versioning: <https://semver.org/>
+- Cargo Release: <https://github.com/crate-ci/cargo-release>
 
 ### 2. Security Checklist Best Practices
 
 **Key Items**:
+
 - Dependency vulnerabilities (cargo-audit, cargo-deny)
 - Input validation patterns
 - Secure string handling (zeroize)
@@ -48,13 +51,15 @@
 - CORS configuration (if web-based)
 
 **Sources**:
-- OWASP Top 10: https://owasp.org/www-project-top-ten/
-- Rust Security Guidelines: https://anssi-fr.github.io/rust-guide/
-- Cargo Security: https://doc.rust-lang.org/cargo/
+
+- OWASP Top 10: <https://owasp.org/www-project-top-ten/>
+- Rust Security Guidelines: <https://anssi-fr.github.io/rust-guide/>
+- Cargo Security: <https://doc.rust-lang.org/cargo/>
 
 ### 3. Performance Checklist Best Practices
 
 **Key Items**:
+
 - Profiling with flamegraph/perf
 - Allocation patterns (no unnecessary clones)
 - Algorithm complexity analysis
@@ -66,13 +71,15 @@
 - I/O optimization
 
 **Sources**:
-- Rust Performance Book: https://nnethercote.github.io/perf-book/
-- Flamegraph: https://www.brendangregg.com/flamegraphs.html
-- Criterion.rs: https://bheisler.github.io/criterion.rs/book/
+
+- Rust Performance Book: <https://nnethercote.github.io/perf-book/>
+- Flamegraph: <https://www.brendangregg.com/flamegraphs.html>
+- Criterion.rs: <https://bheisler.github.io/criterion.rs/book/>
 
 ### 4. Pre-Publish Checklist Best Practices
 
 **Key Items**:
+
 - Crate metadata (name, version, description, license)
 - Documentation (doc comments, examples)
 - README quality
@@ -87,13 +94,15 @@
 - Test coverage
 
 **Sources**:
-- Publishing to crates.io: https://doc.rust-lang.org/cargo/reference/publishing.html
-- Crate Metadata: https://doc.rust-lang.org/cargo/reference/manifest.html
-- Cargo Publish: https://doc.rust-lang.org/cargo/commands/cargo-publish.html
+
+- Publishing to crates.io: <https://doc.rust-lang.org/cargo/reference/publishing.html>
+- Crate Metadata: <https://doc.rust-lang.org/cargo/reference/manifest.html>
+- Cargo Publish: <https://doc.rust-lang.org/cargo/commands/cargo-publish.html>
 
 ### 5. Static Analysis Checklist Best Practices
 
 **Key Items**:
+
 - Clippy warnings (deny all warnings)
 - Format checking (cargo fmt)
 - Type checking (cargo check)
@@ -106,14 +115,16 @@
 - Compiler warnings
 
 **Sources**:
-- Clippy: https://github.com/rust-lang/rust-clippy
-- Cargo Fmt: https://github.com/rust-lang/rustfmt
-- Cargo Audit: https://github.com/rustsec/cargo-audit
-- Cargo Deny: https://embarkstudios.github.io/cargo-deny/
+
+- Clippy: <https://github.com/rust-lang/rust-clippy>
+- Cargo Fmt: <https://github.com/rust-lang/rustfmt>
+- Cargo Audit: <https://github.com/rustsec/cargo-audit>
+- Cargo Deny: <https://embarkstudios.github.io/cargo-deny/>
 
 ### 6. CLI-Specific Checklist Best Practices
 
 **Key Items**:
+
 - Argument parsing (clap validation)
 - Help text quality
 - Error messages (user-friendly)
@@ -128,9 +139,10 @@
 - Logging configuration
 
 **Sources**:
-- Clap: https://docs.rs/clap/latest/clap/
-- CLI Best Practices: https://clig.dev/
-- Exit Codes: https://tldp.linux.org/LDP/abs/html/exitcodes.html
+
+- Clap: <https://docs.rs/clap/latest/clap/>
+- CLI Best Practices: <https://clig.dev/>
+- Exit Codes: <https://tldp.linux.org/LDP/abs/html/exitcodes.html>
 
 ## Recommended Approach
 
@@ -144,6 +156,7 @@ Create 6 comprehensive checklists following a consistent structure:
 6. **rust-cli-checklist.md** - CLI-specific quality checks
 
 Each checklist will:
+
 - Have clear, actionable items
 - Include verification criteria
 - Reference relevant tools and documentation
@@ -170,9 +183,9 @@ Each checklist will:
 
 ## Sources
 
-- Rust Official Documentation: https://doc.rust-lang.org/
-- Cargo Documentation: https://doc.rust-lang.org/cargo/
-- Rust Security Guidelines: https://anssi-fr.github.io/rust-guide/
-- OWASP: https://owasp.org/
-- Rust Performance Book: https://nnethercote.github.io/perf-book/
-- CLI Best Practices: https://clig.dev/
+- Rust Official Documentation: <https://doc.rust-lang.org/>
+- Cargo Documentation: <https://doc.rust-lang.org/cargo/>
+- Rust Security Guidelines: <https://anssi-fr.github.io/rust-guide/>
+- OWASP: <https://owasp.org/>
+- Rust Performance Book: <https://nnethercote.github.io/perf-book/>
+- CLI Best Practices: <https://clig.dev/>

@@ -13,10 +13,12 @@
 ## Milestone Health: ⏸️ Not Started
 
 ## Dependencies
+
 - Upstream: None (M1 is first)
 - Downstream: M2 (Code Modernization)
 
 ## Timeline
+
 - Start: [Date]
 - Target: [Date]
 - Current: [Date]

@@ -11,6 +11,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ```
 
 **Dependency Rules**:
+
 - No milestone can begin until all dependencies are marked COMPLETE
 - Exit code validation required after each milestone
 - All tests must pass before milestone completion
@@ -24,6 +25,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [automation/TEST_EXTRACTION_SPEC.md](../../automation/TEST_EXTRACTION_SPEC.md), [filesystem-structure/rust/cli-project-layout.md](../../filesystem-structure/rust/cli-project-layout.md)
 
 ### Exit Criteria
+
 - [ ] `cargo check --all-targets` returns exit code 0
 - [ ] `cargo build --release` returns exit code 0
 - [ ] `cargo test --all` returns exit code 0
@@ -35,6 +37,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 1.1: Analyze Current Structure (8 hours)
+
 - [ ] **Adheres to**: [filesystem-structure/rust/cli-project-layout.md](../../filesystem-structure/rust/cli-project-layout.md)
 - [ ] Document current directory structure and module organization
 - [ ] Identify binary entry points in `src/main.rs` and potential `src/bin/` candidates
@@ -45,6 +48,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Measure baseline binary size for comparison
 
 #### 1.2: Create New Directory Structure (8 hours)
+
 - [ ] **Adheres to**: [filesystem-structure/rust/large-project-layout.md](../../filesystem-structure/rust/large-project-layout.md)
 - [ ] Create `config/` directory for configuration files
 - [ ] Create `scripts/` directory for build and automation scripts
@@ -55,6 +59,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Create directory tree documentation
 
 #### 1.3: Extract Test Code from 398 Files (16 hours)
+
 - [ ] **Adheres to**: [automation/TEST_EXTRACTION_SPEC.md](../../automation/TEST_EXTRACTION_SPEC.md)
 - [ ] Extract `#[cfg(test)]` modules from all 398 files (~27,000+ lines)
 - [ ] Create corresponding test files in `tests/` directory
@@ -65,6 +70,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document extraction process and any manual fixes required
 
 #### 1.4: Move Configuration and Scripts (4 hours)
+
 - [ ] **Adheres to**: [filesystem-structure/rust/cli-project-layout.md](../../filesystem-structure/rust/cli-project-layout.md)
 - [ ] Move `clippy.toml`, `rust-toolchain.toml` to `config/`
 - [ ] Move PowerShell scripts from `legacy-powershell/` to `scripts/legacy/`
@@ -73,6 +79,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Verify configuration files are still loaded correctly
 
 #### 1.5: Update Import Paths and Validate (4 hours)
+
 - [ ] **Adheres to**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [ ] Update all `use` statements to reflect new module structure
 - [ ] Update `mod` declarations in parent modules
@@ -92,6 +99,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md), [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 
 ### Exit Criteria
+
 - [ ] `cargo clippy -- -D warnings` returns exit code 0
 - [ ] `cargo fmt --check` returns exit code 0
 - [ ] `cargo test --all` returns exit code 0
@@ -101,6 +109,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 2.1: Modernize Error Handling (10 hours)
+
 - [ ] **Adheres to**: [best-practices/rust/error-handling.md](../../best-practices/rust/error-handling.md)
 - [ ] Replace custom error types with thiserror for libraries
 - [ ] Replace error handling in applications with anyhow
@@ -111,6 +120,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document error handling changes
 
 #### 2.2: Apply Trait-Based Design (10 hours)
+
 - [ ] **Adheres to**: [architecture-patterns/rust/trait-based-polymorphism.md](../../architecture-patterns/rust/trait-based-polymorphism.md)
 - [ ] Identify classical OOP patterns and replace with trait-based abstractions
 - [ ] Convert inheritance-like structures to trait composition
@@ -120,6 +130,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document trait-based design decisions
 
 #### 2.3: Modernize Rust Idioms (10 hours)
+
 - [ ] **Adheres to**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [ ] Remove obsolete `extern crate` patterns
 - [ ] Update to Rust 2021 edition idioms
@@ -130,6 +141,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document idiom modernization
 
 #### 2.4: Address Code Quality Issues (10 hours)
+
 - [ ] **Adheres to**: [style-guides/rust.md](../../style-guides/rust.md)
 - [ ] Run `cargo clippy` and address all warnings
 - [ ] Apply consistent naming conventions
@@ -149,6 +161,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [architecture-patterns/rust/modular-composition.md](../../architecture-patterns/rust/modular-composition.md), [architecture-patterns/rust/command-bus.md](../../architecture-patterns/rust/command-bus.md)
 
 ### Exit Criteria
+
 - [ ] `cargo test --all` returns exit code 0
 - [ ] Architectural changes documented with justifications
 - [ ] Updated directory tree provided
@@ -158,6 +171,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 3.1: Apply Modular Layered Design (10 hours)
+
 - [ ] **Adheres to**: [architecture-patterns/rust/modular-composition.md](../../architecture-patterns/rust/modular-composition.md)
 - [ ] Identify and define clear architectural layers
 - [ ] Implement dependency boundaries between layers
@@ -167,6 +181,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Update module organization to reflect layers
 
 #### 3.2: Implement Dependency Inversion (10 hours)
+
 - [ ] **Adheres to**: [architecture-patterns/rust/dependency-inversion.md](../../architecture-patterns/rust/dependency-inversion.md)
 - [ ] Identify high-level modules depending on low-level modules
 - [ ] Create abstraction layers using traits
@@ -176,6 +191,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document dependency inversion patterns
 
 #### 3.3: Apply Command Bus Patterns (10 hours)
+
 - [ ] **Adheres to**: [architecture-patterns/rust/command-bus.md](../../architecture-patterns/rust/command-bus.md)
 - [ ] Identify command handling in CLI module
 - [ ] Implement command bus for CLI command dispatch
@@ -185,6 +201,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document command bus implementation
 
 #### 3.4: Implement Event-Driven Patterns (10 hours)
+
 - [ ] **Adheres to**: [architecture-patterns/rust/event-driven-architecture.md](../../architecture-patterns/rust/event-driven-architecture.md)
 - [ ] Identify event flows in the application
 - [ ] Implement event bus for loose coupling
@@ -204,6 +221,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md), [testing/rust/](../../testing/rust/)
 
 ### Exit Criteria
+
 - [ ] `cargo bench` executes successfully
 - [ ] Profiling report provided
 - [ ] List of applied and skipped optimizations documented
@@ -214,6 +232,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 4.1: Profile Current Performance (10 hours)
+
 - [ ] **Adheres to**: [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
 - [ ] Set up profiling with flamegraph and perf
 - [ ] Profile major execution paths
@@ -223,6 +242,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Identify optimization opportunities
 
 #### 4.2: Optimize Memory Allocations (10 hours)
+
 - [ ] **Adheres to**: [best-practices/rust/performance-optimization.md](../../best-practices/rust/performance-optimization.md)
 - [ ] Replace unnecessary cloning with borrowing
 - [ ] Use `&str` instead of `String` where possible
@@ -232,6 +252,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document memory optimizations
 
 #### 4.3: Optimize I/O and Startup (10 hours)
+
 - [ ] **Adheres to**: [rust-cli-patterns.md](../../.kiro/steering/rust-cli-patterns.md)
 - [ ] Optimize CLI startup overhead
 - [ ] Improve file I/O patterns
@@ -241,6 +262,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document I/O optimizations
 
 #### 4.4: Create Benchmark Suite (10 hours)
+
 - [ ] **Adheres to**: [testing/rust/](../../testing/rust/)
 - [ ] Create `benches/` directory structure
 - [ ] Implement benchmarks for major execution paths
@@ -259,6 +281,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [best-practices/rust/security.md](../../best-practices/rust/security.md), [security-compliance.md](../../.kiro/steering/security-compliance.md)
 
 ### Exit Criteria
+
 - [ ] `cargo audit` returns exit code 0
 - [ ] Identified vulnerabilities and fixes documented
 - [ ] Security compliance checklist completed
@@ -269,6 +292,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 5.1: Audit Input Handling (10 hours)
+
 - [ ] **Adheres to**: [best-practices/rust/security.md](../../best-practices/rust/security.md)
 - [ ] Review all user input validation
 - [ ] Implement proper input sanitization
@@ -278,6 +302,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document input validation improvements
 
 #### 5.2: Secure File and Environment Access (10 hours)
+
 - [ ] **Adheres to**: [security-compliance.md](../../.kiro/steering/security-compliance.md)
 - [ ] Audit file access permissions
 - [ ] Validate environment variable usage
@@ -287,6 +312,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document file/environment security
 
 #### 5.3: Audit Logging and Data Exposure (10 hours)
+
 - [ ] **Adheres to**: [best-practices/rust/security.md](../../best-practices/rust/security.md)
 - [ ] Review logging for sensitive information leaks
 - [ ] Implement secure string handling with zeroize
@@ -296,6 +322,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document logging security improvements
 
 #### 5.4: Dependency Security and Compliance (10 hours)
+
 - [ ] **Adheres to**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [ ] Run `cargo audit` and address vulnerabilities
 - [ ] Update dependencies to secure versions
@@ -314,6 +341,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md), [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
 
 ### Exit Criteria
+
 - [ ] CI pipeline configured and passing
 - [ ] All quality checks automated
 - [ ] Formatting and linting enforced
@@ -325,6 +353,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 6.1: Configure CI Pipeline (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
 - [ ] Create GitHub Actions workflow configuration
 - [ ] Configure multi-platform builds (Linux, macOS, Windows)
@@ -334,6 +363,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document CI pipeline configuration
 
 #### 6.2: Implement Quality Checks (10 hours)
+
 - [ ] **Adheres to**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [ ] Add formatting check with `cargo fmt --check`
 - [ ] Add linting with `cargo clippy -- -D warnings`
@@ -343,6 +373,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document quality checks
 
 #### 6.3: Automate Testing (10 hours)
+
 - [ ] **Adheres to**: [testing-strategies.md](../../.kiro/steering/testing-strategies.md)
 - [ ] Add unit test execution with `cargo test --all`
 - [ ] Add integration test execution
@@ -352,6 +383,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document test automation
 
 #### 6.4: Add Structure and Documentation Validation (10 hours)
+
 - [ ] **Adheres to**: [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [ ] Add workspace structure validation
 - [ ] Verify no test files in `src/` directory
@@ -370,6 +402,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md), [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
 
 ### Exit Criteria
+
 - [ ] Binaries built for all target platforms
 - [ ] Distribution packages created with checksums
 - [ ] Complete project documentation generated
@@ -382,6 +415,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 7.1: Configure Cross-Platform Builds (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/cross-compilation.md](../../operations/rust/cross-compilation.md)
 - [ ] Set up cross-compilation targets
 - [ ] Configure build for Linux (x86_64, aarch64)
@@ -391,6 +425,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document cross-platform build process
 
 #### 7.2: Create Distribution Packages (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/packaging-distribution.md](../../operations/rust/packaging-distribution.md)
 - [ ] Create `dist/` directory structure
 - [ ] Generate binary packages (.tar.gz, .zip)
@@ -400,6 +435,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document packaging process
 
 #### 7.3: Generate Complete Documentation (10 hours)
+
 - [ ] **Adheres to**: [knowledge-base/rust/](../../knowledge-base/rust/)
 - [ ] Create comprehensive README.md
 - [ ] Generate CLI command reference
@@ -409,6 +445,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document all major components
 
 #### 7.4: Create Installation and Usage Guides (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/cli-distribution.md](../../operations/rust/cli-distribution.md)
 - [ ] Create installation guide for each platform
 - [ ] Generate getting started guide
@@ -427,6 +464,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 **Context Files**: [operations/rust/release-automation.md](../../operations/rust/release-automation.md), [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
 
 ### Exit Criteria
+
 - [ ] Legal compliance verified
 - [ ] Complete public documentation created
 - [ ] Project website generated
@@ -439,6 +477,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Tasks
 
 #### 8.1: Ensure Legal and License Compliance (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/release-automation.md](../../operations/rust/release-automation.md)
 - [ ] Verify LICENSE file is present and appropriate
 - [ ] Check copyright headers in source files
@@ -448,6 +487,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document license compliance
 
 #### 8.2: Create Public Documentation (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/](../../operations/rust/)
 - [ ] Generate CONTRIBUTING.md following documented workflow
 - [ ] Create CODE_OF_CONDUCT.md
@@ -457,6 +497,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Document public release process
 
 #### 8.3: Generate Project Website (10 hours)
+
 - [ ] **Adheres to**: [knowledge-base/rust/](../../knowledge-base/rust/)
 - [ ] Create `website/` directory structure
 - [ ] Generate static website with project information
@@ -466,6 +507,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 - [ ] Add architecture overview and FAQ
 
 #### 8.4: Prepare Release Artifacts (10 hours)
+
 - [ ] **Adheres to**: [operations/rust/versioning-strategies.md](../../operations/rust/versioning-strategies.md)
 - [ ] Create release tag and version metadata
 - [ ] Generate release notes

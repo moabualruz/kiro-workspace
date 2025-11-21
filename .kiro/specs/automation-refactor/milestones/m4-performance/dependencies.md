@@ -3,11 +3,13 @@
 ## Milestone-Level Dependencies
 
 ### Upstream
+
 | Dependency | Type | Status | Impact |
 |------------|------|--------|--------|
 | M3 (Deep Redesign) | Milestone | COMPLETE | Blocking |
 
 ### Downstream
+
 | Dependent | Type | Impact |
 |-----------|------|--------|
 | M5 (Security Hardening) | Milestone | Blocking |
@@ -21,6 +23,7 @@ Performance Profiling → Memory Optimization → I/O Optimization → Benchmark
 ```
 
 **Rules**:
+
 - Profiling must identify bottlenecks before optimization
 - Memory optimization before I/O optimization
 - Benchmarks created after optimizations to measure improvements

@@ -5,6 +5,7 @@
 ### Issue: "Pending snapshots detected" in CI
 
 **Error Message**:
+
 ```
 error: 1 snapshot(s) were not approved
 ```
@@ -12,6 +13,7 @@ error: 1 snapshot(s) were not approved
 **Cause**: Snapshots have changed but not been approved locally.
 
 **Solution**:
+
 1. Pull the latest code locally
 2. Run `cargo insta review`
 3. Review each snapshot change
@@ -20,12 +22,14 @@ error: 1 snapshot(s) were not approved
 6. Push to your branch
 
 **Prevention**:
+
 - Always run `cargo insta review` before pushing
 - Use pre-commit hooks to catch unapproved snapshots
 
 ### Issue: "Snapshot comparison failed" in CI
 
 **Error Message**:
+
 ```
 snapshot mismatch
 ```
@@ -33,6 +37,7 @@ snapshot mismatch
 **Cause**: Test output differs from approved snapshot.
 
 **Solution**:
+
 1. Run the test locally: `cargo test <test_name>`
 2. Review the diff shown in the output
 3. Determine if change is intentional:
@@ -40,12 +45,14 @@ snapshot mismatch
    - **If unintentional**: Fix the code to match expected output
 
 **Prevention**:
+
 - Run tests locally before pushing
 - Review snapshot diffs carefully
 
 ### Issue: "Large snapshot warning" in CI
 
 **Warning Message**:
+
 ```
 ⚠ Warning: Snapshot file exceeds 100 KB
 ```
@@ -53,6 +60,7 @@ snapshot mismatch
 **Cause**: Individual snapshot file is too large.
 
 **Solution**:
+
 1. Identify the large snapshot file
 2. Review its content
 3. Consider:
@@ -62,6 +70,7 @@ snapshot mismatch
    - Compressing the snapshot data
 
 **Example - Truncate Output**:
+
 ```rust
 let output = command_output.lines().take(100).collect::<Vec<_>>().join("\n");
 assert_snapshot!("command_output", output);
@@ -70,6 +79,7 @@ assert_snapshot!("command_output", output);
 ### Issue: "Total snapshot size exceeds 10 MB" in CI
 
 **Warning Message**:
+
 ```
 ⚠ Warning: Total snapshot size exceeds 10 MB
 ```
@@ -77,6 +87,7 @@ assert_snapshot!("command_output", output);
 **Cause**: All snapshots combined exceed 10 MB.
 
 **Solution**:
+
 1. Check total snapshot size: `du -sh tests/snapshots/`
 2. Find largest snapshots: `find tests/snapshots -name "*.snap" -size +100k`
 3. Review and reduce large snapshots
@@ -93,10 +104,13 @@ assert_snapshot!("command_output", output);
 **Cause**: Environment variable not set correctly or CI running in strict mode.
 
 **Solution**:
+
 1. Verify environment variable is set:
+
    ```bash
    echo $INSTA_UPDATE
    ```
+
 2. Check CI configuration for correct syntax:
    - GitHub Actions: `env: INSTA_UPDATE: no`
    - GitLab CI: `variables: INSTA_UPDATE: "no"`
@@ -106,6 +120,7 @@ assert_snapshot!("command_output", output);
 ### Issue: "Snapshot directory not found" in CI
 
 **Error Message**:
+
 ```
 error: snapshot directory not found
 ```
@@ -113,9 +128,11 @@ error: snapshot directory not found
 **Cause**: `tests/snapshots/` directory doesn't exist.
 
 **Solution**:
+
 1. Create the directory: `mkdir -p tests/snapshots`
 2. Add a `.gitkeep` file to preserve it: `touch tests/snapshots/.gitkeep`
 3. Commit both to Git:
+
    ```bash
    git add tests/snapshots/.gitkeep
    git commit -m "Create snapshots directory"
@@ -124,6 +141,7 @@ error: snapshot directory not found
 ### Issue: "Normalization failed" in CI
 
 **Error Message**:
+
 ```
 error: invalid normalization pattern
 ```
@@ -131,15 +149,19 @@ error: invalid normalization pattern
 **Cause**: Regex pattern in normalization rule is invalid.
 
 **Solution**:
+
 1. Check the normalization rule in your code
 2. Verify the regex pattern is valid
 3. Test the pattern locally:
+
    ```rust
    let pattern = Regex::new(r"your_pattern")?;
    ```
+
 4. Fix the pattern and re-run tests
 
 **Example - Valid Pattern**:
+
 ```rust
 normalizer.add_rule(
     r"\d{4}-\d{2}-\d{2}",  // Valid regex
@@ -155,16 +177,21 @@ normalizer.add_rule(
 **Cause**: Snapshots are too large or tests are inefficient.
 
 **Solution**:
+
 1. Reduce snapshot size (see "Large snapshot warning" above)
 2. Enable parallel test execution:
+
    ```bash
    cargo test -- --test-threads=4
    ```
+
 3. Use incremental compilation:
+
    ```yaml
    env:
      CARGO_INCREMENTAL: 1
    ```
+
 4. Cache dependencies properly
 
 ### Issue: "Snapshot file corruption" in CI
@@ -174,12 +201,14 @@ normalizer.add_rule(
 **Cause**: File encoding issues or incomplete writes.
 
 **Solution**:
+
 1. Delete the corrupted snapshot file
 2. Re-run the test to regenerate it
 3. Review and approve the new snapshot
 4. Commit the fixed snapshot
 
 **Prevention**:
+
 - Always commit snapshots with proper encoding (UTF-8)
 - Use version control to track snapshot changes
 
@@ -190,6 +219,7 @@ normalizer.add_rule(
 **Cause**: Snapshots have changed but not been approved.
 
 **Solution**:
+
 1. Check the CI pipeline status
 2. Review the snapshot changes
 3. If changes are intentional:
@@ -208,15 +238,18 @@ normalizer.add_rule(
 **Cause**: Snapshot cache not invalidated properly.
 
 **Solution**:
+
 1. **Important**: Do NOT cache snapshot files
 2. Snapshots should be in version control (Git)
 3. Only cache Rust dependencies:
+
    ```yaml
    cache:
      paths:
        - target/
        - .cargo/
    ```
+
 4. Do NOT cache `tests/snapshots/`
 
 ### Issue: "Different results locally vs CI"
@@ -226,6 +259,7 @@ normalizer.add_rule(
 **Cause**: Environment differences or normalization issues.
 
 **Solution**:
+
 1. Check environment variables:
    - `INSTA_UPDATE` should be `no` in CI
    - `CARGO_INCREMENTAL` might differ
@@ -233,9 +267,11 @@ normalizer.add_rule(
    - Path separators (Windows vs Unix)
    - Line endings (CRLF vs LF)
 3. Add normalization for platform-specific data:
+
    ```rust
    normalizer.add_rule(r"\\", "/", "Path separators")?;
    ```
+
 4. Run tests with same configuration as CI locally
 
 ### Issue: "Snapshot approval history missing"
@@ -245,12 +281,16 @@ normalizer.add_rule(
 **Cause**: Approval history not tracked or Git history not available.
 
 **Solution**:
+
 1. Check Git commit history:
+
    ```bash
    git log --oneline tests/snapshots/
    ```
+
 2. Review commit messages for approval information
 3. Use `git blame` to see who changed snapshots:
+
    ```bash
    git blame tests/snapshots/test.snap
    ```

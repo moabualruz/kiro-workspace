@@ -138,7 +138,8 @@ The automation-refactor spec is organized hierarchically following the SDD metho
 
 **Files**: `requirements.md`, `design.md`, `tasks.md`
 
-**Scope**: 
+**Scope**:
+
 - 8 project-level requirements
 - 8 milestones with overall architecture
 - All 8 milestones with tasks
@@ -150,6 +151,7 @@ The automation-refactor spec is organized hierarchically following the SDD metho
 **Files**: `milestones/m{N}-{name}/requirements.md`, `design.md`, `tasks.md`, `rollup.md`
 
 **Scope**:
+
 - Milestone-specific requirements (3-4 per milestone)
 - Milestone architecture and integration
 - Milestone tasks and features
@@ -162,6 +164,7 @@ The automation-refactor spec is organized hierarchically following the SDD metho
 **Files**: `milestones/m{N}-{name}/features/{feature-name}/requirements.md`, `design.md`, `tasks.md`, `status.md`
 
 **Scope**:
+
 - Feature-specific requirements
 - Feature design
 - Feature implementation tasks
@@ -174,6 +177,7 @@ The automation-refactor spec is organized hierarchically following the SDD metho
 **Format**: `[Level]-[Milestone].[Number]`
 
 **Examples**:
+
 - `P-1.1` = Project requirement 1.1
 - `M1-1.1` = Milestone 1, requirement 1.1
 - `F-1.1` = Feature requirement 1.1
@@ -200,6 +204,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ```
 
 **Rules**:
+
 - No milestone can begin until all dependencies are COMPLETE
 - Exit code validation required after each milestone
 - All tests must pass before milestone completion
@@ -207,6 +212,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Feature Dependencies (within Milestone)
 
 **Example M1**:
+
 ```
 Filesystem Reorganization → Test Code Extraction → Import Path Updates
 ```
@@ -214,6 +220,7 @@ Filesystem Reorganization → Test Code Extraction → Import Path Updates
 ### Task Dependencies (within Feature)
 
 **Example M1-F1.3**:
+
 ```
 1.1 (Analyze) → 1.2 (Create Structure) → 1.3 (Extract Tests) → 1.4 (Move Config) → 1.5 (Update Imports)
 ```
@@ -223,11 +230,13 @@ Filesystem Reorganization → Test Code Extraction → Import Path Updates
 ### Feature Status → Milestone Rollup
 
 **Feature Progress Calculation**:
+
 ```
 Feature % = (Requirements % × 0.2) + (Design % × 0.3) + (Tasks % × 0.5)
 ```
 
 **Example**:
+
 - Requirements: 100% complete
 - Design: 80% complete
 - Tasks: 60% complete
@@ -236,11 +245,13 @@ Feature % = (Requirements % × 0.2) + (Design % × 0.3) + (Tasks % × 0.5)
 ### Milestone Rollup → Project Traceability
 
 **Milestone Progress Calculation**:
+
 ```
 Milestone % = Average of all feature percentages
 ```
 
 **Example M1**:
+
 - Feature 1 (Filesystem): 100%
 - Feature 2 (Test Extraction): 60%
 - Feature 3 (Import Paths): 40%
@@ -249,6 +260,7 @@ Milestone % = Average of all feature percentages
 ### Project Traceability
 
 **Project Progress Calculation**:
+
 ```
 Project % = Weighted average of milestone percentages
 (Earlier milestones weighted higher)
@@ -311,6 +323,7 @@ Project % = Weighted average of milestone percentages
 ## Current Status
 
 **Project-Level Files**: ✓ COMPLETE
+
 - requirements.md ✓
 - design.md ✓
 - tasks.md ✓
@@ -319,6 +332,7 @@ Project % = Weighted average of milestone percentages
 - context/standards-reference.md ✓
 
 **Milestone 1 Files**: PARTIALLY COMPLETE
+
 - milestones/m1-restructuring/requirements.md ✓
 - milestones/m1-restructuring/design.md (to be created)
 - milestones/m1-restructuring/tasks.md (to be created)

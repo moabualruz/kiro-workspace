@@ -214,53 +214,53 @@ As a backend developer, I want a Kotlin/Spring Boot boilerplate that supports bo
 
 #### API & Communication
 
-5. The boilerplate SHALL provide REST endpoints with OpenAPI 3.1 (Springdoc).
-6. The boilerplate SHALL provide GraphQL endpoints with persisted queries support.
-7. The boilerplate SHALL provide event-driven architecture with:
+1. The boilerplate SHALL provide REST endpoints with OpenAPI 3.1 (Springdoc).
+2. The boilerplate SHALL provide GraphQL endpoints with persisted queries support.
+3. The boilerplate SHALL provide event-driven architecture with:
    - Spring Events (monolith)
    - Kafka (microservices)
    - A unified event interface to support both.
 
 #### Multi-Tenancy
 
-8. The boilerplate SHALL support schema-per-tenant routing via tenant ID in HTTP headers or JWT claims.
-9. The boilerplate SHALL support optional RLS mode (row-level security) as an alternative strategy.
-10. The boilerplate SHALL propagate tenant context across:
+1. The boilerplate SHALL support schema-per-tenant routing via tenant ID in HTTP headers or JWT claims.
+2. The boilerplate SHALL support optional RLS mode (row-level security) as an alternative strategy.
+3. The boilerplate SHALL propagate tenant context across:
 
 - REST/GraphQL requests
 - Kafka messages
 - Async tasks
 - Logs, metrics, traces
 
-11. The boilerplate SHALL include tenant-aware feature flags and configuration overrides.
+1. The boilerplate SHALL include tenant-aware feature flags and configuration overrides.
 
 #### Infrastructure Integration
 
-12. The boilerplate SHALL include OTEL instrumentation with OTLP exporters.
-13. The boilerplate SHALL include PostgreSQL configuration with PgBouncer.
-14. The boilerplate SHALL include Redis + Caffeine fallback.
-15. The boilerplate SHALL include structured JSON logging (ECS-compatible).
-16. The boilerplate SHALL include Docker/Docker Compose profiles for monolith and microservices.
-17. The boilerplate SHALL include Kubernetes readiness/liveness probes.
+1. The boilerplate SHALL include OTEL instrumentation with OTLP exporters.
+2. The boilerplate SHALL include PostgreSQL configuration with PgBouncer.
+3. The boilerplate SHALL include Redis + Caffeine fallback.
+4. The boilerplate SHALL include structured JSON logging (ECS-compatible).
+5. The boilerplate SHALL include Docker/Docker Compose profiles for monolith and microservices.
+6. The boilerplate SHALL include Kubernetes readiness/liveness probes.
 
 #### Security
 
-18. The boilerplate SHALL include Argon2id hashing, MFA, RBAC, WebAuthn, and OAuth2/JWT.
-19. The boilerplate SHALL include secure tenant isolation checks at controller, service, and repository layers.
+1. The boilerplate SHALL include Argon2id hashing, MFA, RBAC, WebAuthn, and OAuth2/JWT.
+2. The boilerplate SHALL include secure tenant isolation checks at controller, service, and repository layers.
 
 #### Testing
 
-20. The boilerplate SHALL include Testcontainers integration supporting:
+1. The boilerplate SHALL include Testcontainers integration supporting:
 
 - Monolith mode unit/component tests
 - Microservices mode integration/E2E tests
 
-21. The boilerplate SHALL support test-type-based mode selection (unit=monolith, integration=microservices).
-22. The boilerplate SHALL include contract testing templates (Pact/SCC).
+1. The boilerplate SHALL support test-type-based mode selection (unit=monolith, integration=microservices).
+2. The boilerplate SHALL include contract testing templates (Pact/SCC).
 
 #### Documentation
 
-23. The boilerplate SHALL include migration guidance from monolith → microservices with minimal code changes.
+1. The boilerplate SHALL include migration guidance from monolith → microservices with minimal code changes.
 
 ---
 
@@ -937,7 +937,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Spring Boot Implementation
 
-6. Spring Boot boilerplate SHALL include WebSocket support with:
+1. Spring Boot boilerplate SHALL include WebSocket support with:
    - STOMP configuration with message broker
    - Multi-tenant message routing
    - User-specific and broadcast messaging
@@ -946,14 +946,14 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
    - Redis pub/sub for horizontal scaling
    - Example chat and notification implementations
 
-7. Spring Boot boilerplate SHALL include gRPC streaming support with:
+2. Spring Boot boilerplate SHALL include gRPC streaming support with:
    - Bidirectional streaming service examples
    - Reactive gRPC with Spring WebFlux
    - Multi-tenant context propagation in streams
    - Error handling and stream lifecycle management
    - Load balancing configuration
 
-8. Spring Boot boilerplate SHALL include SSE support with:
+3. Spring Boot boilerplate SHALL include SSE support with:
    - SseEmitter for server-sent events
    - Multi-tenant event filtering
    - Connection timeout and retry configuration
@@ -961,7 +961,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Flutter Implementation
 
-9. Flutter boilerplate SHALL include WebSocket support with:
+1. Flutter boilerplate SHALL include WebSocket support with:
    - web_socket_channel package integration
    - Socket.IO client for STOMP compatibility
    - Automatic reconnection logic
@@ -969,7 +969,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
    - Multi-tenant message routing
    - Example chat and real-time collaboration UIs
 
-10. Flutter boilerplate SHALL include WebRTC support with:
+2. Flutter boilerplate SHALL include WebRTC support with:
     - flutter_webrtc package integration
     - Peer connection management
     - Audio/video stream handling
@@ -977,7 +977,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
     - Signaling client implementation
     - Example video call and voice chat UIs
 
-11. Flutter boilerplate SHALL include SSE support with:
+3. Flutter boilerplate SHALL include SSE support with:
     - EventSource-like implementation
     - Automatic reconnection
     - Event stream parsing
@@ -985,14 +985,14 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Protocol Selection Guidance
 
-12. Documentation SHALL include protocol selection decision matrix covering:
+1. Documentation SHALL include protocol selection decision matrix covering:
     - WebSocket: Full-duplex chat, gaming, collaboration, real-time dashboards
     - WebRTC: Voice/video calls, peer-to-peer gaming, file sharing, screen sharing
     - gRPC streaming: Service-to-service streaming, high-throughput data pipelines
     - MQTT: IoT devices, mobile apps with intermittent connectivity, telemetry
     - SSE: Live feeds, notifications, progress updates, one-way server push
 
-13. Documentation SHALL include latency and performance comparisons:
+2. Documentation SHALL include latency and performance comparisons:
     - WebSocket: ~50-100ms latency, TCP-based, reliable delivery
     - WebRTC: ~20-50ms latency, UDP-based, optimized for media
     - gRPC: ~10-50ms latency, HTTP/2-based, efficient binary protocol
@@ -1001,7 +1001,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Multi-Tenant Considerations
 
-14. Documentation SHALL include multi-tenant patterns for real-time communication:
+1. Documentation SHALL include multi-tenant patterns for real-time communication:
     - Tenant-specific WebSocket endpoints or topic prefixes
     - Tenant context propagation in WebSocket sessions
     - Tenant-aware message routing and filtering
@@ -1011,7 +1011,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Scaling and High Availability
 
-15. Documentation SHALL include scaling strategies:
+1. Documentation SHALL include scaling strategies:
     - Horizontal scaling with Redis pub/sub or Kafka for WebSocket
     - Sticky sessions vs session replication
     - Load balancer configuration for WebSocket (ALB, NGINX)
@@ -1021,7 +1021,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Security
 
-16. Documentation SHALL include security patterns:
+1. Documentation SHALL include security patterns:
     - WebSocket authentication (JWT in handshake, STOMP headers)
     - Authorization for topics/channels
     - Message encryption for sensitive data
@@ -1031,7 +1031,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Monitoring and Observability
 
-17. Documentation SHALL include observability patterns:
+1. Documentation SHALL include observability patterns:
     - WebSocket connection metrics (active connections, messages/sec)
     - WebRTC quality metrics (packet loss, jitter, bitrate)
     - gRPC streaming metrics (stream duration, message rate)
@@ -1041,7 +1041,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Testing
 
-18. Documentation SHALL include testing strategies:
+1. Documentation SHALL include testing strategies:
     - WebSocket integration tests with Testcontainers
     - Load testing for concurrent connections (Gatling, K6)
     - WebRTC testing with mock peers
@@ -1050,7 +1050,7 @@ As a developer building real-time applications (chat, gaming, voice/video, IoT, 
 
 #### Use Case Examples
 
-19. Workspace SHALL include example implementations:
+1. Workspace SHALL include example implementations:
     - Real-time chat application (WebSocket + STOMP)
     - Video conferencing (WebRTC + WebSocket signaling)
     - Live gaming with voice chat (WebRTC data channels + audio)

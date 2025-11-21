@@ -1067,7 +1067,6 @@ data class TenantContext(
     val schema: String,
     val features: Set<String>,
     val branding: BrandingConfig?
-)
 
 data class BrandingConfig(
     val primaryColor: String,
@@ -1075,7 +1074,6 @@ data class BrandingConfig(
     val logoUrl: String,
     val faviconUrl: String,
     val customDomain: String?
-)
 ```
 
 ### Domain Event
@@ -2050,7 +2048,6 @@ data class FeatureFlag(
     val scope: FeatureFlagScope,
     val rolloutPercentage: Int = 100,
     val metadata: Map<String, Any> = emptyMap()
-)
 
 enum class FeatureFlagScope {
     GLOBAL,           // All tenants
@@ -2154,7 +2151,6 @@ data class TenantCostAllocation(
     val period: YearMonth,
     val costs: Map<CostCategory, BigDecimal>,
     val totalCost: BigDecimal
-)
 
 enum class CostCategory {
     DATABASE,
@@ -2206,7 +2202,6 @@ data class TenantQuota(
     val plan: TenantPlan,
     val limits: Map<QuotaType, Long>,
     val current: Map<QuotaType, Long>
-)
 
 enum class QuotaType {
     API_CALLS_PER_HOUR,

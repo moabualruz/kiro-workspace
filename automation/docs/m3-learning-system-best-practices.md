@@ -146,6 +146,7 @@ let config = LearningSystemConfig {
 ```
 
 **When to use**:
+
 - Production systems
 - Critical infrastructure
 - Compliance-required environments
@@ -168,6 +169,7 @@ let config = LearningSystemConfig {
 ```
 
 **When to use**:
+
 - Standard projects
 - Team environments
 - Continuous improvement focus
@@ -190,6 +192,7 @@ let config = LearningSystemConfig {
 ```
 
 **When to use**:
+
 - Experimental projects
 - Rapid prototyping
 - Internal tools
@@ -751,7 +754,7 @@ Key takeaways:
 7. **Maintain security with access control and validation**
 
 For more information, see:
+
 - [API Documentation](./m3-learning-system-api.md)
 - [Usage Examples](./m3-learning-system-examples.md)
 - [Troubleshooting Guide](./m3-learning-system-troubleshooting.md)
-

@@ -265,6 +265,7 @@ Error: error-handling violation in src/services/user-migration.ts:156
 ```
 
 Bob must either:
+
 - Fix the error handling (preferred)
 - Request a new exception with updated timeline
 
@@ -510,6 +511,7 @@ Admin decides to:
 ### Pattern 1: External System Constraints
 
 **Characteristics**:
+
 - Permanent exceptions
 - Single file or project scope
 - Clear external reason
@@ -522,6 +524,7 @@ Admin decides to:
 ### Pattern 2: Temporary Workarounds
 
 **Characteristics**:
+
 - Time-limited exceptions
 - Clear end date
 - Migration or refactoring reason
@@ -534,6 +537,7 @@ Admin decides to:
 ### Pattern 3: Generated Code
 
 **Characteristics**:
+
 - Permanent exceptions
 - Project or file scope
 - Generated code reason
@@ -546,6 +550,7 @@ Admin decides to:
 ### Pattern 4: Legacy Systems
 
 **Characteristics**:
+
 - Permanent exceptions
 - Project scope
 - Legacy system reason
@@ -558,6 +563,7 @@ Admin decides to:
 ### Pattern 5: Frivolous Requests
 
 **Characteristics**:
+
 - Vague rationale
 - Broad scope
 - No clear reason

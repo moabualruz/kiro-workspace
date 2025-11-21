@@ -7,24 +7,28 @@ Feature F31 generates project website for discoverability.
 ## Architecture
 
 ### Website Directory Creation
+
 - Directory structure
 - File organization
 - Asset management
 - Verification setup
 
 ### Project Information Generation
+
 - Overview writing
 - Feature description
 - Example creation
 - Verification
 
 ### Installation Page Creation
+
 - Page design
 - Content writing
 - Example creation
 - Verification
 
 ### CLI Reference Generation
+
 - Command listing
 - Option documentation
 - Example creation

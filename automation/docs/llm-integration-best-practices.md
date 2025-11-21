@@ -17,6 +17,7 @@ This guide provides best practices for using the LLM Integration feature effecti
 ### Ideal Use Cases
 
 **1. Code Quality Improvement**
+
 - Refactoring existing code for readability
 - Improving code style and formatting
 - Adding documentation and comments
@@ -45,6 +46,7 @@ let result = api.refine_code(code, &context).await?;
 ```
 
 **2. Code Generation Enhancement**
+
 - Improving generated code quality
 - Adding error handling to generated code
 - Optimizing generated algorithms
@@ -64,6 +66,7 @@ let result = api.refine_code(&generated_code, &context).await?;
 ```
 
 **3. Code Review Assistance**
+
 - Identifying potential issues
 - Suggesting improvements
 - Checking for best practices
@@ -85,6 +88,7 @@ let result = api.refine_code(&code_to_review, &context).await?;
 ### When NOT to Use LLM Refinement
 
 **1. Critical Security Code**
+
 - Authentication and authorization logic
 - Cryptographic implementations
 - Security-sensitive operations
@@ -102,6 +106,7 @@ fn verify_password(input: &str, hash: &str) -> bool {
 ```
 
 **2. Performance-Critical Code**
+
 - Hot loops and tight algorithms
 - Real-time processing
 - Low-latency operations
@@ -119,6 +124,7 @@ fn process_million_items(items: Vec<Item>) -> Vec<Result> {
 ```
 
 **3. Untested Generated Code**
+
 - Code without test coverage
 - Code without validation
 - Code without review
@@ -137,6 +143,7 @@ let result = api.refine_code(&untested_code, &context).await?;
 ### Best Practice 1: Use Environment-Based Configuration
 
 **Recommendation:**
+
 - Use environment variables for deployment
 - Use configuration files for development
 - Use programmatic configuration for testing
@@ -162,6 +169,7 @@ let config = LLMConfig {
 ### Best Practice 2: Validate Configuration on Startup
 
 **Recommendation:**
+
 - Validate configuration immediately after loading
 - Fail fast if configuration is invalid
 - Log configuration for debugging
@@ -195,6 +203,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Best Practice 3: Use Appropriate Timeout Values
 
 **Recommendation:**
+
 - Small code (< 1KB): 10-15 seconds
 - Medium code (1-10KB): 20-30 seconds
 - Large code (> 10KB): 30-60 seconds
@@ -220,6 +229,7 @@ let config = LLMConfig {
 ### Best Practice 4: Set Appropriate Confidence Threshold
 
 **Recommendation:**
+
 - Conservative (0.8-1.0): Only accept high-confidence results
 - Balanced (0.6-0.8): Accept most results
 - Permissive (0.4-0.6): Accept lower-confidence results
@@ -249,11 +259,13 @@ let config = LLMConfig {
 ### Edge Case 1: Very Large Code
 
 **Problem:**
+
 - Code exceeds LLM token limits
 - Refinement times out
 - Memory usage increases
 
 **Solution:**
+
 ```rust
 const MAX_CODE_SIZE: usize = 50000;
 
@@ -288,11 +300,13 @@ async fn refine_code_safe(
 ### Edge Case 2: Empty or Minimal Code
 
 **Problem:**
+
 - Code is too small to refine meaningfully
 - LLM might not provide useful suggestions
 - Refinement might be slower than static generation
 
 **Solution:**
+
 ```rust
 const MIN_CODE_SIZE: usize = 50;
 
@@ -314,11 +328,13 @@ async fn refine_code_safe(
 ### Edge Case 3: Unsupported Languages
 
 **Problem:**
+
 - LLM doesn't support the language
 - Refinement produces invalid code
 - Validation fails
 
 **Solution:**
+
 ```rust
 const SUPPORTED_LANGUAGES: &[&str] = &["Rust", "Python", "TypeScript", "Go"];
 
@@ -341,11 +357,13 @@ async fn refine_code_safe(
 ### Edge Case 4: LLM Unavailability
 
 **Problem:**
+
 - LLM platform is down
 - Network is unavailable
 - Refinement fails
 
 **Solution:**
+
 ```rust
 async fn refine_code_with_fallback(
     api: &LLMIntegrationAPI,
@@ -380,6 +398,7 @@ async fn refine_code_with_fallback(
 ### Custom LLM Client
 
 **When to Implement:**
+
 - Using a proprietary LLM platform
 - Integrating with a custom LLM service
 - Adding platform-specific features
@@ -429,6 +448,7 @@ impl LLMClient for MyCustomLLMClient {
 ### Custom Output Validator
 
 **When to Implement:**
+
 - Need domain-specific validation
 - Enforcing custom rules
 - Checking for specific patterns
@@ -471,6 +491,7 @@ impl OutputValidator for MyCustomValidator {
 ### Custom Progress Feedback
 
 **When to Implement:**
+
 - Need custom progress reporting
 - Integrating with external systems
 - Custom UI updates
@@ -503,6 +524,7 @@ impl ProgressFeedback for MyCustomFeedback {
 ### Best Practice 1: Batch Processing
 
 **Recommendation:**
+
 - Process multiple files in parallel
 - Limit concurrent tasks to avoid overload
 - Monitor resource usage
@@ -550,6 +572,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Best Practice 2: Caching Results
 
 **Recommendation:**
+
 - Cache refinement results for identical code
 - Use hash of code as cache key
 - Implement TTL for cache entries
@@ -608,6 +631,7 @@ impl RefinementCache {
 ### Best Practice 3: Monitor Performance
 
 **Recommendation:**
+
 - Track refinement times
 - Monitor success rates
 - Log performance metrics
@@ -663,6 +687,7 @@ impl PerformanceMetrics {
 ### Best Practice 1: Never Refine Security-Critical Code
 
 **Recommendation:**
+
 - Don't use LLM for authentication/authorization
 - Don't use LLM for cryptographic code
 - Don't use LLM for security-sensitive operations
@@ -680,6 +705,7 @@ let security_code = read_file("src/auth.rs")?;
 ### Best Practice 2: Validate All Refined Code
 
 **Recommendation:**
+
 - Always validate refined code
 - Run tests on refined code
 - Review changes before deployment
@@ -711,6 +737,7 @@ async fn refine_and_validate(
 ### Best Practice 3: Protect Sensitive Information
 
 **Recommendation:**
+
 - Don't send sensitive data to LLM
 - Mask API keys and credentials
 - Remove PII before refinement
@@ -745,6 +772,7 @@ async fn refine_code_safely(
 ### Best Practice 1: Test with Real Code
 
 **Recommendation:**
+
 - Test with actual code from your project
 - Test with various code styles
 - Test with different languages
@@ -778,6 +806,7 @@ fn calculate_sum(numbers: Vec<i32>) -> i32 {
 ### Best Practice 2: Test Error Handling
 
 **Recommendation:**
+
 - Test with invalid code
 - Test with unavailable LLM
 - Test with timeout scenarios
@@ -805,6 +834,7 @@ async fn test_invalid_code_handling() {
 ### Best Practice 3: Test Performance
 
 **Recommendation:**
+
 - Measure refinement times
 - Test with various code sizes
 - Monitor resource usage
@@ -843,6 +873,7 @@ Key takeaways:
 7. **Test thoroughly** with real code and error scenarios
 
 For more information, see:
+
 - [API Documentation](./llm-integration-api.md)
 - [Usage Examples](./llm-integration-examples.md)
 - [Troubleshooting Guide](./llm-integration-troubleshooting.md)

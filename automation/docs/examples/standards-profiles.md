@@ -20,6 +20,7 @@ This document provides practical examples of standard profiles that can be used 
 A standard profile is a pre-configured collection of standards designed for a specific technology stack or project type. Profiles make it easy to apply consistent standards across similar projects without having to configure each standard individually.
 
 **Benefits of Profiles**:
+
 - Quick setup for new projects
 - Consistency across similar projects
 - Easy to share across teams
@@ -842,4 +843,3 @@ wst standards profile create my-custom-profile \
 ---
 
 **Last Updated**: November 20, 2025
-

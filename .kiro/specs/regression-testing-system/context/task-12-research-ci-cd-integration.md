@@ -33,12 +33,14 @@
 **Pattern**: Use `cargo insta test --check` in CI to verify all snapshots are approved
 
 **Key Findings**:
+
 - `cargo insta test --check` fails if any snapshots are pending/unapproved
 - Exit code 1 on failure, 0 on success (standard Unix convention)
 - No interactive review possible in CI (non-interactive environment)
 - Clear error messages indicate which snapshots are pending
 
 **Implementation**:
+
 ```yaml
 - name: Check Snapshots
   run: cargo insta test --check
@@ -49,12 +51,14 @@
 **Pattern**: Similar to GitHub Actions but with GitLab CI syntax
 
 **Key Findings**:
+
 - GitLab CI uses `.gitlab-ci.yml` configuration
 - Can use `allow_failure: false` to fail pipeline on snapshot issues
 - Artifacts can capture snapshot reports for review
 - Environment variables work similarly to GitHub Actions
 
 **Implementation**:
+
 ```yaml
 check_snapshots:
   script:
@@ -67,12 +71,14 @@ check_snapshots:
 **Pattern**: Calculate and report snapshot sizes in CI
 
 **Key Findings**:
+
 - Can use `du` command to calculate directory sizes
 - Should warn if total snapshots exceed threshold (10MB)
 - Individual snapshot warnings at 100KB
 - Can be implemented as separate CI step or integrated into test runner
 
 **Implementation**:
+
 ```bash
 # Calculate total snapshot size
 SNAPSHOT_SIZE=$(du -sh tests/snapshots/ | cut -f1)
@@ -87,12 +93,14 @@ find tests/snapshots -name "*.snap" -size +100k -exec echo "Large snapshot: {}" 
 **Pattern**: Generate JSON/XML test reports for CI integration
 
 **Key Findings**:
+
 - Rust test framework supports `--format json` for machine-readable output
 - Can parse test results programmatically
 - Useful for dashboards, notifications, and analysis
 - `cargo test -- --format json` generates JSON output
 
 **Implementation**:
+
 ```bash
 cargo test -- --format json > test-results.json
 ```
@@ -102,12 +110,14 @@ cargo test -- --format json > test-results.json
 **Pattern**: Use environment variables to control snapshot behavior in CI
 
 **Key Findings**:
+
 - `INSTA_UPDATE` environment variable controls snapshot update behavior
 - `INSTA_UPDATE=no` prevents automatic updates (strict mode for CI)
 - `INSTA_UPDATE=new` only updates new snapshots
 - Can be set in CI configuration or workflow
 
 **Implementation**:
+
 ```yaml
 env:
   INSTA_UPDATE: no  # Strict mode - no automatic updates in CI
@@ -118,12 +128,14 @@ env:
 **Pattern**: Provide clear feedback when snapshots fail
 
 **Key Findings**:
+
 - GitHub Actions can create annotations for failed tests
 - Can post comments on PRs with snapshot diffs
 - GitLab CI can create merge request comments
 - Should include actionable guidance (run `cargo insta review` locally)
 
 **Implementation**:
+
 ```yaml
 - name: Report Snapshot Failures
   if: failure()
@@ -136,12 +148,14 @@ env:
 **Pattern**: Run tests in parallel while maintaining snapshot integrity
 
 **Key Findings**:
+
 - `cargo test` supports parallel execution by default
 - Snapshots are isolated per test, so parallelization is safe
 - Can use `--test-threads` to control parallelism
 - Improves CI performance significantly
 
 **Implementation**:
+
 ```bash
 cargo test -- --test-threads=4
 ```
@@ -151,12 +165,14 @@ cargo test -- --test-threads=4
 **Pattern**: Cache dependencies and build artifacts to speed up CI
 
 **Key Findings**:
+
 - GitHub Actions provides `actions/cache` for caching
 - Can cache `target/` directory for faster builds
 - Can cache `~/.cargo` for dependency caching
 - Snapshots should NOT be cached (they're part of the repo)
 
 **Implementation**:
+
 ```yaml
 - uses: actions/cache@v3
   with:
@@ -199,10 +215,10 @@ cargo test -- --test-threads=4
 
 1. **Snapshot Diff Display**: GitHub Actions doesn't easily display large diffs in logs
    - Solution: Generate HTML reports or use artifacts
-   
+
 2. **Approval in CI**: Cannot approve snapshots in CI (non-interactive)
    - Solution: Require local approval with `cargo insta review`
-   
+
 3. **Size Calculation**: Need efficient way to calculate snapshot sizes
    - Solution: Implement in Rust code or use shell scripts
 

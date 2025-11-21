@@ -891,7 +891,6 @@ For questions or issues, refer to:
 - Requirements: `.kiro/specs/regression-testing-system/requirements.md`
 - Examples: `automation/tests/snapshot_conversion_examples.rs`
 
-
 ---
 
 ## Phase 2: File Snapshot Migration Guide
@@ -1485,4 +1484,3 @@ Follow this guide to:
 3. Normalize volatile data
 4. Maintain test quality
 5. Ensure reproducibility
-

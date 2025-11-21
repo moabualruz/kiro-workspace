@@ -544,6 +544,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 **Configuration File (llm-config.toml):**
+
 ```toml
 [llm]
 enabled = true

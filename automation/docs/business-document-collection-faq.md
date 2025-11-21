@@ -9,6 +9,7 @@
 ### Q: Why should I use business documents?
 
 **A**: Business documents improve code generation quality by:
+
 - Providing context about requirements and specifications
 - Ensuring generated code aligns with business needs
 - Capturing architectural patterns and best practices
@@ -18,6 +19,7 @@
 ### Q: What types of documents can I upload?
 
 **A**: You can upload five types of documents:
+
 - **Requirement**: Project requirements and specifications
 - **Diagram**: Architecture and design diagrams
 - **Specification**: API and system specifications
@@ -27,6 +29,7 @@
 ### Q: What file formats are supported?
 
 **A**: Supported formats include:
+
 - Documents: PDF, Markdown (.md), JSON, YAML
 - Images: PNG, SVG
 - Text: Plain text (.txt)
@@ -43,7 +46,8 @@
 
 ### Q: How do I upload a document?
 
-**A**: 
+**A**:
+
 1. Navigate to your project
 2. Go to "Documents" section
 3. Click "Upload Document"
@@ -55,6 +59,7 @@
 ### Q: What happens if upload fails?
 
 **A**: Check the error message for the reason:
+
 - **File too large**: Reduce file size (max 50 MB)
 - **Unsupported format**: Convert to supported format
 - **Empty file**: Ensure file has content
@@ -73,6 +78,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: What happens after I upload a document?
 
 **A**: After upload:
+
 1. Document appears in Documents list
 2. Document metadata is stored
 3. Document is available for generation
@@ -86,7 +92,8 @@ See troubleshooting guide for detailed solutions.
 
 ### Q: How do I view my documents?
 
-**A**: 
+**A**:
+
 1. Navigate to your project
 2. Go to "Documents" section
 3. View list of all documents
@@ -95,6 +102,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I search for documents?
 
 **A**: Yes, you can:
+
 - Search by name using search box
 - Filter by document type
 - Sort by name, date, or size
@@ -102,7 +110,8 @@ See troubleshooting guide for detailed solutions.
 
 ### Q: How do I update a document?
 
-**A**: 
+**A**:
+
 1. Click on document in list
 2. Select "Update" or "Replace"
 3. Choose new file
@@ -112,6 +121,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I delete a document?
 
 **A**: Yes, you can delete documents:
+
 1. Click on document
 2. Select "Delete"
 3. Confirm deletion
@@ -120,6 +130,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: What happens when I delete a document?
 
 **A**: When you delete a document:
+
 - Document is marked as deleted
 - Document removed from active list
 - Previous versions preserved
@@ -129,6 +140,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I recover a deleted document?
 
 **A**: Yes, within 90-day retention period:
+
 1. Contact administrator
 2. Request document recovery
 3. Administrator retrieves from archive
@@ -137,6 +149,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How do I organize my documents?
 
 **A**: Organize documents by:
+
 - Using descriptive names
 - Adding descriptions
 - Using tags
@@ -148,6 +161,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Does the system track document versions?
 
 **A**: Yes, the system automatically tracks all versions:
+
 - Each update creates new version
 - Previous versions are archived
 - Version history is maintained
@@ -155,7 +169,8 @@ See troubleshooting guide for detailed solutions.
 
 ### Q: How do I view version history?
 
-**A**: 
+**A**:
+
 1. Click on document
 2. Select "Version History"
 3. View all previous versions
@@ -164,6 +179,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I restore a previous version?
 
 **A**: Yes, you can restore previous versions:
+
 1. View version history
 2. Select version to restore
 3. Click "Restore"
@@ -173,6 +189,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How long are old versions kept?
 
 **A**: Old versions are kept for:
+
 - 90 days in active storage
 - Archived after 90 days
 - Permanent preservation for compliance
@@ -181,6 +198,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I compare two versions?
 
 **A**: Yes, you can compare versions:
+
 1. View version history
 2. Select two versions
 3. Click "Compare"
@@ -191,6 +209,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How are documents used in code generation?
 
 **A**: Documents are used in generation by:
+
 1. Retrieving all documents for project
 2. Including documents in generation context
 3. Analyzing documents for requirements and patterns
@@ -200,6 +219,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Do I need documents to generate code?
 
 **A**: No, documents are optional. If no documents are available:
+
 - Generation proceeds with default context
 - Generated code uses standard templates
 - Quality may be lower without document context
@@ -208,6 +228,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: What is context quality?
 
 **A**: Context quality indicates how much document context is available:
+
 - **Excellent** (100): All documents available
 - **Good** (75): Most documents available
 - **Fair** (50): Some documents missing
@@ -217,6 +238,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: What is fallback context?
 
 **A**: Fallback context is used when:
+
 - No documents are available
 - Documents fail to retrieve
 - Generation context error occurs
@@ -225,6 +247,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How do I improve context quality?
 
 **A**: Improve context quality by:
+
 - Uploading more documents
 - Ensuring documents are current
 - Fixing document errors
@@ -234,6 +257,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I see which documents were used in generation?
 
 **A**: Yes, check the generation report:
+
 1. Navigate to "Generation Reports"
 2. Click on report
 3. View "Document Usage" section
@@ -245,6 +269,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: What information is in a generation report?
 
 **A**: Generation reports include:
+
 - Context summary (documents available, included, failed)
 - Document usage details
 - Generation statistics
@@ -254,7 +279,8 @@ See troubleshooting guide for detailed solutions.
 
 ### Q: How do I access generation reports?
 
-**A**: 
+**A**:
+
 1. Navigate to "Generation Reports" section
 2. View list of recent generations
 3. Click report to view details
@@ -263,6 +289,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I export a generation report?
 
 **A**: Yes, you can export reports as:
+
 - PDF (formatted report)
 - JSON (structured data)
 - CSV (statistics)
@@ -270,6 +297,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How long are generation reports kept?
 
 **A**: Generation reports are kept:
+
 - Indefinitely in system
 - Archived after 1 year
 - Can be retrieved from archive
@@ -280,6 +308,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Are document operations logged?
 
 **A**: Yes, all operations are logged:
+
 - Document upload
 - Document access
 - Document update
@@ -288,7 +317,8 @@ See troubleshooting guide for detailed solutions.
 
 ### Q: How do I view the audit trail?
 
-**A**: 
+**A**:
+
 1. Navigate to project
 2. Go to "Audit Trail" section
 3. View all document operations
@@ -297,6 +327,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How long are audit logs kept?
 
 **A**: Audit logs are kept:
+
 - Minimum 90 days in active storage
 - Archived after 90 days
 - Permanent preservation for compliance
@@ -305,6 +336,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Can I export audit logs?
 
 **A**: Yes, you can export audit logs:
+
 1. Navigate to Audit Trail
 2. Select date range
 3. Click "Export"
@@ -313,6 +345,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Who can access audit logs?
 
 **A**: Audit logs can be accessed by:
+
 - Project administrators
 - System administrators
 - Authorized compliance personnel
@@ -323,6 +356,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Who can upload documents?
 
 **A**: Users who can upload documents:
+
 - Project administrators
 - Users with document upload permissions
 - Users with project access
@@ -330,6 +364,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Who can view documents?
 
 **A**: Users who can view documents:
+
 - Project members
 - Users with project access
 - Users with document view permissions
@@ -337,6 +372,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Who can delete documents?
 
 **A**: Users who can delete documents:
+
 - Project administrators
 - Users with document delete permissions
 - Document owner (in some cases)
@@ -344,6 +380,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Who can access audit logs?
 
 **A**: Users who can access audit logs:
+
 - Project administrators
 - System administrators
 - Authorized compliance personnel
@@ -352,6 +389,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: How do I get document upload permissions?
 
 **A**: To get document upload permissions:
+
 1. Contact project administrator
 2. Request document upload access
 3. Administrator grants permissions
@@ -362,6 +400,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: My document won't upload. What should I do?
 
 **A**: Check the following:
+
 1. File size (max 50 MB)
 2. File format (supported formats only)
 3. File content (not empty)
@@ -373,6 +412,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: My document isn't appearing in the list. What should I do?
 
 **A**: Try the following:
+
 1. Refresh page (F5)
 2. Check correct project
 3. Clear search filters
@@ -382,6 +422,7 @@ See troubleshooting guide for detailed solutions.
 ### Q: Generation is using fallback context. Why?
 
 **A**: Fallback context is used when:
+
 - No documents uploaded
 - Documents not accessible
 - Document retrieval error
@@ -392,6 +433,7 @@ Upload documents and retry generation.
 ### Q: I can't delete a document. Why?
 
 **A**: You may not be able to delete if:
+
 - You lack delete permissions
 - Document is in use
 - System error occurred
@@ -402,6 +444,7 @@ Contact administrator for assistance.
 ### Q: My document isn't used in generation. Why?
 
 **A**: Document may not be used if:
+
 - Document format issue
 - Document content invalid
 - Generation context error
@@ -414,6 +457,7 @@ Check generation report for details.
 ### Q: What are best practices for document naming?
 
 **A**: Best practices for naming:
+
 - Use descriptive names
 - Include version numbers
 - Use lowercase with hyphens
@@ -425,6 +469,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: How often should I update documents?
 
 **A**: Update documents:
+
 - When requirements change
 - When specifications change
 - When patterns evolve
@@ -434,6 +479,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: What documents should I upload?
 
 **A**: Upload documents that:
+
 - Define requirements
 - Specify architecture
 - Document patterns
@@ -443,6 +489,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: How do I organize documents effectively?
 
 **A**: Organize documents by:
+
 - Document type
 - Feature or module
 - Version
@@ -452,6 +499,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: Should I keep old versions?
 
 **A**: Yes, keep old versions for:
+
 - Compliance and audit
 - Historical reference
 - Rollback if needed
@@ -463,6 +511,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: Can I share documents with other projects?
 
 **A**: Currently, documents are project-specific. To share:
+
 - Upload same document to other projects
 - Reference shared documents in descriptions
 - Use consistent naming across projects
@@ -470,6 +519,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: Can I import documents from external sources?
 
 **A**: Yes, you can:
+
 1. Download document from external source
 2. Save to your computer
 3. Upload to project
@@ -478,6 +528,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: Can I integrate with external document management?
 
 **A**: Currently, documents are stored in project metadata. For integration:
+
 - Contact administrator
 - Request custom integration
 - Discuss requirements
@@ -486,6 +537,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: Can I automate document uploads?
 
 **A**: Currently, uploads are manual. For automation:
+
 - Contact administrator
 - Request API access
 - Discuss automation needs
@@ -494,6 +546,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: What is the maximum number of documents per project?
 
 **A**: There is no hard limit on document count. Performance may vary with:
+
 - Total document size
 - Number of documents
 - Document types
@@ -502,6 +555,7 @@ Examples: requirements-v2.md, api-spec-2024.json
 ### Q: Can I set document retention policies?
 
 **A**: Default retention policies:
+
 - Active documents: indefinite
 - Deleted documents: 90 days
 - Archived versions: 1 year
@@ -514,6 +568,7 @@ Contact administrator for custom policies.
 ### Q: Where can I find more information?
 
 **A**: Additional resources:
+
 - User Guide: Complete feature overview
 - Upload Guide: Detailed upload instructions
 - Management Guide: Document management details
@@ -523,6 +578,7 @@ Contact administrator for custom policies.
 ### Q: How do I contact support?
 
 **A**: To contact support:
+
 1. Check documentation first
 2. Review troubleshooting guide
 3. Contact project administrator
@@ -532,6 +588,7 @@ Contact administrator for custom policies.
 ### Q: What information should I provide when reporting issues?
 
 **A**: Provide:
+
 - Detailed description of issue
 - Steps to reproduce
 - Error messages

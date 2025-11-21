@@ -568,6 +568,7 @@ inclusion: always  # or fileMatch with pattern
 The following existing documents need Rust-specific sections or links added:
 
 ### Architecture Patterns Steering
+
 - Add "Rust-Specific Patterns" section linking to:
   - Trait-based polymorphism patterns
   - Event-driven with tokio channels
@@ -576,6 +577,7 @@ The following existing documents need Rust-specific sections or links added:
   - DDD in Rust with type-driven modeling
 
 ### Testing Strategies Steering
+
 - Add "Rust Testing" section covering:
   - Unit testing with #[test] and #[tokio::test]
   - Property-based testing with proptest
@@ -584,6 +586,7 @@ The following existing documents need Rust-specific sections or links added:
   - Async test patterns
 
 ### Security Compliance Steering
+
 - Add "Rust Security" section covering:
   - Secure string handling with zeroize
   - Input validation patterns
@@ -592,6 +595,7 @@ The following existing documents need Rust-specific sections or links added:
   - Memory safety guarantees
 
 ### Observability Steering
+
 - Add "Rust Observability" section covering:
   - Structured logging with tracing
   - Metrics with prometheus client
@@ -600,12 +604,14 @@ The following existing documents need Rust-specific sections or links added:
   - Performance profiling with flamegraph
 
 ### Best Practices Architecture Documents
+
 - `ddd-tactical-patterns.md` - Add Rust DDD section with type-driven modeling
 - `hexagonal-architecture.md` - Add Rust hexagonal patterns
 - `cqrs-event-driven.md` - Add Rust event-driven with tokio
 - `offline-first.md` - Add Rust offline-first patterns
 
 ### Best Practices Testing Documents
+
 - `testing-strategy.md` - Add Rust testing pyramid section
 - `offline-first-testing.md` - Add Rust offline testing patterns
 

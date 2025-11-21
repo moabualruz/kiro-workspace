@@ -92,21 +92,25 @@ The Business Document Collection feature enables workspace administrators to col
 ### By Role
 
 **Project Administrators**
+
 - Start with: [User Guide](business-document-collection-user-guide.md)
 - Then read: [Management Guide](business-document-collection-management-guide.md)
 - Reference: [FAQ](business-document-collection-faq.md)
 
 **End Users**
+
 - Start with: [User Guide](business-document-collection-user-guide.md)
 - Then read: [Upload Guide](business-document-collection-upload-guide.md)
 - Reference: [Troubleshooting Guide](business-document-collection-troubleshooting.md)
 
 **Developers**
+
 - Start with: [API Reference](business-document-collection-api-reference.md)
 - Then read: [Integration Examples](business-document-collection-integration-examples.md)
 - Reference: [Troubleshooting Guide](business-document-collection-troubleshooting.md)
 
 **Compliance Officers**
+
 - Start with: [Management Guide](business-document-collection-management-guide.md) (Audit Trail section)
 - Then read: [Integration Examples](business-document-collection-integration-examples.md) (Audit and Compliance section)
 - Reference: [FAQ](business-document-collection-faq.md) (Audit and Compliance section)
@@ -114,36 +118,43 @@ The Business Document Collection feature enables workspace administrators to col
 ### By Task
 
 **Uploading Documents**
+
 - [Upload Guide](business-document-collection-upload-guide.md)
 - [User Guide - Uploading Documents](business-document-collection-user-guide.md#uploading-documents)
 - [FAQ - Uploading Documents](business-document-collection-faq.md#uploading-documents)
 
 **Managing Documents**
+
 - [Management Guide](business-document-collection-management-guide.md)
 - [User Guide - Managing Documents](business-document-collection-user-guide.md#managing-documents)
 - [FAQ - Managing Documents](business-document-collection-faq.md#managing-documents)
 
 **Using Documents in Generation**
+
 - [User Guide - Using Documents in Generation](business-document-collection-user-guide.md#using-documents-in-generation)
 - [FAQ - Using Documents in Generation](business-document-collection-faq.md#using-documents-in-generation)
 - [Integration Examples - Generation Workflow](business-document-collection-integration-examples.md#generation-workflow)
 
 **Viewing Reports**
+
 - [User Guide - Viewing Generation Reports](business-document-collection-user-guide.md#viewing-generation-reports)
 - [FAQ - Generation Reports](business-document-collection-faq.md#generation-reports)
 - [API Reference - Generation Reports](business-document-collection-api-reference.md#generation-reports)
 
 **Troubleshooting**
+
 - [Troubleshooting Guide](business-document-collection-troubleshooting.md)
 - [FAQ - Troubleshooting](business-document-collection-faq.md#troubleshooting)
 - [User Guide - Troubleshooting](business-document-collection-user-guide.md#troubleshooting)
 
 **API Integration**
+
 - [API Reference](business-document-collection-api-reference.md)
 - [Integration Examples](business-document-collection-integration-examples.md)
 - [API Reference - Error Handling](business-document-collection-api-reference.md#error-handling)
 
 **Audit and Compliance**
+
 - [Management Guide - Audit Trail](business-document-collection-management-guide.md#audit-trail)
 - [Integration Examples - Audit and Compliance](business-document-collection-integration-examples.md#audit-and-compliance)
 - [FAQ - Audit and Compliance](business-document-collection-faq.md#audit-and-compliance)
@@ -151,30 +162,35 @@ The Business Document Collection feature enables workspace administrators to col
 ## Document Types
 
 ### Requirement Documents
+
 - **Purpose**: Capture project requirements and specifications
 - **Examples**: requirements.md, user-stories.txt, acceptance-criteria.md
 - **Best Practices**: Use structured format, include acceptance criteria, specify constraints
 - **Reference**: [Upload Guide - Requirement Documents](business-document-collection-upload-guide.md#requirement-documents)
 
 ### Diagram Documents
+
 - **Purpose**: Provide visual representations of architecture and design
 - **Examples**: architecture.png, system-design.svg, database-schema.png
 - **Best Practices**: Use clear, readable format, include labels and legends
 - **Reference**: [Upload Guide - Diagram Documents](business-document-collection-upload-guide.md#diagram-documents)
 
 ### Specification Documents
+
 - **Purpose**: Define technical specifications and interfaces
 - **Examples**: api-specification.json, openapi.yaml, data-model.json
 - **Best Practices**: Use structured format, include all endpoints, specify request/response
 - **Reference**: [Upload Guide - Specification Documents](business-document-collection-upload-guide.md#specification-documents)
 
 ### Sample Documents
+
 - **Purpose**: Provide reference implementations and examples
 - **Examples**: sample-controller.ts, example-service.py, reference-implementation.java
 - **Best Practices**: Include complete examples, add comments, show best practices
 - **Reference**: [Upload Guide - Sample Documents](business-document-collection-upload-guide.md#sample-documents)
 
 ### Pattern Documents
+
 - **Purpose**: Document design patterns and best practices
 - **Examples**: design-patterns.md, coding-guidelines.md, architecture-patterns.md
 - **Best Practices**: Document patterns clearly, include examples, explain when to use
@@ -183,6 +199,7 @@ The Business Document Collection feature enables workspace administrators to col
 ## Supported Formats
 
 ### Document Formats
+
 - PDF (.pdf)
 - Markdown (.md)
 - JSON (.json)
@@ -190,6 +207,7 @@ The Business Document Collection feature enables workspace administrators to col
 - Plain Text (.txt)
 
 ### Image Formats
+
 - PNG (.png)
 - SVG (.svg)
 
@@ -198,6 +216,7 @@ The Business Document Collection feature enables workspace administrators to col
 ## Key Features
 
 ### Document Upload
+
 - Upload documents to projects
 - Support for multiple document types
 - Validation of format and content
@@ -205,6 +224,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [User Guide - Uploading Documents](business-document-collection-user-guide.md#uploading-documents)
 
 ### Document Management
+
 - View and search documents
 - Update documents with new versions
 - Delete documents
@@ -212,6 +232,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [Management Guide](business-document-collection-management-guide.md)
 
 ### Document Versioning
+
 - Automatic version tracking
 - View version history
 - Compare versions
@@ -219,6 +240,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [Management Guide - Document Versioning](business-document-collection-management-guide.md#document-versioning)
 
 ### Generation Integration
+
 - Include documents in generation context
 - Automatic context quality assessment
 - Fallback context when documents unavailable
@@ -226,6 +248,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [User Guide - Using Documents in Generation](business-document-collection-user-guide.md#using-documents-in-generation)
 
 ### Generation Reports
+
 - Document usage details
 - Context quality indicators
 - Generation statistics
@@ -233,6 +256,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [User Guide - Viewing Generation Reports](business-document-collection-user-guide.md#viewing-generation-reports)
 
 ### Audit Trail
+
 - Log all document operations
 - Track document access and usage
 - Compliance and governance support
@@ -242,6 +266,7 @@ The Business Document Collection feature enables workspace administrators to col
 ## API Endpoints
 
 ### Document Operations
+
 - `POST /projects/{projectId}/documents` - Upload document
 - `GET /projects/{projectId}/documents` - List documents
 - `GET /documents/{documentId}` - Get document
@@ -250,19 +275,23 @@ The Business Document Collection feature enables workspace administrators to col
 - `DELETE /documents/{documentId}` - Delete document
 
 ### Document Versioning
+
 - `GET /documents/{documentId}/versions` - List versions
 - `GET /documents/{documentId}/versions/{version}` - Get version
 - `POST /documents/{documentId}/versions/{version}/restore` - Restore version
 
 ### Generation Context
+
 - `GET /projects/{projectId}/documents/generation-context` - Get context
 - `GET /projects/{projectId}/documents/context-summary` - Get summary
 
 ### Generation Reports
+
 - `GET /generation-reports/{reportId}` - Get report
 - `GET /projects/{projectId}/generation-reports` - List reports
 
 ### Audit Trail
+
 - `GET /projects/{projectId}/audit-trail` - Get audit trail
 
 **Reference**: [API Reference](business-document-collection-api-reference.md)
@@ -270,6 +299,7 @@ The Business Document Collection feature enables workspace administrators to col
 ## Best Practices
 
 ### Document Organization
+
 - Use descriptive names
 - Organize by type or feature
 - Keep documents current
@@ -277,6 +307,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [Management Guide - Organizing Documents](business-document-collection-management-guide.md#organizing-documents)
 
 ### Document Quality
+
 - Clear and concise content
 - Well-structured format
 - Complete information
@@ -284,6 +315,7 @@ The Business Document Collection feature enables workspace administrators to col
 - **Reference**: [Upload Guide - Best Practices](business-document-collection-upload-guide.md#best-practices)
 
 ### Generation Best Practices
+
 - Upload before generation
 - Review context quality
 - Review generated code
@@ -293,6 +325,7 @@ The Business Document Collection feature enables workspace administrators to col
 ## Troubleshooting
 
 ### Common Issues
+
 - Document won't upload
 - Document not appearing
 - Generation using fallback context
@@ -302,6 +335,7 @@ The Business Document Collection feature enables workspace administrators to col
 **Reference**: [Troubleshooting Guide](business-document-collection-troubleshooting.md)
 
 ### Getting Help
+
 - Check documentation
 - Review troubleshooting guide
 - Contact administrator
@@ -312,23 +346,28 @@ The Business Document Collection feature enables workspace administrators to col
 ## Integration Examples
 
 ### Basic Integration
+
 - Upload with cURL
 - Upload with Python
 - Upload with JavaScript
 
 ### Generation Workflow
+
 - Complete workflow
 - Automated workflow
 
 ### Document Management
+
 - Update and version
 - Lifecycle management
 
 ### Audit and Compliance
+
 - Audit trail query
 - Compliance reporting
 
 ### Advanced Scenarios
+
 - Document sync
 - Quality monitoring
 
@@ -337,6 +376,7 @@ The Business Document Collection feature enables workspace administrators to col
 ## FAQ
 
 ### General Questions
+
 - What is the feature?
 - Why use it?
 - What types of documents?
@@ -344,24 +384,28 @@ The Business Document Collection feature enables workspace administrators to col
 - How large can documents be?
 
 ### Uploading
+
 - How to upload?
 - What if upload fails?
 - Multiple documents?
 - Upload time?
 
 ### Managing
+
 - How to view?
 - How to search?
 - How to update?
 - How to delete?
 
 ### Generation
+
 - How are documents used?
 - Do I need documents?
 - What is context quality?
 - How to improve quality?
 
 ### Troubleshooting
+
 - Document won't upload
 - Document not appearing
 - Generation using fallback
@@ -372,14 +416,17 @@ The Business Document Collection feature enables workspace administrators to col
 ## Related Resources
 
 ### Architecture and Design
+
 - [Design Document](../../../.kiro/specs/automation-completion/milestones/m7-enterprise-features/features/business-document-collection/design.md)
 - [Requirements Document](../../../.kiro/specs/automation-completion/milestones/m7-enterprise-features/features/business-document-collection/requirements.md)
 
 ### Implementation
+
 - [Source Code](../../../automation/src/document_management/)
 - [Tests](../../../automation/src/document_management/property_tests.rs)
 
 ### Related Features
+
 - Code Generation System
 - Project Metadata Management
 - Audit Logging System

@@ -61,6 +61,7 @@
 ### System Boundaries
 
 **AutoHelper Does**:
+
 - Execute deterministic code generation
 - Apply templates and boilerplates
 - Perform structural transformations
@@ -69,6 +70,7 @@
 - Manage metadata and configuration
 
 **AutoHelper Does NOT**:
+
 - Replace human decision-making
 - Automatically modify code without approval
 - Infer architecture or design decisions
@@ -416,6 +418,7 @@ workspace/
 ### Metadata Management
 
 **Metadata Structure**:
+
 ```yaml
 workspace:
   identity:
@@ -442,6 +445,7 @@ project:
 ```
 
 **Metadata Atomicity**:
+
 - All metadata updates are atomic (all-or-nothing)
 - Include timestamp and rationale in updates
 - Maintain version history
@@ -450,6 +454,7 @@ project:
 ### Governance and Compliance
 
 **Rule Enforcement**:
+
 1. Define rules in workspace configuration
 2. Validate against rules before generation
 3. Block generation if violations detected
@@ -457,6 +462,7 @@ project:
 5. Log all enforcement actions
 
 **Access Control**:
+
 - Role-based access control (Administrator, Architect, Developer, Reviewer)
 - Permission matrix for each role
 - Multi-role approval for critical actions
@@ -465,6 +471,7 @@ project:
 ### Error Handling and Recovery
 
 **Error Categories**:
+
 - Syntax errors (invalid code)
 - Schema errors (invalid metadata)
 - Rule violations (governance)
@@ -472,6 +479,7 @@ project:
 - System errors (I/O, network)
 
 **Recovery Strategies**:
+
 - Automatic retry for transient errors
 - Rollback for failed operations
 - Manual recovery procedures
@@ -480,6 +488,7 @@ project:
 ### Audit Trail
 
 **Logged Events**:
+
 - Code generation operations
 - Metadata changes
 - Rule enforcement
@@ -489,6 +498,7 @@ project:
 - Workspace changes
 
 **Audit Entry Format**:
+
 ```yaml
 audit_entry:
   timestamp: "2024-01-01T00:00:00Z"
@@ -511,6 +521,7 @@ audit_entry:
 **Decision**: Store all project configuration in metadata as single source of truth
 
 **Rationale**:
+
 - Enables deterministic generation
 - Supports reproducibility and auditability
 - Facilitates consistency enforcement
@@ -518,6 +529,7 @@ audit_entry:
 - Supports metadata-driven behavior
 
 **Consequences**:
+
 - Metadata must stay synchronized with code
 - Requires metadata validation
 - Adds complexity to generation process
@@ -530,6 +542,7 @@ audit_entry:
 **Decision**: Each project is completely independent unless explicitly instructed to share
 
 **Rationale**:
+
 - Prevents hidden side effects
 - Requires conscious decision to share
 - Maintains clear project boundaries
@@ -537,6 +550,7 @@ audit_entry:
 - Simplifies reasoning about projects
 
 **Consequences**:
+
 - Requires explicit sharing configuration
 - Prevents automatic cross-project optimization
 - Adds configuration overhead for shared resources
@@ -549,6 +563,7 @@ audit_entry:
 **Decision**: Enforce seven-phase workflow for all development activities
 
 **Rationale**:
+
 - Enables systematic development
 - Provides approval checkpoints
 - Supports iterative refinement
@@ -556,6 +571,7 @@ audit_entry:
 - Enables AI-automation collaboration
 
 **Consequences**:
+
 - Adds workflow overhead
 - Requires developer participation
 - Enables better quality control
@@ -568,6 +584,7 @@ audit_entry:
 **Decision**: Use templates and boilerplates for deterministic generation
 
 **Rationale**:
+
 - Ensures reproducible results
 - Enables auditability
 - Supports consistency
@@ -575,6 +592,7 @@ audit_entry:
 - Enables learning from patterns
 
 **Consequences**:
+
 - Limits generation flexibility
 - Requires template maintenance
 - Enables powerful automation
@@ -587,6 +605,7 @@ audit_entry:
 **Decision**: Implement rules engine for governance enforcement
 
 **Rationale**:
+
 - Enforces policies consistently
 - Prevents violations
 - Enables compliance
@@ -594,6 +613,7 @@ audit_entry:
 - Enables policy evolution
 
 **Consequences**:
+
 - Adds complexity to generation
 - Requires rule definition and maintenance
 - Enables policy enforcement
@@ -750,7 +770,7 @@ flowchart TD
 - **Last Updated**: November 17, 2025
 - **Author**: AutoHelper Architecture Team
 - **Status**: Active
-- **Related Documents**: 
+- **Related Documents**:
   - `.kiro/specs/workspace-automation-workflows/requirements.md`
   - `.kiro/specs/workspace-automation-workflows/design.md`
   - `.kiro/specs/workspace-automation-workflows/tasks.md`

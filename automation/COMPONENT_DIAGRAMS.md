@@ -419,6 +419,6 @@ graph TB
 - **Last Updated**: November 17, 2025
 - **Author**: AutoHelper Architecture Team
 - **Status**: Active
-- **Related Documents**: 
+- **Related Documents**:
   - `automation/ARCHITECTURE.md`
   - `.kiro/specs/workspace-automation-workflows/design.md`

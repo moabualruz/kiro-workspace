@@ -5,6 +5,7 @@
 Feature F23 tasks for automating test execution.
 
 ## Exit Criteria
+
 - [ ] Unit tests automated
 - [ ] Integration tests automated
 - [ ] Property-based tests automated
@@ -15,24 +16,28 @@ Feature F23 tasks for automating test execution.
 ## Tasks
 
 ### F23.1: Add Unit Test Execution (2 hours)
+
 - [ ] Configure unit test discovery
 - [ ] Add test execution step
 - [ ] Configure result reporting
 - [ ] Integrate with CI pipeline
 
 ### F23.2: Add Integration Tests (3 hours)
+
 - [ ] Set up integration test environment
 - [ ] Add integration test execution
 - [ ] Configure result reporting
 - [ ] Integrate with CI pipeline
 
 ### F23.3: Add Property-Based Tests (3 hours)
+
 - [ ] Configure property test framework
 - [ ] Add property test execution
 - [ ] Configure counterexample reporting
 - [ ] Integrate with CI pipeline
 
 ### F23.4: Add Benchmarks (2 hours)
+
 - [ ] Configure benchmark framework
 - [ ] Add benchmark execution
 - [ ] Configure result reporting

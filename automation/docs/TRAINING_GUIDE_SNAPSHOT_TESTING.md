@@ -20,12 +20,14 @@ This guide provides comprehensive training materials for the Regression Testing 
 Snapshot testing is a technique where you capture the output of a function or command and store it as a "snapshot". On subsequent runs, the output is compared against the snapshot. If they match, the test passes. If they differ, the test fails and shows you the differences.
 
 **Benefits**:
+
 - ✅ Comprehensive coverage without writing assertions
 - ✅ Easy to maintain - just approve changes
 - ✅ Visual diffs make changes obvious
 - ✅ Catches unintended changes automatically
 
 **When to Use**:
+
 - CLI output testing
 - Generated file verification
 - API response validation
@@ -35,6 +37,7 @@ Snapshot testing is a technique where you capture the output of a function or co
 ### Snapshots vs. Manual Assertions
 
 **Manual Assertions**:
+
 ```rust
 #[test]
 fn test_scaffold() {
@@ -47,6 +50,7 @@ fn test_scaffold() {
 ```
 
 **Snapshot Testing**:
+
 ```rust
 #[test]
 fn test_scaffold() {
@@ -56,6 +60,7 @@ fn test_scaffold() {
 ```
 
 **Advantages of Snapshots**:
+
 - Fewer lines of code
 - Easier to maintain
 - Better change detection
@@ -67,12 +72,14 @@ fn test_scaffold() {
 Normalization is the process of replacing volatile data with placeholders so that tests don't fail due to time-based or environment-specific changes.
 
 **Example**:
+
 ```
 Before: "Created at 2024-11-18T10:30:00Z with ID 550e8400-e29b-41d4-a716-446655440000"
 After:  "Created at [timestamp] with ID [uuid]"
 ```
 
 **Default Normalizations**:
+
 - ISO 8601 timestamps → `[timestamp]`
 - UUIDs → `[uuid]`
 - Home directory paths → `[home]`
@@ -107,6 +114,7 @@ cargo insta review
 ```
 
 You'll see:
+
 ```
 Snapshot: hello_world
 Expected: (no snapshot)
@@ -128,6 +136,7 @@ Test now passes!
 ### Step 5: Make a Change
 
 Modify your code:
+
 ```rust
 let output = "Hello, Rust!";
 ```
@@ -139,6 +148,7 @@ cargo test test_hello_world
 ```
 
 Test fails with diff:
+
 ```
 - "Hello, World!"
 + "Hello, Rust!"
@@ -257,6 +267,7 @@ cargo insta review
 ```
 
 Look for:
+
 - ✅ Expected changes
 - ❌ Unexpected changes
 - ❌ Secrets or sensitive data
@@ -322,6 +333,7 @@ git diff tests/snapshots/
 ### 6. Keep Snapshots Small
 
 If snapshots get too large:
+
 - Split into multiple tests
 - Use file snapshots instead of inline
 - Consider compression (future feature)
@@ -347,6 +359,7 @@ normalizer.add_rule(
 **Problem**: `cargo insta review` shows no snapshots
 
 **Solution**:
+
 1. Verify `insta.yaml` exists
 2. Check that tests are running: `cargo test -- --nocapture`
 3. Ensure snapshot directory exists: `mkdir -p tests/snapshots`
@@ -356,6 +369,7 @@ normalizer.add_rule(
 **Problem**: Tests fail with "snapshot mismatch"
 
 **Solution**:
+
 1. Review the diff: `cargo insta review`
 2. If changes are expected, approve: `cargo insta accept`
 3. If changes are unexpected, investigate the code change
@@ -365,6 +379,7 @@ normalizer.add_rule(
 **Problem**: Volatile data still causes test failures
 
 **Solution**:
+
 1. Verify the regex pattern is correct
 2. Test the pattern at [regex101.com](https://regex101.com)
 3. Add more specific rules if needed
@@ -374,6 +389,7 @@ normalizer.add_rule(
 **Problem**: Tests run slower with snapshots
 
 **Solution**:
+
 1. Check benchmarks: `cargo test --test snapshot_performance_benchmarks`
 2. Verify caching is enabled
 3. Use parallel execution: `cargo test -- --test-threads=4`
@@ -383,6 +399,7 @@ normalizer.add_rule(
 **Problem**: Sensitive data appears in snapshots
 
 **Solution**:
+
 1. Add custom normalization rules
 2. Use synthetic test data
 3. Review snapshots before committing
@@ -404,6 +421,7 @@ normalizer.add_rule(
 ### Q: Can I have multiple snapshots in one test?
 
 **A**: Yes, use different names for each snapshot:
+
 ```rust
 assert_snapshot!("snapshot1", output1);
 assert_snapshot!("snapshot2", output2);
@@ -412,6 +430,7 @@ assert_snapshot!("snapshot2", output2);
 ### Q: How do I normalize custom data?
 
 **A**: Add a custom normalization rule:
+
 ```rust
 normalizer.add_rule(r"pattern", "replacement", "description")?;
 ```
@@ -455,6 +474,7 @@ fn test_version_command() {
 ```
 
 **Steps**:
+
 1. Write the test
 2. Run `cargo test`
 3. Run `cargo insta review`
@@ -474,6 +494,7 @@ fn test_generate_config() {
 ```
 
 **Steps**:
+
 1. Write the test
 2. Run `cargo test`
 3. Review the snapshot
@@ -496,6 +517,7 @@ fn test_with_custom_normalization() {
 ```
 
 **Steps**:
+
 1. Write the test
 2. Run `cargo test`
 3. Review the snapshot

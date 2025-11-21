@@ -3,11 +3,13 @@
 ## Milestone-Level Dependencies
 
 ### Upstream (What M1 needs)
+
 | Dependency | Type | Status | Impact |
 |------------|------|--------|--------|
 | None | - | - | M1 is first milestone |
 
 ### Downstream (What needs M1)
+
 | Dependent | Type | Impact |
 |-----------|------|--------|
 | M2 (Code Modernization) | Milestone | Blocking |
@@ -22,6 +24,7 @@ Filesystem Reorganization → Test Code Extraction → Import Path Updates
 ```
 
 **Rules**:
+
 - Filesystem Reorganization must complete before Test Code Extraction
 - Test Code Extraction must complete before Import Path Updates
 - All features must complete before M1 is marked COMPLETE
@@ -31,18 +34,22 @@ Filesystem Reorganization → Test Code Extraction → Import Path Updates
 ### Task-Level Dependencies
 
 #### 1.1 → 1.2 (Finish-to-Start)
+
 - Task 1.1 (Analyze Current Structure) must complete before Task 1.2 (Create New Directory Structure)
 - Reason: Need to understand current structure before creating new one
 
 #### 1.2 → 1.3 (Finish-to-Start)
+
 - Task 1.2 (Create New Directory Structure) must complete before Task 1.3 (Extract Test Code)
 - Reason: Need directory structure in place before extracting tests
 
 #### 1.3 → 1.4 (Finish-to-Start)
+
 - Task 1.3 (Extract Test Code) must complete before Task 1.4 (Move Configuration)
 - Reason: Test extraction is critical path
 
 #### 1.4 → 1.5 (Finish-to-Start)
+
 - Task 1.4 (Move Configuration) must complete before Task 1.5 (Update Import Paths)
 - Reason: Need all files in place before updating imports
 

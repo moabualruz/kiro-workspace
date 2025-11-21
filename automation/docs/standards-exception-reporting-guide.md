@@ -188,6 +188,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Monthly reports
 - Quarterly reviews
 - Year-to-date analysis
@@ -201,6 +202,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Analyze specific standard usage
 - Identify patterns for specific standards
 - Review standards that need updating
@@ -213,6 +215,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Analyze project-specific exceptions
 - Identify problematic projects
 - Track project-specific standards compliance
@@ -225,6 +228,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Track individual developer patterns
 - Identify developers needing guidance
 - Recognize developers with good practices
@@ -237,6 +241,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Focus on approved exceptions
 - Analyze rejected requests
 - Track pending requests
@@ -246,22 +251,26 @@ wst exception report usage \
 ### High Approval Rate (>80%)
 
 **Indicates**:
+
 - Clear exception criteria
 - Well-justified requests
 - Good developer understanding
 
 **Action**:
+
 - Continue current approach
 - Use as baseline for other standards
 
 ### Low Approval Rate (<50%)
 
 **Indicates**:
+
 - Unclear exception criteria
 - Developers requesting exceptions for fixable issues
 - Possible standards issues
 
 **Action**:
+
 - Review rejection reasons
 - Provide developer guidance
 - Consider updating standards
@@ -269,11 +278,13 @@ wst exception report usage \
 ### Frequently Excepted Standards
 
 **Indicates**:
+
 - Standard may be too strict
 - Common legitimate use cases not covered
 - Possible standards design issue
 
 **Action**:
+
 - Review the standard definition
 - Analyze exception rationales
 - Consider updating the standard
@@ -282,11 +293,13 @@ wst exception report usage \
 ### Long Average Approval Time
 
 **Indicates**:
+
 - Administrators are busy
 - Complex requests requiring discussion
 - Possible process bottleneck
 
 **Action**:
+
 - Add more administrators
 - Streamline approval process
 - Provide clearer approval criteria
@@ -294,11 +307,13 @@ wst exception report usage \
 ### High Modification Request Rate
 
 **Indicates**:
+
 - Developers not understanding requirements
 - Requests lacking necessary detail
 - Possible documentation issues
 
 **Action**:
+
 - Improve user documentation
 - Provide examples
 - Clarify exception criteria
@@ -310,11 +325,13 @@ wst exception report usage \
 **Observation**: naming-conventions has 8 exceptions (33% of all exceptions) with 87.5% approval rate
 
 **Analysis**:
+
 - This standard is frequently excepted
 - Most requests are approved (not frivolous)
 - Suggests legitimate use cases not covered by standard
 
 **Action**:
+
 - Review the standard definition
 - Analyze exception rationales
 - Consider updating standard to allow legitimate cases
@@ -322,9 +339,10 @@ wst exception report usage \
 
 ### Example 2: Identifying Developer Patterns
 
-**Observation**: alice@example.com has 6 exceptions (25% of all exceptions)
+**Observation**: <alice@example.com> has 6 exceptions (25% of all exceptions)
 
 **Analysis**:
+
 - One developer accounts for significant portion
 - Could indicate:
   - Developer working on problematic code
@@ -332,6 +350,7 @@ wst exception report usage \
   - Developer working on legitimate exceptions
 
 **Action**:
+
 - Review alice's exceptions
 - Provide guidance if needed
 - Recognize if working on legitimate exceptions
@@ -341,11 +360,13 @@ wst exception report usage \
 **Observation**: Average approval time is 24 hours, but some requests take 5+ days
 
 **Analysis**:
+
 - Most requests approved quickly
 - Some requests stuck in queue
 - Possible bottleneck or complex requests
 
 **Action**:
+
 - Identify which requests are delayed
 - Determine if they need more discussion
 - Add administrators if needed
@@ -361,6 +382,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Import into spreadsheets
 - Share with stakeholders
 - Archive for compliance
@@ -374,6 +396,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Programmatic analysis
 - Integration with other tools
 - Data transformation
@@ -387,6 +410,7 @@ wst exception report usage \
 ```
 
 **Use cases**:
+
 - Executive presentations
 - Compliance documentation
 - Formal reporting
@@ -403,6 +427,7 @@ wst exception report schedule \
 ```
 
 **Use cases**:
+
 - Regular monitoring
 - Stakeholder updates
 - Trend analysis
@@ -417,6 +442,7 @@ wst exception report schedule \
 ```
 
 **Use cases**:
+
 - Strategic planning
 - Standards review
 - Policy updates
@@ -428,6 +454,7 @@ wst exception report schedule \
 **Formula**: Approved / (Approved + Rejected)
 
 **Interpretation**:
+
 - High rate (>80%): Clear criteria, well-justified requests
 - Low rate (<50%): Unclear criteria, need for guidance
 - Moderate rate (50-80%): Balanced approach
@@ -437,6 +464,7 @@ wst exception report schedule \
 **Meaning**: Average time an exception remains active
 
 **Interpretation**:
+
 - Short duration (<30 days): Temporary workarounds
 - Medium duration (30-180 days): Planned improvements
 - Long duration (>180 days): Permanent exceptions or legacy systems
@@ -446,6 +474,7 @@ wst exception report schedule \
 **Meaning**: Exceptions per developer or per project
 
 **Interpretation**:
+
 - High density: More exceptions needed (standards too strict or legitimate use cases)
 - Low density: Fewer exceptions needed (standards appropriate)
 
@@ -463,11 +492,13 @@ wst exception report schedule \
 ### Report Shows No Data
 
 **Possible causes**:
+
 - Date range has no exceptions
 - Filters are too restrictive
 - No exceptions in workspace
 
 **Solution**:
+
 - Expand date range
 - Remove or adjust filters
 - Check if exceptions exist
@@ -475,11 +506,13 @@ wst exception report schedule \
 ### Report Takes Too Long to Generate
 
 **Possible causes**:
+
 - Large date range
 - Many exceptions in workspace
 - System performance issues
 
 **Solution**:
+
 - Reduce date range
 - Use more specific filters
 - Run during off-peak hours
@@ -487,11 +520,13 @@ wst exception report schedule \
 ### Report Numbers Don't Match
 
 **Possible causes**:
+
 - Exceptions created/modified during report generation
 - Timezone differences
 - Filtering inconsistencies
 
 **Solution**:
+
 - Regenerate report
 - Check timezone settings
 - Verify filter criteria

@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 From design.md:
+
 - **Architecture Patterns Component**: Trait-based polymorphism, event-driven architecture, plugin architecture, ECS patterns
 - **Requirements 2.1-2.5**: Trait-based design and polymorphism patterns
 - **Requirements 6.1-6.5**: Event-driven architecture patterns
@@ -21,15 +22,17 @@ From design.md:
 ### 1. Trait-Based Polymorphism vs Trait Objects vs Generics
 
 **Key Findings:**
+
 - **Generics (Static Dispatch)**: Compile-time monomorphization creates specialized code for each type. Zero runtime overhead but increases binary size. Preferred for performance-critical code.
 - **Trait Objects (Dynamic Dispatch)**: Runtime polymorphism using vtables. Enables heterogeneous collections and flexible APIs. Slight runtime overhead (~1-2% in most cases) but enables more flexible designs.
 - **Performance Trade-offs**: Generics are marginally faster due to static dispatch, but trait objects are often the right choice for API design and composition.
-- **Use Cases**: 
+- **Use Cases**:
   - Generics: Performance-critical paths, type-safe collections
   - Trait Objects: Plugin systems, heterogeneous collections, API boundaries
 - **Limitations**: Trait objects cannot use generic methods or Self except in receiver position
 
 **Sources:**
+
 - Medium: "Trait Objects vs Generics in Rust" (Apr 2024)
 - Effective Rust: "Understand the trade-offs between generics and trait objects"
 - Rust API Guidelines: "Flexibility" section
@@ -37,6 +40,7 @@ From design.md:
 ### 2. Event-Driven Architecture with Tokio
 
 **Key Findings:**
+
 - **Tokio Channels**: `tokio::sync::mpsc` for one-to-many, `tokio::sync::broadcast` for pub/sub
 - **Pub/Sub Patterns**: Broadcast channels enable multiple subscribers to receive the same events
 - **Async Event Bus**: Tokio provides async runtime and streaming capabilities for event-driven systems
@@ -48,6 +52,7 @@ From design.md:
 - **Patterns**: Request-response, fire-and-forget, event sourcing with Kafka integration
 
 **Sources:**
+
 - Medium: "Designing an Event-Driven System in Rust" (Aug 2025)
 - Shuttle.dev: "Building a Pub/Sub Server in Rust using Tokio and Channels"
 - Tokio Documentation: Channels tutorial
@@ -56,6 +61,7 @@ From design.md:
 ### 3. Plugin Architecture with Dynamic Loading
 
 **Key Findings:**
+
 - **libloading Crate**: Cross-platform dynamic library loading with improved memory safety
 - **Safety Considerations**:
   - Dynamic loading requires unsafe code for symbol resolution
@@ -74,6 +80,7 @@ From design.md:
 - **Challenges**: FFI complexity, ABI stability, symbol resolution, unloading with global state
 
 **Sources:**
+
 - NullDeref: "Plugins in Rust: Diving into Dynamic Loading" (Oct 2021)
 - NullDeref: "Plugins in Rust: The Technologies" (May 2021)
 - Arroyo Blog: "How to build a plugin system in Rust" (May 2024)
@@ -83,6 +90,7 @@ From design.md:
 ### 4. ECS (Entity-Component-System) Patterns
 
 **Key Findings:**
+
 - **Bevy ECS**: Production-ready ECS implementation with archetype-based storage
 - **Performance Advantages**:
   - Cache-friendly data layout (components stored contiguously)
@@ -98,6 +106,7 @@ From design.md:
 - **Advantages over OOP**: Better performance, easier parallelization, cleaner separation of data and behavior
 
 **Sources:**
+
 - Bevy ECS Documentation (docs.rs)
 - Medium: "The ECS Pattern in Rust: Why It's Better Here Than Anywhere Else" (Jul 2025)
 - Tainted Coders: "Bevy ECS" (Nov 2025)
@@ -159,4 +168,3 @@ From design.md:
 - **Event-Driven**: Medium, Shuttle.dev, Tokio docs, Blog posts
 - **Plugin Architecture**: NullDeref, Arroyo, PgDog, Medium
 - **ECS Patterns**: Bevy docs, Medium, Tainted Coders, Level Up Coding, Hexops
-

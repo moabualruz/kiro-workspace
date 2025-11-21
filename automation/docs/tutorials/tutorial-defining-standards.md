@@ -27,6 +27,7 @@ This tutorial walks you through the process of defining and implementing coding 
 A standard is a rule that your code must follow. Standards help ensure consistency, quality, and maintainability across your project.
 
 **Examples of Standards**:
+
 - Naming conventions (e.g., "variables must use camelCase")
 - Formatting rules (e.g., "lines must not exceed 100 characters")
 - Documentation requirements (e.g., "public functions must have JSDoc comments")
@@ -91,6 +92,7 @@ Think about what standards are important for your project. Common categories inc
 5. **Security**: What security practices should be enforced?
 
 **For this tutorial**, we'll focus on:
+
 1. Naming conventions
 2. Formatting
 3. Documentation
@@ -438,6 +440,7 @@ Summary:
 ### Step 3: Verify Standards Work
 
 Confirm that:
+
 - ✓ Violations are detected correctly
 - ✓ Severity levels are correct
 - ✓ Error messages are clear
@@ -468,6 +471,7 @@ cat .kiro/standards.yaml
 Decide how strict you want to be:
 
 **Option 1: Strict (Recommended for new projects)**
+
 ```yaml
 enforcement:
   critical_violations: block
@@ -476,6 +480,7 @@ enforcement:
 ```
 
 **Option 2: Moderate (Recommended for existing projects)**
+
 ```yaml
 enforcement:
   critical_violations: block
@@ -484,6 +489,7 @@ enforcement:
 ```
 
 **Option 3: Lenient (For legacy projects)**
+
 ```yaml
 enforcement:
   critical_violations: warn
@@ -607,6 +613,7 @@ wst standards report compliance
 ### Problem: "Configuration is invalid"
 
 **Solution**: Check your YAML syntax:
+
 - Ensure proper indentation (2 spaces)
 - Check for missing colons
 - Verify all required fields are present
@@ -618,6 +625,7 @@ wst standards validate .kiro/standards.yaml --verbose
 ### Problem: "No violations found" (but I expected some)
 
 **Solution**: Check your patterns:
+
 - Verify the pattern is correct
 - Test the pattern against your code
 - Check that the rule applies to the right elements
@@ -625,6 +633,7 @@ wst standards validate .kiro/standards.yaml --verbose
 ### Problem: "Too many violations"
 
 **Solution**: Adjust your standards:
+
 - Lower severity levels (from critical to warning)
 - Adjust patterns to be less strict
 - Create exceptions for existing code
@@ -633,6 +642,7 @@ wst standards validate .kiro/standards.yaml --verbose
 ### Problem: "Standards not being enforced"
 
 **Solution**: Check your configuration:
+
 - Verify standards are enabled
 - Check enforcement policy
 - Verify applies_to includes your language
@@ -666,4 +676,3 @@ Your project now has a working standards configuration that validates code and e
 ---
 
 **Last Updated**: November 20, 2025
-

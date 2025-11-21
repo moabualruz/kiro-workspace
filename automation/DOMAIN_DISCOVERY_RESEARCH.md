@@ -30,6 +30,7 @@ Domain discovery should follow an interactive, conversational approach:
 - **Validation**: Confirm understanding before moving forward
 
 **Best Practice**: Use event storming techniques where:
+
 1. Identify domain events (things that happen)
 2. Extract commands (actions that trigger events)
 3. Define aggregates (entities that handle commands)
@@ -47,13 +48,15 @@ The glossary should capture:
 - **Relationships**: How terms relate to each other
 - **Examples**: Real-world examples of each term
 
-**Best Practice**: 
+**Best Practice**:
+
 - Extract terms from business documents
 - Validate with domain experts (developers)
 - Maintain consistency across projects
 - Use glossary to inform entity naming
 
 **Storage Format**:
+
 ```yaml
 glossary:
   terms:
@@ -78,12 +81,14 @@ Entities should be proposed based on:
 - **Lifecycle**: Understand state transitions
 
 **Best Practice**:
+
 - Start with high-level entities
 - Refine attributes through conversation
 - Identify relationships and cardinality
 - Validate against business rules
 
 **Proposal Format**:
+
 ```yaml
 proposed_entities:
   - name: "Order"
@@ -122,12 +127,14 @@ Events should be proposed based on:
 - **Consequences**: What happens after events
 
 **Best Practice**:
+
 - Use past tense for event names (OrderCreated, PaymentProcessed)
 - Include event payload (what data is captured)
 - Identify event sources (which aggregate produces the event)
 - Document event ordering and dependencies
 
 **Proposal Format**:
+
 ```yaml
 proposed_events:
   - name: "OrderCreated"
@@ -191,18 +198,21 @@ proposed_events:
 **Pattern**: Structured Conversation Protocol
 
 The AI component should:
+
 - Ask targeted questions to clarify domain concepts
 - Extract entities and events from answers
 - Validate extracted concepts against business rules
 - Propose refinements based on patterns
 
 The Automation component should:
+
 - Collect developer responses
 - Store extracted concepts in metadata
 - Validate against workspace rules
 - Prepare for code generation
 
 **Message Protocol**:
+
 ```json
 {
   "type": "domain_discovery_question",
@@ -232,11 +242,13 @@ Domain discovery results should be stored in:
 ```
 
 **Glossary Storage** (Markdown):
+
 - Human-readable format
 - Easy to review and edit
 - Suitable for documentation
 
 **Entities/Events Storage** (YAML):
+
 - Structured format
 - Machine-readable
 - Suitable for code generation
@@ -246,6 +258,7 @@ Domain discovery results should be stored in:
 **Pattern**: Multi-Level Validation
 
 Validate:
+
 1. **Syntax**: YAML/Markdown format is valid
 2. **Completeness**: All required fields present
 3. **Consistency**: No contradictions in definitions
@@ -257,6 +270,7 @@ Validate:
 **Pattern**: Metadata-Driven Generation
 
 Domain discovery results feed into:
+
 - Entity generation (CRUD operations)
 - Event generation (event handlers)
 - API generation (endpoints for entities)
@@ -267,6 +281,7 @@ Domain discovery results feed into:
 ### 1. Interactive Prompts
 
 Use `dialoguer` crate (already in dependencies) for:
+
 - Multi-select entity attributes
 - Text input for definitions
 - Confirmation prompts
@@ -275,6 +290,7 @@ Use `dialoguer` crate (already in dependencies) for:
 ### 2. Document Parsing
 
 Support parsing:
+
 - Markdown documents
 - Plain text descriptions
 - YAML specifications
@@ -283,6 +299,7 @@ Support parsing:
 ### 3. AI Integration
 
 Leverage AI component for:
+
 - Question generation
 - Concept extraction
 - Relationship inference
@@ -291,6 +308,7 @@ Leverage AI component for:
 ### 4. Error Handling
 
 Handle:
+
 - Invalid input gracefully
 - Ambiguous concepts with clarification
 - Conflicting definitions with resolution

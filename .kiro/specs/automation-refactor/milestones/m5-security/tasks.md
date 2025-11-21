@@ -5,6 +5,7 @@
 Milestone 5 tasks for auditing and improving security practices.
 
 ## Exit Criteria
+
 - [ ] `cargo audit` returns exit code 0
 - [ ] Identified vulnerabilities and fixes documented
 - [ ] Security compliance checklist completed
@@ -14,6 +15,7 @@ Milestone 5 tasks for auditing and improving security practices.
 ## Tasks
 
 ### 5.1: Audit Input Handling (10 hours)
+
 - [ ] Review all user input validation
 - [ ] Implement proper input sanitization
 - [ ] Validate file path inputs for directory traversal
@@ -21,6 +23,7 @@ Milestone 5 tasks for auditing and improving security practices.
 - [ ] Add input validation tests
 
 ### 5.2: Secure File and Environment Access (10 hours)
+
 - [ ] Audit file access permissions
 - [ ] Validate environment variable usage
 - [ ] Secure temporary file creation
@@ -28,6 +31,7 @@ Milestone 5 tasks for auditing and improving security practices.
 - [ ] Add security-focused tests
 
 ### 5.3: Audit Logging and Data Exposure (10 hours)
+
 - [ ] Review logging for sensitive information leaks
 - [ ] Implement secure string handling with zeroize
 - [ ] Audit error messages for information disclosure
@@ -35,6 +39,7 @@ Milestone 5 tasks for auditing and improving security practices.
 - [ ] Update logging configuration
 
 ### 5.4: Dependency Security and Compliance (10 hours)
+
 - [ ] Run `cargo audit` and address vulnerabilities
 - [ ] Update dependencies to secure versions
 - [ ] Review third-party crate security

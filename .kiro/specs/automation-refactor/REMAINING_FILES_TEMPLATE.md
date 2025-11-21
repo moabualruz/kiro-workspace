@@ -23,6 +23,7 @@
 Use this pattern for each milestone:
 
 **M3: Deep Architectural Redesign**
+
 - requirements.md: 3 requirements (modular layered, dependency inversion, command bus, event-driven)
 - design.md: Architecture overview
 - tasks.md: 4 tasks (10 hours each)
@@ -30,6 +31,7 @@ Use this pattern for each milestone:
 - rollup.md: Status template
 
 **M4: Performance Optimization & Benchmarking**
+
 - requirements.md: 4 requirements (profiling, memory, I/O, benchmarking)
 - design.md: Performance architecture
 - tasks.md: 4 tasks (profiling, memory, I/O, benchmarks)
@@ -37,6 +39,7 @@ Use this pattern for each milestone:
 - rollup.md: Status template
 
 **M5: Security Hardening**
+
 - requirements.md: 4 requirements (input validation, file/env security, logging, dependencies)
 - design.md: Security architecture
 - tasks.md: 4 tasks (input audit, file/env, logging, dependencies)
@@ -44,6 +47,7 @@ Use this pattern for each milestone:
 - rollup.md: Status template
 
 **M6: CI/CD Standards Enforcement**
+
 - requirements.md: 4 requirements (CI config, quality checks, test automation, structure validation)
 - design.md: CI/CD architecture
 - tasks.md: 4 tasks (CI config, quality, testing, validation)
@@ -51,6 +55,7 @@ Use this pattern for each milestone:
 - rollup.md: Status template
 
 **M7: Binary Distribution & Documentation**
+
 - requirements.md: 4 requirements (cross-platform, packaging, documentation, guides)
 - design.md: Distribution architecture
 - tasks.md: 4 tasks (builds, packaging, docs, guides)
@@ -58,6 +63,7 @@ Use this pattern for each milestone:
 - rollup.md: Status template
 
 **M8: Open-Source Release Preparation**
+
 - requirements.md: 4 requirements (legal, public docs, website, artifacts)
 - design.md: Release architecture
 - tasks.md: 4 tasks (legal, docs, website, artifacts)
@@ -69,19 +75,23 @@ Use this pattern for each milestone:
 Each milestone has 3-4 features. For each feature, create:
 
 **Feature Requirements**
+
 - 1-2 requirements specific to the feature
 - Link to milestone requirement
 
 **Feature Design**
+
 - Architecture for the feature
 - Components and data models
 - Exit criteria
 
 **Feature Tasks**
+
 - 2-3 tasks for the feature
 - Each task 4-8 hours
 
 **Feature Status**
+
 - Progress tracking
 - Blocker tracking
 - Dependency tracking
@@ -89,10 +99,12 @@ Each milestone has 3-4 features. For each feature, create:
 ### For Project-Level Linking
 
 **dependencies.md**
+
 - Milestone-level dependencies
 - Sequential: M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 
 **traceability-matrix.md**
+
 - Requirements rollup from all milestones
 - Progress tracking
 - Overall project health
@@ -135,47 +147,55 @@ milestones/
 ## Milestone Features
 
 ### M1: Project Restructuring (3 features)
+
 1. Filesystem Reorganization
 2. Test Code Extraction
 3. Import Path Updates
 
 ### M2: Code Modernization (4 features)
+
 1. Error Handling Modernization
 2. Trait-Based Design
 3. Rust Idioms
 4. Code Quality
 
 ### M3: Deep Architectural Redesign (4 features)
+
 1. Modular Layered Architecture
 2. Dependency Inversion
 3. Command Bus Patterns
 4. Event-Driven Patterns
 
 ### M4: Performance Optimization (4 features)
+
 1. Performance Profiling
 2. Memory Optimization
 3. I/O and Startup Optimization
 4. Benchmark Suite
 
 ### M5: Security Hardening (4 features)
+
 1. Input Validation Audit
 2. File and Environment Security
 3. Logging and Data Exposure
 4. Dependency Security
 
 ### M6: CI/CD Standards Enforcement (4 features)
+
 1. CI Pipeline Configuration
 2. Quality Checks Automation
 3. Test Automation
 4. Structure Validation
 
 ### M7: Binary Distribution & Documentation (4 features)
+
 1. Cross-Platform Builds
 2. Distribution Packaging
 3. Documentation Generation
 4. Installation Guides
 
 ### M8: Open-Source Release Preparation (4 features)
+
 1. Legal Compliance
 2. Public Documentation
 3. Website Generation
@@ -205,6 +225,7 @@ milestones/
 ## Automation Opportunity
 
 Consider creating a script to generate remaining files using templates:
+
 - Read milestone definitions
 - Generate requirements.md from template
 - Generate design.md from template

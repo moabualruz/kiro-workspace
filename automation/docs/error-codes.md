@@ -25,6 +25,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: Project name contains invalid characters or doesn't follow naming conventions.
 
 **Possible Causes**:
+
 - Project name contains spaces
 - Project name contains uppercase letters
 - Project name contains special characters (except hyphens)
@@ -44,6 +45,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Use only lowercase letters, numbers, and hyphens
 2. Start with a letter
 3. Don't use spaces or special characters
@@ -58,6 +60,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: Entity name contains invalid characters or doesn't follow naming conventions.
 
 **Possible Causes**:
+
 - Entity name doesn't start with uppercase letter
 - Entity name contains spaces or special characters
 - Entity name is empty
@@ -76,6 +79,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Use PascalCase (capitalize first letter of each word)
 2. Use only letters and numbers
 3. Don't use spaces or special characters
@@ -90,6 +94,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: Specified technology/boilerplate is not supported or invalid.
 
 **Possible Causes**:
+
 - Technology name is misspelled
 - Technology is not in the list of supported technologies
 - Technology name is empty
@@ -108,6 +113,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Check the list of supported technologies
 2. Verify spelling
 3. Use the exact technology name from the list
@@ -122,6 +128,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: Specified location is invalid or not writable.
 
 **Possible Causes**:
+
 - Location path doesn't exist
 - Location is not writable (permission denied)
 - Location is outside workspace root
@@ -141,6 +148,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Verify the location path exists
 2. Check directory permissions
 3. Use a location relative to workspace root
@@ -155,6 +163,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: Field type is not supported or invalid.
 
 **Possible Causes**:
+
 - Field type is misspelled
 - Field type is not in the list of supported types
 - Field type is empty
@@ -173,6 +182,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Use one of the supported field types
 2. Supported types: `string`, `integer`, `decimal`, `boolean`, `timestamp`, `uuid`, `json`
 3. Verify spelling
@@ -186,6 +196,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: A required field is missing from the request.
 
 **Possible Causes**:
+
 - Required parameter not provided
 - Parameter is null or empty
 
@@ -203,6 +214,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Identify the missing required field from the error message
 2. Provide the required parameter
 3. Ensure the parameter is not null or empty
@@ -216,6 +228,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 **Description**: Validation of project metadata or code failed.
 
 **Possible Causes**:
+
 - Project metadata is incomplete
 - Generated code has syntax errors
 - Generated code violates workspace rules
@@ -235,6 +248,7 @@ Validation errors occur when input parameters are invalid or missing required fi
 ```
 
 **Remediation**:
+
 1. Review the validation errors in the error details
 2. Fix each error according to the suggestions
 3. Retry the operation
@@ -252,6 +266,7 @@ Authentication errors occur when the user is not authenticated or credentials ar
 **Description**: Authentication is required but not provided.
 
 **Possible Causes**:
+
 - No authentication token provided
 - Authentication token is missing or invalid
 - Session has expired
@@ -270,6 +285,7 @@ Authentication errors occur when the user is not authenticated or credentials ar
 ```
 
 **Remediation**:
+
 1. Provide a valid authentication token
 2. Check if the token has expired
 3. Re-authenticate if necessary
@@ -283,6 +299,7 @@ Authentication errors occur when the user is not authenticated or credentials ar
 **Description**: Provided credentials are invalid.
 
 **Possible Causes**:
+
 - Username or password is incorrect
 - Authentication token is invalid or expired
 - API key is invalid
@@ -301,6 +318,7 @@ Authentication errors occur when the user is not authenticated or credentials ar
 ```
 
 **Remediation**:
+
 1. Verify credentials are correct
 2. Check if the account is active
 3. Try re-authenticating
@@ -318,6 +336,7 @@ Authorization errors occur when the user is authenticated but lacks permission t
 **Description**: User lacks permission to perform the requested operation.
 
 **Possible Causes**:
+
 - User role doesn't have required permissions
 - User is not the project owner
 - Operation requires administrator privileges
@@ -336,6 +355,7 @@ Authorization errors occur when the user is authenticated but lacks permission t
 ```
 
 **Remediation**:
+
 1. Check your user role and permissions
 2. Contact the project owner or administrator
 3. Request the necessary permissions
@@ -349,6 +369,7 @@ Authorization errors occur when the user is authenticated but lacks permission t
 **Description**: Operation requires higher privileges than the user has.
 
 **Possible Causes**:
+
 - Operation requires administrator role
 - Operation requires architect role
 - User is a developer but operation requires reviewer role
@@ -367,6 +388,7 @@ Authorization errors occur when the user is authenticated but lacks permission t
 ```
 
 **Remediation**:
+
 1. Contact your administrator
 2. Request the necessary role or privileges
 3. Use a different operation that matches your current privileges
@@ -384,6 +406,7 @@ Not found errors occur when a requested resource doesn't exist.
 **Description**: Specified project doesn't exist.
 
 **Possible Causes**:
+
 - Project name is misspelled
 - Project has been deleted
 - Project is in a different workspace
@@ -402,6 +425,7 @@ Not found errors occur when a requested resource doesn't exist.
 ```
 
 **Remediation**:
+
 1. Verify the project name is correct
 2. List all projects to find the correct name
 3. Check if the project has been deleted
@@ -415,6 +439,7 @@ Not found errors occur when a requested resource doesn't exist.
 **Description**: Specified entity doesn't exist in the project.
 
 **Possible Causes**:
+
 - Entity name is misspelled
 - Entity has been deleted
 - Entity is in a different project
@@ -433,6 +458,7 @@ Not found errors occur when a requested resource doesn't exist.
 ```
 
 **Remediation**:
+
 1. Verify the entity name is correct
 2. List all entities in the project
 3. Check if the entity has been deleted
@@ -446,6 +472,7 @@ Not found errors occur when a requested resource doesn't exist.
 **Description**: Specifications for the project don't exist.
 
 **Possible Causes**:
+
 - Specifications haven't been created yet
 - Specifications have been deleted
 - Project doesn't have specifications
@@ -464,6 +491,7 @@ Not found errors occur when a requested resource doesn't exist.
 ```
 
 **Remediation**:
+
 1. Create specifications for the project
 2. Check if specifications have been deleted
 3. Verify the project name is correct
@@ -477,6 +505,7 @@ Not found errors occur when a requested resource doesn't exist.
 **Description**: Specified template doesn't exist.
 
 **Possible Causes**:
+
 - Template name is misspelled
 - Template has been deleted
 - Template is not available for the selected technology
@@ -495,6 +524,7 @@ Not found errors occur when a requested resource doesn't exist.
 ```
 
 **Remediation**:
+
 1. Verify the template name is correct
 2. List available templates
 3. Check if the template is available for your technology stack
@@ -512,6 +542,7 @@ Conflict errors occur when the operation conflicts with existing state.
 **Description**: Project with the specified name already exists.
 
 **Possible Causes**:
+
 - Project name is already in use
 - Project was created previously
 
@@ -529,6 +560,7 @@ Conflict errors occur when the operation conflicts with existing state.
 ```
 
 **Remediation**:
+
 1. Use a different project name
 2. Delete the existing project if it's no longer needed
 3. Check if you meant to update an existing project
@@ -542,6 +574,7 @@ Conflict errors occur when the operation conflicts with existing state.
 **Description**: Entity with the specified name already exists in the project.
 
 **Possible Causes**:
+
 - Entity name is already in use
 - Entity was created previously
 
@@ -559,6 +592,7 @@ Conflict errors occur when the operation conflicts with existing state.
 ```
 
 **Remediation**:
+
 1. Use a different entity name
 2. Delete the existing entity if it's no longer needed
 3. Check if you meant to update an existing entity
@@ -572,6 +606,7 @@ Conflict errors occur when the operation conflicts with existing state.
 **Description**: Specifications already exist for the project.
 
 **Possible Causes**:
+
 - Specifications were already created
 - Attempting to create specifications twice
 
@@ -589,6 +624,7 @@ Conflict errors occur when the operation conflicts with existing state.
 ```
 
 **Remediation**:
+
 1. Review existing specifications
 2. Delete existing specifications if you want to create new ones
 3. Use `--force` flag to overwrite existing specifications
@@ -602,6 +638,7 @@ Conflict errors occur when the operation conflicts with existing state.
 **Description**: Operation cannot be performed because pending changes exist.
 
 **Possible Causes**:
+
 - Generated code is waiting for approval
 - Workflow is in progress
 - Previous operation didn't complete
@@ -620,6 +657,7 @@ Conflict errors occur when the operation conflicts with existing state.
 ```
 
 **Remediation**:
+
 1. Approve pending changes with `wst approve <project>`
 2. Reject pending changes with `wst workflow reset <project>`
 3. Review pending changes with `wst diff <project>`
@@ -637,6 +675,7 @@ Server errors occur when the server encounters an unexpected error.
 **Description**: Code generation failed unexpectedly.
 
 **Possible Causes**:
+
 - Template syntax error
 - Boilerplate is corrupted
 - Unexpected error during generation
@@ -655,6 +694,7 @@ Server errors occur when the server encounters an unexpected error.
 ```
 
 **Remediation**:
+
 1. Check the template syntax
 2. Verify all required variables are defined
 3. Try again or contact support
@@ -668,6 +708,7 @@ Server errors occur when the server encounters an unexpected error.
 **Description**: An unexpected internal error occurred.
 
 **Possible Causes**:
+
 - Server bug
 - Unexpected error condition
 - System resource exhaustion
@@ -686,6 +727,7 @@ Server errors occur when the server encounters an unexpected error.
 ```
 
 **Remediation**:
+
 1. Try the operation again
 2. Check server logs for more details
 3. Contact support if the error persists
@@ -699,6 +741,7 @@ Server errors occur when the server encounters an unexpected error.
 **Description**: Database operation failed.
 
 **Possible Causes**:
+
 - Database connection lost
 - Database is corrupted
 - Database is out of space
@@ -717,6 +760,7 @@ Server errors occur when the server encounters an unexpected error.
 ```
 
 **Remediation**:
+
 1. Check database connection
 2. Verify database is running
 3. Check database logs for errors
@@ -731,6 +775,7 @@ Server errors occur when the server encounters an unexpected error.
 **Description**: File system operation failed.
 
 **Possible Causes**:
+
 - File system is read-only
 - Disk is full
 - File permissions are incorrect
@@ -749,6 +794,7 @@ Server errors occur when the server encounters an unexpected error.
 ```
 
 **Remediation**:
+
 1. Check available disk space
 2. Free up disk space if needed
 3. Check file permissions

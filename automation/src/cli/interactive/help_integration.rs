@@ -154,7 +154,7 @@ impl InteractiveHelpFormatter {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::cli::interactive::models::{Constraints, InputType, ValidationRules};
+    use crate::cli::interactive::models::{Constraints, InputType, ValidationRules, InputPrompt};
 
     #[test]
     fn test_format_command_help() {

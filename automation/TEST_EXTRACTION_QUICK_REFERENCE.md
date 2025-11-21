@@ -24,17 +24,20 @@ Move all `#[cfg(test)]` modules from `src/` to `tests/` directory.
 ## Module Breakdown
 
 ### High Priority (130+ files)
+
 - Workflow: 50+ files
 - Standards: 50+ files
 - Learning: 30+ files
 
 ### Medium Priority (66 files)
+
 - Protocol: 16 files
 - Generation: 15 files
 - Governance: 15 files
 - Metadata: 20 files
 
 ### Low Priority (202 files)
+
 - CLI: 20 files
 - LLM Integration: 10 files
 - Document Management: 11 files
@@ -61,6 +64,7 @@ Move all `#[cfg(test)]` modules from `src/` to `tests/` directory.
 ## Before & After
 
 ### Before
+
 ```rust
 // src/workflow/validation.rs
 pub fn validate() { ... }
@@ -75,6 +79,7 @@ mod tests {
 ```
 
 ### After
+
 ```rust
 // src/workflow/validation.rs
 pub fn validate() { ... }
@@ -204,6 +209,7 @@ for each file in src/ {
 ## Contact & Questions
 
 For detailed information, refer to:
+
 - Strategy: TEST_REORGANIZATION_PLAN.md
 - Analysis: TEST_EXTRACTION_ANALYSIS.md
 - Specification: TEST_EXTRACTION_SPEC.md

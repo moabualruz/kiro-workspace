@@ -1,7 +1,9 @@
 # Test Reorganization Plan
 
 ## Problem
+
 **398 files** in `src/` contain embedded test code using `#[cfg(test)]` modules, which causes:
+
 - Test code compiled into library binary (increases size)
 - Unclear separation between production and test code
 - Difficulty in managing test dependencies
@@ -9,13 +11,15 @@
 - Violates Rust best practices for test organization
 
 ## Solution
+
 Extract all `#[cfg(test)]` modules from production code and move them to `tests/` directory.
 
 ## Scope
 
 **Total files with embedded tests: 398**
 
-### Categories:
+### Categories
+
 - **Build**: 5 files
 - **CLI**: 20 files (including interactive)
 - **Commands**: 7 files
@@ -35,7 +39,8 @@ Extract all `#[cfg(test)]` modules from production code and move them to `tests/
 - **Testing**: 9 files
 - **Workflow**: 50+ files
 
-### Dedicated Test Files (to move as-is):
+### Dedicated Test Files (to move as-is)
+
 - `src/cli/interactive/cli_integration_tests.rs`
 - `src/cli/interactive/orchestrator_tests.rs`
 - `src/cli/interactive/property_based_tests.rs`
@@ -58,7 +63,8 @@ Extract all `#[cfg(test)]` modules from production code and move them to `tests/
 - `src/metadata/recovery_testing.rs`
 - `src/metadata/tests.rs`
 
-### Embedded Test Modules (to extract):
+### Embedded Test Modules (to extract)
+
 - **348 files** with `#[cfg(test)] mod tests { ... }` blocks
 - Extract test modules and create separate test files in `tests/`
 - Keep production code clean
@@ -66,7 +72,9 @@ Extract all `#[cfg(test)]` modules from production code and move them to `tests/
 ## Implementation Strategy
 
 ### Phase 1: Dedicated Test Files (21 files)
+
 Move complete test files to `tests/` directory:
+
 ```
 src/cli/interactive/cli_integration_tests.rs → tests/cli/interactive/cli_integration_tests.rs
 src/core/tests.rs → tests/core/tests.rs
@@ -74,13 +82,16 @@ src/core/tests.rs → tests/core/tests.rs
 ```
 
 ### Phase 2: Extract Embedded Tests (348 files)
+
 For each file with `#[cfg(test)]` module:
+
 1. Extract the test module code
 2. Create corresponding test file in `tests/`
 3. Remove `#[cfg(test)]` block from source file
 4. Update imports in test file to use `workspace_tools` crate
 
 **Example:**
+
 ```rust
 // Before: src/workflow/validation.rs
 #[cfg(test)]
@@ -102,6 +113,7 @@ fn test_validation() { ... }
 ```
 
 ### Phase 3: Test Organization in `tests/`
+
 ```
 tests/
 ├── common/
@@ -130,6 +142,7 @@ tests/
 ```
 
 ### Phase 4: Update Cargo.toml
+
 ```toml
 [lib]
 name = "workspace_tools"
@@ -143,6 +156,7 @@ path = "src/main.rs"
 ```
 
 ### Phase 5: Verification
+
 1. Run `cargo test` - all tests should pass
 2. Run `cargo build --release` - verify binary size reduction
 3. Run `cargo clippy` - verify no warnings
@@ -171,6 +185,7 @@ path = "src/main.rs"
 ## Automation Opportunity
 
 Create a script to:
+
 1. Find all `#[cfg(test)]` blocks
 2. Extract test code
 3. Create corresponding test files

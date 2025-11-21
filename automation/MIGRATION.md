@@ -20,6 +20,7 @@ The migration follows a phased approach to minimize disruption:
 ### Command Name
 
 **Before:**
+
 ```bash
 wst project create --name my-project
 wst generate --template entity
@@ -27,6 +28,7 @@ wst test --filter my-project
 ```
 
 **After:**
+
 ```bash
 autohelper project create --name my-project
 autohelper generate --template entity
@@ -38,12 +40,14 @@ autohelper test --filter my-project
 ### Configuration Location
 
 **Before:**
+
 ```
 ~/.workspace/config.yaml
 ~/.workspace/config.json
 ```
 
 **After:**
+
 ```
 ~/.config/autohelper/config.json
 ```
@@ -127,6 +131,7 @@ autohelper migrate status
 Replace all occurrences of `wst` with `autohelper`:
 
 **Bash scripts:**
+
 ```bash
 # Before
 #!/bin/bash
@@ -140,6 +145,7 @@ autohelper generate --template entity
 ```
 
 **CI/CD pipelines:**
+
 ```yaml
 # Before
 - run: wst test --filter my-project
@@ -149,6 +155,7 @@ autohelper generate --template entity
 ```
 
 **Documentation:**
+
 - Update README files
 - Update wiki pages
 - Update team documentation
@@ -185,6 +192,7 @@ autohelper migrate rollback
 **Problem:** You have many scripts using `wst` command
 
 **Solution:**
+
 ```bash
 # Find all scripts using wst
 grep -r "wst " . --include="*.sh" --include="*.bash"
@@ -201,6 +209,7 @@ grep -r "autohelper " . --include="*.sh" --include="*.bash"
 **Problem:** Your Docker image uses `wst` command
 
 **Solution:**
+
 ```dockerfile
 # Before
 FROM rust:latest
@@ -216,6 +225,7 @@ RUN cargo install autohelper
 **Problem:** Your CI/CD pipeline uses `wst` command
 
 **Solution:**
+
 ```yaml
 # GitHub Actions
 - name: Run workspace automation
@@ -234,6 +244,7 @@ sh 'autohelper generate --project my-project'
 **Problem:** Your team uses `wst` in daily workflows
 
 **Solution:**
+
 1. Announce migration timeline to team
 2. Provide this migration guide
 3. Update team documentation
@@ -249,6 +260,7 @@ autohelper migrate status
 ```
 
 Shows:
+
 - Number of `wst` command usages
 - Number of `autohelper` command usages
 - Migration percentage
@@ -261,6 +273,7 @@ autohelper migrate config
 ```
 
 Automatically:
+
 1. Detects legacy configuration
 2. Creates backup
 3. Converts to new format
@@ -274,6 +287,7 @@ autohelper migrate metadata
 ```
 
 Automatically:
+
 1. Detects legacy metadata
 2. Creates backup
 3. Converts to new format
@@ -287,6 +301,7 @@ autohelper migrate rollback
 ```
 
 Restores:
+
 - Configuration backup
 - Metadata backup
 - Previous state
@@ -298,6 +313,7 @@ autohelper migrate check
 ```
 
 Verifies:
+
 - All scripts updated
 - All documentation updated
 - Configuration migrated
@@ -383,7 +399,7 @@ For migration support:
 1. Check this guide for common scenarios
 2. Run `autohelper migrate check` to verify readiness
 3. Use `autohelper migrate status` to track progress
-4. Report issues at https://github.com/workspace-automation/autohelper/issues
+4. Report issues at <https://github.com/workspace-automation/autohelper/issues>
 
 ## Summary
 

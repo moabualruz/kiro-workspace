@@ -1,6 +1,7 @@
 # Test Extraction Analysis
 
 ## Overview
+
 Analysis of 398 files containing embedded test code that needs to be extracted and moved to `tests/` directory.
 
 ## Summary Statistics
@@ -30,7 +31,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 ## Detailed Breakdown by Module
 
 ### Workflow Module (50+ files)
+
 **Files with tests:**
+
 - validation_phase.rs
 - validation_engine.rs
 - validation.rs
@@ -84,13 +87,17 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 5,000+ lines**
 
 ### Standards Module (50+ files)
+
 **Files with tests:**
+
 - All 50+ files in standards/ and standards/exception_management/
 
 **Estimated test code: 4,000+ lines**
 
 ### Learning Module (30+ files)
+
 **Files with tests:**
+
 - All files in learning/improvement_proposals/
 - All files in learning/pattern_extraction/
 - Core learning files
@@ -98,7 +105,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 3,000+ lines**
 
 ### Protocol Module (16 files)
+
 **Files with tests:**
+
 - confidence.rs
 - config.rs
 - coordinator.rs
@@ -124,7 +133,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 1,600+ lines**
 
 ### Generation Module (15 files)
+
 **Files with tests:**
+
 - boilerplate_loader.rs
 - boilerplate_registry.rs
 - boilerplate.rs
@@ -154,7 +165,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 1,500+ lines**
 
 ### Governance Module (15 files)
+
 **Files with tests:**
+
 - access_control_manager.rs
 - access_control.rs
 - audit_logger.rs
@@ -188,7 +201,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 1,500+ lines**
 
 ### Metadata Module (20 files)
+
 **Files with tests:**
+
 - atomic_manager.rs
 - audit_trail.rs
 - backup_scheduler.rs
@@ -219,7 +234,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 2,000+ lines**
 
 ### CLI Module (20 files)
+
 **Files with tests:**
+
 - backward_compat.rs
 - completion_command.rs
 - completion.rs
@@ -250,7 +267,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 2,000+ lines**
 
 ### LLM Integration Module (10 files)
+
 **Files with tests:**
+
 - api.rs
 - config_manager.rs
 - config.rs
@@ -273,7 +292,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 1,000+ lines**
 
 ### Document Management Module (11 files)
+
 **Files with tests:**
+
 - access_control.rs
 - audit_security.rs
 - audit.rs
@@ -297,7 +318,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 1,100+ lines**
 
 ### Commands Module (7 files)
+
 **Files with tests:**
+
 - archival.rs
 - document.rs
 - entity.rs
@@ -318,7 +341,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 700+ lines**
 
 ### Core Module (6 files)
+
 **Files with tests:**
+
 - identity.rs
 - initialization.rs
 - mod.rs
@@ -328,7 +353,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 600+ lines**
 
 ### Build Module (5 files)
+
 **Files with tests:**
+
 - executor.rs
 - metrics.rs
 - report.rs
@@ -338,7 +365,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 500+ lines**
 
 ### Storage Module (4 files)
+
 **Files with tests:**
+
 - audit_log.rs
 - backup.rs
 - filesystem.rs
@@ -347,7 +376,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 400+ lines**
 
 ### Telemetry Module (5 files)
+
 **Files with tests:**
+
 - aggregator.rs
 - collector.rs
 - metrics.rs
@@ -357,7 +388,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 500+ lines**
 
 ### Testing Module (9 files)
+
 **Files with tests:**
+
 - approval_history.rs
 - error.rs
 - fs_snapshot_optimized.rs
@@ -371,7 +404,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 900+ lines**
 
 ### Migration Module (3 files)
+
 **Files with tests:**
+
 - analyzer.rs
 - config_migration.rs
 - detection.rs
@@ -380,7 +415,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 **Estimated test code: 300+ lines**
 
 ### MCP Module (2 files)
+
 **Files with tests:**
+
 - tool_definitions.rs
 - validation.rs
 
@@ -389,7 +426,9 @@ Analysis of 398 files containing embedded test code that needs to be extracted a
 ## Extraction Strategy
 
 ### Automated Extraction
+
 Create a Rust script that:
+
 1. Parses each `.rs` file
 2. Identifies `#[cfg(test)]` blocks
 3. Extracts test module code
@@ -398,7 +437,9 @@ Create a Rust script that:
 6. Updates imports automatically
 
 ### Manual Review
+
 After automated extraction:
+
 1. Verify all tests compile
 2. Verify all tests pass
 3. Check for any import issues
@@ -407,12 +448,14 @@ After automated extraction:
 ## Expected Outcomes
 
 ### Before Refactoring
+
 - 398 files with embedded test code
 - ~27,000+ lines of test code mixed with production code
 - Larger binary size
 - Unclear separation of concerns
 
 ### After Refactoring
+
 - 398 production files (clean, test-free)
 - 398+ test files in `tests/` directory
 - Smaller binary size (test code not compiled)

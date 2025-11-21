@@ -3,24 +3,28 @@
 ## M3: Deep Architectural Redesign - Features F9-F12
 
 ### F9: Modular Layered Architecture ✅
+
 - [x] requirements.md
 - [x] design.md
 - [x] tasks.md
 - **Status**: Complete (3/3 files)
 
 ### F10: Dependency Inversion 📋
+
 - [x] requirements.md
 - [ ] design.md
 - [ ] tasks.md
 - **Status**: In Progress (1/3 files)
 
 ### F11: Command Bus Implementation 📋
+
 - [ ] requirements.md
 - [ ] design.md
 - [ ] tasks.md
 - **Status**: Planned
 
 ### F12: Event-Driven Architecture 📋
+
 - [ ] requirements.md
 - [ ] design.md
 - [ ] tasks.md
@@ -33,12 +37,14 @@
 ### F10: Dependency Inversion (2 files remaining)
 
 **design.md**:
+
 - Dependency analysis
 - Abstraction creation with traits
 - DI pattern implementation
 - IoC application
 
 **tasks.md**:
+
 - Analyze dependencies (2 hours)
 - Create abstractions (3 hours)
 - Implement DI (3 hours)
@@ -47,18 +53,21 @@
 ### F11: Command Bus Implementation (3 files)
 
 **requirements.md**:
+
 - Identify command handling in CLI module
 - Implement command bus for CLI command dispatch
 - Create command handlers following CQRS patterns
 - Apply command validation and error handling
 
 **design.md**:
+
 - Command pattern analysis
 - Bus implementation
 - Handler creation
 - CQRS application
 
 **tasks.md**:
+
 - Analyze patterns (2 hours)
 - Implement bus (3 hours)
 - Create handlers (3 hours)
@@ -67,18 +76,21 @@
 ### F12: Event-Driven Architecture (3 files)
 
 **requirements.md**:
+
 - Identify event flows in the application
 - Implement event bus for loose coupling
 - Create event handlers for domain events
 - Apply pub/sub patterns where appropriate
 
 **design.md**:
+
 - Event flow analysis
 - Bus implementation
 - Handler creation
 - Pub/sub application
 
 **tasks.md**:
+
 - Analyze flows (2 hours)
 - Implement bus (3 hours)
 - Create handlers (3 hours)

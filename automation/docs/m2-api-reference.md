@@ -28,13 +28,16 @@ This document provides comprehensive API documentation for the M2 AI Integration
 Validates a message against the appropriate JSON schema.
 
 **Arguments**:
+
 - `message` - The message to validate
 
 **Returns**:
+
 - `Ok(())` if the message is valid
 - `Err(ProtocolError)` if the message is invalid
 
 **Errors**:
+
 - `UnknownMessageType` - The message type is not recognized
 - `InvalidMessageFormat` - The message structure is invalid (e.g., empty request_id)
 - `ValidationError` - The message content doesn't match the schema
@@ -77,14 +80,17 @@ match validator.validate(&message) {
 Validates that a message type is valid for a given workflow phase.
 
 **Arguments**:
+
 - `phase` - The workflow phase (e.g., "Analysis", "Generation", "Refinement", "Validation")
 - `message_type` - The message type (e.g., "AnalysisRequest", "AnalysisResponse")
 
 **Returns**:
+
 - `Ok(())` if the combination is valid
 - `Err(ProtocolError)` if the combination is invalid
 
 **Errors**:
+
 - `ValidationError` - The phase/type combination is not valid
 - `ValidationError` - The phase is not recognized
 
@@ -111,13 +117,16 @@ match validator.validate_phase_type_combination("Analysis", "RefinementResponse"
 Validates that a confidence score is in the valid range [0.0, 1.0].
 
 **Arguments**:
+
 - `confidence` - The confidence score to validate
 
 **Returns**:
+
 - `Ok(())` if the score is valid
 - `Err(ProtocolError)` if the score is outside the valid range
 
 **Errors**:
+
 - `ValidationError` - The confidence score is outside [0.0, 1.0]
 
 **Example**:
@@ -144,6 +153,7 @@ assert!(validator.validate_confidence_score(1.5).is_err());
 Represents the different phases in the AI-Automation workflow.
 
 **Variants**:
+
 - `Analysis` - AI analyzes requirements
 - `Generation` - Code generation phase
 - `Refinement` - AI refines generated code
@@ -170,6 +180,7 @@ assert_eq!(WorkflowPhase::from_str("Invalid"), None);
 Represents message types sent by the AI component.
 
 **Variants**:
+
 - `AnalysisResponse` - Response to analysis request
 - `ClarificationResponse` - Response to clarification request
 - `RefinementResponse` - Response to refinement request
@@ -199,6 +210,7 @@ assert!(refinement_types.contains(&AIMessageType::RefinementResponse));
 Represents message types sent by the Automation component.
 
 **Variants**:
+
 - `AnalysisRequest` - Request for analysis
 - `ClarificationRequest` - Request for clarification
 - `RefinementRequest` - Request for refinement
@@ -228,6 +240,7 @@ assert!(generation_types.contains(&AutomationMessageType::ApprovalRequest));
 Represents a message exchanged between AI and Automation components.
 
 **Fields**:
+
 - `message_type: String` - Type of message (e.g., "AnalysisRequest")
 - `phase: String` - Workflow phase (e.g., "analysis")
 - `request_id: String` - Unique identifier for request tracking
@@ -272,6 +285,7 @@ let message = Message::new(
 Metadata common to all messages.
 
 **Fields**:
+
 - `project_id: String` - Project identifier
 - `user_id: String` - User identifier
 - `correlation_id: String` - Correlation ID for tracing
@@ -306,7 +320,6 @@ let metadata = MessageMetadata::new(
     "project-1".to_string(),
     "user-1".to_string(),
     "correlation-1".to_string(),
-)
 .with_processing_time(100)
 .with_model("gpt-4".to_string())
 .with_version("1.0".to_string());
@@ -317,6 +330,7 @@ let metadata = MessageMetadata::new(
 Confidence score with reasoning and contributing factors.
 
 **Fields**:
+
 - `score: f64` - Score from 0.0 to 1.0
 - `reasoning: String` - Reasoning for the confidence level
 - `factors: Vec<ConfidenceFactor>` - Contributing factors
@@ -367,14 +381,17 @@ println!("Confidence: {}", score.score); // 0.85
 Refine code using the local LLM.
 
 **Arguments**:
+
 - `code` - The code to refine
 - `context` - The refinement context (language, constraints, etc.)
 
 **Returns**:
+
 - `Ok(LLMResponse)` containing the refined code and metadata
 - `Err(LLMError)` if the refinement fails
 
 **Errors**:
+
 - `Timeout` - The refinement operation timed out
 - `ConnectionError` - Failed to connect to the LLM
 - `InvalidResponse` - The LLM returned an invalid response
@@ -408,10 +425,12 @@ match client.refine_code(code, &context).await {
 Check the health status of the LLM component.
 
 **Returns**:
+
 - `Ok(HealthStatus)` indicating the health status
 - `Err(LLMError)` if the health check fails
 
 **Errors**:
+
 - `ConnectionError` - Failed to connect to the LLM
 
 **Example**:
@@ -434,6 +453,7 @@ match client.health_check().await {
 Get the capabilities of the LLM component.
 
 **Returns**:
+
 - `LLMCapabilities` containing supported languages, max code length, and refinement types
 
 **Example**:
@@ -464,14 +484,17 @@ println!("Refinement types: {:?}", capabilities.refinement_types);
 Execute refinement with automatic fallback to static generation.
 
 **Arguments**:
+
 - `code` - The code to refine
 - `context` - The refinement context
 
 **Returns**:
+
 - `Ok(RefinementResult)` containing either refined code or original code with fallback info
 - `Err(LLMError)` only if a critical error occurs
 
 **Behavior**:
+
 - If LLM is disabled, returns original code
 - If LLM is unavailable, returns original code with fallback reason
 - If LLM fails, returns original code with fallback reason
@@ -509,14 +532,17 @@ if result.used_llm {
 Execute refinement without fallback (for testing).
 
 **Arguments**:
+
 - `code` - The code to refine
 - `context` - The refinement context
 
 **Returns**:
+
 - `Ok(RefinementResult)` if successful
 - `Err(LLMError)` if the LLM fails
 
 **Errors**:
+
 - `ConfigError` - LLM refinement is disabled
 - `Unavailable` - LLM component is unavailable
 - `Timeout` - The refinement operation timed out
@@ -550,6 +576,7 @@ match executor.execute_refinement(code, &context).await {
 Check if the LLM component is available.
 
 **Returns**:
+
 - `true` if the LLM is available
 - `false` otherwise
 
@@ -572,6 +599,7 @@ if executor.is_available().await {
 Result of a refinement operation.
 
 **Fields**:
+
 - `refined_code: String` - The refined code (or original if fallback occurred)
 - `used_llm: bool` - Whether the LLM was actually used
 - `fallback_reason: Option<String>` - Reason for fallback if it occurred
@@ -603,6 +631,7 @@ println!("Suggestions: {:?}", result.suggestions);
 Response from an LLM refinement operation.
 
 **Fields**:
+
 - `refined_code: String` - The refined code
 - `suggestions: Vec<String>` - Suggestions from the LLM
 - `confidence: f32` - Confidence score (0.0 to 1.0)
@@ -614,6 +643,7 @@ Response from an LLM refinement operation.
 Health status of the LLM component.
 
 **Variants**:
+
 - `Healthy` - LLM is healthy and ready for use
 - `Degraded` - LLM is degraded but may still work
 - `Unavailable` - LLM is unavailable

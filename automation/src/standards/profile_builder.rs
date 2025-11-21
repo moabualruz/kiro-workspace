@@ -301,7 +301,7 @@ impl Default for ProfileApplicator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::{RuleExample, StandardCategory};
+    use crate::standards::{RuleExample, StandardCategory, StandardRuleDefinition, StandardDefinition, Severity};
 
     #[test]
     fn test_profile_builder_basic() {

@@ -15,11 +15,13 @@ This guide helps you diagnose and resolve common issues with the LLM Integration
 ### Issue: LLM Component Unavailable
 
 **Symptoms:**
+
 - Refinement always falls back to static generation
 - Error message: "LLM component unavailable"
 - Health check returns `Unavailable` status
 
 **Diagnosis:**
+
 1. Check if the LLM platform is running
 2. Verify the endpoint URL is correct
 3. Check network connectivity
@@ -28,6 +30,7 @@ This guide helps you diagnose and resolve common issues with the LLM Integration
 **Solutions:**
 
 **For Ollama:**
+
 ```bash
 # Check if Ollama is running
 curl http://localhost:11434/api/tags
@@ -42,6 +45,7 @@ curl -X POST http://localhost:11434/api/generate \
 ```
 
 **For LM Studio:**
+
 ```bash
 # Check if LM Studio is running
 curl http://localhost:8000/api/status
@@ -51,6 +55,7 @@ curl http://localhost:8000/api/status
 ```
 
 **Configuration Check:**
+
 ```rust
 use automation::llm_integration::LLMIntegrationAPI;
 
@@ -74,11 +79,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Issue: Refinement Timeout
 
 **Symptoms:**
+
 - Error message: "LLM refinement timed out"
 - Refinement takes longer than expected
 - Falls back to static generation after timeout
 
 **Diagnosis:**
+
 1. Check LLM platform performance
 2. Verify code size is reasonable
 3. Check system resources (CPU, memory)
@@ -87,6 +94,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 **Solutions:**
 
 **Increase Timeout:**
+
 ```rust
 use automation::llm_integration::{LLMIntegrationAPI, LLMConfig, LLMPlatform};
 
@@ -103,6 +111,7 @@ let api = LLMIntegrationAPI::new(config).await?;
 ```
 
 **Check LLM Performance:**
+
 ```bash
 # For Ollama
 time curl -X POST http://localhost:11434/api/generate \
@@ -116,6 +125,7 @@ time curl -X POST http://localhost:8000/api/generate \
 ```
 
 **Reduce Code Size:**
+
 ```rust
 // If code is very large, consider splitting it
 let code = "...very large code...";
@@ -136,11 +146,13 @@ if code.len() > 10000 {
 ### Issue: Invalid Output from LLM
 
 **Symptoms:**
+
 - Error message: "Refined code failed validation"
 - Refinement always falls back to static generation
 - Validation errors in logs
 
 **Diagnosis:**
+
 1. Check LLM model quality
 2. Verify refinement context is correct
 3. Check output validator configuration
@@ -149,6 +161,7 @@ if code.len() > 10000 {
 **Solutions:**
 
 **Verify LLM Output:**
+
 ```rust
 use automation::llm_integration::{LLMIntegrationAPI, LLMConfig, LLMPlatform, LLMContext};
 
@@ -176,6 +189,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```
 
 **Check Validator Configuration:**
+
 ```rust
 use automation::llm_integration::validators::DefaultOutputValidator;
 
@@ -192,6 +206,7 @@ match validator.validate_syntax(refined) {
 ```
 
 **Lower Confidence Threshold:**
+
 ```rust
 use automation::llm_integration::{LLMIntegrationAPI, LLMConfig, LLMPlatform};
 
@@ -210,11 +225,13 @@ let api = LLMIntegrationAPI::new(config).await?;
 ### Issue: High Memory Usage
 
 **Symptoms:**
+
 - System memory usage increases during refinement
 - Refinement becomes slow over time
 - Out of memory errors
 
 **Diagnosis:**
+
 1. Check code size being refined
 2. Monitor LLM platform memory usage
 3. Check for memory leaks in feedback handlers
@@ -223,6 +240,7 @@ let api = LLMIntegrationAPI::new(config).await?;
 **Solutions:**
 
 **Limit Code Size:**
+
 ```rust
 const MAX_CODE_SIZE: usize = 50000;
 
@@ -237,6 +255,7 @@ let result = api.refine_code(code, &context).await?;
 ```
 
 **Monitor Memory Usage:**
+
 ```bash
 # On Linux
 watch -n 1 'ps aux | grep ollama'
@@ -249,6 +268,7 @@ tasklist | findstr ollama
 ```
 
 **Restart LLM Platform:**
+
 ```bash
 # For Ollama
 pkill ollama
@@ -262,11 +282,13 @@ ollama serve
 ### Issue: Network Connectivity Problems
 
 **Symptoms:**
+
 - Error message: "Network error"
 - Connection refused errors
 - DNS resolution failures
 
 **Diagnosis:**
+
 1. Check network connectivity
 2. Verify endpoint URL
 3. Check firewall rules
@@ -275,6 +297,7 @@ ollama serve
 **Solutions:**
 
 **Test Network Connectivity:**
+
 ```bash
 # Test basic connectivity
 ping localhost
@@ -287,6 +310,7 @@ curl --max-time 5 http://localhost:11434/api/tags
 ```
 
 **Verify Endpoint Configuration:**
+
 ```rust
 use automation::llm_integration::LLMIntegrationAPI;
 
@@ -302,6 +326,7 @@ match client.get(&config.endpoint).send().await {
 ```
 
 **Check Firewall Rules:**
+
 ```bash
 # On Linux
 sudo ufw status
@@ -320,6 +345,7 @@ sudo ufw allow 8000/tcp   # For LM Studio
 ### Ollama Setup
 
 **Installation:**
+
 ```bash
 # macOS
 brew install ollama
@@ -332,6 +358,7 @@ curl https://ollama.ai/install.sh | sh
 ```
 
 **Starting Ollama:**
+
 ```bash
 # Start the server
 ollama serve
@@ -343,6 +370,7 @@ ollama pull dolphin-mixtral
 ```
 
 **Verifying Installation:**
+
 ```bash
 # Check if Ollama is running
 curl http://localhost:11434/api/tags
@@ -358,6 +386,7 @@ curl -X POST http://localhost:11434/api/generate \
 ```
 
 **Configuration for Ollama:**
+
 ```toml
 [llm]
 enabled = true
@@ -371,18 +400,21 @@ max_retries = 3
 ### LM Studio Setup
 
 **Installation:**
+
 ```bash
 # Download from https://lmstudio.ai/
 # Install and run the application
 ```
 
 **Starting LM Studio:**
+
 1. Open LM Studio application
 2. Download a model (e.g., Mistral, Neural Chat)
 3. Click "Start Server"
 4. Server will run on `http://localhost:8000`
 
 **Verifying Installation:**
+
 ```bash
 # Check if LM Studio is running
 curl http://localhost:8000/api/status
@@ -398,6 +430,7 @@ curl -X POST http://localhost:8000/api/generate \
 ```
 
 **Configuration for LM Studio:**
+
 ```toml
 [llm]
 enabled = true
@@ -413,11 +446,13 @@ max_retries = 3
 ### Issue: Configuration Not Loading
 
 **Symptoms:**
+
 - Configuration values are defaults
 - Environment variables are ignored
 - Configuration file not found
 
 **Diagnosis:**
+
 1. Check environment variables are set
 2. Verify configuration file path
 3. Check file permissions
@@ -426,6 +461,7 @@ max_retries = 3
 **Solutions:**
 
 **Verify Environment Variables:**
+
 ```bash
 # Check if variables are set
 echo $LLM_ENABLED
@@ -439,6 +475,7 @@ export LLM_ENDPOINT=http://localhost:11434
 ```
 
 **Verify Configuration File:**
+
 ```bash
 # Check if file exists
 ls -la llm-config.toml
@@ -451,6 +488,7 @@ cat llm-config.toml
 ```
 
 **Test Configuration Loading:**
+
 ```rust
 use automation::llm_integration::LLMIntegrationAPI;
 
@@ -471,11 +509,13 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Issue: Invalid Configuration Values
 
 **Symptoms:**
+
 - Validation errors
 - Configuration rejected
 - Unexpected behavior
 
 **Diagnosis:**
+
 1. Check value ranges
 2. Verify data types
 3. Check for typos
@@ -484,6 +524,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 **Solutions:**
 
 **Validate Configuration:**
+
 ```rust
 use automation::llm_integration::{LLMIntegrationAPI, LLMConfig, LLMPlatform};
 
@@ -505,6 +546,7 @@ println!("Configuration is valid");
 ```
 
 **Check Configuration Values:**
+
 ```rust
 let config = LLMIntegrationAPI::load_config_from_env();
 
@@ -521,6 +563,7 @@ println!("Max retries: {}", config.max_retries);
 ### Tip 1: Use Appropriate Timeout
 
 **Recommendation:**
+
 - Small code (< 1KB): 10-15 seconds
 - Medium code (1-10KB): 20-30 seconds
 - Large code (> 10KB): 30-60 seconds
@@ -541,6 +584,7 @@ let config = LLMConfig {
 ### Tip 2: Batch Processing
 
 **Recommendation:**
+
 - Process multiple files in parallel
 - Use tokio tasks for concurrent refinement
 - Limit concurrent tasks to avoid overload
@@ -578,6 +622,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Tip 3: Cache Results
 
 **Recommendation:**
+
 - Cache refinement results for identical code
 - Use hash of code as cache key
 - Implement TTL for cache entries
@@ -625,6 +670,7 @@ impl RefinementCache {
 ### Tip 4: Monitor Performance
 
 **Recommendation:**
+
 - Track refinement times
 - Monitor success rates
 - Log performance metrics
@@ -653,6 +699,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 ### Enable Logging
 
 **Using Environment Variables:**
+
 ```bash
 # Enable debug logging
 export RUST_LOG=debug
@@ -663,6 +710,7 @@ cargo run
 ```
 
 **In Code:**
+
 ```rust
 use tracing_subscriber;
 
@@ -734,5 +782,6 @@ If you encounter issues not covered in this guide:
 5. **Validate configuration**: Ensure all configuration values are correct
 
 For additional support, please refer to the LLM platform documentation:
+
 - [Ollama Documentation](https://github.com/ollama/ollama)
 - [LM Studio Documentation](https://lmstudio.ai/)

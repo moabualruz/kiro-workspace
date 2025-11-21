@@ -295,17 +295,17 @@ let mut config = LLMConfig::ollama("http://localhost:11434".to_string());
 config.timeout_ms = 60000; // 60 seconds instead of 30
 ```
 
-2. **Optimize code size**:
+1. **Optimize code size**:
    - Split large files into smaller chunks
    - Refine only the changed parts
    - Use incremental refinement
 
-3. **Improve LLM performance**:
+2. **Improve LLM performance**:
    - Use a faster model
    - Increase LLM resources (GPU, memory)
    - Reduce concurrent requests
 
-4. **Check network**:
+3. **Check network**:
    - Verify network connectivity
    - Check for network congestion
    - Use local LLM instead of remote
@@ -410,13 +410,13 @@ if response.confidence < CONFIDENCE_THRESHOLD {
 }
 ```
 
-2. **Improve requirements**:
+1. **Improve requirements**:
    - Provide more context
    - Clarify ambiguities
    - Add examples
    - Specify constraints
 
-3. **Adjust threshold**:
+2. **Adjust threshold**:
    - Lower threshold if appropriate
    - Accept lower confidence for some tasks
    - Use confidence for decision-making

@@ -6,7 +6,6 @@ param(
     [string]$Language,
     [string]$Name,
     [string]$OutputPath
-)
 
 # Color output functions
 function Write-Success { param($Message) Write-Host $Message -ForegroundColor Green }

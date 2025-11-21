@@ -268,7 +268,6 @@ workflow = DocumentGenerationWorkflow(
     "https://api.example.com/v1",
     "your-token",
     "proj-1"
-)
 
 documents = [
     ("requirements.md", "requirement", "Project requirements"),
@@ -629,7 +628,6 @@ syncer = DocumentSyncManager(
     "https://api.example.com/v1",
     "your-token",
     "proj-1"
-)
 
 # Sync from directory
 doc_type_mapping = {

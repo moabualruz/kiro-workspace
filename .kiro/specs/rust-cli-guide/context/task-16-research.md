@@ -41,6 +41,7 @@ From `requirements.md`:
 ### 1. Sample Project Structure Best Practices
 
 **Key Findings**:
+
 - Each sample project should be a complete, runnable Cargo project
 - Projects should demonstrate ONE primary architectural pattern clearly
 - Include realistic domain examples (not toy examples)
@@ -48,12 +49,14 @@ From `requirements.md`:
 - Include comprehensive documentation and examples
 
 **Sources**:
-- Rust Book: Project Organization (https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-modules-and-paths.html)
-- Cargo Book: Project Layout (https://doc.rust-lang.org/cargo/guide/project-layout.html)
+
+- Rust Book: Project Organization (<https://doc.rust-lang.org/book/ch07-00-managing-growing-projects-with-packages-modules-and-paths.html>)
+- Cargo Book: Project Layout (<https://doc.rust-lang.org/cargo/guide/project-layout.html>)
 
 ### 2. Testing Patterns for Sample Projects
 
 **Key Findings**:
+
 - Unit tests for core logic (in `src/lib.rs` or module files)
 - Integration tests in `tests/` directory
 - Example programs in `examples/` directory
@@ -61,12 +64,14 @@ From `requirements.md`:
 - Minimal test coverage (focus on core functionality, not edge cases)
 
 **Sources**:
-- Rust Book: Testing (https://doc.rust-lang.org/book/ch11-00-testing.html)
-- Cargo Book: Tests (https://doc.rust-lang.org/cargo/commands/cargo-test.html)
+
+- Rust Book: Testing (<https://doc.rust-lang.org/book/ch11-00-testing.html>)
+- Cargo Book: Tests (<https://doc.rust-lang.org/cargo/commands/cargo-test.html>)
 
 ### 3. Documentation Standards for Examples
 
 **Key Findings**:
+
 - Doc comments with `///` for public items
 - Include examples in doc comments using `/// # Examples` section
 - Use `cargo test --doc` to verify doc examples compile
@@ -79,54 +84,63 @@ From `requirements.md`:
   - Security considerations
 
 **Sources**:
-- Rust Book: Documentation Comments (https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html#documentation-comments)
-- Cargo Book: Documentation (https://doc.rust-lang.org/cargo/commands/cargo-doc.html)
+
+- Rust Book: Documentation Comments (<https://doc.rust-lang.org/book/ch14-02-publishing-to-crates-io.html#documentation-comments>)
+- Cargo Book: Documentation (<https://doc.rust-lang.org/cargo/commands/cargo-doc.html>)
 
 ### 4. Architectural Pattern Implementation Guidelines
 
 **Trait-Based Polymorphism**:
+
 - Use trait objects (`dyn Trait`) for runtime polymorphism
 - Use generics for compile-time polymorphism
 - Demonstrate both approaches with trade-offs
 - Show real-world use case (e.g., plugin system, strategy pattern)
 
 **Event-Driven Architecture**:
+
 - Use channels (mpsc, broadcast) for event distribution
 - Implement event bus pattern
 - Show async/await with tokio
 - Demonstrate event handlers and subscribers
 
 **Plugin Architecture**:
+
 - Use `libloading` for dynamic library loading
 - Define plugin trait interface
 - Show plugin discovery and lifecycle
 - Demonstrate plugin communication
 
 **Layered Architecture**:
+
 - Separate domain, application, infrastructure layers
 - Show dependency inversion
 - Demonstrate clean architecture principles
 - Include repository pattern
 
 **ECS Pattern**:
+
 - Define entities, components, systems
 - Show component storage and queries
 - Demonstrate system execution
 - Include performance considerations
 
 **DDD Pattern**:
+
 - Model domain entities and value objects
 - Implement aggregates and repositories
 - Show domain services and events
 - Demonstrate ubiquitous language
 
 **Microservice Worker**:
+
 - Async task processing
 - Message queue integration
 - Error handling and retries
 - Graceful shutdown
 
 **CLI Tool**:
+
 - Use clap v4 for argument parsing
 - Implement subcommands
 - Show error handling
@@ -135,6 +149,7 @@ From `requirements.md`:
 ### 5. Code Quality Standards
 
 **Key Findings**:
+
 - All code must compile with `cargo build --release`
 - All tests must pass with `cargo test`
 - No clippy warnings: `cargo clippy -- -D warnings`
@@ -143,8 +158,9 @@ From `requirements.md`:
 - Use meaningful variable and function names
 
 **Sources**:
-- Rust API Guidelines (https://rust-lang.github.io/api-guidelines/)
-- Clippy Lints (https://doc.rust-lang.org/clippy/)
+
+- Rust API Guidelines (<https://rust-lang.github.io/api-guidelines/>)
+- Clippy Lints (<https://doc.rust-lang.org/clippy/>)
 
 ## Recommended Approach
 
@@ -160,6 +176,7 @@ Create 8 complete, working sample projects in `projects/rust-*/`:
 8. **rust-cli-tool-demo**: Full-featured CLI with all best practices
 
 Each project will:
+
 - Have a complete Cargo.toml with dependencies
 - Include src/lib.rs and src/main.rs (or examples/)
 - Have unit tests in src/ and integration tests in tests/
@@ -187,9 +204,9 @@ Each project will:
 
 ## Sources
 
-- Rust Book: https://doc.rust-lang.org/book/
-- Cargo Book: https://doc.rust-lang.org/cargo/
-- Rust API Guidelines: https://rust-lang.github.io/api-guidelines/
-- Tokio Documentation: https://tokio.rs/
+- Rust Book: <https://doc.rust-lang.org/book/>
+- Cargo Book: <https://doc.rust-lang.org/cargo/>
+- Rust API Guidelines: <https://rust-lang.github.io/api-guidelines/>
+- Tokio Documentation: <https://tokio.rs/>
 - Existing boilerplates in workspace: `/boilerplates/rust-*/`
 - Existing architecture patterns: `/architecture-patterns/rust/`

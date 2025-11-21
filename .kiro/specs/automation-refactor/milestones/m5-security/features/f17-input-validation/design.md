@@ -7,24 +7,28 @@ Feature F17 audits and improves input validation to protect against malicious in
 ## Architecture
 
 ### Input Review
+
 - Identify all user inputs
 - Analyze validation gaps
 - Assess attack vectors
 - Create recommendations
 
 ### Input Sanitization
+
 - Implement sanitization
 - Create validation rules
 - Handle edge cases
 - Verify compilation
 
 ### Path Validation
+
 - Validate file paths
 - Apply canonicalization
 - Enforce access controls
 - Write security tests
 
 ### CLI Security
+
 - Secure CLI parsing
 - Prevent command injection
 - Apply validation

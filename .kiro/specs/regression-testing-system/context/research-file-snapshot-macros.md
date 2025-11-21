@@ -45,6 +45,7 @@
 ### Macro Implementation Patterns
 
 From existing `snapshot.rs`:
+
 - Re-export `insta::assert_snapshot` and `insta::Settings` for public use
 - Provide `CommandOutput` struct for CLI output formatting
 - Use `#[cfg(any(test, feature = "testing"))]` to conditionally compile testing code
@@ -137,9 +138,8 @@ From existing `snapshot.rs`:
 
 ## Sources
 
-- Rust Macro Documentation: https://doc.rust-lang.org/reference/macros-by-example.html
-- insta Crate Documentation: https://insta.rs/
+- Rust Macro Documentation: <https://doc.rust-lang.org/reference/macros-by-example.html>
+- insta Crate Documentation: <https://insta.rs/>
 - Existing `snapshot.rs` implementation in automation/src/testing/
 - Existing `fs_snapshot.rs` implementation in automation/src/testing/
 - Existing `normalization.rs` implementation in automation/src/testing/
-

@@ -3,11 +3,13 @@
 ## Milestone-Level Dependencies
 
 ### Upstream
+
 | Dependency | Type | Status | Impact |
 |------------|------|--------|--------|
 | M2 (Code Modernization) | Milestone | COMPLETE | Blocking |
 
 ### Downstream
+
 | Dependent | Type | Impact |
 |-----------|------|--------|
 | M4 (Performance Optimization) | Milestone | Blocking |
@@ -21,6 +23,7 @@ Modular Layered Architecture → Dependency Inversion → Command Bus → Event-
 ```
 
 **Rules**:
+
 - Modular architecture must be established before dependency inversion
 - Dependency inversion enables command bus patterns
 - Event-driven patterns build on command bus foundation

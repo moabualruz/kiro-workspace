@@ -7,12 +7,14 @@ Milestone 4 optimizes execution paths, reduces memory allocations, and establish
 ## Architecture
 
 ### Performance Profiling
+
 - Set up profiling with flamegraph and perf
 - Profile major execution paths
 - Identify performance bottlenecks
 - Document baseline performance metrics
 
 ### Memory Optimization
+
 - Replace unnecessary cloning with borrowing
 - Use `&str` instead of `String` where possible
 - Apply `Cow<str>` for conditional cloning
@@ -20,12 +22,14 @@ Milestone 4 optimizes execution paths, reduces memory allocations, and establish
 - Reduce heap allocations in hot paths
 
 ### I/O and Startup Optimization
+
 - Optimize CLI startup overhead
 - Improve file I/O patterns
 - Optimize configuration loading
 - Apply lazy loading where appropriate
 
 ### Benchmark Suite
+
 - Create `benches/` directory structure
 - Implement benchmarks for major execution paths
 - Benchmark CLI command dispatch

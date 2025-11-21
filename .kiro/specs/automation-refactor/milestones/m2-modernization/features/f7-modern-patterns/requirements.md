@@ -1,6 +1,7 @@
 # Requirements: M2.F7 - Modern Rust Patterns
 
 ## Parent Requirements
+
 - **Milestone**: M2 (Code Modernization)
 - **Feature**: F7 (Modern Rust Patterns)
 

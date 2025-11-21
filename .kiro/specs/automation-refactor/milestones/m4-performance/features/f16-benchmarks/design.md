@@ -7,24 +7,28 @@ Feature F16 creates a comprehensive benchmark suite for performance regression d
 ## Architecture
 
 ### Benchmark Structure
+
 - Create `benches/` directory
 - Design logical organization
 - Create benchmark modules
 - Document process
 
 ### Path Benchmarking
+
 - Benchmark major execution paths
 - Implement comprehensive benchmarks
 - Collect accurate results
 - Generate reports
 
 ### CLI Dispatch Benchmarking
+
 - Benchmark command dispatch
 - Implement realistic benchmarks
 - Collect accurate results
 - Analyze performance
 
 ### Baseline Establishment
+
 - Run benchmarks
 - Establish baselines
 - Create documentation

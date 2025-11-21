@@ -18,21 +18,25 @@ M8 depends on completion of:
 ### Feature Dependencies
 
 #### F29: Legal Compliance
+
 - **Depends on**: M1-M7 completion
 - **Blocks**: F30, F31, F32
 - **Reason**: Legal compliance must be verified before public release
 
 #### F30: Public Documentation
+
 - **Depends on**: F29 completion
 - **Blocks**: F31, F32
 - **Reason**: Documentation must be compliant before public release
 
 #### F31: Website Generation
+
 - **Depends on**: F29, F30 completion
 - **Blocks**: F32
 - **Reason**: Website must be compliant and documented
 
 #### F32: Release Artifacts
+
 - **Depends on**: F29, F30, F31 completion
 - **Blocks**: Public Release
 - **Reason**: All preparation must be complete before release

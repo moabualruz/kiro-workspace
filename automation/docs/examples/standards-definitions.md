@@ -112,6 +112,7 @@ standards:
 ```
 
 **Usage**:
+
 ```bash
 # Place this file in your project root as .kiro/standards.yaml
 # Then validate your code:
@@ -712,4 +713,3 @@ If you have too many violations, consider:
 ---
 
 **Last Updated**: November 20, 2025
-

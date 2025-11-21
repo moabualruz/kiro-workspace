@@ -3,6 +3,7 @@
 ## Design Sections Reviewed
 
 From design.md:
+
 - **Architecture Patterns Component**: Domain-driven design, modular composition, dependency inversion, command bus, state machines, CLI architecture patterns, microservice patterns
 - **Requirements 5.1-5.5**: Domain-Driven Design in Rust
 - **Requirements 4.1-4.5**: Modular Design and Architecture
@@ -19,6 +20,7 @@ From design.md:
 **Key Findings:**
 
 **Type-Driven Domain Modeling:**
+
 - Rust's type system enables encoding domain constraints at compile time
 - Use types to represent domain concepts: `struct UserId(u64)`, `struct Email(String)`
 - Newtype pattern prevents mixing incompatible types (e.g., UserId vs OrderId)
@@ -26,6 +28,7 @@ From design.md:
 - Enum-based state machines for domain state transitions
 
 **DDD Building Blocks in Rust:**
+
 - **Entities**: Mutable objects with identity, typically `struct` with `id` field
 - **Value Objects**: Immutable, equality-based, no identity (e.g., `Money`, `Address`)
 - **Aggregates**: Clusters of entities/value objects with consistency boundaries
@@ -34,6 +37,7 @@ From design.md:
 - **Domain Events**: Immutable records of significant domain occurrences
 
 **Rust-Specific Advantages:**
+
 - Ownership system enforces aggregate boundaries naturally
 - Immutability by default for value objects
 - Pattern matching for state transitions
@@ -41,6 +45,7 @@ From design.md:
 - Zero-cost abstractions for domain models
 
 **Implementation Patterns:**
+
 - Use `Result<T, DomainError>` for domain operations
 - Implement `From` traits for type conversions
 - Use builder pattern for complex aggregate construction
@@ -48,6 +53,7 @@ From design.md:
 - Use sealed traits for bounded extensibility
 
 **Best Practices:**
+
 - Keep domain logic separate from infrastructure
 - Use trait-based repositories for testability
 - Implement domain events as part of aggregate mutations
@@ -55,12 +61,14 @@ From design.md:
 - Document invariants in code comments
 
 **Challenges:**
+
 - Balancing type safety with ergonomics
 - Managing circular dependencies between aggregates
 - Implementing event sourcing with Rust's ownership model
 - Testing domain logic with complex state machines
 
 **Sources:**
+
 - Medium: "Domain-Driven Design in Rust" (Mar 2024)
 - Rust Design Patterns: "Newtype Pattern"
 - Effective Rust: "Use types to encode domain constraints"
@@ -72,12 +80,14 @@ From design.md:
 **Key Findings:**
 
 **Layered Architecture in Rust:**
+
 - **Domain Layer**: Core business logic, independent of frameworks
 - **Application Layer**: Use cases, orchestration, transaction boundaries
 - **Infrastructure Layer**: Persistence, external services, frameworks
 - **Interface Layer**: API endpoints, CLI commands, event handlers
 
 **Module Organization:**
+
 - Use Cargo workspaces for multi-crate organization
 - Organize by feature/domain, not by layer
 - Use `mod.rs` for module organization (or inline modules)
@@ -85,24 +95,28 @@ From design.md:
 - Use feature flags for optional functionality
 
 **Dependency Direction:**
+
 - Dependencies flow inward (Interface → Application → Domain)
 - Domain layer has no external dependencies
 - Infrastructure implements domain traits
 - Use trait-based abstraction at boundaries
 
 **Composition Patterns:**
+
 - Trait composition for behavior reuse
 - Dependency injection via constructor parameters
 - Builder pattern for complex object construction
 - Strategy pattern using trait objects
 
 **Monorepo vs Multi-Crate:**
+
 - **Monorepo**: Single workspace with multiple crates
 - **Multi-Crate**: Separate crates for different concerns
 - Use workspaces for shared dependencies
 - Consider `cargo-workspaces` for multi-crate management
 
 **Best Practices:**
+
 - Keep layers thin and focused
 - Use clear naming conventions for modules
 - Document module responsibilities
@@ -110,12 +124,14 @@ From design.md:
 - Use `pub(crate)` to hide implementation details
 
 **Challenges:**
+
 - Balancing modularity with simplicity
 - Managing cross-cutting concerns
 - Avoiding over-engineering for small projects
 - Handling shared state across modules
 
 **Sources:**
+
 - Rust API Guidelines: "Module organization"
 - Medium: "Layered Architecture in Rust" (Jan 2024)
 - Blog: "Organizing Rust Projects" (Nov 2023)
@@ -127,24 +143,28 @@ From design.md:
 **Key Findings:**
 
 **Dependency Inversion Principle:**
+
 - High-level modules should not depend on low-level modules
 - Both should depend on abstractions (traits)
 - Abstractions should not depend on details
 - Details should depend on abstractions
 
 **Rust Implementation:**
+
 - Use traits as abstraction boundaries
 - Inject dependencies via constructor parameters
 - Implement trait for concrete types
 - Use trait objects for runtime polymorphism
 
 **Inversion of Control Patterns:**
+
 - **Constructor Injection**: Pass dependencies to constructor
 - **Trait Objects**: Use `Box<dyn Trait>` for dynamic dispatch
 - **Generic Parameters**: Use `impl Trait` for static dispatch
 - **Service Locator**: Central registry (less idiomatic in Rust)
 
 **Practical Examples:**
+
 ```rust
 // Trait abstraction
 trait UserRepository {
@@ -163,18 +183,21 @@ struct CreateUserUseCase {
 ```
 
 **Benefits:**
+
 - Testability: Easy to mock dependencies
 - Flexibility: Swap implementations without changing code
 - Loose coupling: Modules depend on abstractions
 - Reusability: Components work with any implementation
 
 **Challenges:**
+
 - Increased complexity for simple projects
 - Generic parameter explosion
 - Runtime overhead with trait objects
 - Circular dependency management
 
 **Best Practices:**
+
 - Use constructor injection for required dependencies
 - Use trait objects at module boundaries
 - Keep trait interfaces focused and cohesive
@@ -182,6 +205,7 @@ struct CreateUserUseCase {
 - Use `impl Trait` for internal APIs
 
 **Sources:**
+
 - Rust API Guidelines: "Flexibility"
 - Medium: "Dependency Injection in Rust" (Apr 2024)
 - Blog: "Inversion of Control in Rust" (Dec 2023)
@@ -192,24 +216,28 @@ struct CreateUserUseCase {
 **Key Findings:**
 
 **Command Bus Pattern:**
+
 - Central dispatcher for commands
 - Commands represent user intentions
 - Handlers process commands and produce results
 - Enables decoupling of command issuers from handlers
 
 **CQRS (Command Query Responsibility Segregation):**
+
 - Separate read and write models
 - Commands modify state
 - Queries read state
 - Enables independent scaling of read/write paths
 
 **Rust Implementation:**
+
 - Use enums for command types
 - Implement trait for command handlers
 - Use async/await for command processing
 - Leverage tokio for concurrent command handling
 
 **Command Bus Architecture:**
+
 ```rust
 // Command trait
 trait Command: Send {
@@ -228,18 +256,21 @@ struct CommandBus {
 ```
 
 **CQRS Benefits:**
+
 - Independent scaling of read/write paths
 - Optimized data models for each operation
 - Event sourcing integration
 - Clear separation of concerns
 
 **Event Sourcing Integration:**
+
 - Commands produce domain events
 - Events are stored in event store
 - Read models built from events
 - Enables temporal queries and audit trails
 
 **Best Practices:**
+
 - Keep commands simple and focused
 - Use strong typing for command parameters
 - Implement idempotent command handlers
@@ -247,12 +278,14 @@ struct CommandBus {
 - Separate read and write models
 
 **Challenges:**
+
 - Eventual consistency in read models
 - Complexity of event sourcing
 - Debugging distributed command processing
 - Testing command handlers with side effects
 
 **Sources:**
+
 - Martin Fowler: "CQRS" (2011)
 - Medium: "CQRS in Rust" (May 2024)
 - Blog: "Command Bus Pattern in Rust" (Feb 2024)
@@ -264,12 +297,14 @@ struct CommandBus {
 **Key Findings:**
 
 **Enum-Based State Machines:**
+
 - Use Rust enums to represent states
 - Encode state transitions in type system
 - Prevent invalid state combinations at compile time
 - Leverage pattern matching for state handling
 
 **State Machine Implementation:**
+
 ```rust
 enum OrderState {
     Pending,
@@ -294,23 +329,27 @@ impl Order<Pending> {
 ```
 
 **Phantom Type Pattern:**
+
 - Use phantom types to encode state at compile time
 - Zero runtime overhead
 - Prevents invalid state transitions
 - Enables type-safe state machines
 
 **Async State Machines:**
+
 - Use async/await for state transitions
 - Leverage tokio for concurrent state management
 - Handle timeouts and cancellation
 - Implement graceful shutdown
 
 **Hierarchical State Machines:**
+
 - Nested states for complex workflows
 - Composite pattern for state composition
 - Enables modeling of complex business processes
 
 **Best Practices:**
+
 - Use enums for finite state sets
 - Encode transitions in type system
 - Use pattern matching for state handling
@@ -318,12 +357,14 @@ impl Order<Pending> {
 - Test all state transitions
 
 **Challenges:**
+
 - Type complexity with many states
 - Handling shared state across transitions
 - Debugging state machine behavior
 - Testing concurrent state transitions
 
 **Sources:**
+
 - Rust Design Patterns: "Phantom Type Pattern"
 - Medium: "Type-Safe State Machines in Rust" (Jun 2024)
 - Blog: "Enum-Based State Machines" (Mar 2024)
@@ -335,18 +376,21 @@ impl Order<Pending> {
 **Key Findings:**
 
 **Microservice Architecture in Rust:**
+
 - Small, focused services with single responsibility
 - Independent deployment and scaling
 - Service-to-service communication via HTTP/gRPC
 - Async/concurrent request handling with tokio
 
 **CLI Worker Pattern:**
+
 - Long-running CLI processes for background work
 - Message queue integration (RabbitMQ, Kafka)
 - Graceful shutdown and signal handling
 - Health checks and monitoring
 
 **Implementation Patterns:**
+
 - Use tokio for async runtime
 - Implement signal handlers for graceful shutdown
 - Use channels for inter-process communication
@@ -354,24 +398,28 @@ impl Order<Pending> {
 - Use structured logging for observability
 
 **Service Communication:**
+
 - HTTP with reqwest or hyper
 - gRPC with tonic
 - Message queues with lapin (RabbitMQ) or rdkafka (Kafka)
 - Event streaming with tokio channels
 
 **Resilience Patterns:**
+
 - Retry logic with exponential backoff
 - Circuit breaker pattern
 - Timeout handling
 - Graceful degradation
 
 **Deployment Considerations:**
+
 - Docker containerization
 - Kubernetes orchestration
 - Health checks and liveness probes
 - Resource limits and scaling
 
 **Best Practices:**
+
 - Keep services focused and independent
 - Implement comprehensive logging
 - Use health checks for monitoring
@@ -379,12 +427,14 @@ impl Order<Pending> {
 - Implement circuit breakers for resilience
 
 **Challenges:**
+
 - Distributed debugging
 - Network latency and failures
 - Data consistency across services
 - Operational complexity
 
 **Sources:**
+
 - Medium: "Building Microservices in Rust" (Apr 2024)
 - Blog: "Rust CLI Workers" (Jan 2024)
 - Tokio Documentation: "Graceful Shutdown"
@@ -477,4 +527,3 @@ impl Order<Pending> {
 - **Command Bus/CQRS**: Martin Fowler, Medium, GitHub examples
 - **State Machines**: Rust Design Patterns, Medium, GitHub libraries
 - **Microservices**: Medium, Tokio docs, Tonic docs, Sam Newman book
-

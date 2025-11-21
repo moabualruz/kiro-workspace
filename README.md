@@ -4,7 +4,7 @@ This workspace is designed to support multiple isolated projects with optional g
 
 ## Structure
 
-```text
+```
 .
 ├── projects/              # All project code (isolated by default)
 ├── shared/                # Shared resources (opt-in only)
@@ -37,7 +37,7 @@ Each project under `/projects/` is completely independent:
 
 Projects can be grouped in subfolders for related products:
 
-```text
+```
 projects/
   └── product-1/
       ├── mobile-app/
@@ -68,7 +68,7 @@ Projects can be created at two levels:
 
 Each project gets its own spec directory:
 
-```text
+```
 .kiro/specs/
   └── my-project/
       ├── requirements.md

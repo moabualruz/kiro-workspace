@@ -76,7 +76,6 @@ The plan follows a research-first approach, implements core functionality before
     - _Design Sections: Governance Integration_
     - _Requirements: F7-1-4, F7-2-3_
 
-
 - [ ] 2. Set up project structure and core infrastructure
   - Create directory structure for both features
   - Define core interfaces and data models
@@ -181,7 +180,6 @@ The plan follows a research-first approach, implements core functionality before
     - Write property tests for edge cases
     - _Requirements: F7-1-1.3, F7-1-1.4, F7-1-2.4, F7-1-5.1, F7-1-5.2, F7-1-5.3, F7-1-5.4_
 
-
 - [ ] 4. Implement Boilerplate Management System (Feature M7-2)
   - See: `features/enterprise-boilerplates/tasks.md`
   - Implement boilerplate registry and feature configuration
@@ -242,7 +240,6 @@ The plan follows a research-first approach, implements core functionality before
   - Ensure all property-based tests pass
   - Ask the user if questions arise
 
-
 - [ ] 6. Implement Integration and Governance
   - Integrate document collection with boilerplate generation
   - Implement unified audit logging
@@ -298,7 +295,6 @@ The plan follows a research-first approach, implements core functionality before
     - Write end-to-end integration tests
     - _Requirements: REQ-M7-1, REQ-M7-2_
 
-
 - [ ] 8. Implement Documentation and User Guides
   - Create user documentation for document collection
   - Create user documentation for boilerplate generation
@@ -338,7 +334,6 @@ The plan follows a research-first approach, implements core functionality before
   - Ensure all end-to-end tests pass
   - Ask the user if questions arise
 
-
 - [ ] 10. Performance Optimization and Tuning
   - Profile document operations for performance
   - Profile boilerplate generation for performance
@@ -366,7 +361,6 @@ The plan follows a research-first approach, implements core functionality before
     - Optimize log queries
     - Implement log archival
     - _Requirements: F7-1-4.1, F7-1-4.2, F7-1-4.3, F7-1-4.4_
-
 
 - [ ] 11. Security Hardening
   - Implement security best practices
@@ -422,7 +416,6 @@ The plan follows a research-first approach, implements core functionality before
     - Configure alerting rules
     - Create monitoring dashboards
     - _Requirements: REQ-M7-1, REQ-M7-2_
-
 
 - [ ] 13. Final Checkpoint - Ensure all tests pass
   - Ensure all unit tests pass

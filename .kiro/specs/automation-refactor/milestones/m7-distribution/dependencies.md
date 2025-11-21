@@ -17,21 +17,25 @@ M7 depends on completion of:
 ### Feature Dependencies
 
 #### F25: Cross-Platform Builds
+
 - **Depends on**: M1-M6 completion
 - **Blocks**: F26, F27, F28
 - **Reason**: Binaries must exist before packaging
 
 #### F26: Distribution Packaging
+
 - **Depends on**: F25 completion
 - **Blocks**: F27, F28
 - **Reason**: Packages depend on binaries
 
 #### F27: Documentation Generation
+
 - **Depends on**: F25, F26 completion
 - **Blocks**: F28
 - **Reason**: Documentation references binaries and packages
 
 #### F28: Installation Guides
+
 - **Depends on**: F25, F26, F27 completion
 - **Blocks**: M8
 - **Reason**: Guides reference all distribution artifacts

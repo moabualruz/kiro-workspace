@@ -572,19 +572,19 @@ Status: FAILED
 
 ### HIGH (Core Functionality)
 
-2. **AI-Automation Communication Protocol** (1-2 weeks)
+1. **AI-Automation Communication Protocol** (1-2 weeks)
    - Define protocol
    - Implement message types
    - Implement phase handoff
    - Implement disagreement resolution
 
-3. **LLM Integration** (1-2 weeks)
+2. **LLM Integration** (1-2 weeks)
    - Implement LLM client
    - Implement prompt generation
    - Implement output validation
    - Implement execution order enforcement
 
-4. **CLI Commands** (2-3 weeks)
+3. **CLI Commands** (2-3 weeks)
    - Implement interactive project creation
    - Implement interactive entity addition
    - Implement generation with approval
@@ -593,23 +593,23 @@ Status: FAILED
 
 ### MEDIUM (Important Features)
 
-5. **Business Document Collection** (1 week)
+1. **Business Document Collection** (1 week)
    - Implement document collection UI
    - Implement document storage
    - Implement document reference
 
-6. **Complete Regression Testing** (1-2 weeks)
+2. **Complete Regression Testing** (1-2 weeks)
    - Implement file system snapshots
    - Implement approval workflow
    - Implement CI/CD integration
 
-7. **Dataset Builder** (1 week)
+3. **Dataset Builder** (1 week)
    - Implement all 6 requirements
 
 ### LOW (Optional)
 
-8. **Enterprise Features** (4-6 weeks)
-9. **Workspace Population** (4-6 weeks)
+1. **Enterprise Features** (4-6 weeks)
+2. **Workspace Population** (4-6 weeks)
 
 ---
 

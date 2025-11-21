@@ -413,26 +413,31 @@ metadata:
 ### Error Categories
 
 **Snapshot Not Found**:
+
 - Occurs when comparing against non-existent snapshot
 - Action: Create new snapshot and request approval
 - Message: "No snapshot found. Run with --approve to create."
 
 **Snapshot Mismatch**:
+
 - Occurs when current output differs from stored snapshot
 - Action: Present differences and request approval
 - Message: "Snapshot mismatch detected. Review differences and approve or reject."
 
 **Invalid Snapshot Format**:
+
 - Occurs when snapshot file is corrupted or malformed
 - Action: Regenerate snapshot
 - Message: "Snapshot file is corrupted. Regenerate with --force."
 
 **Permission Denied**:
+
 - Occurs when unable to write to snapshot store
 - Action: Check file permissions
 - Message: "Permission denied writing to snapshot store."
 
 **Normalization Error**:
+
 - Occurs when normalization rule regex is invalid
 - Action: Fix normalization rule
 - Message: "Invalid normalization rule: [pattern]"
@@ -542,24 +547,28 @@ A property is a characteristic or behavior that should hold true across all vali
 ### Unit Testing
 
 **Snapshot Creator Tests**:
+
 - Create snapshot with metadata
 - Store snapshot to file system
 - Verify snapshot file format
 - Handle existing snapshots
 
 **Snapshot Comparator Tests**:
+
 - Compare identical outputs (should match)
 - Compare different outputs (should report differences)
 - Classify differences correctly
 - Determine severity levels
 
 **Normalization Engine Tests**:
+
 - Apply default rules correctly
 - Apply custom rules correctly
 - Preserve original for audit
 - Handle edge cases (empty strings, special characters)
 
 **Approval Workflow Tests**:
+
 - Record approval decisions
 - Update snapshots on approval
 - Maintain approval history
@@ -568,22 +577,27 @@ A property is a characteristic or behavior that should hold true across all vali
 ### Property-Based Testing
 
 **Property 1: Snapshot Creation Idempotence**
+
 - *For any* output, creating a snapshot twice should produce identical snapshots
 - **Validates: Requirements F5-1-1.1, F5-1-1.2**
 
 **Property 2: Comparison Symmetry**
+
 - *For any* two snapshots, if A matches B, then B matches A
 - **Validates: Requirements F5-1-2.1, F5-1-2.2**
 
 **Property 3: Normalization Consistency**
+
 - *For any* text, normalizing it twice should produce the same result
 - **Validates: Requirements F5-1-3.1, F5-1-3.4**
 
 **Property 4: Approval Atomicity**
+
 - *For any* approval decision, either the snapshot is fully updated or not at all
 - **Validates: Requirements F5-1-4.1, F5-1-4.2**
 
 **Property 5: Difference Preservation**
+
 - *For any* normalized difference, the original difference is preserved in audit trail
 - **Validates: Requirements F5-1-3.2**
 
@@ -663,4 +677,3 @@ A property is a characteristic or behavior that should hold true across all vali
 ---
 
 **Last Updated**: November 20, 2025
-

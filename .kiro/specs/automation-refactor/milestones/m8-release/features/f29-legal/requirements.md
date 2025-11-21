@@ -1,6 +1,7 @@
 # Requirements: M8.F29 - Legal Compliance
 
 ## Parent Requirements
+
 - **Milestone**: M8 (Open-Source Release Preparation)
 - **Feature**: F29 (Legal Compliance)
 

@@ -77,9 +77,11 @@ Upload a new document to a project.
 **Endpoint**: `POST /projects/{projectId}/documents`
 
 **Parameters**:
+
 - `projectId` (path, required): Project ID
 
 **Request Body** (multipart/form-data):
+
 - `file` (file, required): Document file
 - `type` (string, required): Document type (requirement, diagram, specification, sample, pattern)
 - `description` (string, optional): Document description
@@ -142,6 +144,7 @@ Retrieve all documents for a project.
 **Endpoint**: `GET /projects/{projectId}/documents`
 
 **Parameters**:
+
 - `projectId` (path, required): Project ID
 - `type` (query, optional): Filter by document type
 - `search` (query, optional): Search by name
@@ -188,6 +191,7 @@ Retrieve a specific document.
 **Endpoint**: `GET /documents/{documentId}`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 
 **Response** (200 OK):
@@ -223,9 +227,11 @@ Retrieve document content.
 **Endpoint**: `GET /documents/{documentId}/content`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 
 **Response** (200 OK):
+
 - Content-Type: Document MIME type
 - Body: Document content (binary or text)
 
@@ -244,9 +250,11 @@ Download document file.
 **Endpoint**: `GET /documents/{documentId}/download`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 
 **Response** (200 OK):
+
 - Content-Disposition: attachment; filename="..."
 - Body: Document content
 
@@ -267,9 +275,11 @@ Update document metadata or replace content.
 **Endpoint**: `PUT /documents/{documentId}`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 
 **Request Body** (multipart/form-data):
+
 - `file` (file, optional): New document file
 - `description` (string, optional): Updated description
 
@@ -308,6 +318,7 @@ Delete a document.
 **Endpoint**: `DELETE /documents/{documentId}`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 - `permanent` (query, optional): Permanently delete (default: false)
 
@@ -329,6 +340,7 @@ Retrieve all versions of a document.
 **Endpoint**: `GET /documents/{documentId}/versions`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 - `limit` (query, optional): Results per page (default: 20)
 - `offset` (query, optional): Pagination offset (default: 0)
@@ -373,6 +385,7 @@ Retrieve a specific version of a document.
 **Endpoint**: `GET /documents/{documentId}/versions/{version}`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 - `version` (path, required): Version number
 
@@ -407,6 +420,7 @@ Restore a previous version of a document.
 **Endpoint**: `POST /documents/{documentId}/versions/{version}/restore`
 
 **Parameters**:
+
 - `documentId` (path, required): Document ID
 - `version` (path, required): Version number to restore
 
@@ -445,6 +459,7 @@ Retrieve documents for code generation context.
 **Endpoint**: `GET /projects/{projectId}/documents/generation-context`
 
 **Parameters**:
+
 - `projectId` (path, required): Project ID
 
 **Response** (200 OK):
@@ -488,6 +503,7 @@ Retrieve generation context summary.
 **Endpoint**: `GET /projects/{projectId}/documents/context-summary`
 
 **Parameters**:
+
 - `projectId` (path, required): Project ID
 
 **Response** (200 OK):
@@ -526,6 +542,7 @@ Retrieve a generation report with document usage.
 **Endpoint**: `GET /generation-reports/{reportId}`
 
 **Parameters**:
+
 - `reportId` (path, required): Generation report ID
 
 **Response** (200 OK):
@@ -583,6 +600,7 @@ Retrieve generation reports for a project.
 **Endpoint**: `GET /projects/{projectId}/generation-reports`
 
 **Parameters**:
+
 - `projectId` (path, required): Project ID
 - `limit` (query, optional): Results per page (default: 20)
 - `offset` (query, optional): Pagination offset (default: 0)
@@ -627,6 +645,7 @@ Retrieve audit trail for document operations.
 **Endpoint**: `GET /projects/{projectId}/audit-trail`
 
 **Parameters**:
+
 - `projectId` (path, required): Project ID
 - `startDate` (query, optional): Start date (ISO 8601)
 - `endDate` (query, optional): End date (ISO 8601)
@@ -730,7 +749,7 @@ curl -X GET "https://api.example.com/v1/projects/proj-1/audit-trail?documentId=d
 API requests are rate limited:
 
 - **Limit**: 1000 requests per hour per user
-- **Headers**: 
+- **Headers**:
   - `X-RateLimit-Limit`: Request limit
   - `X-RateLimit-Remaining`: Remaining requests
   - `X-RateLimit-Reset`: Reset time (Unix timestamp)
@@ -770,6 +789,7 @@ List endpoints support pagination:
 Webhooks notify external systems of document events:
 
 **Supported Events**:
+
 - `document.uploaded`
 - `document.updated`
 - `document.deleted`

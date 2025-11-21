@@ -40,6 +40,7 @@ workspace/
 Standards configuration can be in YAML or JSON format:
 
 **YAML Format** (recommended):
+
 ```yaml
 standards:
   typescript:
@@ -52,6 +53,7 @@ standards:
 ```
 
 **JSON Format**:
+
 ```json
 {
   "standards": {
@@ -840,4 +842,3 @@ severity: "critical"  # Should be "error", "warning", or "info"
 - [CLI Commands](m4-standards-validation-cli-commands.md)
 - [Best Practices](m4-standards-validation-best-practices.md)
 - [Troubleshooting](m4-standards-validation-troubleshooting.md)
-

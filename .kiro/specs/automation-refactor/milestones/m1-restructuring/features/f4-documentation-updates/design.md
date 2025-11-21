@@ -7,6 +7,7 @@ Feature F4 updates documentation to reflect the new project structure.
 ## Architecture
 
 ### Documentation Structure
+
 ```
 docs/
 ├── ARCHITECTURE.md       # Architecture overview
@@ -17,6 +18,7 @@ docs/
 ```
 
 ### Documentation Updates
+
 - Module documentation with new paths
 - Architecture diagrams with new structure
 - README with updated information
@@ -24,6 +26,7 @@ docs/
 - Examples using new module paths
 
 ### Documentation Quality
+
 - Clear and accurate
 - Up-to-date with changes
 - Easy to navigate

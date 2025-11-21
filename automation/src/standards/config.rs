@@ -388,7 +388,7 @@ fn generate_changelog(changes: &[VersionChange]) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::configuration::{RuleExample, StandardCategory, StandardRuleDefinition, Severity};
+    use crate::standards::configuration::{RuleExample, StandardCategory, StandardRuleDefinition, Severity, StandardReference};
 
     fn create_test_standard() -> StandardDefinition {
         StandardDefinition {

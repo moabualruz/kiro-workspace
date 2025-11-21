@@ -381,13 +381,13 @@ wst test --filter my-api && wst lint --filter my-api --fix
 .PHONY: test lint validate all
 
 test:
-	wst test
+ wst test
 
 lint:
-	wst lint --fix
+ wst lint --fix
 
 validate:
-	wst validate-schemas
+ wst validate-schemas
 
 all: test lint validate
 ```

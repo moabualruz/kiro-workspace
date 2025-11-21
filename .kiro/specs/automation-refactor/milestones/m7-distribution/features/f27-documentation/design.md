@@ -7,24 +7,28 @@ Feature F27 generates comprehensive documentation for users and developers.
 ## Architecture
 
 ### README Creation
+
 - Overview writing
 - Feature description
 - Example creation
 - Verification
 
 ### CLI Reference Generation
+
 - Command listing
 - Option documentation
 - Example creation
 - Verification
 
 ### Architecture Documentation
+
 - Architecture description
 - Diagram creation
 - Component documentation
 - Verification
 
 ### API Documentation
+
 - API listing
 - Function documentation
 - Example creation

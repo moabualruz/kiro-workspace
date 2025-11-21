@@ -7,24 +7,28 @@ Feature F9 defines and implements clear architectural layers with proper separat
 ## Architecture
 
 ### Presentation Layer
+
 - CLI interface
 - User input handling
 - Output formatting
 - Error presentation
 
 ### Application Layer
+
 - Use cases and commands
 - Business logic orchestration
 - Transaction management
 - Error handling
 
 ### Domain Layer
+
 - Domain models and entities
 - Value objects
 - Domain services
 - Business rules
 
 ### Infrastructure Layer
+
 - Data persistence
 - External service integration
 - Configuration management

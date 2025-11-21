@@ -7,12 +7,14 @@ Feature F1 extracts 27,000+ lines of test code from 398 source files into a prop
 ## Architecture
 
 ### Test Identification System
+
 - Scan all source files for test modules
 - Identify inline tests with `#[cfg(test)]`
 - Classify test types (unit, integration, property-based)
 - Map test dependencies
 
 ### Test Directory Structure
+
 ```
 tests/
 ├── integration/          # Integration tests
@@ -25,6 +27,7 @@ tests/
 ```
 
 ### Test Migration Process
+
 1. Create target directory structure
 2. Extract test modules from source files
 3. Create standalone test files
@@ -32,6 +35,7 @@ tests/
 5. Verify all tests pass
 
 ### Validation Framework
+
 - Run full test suite
 - Compare test counts
 - Verify test output

@@ -5,6 +5,7 @@
 ### ✅ Completed Files
 
 **Project-Level** (10 files):
+
 - [x] requirements.md
 - [x] design.md
 - [x] tasks.md
@@ -18,6 +19,7 @@
 - [x] context/standards-reference.md
 
 **Milestone 1** (4 files):
+
 - [x] milestones/m1-restructuring/requirements.md
 - [x] milestones/m1-restructuring/design.md
 - [x] milestones/m1-restructuring/tasks.md
@@ -26,9 +28,11 @@
 ### ⏳ Remaining Files (141/154)
 
 **M1 Remaining** (1 file):
+
 - [ ] milestones/m1-restructuring/rollup.md
 
 **M2-M8 Milestones** (35 files):
+
 - [ ] milestones/m2-modernization/ (5 files)
 - [ ] milestones/m3-deep-redesign/ (5 files)
 - [ ] milestones/m4-performance/ (5 files)
@@ -38,6 +42,7 @@
 - [ ] milestones/m8-release/ (5 files)
 
 **Features** (112 files):
+
 - [ ] M1 features (3 features × 4 files = 12 files)
 - [ ] M2 features (4 features × 4 files = 16 files)
 - [ ] M3 features (4 features × 4 files = 16 files)
@@ -48,16 +53,20 @@
 - [ ] M8 features (4 features × 4 files = 16 files)
 
 **Project-Level Linking** (2 files):
+
 - [ ] dependencies.md
 - [ ] traceability-matrix.md
 
 ## Generation Plan
 
 ### Phase 1: M1 Rollup (1 file) - 15 minutes
+
 - [ ] milestones/m1-restructuring/rollup.md
 
 ### Phase 2: M2-M8 Milestones (35 files) - 2 hours
+
 For each milestone (M2-M8):
+
 - [ ] requirements.md (extract from project requirements.md)
 - [ ] design.md (extract from project design.md)
 - [ ] tasks.md (extract from project tasks.md)
@@ -65,26 +74,32 @@ For each milestone (M2-M8):
 - [ ] rollup.md (create from template)
 
 ### Phase 3: M1 Features (12 files) - 1 hour
+
 **Feature 1.1: Filesystem Reorganization**
+
 - [ ] requirements.md
 - [ ] design.md
 - [ ] tasks.md
 - [ ] status.md
 
 **Feature 1.2: Test Code Extraction**
+
 - [ ] requirements.md
 - [ ] design.md
 - [ ] tasks.md
 - [ ] status.md
 
 **Feature 1.3: Import Path Updates**
+
 - [ ] requirements.md
 - [ ] design.md
 - [ ] tasks.md
 - [ ] status.md
 
 ### Phase 4: M2-M8 Features (100 files) - 5 hours
+
 For each milestone (M2-M8), create 4 features with 4 files each:
+
 - [ ] M2 features (4 × 4 = 16 files)
 - [ ] M3 features (4 × 4 = 16 files)
 - [ ] M4 features (4 × 4 = 16 files)
@@ -94,6 +109,7 @@ For each milestone (M2-M8), create 4 features with 4 files each:
 - [ ] M8 features (4 × 4 = 16 files)
 
 ### Phase 5: Project-Level Linking (2 files) - 30 minutes
+
 - [ ] dependencies.md (project-level)
 - [ ] traceability-matrix.md (project-level)
 
@@ -119,6 +135,7 @@ Given token constraints, I recommend:
 ## Alternative: Parallel Approach
 
 If token budget allows, create files in parallel:
+
 - M1 rollup + M2-M8 milestones simultaneously
 - M1 features + M2-M8 features simultaneously
 - Project linking last
@@ -126,6 +143,7 @@ If token budget allows, create files in parallel:
 ## File Templates
 
 Use templates from [GENERATION_GUIDE.md](./GENERATION_GUIDE.md):
+
 - Milestone Requirements Template
 - Milestone Design Template
 - Milestone Tasks Template
@@ -141,6 +159,7 @@ Use templates from [GENERATION_GUIDE.md](./GENERATION_GUIDE.md):
 ## Validation
 
 After creating all files:
+
 - [ ] All 154 files exist
 - [ ] All files follow naming conventions
 - [ ] All files have proper structure

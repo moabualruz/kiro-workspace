@@ -16,21 +16,25 @@ M6 depends on completion of:
 ### Feature Dependencies
 
 #### F21: CI Pipeline Configuration
+
 - **Depends on**: M1-M5 completion
 - **Blocks**: F22, F23, F24
 - **Reason**: Workflow must exist before quality checks can run
 
 #### F22: Quality Checks Automation
+
 - **Depends on**: F21 completion
 - **Blocks**: F23, F24
 - **Reason**: Workflow must be configured before adding checks
 
 #### F23: Test Automation
+
 - **Depends on**: F21, F22 completion
 - **Blocks**: F24
 - **Reason**: Workflow and quality checks must be in place
 
 #### F24: Structure Validation
+
 - **Depends on**: F21, F22, F23 completion
 - **Blocks**: M7
 - **Reason**: All checks must be in place before validation

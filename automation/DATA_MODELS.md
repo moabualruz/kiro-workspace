@@ -56,6 +56,7 @@ workspace:
 ```
 
 **Attributes**:
+
 - `identity`: Workspace type and identity declaration
 - `version`: Semantic version of workspace
 - `learning`: Learning system configuration
@@ -116,6 +117,7 @@ project:
 ```
 
 **Attributes**:
+
 - `name`: Project name
 - `namespace`: Hierarchical namespace
 - `architecture`: Technology stack and architecture
@@ -194,6 +196,7 @@ entity:
 ```
 
 **Attributes**:
+
 - `name`: Entity name
 - `attributes`: Entity fields with types and constraints
 - `relationships`: Relationships to other entities
@@ -278,6 +281,7 @@ api:
 ```
 
 **Attributes**:
+
 - `name`: API name
 - `type`: API type (REST, GraphQL, gRPC)
 - `endpoints`: API endpoints (for REST)
@@ -347,6 +351,7 @@ event:
 ```
 
 **Attributes**:
+
 - `name`: Event name
 - `schema`: Event schema definition
 - `lifecycle`: Event lifecycle and handlers
@@ -410,6 +415,7 @@ integration:
 ```
 
 **Attributes**:
+
 - `name`: Integration name
 - `type`: Integration type
 - `target`: Target system configuration
@@ -489,6 +495,7 @@ template:
 ```
 
 **Attributes**:
+
 - `name`: Template name
 - `version`: Semantic version
 - `compatibility`: Compatibility requirements
@@ -548,6 +555,7 @@ governance_rule:
 ```
 
 **Attributes**:
+
 - `name`: Rule name
 - `description`: Rule description
 - `conditions`: When rule applies
@@ -650,7 +658,7 @@ When data model schema changes:
 - **Last Updated**: November 17, 2025
 - **Author**: AutoHelper Architecture Team
 - **Status**: Active
-- **Related Documents**: 
+- **Related Documents**:
   - `automation/ARCHITECTURE.md`
   - `automation/COMPONENT_DIAGRAMS.md`
   - `.kiro/specs/workspace-automation-workflows/design.md`

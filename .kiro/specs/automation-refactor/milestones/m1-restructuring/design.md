@@ -1,6 +1,7 @@
 # Design: Milestone 1 - Project Restructuring
 
 ## Parent Design
+
 - **Project Design**: [design.md](../../design.md) - Milestone 1 section
 - **Milestone**: M1 (Project Restructuring)
 
@@ -11,6 +12,7 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 ## Architecture
 
 ### Current State
+
 ```
 src/
 ├── main.rs (with embedded tests)
@@ -20,6 +22,7 @@ src/
 ```
 
 ### Target State
+
 ```
 src/
 ├── main.rs (production only)
@@ -48,18 +51,21 @@ tests/
 ## Components
 
 ### 1. Filesystem Reorganization
+
 - Move binaries to `src/bin/`
 - Move configuration to `config/`
 - Move scripts to `scripts/`
 - Move obsolete code to `legacy/`
 
 ### 2. Test Code Extraction
+
 - Extract `#[cfg(test)]` modules from 398 files
 - Create corresponding test files in `tests/`
 - Mirror `src/` structure in `tests/`
 - Update test discovery
 
 ### 3. Import Path Updates
+
 - Update all `use` statements
 - Update `mod` declarations
 - Update Cargo.toml
@@ -68,6 +74,7 @@ tests/
 ## Data Models
 
 ### File Movement Mapping
+
 ```rust
 struct FileMovement {
     source_path: String,
@@ -87,6 +94,7 @@ enum FileType {
 ```
 
 ### Test Extraction Metadata
+
 ```rust
 struct TestExtraction {
     source_file: String,
@@ -100,12 +108,14 @@ struct TestExtraction {
 ## Error Handling
 
 ### Extraction Errors
+
 - **Missing test modules**: Log and continue
 - **Import resolution failures**: Fix and retry
 - **Compilation errors**: Collect and report
 - **Test failures**: Investigate and fix
 
 ### Validation Errors
+
 - **Broken imports**: Fix before proceeding
 - **Missing files**: Verify structure
 - **Compilation failures**: Resolve all
@@ -114,16 +124,19 @@ struct TestExtraction {
 ## Testing Strategy
 
 ### Unit Tests
+
 - Test file movement logic
 - Test import path updates
 - Test test extraction
 
 ### Integration Tests
+
 - Verify compilation after restructuring
 - Verify all tests pass
 - Verify binary size reduction
 
 ### Validation
+
 - `cargo check --all-targets` returns 0
 - `cargo build --release` returns 0
 - `cargo test --all` returns 0

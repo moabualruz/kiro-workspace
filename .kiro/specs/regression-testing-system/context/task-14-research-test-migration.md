@@ -69,12 +69,14 @@ The automation tool has a comprehensive test suite with 127 test files covering:
 #### Category 1: Simple CLI Output Tests (15-20 tests)
 
 **Characteristics**:
+
 - Single command execution
 - Predictable output
 - No file generation
 - No complex state management
 
 **Examples**:
+
 - `test_version_output`
 - `test_help_output`
 - `test_list_command`
@@ -85,6 +87,7 @@ The automation tool has a comprehensive test suite with 127 test files covering:
 **Snapshot Type**: Value snapshots (stdout/stderr)
 
 **Current Pattern**:
+
 ```rust
 #[test]
 fn test_version_output() {
@@ -95,6 +98,7 @@ fn test_version_output() {
 ```
 
 **Migrated Pattern**:
+
 ```rust
 #[test]
 fn test_version_output() {
@@ -107,12 +111,14 @@ fn test_version_output() {
 #### Category 2: Integration Tests with Setup (20-25 tests)
 
 **Characteristics**:
+
 - Multiple commands in sequence
 - Workspace setup required
 - File creation/reading
 - Moderate complexity
 
 **Examples**:
+
 - `test_project_creation_workflow`
 - `test_entity_addition_workflow`
 - `test_code_generation_workflow`
@@ -123,6 +129,7 @@ fn test_version_output() {
 **Snapshot Type**: Combined command + file snapshots
 
 **Current Pattern**:
+
 ```rust
 #[test]
 fn test_project_creation() {
@@ -139,6 +146,7 @@ fn test_project_creation() {
 ```
 
 **Migrated Pattern**:
+
 ```rust
 #[test]
 fn test_project_creation() {
@@ -159,12 +167,14 @@ fn test_project_creation() {
 #### Category 3: Generator Tests (10 tests)
 
 **Characteristics**:
+
 - Code generation
 - Multiple file outputs
 - Format validation (JSON, YAML, SQL, GraphQL)
 - Complex file structures
 
 **Examples**:
+
 - `test_crud_generator_test.rs` (CRUD endpoints, migrations, GraphQL schema)
 - `test_graphql_generator_test.rs` (GraphQL schema generation)
 - `test_migration_generator_test.rs` (Database migrations)
@@ -175,6 +185,7 @@ fn test_project_creation() {
 **Snapshot Type**: File system snapshots with format validation
 
 **Current Pattern**:
+
 ```rust
 #[test]
 fn test_crud_generation() {
@@ -201,6 +212,7 @@ fn test_crud_generation() {
 ```
 
 **Migrated Pattern**:
+
 ```rust
 #[test]
 fn test_crud_generation() {
@@ -222,12 +234,14 @@ fn test_crud_generation() {
 #### Category 4: End-to-End Workflow Tests (5-10 tests)
 
 **Characteristics**:
+
 - Complete user workflows
 - Multiple steps and commands
 - Complex state management
 - File generation and verification
 
 **Examples**:
+
 - `test_end_to_end_workflows_test.rs`
 - `test_protocol_e2e_tests.rs`
 - `test_learning_system_integration_tests.rs`
@@ -237,6 +251,7 @@ fn test_crud_generation() {
 **Snapshot Type**: Combined command + file snapshots with normalization
 
 **Current Pattern**:
+
 ```rust
 #[test]
 fn test_complete_workflow() {
@@ -263,6 +278,7 @@ fn test_complete_workflow() {
 ```
 
 **Migrated Pattern**:
+
 ```rust
 #[test]
 fn test_complete_workflow() {
@@ -290,12 +306,14 @@ fn test_complete_workflow() {
 #### Category 5: Property-Based Tests (30+ tests)
 
 **Characteristics**:
+
 - Already using property-based testing frameworks (proptest, quickcheck)
 - Generate random inputs
 - Verify properties hold across many cases
 - Often have custom generators
 
 **Examples**:
+
 - `standards_validator_property_tests.rs`
 - `cli_completion_property_tests.rs`
 - `export_engine_property_tests.rs`
@@ -306,6 +324,7 @@ fn test_complete_workflow() {
 **Snapshot Type**: Value snapshots for output verification
 
 **Current Pattern**:
+
 ```rust
 #[test]
 fn test_validator_accepts_valid_config() {
@@ -317,6 +336,7 @@ fn test_validator_accepts_valid_config() {
 ```
 
 **Migrated Pattern**:
+
 ```rust
 #[test]
 fn test_validator_accepts_valid_config() {
@@ -335,12 +355,14 @@ fn test_validator_accepts_valid_config() {
 #### Category 6: Unit Tests (20+ tests)
 
 **Characteristics**:
+
 - Test individual functions/methods
 - No file I/O
 - No command execution
 - Fast execution
 
 **Examples**:
+
 - `standards_enforcement_core_types_unit_tests.rs`
 - `standards_exception_request_unit_tests.rs`
 - `project_ranking_unit_tests.rs`
@@ -350,6 +372,7 @@ fn test_validator_accepts_valid_config() {
 **Snapshot Type**: Value snapshots (optional)
 
 **Current Pattern**:
+
 ```rust
 #[test]
 fn test_user_creation() {
@@ -361,6 +384,7 @@ fn test_user_creation() {
 ```
 
 **Migrated Pattern** (Optional):
+
 ```rust
 #[test]
 fn test_user_creation() {
@@ -376,6 +400,7 @@ fn test_user_creation() {
 ### Phase 1: Foundation (Week 1) - Already Complete ✅
 
 **Completed Tasks**:
+
 - ✅ Project setup and dependencies
 - ✅ Basic snapshot API
 - ✅ Normalization system
@@ -393,6 +418,7 @@ fn test_user_creation() {
 ### Phase 2: Integration Tests (Week 2) - Current Task
 
 **Target Tests** (20-25 tests):
+
 1. `integration_tests.rs` - Core integration tests
 2. `cli_integration_tests.rs` - CLI integration
 3. `workspace_extension_test.rs` - Workspace functionality
@@ -420,6 +446,7 @@ fn test_user_creation() {
 ### Phase 3: End-to-End Workflow Tests (Week 2-3)
 
 **Target Tests** (5-10 tests):
+
 1. `end_to_end_workflows_test.rs` - Main workflows
 2. `protocol_e2e_tests.rs` - Protocol workflows
 3. `learning_system_integration_tests.rs` - Learning workflows (if not in Phase 2)
@@ -430,6 +457,7 @@ fn test_user_creation() {
 ### Phase 4: Generator Tests (Week 3)
 
 **Target Tests** (10 tests):
+
 1. `crud_generator_test.rs` - CRUD generation
 2. `graphql_generator_test.rs` - GraphQL generation
 3. `migration_generator_test.rs` - Migration generation
@@ -447,6 +475,7 @@ fn test_user_creation() {
 ### Phase 5: Remaining Tests (Week 4)
 
 **Target Tests** (40+ tests):
+
 - Standards and compliance tests
 - Pattern extraction tests
 - Advanced feature tests
@@ -461,6 +490,7 @@ fn test_user_creation() {
 ### Approach 1: Test-by-Test Conversion
 
 **Process**:
+
 1. Select one test file
 2. Analyze test patterns
 3. Convert all tests in the file
@@ -469,12 +499,14 @@ fn test_user_creation() {
 6. Move to next file
 
 **Advantages**:
+
 - Clear progress tracking
 - Easier to review changes
 - Simpler to debug issues
 - Can parallelize across team members
 
 **Disadvantages**:
+
 - Slower overall progress
 - More commits
 - Potential for inconsistency
@@ -482,6 +514,7 @@ fn test_user_creation() {
 ### Approach 2: Pattern-Based Conversion
 
 **Process**:
+
 1. Identify common test patterns
 2. Create conversion templates for each pattern
 3. Apply templates to all matching tests
@@ -489,12 +522,14 @@ fn test_user_creation() {
 5. Commit all converted tests
 
 **Advantages**:
+
 - Faster overall progress
 - Consistent conversion approach
 - Easier to automate
 - Fewer commits
 
 **Disadvantages**:
+
 - Harder to review large changes
 - More complex to debug
 - Requires careful pattern identification
@@ -502,6 +537,7 @@ fn test_user_creation() {
 ### Recommended Approach: Hybrid
 
 **Process**:
+
 1. **Week 1**: Convert simple CLI tests (Category 1) - 15-20 tests
 2. **Week 2**: Convert integration tests (Category 2) - 20-25 tests
 3. **Week 3**: Convert generator tests (Category 3) - 10 tests
@@ -509,6 +545,7 @@ fn test_user_creation() {
 5. **Week 5**: Convert remaining tests (Categories 5-6) - 40+ tests
 
 **Benefits**:
+
 - Builds momentum with easy wins
 - Allows team to learn patterns
 - Provides time for infrastructure refinement
@@ -523,11 +560,13 @@ Based on analysis of existing tests, the following volatile data patterns need n
 #### 1. Timestamps (High Priority)
 
 **Patterns**:
+
 - ISO 8601: `2024-11-18T10:30:00Z`
 - Unix timestamps: `1731900600`
 - Relative times: `2 hours ago`
 
 **Normalization Rule**:
+
 ```
 Pattern: \d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?Z?
 Replacement: [timestamp]
@@ -536,10 +575,12 @@ Replacement: [timestamp]
 #### 2. UUIDs (High Priority)
 
 **Patterns**:
+
 - Standard UUID: `550e8400-e29b-41d4-a716-446655440000`
 - Uppercase UUID: `550E8400-E29B-41D4-A716-446655440000`
 
 **Normalization Rule**:
+
 ```
 Pattern: [0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}
 Replacement: [uuid]
@@ -548,12 +589,14 @@ Replacement: [uuid]
 #### 3. File Paths (High Priority)
 
 **Patterns**:
+
 - Unix home: `/home/username/project`
 - macOS home: `/Users/username/project`
 - Windows home: `C:\Users\username\project`
 - Temp directories: `/tmp/rust_temp_abc123`
 
 **Normalization Rules**:
+
 ```
 Pattern: /(?:home|Users)/[^/\s]+
 Replacement: [home]
@@ -568,10 +611,12 @@ Replacement: [temp]
 #### 4. Process IDs (Medium Priority)
 
 **Patterns**:
+
 - PID: `pid: 12345`
 - Process ID: `process_id: 67890`
 
 **Normalization Rule**:
+
 ```
 Pattern: (pid|process_id):\s*\d+
 Replacement: $1: [pid]
@@ -580,10 +625,12 @@ Replacement: $1: [pid]
 #### 5. Port Numbers (Medium Priority)
 
 **Patterns**:
+
 - Port: `port: 8080`
 - Address: `127.0.0.1:3000`
 
 **Normalization Rule**:
+
 ```
 Pattern: :\d{4,5}
 Replacement: :[port]
@@ -592,10 +639,12 @@ Replacement: :[port]
 #### 6. Generated IDs (Medium Priority)
 
 **Patterns**:
+
 - Entity IDs: `id: "user_123abc"`
 - Request IDs: `request_id: "req_xyz789"`
 
 **Normalization Rule**:
+
 ```
 Pattern: (id|request_id):\s*"[a-zA-Z0-9_-]+"
 Replacement: $1: "[id]"
@@ -604,11 +653,13 @@ Replacement: $1: "[id]"
 #### 7. Sensitive Data (High Priority)
 
 **Patterns**:
+
 - API keys: `api_key: "sk_live_abc123xyz789"`
 - Tokens: `token: "eyJhbGciOiJIUzI1NiIs..."`
 - Passwords: `password: "secret123"`
 
 **Normalization Rules**:
+
 ```
 Pattern: (api_key|token|password):\s*"[^"]+"
 Replacement: $1: "[REDACTED]"
@@ -688,6 +739,7 @@ The automation tool has excellent test coverage with 127 test files. This is a s
 ### Finding 2: Diverse Test Patterns
 
 Tests follow several distinct patterns:
+
 - CLI output verification
 - File generation verification
 - Workflow orchestration
@@ -705,6 +757,7 @@ Many tests generate volatile data (timestamps, UUIDs, paths) that needs normaliz
 ### Finding 4: Existing Infrastructure
 
 The project already has:
+
 - `E2ETestWorkspace` for test isolation
 - `assert_cmd` for CLI testing
 - `insta` for snapshot testing
@@ -760,6 +813,7 @@ The test suite can be migrated gradually without breaking existing tests.
 **Risk**: Snapshots become too large, making repository unwieldy.
 
 **Mitigation**:
+
 - Monitor snapshot sizes
 - Use file hashing for large binary files
 - Snapshot directories separately
@@ -770,6 +824,7 @@ The test suite can be migrated gradually without breaking existing tests.
 **Risk**: Tests fail intermittently due to non-deterministic output.
 
 **Mitigation**:
+
 - Comprehensive normalization rules
 - Run tests multiple times to verify stability
 - Mock external dependencies
@@ -780,6 +835,7 @@ The test suite can be migrated gradually without breaking existing tests.
 **Risk**: Snapshots become outdated and no longer reflect actual behavior.
 
 **Mitigation**:
+
 - Regular snapshot review
 - Implement snapshot expiration warnings
 - Document snapshot purpose
@@ -790,6 +846,7 @@ The test suite can be migrated gradually without breaking existing tests.
 **Risk**: Team resists snapshot testing approach.
 
 **Mitigation**:
+
 - Provide comprehensive training
 - Share success stories
 - Demonstrate benefits
@@ -800,12 +857,14 @@ The test suite can be migrated gradually without breaking existing tests.
 The automation tool's test suite is well-suited for snapshot testing migration. With 127 tests covering diverse scenarios, a comprehensive migration will significantly improve test maintainability and change detection.
 
 **Recommended Approach**:
+
 1. Continue with Phase 2 (Integration Tests) - 3-5 days
 2. Proceed to Phase 3 (E2E Workflows) - 3-5 days
 3. Complete Phase 4 (Generators) - 3-5 days
 4. Finish Phase 5 (Remaining Tests) - 5-8 days
 
 **Expected Outcome**:
+
 - 100% test migration to snapshot testing
 - Comprehensive snapshot coverage
 - Improved test maintainability

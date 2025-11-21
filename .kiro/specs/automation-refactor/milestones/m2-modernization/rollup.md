@@ -14,6 +14,7 @@
 ## Milestone Health: ⏸️ Blocked (waiting for M1)
 
 ## Dependencies
+
 - Upstream: M1 (Project Restructuring)
 - Downstream: M3 (Deep Redesign)
 

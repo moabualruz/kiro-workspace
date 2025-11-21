@@ -137,13 +137,11 @@ let message = ProtocolMessage::from_ai(
     WorkflowPhase::Analysis,
     "AI".to_string(),
     "Automation".to_string(),
-)
 .with_ai_payload(
     AIPayload::new()
         .with_intent("Add User entity".to_string())
         .with_confidence(0.95)
         .with_approval_required("Needs developer confirmation".to_string())
-)
 .with_constraints(
     MessageConstraints::new()
         .with_workspace_rules(vec!["rule1".to_string()])

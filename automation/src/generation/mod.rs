@@ -9,6 +9,9 @@ pub mod boilerplate_loader;
 pub mod boilerplate_registry;
 pub mod cache;
 pub mod enterprise_boilerplate;
+pub mod enterprise_boilerplate_discovery;
+pub mod enterprise_feature_config;
+pub mod enterprise_feature_dependency;
 pub mod cicd_generator;
 pub mod cicd_orchestrator;
 pub mod conflict_resolver;
@@ -26,9 +29,12 @@ pub mod mode2_validation;
 pub mod observability_generator;
 pub mod orchestrator;
 pub mod precedence;
+pub mod project_generator;
+pub mod project_generator_property_tests;
 pub mod registry;
 pub mod renderer;
 pub mod spec_generator;
+pub mod standards_applier;
 pub mod standards_integration;
 pub mod standards_validation_integration;
 pub mod standards_validation_metrics;
@@ -52,6 +58,17 @@ pub use boilerplate_registry::{
 pub use cache::{CacheStats, TemplateCache};
 pub use enterprise_boilerplate::{
     BoilerplateMetadata, EnterpriseFeature, FeatureCategory, TechnologyStack,
+};
+pub use enterprise_boilerplate_discovery::{
+    CacheStatistics, EnterpriseBoilerplateDiscovery,
+};
+pub use enterprise_feature_config::{
+    ComplianceFeatureModule, ConfigurationFile, DirectoryDefinition, EnterpriseFeatureModule,
+    FeatureCategory as FeatureConfigCategory, FeatureConfig, FileDefinition, MonitoringFeatureModule,
+    MultiTenancyFeatureModule, ProjectStructure, SecurityFeatureModule,
+};
+pub use enterprise_feature_dependency::{
+    FeatureCompatibilityValidator, FeatureDependencyGraph,
 };
 pub use cicd_generator::{
     CicdConfig, CicdPlatform, DeploymentManifest, DeploymentTarget, GeneratedCicdConfig,
@@ -97,11 +114,22 @@ pub use precedence::{
     ConflictResolution, OverrideMarker, PrioritizedTemplate, TemplateConflict,
     TemplatePrecedenceEngine, TemplatePriority,
 };
+pub use project_generator::{
+    CICDFile, ConfigurationFile as ProjectConfigurationFile,
+    DirectoryDefinition as ProjectDirectoryDefinition,
+    DocumentationFile, FileDefinition as ProjectFileDefinition, GeneratedProject,
+    GenerationConfig as ProjectGenerationConfig, ProjectGenerator, ProjectMetadata,
+    ProjectStructure as ProjectProjectStructure, SourceFile,
+};
 pub use registry::{RegistryEntry, TemplateRegistry};
 pub use renderer::TemplateRenderer;
 pub use spec_generator::{
     DesignGenerator, GeneratedSpecification, RequirementsGenerator, SpecGenerationResult,
     SpecGeneratorConfig, SpecificationGenerator, SpecificationMetadata, TaskListGenerator,
+};
+pub use standards_applier::{
+    ArchitecturalPattern, ComplianceResult, ComplianceViolation, EnforcementLevel,
+    GovernanceRule, LayerDefinition, ProjectInfo, StandardsApplier, ViolationSeverity,
 };
 pub use standards_integration::StandardsIntegration;
 pub use standards_validation_integration::{
@@ -139,12 +167,15 @@ pub mod prelude {
         ActivationStatus, ActivationStatusTracker, ApprovalDecision, AuditEntry, Boilerplate,
         BoilerplateApplicationResult, BoilerplateApplier, BoilerplateCompatibility,
         BoilerplateFile, BoilerplateInheritance, BoilerplateLoader, BoilerplateMetadata,
-        CacheStats, CicdConfig,
-        CicdOrchestrator, CicdPlatform, ConflictDetectionResult, ConflictDetector,
+        CacheStats, CacheStatistics, CicdConfig,
+        CicdOrchestrator, CicdPlatform, ComplianceFeatureModule, ConfigurationFile,
+        ConflictDetectionResult, ConflictDetector,
         ConflictResolution, ConflictResolutionRule, ConflictResolutionStrategy, ConflictResolver,
         CoverageMetrics, CrudEndpointConfig, CrudEndpointValidator, CrudGenerator, CrudOperation,
         DatabaseDialect, DeploymentManifest, DeploymentTarget, DesignGenerator,
-        DockerComposeConfig, DockerComposeGenerator, EnterpriseFeature, FeatureCategory,
+        DirectoryDefinition, DockerComposeConfig, DockerComposeGenerator, EnterpriseBoilerplateDiscovery,
+        EnterpriseFeature, EnterpriseFeatureModule, FeatureCategory, FeatureCompatibilityValidator,
+        FeatureConfig, FeatureDependencyGraph, FileDefinition,
         FileRefinementResult, FileValidationResult,
         GeneratedCicdConfig, GeneratedCrudEndpoint, GeneratedFile, GeneratedGitHubActionsWorkflow,
         GeneratedGraphQLSchema, GeneratedMigration, GeneratedSpecification, GenerationConfig,
@@ -154,12 +185,16 @@ pub mod prelude {
         GraphQLSchemaType, GraphQLSchemaValidator, KubernetesConfig, KubernetesGenerator,
         LLMClient, MigrationConfig, MigrationGenerator, MigrationOperation,
         MigrationQualityGateChecks, MigrationValidator, Mode2Config, Mode2Context, Mode2Executor,
-        Mode2Result, Mode2Sandbox, Mode2ValidationConfig, Mode2Validator, ObservabilityConfig,
+        Mode2Result, Mode2Sandbox, Mode2ValidationConfig, Mode2Validator, MonitoringFeatureModule,
+        MultiTenancyFeatureModule, ObservabilityConfig,
         ObservabilityGenerator, ObservabilityGeneratorConfig, OverrideMarker, PrioritizedTemplate,
-        QualityGateChecks, RegistryEntry, ReportFormat, RequirementsGenerator, ResourceLimits,
-        SampleProjectType, SandboxConfig, SandboxConfig as TemplateSandboxConfig, SandboxContext,
-        SandboxEnvironment, SandboxState, SpecGenerationResult, SpecGeneratorConfig,
-        SpecificationGenerator, SpecificationMetadata, StandardsValidationExtension,
+        ProjectStructure, QualityGateChecks, RegistryEntry, ReportFormat, RequirementsGenerator,
+        ResourceLimits, SampleProjectType, SandboxConfig, SandboxConfig as TemplateSandboxConfig,
+        SandboxContext, SandboxEnvironment, SandboxState, SecurityFeatureModule,
+        SpecGenerationResult, SpecGeneratorConfig,
+        SpecificationGenerator, SpecificationMetadata, ArchitecturalPattern, ComplianceResult,
+        ComplianceViolation, EnforcementLevel, GovernanceRule, LayerDefinition, ProjectInfo,
+        StandardsApplier, ViolationSeverity, StandardsValidationExtension,
         StandardsValidationIntegration, StandardsValidationPipeline, StandardsWorkflowConfig,
         StandardsWorkflowIntegration, StandardsWorkflowResult, TaskListGenerator,
         MetricsCollector, MetricsSummary, ValidationMetrics, Template,

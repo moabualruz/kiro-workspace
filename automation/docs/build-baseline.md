@@ -23,6 +23,7 @@ wst build
 ```
 
 This command:
+
 - Compiles the project with zero-warning enforcement
 - Collects build metrics (duration, warnings, errors)
 - Displays a summary in the console
@@ -56,6 +57,7 @@ wst build --verify-reproducible
 ```
 
 This command:
+
 1. Builds the project and computes artifact hash
 2. Cleans the build directory
 3. Rebuilds and computes hash again
@@ -68,11 +70,13 @@ This command:
 Compile the project with quality checks.
 
 **Usage:**
+
 ```bash
 wst build [OPTIONS]
 ```
 
 **Options:**
+
 - `--report` - Generate detailed JSON build report
 - `--check-threshold <SECONDS>` - Fail if build exceeds time limit
 - `--verify-reproducible` - Verify build determinism
@@ -99,6 +103,7 @@ wst build --verbose
 ```
 
 **Exit Codes:**
+
 - `0` - Build successful, all checks passed
 - `1` - Build failed (compilation errors)
 - `2` - Warnings detected (zero-warning policy violated)
@@ -110,11 +115,13 @@ wst build --verbose
 Run fast compilation check without producing binaries.
 
 **Usage:**
+
 ```bash
 wst check [OPTIONS]
 ```
 
 **Options:**
+
 - Same as `wst build`
 
 **Note:** `cargo check` is faster than `cargo build` but doesn't produce executable artifacts.
@@ -124,11 +131,13 @@ wst check [OPTIONS]
 Run Clippy linter with zero-warning enforcement.
 
 **Usage:**
+
 ```bash
 wst clippy [OPTIONS]
 ```
 
 **Options:**
+
 - `--fix` - Automatically fix warnings where possible
 - `--verbose` - Show detailed linter output
 
@@ -192,6 +201,7 @@ Build reports are stored in `automation/logs/` with the following structure:
 - **Critical**: > 120 seconds
 
 **Tip:** If build times are increasing, check for:
+
 - New heavy dependencies
 - Increased code complexity
 - Disabled incremental compilation
@@ -202,6 +212,7 @@ Build reports are stored in `automation/logs/` with the following structure:
 - **Any warnings**: Immediate attention required
 
 **Common Warning Categories:**
+
 - `unused_variables` - Variables declared but never used
 - `dead_code` - Functions or modules never called
 - `unused_imports` - Imported items not used
@@ -210,6 +221,7 @@ Build reports are stored in `automation/logs/` with the following structure:
 #### Dependencies
 
 Monitor dependency count growth:
+
 - **Direct dependencies**: Explicitly listed in `Cargo.toml`
 - **Transitive dependencies**: Dependencies of your dependencies
 - **Duplicates**: Same crate with multiple versions (should be minimized)
@@ -219,10 +231,12 @@ Monitor dependency count growth:
 #### Binary Size
 
 Track binary size growth over time:
+
 - **Typical range**: 3-10 MB for CLI tools
 - **Concern**: Sudden increases > 20%
 
 **Optimization tips:**
+
 - Enable LTO in release builds
 - Use `strip = true` in release profile
 - Remove unused features from dependencies
@@ -232,6 +246,7 @@ Track binary size growth over time:
 When using `--report`, an HTML dashboard is also generated at `automation/logs/build-dashboard.html`.
 
 The dashboard includes:
+
 - Current build status
 - Build time trend chart
 - Warning count history
@@ -253,6 +268,7 @@ profile = "minimal"
 ```
 
 **Why pin the version?**
+
 - Ensures reproducible builds
 - Prevents unexpected breakage from Rust updates
 - Consistent behavior across team members and CI
@@ -301,6 +317,7 @@ debug = false
 ```
 
 **Key optimizations:**
+
 - **Incremental compilation**: Faster rebuilds
 - **Pipelining**: Parallel compilation stages
 - **Optimized dependencies**: Faster dev builds
@@ -312,12 +329,14 @@ debug = false
 **Problem:** Build fails with warning count > 0
 
 **Solution:**
+
 1. Run `wst build --verbose` to see detailed warnings
 2. Fix each warning in the source code
 3. Run `wst clippy --fix` to auto-fix simple issues
 4. Rebuild to verify zero warnings
 
 **Common fixes:**
+
 - Remove unused variables: Delete or prefix with `_`
 - Remove dead code: Delete unused functions or add `#[allow(dead_code)]` if intentional
 - Remove unused imports: Delete the import statement
@@ -327,12 +346,14 @@ debug = false
 **Problem:** Build takes longer than 120 seconds
 
 **Solution:**
+
 1. Check for new dependencies: `cargo tree --depth 1`
 2. Review recent code changes for complexity
 3. Verify incremental compilation is enabled
 4. Clear target directory and rebuild: `cargo clean && wst build`
 
 **Performance tips:**
+
 - Use `cargo check` during development (faster than `cargo build`)
 - Enable sccache for distributed caching
 - Reduce dependency features: `default-features = false`
@@ -342,12 +363,14 @@ debug = false
 **Problem:** `--verify-reproducible` fails with hash mismatch
 
 **Causes:**
+
 - Timestamps embedded in binaries
 - Non-deterministic code generation
 - Environment-dependent compilation
 - Missing `Cargo.lock` file
 
 **Solution:**
+
 1. Ensure `Cargo.lock` is committed to git
 2. Verify `rust-toolchain.toml` exists
 3. Check for `__TIME__` or `__DATE__` macros
@@ -358,6 +381,7 @@ debug = false
 **Problem:** Error message "Cargo.lock not found"
 
 **Solution:**
+
 ```bash
 cd automation
 cargo generate-lockfile
@@ -384,6 +408,7 @@ profile = "minimal"
 **Problem:** Build fails with OOM error
 
 **Solution:**
+
 1. Reduce parallel jobs: `cargo build -j 2`
 2. Increase system swap space
 3. Close other applications
@@ -394,6 +419,7 @@ profile = "minimal"
 **Problem:** New Clippy warnings after Rust version update
 
 **Solution:**
+
 1. Review new warnings: `wst clippy --verbose`
 2. Fix legitimate issues
 3. For false positives, add `#[allow(clippy::lint_name)]`
@@ -404,12 +430,14 @@ profile = "minimal"
 **Problem:** Build passes locally but fails in CI
 
 **Causes:**
+
 - Different Rust version
 - Missing `Cargo.lock` in git
 - Environment-specific code
 - Cached artifacts locally
 
 **Solution:**
+
 1. Verify `rust-toolchain.toml` is committed
 2. Ensure `Cargo.lock` is committed
 3. Run `cargo clean && wst build` locally
@@ -525,17 +553,20 @@ pipeline {
 ### Development Workflow
 
 1. **Before committing:**
+
    ```bash
    wst build
    wst clippy
    ```
 
 2. **Before pushing:**
+
    ```bash
    wst build --report --check-threshold 120
    ```
 
 3. **Regular maintenance:**
+
    ```bash
    cargo update
    wst build --verify-reproducible
@@ -572,6 +603,7 @@ pipeline {
 ## Support
 
 For issues or questions:
+
 - Check [Troubleshooting](#troubleshooting) section above
 - Review [FAQ](../FAQ.md)
 - Open an issue on GitHub

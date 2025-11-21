@@ -7,18 +7,21 @@ Feature F8 finds and replaces deprecated APIs with modern alternatives.
 ## Architecture
 
 ### Deprecated API Discovery
+
 - Scan code for deprecated APIs
 - Review deprecation warnings
 - Research modern alternatives
 - Plan migration path
 
 ### API Replacement
+
 - Replace deprecated APIs
 - Use modern alternatives
 - Update all usages
 - Verify compilation
 
 ### Functionality Verification
+
 - Preserve functionality
 - Run tests
 - Verify behavior

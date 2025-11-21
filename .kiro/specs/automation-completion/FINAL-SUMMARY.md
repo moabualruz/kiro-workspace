@@ -64,7 +64,7 @@ The automation-completion specification has been successfully restructured to fo
 
 ### Context Documents (5,500+ lines)
 
-8. ✅ **context/discovery.md** (2,500+ lines)
+1. ✅ **context/discovery.md** (2,500+ lines)
    - Problem space analysis
    - Stakeholder analysis (5 stakeholder types)
    - Domain analysis (4 domains)
@@ -72,7 +72,7 @@ The automation-completion specification has been successfully restructured to fo
    - Research questions (8 questions)
    - Success metrics
 
-9. ✅ **context/competitive-analysis.md** (3,000+ lines)
+2. ✅ **context/competitive-analysis.md** (3,000+ lines)
    - 10 competitors analyzed
    - Feature comparison matrix
    - Our edges (6 unique advantages)

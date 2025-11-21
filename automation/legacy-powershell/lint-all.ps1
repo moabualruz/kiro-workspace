@@ -6,7 +6,6 @@ param(
     [switch]$Fix,
     [switch]$Verbose,
     [switch]$StopOnFailure
-)
 
 # Color output functions
 function Write-Success { param($Message) Write-Host $Message -ForegroundColor Green }

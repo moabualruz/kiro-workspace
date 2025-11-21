@@ -287,6 +287,7 @@ document_management/
 **Decision**: Use `AtomicU64` for metrics instead of locks
 
 **Rationale**:
+
 - Lock-free concurrent access
 - Better performance under high concurrency
 - No risk of deadlocks
@@ -297,6 +298,7 @@ document_management/
 **Decision**: Use JSON serialization for logs
 
 **Rationale**:
+
 - Machine-readable format
 - Compatible with log aggregation systems (ELK, Loki)
 - Supports structured context
@@ -307,6 +309,7 @@ document_management/
 **Decision**: Use Healthy/Degraded/Unhealthy instead of binary
 
 **Rationale**:
+
 - Allows for partial failures
 - Distinguishes between minor and critical issues
 - Enables graceful degradation
@@ -317,6 +320,7 @@ document_management/
 **Decision**: Use Low/Medium/High/Critical severity
 
 **Rationale**:
+
 - Enables prioritized alerting
 - Allows different response strategies
 - Supports escalation policies
@@ -325,26 +329,31 @@ document_management/
 ## Compliance with Requirements
 
 ### F7-1-1: Collect Business Documents
+
 - Metrics track upload operations
 - Logging records upload events
 - Health checks monitor storage availability
 
 ### F7-1-2: Store Documents in Metadata
+
 - Metrics track storage usage
 - Logging records storage operations
 - Health checks monitor metadata store
 
 ### F7-1-3: Use Documents as Context
+
 - Metrics track document usage
 - Logging records context retrieval
 - Health checks monitor generation system
 
 ### F7-1-4: Log Document Usage
+
 - Structured logging provides audit trail
 - Metrics track usage patterns
 - Health checks monitor audit log system
 
 ### F7-1-5: Manage Document Lifecycle
+
 - Metrics track lifecycle operations
 - Logging records all lifecycle events
 - Health checks monitor system stability
@@ -352,17 +361,20 @@ document_management/
 ## Testing Strategy
 
 ### Unit Tests
+
 - Individual component functionality
 - Metrics calculations
 - Log entry creation
 - Health status determination
 
 ### Integration Tests
+
 - Metrics and logging together
 - Health checks and alerts together
 - Complete monitoring workflow
 
 ### Test Coverage
+
 - 47 comprehensive tests
 - All major code paths covered
 - Edge cases tested
@@ -371,16 +383,19 @@ document_management/
 ## Performance Considerations
 
 ### Metrics Collection
+
 - Atomic operations: O(1) per operation
 - No locks or contention
 - Minimal overhead
 
 ### Logging
+
 - In-memory storage for tests
 - JSON serialization on demand
 - No blocking operations
 
 ### Health Checks
+
 - Configurable check intervals
 - Lightweight status queries
 - No database queries required

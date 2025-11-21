@@ -14,6 +14,7 @@
 ## Milestone Health: ⏸️ Blocked (waiting for M4)
 
 ## Dependencies
+
 - Upstream: M4 (Performance Optimization)
 - Downstream: M6 (CI/CD Enforcement)
 

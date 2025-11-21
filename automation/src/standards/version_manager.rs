@@ -268,7 +268,7 @@ impl Default for VersionManager {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::{RuleExample, StandardCategory, StandardRuleDefinition};
+    use crate::standards::{RuleExample, StandardCategory, StandardRuleDefinition, Severity, StandardDefinition};
 
     fn create_test_standard(id: &str, version: &str) -> StandardDefinition {
         StandardDefinition {

@@ -7,6 +7,7 @@
 These PowerShell scripts have been replaced by the cross-platform Rust CLI tool (`wst`).
 
 **Use the Rust tool instead:**
+
 ```bash
 # Instead of PowerShell scripts
 wst scaffold
@@ -19,6 +20,7 @@ wst validate-schemas
 ## Why Deprecated?
 
 The PowerShell scripts had limitations:
+
 - Windows-only (required PowerShell)
 - Not available on Linux/macOS without PowerShell Core
 - Separate execution for each script
@@ -27,6 +29,7 @@ The PowerShell scripts had limitations:
 ## Replacement
 
 All functionality has been reimplemented in Rust with improvements:
+
 - ✅ Cross-platform (Windows, Linux, macOS)
 - ✅ Native binaries (x64 and ARM)
 - ✅ Better performance
@@ -77,6 +80,7 @@ See [`../QUICKSTART.md`](../QUICKSTART.md) for more information.
 ## Support
 
 For issues or questions about the Rust tool, see the main documentation:
+
 - [`../README.md`](../README.md) - Main documentation
 - [`../QUICKSTART.md`](../QUICKSTART.md) - Quick start guide
 - [`../EXAMPLES.md`](../EXAMPLES.md) - Usage examples

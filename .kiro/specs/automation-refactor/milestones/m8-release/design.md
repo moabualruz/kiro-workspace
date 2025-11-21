@@ -7,24 +7,28 @@ Milestone M8 prepares the project for open-source release with legal compliance,
 ## Architecture
 
 ### Legal Compliance
+
 - LICENSE file verification
 - Copyright header review
 - Third-party license checking
 - Private reference removal
 
 ### Public Documentation
+
 - CONTRIBUTING.md creation
 - CODE_OF_CONDUCT.md creation
 - CHANGELOG.md creation
 - Template creation
 
 ### Website Generation
+
 - Website directory creation
 - Project information generation
 - Installation page creation
 - CLI reference generation
 
 ### Release Artifacts
+
 - Release tag creation
 - Release notes generation
 - Binary preparation

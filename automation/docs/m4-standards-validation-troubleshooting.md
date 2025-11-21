@@ -23,11 +23,13 @@ This document provides solutions for common issues and problems encountered when
 ### Configuration File Not Found
 
 **Error Message**:
+
 ```
 Error: Configuration file not found: .kiro/standards.yaml
 ```
 
 **Causes**:
+
 - Configuration file doesn't exist
 - Wrong file path specified
 - File is in wrong location
@@ -35,21 +37,25 @@ Error: Configuration file not found: .kiro/standards.yaml
 **Solutions**:
 
 1. **Check file exists**:
+
    ```bash
    ls -la .kiro/standards.yaml
    ```
 
 2. **Create default configuration**:
+
    ```bash
    wst standards config reset
    ```
 
 3. **Specify correct path**:
+
    ```bash
    wst standards validate src/main.ts --config /path/to/standards.yaml
    ```
 
 4. **Check working directory**:
+
    ```bash
    pwd  # Verify you're in workspace root
    ```
@@ -59,12 +65,14 @@ Error: Configuration file not found: .kiro/standards.yaml
 ### Invalid YAML Syntax
 
 **Error Message**:
+
 ```
 Error: Invalid YAML syntax in .kiro/standards.yaml
   Line 15: Expected mapping value
 ```
 
 **Causes**:
+
 - Missing colons after keys
 - Incorrect indentation
 - Unclosed quotes
@@ -73,11 +81,13 @@ Error: Invalid YAML syntax in .kiro/standards.yaml
 **Solutions**:
 
 1. **Validate YAML syntax**:
+
    ```bash
    wst standards check .kiro/standards.yaml --verbose
    ```
 
 2. **Check indentation**:
+
    ```yaml
    # ✗ Wrong: Inconsistent indentation
    standards:
@@ -93,6 +103,7 @@ Error: Invalid YAML syntax in .kiro/standards.yaml
    ```
 
 3. **Check colons**:
+
    ```yaml
    # ✗ Wrong: Missing colon
    standards
@@ -104,6 +115,7 @@ Error: Invalid YAML syntax in .kiro/standards.yaml
    ```
 
 4. **Use YAML validator**:
+
    ```bash
    # Online: https://www.yamllint.com/
    # Or use yamllint tool
@@ -115,12 +127,14 @@ Error: Invalid YAML syntax in .kiro/standards.yaml
 ### Unknown Severity Level
 
 **Error Message**:
+
 ```
 Error: Unknown severity level 'critical'
   Expected: error, warning, info
 ```
 
 **Causes**:
+
 - Typo in severity level name
 - Using custom severity level not defined
 - Case sensitivity issue
@@ -128,6 +142,7 @@ Error: Unknown severity level 'critical'
 **Solutions**:
 
 1. **Use standard severity levels**:
+
    ```yaml
    # ✗ Wrong
    severity: "critical"
@@ -137,6 +152,7 @@ Error: Unknown severity level 'critical'
    ```
 
 2. **Check spelling**:
+
    ```yaml
    # ✗ Wrong
    severity: "Error"  # Capital E
@@ -146,6 +162,7 @@ Error: Unknown severity level 'critical'
    ```
 
 3. **Define custom severity levels**:
+
    ```yaml
    severity_levels:
      critical:
@@ -158,12 +175,14 @@ Error: Unknown severity level 'critical'
 ### Unknown Standard
 
 **Error Message**:
+
 ```
 Error: Unknown standard 'ts-unknown-rule'
   Available standards: ts-naming-convention, ts-line-length, ...
 ```
 
 **Causes**:
+
 - Typo in standard ID
 - Standard not available for language
 - Standard not installed
@@ -171,11 +190,13 @@ Error: Unknown standard 'ts-unknown-rule'
 **Solutions**:
 
 1. **List available standards**:
+
    ```bash
    wst standards list
    ```
 
 2. **Check standard ID spelling**:
+
    ```yaml
    # ✗ Wrong
    - id: "ts-naming_convention"  # Underscore instead of hyphen
@@ -185,6 +206,7 @@ Error: Unknown standard 'ts-unknown-rule'
    ```
 
 3. **Check language support**:
+
    ```bash
    wst standards list --language typescript
    ```
@@ -194,12 +216,14 @@ Error: Unknown standard 'ts-unknown-rule'
 ### Missing Required Field
 
 **Error Message**:
+
 ```
 Error: Missing required field 'name' in rule definition
   Line 42: Rule 'ts-naming-convention'
 ```
 
 **Causes**:
+
 - Required field not specified
 - Field name misspelled
 - Field indentation incorrect
@@ -207,6 +231,7 @@ Error: Missing required field 'name' in rule definition
 **Solutions**:
 
 1. **Add missing field**:
+
    ```yaml
    # ✗ Wrong: Missing 'name'
    - id: "ts-naming-convention"
@@ -221,6 +246,7 @@ Error: Missing required field 'name' in rule definition
    ```
 
 2. **Check required fields**:
+
    ```yaml
    # Required fields for each rule:
    - id: string              # Required
@@ -237,6 +263,7 @@ Error: Missing required field 'name' in rule definition
 ### Circular Dependency
 
 **Error Message**:
+
 ```
 Error: Circular dependency detected in standards configuration
   ts-rule-a depends on ts-rule-b
@@ -244,6 +271,7 @@ Error: Circular dependency detected in standards configuration
 ```
 
 **Causes**:
+
 - Rules reference each other
 - Configuration inheritance creates loop
 - Conflicting rule dependencies
@@ -251,6 +279,7 @@ Error: Circular dependency detected in standards configuration
 **Solutions**:
 
 1. **Remove circular references**:
+
    ```yaml
    # ✗ Wrong: Circular dependency
    - id: "rule-a"
@@ -278,12 +307,14 @@ Error: Circular dependency detected in standards configuration
 ### Validation Timeout
 
 **Error Message**:
+
 ```
 Error: Validation timeout after 5 seconds
   File: src/main.ts
 ```
 
 **Causes**:
+
 - File is very large
 - Validation is slow
 - System is under heavy load
@@ -292,11 +323,13 @@ Error: Validation timeout after 5 seconds
 **Solutions**:
 
 1. **Increase timeout**:
+
    ```bash
    wst standards validate src/main.ts --timeout 30
    ```
 
 2. **Validate smaller files**:
+
    ```bash
    # Split large file into smaller files
    wst standards validate src/main.ts
@@ -304,11 +337,13 @@ Error: Validation timeout after 5 seconds
    ```
 
 3. **Disable slow validators**:
+
    ```bash
    wst standards validate src/main.ts --exclude-rules ts-max-complexity
    ```
 
 4. **Check system resources**:
+
    ```bash
    # Check CPU and memory usage
    top
@@ -319,12 +354,14 @@ Error: Validation timeout after 5 seconds
 ### Unsupported Language
 
 **Error Message**:
+
 ```
 Error: Unsupported language 'xyz'
   Supported languages: typescript, rust, python, go, kotlin
 ```
 
 **Causes**:
+
 - Language not supported
 - Language name misspelled
 - Language not installed
@@ -332,16 +369,19 @@ Error: Unsupported language 'xyz'
 **Solutions**:
 
 1. **Use supported language**:
+
    ```bash
    wst standards validate src/main.ts --language typescript
    ```
 
 2. **Check supported languages**:
+
    ```bash
    wst standards list
    ```
 
 3. **Auto-detect language**:
+
    ```bash
    # Language is auto-detected from file extension
    wst standards validate src/main.ts  # Detects TypeScript from .ts
@@ -352,12 +392,14 @@ Error: Unsupported language 'xyz'
 ### Parsing Failed
 
 **Error Message**:
+
 ```
 Error: Failed to parse file: src/main.ts
   Syntax error at line 42, column 8
 ```
 
 **Causes**:
+
 - File has syntax errors
 - File is not valid code
 - Parser doesn't support syntax
@@ -366,6 +408,7 @@ Error: Failed to parse file: src/main.ts
 **Solutions**:
 
 1. **Check file syntax**:
+
    ```bash
    # For TypeScript
    tsc --noEmit src/main.ts
@@ -383,11 +426,13 @@ Error: Failed to parse file: src/main.ts
    - Re-run validation
 
 3. **Check file encoding**:
+
    ```bash
    file src/main.ts  # Check file encoding
    ```
 
 4. **Skip validation for problematic files**:
+
    ```bash
    wst standards validate src/main.ts --skip-on-error
    ```
@@ -397,6 +442,7 @@ Error: Failed to parse file: src/main.ts
 ### False Positives
 
 **Error Message**:
+
 ```
 Violation detected but code is correct:
   Line 42: ts-naming-convention
@@ -405,6 +451,7 @@ Violation detected but code is correct:
 ```
 
 **Causes**:
+
 - Validator is too strict
 - Rule parameters are incorrect
 - Validator has a bug
@@ -413,6 +460,7 @@ Violation detected but code is correct:
 **Solutions**:
 
 1. **Adjust rule parameters**:
+
    ```yaml
    # ✗ Too strict
    - id: "ts-naming-convention"
@@ -428,6 +476,7 @@ Violation detected but code is correct:
    ```
 
 2. **Disable rule for specific code**:
+
    ```typescript
    // Disable rule for this line
    // @standards-ignore ts-naming-convention
@@ -444,12 +493,14 @@ Violation detected but code is correct:
 ### Missed Violations
 
 **Error Message**:
+
 ```
 Violation not detected but should be:
   Line 42: Variable 'UserName' should use camelCase
 ```
 
 **Causes**:
+
 - Rule is disabled
 - Rule parameters are too lenient
 - Validator has a bug
@@ -458,11 +509,13 @@ Violation not detected but should be:
 **Solutions**:
 
 1. **Check rule is enabled**:
+
    ```bash
    wst standards list --language typescript
    ```
 
 2. **Adjust rule parameters**:
+
    ```yaml
    # ✗ Too lenient
    - id: "ts-naming-convention"
@@ -474,6 +527,7 @@ Violation not detected but should be:
    ```
 
 3. **Check rule applies to code**:
+
    ```yaml
    # Rule might only apply to specific contexts
    - id: "ts-naming-convention"
@@ -488,6 +542,7 @@ Violation not detected but should be:
 ### Incorrect Suggestion
 
 **Error Message**:
+
 ```
 Correction suggestion is incorrect:
   Violation: Variable 'UserName' should use camelCase
@@ -496,6 +551,7 @@ Correction suggestion is incorrect:
 ```
 
 **Causes**:
+
 - Suggestion generator has a bug
 - Rule parameters changed
 - Suggestion doesn't match rule
@@ -503,6 +559,7 @@ Correction suggestion is incorrect:
 **Solutions**:
 
 1. **Verify suggestion manually**:
+
    ```bash
    # Apply suggestion and re-validate
    wst standards validate src/main.ts --fix --dry-run
@@ -514,6 +571,7 @@ Correction suggestion is incorrect:
    - Report to development team
 
 3. **Disable auto-fix**:
+
    ```bash
    wst standards validate src/main.ts  # Don't use --fix
    ```
@@ -523,6 +581,7 @@ Correction suggestion is incorrect:
 ### Missing Suggestion
 
 **Error Message**:
+
 ```
 No correction suggestion available:
   Line 42: ts-max-complexity
@@ -530,6 +589,7 @@ No correction suggestion available:
 ```
 
 **Causes**:
+
 - Violation doesn't have deterministic fix
 - Suggestion generator not implemented
 - Rule doesn't support suggestions
@@ -537,11 +597,13 @@ No correction suggestion available:
 **Solutions**:
 
 1. **Check if suggestion is available**:
+
    ```bash
    wst standards show ts-max-complexity
    ```
 
 2. **Use guidance instead**:
+
    ```bash
    wst standards validate src/main.ts --verbose
    # Shows guidance for non-deterministic fixes
@@ -559,12 +621,14 @@ No correction suggestion available:
 ### Report File Not Created
 
 **Error Message**:
+
 ```
 Error: Failed to create report file: report.html
   Permission denied
 ```
 
 **Causes**:
+
 - Directory doesn't exist
 - No write permissions
 - Disk full
@@ -573,23 +637,27 @@ Error: Failed to create report file: report.html
 **Solutions**:
 
 1. **Create output directory**:
+
    ```bash
    mkdir -p reports
    wst standards validate src/main.ts --output reports/report.html
    ```
 
 2. **Check permissions**:
+
    ```bash
    ls -la reports/
    chmod 755 reports/
    ```
 
 3. **Use different location**:
+
    ```bash
    wst standards validate src/main.ts --output /tmp/report.html
    ```
 
 4. **Check disk space**:
+
    ```bash
    df -h  # Check available disk space
    ```
@@ -599,12 +667,14 @@ Error: Failed to create report file: report.html
 ### Invalid Report Format
 
 **Error Message**:
+
 ```
 Error: Invalid report format 'xml'
   Supported formats: text, json, html, markdown
 ```
 
 **Causes**:
+
 - Unsupported format specified
 - Format name misspelled
 - Format not implemented
@@ -612,11 +682,13 @@ Error: Invalid report format 'xml'
 **Solutions**:
 
 1. **Use supported format**:
+
    ```bash
    wst standards validate src/main.ts --format json
    ```
 
 2. **Check available formats**:
+
    ```bash
    wst standards validate --help
    # Shows supported formats
@@ -627,6 +699,7 @@ Error: Invalid report format 'xml'
 ### Report Missing Information
 
 **Error Message**:
+
 ```
 Report is incomplete:
   Missing: violation line numbers
@@ -634,6 +707,7 @@ Report is incomplete:
 ```
 
 **Causes**:
+
 - Report format doesn't include all information
 - Validation didn't collect all data
 - Report generator has a bug
@@ -641,16 +715,19 @@ Report is incomplete:
 **Solutions**:
 
 1. **Use verbose output**:
+
    ```bash
    wst standards validate src/main.ts --verbose
    ```
 
 2. **Use JSON format for complete data**:
+
    ```bash
    wst standards validate src/main.ts --format json
    ```
 
 3. **Check report generator**:
+
    ```bash
    wst standards validate src/main.ts --format text --verbose
    ```
@@ -662,11 +739,13 @@ Report is incomplete:
 ### Slow Validation
 
 **Error Message**:
+
 ```
 Validation took 45 seconds for 1 file
 ```
 
 **Causes**:
+
 - File is very large
 - Too many validators enabled
 - System is under heavy load
@@ -675,11 +754,13 @@ Validation took 45 seconds for 1 file
 **Solutions**:
 
 1. **Disable unnecessary validators**:
+
    ```bash
    wst standards validate src/main.ts --exclude-rules ts-max-complexity
    ```
 
 2. **Validate smaller files**:
+
    ```bash
    # Split large file into smaller files
    wst standards validate src/part1.ts
@@ -687,12 +768,14 @@ Validation took 45 seconds for 1 file
    ```
 
 3. **Use parallel validation**:
+
    ```bash
    # Validate multiple files in parallel
    find src -name "*.ts" | xargs -P 4 wst standards validate
    ```
 
 4. **Check system resources**:
+
    ```bash
    top  # Check CPU and memory usage
    ```
@@ -702,11 +785,13 @@ Validation took 45 seconds for 1 file
 ### High Memory Usage
 
 **Error Message**:
+
 ```
 Validation process using 2GB of memory
 ```
 
 **Causes**:
+
 - File is very large
 - Validator is caching too much data
 - Memory leak in validator
@@ -715,6 +800,7 @@ Validation process using 2GB of memory
 **Solutions**:
 
 1. **Validate smaller files**:
+
    ```bash
    # Split large file into smaller files
    wst standards validate src/part1.ts
@@ -722,6 +808,7 @@ Validation process using 2GB of memory
    ```
 
 2. **Disable memory-intensive validators**:
+
    ```bash
    wst standards validate src/main.ts --exclude-rules ts-max-complexity
    ```
@@ -988,6 +1075,7 @@ wst standards validate src/main.ts --timeout 30
 ### Report Issues
 
 1. Gather information:
+
    ```bash
    wst standards validate src/main.ts --debug > debug.log
    ```

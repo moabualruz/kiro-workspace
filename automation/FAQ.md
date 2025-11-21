@@ -53,6 +53,7 @@ wst workspace init
 ```
 
 This creates:
+
 - `.kiro/` directory for configuration
 - `.kiro/specs/` for feature specifications
 - `.kiro/steering/` for AI guidance
@@ -60,7 +61,8 @@ This creates:
 
 ### Q: What are the system requirements?
 
-**A:** 
+**A:**
+
 - **Rust**: 1.70+ (for building from source)
 - **Memory**: 2GB minimum
 - **Disk**: 1GB minimum
@@ -69,7 +71,8 @@ This creates:
 
 ### Q: How do I get help?
 
-**A:** 
+**A:**
+
 1. Check this FAQ
 2. Review `TROUBLESHOOTING.md` for common issues
 3. Check `ARCHITECTURE.md` for system design
@@ -89,6 +92,7 @@ wst project create
 ```
 
 You'll be prompted for:
+
 - Project name (kebab-case)
 - Architecture type (microservices, monolith, serverless)
 - Technology stack (TypeScript, Rust, Python, etc.)
@@ -105,6 +109,7 @@ wst entity add --project my-project --name User
 ```
 
 This automatically generates:
+
 - CRUD endpoints
 - GraphQL operations
 - Database migrations
@@ -129,6 +134,7 @@ wst project show --name my-project
 ```
 
 This displays:
+
 - Project configuration
 - Entities and relationships
 - APIs and integrations
@@ -143,6 +149,7 @@ wst project archive --name my-project
 ```
 
 Archived projects:
+
 - Are frozen (no modifications allowed)
 - Remain in workspace for reference
 - Don't participate in workspace learning
@@ -161,6 +168,7 @@ projects/
 ```
 
 Grouped projects can share:
+
 - Schemas and data models
 - APIs and integrations
 - Compliance requirements
@@ -179,6 +187,7 @@ wst generate --template domain/entity --language TypeScript --name User
 ```
 
 Options:
+
 - `--template`: Template category/name
 - `--language`: Target language
 - `--name`: Name for generated code
@@ -214,6 +223,7 @@ templates/
 ```
 
 Use placeholders:
+
 - `{{Name}}`: Original name (e.g., "User")
 - `{{name}}`: Lowercase (e.g., "user")
 - `{{NAME}}`: Uppercase (e.g., "USER")
@@ -229,6 +239,7 @@ wst validate-schemas
 ```
 
 This checks:
+
 - Syntax errors
 - Schema compliance
 - Type correctness
@@ -243,6 +254,7 @@ wst generate --verbose
 ```
 
 Common causes:
+
 - Template not found (verify template path)
 - Validation failed (check validation errors)
 - Permission denied (check file permissions)
@@ -259,6 +271,7 @@ wst generate --force
 ```
 
 This:
+
 - Overwrites existing files
 - Updates metadata
 - Creates snapshot before regeneration
@@ -337,6 +350,7 @@ wst project configure --name my-project --private
 ```
 
 Private projects:
+
 - Are excluded from workspace learning
 - Have restricted access
 - Are encrypted in metadata
@@ -367,6 +381,7 @@ wst workflow request-approval --role architect
 ```
 
 This:
+
 - Notifies appropriate approver
 - Tracks approval status
 - Creates audit trail
@@ -375,6 +390,7 @@ This:
 ### Q: How long does approval take?
 
 **A:** Approval time depends on:
+
 - Complexity of changes
 - Approver availability
 - Approval requirements
@@ -385,6 +401,7 @@ Typical approval time: 1-24 hours
 ### Q: Can I bypass approval?
 
 **A:** No, approval is mandatory for:
+
 - Workspace rule changes
 - Compliance violations
 - Security changes
@@ -401,6 +418,7 @@ wst workflow status
 ```
 
 This shows:
+
 - Current phase
 - Pending approvals
 - Approval history
@@ -449,6 +467,7 @@ wst rollback --snapshot <snapshot-id>
 ```
 
 Snapshots are created:
+
 - Before generation
 - Before approval
 - Before major operations
@@ -473,6 +492,7 @@ wst workspace health
 ```
 
 This checks:
+
 - Metadata consistency
 - File structure integrity
 - Governance compliance
@@ -562,6 +582,7 @@ wst project migrate --source /path/to/legacy --target my-project
 ```
 
 This:
+
 - Analyzes legacy codebase
 - Extracts domain models
 - Generates new project
@@ -580,6 +601,7 @@ workspace:
 ```
 
 Learning:
+
 - Analyzes all projects
 - Extracts patterns
 - Proposes improvements
@@ -608,6 +630,7 @@ Learning:
 - System performance
 
 Typical times:
+
 - Simple entity: < 1 second
 - Complex entity: 1-5 seconds
 - Full project: 10-30 seconds
@@ -663,7 +686,7 @@ wst lint --parallel
 
 ## Feedback
 
-Have a question not answered here? 
+Have a question not answered here?
 
 1. Check the troubleshooting guide
 2. Review the architecture documentation

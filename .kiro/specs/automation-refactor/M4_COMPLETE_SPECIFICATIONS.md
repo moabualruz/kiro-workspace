@@ -7,24 +7,28 @@ This document contains complete specifications for all M4 features (F13-F16). Ea
 ## F13: Performance Profiling
 
 ### Requirements
+
 - Set up profiling with flamegraph and perf
 - Profile major execution paths
 - Identify performance bottlenecks
 - Document baseline performance metrics
 
 **Acceptance Criteria**:
+
 1. WHEN profiling is set up THEN flamegraph and perf SHALL be used
 2. WHEN execution paths are profiled THEN major paths SHALL be identified
 3. WHEN bottlenecks are found THEN they SHALL be documented
 4. WHEN baseline metrics are established THEN they SHALL be recorded
 
 ### Design
+
 - Tool setup and configuration
 - Path profiling methodology
 - Bottleneck identification process
 - Baseline documentation
 
 ### Tasks (10 hours)
+
 - Set up tools (2 hours)
 - Profile paths (3 hours)
 - Identify bottlenecks (3 hours)
@@ -35,24 +39,28 @@ This document contains complete specifications for all M4 features (F13-F16). Ea
 ## F14: Memory Optimization
 
 ### Requirements
+
 - Replace unnecessary cloning with borrowing
 - Use `&str` instead of `String` where possible
 - Optimize data structure layouts
 - Reduce heap allocations in hot paths
 
 **Acceptance Criteria**:
+
 1. WHEN cloning is reviewed THEN unnecessary cloning SHALL be replaced with borrowing
 2. WHEN string usage is reviewed THEN `&str` SHALL be used instead of `String` where possible
 3. WHEN data structures are reviewed THEN layouts SHALL be optimized
 4. WHEN hot paths are identified THEN heap allocations SHALL be reduced
 
 ### Design
+
 - Allocation review process
 - Borrowing strategy
 - Structure optimization
 - Heap reduction techniques
 
 ### Tasks (10 hours)
+
 - Review allocations (2 hours)
 - Replace cloning (3 hours)
 - Optimize structures (3 hours)
@@ -63,24 +71,28 @@ This document contains complete specifications for all M4 features (F13-F16). Ea
 ## F15: I/O and Startup Optimization
 
 ### Requirements
+
 - Optimize CLI startup overhead
 - Improve file I/O patterns
 - Optimize configuration loading
 - Apply lazy loading where appropriate
 
 **Acceptance Criteria**:
+
 1. WHEN startup is analyzed THEN CLI startup overhead SHALL be optimized
 2. WHEN file I/O is reviewed THEN I/O patterns SHALL be improved
 3. WHEN configuration loading is analyzed THEN it SHALL be optimized
 4. WHEN lazy loading is applicable THEN it SHALL be applied
 
 ### Design
+
 - Startup optimization strategy
 - I/O improvement techniques
 - Configuration optimization
 - Lazy loading implementation
 
 ### Tasks (10 hours)
+
 - Optimize startup (2 hours)
 - Improve I/O (3 hours)
 - Optimize config (3 hours)
@@ -91,24 +103,28 @@ This document contains complete specifications for all M4 features (F13-F16). Ea
 ## F16: Benchmark Suite
 
 ### Requirements
+
 - Create `benches/` directory structure
 - Implement benchmarks for major execution paths
 - Benchmark CLI command dispatch
 - Benchmark parsing routines
 
 **Acceptance Criteria**:
+
 1. WHEN benchmarks are created THEN they SHALL be placed in `benches/` directory
 2. WHEN major paths are benchmarked THEN execution paths SHALL be covered
 3. WHEN CLI dispatch is benchmarked THEN command dispatch SHALL be measured
 4. WHEN parsing is benchmarked THEN parsing routines SHALL be measured
 
 ### Design
+
 - Benchmark structure and organization
 - Benchmark implementation methodology
 - Performance measurement approach
 - Baseline establishment process
 
 ### Tasks (10 hours)
+
 - Create structure (2 hours)
 - Implement benchmarks (3 hours)
 - Measure performance (3 hours)

@@ -7,24 +7,28 @@ Feature F30 creates public documentation for open-source project.
 ## Architecture
 
 ### CONTRIBUTING.md Creation
+
 - Guidelines writing
 - Process documentation
 - Example creation
 - Verification
 
 ### CODE_OF_CONDUCT.md Creation
+
 - Expectations writing
 - Conduct documentation
 - Example creation
 - Verification
 
 ### CHANGELOG.md Creation
+
 - History documentation
 - Change listing
 - Version documentation
 - Verification
 
 ### Template Creation
+
 - Template design
 - Content creation
 - Example creation

@@ -5,6 +5,7 @@
 Milestone 4 tasks for optimizing performance and establishing benchmarks.
 
 ## Exit Criteria
+
 - [ ] `cargo bench` executes successfully
 - [ ] Profiling report provided
 - [ ] List of applied and skipped optimizations documented
@@ -14,6 +15,7 @@ Milestone 4 tasks for optimizing performance and establishing benchmarks.
 ## Tasks
 
 ### 4.1: Profile Current Performance (10 hours)
+
 - [ ] Set up profiling with flamegraph and perf
 - [ ] Profile major execution paths
 - [ ] Identify performance bottlenecks
@@ -21,6 +23,7 @@ Milestone 4 tasks for optimizing performance and establishing benchmarks.
 - [ ] Create profiling reports
 
 ### 4.2: Optimize Memory Allocations (10 hours)
+
 - [ ] Replace unnecessary cloning with borrowing
 - [ ] Use `&str` instead of `String` where possible
 - [ ] Apply `Cow<str>` for conditional cloning
@@ -28,6 +31,7 @@ Milestone 4 tasks for optimizing performance and establishing benchmarks.
 - [ ] Reduce heap allocations in hot paths
 
 ### 4.3: Optimize I/O and Startup (10 hours)
+
 - [ ] Optimize CLI startup overhead
 - [ ] Improve file I/O patterns
 - [ ] Optimize configuration loading
@@ -35,6 +39,7 @@ Milestone 4 tasks for optimizing performance and establishing benchmarks.
 - [ ] Apply lazy loading where appropriate
 
 ### 4.4: Create Benchmark Suite (10 hours)
+
 - [ ] Create `benches/` directory structure
 - [ ] Implement benchmarks for major execution paths
 - [ ] Benchmark CLI command dispatch

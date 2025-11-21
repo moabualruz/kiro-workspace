@@ -1,6 +1,7 @@
 # Requirements: M5.F20 - Dependency Security
 
 ## Parent Requirements
+
 - **Milestone**: M5 (Security Hardening)
 - **Feature**: F20 (Dependency Security)
 

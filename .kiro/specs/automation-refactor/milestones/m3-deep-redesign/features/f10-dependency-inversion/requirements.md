@@ -1,6 +1,7 @@
 # Requirements: M3.F10 - Dependency Inversion
 
 ## Parent Requirements
+
 - **Milestone**: M3 (Deep Architectural Redesign)
 - **Feature**: F10 (Dependency Inversion)
 

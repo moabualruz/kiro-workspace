@@ -7,24 +7,28 @@ Feature F28 creates installation guides and usage documentation for end users.
 ## Architecture
 
 ### Platform Guides
+
 - Linux installation guide
 - macOS installation guide
 - Windows installation guide
 - Verification
 
 ### Getting Started Guide
+
 - Setup instructions
 - Step-by-step guide
 - Example creation
 - Verification
 
 ### Usage Examples
+
 - Feature examples
 - Command examples
 - Integration examples
 - Verification
 
 ### Configuration Documentation
+
 - Configuration options
 - Option descriptions
 - Example configurations

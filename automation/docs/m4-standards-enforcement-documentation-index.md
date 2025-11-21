@@ -7,11 +7,13 @@ This index provides a comprehensive guide to all Standards Enforcement documenta
 ## Documentation Files
 
 ### 1. Configuration Examples
+
 **File**: `m4-standards-configuration-examples.md`
 
 Comprehensive examples of standards configuration for different languages and use cases.
 
 **Contents**:
+
 - Configuration file locations and structure
 - Naming conventions standards (TypeScript, Rust, Python)
 - Formatting standards (line length, indentation, braces)
@@ -22,12 +24,14 @@ Comprehensive examples of standards configuration for different languages and us
 - Multi-project workspace examples
 
 **Use When**:
+
 - Setting up standards for your workspace
 - Creating language-specific standards
 - Configuring enforcement policies
 - Overriding standards for specific projects
 
 **Key Sections**:
+
 - Basic Configuration Structure
 - Naming Conventions Standards
 - Formatting Standards
@@ -38,11 +42,13 @@ Comprehensive examples of standards configuration for different languages and us
 ---
 
 ### 2. API Documentation
+
 **File**: `m4-standards-enforcement-api.md`
 
 Complete API reference for the Standards Enforcement system.
 
 **Contents**:
+
 - Core interfaces (StandardsEngine, StandardsRegistry, StandardsValidator, StandardsEnforcer, StandardsAuditor)
 - StandardsRegistry API for managing standards lifecycle
 - StandardsValidator API for code validation
@@ -54,12 +60,14 @@ Complete API reference for the Standards Enforcement system.
 - Usage examples and integration patterns
 
 **Use When**:
+
 - Integrating standards enforcement into your code
 - Understanding the API interfaces
 - Implementing custom validators or enforcers
 - Querying audit logs programmatically
 
 **Key Sections**:
+
 - Core Interfaces
 - StandardsRegistry API
 - StandardsValidator API
@@ -72,11 +80,13 @@ Complete API reference for the Standards Enforcement system.
 ---
 
 ### 3. Troubleshooting Guide
+
 **File**: `m4-standards-enforcement-troubleshooting.md`
 
 Solutions for common issues and problems.
 
 **Contents**:
+
 - Configuration issues (file not found, invalid YAML, unknown standards)
 - Validation issues (slow validation, false positives, missed violations)
 - Enforcement issues (unexpected blocking, auto-fix not working)
@@ -86,12 +96,14 @@ Solutions for common issues and problems.
 - FAQ with common questions
 
 **Use When**:
+
 - Encountering errors or unexpected behavior
 - Debugging validation issues
 - Optimizing performance
 - Resolving configuration problems
 
 **Key Sections**:
+
 - Configuration Issues
 - Validation Issues
 - Enforcement Issues
@@ -103,11 +115,13 @@ Solutions for common issues and problems.
 ---
 
 ### 4. Compliance Reporting Guide
+
 **File**: `m4-standards-compliance-reporting.md`
 
 Comprehensive guide to tracking and reporting compliance metrics.
 
 **Contents**:
+
 - Audit log querying (by standard, severity, project, date range)
 - Compliance metrics calculation
 - Report generation (HTML, PDF, JSON)
@@ -118,6 +132,7 @@ Comprehensive guide to tracking and reporting compliance metrics.
 - Example compliance reports
 
 **Use When**:
+
 - Tracking compliance metrics
 - Generating compliance reports
 - Analyzing trends
@@ -125,6 +140,7 @@ Comprehensive guide to tracking and reporting compliance metrics.
 - Setting compliance goals
 
 **Key Sections**:
+
 - Audit Log Querying
 - Compliance Metrics
 - Report Generation
@@ -178,24 +194,28 @@ Comprehensive guide to tracking and reporting compliance metrics.
 ### Core Components
 
 **StandardsRegistry**
+
 - Manages standards lifecycle
 - Loads configuration from YAML
 - Supports hot-reload
 - Enables/disables standards
 
 **StandardsValidator**
+
 - Validates code against standards
 - Collects violations with locations
 - Supports language-specific validation
 - Generates remediation suggestions
 
 **StandardsEnforcer**
+
 - Applies enforcement policies
 - Makes block/warn decisions
 - Generates error messages
 - Supports auto-fix
 
 **StandardsAuditor**
+
 - Logs enforcement actions
 - Tracks compliance metrics
 - Supports audit log queries
@@ -273,12 +293,15 @@ automation/docs/
 ## Related Documentation
 
 ### Requirements
+
 - `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/requirements.md`
 
 ### Design
+
 - `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/design.md`
 
 ### Implementation Tasks
+
 - `.kiro/specs/automation-completion/milestones/m4-standards-system/features/standards-enforcement/tasks.md`
 
 ---
@@ -286,21 +309,27 @@ automation/docs/
 ## Key Concepts
 
 ### Standard
+
 A coding rule or guideline that generated code must follow (e.g., naming conventions, formatting rules).
 
 ### Violation
+
 A generated code element that does not comply with a configured standard.
 
 ### Enforcement
+
 The process of validating generated code against standards and taking action on violations.
 
 ### Remediation
+
 The process of correcting code to comply with standards.
 
 ### Compliance
+
 The percentage of generated code that complies with all active standards.
 
 ### Audit Log
+
 A record of all enforcement actions with full context and violation details.
 
 ---
@@ -321,12 +350,14 @@ A record of all enforcement actions with full context and violation details.
 ## Support and Resources
 
 ### Documentation Files
+
 - Configuration Examples: `m4-standards-configuration-examples.md`
 - API Reference: `m4-standards-enforcement-api.md`
 - Troubleshooting: `m4-standards-enforcement-troubleshooting.md`
 - Compliance Reporting: `m4-standards-compliance-reporting.md`
 
 ### CLI Commands
+
 ```bash
 # Validate configuration
 wst standards validate .kiro/standards.yaml
@@ -345,6 +376,7 @@ wst standards metrics --days 30
 ```
 
 ### API Usage
+
 ```rust
 // Create standards engine
 let engine = StandardsEngine::new(config).await?;

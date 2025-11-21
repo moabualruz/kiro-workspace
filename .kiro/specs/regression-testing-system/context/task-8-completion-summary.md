@@ -7,6 +7,7 @@ Task 8 (File Format Validation) has been successfully completed. All sub-tasks (
 ## Completed Sub-Tasks
 
 ### 8.0 Research file format validation approaches ✓
+
 - Reviewed JSON and YAML validation libraries (serde_json, serde_yaml)
 - Studied validation error reporting strategies
 - Planned validation integration with snapshots
@@ -14,6 +15,7 @@ Task 8 (File Format Validation) has been successfully completed. All sub-tasks (
 - **Status**: Completed
 
 ### 8.1 Implement JSON validation ✓
+
 - JSON validation implemented using serde_json
 - Provides detailed error information (line, column, message)
 - Supports both valid and invalid JSON detection
@@ -21,6 +23,7 @@ Task 8 (File Format Validation) has been successfully completed. All sub-tasks (
 - **Status**: Completed
 
 ### 8.2 Implement YAML validation ✓
+
 - YAML validation implemented using serde_yaml
 - Supports both .yaml and .yml file extensions
 - Provides error messages with context
@@ -28,6 +31,7 @@ Task 8 (File Format Validation) has been successfully completed. All sub-tasks (
 - **Status**: Completed
 
 ### 8.3 Add validation to file snapshot handler ✓
+
 - Validation integrated into FileSystemSnapshot::capture_recursive
 - Validation results stored in FileMetadata::validation_result
 - Validation errors displayed in snapshot output
@@ -38,6 +42,7 @@ Task 8 (File Format Validation) has been successfully completed. All sub-tasks (
 - **Status**: Completed
 
 ### 8.4 Write tests for file validation ✓
+
 - 8 comprehensive integration tests written
 - Tests cover:
   - JSON validation (valid and invalid files)
@@ -72,6 +77,7 @@ The file format validation system uses a registry pattern:
 ### Error Handling
 
 Validation errors are:
+
 - Captured in FileMetadata::validation_result
 - Displayed in snapshot output with clear indicators
 - Include line and column numbers for JSON errors
@@ -116,6 +122,7 @@ The validation system integrates with:
 ## Future Enhancements
 
 Potential future improvements:
+
 1. Add validators for XML, TOML, and other formats
 2. Custom validation rules per test
 3. Validation result caching

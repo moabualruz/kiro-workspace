@@ -564,7 +564,7 @@ async fn test_kiro_integration() {
 - **Last Updated**: November 17, 2025
 - **Author**: AutoHelper Architecture Team
 - **Status**: Active
-- **Related Documents**: 
+- **Related Documents**:
   - `automation/ARCHITECTURE.md`
   - `automation/COMPONENT_DIAGRAMS.md`
   - `automation/DATA_MODELS.md`

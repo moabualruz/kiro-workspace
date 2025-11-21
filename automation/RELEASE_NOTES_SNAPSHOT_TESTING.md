@@ -11,30 +11,35 @@ The Regression Testing System is a comprehensive snapshot-based testing framewor
 ## Key Features
 
 ### 1. Snapshot Capture
+
 - **CLI Output**: Automatically capture stdout and stderr
 - **Generated Files**: Capture complete directory structures and file contents
 - **Binary Files**: Hash large binary files for efficient comparison
 - **Metadata**: Preserve file permissions and timestamps
 
 ### 2. Normalization System
+
 - **Timestamps**: Normalize ISO 8601 timestamps
 - **UUIDs**: Normalize unique identifiers
 - **Paths**: Normalize user-specific and temporary paths
 - **Custom Rules**: Support for application-specific normalization
 
 ### 3. Approval Workflow
+
 - **Interactive Review**: Review snapshot changes with visual diffs
 - **Explicit Approval**: Approve or reject changes individually
 - **Batch Operations**: Approve/reject multiple snapshots at once
 - **History Tracking**: Audit trail via Git commit messages
 
 ### 4. CI/CD Integration
+
 - **GitHub Actions**: Pre-configured workflow included
 - **GitLab CI**: Example configuration provided
 - **Failure Reporting**: Clear error messages for CI failures
 - **Machine-Readable Output**: JSON reports for automation
 
 ### 5. Performance Optimization
+
 - **Snapshot Caching**: Cache parsed snapshots for repeated runs
 - **Streaming Hashing**: Efficiently hash large files
 - **Parallel Execution**: Tests run independently
@@ -45,27 +50,32 @@ The Regression Testing System is a comprehensive snapshot-based testing framewor
 ### All 25 Requirements Implemented
 
 **Core Snapshot Functionality**:
+
 - ✅ Snapshot capture for CLI output (Req 1)
 - ✅ Snapshot capture for generated files (Req 2)
 - ✅ Approved snapshot management (Req 3)
 - ✅ Initial snapshot seeding (Req 4)
 
 **Comparison and Approval**:
+
 - ✅ Snapshot comparison and diff generation (Req 5)
 - ✅ Explicit approval workflow (Req 6)
 - ✅ Volatile data normalization (Req 7)
 
 **Test Execution**:
+
 - ✅ Isolated test execution (Req 8)
 - ✅ Real CLI execution (Req 9)
 - ✅ Cargo test integration (Req 10)
 
 **Organization and Documentation**:
+
 - ✅ Snapshot organization (Req 11)
 - ✅ Comprehensive documentation (Req 12)
 - ✅ Test status reporting (Req 13)
 
 **Validation and Reporting**:
+
 - ✅ File format validation (Req 14)
 - ✅ Selective test execution (Req 15)
 - ✅ Approval history (Req 16)
@@ -73,6 +83,7 @@ The Regression Testing System is a comprehensive snapshot-based testing framewor
 - ✅ Error handling and diagnostics (Req 18)
 
 **Advanced Features**:
+
 - ✅ CI/CD integration (Req 19)
 - ✅ Snapshot size management (Req 20)
 - ✅ Migration from existing tests (Req 21)
@@ -84,6 +95,7 @@ The Regression Testing System is a comprehensive snapshot-based testing framewor
 ## Installation
 
 ### Prerequisites
+
 - Rust 1.70+
 - Cargo
 - Git
@@ -198,6 +210,7 @@ fn test_with_normalization() {
 ### From Manual Assertions to Snapshots
 
 **Before**:
+
 ```rust
 #[test]
 fn test_scaffold() {
@@ -210,6 +223,7 @@ fn test_scaffold() {
 ```
 
 **After**:
+
 ```rust
 #[test]
 fn test_scaffold() {
@@ -219,6 +233,7 @@ fn test_scaffold() {
 ```
 
 ### Benefits
+
 - ✅ Fewer lines of test code
 - ✅ Easier to maintain
 - ✅ Better change detection
@@ -249,6 +264,7 @@ fn test_scaffold() {
 ### Normalization Rules
 
 The system includes default normalization for:
+
 - ISO 8601 timestamps
 - UUIDs
 - Home directory paths
@@ -257,6 +273,7 @@ The system includes default normalization for:
 ### Custom Rules
 
 Add custom normalization for:
+
 - API keys
 - Passwords
 - Tokens
@@ -275,17 +292,20 @@ Add custom normalization for:
 ## Documentation
 
 ### User Guides
+
 - [Snapshot Testing Guide](docs/snapshot-testing-guide.md)
 - [API Reference](docs/snapshot-testing-api-reference.md)
 - [Normalization Guide](docs/snapshot-testing-normalization-guide.md)
 - [Approval Workflow](docs/snapshot-approval-workflow.md)
 
 ### Integration Guides
+
 - [CI/CD Integration](docs/ci-cd-integration-guide.md)
 - [GitHub Actions Example](.github/workflows/snapshot-testing.yml)
 - [GitLab CI Example](docs/ci-cd-gitlab-example.md)
 
 ### Troubleshooting
+
 - [Troubleshooting Guide](docs/ci-cd-troubleshooting.md)
 
 ## Breaking Changes
@@ -302,16 +322,19 @@ Add custom normalization for:
 ## Future Roadmap
 
 ### v1.1.0 (Q1 2025)
+
 - Inline snapshot support
 - Snapshot compression
 - IDE integration
 
 ### v1.2.0 (Q2 2025)
+
 - Distributed caching
 - Advanced diff algorithms
 - Performance profiling
 
 ### v2.0.0 (Q3 2025)
+
 - Web-based snapshot review
 - Advanced analytics
 - Enterprise features
@@ -328,6 +351,7 @@ Add custom normalization for:
 ### Reporting Issues
 
 When reporting issues, include:
+
 - Rust version (`rustc --version`)
 - Cargo version (`cargo --version`)
 - Operating system
@@ -358,6 +382,7 @@ This project is licensed under the MIT License.
 ### v1.0.0 (November 2024)
 
 **Initial Release**:
+
 - ✅ All 25 requirements implemented
 - ✅ Comprehensive documentation
 - ✅ Full test suite migration
@@ -366,6 +391,7 @@ This project is licensed under the MIT License.
 - ✅ Security review completed
 
 **Components**:
+
 - Snapshot API with macros
 - Normalization system
 - File system snapshots
@@ -374,6 +400,7 @@ This project is licensed under the MIT License.
 - CI/CD integration
 
 **Documentation**:
+
 - User guide
 - API reference
 - Normalization guide
@@ -383,6 +410,7 @@ This project is licensed under the MIT License.
 - Troubleshooting guide
 
 **Tests**:
+
 - 100+ snapshot tests
 - Performance benchmarks
 - Integration tests

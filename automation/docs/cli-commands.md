@@ -46,6 +46,7 @@ Project commands manage workspace projects.
 Create a new project from a boilerplate template.
 
 **Usage:**
+
 ```bash
 wst scaffold [OPTIONS]
 ```
@@ -77,6 +78,7 @@ wst scaffold --name my-project --technology go-gin --skip-tests
 ```
 
 **Exit Codes:**
+
 - `0`: Project created successfully
 - `1`: General error (invalid name, technology not found, etc.)
 - `2`: Invalid arguments or missing required options
@@ -88,6 +90,7 @@ wst scaffold --name my-project --technology go-gin --skip-tests
 Generate code from templates (legacy command, use `generate-code` for new projects).
 
 **Usage:**
+
 ```bash
 wst generate [OPTIONS]
 ```
@@ -116,6 +119,7 @@ wst generate --template service --language python --name UserService --output sr
 ```
 
 **Exit Codes:**
+
 - `0`: Code generated successfully
 - `1`: General error (template not found, invalid language, etc.)
 - `2`: Invalid arguments
@@ -131,6 +135,7 @@ Entity commands manage project entities (domain models).
 Add a new entity to a project.
 
 **Usage:**
+
 ```bash
 wst entity add <PROJECT> [OPTIONS]
 ```
@@ -163,12 +168,14 @@ wst entity add my-api -n Order
 **Interactive Prompts:**
 
 When run without `--name`, the command prompts for:
+
 1. Entity name (PascalCase)
 2. Fields (name, type, required, unique, etc.)
 3. Relationships (one-to-many, many-to-many, etc.)
 4. Validation rules
 
 **Exit Codes:**
+
 - `0`: Entity added successfully
 - `1`: General error (project not found, invalid entity name, etc.)
 - `2`: Invalid arguments
@@ -180,6 +187,7 @@ When run without `--name`, the command prompts for:
 List all entities in a project.
 
 **Usage:**
+
 ```bash
 wst entity list <PROJECT> [OPTIONS]
 ```
@@ -212,6 +220,7 @@ wst entity list my-api -d
 **Output Format:**
 
 Basic output:
+
 ```
 Entities in my-api:
   - User
@@ -220,6 +229,7 @@ Entities in my-api:
 ```
 
 Detailed output:
+
 ```
 Entities in my-api:
 
@@ -244,6 +254,7 @@ Order
 ```
 
 **Exit Codes:**
+
 - `0`: Entities listed successfully
 - `1`: General error (project not found, etc.)
 - `2`: Invalid arguments
@@ -255,6 +266,7 @@ Order
 Show details of a specific entity.
 
 **Usage:**
+
 ```bash
 wst entity show <PROJECT> <ENTITY>
 ```
@@ -309,6 +321,7 @@ Generated Artifacts:
 ```
 
 **Exit Codes:**
+
 - `0`: Entity details displayed successfully
 - `1`: General error (project or entity not found, etc.)
 - `2`: Invalid arguments
@@ -320,6 +333,7 @@ Generated Artifacts:
 Remove an entity from a project.
 
 **Usage:**
+
 ```bash
 wst entity remove <PROJECT> <ENTITY> [OPTIONS]
 ```
@@ -365,6 +379,7 @@ Type 'yes' to confirm:
 ```
 
 **Exit Codes:**
+
 - `0`: Entity removed successfully
 - `1`: General error (project or entity not found, etc.)
 - `2`: Invalid arguments
@@ -381,6 +396,7 @@ Generation commands manage code generation workflows.
 Generate code for a project based on its metadata.
 
 **Usage:**
+
 ```bash
 wst generate-code <PROJECT> [OPTIONS]
 ```
@@ -442,6 +458,7 @@ Approve? (yes/no/review):
 ```
 
 **Exit Codes:**
+
 - `0`: Code generated and applied successfully
 - `1`: General error (project not found, validation failed, etc.)
 - `2`: Invalid arguments
@@ -454,6 +471,7 @@ Approve? (yes/no/review):
 Validate generated code for a project.
 
 **Usage:**
+
 ```bash
 wst validate <PROJECT>
 ```
@@ -501,6 +519,7 @@ Validation failed with 4 errors.
 ```
 
 **Exit Codes:**
+
 - `0`: Validation passed
 - `1`: Validation failed
 - `2`: Invalid arguments
@@ -512,6 +531,7 @@ Validation failed with 4 errors.
 Show differences between current and generated code.
 
 **Usage:**
+
 ```bash
 wst diff <PROJECT>
 ```
@@ -553,6 +573,7 @@ Review changes:
 ```
 
 **Exit Codes:**
+
 - `0`: Differences displayed successfully
 - `1`: General error (project not found, etc.)
 - `2`: Invalid arguments
@@ -564,6 +585,7 @@ Review changes:
 Approve pending generation changes.
 
 **Usage:**
+
 ```bash
 wst approve <PROJECT>
 ```
@@ -595,6 +617,7 @@ Generation complete!
 ```
 
 **Exit Codes:**
+
 - `0`: Changes approved and applied successfully
 - `1`: General error (project not found, no pending changes, etc.)
 - `2`: Invalid arguments
@@ -610,6 +633,7 @@ Specification commands manage project specifications and development workflows.
 Create specifications for a project.
 
 **Usage:**
+
 ```bash
 wst spec create <PROJECT> [OPTIONS]
 ```
@@ -654,6 +678,7 @@ Next steps:
 ```
 
 **Exit Codes:**
+
 - `0`: Specifications created successfully
 - `1`: General error (project not found, specs already exist, etc.)
 - `2`: Invalid arguments
@@ -666,6 +691,7 @@ Next steps:
 Review specifications for a project.
 
 **Usage:**
+
 ```bash
 wst spec review <PROJECT> [OPTIONS]
 ```
@@ -716,6 +742,7 @@ Status: Ready for approval
 ```
 
 **Exit Codes:**
+
 - `0`: Specifications reviewed successfully
 - `1`: General error (project not found, specs not found, etc.)
 - `2`: Invalid arguments
@@ -727,6 +754,7 @@ Status: Ready for approval
 Approve specifications for a project.
 
 **Usage:**
+
 ```bash
 wst spec approve <PROJECT> [OPTIONS]
 ```
@@ -770,6 +798,7 @@ Next steps:
 ```
 
 **Exit Codes:**
+
 - `0`: Specifications approved successfully
 - `1`: General error (project not found, specs not found, etc.)
 - `2`: Invalid arguments
@@ -782,6 +811,7 @@ Next steps:
 Show workflow status for a project.
 
 **Usage:**
+
 ```bash
 wst workflow status [PROJECT] [OPTIONS]
 ```
@@ -835,6 +865,7 @@ backend-service:
 ```
 
 **Exit Codes:**
+
 - `0`: Workflow status displayed successfully
 - `1`: General error (project not found, etc.)
 - `2`: Invalid arguments
@@ -846,6 +877,7 @@ backend-service:
 Reset workflow to initial state.
 
 **Usage:**
+
 ```bash
 wst workflow reset <PROJECT> [OPTIONS]
 ```
@@ -885,6 +917,7 @@ Type 'yes' to confirm:
 ```
 
 **Exit Codes:**
+
 - `0`: Workflow reset successfully
 - `1`: General error (project not found, etc.)
 - `2`: Invalid arguments
@@ -901,6 +934,7 @@ Workspace commands manage the entire workspace.
 Run tests across all projects.
 
 **Usage:**
+
 ```bash
 wst test [OPTIONS]
 ```
@@ -947,6 +981,7 @@ Total: 105 tests passed (5.6s)
 ```
 
 **Exit Codes:**
+
 - `0`: All tests passed
 - `1`: Some tests failed
 - `2`: Invalid arguments
@@ -958,6 +993,7 @@ Total: 105 tests passed (5.6s)
 Run linters across all projects.
 
 **Usage:**
+
 ```bash
 wst lint [OPTIONS]
 ```
@@ -1007,6 +1043,7 @@ Total: 3 warnings, 0 errors
 ```
 
 **Exit Codes:**
+
 - `0`: No issues found
 - `1`: Issues found
 - `2`: Invalid arguments
@@ -1018,6 +1055,7 @@ Total: 3 warnings, 0 errors
 Validate shared schemas.
 
 **Usage:**
+
 ```bash
 wst validate-schemas [OPTIONS]
 ```
@@ -1060,6 +1098,7 @@ Validation complete!
 ```
 
 **Exit Codes:**
+
 - `0`: Validation passed
 - `1`: Validation failed
 - `2`: Invalid arguments
@@ -1075,6 +1114,7 @@ Development commands for workspace management.
 Start the MCP (Model Context Protocol) server.
 
 **Usage:**
+
 ```bash
 wst mcp [OPTIONS]
 ```
@@ -1112,6 +1152,7 @@ Press Ctrl+C to stop
 ```
 
 **Exit Codes:**
+
 - `0`: Server stopped gracefully
 - `1`: Server error (port already in use, etc.)
 - `2`: Invalid arguments
@@ -1123,6 +1164,7 @@ Press Ctrl+C to stop
 Generate training datasets from workspace files.
 
 **Usage:**
+
 ```bash
 wst dataset-builder [TARGET_DIR] [OPTIONS]
 ```
@@ -1190,6 +1232,7 @@ split_mode: false
 **Output:**
 
 Combined mode (default):
+
 ```
 Generating dataset...
 
@@ -1202,6 +1245,7 @@ Dataset generation complete!
 ```
 
 Split mode:
+
 ```
 Generating dataset (split-mode)...
 
@@ -1216,6 +1260,7 @@ Dataset generation complete!
 ```
 
 **Exit Codes:**
+
 - `0`: Dataset generated successfully
 - `1`: General error (directory not found, write error, etc.)
 - `2`: Invalid arguments

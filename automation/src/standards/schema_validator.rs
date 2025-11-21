@@ -311,7 +311,7 @@ impl StandardSchemaValidator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::configuration::RuleExample;
+    use crate::standards::configuration::{RuleExample, StandardCategory, StandardRuleDefinition, Severity, StandardDefinition};
 
     fn create_valid_standard() -> StandardDefinition {
         StandardDefinition {

@@ -5,6 +5,7 @@
 Feature F2 tasks for reorganizing the project directory structure.
 
 ## Exit Criteria
+
 - [ ] Directory structure reorganized
 - [ ] All modules properly organized
 - [ ] Source files in correct locations
@@ -15,6 +16,7 @@ Feature F2 tasks for reorganizing the project directory structure.
 ## Tasks
 
 ### F2.1: Plan Directory Structure (5 hours)
+
 - [ ] Analyze current directory structure
 - [ ] Design target structure following Rust conventions
 - [ ] Identify files to move
@@ -22,6 +24,7 @@ Feature F2 tasks for reorganizing the project directory structure.
 - [ ] Document migration plan
 
 ### F2.2: Reorganize Source Files (10 hours)
+
 - [ ] Create new directory structure
 - [ ] Move source files to appropriate locations
 - [ ] Update module declarations
@@ -29,6 +32,7 @@ Feature F2 tasks for reorganizing the project directory structure.
 - [ ] Verify compilation
 
 ### F2.3: Organize Configuration and Resources (5 hours)
+
 - [ ] Create `config/` directory
 - [ ] Move configuration files
 - [ ] Create `resources/` directory
@@ -36,6 +40,7 @@ Feature F2 tasks for reorganizing the project directory structure.
 - [ ] Update file references
 
 ### F2.4: Verify and Validate (5 hours)
+
 - [ ] Run `cargo build`
 - [ ] Run `cargo test --all`
 - [ ] Verify no functionality lost

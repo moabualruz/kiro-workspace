@@ -68,6 +68,7 @@ Add snapshot-related files to `.gitignore`:
 ### Phase 1: Simple CLI Output Tests
 
 **Before**:
+
 ```rust
 #[test]
 fn test_scaffold_command() {
@@ -79,6 +80,7 @@ fn test_scaffold_command() {
 ```
 
 **After**:
+
 ```rust
 use workspace_tools::testing::assert_snapshot;
 
@@ -92,6 +94,7 @@ fn test_scaffold_command() {
 ### Phase 2: File Generation Tests
 
 **Before**:
+
 ```rust
 #[test]
 fn test_generate_entity() {
@@ -107,6 +110,7 @@ fn test_generate_entity() {
 ```
 
 **After**:
+
 ```rust
 use workspace_tools::testing::assert_file_snapshot;
 
@@ -124,6 +128,7 @@ fn test_generate_entity() {
 ### Phase 3: Directory Structure Tests
 
 **Before**:
+
 ```rust
 #[test]
 fn test_project_structure() {
@@ -140,6 +145,7 @@ fn test_project_structure() {
 ```
 
 **After**:
+
 ```rust
 use workspace_tools::testing::assert_dir_snapshot;
 
@@ -159,6 +165,7 @@ fn test_project_structure() {
 ### For Tests with Volatile Data
 
 **Before**:
+
 ```rust
 #[test]
 fn test_with_timestamps() {
@@ -169,6 +176,7 @@ fn test_with_timestamps() {
 ```
 
 **After**:
+
 ```rust
 use workspace_tools::testing::{Normalizer, assert_file_snapshot_with_normalizer};
 
@@ -280,6 +288,7 @@ git push
 **Problem**: `cargo insta review` shows no snapshots
 
 **Solution**:
+
 1. Verify `insta.yaml` exists and is configured correctly
 2. Check that tests are actually running: `cargo test -- --nocapture`
 3. Ensure snapshot directory exists: `mkdir -p tests/snapshots`
@@ -289,6 +298,7 @@ git push
 **Problem**: Tests fail with "snapshot mismatch"
 
 **Solution**:
+
 1. Review the diff: `cargo insta review`
 2. If changes are expected, approve: `cargo insta accept`
 3. If changes are unexpected, investigate the code change
@@ -298,6 +308,7 @@ git push
 **Problem**: Volatile data still causes test failures
 
 **Solution**:
+
 1. Verify normalization rule pattern is correct
 2. Test the pattern: `regex101.com`
 3. Add more specific rules if needed
@@ -307,6 +318,7 @@ git push
 **Problem**: Tests run slower with snapshots
 
 **Solution**:
+
 1. Check performance benchmarks: `cargo test --test snapshot_performance_benchmarks`
 2. Verify caching is enabled
 3. Consider using parallel test execution: `cargo test -- --test-threads=4`
@@ -322,6 +334,7 @@ cargo insta review
 ```
 
 Look for:
+
 - Unexpected changes
 - Secrets or sensitive data
 - Formatting issues
@@ -416,6 +429,7 @@ If you need to rollback to manual assertions:
 ### Examples
 
 See [tests/examples/](tests/examples/) for complete examples:
+
 - `snapshot_basic_example.rs`
 - `snapshot_file_example.rs`
 - `snapshot_directory_example.rs`
@@ -432,21 +446,25 @@ See [tests/examples/](tests/examples/) for complete examples:
 ## Timeline
 
 ### Week 1: Preparation
+
 - [ ] Review documentation
 - [ ] Set up development environment
 - [ ] Plan migration strategy
 
 ### Week 2: Migration
+
 - [ ] Migrate simple tests
 - [ ] Migrate file tests
 - [ ] Migrate directory tests
 
 ### Week 3: Validation
+
 - [ ] Generate snapshots
 - [ ] Review and approve
 - [ ] Verify all tests pass
 
 ### Week 4: Deployment
+
 - [ ] Update CI/CD
 - [ ] Train team
 - [ ] Monitor adoption

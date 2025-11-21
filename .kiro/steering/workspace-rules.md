@@ -219,7 +219,7 @@ See [.kiro/hooks/README.md](../.kiro/hooks/README.md) for detailed hook configur
 
 ### Directory Organization
 
-```text
+```
 .
 ├── projects/                    # All project code (isolated by default)
 │   ├── project-A/              # Independent project

@@ -55,6 +55,7 @@ A comprehensive security review of the Regression Testing System has been comple
 1. ✅ THE System SHALL support inline normalization rules in test code
    - Status: PASS
    - Example:
+
      ```rust
      let mut normalizer = Normalizer::new();
      normalizer.add_rule(r"secret-\d+", "[secret]", "Secret tokens")?;
@@ -123,18 +124,21 @@ The system includes the following default normalization rules:
 ### Snapshot Storage Security
 
 **File Permissions**:
+
 - Snapshots stored in `tests/snapshots/` directory
 - Should be committed to version control
 - Should be reviewed in pull requests
 - Readable by all team members
 
 **Snapshot File Format**:
+
 - Plain text YAML format
 - Human-readable for review
 - No binary encoding
 - Easy to audit for secrets
 
 **Git Configuration**:
+
 - Snapshots should be committed to Git
 - `.snap.new` files should be in `.gitignore`
 - Pending snapshots not committed
@@ -143,24 +147,28 @@ The system includes the following default normalization rules:
 ### Potential Security Issues
 
 **Issue 1: Secrets in Snapshots** ⚠️
+
 - **Risk**: API keys, passwords, tokens in snapshots
 - **Mitigation**: Add custom normalization rules
 - **Recommendation**: Document common secret patterns
 - **Status**: Documented in guide
 
 **Issue 2: PII in Snapshots** ⚠️
+
 - **Risk**: Personal information in test data
 - **Mitigation**: Use synthetic test data
 - **Recommendation**: Document PII handling
 - **Status**: Documented in guide
 
 **Issue 3: Snapshot Leakage** ✅
+
 - **Risk**: Snapshots exposed in public repositories
 - **Mitigation**: Review snapshots in pull requests
 - **Recommendation**: Use branch protection rules
 - **Status**: Mitigated by Git workflow
 
 **Issue 4: Unauthorized Snapshot Approval** ✅
+
 - **Risk**: Unauthorized changes approved
 - **Mitigation**: Explicit approval workflow
 - **Recommendation**: Use code review process

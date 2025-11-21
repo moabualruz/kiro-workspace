@@ -9,15 +9,19 @@ This guide explains how to work with standards exceptions as a developer. When y
 ### Good Reasons to Request an Exception
 
 ✓ **External Constraints**: The violation is due to third-party systems or external dependencies
+
 - Example: A third-party API uses snake_case naming, so your integration code must match
 
 ✓ **Legacy Code**: The violation is in legacy code that cannot be refactored
+
 - Example: An old module that's scheduled for deprecation
 
 ✓ **Temporary Workaround**: The violation is a temporary workaround during a migration
+
 - Example: Using deprecated APIs during a framework upgrade
 
 ✓ **Business Requirements**: The violation is required by business logic
+
 - Example: A specific naming convention required by a partner integration
 
 ### Bad Reasons to Request an Exception
@@ -38,6 +42,7 @@ When requesting an exception, you must specify its scope. The scope determines w
 **Use when**: The violation applies to only one file
 
 **Example**:
+
 ```
 Standard: naming-conventions
 Violation: Variable uses snake_case instead of camelCase
@@ -48,6 +53,7 @@ Scope: Single File
 **Effect**: The exception only applies to `src/legacy/old-api-handler.ts`. Other files must still comply with the standard.
 
 **When to use**:
+
 - Legacy files that cannot be refactored
 - Files with external dependencies
 - Files that are scheduled for deprecation
@@ -57,6 +63,7 @@ Scope: Single File
 **Use when**: The violation applies to an entire project
 
 **Example**:
+
 ```
 Standard: naming-conventions
 Violation: Project uses snake_case for API responses
@@ -67,6 +74,7 @@ Scope: Project
 **Effect**: The exception applies to all files in the `integrations/payment-gateway` project.
 
 **When to use**:
+
 - Third-party integrations with different conventions
 - Separate projects with different standards
 - Temporary projects during migration
@@ -76,6 +84,7 @@ Scope: Project
 **Use when**: The violation applies across the entire workspace
 
 **Example**:
+
 ```
 Standard: error-handling
 Violation: Using old error handling pattern
@@ -86,6 +95,7 @@ Duration: Time-Limited (expires 2025-06-30)
 **Effect**: The exception applies to all files in all projects.
 
 **When to use**:
+
 - Temporary exceptions during major refactoring
 - Workspace-wide migrations
 - Temporary workarounds affecting all projects
@@ -101,6 +111,7 @@ When requesting an exception, you must specify its duration. The duration determ
 **Use when**: The exception should remain indefinitely
 
 **Example**:
+
 ```
 Standard: naming-conventions
 Violation: Legacy API requires snake_case
@@ -110,6 +121,7 @@ Duration: Permanent
 **Effect**: The exception never expires and remains active indefinitely.
 
 **When to use**:
+
 - Legacy systems that will never be refactored
 - External integrations with fixed conventions
 - Permanent workarounds
@@ -121,6 +133,7 @@ Duration: Permanent
 **Use when**: The exception should expire after a specific date
 
 **Example**:
+
 ```
 Standard: error-handling
 Violation: Using old error handling during migration
@@ -131,6 +144,7 @@ Expires: 2025-06-30
 **Effect**: The exception automatically expires on the specified date. After expiration, violations are blocked again.
 
 **When to use**:
+
 - Temporary workarounds during migration
 - Temporary exceptions during refactoring
 - Exceptions with a known end date
@@ -397,6 +411,7 @@ wst exception renew \
 **Situation**: You're integrating with a legacy system that uses snake_case naming.
 
 **Solution**:
+
 ```bash
 wst exception request \
   --standard naming-conventions \
@@ -413,6 +428,7 @@ wst exception request \
 **Situation**: You're migrating from old error handling to new error handling, and need a temporary workaround.
 
 **Solution**:
+
 ```bash
 wst exception request \
   --standard error-handling \
@@ -430,6 +446,7 @@ wst exception request \
 **Situation**: You have deprecated code that will be removed soon, but it still has violations.
 
 **Solution**:
+
 ```bash
 wst exception request \
   --standard documentation \
@@ -447,6 +464,7 @@ wst exception request \
 **Situation**: You're integrating with a third-party library that doesn't follow your standards.
 
 **Solution**:
+
 ```bash
 wst exception request \
   --standard code-complexity \
@@ -508,4 +526,3 @@ If you can't find your request:
 ---
 
 **Last Updated**: November 20, 2025
-

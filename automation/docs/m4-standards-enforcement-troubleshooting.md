@@ -21,11 +21,13 @@ This guide provides solutions for common issues encountered when using the Stand
 ### Issue: Standards Configuration File Not Found
 
 **Error Message**:
+
 ```
 Configuration error: Standards configuration file not found at .kiro/standards.yaml
 ```
 
 **Root Causes**:
+
 - Configuration file doesn't exist
 - Incorrect file path
 - File permissions issue
@@ -34,11 +36,13 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
 **Resolution Steps**:
 
 1. **Verify file exists**:
+
    ```bash
    ls -la .kiro/standards.yaml
    ```
 
 2. **Check file path**:
+
    ```bash
    # Verify you're in the workspace root
    pwd
@@ -48,6 +52,7 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
    ```
 
 3. **Create configuration file if missing**:
+
    ```bash
    mkdir -p .kiro
    cat > .kiro/standards.yaml << 'EOF'
@@ -73,12 +78,14 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
    ```
 
 4. **Check file permissions**:
+
    ```bash
    # Ensure file is readable
    chmod 644 .kiro/standards.yaml
    ```
 
 5. **Verify configuration path**:
+
    ```bash
    # Set explicit path if needed
    export STANDARDS_CONFIG_PATH=/path/to/.kiro/standards.yaml
@@ -89,11 +96,13 @@ Configuration error: Standards configuration file not found at .kiro/standards.y
 ### Issue: Invalid YAML Syntax in Configuration
 
 **Error Message**:
+
 ```
 Configuration error: Failed to parse standards configuration: invalid YAML syntax at line 5
 ```
 
 **Root Causes**:
+
 - Incorrect indentation
 - Missing colons or quotes
 - Invalid YAML structure
@@ -102,6 +111,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
 **Resolution Steps**:
 
 1. **Validate YAML syntax**:
+
    ```bash
    # Using yamllint (if installed)
    yamllint .kiro/standards.yaml
@@ -111,6 +121,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
    ```
 
 2. **Check indentation**:
+
    ```yaml
    # ❌ Wrong - inconsistent indentation
    standards:
@@ -126,6 +137,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
    ```
 
 3. **Verify required fields**:
+
    ```yaml
    # Each standard must have these fields
    standards:
@@ -145,6 +157,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
    ```
 
 4. **Check for special characters**:
+
    ```yaml
    # ❌ Wrong - unquoted special characters
    message: Variables must use camelCase & follow conventions
@@ -154,6 +167,7 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
    ```
 
 5. **Validate configuration**:
+
    ```bash
    wst standards validate .kiro/standards.yaml
    ```
@@ -163,11 +177,13 @@ Configuration error: Failed to parse standards configuration: invalid YAML synta
 ### Issue: Unknown Standard ID or Rule Type
 
 **Error Message**:
+
 ```
 Configuration error: Unknown rule type 'invalid_type' in standard 'naming-conventions'
 ```
 
 **Root Causes**:
+
 - Typo in rule type
 - Unsupported rule type
 - Incorrect field name
@@ -175,6 +191,7 @@ Configuration error: Unknown rule type 'invalid_type' in standard 'naming-conven
 **Resolution Steps**:
 
 1. **Check supported rule types**:
+
    ```
    Supported rule types:
    - pattern          (regex pattern matching)
@@ -185,6 +202,7 @@ Configuration error: Unknown rule type 'invalid_type' in standard 'naming-conven
    ```
 
 2. **Verify rule type spelling**:
+
    ```yaml
    # ❌ Wrong
    rules:
@@ -198,6 +216,7 @@ Configuration error: Unknown rule type 'invalid_type' in standard 'naming-conven
    ```
 
 3. **Check applies_to values**:
+
    ```
    Supported applies_to values:
    - variable, function, method, class, interface, type
@@ -211,11 +230,13 @@ Configuration error: Unknown rule type 'invalid_type' in standard 'naming-conven
 ### Issue: Standards Not Reloading After Configuration Change
 
 **Error Message**:
+
 ```
 Standards not updated after configuration file change
 ```
 
 **Root Causes**:
+
 - Hot-reload disabled
 - File watcher not working
 - Configuration not saved properly
@@ -224,6 +245,7 @@ Standards not updated after configuration file change
 **Resolution Steps**:
 
 1. **Verify hot-reload is enabled**:
+
    ```rust
    let config = StandardsEngineConfig {
        enable_hot_reload: true,  // Must be true
@@ -233,6 +255,7 @@ Standards not updated after configuration file change
    ```
 
 2. **Check file watcher**:
+
    ```bash
    # Verify file is being watched
    # Check system file descriptor limits
@@ -243,18 +266,21 @@ Standards not updated after configuration file change
    ```
 
 3. **Manually reload standards**:
+
    ```rust
    // Force reload
    engine.reload_standards().await?;
    ```
 
 4. **Clear cache**:
+
    ```bash
    # Remove cache directory
    rm -rf .kiro/.standards-cache
    ```
 
 5. **Verify file was saved**:
+
    ```bash
    # Check file modification time
    stat .kiro/standards.yaml
@@ -270,11 +296,13 @@ Standards not updated after configuration file change
 ### Issue: Code Validation Takes Too Long
 
 **Error Message**:
+
 ```
 Validation timeout: Code validation exceeded 30 seconds
 ```
 
 **Root Causes**:
+
 - Complex regex patterns
 - Large code files
 - Too many standards
@@ -283,6 +311,7 @@ Validation timeout: Code validation exceeded 30 seconds
 **Resolution Steps**:
 
 1. **Simplify regex patterns**:
+
    ```yaml
    # ❌ Complex pattern
    pattern: "^(?!.*(?:_|[A-Z])){1}[a-z][a-z0-9]*(?:(?:_|[A-Z])[a-z0-9]*)*$"
@@ -292,6 +321,7 @@ Validation timeout: Code validation exceeded 30 seconds
    ```
 
 2. **Disable unnecessary standards**:
+
    ```yaml
    standards:
      - id: naming-conventions
@@ -301,6 +331,7 @@ Validation timeout: Code validation exceeded 30 seconds
    ```
 
 3. **Increase validation timeout**:
+
    ```rust
    let config = StandardsEngineConfig {
        validation_timeout: Duration::from_secs(60),
@@ -309,6 +340,7 @@ Validation timeout: Code validation exceeded 30 seconds
    ```
 
 4. **Enable caching**:
+
    ```rust
    let config = StandardsEngineConfig {
        enable_caching: true,
@@ -318,6 +350,7 @@ Validation timeout: Code validation exceeded 30 seconds
    ```
 
 5. **Split large files**:
+
    ```bash
    # Validate smaller files separately
    wst standards validate --file src/services/user.service.ts
@@ -328,11 +361,13 @@ Validation timeout: Code validation exceeded 30 seconds
 ### Issue: False Positive Violations
 
 **Error Message**:
+
 ```
 Violation detected but code appears correct
 ```
 
 **Root Causes**:
+
 - Overly broad regex pattern
 - Pattern matches unintended code
 - Rule applies to wrong code elements
@@ -341,6 +376,7 @@ Violation detected but code appears correct
 **Resolution Steps**:
 
 1. **Review pattern specificity**:
+
    ```yaml
    # ❌ Too broad - matches too much
    pattern: "^[a-z].*$"
@@ -350,6 +386,7 @@ Violation detected but code appears correct
    ```
 
 2. **Check applies_to restrictions**:
+
    ```yaml
    # ❌ Applies to everything
    rules:
@@ -370,12 +407,14 @@ Violation detected but code appears correct
    ```
 
 3. **Test pattern before deployment**:
+
    ```bash
    # Test regex pattern
    echo "myVariable" | grep -E "^[a-z][a-zA-Z0-9]*$"
    ```
 
 4. **Add exclusions**:
+
    ```yaml
    rules:
      - id: camel-case
@@ -392,11 +431,13 @@ Violation detected but code appears correct
 ### Issue: Violations Not Detected
 
 **Error Message**:
+
 ```
 Expected violation not detected in code
 ```
 
 **Root Causes**:
+
 - Pattern doesn't match code
 - Standard is disabled
 - Rule doesn't apply to code element
@@ -405,12 +446,14 @@ Expected violation not detected in code
 **Resolution Steps**:
 
 1. **Verify standard is enabled**:
+
    ```bash
    wst standards list
    # Check if standard shows as "enabled"
    ```
 
 2. **Test pattern manually**:
+
    ```bash
    # Test regex pattern
    echo "createUser" | grep -E "^[a-z][a-zA-Z0-9]*$"
@@ -419,6 +462,7 @@ Expected violation not detected in code
    ```
 
 3. **Check applies_to**:
+
    ```yaml
    # Verify rule applies to the code element type
    rules:
@@ -430,11 +474,13 @@ Expected violation not detected in code
    ```
 
 4. **Enable debug logging**:
+
    ```bash
    RUST_LOG=debug wst standards validate src/main.ts
    ```
 
 5. **Validate configuration**:
+
    ```bash
    wst standards validate --verbose .kiro/standards.yaml
    ```
@@ -446,11 +492,13 @@ Expected violation not detected in code
 ### Issue: Generation Blocked Unexpectedly
 
 **Error Message**:
+
 ```
 Standards Enforcement Failed: Critical violations detected
 ```
 
 **Root Causes**:
+
 - Enforcement policy set to block
 - Critical violations detected
 - Standard severity too high
@@ -459,6 +507,7 @@ Standards Enforcement Failed: Critical violations detected
 **Resolution Steps**:
 
 1. **Check enforcement policy**:
+
    ```yaml
    enforcement:
      critical_violations: block  # This blocks generation
@@ -466,12 +515,14 @@ Standards Enforcement Failed: Critical violations detected
    ```
 
 2. **Review violations**:
+
    ```bash
    # Get detailed violation information
    wst standards validate --verbose src/main.ts
    ```
 
 3. **Adjust enforcement policy**:
+
    ```yaml
    # Option 1: Change to warn instead of block
    enforcement:
@@ -484,6 +535,7 @@ Standards Enforcement Failed: Critical violations detected
    ```
 
 4. **Disable specific standard**:
+
    ```yaml
    standards:
      - id: naming-conventions
@@ -491,6 +543,7 @@ Standards Enforcement Failed: Critical violations detected
    ```
 
 5. **Override enforcement for specific file**:
+
    ```bash
    # Generate with override
    wst generate --skip-standards src/main.ts
@@ -501,11 +554,13 @@ Standards Enforcement Failed: Critical violations detected
 ### Issue: Auto-Fix Not Working
 
 **Error Message**:
+
 ```
 Auto-fix enabled but violations not corrected
 ```
 
 **Root Causes**:
+
 - Auto-fix disabled in configuration
 - Standard not in auto_fix_standards list
 - Auto-fix not supported for this violation type
@@ -514,6 +569,7 @@ Auto-fix enabled but violations not corrected
 **Resolution Steps**:
 
 1. **Verify auto-fix is enabled**:
+
    ```yaml
    enforcement:
      auto_fix_enabled: true
@@ -523,6 +579,7 @@ Auto-fix enabled but violations not corrected
    ```
 
 2. **Check if standard supports auto-fix**:
+
    ```
    Standards that support auto-fix:
    - formatting (line length, indentation, whitespace)
@@ -534,6 +591,7 @@ Auto-fix enabled but violations not corrected
    ```
 
 3. **Enable auto-fix for specific standard**:
+
    ```yaml
    enforcement:
      auto_fix_enabled: true
@@ -543,12 +601,14 @@ Auto-fix enabled but violations not corrected
    ```
 
 4. **Check file permissions**:
+
    ```bash
    # Ensure file is writable
    chmod 644 src/main.ts
    ```
 
 5. **Review auto-fixed code**:
+
    ```bash
    # Check what was changed
    git diff src/main.ts
@@ -561,11 +621,13 @@ Auto-fix enabled but violations not corrected
 ### Issue: High Memory Usage
 
 **Error Message**:
+
 ```
 Memory usage exceeds threshold: 500MB
 ```
 
 **Root Causes**:
+
 - Large cache size
 - Too many standards
 - Large code files
@@ -574,6 +636,7 @@ Memory usage exceeds threshold: 500MB
 **Resolution Steps**:
 
 1. **Reduce cache size**:
+
    ```rust
    let config = StandardsEngineConfig {
        cache_size: 100,  // Reduced from 1000
@@ -582,6 +645,7 @@ Memory usage exceeds threshold: 500MB
    ```
 
 2. **Disable caching**:
+
    ```rust
    let config = StandardsEngineConfig {
        enable_caching: false,
@@ -590,6 +654,7 @@ Memory usage exceeds threshold: 500MB
    ```
 
 3. **Disable unnecessary standards**:
+
    ```yaml
    standards:
      - id: naming-conventions
@@ -599,6 +664,7 @@ Memory usage exceeds threshold: 500MB
    ```
 
 4. **Monitor memory usage**:
+
    ```bash
    # Monitor memory in real-time
    watch -n 1 'ps aux | grep wst'
@@ -609,11 +675,13 @@ Memory usage exceeds threshold: 500MB
 ### Issue: Slow Audit Log Queries
 
 **Error Message**:
+
 ```
 Audit log query timeout: Query exceeded 30 seconds
 ```
 
 **Root Causes**:
+
 - Large audit log files
 - Inefficient query
 - Missing indexes
@@ -622,12 +690,14 @@ Audit log query timeout: Query exceeded 30 seconds
 **Resolution Steps**:
 
 1. **Archive old audit logs**:
+
    ```bash
    # Archive logs older than 90 days
    find .kiro/audit-logs -mtime +90 -exec gzip {} \;
    ```
 
 2. **Reduce query scope**:
+
    ```rust
    // Instead of querying all logs
    let logs = auditor.query_by_standard(
@@ -637,6 +707,7 @@ Audit log query timeout: Query exceeded 30 seconds
    ```
 
 3. **Enable audit log indexing**:
+
    ```rust
    let config = StandardsEngineConfig {
        enable_audit_indexing: true,
@@ -645,6 +716,7 @@ Audit log query timeout: Query exceeded 30 seconds
    ```
 
 4. **Export and analyze separately**:
+
    ```bash
    # Export logs to JSON for analysis
    wst standards audit export --format json --output audit-logs.json
@@ -657,11 +729,13 @@ Audit log query timeout: Query exceeded 30 seconds
 ### Issue: Audit Logs Not Being Created
 
 **Error Message**:
+
 ```
 Audit logging failed: Cannot write to audit log directory
 ```
 
 **Root Causes**:
+
 - Audit logging disabled
 - Directory doesn't exist
 - Permission denied
@@ -670,6 +744,7 @@ Audit logging failed: Cannot write to audit log directory
 **Resolution Steps**:
 
 1. **Verify audit logging is enabled**:
+
    ```rust
    let config = StandardsEngineConfig {
        enable_audit_logging: true,
@@ -678,12 +753,14 @@ Audit logging failed: Cannot write to audit log directory
    ```
 
 2. **Create audit log directory**:
+
    ```bash
    mkdir -p .kiro/audit-logs
    chmod 755 .kiro/audit-logs
    ```
 
 3. **Check permissions**:
+
    ```bash
    # Verify directory is writable
    touch .kiro/audit-logs/test.txt
@@ -691,6 +768,7 @@ Audit logging failed: Cannot write to audit log directory
    ```
 
 4. **Check disk space**:
+
    ```bash
    # Check available disk space
    df -h
@@ -700,6 +778,7 @@ Audit logging failed: Cannot write to audit log directory
    ```
 
 5. **Check audit log path**:
+
    ```rust
    let config = StandardsEngineConfig {
        audit_log_path: PathBuf::from(".kiro/audit-logs"),
@@ -712,11 +791,13 @@ Audit logging failed: Cannot write to audit log directory
 ### Issue: Audit Log Corruption
 
 **Error Message**:
+
 ```
 Audit log corruption detected: Invalid JSON format
 ```
 
 **Root Causes**:
+
 - Incomplete write
 - Concurrent access
 - File system error
@@ -725,12 +806,14 @@ Audit log corruption detected: Invalid JSON format
 **Resolution Steps**:
 
 1. **Verify audit log integrity**:
+
    ```bash
    # Check JSON validity
    jq . .kiro/audit-logs/*.json > /dev/null
    ```
 
 2. **Repair corrupted logs**:
+
    ```bash
    # Backup corrupted logs
    cp .kiro/audit-logs .kiro/audit-logs.backup
@@ -740,6 +823,7 @@ Audit log corruption detected: Invalid JSON format
    ```
 
 3. **Enable audit log verification**:
+
    ```rust
    let config = StandardsEngineConfig {
        verify_audit_integrity: true,
@@ -748,6 +832,7 @@ Audit log corruption detected: Invalid JSON format
    ```
 
 4. **Rebuild audit logs**:
+
    ```bash
    # Regenerate audit logs from enforcement history
    wst standards audit rebuild
@@ -908,16 +993,19 @@ wst standards test-pattern "^[a-z][a-zA-Z0-9]*$" "myVariable"
 If you encounter issues not covered in this guide:
 
 1. **Check the logs**:
+
    ```bash
    tail -f .kiro/audit-logs/*.json
    ```
 
 2. **Enable debug logging**:
+
    ```bash
    RUST_LOG=debug wst standards validate --verbose
    ```
 
 3. **Validate configuration**:
+
    ```bash
    wst standards validate --verbose .kiro/standards.yaml
    ```

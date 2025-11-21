@@ -402,6 +402,7 @@ grep -r "Project scaffolded" tests/snapshots/
 **Solution**:
 
 1. Use pattern filtering to review specific tests:
+
    ```bash
    cargo insta review --test-name "scaffold*"
    ```
@@ -412,6 +413,7 @@ grep -r "Project scaffolded" tests/snapshots/
    - Review remaining snapshots
 
 3. Use batch operations if you're confident:
+
    ```bash
    cargo insta accept --test-name "scaffold*"
    ```
@@ -572,7 +574,7 @@ fn test_with_settings() {
 - **Snapshot Testing Guide**: See `snapshot-testing-guide.md`
 - **Normalization Guide**: See `snapshot-normalization-guide.md`
 - **Migration Guide**: See `snapshot-migration-guide.md`
-- **insta Documentation**: https://insta.rs/
+- **insta Documentation**: <https://insta.rs/>
 
 ## Summary
 

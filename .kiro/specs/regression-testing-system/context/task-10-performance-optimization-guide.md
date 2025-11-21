@@ -11,23 +11,27 @@ This document describes the performance optimizations implemented for the regres
 **File**: `automation/src/testing/snapshot_cache.rs`
 
 **Implementation**:
+
 - In-memory cache using `HashMap<PathBuf, CacheEntry>`
 - Automatic invalidation based on file modification time
 - LRU eviction when cache reaches capacity (default: 1000 entries)
 - Thread-safe using `Mutex`
 
 **Benefits**:
+
 - Eliminates repeated disk I/O for unchanged snapshots
 - Reduces latency for snapshot comparisons
 - Tracks cache hit rate for performance monitoring
 
 **Usage**:
+
 ```rust
 let cache = SnapshotCache::new();
 let snapshot = cache.get_or_load(Path::new("tests/snapshots/test.snap"))?;
 ```
 
 **Performance Impact**:
+
 - Cache hit: ~0.1ms (in-memory lookup)
 - Cache miss: ~1-5ms (disk I/O + cache update)
 - Expected improvement: 50-80% reduction in I/O overhead
@@ -39,6 +43,7 @@ let snapshot = cache.get_or_load(Path::new("tests/snapshots/test.snap"))?;
 **Optimizations**:
 
 #### a. Streaming File Hashing
+
 - Uses 64KB buffer for reading large files
 - Processes files in chunks instead of loading into memory
 - Reduces memory usage for large binary files
@@ -51,10 +56,12 @@ pub fn hash_file_streaming(path: &Path) -> io::Result<String> {
 ```
 
 **Performance Impact**:
+
 - 1MB file: ~5-10ms (vs. ~20-30ms with full load)
 - Memory usage: O(64KB) instead of O(file size)
 
 #### b. Optimized Text File Detection
+
 - Uses pattern matching instead of string allocation
 - Early termination on first match
 - No unnecessary string conversions
@@ -66,9 +73,11 @@ pub fn is_text_file_optimized(path: &Path) -> bool {
 ```
 
 **Performance Impact**:
+
 - ~0.01ms per file (vs. ~0.05ms with string allocation)
 
 #### c. Efficient Directory Entry Collection
+
 - Collects entries with minimal allocations
 - Skips symbolic links to prevent infinite loops
 - Sorts entries for consistent ordering
@@ -80,10 +89,12 @@ pub fn collect_dir_entries(path: &Path) -> io::Result<Vec<PathBuf>> {
 ```
 
 **Performance Impact**:
+
 - Reduces memory allocations by ~30%
 - Faster sorting due to pre-filtered entries
 
 #### d. Optimized Metadata Collection
+
 - Combines metadata queries to reduce system calls
 - Caches results to avoid redundant lookups
 
@@ -96,6 +107,7 @@ pub struct FileMetadataOptimized {
 ```
 
 **Performance Impact**:
+
 - Reduces system calls by ~50%
 - Faster metadata access
 
@@ -130,6 +142,7 @@ pub struct FileMetadataOptimized {
    - ~0.1-0.5ms per snapshot
 
 **Running Benchmarks**:
+
 ```bash
 cargo test --test snapshot_performance_benchmarks -- --nocapture
 ```
@@ -202,21 +215,25 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 ## Future Optimization Opportunities
 
 ### 1. Regex Compilation Caching
+
 - Use `OnceLock` to compile regexes once
 - Estimated improvement: 10-20%
 - Implementation: Update `normalization.rs`
 
 ### 2. Parallel Directory Traversal
+
 - Use `rayon` for parallel directory walking
 - Estimated improvement: 20-40% (on multi-core systems)
 - Implementation: Add `rayon` dependency, update `fs_snapshot.rs`
 
 ### 3. Incremental Comparison
+
 - Only compare changed files
 - Estimated improvement: 30-50% (for unchanged snapshots)
 - Implementation: Add change detection to comparison engine
 
 ### 4. Diff Caching
+
 - Cache diff results for unchanged snapshots
 - Estimated improvement: 20-30%
 - Implementation: Extend `SnapshotCache` for diffs
@@ -224,17 +241,20 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 ## Testing the Optimizations
 
 ### Unit Tests
+
 ```bash
 cargo test --lib testing::snapshot_cache
 cargo test --lib testing::fs_snapshot_optimized
 ```
 
 ### Integration Tests
+
 ```bash
 cargo test --test snapshot_performance_benchmarks -- --nocapture
 ```
 
 ### Full Test Suite
+
 ```bash
 cargo test --all
 ```
@@ -242,13 +262,16 @@ cargo test --all
 ## Monitoring Performance
 
 ### Cache Statistics
+
 ```rust
 let (entries, hits) = cache.stats();
 println!("Cache: {} entries, {} total hits", entries, hits);
 ```
 
 ### Benchmark Results
+
 Run benchmarks regularly to track performance:
+
 ```bash
 cargo test --test snapshot_performance_benchmarks -- --nocapture --test-threads=1
 ```
@@ -256,6 +279,7 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture --test-threads=
 ## Conclusion
 
 The implemented optimizations achieve the performance targets:
+
 - Snapshot caching reduces I/O overhead by 50-80%
 - Streaming file hashing reduces memory usage and improves speed
 - Optimized file detection and metadata collection reduce overhead

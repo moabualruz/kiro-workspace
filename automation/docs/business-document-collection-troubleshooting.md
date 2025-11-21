@@ -23,6 +23,7 @@
 **Solutions**:
 
 1. **Check File Size**
+
    ```bash
    # On Windows
    dir filename.pdf
@@ -49,6 +50,7 @@
    - Compressed archive
 
 **Prevention**:
+
 - Keep documents focused
 - Remove unnecessary content
 - Use efficient formats
@@ -61,6 +63,7 @@
 **Cause**: File format not in supported list
 
 **Supported Formats**:
+
 - Documents: PDF, Markdown (.md), JSON, YAML
 - Images: PNG, SVG
 - Text: Plain text (.txt)
@@ -85,12 +88,14 @@
    - PDF for formal documents
 
 **Conversion Tools**:
+
 - Pandoc: Convert between document formats
 - ImageMagick: Convert image formats
 - Online converters: CloudConvert, Zamzar
 - Office tools: Export to PDF
 
 **Prevention**:
+
 - Use supported formats from start
 - Save in correct format
 - Verify format before upload
@@ -123,6 +128,7 @@
    - Recreate if corrupted
 
 **Prevention**:
+
 - Verify content before upload
 - Save file properly
 - Check file size
@@ -155,12 +161,14 @@
    - Test before upload
 
 **Validation Tools**:
+
 - JSON: jsonlint.com, jshint.com
 - YAML: yamllint.com
 - Markdown: markdownlint.com
 - XML: xmlvalidation.com
 
 **Prevention**:
+
 - Validate before upload
 - Use proper editors
 - Check syntax
@@ -199,6 +207,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Use stable connection
 - Keep files reasonably sized
 - Upload during off-peak hours
@@ -211,6 +220,7 @@
 **Problem**: Uploaded document doesn't appear in list
 
 **Causes**:
+
 - Upload not completed
 - Wrong project selected
 - Document filtered out
@@ -243,6 +253,7 @@
    - Try uploading again
 
 **Prevention**:
+
 - Wait for upload confirmation
 - Verify success message
 - Check correct project
@@ -253,6 +264,7 @@
 **Problem**: Document uploaded but not included in generation
 
 **Causes**:
+
 - Document format issue
 - Document content invalid
 - Generation context error
@@ -285,6 +297,7 @@
    - Try generation again
 
 **Prevention**:
+
 - Validate format before upload
 - Check document content
 - Review generation report
@@ -295,6 +308,7 @@
 **Problem**: Cannot view or download document
 
 **Causes**:
+
 - Permission issue
 - Document deleted
 - Storage error
@@ -327,6 +341,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Verify permissions
 - Check document exists
 - Use supported browser
@@ -337,6 +352,7 @@
 **Problem**: Cannot delete document
 
 **Causes**:
+
 - Permission issue
 - Document in use
 - System error
@@ -369,6 +385,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Verify permissions before attempting
 - Check document status
 - Use correct procedure
@@ -381,6 +398,7 @@
 **Problem**: Generation uses fallback context instead of documents
 
 **Causes**:
+
 - No documents uploaded
 - Documents not accessible
 - Document retrieval error
@@ -413,6 +431,7 @@
    - Check report
 
 **Prevention**:
+
 - Upload documents before generation
 - Verify document format
 - Check document content
@@ -423,6 +442,7 @@
 **Problem**: Generation context quality is poor
 
 **Causes**:
+
 - Few documents uploaded
 - Documents not relevant
 - Documents incomplete
@@ -455,6 +475,7 @@
    - Check report
 
 **Prevention**:
+
 - Upload comprehensive documents
 - Ensure document quality
 - Keep documents current
@@ -465,6 +486,7 @@
 **Problem**: Code generation fails
 
 **Causes**:
+
 - Document retrieval error
 - Document processing error
 - Generation system error
@@ -497,6 +519,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Verify documents before generation
 - Check document format
 - Review generation report
@@ -509,6 +532,7 @@
 **Problem**: Document upload is slow
 
 **Causes**:
+
 - Large file size
 - Slow internet connection
 - Server load
@@ -541,6 +565,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Keep files reasonably sized
 - Use stable connection
 - Upload during off-peak hours
@@ -551,6 +576,7 @@
 **Problem**: Document retrieval is slow
 
 **Causes**:
+
 - Large file size
 - Slow internet connection
 - Server load
@@ -583,6 +609,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Keep files reasonably sized
 - Use stable connection
 - Access during off-peak hours
@@ -595,6 +622,7 @@
 **Problem**: Cannot view audit trail
 
 **Causes**:
+
 - Permission issue
 - Audit trail not available
 - Access control issue
@@ -627,6 +655,7 @@
    - Request assistance
 
 **Prevention**:
+
 - Verify permissions
 - Check audit trail regularly
 - Use correct procedure
@@ -637,6 +666,7 @@
 **Problem**: Audit log shows unexpected entries
 
 **Causes**:
+
 - Multiple users accessing
 - Automated operations
 - System operations
@@ -663,6 +693,7 @@
    - Request investigation
 
 **Prevention**:
+
 - Review audit logs regularly
 - Verify operations
 - Document changes
@@ -673,6 +704,7 @@
 ### When to Contact Administrator
 
 Contact administrator if:
+
 - Issue persists after troubleshooting
 - Permission-related issues
 - System errors
@@ -683,6 +715,7 @@ Contact administrator if:
 ### Information to Provide
 
 When contacting administrator, provide:
+
 - Detailed description of issue
 - Steps to reproduce
 - Error messages
@@ -695,6 +728,7 @@ When contacting administrator, provide:
 ### Support Resources
 
 Available resources:
+
 - This troubleshooting guide
 - User guide
 - Upload guide

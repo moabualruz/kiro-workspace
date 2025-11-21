@@ -277,7 +277,7 @@ If asked to implement code or scripts, confirm first and reference relevant rese
 * Do not take any decisions and let me review all have a conversation with me to make decisions from the begining of speccing even
 * below the conversation I had with chat gpt to generate this prompt
 
-```text
+```
 Chat history
 
 You said:
@@ -5946,7 +5946,7 @@ Rules:
 
 Recommended structure:
 
-```text
+```
 <scope-root>/
   rules/
     naming/

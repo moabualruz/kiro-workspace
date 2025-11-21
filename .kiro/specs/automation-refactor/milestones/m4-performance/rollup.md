@@ -14,6 +14,7 @@
 ## Milestone Health: ⏸️ Blocked (waiting for M3)
 
 ## Dependencies
+
 - Upstream: M3 (Deep Redesign)
 - Downstream: M5 (Security Hardening)
 

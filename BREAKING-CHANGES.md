@@ -34,6 +34,7 @@ Release N+2 (MAJOR)   → Breaking change implemented
 When deprecating a component:
 
 1. **Add Deprecation Notice**
+
    ```markdown
    > **⚠️ DEPRECATED**: This component is deprecated as of v1.5.0 and will be removed in v2.0.0.
    > 
@@ -74,6 +75,7 @@ Breaking changes may be implemented immediately (without deprecation period) in 
 ### Category 1: Boilerplate Structure Changes
 
 **Examples**:
+
 - Reorganizing directory structure
 - Renaming modules or packages
 - Changing file organization
@@ -83,6 +85,7 @@ Breaking changes may be implemented immediately (without deprecation period) in 
 **Migration Effort**: Medium (1-4 hours per project)
 
 **Example**:
+
 ```markdown
 ## v2.0.0 - Modular Monolith Structure
 
@@ -90,15 +93,18 @@ Breaking changes may be implemented immediately (without deprecation period) in 
 
 **Old Structure**:
 ```
+
 src/main/kotlin/com/example/
 ├── domain/
 ├── application/
 ├── infrastructure/
 └── interfaces/
+
 ```
 
 **New Structure**:
 ```
+
 modules/
 ├── shared/
 │   └── src/main/kotlin/com/example/shared/
@@ -106,6 +112,7 @@ modules/
 │   └── src/main/kotlin/com/example/identity/
 └── orders/
     └── src/main/kotlin/com/example/orders/
+
 ```
 
 **Migration**: See [MIGRATION.md](./MIGRATION.md#module-reorganization)
@@ -114,6 +121,7 @@ modules/
 ### Category 2: API/Configuration Changes
 
 **Examples**:
+
 - Renamed configuration properties
 - Changed API endpoints
 - Modified function signatures
@@ -123,6 +131,7 @@ modules/
 **Migration Effort**: Low to Medium (30 minutes - 2 hours)
 
 **Example**:
+
 ```markdown
 ## v1.5.0 - Configuration Property Rename
 
@@ -136,6 +145,7 @@ app:
 ```
 
 **New Property**:
+
 ```yaml
 app:
   multi-tenancy:
@@ -146,6 +156,7 @@ app:
 **Removal**: Old property removed in v2.0.0
 
 **Migration**: Update `application.yml` with new property names
+
 ```
 
 ### Category 3: Dependency Version Changes
@@ -178,6 +189,7 @@ app:
 ### Category 4: Behavior Changes
 
 **Examples**:
+
 - Changed default behavior
 - Modified processing logic
 - Altered error handling
@@ -187,6 +199,7 @@ app:
 **Migration Effort**: Low to High (depends on impact)
 
 **Example**:
+
 ```markdown
 ## v1.6.0 - Tenant Context Propagation
 
@@ -263,15 +276,18 @@ app:
 
 ### Before (v1.x)
 ```
+
 src/main/kotlin/com/example/
 ├── domain/
 ├── application/
 ├── infrastructure/
 └── interfaces/
+
 ```
 
 ### After (v2.0)
 ```
+
 modules/
 ├── shared/
 │   └── src/main/kotlin/com/example/shared/
@@ -279,6 +295,7 @@ modules/
 │   └── src/main/kotlin/com/example/identity/
 └── orders/
     └── src/main/kotlin/com/example/orders/
+
 ```
 
 ### Migration Steps
@@ -289,6 +306,7 @@ modules/
 4. Update build configuration
 5. Run tests
 ```
+
 
 ## Versioning for Breaking Changes
 
@@ -315,6 +333,7 @@ If multiple breaking changes are planned:
 **Release Date**: [DATE]
 
 **Breaking Changes**:
+
 1. Module structure reorganization
 2. Spring Boot 3.4 upgrade
 3. Kotlin 2.0 upgrade
@@ -331,6 +350,7 @@ If multiple breaking changes are planned:
 **Release Date**: [DATE]
 
 **Deprecations**:
+
 1. Old module structure (deprecated, will be removed in v2.0.0)
 2. Old configuration properties (deprecated, will be removed in v2.0.0)
 

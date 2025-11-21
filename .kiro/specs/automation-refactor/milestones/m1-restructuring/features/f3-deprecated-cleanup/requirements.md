@@ -1,6 +1,7 @@
 # Requirements: M1.F3 - Deprecated Code Cleanup
 
 ## Parent Requirements
+
 - **Milestone**: M1 (Project Restructuring & Test Extraction)
 - **Feature**: F3 (Deprecated Code Cleanup)
 

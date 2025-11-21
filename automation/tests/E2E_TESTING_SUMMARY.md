@@ -195,6 +195,7 @@ cargo test cli_e2e_
 ## Key Features Tested
 
 ### Command Discovery
+
 - General help display
 - Category-based discovery
 - Command search
@@ -204,6 +205,7 @@ cargo test cli_e2e_
 - Required vs optional distinction
 
 ### Interactive Workflows
+
 - Command invocation
 - Input prompts
 - Input validation
@@ -218,6 +220,7 @@ cargo test cli_e2e_
 - Next steps recommendations
 
 ### Error Handling
+
 - Error detection
 - Error categorization
 - Clear error messages
@@ -229,6 +232,7 @@ cargo test cli_e2e_
 - Multiple retry attempts
 
 ### Shell Completion
+
 - Bash completion setup
 - Zsh completion setup
 - Fish completion setup

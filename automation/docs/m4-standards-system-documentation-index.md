@@ -11,11 +11,13 @@ This is the master documentation index for the M4 Standards System. The Standard
 The M4 Standards System documentation is organized into five main areas:
 
 ### 1. Standards Validation (M4-1)
+
 Ensures all generated code conforms to configured coding standards.
 
 **Documentation Index**: `m4-standards-validation-documentation-index.md`
 
 **Key Files**:
+
 - `m4-standards-validation-configuration-examples.md` - Configuration examples
 - `m4-standards-validation-api.md` - API reference
 - `m4-standards-validation-cli-commands.md` - CLI commands
@@ -23,38 +25,46 @@ Ensures all generated code conforms to configured coding standards.
 - `m4-standards-validation-troubleshooting.md` - Troubleshooting guide
 
 ### 2. Standards Enforcement (M4-2)
+
 Automatically enforces coding standards across all code generation operations.
 
 **Documentation Index**: `m4-standards-enforcement-documentation-index.md`
 
 **Key Files**:
+
 - `m4-standards-configuration-examples.md` - Configuration examples
 - `m4-standards-enforcement-api.md` - API reference
 - `m4-standards-enforcement-troubleshooting.md` - Troubleshooting guide
 - `m4-standards-compliance-reporting.md` - Compliance reporting
 
 ### 3. Standards Configuration Management (M4-3)
+
 Manages standards definitions, versions, and profiles.
 
 **Documentation Index**: `m4-standards-enforcement-documentation-index.md` (shared)
 
 **Key Files**:
+
 - `m4-standards-configuration-examples.md` - Configuration examples
 - `m4-standards-enforcement-api.md` - API reference (includes config management)
 
 ### 4. Standards Compliance Reporting (M4-4)
+
 Generates compliance reports and tracks trends.
 
 **Documentation Index**: `m4-standards-enforcement-documentation-index.md` (shared)
 
 **Key Files**:
+
 - `m4-standards-compliance-reporting.md` - Compliance reporting guide
 - `m4-standards-enforcement-api.md` - API reference
 
 ### 5. Standards Exception Management (M4-5)
+
 Manages standards exceptions with approval workflow.
 
 **Documentation Files**:
+
 - `standards-exception-user-guide.md` - For developers requesting exceptions
 - `standards-exception-admin-guide.md` - For administrators approving exceptions
 - `standards-exception-reporting-guide.md` - For viewing exception reports
@@ -67,6 +77,7 @@ Manages standards exceptions with approval workflow.
 ### For Different Roles
 
 #### Workspace Administrators
+
 **Goal**: Set up and manage standards across the workspace
 
 1. Start with: `m4-standards-configuration-examples.md`
@@ -90,6 +101,7 @@ Manages standards exceptions with approval workflow.
    - Monitor exception usage
 
 #### Developers
+
 **Goal**: Understand standards and request exceptions when needed
 
 1. Start with: `m4-standards-validation-cli-commands.md`
@@ -108,6 +120,7 @@ Manages standards exceptions with approval workflow.
    - Understand approval process
 
 #### DevOps/CI-CD Engineers
+
 **Goal**: Integrate standards validation into build pipelines
 
 1. Review: `m4-standards-validation-cli-commands.md`
@@ -126,6 +139,7 @@ Manages standards exceptions with approval workflow.
    - Debug problems
 
 #### Compliance Officers
+
 **Goal**: Monitor and report on standards compliance
 
 1. Review: `m4-standards-compliance-reporting.md`
@@ -207,58 +221,71 @@ Manages standards exceptions with approval workflow.
 ## Key Concepts
 
 ### Standard
+
 A coding rule or guideline that generated code must follow (e.g., naming conventions, formatting rules).
 
 **Examples**:
+
 - Naming Conventions: Variables must use camelCase
 - Formatting: Maximum line length of 100 characters
 - Documentation: All public functions must have JSDoc comments
 - Architecture: Services must follow layered architecture
 
 ### Violation
+
 A generated code element that does not comply with a configured standard.
 
 **Example**: A variable named `user_name` violates the camelCase naming convention.
 
 ### Severity Level
+
 The classification of a violation that determines how it's handled.
 
 **Levels**:
+
 - **Info**: Informational messages, no action required
 - **Warning**: Should be addressed, but doesn't block generation
 - **Error**: Must be addressed, blocks generation
 - **Critical**: Security or compilation issue, always blocks generation
 
 ### Enforcement Policy
+
 The action taken when violations are detected.
 
 **Policies**:
+
 - **Block**: Prevent code generation
 - **Warn**: Allow generation but warn developer
 - **Report**: Log violation for later review
 - **Auto-Fix**: Automatically correct the violation
 
 ### Exception
+
 A temporary or scoped exemption from a standard violation.
 
 **Types**:
+
 - **Single File**: Exception applies to one file only
 - **Project**: Exception applies to entire project
 - **Workspace**: Exception applies to entire workspace
 
 **Duration**:
+
 - **Permanent**: Exception never expires
 - **Time-Limited**: Exception expires on specified date
 
 ### Compliance
+
 The percentage of generated code that complies with all active standards.
 
 **Calculation**: (Total Code Elements - Violations) / Total Code Elements × 100%
 
 ### Audit Log
+
 A record of all standards enforcement actions with full context.
 
 **Includes**:
+
 - Validation events
 - Enforcement decisions
 - Exception requests and approvals
@@ -383,18 +410,21 @@ let report = service.generate_report(filters).await?;
 ### Validation Documentation (M4-1)
 
 **m4-standards-validation-documentation-index.md**
+
 - Master index for validation documentation
 - Quick start guide
 - Feature overview
 - Common tasks
 
 **m4-standards-validation-configuration-examples.md**
+
 - Configuration examples for validation
 - Language-specific examples
 - Severity level definitions
 - Rule parameters
 
 **m4-standards-validation-api.md**
+
 - StandardsValidationService API
 - Configuration Manager API
 - Validator Engine API
@@ -406,6 +436,7 @@ let report = service.generate_report(filters).await?;
 - Integration patterns
 
 **m4-standards-validation-cli-commands.md**
+
 - `standards validate` command
 - `standards list` command
 - `standards config` command
@@ -416,6 +447,7 @@ let report = service.generate_report(filters).await?;
 - Examples
 
 **m4-standards-validation-best-practices.md**
+
 - Configuration best practices
 - Rule design best practices
 - Severity level guidelines
@@ -426,6 +458,7 @@ let report = service.generate_report(filters).await?;
 - Monitoring and metrics
 
 **m4-standards-validation-troubleshooting.md**
+
 - Configuration issues
 - Validation issues
 - Correction suggestion issues
@@ -438,12 +471,14 @@ let report = service.generate_report(filters).await?;
 ### Enforcement Documentation (M4-2)
 
 **m4-standards-enforcement-documentation-index.md**
+
 - Master index for enforcement documentation
 - Quick start guide
 - Feature overview
 - Common tasks
 
 **m4-standards-configuration-examples.md**
+
 - Configuration examples for enforcement
 - Naming conventions standards
 - Formatting standards
@@ -454,6 +489,7 @@ let report = service.generate_report(filters).await?;
 - Complete workspace examples
 
 **m4-standards-enforcement-api.md**
+
 - StandardsEngine API
 - StandardsRegistry API
 - StandardsValidator API
@@ -465,6 +501,7 @@ let report = service.generate_report(filters).await?;
 - Usage examples
 
 **m4-standards-enforcement-troubleshooting.md**
+
 - Configuration issues
 - Validation issues
 - Enforcement issues
@@ -476,6 +513,7 @@ let report = service.generate_report(filters).await?;
 ### Compliance Reporting Documentation (M4-4)
 
 **m4-standards-compliance-reporting.md**
+
 - Audit log querying
 - Compliance metrics calculation
 - Report generation
@@ -488,6 +526,7 @@ let report = service.generate_report(filters).await?;
 ### Exception Management Documentation (M4-5)
 
 **standards-exception-user-guide.md**
+
 - When to request exceptions
 - Exception scope options
 - Exception duration options
@@ -496,6 +535,7 @@ let report = service.generate_report(filters).await?;
 - Best practices for developers
 
 **standards-exception-admin-guide.md**
+
 - Administrator responsibilities
 - Accessing administrator dashboard
 - Reviewing exception requests
@@ -508,6 +548,7 @@ let report = service.generate_report(filters).await?;
 - Troubleshooting
 
 **standards-exception-reporting-guide.md**
+
 - Viewing exception reports
 - Filtering and searching
 - Analyzing exception trends
@@ -516,6 +557,7 @@ let report = service.generate_report(filters).await?;
 - Best practices for compliance
 
 **standards-exception-examples.md**
+
 - Example exception workflows
 - Common use cases
 - Step-by-step examples
@@ -576,11 +618,13 @@ let report = service.generate_report(filters).await?;
 ## Related Resources
 
 ### Specification Documents
+
 - Requirements: `.kiro/specs/automation-completion/milestones/m4-standards-system/requirements.md`
 - Design: `.kiro/specs/automation-completion/milestones/m4-standards-system/design.md`
 - Tasks: `.kiro/specs/automation-completion/milestones/m4-standards-system/tasks.md`
 
 ### Implementation Code
+
 - Validator: `src/standards/validator.rs`
 - Enforcer: `src/standards/enforcer.rs`
 - Config Manager: `src/standards/config.rs`
@@ -589,6 +633,7 @@ let report = service.generate_report(filters).await?;
 - CLI Commands: `src/commands/standards.rs`
 
 ### Related Features
+
 - Code Generation: `src/generation/`
 - Learning System: `src/learning/`
 - Audit System: `src/standards/audit.rs`
@@ -610,4 +655,3 @@ For questions or issues:
 **Last Updated**: November 20, 2025
 **Status**: Complete
 **Coverage**: All 5 M4 Standards System features documented
-

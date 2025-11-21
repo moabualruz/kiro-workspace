@@ -449,7 +449,7 @@ mod tests {
 - **CLI Error Messages**: [best-practices/rust/cli-error-messages.md](../best-practices/rust/cli-error-messages.md)
 - **CLI Interactive**: [best-practices/rust/cli-interactive.md](../best-practices/rust/cli-interactive.md)
 - **CLI Configuration**: [best-practices/rust/cli-configuration.md](../best-practices/rust/cli-configuration.md)
-- **Clap Documentation**: https://docs.rs/clap/latest/clap/
+- **Clap Documentation**: <https://docs.rs/clap/latest/clap/>
 - **CLI Checklist**: [checklists/rust-cli-checklist.md](../checklists/rust-cli-checklist.md)
 
 ## Quick Reference
@@ -465,4 +465,3 @@ mod tests {
 | Interactive Input | dialoguer | `Input::new().interact_text()` |
 | Error Handling | anyhow | `context("message")?` |
 | Testing | assert_cmd | `Command::cargo_bin` |
-

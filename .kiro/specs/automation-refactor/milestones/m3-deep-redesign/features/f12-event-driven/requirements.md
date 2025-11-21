@@ -1,6 +1,7 @@
 # Requirements: M3.F12 - Event-Driven Architecture
 
 ## Parent Requirements
+
 - **Milestone**: M3 (Deep Architectural Redesign)
 - **Feature**: F12 (Event-Driven Architecture)
 

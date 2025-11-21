@@ -18,6 +18,7 @@
 ### 1. Structured Logging with Tracing and Log Crates
 
 **Key Findings**:
+
 - **Tracing Framework**: Primary choice for structured, event-based logging in Rust
   - Provides spans and events for hierarchical logging
   - Integrates with async/await and tokio
@@ -29,6 +30,7 @@
 - **Async-Aware**: Tracing handles async contexts properly
 
 **Best Practices**:
+
 - Use tracing for new projects (more powerful than log crate)
 - Combine tracing with tracing-subscriber for complete solution
 - Use structured fields for context (user_id, request_id, etc.)
@@ -37,7 +39,8 @@
 - Avoid logging sensitive data (passwords, tokens, PII)
 
 **Sources**:
-- Tracing documentation: https://docs.rs/tracing
+
+- Tracing documentation: <https://docs.rs/tracing>
 - Shuttle.dev logging guide (2023)
 - Reddit discussions (2024)
 - AWS SDK Rust logging documentation
@@ -45,6 +48,7 @@
 ### 2. Metrics Collection with Prometheus Client
 
 **Key Findings**:
+
 - **Prometheus Client**: Official Rust client for Prometheus metrics
 - **Metrics Crate**: Alternative facade for metrics collection
 - **Metric Types**:
@@ -57,6 +61,7 @@
 - **Integration**: Works with Prometheus, Grafana, and other tools
 
 **Best Practices**:
+
 - Use prometheus-client for new projects (Open Metrics compliant)
 - Choose appropriate metric type for each measurement
 - Use meaningful metric names and labels
@@ -66,7 +71,8 @@
 - Use metrics facade for abstraction
 
 **Sources**:
-- prometheus-client documentation: https://docs.rs/prometheus-client
+
+- prometheus-client documentation: <https://docs.rs/prometheus-client>
 - Reddit discussion (May 2024)
 - Medium article on Prometheus setup (July 2024)
 - Prometheus documentation
@@ -74,6 +80,7 @@
 ### 3. Distributed Tracing with OpenTelemetry
 
 **Key Findings**:
+
 - **OpenTelemetry**: Framework for collecting traces, metrics, and logs
 - **Tracing vs OpenTelemetry**: Two approaches in Rust ecosystem
   - Tokio Tracing: Simpler, more Rust-idiomatic
@@ -84,6 +91,7 @@
 - **Integration**: Works with tracing-opentelemetry bridge
 
 **Best Practices**:
+
 - Use tracing for single-service applications
 - Use OpenTelemetry for distributed systems
 - Implement context propagation across service boundaries
@@ -93,6 +101,7 @@
 - Sample traces appropriately for performance
 
 **Sources**:
+
 - OpenTelemetry Rust documentation
 - Shuttle.dev article (April 2024)
 - GitHub issue on tracing vs OpenTelemetry (Feb 2024)
@@ -101,6 +110,7 @@
 ### 4. Debugging with Tokio-Console
 
 **Key Findings**:
+
 - **Tokio-Console**: Specialized debugging tool for async Rust
 - **Features**:
   - Real-time task monitoring
@@ -112,6 +122,7 @@
 - **Alternatives**: perf, async-profiler, traditional debuggers
 
 **Best Practices**:
+
 - Use tokio-console for development and debugging
 - Enable console-subscriber in debug builds
 - Monitor task spawning and completion
@@ -120,7 +131,8 @@
 - Combine with flamegraphs for performance analysis
 
 **Sources**:
-- Tokio-console GitHub: https://github.com/tokio-rs/console
+
+- Tokio-console GitHub: <https://github.com/tokio-rs/console>
 - Tokio blog (2021)
 - Reddit discussions (2024)
 - Hegdenu blog on debugging (2024)
@@ -128,6 +140,7 @@
 ### 5. Performance Profiling with Flamegraph and Perf
 
 **Key Findings**:
+
 - **Flamegraph**: Visualization of CPU profiling data
   - Shows call stack depth (y-axis) vs time (x-axis)
   - Identifies hot functions and bottlenecks
@@ -141,6 +154,7 @@
 - **Divan**: Benchmarking framework
 
 **Best Practices**:
+
 - Use flamegraph for CPU profiling
 - Use perf for detailed analysis
 - Use DHAT for memory profiling
@@ -151,7 +165,8 @@
 - Combine multiple tools for comprehensive analysis
 
 **Sources**:
-- Brendan Gregg's flamegraph site: https://www.brendangregg.com/flamegraphs.html
+
+- Brendan Gregg's flamegraph site: <https://www.brendangregg.com/flamegraphs.html>
 - Hegdenu blog (April 2024)
 - Reddit discussions (June 2024)
 - Rust Performance Book
@@ -160,6 +175,7 @@
 ### 6. CLI-Specific Logging Patterns
 
 **Key Findings**:
+
 - **User-Friendly Output**: Balance between verbosity and clarity
 - **Progress Indicators**: Use indicatif for progress bars
 - **Structured Output**: JSON for machine parsing, human-readable for users
@@ -169,6 +185,7 @@
 - **Verbose Mode**: Support -v/--verbose for detailed output
 
 **Best Practices**:
+
 - Use tracing for internal logging
 - Use println!/eprintln! for user-facing output
 - Implement --quiet and -v flags
@@ -179,6 +196,7 @@
 - Log to stderr for errors, stdout for results
 
 **Sources**:
+
 - Rust CLI Book
 - Various 2024 CLI best practices articles
 - Community discussions
@@ -217,14 +235,13 @@ Based on design requirements and research findings:
 
 ## Sources
 
-1. Tracing: https://docs.rs/tracing
-2. Tracing-Subscriber: https://docs.rs/tracing-subscriber
-3. Prometheus-Client: https://docs.rs/prometheus-client
-4. OpenTelemetry: https://opentelemetry.io/
-5. Tokio-Console: https://github.com/tokio-rs/console
-6. Flamegraph: https://github.com/flamegraph-rs/flamegraph
-7. Brendan Gregg's Flamegraph: https://www.brendangregg.com/flamegraphs.html
-8. Rust Performance Book: https://nnethercote.github.io/perf-book/
+1. Tracing: <https://docs.rs/tracing>
+2. Tracing-Subscriber: <https://docs.rs/tracing-subscriber>
+3. Prometheus-Client: <https://docs.rs/prometheus-client>
+4. OpenTelemetry: <https://opentelemetry.io/>
+5. Tokio-Console: <https://github.com/tokio-rs/console>
+6. Flamegraph: <https://github.com/flamegraph-rs/flamegraph>
+7. Brendan Gregg's Flamegraph: <https://www.brendangregg.com/flamegraphs.html>
+8. Rust Performance Book: <https://nnethercote.github.io/perf-book/>
 9. Shuttle.dev logging guide (2023)
 10. Various 2024 Rust community articles and discussions
-

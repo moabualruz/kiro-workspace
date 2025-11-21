@@ -72,6 +72,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 ✓ Extracted 4 patterns
   - Naming patterns: user_* prefix convention
@@ -120,6 +121,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 ✓ Extracted 12 patterns from 3 files
   - Average: 4 patterns per file
@@ -175,6 +177,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 ✓ Generated 3 proposals
 
@@ -244,6 +247,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 Reviewing: Standardize entity naming with _entity suffix
 ✓ Approved at 2024-11-19 10:30:00 UTC
@@ -310,6 +314,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 Applying: Standardize entity naming with _entity suffix
 ✓ Applied 3 changes to boilerplates/entity-boilerplate/src/entity.rs
@@ -360,6 +365,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 ✗ Application failed: Syntax validation failed in boilerplate
 ✓ Successfully rolled back changes
@@ -406,6 +412,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 Audit Trail for Proposal: proposal-123
 Total Events: 4
@@ -474,6 +481,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 ✓ Exported 47 audit entries to audit-trail-november.json
 Summary:
@@ -522,6 +530,7 @@ async fn main() -> Result<()> {
 ```
 
 **Output**:
+
 ```
 Learning System Configuration:
   Pattern Extraction: Enabled
@@ -660,4 +669,3 @@ These examples demonstrate:
 7. **Integration** - Seamless integration with code generation
 
 For more information, see the [API Documentation](./m3-learning-system-api.md).
-

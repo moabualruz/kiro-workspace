@@ -526,26 +526,31 @@ impl EnhancedSnapshotStore {
 ### Error Categories
 
 **Version Not Found**:
+
 - Occurs when requesting non-existent version
 - Action: List available versions
 - Message: "Version not found. Available versions: [list]"
 
 **Invalid Comparison Rule**:
+
 - Occurs when rule syntax is invalid
 - Action: Validate and fix rule
 - Message: "Invalid comparison rule: [error details]"
 
 **Audit Log Integrity Violation**:
+
 - Occurs when audit log is tampered with
 - Action: Alert security team
 - Message: "Audit log integrity violation detected"
 
 **CI/CD Integration Failed**:
+
 - Occurs when unable to report to CI/CD system
 - Action: Retry or manual intervention
 - Message: "Failed to report to CI/CD: [error]"
 
 **Approval Timeout**:
+
 - Occurs when approval not received within timeout
 - Action: Fail pipeline or extend timeout
 - Message: "Approval timeout exceeded"
@@ -639,6 +644,7 @@ A property is a characteristic or behavior that should hold true across all vali
 ### Unit Testing
 
 **Version Manager Tests**:
+
 - Create version entries
 - Link versions in chain
 - Compare versions
@@ -646,6 +652,7 @@ A property is a characteristic or behavior that should hold true across all vali
 - List version history
 
 **Comparison Rule Engine Tests**:
+
 - Add and remove rules
 - Apply rules to comparisons
 - Validate rule syntax
@@ -653,6 +660,7 @@ A property is a characteristic or behavior that should hold true across all vali
 - Support rule inheritance
 
 **Audit Logger Tests**:
+
 - Log events with metadata
 - Query audit logs
 - Export in various formats
@@ -660,6 +668,7 @@ A property is a characteristic or behavior that should hold true across all vali
 - Handle concurrent logging
 
 **CI/CD Integrator Tests**:
+
 - Detect CI/CD environment
 - Run tests in pipeline
 - Report results
@@ -669,22 +678,27 @@ A property is a characteristic or behavior that should hold true across all vali
 ### Property-Based Testing
 
 **Property 1: Version Chain Integrity**
+
 - *For any* sequence of snapshot modifications, the version chain should be unbroken and traceable
 - **Validates: Requirements F5-2-1.1, F5-2-1.2**
 
 **Property 2: Comparison Rule Consistency**
+
 - *For any* comparison rule, applying it twice should produce the same result
 - **Validates: Requirements F5-2-2.1, F5-2-2.2**
 
 **Property 3: Audit Log Immutability**
+
 - *For any* audit log entry, once written, it cannot be modified or deleted
 - **Validates: Requirements F5-2-3.1, F5-2-3.2**
 
 **Property 4: CI/CD Pipeline Atomicity**
+
 - *For any* pipeline run, either all snapshots are tested or none are
 - **Validates: Requirements F5-2-4.1, F5-2-4.2**
 
 **Property 5: Version Rollback Correctness**
+
 - *For any* version, rolling back and then forward should restore original state
 - **Validates: Requirements F5-2-1.3**
 

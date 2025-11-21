@@ -37,12 +37,14 @@ automation/
 ## Key Features
 
 ### 1. Cross-Platform CLI
+
 - Built with `clap` for robust argument parsing
 - Subcommand-based architecture
 - Interactive prompts with `dialoguer`
 - Colored output with `colored`
 
 ### 2. Project Discovery
+
 - Automatic detection of project types
 - Recursive project scanning
 - Support for 9 project types:
@@ -57,18 +59,21 @@ automation/
   - Flutter/Dart
 
 ### 3. File System Operations
+
 - Cross-platform path handling
 - Recursive directory copying
 - Placeholder replacement with regex
 - Name variation generation (PascalCase, camelCase, kebab-case, snake_case)
 
 ### 4. Command Execution
+
 - Platform-aware command execution
 - Streaming and silent modes
 - Command availability checking
 - Proper error handling
 
 ### 5. Reporting
+
 - JSON report generation with timestamps
 - Structured result tracking
 - Exit codes for CI/CD integration
@@ -76,30 +81,36 @@ automation/
 ## Dependencies
 
 ### Core
+
 - `clap` - Command-line argument parsing
 - `anyhow` - Error handling
 - `thiserror` - Custom error types
 
 ### File System
+
 - `walkdir` - Directory traversal
 - `ignore` - .gitignore support
 
 ### Serialization
+
 - `serde` - Serialization framework
 - `serde_json` - JSON support
 - `serde_yaml` - YAML support
 - `toml` - TOML support
 
 ### User Interface
+
 - `colored` - Terminal colors
 - `dialoguer` - Interactive prompts
 - `indicatif` - Progress bars
 
 ### Utilities
+
 - `regex` - Regular expressions
 - `chrono` - Date/time handling
 
 ### MCP Server
+
 - `tokio` - Async runtime
 - `axum` - Web framework
 - `tower` - Middleware
@@ -108,9 +119,11 @@ automation/
 ## Commands
 
 ### scaffold
+
 **File**: `src/commands/scaffold.rs`
 
 Creates new projects from boilerplates with:
+
 - Interactive technology selection
 - Placeholder replacement
 - Git initialization
@@ -118,45 +131,55 @@ Creates new projects from boilerplates with:
 - Spec directory creation
 
 ### generate
+
 **File**: `src/commands/generate.rs`
 
 Generates code from templates with:
+
 - Template discovery
 - Language selection
 - Name variation generation
 - Output to file or console
 
 ### test
+
 **File**: `src/commands/test.rs`
 
 Runs tests across projects with:
+
 - Project discovery
 - Test framework detection
 - Result aggregation
 - JSON reporting
 
 ### lint
+
 **File**: `src/commands/lint.rs`
 
 Runs linters across projects with:
+
 - Linter detection per technology
 - Auto-fix support
 - Result aggregation
 - JSON reporting
 
 ### validate-schemas
+
 **File**: `src/commands/validate_schemas.rs`
 
 Validates schemas with:
+
 - Multi-format support (JSON Schema, OpenAPI, GraphQL, Protocol Buffers)
 - Syntax validation
 - Result aggregation
 - JSON reporting
 
 ### mcp
+
 **File**: `src/mcp/server.rs`, `src/mcp/tools.rs`
 
 MCP server with:
+
 - HTTP API for tool invocation
 - Tool discovery endpoint
 - JSON-based tool execution
@@ -166,16 +189,19 @@ MCP server with:
 ## Building
 
 ### Development Build
+
 ```bash
 cargo build
 ```
 
 ### Release Build
+
 ```bash
 cargo build --release
 ```
 
 ### Cross-Compilation
+
 ```bash
 # Install target
 rustup target add x86_64-unknown-linux-gnu
@@ -185,6 +211,7 @@ cargo build --release --target x86_64-unknown-linux-gnu
 ```
 
 ### Using Cross
+
 ```bash
 # Install cross
 cargo install cross
@@ -196,21 +223,25 @@ cross build --release --target aarch64-unknown-linux-gnu
 ## Testing
 
 ### Run Tests
+
 ```bash
 cargo test
 ```
 
 ### Run with Coverage
+
 ```bash
 cargo tarpaulin --out Html
 ```
 
 ### Linting
+
 ```bash
 cargo clippy -- -D warnings
 ```
 
 ### Formatting
+
 ```bash
 cargo fmt
 ```
@@ -218,44 +249,53 @@ cargo fmt
 ## Distribution
 
 ### Binary Size Optimization
+
 The `Cargo.toml` includes release optimizations:
+
 - `opt-level = 3` - Maximum optimization
 - `lto = true` - Link-time optimization
 - `codegen-units = 1` - Single codegen unit
 - `strip = true` - Strip symbols
 
 Typical binary sizes:
+
 - Debug: ~15-20 MB
 - Release: ~3-5 MB (stripped)
 
 ### Installation Methods
 
 #### From Source
+
 ```bash
 cargo install --path .
 ```
 
 #### From Git
+
 ```bash
 cargo install --git https://github.com/your-org/workspace-tools
 ```
 
 #### Pre-built Binaries
+
 Download from releases page and add to PATH.
 
 ## Platform-Specific Notes
 
 ### Windows
+
 - Uses `gradlew.bat` for Gradle projects
 - Uses `where` for command checking
 - Handles `.exe` extensions automatically
 
 ### Linux/macOS
+
 - Uses `./gradlew` for Gradle projects
 - Uses `which` for command checking
 - Requires `chmod +x` for executables
 
 ### ARM Support
+
 - Tested on Apple Silicon (M1/M2)
 - Tested on ARM64 Linux
 - No special handling required
@@ -263,6 +303,7 @@ Download from releases page and add to PATH.
 ## Error Handling
 
 Uses `anyhow::Result` for error propagation:
+
 ```rust
 pub fn run(...) -> Result<()> {
     // Operations that can fail
@@ -279,6 +320,7 @@ pub fn run(...) -> Result<()> {
 ## Future Enhancements
 
 ### Planned Features
+
 - [ ] Parallel test execution
 - [ ] Configuration file support (.wstrc)
 - [ ] Plugin system
@@ -289,12 +331,14 @@ pub fn run(...) -> Result<()> {
 - [ ] Actual SDK generation from schemas
 
 ### Performance Improvements
+
 - [ ] Caching of project discovery
 - [ ] Incremental linting
 - [ ] Parallel linting
 - [ ] Watch mode for continuous testing
 
 ### User Experience
+
 - [ ] Better progress indicators
 - [ ] Spinner animations
 - [ ] Table output for results
@@ -303,12 +347,14 @@ pub fn run(...) -> Result<()> {
 ## Contributing
 
 ### Code Style
+
 - Follow Rust conventions
 - Use `cargo fmt` before committing
 - Ensure `cargo clippy` passes
 - Add tests for new features
 
 ### Adding a New Command
+
 1. Create `src/commands/your_command.rs`
 2. Add to `src/commands/mod.rs`
 3. Add variant to `Commands` enum in `src/main.rs`
@@ -316,6 +362,7 @@ pub fn run(...) -> Result<()> {
 5. Update README.md
 
 ### Adding a New Project Type
+
 1. Add variant to `ProjectType` enum in `src/utils/project.rs`
 2. Update `detect_project_type()` function
 3. Update command implementations (test, lint)

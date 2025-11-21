@@ -130,7 +130,7 @@ From workspace steering files:
 
 ## Sources
 
-- Clippy documentation: https://doc.rust-lang.org/clippy/
-- Clap v4 documentation: https://docs.rs/clap/latest/clap/
+- Clippy documentation: <https://doc.rust-lang.org/clippy/>
+- Clap v4 documentation: <https://docs.rs/clap/latest/clap/>
 - Workspace steering conventions: `.kiro/steering/` existing files
 - Rust best practices: Created in tasks 1-17

@@ -465,6 +465,7 @@ git commit -m "Add snapshot files"
 ### Q: What if my test output is truly random?
 
 **A**: Snapshot testing isn't ideal for random output. Consider:
+
 - Mocking the random source
 - Using a fixed seed for tests
 - Testing the logic separately from randomness
@@ -551,7 +552,7 @@ error: Unknown command 'invalid'
 
 ### Q: What's the difference between inline and external snapshots?
 
-**A**: 
+**A**:
 
 - **Inline**: Snapshot stored in test source code (not currently supported)
 - **External**: Snapshot stored in separate `.snap` file (current approach)

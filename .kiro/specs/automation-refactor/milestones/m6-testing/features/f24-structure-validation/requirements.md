@@ -1,6 +1,7 @@
 # Requirements: M6.F24 - Structure Validation
 
 ## Parent Requirements
+
 - **Milestone**: M6 (CI/CD Standards Enforcement)
 - **Feature**: F24 (Structure Validation)
 

@@ -101,9 +101,9 @@
 
 ### HIGH (Warnings)
 
-7. Add `testing` feature to `Cargo.toml`
-8. Remove unused imports (11 warnings)
-9. Fix ambiguous glob re-exports (8 warnings)
+1. Add `testing` feature to `Cargo.toml`
+2. Remove unused imports (11 warnings)
+3. Fix ambiguous glob re-exports (8 warnings)
 
 ## Implementation Plan
 
@@ -116,15 +116,15 @@
 
 ### Phase 2: Fix Warnings (30 minutes)
 
-5. Add `testing` feature to Cargo.toml
-6. Remove unused imports
-7. Fix ambiguous glob re-exports
+1. Add `testing` feature to Cargo.toml
+2. Remove unused imports
+3. Fix ambiguous glob re-exports
 
 ### Phase 3: Verify Build (15 minutes)
 
-8. Run `cargo build` to verify all errors fixed
-9. Run `cargo test` to verify tests pass
-10. Document any remaining issues
+1. Run `cargo build` to verify all errors fixed
+2. Run `cargo test` to verify tests pass
+3. Document any remaining issues
 
 ## Expected Outcome
 

@@ -7,6 +7,7 @@ This guide provides templates and instructions for generating the remaining 151 
 ## Completed Files (3/154)
 
 ✅ Project-level:
+
 - requirements.md
 - design.md
 - tasks.md
@@ -18,6 +19,7 @@ This guide provides templates and instructions for generating the remaining 151 
 - SPEC_COMPLETION_STATUS.md
 
 ✅ Milestone 1:
+
 - milestones/m1-restructuring/requirements.md
 - milestones/m1-restructuring/design.md
 
@@ -34,6 +36,7 @@ This guide provides templates and instructions for generating the remaining 151 
 ### Phase 2: M2-M8 Milestone Files (35 files)
 
 **For each milestone (M2-M8)**:
+
 - requirements.md (extract from project requirements.md)
 - design.md (extract from project design.md)
 - tasks.md (extract from project tasks.md)
@@ -45,6 +48,7 @@ This guide provides templates and instructions for generating the remaining 151 
 ### Phase 3: Feature Files (112 files)
 
 **For each milestone (M1-M8)**:
+
 - M1: 3 features × 4 files = 12 files
 - M2: 4 features × 4 files = 16 files
 - M3: 4 features × 4 files = 16 files
@@ -401,7 +405,9 @@ Feature {N}.{F} tasks
 
 ### Sequential Dependencies
 ```
+
 M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
+
 ```
 
 ### Dependency Matrix
@@ -469,6 +475,7 @@ All milestones are on the critical path (sequential).
 ## Generation Strategy
 
 ### Option 1: Manual Creation (Recommended for now)
+
 1. Create M1 remaining files (3 files) - 30 minutes
 2. Create M2-M8 milestone files (35 files) - 2 hours
 3. Create feature files (112 files) - 4 hours
@@ -476,7 +483,9 @@ All milestones are on the critical path (sequential).
 5. **Total**: ~7 hours
 
 ### Option 2: Automated Script
+
 Create a script that:
+
 1. Reads project-level documents
 2. Extracts milestone sections
 3. Generates milestone-level files
@@ -484,6 +493,7 @@ Create a script that:
 5. Generates project-level linking files
 
 ### Option 3: Hybrid
+
 1. Manually create M1-M2 (10 files) - 1 hour
 2. Use script for M3-M8 (30 files) - 30 minutes
 3. Use script for features (112 files) - 1 hour

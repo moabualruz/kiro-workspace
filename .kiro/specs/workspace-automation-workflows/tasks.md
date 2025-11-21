@@ -120,61 +120,61 @@ Phases are reordered by priority and dependency:
    - **Milestone**: MVP
    - **Dependency**: Phase 1
 
-4. **Phase 4: Code Generation System** (9 tasks)
+3. **Phase 4: Code Generation System** (9 tasks)
    - Templates, boilerplates, and code generators
    - **Milestone**: MVP
    - **Dependency**: Phase 1, 2
 
-7. **Phase 7: User Interfaces** (9 tasks)
+4. **Phase 7: User Interfaces** (9 tasks)
    - CLI, MCP, and interactive prompts
    - **Milestone**: MVP
    - **Dependency**: Phase 1, 2, 4
 
 **🟡 MEDIUM PRIORITY (v1.0.0)**
 
-3. **Phase 3: Workflow Orchestration** (5 tasks)
+1. **Phase 3: Workflow Orchestration** (5 tasks)
    - Multi-stage workflows, approvals, and error handling
    - **Milestone**: v1.0.0
    - **Dependency**: Phase 1, 2, 4
 
-5. **Phase 5: AI and Automation Integration** (7 tasks)
+2. **Phase 5: AI and Automation Integration** (7 tasks)
    - Communication protocol and phase handlers
    - **Milestone**: v1.0.0
    - **Dependency**: Phase 3
 
-9. **Phase 9: Operational Features** (8 tasks)
+3. **Phase 9: Operational Features** (8 tasks)
    - Initialization, health checks, versioning, and backup
    - **Milestone**: v1.0.0
    - **Dependency**: Phase 1, 2, 3
 
-10. **Phase 10: Documentation and Onboarding** (5 tasks)
+4. **Phase 10: Documentation and Onboarding** (5 tasks)
     - User guides and API documentation
     - **Milestone**: v1.0.0
     - **Dependency**: All previous phases
 
 **🟢 LOW PRIORITY (v2.0.0)**
 
-6. **Phase 6: Learning and Evolution** (7 tasks)
+1. **Phase 6: Learning and Evolution** (7 tasks)
    - Pattern analysis and workspace improvement
    - **Milestone**: v2.0.0
    - **Dependency**: Phase 1, 2, 4, 5
 
-8. **Phase 8: Advanced Features** (8 tasks)
+2. **Phase 8: Advanced Features** (8 tasks)
    - Domain discovery, migration, collaboration, and telemetry
    - **Milestone**: v2.0.0
    - **Dependency**: Phase 1-7
 
-11. **Phase 11: Standards Documentation** (1 task)
+3. **Phase 11: Standards Documentation** (1 task)
     - Create missing standards documentation
     - **Milestone**: v2.0.0
     - **Dependency**: None (can be done anytime)
 
-12. **Phase 12: Resilience and Reliability** (6 tasks)
+4. **Phase 12: Resilience and Reliability** (6 tasks)
     - Offline mode, health monitoring, portability, template testing
     - **Milestone**: v2.0.0
     - **Dependency**: Phase 1-9
 
-13. **Phase 13: Tool Migration** (1 task)
+5. **Phase 13: Tool Migration** (1 task)
     - Migration from wst to AutoHelper with backward compatibility
     - **Milestone**: v2.0.0
     - **Dependency**: All previous phases
@@ -2116,8 +2116,8 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 
 1. **Phase 1: Foundation and Metadata Management** (7 tasks) - Core data structures and metadata operations
 2. **Phase 2: Governance and Compliance** (6 tasks) - Rules, compliance, security, and access control
-4. **Phase 4: Code Generation System** (9 tasks) - Templates, boilerplates, and code generators
-7. **Phase 7: User Interfaces** (9 tasks) - CLI, MCP, and interactive prompts (subset for MVP)
+3. **Phase 4: Code Generation System** (9 tasks) - Templates, boilerplates, and code generators
+4. **Phase 7: User Interfaces** (9 tasks) - CLI, MCP, and interactive prompts (subset for MVP)
 
 **MVP Delivers**: Deterministic, reproducible code generation with workspace rules and governance
 
@@ -2125,10 +2125,10 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 
 **Phases**: 3, 5, 9, 10 | **Priority**: 🟡 MEDIUM | **Tasks**: 25
 
-3. **Phase 3: Workflow Orchestration** (5 tasks) - Multi-stage workflows, approvals, and error handling
-5. **Phase 5: AI and Automation Integration** (7 tasks) - Communication protocol and phase handlers
-9. **Phase 9: Operational Features** (8 tasks) - Initialization, health checks, versioning, and backup
-10. **Phase 10: Documentation and Onboarding** (5 tasks) - User guides and API documentation
+1. **Phase 3: Workflow Orchestration** (5 tasks) - Multi-stage workflows, approvals, and error handling
+2. **Phase 5: AI and Automation Integration** (7 tasks) - Communication protocol and phase handlers
+3. **Phase 9: Operational Features** (8 tasks) - Initialization, health checks, versioning, and backup
+4. **Phase 10: Documentation and Onboarding** (5 tasks) - User guides and API documentation
 
 **v1.0.0 Delivers**: Complete workflow orchestration with AI assistance and production operations
 
@@ -2136,11 +2136,11 @@ This implementation plan contains **79 tasks** organized into **13 phases** acro
 
 **Phases**: 6, 8, 11, 12, 13 | **Priority**: 🟢 LOW | **Tasks**: 26
 
-6. **Phase 6: Learning and Evolution** (7 tasks) - Pattern analysis and workspace improvement
-8. **Phase 8: Advanced Features** (8 tasks) - Domain discovery, migration, collaboration, and telemetry
-11. **Phase 11: Standards Documentation** (1 task) - Create missing standards documentation
-12. **Phase 12: Resilience and Reliability** (6 tasks) - Offline mode, health monitoring, portability, template testing, dynamic standards
-13. **Phase 13: Tool Migration** (1 task) - Migration from wst to AutoHelper with backward compatibility
+1. **Phase 6: Learning and Evolution** (7 tasks) - Pattern analysis and workspace improvement
+2. **Phase 8: Advanced Features** (8 tasks) - Domain discovery, migration, collaboration, and telemetry
+3. **Phase 11: Standards Documentation** (1 task) - Create missing standards documentation
+4. **Phase 12: Resilience and Reliability** (6 tasks) - Offline mode, health monitoring, portability, template testing, dynamic standards
+5. **Phase 13: Tool Migration** (1 task) - Migration from wst to AutoHelper with backward compatibility
 
 **v2.0.0 Delivers**: Self-improving workspace with enterprise features and operational excellence
 

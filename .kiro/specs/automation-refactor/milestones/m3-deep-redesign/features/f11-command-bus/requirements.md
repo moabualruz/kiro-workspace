@@ -1,6 +1,7 @@
 # Requirements: M3.F11 - Command Bus Implementation
 
 ## Parent Requirements
+
 - **Milestone**: M3 (Deep Architectural Redesign)
 - **Feature**: F11 (Command Bus Implementation)
 

@@ -54,6 +54,7 @@ Download pre-built binaries from the releases page (if available):
 ### Environment Setup
 
 **Windows**: Run builds from Visual Studio Developer PowerShell, or run:
+
 ```powershell
 & "C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64
 ```
@@ -116,6 +117,7 @@ wst scaffold --skip-tests
 ```
 
 **Options:**
+
 - `-n, --name <NAME>`: Project name (kebab-case recommended)
 - `-t, --technology <TECH>`: Technology/boilerplate to use
 - `-l, --location <PATH>`: Target location relative to workspace root
@@ -123,6 +125,7 @@ wst scaffold --skip-tests
 - `--skip-tests`: Skip initial test run
 
 **Features:**
+
 - Interactive technology selection from available boilerplates
 - Project name and location prompts
 - Automatic placeholder replacement ({{PROJECT_NAME}}, etc.)
@@ -150,6 +153,7 @@ wst generate --template domain/entity --language TypeScript --name User --print
 ```
 
 **Options:**
+
 - `-t, --template <TYPE>`: Template category/name (e.g., "domain/entity")
 - `-l, --language <LANG>`: Target language (Kotlin, TypeScript, Python, etc.)
 - `-n, --name <NAME>`: Name for the generated code (e.g., "User")
@@ -157,12 +161,14 @@ wst generate --template domain/entity --language TypeScript --name User --print
 - `--print`: Print to console instead of file
 
 **Features:**
+
 - Interactive template type and language selection
 - Name variation generation (PascalCase, camelCase, kebab-case, snake_case)
 - Language-specific code generation
 - Output to file or console
 
 **Supported Name Placeholders:**
+
 - `{{Name}}`: Original name (e.g., "User")
 - `{{name}}`: Lowercase (e.g., "user")
 - `{{NAME}}`: Uppercase (e.g., "USER")
@@ -192,11 +198,13 @@ wst test --stop-on-failure
 ```
 
 **Options:**
+
 - `-f, --filter <PATTERN>`: Filter projects by name
 - `-v, --verbose`: Show full test output
 - `--stop-on-failure`: Stop on first test failure
 
 **Features:**
+
 - Automatic project discovery under `projects/`
 - Technology detection (Node.js, Rust, Go, Python, Java, PHP, Flutter)
 - Test framework detection per technology
@@ -205,6 +213,7 @@ wst test --stop-on-failure
 - Appropriate exit codes (0 for success, 1 for failures)
 
 **Supported Technologies:**
+
 - Node.js: `npm test`
 - Rust: `cargo test`
 - Go: `go test ./...`
@@ -238,12 +247,14 @@ wst lint --stop-on-failure
 ```
 
 **Options:**
+
 - `-f, --filter <PATTERN>`: Filter projects by name
 - `--fix`: Enable auto-fix mode
 - `-v, --verbose`: Show full linter output
 - `--stop-on-failure`: Stop on first linting failure
 
 **Features:**
+
 - Automatic project discovery
 - Linter detection per technology
 - Auto-fix support where available
@@ -251,6 +262,7 @@ wst lint --stop-on-failure
 - Detailed JSON report generation
 
 **Supported Linters:**
+
 - Node.js: ESLint
 - Rust: Clippy
 - Go: golangci-lint or go vet
@@ -284,12 +296,14 @@ wst validate-schemas --verbose
 ```
 
 **Options:**
+
 - `-p, --path <PATH>`: Path to schemas (default: `shared/`)
 - `--check-breaking`: Check for breaking changes (not yet implemented)
 - `--generate-sdk`: Generate SDK from schemas (guidance only)
 - `-v, --verbose`: Show detailed validation output
 
 **Features:**
+
 - Automatic schema discovery
 - Multi-format support (JSON Schema, OpenAPI, GraphQL, Protocol Buffers)
 - Syntax validation
@@ -298,16 +312,18 @@ wst validate-schemas --verbose
 - Detailed JSON report generation
 
 **Supported Schema Formats:**
+
 - JSON Schema: `*.schema.json`
 - OpenAPI: `*.openapi.yaml`, `*.openapi.yml`, `openapi.yaml`, `openapi.yml`
 - GraphQL: `*.graphql`, `*.gql`
 - Protocol Buffers: `*.proto`
 
 **Validation Tools (optional but recommended):**
+
 - JSON Schema: ajv-cli
 - OpenAPI: `npm install -g @apidevtools/swagger-cli`
 - GraphQL: `npm install -g graphql-schema-linter`
-- Protocol Buffers: protoc (https://grpc.io/docs/protoc-installation/)
+- Protocol Buffers: protoc (<https://grpc.io/docs/protoc-installation/>)
 
 ### 6. dataset-builder
 
@@ -339,6 +355,7 @@ wst dataset-builder /path/to/workspace --output-dir ./datasets --config custom.y
 ```
 
 **Options:**
+
 - `[TARGET_DIR]`: Optional target directory to scan (defaults to current workspace)
 - `-o, --output-dir <PATH>`: Output directory for generated files (defaults to target directory)
 - `-c, --config <PATH>`: Path to YAML or TOML configuration file
@@ -346,6 +363,7 @@ wst dataset-builder /path/to/workspace --output-dir ./datasets --config custom.y
 - `-v, --verbose`: Show detailed progress information
 
 **Features:**
+
 - Recursive directory scanning with allowlist/blocklist filtering
 - Automatic file classification based on directory structure
 - Instruction-response pair generation for each file
@@ -360,10 +378,12 @@ wst dataset-builder /path/to/workspace --output-dir ./datasets --config custom.y
 **Output Files:**
 
 Combined mode (default):
+
 - `training-data.jsonl`: All training examples in JSONL format
 - `unknown_report.json`: Report of unclassified directories and files
 
 Split mode (`--split-mode`):
+
 - `shared.jsonl`: Shared knowledge (best practices, boilerplates, templates)
 - `planner.jsonl`: Planning tasks (requirements, design, analysis)
 - `coder.jsonl`: Coding tasks (examples, implementations)
@@ -372,6 +392,7 @@ Split mode (`--split-mode`):
 **Default Directory Classification:**
 
 Allowlisted directories (scanned and included):
+
 - `boilerplates/` → Boilerplate files
 - `language_ecosystem_boilerplate_templates/` → Framework templates
 - `best-practices/` → Best practice documents
@@ -383,10 +404,12 @@ Allowlisted directories (scanned and included):
 - `docs/analysis/` → Design analysis documents
 
 Blocklisted directories (completely ignored):
+
 - `.kiro/hooks/` → Agent hooks (not for training)
 - `projects/` → Project code (not for training)
 
 Ignored file extensions:
+
 - `.log`, `.lock`, `.exe`, `.dll`, `.o`, `.so`
 - `.png`, `.jpg`, `.jpeg`, `.gif`, `.zip`
 
@@ -647,6 +670,7 @@ cargo insta accept
 ### Examples
 
 See [tests/examples/](tests/examples/) for complete examples:
+
 - `snapshot_basic_example.rs` - Basic snapshot testing
 - `snapshot_file_example.rs` - File snapshot testing
 - `snapshot_directory_example.rs` - Directory snapshot testing

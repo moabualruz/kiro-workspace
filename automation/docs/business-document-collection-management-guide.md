@@ -19,11 +19,13 @@ This guide covers managing business documents in your projects, including viewin
 ### Document List
 
 **Access Document List**:
+
 1. Navigate to your project
 2. Go to "Documents" section
 3. View list of all documents
 
 **Document Information Displayed**:
+
 - Document name
 - Document type (requirement, diagram, specification, sample, pattern)
 - Upload date and time
@@ -34,12 +36,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Document Details
 
 **View Document Details**:
+
 1. Click on document in list
 2. View full document information
 3. See document metadata
 4. View document preview (if available)
 
 **Document Metadata**:
+
 - Document ID
 - Project ID
 - Document name
@@ -56,6 +60,7 @@ This guide covers managing business documents in your projects, including viewin
 ### Document Preview
 
 **Preview Document**:
+
 1. Click on document
 2. Select "Preview" option
 3. View document content
@@ -63,6 +68,7 @@ This guide covers managing business documents in your projects, including viewin
 5. For text: view formatted content
 
 **Preview Limitations**:
+
 - Large files may not preview
 - Some formats may not preview
 - Use download for full viewing
@@ -70,12 +76,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Searching Documents
 
 **Search by Name**:
+
 1. Use search box in Documents section
 2. Type document name or partial name
 3. Results filter in real-time
 4. Click result to view document
 
 **Filter by Type**:
+
 1. Use type filter dropdown
 2. Select document type:
    - Requirement
@@ -86,6 +94,7 @@ This guide covers managing business documents in your projects, including viewin
 3. View filtered results
 
 **Sort Documents**:
+
 1. Click column header to sort
 2. Sort by:
    - Name (A-Z)
@@ -98,6 +107,7 @@ This guide covers managing business documents in your projects, including viewin
 ### Replace Document
 
 **Replace with New Version**:
+
 1. Click on document in list
 2. Select "Update" or "Replace"
 3. Choose new file
@@ -106,6 +116,7 @@ This guide covers managing business documents in your projects, including viewin
 6. Confirm replacement
 
 **What Happens**:
+
 - New version uploaded
 - Previous version archived
 - Metadata updated
@@ -115,6 +126,7 @@ This guide covers managing business documents in your projects, including viewin
 ### Update Document Metadata
 
 **Update Description**:
+
 1. Click on document
 2. Select "Edit"
 3. Update description
@@ -122,6 +134,7 @@ This guide covers managing business documents in your projects, including viewin
 5. Changes saved immediately
 
 **Update Document Type**:
+
 1. Click on document
 2. Select "Edit"
 3. Change document type
@@ -131,6 +144,7 @@ This guide covers managing business documents in your projects, including viewin
 ### Version History
 
 **View Version History**:
+
 1. Click on document
 2. Select "Version History"
 3. View all previous versions
@@ -138,12 +152,14 @@ This guide covers managing business documents in your projects, including viewin
 5. View file size for each version
 
 **Compare Versions**:
+
 1. Select two versions to compare
 2. View differences
 3. See what changed
 4. Understand evolution
 
 **Rollback to Previous Version**:
+
 1. View version history
 2. Select previous version
 3. Click "Restore"
@@ -151,6 +167,7 @@ This guide covers managing business documents in your projects, including viewin
 5. Previous version becomes current
 
 **Version Information**:
+
 - Version number
 - Upload date and time
 - File size
@@ -162,12 +179,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Delete Document
 
 **Delete a Document**:
+
 1. Click on document in list
 2. Select "Delete"
 3. Confirm deletion
 4. Document removed from project
 
 **Deletion Confirmation**:
+
 - Confirm you want to delete
 - Understand deletion is permanent
 - Note: Audit trail preserved
@@ -176,12 +195,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Soft Delete vs Hard Delete
 
 **Soft Delete** (Default):
+
 - Document marked as deleted
 - Not visible in normal list
 - Can be recovered within retention period
 - Audit trail preserved
 
 **Hard Delete** (Permanent):
+
 - Document permanently removed
 - Cannot be recovered
 - Audit trail preserved
@@ -190,12 +211,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Bulk Delete
 
 **Delete Multiple Documents**:
+
 1. Select multiple documents (checkboxes)
 2. Click "Delete Selected"
 3. Confirm deletion
 4. All selected documents deleted
 
 **Bulk Delete Confirmation**:
+
 - Confirm number of documents
 - Understand deletion is permanent
 - Review documents being deleted
@@ -205,12 +228,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Version Tracking
 
 **Automatic Version Tracking**:
+
 - Each update creates new version
 - Previous versions preserved
 - Version history maintained
 - Automatic version numbering
 
 **Version Numbers**:
+
 - v1, v2, v3 for major versions
 - Incremented with each update
 - Displayed in version history
@@ -218,18 +243,21 @@ This guide covers managing business documents in your projects, including viewin
 ### Version Management
 
 **View All Versions**:
+
 1. Click on document
 2. Select "Version History"
 3. View all versions
 4. See metadata for each
 
 **Compare Versions**:
+
 1. Select two versions
 2. Click "Compare"
 3. View differences
 4. See what changed
 
 **Restore Previous Version**:
+
 1. View version history
 2. Select version to restore
 3. Click "Restore"
@@ -237,6 +265,7 @@ This guide covers managing business documents in your projects, including viewin
 5. Previous version becomes current
 
 **Delete Old Versions**:
+
 1. View version history
 2. Select old version
 3. Click "Delete Version"
@@ -246,12 +275,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Version Retention
 
 **Retention Policy**:
+
 - Keep all versions for 90 days
 - Archive old versions after 90 days
 - Permanent deletion after 1 year
 - Audit trail preserved indefinitely
 
 **Accessing Archived Versions**:
+
 1. Contact administrator
 2. Request archived version
 3. Administrator retrieves from archive
@@ -262,6 +293,7 @@ This guide covers managing business documents in your projects, including viewin
 ### Naming Conventions
 
 **Good Document Names**:
+
 - requirements-v2.md
 - api-specification-2024.json
 - architecture-diagram.svg
@@ -269,6 +301,7 @@ This guide covers managing business documents in your projects, including viewin
 - design-patterns-guide.md
 
 **Poor Document Names**:
+
 - document.pdf
 - file1.txt
 - spec.json
@@ -276,6 +309,7 @@ This guide covers managing business documents in your projects, including viewin
 - guide.md
 
 **Naming Best Practices**:
+
 - Use descriptive names
 - Include version if applicable
 - Use lowercase with hyphens
@@ -285,6 +319,7 @@ This guide covers managing business documents in your projects, including viewin
 ### Document Organization
 
 **Organize by Type**:
+
 - Group requirements together
 - Group diagrams together
 - Group specifications together
@@ -292,12 +327,14 @@ This guide covers managing business documents in your projects, including viewin
 - Group patterns together
 
 **Organize by Feature**:
+
 - Create logical groupings
 - Group related documents
 - Use consistent structure
 - Make navigation easy
 
 **Organize by Version**:
+
 - Keep current version active
 - Archive previous versions
 - Use version numbers in names
@@ -306,12 +343,14 @@ This guide covers managing business documents in your projects, including viewin
 ### Document Tagging
 
 **Add Tags to Documents**:
+
 1. Click on document
 2. Select "Edit"
 3. Add tags (comma-separated)
 4. Click "Save"
 
 **Tag Examples**:
+
 - authentication, security
 - api, rest, specification
 - architecture, design
@@ -319,6 +358,7 @@ This guide covers managing business documents in your projects, including viewin
 - v2, current, active
 
 **Filter by Tags**:
+
 1. Use tag filter
 2. Select tags to filter
 3. View documents with tags
@@ -329,18 +369,21 @@ This guide covers managing business documents in your projects, including viewin
 ### Document States
 
 **Active**:
+
 - Current version in use
 - Included in generation
 - Visible in document list
 - Can be updated or deleted
 
 **Archived**:
+
 - Previous version
 - Not in active use
 - Preserved for history
 - Can be restored
 
 **Deleted**:
+
 - Marked for deletion
 - Not visible in list
 - Can be recovered (within retention)
@@ -363,22 +406,26 @@ Archived → Restored → Active
 ### Lifecycle Management
 
 **Promote Document**:
+
 1. Mark as current/active
 2. Use in generation
 3. Make visible to team
 
 **Archive Document**:
+
 1. Mark as archived
 2. Preserve for history
 3. Remove from active use
 
 **Restore Document**:
+
 1. Select archived document
 2. Click "Restore"
 3. Document becomes active
 4. Available for generation
 
 **Retire Document**:
+
 1. Mark as retired
 2. Remove from active use
 3. Preserve for compliance
@@ -389,6 +436,7 @@ Archived → Restored → Active
 ### Audit Logging
 
 **All Document Operations Logged**:
+
 - Document upload
 - Document access
 - Document update
@@ -396,6 +444,7 @@ Archived → Restored → Active
 - Document usage in generation
 
 **Audit Information Recorded**:
+
 - Operation type
 - Timestamp
 - User who performed operation
@@ -407,6 +456,7 @@ Archived → Restored → Active
 ### Viewing Audit Trail
 
 **Access Audit Trail**:
+
 1. Navigate to project
 2. Go to "Audit Trail" section
 3. View all document operations
@@ -414,6 +464,7 @@ Archived → Restored → Active
 5. Filter by operation type
 
 **Audit Trail Filters**:
+
 - Date range
 - Operation type (upload, access, update, delete, usage)
 - Document ID
@@ -421,6 +472,7 @@ Archived → Restored → Active
 - Project ID
 
 **Audit Trail Information**:
+
 - Timestamp
 - Operation type
 - Document name
@@ -430,12 +482,14 @@ Archived → Restored → Active
 ### Audit Trail Retention
 
 **Retention Policy**:
+
 - Minimum 90 days retention
 - Logs archived after 90 days
 - Permanent preservation for compliance
 - Cannot be modified or deleted
 
 **Accessing Archived Audit Logs**:
+
 1. Contact administrator
 2. Request audit logs
 3. Administrator retrieves from archive
@@ -444,12 +498,14 @@ Archived → Restored → Active
 ### Compliance and Governance
 
 **Audit Trail for Compliance**:
+
 - Track all document access
 - Verify authorization
 - Document usage tracking
 - Compliance reporting
 
 **Audit Trail for Governance**:
+
 - Track document changes
 - Understand document evolution
 - Verify proper procedures

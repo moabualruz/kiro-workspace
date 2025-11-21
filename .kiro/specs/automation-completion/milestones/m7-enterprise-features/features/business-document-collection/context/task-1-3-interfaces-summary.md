@@ -7,11 +7,13 @@ Task 1.3 defines the core service interfaces for the document management system.
 ## Interfaces Defined
 
 ### 1. DocumentStorage Trait
+
 **Location**: `automation/src/document_management/storage.rs`
 
 **Responsibility**: Persist and retrieve document content
 
 **Methods**:
+
 - `store(document_id, content)` → Result
 - `retrieve(document_id)` → Result<Vec<u8>>
 - `delete(document_id)` → Result
@@ -19,15 +21,18 @@ Task 1.3 defines the core service interfaces for the document management system.
 - `size(document_id)` → Result<u64>
 
 **Implementations**:
+
 - `FilesystemStorage`: Stores documents on filesystem
 - `MemoryStorage`: In-memory storage for testing
 
 ### 2. DocumentValidator Trait
+
 **Location**: `automation/src/document_management/validator.rs`
 
 **Responsibility**: Validate document uploads and content
 
 **Methods**:
+
 - `validate_format(mime_type)` → Result
 - `validate_size(size)` → Result
 - `validate_content(content)` → Result
@@ -36,6 +41,7 @@ Task 1.3 defines the core service interfaces for the document management system.
 - `supported_formats()` → &[String]
 
 **Features**:
+
 - Allowlist-based format validation
 - Configurable file size limits (default: 100MB)
 - Empty file detection
@@ -43,11 +49,13 @@ Task 1.3 defines the core service interfaces for the document management system.
 - MIME type inference from extension
 
 ### 3. AuditLogger Trait
+
 **Location**: `automation/src/document_management/audit.rs`
 
 **Responsibility**: Record all document access and usage events
 
 **Methods**:
+
 - `log_upload(document_id, project_id, user_id)` → Result
 - `log_access(document_id, project_id, user_id)` → Result
 - `log_usage(document_id, project_id, user_id, generation_id)` → Result
@@ -56,14 +64,17 @@ Task 1.3 defines the core service interfaces for the document management system.
 - `get_document_audit_trail(document_id)` → Result<Vec<AuditEvent>>
 
 **Implementations**:
+
 - `InMemoryAuditLogger`: In-memory audit logging for testing
 
 ### 4. DocumentManagementService Trait
+
 **Location**: `automation/src/document_management/service.rs`
 
 **Responsibility**: Orchestrate document operations and coordinate with storage and metadata systems
 
 **Methods**:
+
 - `upload_document(project_id, name, type, mime_type, content, uploaded_by)` → Result<DocumentMetadata>
 - `get_document(document_id)` → Result<DocumentContent>
 - `get_document_metadata(document_id)` → Result<DocumentMetadata>
@@ -72,11 +83,13 @@ Task 1.3 defines the core service interfaces for the document management system.
 - `update_document(document_id, content, updated_by)` → Result<DocumentMetadata>
 
 **Implementation**:
+
 - `DefaultDocumentManagementService`: Default implementation with validation, storage, and audit logging
 
 ## Data Models
 
 ### DocumentMetadata
+
 - `id`: Unique document identifier
 - `project_id`: Associated project
 - `name`: Document name
@@ -91,11 +104,13 @@ Task 1.3 defines the core service interfaces for the document management system.
 - `description`: Optional description
 
 ### DocumentContent
+
 - `metadata`: DocumentMetadata
 - `content`: Document bytes
 - `encoding`: Content encoding
 
 ### AuditEvent
+
 - `id`: Unique event identifier
 - `timestamp`: Event timestamp
 - `event_type`: Type (upload, access, usage, deletion, update)
@@ -107,6 +122,7 @@ Task 1.3 defines the core service interfaces for the document management system.
 - `ip_address`: Optional IP address
 
 ### ProjectDocumentMetadata
+
 - `references`: List of document references
 - `last_updated`: Last update timestamp
 - `total_size`: Total size of all documents
@@ -117,6 +133,7 @@ Task 1.3 defines the core service interfaces for the document management system.
 All interfaces use `DocumentResult<T>` which is `Result<T, DocumentError>`.
 
 **Error Types**:
+
 - `InvalidFormat`: Unsupported file format
 - `FileSizeExceeded`: File exceeds size limit
 - `EmptyFile`: Empty file error
@@ -131,6 +148,7 @@ All interfaces use `DocumentResult<T>` which is `Result<T, DocumentError>`.
 - `IoError`: IO operation failed
 
 Each error type includes:
+
 - HTTP status code mapping
 - Clear error messages
 - Contextual information
@@ -171,6 +189,7 @@ pub enum DocumentType {
 ## Testing Infrastructure
 
 All interfaces include:
+
 - Unit tests for core functionality
 - Integration tests for workflows
 - Mock implementations for testing
@@ -179,24 +198,29 @@ All interfaces include:
 ## Requirements Coverage
 
 **F7-1-1**: Collect Business Documents
+
 - ✅ DocumentManagementService.upload_document
 - ✅ DocumentValidator for format/size validation
 
 **F7-1-2**: Store Documents in Metadata
+
 - ✅ DocumentMetadata model
 - ✅ ProjectDocumentMetadata for persistence
 - ✅ DocumentStorage for content storage
 
 **F7-1-3**: Use Documents as Context
+
 - ✅ DocumentManagementService.list_documents
 - ✅ DocumentManagementService.get_document
 
 **F7-1-4**: Log Document Usage
+
 - ✅ AuditLogger trait
 - ✅ AuditEvent model
 - ✅ Audit trail queries
 
 **F7-1-5**: Manage Document Lifecycle
+
 - ✅ DocumentManagementService.list_documents
 - ✅ DocumentManagementService.update_document
 - ✅ DocumentManagementService.delete_document

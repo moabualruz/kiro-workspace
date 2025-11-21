@@ -5,6 +5,7 @@
 Milestone 6 tasks for implementing automated quality checks and CI/CD pipelines.
 
 ## Exit Criteria
+
 - [ ] CI pipeline configured and passing
 - [ ] All quality checks automated
 - [ ] Formatting and linting enforced
@@ -14,6 +15,7 @@ Milestone 6 tasks for implementing automated quality checks and CI/CD pipelines.
 ## Tasks
 
 ### 6.1: Configure CI Pipeline (10 hours)
+
 - [ ] Create GitHub Actions workflow configuration
 - [ ] Configure multi-platform builds (Linux, macOS, Windows)
 - [ ] Set up Rust toolchain installation
@@ -21,6 +23,7 @@ Milestone 6 tasks for implementing automated quality checks and CI/CD pipelines.
 - [ ] Add workflow triggers and conditions
 
 ### 6.2: Implement Quality Checks (10 hours)
+
 - [ ] Add formatting check with `cargo fmt --check`
 - [ ] Add linting with `cargo clippy -- -D warnings`
 - [ ] Add compilation check with `cargo check --all-targets`
@@ -28,6 +31,7 @@ Milestone 6 tasks for implementing automated quality checks and CI/CD pipelines.
 - [ ] Configure quality gate requirements
 
 ### 6.3: Automate Testing (10 hours)
+
 - [ ] Add unit test execution with `cargo test --all`
 - [ ] Add integration test execution
 - [ ] Add property-based test execution
@@ -35,6 +39,7 @@ Milestone 6 tasks for implementing automated quality checks and CI/CD pipelines.
 - [ ] Configure test result reporting
 
 ### 6.4: Add Structure and Documentation Validation (10 hours)
+
 - [ ] Add workspace structure validation
 - [ ] Verify no test files in `src/` directory
 - [ ] Check documentation presence

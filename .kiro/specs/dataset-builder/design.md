@@ -851,13 +851,13 @@ wst dataset-builder [OPTIONS] [TARGET_DIR]
 
 ### Arguments
 
-```text
+```
 [TARGET_DIR]             Target directory to scan (default: current workspace root)
 ```
 
 ### Options
 
-```text
+```
 --output-dir <PATH>      Output directory for dataset files (default: target directory root)
 --config <PATH>          Path to custom configuration file (YAML or TOML)
 --split-mode             Generate separate datasets for shared, planner, and coder categories
@@ -909,7 +909,7 @@ wst dataset-builder ~/projects/my-workspace --config dataset-config.yaml --outpu
 
 **Combined Mode (Default):**
 
-```text
+```
 🔍 Scanning workspace...
    ✓ Found 1,234 files in 9 directories
    ⚠ Skipped 3 unreadable files
@@ -932,7 +932,7 @@ wst dataset-builder ~/projects/my-workspace --config dataset-config.yaml --outpu
 
 **Split Mode (--split-mode):**
 
-```text
+```
 🔍 Scanning workspace...
    ✓ Found 1,234 files in 9 directories
    ⚠ Skipped 3 unreadable files

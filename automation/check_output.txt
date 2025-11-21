@@ -1,259 +1,82 @@
-    Checking workspace-tools v1.0.0 (D:\work\Kiro Workspace\automation)
-warning: unused imports: `StandardDefinition`, `StandardRuleDefinition`, `StandardViolation`, and `ValidationResult`
+warning: unused imports: `StandardDefinition`, `StandardRuleDefinition`, `StandardViolation`, and `StandardsEnforcementResult`
   --> src\generation\standards_validation_integration.rs:12:50
    |
-12 |     GenerationBlockerConfig, StandardsValidator, StandardDefinition, StandardRuleDefinition,
-   |                                                  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
-13 |     StandardViolation, ValidationResult,
-   |     ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+12 |     GenerationBlockerConfig, StandardsValidator, StandardDefinition, StandardViolation,
+   |                                                  ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+13 |     StandardRuleDefinition, StandardsEnforcementResult,
+   |     ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^
    |
    = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
-warning: unused import: `crate::standards::errors::StandardsEnforcementResult`
-  --> src\generation\standards_validation_integration.rs:15:5
-   |
-15 | use crate::standards::errors::StandardsEnforcementResult;
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `StandardDefinition`, `StandardRuleDefinition`, and `StandardViolation`
+warning: unused imports: `StandardDefinition`, `StandardRuleDefinition`, `StandardViolation`, and `StandardsEnforcementResult`
   --> src\generation\standards_validation_pipeline.rs:10:24
    |
-10 |     ViolationSeverity, StandardDefinition, StandardRuleDefinition, StandardViolation,
-   |                        ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^
+10 |     ViolationSeverity, StandardDefinition, StandardViolation, StandardRuleDefinition,
+   |                        ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+11 |     StandardsEnforcementResult,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused import: `crate::standards::errors::StandardsEnforcementResult`
-  --> src\generation\standards_validation_pipeline.rs:12:5
-   |
-12 | use crate::standards::errors::StandardsEnforcementResult;
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `audit_logger`, `export_engine`, `project_ranker`, `report_generator`, and `trend_analyzer`
-  --> src\governance\compliance_coordinator.rs:15:5
-   |
-15 |     project_ranker, trend_analyzer, audit_logger, export_engine, report_generator,
-   |     ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
-
-warning: unused import: `Path`
- --> src\standards\auditor.rs:5:17
+warning: unused import: `DocumentErrorRecovery`
+ --> src\document_management\generation_context.rs:9:36
   |
-5 | use std::path::{Path, PathBuf};
-  |                 ^^^^
+9 |     DefaultFallbackContextHandler, DocumentErrorRecovery,
+  |                                    ^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused imports: `Severity` and `StandardRuleDefinition`
- --> src\standards\conflict_resolver.rs:1:44
+warning: unused import: `DocumentResult`
+ --> src\document_management\fallback_context.rs:6:34
   |
-1 | use crate::standards::{StandardDefinition, StandardRuleDefinition, Severity};
-  |                                            ^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^
+6 | use crate::document_management::{DocumentResult, DocumentError};
+  |                                  ^^^^^^^^^^^^^^
 
-warning: unused import: `crate::standards::enforcement_types::ViolationSeverity`
- --> src\standards\correction_suggester.rs:2:5
+warning: unused imports: `DocumentResult` and `FallbackContext`
+ --> src\document_management\error_recovery_integration.rs:7:20
   |
-2 | use crate::standards::enforcement_types::ViolationSeverity;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     DocumentError, DocumentResult, FallbackContext, FallbackReason, StructuredLogEntry,
+  |                    ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
 
-warning: unused import: `ExceptionRegistry`
- --> src\standards\enforcer.rs:6:89
-  |
-6 | use crate::standards::exception_management::{ApprovedExceptionRecord, ExceptionMatcher, ExceptionRegistry};
-  |                                                                                         ^^^^^^^^^^^^^^^^^
-
-warning: unused import: `RequestStatus`
- --> src\standards\exception_management\request_handler.rs:3:24
-  |
-3 |     ExceptionDuration, RequestStatus,
-  |                        ^^^^^^^^^^^^^
-
-warning: unused import: `ExceptionManagementError`
- --> src\standards\exception_management\dashboard.rs:2:5
-  |
-2 |     ExceptionManagementError, ExceptionManagementResult, ExceptionRequest, RequestStatus,
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `std::collections::HashMap`
- --> src\standards\exception_management\auditor.rs:3:5
-  |
-3 | use std::collections::HashMap;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `ExceptionManagementError`
- --> src\standards\exception_management\auditor.rs:9:21
-  |
-9 | use super::errors::{ExceptionManagementError, ExceptionManagementResult};
-  |                     ^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `InMemoryExceptionRegistry` and `InMemoryExceptionRequestRepository`
-  --> src\standards\exception_management\admin_api.rs:11:32
-   |
-11 |     ExceptionApprovalWorkflow, InMemoryExceptionRegistry,
-   |                                ^^^^^^^^^^^^^^^^^^^^^^^^^
-12 |     InMemoryExceptionRequestRepository,
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `DateRange`
-  --> src\standards\exception_management\reporting_api.rs:11:5
-   |
-11 |     DateRange, ExceptionReporter, ReportQuery,
-   |     ^^^^^^^^^
-
-warning: unused imports: `StandardCategory` and `StandardRuleDefinition`
- --> src\standards\profile_builder.rs:2:71
-  |
-2 |     Severity, StandardDefinition, StandardProfile, StandardReference, StandardRuleDefinition,
-  |                                                                       ^^^^^^^^^^^^^^^^^^^^^^
-3 |     StandardCategory,
-  |     ^^^^^^^^^^^^^^^^
-
-warning: unused import: `ViolationSeverity`
- --> src\standards\remediation_engine.rs:1:62
-  |
-1 | use crate::standards::enforcement_types::{StandardViolation, ViolationSeverity};
-  |                                                              ^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `Severity` and `StandardCategory`
- --> src\standards\schema_validator.rs:2:66
-  |
-2 |     StandardDefinition, StandardProfile, StandardRuleDefinition, StandardCategory, Severity,
-  |                                                                  ^^^^^^^^^^^^^^^^  ^^^^^^^^
-
-warning: unused import: `StandardsRegistry`
- --> src\standards\standards_loader.rs:4:50
-  |
-4 | use super::registry::{InMemoryStandardsRegistry, StandardsRegistry};
-  |                                                  ^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `ViolationOrganizer`, `ViolationsByFile`, `ViolationsBySeverity`, and `ViolationsByStandard`
- --> src\standards\summary_generator.rs:3:32
-  |
-3 |     DefaultViolationOrganizer, ViolationOrganizer, ViolationStatistics, ViolationsByFile,
-  |                                ^^^^^^^^^^^^^^^^^^                       ^^^^^^^^^^^^^^^^
-4 |     ViolationsBySeverity, ViolationsByStandard,
-  |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `StandardDefinition` and `StandardRuleDefinition`
- --> src\standards\validation_config_manager.rs:1:39
-  |
-1 | use crate::standards::configuration::{StandardDefinition, StandardRuleDefinition, Severity};
-  |                                       ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `crate::standards::config_parser::ConfigurationParser`
- --> src\standards\validation_config_manager.rs:2:5
-  |
-2 | use crate::standards::config_parser::ConfigurationParser;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused import: `crate::standards::schema_validator::StandardSchemaValidator`
- --> src\standards\validation_config_manager.rs:3:5
-  |
-3 | use crate::standards::schema_validator::StandardSchemaValidator;
-  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-warning: unused imports: `Severity`, `StandardCategory`, and `StandardRuleDefinition`
- --> src\standards\version_manager.rs:2:81
-  |
-2 |     ProjectStandardBinding, StandardDefinition, StandardVersion, VersionChange, Severity,
-  |                                                                                 ^^^^^^^^
-3 |     StandardCategory, StandardRuleDefinition,
-  |     ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+warning: unused variable: `config`
+   --> src\generation\standards_workflow_integration.rs:274:9
+    |
+274 |         config: &StandardsWorkflowConfig,
+    |         ^^^^^^ help: if this is intentional, prefix it with an underscore: `_config`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
 warning: unused variable: `request`
-  --> src\standards\exception_management\admin_api.rs:59:9
+  --> src\standards\exception_management\admin_api.rs:56:9
    |
-59 |     let request = match state.request_repository.get_by_id(&request_id) {
+56 |     let request = match state.request_repository.get_by_id(&request_id) {
    |         ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_request`
+
+warning: unused variable: `mime_type`
+  --> src\commands\document.rs:60:13
    |
-   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+60 |         let mime_type = self.get_mime_type(&file_name)?;
+   |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_mime_type`
 
-error[E0609]: no field `line_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1476:39
-     |
-1476 | ...                   "line": v.line_number,
-     |                                 ^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `column_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1477:41
-     |
-1477 | ...                   "column": v.column_number,
-     |                                   ^^^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `line_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1548:75
-     |
-1548 | ...                   severity_class, v.rule_id, v.rule_name, v.line_number, v.column_number, v.message, suggestion_html
-     |                                                                 ^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `column_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1548:90
-     |
-1548 | ...                   severity_class, v.rule_id, v.rule_name, v.line_number, v.column_number, v.message, suggestion_html
-     |                                                                                ^^^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `line_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1586:39
-     |
-1586 | ...                   violation.line_number,
-     |                                 ^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `column_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1587:39
-     |
-1587 | ...                   violation.column_number,
-     |                                 ^^^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `line_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1613:46
-     |
-1613 | ...                   v.rule_id, v.line_number, v.column_number, v.message
-     |                                    ^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `column_number` on type `&validation_models::Violation`
-    --> src\cli\router.rs:1613:61
-     |
-1613 | ...                   v.rule_id, v.line_number, v.column_number, v.message
-     |                                                   ^^^^^^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `rule_id`, `rule_name`, `severity`, `location` ... and 4 others
-
-error[E0609]: no field `category` on type `&StandardRule`
-    --> src\cli\router.rs:1669:55
-     |
-1669 | ...                   "category": r.category,
-     |                                     ^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `name`, `description`, `pattern`, `severity` ... and 2 others
-
-error[E0609]: no field `category` on type `&StandardRule`
-    --> src\cli\router.rs:1696:71
-     |
-1696 | ...                   rule_status, rule.id, rule.name, rule.category
-     |                                                             ^^^^^^^^ unknown field
-     |
-     = note: available fields are: `id`, `name`, `description`, `pattern`, `severity` ... and 2 others
-
-warning: unused import: `ExceptionApprovalWorkflow`
-  --> src\standards\exception_management\admin_api.rs:11:5
+warning: unused import: `crate::standards::exception_management::ExceptionApprovalWorkflow`
+  --> src\standards\exception_management\admin_api.rs:10:5
    |
-11 |     ExceptionApprovalWorkflow, InMemoryExceptionRegistry,
-   |     ^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | use crate::standards::exception_management::ExceptionApprovalWorkflow;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 warning: unused import: `ExceptionReporter`
-  --> src\standards\exception_management\reporting_api.rs:11:16
+  --> src\standards\exception_management\reporting_api.rs:11:5
    |
-11 |     DateRange, ExceptionReporter, ReportQuery,
-   |                ^^^^^^^^^^^^^^^^^
+11 |     ExceptionReporter, ReportQuery,
+   |     ^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `deps1`
+   --> src\generation\enterprise_feature_dependency.rs:287:13
+    |
+287 |         let deps1 = graph.get_dependencies(feature1);
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_deps1`
+
+warning: unused variable: `deps2`
+   --> src\generation\enterprise_feature_dependency.rs:288:13
+    |
+288 |         let deps2 = graph.get_dependencies(feature2);
+    |             ^^^^^ help: if this is intentional, prefix it with an underscore: `_deps2`
 
 warning: unused variable: `conflict`
   --> src\standards\conflict_resolver.rs:92:35
@@ -279,6 +102,128 @@ warning: unused variable: `audit_entry`
 101 |         let audit_entry = AuditLogEntry {
     |             ^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_audit_entry`
 
-For more information about this error, try `rustc --explain E0609`.
-warning: `workspace-tools` (lib) generated 31 warnings
-error: could not compile `workspace-tools` (lib) due to 10 previous errors; 31 warnings emitted
+warning: `workspace-tools` (lib) generated 16 warnings (run `cargo fix --lib -p workspace-tools` to apply 5 suggestions)
+warning: unused imports: `InteractiveCommandWrapper` and `InteractiveCommand`
+  --> src\cli\interactive\mod.rs:33:27
+   |
+33 | pub use command_wrapper::{InteractiveCommand, InteractiveCommandWrapper};
+   |                           ^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `help_integration::InteractiveHelpFormatter`
+  --> src\cli\interactive\mod.rs:34:9
+   |
+34 | pub use help_integration::InteractiveHelpFormatter;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `workflow_registry::WorkflowRegistry`
+  --> src\cli\interactive\mod.rs:35:9
+   |
+35 | pub use workflow_registry::WorkflowRegistry;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ErrorHandler`, `ErrorHandlingConfig`, and `RecoveryStrategy`
+  --> src\cli\interactive\mod.rs:36:25
+   |
+36 | pub use error_handler::{ErrorHandler, ErrorHandlingConfig, RecoveryStrategy};
+   |                         ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+
+warning: unused imports: `ProgressError`, `PromptError`, `SummaryError`, and `ValidationError`
+  --> src\cli\interactive\mod.rs:37:18
+   |
+37 | pub use errors::{ProgressError, PromptError, SummaryError, ValidationError};
+   |                  ^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `LoaderError` and `WorkflowDefinitionLoader`
+  --> src\cli\interactive\mod.rs:38:18
+   |
+38 | pub use loader::{LoaderError, WorkflowDefinitionLoader};
+   |                  ^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `Constraints`, `InputPrompt`, `InputType`, `ProgressState`, `StepResult`, `StepStatus`, `ValidationRules`, `WorkflowStatus`, and `WorkflowSummary`
+  --> src\cli\interactive\mod.rs:40:5
+   |
+40 |     Constraints, InputPrompt, InputType, ProgressState, StepResult, StepStatus, ValidationRules,
+   |     ^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^  ^^^^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^  ^^^^^^^^^^^^^^^
+41 |     WorkflowStatus, WorkflowSummary,
+   |     ^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^
+
+warning: unused imports: `InteractiveWorkflowDefinition`, `InteractiveWorkflowOrchestrator`, and `WorkflowStep`
+  --> src\cli\interactive\mod.rs:44:5
+   |
+44 |     InteractiveWorkflowDefinition, InteractiveWorkflowOrchestrator, WorkflowStep,
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^
+
+warning: unused imports: `DefaultProgressEngine` and `ProgressFeedbackEngine`
+  --> src\cli\interactive\mod.rs:46:27
+   |
+46 | pub use progress_engine::{DefaultProgressEngine, ProgressFeedbackEngine};
+   |                           ^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `DefaultPromptEngine`, `InputPromptEngine`, `InputReader`, and `PromptRenderer`
+  --> src\cli\interactive\mod.rs:47:25
+   |
+47 | pub use prompt_engine::{DefaultPromptEngine, InputPromptEngine, InputReader, PromptRenderer};
+   |                         ^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^  ^^^^^^^^^^^^^^
+
+warning: unused imports: `DefaultSummaryEngine`, `RecommendationGenerator`, `SummaryCollector`, `SummaryFormatter`, and `WorkflowSummaryEngine`
+  --> src\cli\interactive\mod.rs:49:5
+   |
+49 |     DefaultSummaryEngine, RecommendationGenerator, SummaryCollector, SummaryFormatter,
+   |     ^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^
+50 |     WorkflowSummaryEngine,
+   |     ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `DefaultValidationEngine` and `InputValidationEngine`
+  --> src\cli\interactive\mod.rs:52:29
+   |
+52 | pub use validation_engine::{DefaultValidationEngine, InputValidationEngine};
+   |                             ^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `CompletionResponse`
+  --> src\cli\mod.rs:32:62
+   |
+32 | pub use completion::{CompletionGenerator, CompletionRequest, CompletionResponse, Shell};
+   |                                                              ^^^^^^^^^^^^^^^^^^
+
+warning: unused import: `completion_command::CompletionCommandHandler`
+  --> src\cli\mod.rs:33:9
+   |
+33 | pub use completion_command::CompletionCommandHandler;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `CliErrorCode`, `CliError`, and `ErrorOutput`
+  --> src\cli\mod.rs:34:17
+   |
+34 | pub use error::{CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput};
+   |                 ^^^^^^^^  ^^^^^^^^^^^^                                ^^^^^^^^^^^
+
+warning: unused import: `error_command::ErrorCommandHandler`
+  --> src\cli\mod.rs:35:9
+   |
+35 | pub use error_command::ErrorCommandHandler;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused imports: `HelpOutput` and `OptionHelp`
+  --> src\cli\mod.rs:36:31
+   |
+36 | pub use help::{HelpFormatter, HelpOutput, OptionHelp};
+   |                               ^^^^^^^^^^  ^^^^^^^^^^
+
+warning: unused import: `help_command::HelpCommandHandler`
+  --> src\cli\mod.rs:37:9
+   |
+37 | pub use help_command::HelpCommandHandler;
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+warning: unused variable: `mime_type`
+  --> src\commands\document.rs:60:13
+   |
+60 |         let mime_type = self.get_mime_type(&file_name)?;
+   |             ^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_mime_type`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `workspace-tools` (bin "wst") generated 19 warnings (run `cargo fix --bin "wst"` to apply 18 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.35s

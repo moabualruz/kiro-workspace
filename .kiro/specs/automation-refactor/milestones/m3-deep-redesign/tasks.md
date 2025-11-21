@@ -5,6 +5,7 @@
 Milestone 3 tasks for applying architectural patterns to improve modularity and maintainability.
 
 ## Exit Criteria
+
 - [ ] `cargo test --all` returns exit code 0
 - [ ] Architectural changes documented with justifications
 - [ ] Updated directory tree provided
@@ -13,6 +14,7 @@ Milestone 3 tasks for applying architectural patterns to improve modularity and 
 ## Tasks
 
 ### 3.1: Apply Modular Layered Design (10 hours)
+
 - [ ] Identify and define clear architectural layers
 - [ ] Implement dependency boundaries between layers
 - [ ] Apply separation of concerns principles
@@ -20,6 +22,7 @@ Milestone 3 tasks for applying architectural patterns to improve modularity and 
 - [ ] Document architectural decisions
 
 ### 3.2: Implement Dependency Inversion (10 hours)
+
 - [ ] Identify high-level modules depending on low-level modules
 - [ ] Create abstraction layers using traits
 - [ ] Implement dependency injection patterns
@@ -27,6 +30,7 @@ Milestone 3 tasks for applying architectural patterns to improve modularity and 
 - [ ] Update tests to use dependency injection
 
 ### 3.3: Apply Command Bus Patterns (10 hours)
+
 - [ ] Identify command handling in CLI module
 - [ ] Implement command bus for CLI command dispatch
 - [ ] Create command handlers following CQRS patterns
@@ -34,6 +38,7 @@ Milestone 3 tasks for applying architectural patterns to improve modularity and 
 - [ ] Update CLI integration to use command bus
 
 ### 3.4: Implement Event-Driven Patterns (10 hours)
+
 - [ ] Identify event flows in the application
 - [ ] Implement event bus for loose coupling
 - [ ] Create event handlers for domain events

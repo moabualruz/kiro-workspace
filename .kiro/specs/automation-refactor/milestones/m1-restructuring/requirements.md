@@ -1,6 +1,7 @@
 # Requirements: Milestone 1 - Project Restructuring
 
 ## Parent Requirements
+
 - **Project Requirement**: P-1.1 (Project Restructuring)
 - **Milestone**: M1 (Project Restructuring)
 
@@ -26,6 +27,7 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [filesystem-structure/rust/cli-project-layout.md](../../../../filesystem-structure/rust/cli-project-layout.md)
 - [filesystem-structure/rust/large-project-layout.md](../../../../filesystem-structure/rust/large-project-layout.md)
 
@@ -46,6 +48,7 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [automation/TEST_EXTRACTION_SPEC.md](../../../../automation/TEST_EXTRACTION_SPEC.md)
 - [automation/TEST_EXTRACTION_ANALYSIS.md](../../../../automation/TEST_EXTRACTION_ANALYSIS.md)
 - [testing/rust/test-organization.md](../../../../testing/rust/test-organization.md)
@@ -67,6 +70,7 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 **Priority**: MUST
 
 **Related Context Files**:
+
 - [rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 - [style-guides/rust.md](../../../../style-guides/rust.md)
 
@@ -98,6 +102,7 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 **Upstream**: None (M1 is first milestone)
 
 **Downstream**:
+
 - M2 (Code Modernization) - depends on M1 completion
 - All subsequent milestones - depend on M1 completion
 

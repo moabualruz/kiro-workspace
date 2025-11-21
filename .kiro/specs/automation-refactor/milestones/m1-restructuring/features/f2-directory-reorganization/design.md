@@ -7,6 +7,7 @@ Feature F2 reorganizes the project directory structure to follow Rust best pract
 ## Architecture
 
 ### Target Directory Structure
+
 ```
 automation/
 ├── src/
@@ -28,12 +29,14 @@ automation/
 ```
 
 ### Module Organization
+
 - Clear separation of concerns
 - Logical module hierarchy
 - Explicit public/private boundaries
 - Well-documented module purposes
 
 ### File Organization
+
 - Consistent naming conventions
 - Appropriate file sizes
 - No circular dependencies

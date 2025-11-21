@@ -35,13 +35,16 @@ pub struct LLMIntegrationAPI {
 Create a new LLM Integration API with default configuration and logging feedback.
 
 **Arguments:**
+
 - `config`: LLM configuration
 
 **Returns:**
+
 - `Ok(LLMIntegrationAPI)` on success
 - `Err(LLMError)` if initialization fails
 
 **Example:**
+
 ```rust
 let config = LLMConfig {
     enabled: true,
@@ -60,13 +63,16 @@ let api = LLMIntegrationAPI::new(config).await?;
 Create a new LLM Integration API with CLI progress feedback.
 
 **Arguments:**
+
 - `config`: LLM configuration
 
 **Returns:**
+
 - `Ok(LLMIntegrationAPI)` on success
 - `Err(LLMError)` if initialization fails
 
 **Example:**
+
 ```rust
 let api = LLMIntegrationAPI::new_with_cli_feedback(config).await?;
 ```
@@ -76,14 +82,17 @@ let api = LLMIntegrationAPI::new_with_cli_feedback(config).await?;
 Create a new LLM Integration API with custom progress feedback handler.
 
 **Arguments:**
+
 - `config`: LLM configuration
 - `feedback`: Custom progress feedback handler
 
 **Returns:**
+
 - `Ok(LLMIntegrationAPI)` on success
 - `Err(LLMError)` if initialization fails
 
 **Example:**
+
 ```rust
 let custom_feedback = Arc::new(MyCustomFeedback::new());
 let api = LLMIntegrationAPI::new_with_feedback(config, custom_feedback).await?;
@@ -94,6 +103,7 @@ let api = LLMIntegrationAPI::new_with_feedback(config, custom_feedback).await?;
 Load configuration from environment variables.
 
 **Supported Environment Variables:**
+
 - `LLM_ENABLED`: Whether LLM refinement is enabled (true/false)
 - `LLM_PLATFORM`: LLM platform (ollama, lm_studio)
 - `LLM_ENDPOINT`: LLM endpoint URL
@@ -102,9 +112,11 @@ Load configuration from environment variables.
 - `LLM_MAX_RETRIES`: Maximum number of retries
 
 **Returns:**
+
 - `LLMConfig` with values from environment or defaults
 
 **Example:**
+
 ```rust
 // Set environment variables
 std::env::set_var("LLM_ENABLED", "true");
@@ -119,18 +131,22 @@ let config = LLMIntegrationAPI::load_config_from_env();
 Load configuration from a TOML file.
 
 **Arguments:**
+
 - `path`: Path to the TOML configuration file
 
 **Returns:**
+
 - `Ok(LLMConfig)` on success
 - `Err(LLMError)` if file cannot be read or parsed
 
 **Example:**
+
 ```rust
 let config = LLMIntegrationAPI::load_config_from_file("llm-config.toml")?;
 ```
 
 **Configuration File Format:**
+
 ```toml
 [llm]
 enabled = true
@@ -146,14 +162,17 @@ max_retries = 3
 Validate the current configuration.
 
 **Returns:**
+
 - `Ok(())` if configuration is valid
 - `Err(LLMError)` if validation fails
 
 **Validation Rules:**
+
 - Timeout must be greater than 0
 - Confidence threshold must be between 0.0 and 1.0
 
 **Example:**
+
 ```rust
 api.validate_config()?;
 ```
@@ -163,14 +182,17 @@ api.validate_config()?;
 Refine code using the LLM with automatic fallback.
 
 **Arguments:**
+
 - `code`: The code to refine
 - `context`: The refinement context (language, constraints, etc.)
 
 **Returns:**
+
 - `Ok(RefinementResult)` with refined code or fallback information
 - `Err(LLMError)` if an unexpected error occurs
 
 **Example:**
+
 ```rust
 let code = "fn main() {}";
 let context = LLMContext::new(
@@ -193,10 +215,12 @@ if result.used_llm {
 Check if the LLM is available.
 
 **Returns:**
+
 - `true` if the LLM is available
 - `false` otherwise
 
 **Example:**
+
 ```rust
 if api.is_available().await {
     println!("LLM is available");
@@ -210,9 +234,11 @@ if api.is_available().await {
 Get the current configuration.
 
 **Returns:**
+
 - Reference to the current LLM configuration
 
 **Example:**
+
 ```rust
 let config = api.config();
 println!("LLM endpoint: {}", config.endpoint);
@@ -248,6 +274,7 @@ pub trait LLMExecutor: Send + Sync {
 Execute refinement with automatic fallback to static generation.
 
 **Behavior:**
+
 1. Check if LLM refinement is enabled
 2. If disabled, return original code
 3. Perform health check on LLM component
@@ -258,14 +285,17 @@ Execute refinement with automatic fallback to static generation.
 8. Return refined code or fallback information
 
 **Arguments:**
+
 - `code`: The code to refine
 - `context`: The refinement context
 
 **Returns:**
+
 - `Ok(RefinementResult)` with refined code or fallback information
 - `Err(LLMError)` if an unexpected error occurs
 
 **Example:**
+
 ```rust
 let result = executor.execute_with_fallback(code, &context).await?;
 
@@ -280,6 +310,7 @@ match result.used_llm {
 Execute refinement without fallback (for testing).
 
 **Behavior:**
+
 1. Check if LLM refinement is enabled
 2. If disabled, return error
 3. Perform health check on LLM component
@@ -290,14 +321,17 @@ Execute refinement without fallback (for testing).
 8. Return refined code
 
 **Arguments:**
+
 - `code`: The code to refine
 - `context`: The refinement context
 
 **Returns:**
+
 - `Ok(RefinementResult)` with refined code
 - `Err(LLMError)` if refinement fails
 
 **Example:**
+
 ```rust
 let result = executor.execute_refinement(code, &context).await?;
 println!("Refined code: {}", result.refined_code);
@@ -308,10 +342,12 @@ println!("Refined code: {}", result.refined_code);
 Check if the LLM component is available.
 
 **Returns:**
+
 - `true` if the LLM is available
 - `false` otherwise
 
 **Example:**
+
 ```rust
 if executor.is_available().await {
     println!("LLM is available");
@@ -344,14 +380,17 @@ pub trait LLMClient: Send + Sync {
 Refine code using the local LLM.
 
 **Arguments:**
+
 - `code`: The code to refine
 - `context`: The refinement context
 
 **Returns:**
+
 - `Ok(LLMResponse)` with refined code and metadata
 - `Err(LLMError)` if refinement fails
 
 **Example:**
+
 ```rust
 let response = client.refine_code(code, &context).await?;
 println!("Refined code: {}", response.refined_code);
@@ -363,15 +402,18 @@ println!("Confidence: {}", response.confidence);
 Check the health status of the LLM component.
 
 **Returns:**
+
 - `Ok(HealthStatus)` indicating the health status
 - `Err(LLMError)` if health check fails
 
 **Health Status Values:**
+
 - `Healthy`: LLM is available and responsive
 - `Degraded`: LLM is available but slow or partially functional
 - `Unavailable`: LLM is not available
 
 **Example:**
+
 ```rust
 match client.health_check().await? {
     HealthStatus::Healthy => println!("LLM is healthy"),
@@ -385,9 +427,11 @@ match client.health_check().await? {
 Get the capabilities of the LLM component.
 
 **Returns:**
+
 - `LLMCapabilities` with supported languages, max code length, and refinement types
 
 **Example:**
+
 ```rust
 let capabilities = client.get_capabilities();
 println!("Supported languages: {:?}", capabilities.supported_languages);
@@ -421,15 +465,18 @@ pub trait OutputValidator: Send + Sync {
 Validate refined code against requirements.
 
 **Arguments:**
+
 - `original`: The original code
 - `refined`: The refined code
 - `requirements`: List of requirements to validate against
 
 **Returns:**
+
 - `Ok(ValidationResult)` with validation details
 - `Err(LLMError)` if validation fails
 
 **Example:**
+
 ```rust
 let requirements = vec![
     "Must compile without errors".to_string(),
@@ -452,13 +499,16 @@ if result.is_valid {
 Validate the syntax of code.
 
 **Arguments:**
+
 - `code`: The code to validate
 
 **Returns:**
+
 - `Ok(())` if syntax is valid
 - `Err(LLMError)` if syntax is invalid
 
 **Example:**
+
 ```rust
 validator.validate_syntax(code)?;
 println!("Syntax is valid");
@@ -469,14 +519,17 @@ println!("Syntax is valid");
 Check for breaking changes between original and refined code.
 
 **Arguments:**
+
 - `original`: The original code
 - `refined`: The refined code
 
 **Returns:**
+
 - `Ok(Vec<String>)` with list of breaking changes
 - `Err(LLMError)` if check fails
 
 **Example:**
+
 ```rust
 let breaking_changes = validator.check_breaking_changes(original, refined)?;
 
@@ -508,10 +561,12 @@ pub trait ProgressFeedback: Send + Sync {
 Report progress during refinement.
 
 **Arguments:**
+
 - `stage`: The current refinement stage
 - `message`: Progress message
 
 **Refinement Stages:**
+
 - `Initializing`: Starting the refinement process
 - `PreparingContext`: Preparing the refinement context
 - `SendingToLLM`: Sending code to the LLM
@@ -520,6 +575,7 @@ Report progress during refinement.
 - `Complete`: Refinement is complete
 
 **Example:**
+
 ```rust
 feedback.report_progress(
     RefinementStage::ProcessingByLLM,
@@ -532,9 +588,11 @@ feedback.report_progress(
 Report completion of refinement.
 
 **Arguments:**
+
 - `result`: The refinement result
 
 **Example:**
+
 ```rust
 feedback.report_completion(&result);
 ```
@@ -544,9 +602,11 @@ feedback.report_completion(&result);
 Report an error during refinement.
 
 **Arguments:**
+
 - `error`: Error message
 
 **Example:**
+
 ```rust
 feedback.report_error("LLM component unavailable");
 ```
@@ -572,7 +632,7 @@ pub struct LLMConfig {
 
 - **enabled**: Whether LLM refinement is enabled (default: false)
 - **platform**: LLM platform to use (Ollama or LM Studio)
-- **endpoint**: URL of the LLM endpoint (default: http://localhost:11434)
+- **endpoint**: URL of the LLM endpoint (default: <http://localhost:11434>)
 - **timeout_ms**: Timeout for LLM operations in milliseconds (default: 30000)
 - **confidence_threshold**: Minimum confidence score for accepting refined code (default: 0.6)
 - **max_retries**: Maximum number of retries on failure (default: 3)

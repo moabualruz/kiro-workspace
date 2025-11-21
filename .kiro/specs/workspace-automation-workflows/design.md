@@ -6433,31 +6433,31 @@ async function migrateConfiguration(): Promise<MigrationResult> {
    npm install -g @workspace/autohelper
    ```
 
-2. **Verify Installation**
+1. **Verify Installation**
 
    ```bash
    autohelper --version
    ```
 
-3. **Migrate Configuration**
+2. **Migrate Configuration**
 
    ```bash
    autohelper migrate config
    ```
 
-4. **Migrate Metadata**
+3. **Migrate Metadata**
 
    ```bash
    autohelper migrate metadata
    ```
 
-5. **Test Migration**
+4. **Test Migration**
 
    ```bash
    autohelper workspace health
    ```
 
-6. **Update Scripts**
+5. **Update Scripts**
    - Replace `wst` with `autohelper` in package.json
    - Replace `wst` with `autohelper` in CI/CD scripts
    - Replace `wst` with `autohelper` in documentation

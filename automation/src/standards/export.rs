@@ -304,7 +304,7 @@ impl ReportExporter for DefaultReportExporter {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::collections::HashMap;
+    use crate::standards::compliance::ProjectCompliance;
 
     fn create_test_report() -> ComplianceReport {
         let mut report = ComplianceReport::new("test_user".to_string());

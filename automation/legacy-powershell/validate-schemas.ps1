@@ -6,7 +6,6 @@ param(
     [switch]$GenerateSDK,
     [switch]$CheckBreaking,
     [switch]$Verbose
-)
 
 # Color output functions
 function Write-Success { param($Message) Write-Host $Message -ForegroundColor Green }

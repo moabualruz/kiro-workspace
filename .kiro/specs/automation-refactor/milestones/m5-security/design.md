@@ -7,24 +7,28 @@ Milestone 5 audits and improves security practices, validates input handling, an
 ## Architecture
 
 ### Input Validation System
+
 - Review all user input validation
 - Implement proper input sanitization
 - Validate file path inputs for directory traversal
 - Secure command-line argument parsing
 
 ### File and Environment Security
+
 - Audit file access permissions
 - Validate environment variable usage
 - Secure temporary file creation
 - Implement proper error handling for security failures
 
 ### Logging Security
+
 - Review logging for sensitive information leaks
 - Implement secure string handling with zeroize
 - Audit error messages for information disclosure
 - Secure debug output and development features
 
 ### Dependency Security
+
 - Run `cargo audit` and address vulnerabilities
 - Update dependencies to secure versions
 - Review third-party crate security

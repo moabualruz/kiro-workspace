@@ -9,6 +9,7 @@ The `automation` crate has a significant code organization issue:
 ## Impact
 
 ### Current Problems
+
 1. **Binary Bloat**: Test code compiled into library binary (~5-10% size increase)
 2. **Code Clarity**: Production code cluttered with test modules
 3. **Maintenance**: Difficult to distinguish production from test logic
@@ -44,6 +45,7 @@ The `automation` crate has a significant code organization issue:
 Extract all embedded test code and move to `tests/` directory with proper organization.
 
 ### Before
+
 ```
 src/
 ├── workflow/
@@ -56,6 +58,7 @@ src/
 ```
 
 ### After
+
 ```
 src/
 ├── workflow/
@@ -90,6 +93,7 @@ tests/
 ## Implementation
 
 ### Effort Estimate
+
 - **Automated Extraction**: 2-4 hours
 - **Verification & Fixes**: 4-6 hours
 - **CI/CD Updates**: 1-2 hours
@@ -97,6 +101,7 @@ tests/
 - **Total**: 8-13 hours
 
 ### Phases
+
 1. **Preparation** (2 hours): Create structure, prepare automation
 2. **Extraction** (4 hours): Run automated extraction on 398 files
 3. **Verification** (4 hours): Test, verify, fix issues
@@ -104,6 +109,7 @@ tests/
 5. **Documentation** (1 hour): Update guides and README
 
 ### Success Criteria
+
 - ✅ All 398 files extracted
 - ✅ All tests pass
 - ✅ No compilation errors
@@ -135,6 +141,7 @@ tests/
 ## Questions?
 
 Refer to the detailed documents:
+
 - For strategy: [TEST_REORGANIZATION_PLAN.md](./TEST_REORGANIZATION_PLAN.md)
 - For analysis: [TEST_EXTRACTION_ANALYSIS.md](./TEST_EXTRACTION_ANALYSIS.md)
 - For specification: [TEST_EXTRACTION_SPEC.md](./TEST_EXTRACTION_SPEC.md)

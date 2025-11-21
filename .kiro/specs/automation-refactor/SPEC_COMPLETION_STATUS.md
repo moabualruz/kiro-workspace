@@ -138,12 +138,14 @@ This document tracks the completion status of the automation-refactor specificat
 **Status**: ⚪ NOT STARTED (0/6 files)
 
 #### Feature 1.1: Filesystem Reorganization
+
 - [ ] **milestones/m1-restructuring/features/filesystem-reorganization/requirements.md** (TO CREATE)
 - [ ] **milestones/m1-restructuring/features/filesystem-reorganization/design.md** (TO CREATE)
 - [ ] **milestones/m1-restructuring/features/filesystem-reorganization/tasks.md** (TO CREATE)
 - [ ] **milestones/m1-restructuring/features/filesystem-reorganization/status.md** (TO CREATE)
 
 #### Feature 1.2: Test Code Extraction
+
 - [ ] **milestones/m1-restructuring/features/test-code-extraction/requirements.md** (TO CREATE)
 - [ ] **milestones/m1-restructuring/features/test-code-extraction/design.md** (TO CREATE)
 - [ ] **milestones/m1-restructuring/features/test-code-extraction/tasks.md** (TO CREATE)
@@ -185,6 +187,7 @@ This document tracks the completion status of the automation-refactor specificat
 ## Completion Roadmap
 
 ### Phase 1: Milestone-Level Documents (40 files)
+
 - Create requirements.md for M1-M8 (8 files)
 - Create design.md for M1-M8 (8 files)
 - Create tasks.md for M1-M8 (8 files)
@@ -195,6 +198,7 @@ This document tracks the completion status of the automation-refactor specificat
 **Status**: 1/40 complete (M1 requirements done)
 
 ### Phase 2: Feature-Level Documents (112 files)
+
 - Create requirements.md for all features (28 files)
 - Create design.md for all features (28 files)
 - Create tasks.md for all features (28 files)
@@ -204,6 +208,7 @@ This document tracks the completion status of the automation-refactor specificat
 **Status**: 0/112 complete
 
 ### Phase 3: Project-Level Linking (2 files)
+
 - Create dependencies.md (project-level)
 - Create traceability-matrix.md (project-level)
 - Update requirements.md with links
@@ -218,6 +223,7 @@ This document tracks the completion status of the automation-refactor specificat
 **Overall**: 1/154 files complete (0.6%)
 
 **By Level**:
+
 - Project Level: 7/7 complete (100%)
 - Milestone Level: 1/40 complete (2.5%)
 - Feature Level: 0/112 complete (0%)
@@ -226,6 +232,7 @@ This document tracks the completion status of the automation-refactor specificat
 ## Recommended Approach
 
 ### Option 1: Complete Hierarchical Structure First
+
 - Create all milestone-level files (M1-M8)
 - Create all feature-level files
 - Update project-level links
@@ -234,6 +241,7 @@ This document tracks the completion status of the automation-refactor specificat
 - **Timeline**: 3-4 days
 
 ### Option 2: Just-In-Time Creation
+
 - Create M1 milestone files before M1 execution
 - Create M2 milestone files before M2 execution
 - Create feature files as needed
@@ -242,6 +250,7 @@ This document tracks the completion status of the automation-refactor specificat
 - **Timeline**: Parallel with execution
 
 ### Option 3: Hybrid Approach (RECOMMENDED)
+
 - Complete M1 milestone files now (2 hours)
 - Create M2-M8 milestone files (6 hours)
 - Create feature files just-in-time during execution

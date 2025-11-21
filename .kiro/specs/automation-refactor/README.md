@@ -150,6 +150,7 @@ cargo bench                  # M4+
 ## Related Context Files
 
 ### Steering Documents
+
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
 - [rust-cli-patterns.md](../../.kiro/steering/rust-cli-patterns.md)
 - [security-compliance.md](../../.kiro/steering/security-compliance.md)
@@ -157,12 +158,15 @@ cargo bench                  # M4+
 - [specification-driven-development.md](../../.kiro/steering/specification-driven-development.md)
 
 ### Architecture Patterns
+
 - [architecture-patterns/rust/](../../architecture-patterns/rust/)
 
 ### Best Practices
+
 - [best-practices/rust/](../../best-practices/rust/)
 
 ### Test Extraction
+
 - [automation/TEST_EXTRACTION_SPEC.md](../../automation/TEST_EXTRACTION_SPEC.md)
 - [automation/TEST_EXTRACTION_ANALYSIS.md](../../automation/TEST_EXTRACTION_ANALYSIS.md)
 - [automation/TEST_REORGANIZATION_PLAN.md](../../automation/TEST_REORGANIZATION_PLAN.md)
@@ -170,21 +174,25 @@ cargo bench                  # M4+
 ## How to Use This Specification
 
 ### For Project Managers
+
 1. Read: [requirements.md](./requirements.md)
 2. Review: [HIERARCHICAL_STRUCTURE.md](./HIERARCHICAL_STRUCTURE.md)
 3. Track: [SPEC_COMPLETION_STATUS.md](./SPEC_COMPLETION_STATUS.md)
 
 ### For Technical Leads
+
 1. Read: [design.md](./design.md)
 2. Review: [context/discovery-and-hierarchy.md](./context/discovery-and-hierarchy.md)
 3. Plan: [tasks.md](./tasks.md)
 
 ### For Developers
+
 1. Read: [tasks.md](./tasks.md)
 2. Reference: [milestones/m{N}-{name}/tasks.md](./milestones/)
 3. Execute: Tasks in order, updating status as you go
 
 ### For QA
+
 1. Review: [design.md](./design.md) - Correctness Properties section
 2. Check: Exit code validation commands
 3. Verify: All tests pass after each milestone
@@ -192,12 +200,14 @@ cargo bench                  # M4+
 ## Execution Guidelines
 
 ### Before Starting
+
 - [ ] Read all project-level documents
 - [ ] Understand the 8 milestones and their dependencies
 - [ ] Review correctness properties
 - [ ] Understand exit code validation
 
 ### During Execution
+
 - [ ] Execute one milestone at a time
 - [ ] Complete all tasks in a milestone before moving to next
 - [ ] Run exit code validation after each milestone
@@ -205,6 +215,7 @@ cargo bench                  # M4+
 - [ ] Document any issues or blockers
 
 ### After Each Milestone
+
 - [ ] Verify all exit criteria met
 - [ ] Run exit code validation commands
 - [ ] Update milestone rollup.md
@@ -224,6 +235,7 @@ M1 → M2 → M3 → M4 → M5 → M6 → M7 → M8
 ### Feature Dependencies (within Milestone)
 
 **Example M1**:
+
 ```
 Filesystem Reorganization → Test Code Extraction → Import Path Updates
 ```
@@ -249,6 +261,7 @@ See individual milestone tasks.md files for detailed task dependencies.
 **Per Day**: 8 hours
 
 **Schedule**:
+
 - Week 1: M1 (Project Restructuring)
 - Week 2: M2 (Code Modernization)
 - Week 3: M3 (Deep Architectural Redesign)
@@ -284,6 +297,7 @@ The refactor is successful when:
 ## Questions?
 
 Refer to:
+
 - [HIERARCHICAL_STRUCTURE.md](./HIERARCHICAL_STRUCTURE.md) - Organization questions
 - [context/discovery-and-hierarchy.md](./context/discovery-and-hierarchy.md) - Methodology questions
 - [context/standards-reference.md](./context/standards-reference.md) - Standards questions

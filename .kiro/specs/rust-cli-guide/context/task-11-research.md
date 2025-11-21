@@ -25,6 +25,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 **User Story**: As a QA engineer, I want comprehensive testing guidance for Rust, so that I can ensure code quality and reliability.
 
 **Acceptance Criteria**:
+
 1. WHEN writing unit tests THEN the guide SHALL demonstrate test organization, fixtures, and assertion patterns
 2. WHEN writing integration tests THEN the guide SHALL show integration test structure, test databases, and ephemeral resources
 3. WHEN using property-based testing THEN the guide SHALL demonstrate proptest/quickcheck with generators and shrinking
@@ -32,6 +33,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 5. WHEN testing async code THEN the guide SHALL show async test patterns, timeouts, and concurrent test execution
 
 **Correctness Properties**:
+
 - Property 6: Tests Pass - *For any* sample project or boilerplate, running `cargo test` SHALL execute all tests successfully with no failures.
 
 ## Best Practices Researched
@@ -39,6 +41,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 1. Unit Testing with #[test] and #[tokio::test]
 
 **Key Findings**:
+
 - Rust's built-in `#[test]` attribute for unit tests
 - `#[tokio::test]` macro for async unit tests
 - Test organization: co-located with source code using `#[cfg(test)]` modules
@@ -48,6 +51,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Parallel execution: Tests run in parallel by default, use `--test-threads=1` for sequential
 
 **Best Practices**:
+
 - Keep tests close to code (same file or adjacent test module)
 - Use descriptive test names that explain what is being tested
 - Follow AAA pattern: Arrange, Act, Assert
@@ -57,6 +61,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 2. Property-Based Testing with proptest and quickcheck
 
 **Key Findings**:
+
 - **proptest**: Modern, actively maintained, excellent shrinking
 - **quickcheck**: Older, simpler API, good for learning
 - Generators: Define input space for property tests
@@ -65,6 +70,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Configuration: Control number of test cases (default 256)
 
 **Best Practices**:
+
 - Use proptest for new projects (better shrinking, more features)
 - Define generators that respect input domain constraints
 - Test invariants that should hold for all inputs
@@ -74,6 +80,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 3. Snapshot Testing with insta and snapbox
 
 **Key Findings**:
+
 - **insta**: Inline snapshots, review workflow, excellent for CLI output
 - **snapbox**: File-based snapshots, good for large outputs
 - Snapshot creation: First run creates snapshots
@@ -82,6 +89,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Redaction: Hide non-deterministic values (timestamps, IDs)
 
 **Best Practices**:
+
 - Use for CLI output, error messages, formatted data
 - Review snapshots carefully before approval
 - Commit snapshots to version control
@@ -91,6 +99,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 4. Integration Testing Patterns
 
 **Key Findings**:
+
 - Integration tests in `tests/` directory (separate from unit tests)
 - Each test file becomes a separate binary
 - Can test multiple modules together
@@ -99,6 +108,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Cleanup: Use `Drop` trait or test fixtures for cleanup
 
 **Best Practices**:
+
 - Use `tests/` directory for integration tests
 - Create test utilities in `tests/common/mod.rs`
 - Use temporary directories for file operations
@@ -108,6 +118,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 5. Async Testing Patterns
 
 **Key Findings**:
+
 - `#[tokio::test]` for async unit tests
 - `#[tokio::test(flavor = "multi_thread")]` for multi-threaded tests
 - Timeouts: Use `tokio::time::timeout` for timeout testing
@@ -116,6 +127,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Debugging: Use `tokio-console` for async debugging
 
 **Best Practices**:
+
 - Use `#[tokio::test]` for async functions
 - Test timeout behavior explicitly
 - Test cancellation and cleanup
@@ -125,6 +137,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 6. Test Fixtures and Test Data
 
 **Key Findings**:
+
 - Fixtures: Reusable test data and setup
 - Factories: Builder pattern for complex objects
 - Builders: Fluent API for test data construction
@@ -132,6 +145,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Cleanup: Automatic cleanup with Drop trait
 
 **Best Practices**:
+
 - Create fixture modules for common test data
 - Use builder pattern for complex objects
 - Keep fixtures simple and focused
@@ -141,6 +155,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 7. Dependency Isolation and Testing Without Mocks
 
 **Key Findings**:
+
 - Trait-based design enables testing without mocks
 - Dependency injection for testability
 - In-memory implementations for testing
@@ -149,6 +164,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Avoid mocking when possible
 
 **Best Practices**:
+
 - Use trait-based design for testability
 - Create in-memory implementations for testing
 - Inject dependencies for flexibility
@@ -158,6 +174,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 8. CLI Testing Patterns
 
 **Key Findings**:
+
 - Test CLI argument parsing with clap
 - Test command execution with `assert_cmd` crate
 - Capture stdout/stderr for verification
@@ -166,6 +183,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Integration tests for full CLI workflows
 
 **Best Practices**:
+
 - Use `assert_cmd` for CLI testing
 - Test argument parsing separately
 - Test error messages and exit codes
@@ -175,6 +193,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 ### 9. Test Organization Best Practices
 
 **Key Findings**:
+
 - Unit tests: Co-located with source code
 - Integration tests: In `tests/` directory
 - Test utilities: In `tests/common/mod.rs`
@@ -183,6 +202,7 @@ From requirements.md, Requirement 11 (Testing Strategies) specifies:
 - Naming: `test_*.rs` or `*_test.rs`
 
 **Best Practices**:
+
 - Organize tests by functionality
 - Keep test code clean and maintainable
 - Share common test utilities
@@ -215,10 +235,9 @@ Create comprehensive Rust testing documentation covering:
 
 ## Sources
 
-- Rust Book: Testing chapter (https://doc.rust-lang.org/book/ch11-00-testing.html)
-- proptest documentation (https://docs.rs/proptest/)
-- insta documentation (https://insta.rs/)
-- tokio testing guide (https://tokio.rs/tokio/tutorial/select#testing)
-- assert_cmd documentation (https://docs.rs/assert_cmd/)
+- Rust Book: Testing chapter (<https://doc.rust-lang.org/book/ch11-00-testing.html>)
+- proptest documentation (<https://docs.rs/proptest/>)
+- insta documentation (<https://insta.rs/>)
+- tokio testing guide (<https://tokio.rs/tokio/tutorial/select#testing>)
+- assert_cmd documentation (<https://docs.rs/assert_cmd/>)
 - Rust testing best practices from community
-

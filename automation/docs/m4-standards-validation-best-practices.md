@@ -70,6 +70,7 @@ standards:
 **Why**: Clear IDs make it easier to reference, document, and manage rules.
 
 **Good Examples**:
+
 ```yaml
 - id: "ts-naming-convention"      # Language-Category-Purpose
 - id: "ts-line-length"
@@ -79,6 +80,7 @@ standards:
 ```
 
 **Avoid**:
+
 ```yaml
 - id: "rule1"                      # Too generic
 - id: "ts_naming_convention"       # Use hyphens, not underscores
@@ -206,6 +208,7 @@ standards:
 **Why**: Vague rules lead to inconsistent enforcement and team disagreement.
 
 **Good**:
+
 ```yaml
 - id: "ts-line-length"
   description: "Lines should not exceed 100 characters"
@@ -214,6 +217,7 @@ standards:
 ```
 
 **Avoid**:
+
 ```yaml
 - id: "ts-line-length"
   description: "Lines should be reasonably short"  # Too vague
@@ -226,6 +230,7 @@ standards:
 **Why**: Clear messages reduce time spent debugging and improve developer experience.
 
 **Good**:
+
 ```
 Line 42, Column 8: ts-naming-convention (warning)
   Variable name should use camelCase
@@ -235,6 +240,7 @@ Line 42, Column 8: ts-naming-convention (warning)
 ```
 
 **Avoid**:
+
 ```
 Line 42: naming error
 ```
@@ -349,6 +355,7 @@ Line 42: naming error
 **Principle**: Use "error" severity for issues that must be fixed before generation.
 
 **When to Use**:
+
 - Security vulnerabilities
 - Compilation errors
 - Type errors
@@ -372,6 +379,7 @@ Line 42: naming error
 **Principle**: Use "warning" severity for issues that should be addressed but don't block generation.
 
 **When to Use**:
+
 - Code quality issues
 - Style violations
 - Documentation requirements
@@ -395,6 +403,7 @@ Line 42: naming error
 **Principle**: Use "info" severity for suggestions and informational messages.
 
 **When to Use**:
+
 - Suggestions for improvement
 - Informational messages
 - Optional enhancements
@@ -417,6 +426,7 @@ Line 42: naming error
 **Why**: Inconsistent severity levels confuse developers about rule importance.
 
 **Good**:
+
 ```yaml
 # All security rules are errors
 - id: "ts-no-eval"

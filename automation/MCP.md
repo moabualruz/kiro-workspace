@@ -68,6 +68,7 @@ Add to `.kiro/settings/mcp.json`:
 ### Other AI Assistants
 
 For AI assistants that support MCP, configure them to connect to:
+
 - **URL**: `http://localhost:3000`
 - **Protocol**: HTTP/JSON
 
@@ -76,9 +77,11 @@ For AI assistants that support MCP, configure them to connect to:
 ### Core Commands
 
 #### scaffold
+
 Scaffold a new project from a boilerplate.
 
 **Parameters:**
+
 - `name` (string, required): Project name
 - `technology` (string, required): Technology/boilerplate to use
 - `location` (string, optional): Target location
@@ -86,6 +89,7 @@ Scaffold a new project from a boilerplate.
 - `skip_tests` (boolean, optional): Skip initial tests
 
 **Example:**
+
 ```json
 {
   "method": "scaffold",
@@ -98,15 +102,18 @@ Scaffold a new project from a boilerplate.
 ```
 
 #### generate
+
 Generate code from a template.
 
 **Parameters:**
+
 - `template` (string, required): Template type (e.g., "domain/entity")
 - `language` (string, required): Target language
 - `name` (string, required): Name for generated code
 - `output` (string, optional): Output file path
 
 **Example:**
+
 ```json
 {
   "method": "generate",
@@ -120,14 +127,17 @@ Generate code from a template.
 ```
 
 #### test
+
 Run tests across all projects.
 
 **Parameters:**
+
 - `filter` (string, optional): Filter projects by name
 - `verbose` (boolean, optional): Show verbose output
 - `stop_on_failure` (boolean, optional): Stop on first failure
 
 **Example:**
+
 ```json
 {
   "method": "test",
@@ -139,15 +149,18 @@ Run tests across all projects.
 ```
 
 #### lint
+
 Run linters across all projects.
 
 **Parameters:**
+
 - `filter` (string, optional): Filter projects by name
 - `fix` (boolean, optional): Enable auto-fix mode
 - `verbose` (boolean, optional): Show verbose output
 - `stop_on_failure` (boolean, optional): Stop on first failure
 
 **Example:**
+
 ```json
 {
   "method": "lint",
@@ -159,15 +172,18 @@ Run linters across all projects.
 ```
 
 #### validate_schemas
+
 Validate shared schemas.
 
 **Parameters:**
+
 - `path` (string, optional): Path to schemas
 - `check_breaking` (boolean, optional): Check for breaking changes
 - `generate_sdk` (boolean, optional): Generate SDK from schemas
 - `verbose` (boolean, optional): Show verbose output
 
 **Example:**
+
 ```json
 {
   "method": "validate_schemas",
@@ -180,12 +196,15 @@ Validate shared schemas.
 ### Utility Tools
 
 #### discover_projects
+
 Discover all projects in the workspace.
 
 **Parameters:**
+
 - `filter` (string, optional): Filter projects by name
 
 **Example:**
+
 ```json
 {
   "method": "discover_projects",
@@ -196,6 +215,7 @@ Discover all projects in the workspace.
 ```
 
 **Response:**
+
 ```json
 {
   "projects": [
@@ -210,11 +230,13 @@ Discover all projects in the workspace.
 ```
 
 #### list_boilerplates
+
 List all available boilerplates.
 
 **Parameters:** None
 
 **Example:**
+
 ```json
 {
   "method": "list_boilerplates",
@@ -223,6 +245,7 @@ List all available boilerplates.
 ```
 
 **Response:**
+
 ```json
 {
   "boilerplates": [
@@ -236,12 +259,15 @@ List all available boilerplates.
 ```
 
 #### list_templates
+
 List all available templates.
 
 **Parameters:**
+
 - `category` (string, optional): Filter by category
 
 **Example:**
+
 ```json
 {
   "method": "list_templates",
@@ -252,6 +278,7 @@ List all available templates.
 ```
 
 **Response:**
+
 ```json
 {
   "templates": [
@@ -273,6 +300,7 @@ List all available templates.
 Get server information and capabilities.
 
 **Response:**
+
 ```json
 {
   "name": "workspace-tools",
@@ -290,6 +318,7 @@ Get server information and capabilities.
 List all available tools with their schemas.
 
 **Response:**
+
 ```json
 {
   "tools": [
@@ -317,6 +346,7 @@ List all available tools with their schemas.
 Execute a tool with JSON parameters.
 
 **Request:**
+
 ```json
 {
   "method": "discover_projects",
@@ -327,6 +357,7 @@ Execute a tool with JSON parameters.
 ```
 
 **Response (Success):**
+
 ```json
 {
   "result": {
@@ -338,6 +369,7 @@ Execute a tool with JSON parameters.
 ```
 
 **Response (Error):**
+
 ```json
 {
   "result": null,
@@ -386,6 +418,7 @@ AI: "All tests passed! ✓"
 - **Command Execution**: Tools can execute system commands
 
 **Recommendations:**
+
 - Only expose to localhost unless in a secure network
 - Use firewall rules to restrict access
 - Run in containerized environments for isolation

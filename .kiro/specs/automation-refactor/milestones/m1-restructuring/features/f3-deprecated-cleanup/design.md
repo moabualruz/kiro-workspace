@@ -7,6 +7,7 @@ Feature F3 identifies and moves deprecated code to a `deprecated/` directory.
 ## Architecture
 
 ### Deprecated Directory Structure
+
 ```
 deprecated/
 ├── modules/          # Deprecated modules
@@ -16,12 +17,14 @@ deprecated/
 ```
 
 ### Identification Process
+
 - Scan for `#[deprecated]` attributes
 - Identify deprecated dependencies
 - Document usage patterns
 - Create migration guide
 
 ### Migration Process
+
 1. Create `deprecated/` directory
 2. Move deprecated code
 3. Update imports

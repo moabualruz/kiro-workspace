@@ -88,9 +88,10 @@ From `requirements.md`:
 - Atomics for lock-free synchronization
 
 **Sources:**
-- Tokio documentation: https://tokio.rs/
-- Async Rust book: https://rust-lang.github.io/async-book/
-- RFC 3185 (async functions in traits): https://github.com/rust-lang/rfcs/pull/3185
+
+- Tokio documentation: <https://tokio.rs/>
+- Async Rust book: <https://rust-lang.github.io/async-book/>
+- RFC 3185 (async functions in traits): <https://github.com/rust-lang/rfcs/pull/3185>
 
 #### 2. Rust Memory Model
 
@@ -105,8 +106,9 @@ From `requirements.md`:
 - Lifetime elision rules simplify common cases
 
 **Sources:**
-- The Rust Book - Ownership: https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html
-- Rust Reference - Lifetimes: https://doc.rust-lang.org/reference/lifetime.html
+
+- The Rust Book - Ownership: <https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html>
+- Rust Reference - Lifetimes: <https://doc.rust-lang.org/reference/lifetime.html>
 
 #### 3. OOP Patterns in Rust
 
@@ -120,8 +122,9 @@ From `requirements.md`:
 - Sealed traits prevent external implementations
 
 **Sources:**
-- The Rust Book - OOP: https://doc.rust-lang.org/book/ch17-00-oop.html
-- Trait Objects: https://doc.rust-lang.org/book/ch17-02-using-trait-objects.html
+
+- The Rust Book - OOP: <https://doc.rust-lang.org/book/ch17-00-oop.html>
+- Trait Objects: <https://doc.rust-lang.org/book/ch17-02-using-trait-objects.html>
 
 #### 4. Macros in Rust
 
@@ -135,8 +138,9 @@ From `requirements.md`:
 - Macro debugging is challenging - use cargo expand to inspect output
 
 **Sources:**
-- The Rust Book - Macros: https://doc.rust-lang.org/book/ch19-06-macros.html
-- Procedural Macros: https://doc.rust-lang.org/reference/procedural-macros.html
+
+- The Rust Book - Macros: <https://doc.rust-lang.org/book/ch19-06-macros.html>
+- Procedural Macros: <https://doc.rust-lang.org/reference/procedural-macros.html>
 
 #### 5. Unsafe Rust and FFI
 
@@ -150,8 +154,9 @@ From `requirements.md`:
 - Tools like miri help detect undefined behavior
 
 **Sources:**
-- The Rust Book - Unsafe Rust: https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html
-- FFI Guide: https://doc.rust-lang.org/nomicon/ffi.html
+
+- The Rust Book - Unsafe Rust: <https://doc.rust-lang.org/book/ch19-01-unsafe-rust.html>
+- FFI Guide: <https://doc.rust-lang.org/nomicon/ffi.html>
 
 #### 6. CLI-Specific Patterns
 
@@ -165,9 +170,10 @@ From `requirements.md`:
 - Output formatting: colored output, structured formats (JSON, YAML)
 
 **Sources:**
-- Clap documentation: https://docs.rs/clap/latest/clap/
-- Clap derive guide: https://docs.rs/clap/latest/clap/_derive/index.html
-- Shell completion: https://docs.rs/clap_complete/latest/clap_complete/
+
+- Clap documentation: <https://docs.rs/clap/latest/clap/>
+- Clap derive guide: <https://docs.rs/clap/latest/clap/_derive/index.html>
+- Shell completion: <https://docs.rs/clap_complete/latest/clap_complete/>
 
 ### Recommended Approach
 
@@ -182,6 +188,7 @@ Create 7 comprehensive subdirectories with 3-4 documents each:
 7. **cli-specific/** - 4 documents on CLI architecture, dispatch, config, and integration
 
 Each document will follow the standard format:
+
 - Overview
 - Key Concepts
 - Detailed Explanations with Examples

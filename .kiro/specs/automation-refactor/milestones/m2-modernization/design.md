@@ -7,18 +7,21 @@ Milestone 2 applies idiomatic Rust patterns and modernizes code style while pres
 ## Architecture
 
 ### Error Handling Modernization
+
 - Replace custom error types with thiserror for libraries
 - Use anyhow for applications
 - Apply `.context()` for error propagation
 - Remove `unwrap()` and `expect()` from production code
 
 ### Trait-Based Design
+
 - Replace OOP patterns with trait composition
 - Use trait objects vs generics appropriately
 - Implement blanket implementations where suitable
 - Update tests to use trait-based mocking
 
 ### Rust 2021 Idioms
+
 - Remove obsolete `extern crate` patterns
 - Remove unnecessary lifetimes
 - Apply iterator patterns instead of manual loops

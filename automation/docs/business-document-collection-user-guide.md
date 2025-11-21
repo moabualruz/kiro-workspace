@@ -286,6 +286,7 @@ After code generation completes, you can view a detailed report that includes:
 **Problem**: Uploaded documents are not included in code generation
 
 **Solutions**:
+
 1. Verify documents are uploaded to correct project
 2. Check document format is supported
 3. Review generation report for document errors
@@ -297,6 +298,7 @@ After code generation completes, you can view a detailed report that includes:
 **Problem**: Generation is using fallback context instead of documents
 
 **Solutions**:
+
 1. Check if documents are uploaded to project
 2. Verify document format and content
 3. Review generation report for specific errors
@@ -308,6 +310,7 @@ After code generation completes, you can view a detailed report that includes:
 **Problem**: Cannot upload document
 
 **Solutions**:
+
 1. Check file size (max 50 MB)
 2. Verify file format is supported
 3. Ensure file is not empty
@@ -319,6 +322,7 @@ After code generation completes, you can view a detailed report that includes:
 **Problem**: Document fails to retrieve during generation
 
 **Solutions**:
+
 1. Verify document is still in project
 2. Check document has not been deleted
 3. Try re-uploading document

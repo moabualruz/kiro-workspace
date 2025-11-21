@@ -151,6 +151,7 @@ impl ExceptionRequestHandler for DefaultExceptionRequestHandler {
 mod tests {
     use super::*;
     use chrono::Utc;
+    use crate::standards::exception_management::models::RequestStatus;
 
     fn create_valid_request() -> CreateExceptionRequest {
         CreateExceptionRequest {

@@ -1000,6 +1000,7 @@ wst standards validate --verbose .kiro/standards.yaml
 Common configuration errors and how to fix them:
 
 **Error**: `Invalid pattern in rule`
+
 ```yaml
 # ❌ Wrong - invalid regex
 pattern: "[a-z"
@@ -1009,6 +1010,7 @@ pattern: "^[a-z][a-zA-Z0-9]*$"
 ```
 
 **Error**: `Unknown applies_to value`
+
 ```yaml
 # ❌ Wrong - invalid applies_to
 applies_to:
@@ -1022,6 +1024,7 @@ applies_to:
 ```
 
 **Error**: `Circular standard dependencies`
+
 ```yaml
 # ❌ Wrong - circular dependency
 standards:

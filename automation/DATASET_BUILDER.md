@@ -26,6 +26,7 @@ wst dataset-builder
 ```
 
 This will:
+
 1. Scan the current directory
 2. Classify files based on default rules
 3. Generate `training-data.jsonl` with all training examples
@@ -188,6 +189,7 @@ example = "Generate similar code following the example patterns in: {path}"
 If no configuration file is provided, the Dataset Builder uses these defaults:
 
 **Allowlist:**
+
 - `boilerplates/`
 - `language_ecosystem_boilerplate_templates/`
 - `best-practices/`
@@ -199,14 +201,17 @@ If no configuration file is provided, the Dataset Builder uses these defaults:
 - `docs/analysis/`
 
 **Blocklist:**
+
 - `.kiro/hooks/`
 - `projects/`
 
 **Ignored Extensions:**
+
 - `.log`, `.lock`, `.exe`, `.dll`, `.o`, `.so`
 - `.png`, `.jpg`, `.jpeg`, `.gif`, `.zip`
 
 **Split Mode:**
+
 - `false` (combined mode)
 
 ### Partial Configuration
@@ -353,6 +358,7 @@ Use split-mode when you want to:
 ### Category Breakdown
 
 **Shared Dataset** (`shared.jsonl`):
+
 - Universal knowledge applicable to both planning and coding
 - Best practices, coding standards, conventions
 - Boilerplates and project templates
@@ -360,12 +366,14 @@ Use split-mode when you want to:
 - Workspace setup rules
 
 **Planner Dataset** (`planner.jsonl`):
+
 - Requirements analysis and specification
 - Design documents and architecture
 - Feature breakdowns and task planning
 - Analysis examples from `.kiro/specs/`
 
 **Coder Dataset** (`coder.jsonl`):
+
 - Code examples and implementations
 - Auto-correction rules and transformations
 - Implementation patterns
@@ -501,7 +509,7 @@ instruction_templates:
   custom_type: "Custom instruction for {path}"
 ```
 
-2. Run with the configuration:
+1. Run with the configuration:
 
 ```bash
 wst dataset-builder --config custom-config.yaml
@@ -612,6 +620,7 @@ ignore_extensions:
 **Output:** `Total entries: 0`
 
 **Possible causes:**
+
 1. Target directory is empty or doesn't contain allowlisted directories
 2. All files have ignored extensions
 3. Blocklist is too broad
@@ -663,10 +672,12 @@ sudo wst dataset-builder /path/to/workspace
 **Symptom:** Process crashes or system becomes unresponsive
 
 **Possible causes:**
+
 1. Scanning a very large workspace (> 100,000 files)
 2. Many very large files (> 100 MB each)
 
 **Solution:**
+
 1. Use a more specific target directory
 2. Add large directories to the blocklist
 3. Increase system memory or use a machine with more RAM
@@ -676,6 +687,7 @@ sudo wst dataset-builder /path/to/workspace
 **Symptom:** Running the same command twice produces different results
 
 **Possible causes:**
+
 1. Files were modified between runs
 2. Timestamps are different (expected behavior)
 

@@ -27,6 +27,7 @@
 ### 1. Directory Tree Capture Approaches
 
 **Recursive Traversal Pattern**:
+
 - Use `std::fs::read_dir()` for directory iteration
 - Recursively process subdirectories
 - Sort entries for consistent ordering (critical for snapshots)
@@ -37,11 +38,13 @@
 ### 2. File Content Handling (Text vs. Binary)
 
 **Text File Detection**:
+
 - Check file extension against known text formats (rs, toml, md, txt, json, yaml, yml, js, ts)
 - This is more reliable than checking for null bytes
 - Allows capturing text file contents for inspection
 
 **Binary File Handling**:
+
 - Small binary files (< 1MB): Store as bytes or hash
 - Large binary files (> 1MB): Store only SHA256 hash
 - Hashing avoids snapshot bloat while maintaining integrity checking
@@ -51,11 +54,13 @@
 ### 3. File Metadata Capture
 
 **Metadata to Capture**:
+
 - File size (always available via `metadata().len()`)
 - Permissions (platform-specific, optional)
 - Modification time (can be volatile, should normalize)
 
 **Implementation Strategy**:
+
 - Use `std::fs::metadata()` for file information
 - Store size as u64 for accurate representation
 - Permissions as Option<u32> for cross-platform compatibility
@@ -63,12 +68,14 @@
 ### 4. Binary File Hashing
 
 **SHA256 Implementation**:
+
 - Use `sha2` crate (already in dependencies)
 - Implement `Digest` trait from `sha2`
 - Stream large files to avoid memory issues
 - Format hash as hex string for readability
 
 **Code Pattern**:
+
 ```rust
 use sha2::{Sha256, Digest};
 let mut file = std::fs::File::open(path)?;
@@ -80,6 +87,7 @@ let hash = format!("{:x}", hasher.finalize());
 ### 5. Error Handling
 
 **Graceful Degradation**:
+
 - Use `?` operator for Result propagation
 - Handle permission errors without panicking
 - Report errors clearly to user
@@ -90,6 +98,7 @@ let hash = format!("{:x}", hasher.finalize());
 ### 6. Snapshot Serialization
 
 **Format Strategy**:
+
 - Use indentation to show directory hierarchy
 - Include file sizes for context
 - Show first 20 lines of text files
@@ -102,7 +111,7 @@ let hash = format!("{:x}", hasher.finalize());
 
 1. **Recursive Directory Traversal**: Walk directory tree with sorted entries
 2. **Smart File Detection**: Use extension-based text detection
-3. **Tiered Binary Handling**: 
+3. **Tiered Binary Handling**:
    - Small binaries: Store bytes
    - Large binaries: Store SHA256 hash
    - Threshold: 1MB
@@ -127,6 +136,7 @@ let hash = format!("{:x}", hasher.finalize());
 ## Next Steps
 
 Implement FileSystemSnapshot struct with:
+
 1. Recursive capture_recursive() method
 2. is_text_file() detection
 3. hash_file() using sha2

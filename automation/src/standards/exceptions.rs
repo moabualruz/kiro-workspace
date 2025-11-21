@@ -279,7 +279,8 @@ impl ExceptionManager for DefaultExceptionManager {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::enforcement_types::{ViolationSeverity};
+    use crate::standards::enforcement_types::{ViolationSeverity, CodeLocation};
+    use crate::standards::exception_management::models::{ExceptionScope, ExceptionDuration, RequestStatus};
 
     fn create_test_request() -> CreateExceptionRequest {
         CreateExceptionRequest {

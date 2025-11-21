@@ -303,9 +303,9 @@ jobs:
 
 - **Rust Style Guide**: [style-guides/rust.md](../style-guides/rust.md)
 - **Best Practices**: [best-practices/rust/](../best-practices/rust/)
-- **Clippy Documentation**: https://doc.rust-lang.org/clippy/
-- **Rust Book**: https://doc.rust-lang.org/book/
-- **Rust API Guidelines**: https://rust-lang.github.io/api-guidelines/
+- **Clippy Documentation**: <https://doc.rust-lang.org/clippy/>
+- **Rust Book**: <https://doc.rust-lang.org/book/>
+- **Rust API Guidelines**: <https://rust-lang.github.io/api-guidelines/>
 
 ## Quick Reference
 
@@ -318,4 +318,3 @@ jobs:
 | Security | cargo audit, zeroize | cargo-audit, zeroize |
 | Performance | Benchmark hot paths | criterion |
 | Type Safety | Leverage type system | rustc |
-

@@ -11,53 +11,62 @@ AutoHelper v0.0.1 Alpha is the pre-specification release containing the foundati
 ### ✅ Alpha Features (Pre-Spec Implementation)
 
 **CLI Framework**
+
 - Command-line interface with clap
 - Command parsing and routing
 - Help system and version management
 - Error handling and user feedback
 
 **Project Scaffolding Command**
+
 - `wst scaffold` - Create projects from boilerplates
 - Template-based project creation
 - Placeholder substitution
 - Basic file generation
 
 **Code Generation Command**
+
 - `wst generate` - Generate code from templates
 - Template engine with string substitution
 - Boilerplate application
 - Basic code output
 
 **Testing Command**
+
 - `wst test` - Cross-project test runner
 - Run tests across multiple projects
 - Aggregate test results
 - Test output formatting
 
 **Linting Command**
+
 - `wst lint` - Cross-project linter
 - Run linters across multiple projects
 - Aggregate linting results
 - Linting output formatting
 
 **Schema Validation Command**
+
 - `wst validate-schemas` - Validate project schemas
 - Schema validation logic
 - Validation result reporting
 
 **Dataset Builder Command**
+
 - `wst dataset-builder` - Build datasets for AI training
 - Dataset collection from projects
 - Split-mode support (train/test/validation)
 - Dataset output formatting
 
 **MCP Server Command**
+
 - `wst mcp` - Basic MCP server interface
 - Model Context Protocol support
 - Tool definitions
 - Request/response handling
 
 **Infrastructure**
+
 - File system utilities (walkdir, ignore patterns)
 - Configuration file support (YAML, TOML, JSON)
 - Error handling with anyhow and thiserror
@@ -69,12 +78,14 @@ AutoHelper v0.0.1 Alpha is the pre-specification release containing the foundati
 ## Architecture
 
 ### Design
+
 - Single-binary CLI tool (`wst`)
 - Command-based interface
 - File-based configuration
 - Basic project discovery
 
 ### Technology Stack
+
 - **Language**: Rust
 - **CLI Framework**: clap
 - **Async Runtime**: tokio
@@ -87,6 +98,7 @@ AutoHelper v0.0.1 Alpha is the pre-specification release containing the foundati
 ## Capabilities
 
 This alpha release provided:
+
 - Basic project creation from templates
 - Simple code generation
 - Cross-project testing
@@ -99,6 +111,7 @@ This alpha release provided:
 ## Known Limitations
 
 This alpha release had significant limitations:
+
 - No metadata-driven architecture
 - No governance or compliance framework
 - No AI integration
@@ -117,6 +130,7 @@ This alpha release had significant limitations:
 ## What Was Missing
 
 The following features were added in subsequent releases:
+
 - Metadata management system
 - Governance and compliance
 - AI-Automation integration
@@ -135,6 +149,7 @@ The following features were added in subsequent releases:
 ## Foundation for Future Development
 
 This alpha release provided the foundation for the full Workspace Automation Workflows system:
+
 - Proven CLI framework
 - Working async runtime
 - Configuration management
@@ -145,6 +160,7 @@ This alpha release provided the foundation for the full Workspace Automation Wor
 ## Next Steps
 
 v0.1.0 Beta built upon this foundation by adding:
+
 - Metadata-driven architecture
 - Governance and compliance framework
 - Advanced code generation system

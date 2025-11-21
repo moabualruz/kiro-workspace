@@ -261,6 +261,7 @@ println!("{}", stats.generate_report());
 **Cause**: Snapshots have changed but not been approved
 
 **Solution**:
+
 1. Run `cargo insta review` locally
 2. Review each snapshot change
 3. Approve or reject changes
@@ -271,6 +272,7 @@ println!("{}", stats.generate_report());
 **Cause**: Test output differs from approved snapshot
 
 **Solution**:
+
 1. Check if change is intentional
 2. If intentional, run `cargo insta review` to approve
 3. If unintentional, fix the code to match expected output
@@ -280,6 +282,7 @@ println!("{}", stats.generate_report());
 **Cause**: Snapshot file exceeds 100 KB or total exceeds 10 MB
 
 **Solution**:
+
 1. Review snapshot content
 2. Consider truncating large outputs
 3. Use binary hashing for large files
@@ -290,6 +293,7 @@ println!("{}", stats.generate_report());
 **Cause**: Snapshots directory doesn't exist
 
 **Solution**:
+
 1. Ensure `tests/snapshots/` directory exists
 2. Create directory if needed: `mkdir -p tests/snapshots`
 3. Commit empty `.gitkeep` file to preserve directory
@@ -299,6 +303,7 @@ println!("{}", stats.generate_report());
 **Cause**: Environment variable not set correctly
 
 **Solution**:
+
 1. Verify environment variable is set: `echo $INSTA_UPDATE`
 2. Check CI configuration for correct syntax
 3. Ensure variable is set before running tests

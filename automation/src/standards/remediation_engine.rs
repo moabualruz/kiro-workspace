@@ -287,7 +287,7 @@ impl RemediationEngine for DefaultRemediationEngine {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::standards::enforcement_types::CodeLocation;
+    use crate::standards::enforcement_types::{CodeLocation, ViolationSeverity};
 
     fn create_test_violation(
         standard_id: &str,

@@ -9,6 +9,7 @@ The Regression Testing System has been validated against performance targets. Al
 ### Normalization Performance
 
 **Timestamp Normalization**:
+
 - Iterations: 1000
 - Average: 0.002ms
 - Min: 0.001ms
@@ -17,6 +18,7 @@ The Regression Testing System has been validated against performance targets. Al
 - **Status**: ✅ PASS (Target: < 10ms)
 
 **UUID Normalization**:
+
 - Iterations: 1000
 - Average: 0.002ms
 - Min: 0.001ms
@@ -25,6 +27,7 @@ The Regression Testing System has been validated against performance targets. Al
 - **Status**: ✅ PASS (Target: < 10ms)
 
 **Path Normalization**:
+
 - Iterations: 1000
 - Average: 0.002ms
 - Min: 0.001ms
@@ -33,6 +36,7 @@ The Regression Testing System has been validated against performance targets. Al
 - **Status**: ✅ PASS (Target: < 10ms)
 
 **Combined Normalization**:
+
 - Iterations: 1000
 - Average: 0.003ms
 - Min: 0.002ms
@@ -43,6 +47,7 @@ The Regression Testing System has been validated against performance targets. Al
 ### File System Snapshot Performance
 
 **Small Directory Snapshot** (< 10 files):
+
 - Iterations: 100
 - Average: 0.763ms
 - Min: 0.469ms
@@ -51,6 +56,7 @@ The Regression Testing System has been validated against performance targets. Al
 - **Status**: ✅ PASS (Target: < 200ms)
 
 **Medium Directory Snapshot** (50-100 files):
+
 - Iterations: 10
 - Average: 11.099ms
 - Min: 10.064ms
@@ -61,6 +67,7 @@ The Regression Testing System has been validated against performance targets. Al
 ### File Hashing Performance
 
 **Small File Hashing** (< 1KB):
+
 - Iterations: 100
 - Average: 0.139ms
 - Min: 0.048ms
@@ -69,6 +76,7 @@ The Regression Testing System has been validated against performance targets. Al
 - **Status**: ✅ PASS
 
 **Medium File Hashing** (1MB):
+
 - Iterations: 10
 - Average: 1.501ms
 - Min: 0.588ms
@@ -79,6 +87,7 @@ The Regression Testing System has been validated against performance targets. Al
 ### Snapshot Cache Performance
 
 **Cache Hit Performance**:
+
 - Iterations: 1000
 - Average: 0.039ms
 - Min: 0.022ms
@@ -90,6 +99,7 @@ The Regression Testing System has been validated against performance targets. Al
 ### Snapshot Serialization Performance
 
 **Serialization**:
+
 - Iterations: 1000
 - Average: 0.002ms
 - Min: 0.001ms
@@ -100,6 +110,7 @@ The Regression Testing System has been validated against performance targets. Al
 ### Text File Detection Performance
 
 **Text File Detection**:
+
 - Iterations: 70000
 - Average: 0.000ms
 - Min: 0.000ms
@@ -137,6 +148,7 @@ The Regression Testing System has been validated against performance targets. Al
 **Estimated Overhead per Test**:
 
 Assuming a typical test that:
+
 - Captures CLI output (1 snapshot): 0.002ms
 - Normalizes output: 0.003ms
 - Compares with approved snapshot: 0.05ms
@@ -147,6 +159,7 @@ Assuming a typical test that:
 **Total per test**: ~1.1ms
 
 **Overhead vs. Current Tests**:
+
 - Current test execution: ~100ms (typical)
 - Snapshot overhead: ~1.1ms
 - **Percentage overhead: 1.1%**
@@ -158,18 +171,21 @@ Assuming a typical test that:
 ### Scalability
 
 **Small Projects** (< 100 tests):
+
 - Snapshot capture: < 100ms total
 - Normalization: < 1ms total
 - Comparison: < 5ms total
 - **Total overhead: < 10ms**
 
 **Medium Projects** (100-1000 tests):
+
 - Snapshot capture: 100-1000ms total
 - Normalization: 1-10ms total
 - Comparison: 5-50ms total
 - **Total overhead: 100-1100ms**
 
 **Large Projects** (> 1000 tests):
+
 - Snapshot capture: > 1000ms total
 - Normalization: > 10ms total
 - Comparison: > 50ms total
@@ -210,6 +226,7 @@ Assuming a typical test that:
 **Requirement 17: Performance Optimization**
 
 Acceptance Criteria:
+
 1. ✅ THE Test Runner SHALL add less than 10% overhead vs. current tests
    - Measured: 1.1% overhead
    - Status: PASS

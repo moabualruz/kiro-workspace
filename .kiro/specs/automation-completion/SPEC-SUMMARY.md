@@ -162,8 +162,8 @@ Automation Completion Project
 
 **Milestones 6-7** (12 weeks) are optional for enterprise features:
 
-6. **Weeks 9-14**: Enterprise features
-7. **Weeks 15-20**: Workspace resources
+1. **Weeks 9-14**: Enterprise features
+2. **Weeks 15-20**: Workspace resources
 
 **Total**: 12 additional weeks for complete feature set
 

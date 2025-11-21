@@ -68,30 +68,35 @@ let project = ProjectBuilder::new("my-api")
 ## Example Categories
 
 ### 1. Project Management
+
 - Creating projects
 - Listing projects
 - Getting project details
 - Archiving projects
 
 ### 2. Entity Management
+
 - Adding entities
 - Listing entities
 - Getting entity details
 - Removing entities
 
 ### 3. Code Generation
+
 - Generating code
 - Validating code
 - Approving changes
 - Viewing differences
 
 ### 4. Workflow Management
+
 - Creating specifications
 - Reviewing specifications
 - Approving specifications
 - Checking workflow status
 
 ### 5. Error Handling
+
 - Handling validation errors
 - Handling not found errors
 - Handling conflict errors

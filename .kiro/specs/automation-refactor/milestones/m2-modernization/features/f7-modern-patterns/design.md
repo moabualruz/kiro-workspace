@@ -7,24 +7,28 @@ Feature F7 identifies and applies modern Rust patterns and idioms throughout the
 ## Architecture
 
 ### Pattern Identification
+
 - Scan code for outdated patterns
 - Analyze pattern usage
 - Research modern alternatives
 - Plan migration path
 
 ### Modern Idiom Application
+
 - Apply modern idioms
 - Update syntax
 - Use appropriate features
 - Improve code quality
 
 ### New Language Features
+
 - Identify new features
 - Find applicable uses
 - Apply features
 - Document benefits
 
 ### Quality Improvement
+
 - Measure improvements
 - Document metrics
 - Verify tests pass

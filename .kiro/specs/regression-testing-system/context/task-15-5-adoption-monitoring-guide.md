@@ -11,16 +11,19 @@ This guide provides strategies and metrics for monitoring the adoption of the Re
 **Metric**: Percentage of tests migrated to snapshot-based testing
 
 **Calculation**:
+
 ```
 Migration % = (Snapshot Tests / Total Tests) × 100
 ```
 
 **Targets**:
+
 - Week 1: 10-20% (simple tests)
 - Week 2: 40-60% (file generation tests)
 - Week 3: 80-100% (complete migration)
 
 **Tracking**:
+
 ```bash
 # Count snapshot tests
 find tests/ -name "*.rs" -exec grep -l "assert_snapshot" {} \; | wc -l
@@ -34,11 +37,13 @@ find tests/ -name "*.rs" -exec grep -l "#\[test\]" {} \; | wc -l
 **Metric**: Number of approved snapshots in the repository
 
 **Targets**:
+
 - Week 1: 10-20 snapshots
 - Week 2: 50-100 snapshots
 - Week 3: 100-200 snapshots
 
 **Tracking**:
+
 ```bash
 # Count snapshot files
 find tests/snapshots -name "*.snap" | wc -l
@@ -52,12 +57,14 @@ du -sh tests/snapshots/
 **Metric**: Snapshot testing integrated in CI/CD pipeline
 
 **Checklist**:
+
 - ✅ GitHub Actions workflow configured
 - ✅ Snapshot checks enabled in CI
 - ✅ Failure notifications working
 - ✅ Snapshot reports generated
 
 **Tracking**:
+
 ```bash
 # Check CI/CD configuration
 cat .github/workflows/snapshot-testing.yml
@@ -68,11 +75,13 @@ cat .github/workflows/snapshot-testing.yml
 **Metric**: Number of developers using snapshot testing
 
 **Targets**:
+
 - Week 1: 20-30% of team
 - Week 2: 50-70% of team
 - Week 3: 80-100% of team
 
 **Tracking**:
+
 - Git commit history (who's committing snapshots)
 - Pull request reviews (snapshot changes)
 - Team surveys
@@ -82,11 +91,13 @@ cat .github/workflows/snapshot-testing.yml
 **Metric**: Snapshot changes reviewed in pull requests
 
 **Targets**:
+
 - 100% of snapshot changes reviewed
 - Average review time: < 5 minutes
 - Approval rate: > 90%
 
 **Tracking**:
+
 ```bash
 # Check snapshot changes in recent PRs
 git log --oneline --grep="snapshot" | head -20
@@ -155,12 +166,14 @@ git log --oneline --grep="snapshot" | head -20
 ### 2. Issue Tracking
 
 **Issue Categories**:
+
 - 🐛 Bugs (snapshot comparison, normalization)
 - 💡 Feature Requests (new normalization rules, IDE support)
 - ❓ Questions (how to use, best practices)
 - 📈 Performance (slow tests, large snapshots)
 
 **Tracking**:
+
 ```bash
 # Create issue labels
 git label create snapshot-testing
@@ -171,12 +184,14 @@ git label create snapshot-feature
 ### 3. Code Review Comments
 
 **Track**:
+
 - Positive feedback on snapshot tests
 - Questions about snapshot testing
 - Issues with snapshot changes
 - Suggestions for improvement
 
 **Example Comment**:
+
 ```
 Great use of snapshot testing here! The diff makes it easy to see 
 what changed. One suggestion: consider adding a custom normalization 
@@ -186,12 +201,14 @@ rule for the request IDs to reduce noise in future changes.
 ### 4. Performance Monitoring
 
 **Metrics**:
+
 - Test execution time
 - Snapshot comparison time
 - Cache hit rate
 - Memory usage
 
 **Tracking**:
+
 ```bash
 # Run performance benchmarks
 cargo test --test snapshot_performance_benchmarks -- --nocapture
@@ -209,36 +226,43 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 ### Common Issues and Solutions
 
 **Issue 1: Snapshots Too Large**
+
 - Solution: Split into multiple tests
 - Prevention: Document snapshot size guidelines
 
 **Issue 2: Normalization Not Working**
+
 - Solution: Review regex pattern, test at regex101.com
 - Prevention: Provide normalization examples
 
 **Issue 3: Snapshot Approval Delays**
+
 - Solution: Streamline review process
 - Prevention: Set review SLA (< 24 hours)
 
 **Issue 4: CI/CD Failures**
+
 - Solution: Debug snapshot checks
 - Prevention: Test CI/CD configuration locally
 
 ## Success Criteria
 
 ### Phase 1: Foundation (Week 1)
+
 - ✅ All developers trained
 - ✅ 10-20% of tests migrated
 - ✅ CI/CD integration working
 - ✅ No critical issues
 
 ### Phase 2: Growth (Week 2)
+
 - ✅ 40-60% of tests migrated
 - ✅ Positive developer feedback
 - ✅ Performance targets met
 - ✅ < 5 open issues
 
 ### Phase 3: Maturity (Week 3)
+
 - ✅ 80-100% of tests migrated
 - ✅ Team comfortable with workflow
 - ✅ Snapshot testing standard practice
@@ -264,6 +288,7 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 ### Monthly Review
 
 **Agenda**:
+
 1. Review adoption metrics
 2. Discuss feedback and issues
 3. Plan improvements
@@ -271,6 +296,7 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 5. Schedule next review
 
 **Participants**:
+
 - Team Lead
 - Tech Lead
 - 2-3 developers
@@ -279,6 +305,7 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 ### Quarterly Assessment
 
 **Topics**:
+
 1. Overall adoption success
 2. ROI analysis (time saved)
 3. Feature requests
@@ -297,6 +324,7 @@ cargo test --test snapshot_performance_benchmarks -- --nocapture
 ### Create Internal Wiki
 
 **Pages**:
+
 - Snapshot Testing 101
 - Common Patterns
 - Troubleshooting
@@ -333,6 +361,7 @@ Questions? Reply in thread!
 ### Monthly Newsletter
 
 **Content**:
+
 - Adoption progress
 - Success stories
 - Tips and tricks
@@ -344,6 +373,7 @@ Questions? Reply in thread!
 **Audience**: Entire engineering team
 
 **Topics**:
+
 - Adoption metrics
 - ROI analysis
 - Success stories
@@ -385,6 +415,7 @@ If adoption is unsuccessful:
 **Quote**: "[Developer quote about experience]"
 
 **Example**:
+
 ```
 When: November 18, 2024
 Who: Alice Johnson
@@ -399,6 +430,7 @@ I love not having to write dozens of assertions!"
 ### Real-Time Tracking
 
 Create a dashboard showing:
+
 - Test migration progress
 - Snapshot count
 - CI/CD status
@@ -407,6 +439,7 @@ Create a dashboard showing:
 - Performance metrics
 
 **Tools**:
+
 - GitHub Projects
 - Jira Dashboard
 - Custom Grafana Dashboard

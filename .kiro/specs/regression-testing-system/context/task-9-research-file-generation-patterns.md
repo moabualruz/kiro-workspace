@@ -49,6 +49,7 @@ This research document analyzes existing file generation tests and identifies pa
 #### Test 1: `test_project_creation_workflow()`
 
 **Current Pattern:**
+
 ```rust
 #[test]
 fn test_project_creation_workflow() {
@@ -72,12 +73,14 @@ fn test_project_creation_workflow() {
 ```
 
 **Generated Files:**
+
 - Project metadata (JSON)
 - Requirements document (Markdown)
 - Design document (Markdown)
 - Tasks document (Markdown)
 
 **Conversion Strategy:**
+
 - Use `assert_dir_snapshot!()` to capture entire project structure
 - Use `assert_file_snapshot!()` for individual file validation
 - Apply normalization for timestamps in metadata
@@ -86,6 +89,7 @@ fn test_project_creation_workflow() {
 #### Test 2: `test_entity_addition_workflow()`
 
 **Current Pattern:**
+
 ```rust
 #[test]
 fn test_entity_addition_workflow() {
@@ -104,6 +108,7 @@ fn test_entity_addition_workflow() {
 ```
 
 **Generated Files:**
+
 - Entity metadata (JSON)
 - CRUD endpoints (Rust)
 - GraphQL schema (GraphQL)
@@ -111,6 +116,7 @@ fn test_entity_addition_workflow() {
 - Test code (Rust)
 
 **Conversion Strategy:**
+
 - Use `assert_dir_snapshot!()` to capture all generated files
 - Use `assert_file_snapshot!()` for code quality validation
 - Apply normalization for generated IDs and timestamps
@@ -119,6 +125,7 @@ fn test_entity_addition_workflow() {
 #### Test 3: `test_code_generation_workflow()`
 
 **Current Pattern:**
+
 ```rust
 #[test]
 fn test_code_generation_workflow() {
@@ -133,9 +140,11 @@ fn test_code_generation_workflow() {
 ```
 
 **Generated Files:**
+
 - Generated entity code (Rust)
 
 **Conversion Strategy:**
+
 - Use `assert_file_snapshot!()` for generated code
 - Apply normalization for generated IDs
 - Validate Rust syntax
@@ -143,9 +152,11 @@ fn test_code_generation_workflow() {
 ## Common Patterns Identified
 
 ### Pattern 1: Multi-File Generation
+
 **Characteristic:** Tests generate multiple related files (e.g., entity + CRUD + GraphQL + migration)
 
 **Snapshot Strategy:**
+
 ```rust
 // Capture entire directory structure
 assert_dir_snapshot!("entity_generation_complete", &workspace.path("projects/test-api"));
@@ -156,9 +167,11 @@ assert_dir_snapshot!("generated_schema", &workspace.path("projects/test-api/sche
 ```
 
 ### Pattern 2: File Format Validation
+
 **Characteristic:** Tests generate files in specific formats (JSON, YAML, SQL, GraphQL)
 
 **Snapshot Strategy:**
+
 ```rust
 // Validation happens automatically during snapshot capture
 let snapshot = FileSystemSnapshot::capture_with_validation(root, true)?;
@@ -170,9 +183,11 @@ let snapshot = FileSystemSnapshot::capture_with_validation(root, true)?;
 ```
 
 ### Pattern 3: Code Generation with Normalization
+
 **Characteristic:** Generated code contains volatile data (IDs, timestamps, paths)
 
 **Snapshot Strategy:**
+
 ```rust
 // Use custom normalizer for generated code
 let mut normalizer = Normalizer::new();
@@ -183,9 +198,11 @@ assert_file_snapshot_with_normalizer!("generated_entity", path, normalizer);
 ```
 
 ### Pattern 4: Incremental File Generation
+
 **Characteristic:** Tests generate files in stages (metadata → code → tests)
 
 **Snapshot Strategy:**
+
 ```rust
 // Snapshot after each stage
 assert_dir_snapshot!("stage_1_metadata", &workspace.path("projects/test-api/.kiro"));
@@ -199,16 +216,19 @@ assert_dir_snapshot!("complete_generation", &workspace.path("projects/test-api")
 ## Migration Approach
 
 ### Phase 1: Simple File Snapshots
+
 1. Convert `test_code_generation_workflow()` first (single file generation)
 2. Use `assert_file_snapshot!()` for generated code
 3. Apply basic normalization for IDs
 
 ### Phase 2: Directory Snapshots
+
 1. Convert `test_project_creation_workflow()` (multiple files, known structure)
 2. Use `assert_dir_snapshot!()` for complete project structure
 3. Validate JSON and Markdown files
 
 ### Phase 3: Complex Workflows
+
 1. Convert `test_entity_addition_workflow()` (multi-format generation)
 2. Use `assert_dir_snapshot!()` for complete workflow
 3. Apply format-specific validation and normalization
@@ -216,21 +236,25 @@ assert_dir_snapshot!("complete_generation", &workspace.path("projects/test-api")
 ## Key Considerations
 
 ### 1. Snapshot Size Management
+
 - **Issue**: Generated projects can be large (many files, large content)
 - **Solution**: Use glob patterns to capture only relevant files
 - **Implementation**: Add `capture_with_filter()` method to FileSystemSnapshot
 
 ### 2. Volatile Data Normalization
+
 - **Issue**: Generated code contains UUIDs, timestamps, paths
 - **Solution**: Create comprehensive normalizer rules for generated code
 - **Implementation**: Document common patterns in migration guide
 
 ### 3. Validation Integration
+
 - **Issue**: Need to validate generated file formats
 - **Solution**: Leverage existing ValidatorRegistry
 - **Implementation**: Enable validation during snapshot capture
 
 ### 4. Gradual Migration
+
 - **Issue**: Can't convert all tests at once
 - **Solution**: Support mix of old and new test styles
 - **Implementation**: Both manual assertions and snapshots can coexist
@@ -238,6 +262,7 @@ assert_dir_snapshot!("complete_generation", &workspace.path("projects/test-api")
 ## Normalization Rules for Generated Code
 
 ### Generated IDs
+
 ```rust
 // UUIDs in generated code
 r#"id: "[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}""# → "id: \"[uuid]\""
@@ -247,6 +272,7 @@ r#"id: \d+"# → "id: [id]"
 ```
 
 ### Generated Timestamps
+
 ```rust
 // ISO 8601 timestamps
 r#"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z"# → "[timestamp]"
@@ -256,6 +282,7 @@ r#"\d{4}-\d{2}-\d{2}"# → "[date]"
 ```
 
 ### Generated Paths
+
 ```rust
 // Absolute paths
 r#"/home/[^/]+/projects"# → "[home]/projects"
@@ -268,16 +295,19 @@ r#"/tmp/[a-zA-Z0-9_-]+"# → "[temp]"
 ## Testing Strategy for Converted Tests
 
 ### Unit Tests
+
 - Test normalization rules work correctly
 - Test snapshot capture handles various file types
 - Test validation integration works
 
 ### Integration Tests
+
 - Test complete workflow generates expected files
 - Test snapshots match approved baselines
 - Test approval workflow works
 
 ### Snapshot Tests
+
 - Approve initial snapshots for each test
 - Verify snapshots detect changes
 - Verify snapshots remain stable across runs
@@ -301,16 +331,19 @@ r#"/tmp/[a-zA-Z0-9_-]+"# → "[temp]"
 ## Implementation Notes
 
 ### FileSystemSnapshot Enhancements Needed
+
 - Add `capture_with_filter()` for glob pattern support
 - Add `capture_with_validation()` already exists ✓
 - Add `capture_with_normalization()` for automatic normalization
 
 ### Normalizer Enhancements Needed
+
 - Add predefined rule sets for generated code
 - Add rule composition for complex patterns
 - Document common patterns in guide
 
 ### Migration Guide Structure
+
 - Before/after code examples
 - Step-by-step conversion process
 - Common pitfalls and solutions
@@ -334,6 +367,7 @@ The existing test infrastructure provides a solid foundation for converting file
 3. **Multi-format generation** → Use `assert_dir_snapshot!()` with validation
 
 The key to successful migration is:
+
 - Comprehensive normalization for volatile data
 - Format-specific validation
 - Clear approval workflow

@@ -202,14 +202,17 @@ overwritten on the next generation.
 ### Poor Examples (Avoid These)
 
 ❌ "This is too hard to fix"
+
 - Doesn't explain why it's hard
 - Doesn't provide business context
 
 ❌ "I'll fix it later"
+
 - Vague timeline
 - No commitment
 
 ❌ "Everyone else does this"
+
 - Doesn't justify the exception
 - Doesn't explain the violation
 
