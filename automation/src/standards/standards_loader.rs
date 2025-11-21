@@ -283,6 +283,8 @@ tags:
         let yaml = create_test_standard_yaml();
         std::fs::write(&config_file, yaml).unwrap();
 
+        use crate::standards::registry::StandardsRegistry;
+        
         let loader = StandardsConfigLoader::new(config_file);
         let registry = loader.load_into_registry().unwrap();
 

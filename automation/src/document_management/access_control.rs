@@ -3,6 +3,7 @@
 use crate::document_management::{DocumentError, DocumentResult};
 use async_trait::async_trait;
 use std::collections::HashMap;
+use chrono;
 
 /// User role for document operations
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -132,6 +133,14 @@ pub trait AccessControl: Send + Sync {
         user: &UserContext,
     ) -> DocumentResult<()>;
 
+    /// Log access attempt to audit logs
+    async fn log_audit_access_attempt(
+        &self,
+        user: &UserContext,
+        project_id: &str,
+        success: bool,
+    ) -> DocumentResult<()>;
+
     /// Grant project access to user
     async fn grant_project_access(
         &self,
@@ -157,12 +166,29 @@ pub trait AccessControl: Send + Sync {
     ) -> DocumentResult<()>;
 }
 
+/// Access attempt record
+#[derive(Debug, Clone)]
+pub struct AccessAttempt {
+    /// User ID
+    pub user_id: String,
+    /// Project ID
+    pub project_id: String,
+    /// Whether access was successful
+    pub success: bool,
+    /// Timestamp of the attempt
+    pub timestamp: String,
+    /// IP address (optional)
+    pub ip_address: Option<String>,
+}
+
 /// Default access control implementation
 pub struct DefaultAccessControl {
     /// User roles mapping
     user_roles: std::sync::Arc<tokio::sync::Mutex<HashMap<String, DocumentRole>>>,
     /// Project access mapping
     project_access: std::sync::Arc<tokio::sync::Mutex<HashMap<String, Vec<String>>>>,
+    /// Access attempt log
+    access_attempts: std::sync::Arc<tokio::sync::Mutex<Vec<AccessAttempt>>>,
 }
 
 impl DefaultAccessControl {
@@ -171,7 +197,29 @@ impl DefaultAccessControl {
         DefaultAccessControl {
             user_roles: std::sync::Arc::new(tokio::sync::Mutex::new(HashMap::new())),
             project_access: std::sync::Arc::new(tokio::sync::Mutex::new(HashMap::new())),
+            access_attempts: std::sync::Arc::new(tokio::sync::Mutex::new(Vec::new())),
         }
+    }
+
+    /// Get access attempt log
+    pub async fn get_access_attempts(&self) -> Vec<AccessAttempt> {
+        self.access_attempts.lock().await.clone()
+    }
+
+    /// Get failed access attempts
+    pub async fn get_failed_access_attempts(&self) -> Vec<AccessAttempt> {
+        self.access_attempts
+            .lock()
+            .await
+            .iter()
+            .filter(|attempt| !attempt.success)
+            .cloned()
+            .collect()
+    }
+
+    /// Clear access attempt log
+    pub async fn clear_access_attempts(&self) {
+        self.access_attempts.lock().await.clear();
     }
 }
 
@@ -273,6 +321,24 @@ impl AccessControl for DefaultAccessControl {
             ));
         }
 
+        Ok(())
+    }
+
+    async fn log_audit_access_attempt(
+        &self,
+        user: &UserContext,
+        project_id: &str,
+        success: bool,
+    ) -> DocumentResult<()> {
+        let attempt = AccessAttempt {
+            user_id: user.user_id.clone(),
+            project_id: project_id.to_string(),
+            success,
+            timestamp: chrono::Utc::now().to_rfc3339(),
+            ip_address: user.ip_address.clone(),
+        };
+
+        self.access_attempts.lock().await.push(attempt);
         Ok(())
     }
 
@@ -472,5 +538,64 @@ mod tests {
         // Non-existent user should fail
         let result = ac.get_user_role("user-999").await;
         assert!(result.is_err());
+    }
+
+    #[tokio::test]
+    async fn test_log_audit_access_attempt() {
+        let ac = DefaultAccessControl::new();
+
+        let user = UserContext::new("user-1", DocumentRole::Admin)
+            .with_ip_address("192.168.1.1");
+
+        // Log successful access
+        ac.log_audit_access_attempt(&user, "proj-1", true).await.unwrap();
+
+        // Log failed access
+        ac.log_audit_access_attempt(&user, "proj-1", false).await.unwrap();
+
+        let attempts = ac.get_access_attempts().await;
+        assert_eq!(attempts.len(), 2);
+        assert!(attempts[0].success);
+        assert!(!attempts[1].success);
+        assert_eq!(attempts[0].user_id, "user-1");
+        assert_eq!(attempts[0].project_id, "proj-1");
+        assert_eq!(attempts[0].ip_address, Some("192.168.1.1".to_string()));
+    }
+
+    #[tokio::test]
+    async fn test_get_failed_access_attempts() {
+        let ac = DefaultAccessControl::new();
+
+        let user = UserContext::new("user-1", DocumentRole::Developer)
+            .with_ip_address("192.168.1.1");
+
+        // Log multiple attempts
+        ac.log_audit_access_attempt(&user, "proj-1", true).await.unwrap();
+        ac.log_audit_access_attempt(&user, "proj-1", false).await.unwrap();
+        ac.log_audit_access_attempt(&user, "proj-2", false).await.unwrap();
+        ac.log_audit_access_attempt(&user, "proj-2", true).await.unwrap();
+
+        let failed = ac.get_failed_access_attempts().await;
+        assert_eq!(failed.len(), 2);
+        assert!(!failed[0].success);
+        assert!(!failed[1].success);
+    }
+
+    #[tokio::test]
+    async fn test_clear_access_attempts() {
+        let ac = DefaultAccessControl::new();
+
+        let user = UserContext::new("user-1", DocumentRole::Admin);
+
+        ac.log_audit_access_attempt(&user, "proj-1", true).await.unwrap();
+        ac.log_audit_access_attempt(&user, "proj-1", false).await.unwrap();
+
+        let attempts = ac.get_access_attempts().await;
+        assert_eq!(attempts.len(), 2);
+
+        ac.clear_access_attempts().await;
+
+        let attempts = ac.get_access_attempts().await;
+        assert_eq!(attempts.len(), 0);
     }
 }

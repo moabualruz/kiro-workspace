@@ -154,6 +154,12 @@ impl SecureAuditLogStorageImpl {
             .map(|entry| entry.event_hash.clone())
             .unwrap_or_else(|| "genesis".to_string())
     }
+
+    /// Get all entries for a project (for testing)
+    pub async fn get_entries(&self, project_id: &str) -> Option<Vec<SecureAuditLogEntry>> {
+        let entries = self.entries.lock().await;
+        entries.get(project_id).cloned()
+    }
 }
 
 impl Default for SecureAuditLogStorageImpl {
