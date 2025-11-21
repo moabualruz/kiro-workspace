@@ -1,0 +1,11 @@
+[package]
+name = "workspace-consolidation-tests"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+proptest = "1.4"
+
+[[test]]
+name = "cross_reference_validation"
+path = "tests/cross_reference_validation.rs"

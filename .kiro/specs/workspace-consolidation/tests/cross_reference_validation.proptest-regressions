@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 477f5b7172d2d9b17eb43a101fbede4046a806c009a2522d7e2aef47bd7ef3db # shrinks to requirements = [Requirement { id: "REQ-Aaa", text: "Requirement: aaaaa", category: "extraction" }]
+cc 6e813129f2a3e3f3632f58b4492dd49b911603acb1c7d7b7e83b800cc9090c25 # shrinks to requirements = [Requirement { id: "REQ-Aaa", text: "Requirement: aaaaa", category: "extraction" }]
+cc 9cc3d9da89bc00c809085acbaed871af380c0dc1b98e7765e2c2494d209808ee # shrinks to requirements = [Requirement { id: "REQ-Aaa", text: "Requirement: aaaaa", category: "extraction" }], implementations = []
