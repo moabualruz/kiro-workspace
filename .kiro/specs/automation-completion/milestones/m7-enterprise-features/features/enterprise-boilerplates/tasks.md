@@ -11,6 +11,7 @@
   - Add boilerplate versioning support
   - _Requirements: F7-2-1.1, F7-2-5.1, F7-2-5.2_
 
+
   - [ ] 1.1 Implement boilerplate registry data structures
     - Create Rust structs for BoilerplateMetadata, TechnologyStack, EnterpriseFeature
     - Implement serialization/deserialization for YAML/JSON

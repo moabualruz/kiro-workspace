@@ -8,6 +8,7 @@ pub mod boilerplate;
 pub mod boilerplate_loader;
 pub mod boilerplate_registry;
 pub mod cache;
+pub mod enterprise_boilerplate;
 pub mod cicd_generator;
 pub mod cicd_orchestrator;
 pub mod conflict_resolver;
@@ -49,6 +50,9 @@ pub use boilerplate_registry::{
     BoilerplateRegistry, BoilerplateRegistryEntry, ChangelogEntry, RegistryBoilerplateCompatibility,
 };
 pub use cache::{CacheStats, TemplateCache};
+pub use enterprise_boilerplate::{
+    BoilerplateMetadata, EnterpriseFeature, FeatureCategory, TechnologyStack,
+};
 pub use cicd_generator::{
     CicdConfig, CicdPlatform, DeploymentManifest, DeploymentTarget, GeneratedCicdConfig,
     ObservabilityConfig,
@@ -134,12 +138,14 @@ pub mod prelude {
         ActivationApproval, ActivationAuditTrail, ActivationReadiness, ActivationReadinessChecker,
         ActivationStatus, ActivationStatusTracker, ApprovalDecision, AuditEntry, Boilerplate,
         BoilerplateApplicationResult, BoilerplateApplier, BoilerplateCompatibility,
-        BoilerplateFile, BoilerplateInheritance, BoilerplateLoader, CacheStats, CicdConfig,
+        BoilerplateFile, BoilerplateInheritance, BoilerplateLoader, BoilerplateMetadata,
+        CacheStats, CicdConfig,
         CicdOrchestrator, CicdPlatform, ConflictDetectionResult, ConflictDetector,
         ConflictResolution, ConflictResolutionRule, ConflictResolutionStrategy, ConflictResolver,
         CoverageMetrics, CrudEndpointConfig, CrudEndpointValidator, CrudGenerator, CrudOperation,
         DatabaseDialect, DeploymentManifest, DeploymentTarget, DesignGenerator,
-        DockerComposeConfig, DockerComposeGenerator, FileRefinementResult, FileValidationResult,
+        DockerComposeConfig, DockerComposeGenerator, EnterpriseFeature, FeatureCategory,
+        FileRefinementResult, FileValidationResult,
         GeneratedCicdConfig, GeneratedCrudEndpoint, GeneratedFile, GeneratedGitHubActionsWorkflow,
         GeneratedGraphQLSchema, GeneratedMigration, GeneratedSpecification, GenerationConfig,
         GenerationError, GenerationOrchestrator, GenerationOutput, GenerationResult,
@@ -160,7 +166,8 @@ pub mod prelude {
         TemplateActivation, TemplateActivationManager, TemplateActivationWorkflow, TemplateCache,
         TemplateCompatibility, TemplateConflict, TemplateContext, TemplatePrecedenceEngine,
         TemplatePriority, TemplateRegistry, TemplateRenderer, TemplateTestExecutor,
-        TemplateTestReport, TemplateValidator, TestReportGenerator, TestResult, ValidationCheck,
-        ValidationError, ValidationResult, ValidationResults, ValidationStatus, ValidationWarning,
+        TemplateTestReport, TemplateValidator, TestReportGenerator, TestResult, TechnologyStack,
+        ValidationCheck, ValidationError, ValidationResult, ValidationResults, ValidationStatus,
+        ValidationWarning,
     };
 }
