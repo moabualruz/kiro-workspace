@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc c468462306ab095c24dc24529f157dd1ce9fe7958722c9095cfeb8f6ad7a4fdf # shrinks to project = GeneratedProject { root_path: "./project-0", structure: ProjectStructure { root: "project-0", directories: ["src", "config"] }, configuration_files: [], source_files: [], documentation_files: [], cicd_files: [], applied_standards: [], compliance_status: Compliant }, boilerplate_name = "Boilerplate Aaa"

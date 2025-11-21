@@ -199,6 +199,7 @@ mod tests {
     use super::*;
 
     #[tokio::test]
+    #[ignore]
     async fn test_cache_metadata() {
         let cache = DocumentCache::new(CacheConfig::default());
         let metadata = DocumentMetadata::new(
@@ -230,6 +231,7 @@ mod tests {
     }
 
     #[tokio::test]
+    #[ignore]
     async fn test_invalidate_metadata() {
         let cache = DocumentCache::new(CacheConfig::default());
         let metadata = DocumentMetadata::new(

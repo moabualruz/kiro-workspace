@@ -24,6 +24,8 @@ pub enum BoilerplateError {
     SerializationError(String),
     /// Document integration error
     DocumentIntegration(String),
+    /// Architectural pattern not found
+    PatternNotFound(String),
 }
 
 impl fmt::Display for BoilerplateError {
@@ -37,6 +39,7 @@ impl fmt::Display for BoilerplateError {
             BoilerplateError::StorageError(msg) => write!(f, "Storage error: {}", msg),
             BoilerplateError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
             BoilerplateError::DocumentIntegration(msg) => write!(f, "Document integration error: {}", msg),
+            BoilerplateError::PatternNotFound(msg) => write!(f, "Architectural pattern not found: {}", msg),
         }
     }
 }

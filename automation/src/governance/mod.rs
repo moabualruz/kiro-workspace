@@ -47,6 +47,7 @@ pub mod steering_loader;
 pub mod trend_analyzer;
 pub mod unified_audit_logger;
 pub mod unified_compliance_validator;
+pub mod violation_detector;
 
 #[cfg(test)]
 mod steering_tests;
@@ -165,6 +166,7 @@ pub use unified_compliance_validator::{
     BoilerplateGenerationComplianceRules, ComplianceFeature, ComplianceValidationContext,
     ComplianceValidationResult, DocumentCollectionComplianceRules, UnifiedComplianceValidator,
 };
+pub use violation_detector::{ViolationDetectionResult, ViolationDetector};
 
 /// Re-export commonly used types
 pub mod prelude {

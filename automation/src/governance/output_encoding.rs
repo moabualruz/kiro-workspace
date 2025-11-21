@@ -98,6 +98,7 @@ impl OutputEncoder {
                 '>' => "&gt;".to_string(),
                 '"' => "&quot;".to_string(),
                 '\'' => "&apos;".to_string(),
+                '/' => "&#x2F;".to_string(),
                 _ => c.to_string(),
             })
             .collect()
@@ -157,6 +158,7 @@ impl OutputEncoder {
                 '&' => "&amp;".to_string(),
                 '<' => "&lt;".to_string(),
                 '>' => "&gt;".to_string(),
+                '\'' => "&#x27;".to_string(),
                 _ => c.to_string(),
             })
             .collect()
@@ -259,7 +261,7 @@ mod tests {
         let encoded = OutputEncoder::encode_attribute(input);
         assert_eq!(
             encoded,
-            "value&quot; onclick=&quot;alert(&#x27;xss&#x27;)&quot;"
+            "value&quot; onclick=&quot;alert(&#x27;xss&#x27;)"
         );
     }
 

@@ -15,6 +15,7 @@ pub mod document_integration;
 pub mod cache;
 pub mod performance;
 pub mod optimized_service;
+pub mod architectural_pattern_enforcer;
 
 #[cfg(test)]
 pub mod mock_storage;
@@ -39,3 +40,7 @@ pub use error::{BoilerplateError, BoilerplateResult};
 pub use cache::{BoilerplateCache, BoilerplateCacheConfig};
 pub use performance::{GenerationMetrics, BoilerplatePerformanceTracker, GenerationTimer};
 pub use optimized_service::OptimizedBoilerplateManagementService;
+pub use architectural_pattern_enforcer::{
+    ArchitecturalPatternEnforcer, ArchitecturalPatternDefinition, LayerDefinition,
+    DependencyConstraint, DependencyViolation, create_layered_pattern, create_hexagonal_pattern,
+};

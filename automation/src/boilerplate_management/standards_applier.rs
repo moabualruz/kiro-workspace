@@ -1,6 +1,9 @@
 //! Standards applier for enterprise boilerplates
 
-use crate::boilerplate_management::{BoilerplateError, BoilerplateResult, GeneratedProject};
+use crate::boilerplate_management::{
+    BoilerplateError, BoilerplateResult, GeneratedProject, ArchitecturalPatternEnforcer,
+    ArchitecturalPatternDefinition,
+};
 use crate::governance::enterprise_models::{
     ArchitecturalPattern, ComplianceReport, ComplianceStatus, GovernanceRule, RuleSeverity,
     Violation,
@@ -11,6 +14,7 @@ use std::collections::HashMap;
 pub struct StandardsApplier {
     governance_rules: Vec<GovernanceRule>,
     architectural_patterns: Vec<ArchitecturalPattern>,
+    pattern_enforcer: ArchitecturalPatternEnforcer,
 }
 
 impl StandardsApplier {
@@ -19,6 +23,7 @@ impl StandardsApplier {
         Self {
             governance_rules: Vec::new(),
             architectural_patterns: Vec::new(),
+            pattern_enforcer: ArchitecturalPatternEnforcer::new(),
         }
     }
 
@@ -30,6 +35,11 @@ impl StandardsApplier {
     /// Add an architectural pattern
     pub fn add_pattern(&mut self, pattern: ArchitecturalPattern) {
         self.architectural_patterns.push(pattern);
+    }
+
+    /// Register an architectural pattern definition for enforcement
+    pub fn register_pattern_definition(&mut self, pattern: ArchitecturalPatternDefinition) {
+        self.pattern_enforcer.register_pattern(pattern);
     }
 
     /// Apply standards to a generated project
@@ -85,6 +95,22 @@ impl StandardsApplier {
                         severity: rule.severity.clone(),
                         location: "project structure".to_string(),
                         remediation: rule.remediation.clone(),
+                    });
+                }
+            }
+        }
+
+        // Validate architectural patterns
+        for applied_pattern in &project.applied_standards {
+            if let Ok(dep_violations) = self.pattern_enforcer.validate_dependencies(project, applied_pattern) {
+                for dep_viol in dep_violations {
+                    violations.push(Violation {
+                        id: format!("violation-{}", violations.len()),
+                        rule_id: format!("pattern-{}", applied_pattern),
+                        description: dep_viol.description,
+                        severity: RuleSeverity::Error,
+                        location: dep_viol.file_path,
+                        remediation: dep_viol.remediation,
                     });
                 }
             }

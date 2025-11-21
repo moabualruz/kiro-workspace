@@ -68,6 +68,9 @@ mod tests {
                 "docs/SECURITY.md",
                 "docs/COMPLIANCE.md",
                 "docs/DEPLOYMENT.md",
+                "docs/OPERATIONS.md",
+                "docs/TROUBLESHOOTING.md",
+                "docs/CODE_DOCUMENTATION.md",
                 "README.md",
             ];
 

@@ -1,0 +1,242 @@
+# M7 Enterprise Features - Alerting Rules
+# Prometheus alerting rules for M7 Enterprise Features monitoring
+
+groups:
+  - name: m7_enterprise_features
+    interval: 30s
+    rules:
+      # Document Management Alerts
+      - alert: DocumentUploadErrors
+        expr: rate(document_upload_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          component: document_management
+        annotations:
+          summary: "High document upload error rate"
+          description: "Document upload error rate is {{ $value }} errors/sec for the last 5 minutes"
+          runbook_url: "https://docs.your-org.com/runbooks/document-upload-errors"
+
+      - alert: DocumentStorageCapacity
+        expr: document_storage_bytes / 1099511627776 > 0.8
+        for: 10m
+        labels:
+          severity: warning
+          component: document_management
+        annotations:
+          summary: "Document storage capacity warning"
+          description: "Document storage is {{ $value | humanizePercentage }} full"
+          runbook_url: "https://docs.your-org.com/runbooks/storage-capacity"
+
+      - alert: DocumentStorageCritical
+        expr: document_storage_bytes / 1099511627776 > 0.95
+        for: 5m
+        labels:
+          severity: critical
+          component: document_management
+        annotations:
+          summary: "Document storage capacity critical"
+          description: "Document storage is {{ $value | humanizePercentage }} full - immediate action required"
+          runbook_url: "https://docs.your-org.com/runbooks/storage-critical"
+
+      - alert: DocumentRetrievalLatency
+        expr: histogram_quantile(0.95, document_retrieve_duration_seconds) > 5
+        for: 5m
+        labels:
+          severity: warning
+          component: document_management
+        annotations:
+          summary: "High document retrieval latency"
+          description: "P95 document retrieval latency is {{ $value | humanizeDuration }}"
+          runbook_url: "https://docs.your-org.com/runbooks/retrieval-latency"
+
+      # Boilerplate Generation Alerts
+      - alert: BoilerplateGenerationErrors
+        expr: rate(boilerplate_generate_errors_total[5m]) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+          component: boilerplate_management
+        annotations:
+          summary: "High boilerplate generation error rate"
+          description: "Boilerplate generation error rate is {{ $value }} errors/sec"
+          runbook_url: "https://docs.your-org.com/runbooks/generation-errors"
+
+      - alert: BoilerplateGenerationLatency
+        expr: histogram_quantile(0.95, boilerplate_generate_duration_seconds) > 60
+        for: 5m
+        labels:
+          severity: warning
+          component: boilerplate_management
+        annotations:
+          summary: "High boilerplate generation latency"
+          description: "P95 boilerplate generation latency is {{ $value | humanizeDuration }}"
+          runbook_url: "https://docs.your-org.com/runbooks/generation-latency"
+
+      - alert: StandardsValidationFailures
+        expr: rate(boilerplate_standards_validation_errors_total[5m]) > 0.1
+        for: 5m
+        labels:
+          severity: critical
+          component: boilerplate_management
+        annotations:
+          summary: "Standards validation failures"
+          description: "Standards validation error rate is {{ $value }} errors/sec"
+          runbook_url: "https://docs.your-org.com/runbooks/standards-validation"
+
+      - alert: DocumentationGenerationLatency
+        expr: histogram_quantile(0.95, boilerplate_documentation_generation_duration_seconds) > 30
+        for: 5m
+        labels:
+          severity: warning
+          component: boilerplate_management
+        annotations:
+          summary: "High documentation generation latency"
+          description: "P95 documentation generation latency is {{ $value | humanizeDuration }}"
+          runbook_url: "https://docs.your-org.com/runbooks/documentation-latency"
+
+      # Audit Logging Alerts
+      - alert: AuditLoggingErrors
+        expr: rate(audit_event_errors_total[5m]) > 0.01
+        for: 5m
+        labels:
+          severity: critical
+          component: audit_logging
+        annotations:
+          summary: "Audit logging errors"
+          description: "Audit logging error rate is {{ $value }} errors/sec - immediate investigation required"
+          runbook_url: "https://docs.your-org.com/runbooks/audit-logging-errors"
+
+      - alert: AuditLogStorageCapacity
+        expr: audit_log_size_bytes / 107374182400 > 0.9
+        for: 10m
+        labels:
+          severity: critical
+          component: audit_logging
+        annotations:
+          summary: "Audit log storage capacity critical"
+          description: "Audit log storage is {{ $value | humanizePercentage }} full"
+          runbook_url: "https://docs.your-org.com/runbooks/audit-storage-critical"
+
+      - alert: AuditQueryLatency
+        expr: histogram_quantile(0.95, audit_query_duration_seconds) > 10
+        for: 5m
+        labels:
+          severity: warning
+          component: audit_logging
+        annotations:
+          summary: "High audit query latency"
+          description: "P95 audit query latency is {{ $value | humanizeDuration }}"
+          runbook_url: "https://docs.your-org.com/runbooks/audit-query-latency"
+
+      # System Alerts
+      - alert: HighCPUUsage
+        expr: system_cpu_usage_percent > 80
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High CPU usage"
+          description: "CPU usage is {{ $value | humanizePercentage }}"
+          runbook_url: "https://docs.your-org.com/runbooks/high-cpu"
+
+      - alert: CriticalCPUUsage
+        expr: system_cpu_usage_percent > 95
+        for: 2m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "Critical CPU usage"
+          description: "CPU usage is {{ $value | humanizePercentage }} - immediate action required"
+          runbook_url: "https://docs.your-org.com/runbooks/critical-cpu"
+
+      - alert: HighMemoryUsage
+        expr: system_memory_usage_bytes / 1099511627776 > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "High memory usage"
+          description: "Memory usage is {{ $value | humanizePercentage }}"
+          runbook_url: "https://docs.your-org.com/runbooks/high-memory"
+
+      - alert: CriticalMemoryUsage
+        expr: system_memory_usage_bytes / 1099511627776 > 0.95
+        for: 2m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "Critical memory usage"
+          description: "Memory usage is {{ $value | humanizePercentage }} - immediate action required"
+          runbook_url: "https://docs.your-org.com/runbooks/critical-memory"
+
+      - alert: LowDiskSpace
+        expr: system_disk_usage_bytes / 1099511627776 > 0.85
+        for: 10m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "Low disk space"
+          description: "Disk usage is {{ $value | humanizePercentage }}"
+          runbook_url: "https://docs.your-org.com/runbooks/low-disk-space"
+
+      - alert: CriticalDiskSpace
+        expr: system_disk_usage_bytes / 1099511627776 > 0.95
+        for: 5m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "Critical disk space"
+          description: "Disk usage is {{ $value | humanizePercentage }} - immediate action required"
+          runbook_url: "https://docs.your-org.com/runbooks/critical-disk-space"
+
+      - alert: ServiceDown
+        expr: up{job="wst-enterprise-features"} == 0
+        for: 1m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "WST service is down"
+          description: "WST service has been down for more than 1 minute"
+          runbook_url: "https://docs.your-org.com/runbooks/service-down"
+
+      - alert: ServiceUnresponsive
+        expr: up{job="wst-enterprise-features"} == 1 and increase(up{job="wst-enterprise-features"}[5m]) > 2
+        for: 5m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "WST service is unresponsive"
+          description: "WST service has restarted {{ $value }} times in the last 5 minutes"
+          runbook_url: "https://docs.your-org.com/runbooks/service-unresponsive"
+
+      # Composite Alerts
+      - alert: MultipleComponentFailures
+        expr: count(ALERTS{severity="critical"}) > 2
+        for: 5m
+        labels:
+          severity: critical
+          component: system
+        annotations:
+          summary: "Multiple critical component failures"
+          description: "{{ $value }} critical alerts are active - system may be degraded"
+          runbook_url: "https://docs.your-org.com/runbooks/multiple-failures"
+
+      - alert: SystemDegraded
+        expr: (rate(document_upload_errors_total[5m]) > 0.05) or (rate(boilerplate_generate_errors_total[5m]) > 0.05) or (rate(audit_event_errors_total[5m]) > 0.01)
+        for: 10m
+        labels:
+          severity: warning
+          component: system
+        annotations:
+          summary: "System performance degraded"
+          description: "Multiple error rates are elevated - system may be degraded"
+          runbook_url: "https://docs.your-org.com/runbooks/system-degraded"

@@ -14,8 +14,8 @@
 use chrono::Utc;
 use tempfile::TempDir;
 
-// Import from automation crate
-use automation::testing::approval_history::{
+// Import from workspace_tools crate
+use workspace_tools::testing::approval_history::{
     ApprovalAction, ApprovalHistoryManager, ApprovalRecord,
 };
 

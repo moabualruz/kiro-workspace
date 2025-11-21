@@ -255,7 +255,7 @@ impl AuditLogger for BatchedAuditLogger {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::document_management::InMemoryAuditLogger;
+    use crate::document_management::audit::InMemoryAuditLogger;
 
     #[tokio::test]
     async fn test_batching() {
