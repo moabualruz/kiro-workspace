@@ -4,7 +4,7 @@
 /// Implements hierarchical command routing with support for nested subcommands.
 use crate::cli::parser::{
     Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands, LearnCommands,
-    ProjectCommands, SpecCommands, WorkspaceCommands,
+    ProjectCommands, SpecCommands, WorkspaceCommands, BoilerplateCommands,
 };
 use crate::cli::compliance_commands::ComplianceCommands;
 use crate::cli::validation_commands::ValidationCommands;
@@ -40,6 +40,7 @@ impl CommandRouter {
             Commands::Standards(cmd) => self.route_standards(cmd).await,
             Commands::Exception(cmd) => self.route_exception(cmd).await,
             Commands::Validate(cmd) => self.route_validate(cmd).await,
+            Commands::Boilerplate(cmd) => self.route_boilerplate(cmd).await,
         }
     }
 
@@ -1400,6 +1401,98 @@ impl CommandRouter {
         }
     }
 
+    /// Route boilerplate commands
+    async fn route_boilerplate(&self, command: BoilerplateCommands) -> Result<()> {
+        match command {
+            BoilerplateCommands::List {
+                technology,
+                feature,
+                detailed,
+            } => {
+                self.handle_boilerplate_list(technology, feature, detailed)
+                    .await
+            }
+            BoilerplateCommands::Generate {
+                boilerplate,
+                name,
+                output,
+                features,
+                non_interactive,
+                skip_validation,
+            } => {
+                self.handle_boilerplate_generate(
+                    boilerplate,
+                    name,
+                    output,
+                    features,
+                    non_interactive,
+                    skip_validation,
+                )
+                .await
+            }
+            BoilerplateCommands::Info {
+                boilerplate,
+                detailed,
+            } => {
+                self.handle_boilerplate_info(&boilerplate, detailed)
+                    .await
+            }
+            BoilerplateCommands::Configure {
+                boilerplate,
+                feature,
+                config,
+                interactive,
+            } => {
+                self.handle_boilerplate_configure(&boilerplate, feature, config, interactive)
+                    .await
+            }
+        }
+    }
+
+    // Boilerplate command handlers
+
+    async fn handle_boilerplate_list(
+        &self,
+        technology: Option<String>,
+        feature: Option<String>,
+        detailed: bool,
+    ) -> Result<()> {
+        crate::commands::boilerplate::list(technology, feature, detailed).await
+    }
+
+    async fn handle_boilerplate_generate(
+        &self,
+        boilerplate: Option<String>,
+        name: Option<String>,
+        output: Option<String>,
+        features: Option<String>,
+        non_interactive: bool,
+        skip_validation: bool,
+    ) -> Result<()> {
+        crate::commands::boilerplate::generate(
+            boilerplate,
+            name,
+            output,
+            features,
+            non_interactive,
+            skip_validation,
+        )
+        .await
+    }
+
+    async fn handle_boilerplate_info(&self, boilerplate: &str, detailed: bool) -> Result<()> {
+        crate::commands::boilerplate::show_info(boilerplate, detailed).await
+    }
+
+    async fn handle_boilerplate_configure(
+        &self,
+        boilerplate: &str,
+        feature: Option<String>,
+        config: Option<String>,
+        interactive: bool,
+    ) -> Result<()> {
+        crate::commands::boilerplate::configure(boilerplate, feature, config, interactive).await
+    }
 
 }
 

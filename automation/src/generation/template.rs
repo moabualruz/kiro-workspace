@@ -94,6 +94,9 @@ impl Template {
             )));
         }
 
+        // Validate conditional sections are properly closed
+        Self::validate_conditionals(&self.content)?;
+
         // Validate placeholders are consistent
         let content_placeholders = extract_placeholders(&self.content);
         for required in &self.required_placeholders {
@@ -103,6 +106,61 @@ impl Template {
                     required
                 )));
             }
+        }
+
+        Ok(())
+    }
+
+    /// Validate that all conditional sections are properly closed
+    fn validate_conditionals(content: &str) -> GenerationResult<()> {
+        let mut stack: Vec<String> = Vec::new();
+        let mut chars = content.chars().peekable();
+
+        while let Some(ch) = chars.next() {
+            if ch == '{' && chars.peek() == Some(&'{') {
+                chars.next(); // consume second {
+
+                if chars.peek() == Some(&'#') {
+                    chars.next(); // consume #
+                    let mut condition_type = String::new();
+                    while let Some(&ch) = chars.peek() {
+                        if ch == ' ' || ch == '}' {
+                            break;
+                        }
+                        condition_type.push(ch);
+                        chars.next();
+                    }
+
+                    if condition_type == "if" || condition_type == "unless" {
+                        stack.push(condition_type);
+                    }
+                } else if chars.peek() == Some(&'/') {
+                    chars.next(); // consume /
+                    let mut condition_type = String::new();
+                    while let Some(&ch) = chars.peek() {
+                        if ch == '}' {
+                            break;
+                        }
+                        condition_type.push(ch);
+                        chars.next();
+                    }
+
+                    if condition_type == "if" || condition_type == "unless" {
+                        if stack.is_empty() || stack.pop() != Some(condition_type.clone()) {
+                            let msg = "Unmatched closing tag".to_string();
+                            return Err(GenerationError::template(msg));
+                        }
+                    }
+                }
+            }
+        }
+
+        if !stack.is_empty() {
+            let tag = stack.pop().unwrap();
+            return Err(GenerationError::template(format!(
+                "Unclosed conditional block: {{{{#{}}}}}",
+                tag
+            )));
         }
 
         Ok(())
@@ -405,5 +463,71 @@ mod tests {
         assert!(compat.is_compatible("nestjs", "10.0.0"));
         assert!(!compat.is_compatible("nestjs", "8.0.0"));
         assert!(!compat.is_compatible("express", "9.0.0"));
+    }
+
+    #[test]
+    fn test_validate_conditional_if() {
+        let template = Template::new(
+            "test",
+            "1.0.0",
+            "{{#if feature}}Content{{/if}}",
+            "test",
+        );
+        assert!(template.validate().is_ok());
+    }
+
+    #[test]
+    fn test_validate_conditional_unless() {
+        let template = Template::new(
+            "test",
+            "1.0.0",
+            "{{#unless feature}}Content{{/unless}}",
+            "test",
+        );
+        assert!(template.validate().is_ok());
+    }
+
+    #[test]
+    fn test_validate_conditional_unclosed() {
+        let template = Template::new(
+            "test",
+            "1.0.0",
+            "{{#if feature}}Content",
+            "test",
+        );
+        assert!(template.validate().is_err());
+    }
+
+    #[test]
+    fn test_validate_conditional_unmatched_close() {
+        let template = Template::new(
+            "test",
+            "1.0.0",
+            "{{#if feature}}Content{{/unless}}",
+            "test",
+        );
+        assert!(template.validate().is_err());
+    }
+
+    #[test]
+    fn test_validate_conditional_nested() {
+        let template = Template::new(
+            "test",
+            "1.0.0",
+            "{{#if outer}}{{#if inner}}Content{{/if}}{{/if}}",
+            "test",
+        );
+        assert!(template.validate().is_ok());
+    }
+
+    #[test]
+    fn test_validate_conditional_multiple() {
+        let template = Template::new(
+            "test",
+            "1.0.0",
+            "{{#if a}}A{{/if}}{{#if b}}B{{/if}}",
+            "test",
+        );
+        assert!(template.validate().is_ok());
     }
 }

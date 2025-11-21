@@ -1,0 +1,107 @@
+# Compliance Feature Configuration
+compliance:
+  audit:
+    enabled: true
+    retention-days: 365
+    log-level: INFO
+    log-sensitive-data: false
+    events-to-audit:
+      - USER_LOGIN
+      - USER_LOGOUT
+      - USER_CREATED
+      - USER_DELETED
+      - USER_ROLE_CHANGED
+      - DATA_ACCESSED
+      - DATA_MODIFIED
+      - DATA_DELETED
+      - CONFIGURATION_CHANGED
+      - SECURITY_EVENT
+  
+  data-protection:
+    pii-detection: true
+    encryption-at-rest: true
+    encryption-in-transit: true
+    pii-fields:
+      - email
+      - phone
+      - ssn
+      - credit_card
+      - passport_number
+    data-classification:
+      public: false
+      internal: true
+      confidential: true
+      restricted: true
+  
+  regulatory:
+    frameworks:
+      - HIPAA
+      - GDPR
+      - SOC2
+      - PCI-DSS
+    hipaa:
+      enabled: true
+      phi-protection: true
+      audit-logging: true
+      access-controls: true
+    gdpr:
+      enabled: true
+      right-to-be-forgotten: true
+      data-portability: true
+      consent-management: true
+    soc2:
+      enabled: true
+      availability-monitoring: true
+      security-monitoring: true
+      confidentiality-controls: true
+    pci-dss:
+      enabled: true
+      card-data-protection: true
+      network-segmentation: true
+      vulnerability-scanning: true
+  
+  data-retention:
+    default-retention-days: 365
+    policies:
+      - name: user_data
+        retention-days: 365
+        deletion-policy: soft_delete
+      - name: audit_logs
+        retention-days: 2555  # 7 years
+        deletion-policy: archive
+      - name: transaction_logs
+        retention-days: 1825  # 5 years
+        deletion-policy: archive
+      - name: temporary_data
+        retention-days: 30
+        deletion-policy: hard_delete
+  
+  access-control:
+    row-level-security: true
+    column-level-security: true
+    field-level-encryption: true
+    access-logging: true
+    access-review-frequency-days: 90
+
+# Data Masking Configuration
+data-masking:
+  enabled: true
+  rules:
+    - field: email
+      pattern: "***@***.***"
+    - field: phone
+      pattern: "***-***-****"
+    - field: ssn
+      pattern: "***-**-****"
+    - field: credit_card
+      pattern: "****-****-****-****"
+
+# Compliance Reporting
+reporting:
+  enabled: true
+  report-frequency: MONTHLY
+  recipients:
+    - compliance@example.com
+  include-audit-summary: true
+  include-violation-report: true
+  include-remediation-status: true

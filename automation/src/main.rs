@@ -10,10 +10,18 @@ mod build;
 mod cli;
 mod commands;
 mod core;
+mod generation;
+mod governance;
+mod learning;
+mod llm_integration;
+mod metadata;
 mod mcp;
 mod migration;
+mod standards;
 mod storage;
+mod telemetry;
 mod utils;
+mod workflow;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};

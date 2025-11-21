@@ -1,0 +1,125 @@
+# Monitoring & Observability Configuration
+monitoring:
+  logging:
+    format: json
+    level: INFO
+    include-correlation-id: true
+    include-user-context: true
+    include-request-details: true
+    include-response-details: true
+    exclude-paths:
+      - /health
+      - /metrics
+      - /prometheus
+    async-enabled: true
+    buffer-size: 1000
+  
+  metrics:
+    enabled: true
+    interval-seconds: 60
+    export-format: prometheus
+    include-jvm-metrics: true
+    include-system-metrics: true
+    include-http-metrics: true
+    include-database-metrics: true
+    custom-metrics:
+      - name: business_transactions
+        description: "Number of business transactions"
+      - name: data_processing_time
+        description: "Time taken to process data"
+      - name: api_response_time
+        description: "API response time"
+  
+  tracing:
+    enabled: true
+    sample-rate: 0.1
+    exporter: jaeger
+    jaeger:
+      endpoint: http://localhost:14268/api/traces
+      service-name: enterprise-spring-boot
+      sampler:
+        type: probabilistic
+        param: 0.1
+    include-request-headers: true
+    include-response-headers: true
+    include-db-queries: true
+  
+  health-checks:
+    enabled: true
+    interval-seconds: 30
+    checks:
+      - name: database
+        enabled: true
+        timeout-seconds: 5
+      - name: cache
+        enabled: true
+        timeout-seconds: 5
+      - name: external-services
+        enabled: true
+        timeout-seconds: 10
+  
+  performance-monitoring:
+    enabled: true
+    track-slow-queries: true
+    slow-query-threshold-ms: 1000
+    track-slow-requests: true
+    slow-request-threshold-ms: 5000
+    memory-monitoring: true
+    cpu-monitoring: true
+    disk-monitoring: true
+
+# Alerting Configuration
+alerting:
+  enabled: true
+  channels:
+    - type: email
+      enabled: true
+      recipients:
+        - ops@example.com
+    - type: slack
+      enabled: false
+      webhook-url: ${SLACK_WEBHOOK_URL:}
+    - type: pagerduty
+      enabled: false
+      integration-key: ${PAGERDUTY_KEY:}
+  
+  rules:
+    - name: high_error_rate
+      condition: "error_rate > 0.05"
+      severity: critical
+      action: alert
+    - name: high_latency
+      condition: "p95_latency > 5000"
+      severity: warning
+      action: alert
+    - name: low_disk_space
+      condition: "disk_free_percent < 10"
+      severity: critical
+      action: alert
+    - name: high_memory_usage
+      condition: "memory_usage_percent > 85"
+      severity: warning
+      action: alert
+
+# Log Aggregation
+log-aggregation:
+  enabled: true
+  provider: elasticsearch
+  elasticsearch:
+    hosts:
+      - localhost:9200
+    index-pattern: "logs-{app}-{date}"
+    retention-days: 30
+  
+  logstash:
+    enabled: true
+    host: localhost
+    port: 5000
+
+# Distributed Tracing
+distributed-tracing:
+  enabled: true
+  trace-id-header: X-Trace-ID
+  span-id-header: X-Span-ID
+  parent-span-id-header: X-Parent-Span-ID
+  baggage-prefix: X-Baggage-

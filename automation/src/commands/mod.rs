@@ -1,3 +1,4 @@
+pub mod boilerplate;
 pub mod build;
 pub mod dataset_builder;
 pub mod document;

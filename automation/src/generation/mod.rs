@@ -5,9 +5,11 @@
 //! that respects workspace rules and architectural constraints.
 
 pub mod boilerplate;
+pub mod boilerplate_generation_integration_tests;
 pub mod boilerplate_loader;
 pub mod boilerplate_registry;
 pub mod cache;
+pub mod configuration_generator;
 pub mod enterprise_boilerplate;
 pub mod enterprise_boilerplate_discovery;
 pub mod enterprise_feature_config;
@@ -17,6 +19,8 @@ pub mod cicd_orchestrator;
 pub mod conflict_resolver;
 pub mod crud_generator;
 pub mod docker_compose_generator;
+pub mod documentation_generator;
+pub mod documentation_generator_property_tests;
 pub mod error;
 pub mod github_actions_generator;
 pub mod graphql_generator;
@@ -31,6 +35,7 @@ pub mod orchestrator;
 pub mod precedence;
 pub mod project_generator;
 pub mod project_generator_property_tests;
+pub mod project_generator_unit_tests;
 pub mod registry;
 pub mod renderer;
 pub mod spec_generator;
@@ -46,6 +51,7 @@ pub mod template_test_executor;
 pub mod template_test_reporting;
 pub mod template_testing;
 pub mod template_validator;
+pub mod technology_stack_property_tests;
 
 pub use boilerplate::{
     Boilerplate, BoilerplateApplicationResult, BoilerplateApplier, BoilerplateCompatibility,
@@ -56,6 +62,10 @@ pub use boilerplate_registry::{
     BoilerplateRegistry, BoilerplateRegistryEntry, ChangelogEntry, RegistryBoilerplateCompatibility,
 };
 pub use cache::{CacheStats, TemplateCache};
+pub use configuration_generator::{
+    ComplianceConfigurationGenerator, ConfigurationFileGenerator, MonitoringConfigurationGenerator,
+    MultiTenancyConfigurationGenerator, SecurityConfigurationGenerator,
+};
 pub use enterprise_boilerplate::{
     BoilerplateMetadata, EnterpriseFeature, FeatureCategory, TechnologyStack,
 };
@@ -84,6 +94,9 @@ pub use crud_generator::{
     QualityGateChecks,
 };
 pub use docker_compose_generator::{DockerComposeConfig, DockerComposeGenerator};
+pub use documentation_generator::{
+    DocumentationGenerator, DocumentationGeneratorConfig, EnterpriseDocumentation,
+};
 pub use error::{GenerationError, GenerationResult};
 pub use github_actions_generator::{
     GeneratedGitHubActionsWorkflow, GitHubActionsConfig, GitHubActionsGenerator,
@@ -173,8 +186,9 @@ pub mod prelude {
         ConflictResolution, ConflictResolutionRule, ConflictResolutionStrategy, ConflictResolver,
         CoverageMetrics, CrudEndpointConfig, CrudEndpointValidator, CrudGenerator, CrudOperation,
         DatabaseDialect, DeploymentManifest, DeploymentTarget, DesignGenerator,
-        DirectoryDefinition, DockerComposeConfig, DockerComposeGenerator, EnterpriseBoilerplateDiscovery,
-        EnterpriseFeature, EnterpriseFeatureModule, FeatureCategory, FeatureCompatibilityValidator,
+        DirectoryDefinition, DockerComposeConfig, DockerComposeGenerator, DocumentationGenerator,
+        DocumentationGeneratorConfig, EnterpriseBoilerplateDiscovery,
+        EnterpriseDocumentation, EnterpriseFeature, EnterpriseFeatureModule, FeatureCategory, FeatureCompatibilityValidator,
         FeatureConfig, FeatureDependencyGraph, FileDefinition,
         FileRefinementResult, FileValidationResult,
         GeneratedCicdConfig, GeneratedCrudEndpoint, GeneratedFile, GeneratedGitHubActionsWorkflow,

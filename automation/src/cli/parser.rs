@@ -110,6 +110,10 @@ pub enum Commands {
     /// Code validation commands
     #[command(subcommand)]
     Validate(crate::cli::validation_commands::ValidationCommands),
+
+    /// Enterprise boilerplate commands
+    #[command(subcommand)]
+    Boilerplate(BoilerplateCommands),
 }
 
 /// Project management subcommands
@@ -544,6 +548,82 @@ impl Default for CliParser {
     fn default() -> Self {
         Self::new()
     }
+}
+
+/// Enterprise boilerplate subcommands
+#[derive(Subcommand, Debug)]
+pub enum BoilerplateCommands {
+    /// List available enterprise boilerplates
+    List {
+        /// Filter by technology stack
+        #[arg(short, long)]
+        technology: Option<String>,
+
+        /// Filter by feature category
+        #[arg(short, long)]
+        feature: Option<String>,
+
+        /// Show detailed information
+        #[arg(short, long)]
+        detailed: bool,
+    },
+
+    /// Generate a new project from an enterprise boilerplate
+    Generate {
+        /// Boilerplate ID or name
+        #[arg(value_name = "BOILERPLATE")]
+        boilerplate: Option<String>,
+
+        /// Project name
+        #[arg(short, long)]
+        name: Option<String>,
+
+        /// Output directory
+        #[arg(short, long)]
+        output: Option<String>,
+
+        /// Enable specific features (comma-separated)
+        #[arg(short, long)]
+        features: Option<String>,
+
+        /// Skip interactive prompts
+        #[arg(long)]
+        non_interactive: bool,
+
+        /// Skip validation
+        #[arg(long)]
+        skip_validation: bool,
+    },
+
+    /// Show boilerplate information
+    Info {
+        /// Boilerplate ID or name
+        #[arg(value_name = "BOILERPLATE")]
+        boilerplate: String,
+
+        /// Show detailed information
+        #[arg(short, long)]
+        detailed: bool,
+    },
+
+    /// Configure boilerplate features
+    Configure {
+        /// Boilerplate ID or name
+        #[arg(value_name = "BOILERPLATE")]
+        boilerplate: String,
+
+        /// Feature to configure
+        #[arg(short, long)]
+        feature: Option<String>,
+
+        /// Configuration file path
+        #[arg(short, long)]
+        config: Option<String>,
+
+        /// Interactive configuration
+        #[arg(long)]
+        interactive: bool,
+    },
 }
 
 #[cfg(test)]
