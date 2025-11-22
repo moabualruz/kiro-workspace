@@ -7,7 +7,7 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::infrastructure::standards::exception_management::{ExceptionReporter, ReportQuery};
+use crate::infrastructure::standards::exception_management::ReportQuery;
 
 use super::api::{ErrorResponse, ExceptionManagementState};
 

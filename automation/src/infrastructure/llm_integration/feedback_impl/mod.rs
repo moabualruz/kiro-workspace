@@ -7,6 +7,5 @@ pub mod callback;
 pub mod cli;
 pub mod logging;
 
-pub use callback::{CallbackProgressFeedback, CompletionCallback, ErrorCallback, ProgressCallback};
 pub use cli::CLIProgressFeedback;
 pub use logging::LogProgressFeedback;

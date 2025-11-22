@@ -89,7 +89,7 @@ impl ConflictResolver {
     }
 
     /// Get available resolution options for a conflict
-    pub fn get_resolution_options(conflict: &StandardConflict) -> Vec<ResolutionStrategy> {
+    pub fn get_resolution_options(_conflict: &StandardConflict) -> Vec<ResolutionStrategy> {
         vec![
             ResolutionStrategy::KeepExisting,
             ResolutionStrategy::Replace,

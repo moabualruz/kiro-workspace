@@ -20,28 +20,4 @@ pub mod storage;
 pub mod test_utils;
 pub mod traits;
 
-pub use error_handling::{
-    ErrorHandler, ErrorRecovery, LogEntry, LogLevel, PatternExtractionError, RecoveryStrategy,
-};
-pub use extractors::{
-    DefaultArchitecturalPatternExtractor, DefaultCodeStylePatternExtractor,
-    DefaultDomainPatternExtractor, DefaultNamingPatternExtractor,
-};
-pub use m2_integration::{
-    GeneratedFileInfo, GenerationWithPatternsResult, M2IntegrationConfig,
-    M2PatternExtractionIntegration,
-};
-pub use metadata_calculator::DefaultMetadataCalculator;
-pub use models::{
-    ArchitecturalPattern, ArchitecturalPatternType, Cardinality, CodeLocation, CodeStylePattern,
-    DomainPattern, DomainPatternType, EntityRelationship, ExtractedPattern, IdentifierType,
-    NamingConvention, NamingPattern, PatternType, RelationshipType, StylePatternType,
-};
-pub use pattern_extractor::{ExtractionConfig, PatternExtractor};
 pub use public_api::PatternExtractionAPI;
-pub use query_interface::{PatternQueryInterface, PatternStatistics};
-pub use storage::InMemoryPatternStorage;
-pub use traits::{
-    ArchitecturalPatternExtractor, CodeParser, CodeStylePatternExtractor, DomainPatternExtractor,
-    FormattingMetrics, MetadataCalculator, NamingPatternExtractor, PatternStorage,
-};

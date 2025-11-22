@@ -468,7 +468,7 @@ impl StandardsExportEngine for DefaultStandardsExportEngine {
         Self::validate_publisher_auth(publisher)?;
 
         // Export standard with metadata
-        let json_export = self
+        let _json_export = self
             .export_standard_with_metadata(standard, StandardExportFormat::Json)
             .await?;
 

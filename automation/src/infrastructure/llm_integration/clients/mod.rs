@@ -8,5 +8,4 @@ pub mod mock;
 pub mod ollama;
 
 pub use lm_studio::LMStudioClient;
-pub use mock::{MockLLMClient, MockLLMConfig};
 pub use ollama::OllamaClient;

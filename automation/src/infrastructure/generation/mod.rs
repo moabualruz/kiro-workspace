@@ -53,157 +53,26 @@ pub mod template_test_reporting;
 pub mod template_testing;
 pub mod template_validator;
 
-pub use boilerplate::{
-    Boilerplate, BoilerplateApplicationResult, BoilerplateApplier, BoilerplateCompatibility,
-    BoilerplateFile, BoilerplateInheritance,
-};
-pub use boilerplate_loader::BoilerplateLoader;
-pub use boilerplate_registry::{
-    BoilerplateRegistry, BoilerplateRegistryEntry, ChangelogEntry, RegistryBoilerplateCompatibility,
-};
-pub use cache::{CacheStats, TemplateCache};
+pub use boilerplate::{Boilerplate, BoilerplateFile};
 pub use cicd_generator::{
     CicdConfig, CicdPlatform, DeploymentManifest, DeploymentTarget, GeneratedCicdConfig,
     ObservabilityConfig,
 };
-pub use cicd_orchestrator::CicdOrchestrator;
-pub use configuration_generator::{
-    ComplianceConfigurationGenerator, ConfigurationFileGenerator, MonitoringConfigurationGenerator,
-    MultiTenancyConfigurationGenerator, SecurityConfigurationGenerator,
-};
-pub use conflict_resolver::{
-    ConflictDetectionResult, ConflictDetector, ConflictResolutionRule, ConflictResolutionStrategy,
-    ConflictResolver,
-};
-pub use crud_generator::{
-    CrudEndpointConfig, CrudEndpointValidator, CrudGenerator, CrudOperation, GeneratedCrudEndpoint,
-    QualityGateChecks,
-};
 pub use docker_compose_generator::{DockerComposeConfig, DockerComposeGenerator};
-pub use documentation_generator::{
-    DocumentationGenerator, DocumentationGeneratorConfig, EnterpriseDocumentation,
-};
-pub use enterprise_boilerplate::{
-    BoilerplateMetadata, EnterpriseFeature, FeatureCategory, TechnologyStack,
-};
-pub use enterprise_boilerplate_discovery::{CacheStatistics, EnterpriseBoilerplateDiscovery};
-pub use enterprise_feature_config::{
-    ComplianceFeatureModule, ConfigurationFile, DirectoryDefinition, EnterpriseFeatureModule,
-    FeatureCategory as FeatureConfigCategory, FeatureConfig, FileDefinition,
-    MonitoringFeatureModule, MultiTenancyFeatureModule, ProjectStructure, SecurityFeatureModule,
-};
-pub use enterprise_feature_dependency::{FeatureCompatibilityValidator, FeatureDependencyGraph};
+pub use enterprise_boilerplate::{BoilerplateMetadata, FeatureCategory};
+pub use enterprise_boilerplate_discovery::EnterpriseBoilerplateDiscovery;
+pub use enterprise_feature_config::FeatureConfig;
 pub use error::{GenerationError, GenerationResult};
-pub use github_actions_generator::{
-    GeneratedGitHubActionsWorkflow, GitHubActionsConfig, GitHubActionsGenerator,
-};
-pub use graphql_generator::{
-    GeneratedGraphQLSchema, GraphQLGenerator, GraphQLOperation, GraphQLQualityGateChecks,
-    GraphQLSchemaConfig, GraphQLSchemaType, GraphQLSchemaValidator,
-};
+pub use github_actions_generator::{GitHubActionsConfig, GitHubActionsGenerator};
 pub use kubernetes_generator::{KubernetesConfig, KubernetesGenerator};
-pub use llm_refinement_integration::{
-    FileRefinementResult, LLMRefinementConfig, LLMRefinementIntegration,
-};
-pub use migration_generator::{
-    DatabaseDialect, GeneratedMigration, MigrationConfig, MigrationGenerator, MigrationOperation,
-    MigrationQualityGateChecks, MigrationValidator,
-};
-pub use mode2_executor::{LLMClient, Mode2Config, Mode2Context, Mode2Executor, Mode2Result};
-pub use mode2_sandbox::{AuditEntry, Mode2Sandbox, ResourceLimits, SandboxConfig, SandboxContext};
-pub use mode2_validation::{FileValidationResult, Mode2ValidationConfig, Mode2Validator};
 pub use observability_generator::{ObservabilityGenerator, ObservabilityGeneratorConfig};
 pub use orchestrator::{
-    GeneratedFile, GenerationConfig, GenerationOrchestrator, GenerationOutput, GenerationStage,
-    GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
+    GeneratedFile, GenerationConfig, GenerationOutput, GenerationStage, GenerationStatistics,
+    ValidationError, ValidationResults, ValidationWarning,
 };
-pub use precedence::{
-    ConflictResolution, OverrideMarker, PrioritizedTemplate, TemplateConflict,
-    TemplatePrecedenceEngine, TemplatePriority,
-};
-pub use project_generator::{
-    CICDFile, ConfigurationFile as ProjectConfigurationFile,
-    DirectoryDefinition as ProjectDirectoryDefinition, DocumentationFile,
-    FileDefinition as ProjectFileDefinition, GeneratedProject,
-    GenerationConfig as ProjectGenerationConfig, ProjectGenerator, ProjectMetadata,
-    ProjectStructure as ProjectProjectStructure, SourceFile,
-};
-pub use registry::{RegistryEntry, TemplateRegistry};
 pub use renderer::TemplateRenderer;
-pub use spec_generator::{
-    DesignGenerator, GeneratedSpecification, RequirementsGenerator, SpecGenerationResult,
-    SpecGeneratorConfig, SpecificationGenerator, SpecificationMetadata, TaskListGenerator,
-};
-pub use standards_applier::{
-    ArchitecturalPattern, ComplianceResult, ComplianceViolation, EnforcementLevel, GovernanceRule,
-    LayerDefinition, ProjectInfo, StandardsApplier, ViolationSeverity,
-};
-pub use standards_integration::StandardsIntegration;
-pub use standards_validation_integration::{
-    StandardsValidationExtension, StandardsValidationIntegration,
-};
-pub use standards_validation_metrics::{MetricsCollector, MetricsSummary, ValidationMetrics};
 pub use standards_validation_pipeline::{PipelineValidationResult, StandardsValidationPipeline};
-pub use standards_workflow_integration::{
-    StandardsWorkflowConfig, StandardsWorkflowIntegration, StandardsWorkflowResult,
-};
-pub use template::{Template, TemplateCompatibility, TemplateContext};
-pub use template_activation::{
-    ActivationAuditTrail, ActivationStatus, ActivationStatusTracker, TemplateActivationManager,
-    TemplateActivationWorkflow,
-};
-pub use template_test_executor::TemplateTestExecutor;
-pub use template_test_reporting::{
-    ActivationReadiness, ActivationReadinessChecker, ReportFormat, TestReportGenerator,
-};
-pub use template_testing::{
-    ActivationApproval, ApprovalDecision, CoverageMetrics, SampleProjectType,
-    SandboxConfig as TemplateSandboxConfig, SandboxEnvironment, SandboxState, TemplateActivation,
-    TemplateTestReport, TestResult, ValidationCheck, ValidationResult, ValidationStatus,
-};
-pub use template_validator::TemplateValidator;
+pub use template::{Template, TemplateContext};
 
 /// Re-export commonly used types
-pub mod prelude {
-    pub use crate::infrastructure::generation::{
-        ActivationApproval, ActivationAuditTrail, ActivationReadiness, ActivationReadinessChecker,
-        ActivationStatus, ActivationStatusTracker, ApprovalDecision, ArchitecturalPattern,
-        AuditEntry, Boilerplate, BoilerplateApplicationResult, BoilerplateApplier,
-        BoilerplateCompatibility, BoilerplateFile, BoilerplateInheritance, BoilerplateLoader,
-        BoilerplateMetadata, CacheStatistics, CacheStats, CicdConfig, CicdOrchestrator,
-        CicdPlatform, ComplianceFeatureModule, ComplianceResult, ComplianceViolation,
-        ConfigurationFile, ConflictDetectionResult, ConflictDetector, ConflictResolution,
-        ConflictResolutionRule, ConflictResolutionStrategy, ConflictResolver, CoverageMetrics,
-        CrudEndpointConfig, CrudEndpointValidator, CrudGenerator, CrudOperation, DatabaseDialect,
-        DeploymentManifest, DeploymentTarget, DesignGenerator, DirectoryDefinition,
-        DockerComposeConfig, DockerComposeGenerator, DocumentationGenerator,
-        DocumentationGeneratorConfig, EnforcementLevel, EnterpriseBoilerplateDiscovery,
-        EnterpriseDocumentation, EnterpriseFeature, EnterpriseFeatureModule, FeatureCategory,
-        FeatureCompatibilityValidator, FeatureConfig, FeatureDependencyGraph, FileDefinition,
-        FileRefinementResult, FileValidationResult, GeneratedCicdConfig, GeneratedCrudEndpoint,
-        GeneratedFile, GeneratedGitHubActionsWorkflow, GeneratedGraphQLSchema, GeneratedMigration,
-        GeneratedSpecification, GenerationConfig, GenerationError, GenerationOrchestrator,
-        GenerationOutput, GenerationResult, GenerationStage, GenerationStatistics,
-        GitHubActionsConfig, GitHubActionsGenerator, GovernanceRule, GraphQLGenerator,
-        GraphQLOperation, GraphQLQualityGateChecks, GraphQLSchemaConfig, GraphQLSchemaType,
-        GraphQLSchemaValidator, KubernetesConfig, KubernetesGenerator, LLMClient, LayerDefinition,
-        MetricsCollector, MetricsSummary, MigrationConfig, MigrationGenerator, MigrationOperation,
-        MigrationQualityGateChecks, MigrationValidator, Mode2Config, Mode2Context, Mode2Executor,
-        Mode2Result, Mode2Sandbox, Mode2ValidationConfig, Mode2Validator, MonitoringFeatureModule,
-        MultiTenancyFeatureModule, ObservabilityConfig, ObservabilityGenerator,
-        ObservabilityGeneratorConfig, OverrideMarker, PrioritizedTemplate, ProjectInfo,
-        ProjectStructure, QualityGateChecks, RegistryEntry, ReportFormat, RequirementsGenerator,
-        ResourceLimits, SampleProjectType, SandboxConfig, SandboxConfig as TemplateSandboxConfig,
-        SandboxContext, SandboxEnvironment, SandboxState, SecurityFeatureModule,
-        SpecGenerationResult, SpecGeneratorConfig, SpecificationGenerator, SpecificationMetadata,
-        StandardsApplier, StandardsValidationExtension, StandardsValidationIntegration,
-        StandardsValidationPipeline, StandardsWorkflowConfig, StandardsWorkflowIntegration,
-        StandardsWorkflowResult, TaskListGenerator, TechnologyStack, Template, TemplateActivation,
-        TemplateActivationManager, TemplateActivationWorkflow, TemplateCache,
-        TemplateCompatibility, TemplateConflict, TemplateContext, TemplatePrecedenceEngine,
-        TemplatePriority, TemplateRegistry, TemplateRenderer, TemplateTestExecutor,
-        TemplateTestReport, TemplateValidator, TestReportGenerator, TestResult, ValidationCheck,
-        ValidationError, ValidationMetrics, ValidationResult, ValidationResults, ValidationStatus,
-        ValidationWarning, ViolationSeverity,
-    };
-}
+pub mod prelude {}

@@ -1,7 +1,7 @@
 //! Feature configuration and injection
 
 use crate::infrastructure::boilerplate_management::{
-    BoilerplateError, BoilerplateResult, EnterpriseFeature, GeneratedProject, ValidationResult,
+    BoilerplateResult, EnterpriseFeature, GeneratedProject, ValidationResult,
 };
 use std::collections::HashMap;
 

@@ -293,8 +293,8 @@ impl FeatureCompatibilityValidator {
         feature2: &str,
     ) -> GenerationResult<bool> {
         // Features are compatible if they don't have conflicting dependencies
-        let deps1 = graph.get_dependencies(feature1);
-        let deps2 = graph.get_dependencies(feature2);
+        let _deps1 = graph.get_dependencies(feature1);
+        let _deps2 = graph.get_dependencies(feature2);
 
         // Check for conflicts (simplified: no direct conflicts in this implementation)
         // In a more complex system, you might have explicit incompatibility rules

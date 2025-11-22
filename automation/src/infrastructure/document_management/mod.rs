@@ -58,8 +58,7 @@ pub use cache::{CacheConfig, DocumentCache};
 pub use encryption::EncryptionService;
 pub use error::{DocumentError, DocumentResult};
 pub use fallback_context::{
-    DefaultFallbackContextHandler, DocumentErrorRecovery, FallbackContext, FallbackContextHandler,
-    FallbackReason,
+    DefaultFallbackContextHandler, FallbackContext, FallbackContextHandler, FallbackReason,
 };
 pub use generation_context::{
     DocumentContext, GenerationContextProvider, GenerationContextSummary,

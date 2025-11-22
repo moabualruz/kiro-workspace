@@ -231,21 +231,4 @@ impl PatternExtractionAPI {
 }
 
 /// Re-export commonly used types for public API
-pub mod prelude {
-    pub use super::PatternExtractionAPI;
-    pub use crate::infrastructure::learning::pattern_extraction::models::{
-        ArchitecturalPattern, ArchitecturalPatternType, Cardinality, CodeLocation,
-        CodeStylePattern, DomainPattern, DomainPatternType, EntityRelationship, ExtractedPattern,
-        IdentifierType, NamingConvention, NamingPattern, PatternType, RelationshipType,
-        StylePatternType,
-    };
-    pub use crate::infrastructure::learning::pattern_extraction::pattern_extractor::ExtractionConfig;
-    pub use crate::infrastructure::learning::pattern_extraction::storage::query_operations::{
-        PatternQuery, QueryExecutor,
-    };
-    pub use crate::infrastructure::learning::pattern_extraction::traits::{
-        ArchitecturalPatternExtractor, CodeParser, CodeStylePatternExtractor,
-        DomainPatternExtractor, FormattingMetrics, MetadataCalculator, NamingPatternExtractor,
-        PatternStorage,
-    };
-}
+pub mod prelude {}

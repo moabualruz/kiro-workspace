@@ -216,64 +216,36 @@ pub mod validator;
 
 // Core Types
 pub use types::{
-    AIMessageType, Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse,
-    Artifact, AutomationMessageType, Clarification, ClarificationRequest, ClarificationResponse,
-    ConfidenceFactor, ConfidenceScore, Message, MessageMetadata, RefinedArtifact,
-    RefinementRequest, RefinementResponse, Validation, ValidationIssue, ValidationRequest,
-    ValidationRequirements, ValidationResponse, WorkflowPhase,
+    Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse, Artifact,
+    Clarification, ClarificationRequest, ClarificationResponse, ConfidenceScore, Message,
+    MessageMetadata, RefinedArtifact, RefinementRequest, RefinementResponse, Validation,
+    ValidationIssue, ValidationRequest, ValidationRequirements, ValidationResponse,
 };
 
 // Error Types
-pub use error::{ProtocolError, ProtocolResult};
 
 // Traits
-pub use fallback::FallbackHandler;
-pub use logger::InteractionLogger;
-pub use router::MessageRouter;
-pub use timeout::TimeoutManager;
-pub use validator::{JsonSchemaValidator, MessageValidator};
 
 // Validation Error Handling
-pub use validation_error::{ValidationError, ValidationErrorHandler, ValidationFailure};
 
 // LLM Health Check and Unavailability Handling
-pub use llm_health_check::{
-    HealthCheckConfig, HealthCheckResult, LLMHealthCheckManager, LLMHealthStatus,
-    LLMUnavailabilityHandler,
-};
 
 // LLM Output Validation Error Handling
-pub use llm_output_validation::{
-    LLMOutputValidationErrorHandler, LLMOutputValidationResult,
-    ValidationIssue as LLMValidationIssue, ValidationIssueSeverity,
-};
 
 // Low Confidence Response Handling
-pub use low_confidence_handler::{ConfidenceThresholdConfig, LowConfidenceHandler};
 
 // Protocol and LLM Integration
-pub use integration::ProtocolLLMIntegration;
 
 // Handlers
-pub use handlers::{
-    AnalysisHandler, ClarificationHandler, PhaseHandler, RefinementHandler, ValidationHandler,
-};
-pub use llm_refinement_handler::LLMRefinementHandler;
 
 // Coordinator
-pub use coordinator::ProtocolCoordinator;
 
 // Configuration
-pub use config::ProtocolConfig;
 
 // Schemas
-pub use schemas::{analysis_request_schema, analysis_response_schema, SchemaRegistry};
 
 // Disagreement
-pub use disagreement::Disagreement;
 
 // Metrics
-pub use metrics::ProtocolMetrics;
 
 // Confidence (re-export with clearer name)
-pub use confidence::ConfidenceScore as ConfidenceScoreType;

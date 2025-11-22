@@ -1,7 +1,7 @@
 //! Audit log archival for performance optimization
 
 use crate::infrastructure::document_management::{AuditEvent, DocumentResult};
-use chrono::{DateTime, Duration, Utc};
+use chrono::{Duration, Utc};
 use std::sync::Arc;
 use tokio::sync::RwLock;
 

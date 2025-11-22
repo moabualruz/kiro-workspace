@@ -4,8 +4,7 @@
 //! degradation when documents are unavailable or retrieval fails.
 
 use crate::infrastructure::document_management::{
-    DocumentError, DocumentResult, ErrorDetails, FallbackContext, FallbackReason, LogLevel,
-    StructuredLogEntry, StructuredLogger,
+    DocumentError, ErrorDetails, FallbackReason, LogLevel, StructuredLogEntry, StructuredLogger,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;

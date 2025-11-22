@@ -6,7 +6,6 @@
 //! - Efficient metadata caching
 //! - Reduced memory allocations
 
-use crate::infrastructure::testing::{SnapshotResult, ValidationError, ValidatorRegistry};
 use std::io::{self, Read};
 use std::path::{Path, PathBuf};
 

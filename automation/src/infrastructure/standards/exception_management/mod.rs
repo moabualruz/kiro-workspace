@@ -14,26 +14,17 @@ pub mod request_handler;
 
 pub use approval_workflow::{
     ApprovalDecision, DefaultExceptionApprovalWorkflow, DefaultNotificationService,
-    ExceptionApprovalWorkflow, NotificationService,
+    ExceptionApprovalWorkflow,
 };
-pub use auditor::{
-    AuditLogEntry, AuditLogQuery, ExceptionAuditEventType, ExceptionAuditor,
-    InMemoryExceptionAuditor,
-};
-pub use dashboard::{
-    DashboardQuery, DefaultExceptionDashboard, ExceptionDashboard, PendingRequestDashboardItem,
-};
+pub use auditor::{ExceptionAuditor, InMemoryExceptionAuditor};
 pub use errors::{ExceptionManagementError, ExceptionManagementResult};
 pub use matcher::{DefaultExceptionMatcher, ExceptionMatcher};
 pub use models::{
     ApprovedExceptionRecord, ExceptionDuration, ExceptionRequest, ExceptionScope, ExceptionStatus,
     RequestStatus,
 };
-pub use registry::{DateRange, ExceptionQuery, ExceptionRegistry, InMemoryExceptionRegistry};
-pub use reporter::{
-    ApprovalMetrics, DefaultExceptionReporter, DeveloperExceptionStats, ExceptionReporter,
-    ExceptionUsageReport, ProjectExceptionStats, ReportQuery, StandardExceptionStats,
-};
+pub use registry::{ExceptionQuery, ExceptionRegistry, InMemoryExceptionRegistry};
+pub use reporter::{DefaultExceptionReporter, ExceptionReporter, ReportQuery};
 pub use repository::{ExceptionRequestRepository, InMemoryExceptionRequestRepository};
 pub use request_handler::{
     CreateExceptionRequest, DefaultExceptionRequestHandler, ExceptionRequestHandler,

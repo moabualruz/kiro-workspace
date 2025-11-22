@@ -74,7 +74,7 @@ impl ViolationDetector {
             for criterion in &standard.criteria {
                 if !self.validate_criterion(code, criterion)? {
                     // Violation detected
-                    let mut location = ViolationLocation {
+                    let location = ViolationLocation {
                         file: file_path.to_string(),
                         line: None,
                         column: None,

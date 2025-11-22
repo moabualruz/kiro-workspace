@@ -5,8 +5,8 @@
 //! Includes fallback handling for graceful degradation when documents are unavailable.
 
 use crate::infrastructure::document_management::{
-    DefaultFallbackContextHandler, DocumentErrorRecovery, DocumentManagementService,
-    DocumentMetadata, DocumentResult, FallbackContext, FallbackContextHandler,
+    DefaultFallbackContextHandler, DocumentManagementService, DocumentMetadata, DocumentResult,
+    FallbackContext, FallbackContextHandler,
 };
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};

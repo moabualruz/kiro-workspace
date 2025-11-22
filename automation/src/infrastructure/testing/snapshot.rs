@@ -2,8 +2,6 @@
 //! This module provides ergonomic macros and utilities for snapshot testing.
 //! It re-exports `insta` functionality and adds custom helpers for CLI testing.
 
-use std::path::Path;
-
 // Re-export insta macros and types (only available in test or with testing feature)
 #[cfg(any(test, feature = "testing"))]
 pub use insta::{assert_snapshot, Settings};

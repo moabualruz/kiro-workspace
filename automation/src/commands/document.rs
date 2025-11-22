@@ -57,7 +57,7 @@ impl DocumentCommandHandler {
             .to_string();
 
         // Get MIME type
-        let mime_type = self.get_mime_type(&file_name)?;
+        let _mime_type = self.get_mime_type(&file_name)?;
 
         // Validate file size (max 100MB)
         const MAX_SIZE: u64 = 100 * 1024 * 1024;

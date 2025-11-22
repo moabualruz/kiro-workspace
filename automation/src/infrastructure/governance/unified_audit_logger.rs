@@ -3,7 +3,7 @@
 //! Provides cross-feature audit logging that integrates document collection,
 //! boilerplate generation, and governance operations into a unified audit trail.
 
-use crate::infrastructure::governance::audit_logger::{AuditLoggingError, AuditLoggingResult};
+use crate::infrastructure::governance::audit_logger::AuditLoggingResult;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};

@@ -9,7 +9,6 @@ use std::sync::Arc;
 
 use crate::infrastructure::standards::exception_management::registry::ExceptionRegistry;
 use crate::infrastructure::standards::exception_management::repository::ExceptionRequestRepository;
-use crate::infrastructure::standards::exception_management::ExceptionApprovalWorkflow;
 
 use super::api::{ApprovedExceptionResponseDto, ErrorResponse, ExceptionManagementState};
 
@@ -53,7 +52,7 @@ pub async fn approve_exception(
     Json(dto): Json<ApproveExceptionDto>,
 ) -> Result<(StatusCode, Json<ApprovedExceptionResponseDto>), (StatusCode, Json<ErrorResponse>)> {
     // Get the request from repository
-    let request = match state.request_repository.get_by_id(&request_id) {
+    let _request = match state.request_repository.get_by_id(&request_id) {
         Ok(Some(req)) => req,
         Ok(None) => {
             return Err((

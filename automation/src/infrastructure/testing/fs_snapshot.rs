@@ -15,7 +15,8 @@
 //! assert_snapshot!("test_dir_structure", snapshot_str);
 //! ```
 
-use crate::infrastructure::testing::{SnapshotResult, ValidationError, ValidatorRegistry};
+use crate::infrastructure::testing::error::SnapshotResult;
+use crate::infrastructure::testing::validation::ValidatorRegistry;
 use std::path::{Path, PathBuf};
 
 /// Represents a snapshot of a file system directory structure

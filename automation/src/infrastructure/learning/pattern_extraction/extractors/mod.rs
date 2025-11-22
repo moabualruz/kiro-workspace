@@ -7,8 +7,3 @@ pub mod architectural_extractor;
 pub mod domain_extractor;
 pub mod naming_extractor;
 pub mod style_extractor;
-
-pub use architectural_extractor::DefaultArchitecturalPatternExtractor;
-pub use domain_extractor::DefaultDomainPatternExtractor;
-pub use naming_extractor::DefaultNamingPatternExtractor;
-pub use style_extractor::DefaultCodeStylePatternExtractor;

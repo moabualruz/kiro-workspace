@@ -82,7 +82,7 @@ impl ImportHandler {
 
         // For now, we'll use a simple approach: download the raw file from GitHub
         // In a real implementation, this would use git clone or similar
-        let raw_url = if repo_url.contains("github.com") {
+        let _raw_url = if repo_url.contains("github.com") {
             format!(
                 "{}/raw/main/{}",
                 repo_url.trim_end_matches(".git"),

@@ -3,7 +3,7 @@
 //! Implements fallback behavior when documents are unavailable or retrieval fails.
 //! Provides graceful degradation and user notifications.
 
-use crate::infrastructure::document_management::{DocumentError, DocumentResult};
+use crate::infrastructure::document_management::DocumentError;
 use serde::{Deserialize, Serialize};
 
 /// Fallback context reason

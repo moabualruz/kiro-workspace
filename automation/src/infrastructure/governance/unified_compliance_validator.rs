@@ -289,7 +289,7 @@ impl UnifiedComplianceValidator {
     /// Validate document collection
     pub fn validate_document_collection(
         &self,
-        project_id: &str,
+        _project_id: &str,
         document_count: usize,
         document_types: &[String],
         total_size: usize,
@@ -376,7 +376,7 @@ impl UnifiedComplianceValidator {
     /// Validate boilerplate generation
     pub fn validate_boilerplate_generation(
         &self,
-        project_id: &str,
+        _project_id: &str,
         boilerplate_id: &str,
         features: &[String],
         has_documentation: bool,

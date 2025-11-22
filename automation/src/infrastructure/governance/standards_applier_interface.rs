@@ -97,7 +97,7 @@ impl StandardsApplier for DefaultStandardsApplier {
         &self,
         project_id: &str,
         _project_content: &HashMap<String, String>,
-        governance_rules: &[GovernanceRule],
+        _governance_rules: &[GovernanceRule],
     ) -> StandardsResult<ComplianceReport> {
         let violations = Vec::new();
 

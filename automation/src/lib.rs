@@ -38,8 +38,12 @@ pub use infrastructure::workflow;
 // Re-export commonly used types
 #[allow(ambiguous_glob_reexports)]
 pub mod prelude {
+    #[allow(unused_imports)]
     pub use crate::infrastructure::generation::prelude::*;
+    #[allow(unused_imports)]
     pub use crate::infrastructure::learning::prelude::*;
+    #[allow(unused_imports)]
     pub use crate::infrastructure::metadata::prelude::*;
+    #[allow(unused_imports)]
     pub use crate::infrastructure::telemetry::prelude::*;
 }

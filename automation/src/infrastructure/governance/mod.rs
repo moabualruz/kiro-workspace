@@ -59,8 +59,8 @@ pub mod steering_tests;
 pub mod test_fixtures;
 
 // Re-export commonly used types
-pub use audit_logger::{AuditLoggingError, AuditLoggingResult, ComplianceAuditLogger};
-pub use compliance_error_handler::{ComplianceError, ComplianceResult};
+pub use audit_logger::ComplianceAuditLogger;
+pub use compliance_error_handler::ComplianceResult;
 pub use error::GovernanceError;
 pub use export_engine::ExportEngine;
 pub use project_ranker::ProjectRanker;

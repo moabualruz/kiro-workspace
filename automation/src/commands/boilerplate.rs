@@ -7,11 +7,9 @@
 
 use anyhow::{Context, Result};
 use dialoguer::{Input, MultiSelect, Select};
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 
-use crate::infrastructure::generation::{
-    BoilerplateMetadata, EnterpriseBoilerplateDiscovery, FeatureConfig,
-};
+use crate::infrastructure::generation::{EnterpriseBoilerplateDiscovery, FeatureConfig};
 use crate::utils::*;
 
 /// List available enterprise boilerplates

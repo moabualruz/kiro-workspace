@@ -1,8 +1,8 @@
 //! Standards applier for enterprise boilerplates
 
 use crate::infrastructure::boilerplate_management::{
-    ArchitecturalPatternDefinition, ArchitecturalPatternEnforcer, BoilerplateError,
-    BoilerplateResult, GeneratedProject,
+    ArchitecturalPatternDefinition, ArchitecturalPatternEnforcer, BoilerplateResult,
+    GeneratedProject,
 };
 use crate::infrastructure::governance::enterprise_models::{
     ArchitecturalPattern, ComplianceReport, ComplianceStatus, GovernanceRule, RuleSeverity,

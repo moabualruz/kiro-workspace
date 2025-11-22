@@ -307,9 +307,9 @@ impl DomainPatternExtractor {
 
         // Extract entity relationship patterns
         if !metadata.entities.is_empty() {
-            let mut relationship_types: HashMap<String, usize> = HashMap::new();
+            let relationship_types: HashMap<String, usize> = HashMap::new();
 
-            for entity in &metadata.entities {
+            for _entity in &metadata.entities {
                 // Extract relationships from entity metadata
                 // Note: EntityMetadata structure would need to include relationships
                 // For now, we skip relationship extraction

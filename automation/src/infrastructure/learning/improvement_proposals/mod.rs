@@ -27,56 +27,19 @@ pub mod status_manager;
 pub mod storage_integration;
 pub mod validation;
 
-pub use alerting::{Alert, AlertManager, AlertSeverity, AlertType};
-pub use approval_workflow::{ApprovalWorkflow, DefaultApprovalWorkflow, ProposalPresentation};
-pub use approval_workflow_metrics::MetricsAwareApprovalWorkflow;
-pub use audit_logging::{AuditLogger, DefaultAuditLogger};
+pub use approval_workflow::{ApprovalWorkflow, ProposalPresentation};
+pub use audit_logging::AuditLogger;
 pub use error::{ImprovementProposalError, ImprovementProposalResult};
-pub use improvement_applicator::{
-    ApplicationResult, DefaultImprovementApplicator, ImprovementApplicator, ValidationResult,
-};
-pub use improvement_applicator_metrics::MetricsAwareImprovementApplicator;
-pub use metrics::{ImprovementProposalsMetrics, OperationTimer};
+pub use improvement_applicator::{ApplicationResult, ImprovementApplicator, ValidationResult};
+pub use metrics::ImprovementProposalsMetrics;
 pub use models::{
     ApprovalDecision, ApprovalRecord, AuditEventType, AuditLogEntry, ImprovementProposal,
     ProposalStatus, ResourceType,
 };
-pub use pattern_analysis::{DefaultPatternAnalyzer, PatternAnalyzer};
-pub use pattern_consumption::{ConsumptionStatistics, DefaultPatternConsumer, PatternConsumer};
-pub use pattern_extraction_integration::{
-    DefaultPatternExtractionIntegration, PatternExtractionIntegration,
-};
-pub use proposal_generation_trigger::{
-    DefaultProposalGenerationTrigger, ProposalGenerationTrigger, TriggerEvent, TriggerStatistics,
-};
-pub use proposal_generator::{DefaultProposalGenerator, ProposalGenerator};
-pub use resource_loader::{DefaultResourceLoader, LoadedResource, ResourceLoader};
-pub use resource_updater::{DefaultResourceUpdater, ResourceUpdater, UpdateResult};
-pub use status_manager::{DefaultStatusManager, StatusManager, StatusTransition};
-pub use storage_integration::{
-    DefaultStorageIntegration, ResourceMetadata, StorageError, StorageIntegration, StorageResult,
-};
-pub use validation::{
-    ApprovalRecordValidator, AuditLogValidator, ProposalValidator, StatusConsistencyValidator,
-};
+pub use pattern_analysis::PatternAnalyzer;
+pub use proposal_generator::ProposalGenerator;
+pub use storage_integration::StorageIntegration;
+pub use validation::ProposalValidator;
 
 /// Re-export commonly used types
-pub mod prelude {
-    pub use crate::infrastructure::learning::improvement_proposals::{
-        Alert, AlertManager, AlertSeverity, AlertType, ApplicationResult, ApprovalDecision,
-        ApprovalRecord, ApprovalRecordValidator, ApprovalWorkflow, AuditEventType, AuditLogEntry,
-        AuditLogValidator, AuditLogger, ConsumptionStatistics, DefaultApprovalWorkflow,
-        DefaultAuditLogger, DefaultImprovementApplicator, DefaultPatternAnalyzer,
-        DefaultPatternConsumer, DefaultPatternExtractionIntegration,
-        DefaultProposalGenerationTrigger, DefaultProposalGenerator, DefaultResourceLoader,
-        DefaultResourceUpdater, DefaultStatusManager, DefaultStorageIntegration,
-        ImprovementApplicator, ImprovementProposal, ImprovementProposalError,
-        ImprovementProposalResult, ImprovementProposalsMetrics, LoadedResource,
-        MetricsAwareApprovalWorkflow, MetricsAwareImprovementApplicator, OperationTimer,
-        PatternAnalyzer, PatternConsumer, PatternExtractionIntegration, ProposalGenerationTrigger,
-        ProposalGenerator, ProposalPresentation, ProposalStatus, ProposalValidator, ResourceLoader,
-        ResourceMetadata, ResourceType, ResourceUpdater, StatusConsistencyValidator, StatusManager,
-        StatusTransition, StorageError, StorageIntegration, StorageResult, TriggerEvent,
-        TriggerStatistics, UpdateResult, ValidationResult,
-    };
-}
+pub mod prelude {}

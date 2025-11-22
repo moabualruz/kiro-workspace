@@ -98,7 +98,7 @@ impl StandardsEnforcementMiddleware {
             })?;
 
         // Log enforcement action
-        let audit_entry = AuditLogEntry {
+        let _audit_entry = AuditLogEntry {
             timestamp: Utc::now(),
             event_type: crate::infrastructure::standards::AuditEventType::StandardsEnforced,
             standard_id: "all".to_string(),

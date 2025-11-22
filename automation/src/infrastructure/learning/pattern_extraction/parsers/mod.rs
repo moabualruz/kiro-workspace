@@ -8,7 +8,6 @@ pub mod error_handler;
 pub mod language_parsers;
 
 pub use code_parser::GenericCodeParser;
-pub use error_handler::{ParsingError, ParsingErrorHandler, RecoveryStrategy};
 
 /// Represents the structure of parsed code
 #[derive(Debug, Clone)]

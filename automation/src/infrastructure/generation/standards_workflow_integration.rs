@@ -277,7 +277,7 @@ impl StandardsWorkflowIntegration {
     async fn validate_file(
         &self,
         file: &GeneratedFile,
-        config: &StandardsWorkflowConfig,
+        _config: &StandardsWorkflowConfig,
     ) -> GenerationResult<FileValidationResult> {
         // Determine language from file extension
         let language = self.detect_language(&file.path)?;

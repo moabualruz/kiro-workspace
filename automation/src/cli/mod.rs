@@ -29,12 +29,9 @@ pub mod validation_commands;
 pub use backward_compat::{
     check_legacy_flag_requirement, show_deprecation_warning, CommandName, DeprecationConfig,
 };
-pub use completion::{CompletionGenerator, CompletionRequest, CompletionResponse, Shell};
-pub use completion_command::CompletionCommandHandler;
-pub use error::{CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput};
-pub use error_command::ErrorCommandHandler;
-pub use help::{HelpFormatter, HelpOutput, OptionHelp};
-pub use help_command::HelpCommandHandler;
+pub use completion::{CompletionGenerator, CompletionRequest, Shell};
+pub use error::{CliErrorType, ErrorFormatter};
+pub use help::HelpFormatter;
 pub use integration::CliIntegration;
 pub use parser::CliParser;
 pub use registry::{CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType};

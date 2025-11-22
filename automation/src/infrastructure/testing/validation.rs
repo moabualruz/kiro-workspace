@@ -15,7 +15,6 @@
 //! }
 //! ```
 
-use crate::infrastructure::testing::SnapshotResult;
 use std::path::Path;
 
 /// Result type for validation operations
