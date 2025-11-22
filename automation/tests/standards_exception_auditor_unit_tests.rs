@@ -1,5 +1,5 @@
 use workspace_tools::standards::enforcement_types::CodeLocation;
-use workspace_tools::standards::exception_management::{
+use workspace_tools::standards::exception_management::auditor::{
     AuditLogQuery, ExceptionAuditEventType, ExceptionAuditor, InMemoryExceptionAuditor,
 };
 

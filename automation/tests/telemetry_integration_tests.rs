@@ -5,6 +5,9 @@ use workspace_tools::telemetry::collector::Timer;
 use workspace_tools::telemetry::metrics::AggregatedMetric;
 use workspace_tools::telemetry::prelude::*;
 use workspace_tools::telemetry::privacy::{PrivacyLevel, RetentionPolicy};
+use workspace_tools::infrastructure::telemetry::privacy::PrivacyProtector;
+use workspace_tools::infrastructure::telemetry::metrics::Metric;
+use workspace_tools::infrastructure::telemetry::reporter::AnalyticsReporter;
 
 #[test]
 fn test_telemetry_collection_workflow() {

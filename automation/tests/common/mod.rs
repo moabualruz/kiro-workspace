@@ -3,6 +3,7 @@
 //! This module provides shared test infrastructure used across all test files.
 
 use assert_cmd::Command;
+use insta::assert_snapshot;
 use std::fs;
 use std::path::PathBuf;
 use tempfile::TempDir;

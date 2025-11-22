@@ -19,10 +19,11 @@ use workspace_tools::protocol::logger::{AuditTrailLogger, InteractionFilter};
 use workspace_tools::protocol::router::PhaseAwareRouter;
 use workspace_tools::protocol::timeout::DefaultTimeoutManager;
 use workspace_tools::protocol::validator::JsonSchemaValidator;
-use workspace_tools::protocol::{
-    FallbackHandler, InteractionLogger, Message, MessageMetadata, ProtocolCoordinator,
-    TimeoutManager,
-};
+use workspace_tools::protocol::fallback::FallbackHandler;
+use workspace_tools::protocol::logger::InteractionLogger;
+use workspace_tools::protocol::coordinator::ProtocolCoordinator;
+use workspace_tools::protocol::timeout::TimeoutManager;
+use workspace_tools::protocol::{Message, MessageMetadata};
 
 // ============================================================================
 // COMPLETE REQUEST-RESPONSE CYCLE TESTS
@@ -1276,7 +1277,7 @@ fn test_low_confidence_response_handling() {
 #[tokio::test]
 async fn test_protocol_llm_integration_with_error_handling() {
     use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
-    use workspace_tools::protocol::ProtocolLLMIntegration;
+    use workspace_tools::protocol::integration::ProtocolLLMIntegration;
 
     let config = HealthCheckConfig::default();
     let health_manager = Arc::new(LLMHealthCheckManager::new(config));
@@ -1400,7 +1401,7 @@ fn test_validation_error_recovery_workflow() {
 #[test]
 fn test_comprehensive_error_handling_workflow() {
     use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
-    use workspace_tools::protocol::ProtocolLLMIntegration;
+    use workspace_tools::protocol::integration::ProtocolLLMIntegration;
 
     let validator = Arc::new(JsonSchemaValidator::new());
     let router = Arc::new(PhaseAwareRouter::with_default_handlers());

@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::thread;
-use workspace_tools::standards::{
+use workspace_tools::standards::validation_config_manager::{
     LanguageStandards, SeverityLevel, StandardRule, StandardsConfig, StandardsConfigurationManager,
 };
 

@@ -5,7 +5,8 @@ use workspace_tools::standards::enforcement_types::{
 use workspace_tools::standards::exception_management::{
     CreateExceptionRequest, ExceptionDuration, ExceptionScope, RequestStatus,
 };
-use workspace_tools::standards::{DefaultExceptionManager, ExceptionManager};
+use workspace_tools::standards::exceptions::DefaultExceptionManager;
+use workspace_tools::standards::ExceptionManager;
 
 fn create_test_request(
     developer_id: &str,

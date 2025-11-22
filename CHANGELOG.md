@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Deprecated
+- **wst command name**: Deprecated in favor of `autohelper`. The legacy `wst` command will be removed in v1.0.0. See `automation/deprecated/DEPRECATION.md` and `automation/deprecated/INVENTORY.md` for migration details.
+- **CommandName::Wst enum variant**: Use `CommandName::AutoHelper` instead (will be removed in v1.0.0)
+- **CommandName::detect() method**: Use `CommandName::AutoHelper` directly (will be removed in v1.0.0)
+- **CommandName::is_legacy() method**: No longer needed (will be removed in v1.0.0)
+- **show_deprecation_warning() function**: Legacy support is being phased out (will be removed in v1.0.0)
+- **check_legacy_flag_requirement() function**: Legacy support is being phased out (will be removed in v1.0.0)
+- **DeprecationConfig struct**: Legacy support is being phased out (will be removed in v1.0.0)
+- **--allow-deprecated flag**: Will be removed in v1.0.0
+
 ### Planned
 - Web3 integration enhancements
 - Additional healthcare templates

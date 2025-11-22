@@ -3437,7 +3437,7 @@ fn test_import_audit_tracking_generate_report() {
 
 #[tokio::test]
 async fn property_export_format_roundtrip_yaml() {
-    use workspace_tools::standards::{
+    use workspace_tools::standards::export_handler::{
         DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
@@ -3519,7 +3519,7 @@ async fn property_export_format_roundtrip_yaml() {
 
 #[tokio::test]
 async fn property_export_format_roundtrip_json() {
-    use workspace_tools::standards::{
+    use workspace_tools::standards::export_handler::{
         DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
@@ -3585,7 +3585,7 @@ async fn property_export_format_roundtrip_json() {
 
 #[tokio::test]
 async fn property_export_format_roundtrip_profile_yaml() {
-    use workspace_tools::standards::{
+    use workspace_tools::standards::export_handler::{
         DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
@@ -3653,7 +3653,7 @@ async fn property_export_format_roundtrip_profile_yaml() {
 
 #[tokio::test]
 async fn property_export_format_roundtrip_profile_json() {
-    use workspace_tools::standards::{
+    use workspace_tools::standards::export_handler::{
         DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
@@ -3721,9 +3721,10 @@ fn test_dynamic_update_isolation_new_standards_applied() {
     use std::thread;
     use std::time::Duration;
     use tempfile::TempDir;
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    use workspace_tools::standards::registry::{
+        InMemoryStandardsRegistry, StandardsRegistry,
     };
+    use workspace_tools::standards::hot_reload::StandardsHotReloader;
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -3821,9 +3822,10 @@ fn test_dynamic_update_isolation_previous_code_unaffected() {
     use std::thread;
     use std::time::Duration;
     use tempfile::TempDir;
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    use workspace_tools::standards::registry::{
+        InMemoryStandardsRegistry, StandardsRegistry,
     };
+    use workspace_tools::standards::hot_reload::StandardsHotReloader;
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -3925,9 +3927,10 @@ fn test_dynamic_update_isolation_removed_standard_not_enforced() {
     use std::thread;
     use std::time::Duration;
     use tempfile::TempDir;
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    use workspace_tools::standards::registry::{
+        InMemoryStandardsRegistry, StandardsRegistry,
     };
+    use workspace_tools::standards::hot_reload::StandardsHotReloader;
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -4011,9 +4014,10 @@ fn test_dynamic_update_isolation_multiple_updates() {
     use std::thread;
     use std::time::Duration;
     use tempfile::TempDir;
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    use workspace_tools::standards::registry::{
+        InMemoryStandardsRegistry, StandardsRegistry,
     };
+    use workspace_tools::standards::hot_reload::StandardsHotReloader;
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");

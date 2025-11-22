@@ -12,12 +12,10 @@ use workspace_tools::standards::multi_violation_reporter::{
     DefaultMultiViolationReporter, MultiViolationReportConfig, MultiViolationReporter,
 };
 use workspace_tools::standards::organization::{
-    DefaultViolationOrganizer, ViolationOrganizer, ViolationsByFile, ViolationsBySeverity,
-    ViolationsByStandard,
+    DefaultViolationOrganizer, ViolationOrganizer,
 };
 use workspace_tools::standards::summary_generator::{
-    AffectedFilesSummary, CompleteSummary, DefaultSummaryGenerator, RemediationSummary,
-    SeverityBreakdown, SummaryGenerator, ViolationCountsSummary,
+    DefaultSummaryGenerator, SummaryGenerator,
 };
 
 // ============================================================================

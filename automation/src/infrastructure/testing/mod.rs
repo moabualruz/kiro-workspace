@@ -24,4 +24,5 @@ pub mod fs_snapshot;
 // pub use snapshot::*;
 
 #[cfg(any(test, feature = "testing"))]
+#[allow(unused_imports)]
 pub use fs_snapshot::FileSystemSnapshot;

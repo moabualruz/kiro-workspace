@@ -514,7 +514,7 @@ mod cli_e2e_error_handling_tests {
     #[test]
     fn test_error_recovery_in_workflows() {
         // Simulate workflow with error recovery
-        let mut _workflow_state = "initial";
+        let mut workflow_state = "initial";
 
         // Step 1: User provides invalid input
         let invalid_input = "ab";

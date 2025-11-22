@@ -6,8 +6,9 @@
 mod file_validation_tests {
     use std::fs;
     use tempfile::TempDir;
-    use workspace_tools::testing::{
-        FileSystemSnapshot, FileValidator, JsonValidator, ValidatorRegistry, YamlValidator,
+    use workspace_tools::testing::fs_snapshot::FileSystemSnapshot;
+    use workspace_tools::testing::validation::{
+        FileValidator, JsonValidator, ValidatorRegistry, YamlValidator,
     };
 
     #[test]

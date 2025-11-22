@@ -1,9 +1,11 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 use tempfile::TempDir;
+use insta::assert_snapshot;
 
 // Re-export snapshot testing utilities
-use workspace_tools::testing::{assert_snapshot, Normalizer};
+use workspace_tools::testing::fs_snapshot::FileSystemSnapshot;
+use workspace_tools::testing::normalization::Normalizer;
 
 /// Helper to create a test workspace with sample files
 pub struct TestWorkspace {

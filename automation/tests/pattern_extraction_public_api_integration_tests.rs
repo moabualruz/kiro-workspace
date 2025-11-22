@@ -4,24 +4,11 @@
 //! **Validates: Requirements F3-1-5.3**
 
 use std::sync::Arc;
-use workspace_tools::learning::pattern_extraction::models::PatternType;
-use workspace_tools::learning::pattern_extraction::error_handling::ErrorHandler;
-use workspace_tools::learning::pattern_extraction::error_handling::ErrorRecovery;
-use workspace_tools::learning::pattern_extraction::models::ExtractionConfig;
-use workspace_tools::learning::pattern_extraction::models::GeneratedFileInfo;
-use workspace_tools::learning::pattern_extraction::models::GenerationWithPatternsResult;
+use workspace_tools::learning::pattern_extraction::error_handling::{ErrorHandler, RecoveryStrategy, LogLevel};
 use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
-use workspace_tools::learning::pattern_extraction::logging::LogEntry;
-use workspace_tools::learning::pattern_extraction::logging::LogLevel;
 use workspace_tools::learning::pattern_extraction::m2_integration::M2IntegrationConfig;
-use workspace_tools::learning::pattern_extraction::m2_integration::M2PatternExtractionIntegration;
-use workspace_tools::learning::pattern_extraction::PatternExtractionAPI;
-use workspace_tools::learning::pattern_extraction::PatternExtractionError;
-use workspace_tools::learning::pattern_extraction::PatternExtractor;
-use workspace_tools::learning::pattern_extraction::PatternQueryInterface;
-use workspace_tools::learning::pattern_extraction::models::PatternStatistics;
-use workspace_tools::learning::pattern_extraction::traits::PatternStorage;
-use workspace_tools::learning::pattern_extraction::error_handling::RecoveryStrategy;
+use workspace_tools::learning::pattern_extraction::pattern_extractor::PatternExtractor;
+use workspace_tools::learning::pattern_extraction::query_interface::PatternQueryInterface;
 
 // Note: These tests are simplified to focus on the public API integration
 // Full end-to-end testing would require more complex setup with actual extractors

@@ -6,8 +6,13 @@
 //! **Feature: standards-configuration**
 
 use workspace_tools::standards::{
-    DefaultStandardsExportEngine, RuleExample, Severity, StandardCategory, StandardDefinition,
-    StandardExportFormat, StandardRuleDefinition, StandardsExportEngine,
+    StandardDefinition, Severity,
+};
+use workspace_tools::standards::export_handler::{
+    DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
+};
+use workspace_tools::standards::configuration::{
+    RuleExample, StandardCategory, StandardRuleDefinition,
 };
 
 /// Property 16: Export Documentation Inclusion

@@ -12,11 +12,13 @@
 
 use std::sync::Arc;
 use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
-use workspace_tools::learning::pattern_extraction::{
-    DefaultArchitecturalPatternExtractor, DefaultCodeStylePatternExtractor,
-    DefaultDomainPatternExtractor, DefaultMetadataCalculator, DefaultNamingPatternExtractor,
-    InMemoryPatternStorage, PatternExtractor,
-};
+use workspace_tools::learning::pattern_extraction::extractors::architectural_extractor::DefaultArchitecturalPatternExtractor;
+use workspace_tools::learning::pattern_extraction::extractors::style_extractor::DefaultCodeStylePatternExtractor;
+use workspace_tools::learning::pattern_extraction::extractors::domain_extractor::DefaultDomainPatternExtractor;
+use workspace_tools::learning::pattern_extraction::extractors::naming_extractor::DefaultNamingPatternExtractor;
+use workspace_tools::learning::pattern_extraction::metadata_calculator::DefaultMetadataCalculator;
+use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
+use workspace_tools::learning::pattern_extraction::pattern_extractor::PatternExtractor;
 
 /// Helper function to create a test pattern extractor
 async fn create_test_extractor() -> PatternExtractor {

@@ -4,6 +4,7 @@
 
 // Re-export insta macros and types (only available in test or with testing feature)
 #[cfg(any(test, feature = "testing"))]
+#[allow(unused_imports)]
 pub use insta::Settings;
 
 // Provide stub types when insta is not available

@@ -7,7 +7,15 @@
 
 ## Introduction
 
-Feature F3 focuses on identifying and moving deprecated code to a `deprecated/` directory for future removal.
+Feature F3 focuses on identifying and moving deprecated code to a `deprecated/` directory for future removal. This ensures that deprecated code is isolated from active code, making it easier to track what needs to be removed and providing clear migration paths for users.
+
+## Glossary
+
+- **Deprecated Code**: Code marked with `#[deprecated]` attribute or identified as no longer recommended for use
+- **Deprecation Marker**: Rust `#[deprecated]` attribute with optional message and since version
+- **Active Code**: Code in the main source tree that is actively maintained and used
+- **Migration Path**: Documentation explaining how to replace deprecated code with alternatives
+- **Deprecated Directory**: Isolated `deprecated/` directory containing all deprecated code
 
 ## Requirements
 
@@ -17,10 +25,10 @@ Feature F3 focuses on identifying and moving deprecated code to a `deprecated/` 
 
 #### Acceptance Criteria
 
-1. WHEN code is scanned THEN deprecated items SHALL be identified
-2. WHEN deprecation markers are reviewed THEN `#[deprecated]` attributes SHALL be found
-3. WHEN usage is analyzed THEN deprecated code usage SHALL be documented
-4. WHEN dependencies are analyzed THEN deprecated dependencies SHALL be identified
+1. WHEN code is scanned THEN all items marked with `#[deprecated]` attribute SHALL be identified
+2. WHEN deprecation markers are reviewed THEN each marker SHALL include a message explaining the alternative
+3. WHEN usage is analyzed THEN all call sites of deprecated code SHALL be documented
+4. WHEN dependencies are analyzed THEN deprecated crate versions SHALL be identified
 
 **Priority**: MUST
 
@@ -30,10 +38,10 @@ Feature F3 focuses on identifying and moving deprecated code to a `deprecated/` 
 
 #### Acceptance Criteria
 
-1. WHEN deprecated structure is created THEN `deprecated/` directory SHALL be created
-2. WHEN deprecated code is organized THEN it SHALL mirror original structure
-3. WHEN deprecation notices are added THEN they SHALL explain alternatives
-4. WHEN documentation is created THEN migration paths SHALL be documented
+1. WHEN deprecated structure is created THEN a `deprecated/` directory SHALL be created at the crate root
+2. WHEN deprecated code is organized THEN the directory structure SHALL mirror the original module hierarchy
+3. WHEN deprecation notices are added THEN each deprecated module SHALL include a `lib.rs` with migration guidance
+4. WHEN documentation is created THEN a `DEPRECATION.md` file SHALL document all deprecated items and their replacements
 
 **Priority**: MUST
 
@@ -43,23 +51,25 @@ Feature F3 focuses on identifying and moving deprecated code to a `deprecated/` 
 
 #### Acceptance Criteria
 
-1. WHEN deprecated code is moved THEN it SHALL be in `deprecated/` directory
-2. WHEN imports are updated THEN they SHALL reference new locations
-3. WHEN deprecation warnings are added THEN they SHALL guide users
-4. WHEN migration is complete THEN no deprecated code SHALL remain in active code
+1. WHEN deprecated code is moved THEN all deprecated items SHALL be relocated to the `deprecated/` directory
+2. WHEN imports are updated THEN all references SHALL be updated to use `deprecated::` module prefix
+3. WHEN deprecation warnings are added THEN each deprecated item SHALL include a `#[deprecated]` attribute with migration guidance
+4. WHEN migration is complete THEN no deprecated code SHALL remain in active source files
 
 **Priority**: MUST
 
 ## Exit Criteria
 
-- [ ] All deprecated code identified
-- [ ] `deprecated/` directory created
-- [ ] Deprecated code moved
-- [ ] Imports updated
-- [ ] `cargo build` succeeds
+- [ ] All deprecated code identified and catalogued
+- [ ] `deprecated/` directory structure created
+- [ ] All deprecated code moved to new location
+- [ ] All imports updated to reference new locations
+- [ ] `cargo build` succeeds with no errors
 - [ ] `cargo test --all` passes
-- [ ] Deprecation documentation provided
+- [ ] `DEPRECATION.md` documentation provided with migration paths
+- [ ] No compiler warnings about unresolved imports
 
 ## Related Context Files
 
 - [rust-code-quality.md](../../../../../../.kiro/steering/rust-code-quality.md)
+- [Rust Deprecation Best Practices](https://doc.rust-lang.org/reference/attributes/lang.html#the-deprecated-attribute)

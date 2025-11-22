@@ -575,7 +575,7 @@ mod tests {
     proptest! {
         #[test]
         fn prop_required_configuration_enforcement(
-            seed in 0u32..10,
+            _seed in 0u32..10,
         ) {
             let applier = StandardsApplier::new();
 

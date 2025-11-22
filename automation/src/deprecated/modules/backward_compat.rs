@@ -1,7 +1,17 @@
-/// Backward compatibility module for wst → AutoHelper migration
-///
-/// This module provides command aliasing and deprecation warnings to support
-/// the transition from the legacy `wst` command to the new `autohelper` command.
+//! Backward compatibility module for wst → AutoHelper migration
+//!
+//! This module provides command aliasing and deprecation warnings to support
+//! the transition from the legacy `wst` command to the new `autohelper` command.
+//!
+//! # Deprecation Notice
+//!
+//! This module is deprecated and will be removed in a future version.
+//! Please migrate to the new `autohelper` command structure.
+//!
+//! # Migration Guide
+//!
+//! See `DEPRECATION.md` for detailed migration instructions.
+
 use std::env;
 
 /// Represents the command name used to invoke the tool

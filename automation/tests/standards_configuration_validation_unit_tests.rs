@@ -1,8 +1,12 @@
 use workspace_tools::standards::{
-    ConfigurationParser, PatternValidator, RuleExample, Severity, StandardCategory,
-    StandardDefinition, StandardProfile, StandardReference, StandardRuleDefinition,
-    StandardSchemaValidator,
+    StandardDefinition, StandardProfile, StandardReference, Severity,
 };
+use workspace_tools::standards::configuration::{
+    RuleExample, StandardCategory, StandardRuleDefinition,
+};
+use workspace_tools::standards::pattern_validator::PatternValidator;
+use workspace_tools::standards::schema_validator::StandardSchemaValidator;
+use workspace_tools::standards::configuration::ConfigurationParser;
 
 /// Test invalid schema detection - empty ID
 #[test]

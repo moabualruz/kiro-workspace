@@ -1,7 +1,11 @@
 use workspace_tools::standards::{
-    DefaultStandardsConfigManager, ExportFormat, Severity, StandardCategory, StandardDefinition,
-    StandardProfile, StandardReference, StandardRuleDefinition, StandardsConfigManager,
-    VersionChange,
+    StandardDefinition, StandardProfile, StandardReference, Severity, VersionChange,
+};
+use workspace_tools::standards::configuration::{
+    StandardCategory, StandardRuleDefinition,
+};
+use workspace_tools::standards::config::{
+    DefaultStandardsConfigManager, ExportFormat, StandardsConfigManager,
 };
 
 /// Helper function to create a test standard

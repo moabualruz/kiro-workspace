@@ -7,12 +7,16 @@
 //! - Permission enforcement
 
 use std::collections::HashMap;
-use workspace_tools::governance::security::{
-    ConstraintScope, CsrfConfig, CsrfProtection, EncodingFormat, InputValidator, OperationResult,
-    OutputEncoder, RateLimitConfig, RateLimiter, ScopeTarget, SecurityConstraint,
-    SecurityConstraintType, SecurityContext, SecurityEnforcement, SecurityEnforcementLevel,
-    SecurityEnforcementPoint, SecurityEnforcer, SecurityEventType, SecuritySeverity,
+use workspace_tools::governance::{
+    ConstraintScope, ScopeTarget, SecurityConstraint, SecurityConstraintType, SecurityContext,
+    SecurityEnforcement, SecuritySeverity,
 };
+use workspace_tools::governance::csrf_protection::{CsrfConfig, CsrfProtection};
+use workspace_tools::governance::output_encoding::{EncodingFormat, OutputEncoder};
+use workspace_tools::governance::input_validation::InputValidator;
+use workspace_tools::governance::rate_limiter::{RateLimitConfig, RateLimiter};
+use workspace_tools::governance::security_enforcer::SecurityEnforcer;
+use workspace_tools::governance::security::{SecurityEventType, OperationResult};
 
 #[test]
 fn test_unauthorized_access_prevention_invalid_role() {
@@ -443,8 +447,8 @@ fn test_security_constraint_registration() {
         },
         rules: vec![],
         enforcement: SecurityEnforcement {
-            enforcement_level: SecurityEnforcementLevel::Block,
-            enforcement_point: SecurityEnforcementPoint::Generation,
+            enforcement_level: workspace_tools::governance::security::EnforcementLevel::Block,
+            enforcement_point: workspace_tools::governance::security::EnforcementPoint::Generation,
             auto_correction: false,
             remediation: "Fix the issue".to_string(),
         },

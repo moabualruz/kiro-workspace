@@ -1,6 +1,8 @@
 //! Tests for CRUD generator
 
-use workspace_tools::prelude::*;
+use workspace_tools::generation::crud_generator::{
+    CrudOperation, GeneratedCrudEndpoint, QualityGateChecks, CrudEndpointValidator, CrudEndpointConfig,
+};
 
 #[test]
 fn test_crud_operation_names() {

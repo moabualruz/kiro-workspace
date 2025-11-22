@@ -68,7 +68,7 @@ proptest! {
 
         // Create code with a known violation at a specific location
         let mut code = String::new();
-        for i in 1..line_num {
+        for _i in 1..line_num {
             code.push_str("let x = 1;\n");
         }
         code.push_str("let MyVariable = 5;"); // Violation on target line

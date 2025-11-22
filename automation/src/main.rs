@@ -9,11 +9,17 @@
 mod cli;
 mod commands;
 mod core;
+mod deprecated;
 mod infrastructure;
 mod utils;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};
+// DEPRECATED: The backward_compat module is deprecated and will be removed in a future version.
+// These imports are from the deprecated module for wst → autohelper migration support.
+// Please migrate to the new autohelper command structure.
+// See automation/deprecated/DEPRECATION.md for migration guidance.
+#[allow(deprecated)]
 use cli::{
     check_legacy_flag_requirement, show_deprecation_warning, CommandName, DeprecationConfig,
 };
@@ -582,18 +588,26 @@ enum SnapshotCommands {
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // Detect command name and handle backward compatibility
-    let command_name = CommandName::detect();
-    let deprecation_config = DeprecationConfig::default();
+    // DEPRECATED: This code uses the deprecated backward_compat module for wst → autohelper migration.
+    // The backward_compat module has been moved to automation/deprecated/modules/backward_compat.rs
+    // and is re-exported through the cli module for backward compatibility.
+    // Please migrate to the new autohelper command structure.
+    // See automation/deprecated/DEPRECATION.md for migration guidance.
+    #[allow(deprecated)]
+    {
+        // Detect command name and handle backward compatibility
+        let command_name = CommandName::detect();
+        let deprecation_config = DeprecationConfig::default();
 
-    // Show deprecation warning if using legacy command
-    if command_name.is_legacy() {
-        show_deprecation_warning(&deprecation_config);
-        check_legacy_flag_requirement(&deprecation_config).map_err(|e| anyhow::anyhow!(e))?;
+        // Show deprecation warning if using legacy command
+        if command_name.is_legacy() {
+            show_deprecation_warning(&deprecation_config);
+            check_legacy_flag_requirement(&deprecation_config).map_err(|e: String| anyhow::anyhow!(e))?;
+        }
+
+        // Record command usage for migration tracking
+        let _ = infrastructure::migration::record_command_usage(command_name.is_legacy()).await;
     }
-
-    // Record command usage for migration tracking
-    let _ = infrastructure::migration::record_command_usage(command_name.is_legacy()).await;
 
     let cli = Cli::parse();
 

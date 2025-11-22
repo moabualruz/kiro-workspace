@@ -12,9 +12,11 @@ use std::fs;
 use std::path::Path;
 use std::time::Instant;
 use tempfile::TempDir;
-use workspace_tools::testing::{
-    hash_file_streaming, is_text_file_optimized, read_file_optimized, FileSystemSnapshot,
-    Normalizer, SnapshotCache,
+use workspace_tools::testing::fs_snapshot::FileSystemSnapshot;
+use workspace_tools::testing::normalization::Normalizer;
+use workspace_tools::testing::snapshot_cache::SnapshotCache;
+use workspace_tools::testing::fs_snapshot_optimized::{
+    hash_file_streaming, is_text_file_optimized, read_file_optimized,
 };
 
 /// Benchmark result containing timing information

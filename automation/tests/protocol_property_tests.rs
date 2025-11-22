@@ -7,7 +7,8 @@
 //! **Feature: m2-ai-integration**
 
 use uuid::Uuid;
-use workspace_tools::protocol::{JsonSchemaValidator, Message, MessageMetadata, MessageValidator};
+use workspace_tools::protocol::validator::{JsonSchemaValidator, MessageValidator};
+use workspace_tools::protocol::{Message, MessageMetadata};
 
 // ============================================================================
 // Property 1: Message Schema Validation
