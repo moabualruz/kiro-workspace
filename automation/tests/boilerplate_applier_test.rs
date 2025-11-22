@@ -1,6 +1,8 @@
 use std::fs;
 use tempfile::TempDir;
-use workspace_tools::generation::boilerplate::{Boilerplate, BoilerplateApplier, BoilerplateFile};
+use workspace_tools::generation::boilerplate::{
+    Boilerplate, BoilerplateApplier, BoilerplateCompatibility, BoilerplateFile, BoilerplateInheritance,
+};
 use workspace_tools::generation::template::TemplateContext;
 
 #[test]

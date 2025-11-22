@@ -27,7 +27,7 @@
 //!
 //! ## Core Modules
 //!
-//! ### [`core`] - Core Abstractions
+//! ### Core Abstractions
 //!
 //! Defines fundamental traits and types that form the foundation of the system:
 //! - **Workspace**: Represents a development workspace
@@ -45,7 +45,7 @@
 //! let project = workspace.create_project("my-project")?;
 //! ```
 //!
-//! ### [`cli`] - CLI Framework
+//! ### CLI Framework
 //!
 //! Provides a comprehensive command-line interface framework:
 //! - **Parser**: Command-line argument parsing using Clap
@@ -57,15 +57,16 @@
 //!
 //! Example:
 //! ```ignore
-//! use workspace_tools::cli::run;
+//! use workspace_tools::cli::parser::CliParser;
 //!
 //! #[tokio::main]
 //! async fn main() -> anyhow::Result<()> {
-//!     run().await
+//!     let cli = CliParser::parse();
+//!     Ok(())
 //! }
 //! ```
 //!
-//! ### [`commands`] - Command Implementations
+//! ### Command Implementations
 //!
 //! Implements all CLI commands organized by category:
 //! - **Project Management**: `project` - Create, list, and manage projects
@@ -91,7 +92,7 @@
 //! let result = project::create_project("my-project").await?;
 //! ```
 //!
-//! ### [`infrastructure`] - Infrastructure Layer
+//! ### Infrastructure Layer
 //!
 //! Contains all service implementations and infrastructure components:
 //! - **Generation**: Code generation engine
@@ -119,7 +120,7 @@
 //! let code = generator.generate("template", context).await?;
 //! ```
 //!
-//! ### [`utils`] - Shared Utilities
+//! ### Shared Utilities
 //!
 //! Provides common utility functions used across the application:
 //! - **Colors**: Terminal color utilities for formatted output
@@ -136,7 +137,7 @@
 //! let output = run_command("cargo", &["build"])?;
 //! ```
 //!
-//! ### [`deprecated`] - Deprecated Code
+//! ### Deprecated Code
 //!
 //! Contains code that has been deprecated and is scheduled for removal.
 //! Users should migrate to the recommended alternatives as documented in
@@ -194,11 +195,12 @@ pub mod deprecated;
 /// # Example
 ///
 /// ```ignore
-/// use workspace_tools::cli::run;
+/// use workspace_tools::cli::parser::CliParser;
 ///
 /// #[tokio::main]
 /// async fn main() -> anyhow::Result<()> {
-///     run().await
+///     let cli = CliParser::parse();
+///     Ok(())
 /// }
 /// ```
 pub mod cli;

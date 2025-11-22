@@ -7,10 +7,11 @@
 //! - Statistics calculation
 
 use chrono::{Duration, Utc};
-use workspace_tools::standards::{
-    AuditFilters, AuditLogger, AuditStatistics, CodeLocation, EnforcementAuditEvent,
-    InMemoryAuditLogger, StandardViolation, ValidationAuditEvent, ViolationSeverity,
+use workspace_tools::standards::audit::{
+    AuditFilters, AuditLogger, AuditStatistics, EnforcementAuditEvent,
+    InMemoryAuditLogger, ValidationAuditEvent,
 };
+use workspace_tools::standards::enforcement_types::{CodeLocation, StandardViolation, ViolationSeverity};
 
 // ============================================================================
 // Helper Functions

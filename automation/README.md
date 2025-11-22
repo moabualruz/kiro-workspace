@@ -71,6 +71,14 @@ All functionality is now provided by the cross-platform Rust CLI tool. The Power
 
 See [`legacy-powershell/README.md`](legacy-powershell/README.md) for more information.
 
+## Quick Links
+
+- **[Documentation Index](DOCUMENTATION_INDEX.md)** - Complete index of all documentation and guides
+- **[Getting Started Guide](GETTING_STARTED.md)** - Step-by-step setup instructions for new developers
+- **[Module Documentation](MODULES.md)** - Detailed documentation of all modules and their responsibilities
+- **[Architecture Documentation](ARCHITECTURE.md)** - System architecture and design decisions
+- **[Contributing Guidelines](CONTRIBUTING.md)** - How to contribute to the project
+
 ## Usage
 
 The tool is invoked using the `wst` command (Workspace Tools).

@@ -5,13 +5,14 @@ Thank you for your interest in contributing to the Workspace Automation Tool! Th
 ## Table of Contents
 
 1. [Build Requirements](#build-requirements)
-2. [Zero-Warning Policy](#zero-warning-policy)
-3. [Lint Configuration](#lint-configuration)
-4. [Build Performance](#build-performance)
-5. [Development Workflow](#development-workflow)
-6. [Testing Requirements](#testing-requirements)
-7. [Code Quality Standards](#code-quality-standards)
-8. [Pull Request Process](#pull-request-process)
+2. [Project Structure](#project-structure)
+3. [Zero-Warning Policy](#zero-warning-policy)
+4. [Lint Configuration](#lint-configuration)
+5. [Build Performance](#build-performance)
+6. [Development Workflow](#development-workflow)
+7. [Testing Requirements](#testing-requirements)
+8. [Code Quality Standards](#code-quality-standards)
+9. [Pull Request Process](#pull-request-process)
 
 ## Build Requirements
 
@@ -78,6 +79,153 @@ profile = "minimal"
 - Guarantees compatibility with all dependencies
 
 **Do not modify** `rust-toolchain.toml` without team discussion and approval.
+
+## Project Structure
+
+### Module Organization
+
+The project is organized into six primary modules, each with distinct responsibilities:
+
+```
+src/
+├── lib.rs              # Library root - exports public API
+├── main.rs             # Binary entry point
+├── cli/                # CLI framework and command routing
+├── commands/           # Command implementations
+├── core/               # Core domain models and abstractions
+├── infrastructure/     # Infrastructure layer services
+├── utils/              # Shared utilities and helpers
+└── deprecated/         # Deprecated code with migration paths
+```
+
+### Module Responsibilities
+
+| Module | Purpose | Visibility |
+|--------|---------|-----------|
+| **cli/** | Command-line interface framework and routing | Internal to binary |
+| **commands/** | Implementation of all CLI commands | Internal to CLI |
+| **core/** | Core domain models and abstractions | Public API |
+| **infrastructure/** | Infrastructure layer services (generation, metadata, governance, etc.) | Internal (exposed via prelude) |
+| **utils/** | Shared utilities (file system, command execution, formatting) | Public API |
+| **deprecated/** | Deprecated code with clear migration paths | Public API (backward compatibility) |
+
+### Adding New Features
+
+**Determine the appropriate module**:
+
+1. **CLI-related feature** (argument parsing, command routing):
+   - Add to `src/cli/`
+   - Example: New command-line flag or interactive prompt
+
+2. **Command implementation** (new command or command variant):
+   - Add to `src/commands/`
+   - Example: New `wst generate` command variant
+
+3. **Domain model** (core abstraction or entity):
+   - Add to `src/core/`
+   - Example: New `Workspace` or `Project` type
+
+4. **Service implementation** (generation, metadata, governance):
+   - Add to `src/infrastructure/`
+   - Example: New code generator or validation rule
+
+5. **Utility function** (file system, command execution):
+   - Add to `src/utils/`
+   - Example: New file system helper or color formatting
+
+### Module Dependency Rules
+
+**Dependencies flow downward only**:
+
+```
+CLI
+  ↓
+Commands
+  ↓
+Core ← Infrastructure
+  ↓
+Utils
+```
+
+**Rules**:
+- ✅ CLI can depend on Commands, Core, Infrastructure, Utils
+- ✅ Commands can depend on Core, Infrastructure, Utils
+- ✅ Core can depend on Utils only
+- ✅ Infrastructure can depend on Core, Utils
+- ✅ Utils has no dependencies on other modules
+- ❌ No circular dependencies allowed
+- ❌ Utils cannot depend on any other module
+
+### Code Examples for New Features
+
+**Example 1: Adding a new command**
+
+```rust
+// In src/commands/my_command.rs
+pub async fn execute(options: MyCommandOptions) -> Result<()> {
+    // Use core models
+    let workspace = core::Workspace::load()?;
+    
+    // Use infrastructure services
+    let generator = infrastructure::generation::Generator::new()?;
+    
+    // Use utilities
+    let output = utils::fs::read_file(&options.input_path)?;
+    
+    Ok(())
+}
+
+// In src/commands/mod.rs
+pub mod my_command;
+pub use my_command::execute as my_command;
+
+// In src/cli/router.rs
+"my-command" => commands::my_command::execute(options).await?,
+```
+
+**Example 2: Adding a new core model**
+
+```rust
+// In src/core/my_model.rs
+pub struct MyModel {
+    pub id: String,
+    pub name: String,
+}
+
+impl MyModel {
+    pub fn new(name: String) -> Self {
+        Self {
+            id: uuid::Uuid::new_v4().to_string(),
+            name,
+        }
+    }
+}
+
+// In src/core/mod.rs
+pub mod my_model;
+pub use my_model::MyModel;
+```
+
+**Example 3: Adding a new utility**
+
+```rust
+// In src/utils/my_util.rs
+pub fn my_utility_function(input: &str) -> Result<String> {
+    // Implementation
+    Ok(output)
+}
+
+// In src/utils/mod.rs
+pub mod my_util;
+pub use my_util::my_utility_function;
+```
+
+### Module Documentation
+
+For detailed module documentation, see:
+- [MODULES.md](MODULES.md) - Complete module documentation
+- [ARCHITECTURE.md](ARCHITECTURE.md) - System architecture and design decisions
+- [GETTING_STARTED.md](GETTING_STARTED.md) - Setup and navigation guide
 
 ## Zero-Warning Policy
 
@@ -354,10 +502,12 @@ serde = "1.0"
 
 ### Before Starting Work
 
-1. **Create an issue** (for significant changes)
-2. **Discuss approach** with maintainers
-3. **Create a branch**: `git checkout -b feature/your-feature`
-4. **Ensure clean build**: `cargo build && cargo test`
+1. **Review the module structure** - See [Project Structure](#project-structure) section
+2. **Identify the appropriate module** for your changes
+3. **Create an issue** (for significant changes)
+4. **Discuss approach** with maintainers
+5. **Create a branch**: `git checkout -b feature/your-feature`
+6. **Ensure clean build**: `cargo build && cargo test`
 
 ### During Development
 

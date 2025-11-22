@@ -200,6 +200,7 @@ C4Container
     Container(learning, "Learning System", "Pattern analysis and improvement", "Rust")
     Container(validation, "Validation Engine", "Code and metadata validation", "Rust")
     Container(audit, "Audit Trail", "Operation logging and traceability", "File-based")
+    Container(deprecated, "Deprecated Module", "Legacy code with migration paths", "Rust")
 
     Rel(cli, gen_engine, "Requests generation")
     Rel(mcp, gen_engine, "Requests generation")
@@ -211,6 +212,7 @@ C4Container
     Rel(learning, metadata, "Analyzes patterns")
     Rel(governance, audit, "Logs operations")
     Rel(workflow, audit, "Logs workflow state")
+    Rel(cli, deprecated, "Backward compatibility")
 ```
 
 ### Component Responsibilities
@@ -226,6 +228,7 @@ C4Container
 | **Learning System** | Analyze projects, extract patterns, propose improvements |
 | **Validation Engine** | Validate syntax, schemas, rules, and consistency |
 | **Audit Trail** | Log all operations, maintain traceability, support compliance |
+| **Deprecated Module** | Maintain legacy code with clear migration paths and deprecation notices |
 
 ### Core Traits and Abstractions
 
@@ -512,7 +515,216 @@ audit_entry:
 
 ---
 
-## 9. Architecture Decisions
+## 9. Module Organization Rationale
+
+### Why This Module Structure?
+
+The module organization follows these key principles:
+
+#### 1. Separation of Concerns
+
+Each module has a single, well-defined responsibility:
+
+- **CLI Module**: Handles all user interaction and command routing
+- **Commands Module**: Implements business logic for each command
+- **Core Module**: Defines domain models and abstractions
+- **Infrastructure Module**: Provides service implementations
+- **Utils Module**: Offers shared helper functions
+- **Deprecated Module**: Isolates legacy code for cleanup
+
+This separation makes the codebase easier to understand, test, and maintain.
+
+#### 2. Dependency Flow
+
+Dependencies flow in one direction (downward):
+
+```
+CLI → Commands → Core ← Infrastructure
+                  ↓
+                Utils
+```
+
+This ensures:
+- No circular dependencies
+- Clear dependency graph
+- Easy to understand module relationships
+- Testable in isolation
+
+#### 3. Public vs. Internal APIs
+
+**Public APIs** are carefully chosen to expose only what's necessary:
+- `core::*` - Domain models (needed by external code)
+- `utils::*` - Utilities (general-purpose helpers)
+- `infrastructure::governance` - Governance engine (needed by external code)
+- `infrastructure::learning` - Learning system (needed by external code)
+- `infrastructure::standards` - Standards management (needed by external code)
+- `infrastructure::workflow` - Workflow engine (needed by external code)
+- `deprecated::*` - Deprecated code (backward compatibility)
+
+**Internal APIs** are hidden from external consumers:
+- `cli::*` - CLI framework (internal to binary)
+- `commands::*` - Command implementations (internal to CLI)
+- Most `infrastructure::*` submodules (exposed via prelude)
+
+This prevents external code from depending on implementation details.
+
+#### 4. Scalability
+
+The module structure supports growth:
+- New commands can be added to `commands/` without affecting other modules
+- New infrastructure services can be added to `infrastructure/` without affecting other modules
+- New utilities can be added to `utils/` without affecting other modules
+- Deprecated code is isolated in `deprecated/` for easy cleanup
+
+#### 5. Testability
+
+Each module can be tested in isolation:
+- Core models can be tested without infrastructure
+- Commands can be tested with mock infrastructure
+- Infrastructure services can be tested independently
+- Utils can be tested without any dependencies
+
+#### 6. Maintainability
+
+The clear structure makes maintenance easier:
+- New developers can quickly understand module responsibilities
+- Changes are localized to appropriate modules
+- Dependencies are explicit and easy to trace
+- Circular dependencies are prevented by design
+
+### Module Responsibilities
+
+#### CLI Module Responsibility
+
+The CLI module is responsible for:
+- Parsing command-line arguments
+- Routing commands to handlers
+- Displaying results to users
+- Handling user interaction
+- Generating shell completions
+
+It is NOT responsible for:
+- Business logic (delegated to Commands)
+- Domain models (delegated to Core)
+- Service implementations (delegated to Infrastructure)
+
+#### Commands Module Responsibility
+
+The Commands module is responsible for:
+- Implementing business logic for each command
+- Orchestrating infrastructure services
+- Handling command-specific error cases
+- Validating command inputs
+
+It is NOT responsible for:
+- User interaction (delegated to CLI)
+- Domain models (delegated to Core)
+- Service implementations (delegated to Infrastructure)
+
+#### Core Module Responsibility
+
+The Core module is responsible for:
+- Defining domain models (Workspace, Project, Entity)
+- Defining core abstractions and traits
+- Managing identity and namespace
+- Handling core error types
+
+It is NOT responsible for:
+- User interaction (delegated to CLI)
+- Business logic (delegated to Commands)
+- Service implementations (delegated to Infrastructure)
+
+#### Infrastructure Module Responsibility
+
+The Infrastructure module is responsible for:
+- Implementing code generation
+- Managing metadata storage
+- Enforcing governance rules
+- Orchestrating workflows
+- Implementing learning system
+- Managing standards and validation
+- Providing testing infrastructure
+- Providing build infrastructure
+- Implementing MCP server
+- Providing observability
+
+It is NOT responsible for:
+- User interaction (delegated to CLI)
+- Business logic (delegated to Commands)
+- Domain models (delegated to Core)
+
+#### Utils Module Responsibility
+
+The Utils module is responsible for:
+- Providing file system utilities
+- Providing command execution utilities
+- Providing terminal formatting utilities
+- Providing project utilities
+- Providing common helper functions
+
+It is NOT responsible for:
+- Business logic (delegated to Commands)
+- Domain models (delegated to Core)
+- Service implementations (delegated to Infrastructure)
+
+#### Deprecated Module Responsibility
+
+The Deprecated module is responsible for:
+- Maintaining backward compatibility
+- Providing clear migration paths
+- Isolating legacy code
+- Centralizing deprecation information
+
+It is NOT responsible for:
+- New functionality (delegated to appropriate modules)
+- User interaction (delegated to CLI)
+- Business logic (delegated to Commands)
+
+### Design Decisions for Module Organization
+
+#### Decision: Why separate CLI from Commands?
+
+**Rationale**: Separating CLI from Commands allows:
+- CLI to focus on user interaction and command routing
+- Commands to focus on business logic
+- Easy testing of business logic without CLI
+- Potential for multiple interfaces (CLI, API, etc.)
+
+#### Decision: Why separate Commands from Core?
+
+**Rationale**: Separating Commands from Core allows:
+- Core to define domain models without depending on commands
+- Commands to use core models without circular dependencies
+- Easy testing of domain models
+- Reuse of core models in multiple contexts
+
+#### Decision: Why separate Core from Infrastructure?
+
+**Rationale**: Separating Core from Infrastructure allows:
+- Core to define abstractions without implementation details
+- Infrastructure to implement services independently
+- Easy testing of infrastructure services
+- Swapping implementations without affecting core
+
+#### Decision: Why have a Utils module?
+
+**Rationale**: A Utils module allows:
+- Sharing common utilities across all modules
+- Avoiding duplication of helper functions
+- Centralizing utility implementations
+- Easy maintenance of utilities
+
+#### Decision: Why have a Deprecated module?
+
+**Rationale**: A Deprecated module allows:
+- Maintaining backward compatibility
+- Providing clear migration paths
+- Isolating legacy code for cleanup
+- Tracking deprecation timeline
+
+---
+
+## 10. Architecture Decisions
 
 ### Decision 1: Metadata-Driven Architecture
 
@@ -621,7 +833,7 @@ audit_entry:
 
 ---
 
-## 10. Quality Requirements
+## 11. Quality Requirements
 
 ### Performance Requirements
 
@@ -665,7 +877,7 @@ audit_entry:
 
 ---
 
-## 11. Risks and Technical Debt
+## 12. Risks and Technical Debt
 
 ### Known Risks
 
@@ -697,7 +909,7 @@ audit_entry:
 
 ---
 
-## 11. Final Directory Structure and Module Organization
+## 13. Final Directory Structure and Module Organization
 
 ### Project Root Structure
 
@@ -709,7 +921,9 @@ automation/
 │   ├── cli/                   # CLI framework and command routing
 │   ├── commands/              # Command implementations
 │   ├── core/                  # Core domain models and abstractions
-│   └── infrastructure/        # Infrastructure layer services
+│   ├── infrastructure/        # Infrastructure layer services
+│   ├── utils/                 # Shared utilities and helpers
+│   └── deprecated/            # Deprecated code with migration paths
 ├── tests/                     # Integration tests
 ├── benches/                   # Benchmark tests
 ├── config/                    # Configuration files
@@ -923,6 +1137,29 @@ pub trait Project {
 
 **Visibility**: Public API for utilities
 
+#### 6. Deprecated Module (`src/deprecated/`)
+
+**Purpose**: Deprecated code and legacy implementations with clear migration paths
+
+**Key Components**:
+
+- `mod.rs` - Module root and deprecation documentation
+- `DEPRECATION.md` - Deprecation notices and migration guides
+- `INVENTORY.md` - Inventory of deprecated items
+- `lib.rs` - Legacy library code (deprecated)
+- `mod.rs` - Legacy module code (deprecated)
+- `modules/` - Deprecated module implementations
+
+**Visibility**: Public API for backward compatibility
+
+**Deprecation Policy**:
+
+- Items are deprecated when better alternatives exist
+- Deprecation notices include migration guidance
+- Deprecated items receive bug fixes but no new features
+- Items are removed after 6-month migration period
+- All deprecations are documented with rationale and timeline
+
 ### Configuration Directory (`config/`)
 
 **Purpose**: Configuration files for the project
@@ -1003,6 +1240,7 @@ pub mod cli;               // CLI framework
 pub mod commands;          // Command implementations
 pub mod infrastructure;    // Infrastructure services
 pub mod utils;             // Utilities
+pub mod deprecated;        // Deprecated code (backward compatibility)
 
 pub use infrastructure::governance;
 pub use infrastructure::learning;
@@ -1020,6 +1258,7 @@ pub mod prelude {
 - `commands::*` - Command implementations (internal to CLI)
 - `infrastructure::*` - Most infrastructure modules (exposed via prelude)
 - `cli::interactive::*` - Interactive mode (internal to CLI)
+- `deprecated::*` - Deprecated implementations (exported for backward compatibility)
 
 ### Module Dependencies
 
@@ -1029,19 +1268,24 @@ main.rs / lib.rs
 │   ├── commands/
 │   │   ├── core/
 │   │   ├── infrastructure/
-│   │   └── utils/
+│   │   ├── utils/
+│   │   └── deprecated/ (backward compatibility)
 │   ├── core/
 │   ├── infrastructure/
-│   └── utils/
+│   ├── utils/
+│   └── deprecated/
 ├── commands/
 │   ├── core/
 │   ├── infrastructure/
-│   └── utils/
+│   ├── utils/
+│   └── deprecated/
 ├── core/
 ├── infrastructure/
 │   ├── core/
 │   └── utils/
-└── utils/
+├── utils/
+└── deprecated/
+    └── (no dependencies on other modules)
 ```
 
 ## Module Documentation Comments
@@ -1124,6 +1368,31 @@ pub mod infrastructure;
 /// - Terminal formatting
 /// - Project utilities
 pub mod utils;
+```
+
+### Deprecated Module
+
+```rust
+/// Deprecated code and legacy implementations
+///
+/// This module contains code that has been deprecated and is scheduled for removal.
+/// Users should migrate to the recommended alternatives as documented in the
+/// deprecation notices and migration guides.
+///
+/// # Purpose
+///
+/// - Maintain backward compatibility during transition period
+/// - Provide clear migration paths for legacy code
+/// - Isolate deprecated code for easier cleanup
+/// - Centralize deprecation information
+///
+/// # Deprecation Timeline
+///
+/// - Current Status: Deprecated items are isolated in this module
+/// - Migration Period: 6 months from deprecation announcement
+/// - Removal: Items will be removed in the next major version
+/// - Support: Deprecated items receive bug fixes but no new features
+pub mod deprecated;
 ```
 
 ## Import Paths and Module Access
@@ -1242,7 +1511,7 @@ use automation::prelude::*;
 
 ---
 
-## 12. Glossary
+## 14. Glossary
 
 | Term | Definition |
 |------|-----------|

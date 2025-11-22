@@ -9,7 +9,7 @@
 //!
 //! **Validates: Requirements F3-1-3.1, F3-1-3.2**
 
-use workspace_tools::learning::pattern_extraction::extractors::DefaultDomainPatternExtractor;
+use workspace_tools::learning::pattern_extraction::extractors::domain_extractor::DefaultDomainPatternExtractor;
 use workspace_tools::learning::pattern_extraction::models::{
     Cardinality, DomainPatternType, RelationshipType,
 };

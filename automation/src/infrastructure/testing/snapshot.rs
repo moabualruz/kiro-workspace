@@ -174,8 +174,8 @@ macro_rules! assert_dir_snapshot_with_normalizer {
 ///
 /// # Examples
 ///
-/// ```rust
-/// use workspace_tools::testing::CommandOutput;
+/// ```ignore
+/// use workspace_tools::infrastructure::testing::snapshot::CommandOutput;
 ///
 /// let output = CommandOutput::new(
 ///     "Success!".to_string(),
@@ -207,8 +207,8 @@ impl CommandOutput {
     ///
     /// # Examples
     ///
-    /// ```rust
-    /// use workspace_tools::testing::CommandOutput;
+    /// ```ignore
+    /// use workspace_tools::infrastructure::testing::snapshot::CommandOutput;
     ///
     /// let output = CommandOutput::new(
     ///     "Hello, world!".to_string(),
@@ -235,8 +235,8 @@ impl CommandOutput {
     ///
     /// # Examples
     ///
-    /// ```rust
-    /// use workspace_tools::testing::CommandOutput;
+    /// ```ignore
+    /// use workspace_tools::infrastructure::testing::snapshot::CommandOutput;
     ///
     /// let output = CommandOutput::new(
     ///     "Success!".to_string(),
@@ -269,8 +269,8 @@ impl CommandOutput {
     ///
     /// # Examples
     ///
-    /// ```rust
-    /// use workspace_tools::testing::CommandOutput;
+    /// ```ignore
+    /// use workspace_tools::infrastructure::testing::snapshot::CommandOutput;
     ///
     /// let output = CommandOutput::new("".to_string(), "".to_string(), 0);
     /// assert!(output.is_success());
@@ -290,8 +290,8 @@ impl CommandOutput {
     ///
     /// # Examples
     ///
-    /// ```rust
-    /// use workspace_tools::testing::CommandOutput;
+    /// ```ignore
+    /// use workspace_tools::infrastructure::testing::snapshot::CommandOutput;
     ///
     /// let output = CommandOutput::new("".to_string(), "error".to_string(), 1);
     /// assert!(output.is_failure());

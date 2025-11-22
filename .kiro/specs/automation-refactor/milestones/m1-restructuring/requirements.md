@@ -9,6 +9,15 @@
 
 Milestone 1 focuses on reorganizing the automation project filesystem and extracting embedded test code without modifying production logic. This is the foundation for all subsequent milestones.
 
+## Glossary
+
+- **Embedded Test Code**: Test modules defined within production source files using `#[cfg(test)]` attributes in Rust
+- **Production Files**: Source code files in `src/` directory that contain business logic and domain code
+- **Binary Size Reduction**: Decrease in compiled executable size measured in bytes or percentage, achieved by removing test code from release builds
+- **Module Structure**: The hierarchical organization of Rust modules reflecting the directory tree and file organization
+- **Filesystem Conventions**: Standard Rust project layout patterns as defined in the Rust API Guidelines and community best practices
+- **Test Extraction**: The process of moving test code from embedded locations to dedicated test files in the `tests/` directory
+
 ## Requirements
 
 ### Requirement M1-1: Filesystem Reorganization
@@ -17,12 +26,12 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 
 #### Acceptance Criteria
 
-1. WHEN the project is restructured THEN the directory layout SHALL follow [filesystem-structure/rust/cli-project-layout.md](../../../../filesystem-structure/rust/cli-project-layout.md)
-2. WHEN binaries are identified THEN they SHALL be moved to `src/bin/` directory
-3. WHEN configuration files are present THEN they SHALL be relocated to `config/` directory
-4. WHEN build scripts exist THEN they SHALL be moved to `scripts/` directory
-5. WHEN obsolete code is identified THEN it SHALL be preserved in `legacy/` directory without deletion
-6. WHEN directory tree is complete THEN an updated directory tree SHALL be documented
+1. WHEN the project is restructured THEN the directory layout SHALL match the structure defined in [filesystem-structure/rust/cli-project-layout.md](../../../../filesystem-structure/rust/cli-project-layout.md)
+2. WHEN binary source files are identified THEN they SHALL be moved to `src/bin/` directory with corresponding module declarations updated
+3. WHEN configuration files are present THEN they SHALL be relocated to `config/` directory and referenced correctly in source code
+4. WHEN build scripts exist THEN they SHALL be moved to `scripts/` directory and build configuration updated to reference new locations
+5. WHEN obsolete code is identified THEN it SHALL be preserved in `legacy/` directory without modification or deletion
+6. WHEN directory restructuring is complete THEN the updated directory tree SHALL be documented in a file at `automation/DIRECTORY_STRUCTURE.md`
 
 **Priority**: MUST
 
@@ -39,11 +48,11 @@ Milestone 1 focuses on reorganizing the automation project filesystem and extrac
 
 #### Acceptance Criteria
 
-1. WHEN embedded test code is identified THEN all `#[cfg(test)]` modules SHALL be extracted from production files
-2. WHEN test code is extracted THEN test files SHALL be created in `tests/` directory mirroring `src/` structure
-3. WHEN test extraction is complete THEN approximately 27,000+ lines of test code SHALL be moved from 398 files
-4. WHEN all tests are executed THEN `cargo test --all` SHALL return exit code 0 with no test modifications
-5. WHEN binary size is measured THEN binary size SHALL be reduced by 5-10% due to test code extraction
+1. WHEN embedded test code is identified THEN all `#[cfg(test)]` modules SHALL be extracted from production source files
+2. WHEN test code is extracted THEN test files SHALL be created in `tests/` directory with structure mirroring the `src/` directory organization
+3. WHEN test extraction is complete THEN at least 27,000 lines of test code SHALL be moved from a minimum of 398 source files
+4. WHEN all tests are executed THEN `cargo test --all` SHALL return exit code 0 with all tests passing without modification
+5. WHEN binary size is measured THEN release binary size SHALL be reduced by 5-10% compared to pre-extraction baseline
 
 **Priority**: MUST
 

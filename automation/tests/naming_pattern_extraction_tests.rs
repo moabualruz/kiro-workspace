@@ -10,9 +10,8 @@
 //! **Validates: Requirements F3-1-1.1, F3-1-1.2**
 
 use workspace_tools::learning::pattern_extraction::traits::NamingPatternExtractor;
-use workspace_tools::learning::pattern_extraction::{
-    DefaultNamingPatternExtractor, IdentifierType, NamingConvention,
-};
+use workspace_tools::learning::pattern_extraction::extractors::naming_extractor::DefaultNamingPatternExtractor;
+use workspace_tools::learning::pattern_extraction::models::{IdentifierType, NamingConvention};
 
 // ============================================================================
 // Naming Convention Detection Tests

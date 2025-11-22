@@ -5,7 +5,6 @@
 //! that respects workspace rules and architectural constraints.
 
 pub mod boilerplate;
-pub mod boilerplate_generation_integration_tests;
 pub mod boilerplate_loader;
 pub mod boilerplate_registry;
 pub mod cache;
@@ -16,7 +15,6 @@ pub mod conflict_resolver;
 pub mod crud_generator;
 pub mod docker_compose_generator;
 pub mod documentation_generator;
-pub mod documentation_generator_property_tests;
 pub mod enterprise_boilerplate;
 pub mod enterprise_boilerplate_discovery;
 pub mod enterprise_feature_config;
@@ -34,8 +32,6 @@ pub mod observability_generator;
 pub mod orchestrator;
 pub mod precedence;
 pub mod project_generator;
-pub mod project_generator_property_tests;
-pub mod project_generator_unit_tests;
 pub mod registry;
 pub mod renderer;
 pub mod spec_generator;
@@ -45,7 +41,6 @@ pub mod standards_validation_integration;
 pub mod standards_validation_metrics;
 pub mod standards_validation_pipeline;
 pub mod standards_workflow_integration;
-pub mod technology_stack_property_tests;
 pub mod template;
 pub mod template_activation;
 pub mod template_test_executor;

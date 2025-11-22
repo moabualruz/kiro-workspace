@@ -49,15 +49,6 @@ pub mod unified_audit_logger;
 pub mod unified_compliance_validator;
 pub mod violation_detector;
 
-#[cfg(test)]
-pub mod isolation_tests;
-#[cfg(test)]
-pub mod rules_tests;
-#[cfg(test)]
-pub mod steering_tests;
-#[cfg(test)]
-pub mod test_fixtures;
-
 // Re-export commonly used types
 pub use audit_logger::ComplianceAuditLogger;
 pub use compliance_error_handler::ComplianceResult;

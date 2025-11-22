@@ -17,15 +17,6 @@ pub mod service;
 pub mod standards_applier;
 pub mod test_fixtures;
 
-#[cfg(test)]
-pub mod documentation_generator_property_tests;
-#[cfg(test)]
-pub mod mock_storage;
-#[cfg(test)]
-pub mod property_tests;
-#[cfg(test)]
-pub mod standards_applier_property_tests;
-
 // Re-export commonly used types
 pub use architectural_pattern_enforcer::{
     ArchitecturalPatternDefinition, ArchitecturalPatternEnforcer,

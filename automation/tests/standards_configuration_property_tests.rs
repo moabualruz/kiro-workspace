@@ -1,3 +1,4 @@
+use std::prelude::v1::*;
 use workspace_tools::standards::{
     ConfigurationParser, RuleExample, Severity, StandardCategory, StandardDefinition,
     StandardProfile, StandardReference, StandardRuleDefinition,
@@ -318,7 +319,7 @@ fn test_complex_standard_with_multiple_rules() {
     }
 }
 
-use workspace_tools::standards::StandardSchemaValidator;
+use workspace_tools::standards::schema_validator::StandardSchemaValidator;
 
 /// Property 2: Schema Validation Enforcement
 /// For any standard definition, if it violates the schema, the system should reject it with a
@@ -622,7 +623,8 @@ fn test_schema_validation_enforcement_profile_invalid_standards() {
         .contains("must reference at least one standard"));
 }
 
-use workspace_tools::standards::{VersionChange, VersionManager};
+use workspace_tools::standards::configuration::VersionChange;
+use workspace_tools::standards::version_manager::VersionManager;
 
 /// Property 4: Version Immutability
 /// For any standard, creating a new version should preserve the previous version unchanged;
@@ -1755,7 +1757,7 @@ fn test_deprecated_version_guidance_includes_version_info() {
     assert!(guidance.contains("additional security checks"));
 }
 
-use workspace_tools::standards::{ProfileApplicator, ProfileBuilder, SUPPORTED_TECHNOLOGIES};
+use workspace_tools::standards::profile_builder::{ProfileApplicator, ProfileBuilder, SUPPORTED_TECHNOLOGIES};
 
 /// Property 7: Profile Composition Completeness
 /// For any profile, all standards referenced in the profile should be accessible and included
@@ -2278,7 +2280,8 @@ fn test_profile_application_with_severity_overrides() {
 
 use std::fs;
 use tempfile::TempDir;
-use workspace_tools::standards::{ImportHandler, ImportSource};
+use workspace_tools::standards::import_handler::ImportHandler;
+use workspace_tools::standards::configuration::ImportSource;
 
 /// Property 11: Import Source Compatibility
 /// For any import source (local files, remote repositories, standard libraries), standards
@@ -2515,7 +2518,7 @@ fn test_import_source_compatibility_audit_record_creation() {
     assert_eq!(library_audit.imported_by, "user2");
 }
 
-use workspace_tools::standards::{
+use workspace_tools::standards::compatibility_validator::{
     CompatibilityValidator, IssueSeverity, WorkspaceCompatibilityRules,
 };
 
@@ -2890,7 +2893,7 @@ fn test_import_validation_multiple_technologies() {
     assert!(result.is_ok());
 }
 
-use workspace_tools::standards::AuditTracker;
+use workspace_tools::standards::audit_tracker::AuditTracker;
 
 /// Property 13: Import Audit Tracking
 /// For any imported standard, the system should record the source and version for audit purposes.

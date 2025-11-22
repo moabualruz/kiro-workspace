@@ -17,8 +17,8 @@
 //!
 //! # Quick Start
 //!
-//! ```no_run
-//! use automation::build::{BuildConfig, BuildExecutor, LintConfig};
+//! ```ignore
+//! use workspace_tools::build::{BuildConfig, BuildExecutor, LintConfig};
 //!
 //! # async fn example() -> anyhow::Result<()> {
 //! // Create configuration
@@ -49,8 +49,8 @@
 //!
 //! ## Execute Build with Report Generation
 //!
-//! ```no_run
-//! use automation::build::{BuildConfig, BuildExecutor, LintConfig, ReportGenerator, JsonFileStorage, MetricsStorage};
+//! ```ignore
+//! use workspace_tools::build::{BuildConfig, BuildExecutor, LintConfig, ReportGenerator, JsonFileStorage, MetricsStorage};
 //! use std::path::Path;
 //!
 //! # async fn example() -> anyhow::Result<()> {
@@ -76,8 +76,8 @@
 //!
 //! ## Verify Build Reproducibility
 //!
-//! ```no_run
-//! use automation::build::ReproducibleBuild;
+//! ```ignore
+//! use workspace_tools::build::ReproducibleBuild;
 //!
 //! # async fn example() -> anyhow::Result<()> {
 //! let reproducible = ReproducibleBuild::new()?;

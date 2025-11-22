@@ -21,7 +21,7 @@
 //!
 //! ## Key Components
 //!
-//! ### Parser ([`parser`])
+//! ### Parser
 //!
 //! Handles command-line argument parsing using Clap:
 //! - Declarative command definitions
@@ -36,7 +36,7 @@
 //! let cli = CliParser::parse();
 //! ```
 //!
-//! ### Router ([`router`])
+//! ### Router
 //!
 //! Routes parsed commands to appropriate handlers:
 //! - Command dispatch mechanism
@@ -52,7 +52,7 @@
 //! router.route(command).await?;
 //! ```
 //!
-//! ### Registry ([`registry`])
+//! ### Registry
 //!
 //! Maintains command metadata and enables discovery:
 //! - Command metadata storage
@@ -68,7 +68,7 @@
 //! let metadata = registry.get_command("project")?;
 //! ```
 //!
-//! ### Help System ([`help`])
+//! ### Help System
 //!
 //! Provides comprehensive help documentation:
 //! - Help text formatting
@@ -84,7 +84,7 @@
 //! println!("{}", formatter.format_help("project"));
 //! ```
 //!
-//! ### Error Handling ([`error`])
+//! ### Error Handling
 //!
 //! Standardized error handling and formatting:
 //! - Error type definitions
@@ -101,7 +101,7 @@
 //! eprintln!("{}", formatter.format_error(&error));
 //! ```
 //!
-//! ### Shell Completion ([`completion`])
+//! ### Shell Completion
 //!
 //! Generates shell completions for bash, zsh, and fish:
 //! - Completion generation
@@ -116,14 +116,14 @@
 //! let bash_completion = generator.generate(Shell::Bash)?;
 //! ```
 //!
-//! ### Integration ([`integration`])
+//! ### Integration
 //!
 //! CLI integration utilities:
 //! - CLI initialization
 //! - Configuration loading
 //! - Environment setup
 //!
-//! ### Interactive ([`interactive`])
+//! ### Interactive
 //!
 //! Interactive prompts and wizards:
 //! - User input prompts
@@ -132,22 +132,22 @@
 //!
 //! ## Submodules
 //!
-//! - [`completion`] - Shell completion generation
-//! - [`completion_command`] - Completion command implementation
-//! - [`compliance_commands`] - Compliance-related commands
-//! - [`error`] - Error types and handling
-//! - [`error_command`] - Error command implementation
-//! - [`exception_commands`] - Exception handling commands
-//! - [`help`] - Help system
-//! - [`help_command`] - Help command implementation
-//! - [`integration`] - CLI integration utilities
-//! - [`interactive`] - Interactive prompts and wizards
-//! - [`parser`] - Command-line argument parsing
-//! - [`prompts`] - Interactive prompt utilities
-//! - [`registry`] - Command metadata registry
-//! - [`router`] - Command routing and dispatch
-//! - [`standards_commands`] - Standards-related commands
-//! - [`validation_commands`] - Validation commands
+//! - `completion` - Shell completion generation
+//! - `completion_command` - Completion command implementation
+//! - `compliance_commands` - Compliance-related commands
+//! - `error` - Error types and handling
+//! - `error_command` - Error command implementation
+//! - `exception_commands` - Exception handling commands
+//! - `help` - Help system
+//! - `help_command` - Help command implementation
+//! - `integration` - CLI integration utilities
+//! - `interactive` - Interactive prompts and wizards
+//! - `parser` - Command-line argument parsing
+//! - `prompts` - Interactive prompt utilities
+//! - `registry` - Command metadata registry
+//! - `router` - Command routing and dispatch
+//! - `standards_commands` - Standards-related commands
+//! - `validation_commands` - Validation commands
 //!
 //! ## Usage
 //!

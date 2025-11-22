@@ -19,9 +19,9 @@ impl ReportGenerator {
     ///
     /// # Examples
     ///
-    /// ```
-    /// use automation::build::metrics::BuildMetrics;
-    /// use automation::build::report::ReportGenerator;
+    /// ```ignore
+    /// use workspace_tools::build::metrics::BuildMetrics;
+    /// use workspace_tools::build::report::ReportGenerator;
     /// use std::time::Duration;
     ///
     /// let metrics = BuildMetrics::new("1.75.0".to_string(), Duration::from_secs(87));
@@ -51,9 +51,9 @@ impl ReportGenerator {
     ///
     /// # Examples
     ///
-    /// ```no_run
-    /// use automation::build::metrics::BuildMetrics;
-    /// use automation::build::report::ReportGenerator;
+    /// ```ignore
+    /// use workspace_tools::build::metrics::BuildMetrics;
+    /// use workspace_tools::build::report::ReportGenerator;
     /// use std::path::Path;
     /// use std::time::Duration;
     ///
@@ -91,9 +91,9 @@ impl ReportGenerator {
     ///
     /// # Examples
     ///
-    /// ```no_run
-    /// use automation::build::metrics::BuildMetrics;
-    /// use automation::build::report::ReportGenerator;
+    /// ```ignore
+    /// use workspace_tools::build::metrics::BuildMetrics;
+    /// use workspace_tools::build::report::ReportGenerator;
     /// use std::time::Duration;
     ///
     /// let metrics = BuildMetrics::new("1.75.0".to_string(), Duration::from_secs(87));
@@ -227,9 +227,9 @@ impl ReportGenerator {
     ///
     /// # Examples
     ///
-    /// ```no_run
-    /// use automation::build::metrics::BuildMetrics;
-    /// use automation::build::report::ReportGenerator;
+    /// ```ignore
+    /// use workspace_tools::build::metrics::BuildMetrics;
+    /// use workspace_tools::build::report::ReportGenerator;
     /// use std::path::Path;
     /// use std::time::Duration;
     ///

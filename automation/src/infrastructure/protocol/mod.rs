@@ -40,15 +40,15 @@
 //!
 //! ## Core Traits
 //!
-//! - [`MessageValidator`]: Validates messages against JSON schemas
-//! - [`MessageRouter`]: Routes messages to appropriate handlers
-//! - [`TimeoutManager`]: Manages request timeouts (default 30 seconds)
-//! - [`InteractionLogger`]: Logs all interactions with timestamps and outcomes
-//! - [`FallbackHandler`]: Provides fallback when AI is unavailable
+//! - **MessageValidator**: Validates messages against JSON schemas
+//! - **MessageRouter**: Routes messages to appropriate handlers
+//! - **TimeoutManager**: Manages request timeouts (default 30 seconds)
+//! - **InteractionLogger**: Logs all interactions with timestamps and outcomes
+//! - **FallbackHandler**: Provides fallback when AI is unavailable
 //!
 //! ## Coordinator
 //!
-//! The [`ProtocolCoordinator`] wires together all components and orchestrates the complete
+//! The **ProtocolCoordinator** wires together all components and orchestrates the complete
 //! request-response workflow:
 //!
 //! 1. Validate incoming message
@@ -63,7 +63,7 @@
 //!
 //! # Error Handling
 //!
-//! The protocol defines several error types via [`ProtocolError`]:
+//! The protocol defines several error types:
 //!
 //! - **ValidationError**: Schema validation failed
 //! - **RoutingError**: No handler for phase
@@ -78,7 +78,7 @@
 //!
 //! # Configuration
 //!
-//! Configure the protocol via [`ProtocolConfig`]:
+//! Configure the protocol with the following settings:
 //!
 //! ```rust,ignore
 //! use workspace_tools::protocol::ProtocolConfig;
@@ -113,7 +113,7 @@
 //! - **0.75-0.9**: High confidence, generally reliable
 //! - **0.9-1.0**: Very high confidence, highly reliable
 //!
-//! See [`ConfidenceScore`] and [`ConfidenceFactor`] for details.
+//! Confidence scores are calculated based on multiple factors.
 //!
 //! # Disagreement Resolution
 //!
@@ -125,7 +125,7 @@
 //! 4. **Escalation**: Escalate critical disagreements to developer
 //! 5. **Resolution**: Wait for developer approval or override
 //!
-//! See [`Disagreement`] for details.
+//! Disagreements are tracked and logged for analysis.
 //!
 //! # Interaction Logging
 //!

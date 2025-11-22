@@ -36,21 +36,6 @@ pub mod storage;
 pub mod validator;
 pub mod versioning;
 
-#[cfg(test)]
-pub mod generation_integration_tests;
-#[cfg(test)]
-pub mod integration_tests;
-#[cfg(test)]
-pub mod metadata_tests;
-#[cfg(test)]
-pub mod monitoring_tests;
-#[cfg(test)]
-pub mod property_tests;
-#[cfg(test)]
-pub mod security_tests;
-#[cfg(test)]
-pub mod test_fixtures;
-
 // Re-export commonly used types
 pub use audit::AuditLogger;
 pub use cache::CacheStats;

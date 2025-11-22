@@ -1,9 +1,11 @@
 use proptest::prelude::*;
 use proptest::strategy::ValueTree;
-use workspace_tools::standards::{
-    CodeLocation, DefaultEnforcementDecisionMaker, DefaultStandardsEnforcer,
-    DefaultViolationFormatter, EnforcementConfig, EnforcementDecisionMaker, EnforcementPolicy,
-    StandardViolation, StandardsEnforcer, ValidationResult, ViolationFormatter, ViolationSeverity,
+use workspace_tools::standards::decision::{DefaultEnforcementDecisionMaker, EnforcementDecisionMaker};
+use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
+use workspace_tools::standards::enforcement_config::{EnforcementConfig, EnforcementPolicy};
+use workspace_tools::standards::formatter::{DefaultViolationFormatter, ViolationFormatter};
+use workspace_tools::standards::enforcement_types::{
+    CodeLocation, StandardViolation, ValidationResult, ViolationSeverity,
 };
 
 /// Property 2: Enforcement Policy Consistency

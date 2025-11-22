@@ -1,83 +1,54 @@
-// AutoHelper Rust SDK Example: Error Handling
+// Workspace Tools Rust SDK Example: Error Handling
 // This example demonstrates how to handle errors using the Rust SDK
 
-use autohelper::workspace::{ProjectBuilder, EntityBuilder, GenerationClient, WorkspaceClient};
-use autohelper::error::{AutoHelperError, ErrorCode};
+use workspace_tools::core::workspace::Workspace;
+use workspace_tools::core::error::CoreError;
 use anyhow::Result;
 use std::time::Duration;
 use tokio::time::sleep;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // Example 1: Handle validation errors
-    println!("Example 1: Handle validation errors");
-    handle_validation_errors().await?;
+    // Example 1: Handle not found errors
+    println!("Example 1: Handle not found errors");
+    handle_not_found_errors()?;
     println!();
 
-    // Example 2: Handle not found errors
-    println!("Example 2: Handle not found errors");
-    handle_not_found_errors().await?;
+    // Example 2: Handle conflict errors
+    println!("Example 2: Handle conflict errors");
+    handle_conflict_errors()?;
     println!();
 
-    // Example 3: Handle conflict errors
-    println!("Example 3: Handle conflict errors");
-    handle_conflict_errors().await?;
-    println!();
-
-    // Example 4: Implement retry logic
-    println!("Example 4: Implement retry logic");
+    // Example 3: Implement retry logic
+    println!("Example 3: Implement retry logic");
     implement_retry_logic().await?;
     println!();
 
-    // Example 5: Handle multiple errors
-    println!("Example 5: Handle multiple errors");
-    handle_multiple_errors().await?;
+    // Example 4: Handle multiple errors
+    println!("Example 4: Handle multiple errors");
+    handle_multiple_errors()?;
     println!();
 
-    Ok(())
-}
-
-/// Handle validation errors
-async fn handle_validation_errors() -> Result<()> {
-    match ProjectBuilder::new("My API")  // Invalid name (contains space)
-        .technology("rust-axum")
-        .build()
-        .await
-    {
-        Ok(project) => {
-            println!("✓ Project created: {}", project.name);
-        }
-        Err(e) => {
-            match e.downcast_ref::<AutoHelperError>() {
-                Some(AutoHelperError::ValidationError { code, message, suggestion }) => {
-                    eprintln!("✗ Validation error: {}", message);
-                    eprintln!("  Code: {}", code);
-                    eprintln!("  Suggestion: {}", suggestion);
-                }
-                _ => {
-                    eprintln!("✗ Unexpected error: {}", e);
-                }
-            }
-        }
-    }
+    // Example 5: Graceful degradation
+    println!("Example 5: Graceful degradation");
+    graceful_degradation()?;
+    println!();
 
     Ok(())
 }
 
 /// Handle not found errors
-async fn handle_not_found_errors() -> Result<()> {
-    let client = WorkspaceClient::new()?;
+fn handle_not_found_errors() -> Result<()> {
+    let workspace = Workspace::new("my-workspace")?;
 
-    match client.get_project("non-existent").await {
+    match workspace.get_project("non-existent") {
         Ok(project) => {
-            println!("✓ Project found: {}", project.name);
+            println!("✓ Project found: {}", project.name());
         }
         Err(e) => {
-            match e.downcast_ref::<AutoHelperError>() {
-                Some(AutoHelperError::NotFoundError { code, message, suggestion }) => {
-                    eprintln!("✗ Not found error: {}", message);
-                    eprintln!("  Code: {}", code);
-                    eprintln!("  Suggestion: {}", suggestion);
+            match e.downcast_ref::<CoreError>() {
+                Some(CoreError::ProjectNotFound(name)) => {
+                    eprintln!("✗ Project not found: {}", name);
                 }
                 _ => {
                     eprintln!("✗ Unexpected error: {}", e);
@@ -90,28 +61,21 @@ async fn handle_not_found_errors() -> Result<()> {
 }
 
 /// Handle conflict errors
-async fn handle_conflict_errors() -> Result<()> {
+fn handle_conflict_errors() -> Result<()> {
+    let workspace = Workspace::new("my-workspace")?;
+
     // First, create a project
-    let _project = ProjectBuilder::new("my-api")
-        .technology("rust-axum")
-        .build()
-        .await?;
+    let _project = workspace.create_project("my-api")?;
 
     // Try to create the same project again
-    match ProjectBuilder::new("my-api")
-        .technology("rust-axum")
-        .build()
-        .await
-    {
+    match workspace.create_project("my-api") {
         Ok(project) => {
-            println!("✓ Project created: {}", project.name);
+            println!("✓ Project created: {}", project.name());
         }
         Err(e) => {
-            match e.downcast_ref::<AutoHelperError>() {
-                Some(AutoHelperError::ConflictError { code, message, suggestion }) => {
-                    eprintln!("✗ Conflict error: {}", message);
-                    eprintln!("  Code: {}", code);
-                    eprintln!("  Suggestion: {}", suggestion);
+            match e.downcast_ref::<CoreError>() {
+                Some(CoreError::ProjectAlreadyExists(name)) => {
+                    eprintln!("✗ Project already exists: {}", name);
                 }
                 _ => {
                     eprintln!("✗ Unexpected error: {}", e);
@@ -129,13 +93,9 @@ async fn implement_retry_logic() -> Result<()> {
     let mut retry_count = 0;
 
     loop {
-        match ProjectBuilder::new("my-api")
-            .technology("rust-axum")
-            .build()
-            .await
-        {
-            Ok(project) => {
-                println!("✓ Project created: {}", project.name);
+        match Workspace::new("my-workspace") {
+            Ok(workspace) => {
+                println!("✓ Workspace initialized");
                 break;
             }
             Err(e) => {
@@ -158,18 +118,15 @@ async fn implement_retry_logic() -> Result<()> {
 }
 
 /// Handle multiple errors
-async fn handle_multiple_errors() -> Result<()> {
+fn handle_multiple_errors() -> Result<()> {
+    let workspace = Workspace::new("my-workspace")?;
     let projects = vec!["my-api", "web-app", "backend"];
     let mut errors = Vec::new();
 
     for project_name in projects {
-        match ProjectBuilder::new(project_name)
-            .technology("rust-axum")
-            .build()
-            .await
-        {
+        match workspace.create_project(project_name) {
             Ok(project) => {
-                println!("✓ Project created: {}", project.name);
+                println!("✓ Project created: {}", project.name());
             }
             Err(e) => {
                 eprintln!("✗ Failed to create project {}: {}", project_name, e);
@@ -188,63 +145,31 @@ async fn handle_multiple_errors() -> Result<()> {
     Ok(())
 }
 
-/// Error handling with custom logic
-async fn error_handling_with_custom_logic() -> Result<()> {
-    let client = GenerationClient::new()?;
-
-    match client.generate_code("my-api", false, false).await {
-        Ok(result) => {
-            println!("✓ Code generated");
-            println!("  Files generated: {}", result.files_generated);
-
-            // Check if there are validation errors
-            if !result.validation_errors.is_empty() {
-                println!("⚠ Validation errors found:");
-                for error in &result.validation_errors {
-                    println!("  - {}", error);
-                }
-
-                // Decide whether to proceed or fail
-                if result.validation_errors.len() > 5 {
-                    return Err(anyhow::anyhow!("Too many validation errors"));
-                }
-            }
-        }
-        Err(e) => {
-            eprintln!("✗ Code generation failed: {}", e);
-
-            // Handle specific error types
-            if let Some(AutoHelperError::ValidationError { suggestion, .. }) =
-                e.downcast_ref::<AutoHelperError>()
-            {
-                eprintln!("  Suggestion: {}", suggestion);
-            }
-
-            return Err(e);
-        }
-    }
-
-    Ok(())
-}
-
 /// Graceful degradation
-async fn graceful_degradation() -> Result<()> {
-    let client = WorkspaceClient::new()?;
+fn graceful_degradation() -> Result<()> {
+    let workspace = match Workspace::new("my-workspace") {
+        Ok(ws) => ws,
+        Err(_) => {
+            // If workspace initialization fails, use defaults
+            println!("⚠ Workspace not found, using defaults");
+            return Ok(());
+        }
+    };
 
     // Try to get project details
-    let project = match client.get_project("my-api").await {
+    let project = match workspace.get_project("my-api") {
         Ok(project) => project,
         Err(_) => {
-            // If project not found, use default values
+            // If project not found, continue without it
             println!("⚠ Project not found, using defaults");
             return Ok(());
         }
     };
 
-    println!("✓ Project: {}", project.name);
+    println!("✓ Project: {}", project.name());
 
     // Try to list entities
-    let entities = match client.list_entities(&project.name, false).await {
+    let entities = match project.list_entities() {
         Ok(entities) => entities,
         Err(_) => {
             // If listing fails, continue without entities
@@ -262,14 +187,23 @@ async fn graceful_degradation() -> Result<()> {
 mod tests {
     use super::*;
 
-    #[tokio::test]
-    async fn test_validation_error_handling() -> Result<()> {
-        // This test should handle validation errors gracefully
-        let result = ProjectBuilder::new("Invalid Name")
-            .technology("rust-axum")
-            .build()
-            .await;
+    #[test]
+    fn test_not_found_error_handling() -> Result<()> {
+        // This test should handle not found errors gracefully
+        let workspace = Workspace::new("test-workspace")?;
+        let result = workspace.get_project("non-existent");
 
+        assert!(result.is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn test_conflict_error_handling() -> Result<()> {
+        // This test demonstrates conflict error handling
+        let workspace = Workspace::new("test-workspace")?;
+        workspace.create_project("test-api")?;
+        
+        let result = workspace.create_project("test-api");
         assert!(result.is_err());
         Ok(())
     }
@@ -283,11 +217,7 @@ mod tests {
         loop {
             attempts += 1;
 
-            match ProjectBuilder::new("test-api")
-                .technology("rust-axum")
-                .build()
-                .await
-            {
+            match Workspace::new("test-workspace") {
                 Ok(_) => break,
                 Err(_) if attempts < max_attempts => continue,
                 Err(e) => return Err(e),
@@ -298,18 +228,16 @@ mod tests {
         Ok(())
     }
 
-    #[tokio::test]
-    async fn test_error_downcast() -> Result<()> {
+    #[test]
+    fn test_error_downcast() -> Result<()> {
         // This test demonstrates error downcasting
-        let result = ProjectBuilder::new("Invalid Name")
-            .technology("rust-axum")
-            .build()
-            .await;
+        let workspace = Workspace::new("test-workspace")?;
+        let result = workspace.get_project("non-existent");
 
         match result {
             Err(e) => {
-                if let Some(_error) = e.downcast_ref::<AutoHelperError>() {
-                    // Successfully downcast to AutoHelperError
+                if let Some(_error) = e.downcast_ref::<CoreError>() {
+                    // Successfully downcast to CoreError
                     Ok(())
                 } else {
                     Err(anyhow::anyhow!("Failed to downcast error"))

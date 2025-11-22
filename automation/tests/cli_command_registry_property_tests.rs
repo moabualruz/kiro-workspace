@@ -7,6 +7,7 @@
 ///
 /// **Feature: complete-cli-commands, Property 1: Command List Completeness**
 /// **Validates: Requirements REQ-F6-1-1.1, REQ-F6-1-1.2**
+use std::prelude::v1::*;
 use workspace_tools::cli::{CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType};
 
 /// Property 1: Command List Completeness

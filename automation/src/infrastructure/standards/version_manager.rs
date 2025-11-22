@@ -7,7 +7,7 @@ use std::collections::HashMap;
 
 /// Manages versions of standards and tracks changes
 pub struct VersionManager {
-    /// Map of standard_id -> Vec<StandardVersion>
+    /// Map of standard_id -> Vec of StandardVersion
     versions: HashMap<String, Vec<StandardVersion>>,
     /// Map of project_id -> ProjectStandardBinding
     pinned_versions: HashMap<String, ProjectStandardBinding>,

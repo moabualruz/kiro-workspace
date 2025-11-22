@@ -57,12 +57,10 @@ wst scaffold --name my-api --technology rust-axum
 ### Rust: Create a Project
 
 ```rust
-use autohelper::workspace::ProjectBuilder;
+use workspace_tools::core::workspace::Workspace;
 
-let project = ProjectBuilder::new("my-api")
-    .technology("rust-axum")
-    .build()
-    .await?;
+let workspace = Workspace::new("my-workspace")?;
+let project = workspace.create_project("my-api")?;
 ```
 
 ## Example Categories

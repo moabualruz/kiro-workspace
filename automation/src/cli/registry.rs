@@ -62,7 +62,7 @@ pub struct CommandMetadata {
     pub description: String,
     /// Longer description (optional)
     pub long_description: Option<String>,
-    /// Usage pattern (e.g., "build [OPTIONS] [TARGET]")
+    /// Usage pattern (e.g., "build \\[OPTIONS\\] \\[TARGET\\]")
     pub usage: String,
     /// Examples of how to use this command
     pub examples: Vec<String>,

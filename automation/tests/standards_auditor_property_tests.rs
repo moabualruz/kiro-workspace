@@ -9,9 +9,9 @@
 //! **Validates: Requirements F4-2-3.1, F4-2-3.2**
 
 use chrono::{Duration, Utc};
-use workspace_tools::standards::{
-    AuditLogEntry, CodeLocation, DateRange, EnforcementAction, InMemoryAuditor, StandardViolation,
-    StandardsAuditor, ViolationSeverity,
+use workspace_tools::standards::auditor::{DateRange, InMemoryAuditor, StandardsAuditor};
+use workspace_tools::standards::enforcement_types::{
+    AuditLogEntry, CodeLocation, EnforcementAction, StandardViolation, ViolationSeverity,
 };
 
 // ============================================================================

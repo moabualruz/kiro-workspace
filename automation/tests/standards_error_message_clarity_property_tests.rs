@@ -3,12 +3,9 @@ use workspace_tools::standards::{
     StandardViolation, ViolationSeverity,
 };
 use workspace_tools::standards::enforcement_types::CodeLocation;
-use workspace_tools::standards::violation_reporting::DefaultMultiViolationReporter;
-use workspace_tools::standards::remediation::DefaultRemediationEngine;
-use workspace_tools::standards::violation_formatting::DefaultViolationFormatter;
-use workspace_tools::standards::violation_reporting::MultiViolationReporter;
-use workspace_tools::standards::remediation::RemediationEngine;
-use workspace_tools::standards::violation_formatting::ViolationFormatter;
+use workspace_tools::standards::multi_violation_reporter::MultiViolationReportConfig;
+use workspace_tools::standards::remediation_engine::{DefaultRemediationEngine, RemediationEngine};
+use workspace_tools::standards::formatter::{DefaultViolationFormatter, ViolationFormatter};
 
 // Strategy for generating valid file paths
 fn arb_file_path() -> impl Strategy<Value = String> {

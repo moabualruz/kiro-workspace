@@ -5,10 +5,12 @@
 //!
 //! **Feature: standards-configuration**
 
-use workspace_tools::standards::{
-    ConfigurationParser, DefaultStandardsExportEngine, RuleExample, Severity, StandardCategory,
-    StandardDefinition, StandardExportFormat, StandardProfile, StandardReference,
-    StandardRuleDefinition, StandardsExportEngine,
+use workspace_tools::standards::configuration::{
+    RuleExample, Severity, StandardCategory, StandardDefinition, StandardProfile, StandardReference,
+    StandardRuleDefinition,
+};
+use workspace_tools::standards::export_handler::{
+    DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
 };
 
 /// Property 15: Export Metadata Inclusion

@@ -1,98 +1,67 @@
-// AutoHelper Rust SDK Example: Project Creation
+// Workspace Tools Rust SDK Example: Project Creation
 // This example demonstrates how to create projects using the Rust SDK
 
-use autohelper::workspace::{ProjectBuilder, WorkspaceClient};
+use workspace_tools::core::project::Project;
+use workspace_tools::core::workspace::Workspace;
 use anyhow::Result;
 
 #[tokio::main]
 async fn main() -> Result<()> {
-    // Initialize the workspace client
-    let client = WorkspaceClient::new()?;
+    // Initialize the workspace
+    let workspace = Workspace::new("my-workspace")?;
 
     // Example 1: Create a basic Rust/Axum project
     println!("Example 1: Create a basic Rust/Axum project");
-    let project = ProjectBuilder::new("my-api")
-        .technology("rust-axum")
-        .build()
-        .await?;
+    let project = workspace.create_project("my-api")?;
 
-    println!("✓ Project created: {}", project.name);
-    println!("  Project ID: {}", project.id);
-    println!("  Location: {}", project.location);
-    println!("  Status: {:?}", project.status);
+    println!("✓ Project created: {}", project.name());
+    println!("  Project ID: {}", project.id());
     println!();
 
-    // Example 2: Create a TypeScript/NestJS project with custom location
-    println!("Example 2: Create a TypeScript/NestJS project with custom location");
-    let project = ProjectBuilder::new("web-app")
-        .technology("typescript-nestjs")
-        .location("projects/product-1/")
-        .build()
-        .await?;
+    // Example 2: Create a TypeScript/NestJS project
+    println!("Example 2: Create a TypeScript/NestJS project");
+    let project = workspace.create_project("web-app")?;
 
-    println!("✓ Project created: {}", project.name);
-    println!("  Location: {}", project.location);
+    println!("✓ Project created: {}", project.name());
     println!();
 
-    // Example 3: Create a project without installing dependencies
-    println!("Example 3: Create a project without installing dependencies");
-    let project = ProjectBuilder::new("my-project")
-        .technology("python-fastapi")
-        .skip_deps(true)
-        .build()
-        .await?;
+    // Example 3: Create a Python/FastAPI project
+    println!("Example 3: Create a Python/FastAPI project");
+    let project = workspace.create_project("backend")?;
 
-    println!("✓ Project created: {}", project.name);
-    println!("  Dependencies skipped: true");
+    println!("✓ Project created: {}", project.name());
     println!();
 
-    // Example 4: Create a project and skip initial tests
-    println!("Example 4: Create a project and skip initial tests");
-    let project = ProjectBuilder::new("my-project")
-        .technology("go-gin")
-        .skip_tests(true)
-        .build()
-        .await?;
+    // Example 4: Create a Go/Gin project
+    println!("Example 4: Create a Go/Gin project");
+    let project = workspace.create_project("api-service")?;
 
-    println!("✓ Project created: {}", project.name);
-    println!("  Tests skipped: true");
+    println!("✓ Project created: {}", project.name());
     println!();
 
-    // Example 5: Create a project with all options
-    println!("Example 5: Create a project with all options");
-    let project = ProjectBuilder::new("enterprise-api")
-        .technology("kotlin-spring-boot")
-        .location("projects/enterprise/")
-        .skip_deps(true)
-        .skip_tests(true)
-        .build()
-        .await?;
+    // Example 5: Create a Kotlin/Spring Boot project
+    println!("Example 5: Create a Kotlin/Spring Boot project");
+    let project = workspace.create_project("enterprise-api")?;
 
-    println!("✓ Project created: {}", project.name);
-    println!("  Location: {}", project.location);
-    println!("  Dependencies skipped: true");
-    println!("  Tests skipped: true");
+    println!("✓ Project created: {}", project.name());
     println!();
 
     // Example 6: List all projects
     println!("Example 6: List all projects");
-    let projects = client.list_projects(None).await?;
+    let projects = workspace.list_projects()?;
 
     println!("Projects in workspace:");
     for project in projects {
-        println!("  - {} ({})", project.name, project.technology);
+        println!("  - {}", project.name());
     }
     println!();
 
     // Example 7: Get project details
     println!("Example 7: Get project details");
-    let project = client.get_project("my-api").await?;
+    let project = workspace.get_project("my-api")?;
 
-    println!("Project: {}", project.name);
-    println!("  Technology: {}", project.technology);
-    println!("  Location: {}", project.location);
-    println!("  Status: {:?}", project.status);
-    println!("  Entities: {:?}", project.entities);
+    println!("Project: {}", project.name());
+    println!("  Project ID: {}", project.id());
     println!();
 
     Ok(())
@@ -101,17 +70,13 @@ async fn main() -> Result<()> {
 // Additional helper functions for error handling
 
 /// Create a project with error handling
-async fn create_project_with_error_handling(
+fn create_project_with_error_handling(
+    workspace: &Workspace,
     name: &str,
-    technology: &str,
 ) -> Result<()> {
-    match ProjectBuilder::new(name)
-        .technology(technology)
-        .build()
-        .await
-    {
+    match workspace.create_project(name) {
         Ok(project) => {
-            println!("✓ Project created: {}", project.name);
+            println!("✓ Project created: {}", project.name());
             Ok(())
         }
         Err(e) => {
@@ -122,21 +87,13 @@ async fn create_project_with_error_handling(
 }
 
 /// Create multiple projects
-async fn create_multiple_projects() -> Result<()> {
-    let projects = vec![
-        ("my-api", "rust-axum"),
-        ("web-app", "typescript-nestjs"),
-        ("backend", "python-fastapi"),
-    ];
+fn create_multiple_projects(workspace: &Workspace) -> Result<()> {
+    let projects = vec!["my-api", "web-app", "backend"];
 
-    for (name, technology) in projects {
-        match ProjectBuilder::new(name)
-            .technology(technology)
-            .build()
-            .await
-        {
+    for name in projects {
+        match workspace.create_project(name) {
             Ok(project) => {
-                println!("✓ Project created: {}", project.name);
+                println!("✓ Project created: {}", project.name());
             }
             Err(e) => {
                 eprintln!("✗ Failed to create project {}: {}", name, e);
@@ -151,30 +108,33 @@ async fn create_multiple_projects() -> Result<()> {
 mod tests {
     use super::*;
 
-    #[tokio::test]
-    async fn test_create_project() -> Result<()> {
-        let project = ProjectBuilder::new("test-api")
-            .technology("rust-axum")
-            .build()
-            .await?;
+    #[test]
+    fn test_create_project() -> Result<()> {
+        let workspace = Workspace::new("test-workspace")?;
+        let project = workspace.create_project("test-api")?;
 
-        assert_eq!(project.name, "test-api");
-        assert_eq!(project.technology, "rust-axum");
+        assert_eq!(project.name(), "test-api");
         Ok(())
     }
 
-    #[tokio::test]
-    async fn test_create_project_with_options() -> Result<()> {
-        let project = ProjectBuilder::new("test-project")
-            .technology("python-fastapi")
-            .skip_deps(true)
-            .skip_tests(true)
-            .build()
-            .await?;
+    #[test]
+    fn test_create_multiple_projects() -> Result<()> {
+        let workspace = Workspace::new("test-workspace")?;
+        let project1 = workspace.create_project("test-project-1")?;
+        let project2 = workspace.create_project("test-project-2")?;
 
-        assert_eq!(project.name, "test-project");
-        assert_eq!(project.skip_deps, true);
-        assert_eq!(project.skip_tests, true);
+        assert_eq!(project1.name(), "test-project-1");
+        assert_eq!(project2.name(), "test-project-2");
+        Ok(())
+    }
+
+    #[test]
+    fn test_list_projects() -> Result<()> {
+        let workspace = Workspace::new("test-workspace")?;
+        workspace.create_project("test-api")?;
+        
+        let projects = workspace.list_projects()?;
+        assert!(projects.len() > 0);
         Ok(())
     }
 }

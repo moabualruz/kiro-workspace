@@ -36,9 +36,6 @@ pub mod upgrade_validation;
 pub mod versioning;
 pub mod workspace_versioning;
 
-#[cfg(test)]
-pub mod backup_recovery_integration_tests;
-
 pub use error::MetadataResult;
 
 /// Re-export commonly used types

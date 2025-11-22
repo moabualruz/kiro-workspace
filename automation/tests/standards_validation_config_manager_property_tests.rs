@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use workspace_tools::standards::{
+use workspace_tools::standards::validation_config_manager::{
     LanguageStandards, SeverityLevel, StandardRule, StandardsConfig, StandardsConfigurationManager,
 };
 
