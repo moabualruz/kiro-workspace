@@ -12,9 +12,8 @@
 use workspace_tools::learning::pattern_extraction::traits::{
     CodeStylePatternExtractor, FormattingMetrics,
 };
-use workspace_tools::learning::pattern_extraction::{
-    DefaultCodeStylePatternExtractor, StylePatternType,
-};
+use workspace_tools::learning::pattern_extraction::extractors::style_extractor::DefaultCodeStylePatternExtractor;
+use workspace_tools::learning::pattern_extraction::models::StylePatternType;
 
 // ============================================================================
 // Indentation Analysis Tests

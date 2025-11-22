@@ -7,7 +7,7 @@
 
 #[cfg(test)]
 mod cli_e2e_shell_completion_tests {
-    use workspace_tools::cli::{CliIntegration, CommandRegistry, CompletionGenerator, Shell};
+    use workspace_tools::cli::{CliIntegration, Shell};
 
     // ============================================================================
     // Test 11.4.1: User enables shell completion

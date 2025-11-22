@@ -7,8 +7,10 @@
 #[cfg(test)]
 mod cli_integration_tests {
     use workspace_tools::cli::{
-        CliErrorType, CliIntegration, CompletionCommandHandler, ErrorCommandHandler,
-        HelpCommandHandler, Shell,
+        CliErrorType, CliIntegration, Shell,
+        completion_command::CompletionCommandHandler,
+        error_command::ErrorCommandHandler,
+        help_command::HelpCommandHandler,
     };
 
     // ============================================================================
@@ -267,7 +269,7 @@ mod cli_integration_tests {
         assert!(help.options.len() > 0);
 
         // Verify distinction between required and optional
-        let required_count = help.options.iter().filter(|o| o.required).count();
+        let _required_count = help.options.iter().filter(|o| o.required).count();
         let optional_count = help.options.iter().filter(|o| !o.required).count();
 
         // At least some options should be optional

@@ -14,11 +14,15 @@
 use chrono::Utc;
 use uuid::Uuid;
 use workspace_tools::learning::improvement_proposals::{
-    ApprovalDecision, ApprovalWorkflow, AuditEventType, AuditLogger, DefaultApprovalWorkflow,
-    DefaultAuditLogger, DefaultImprovementApplicator, DefaultPatternAnalyzer, DefaultStatusManager,
+    ApprovalDecision, ApprovalWorkflow, AuditEventType, AuditLogger,
     ImprovementApplicator, ImprovementProposal, PatternAnalyzer, ProposalStatus, ResourceType,
-    StatusManager,
 };
+use workspace_tools::learning::improvement_proposals::approval_workflow::DefaultApprovalWorkflow;
+use workspace_tools::learning::improvement_proposals::audit_logging::DefaultAuditLogger;
+use workspace_tools::learning::improvement_proposals::improvement_applicator::DefaultImprovementApplicator;
+use workspace_tools::learning::improvement_proposals::pattern_analysis::DefaultPatternAnalyzer;
+use workspace_tools::learning::improvement_proposals::status_manager::DefaultStatusManager;
+use workspace_tools::learning::improvement_proposals::status_manager::StatusManager;
 
 // ============================================================================
 // Integration Test 1: Complete Workflow from Pattern Analysis to Application

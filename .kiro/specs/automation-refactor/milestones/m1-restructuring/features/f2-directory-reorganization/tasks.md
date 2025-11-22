@@ -85,10 +85,6 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
 
 - [x] 10. Fix Test Compilation Errors
 
-
-
-
-
   - Fix missing imports in `tests/graphql_generator_test.rs`
   - Fix missing imports in other test files with compilation errors
   - Ensure all test types are properly imported from the crate
@@ -96,10 +92,6 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
   - _Requirements: F2-1, F2-2, F2-3_
 
 - [x] 11. Final Validation and Build Verification
-
-
-
-
 
   - Fix any remaining compiler warnings (unused imports, etc.)
   - Run `cargo build --release` to verify full compilation

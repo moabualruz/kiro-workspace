@@ -21,7 +21,7 @@ pub mod fs_snapshot;
 // Re-export commonly used items
 
 #[cfg(any(test, feature = "testing"))]
-pub use snapshot::*;
+// pub use snapshot::*;
 
 #[cfg(any(test, feature = "testing"))]
-pub use fs_snapshot::{FileContent, FileMetadata, FileSystemSnapshot, SnapshotEntry};
+pub use fs_snapshot::FileSystemSnapshot;

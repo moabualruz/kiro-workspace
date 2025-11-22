@@ -7,9 +7,12 @@
 //! - Error and warning handling
 
 use workspace_tools::workflow::{
-    Location, PhaseHandler, Severity, ValidationCategory, ValidationMetrics,
-    ValidationPhaseHandler, ValidationPhaseIssue, ValidationPhaseResult, WorkflowPhase,
+    Location, PhaseHandler, Severity, ValidationCategory, WorkflowPhase,
 };
+use workspace_tools::workflow::validation_phase::ValidationMetrics;
+use workspace_tools::workflow::validation_phase::ValidationPhaseHandler;
+use workspace_tools::workflow::validation_phase::ValidationPhaseResult;
+use workspace_tools::generation::standards_validation_metrics::ValidationMetrics as GenValidationMetrics;
 
 #[test]
 fn test_validation_phase_handler_creation() {

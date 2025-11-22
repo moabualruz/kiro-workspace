@@ -112,7 +112,7 @@ impl Entity for MockEntity {
 
 #[test]
 fn test_migration_generator_creation() {
-    let generator = MigrationGenerator::new();
+    let _generator = MigrationGenerator::new();
 
     // Generator should be created successfully
     assert!(true);

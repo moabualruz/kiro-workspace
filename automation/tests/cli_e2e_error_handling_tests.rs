@@ -7,8 +7,8 @@
 
 #[cfg(test)]
 mod cli_e2e_error_handling_tests {
-    use workspace_tools::cli::error::{CliError, CliErrorType};
-    use workspace_tools::cli::{CliIntegration, ErrorFormatter};
+    use workspace_tools::cli::error::CliErrorType;
+    use workspace_tools::cli::CliIntegration;
 
     // ============================================================================
     // Test 11.3.1: User provides invalid input
@@ -26,12 +26,12 @@ mod cli_e2e_error_handling_tests {
     #[test]
     fn test_system_detects_invalid_input() {
         // Test case 1: Unknown command
-        let unknown_cmd = "unknown-command";
+        let _unknown_cmd = "unknown-command";
         let is_valid = false; // Simulate validation
         assert!(!is_valid);
 
         // Test case 2: Invalid option
-        let invalid_option = "--invalid-flag";
+        let _invalid_option = "--invalid-flag";
         let is_valid = false;
         assert!(!is_valid);
 
@@ -404,7 +404,7 @@ mod cli_e2e_error_handling_tests {
     /// **Validates: Requirements REQ-F6-1-3, REQ-F6-2-2**
     #[test]
     fn test_complete_error_handling_workflow() {
-        let integration = CliIntegration::new();
+        let _integration = CliIntegration::new();
 
         // Phase 1: User provides invalid input
         let invalid_input = "ab"; // Too short
@@ -514,7 +514,7 @@ mod cli_e2e_error_handling_tests {
     #[test]
     fn test_error_recovery_in_workflows() {
         // Simulate workflow with error recovery
-        let mut workflow_state = "initial";
+        let mut _workflow_state = "initial";
 
         // Step 1: User provides invalid input
         let invalid_input = "ab";

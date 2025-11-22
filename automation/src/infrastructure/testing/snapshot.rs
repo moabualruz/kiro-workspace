@@ -4,7 +4,7 @@
 
 // Re-export insta macros and types (only available in test or with testing feature)
 #[cfg(any(test, feature = "testing"))]
-pub use insta::{assert_snapshot, Settings};
+pub use insta::Settings;
 
 // Provide stub types when insta is not available
 #[cfg(not(any(test, feature = "testing")))]

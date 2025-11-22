@@ -1,9 +1,14 @@
 use proptest::prelude::*;
 use workspace_tools::standards::{
-    CodeLocation, DefaultMultiViolationReporter, DefaultRemediationEngine,
-    DefaultViolationFormatter, MultiViolationReporter, RemediationEngine, StandardViolation,
-    ViolationFormatter, ViolationSeverity,
+    StandardViolation, ViolationSeverity,
 };
+use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::violation_reporting::DefaultMultiViolationReporter;
+use workspace_tools::standards::remediation::DefaultRemediationEngine;
+use workspace_tools::standards::violation_formatting::DefaultViolationFormatter;
+use workspace_tools::standards::violation_reporting::MultiViolationReporter;
+use workspace_tools::standards::remediation::RemediationEngine;
+use workspace_tools::standards::violation_formatting::ViolationFormatter;
 
 // Strategy for generating valid file paths
 fn arb_file_path() -> impl Strategy<Value = String> {

@@ -1,7 +1,9 @@
 use workspace_tools::standards::{
-    AuditEventType, AuditLogEntry, CodeLocation, EnforcementAction, EnforcementConfig,
-    EnforcementPolicy, EnforcementResult, StandardViolation, ValidationResult, ViolationSeverity,
+    AuditEventType, AuditLogEntry, EnforcementAction, EnforcementResult, StandardViolation, ValidationResult, ViolationSeverity,
 };
+use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::enforcement_config::EnforcementConfig;
+use workspace_tools::standards::enforcement_config::EnforcementPolicy;
 
 #[test]
 fn test_violation_severity_creation() {

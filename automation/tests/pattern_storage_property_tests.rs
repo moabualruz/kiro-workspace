@@ -4,9 +4,11 @@
 //! **Validates: Requirements F3-1-5.2**
 
 use chrono::Utc;
-use workspace_tools::learning::pattern_extraction::{
-    CodeLocation, ExtractedPattern, InMemoryPatternStorage, PatternStorage, PatternType,
-};
+use workspace_tools::learning::pattern_extraction::models::CodeLocation;
+use workspace_tools::learning::pattern_extraction::models::ExtractedPattern;
+use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
+use workspace_tools::learning::pattern_extraction::traits::PatternStorage;
+use workspace_tools::learning::PatternType;
 
 #[tokio::test]
 async fn test_pattern_storage_basic_operations() {

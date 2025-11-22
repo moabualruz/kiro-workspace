@@ -6,9 +6,9 @@
 //! - AST generation
 //! - Error handling for invalid code
 
-use workspace_tools::learning::pattern_extraction::parsers::{
-    GenericCodeParser, ParsingErrorHandler, RecoveryStrategy,
-};
+use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
+use workspace_tools::learning::pattern_extraction::parsers::error_handler::ParsingErrorHandler;
+use workspace_tools::learning::pattern_extraction::parsers::error_handler::RecoveryStrategy;
 use workspace_tools::learning::pattern_extraction::traits::CodeParser;
 
 // ============================================================================

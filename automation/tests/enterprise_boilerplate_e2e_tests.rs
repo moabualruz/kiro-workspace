@@ -560,7 +560,7 @@ mod enterprise_boilerplate_e2e_tests {
         }
 
         // Verify documentation content
-        for (path, expected_content) in &docs {
+        for (path, _expected_content) in &docs {
             let full_path = project_dir.join(path);
             if full_path.exists() {
                 let content =

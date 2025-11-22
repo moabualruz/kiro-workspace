@@ -1,11 +1,15 @@
-use chrono::Utc;
+// use chrono::Utc;
 use proptest::prelude::*;
 use std::collections::HashMap;
 use workspace_tools::standards::{
-    AuditEventType, AuditLogEntry, CodeLocation, ComplianceExportFormat, ComplianceReport,
-    ComplianceReporter, DefaultComplianceReporter, EnforcementAction, ProjectCompliance,
+    AuditEventType, AuditLogEntry, ComplianceExportFormat, EnforcementAction,
     StandardViolation, ViolationSeverity,
 };
+use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::compliance::ComplianceReporter;
+use workspace_tools::standards::compliance::DefaultComplianceReporter;
+use workspace_tools::standards::compliance::ProjectCompliance;
+use workspace_tools::standards::ComplianceReport;
 
 // Strategy for generating valid project IDs
 fn project_id_strategy() -> impl Strategy<Value = String> {

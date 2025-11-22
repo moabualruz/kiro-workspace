@@ -1,10 +1,14 @@
 use serde_json::json;
 use std::fs;
 use tempfile::TempDir;
-use workspace_tools::workflow::{
-    context::WorkflowContext as ContextWorkflowContext, ContextApplier, ContextLoader, ContextType,
-    ContextValidator, DefaultContextApplier, DefaultContextValidator, FileSystemContextLoader,
-};
+use workspace_tools::workflow::context::WorkflowContext as ContextWorkflowContext;
+use workspace_tools::workflow::context::ContextApplier;
+use workspace_tools::workflow::context::ContextLoader;
+use workspace_tools::workflow::context::ContextType;
+use workspace_tools::workflow::context::ContextValidator;
+use workspace_tools::workflow::context_applier::DefaultContextApplier;
+use workspace_tools::workflow::context_validator::DefaultContextValidator;
+use workspace_tools::workflow::context_loader::FileSystemContextLoader;
 
 /// Test context loading from filesystem
 #[test]
@@ -281,7 +285,7 @@ fn test_context_constraint_application() {
 
     // Verify
     assert!(!constraints.is_empty());
-    assert!(constraints.iter().any(|c| c.contains("performance")));
+    assert!(constraints.iter().any(|c: &String| c.contains("performance")));
 }
 
 /// Test context workflow integration
