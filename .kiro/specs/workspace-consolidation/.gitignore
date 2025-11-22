@@ -1,0 +1,20 @@
+# Test output and logs
+*.log
+test-results/
+test-output/
+
+# Temporary files
+*.tmp
+*.temp
+.tmp/
+
+# OS-specific files
+.DS_Store
+Thumbs.db
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

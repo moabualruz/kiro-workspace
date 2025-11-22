@@ -1,0 +1,12 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 4fe4c6e637c955a54e0ce472d96668b8b351b68b0b8def40981e7d80b4434a88 # shrinks to summary = ConsolidationSummary { total_files_scanned: 1, files_migrated: 1, folders_deleted: 1, standards_created: 1, conflicts_resolved: 0 }
+cc 86a853cb3e596d6b168fea8afc1a26a3ca38857d35faf159373f6bfc7a54ece0 # shrinks to data = CoverageData { gaps: [], gap_count: 1, fully_represented_standards: 0 }
+cc c06f42f6e3fbb7680da50318d004a23c0307d7cf5b2483205283ab2da803d4b3 # shrinks to data = ContradictionData { contradictions: [], contradiction_count: 1 }
+cc 977602328f06c1cf6d27a939ce783af02e41d822c581d99d9ff9e65629122354 # shrinks to data = LinkValidationData { broken_links: [], broken_link_count: 1, valid_links_count: 0 }
+cc 6c044d7b5f77ae1b42c9a2c9fe8056cc4eebcb212a562af770603f3353ab674f # shrinks to data = LinkValidationData { broken_links: [], broken_link_count: 1, valid_links_count: 0 }
+cc f8099830d91a2727b680529899cb38141a47cea5ee4db2d08ace691463467d4b # shrinks to summary = ConsolidationSummary { total_files_scanned: 1, files_migrated: 1, folders_deleted: 1, standards_created: 1, conflicts_resolved: 0 }, migrated = [], deleted = [], standards = []
