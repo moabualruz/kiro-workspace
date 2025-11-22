@@ -6,22 +6,11 @@
     dead_code
 )]
 
-mod build;
 mod cli;
 mod commands;
 mod core;
-mod generation;
-mod governance;
-mod learning;
-mod llm_integration;
-mod metadata;
-mod mcp;
-mod migration;
-mod standards;
-mod storage;
-mod telemetry;
+mod infrastructure;
 mod utils;
-mod workflow;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};
@@ -604,7 +593,7 @@ async fn main() -> Result<()> {
     }
 
     // Record command usage for migration tracking
-    let _ = migration::record_command_usage(command_name.is_legacy()).await;
+    let _ = infrastructure::migration::record_command_usage(command_name.is_legacy()).await;
 
     let cli = Cli::parse();
 
@@ -661,7 +650,7 @@ async fn main() -> Result<()> {
             }
         }
 
-        Commands::Mcp { port, host } => mcp::server::run(host, port).await,
+        Commands::Mcp { port, host } => infrastructure::mcp::server::run(host, port).await,
 
         Commands::Build {
             report,

@@ -5,7 +5,7 @@
 
 use super::error::{CoreError, CoreResult};
 use super::workspace::{WorkspaceIdentity, WorkspaceType};
-use crate::storage::FileSystem;
+use crate::infrastructure::storage::FileSystem;
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 

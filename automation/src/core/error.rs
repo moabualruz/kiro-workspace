@@ -97,8 +97,8 @@ impl CoreError {
     }
 }
 
-impl From<crate::storage::StorageError> for CoreError {
-    fn from(err: crate::storage::StorageError) -> Self {
+impl From<crate::infrastructure::storage::StorageError> for CoreError {
+    fn from(err: crate::infrastructure::storage::StorageError) -> Self {
         CoreError::Storage(err.to_string())
     }
 }

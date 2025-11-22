@@ -5,9 +5,9 @@
 /// 64 (CLI Command Specification).
 
 use anyhow::{anyhow, Result};
-use crate::metadata::project_archival_manager::ProjectArchivalManager;
-use crate::metadata::project_archival::{ArchivalReason, ArchivalValidator};
-use crate::metadata::project_lifecycle_manager::ProjectLifecycleManager;
+use crate::infrastructure::metadata::project_archival_manager::ProjectArchivalManager;
+use crate::infrastructure::metadata::project_archival::{ArchivalReason, ArchivalValidator};
+use crate::infrastructure::metadata::project_lifecycle_manager::ProjectLifecycleManager;
 use dialoguer::{Input, Select, Confirm};
 use std::sync::Arc;
 use chrono::Utc;
@@ -318,3 +318,4 @@ impl Default for ArchivalCommandHandler {
         Self::new(archival_manager, lifecycle_manager)
     }
 }
+

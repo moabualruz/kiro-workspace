@@ -22,3 +22,10 @@ pub mod prompt_engine;
 pub mod summary_engine;
 pub mod validation_engine;
 pub mod workflow_registry;
+
+#[cfg(test)]
+pub mod cli_integration_tests;
+#[cfg(test)]
+pub mod orchestrator_tests;
+#[cfg(test)]
+pub mod property_based_tests;

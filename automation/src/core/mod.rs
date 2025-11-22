@@ -12,3 +12,6 @@ pub mod namespace;
 pub mod project;
 pub mod versioning;
 pub mod workspace;
+
+#[cfg(test)]
+pub mod tests;

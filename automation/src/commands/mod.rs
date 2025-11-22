@@ -1,3 +1,22 @@
+//! Command Implementations
+//!
+//! This module contains all CLI command implementations including:
+//! - Boilerplate management commands
+//! - Build and testing commands
+//! - Dataset builder commands
+//! - Document management commands
+//! - Entity management commands
+//! - Code generation commands
+//! - Learning system commands
+//! - Linting commands
+//! - Project management commands
+//! - Scaffolding commands
+//! - Snapshot management commands
+//! - Specification commands
+//! - Standards commands
+//! - Validation commands
+//! - Migration commands
+
 pub mod boilerplate;
 pub mod build;
 pub mod dataset_builder;

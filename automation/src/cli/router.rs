@@ -300,7 +300,7 @@ impl CommandRouter {
     // Disabled: requires workflow module not yet implemented
     /*
     async fn handle_workspace_health_check(&self, categories: Option<String>) -> Result<()> {
-        use crate::workflow::{HealthCheckEngine, HealthStatus};
+        use crate::infrastructure::workflow::{HealthCheckEngine, HealthStatus};
         use std::path::Path;
         use std::collections::HashMap;
 
@@ -1501,3 +1501,4 @@ impl Default for CommandRouter {
         Self::new()
     }
 }
+

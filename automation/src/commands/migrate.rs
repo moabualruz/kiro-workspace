@@ -1,4 +1,4 @@
-use crate::migration::{
+use crate::infrastructure::migration::{
     load_migration_status, save_migration_status, ConfigMigrator, MigrationStatus,
 };
 /// Migration command handler

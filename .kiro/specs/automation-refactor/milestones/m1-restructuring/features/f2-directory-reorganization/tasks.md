@@ -2,7 +2,7 @@
 
 ## Overview
 
-Feature F2 tasks for reorganizing the project directory structure.
+Feature F2 tasks for reorganizing the project directory structure to follow Rust best practices and improve maintainability.
 
 ## Exit Criteria
 
@@ -12,40 +12,107 @@ Feature F2 tasks for reorganizing the project directory structure.
 - [ ] Configuration and resources organized
 - [ ] `cargo build` succeeds
 - [ ] `cargo test --all` passes
+- [ ] No functionality lost
 
 ## Tasks
 
-### F2.1: Plan Directory Structure (5 hours)
+- [x] 1. Research and Plan Directory Structure
 
-- [ ] Analyze current directory structure
-- [ ] Design target structure following Rust conventions
-- [ ] Identify files to move
-- [ ] Plan module reorganization
-- [ ] Document migration plan
 
-### F2.2: Reorganize Source Files (10 hours)
 
-- [ ] Create new directory structure
-- [ ] Move source files to appropriate locations
-- [ ] Update module declarations
-- [ ] Update imports and paths
-- [ ] Verify compilation
 
-### F2.3: Organize Configuration and Resources (5 hours)
 
-- [ ] Create `config/` directory
-- [ ] Move configuration files
-- [ ] Create `resources/` directory
-- [ ] Move resource files
-- [ ] Update file references
+  - Analyze current directory structure and module organization
+  - Review Rust best practices from [architecture-patterns/rust/modular-composition.md](../../../../../../architecture-patterns/rust/modular-composition.md)
+  - Review project structure best practices from [best-practices/project-structures/rust-axum.md](../../../../../../best-practices/project-structures/rust-axum.md)
+  - Document target structure following Rust conventions
+  - Identify configuration files that need organization
+  - Identify resource files that need organization
+  - _Requirements: F2-1, F2-2, F2-3_
 
-### F2.4: Verify and Validate (5 hours)
 
-- [ ] Run `cargo build`
-- [ ] Run `cargo test --all`
-- [ ] Verify no functionality lost
-- [ ] Check import paths
-- [ ] Document final structure
+- [x] 2. Create Directory Infrastructure
+
+
+
+
+  - Create `config/` directory for configuration files
+  - Create `resources/` directory for resource files
+  - Create `benches/` directory for benchmark files
+  - Verify directory structure matches design
+  - _Requirements: F2-3_
+
+- [x] 3. Organize Module Structure
+
+
+
+
+
+  - Review current module organization in `src/`
+  - Ensure modules follow Rust naming conventions (snake_case)
+  - Verify module hierarchy reflects domain structure
+  - Add or update module documentation comments
+  - Ensure public/private boundaries are clear
+  - _Requirements: F2-1_
+
+
+- [x] 4. Organize Source Files
+
+
+
+  - Review file sizes and split large files if needed
+  - Ensure consistent file naming conventions
+  - Verify no circular dependencies exist
+  - Update module declarations in `mod.rs` files
+  - _Requirements: F2-2_
+
+
+
+- [ ] 5. Update Import Paths and Module Declarations
+  - Audit all import statements for correctness
+  - Update relative imports to match new structure
+  - Verify all module paths are correct
+  - Check for any broken imports
+  - _Requirements: F2-2_
+
+- [ ] 6. Organize Configuration Files
+
+  - Identify all configuration files in project root
+  - Move configuration files to `config/` directory
+  - Update file references in code
+  - Update Cargo.toml if needed for config paths
+  - _Requirements: F2-3_
+
+
+- [ ] 7. Organize Resource Files
+  - Identify all resource files (templates, schemas, examples)
+  - Move resource files to `resources/` directory
+  - Update file references in code
+  - Verify resource loading paths are correct
+  - _Requirements: F2-3_
+
+- [ ] 8. Verify Compilation and Tests
+  - Run `cargo build` to verify compilation
+  - Run `cargo test --all` to verify all tests pass
+  - Run `cargo clippy -- -D warnings` to check for warnings
+  - Run `cargo fmt --check` to verify formatting
+  - _Requirements: F2-1, F2-2, F2-3_
+
+- [ ] 9. Document Final Structure
+  - Create or update ARCHITECTURE.md with final structure
+  - Document module organization and purposes
+  - Document configuration file locations
+  - Document resource file locations
+  - Add module-level documentation comments
+  - _Requirements: F2-1, F2-2, F2-3_
+
+- [ ] 10. Final Validation
+  - Verify no functionality has been lost
+  - Check that all imports are correct
+  - Verify directory structure matches design
+  - Confirm all tests pass
+  - Ensure code compiles without warnings
+  - _Requirements: F2-1, F2-2, F2-3_
 
 ## Validation Commands
 

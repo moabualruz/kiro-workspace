@@ -9,7 +9,7 @@ use anyhow::{Context, Result};
 use dialoguer::{Input, MultiSelect, Select};
 use std::path::{Path, PathBuf};
 
-use crate::generation::{
+use crate::infrastructure::generation::{
     EnterpriseBoilerplateDiscovery, BoilerplateMetadata, FeatureConfig,
 };
 use crate::utils::*;

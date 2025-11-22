@@ -1,7 +1,7 @@
 use anyhow::{Context, Result};
 use std::path::PathBuf;
 
-use crate::build::{
+use crate::infrastructure::build::{
     BuildConfig, BuildExecutor, JsonFileStorage, LintConfig, MetricsStorage, ReportGenerator,
     ReproducibleBuild,
 };

@@ -3,11 +3,11 @@
 //! Provides CLI commands for exporting and importing complete workspaces,
 //! including conflict resolution and validation.
 
-use crate::storage::portability::{
+use crate::infrastructure::storage::portability::{
     ExportConfig, ExportManifest, ImportConfig, ImportItems, ImportReport, ImportValidation,
     MergeStrategy, WorkspaceExporter, WorkspaceImporter, WorkspaceMerger,
 };
-use crate::storage::StorageResult;
+use crate::infrastructure::storage::StorageResult;
 use anyhow::Result;
 use std::path::{Path, PathBuf};
 
@@ -176,3 +176,4 @@ pub async fn detect_conflicts(
 
     Ok(())
 }
+
