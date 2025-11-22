@@ -258,18 +258,18 @@ impl ErrorOutput {
 
 impl fmt::Display for ErrorOutput {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        write!(f, "Error: {}\n", self.message)?;
+        writeln!(f, "Error: {}", self.message)?;
 
         if let Some(missing) = &self.missing_options {
             if !missing.is_empty() {
-                write!(f, "\nMissing required options:\n")?;
+                writeln!(f, "\nMissing required options:")?;
                 for option in missing {
-                    write!(f, "  - {}\n", option)?;
+                    writeln!(f, "  - {}", option)?;
                 }
             }
         }
 
-        write!(f, "\nSuggestion: {}\n", self.suggestion)?;
+        writeln!(f, "\nSuggestion: {}", self.suggestion)?;
         write!(f, "\n{}", self.help_reference)?;
 
         Ok(())
@@ -517,8 +517,8 @@ fn levenshtein_distance(s1: &str, s2: &str) -> usize {
 
     let mut matrix = vec![vec![0; len2 + 1]; len1 + 1];
 
-    for i in 0..=len1 {
-        matrix[i][0] = i;
+    for (i, row) in matrix.iter_mut().enumerate().take(len1 + 1) {
+        row[0] = i;
     }
     for j in 0..=len2 {
         matrix[0][j] = j;

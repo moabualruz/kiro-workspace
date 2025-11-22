@@ -1,6 +1,9 @@
 //! Tests for GraphQL generator
 
-use workspace_tools::prelude::*;
+use workspace_tools::generation::graphql_generator::{
+    GeneratedGraphQLSchema, GraphQLOperation, GraphQLQualityGateChecks, GraphQLSchemaConfig,
+    GraphQLSchemaType, GraphQLSchemaValidator,
+};
 
 #[test]
 fn test_graphql_operation_names() {

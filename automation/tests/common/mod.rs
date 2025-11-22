@@ -3,13 +3,10 @@
 //! This module provides shared test infrastructure used across all test files.
 
 use assert_cmd::Command;
-use insta::assert_snapshot;
 use std::fs;
 use std::path::PathBuf;
-use std::process::Command as ProcessCommand;
 use tempfile::TempDir;
 use workspace_tools::testing::normalization::Normalizer;
-use workspace_tools::testing::FileSystemSnapshot;
 
 /// Test workspace helper for end-to-end tests
 ///
@@ -184,78 +181,6 @@ impl E2ETestWorkspace {
             .expect("Failed to capture workspace snapshot")
     }
 
-    /// Assert workspace structure matches a snapshot
-    ///
-    /// Captures the complete workspace directory structure, applies normalization
-    /// to remove volatile data (paths, timestamps, UUIDs), and asserts it matches
-    /// the approved snapshot.
-    ///
-    /// # Arguments
-    ///
-    /// * `name` - Snapshot name identifier
-    ///
-    /// # Panics
-    ///
-    /// Panics if the workspace cannot be read or if the snapshot doesn't match
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// # use common::E2ETestWorkspace;
-    /// let workspace = E2ETestWorkspace::new();
-    /// workspace.init();
-    /// workspace.assert_workspace_snapshot("generated_project_structure");
-    /// ```
-    pub fn assert_workspace_snapshot(&self, name: &str) {
-        let snapshot = self.capture_snapshot();
-        let mut snapshot_str = snapshot.to_snapshot_string();
-
-        // Apply normalization to remove volatile data from paths and file contents
-        let normalizer = Normalizer::new();
-        snapshot_str = normalizer.normalize(&snapshot_str);
-
-        // Assert snapshot matches approved baseline
-        assert_snapshot!(name, snapshot_str);
-    }
-
-    /// Assert workspace structure matches a snapshot with custom normalization
-    ///
-    /// Captures the complete workspace directory structure, applies custom
-    /// normalization rules, and asserts it matches the approved snapshot.
-    ///
-    /// # Arguments
-    ///
-    /// * `name` - Snapshot name identifier
-    /// * `normalizer` - Custom normalizer with additional rules
-    ///
-    /// # Panics
-    ///
-    /// Panics if the workspace cannot be read or if the snapshot doesn't match
-    ///
-    /// # Example
-    ///
-    /// ```no_run
-    /// # use common::E2ETestWorkspace;
-    /// # use workspace_tools::testing::Normalizer;
-    /// let workspace = E2ETestWorkspace::new();
-    /// workspace.init();
-    ///
-    /// let mut normalizer = Normalizer::new();
-    /// normalizer.add_rule(r"version:\s*\d+\.\d+\.\d+", "version: [version]", "Version numbers")
-    ///     .expect("Valid regex");
-    ///
-    /// workspace.assert_workspace_snapshot_with_normalizer("generated_project", &normalizer);
-    /// ```
-    pub fn assert_workspace_snapshot_with_normalizer(&self, name: &str, normalizer: &Normalizer) {
-        let snapshot = self.capture_snapshot();
-        let mut snapshot_str = snapshot.to_snapshot_string();
-
-        // Apply custom normalization
-        snapshot_str = normalizer.normalize(&snapshot_str);
-
-        // Assert snapshot matches approved baseline
-        assert_snapshot!(name, snapshot_str);
-    }
 }
 
 /// Output from a CLI command execution

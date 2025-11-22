@@ -3,7 +3,10 @@
 //! Tests cover migration generation, validation, ordering, and rollback functionality.
 
 use workspace_tools::core::entity::{Entity, EntityField, FieldType};
-use workspace_tools::prelude::*;
+use workspace_tools::generation::migration_generator::{
+    DatabaseDialect, MigrationConfig, MigrationGenerator, MigrationOperation, MigrationQualityGateChecks,
+    MigrationValidator,
+};
 
 /// Mock entity for testing
 struct MockEntity {

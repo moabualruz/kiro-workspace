@@ -57,7 +57,7 @@ impl DefaultProgressEngine {
         output.push_str(&format!("\n[{}/{}] {}% - ", completed, total, percentage));
 
         if let Some(ref step) = self.progress.current_step {
-            output.push_str(&format!("{}", step));
+            output.push_str(&step.to_string());
         }
 
         if let Some(ref status) = self.progress.current_step_status {

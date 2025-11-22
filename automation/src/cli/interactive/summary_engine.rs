@@ -139,7 +139,7 @@ impl SummaryFormatter {
     pub fn format_summary(summary: &WorkflowSummary) -> String {
         let mut output = String::new();
 
-        output.push_str("\n");
+        output.push('\n');
         output.push_str("=== Workflow Summary ===\n");
         output.push_str(&format!("Workflow: {}\n", summary.workflow_name));
         output.push_str(&format!("Status: {}\n", summary.overall_status.name()));
@@ -176,7 +176,7 @@ impl SummaryFormatter {
             }
         }
 
-        output.push_str("\n");
+        output.push('\n');
 
         output
     }

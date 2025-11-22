@@ -26,6 +26,7 @@ pub mod infrastructure;
 pub mod utils;
 
 // Re-export infrastructure modules for easier access in tests
+pub use infrastructure::build;
 pub use infrastructure::generation;
 pub use infrastructure::governance;
 pub use infrastructure::learning;

@@ -147,7 +147,7 @@ impl WorkflowDefinitionLoader {
         // Validate the definition
         definition
             .validate()
-            .map_err(|e| LoaderError::ValidationFailed(e))?;
+            .map_err(LoaderError::ValidationFailed)?;
 
         Ok(definition)
     }
@@ -305,7 +305,7 @@ impl WorkflowDefinitionLoader {
         let timeout = obj
             .get("timeout_secs")
             .and_then(|v| v.as_u64())
-            .map(|secs| Duration::from_secs(secs));
+            .map(Duration::from_secs);
 
         Ok(WorkflowStep {
             name,

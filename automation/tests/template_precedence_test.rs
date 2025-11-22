@@ -1,4 +1,7 @@
-use workspace_tools::generation::prelude::*;
+use workspace_tools::generation::precedence::{
+    OverrideMarker, PrioritizedTemplate, TemplatePrecedenceEngine, TemplatePriority,
+};
+use workspace_tools::generation::{Template, TemplateContext};
 
 #[test]
 fn test_precedence_engine_register_and_select() {

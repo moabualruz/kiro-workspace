@@ -7,7 +7,8 @@
 
 #[cfg(test)]
 mod cli_e2e_error_handling_tests {
-    use workspace_tools::cli::{CliError, CliErrorType, CliIntegration, ErrorFormatter};
+    use workspace_tools::cli::error::{CliError, CliErrorType};
+    use workspace_tools::cli::{CliIntegration, ErrorFormatter};
 
     // ============================================================================
     // Test 11.3.1: User provides invalid input

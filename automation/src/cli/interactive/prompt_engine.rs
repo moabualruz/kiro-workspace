@@ -70,7 +70,7 @@ impl PromptRenderer {
             if let Some(ref default) = prompt.default_value {
                 output.push_str(&format!(", default: {})", default));
             } else {
-                output.push_str(")");
+                output.push(')');
             }
             output.push('\n');
         }
