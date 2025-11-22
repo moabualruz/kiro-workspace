@@ -68,12 +68,19 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
 
 
 
-- [ ] 5. Update Import Paths and Module Declarations
+
+- [x] 5. Update Import Paths and Module Declarations
+
+
   - Audit all import statements for correctness
   - Update relative imports to match new structure
   - Verify all module paths are correct
   - Check for any broken imports
   - _Requirements: F2-2_
+- [x] 6. Organize Configuration Files
+
+
+
 
 - [ ] 6. Organize Configuration Files
 
@@ -84,7 +91,11 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
   - _Requirements: F2-3_
 
 
-- [ ] 7. Organize Resource Files
+
+- [x] 7. Organize Resource Files
+
+
+
   - Identify all resource files (templates, schemas, examples)
   - Move resource files to `resources/` directory
   - Update file references in code

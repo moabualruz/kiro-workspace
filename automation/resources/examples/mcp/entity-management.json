@@ -1,0 +1,259 @@
+{
+  "examples": [
+    {
+      "title": "Example 1: Add a basic entity",
+      "description": "Add a simple entity with basic fields",
+      "request": {
+        "tool": "add_entity",
+        "input": {
+          "project": "my-api",
+          "name": "User",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "required": true,
+              "unique": true
+            },
+            {
+              "name": "email",
+              "type": "string",
+              "required": true,
+              "unique": true
+            },
+            {
+              "name": "name",
+              "type": "string",
+              "required": true
+            }
+          ]
+        }
+      },
+      "response": {
+        "entity_id": "ent-789ghi",
+        "name": "User",
+        "project": "my-api",
+        "status": "ready",
+        "generated_artifacts": [
+          "src/entities/user.entity.ts",
+          "src/services/user.service.ts",
+          "src/controllers/user.controller.ts",
+          "migrations/2024_01_15_create_users_table.sql"
+        ],
+        "message": "Entity created and code generated successfully"
+      }
+    },
+    {
+      "title": "Example 2: Add an entity with relationships",
+      "description": "Add an entity with one-to-many relationships",
+      "request": {
+        "tool": "add_entity",
+        "input": {
+          "project": "my-api",
+          "name": "Order",
+          "fields": [
+            {
+              "name": "id",
+              "type": "uuid",
+              "required": true,
+              "unique": true
+            },
+            {
+              "name": "user_id",
+              "type": "uuid",
+              "required": true
+            },
+            {
+              "name": "total",
+              "type": "decimal",
+              "required": true
+            },
+            {
+              "name": "created_at",
+              "type": "timestamp"
+            }
+          ],
+          "relationships": [
+            {
+              "type": "belongs_to",
+              "target_entity": "User"
+            }
+          ]
+        }
+      },
+      "response": {
+        "entity_id": "ent-012jkl",
+        "name": "Order",
+        "project": "my-api",
+        "status": "ready",
+        "generated_artifacts": [
+          "src/entities/order.entity.ts",
+          "src/services/order.service.ts",
+          "src/controllers/order.controller.ts",
+          "migrations/2024_01_15_create_orders_table.sql"
+        ],
+        "message": "Entity created and code generated successfully"
+      }
+    },
+    {
+      "title": "Example 3: List entities in a project",
+      "description": "Get a list of all entities in a project",
+      "request": {
+        "tool": "list_entities",
+        "input": {
+          "project": "my-api",
+          "detailed": false
+        }
+      },
+      "response": {
+        "entities": [
+          {
+            "entity_id": "ent-789ghi",
+            "name": "User",
+            "field_count": 5,
+            "relationship_count": 2
+          },
+          {
+            "entity_id": "ent-012jkl",
+            "name": "Order",
+            "field_count": 4,
+            "relationship_count": 1
+          }
+        ],
+        "total": 2
+      }
+    },
+    {
+      "title": "Example 4: Get entity details",
+      "description": "Get detailed information about a specific entity",
+      "request": {
+        "tool": "get_entity",
+        "input": {
+          "project": "my-api",
+          "entity": "User"
+        }
+      },
+      "response": {
+        "entity_id": "ent-789ghi",
+        "name": "User",
+        "fields": [
+          {
+            "name": "id",
+            "type": "uuid",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "email",
+            "type": "string",
+            "required": true,
+            "unique": true
+          },
+          {
+            "name": "name",
+            "type": "string",
+            "required": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp"
+          }
+        ],
+        "relationships": [
+          {
+            "type": "has_many",
+            "target_entity": "Order"
+          }
+        ],
+        "generated_artifacts": [
+          "src/entities/user.entity.ts",
+          "src/services/user.service.ts",
+          "src/controllers/user.controller.ts"
+        ]
+      }
+    },
+    {
+      "title": "Example 5: Remove an entity",
+      "description": "Remove an entity from a project",
+      "request": {
+        "tool": "remove_entity",
+        "input": {
+          "project": "my-api",
+          "entity": "User",
+          "force": true
+        }
+      },
+      "response": {
+        "status": "removed",
+        "message": "Entity removed successfully",
+        "removed_artifacts": [
+          "src/entities/user.entity.ts",
+          "src/services/user.service.ts",
+          "src/controllers/user.controller.ts",
+          "migrations/2024_01_15_create_users_table.sql"
+        ]
+      }
+    },
+    {
+      "title": "Error Example: Entity already exists",
+      "description": "Attempt to add an entity that already exists",
+      "request": {
+        "tool": "add_entity",
+        "input": {
+          "project": "my-api",
+          "name": "User"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "ENTITY_ALREADY_EXISTS",
+          "message": "Entity 'User' already exists in project 'my-api'",
+          "details": "An entity with name 'User' already exists in project 'my-api'",
+          "suggestion": "Use a different entity name or delete the existing entity"
+        }
+      }
+    },
+    {
+      "title": "Error Example: Invalid entity name",
+      "description": "Attempt to add an entity with invalid name",
+      "request": {
+        "tool": "add_entity",
+        "input": {
+          "project": "my-api",
+          "name": "user"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "INVALID_ENTITY_NAME",
+          "message": "Entity name must be PascalCase",
+          "details": "Entity names must match pattern: ^[A-Z][a-zA-Z0-9]*$",
+          "suggestion": "Try using 'User' instead of 'user'"
+        }
+      }
+    },
+    {
+      "title": "Error Example: Project not found",
+      "description": "Attempt to add an entity to a non-existent project",
+      "request": {
+        "tool": "add_entity",
+        "input": {
+          "project": "non-existent",
+          "name": "User"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "PROJECT_NOT_FOUND",
+          "message": "Project 'non-existent' not found",
+          "details": "No project with name 'non-existent' exists in the workspace",
+          "suggestion": "Check the project name or list all projects with 'wst project list'"
+        }
+      }
+    }
+  ]
+}

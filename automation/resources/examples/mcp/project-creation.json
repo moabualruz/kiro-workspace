@@ -1,0 +1,162 @@
+{
+  "examples": [
+    {
+      "title": "Example 1: Create a basic Rust/Axum project",
+      "description": "Create a new project with minimal configuration",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "my-api",
+          "technology": "rust-axum"
+        }
+      },
+      "response": {
+        "project_id": "proj-123abc",
+        "name": "my-api",
+        "technology": "rust-axum",
+        "location": "projects/my-api",
+        "status": "ready",
+        "message": "Project created successfully"
+      }
+    },
+    {
+      "title": "Example 2: Create a TypeScript/NestJS project with custom location",
+      "description": "Create a project in a custom location",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "web-app",
+          "technology": "typescript-nestjs",
+          "location": "projects/product-1/"
+        }
+      },
+      "response": {
+        "project_id": "proj-456def",
+        "name": "web-app",
+        "technology": "typescript-nestjs",
+        "location": "projects/product-1/web-app",
+        "status": "ready",
+        "message": "Project created successfully"
+      }
+    },
+    {
+      "title": "Example 3: Create a project without installing dependencies",
+      "description": "Create a project and skip dependency installation",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "my-project",
+          "technology": "python-fastapi",
+          "skip_deps": true
+        }
+      },
+      "response": {
+        "project_id": "proj-789ghi",
+        "name": "my-project",
+        "technology": "python-fastapi",
+        "location": "projects/my-project",
+        "status": "ready",
+        "message": "Project created successfully (dependencies skipped)"
+      }
+    },
+    {
+      "title": "Example 4: Create a project and skip initial tests",
+      "description": "Create a project without running initial tests",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "my-project",
+          "technology": "go-gin",
+          "skip_tests": true
+        }
+      },
+      "response": {
+        "project_id": "proj-012jkl",
+        "name": "my-project",
+        "technology": "go-gin",
+        "location": "projects/my-project",
+        "status": "ready",
+        "message": "Project created successfully (tests skipped)"
+      }
+    },
+    {
+      "title": "Example 5: Create a project with all options",
+      "description": "Create a project with all available options",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "enterprise-api",
+          "technology": "kotlin-spring-boot",
+          "location": "projects/enterprise/",
+          "skip_deps": true,
+          "skip_tests": true
+        }
+      },
+      "response": {
+        "project_id": "proj-345mno",
+        "name": "enterprise-api",
+        "technology": "kotlin-spring-boot",
+        "location": "projects/enterprise/enterprise-api",
+        "status": "ready",
+        "message": "Project created successfully (dependencies and tests skipped)"
+      }
+    },
+    {
+      "title": "Error Example: Invalid project name",
+      "description": "Attempt to create a project with invalid name",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "My API",
+          "technology": "rust-axum"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "INVALID_PROJECT_NAME",
+          "message": "Project name contains invalid characters",
+          "details": "Project names must match pattern: ^[a-z0-9-]+$",
+          "suggestion": "Try using 'my-api' instead of 'My API'"
+        }
+      }
+    },
+    {
+      "title": "Error Example: Technology not found",
+      "description": "Attempt to create a project with unsupported technology",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "my-api",
+          "technology": "node-express"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "INVALID_TECHNOLOGY",
+          "message": "Technology 'node-express' is not supported",
+          "details": "Supported technologies: rust-axum, typescript-nestjs, python-fastapi, go-gin, kotlin-spring-boot, java-spring-boot",
+          "suggestion": "Did you mean 'typescript-express'?"
+        }
+      }
+    },
+    {
+      "title": "Error Example: Project already exists",
+      "description": "Attempt to create a project that already exists",
+      "request": {
+        "tool": "create_project",
+        "input": {
+          "name": "my-api",
+          "technology": "rust-axum"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "PROJECT_ALREADY_EXISTS",
+          "message": "Project 'my-api' already exists",
+          "details": "A project with name 'my-api' already exists in the workspace",
+          "suggestion": "Use a different project name or delete the existing project"
+        }
+      }
+    }
+  ]
+}

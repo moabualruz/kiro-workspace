@@ -8,6 +8,16 @@ This directory contains resource files used by the automation project.
 - `schemas/` - JSON/YAML schemas for validation
 - `examples/` - Example files and configurations
 
+## Examples
+
+The `examples/` directory contains example files organized by type:
+
+- `examples/cli/` - CLI command examples and scripts
+- `examples/rust/` - Rust code examples
+- `examples/mcp/` - MCP integration examples
+- `examples/standards-definitions.md` - Standards definition examples
+- `examples/standards-profiles.md` - Standards profile examples
+
 ## Usage
 
 Resource files in this directory are loaded at runtime by the application. Ensure paths are correctly referenced in the code when loading resources.

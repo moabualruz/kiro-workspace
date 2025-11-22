@@ -1,0 +1,162 @@
+{
+  "examples": [
+    {
+      "title": "Example 1: Create specifications",
+      "description": "Create specifications for a project",
+      "request": {
+        "tool": "create_spec",
+        "input": {
+          "project": "my-api",
+          "force": false
+        }
+      },
+      "response": {
+        "status": "created",
+        "requirements_count": 8,
+        "design_sections": 12,
+        "task_count": 15,
+        "message": "Specifications created successfully"
+      }
+    },
+    {
+      "title": "Example 2: Create specifications without confirmation",
+      "description": "Create specifications and skip confirmation",
+      "request": {
+        "tool": "create_spec",
+        "input": {
+          "project": "my-api",
+          "force": true
+        }
+      },
+      "response": {
+        "status": "created",
+        "requirements_count": 8,
+        "design_sections": 12,
+        "task_count": 15,
+        "message": "Specifications created successfully"
+      }
+    },
+    {
+      "title": "Example 3: Get specifications - requirements section",
+      "description": "Get the requirements section of specifications",
+      "request": {
+        "tool": "get_spec",
+        "input": {
+          "project": "my-api",
+          "section": "requirements"
+        }
+      },
+      "response": {
+        "project": "my-api",
+        "section": "requirements",
+        "content": "# Requirements\n\n## Requirement 1: Project Isolation by Default\n\n**User Story**: As a workspace administrator, I want projects to be independent by default so that changes to one project don't affect others.\n\n### Acceptance Criteria\n\n1. THE Workspace_System SHALL create each Project under `/projects/` as completely independent\n2. THE Workspace_System SHALL NOT share logic, schemas, or assets between Projects unless explicitly instructed by the Developer\n3. WHERE Projects are grouped in subfolders, THE Workspace_System SHALL enable resource sharing only when explicitly requested by the Developer\n4. WHEN a Developer requests sharing, THE Workspace_System SHALL require explicit specification in the request\n5. THE Workspace_System SHALL provide each Project with its own specifications and configuration\n\n## Requirement 2: Metadata-Driven Architecture\n\n**User Story**: As a developer, I want all project configuration stored in metadata so that I can understand project structure and enable systematic generation.\n\n### Acceptance Criteria\n\n1. THE Workspace_System SHALL store Metadata for every Project describing its architecture, entities, events, and APIs\n2. THE Metadata_Store SHALL serve as the single source of truth for Project configuration\n3. WHEN code is generated or refactored, THE Workspace_System SHALL update the Metadata\n4. THE Metadata_Store SHALL track versions of applied Templates and Boilerplates\n5. THE Metadata SHALL include compliance requirements and non-functional requirements"
+      }
+    },
+    {
+      "title": "Example 4: Get specifications - design section",
+      "description": "Get the design section of specifications",
+      "request": {
+        "tool": "get_spec",
+        "input": {
+          "project": "my-api",
+          "section": "design"
+        }
+      },
+      "response": {
+        "project": "my-api",
+        "section": "design",
+        "content": "# Design Document\n\n## Overview\n\nAutoHelper is a metadata-driven, AI-augmented workspace automation tool that transforms multi-project workspaces into systematic, consistent, and continuously improving development environments.\n\n## Architecture\n\n### Core Components\n\n1. **Metadata Store**: Central repository for all project configuration\n2. **Generation Engine**: Generates code from templates and boilerplates\n3. **Workflow Engine**: Orchestrates multi-stage development workflows\n4. **Governance Engine**: Enforces workspace rules and compliance\n5. **Learning System**: Analyzes projects and improves templates\n\n## Design Sections\n\n### 1. Workspace Identity Model\n\nEvery workspace declares its identity, which fundamentally affects behavior:\n\n- **Personal Workspace**: Single developer or small team\n- **Commercial Workspace**: Organization with proprietary code\n- **Open-Source Workspace**: Community-driven projects"
+      }
+    },
+    {
+      "title": "Example 5: Get specifications - tasks section",
+      "description": "Get the tasks section of specifications",
+      "request": {
+        "tool": "get_spec",
+        "input": {
+          "project": "my-api",
+          "section": "tasks"
+        }
+      },
+      "response": {
+        "project": "my-api",
+        "section": "tasks",
+        "content": "# Implementation Plan\n\n## Phase 1: Foundation and Metadata Management\n\n- [ ] 1. Set up project structure and core traits\n  - Extend existing `src/` directory structure with core modules\n  - Define Rust traits for all core abstractions\n  - Create type definitions and error types\n  - _Requirements: 2, 30, 42_\n\n- [ ] 2. Implement workspace metadata store\n  - Create Workspace metadata schema and validation\n  - Implement metadata read/write operations\n  - Implement atomic transaction manager\n  - Create metadata versioning system\n  - _Requirements: 2, 30, 40, 42_\n\n- [ ] 3. Implement project metadata store\n  - Create Project metadata schema and validation\n  - Implement project metadata CRUD operations\n  - Implement metadata inheritance for grouped projects\n  - Create metadata normalization engine\n  - _Requirements: 2, 18, 30, 40_"
+      }
+    },
+    {
+      "title": "Example 6: Get all specifications",
+      "description": "Get all specifications without specifying a section",
+      "request": {
+        "tool": "get_spec",
+        "input": {
+          "project": "my-api"
+        }
+      },
+      "response": {
+        "project": "my-api",
+        "sections": {
+          "requirements": "# Requirements\n\n## Requirement 1: Project Isolation by Default\n...",
+          "design": "# Design Document\n\n## Overview\n...",
+          "tasks": "# Implementation Plan\n\n## Phase 1: Foundation and Metadata Management\n..."
+        }
+      }
+    },
+    {
+      "title": "Error Example: Specifications already exist",
+      "description": "Attempt to create specifications that already exist",
+      "request": {
+        "tool": "create_spec",
+        "input": {
+          "project": "my-api",
+          "force": false
+        }
+      },
+      "response": {
+        "error": {
+          "code": "SPECIFICATION_ALREADY_EXISTS",
+          "message": "Specifications already exist for project 'my-api'",
+          "details": "Specifications have already been created for project 'my-api'",
+          "suggestion": "Review existing specifications or delete them to create new ones"
+        }
+      }
+    },
+    {
+      "title": "Error Example: Project not found",
+      "description": "Attempt to create specifications for non-existent project",
+      "request": {
+        "tool": "create_spec",
+        "input": {
+          "project": "non-existent"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "PROJECT_NOT_FOUND",
+          "message": "Project 'non-existent' not found",
+          "details": "No project with name 'non-existent' exists in the workspace",
+          "suggestion": "Check the project name or list all projects with 'wst project list'"
+        }
+      }
+    },
+    {
+      "title": "Error Example: Specifications not found",
+      "description": "Attempt to get specifications that don't exist",
+      "request": {
+        "tool": "get_spec",
+        "input": {
+          "project": "my-api",
+          "section": "requirements"
+        }
+      },
+      "response": {
+        "error": {
+          "code": "SPECIFICATION_NOT_FOUND",
+          "message": "Specifications not found for project 'my-api'",
+          "details": "No specifications exist for project 'my-api'",
+          "suggestion": "Create specifications with 'wst spec create my-api'"
+        }
+      }
+    }
+  ]
+}
