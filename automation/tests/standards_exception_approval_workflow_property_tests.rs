@@ -1,11 +1,11 @@
+use std::sync::Arc;
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     ApprovalDecision, CreateExceptionRequest, DefaultExceptionApprovalWorkflow,
     DefaultExceptionRequestHandler, DefaultNotificationService, ExceptionApprovalWorkflow,
     ExceptionDuration, ExceptionRequestHandler, ExceptionScope, InMemoryExceptionRequestRepository,
     RequestStatus,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
-use std::sync::Arc;
 
 fn create_valid_request(
     id: &str,
@@ -134,7 +134,8 @@ fn test_exception_routing_modification_requested_status() {
     let mut request = handler.create_request(create_request).unwrap();
 
     // Change status to modification requested
-    request.status = RequestStatus::ModificationRequested("Please provide more details".to_string());
+    request.status =
+        RequestStatus::ModificationRequested("Please provide more details".to_string());
 
     // Routing should fail
     let result = workflow.route_to_admin(&request);

@@ -6,13 +6,13 @@
 //! - Error handling and recovery
 //! - Performance optimization features
 
+use std::sync::Arc;
+use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
 use workspace_tools::learning::pattern_extraction::{
     DefaultArchitecturalPatternExtractor, DefaultCodeStylePatternExtractor,
-    DefaultDomainPatternExtractor, DefaultNamingPatternExtractor, DefaultMetadataCalculator,
+    DefaultDomainPatternExtractor, DefaultMetadataCalculator, DefaultNamingPatternExtractor,
     ExtractionConfig, InMemoryPatternStorage, PatternExtractor,
 };
-use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
-use std::sync::Arc;
 
 /// Helper function to create a test pattern extractor
 async fn create_test_extractor() -> PatternExtractor {
@@ -102,7 +102,10 @@ async fn test_end_to_end_extraction_workflow() {
     // Verify patterns have required metadata
     for pattern in &patterns {
         assert!(!pattern.id.is_empty(), "Pattern should have ID");
-        assert!(!pattern.description.is_empty(), "Pattern should have description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have description"
+        );
         assert_eq!(pattern.source_file, "user.service.ts");
         assert_eq!(pattern.language, "typescript");
         assert!(pattern.frequency > 0, "Pattern should have frequency > 0");
@@ -140,9 +143,12 @@ async fn test_extraction_of_multiple_pattern_types() {
 
     // Check that we have different pattern types
     let pattern_types: Vec<_> = patterns.iter().map(|p| p.pattern_type).collect();
-    
+
     // Should have at least some patterns extracted
-    assert!(!pattern_types.is_empty(), "Should extract multiple pattern types");
+    assert!(
+        !pattern_types.is_empty(),
+        "Should extract multiple pattern types"
+    );
 }
 
 #[tokio::test]
@@ -171,7 +177,10 @@ async fn test_concurrent_extractions() {
 
     assert!(result.is_ok(), "Concurrent extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from multiple files");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from multiple files"
+    );
 }
 
 #[tokio::test]
@@ -219,7 +228,10 @@ async fn test_error_handling_with_invalid_syntax() {
 
     // Should handle error gracefully and continue
     // The error handler is configured to continue on errors
-    assert!(result.is_ok() || result.is_err(), "Should handle error gracefully");
+    assert!(
+        result.is_ok() || result.is_err(),
+        "Should handle error gracefully"
+    );
 }
 
 #[tokio::test]
@@ -307,7 +319,10 @@ async fn test_extraction_with_python_code() {
 
     assert!(result.is_ok(), "Python extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from Python code");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from Python code"
+    );
 }
 
 #[tokio::test]
@@ -347,7 +362,10 @@ async fn test_extraction_with_rust_code() {
 
     assert!(result.is_ok(), "Rust extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from Rust code");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from Rust code"
+    );
 }
 
 #[tokio::test]
@@ -424,7 +442,10 @@ async fn test_extraction_with_kotlin_code() {
 
     assert!(result.is_ok(), "Kotlin extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from Kotlin code");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from Kotlin code"
+    );
 }
 
 #[tokio::test]
@@ -462,7 +483,10 @@ async fn test_extraction_with_java_code() {
 
     assert!(result.is_ok(), "Java extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from Java code");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from Java code"
+    );
 }
 
 #[tokio::test]
@@ -500,7 +524,10 @@ async fn test_extraction_with_php_code() {
 
     assert!(result.is_ok(), "PHP extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from PHP code");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from PHP code"
+    );
 }
 
 #[tokio::test]
@@ -538,7 +565,10 @@ async fn test_extraction_with_dart_code() {
 
     assert!(result.is_ok(), "Dart extraction should succeed");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from Dart code");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from Dart code"
+    );
 }
 
 #[tokio::test]
@@ -563,12 +593,24 @@ async fn test_pattern_metadata_completeness() {
     for pattern in patterns {
         // Verify all required metadata fields are present
         assert!(!pattern.id.is_empty(), "Pattern must have ID");
-        assert!(!pattern.description.is_empty(), "Pattern must have description");
-        assert_eq!(pattern.source_file, "service.ts", "Pattern must have source file");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern must have description"
+        );
+        assert_eq!(
+            pattern.source_file, "service.ts",
+            "Pattern must have source file"
+        );
         assert_eq!(pattern.language, "typescript", "Pattern must have language");
         assert!(pattern.frequency > 0, "Pattern must have frequency > 0");
-        assert!(pattern.confidence >= 0.0 && pattern.confidence <= 1.0, "Confidence must be 0-1");
-        assert!(!pattern.extracted_at.to_rfc3339().is_empty(), "Pattern must have timestamp");
+        assert!(
+            pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
+            "Confidence must be 0-1"
+        );
+        assert!(
+            !pattern.extracted_at.to_rfc3339().is_empty(),
+            "Pattern must have timestamp"
+        );
     }
 }
 
@@ -595,7 +637,10 @@ async fn test_large_file_extraction() {
 
     assert!(result.is_ok(), "Should handle large files");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from large file");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from large file"
+    );
 }
 
 #[tokio::test]
@@ -624,5 +669,8 @@ async fn test_mixed_language_extraction() {
 
     assert!(result.is_ok(), "Should handle mixed language extraction");
     let patterns = result.unwrap();
-    assert!(!patterns.is_empty(), "Should extract patterns from multiple languages");
+    assert!(
+        !patterns.is_empty(),
+        "Should extract patterns from multiple languages"
+    );
 }

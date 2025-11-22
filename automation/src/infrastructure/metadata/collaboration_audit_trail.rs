@@ -406,4 +406,3 @@ pub struct CollaborationStatistics {
     pub feature_reservations: usize,
     pub approvals_processed: usize,
 }
-

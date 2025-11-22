@@ -8,11 +8,11 @@
 //!
 //! **Validates: Requirements F4-2-3.1, F4-2-3.2**
 
+use chrono::{Duration, Utc};
 use workspace_tools::standards::{
     AuditLogEntry, CodeLocation, DateRange, EnforcementAction, InMemoryAuditor, StandardViolation,
     StandardsAuditor, ViolationSeverity,
 };
-use chrono::{Duration, Utc};
 
 // ============================================================================
 // Property 3: Audit Log Accuracy
@@ -264,12 +264,7 @@ fn property_audit_log_accuracy_preserves_all_fields() {
         "Naming Standard".to_string(),
         "rule-1".to_string(),
         ViolationSeverity::Critical,
-        CodeLocation::new(
-            "src/main.rs".to_string(),
-            42,
-            10,
-            "let x = 5;".to_string(),
-        ),
+        CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string()),
         "Variable names must use camelCase".to_string(),
         "let myVar = 5;".to_string(),
     )

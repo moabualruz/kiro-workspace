@@ -255,4 +255,3 @@ impl WorkflowPersistence for InMemoryPersistence {
         Ok(())
     }
 }
-

@@ -152,10 +152,7 @@ impl LLMHealthCheckManager {
                 let details = match status {
                     LLMHealthStatus::Healthy => "LLM is healthy and ready for use".to_string(),
                     LLMHealthStatus::Degraded => {
-                        format!(
-                            "LLM is degraded (response time: {}ms)",
-                            response_time_ms
-                        )
+                        format!("LLM is degraded (response time: {}ms)", response_time_ms)
                     }
                     LLMHealthStatus::Unavailable => "LLM is unavailable".to_string(),
                 };
@@ -290,7 +287,10 @@ impl LLMUnavailabilityHandler {
 
             // Log fallback
             if let Some(ref logger) = self.logger {
-                logger.log_fallback(request_id, "LLM unavailable, falling back to static generation")?;
+                logger.log_fallback(
+                    request_id,
+                    "LLM unavailable, falling back to static generation",
+                )?;
             }
         }
 
@@ -307,4 +307,3 @@ impl LLMUnavailabilityHandler {
         self.health_manager.check_health().await
     }
 }
-

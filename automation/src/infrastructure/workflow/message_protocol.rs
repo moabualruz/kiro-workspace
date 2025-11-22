@@ -648,4 +648,3 @@ impl Default for MessageRouter {
         Self::new()
     }
 }
-

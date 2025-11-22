@@ -1,8 +1,8 @@
 //! Standards applier for enterprise boilerplates
 
 use crate::infrastructure::boilerplate_management::{
-    BoilerplateError, BoilerplateResult, GeneratedProject, ArchitecturalPatternEnforcer,
-    ArchitecturalPatternDefinition,
+    ArchitecturalPatternDefinition, ArchitecturalPatternEnforcer, BoilerplateError,
+    BoilerplateResult, GeneratedProject,
 };
 use crate::infrastructure::governance::enterprise_models::{
     ArchitecturalPattern, ComplianceReport, ComplianceStatus, GovernanceRule, RuleSeverity,
@@ -68,7 +68,10 @@ impl StandardsApplier {
                 violations.push(Violation {
                     id: format!("violation-{}", violations.len()),
                     rule_id: "required-config".to_string(),
-                    description: format!("Missing required configuration file: {}", required_config),
+                    description: format!(
+                        "Missing required configuration file: {}",
+                        required_config
+                    ),
                     severity: RuleSeverity::Error,
                     location: "project root".to_string(),
                     remediation: format!("Add {} to project configuration", required_config),
@@ -102,7 +105,10 @@ impl StandardsApplier {
 
         // Validate architectural patterns
         for applied_pattern in &project.applied_standards {
-            if let Ok(dep_violations) = self.pattern_enforcer.validate_dependencies(project, applied_pattern) {
+            if let Ok(dep_violations) = self
+                .pattern_enforcer
+                .validate_dependencies(project, applied_pattern)
+            {
                 for dep_viol in dep_violations {
                     violations.push(Violation {
                         id: format!("violation-{}", violations.len()),
@@ -172,10 +178,7 @@ impl StandardsApplier {
     }
 
     /// Report violations with guidance
-    pub fn report_violations(
-        &self,
-        violations: &[Violation],
-    ) -> HashMap<String, Vec<String>> {
+    pub fn report_violations(&self, violations: &[Violation]) -> HashMap<String, Vec<String>> {
         let mut report = HashMap::new();
 
         for violation in violations {
@@ -203,4 +206,3 @@ impl Default for StandardsApplier {
         Self::new()
     }
 }
-

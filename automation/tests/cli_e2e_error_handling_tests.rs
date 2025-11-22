@@ -7,9 +7,7 @@
 
 #[cfg(test)]
 mod cli_e2e_error_handling_tests {
-    use workspace_tools::cli::{
-        CliIntegration, ErrorFormatter, CliError, CliErrorType,
-    };
+    use workspace_tools::cli::{CliError, CliErrorType, CliIntegration, ErrorFormatter};
 
     // ============================================================================
     // Test 11.3.1: User provides invalid input
@@ -103,8 +101,14 @@ mod cli_e2e_error_handling_tests {
         };
         let output = integration.error_formatter().format_error(error, None);
 
-        assert!(!output.message.is_empty(), "Error message should not be empty");
-        assert!(output.message.contains("unknown"), "Error should mention the command");
+        assert!(
+            !output.message.is_empty(),
+            "Error message should not be empty"
+        );
+        assert!(
+            output.message.contains("unknown"),
+            "Error should mention the command"
+        );
         assert!(output.message.contains("not recognized") || output.message.contains("Unknown"));
 
         // Test case 2: Invalid argument error
@@ -112,7 +116,9 @@ mod cli_e2e_error_handling_tests {
             arg: "--invalid".to_string(),
             reason: "not recognized".to_string(),
         };
-        let output = integration.error_formatter().format_error(error, Some("build"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("build"));
 
         assert!(!output.message.is_empty());
         assert!(output.message.contains("--invalid"));
@@ -122,7 +128,9 @@ mod cli_e2e_error_handling_tests {
         let error = CliErrorType::MissingRequired {
             options: vec!["--target".to_string(), "--output".to_string()],
         };
-        let output = integration.error_formatter().format_error(error, Some("build"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("build"));
 
         assert!(!output.message.is_empty());
         assert!(output.message.contains("required"));
@@ -149,7 +157,10 @@ mod cli_e2e_error_handling_tests {
         };
         let output = integration.error_formatter().format_error(error, None);
 
-        assert!(!output.suggestion.is_empty(), "Error should include suggestion");
+        assert!(
+            !output.suggestion.is_empty(),
+            "Error should include suggestion"
+        );
         // Suggestion might suggest similar commands
         assert!(
             output.suggestion.contains("Did you mean") || output.suggestion.contains("Similar"),
@@ -161,7 +172,9 @@ mod cli_e2e_error_handling_tests {
             arg: "--taget".to_string(), // Typo
             reason: "not recognized".to_string(),
         };
-        let output = integration.error_formatter().format_error(error, Some("build"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("build"));
 
         assert!(!output.suggestion.is_empty());
         assert!(
@@ -198,10 +211,15 @@ mod cli_e2e_error_handling_tests {
         ];
 
         for error in error_cases {
-            let output = integration.error_formatter().format_error(error, Some("build"));
+            let output = integration
+                .error_formatter()
+                .format_error(error, Some("build"));
 
             // Verify help reference is present
-            assert!(!output.help_reference.is_empty(), "Error should reference help");
+            assert!(
+                !output.help_reference.is_empty(),
+                "Error should reference help"
+            );
             assert!(
                 output.help_reference.contains("--help") || output.help_reference.contains("help"),
                 "Error should suggest using --help"
@@ -226,7 +244,9 @@ mod cli_e2e_error_handling_tests {
         let error = CliErrorType::MissingRequired {
             options: vec!["--target".to_string()],
         };
-        let output = integration.error_formatter().format_error(error, Some("build"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("build"));
 
         assert!(output.missing_options.is_some());
         let missing = output.missing_options.unwrap();
@@ -241,7 +261,9 @@ mod cli_e2e_error_handling_tests {
                 "--config".to_string(),
             ],
         };
-        let output = integration.error_formatter().format_error(error, Some("build"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("build"));
 
         assert!(output.missing_options.is_some());
         let missing = output.missing_options.unwrap();
@@ -343,9 +365,9 @@ mod cli_e2e_error_handling_tests {
 
         for attempt in 1..=max_retries {
             let input = match attempt {
-                1 => "ab", // Too short
+                1 => "ab",                // Too short
                 2 => long_input.as_str(), // Too long
-                3 => "my-project", // Valid
+                3 => "my-project",        // Valid
                 _ => "invalid",
             };
 
@@ -428,7 +450,9 @@ mod cli_e2e_error_handling_tests {
             arg: "--invalid".to_string(),
             reason: "not recognized".to_string(),
         };
-        let output = integration.error_formatter().format_error(error, Some("build"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("build"));
         assert!(!output.message.is_empty());
         assert!(!output.suggestion.is_empty());
 
@@ -438,7 +462,9 @@ mod cli_e2e_error_handling_tests {
             value: "abc".to_string(),
             expected: "integer".to_string(),
         };
-        let output = integration.error_formatter().format_error(error, Some("process"));
+        let output = integration
+            .error_formatter()
+            .format_error(error, Some("process"));
         assert!(!output.message.is_empty());
         assert!(output.message.contains("--count"));
         assert!(output.message.contains("abc"));

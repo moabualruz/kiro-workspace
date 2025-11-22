@@ -1,10 +1,12 @@
 use proptest::prelude::*;
+use std::sync::Arc;
+use workspace_tools::standards::enforcement_types::{
+    CodeLocation, StandardViolation, ViolationSeverity,
+};
 use workspace_tools::standards::exception_management::{
     ApprovedExceptionRecord, DefaultExceptionMatcher, ExceptionDuration, ExceptionMatcher,
     ExceptionRegistry, ExceptionScope, InMemoryExceptionRegistry,
 };
-use workspace_tools::standards::enforcement_types::{CodeLocation, StandardViolation, ViolationSeverity};
-use std::sync::Arc;
 
 // Strategies for generating test data
 fn arb_file_path() -> impl Strategy<Value = String> {
@@ -31,10 +33,7 @@ fn arb_exception_scope(file_path: String) -> impl Strategy<Value = ExceptionScop
     ]
 }
 
-fn create_test_violation(
-    standard_id: String,
-    file_path: String,
-) -> StandardViolation {
+fn create_test_violation(standard_id: String, file_path: String) -> StandardViolation {
     StandardViolation::new(
         standard_id,
         "Test Standard".to_string(),

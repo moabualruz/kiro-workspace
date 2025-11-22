@@ -3,7 +3,9 @@
 //! Provides functionality for discovering boilerplates from the filesystem,
 //! filtering by technology stack and features, and caching for performance.
 
-use crate::infrastructure::generation::{BoilerplateMetadata, FeatureCategory, GenerationError, GenerationResult};
+use crate::infrastructure::generation::{
+    BoilerplateMetadata, FeatureCategory, GenerationError, GenerationResult,
+};
 use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
@@ -99,12 +101,16 @@ impl EnterpriseBoilerplateDiscovery {
     }
 
     /// Discover boilerplates from directory
-    pub fn discover_from_directory(&self, boilerplates_dir: &Path) -> GenerationResult<Vec<BoilerplateMetadata>> {
+    pub fn discover_from_directory(
+        &self,
+        boilerplates_dir: &Path,
+    ) -> GenerationResult<Vec<BoilerplateMetadata>> {
         // Clear cache
         {
-            let mut cache = self.cache.lock().map_err(|_e| {
-                GenerationError::boilerplate("Failed to acquire cache lock")
-            })?;
+            let mut cache = self
+                .cache
+                .lock()
+                .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
             cache.clear();
         }
 
@@ -137,11 +143,7 @@ impl EnterpriseBoilerplateDiscovery {
                         boilerplates.push(metadata);
                     }
                     Err(e) => {
-                        eprintln!(
-                            "Failed to load boilerplate from {}: {}",
-                            path.display(),
-                            e
-                        );
+                        eprintln!("Failed to load boilerplate from {}: {}", path.display(), e);
                     }
                 }
             }
@@ -149,9 +151,10 @@ impl EnterpriseBoilerplateDiscovery {
 
         // Mark cache as valid
         {
-            let mut cache = self.cache.lock().map_err(|_e| {
-                GenerationError::boilerplate("Failed to acquire cache lock")
-            })?;
+            let mut cache = self
+                .cache
+                .lock()
+                .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
             cache.is_valid = true;
         }
 
@@ -171,7 +174,9 @@ impl EnterpriseBoilerplateDiscovery {
                 GenerationError::boilerplate(format!("Failed to parse metadata.yaml: {}", e))
             })?;
 
-            metadata.validate().map_err(|e| GenerationError::boilerplate(e))?;
+            metadata
+                .validate()
+                .map_err(|e| GenerationError::boilerplate(e))?;
             return Ok(metadata);
         }
 
@@ -186,7 +191,9 @@ impl EnterpriseBoilerplateDiscovery {
                 GenerationError::boilerplate(format!("Failed to parse metadata.json: {}", e))
             })?;
 
-            metadata.validate().map_err(|e| GenerationError::boilerplate(e))?;
+            metadata
+                .validate()
+                .map_err(|e| GenerationError::boilerplate(e))?;
             return Ok(metadata);
         }
 
@@ -201,9 +208,10 @@ impl EnterpriseBoilerplateDiscovery {
         language: &str,
         framework: &str,
     ) -> GenerationResult<Vec<BoilerplateMetadata>> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         let tech_stack_key = format!("{}:{}", language, framework);
 
@@ -225,9 +233,10 @@ impl EnterpriseBoilerplateDiscovery {
         &self,
         category: FeatureCategory,
     ) -> GenerationResult<Vec<BoilerplateMetadata>> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         let boilerplates = cache
             .by_feature_category
@@ -244,9 +253,10 @@ impl EnterpriseBoilerplateDiscovery {
 
     /// Filter boilerplates by tag
     pub fn filter_by_tag(&self, tag: &str) -> GenerationResult<Vec<BoilerplateMetadata>> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         let boilerplates = cache
             .by_tag
@@ -269,9 +279,10 @@ impl EnterpriseBoilerplateDiscovery {
         feature_category: Option<FeatureCategory>,
         tag: Option<&str>,
     ) -> GenerationResult<Vec<BoilerplateMetadata>> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         let mut results: Vec<BoilerplateMetadata> = cache.boilerplates.values().cloned().collect();
 
@@ -284,7 +295,11 @@ impl EnterpriseBoilerplateDiscovery {
 
         // Filter by feature category
         if let Some(category) = feature_category {
-            results.retain(|bp| bp.enterprise_features.iter().any(|f| f.category == category));
+            results.retain(|bp| {
+                bp.enterprise_features
+                    .iter()
+                    .any(|f| f.category == category)
+            });
         }
 
         // Filter by tag
@@ -297,36 +312,40 @@ impl EnterpriseBoilerplateDiscovery {
 
     /// Get all discovered boilerplates
     pub fn get_all(&self) -> GenerationResult<Vec<BoilerplateMetadata>> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         Ok(cache.boilerplates.values().cloned().collect())
     }
 
     /// Get boilerplate by ID
     pub fn get_by_id(&self, id: &str) -> GenerationResult<Option<BoilerplateMetadata>> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         Ok(cache.boilerplates.get(id).cloned())
     }
 
     /// Clear cache
     pub fn clear_cache(&self) -> GenerationResult<()> {
-        let mut cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let mut cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
         cache.clear();
         Ok(())
     }
 
     /// Get cache statistics
     pub fn get_cache_stats(&self) -> GenerationResult<CacheStatistics> {
-        let cache = self.cache.lock().map_err(|_e| {
-            GenerationError::boilerplate("Failed to acquire cache lock")
-        })?;
+        let cache = self
+            .cache
+            .lock()
+            .map_err(|_e| GenerationError::boilerplate("Failed to acquire cache lock"))?;
 
         Ok(CacheStatistics {
             total_boilerplates: cache.boilerplates.len(),
@@ -362,4 +381,3 @@ pub struct CacheStatistics {
     /// Whether cache is valid
     pub is_valid: bool,
 }
-

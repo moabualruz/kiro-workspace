@@ -36,13 +36,9 @@ mod tests {
         let boilerplate_count = fs::read_dir(&boilerplates_dir)
             .expect("Failed to read boilerplates directory")
             .filter_map(|entry| {
-                entry.ok().and_then(|e| {
-                    if e.path().is_dir() {
-                        Some(e)
-                    } else {
-                        None
-                    }
-                })
+                entry
+                    .ok()
+                    .and_then(|e| if e.path().is_dir() { Some(e) } else { None })
             })
             .count();
 
@@ -67,7 +63,8 @@ mod tests {
         let mut metadata_found = false;
         let mut boilerplate_count = 0;
 
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory") {
+        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        {
             if let Ok(entry) = entry {
                 let path = entry.path();
                 if path.is_dir() {
@@ -89,7 +86,7 @@ mod tests {
             boilerplate_count > 0,
             "Expected to find at least one boilerplate directory"
         );
-        
+
         if metadata_found {
             println!("Metadata files found in boilerplates");
         } else {
@@ -136,7 +133,10 @@ mod tests {
         let output_path = temp_dir.path().join("test-project");
 
         // Verify that the directory doesn't exist yet
-        assert!(!output_path.exists(), "Output directory should not exist yet");
+        assert!(
+            !output_path.exists(),
+            "Output directory should not exist yet"
+        );
 
         // Create the directory (simulating project generation)
         fs::create_dir_all(&output_path).expect("Failed to create output directory");
@@ -146,10 +146,7 @@ mod tests {
             output_path.exists(),
             "Output directory should have been created"
         );
-        assert!(
-            output_path.is_dir(),
-            "Output path should be a directory"
-        );
+        assert!(output_path.is_dir(), "Output path should be a directory");
     }
 
     /// Test that feature configuration is valid
@@ -163,7 +160,8 @@ mod tests {
         }
 
         // Check that boilerplate directories contain expected feature configurations
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory") {
+        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        {
             if let Ok(entry) = entry {
                 let path = entry.path();
                 if path.is_dir() {
@@ -199,7 +197,8 @@ mod tests {
         }
 
         // Verify that we can read boilerplate information
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory") {
+        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        {
             if let Ok(entry) = entry {
                 let path = entry.path();
                 if path.is_dir() {
@@ -208,19 +207,13 @@ mod tests {
                     let json_path = path.join("metadata.json");
 
                     if yaml_path.exists() {
-                        let content = fs::read_to_string(&yaml_path)
-                            .expect("Failed to read metadata.yaml");
-                        assert!(
-                            !content.is_empty(),
-                            "Metadata file should not be empty"
-                        );
+                        let content =
+                            fs::read_to_string(&yaml_path).expect("Failed to read metadata.yaml");
+                        assert!(!content.is_empty(), "Metadata file should not be empty");
                     } else if json_path.exists() {
-                        let content = fs::read_to_string(&json_path)
-                            .expect("Failed to read metadata.json");
-                        assert!(
-                            !content.is_empty(),
-                            "Metadata file should not be empty"
-                        );
+                        let content =
+                            fs::read_to_string(&json_path).expect("Failed to read metadata.json");
+                        assert!(!content.is_empty(), "Metadata file should not be empty");
                     }
                 }
             }
@@ -240,7 +233,8 @@ mod tests {
         // Verify that we can identify boilerplates by technology
         let mut tech_stacks = std::collections::HashSet::new();
 
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory") {
+        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        {
             if let Ok(entry) = entry {
                 let path = entry.path();
                 if path.is_dir() {
@@ -279,7 +273,8 @@ mod tests {
 
         // Verify that all boilerplates have consistent structure
         let mut boilerplate_count = 0;
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory") {
+        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        {
             if let Ok(entry) = entry {
                 let path = entry.path();
                 if path.is_dir() {
@@ -295,9 +290,15 @@ mod tests {
                     let has_cargo_toml = path.join("Cargo.toml").exists();
 
                     // At least one of these should exist
-                    let has_content = has_src || has_template || has_config || has_docs 
-                        || has_readme || has_package_json || has_pom_xml || has_cargo_toml;
-                    
+                    let has_content = has_src
+                        || has_template
+                        || has_config
+                        || has_docs
+                        || has_readme
+                        || has_package_json
+                        || has_pom_xml
+                        || has_cargo_toml;
+
                     assert!(
                         has_content,
                         "Boilerplate {} should have some content structure",
@@ -306,8 +307,11 @@ mod tests {
                 }
             }
         }
-        
-        assert!(boilerplate_count > 0, "Should have at least one boilerplate");
+
+        assert!(
+            boilerplate_count > 0,
+            "Should have at least one boilerplate"
+        );
     }
 
     /// Test that boilerplate generation output is valid

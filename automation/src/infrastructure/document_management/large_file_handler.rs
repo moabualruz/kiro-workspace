@@ -146,9 +146,9 @@ impl LargeFileHandler {
     /// Create new large file handler
     pub fn new() -> Self {
         LargeFileHandler {
-            chunk_size: 5 * 1024 * 1024, // 5MB
+            chunk_size: 5 * 1024 * 1024,       // 5MB
             max_file_size: 1024 * 1024 * 1024, // 1GB
-            upload_timeout: 3600, // 1 hour
+            upload_timeout: 3600,              // 1 hour
             sessions: Arc::new(Mutex::new(std::collections::HashMap::new())),
         }
     }
@@ -185,7 +185,11 @@ impl LargeFileHandler {
     }
 
     /// Create upload session
-    pub async fn create_session(&self, document_id: impl Into<String>, total_size: u64) -> DocumentResult<UploadSession> {
+    pub async fn create_session(
+        &self,
+        document_id: impl Into<String>,
+        total_size: u64,
+    ) -> DocumentResult<UploadSession> {
         self.validate_file_size(total_size)?;
 
         let session = UploadSession::new(document_id, total_size);
@@ -200,10 +204,9 @@ impl LargeFileHandler {
     /// Get upload session
     pub async fn get_session(&self, session_id: &str) -> DocumentResult<UploadSession> {
         let sessions = self.sessions.lock().await;
-        sessions
-            .get(session_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::validation_error(format!("Session not found: {}", session_id)))
+        sessions.get(session_id).cloned().ok_or_else(|| {
+            DocumentError::validation_error(format!("Session not found: {}", session_id))
+        })
     }
 
     /// Update session with uploaded chunk
@@ -215,9 +218,9 @@ impl LargeFileHandler {
         chunk_size: u64,
     ) -> DocumentResult<()> {
         let mut sessions = self.sessions.lock().await;
-        let session = sessions
-            .get_mut(session_id)
-            .ok_or_else(|| DocumentError::validation_error(format!("Session not found: {}", session_id)))?;
+        let session = sessions.get_mut(session_id).ok_or_else(|| {
+            DocumentError::validation_error(format!("Session not found: {}", session_id))
+        })?;
 
         if session.is_expired() {
             return Err(DocumentError::validation_error("Upload session expired"));
@@ -230,14 +233,15 @@ impl LargeFileHandler {
     /// Complete upload session
     pub async fn complete_session(&self, session_id: &str) -> DocumentResult<UploadSession> {
         let mut sessions = self.sessions.lock().await;
-        let session = sessions
-            .get(session_id)
-            .ok_or_else(|| DocumentError::validation_error(format!("Session not found: {}", session_id)))?;
+        let session = sessions.get(session_id).ok_or_else(|| {
+            DocumentError::validation_error(format!("Session not found: {}", session_id))
+        })?;
 
         if !session.is_complete() {
-            return Err(DocumentError::validation_error(
-                format!("Upload incomplete: {} of {} bytes uploaded", session.bytes_uploaded, session.total_size)
-            ));
+            return Err(DocumentError::validation_error(format!(
+                "Upload incomplete: {} of {} bytes uploaded",
+                session.bytes_uploaded, session.total_size
+            )));
         }
 
         let completed_session = session.clone();
@@ -249,9 +253,9 @@ impl LargeFileHandler {
     /// Cancel upload session
     pub async fn cancel_session(&self, session_id: &str) -> DocumentResult<()> {
         let mut sessions = self.sessions.lock().await;
-        sessions
-            .remove(session_id)
-            .ok_or_else(|| DocumentError::validation_error(format!("Session not found: {}", session_id)))?;
+        sessions.remove(session_id).ok_or_else(|| {
+            DocumentError::validation_error(format!("Session not found: {}", session_id))
+        })?;
         Ok(())
     }
 
@@ -277,4 +281,3 @@ impl Default for LargeFileHandler {
         Self::new()
     }
 }
-

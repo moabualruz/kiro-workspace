@@ -203,7 +203,7 @@ impl DefaultStandardsExportEngine {
     /// Create metadata for a profile
     fn create_profile_metadata(profile: &StandardProfile) -> ExportMetadata {
         ExportMetadata {
-            version: "1.0.0".to_string(), // Profile version
+            version: "1.0.0".to_string(),  // Profile version
             author: "Unknown".to_string(), // Profile author not stored
             description: profile.description.clone(),
             license: "Unknown".to_string(), // Profile license not stored
@@ -213,13 +213,19 @@ impl DefaultStandardsExportEngine {
     }
 
     /// Export standard as YAML
-    fn export_standard_yaml(&self, standard: &StandardDefinition) -> Result<String, Box<dyn Error>> {
+    fn export_standard_yaml(
+        &self,
+        standard: &StandardDefinition,
+    ) -> Result<String, Box<dyn Error>> {
         let yaml = serde_yaml::to_string(standard)?;
         Ok(yaml)
     }
 
     /// Export standard as JSON
-    fn export_standard_json(&self, standard: &StandardDefinition) -> Result<String, Box<dyn Error>> {
+    fn export_standard_json(
+        &self,
+        standard: &StandardDefinition,
+    ) -> Result<String, Box<dyn Error>> {
         let json = serde_json::to_string_pretty(standard)?;
         Ok(json)
     }
@@ -502,4 +508,3 @@ impl StandardsExportEngine for DefaultStandardsExportEngine {
         Ok(true)
     }
 }
-

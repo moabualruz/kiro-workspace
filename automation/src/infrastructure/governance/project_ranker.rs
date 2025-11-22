@@ -69,10 +69,7 @@ impl DefaultProjectRanker {
     }
 
     /// Filter violations by project
-    fn filter_violations_by_project(
-        violations: &[Violation],
-        _project_id: &str,
-    ) -> Vec<Violation> {
+    fn filter_violations_by_project(violations: &[Violation], _project_id: &str) -> Vec<Violation> {
         // In a real implementation, violations would have project_id
         // For now, we return all violations for the project
         violations.to_vec()
@@ -160,13 +157,15 @@ impl DefaultProjectRanker {
             Severity::Info => "2 minutes".to_string(),
         };
 
-        let related_standards = vec![
-            violation.standard_id.clone(),
-        ];
+        let related_standards = vec![violation.standard_id.clone()];
 
-        let examples = vec![
-            format!("Example: {}", violation.suggestion.as_ref().unwrap_or(&"See documentation".to_string())),
-        ];
+        let examples = vec![format!(
+            "Example: {}",
+            violation
+                .suggestion
+                .as_ref()
+                .unwrap_or(&"See documentation".to_string())
+        )];
 
         RemediationGuidance {
             steps,
@@ -216,8 +215,16 @@ impl ProjectRanker for DefaultProjectRanker {
                 // Sort by highest severity violations first
                 ranked_projects.sort_by(|a, b| {
                     // Count critical violations
-                    let a_critical = a.violations_by_severity.get("Critical").copied().unwrap_or(0);
-                    let b_critical = b.violations_by_severity.get("Critical").copied().unwrap_or(0);
+                    let a_critical = a
+                        .violations_by_severity
+                        .get("Critical")
+                        .copied()
+                        .unwrap_or(0);
+                    let b_critical = b
+                        .violations_by_severity
+                        .get("Critical")
+                        .copied()
+                        .unwrap_or(0);
 
                     if a_critical != b_critical {
                         return b_critical.cmp(&a_critical);

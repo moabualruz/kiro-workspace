@@ -4,9 +4,7 @@
 //! (prompt, validation, progress, and summary) into a cohesive system.
 
 use super::errors::SummaryError;
-use super::models::{
-    InputPrompt, ProgressState, StepResult, StepStatus, WorkflowSummary,
-};
+use super::models::{InputPrompt, ProgressState, StepResult, StepStatus, WorkflowSummary};
 use super::progress_engine::{DefaultProgressEngine, ProgressFeedbackEngine};
 use super::prompt_engine::{DefaultPromptEngine, InputPromptEngine};
 use super::summary_engine::{DefaultSummaryEngine, WorkflowSummaryEngine};
@@ -174,7 +172,10 @@ impl InteractiveWorkflowOrchestrator {
     }
 
     /// Collect a single input with validation and re-prompting
-    fn collect_single_input(&mut self, prompt: &InputPrompt) -> Result<(), Box<dyn std::error::Error>> {
+    fn collect_single_input(
+        &mut self,
+        prompt: &InputPrompt,
+    ) -> Result<(), Box<dyn std::error::Error>> {
         let max_attempts = 3;
         let mut attempts = 0;
 
@@ -239,23 +240,23 @@ impl InteractiveWorkflowOrchestrator {
     }
 
     /// Execute the workflow
-    pub fn execute_workflow<F>(&mut self, step_executor: F) -> Result<(), Box<dyn std::error::Error>>
+    pub fn execute_workflow<F>(
+        &mut self,
+        step_executor: F,
+    ) -> Result<(), Box<dyn std::error::Error>>
     where
         F: Fn(&WorkflowStep, &std::collections::HashMap<String, String>) -> Result<String, String>,
     {
         // Initialize progress tracking
-        self.progress_engine.start_workflow(
-            &self.definition.name,
-            self.definition.steps.len(),
-        )?;
+        self.progress_engine
+            .start_workflow(&self.definition.name, self.definition.steps.len())?;
 
         // Execute each step
         for (index, step) in self.definition.steps.iter().enumerate() {
             let step_number = index + 1;
 
             // Start the step
-            self.progress_engine
-                .start_step(&step.name, step_number)?;
+            self.progress_engine.start_step(&step.name, step_number)?;
 
             // Execute the step
             let step_start = SystemTime::now();
@@ -276,17 +277,13 @@ impl InteractiveWorkflowOrchestrator {
 
             // Record the step result
             let step_result = match result {
-                Ok(output) => StepResult::new(
-                    step.name.clone(),
-                    StepStatus::Success,
-                    step_duration,
-                )
-                .with_details(output),
-                Err(error) => StepResult::new(
-                    step.name.clone(),
-                    StepStatus::Failure(error),
-                    step_duration,
-                ),
+                Ok(output) => {
+                    StepResult::new(step.name.clone(), StepStatus::Success, step_duration)
+                        .with_details(output)
+                }
+                Err(error) => {
+                    StepResult::new(step.name.clone(), StepStatus::Failure(error), step_duration)
+                }
             };
 
             self.summary_engine.record_step_result(step_result)?;
@@ -326,7 +323,10 @@ impl InteractiveWorkflowOrchestrator {
     }
 
     /// Run the complete interactive workflow
-    pub fn run<F>(&mut self, step_executor: F) -> Result<WorkflowSummary, Box<dyn std::error::Error>>
+    pub fn run<F>(
+        &mut self,
+        step_executor: F,
+    ) -> Result<WorkflowSummary, Box<dyn std::error::Error>>
     where
         F: Fn(&WorkflowStep, &std::collections::HashMap<String, String>) -> Result<String, String>,
     {

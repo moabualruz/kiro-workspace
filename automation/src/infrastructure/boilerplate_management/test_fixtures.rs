@@ -1,8 +1,8 @@
 //! Test fixtures for boilerplate management
 
 use crate::infrastructure::boilerplate_management::{
-    BoilerplateMetadata, EnterpriseFeature, TechnologyStack, GeneratedProject, ProjectStructure,
-    BoilerplateGenerationConfig,
+    BoilerplateGenerationConfig, BoilerplateMetadata, EnterpriseFeature, GeneratedProject,
+    ProjectStructure, TechnologyStack,
 };
 use std::collections::HashMap;
 
@@ -79,7 +79,8 @@ pub fn create_test_generated_project() -> GeneratedProject {
         documentation_files: vec![],
         cicd_files: vec![],
         applied_standards: vec!["security".to_string(), "logging".to_string()],
-        compliance_status: crate::infrastructure::boilerplate_management::ComplianceStatus::Compliant,
+        compliance_status:
+            crate::infrastructure::boilerplate_management::ComplianceStatus::Compliant,
     }
 }
 
@@ -104,5 +105,3 @@ pub fn create_test_boilerplates(count: usize) -> Vec<BoilerplateMetadata> {
         })
         .collect()
 }
-
-

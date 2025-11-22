@@ -1,8 +1,10 @@
-use workspace_tools::standards::{
-    InMemoryStandardsRegistry, StandardsRegistry, StandardsConfigLoader, StandardsHotReloader,
-};
-use workspace_tools::standards::configuration::{StandardCategory, StandardDefinition, StandardRuleDefinition, Severity};
 use tempfile::TempDir;
+use workspace_tools::standards::configuration::{
+    Severity, StandardCategory, StandardDefinition, StandardRuleDefinition,
+};
+use workspace_tools::standards::{
+    InMemoryStandardsRegistry, StandardsConfigLoader, StandardsHotReloader, StandardsRegistry,
+};
 
 fn create_test_standard(id: &str, name: &str, tags: Vec<String>) -> StandardDefinition {
     StandardDefinition {
@@ -32,8 +34,16 @@ fn create_test_standard(id: &str, name: &str, tags: Vec<String>) -> StandardDefi
 fn test_registry_loading_valid_configuration() {
     let mut registry = InMemoryStandardsRegistry::new();
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
-        create_test_standard("formatting", "Formatting Rules", vec!["typescript".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "formatting",
+            "Formatting Rules",
+            vec!["typescript".to_string()],
+        ),
     ];
 
     let result = registry.load_standards(standards);
@@ -54,7 +64,11 @@ fn test_registry_loading_invalid_configuration() {
 #[test]
 fn test_registry_enable_disable_operations() {
     let mut registry = InMemoryStandardsRegistry::new();
-    let standard = create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]);
+    let standard = create_test_standard(
+        "naming",
+        "Naming Conventions",
+        vec!["typescript".to_string()],
+    );
     registry.load_standards(vec![standard]).unwrap();
 
     // New standards are enabled by default
@@ -73,7 +87,11 @@ fn test_registry_enable_disable_operations() {
 fn test_registry_querying_standards() {
     let mut registry = InMemoryStandardsRegistry::new();
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string()],
+        ),
         create_test_standard("formatting", "Formatting Rules", vec!["rust".to_string()]),
     ];
 
@@ -153,9 +171,21 @@ fn test_registry_error_handling_disable_nonexistent() {
 fn test_registry_multiple_standards_same_language() {
     let mut registry = InMemoryStandardsRegistry::new();
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
-        create_test_standard("formatting", "Formatting Rules", vec!["typescript".to_string()]),
-        create_test_standard("documentation", "Documentation", vec!["typescript".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "formatting",
+            "Formatting Rules",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "documentation",
+            "Documentation",
+            vec!["typescript".to_string()],
+        ),
     ];
 
     registry.load_standards(standards).unwrap();
@@ -167,7 +197,11 @@ fn test_registry_multiple_standards_same_language() {
 #[test]
 fn test_registry_case_insensitive_language_matching() {
     let mut registry = InMemoryStandardsRegistry::new();
-    let standard = create_test_standard("naming", "Naming Conventions", vec!["TypeScript".to_string()]);
+    let standard = create_test_standard(
+        "naming",
+        "Naming Conventions",
+        vec!["TypeScript".to_string()],
+    );
     registry.load_standards(vec![standard]).unwrap();
 
     // Should match regardless of case
@@ -182,9 +216,21 @@ fn test_registry_case_insensitive_language_matching() {
 fn test_registry_get_enabled_standards() {
     let mut registry = InMemoryStandardsRegistry::new();
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
-        create_test_standard("formatting", "Formatting Rules", vec!["typescript".to_string()]),
-        create_test_standard("documentation", "Documentation", vec!["typescript".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "formatting",
+            "Formatting Rules",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "documentation",
+            "Documentation",
+            vec!["typescript".to_string()],
+        ),
     ];
 
     registry.load_standards(standards).unwrap();
@@ -209,8 +255,16 @@ fn test_registry_get_enabled_standards() {
 fn test_registry_clear_operation() {
     let mut registry = InMemoryStandardsRegistry::new();
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
-        create_test_standard("formatting", "Formatting Rules", vec!["typescript".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "formatting",
+            "Formatting Rules",
+            vec!["typescript".to_string()],
+        ),
     ];
 
     registry.load_standards(standards).unwrap();
@@ -224,16 +278,26 @@ fn test_registry_clear_operation() {
 #[test]
 fn test_registry_reload_clears_previous_standards() {
     let mut registry = InMemoryStandardsRegistry::new();
-    let standards1 = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
-    ];
+    let standards1 = vec![create_test_standard(
+        "naming",
+        "Naming Conventions",
+        vec!["typescript".to_string()],
+    )];
 
     registry.load_standards(standards1).unwrap();
     assert_eq!(registry.count().unwrap(), 1);
 
     let standards2 = vec![
-        create_test_standard("formatting", "Formatting Rules", vec!["typescript".to_string()]),
-        create_test_standard("documentation", "Documentation", vec!["typescript".to_string()]),
+        create_test_standard(
+            "formatting",
+            "Formatting Rules",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "documentation",
+            "Documentation",
+            vec!["typescript".to_string()],
+        ),
     ];
 
     registry.load_standards(standards2).unwrap();
@@ -243,8 +307,16 @@ fn test_registry_reload_clears_previous_standards() {
 #[test]
 fn test_registry_with_standards_constructor() {
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]),
-        create_test_standard("formatting", "Formatting Rules", vec!["typescript".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string()],
+        ),
+        create_test_standard(
+            "formatting",
+            "Formatting Rules",
+            vec!["typescript".to_string()],
+        ),
     ];
 
     let registry = InMemoryStandardsRegistry::with_standards(standards).unwrap();
@@ -254,7 +326,11 @@ fn test_registry_with_standards_constructor() {
 #[test]
 fn test_registry_clone_independence() {
     let mut registry1 = InMemoryStandardsRegistry::new();
-    let standard = create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]);
+    let standard = create_test_standard(
+        "naming",
+        "Naming Conventions",
+        vec!["typescript".to_string()],
+    );
     registry1.load_standards(vec![standard]).unwrap();
 
     let registry2 = registry1.clone();
@@ -410,9 +486,17 @@ tags:
 fn test_registry_multiple_languages() {
     let mut registry = InMemoryStandardsRegistry::new();
     let standards = vec![
-        create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string(), "rust".to_string()]),
+        create_test_standard(
+            "naming",
+            "Naming Conventions",
+            vec!["typescript".to_string(), "rust".to_string()],
+        ),
         create_test_standard("formatting", "Formatting Rules", vec!["python".to_string()]),
-        create_test_standard("documentation", "Documentation", vec!["typescript".to_string(), "python".to_string()]),
+        create_test_standard(
+            "documentation",
+            "Documentation",
+            vec!["typescript".to_string(), "python".to_string()],
+        ),
     ];
 
     registry.load_standards(standards).unwrap();
@@ -430,7 +514,11 @@ fn test_registry_multiple_languages() {
 #[test]
 fn test_registry_empty_language_query() {
     let mut registry = InMemoryStandardsRegistry::new();
-    let standard = create_test_standard("naming", "Naming Conventions", vec!["typescript".to_string()]);
+    let standard = create_test_standard(
+        "naming",
+        "Naming Conventions",
+        vec!["typescript".to_string()],
+    );
     registry.load_standards(vec![standard]).unwrap();
 
     let go_standards = registry.get_standards_for_language("go").unwrap();

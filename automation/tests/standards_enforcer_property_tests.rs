@@ -1,9 +1,9 @@
 use proptest::prelude::*;
-use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 use workspace_tools::standards::enforcement_config::{EnforcementConfig, EnforcementPolicy};
 use workspace_tools::standards::enforcement_types::{
-    StandardViolation, ValidationResult, ViolationSeverity, EnforcementAction, CodeLocation,
+    CodeLocation, EnforcementAction, StandardViolation, ValidationResult, ViolationSeverity,
 };
+use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 
 // ============================================================================
 // Property Test Generators

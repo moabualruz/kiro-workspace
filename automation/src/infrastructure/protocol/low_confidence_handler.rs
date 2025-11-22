@@ -183,7 +183,10 @@ impl LowConfidenceHandler {
     }
 
     /// Creates a handler with a logger
-    pub fn with_logger(config: ConfidenceThresholdConfig, logger: Arc<dyn InteractionLogger>) -> Self {
+    pub fn with_logger(
+        config: ConfidenceThresholdConfig,
+        logger: Arc<dyn InteractionLogger>,
+    ) -> Self {
         Self {
             config,
             logger: Some(logger),
@@ -196,11 +199,7 @@ impl LowConfidenceHandler {
     }
 
     /// Handles a low confidence response
-    pub fn handle_low_confidence(
-        &self,
-        request_id: &str,
-        confidence: f32,
-    ) -> ProtocolResult<()> {
+    pub fn handle_low_confidence(&self, request_id: &str, confidence: f32) -> ProtocolResult<()> {
         // Log the low confidence
         if let Some(ref logger) = self.logger {
             let warning_msg = format!(
@@ -247,11 +246,7 @@ impl LowConfidenceHandler {
     }
 
     /// Checks if we should request another clarification round
-    pub fn should_request_clarification(
-        &self,
-        confidence: f32,
-        round: u32,
-    ) -> bool {
+    pub fn should_request_clarification(&self, confidence: f32, round: u32) -> bool {
         confidence < self.config.minimum_confidence && round < self.config.max_clarification_rounds
     }
 
@@ -271,4 +266,3 @@ impl Default for LowConfidenceHandler {
         Self::new(ConfidenceThresholdConfig::default())
     }
 }
-

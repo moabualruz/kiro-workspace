@@ -42,7 +42,10 @@ impl ProposalPresentation {
 /// Trait for managing approval workflows
 pub trait ApprovalWorkflow: Send + Sync {
     /// Present a proposal to an administrator for review
-    fn present_for_approval(&self, proposal_id: &str) -> ImprovementProposalResult<ProposalPresentation>;
+    fn present_for_approval(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<ProposalPresentation>;
 
     /// Record an administrator's approval decision
     fn approve_proposal(
@@ -63,7 +66,10 @@ pub trait ApprovalWorkflow: Send + Sync {
     fn get_approval_status(&self, proposal_id: &str) -> ImprovementProposalResult<ProposalStatus>;
 
     /// Get the approval history for a proposal
-    fn get_approval_history(&self, proposal_id: &str) -> ImprovementProposalResult<Vec<ApprovalRecord>>;
+    fn get_approval_history(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<Vec<ApprovalRecord>>;
 
     /// List all pending proposals awaiting approval
     fn list_pending_proposals(&self) -> ImprovementProposalResult<Vec<ImprovementProposal>>;
@@ -132,7 +138,10 @@ impl Default for DefaultApprovalWorkflow {
 }
 
 impl ApprovalWorkflow for DefaultApprovalWorkflow {
-    fn present_for_approval(&self, proposal_id: &str) -> ImprovementProposalResult<ProposalPresentation> {
+    fn present_for_approval(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<ProposalPresentation> {
         let proposals = self
             .proposals
             .read()
@@ -174,10 +183,9 @@ impl ApprovalWorkflow for DefaultApprovalWorkflow {
 
         // Validate proposal exists and is pending
         {
-            let proposals = self
-                .proposals
-                .read()
-                .map_err(|e| ImprovementProposalError::workflow_error(format!("Lock error: {}", e)))?;
+            let proposals = self.proposals.read().map_err(|e| {
+                ImprovementProposalError::workflow_error(format!("Lock error: {}", e))
+            })?;
 
             let proposal = proposals
                 .get(proposal_id)
@@ -246,10 +254,9 @@ impl ApprovalWorkflow for DefaultApprovalWorkflow {
 
         // Validate proposal exists and is pending
         {
-            let proposals = self
-                .proposals
-                .read()
-                .map_err(|e| ImprovementProposalError::workflow_error(format!("Lock error: {}", e)))?;
+            let proposals = self.proposals.read().map_err(|e| {
+                ImprovementProposalError::workflow_error(format!("Lock error: {}", e))
+            })?;
 
             let proposal = proposals
                 .get(proposal_id)
@@ -304,16 +311,16 @@ impl ApprovalWorkflow for DefaultApprovalWorkflow {
         Ok(proposal.status)
     }
 
-    fn get_approval_history(&self, proposal_id: &str) -> ImprovementProposalResult<Vec<ApprovalRecord>> {
+    fn get_approval_history(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<Vec<ApprovalRecord>> {
         let records = self
             .approval_records
             .read()
             .map_err(|e| ImprovementProposalError::workflow_error(format!("Lock error: {}", e)))?;
 
-        Ok(records
-            .get(proposal_id)
-            .cloned()
-            .unwrap_or_default())
+        Ok(records.get(proposal_id).cloned().unwrap_or_default())
     }
 
     fn list_pending_proposals(&self) -> ImprovementProposalResult<Vec<ImprovementProposal>> {
@@ -331,4 +338,3 @@ impl ApprovalWorkflow for DefaultApprovalWorkflow {
         Ok(pending)
     }
 }
-

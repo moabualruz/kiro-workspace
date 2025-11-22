@@ -3,7 +3,7 @@
 //! This module provides protocol-level integration for LLM-based code refinement,
 //! handling RefinementRequest and RefinementResponse messages with LLM execution.
 
-use crate::infrastructure::llm_integration::{LLMIntegrationAPI, LLMContext};
+use crate::infrastructure::llm_integration::{LLMContext, LLMIntegrationAPI};
 use crate::infrastructure::protocol::confidence::ConfidenceScore;
 use crate::infrastructure::protocol::error::{ProtocolError, ProtocolResult};
 use crate::infrastructure::protocol::handlers::PhaseHandler;
@@ -211,4 +211,3 @@ impl PhaseHandler for LLMRefinementHandler {
         message_type == "RefinementRequest"
     }
 }
-

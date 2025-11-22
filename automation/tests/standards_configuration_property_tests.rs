@@ -58,12 +58,12 @@ fn test_format_consistency_yaml_json_equivalence() {
         .expect("Failed to serialize to JSON");
 
     // Parse YAML back
-    let from_yaml = ConfigurationParser::parse_standard_yaml(&yaml_str)
-        .expect("Failed to parse YAML");
+    let from_yaml =
+        ConfigurationParser::parse_standard_yaml(&yaml_str).expect("Failed to parse YAML");
 
     // Parse JSON back
-    let from_json = ConfigurationParser::parse_standard_json(&json_str)
-        .expect("Failed to parse JSON");
+    let from_json =
+        ConfigurationParser::parse_standard_json(&json_str).expect("Failed to parse JSON");
 
     // Verify all fields are equivalent
     assert_eq!(from_yaml.id, from_json.id);
@@ -129,10 +129,9 @@ fn test_rule_type_support_all_categories() {
         };
 
         // Serialize and deserialize to verify support
-        let yaml = ConfigurationParser::serialize_standard_yaml(&standard)
-            .expect("Failed to serialize");
-        let parsed = ConfigurationParser::parse_standard_yaml(&yaml)
-            .expect("Failed to parse");
+        let yaml =
+            ConfigurationParser::serialize_standard_yaml(&standard).expect("Failed to serialize");
+        let parsed = ConfigurationParser::parse_standard_yaml(&yaml).expect("Failed to parse");
 
         assert_eq!(parsed.category, category);
         assert_eq!(parsed.rules.len(), 1);
@@ -385,7 +384,10 @@ fn test_schema_validation_enforcement_invalid_id() {
     // Invalid ID should fail validation
     let result = StandardSchemaValidator::validate_standard(&standard);
     assert!(result.is_err());
-    assert!(result.unwrap_err().to_string().contains("Invalid ID format"));
+    assert!(result
+        .unwrap_err()
+        .to_string()
+        .contains("Invalid ID format"));
 }
 
 #[test]
@@ -526,12 +528,12 @@ fn test_schema_validation_enforcement_empty_rules() {
 #[test]
 fn test_schema_validation_enforcement_missing_required_fields() {
     let standard = StandardDefinition {
-        id: String::new(), // Empty ID
-        name: String::new(), // Empty name
+        id: String::new(),          // Empty ID
+        name: String::new(),        // Empty name
         description: String::new(), // Empty description
         category: StandardCategory::Naming,
         version: String::new(), // Empty version
-        author: String::new(), // Empty author
+        author: String::new(),  // Empty author
         license: String::new(), // Empty license
         rules: vec![StandardRuleDefinition {
             id: "test-rule".to_string(),
@@ -620,7 +622,7 @@ fn test_schema_validation_enforcement_profile_invalid_standards() {
         .contains("must reference at least one standard"));
 }
 
-use workspace_tools::standards::{VersionManager, VersionChange};
+use workspace_tools::standards::{VersionChange, VersionManager};
 
 /// Property 4: Version Immutability
 /// For any standard, creating a new version should preserve the previous version unchanged;
@@ -829,7 +831,10 @@ fn test_version_immutability_with_pinning() {
     // Verify it's unchanged
     assert_eq!(retrieved_version.version, original_version.version);
     assert_eq!(retrieved_version.created_by, original_version.created_by);
-    assert_eq!(retrieved_version.changes.len(), original_version.changes.len());
+    assert_eq!(
+        retrieved_version.changes.len(),
+        original_version.changes.len()
+    );
 }
 
 /// Property 5: Changelog Accuracy
@@ -1698,11 +1703,7 @@ fn test_deprecated_version_guidance_accuracy_with_multiple_versions() {
 fn test_deprecated_version_guidance_for_nonexistent_version() {
     let manager = VersionManager::new();
 
-    let result = manager.deprecate_version(
-        "test-standard",
-        "1.0.0",
-        "Please upgrade to 1.1.0",
-    );
+    let result = manager.deprecate_version("test-standard", "1.0.0", "Please upgrade to 1.1.0");
 
     // Should fail because version doesn't exist
     assert!(result.is_err());
@@ -1754,8 +1755,7 @@ fn test_deprecated_version_guidance_includes_version_info() {
     assert!(guidance.contains("additional security checks"));
 }
 
-
-use workspace_tools::standards::{ProfileBuilder, ProfileApplicator, SUPPORTED_TECHNOLOGIES};
+use workspace_tools::standards::{ProfileApplicator, ProfileBuilder, SUPPORTED_TECHNOLOGIES};
 
 /// Property 7: Profile Composition Completeness
 /// For any profile, all standards referenced in the profile should be accessible and included
@@ -2043,7 +2043,10 @@ fn test_severity_level_specification_multiple_overrides() {
     let resolved = applicator.apply_profile(&profile).unwrap();
 
     assert_eq!(resolved.len(), 2);
-    let severities: Vec<Severity> = resolved.iter().map(|s| s.rules[0].severity.clone()).collect();
+    let severities: Vec<Severity> = resolved
+        .iter()
+        .map(|s| s.rules[0].severity.clone())
+        .collect();
     assert!(severities.contains(&Severity::Error));
     assert!(severities.contains(&Severity::Critical));
 }
@@ -2090,8 +2093,7 @@ fn test_technology_stack_support_multiple_technologies() {
 
 #[test]
 fn test_technology_stack_support_unsupported_technology() {
-    let result = ProfileBuilder::new("test", "Test")
-        .add_technology("UnsupportedTech".to_string());
+    let result = ProfileBuilder::new("test", "Test").add_technology("UnsupportedTech".to_string());
 
     assert!(result.is_err());
 }
@@ -2265,18 +2267,18 @@ fn test_profile_application_with_severity_overrides() {
 
     // Verify all standards are applied with correct severity overrides
     assert_eq!(applied.len(), 2);
-    
+
     // Find standards by ID to avoid relying on order
     let standard_1 = applied.iter().find(|s| s.id == "standard-1").unwrap();
     let standard_2 = applied.iter().find(|s| s.id == "standard-2").unwrap();
-    
+
     assert_eq!(standard_1.rules[0].severity, Severity::Error);
     assert_eq!(standard_2.rules[0].severity, Severity::Critical);
 }
 
-use workspace_tools::standards::{ImportHandler, ImportSource};
 use std::fs;
 use tempfile::TempDir;
+use workspace_tools::standards::{ImportHandler, ImportSource};
 
 /// Property 11: Import Source Compatibility
 /// For any import source (local files, remote repositories, standard libraries), standards
@@ -2497,12 +2499,8 @@ fn test_import_source_compatibility_audit_record_creation() {
         "user1",
     );
 
-    let library_audit = handler.create_audit_record(
-        &standard,
-        ImportSource::Library,
-        "standard-lib",
-        "user2",
-    );
+    let library_audit =
+        handler.create_audit_record(&standard, ImportSource::Library, "standard-lib", "user2");
 
     // Verify audit records are created correctly
     assert_eq!(local_audit.standard_id, "test-standard");
@@ -2518,7 +2516,7 @@ fn test_import_source_compatibility_audit_record_creation() {
 }
 
 use workspace_tools::standards::{
-    CompatibilityValidator, WorkspaceCompatibilityRules, IssueSeverity,
+    CompatibilityValidator, IssueSeverity, WorkspaceCompatibilityRules,
 };
 
 /// Property 12: Import Validation
@@ -2630,18 +2628,13 @@ fn test_import_validation_profile_unsupported_technology() {
     // Should fail validation due to unsupported technology
     let result = validator.validate_profile(&profile);
     assert!(result.is_err());
-    assert!(result
-        .unwrap_err()
-        .to_string()
-        .contains("not supported"));
+    assert!(result.unwrap_err().to_string().contains("not supported"));
 }
 
 #[test]
 fn test_import_validation_conflicting_standards() {
     let mut rules = WorkspaceCompatibilityRules::default();
-    rules.conflicting_standards = vec![
-        ("standard-a".to_string(), "standard-b".to_string()),
-    ];
+    rules.conflicting_standards = vec![("standard-a".to_string(), "standard-b".to_string())];
     let validator = CompatibilityValidator::with_rules(rules);
 
     let standard = StandardDefinition {
@@ -2669,10 +2662,7 @@ fn test_import_validation_conflicting_standards() {
     // Should fail validation due to conflict
     let result = validator.validate_standard(&standard);
     assert!(result.is_err());
-    assert!(result
-        .unwrap_err()
-        .to_string()
-        .contains("conflicts"));
+    assert!(result.unwrap_err().to_string().contains("conflicts"));
 }
 
 #[test]
@@ -2724,10 +2714,8 @@ fn test_import_validation_no_conflicts_with_existing() {
     };
 
     // Should validate successfully - no conflicts
-    let result = validator.validate_no_conflicts_with_existing(
-        &imported_standard,
-        &[existing_standard],
-    );
+    let result =
+        validator.validate_no_conflicts_with_existing(&imported_standard, &[existing_standard]);
     assert!(result.is_ok());
 }
 
@@ -2780,10 +2768,8 @@ fn test_import_validation_conflicting_rule_ids() {
     };
 
     // Should fail validation - conflicting rule patterns
-    let result = validator.validate_no_conflicts_with_existing(
-        &imported_standard,
-        &[existing_standard],
-    );
+    let result =
+        validator.validate_no_conflicts_with_existing(&imported_standard, &[existing_standard]);
     assert!(result.is_err());
     assert!(result
         .unwrap_err()
@@ -2866,7 +2852,10 @@ fn test_import_validation_compatibility_report_with_issues() {
     assert!(!report.issues.is_empty());
 
     // Check issue severity
-    assert!(report.issues.iter().any(|i| i.severity == IssueSeverity::Error));
+    assert!(report
+        .issues
+        .iter()
+        .any(|i| i.severity == IssueSeverity::Error));
 
     // Format report should include issues
     let formatted = report.format_report();
@@ -2901,7 +2890,7 @@ fn test_import_validation_multiple_technologies() {
     assert!(result.is_ok());
 }
 
-use workspace_tools::standards::{AuditTracker};
+use workspace_tools::standards::AuditTracker;
 
 /// Property 13: Import Audit Tracking
 /// For any imported standard, the system should record the source and version for audit purposes.
@@ -2976,12 +2965,7 @@ fn test_import_audit_tracking_records_version() {
     };
 
     // Record import
-    let result = tracker.record_import(
-        &standard,
-        ImportSource::Library,
-        "standard-lib",
-        "user1",
-    );
+    let result = tracker.record_import(&standard, ImportSource::Library, "standard-lib", "user1");
 
     assert!(result.is_ok());
     let record = result.unwrap();
@@ -3127,7 +3111,12 @@ fn test_import_audit_tracking_multiple_imports() {
 
     // Record multiple imports
     tracker
-        .record_import(&standard1, ImportSource::Local, "/path/to/standard1.yaml", "user1")
+        .record_import(
+            &standard1,
+            ImportSource::Local,
+            "/path/to/standard1.yaml",
+            "user1",
+        )
         .unwrap();
     tracker
         .record_import(&standard2, ImportSource::Library, "lib-name", "user2")
@@ -3171,19 +3160,34 @@ fn test_import_audit_tracking_version_history() {
 
     // Record import of version 1.0.0
     tracker
-        .record_import(&standard, ImportSource::Local, "/path/to/standard.yaml", "user1")
+        .record_import(
+            &standard,
+            ImportSource::Local,
+            "/path/to/standard.yaml",
+            "user1",
+        )
         .unwrap();
 
     // Update to version 1.1.0
     standard.version = "1.1.0".to_string();
     tracker
-        .record_import(&standard, ImportSource::Local, "/path/to/standard.yaml", "user1")
+        .record_import(
+            &standard,
+            ImportSource::Local,
+            "/path/to/standard.yaml",
+            "user1",
+        )
         .unwrap();
 
     // Update to version 2.0.0
     standard.version = "2.0.0".to_string();
     tracker
-        .record_import(&standard, ImportSource::Local, "/path/to/standard.yaml", "user2")
+        .record_import(
+            &standard,
+            ImportSource::Local,
+            "/path/to/standard.yaml",
+            "user2",
+        )
         .unwrap();
 
     // Verify all versions are tracked
@@ -3244,7 +3248,12 @@ fn test_import_audit_tracking_by_source() {
 
     // Record imports from different sources
     tracker
-        .record_import(&standard1, ImportSource::Local, "/path/to/standard.yaml", "user1")
+        .record_import(
+            &standard1,
+            ImportSource::Local,
+            "/path/to/standard.yaml",
+            "user1",
+        )
         .unwrap();
     tracker
         .record_import(&standard2, ImportSource::Library, "lib-name", "user1")
@@ -3252,7 +3261,9 @@ fn test_import_audit_tracking_by_source() {
 
     // Query by source
     let local_records = tracker.get_records_by_source(ImportSource::Local).unwrap();
-    let library_records = tracker.get_records_by_source(ImportSource::Library).unwrap();
+    let library_records = tracker
+        .get_records_by_source(ImportSource::Library)
+        .unwrap();
 
     assert_eq!(local_records.len(), 1);
     assert_eq!(library_records.len(), 1);
@@ -3310,10 +3321,20 @@ fn test_import_audit_tracking_by_user() {
 
     // Record imports by different users
     tracker
-        .record_import(&standard1, ImportSource::Local, "/path/to/standard1.yaml", "alice")
+        .record_import(
+            &standard1,
+            ImportSource::Local,
+            "/path/to/standard1.yaml",
+            "alice",
+        )
         .unwrap();
     tracker
-        .record_import(&standard2, ImportSource::Local, "/path/to/standard2.yaml", "bob")
+        .record_import(
+            &standard2,
+            ImportSource::Local,
+            "/path/to/standard2.yaml",
+            "bob",
+        )
         .unwrap();
 
     // Query by user
@@ -3376,7 +3397,12 @@ fn test_import_audit_tracking_generate_report() {
 
     // Record imports
     tracker
-        .record_import(&standard1, ImportSource::Local, "/path/to/standard1.yaml", "user1")
+        .record_import(
+            &standard1,
+            ImportSource::Local,
+            "/path/to/standard1.yaml",
+            "user1",
+        )
         .unwrap();
     tracker
         .record_import(&standard2, ImportSource::Library, "lib-name", "user1")
@@ -3398,7 +3424,6 @@ fn test_import_audit_tracking_generate_report() {
     assert!(formatted.contains("user1"));
 }
 
-
 // ============================================================================
 // Property 14: Export Format Round-Trip
 // **Feature: standards-configuration, Property 14: Export Format Round-Trip**
@@ -3413,7 +3438,7 @@ fn test_import_audit_tracking_generate_report() {
 #[tokio::test]
 async fn property_export_format_roundtrip_yaml() {
     use workspace_tools::standards::{
-        DefaultStandardsExportEngine, StandardsExportEngine, StandardExportFormat,
+        DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
     let engine = DefaultStandardsExportEngine::new();
@@ -3495,7 +3520,7 @@ async fn property_export_format_roundtrip_yaml() {
 #[tokio::test]
 async fn property_export_format_roundtrip_json() {
     use workspace_tools::standards::{
-        DefaultStandardsExportEngine, StandardsExportEngine, StandardExportFormat,
+        DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
     let engine = DefaultStandardsExportEngine::new();
@@ -3509,24 +3534,20 @@ async fn property_export_format_roundtrip_json() {
         version: "2.0.0".to_string(),
         author: "Security Team".to_string(),
         license: "Apache-2.0".to_string(),
-        rules: vec![
-            StandardRuleDefinition {
-                id: "sec-rule-1".to_string(),
-                name: "No Hardcoded Secrets".to_string(),
-                description: "Secrets should not be hardcoded".to_string(),
-                pattern: "password|secret|api_key".to_string(),
-                severity: Severity::Critical,
-                auto_fixable: false,
-                fix_template: None,
-                examples: vec![
-                    RuleExample {
-                        valid: "const apiKey = process.env.API_KEY;".to_string(),
-                        invalid: "const apiKey = 'secret123';".to_string(),
-                        explanation: "Use environment variables for secrets".to_string(),
-                    },
-                ],
-            },
-        ],
+        rules: vec![StandardRuleDefinition {
+            id: "sec-rule-1".to_string(),
+            name: "No Hardcoded Secrets".to_string(),
+            description: "Secrets should not be hardcoded".to_string(),
+            pattern: "password|secret|api_key".to_string(),
+            severity: Severity::Critical,
+            auto_fixable: false,
+            fix_template: None,
+            examples: vec![RuleExample {
+                valid: "const apiKey = process.env.API_KEY;".to_string(),
+                invalid: "const apiKey = 'secret123';".to_string(),
+                explanation: "Use environment variables for secrets".to_string(),
+            }],
+        }],
         tags: vec!["security".to_string(), "secrets".to_string()],
         documentation_url: Some("https://security.example.com".to_string()),
     };
@@ -3565,7 +3586,7 @@ async fn property_export_format_roundtrip_json() {
 #[tokio::test]
 async fn property_export_format_roundtrip_profile_yaml() {
     use workspace_tools::standards::{
-        DefaultStandardsExportEngine, StandardsExportEngine, StandardExportFormat,
+        DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
     let engine = DefaultStandardsExportEngine::new();
@@ -3619,17 +3640,21 @@ async fn property_export_format_roundtrip_profile_yaml() {
 
     // Property: Standards references must be preserved
     assert_eq!(reimported.standards.len(), original.standards.len());
-    for (reimported_ref, original_ref) in reimported.standards.iter().zip(original.standards.iter()) {
+    for (reimported_ref, original_ref) in reimported.standards.iter().zip(original.standards.iter())
+    {
         assert_eq!(reimported_ref.standard_id, original_ref.standard_id);
         assert_eq!(reimported_ref.version, original_ref.version);
-        assert_eq!(reimported_ref.severity_override, original_ref.severity_override);
+        assert_eq!(
+            reimported_ref.severity_override,
+            original_ref.severity_override
+        );
     }
 }
 
 #[tokio::test]
 async fn property_export_format_roundtrip_profile_json() {
     use workspace_tools::standards::{
-        DefaultStandardsExportEngine, StandardsExportEngine, StandardExportFormat,
+        DefaultStandardsExportEngine, StandardExportFormat, StandardsExportEngine,
     };
 
     let engine = DefaultStandardsExportEngine::new();
@@ -3674,10 +3699,14 @@ async fn property_export_format_roundtrip_profile_json() {
 
     // Property: Standards references must be preserved
     assert_eq!(reimported.standards.len(), original.standards.len());
-    for (reimported_ref, original_ref) in reimported.standards.iter().zip(original.standards.iter()) {
+    for (reimported_ref, original_ref) in reimported.standards.iter().zip(original.standards.iter())
+    {
         assert_eq!(reimported_ref.standard_id, original_ref.standard_id);
         assert_eq!(reimported_ref.version, original_ref.version);
-        assert_eq!(reimported_ref.severity_override, original_ref.severity_override);
+        assert_eq!(
+            reimported_ref.severity_override,
+            original_ref.severity_override
+        );
     }
 }
 
@@ -3688,13 +3717,13 @@ async fn property_export_format_roundtrip_profile_json() {
 /// **Validates: Requirements F4-2-2.1, F4-2-2.2**
 #[test]
 fn test_dynamic_update_isolation_new_standards_applied() {
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
-    };
-    use tempfile::TempDir;
     use std::fs;
     use std::thread;
     use std::time::Duration;
+    use tempfile::TempDir;
+    use workspace_tools::standards::{
+        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    };
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -3726,12 +3755,16 @@ tags:
     let reloader = StandardsHotReloader::new(config_file.clone(), registry);
 
     // Reload to load initial standards
-    reloader.reload().expect("Failed to reload initial standards");
+    reloader
+        .reload()
+        .expect("Failed to reload initial standards");
 
     // Verify initial standard is loaded
     let reg = reloader.registry();
     let reg_lock = reg.read().expect("Failed to acquire read lock");
-    let initial_standard = reg_lock.get_standard("naming-v1").expect("Failed to get standard");
+    let initial_standard = reg_lock
+        .get_standard("naming-v1")
+        .expect("Failed to get standard");
     assert_eq!(initial_standard.name, "Naming Conventions v1");
     drop(reg_lock);
 
@@ -3761,17 +3794,21 @@ tags:
     thread::sleep(Duration::from_millis(100));
 
     // Reload standards
-    reloader.reload().expect("Failed to reload updated standards");
+    reloader
+        .reload()
+        .expect("Failed to reload updated standards");
 
     // Verify new standard is loaded and old one is replaced
     let reg = reloader.registry();
     let reg_lock = reg.read().expect("Failed to acquire read lock");
-    
+
     // Old standard should be gone
     assert!(reg_lock.get_standard("naming-v1").is_err());
-    
+
     // New standard should be present
-    let updated_standard = reg_lock.get_standard("naming-v2").expect("Failed to get updated standard");
+    let updated_standard = reg_lock
+        .get_standard("naming-v2")
+        .expect("Failed to get updated standard");
     assert_eq!(updated_standard.name, "Naming Conventions v2");
     assert_eq!(updated_standard.version, "2.0.0");
     drop(reg_lock);
@@ -3780,13 +3817,13 @@ tags:
 /// Test that dynamic updates don't affect previously generated code
 #[test]
 fn test_dynamic_update_isolation_previous_code_unaffected() {
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
-    };
-    use tempfile::TempDir;
     use std::fs;
     use std::thread;
     use std::time::Duration;
+    use tempfile::TempDir;
+    use workspace_tools::standards::{
+        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    };
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -3817,12 +3854,16 @@ tags:
     // Load initial standards
     let registry = InMemoryStandardsRegistry::new();
     let reloader = StandardsHotReloader::new(config_file.clone(), registry);
-    reloader.reload().expect("Failed to reload initial standards");
+    reloader
+        .reload()
+        .expect("Failed to reload initial standards");
 
     // Simulate "previously generated code" by storing a reference to the initial standard
     let reg = reloader.registry();
     let reg_lock = reg.read().expect("Failed to acquire read lock");
-    let initial_standard = reg_lock.get_standard("naming-strict").expect("Failed to get standard");
+    let initial_standard = reg_lock
+        .get_standard("naming-strict")
+        .expect("Failed to get standard");
     let initial_version = initial_standard.version.clone();
     let initial_rule_count = initial_standard.rules.len();
     drop(reg_lock);
@@ -3857,7 +3898,9 @@ tags:
     thread::sleep(Duration::from_millis(100));
 
     // Reload standards
-    reloader.reload().expect("Failed to reload updated standards");
+    reloader
+        .reload()
+        .expect("Failed to reload updated standards");
 
     // Verify that the "previously generated code" reference would still be valid
     // (i.e., the old version info is preserved in our memory)
@@ -3867,7 +3910,9 @@ tags:
     // Verify that new standards are loaded
     let reg = reloader.registry();
     let reg_lock = reg.read().expect("Failed to acquire read lock");
-    let updated_standard = reg_lock.get_standard("naming-strict").expect("Failed to get updated standard");
+    let updated_standard = reg_lock
+        .get_standard("naming-strict")
+        .expect("Failed to get updated standard");
     assert_eq!(updated_standard.version, "1.1.0");
     assert_eq!(updated_standard.rules.len(), 2);
     drop(reg_lock);
@@ -3876,13 +3921,13 @@ tags:
 /// Test that removed standards stop being enforced
 #[test]
 fn test_dynamic_update_isolation_removed_standard_not_enforced() {
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
-    };
-    use tempfile::TempDir;
     use std::fs;
     use std::thread;
     use std::time::Duration;
+    use tempfile::TempDir;
+    use workspace_tools::standards::{
+        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    };
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -3913,7 +3958,9 @@ tags:
     // Load initial standards
     let registry = InMemoryStandardsRegistry::new();
     let reloader = StandardsHotReloader::new(config_file.clone(), registry);
-    reloader.reload().expect("Failed to reload initial standards");
+    reloader
+        .reload()
+        .expect("Failed to reload initial standards");
 
     // Verify initial standard is loaded
     let reg = reloader.registry();
@@ -3945,7 +3992,9 @@ tags:
     thread::sleep(Duration::from_millis(100));
 
     // Reload standards
-    reloader.reload().expect("Failed to reload updated standards");
+    reloader
+        .reload()
+        .expect("Failed to reload updated standards");
 
     // Verify that the removed standard is no longer available
     let reg = reloader.registry();
@@ -3958,13 +4007,13 @@ tags:
 /// Test that multiple concurrent updates maintain isolation
 #[test]
 fn test_dynamic_update_isolation_multiple_updates() {
-    use workspace_tools::standards::{
-        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
-    };
-    use tempfile::TempDir;
     use std::fs;
     use std::thread;
     use std::time::Duration;
+    use tempfile::TempDir;
+    use workspace_tools::standards::{
+        InMemoryStandardsRegistry, StandardsHotReloader, StandardsRegistry,
+    };
 
     // Create a temporary directory for configuration
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
@@ -3995,7 +4044,9 @@ tags:
     // Load initial standards
     let registry = InMemoryStandardsRegistry::new();
     let reloader = StandardsHotReloader::new(config_file.clone(), registry);
-    reloader.reload().expect("Failed to reload initial standards");
+    reloader
+        .reload()
+        .expect("Failed to reload initial standards");
 
     // Perform multiple updates
     for i in 2..=5 {
@@ -4025,7 +4076,9 @@ tags:
         thread::sleep(Duration::from_millis(100));
 
         // Reload standards
-        reloader.reload().expect(&format!("Failed to reload standards {}", i));
+        reloader
+            .reload()
+            .expect(&format!("Failed to reload standards {}", i));
 
         // Verify the current standard is loaded
         let reg = reloader.registry();

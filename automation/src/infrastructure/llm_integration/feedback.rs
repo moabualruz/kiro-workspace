@@ -56,4 +56,3 @@ pub trait ProgressFeedback: Send + Sync {
     /// * `error` - A description of the error
     fn report_error(&self, error: &str);
 }
-

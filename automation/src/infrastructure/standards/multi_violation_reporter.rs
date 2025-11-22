@@ -69,8 +69,14 @@ pub trait MultiViolationReporter: Send + Sync {
     fn generate_report(&self, violations: &[StandardViolation]) -> String;
     fn generate_paginated_report(&self, violations: &[StandardViolation], page: usize) -> String;
     fn get_total_pages(&self, violations: &[StandardViolation]) -> usize;
-    fn group_by_standard(&self, violations: &[StandardViolation]) -> Vec<(String, Vec<StandardViolation>)>;
-    fn group_by_severity(&self, violations: &[StandardViolation]) -> HashMap<ViolationSeverity, Vec<StandardViolation>>;
+    fn group_by_standard(
+        &self,
+        violations: &[StandardViolation],
+    ) -> Vec<(String, Vec<StandardViolation>)>;
+    fn group_by_severity(
+        &self,
+        violations: &[StandardViolation],
+    ) -> HashMap<ViolationSeverity, Vec<StandardViolation>>;
     fn generate_summary(&self, violations: &[StandardViolation]) -> ViolationSummary;
 }
 
@@ -103,7 +109,11 @@ impl DefaultMultiViolationReporter {
         if !violation.code_snippet.is_empty() {
             output.push_str("     Code:\n");
             for (idx, line) in violation.code_snippet.lines().enumerate() {
-                output.push_str(&format!("       {} | {}\n", violation.location.line + idx, line));
+                output.push_str(&format!(
+                    "       {} | {}\n",
+                    violation.location.line + idx,
+                    line
+                ));
             }
         }
 
@@ -166,7 +176,9 @@ impl DefaultMultiViolationReporter {
                         ));
                         output.push_str(&format!(
                             "     Location: {}:{}:{}\n",
-                            violation.location.file, violation.location.line, violation.location.column
+                            violation.location.file,
+                            violation.location.line,
+                            violation.location.column
                         ));
                     }
                     output.push('\n');
@@ -230,7 +242,10 @@ impl MultiViolationReporter for DefaultMultiViolationReporter {
         }
 
         let start_idx = (page - 1) * self.config.violations_per_page;
-        let end_idx = std::cmp::min(start_idx + self.config.violations_per_page, violations.len());
+        let end_idx = std::cmp::min(
+            start_idx + self.config.violations_per_page,
+            violations.len(),
+        );
 
         let mut output = String::new();
         output.push_str(&format!(
@@ -277,7 +292,10 @@ impl MultiViolationReporter for DefaultMultiViolationReporter {
         (violations.len() + self.config.violations_per_page - 1) / self.config.violations_per_page
     }
 
-    fn group_by_standard(&self, violations: &[StandardViolation]) -> Vec<(String, Vec<StandardViolation>)> {
+    fn group_by_standard(
+        &self,
+        violations: &[StandardViolation],
+    ) -> Vec<(String, Vec<StandardViolation>)> {
         let mut groups: HashMap<String, Vec<StandardViolation>> = HashMap::new();
 
         for violation in violations {
@@ -292,7 +310,10 @@ impl MultiViolationReporter for DefaultMultiViolationReporter {
         result
     }
 
-    fn group_by_severity(&self, violations: &[StandardViolation]) -> HashMap<ViolationSeverity, Vec<StandardViolation>> {
+    fn group_by_severity(
+        &self,
+        violations: &[StandardViolation],
+    ) -> HashMap<ViolationSeverity, Vec<StandardViolation>> {
         let mut groups: HashMap<ViolationSeverity, Vec<StandardViolation>> = HashMap::new();
 
         for violation in violations {
@@ -309,4 +330,3 @@ impl MultiViolationReporter for DefaultMultiViolationReporter {
         ViolationSummary::from_violations(violations)
     }
 }
-

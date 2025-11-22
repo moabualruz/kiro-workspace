@@ -1,6 +1,8 @@
 //! Document Deletion Management
 
-use crate::infrastructure::document_management::{DocumentMetadata, DocumentResult, DocumentError, AuditLogger};
+use crate::infrastructure::document_management::{
+    AuditLogger, DocumentError, DocumentMetadata, DocumentResult,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use uuid::Uuid;
@@ -114,7 +116,9 @@ impl DeletedDocument {
     /// Validate deleted document record
     pub fn validate(&self) -> DocumentResult<()> {
         if self.deletion_id.is_empty() {
-            return Err(DocumentError::validation_error("Deletion ID cannot be empty"));
+            return Err(DocumentError::validation_error(
+                "Deletion ID cannot be empty",
+            ));
         }
         self.original_metadata.validate()?;
 
@@ -154,10 +158,7 @@ pub struct DeletionPolicy {
 
 impl DeletionPolicy {
     /// Create new deletion policy
-    pub fn new(
-        project_id: impl Into<String>,
-        default_deletion_type: DeletionType,
-    ) -> Self {
+    pub fn new(project_id: impl Into<String>, default_deletion_type: DeletionType) -> Self {
         let now = chrono::Utc::now().to_rfc3339();
         DeletionPolicy {
             policy_id: Uuid::new_v4().to_string(),
@@ -308,9 +309,9 @@ impl DocumentDeletionManager for DefaultDocumentDeletionManager {
 
     async fn recover_document(&self, deletion_id: &str, _recovered_by: &str) -> DocumentResult<()> {
         let mut store = self.deletion_store.lock().await;
-        let deleted = store
-            .get_mut(deletion_id)
-            .ok_or_else(|| DocumentError::not_found(format!("Deletion record {} not found", deletion_id)))?;
+        let deleted = store.get_mut(deletion_id).ok_or_else(|| {
+            DocumentError::not_found(format!("Deletion record {} not found", deletion_id))
+        })?;
 
         if !deleted.is_recoverable {
             return Err(DocumentError::validation_error(
@@ -334,9 +335,9 @@ impl DocumentDeletionManager for DefaultDocumentDeletionManager {
 
     async fn permanently_delete(&self, deletion_id: &str) -> DocumentResult<()> {
         let mut store = self.deletion_store.lock().await;
-        store
-            .remove(deletion_id)
-            .ok_or_else(|| DocumentError::not_found(format!("Deletion record {} not found", deletion_id)))?;
+        store.remove(deletion_id).ok_or_else(|| {
+            DocumentError::not_found(format!("Deletion record {} not found", deletion_id))
+        })?;
 
         Ok(())
     }
@@ -362,9 +363,7 @@ impl DocumentDeletionManager for DefaultDocumentDeletionManager {
         let recoverable: Vec<DeletedDocument> = store
             .values()
             .filter(|d| {
-                d.original_metadata.project_id == project_id
-                    && d.is_recoverable
-                    && !d.is_expired()
+                d.original_metadata.project_id == project_id && d.is_recoverable && !d.is_expired()
             })
             .cloned()
             .collect();
@@ -403,10 +402,8 @@ impl DocumentDeletionManager for DefaultDocumentDeletionManager {
 
     async fn get_deletion_record(&self, deletion_id: &str) -> DocumentResult<DeletedDocument> {
         let store = self.deletion_store.lock().await;
-        store
-            .get(deletion_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::not_found(format!("Deletion record {} not found", deletion_id)))
+        store.get(deletion_id).cloned().ok_or_else(|| {
+            DocumentError::not_found(format!("Deletion record {} not found", deletion_id))
+        })
     }
 }
-

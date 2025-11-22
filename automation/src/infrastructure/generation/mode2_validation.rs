@@ -404,15 +404,16 @@ impl Mode2Validator {
 
         // Check for breaking changes
         if !self.config.allow_breaking_changes
-            && (refined.contains("BREAKING") || refined.contains("breaking")) {
-                errors.push(ValidationError {
-                    file: "unknown".to_string(),
-                    message: "Breaking changes detected".to_string(),
-                    code: "BREAKING_CHANGE".to_string(),
-                    line: None,
-                });
-                has_regressions = true;
-            }
+            && (refined.contains("BREAKING") || refined.contains("breaking"))
+        {
+            errors.push(ValidationError {
+                file: "unknown".to_string(),
+                message: "Breaking changes detected".to_string(),
+                code: "BREAKING_CHANGE".to_string(),
+                line: None,
+            });
+            has_regressions = true;
+        }
 
         (!has_regressions, regressions)
     }
@@ -477,4 +478,3 @@ impl Mode2Validator {
         }
     }
 }
-

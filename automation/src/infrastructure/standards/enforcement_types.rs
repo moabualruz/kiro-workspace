@@ -337,4 +337,3 @@ impl std::fmt::Display for AuditEventType {
         }
     }
 }
-

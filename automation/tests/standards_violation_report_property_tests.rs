@@ -8,9 +8,9 @@
 //! - Property 4: Violation Metadata Inclusion - All violations should include required metadata
 
 use proptest::prelude::*;
-use workspace_tools::standards::validation_models::{Violation, ViolationReport};
-use workspace_tools::standards::enforcement_types::{CodeLocation, ViolationSeverity};
 use std::collections::HashMap;
+use workspace_tools::standards::enforcement_types::{CodeLocation, ViolationSeverity};
+use workspace_tools::standards::validation_models::{Violation, ViolationReport};
 
 // ============================================================================
 // Generators for property-based testing
@@ -120,7 +120,10 @@ fn property_all_violations_included_in_report() {
     report.add_violation(violation2.clone());
 
     // Verify all violations are in the report
-    assert_eq!(report.total_violations, 2, "Report should contain all violations");
+    assert_eq!(
+        report.total_violations, 2,
+        "Report should contain all violations"
+    );
     assert_eq!(
         report.violations.len(),
         2,
@@ -343,12 +346,27 @@ fn property_violation_has_required_metadata() {
 
     // Verify all required metadata is present
     assert!(!violation.rule_id.is_empty(), "Violation must have rule_id");
-    assert!(!violation.rule_name.is_empty(), "Violation must have rule_name");
+    assert!(
+        !violation.rule_name.is_empty(),
+        "Violation must have rule_name"
+    );
     assert!(!violation.message.is_empty(), "Violation must have message");
-    assert!(!violation.location.file.is_empty(), "Violation must have file");
-    assert!(violation.location.line > 0, "Violation must have line number");
-    assert!(violation.location.column > 0, "Violation must have column number");
-    assert!(!violation.code_snippet.is_empty(), "Violation must have code_snippet");
+    assert!(
+        !violation.location.file.is_empty(),
+        "Violation must have file"
+    );
+    assert!(
+        violation.location.line > 0,
+        "Violation must have line number"
+    );
+    assert!(
+        violation.location.column > 0,
+        "Violation must have column number"
+    );
+    assert!(
+        !violation.code_snippet.is_empty(),
+        "Violation must have code_snippet"
+    );
 }
 
 proptest! {

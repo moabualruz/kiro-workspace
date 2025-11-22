@@ -3,8 +3,8 @@
 //! This module provides functionality for consuming patterns from the Pattern Extraction
 //! component, validating them, and buffering them for proposal generation.
 
-use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use super::error::ImprovementProposalResult;
+use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use std::collections::VecDeque;
 use std::sync::{Arc, Mutex};
 
@@ -35,7 +35,10 @@ pub trait PatternConsumer {
     /// # Returns
     ///
     /// Result containing consumption statistics
-    fn consume_and_validate(&self, patterns: Vec<Pattern>) -> ImprovementProposalResult<ConsumptionStatistics>;
+    fn consume_and_validate(
+        &self,
+        patterns: Vec<Pattern>,
+    ) -> ImprovementProposalResult<ConsumptionStatistics>;
 
     /// Get next batch of patterns for processing
     ///
@@ -125,7 +128,10 @@ impl Default for DefaultPatternConsumer {
 }
 
 impl PatternConsumer for DefaultPatternConsumer {
-    fn consume_and_validate(&self, patterns: Vec<Pattern>) -> ImprovementProposalResult<ConsumptionStatistics> {
+    fn consume_and_validate(
+        &self,
+        patterns: Vec<Pattern>,
+    ) -> ImprovementProposalResult<ConsumptionStatistics> {
         let mut buffer = self.buffer.lock().map_err(|e| {
             super::error::ImprovementProposalError::internal(format!(
                 "Failed to acquire buffer lock: {}",
@@ -234,4 +240,3 @@ impl PatternConsumer for DefaultPatternConsumer {
         Ok(())
     }
 }
-

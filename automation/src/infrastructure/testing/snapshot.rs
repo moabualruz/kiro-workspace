@@ -49,10 +49,10 @@ macro_rules! assert_file_snapshot {
     ($name:expr, $path:expr) => {{
         let content = std::fs::read_to_string($path)
             .expect(&format!("Failed to read file for snapshot: {}", $path));
-        
+
         let normalizer = $crate::infrastructure::testing::Normalizer::new();
         let normalized = normalizer.normalize(&content);
-        
+
         $crate::infrastructure::testing::assert_snapshot!($name, normalized);
     }};
 }
@@ -82,9 +82,9 @@ macro_rules! assert_file_snapshot_with_normalizer {
     ($name:expr, $path:expr, $normalizer:expr) => {{
         let content = std::fs::read_to_string($path)
             .expect(&format!("Failed to read file for snapshot: {}", $path));
-        
+
         let normalized = $normalizer.normalize(&content);
-        
+
         $crate::infrastructure::testing::assert_snapshot!($name, normalized);
     }};
 }
@@ -119,14 +119,16 @@ macro_rules! assert_file_snapshot_with_normalizer {
 #[macro_export]
 macro_rules! assert_dir_snapshot {
     ($name:expr, $dir:expr) => {{
-        let snapshot = $crate::infrastructure::testing::FileSystemSnapshot::capture(std::path::Path::new($dir))
-            .expect(&format!("Failed to capture directory snapshot: {}", $dir));
-        
+        let snapshot = $crate::infrastructure::testing::FileSystemSnapshot::capture(
+            std::path::Path::new($dir),
+        )
+        .expect(&format!("Failed to capture directory snapshot: {}", $dir));
+
         let mut snapshot_str = snapshot.to_snapshot_string();
-        
+
         let normalizer = $crate::infrastructure::testing::Normalizer::new();
         snapshot_str = normalizer.normalize(&snapshot_str);
-        
+
         $crate::infrastructure::testing::assert_snapshot!($name, snapshot_str);
     }};
 }
@@ -154,12 +156,14 @@ macro_rules! assert_dir_snapshot {
 #[macro_export]
 macro_rules! assert_dir_snapshot_with_normalizer {
     ($name:expr, $dir:expr, $normalizer:expr) => {{
-        let snapshot = $crate::infrastructure::testing::FileSystemSnapshot::capture(std::path::Path::new($dir))
-            .expect(&format!("Failed to capture directory snapshot: {}", $dir));
-        
+        let snapshot = $crate::infrastructure::testing::FileSystemSnapshot::capture(
+            std::path::Path::new($dir),
+        )
+        .expect(&format!("Failed to capture directory snapshot: {}", $dir));
+
         let mut snapshot_str = snapshot.to_snapshot_string();
         snapshot_str = $normalizer.normalize(&snapshot_str);
-        
+
         $crate::infrastructure::testing::assert_snapshot!($name, snapshot_str);
     }};
 }
@@ -303,4 +307,3 @@ impl std::fmt::Display for CommandOutput {
         write!(f, "{}", self.to_snapshot_string())
     }
 }
-

@@ -7,10 +7,12 @@ use async_trait::async_trait;
 use std::sync::Arc;
 
 use crate::infrastructure::llm_integration::error::Result;
-use crate::infrastructure::llm_integration::validator::{OutputValidator, ValidationResult, ValidationIssue, IssueSeverity};
+use crate::infrastructure::llm_integration::validator::{
+    IssueSeverity, OutputValidator, ValidationIssue, ValidationResult,
+};
 
-use super::syntax::SyntaxValidator;
 use super::breaking_changes::BreakingChangeDetector;
+use super::syntax::SyntaxValidator;
 
 /// Default implementation of OutputValidator
 ///
@@ -33,11 +35,7 @@ impl DefaultOutputValidator {
     }
 
     /// Check if code meets requirements
-    fn check_requirements(
-        &self,
-        refined: &str,
-        requirements: &[String],
-    ) -> Vec<ValidationIssue> {
+    fn check_requirements(&self, refined: &str, requirements: &[String]) -> Vec<ValidationIssue> {
         let mut issues = Vec::new();
 
         for requirement in requirements {
@@ -45,7 +43,8 @@ impl DefaultOutputValidator {
             if requirement.contains("no_unsafe") && refined.contains("unsafe") {
                 issues.push(ValidationIssue {
                     severity: IssueSeverity::Error,
-                    description: "Code contains 'unsafe' block which violates requirement".to_string(),
+                    description: "Code contains 'unsafe' block which violates requirement"
+                        .to_string(),
                     location: None,
                     suggestion: Some("Remove unsafe blocks or reconsider requirement".to_string()),
                 });
@@ -79,7 +78,9 @@ impl DefaultOutputValidator {
                         severity: IssueSeverity::Warning,
                         description: "Code uses non-idiomatic loop pattern".to_string(),
                         location: None,
-                        suggestion: Some("Use 'for' loop instead of 'while' with manual increment".to_string()),
+                        suggestion: Some(
+                            "Use 'for' loop instead of 'while' with manual increment".to_string(),
+                        ),
                     });
                 }
             }
@@ -92,7 +93,9 @@ impl DefaultOutputValidator {
                         severity: IssueSeverity::Warning,
                         description: "Code lacks documentation comments".to_string(),
                         location: None,
-                        suggestion: Some("Add documentation comments (/// or //) to public items".to_string()),
+                        suggestion: Some(
+                            "Add documentation comments (/// or //) to public items".to_string(),
+                        ),
                     });
                 }
             }
@@ -129,7 +132,11 @@ impl DefaultOutputValidator {
             if line.len() > 120 {
                 issues.push(ValidationIssue {
                     severity: IssueSeverity::Warning,
-                    description: format!("Line {} is very long ({} characters)", line_num + 1, line.len()),
+                    description: format!(
+                        "Line {} is very long ({} characters)",
+                        line_num + 1,
+                        line.len()
+                    ),
                     location: Some(format!("line {}", line_num + 1)),
                     suggestion: Some("Consider breaking long lines for readability".to_string()),
                 });
@@ -209,7 +216,8 @@ impl OutputValidator for DefaultOutputValidator {
         issues.extend(structure_issues);
 
         // Step 4: Detect breaking changes
-        let breaking_changes = BreakingChangeDetector::detect(original, refined).unwrap_or_default();
+        let breaking_changes =
+            BreakingChangeDetector::detect(original, refined).unwrap_or_default();
 
         // Determine if code is valid
         let has_errors = issues.iter().any(|i| i.severity == IssueSeverity::Error);
@@ -269,4 +277,3 @@ impl DefaultOutputValidator {
         "Rust".to_string()
     }
 }
-

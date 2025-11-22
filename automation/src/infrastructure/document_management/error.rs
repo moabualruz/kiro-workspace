@@ -143,7 +143,11 @@ impl fmt::Display for DocumentError {
         match self {
             DocumentError::InvalidFormat(msg) => write!(f, "Invalid document format: {}", msg),
             DocumentError::FileSizeExceeded { limit, actual } => {
-                write!(f, "File size exceeded: limit {} bytes, actual {} bytes", limit, actual)
+                write!(
+                    f,
+                    "File size exceeded: limit {} bytes, actual {} bytes",
+                    limit, actual
+                )
             }
             DocumentError::EmptyFile => write!(f, "Document is empty"),
             DocumentError::NotFound(id) => write!(f, "Document not found: {}", id),
@@ -157,7 +161,9 @@ impl fmt::Display for DocumentError {
             DocumentError::IoError(msg) => write!(f, "IO error: {}", msg),
             DocumentError::EncryptionError(msg) => write!(f, "Encryption error: {}", msg),
             DocumentError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
-            DocumentError::AuditTamperingDetected(msg) => write!(f, "Audit tampering detected: {}", msg),
+            DocumentError::AuditTamperingDetected(msg) => {
+                write!(f, "Audit tampering detected: {}", msg)
+            }
         }
     }
 }

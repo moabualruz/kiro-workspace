@@ -9,7 +9,11 @@ use std::time::SystemTime;
 /// Trait for tracking and displaying workflow progress
 pub trait ProgressFeedbackEngine {
     /// Initialize a new workflow
-    fn start_workflow(&mut self, workflow_name: &str, total_steps: usize) -> Result<(), ProgressError>;
+    fn start_workflow(
+        &mut self,
+        workflow_name: &str,
+        total_steps: usize,
+    ) -> Result<(), ProgressError>;
 
     /// Start a new step in the workflow
     fn start_step(&mut self, step_name: &str, step_number: usize) -> Result<(), ProgressError>;
@@ -50,10 +54,7 @@ impl DefaultProgressEngine {
         let total = self.progress.total_steps;
 
         let mut output = String::new();
-        output.push_str(&format!(
-            "\n[{}/{}] {}% - ",
-            completed, total, percentage
-        ));
+        output.push_str(&format!("\n[{}/{}] {}% - ", completed, total, percentage));
 
         if let Some(ref step) = self.progress.current_step {
             output.push_str(&format!("{}", step));
@@ -89,7 +90,11 @@ impl Default for DefaultProgressEngine {
 }
 
 impl ProgressFeedbackEngine for DefaultProgressEngine {
-    fn start_workflow(&mut self, workflow_name: &str, total_steps: usize) -> Result<(), ProgressError> {
+    fn start_workflow(
+        &mut self,
+        workflow_name: &str,
+        total_steps: usize,
+    ) -> Result<(), ProgressError> {
         self.progress = ProgressState::new(workflow_name.to_string(), total_steps);
         self.progress.start_time = Some(SystemTime::now());
 

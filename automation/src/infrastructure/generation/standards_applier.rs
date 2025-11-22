@@ -299,7 +299,8 @@ impl LayerDefinition {
 
     /// Check if this layer can depend on another layer
     pub fn can_depend_on(&self, layer_name: &str) -> bool {
-        self.allowed_dependencies.is_empty() || self.allowed_dependencies.contains(&layer_name.to_string())
+        self.allowed_dependencies.is_empty()
+            || self.allowed_dependencies.contains(&layer_name.to_string())
     }
 }
 
@@ -373,7 +374,10 @@ impl ViolationDetector {
                     &pattern.id,
                     &pattern.name,
                     ViolationSeverity::Warning,
-                    &format!("Project structure does not match pattern: {}", pattern.description),
+                    &format!(
+                        "Project structure does not match pattern: {}",
+                        pattern.description
+                    ),
                     "Ensure project structure matches the architectural pattern",
                 )
                 .with_category(ViolationCategory::ArchitecturePattern);
@@ -392,7 +396,11 @@ impl ViolationDetector {
     }
 
     /// Validate pattern compliance
-    fn validate_pattern_compliance(&self, _pattern: &ArchitecturalPattern, _project: &ProjectInfo) -> bool {
+    fn validate_pattern_compliance(
+        &self,
+        _pattern: &ArchitecturalPattern,
+        _project: &ProjectInfo,
+    ) -> bool {
         // Placeholder implementation - in real implementation, this would check project structure
         true
     }
@@ -469,7 +477,10 @@ impl StandardsApplier {
     }
 
     /// Load architectural patterns from configuration
-    pub fn load_architectural_patterns(&mut self, patterns: Vec<ArchitecturalPattern>) -> Result<(), String> {
+    pub fn load_architectural_patterns(
+        &mut self,
+        patterns: Vec<ArchitecturalPattern>,
+    ) -> Result<(), String> {
         // Validate all patterns
         for pattern in &patterns {
             pattern.validate()?;
@@ -489,7 +500,10 @@ impl StandardsApplier {
 
     /// Get enabled architectural patterns
     pub fn get_enabled_patterns(&self) -> Vec<&ArchitecturalPattern> {
-        self.architectural_patterns.iter().filter(|p| p.enabled).collect()
+        self.architectural_patterns
+            .iter()
+            .filter(|p| p.enabled)
+            .collect()
     }
 
     /// Validate standards compliance for a project
@@ -533,7 +547,8 @@ impl StandardsApplier {
                     rule_name: pattern.name.clone(),
                     severity: ViolationSeverity::Warning,
                     message: format!("Pattern '{}' not satisfied", pattern.name),
-                    remediation: "Ensure project structure matches the architectural pattern".to_string(),
+                    remediation: "Ensure project structure matches the architectural pattern"
+                        .to_string(),
                 };
                 warnings.push(violation);
             }
@@ -555,7 +570,11 @@ impl StandardsApplier {
     }
 
     /// Check if a pattern is satisfied
-    fn check_pattern_compliance(&self, _pattern: &ArchitecturalPattern, _project_info: &ProjectInfo) -> bool {
+    fn check_pattern_compliance(
+        &self,
+        _pattern: &ArchitecturalPattern,
+        _project_info: &ProjectInfo,
+    ) -> bool {
         // This is a placeholder implementation
         // In a real implementation, this would check if the project structure matches the pattern
         // For now, we assume all patterns are satisfied
@@ -563,7 +582,11 @@ impl StandardsApplier {
     }
 
     /// Apply an architectural pattern to a project
-    pub fn apply_pattern(&self, pattern: &ArchitecturalPattern, project: &mut ProjectInfo) -> Result<(), String> {
+    pub fn apply_pattern(
+        &self,
+        pattern: &ArchitecturalPattern,
+        project: &mut ProjectInfo,
+    ) -> Result<(), String> {
         // Validate pattern
         pattern.validate()?;
 
@@ -611,11 +634,18 @@ impl StandardsApplier {
     }
 
     /// Validate dependency constraints between layers
-    pub fn validate_layer_dependencies(&self, pattern: &ArchitecturalPattern) -> Result<(), String> {
+    pub fn validate_layer_dependencies(
+        &self,
+        pattern: &ArchitecturalPattern,
+    ) -> Result<(), String> {
         // Check that all allowed dependencies reference existing layers
         for layer in &pattern.layer_definitions {
             for dependency in &layer.allowed_dependencies {
-                if !pattern.layer_definitions.iter().any(|l| l.name == *dependency) {
+                if !pattern
+                    .layer_definitions
+                    .iter()
+                    .any(|l| l.name == *dependency)
+                {
                     return Err(format!(
                         "Layer '{}' has dependency on non-existent layer '{}'",
                         layer.name, dependency
@@ -628,12 +658,18 @@ impl StandardsApplier {
     }
 
     /// Get all layers in a pattern
-    pub fn get_all_layers<'a>(&self, pattern: &'a ArchitecturalPattern) -> Vec<&'a LayerDefinition> {
+    pub fn get_all_layers<'a>(
+        &self,
+        pattern: &'a ArchitecturalPattern,
+    ) -> Vec<&'a LayerDefinition> {
         pattern.layer_definitions.iter().collect()
     }
 
     /// Get required layers in a pattern
-    pub fn get_required_layers<'a>(&self, pattern: &'a ArchitecturalPattern) -> Vec<&'a LayerDefinition> {
+    pub fn get_required_layers<'a>(
+        &self,
+        pattern: &'a ArchitecturalPattern,
+    ) -> Vec<&'a LayerDefinition> {
         pattern
             .layer_definitions
             .iter()
@@ -642,7 +678,12 @@ impl StandardsApplier {
     }
 
     /// Check if a layer can depend on another layer
-    pub fn can_layer_depend_on(&self, pattern: &ArchitecturalPattern, from: &str, to: &str) -> bool {
+    pub fn can_layer_depend_on(
+        &self,
+        pattern: &ArchitecturalPattern,
+        from: &str,
+        to: &str,
+    ) -> bool {
         if let Some(layer) = pattern.get_layer(from) {
             layer.can_depend_on(to)
         } else {
@@ -954,7 +995,10 @@ impl EnhancedComplianceViolation {
     pub fn format(&self) -> String {
         let mut result = String::new();
 
-        result.push_str(&format!("[{}] {}: {}\n", self.severity, self.rule_name, self.message));
+        result.push_str(&format!(
+            "[{}] {}: {}\n",
+            self.severity, self.rule_name, self.message
+        ));
 
         if let Some(location) = &self.location {
             result.push_str(&format!("  Location: {}\n", location.format()));
@@ -1018,10 +1062,14 @@ pub struct ViolationSummary {
 impl ViolationReport {
     /// Create a new violation report
     pub fn new(violations: Vec<EnhancedComplianceViolation>) -> Self {
-        let mut violations_by_category: HashMap<ViolationCategory, Vec<EnhancedComplianceViolation>> =
-            HashMap::new();
-        let mut violations_by_severity: HashMap<ViolationSeverity, Vec<EnhancedComplianceViolation>> =
-            HashMap::new();
+        let mut violations_by_category: HashMap<
+            ViolationCategory,
+            Vec<EnhancedComplianceViolation>,
+        > = HashMap::new();
+        let mut violations_by_severity: HashMap<
+            ViolationSeverity,
+            Vec<EnhancedComplianceViolation>,
+        > = HashMap::new();
         let mut unique_rules = std::collections::HashSet::new();
         let mut categories = std::collections::HashSet::new();
 
@@ -1077,7 +1125,10 @@ impl ViolationReport {
     }
 
     /// Get violations by category
-    pub fn get_violations_by_category(&self, category: ViolationCategory) -> Vec<&EnhancedComplianceViolation> {
+    pub fn get_violations_by_category(
+        &self,
+        category: ViolationCategory,
+    ) -> Vec<&EnhancedComplianceViolation> {
         self.violations_by_category
             .get(&category)
             .map(|v| v.iter().collect())
@@ -1085,7 +1136,10 @@ impl ViolationReport {
     }
 
     /// Get violations by severity
-    pub fn get_violations_by_severity(&self, severity: ViolationSeverity) -> Vec<&EnhancedComplianceViolation> {
+    pub fn get_violations_by_severity(
+        &self,
+        severity: ViolationSeverity,
+    ) -> Vec<&EnhancedComplianceViolation> {
         self.violations_by_severity
             .get(&severity)
             .map(|v| v.iter().collect())
@@ -1101,18 +1155,28 @@ impl ViolationReport {
 
         // Summary
         report.push_str("Summary:\n");
-        report.push_str(&format!("  Total Violations: {}\n", self.summary.total_violations));
+        report.push_str(&format!(
+            "  Total Violations: {}\n",
+            self.summary.total_violations
+        ));
         report.push_str(&format!("  Errors: {}\n", self.summary.error_count));
         report.push_str(&format!("  Warnings: {}\n", self.summary.warning_count));
         report.push_str(&format!("  Info: {}\n", self.summary.info_count));
-        report.push_str(&format!("  Unique Rules Violated: {}\n", self.summary.unique_rules_violated));
+        report.push_str(&format!(
+            "  Unique Rules Violated: {}\n",
+            self.summary.unique_rules_violated
+        ));
         report.push('\n');
 
         // Violations by severity
         if !self.violations_by_severity.is_empty() {
             report.push_str("Violations by Severity:\n\n");
 
-            for severity in &[ViolationSeverity::Error, ViolationSeverity::Warning, ViolationSeverity::Info] {
+            for severity in &[
+                ViolationSeverity::Error,
+                ViolationSeverity::Warning,
+                ViolationSeverity::Info,
+            ] {
                 if let Some(violations) = self.violations_by_severity.get(severity) {
                     if !violations.is_empty() {
                         report.push_str(&format!("{}s ({}):\n", severity, violations.len()));
@@ -1133,7 +1197,10 @@ impl ViolationReport {
                 if let Some(violations) = self.violations_by_category.get(category) {
                     report.push_str(&format!("{} ({}):\n", category, violations.len()));
                     for violation in violations {
-                        report.push_str(&format!("  - {}: {}\n", violation.rule_name, violation.message));
+                        report.push_str(&format!(
+                            "  - {}: {}\n",
+                            violation.rule_name, violation.message
+                        ));
                     }
                     report.push('\n');
                 }
@@ -1148,11 +1215,17 @@ impl ViolationReport {
         let mut report = String::new();
 
         report.push_str("=== Violation Summary ===\n\n");
-        report.push_str(&format!("Total Violations: {}\n", self.summary.total_violations));
+        report.push_str(&format!(
+            "Total Violations: {}\n",
+            self.summary.total_violations
+        ));
         report.push_str(&format!("  Errors: {}\n", self.summary.error_count));
         report.push_str(&format!("  Warnings: {}\n", self.summary.warning_count));
         report.push_str(&format!("  Info: {}\n", self.summary.info_count));
-        report.push_str(&format!("Unique Rules Violated: {}\n", self.summary.unique_rules_violated));
+        report.push_str(&format!(
+            "Unique Rules Violated: {}\n",
+            self.summary.unique_rules_violated
+        ));
 
         if !self.summary.categories_with_violations.is_empty() {
             report.push_str("\nCategories with Violations:\n");
@@ -1209,7 +1282,10 @@ impl ComplianceResult {
             if !self.violations.is_empty() {
                 report.push_str("Violations:\n");
                 for violation in &self.violations {
-                    report.push_str(&format!("  - {}: {}\n", violation.rule_name, violation.message));
+                    report.push_str(&format!(
+                        "  - {}: {}\n",
+                        violation.rule_name, violation.message
+                    ));
                     report.push_str(&format!("    Remediation: {}\n", violation.remediation));
                 }
                 report.push('\n');

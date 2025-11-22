@@ -4,8 +4,8 @@
 //! when code generation completes, enabling the workspace to learn from
 //! generated code.
 
-use crate::infrastructure::learning::pattern_extraction::public_api::PatternExtractionAPI;
 use crate::infrastructure::learning::pattern_extraction::models::ExtractedPattern;
+use crate::infrastructure::learning::pattern_extraction::public_api::PatternExtractionAPI;
 use anyhow::Result;
 use std::sync::Arc;
 use tokio::sync::RwLock;
@@ -207,9 +207,7 @@ impl M2PatternExtractionIntegration {
     ///
     /// Returns high-confidence patterns that can be used to generate
     /// improvement proposals.
-    pub async fn get_improvement_proposal_candidates(
-        &self,
-    ) -> Result<Vec<ExtractedPattern>> {
+    pub async fn get_improvement_proposal_candidates(&self) -> Result<Vec<ExtractedPattern>> {
         let config = self.config.read().await;
         self.api
             .query_patterns_by_confidence(config.min_confidence_for_proposals)
@@ -234,10 +232,6 @@ pub async fn on_m2_generation_complete(
 }
 
 /// Hook function to be called on M2 generation failure
-pub async fn on_m2_generation_failure(
-    integration: &M2PatternExtractionIntegration,
-    error: &str,
-) {
+pub async fn on_m2_generation_failure(integration: &M2PatternExtractionIntegration, error: &str) {
     integration.on_generation_failure(error).await;
 }
-

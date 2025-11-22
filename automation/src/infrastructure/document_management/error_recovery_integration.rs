@@ -4,8 +4,8 @@
 //! degradation when documents are unavailable or retrieval fails.
 
 use crate::infrastructure::document_management::{
-    DocumentError, DocumentResult, FallbackContext, FallbackReason, StructuredLogEntry,
-    StructuredLogger, LogLevel, ErrorDetails,
+    DocumentError, DocumentResult, ErrorDetails, FallbackContext, FallbackReason, LogLevel,
+    StructuredLogEntry, StructuredLogger,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -170,10 +170,7 @@ impl GenerationErrorRecoveryHandler {
     }
 
     /// Handle timeout error
-    pub async fn handle_timeout_error(
-        &self,
-        project_id: &str,
-    ) -> ErrorRecoveryNotification {
+    pub async fn handle_timeout_error(&self, project_id: &str) -> ErrorRecoveryNotification {
         let notification = ErrorRecoveryNotification::new(
             "Document Retrieval Timeout",
             "Timeout retrieving documents for generation context",
@@ -254,15 +251,14 @@ impl GenerationErrorRecoveryHandler {
     }
 
     /// Log successful fallback usage
-    pub fn log_fallback_usage(
-        &self,
-        project_id: &str,
-        reason: FallbackReason,
-    ) {
+    pub fn log_fallback_usage(&self, project_id: &str, reason: FallbackReason) {
         if let Some(logger) = &self.logger {
             let mut entry = StructuredLogEntry::new(
                 "fallback_context_used",
-                format!("Using fallback generation context: {}", reason.description()),
+                format!(
+                    "Using fallback generation context: {}",
+                    reason.description()
+                ),
             );
             entry.project_id = Some(project_id.to_string());
             entry.level = LogLevel::Info;
@@ -318,4 +314,3 @@ impl Default for GenerationErrorRecoveryHandler {
         Self::new()
     }
 }
-

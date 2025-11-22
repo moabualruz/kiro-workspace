@@ -7,13 +7,13 @@
 //!
 //! **Validates: Requirements REQ-M3-1.1**
 
+use std::sync::Arc;
+use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
 use workspace_tools::learning::pattern_extraction::{
     DefaultArchitecturalPatternExtractor, DefaultCodeStylePatternExtractor,
-    DefaultDomainPatternExtractor, DefaultNamingPatternExtractor, DefaultMetadataCalculator,
+    DefaultDomainPatternExtractor, DefaultMetadataCalculator, DefaultNamingPatternExtractor,
     InMemoryPatternStorage, PatternExtractor, PatternType,
 };
-use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
-use std::sync::Arc;
 
 /// Helper function to create a test pattern extractor
 async fn create_test_extractor() -> PatternExtractor {
@@ -132,13 +132,15 @@ async fn property_pattern_extraction_completeness_typescript_service() {
 
     // Verify we have patterns from all 4 types
     let pattern_types: Vec<PatternType> = patterns.iter().map(|p| p.pattern_type).collect();
-    
+
     // Check for naming patterns (class names, method names, variable names)
     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
     assert!(has_naming, "Should extract naming patterns");
 
     // Check for architectural patterns (Repository, Dependency Injection, Service)
-    let has_architectural = pattern_types.iter().any(|t| *t == PatternType::Architectural);
+    let has_architectural = pattern_types
+        .iter()
+        .any(|t| *t == PatternType::Architectural);
     assert!(has_architectural, "Should extract architectural patterns");
 
     // Check for domain patterns (Entity relationships, interfaces)
@@ -152,9 +154,15 @@ async fn property_pattern_extraction_completeness_typescript_service() {
     // Verify metadata completeness
     for pattern in &patterns {
         assert!(!pattern.id.is_empty(), "Pattern should have ID");
-        assert!(!pattern.description.is_empty(), "Pattern should have description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have description"
+        );
         assert!(pattern.frequency > 0, "Pattern should have frequency > 0");
-        assert!(pattern.confidence >= 0.0 && pattern.confidence <= 1.0, "Confidence should be in [0, 1]");
+        assert!(
+            pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
+            "Confidence should be in [0, 1]"
+        );
     }
 }
 
@@ -231,15 +239,29 @@ async fn property_pattern_extraction_completeness_rust_code() {
 
     // Verify we have patterns from multiple types (at least 2 of 4)
     let pattern_types: Vec<PatternType> = patterns.iter().map(|p| p.pattern_type).collect();
-    
+
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Architectural) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) { unique_count += 1; }
-    
-    assert!(unique_count >= 2, "Should extract at least 2 different pattern types from Rust code");
+    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+        unique_count += 1;
+    }
+    if pattern_types
+        .iter()
+        .any(|t| *t == PatternType::Architectural)
+    {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+        unique_count += 1;
+    }
+
+    assert!(
+        unique_count >= 2,
+        "Should extract at least 2 different pattern types from Rust code"
+    );
 
     // Verify naming patterns are extracted (most reliable)
     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
@@ -305,19 +327,36 @@ async fn property_pattern_extraction_completeness_python_code() {
 
     // Verify we have patterns from multiple types (at least 2 of 4)
     let pattern_types: Vec<PatternType> = patterns.iter().map(|p| p.pattern_type).collect();
-    
+
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Architectural) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) { unique_count += 1; }
-    
-    assert!(unique_count >= 2, "Should extract at least 2 different pattern types from Python code");
+    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+        unique_count += 1;
+    }
+    if pattern_types
+        .iter()
+        .any(|t| *t == PatternType::Architectural)
+    {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+        unique_count += 1;
+    }
+
+    assert!(
+        unique_count >= 2,
+        "Should extract at least 2 different pattern types from Python code"
+    );
 
     // Verify naming patterns are extracted (most reliable)
     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
-    assert!(has_naming, "Should extract naming patterns from Python code");
+    assert!(
+        has_naming,
+        "Should extract naming patterns from Python code"
+    );
 }
 
 /// Property: For any Go code with structs and methods, multiple pattern types
@@ -408,15 +447,29 @@ async fn property_pattern_extraction_completeness_go_code() {
 
     // Verify we have patterns from multiple types (at least 2 of 4)
     let pattern_types: Vec<PatternType> = patterns.iter().map(|p| p.pattern_type).collect();
-    
+
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Architectural) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) { unique_count += 1; }
-    
-    assert!(unique_count >= 2, "Should extract at least 2 different pattern types from Go code");
+    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+        unique_count += 1;
+    }
+    if pattern_types
+        .iter()
+        .any(|t| *t == PatternType::Architectural)
+    {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+        unique_count += 1;
+    }
+
+    assert!(
+        unique_count >= 2,
+        "Should extract at least 2 different pattern types from Go code"
+    );
 
     // Verify naming patterns are extracted (most reliable)
     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
@@ -497,17 +550,34 @@ async fn property_pattern_extraction_completeness_kotlin_code() {
 
     // Verify we have patterns from multiple types (at least 2 of 4)
     let pattern_types: Vec<PatternType> = patterns.iter().map(|p| p.pattern_type).collect();
-    
+
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Architectural) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) { unique_count += 1; }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) { unique_count += 1; }
-    
-    assert!(unique_count >= 2, "Should extract at least 2 different pattern types from Kotlin code");
+    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+        unique_count += 1;
+    }
+    if pattern_types
+        .iter()
+        .any(|t| *t == PatternType::Architectural)
+    {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+        unique_count += 1;
+    }
+    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+        unique_count += 1;
+    }
+
+    assert!(
+        unique_count >= 2,
+        "Should extract at least 2 different pattern types from Kotlin code"
+    );
 
     // Verify naming patterns are extracted (most reliable)
     let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
-    assert!(has_naming, "Should extract naming patterns from Kotlin code");
+    assert!(
+        has_naming,
+        "Should extract naming patterns from Kotlin code"
+    );
 }

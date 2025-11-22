@@ -1,6 +1,6 @@
+use super::errors::{StandardsEnforcementError, StandardsEnforcementResult};
 use super::registry::{InMemoryStandardsRegistry, StandardsRegistry};
 use super::standards_loader::StandardsConfigLoader;
-use super::errors::{StandardsEnforcementError, StandardsEnforcementResult};
 use std::path::{Path, PathBuf};
 use std::sync::{Arc, RwLock};
 use std::thread;
@@ -15,10 +15,7 @@ pub struct StandardsHotReloader {
 
 impl StandardsHotReloader {
     /// Create a new hot-reloader with a configuration path and registry
-    pub fn new(
-        config_path: PathBuf,
-        registry: InMemoryStandardsRegistry,
-    ) -> Self {
+    pub fn new(config_path: PathBuf, registry: InMemoryStandardsRegistry) -> Self {
         Self {
             config_path,
             registry: Arc::new(RwLock::new(registry)),
@@ -28,10 +25,9 @@ impl StandardsHotReloader {
 
     /// Start watching for configuration changes
     pub fn start_watching(&self) -> StandardsEnforcementResult<()> {
-        let mut watching = self
-            .watching
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e)))?;
+        let mut watching = self.watching.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e))
+        })?;
 
         if *watching {
             return Err(StandardsEnforcementError::ValidationError(
@@ -55,10 +51,9 @@ impl StandardsHotReloader {
 
     /// Stop watching for configuration changes
     pub fn stop_watching(&self) -> StandardsEnforcementResult<()> {
-        let mut watching = self
-            .watching
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e)))?;
+        let mut watching = self.watching.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e))
+        })?;
 
         *watching = false;
         Ok(())
@@ -66,10 +61,9 @@ impl StandardsHotReloader {
 
     /// Check if currently watching
     pub fn is_watching(&self) -> StandardsEnforcementResult<bool> {
-        let watching = self
-            .watching
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e)))?;
+        let watching = self.watching.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e))
+        })?;
 
         Ok(*watching)
     }
@@ -79,10 +73,9 @@ impl StandardsHotReloader {
         let loader = StandardsConfigLoader::new(self.config_path.clone());
         let standards = loader.load_from_file()?;
 
-        let mut registry = self
-            .registry
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e)))?;
+        let mut registry = self.registry.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e))
+        })?;
 
         registry.clear()?;
         registry.load_standards(standards)?;
@@ -105,10 +98,7 @@ impl StandardsHotReloader {
 
         loop {
             // Check if we should stop watching
-            let should_watch = watching
-                .read()
-                .map(|w| *w)
-                .unwrap_or(false);
+            let should_watch = watching.read().map(|w| *w).unwrap_or(false);
 
             if !should_watch {
                 break;
@@ -147,10 +137,7 @@ impl StandardsHotReloader {
                 .max()
         } else {
             // For files, get the modification time
-            std::fs::metadata(path)
-                .ok()?
-                .modified()
-                .ok()
+            std::fs::metadata(path).ok()?.modified().ok()
         }
     }
 
@@ -162,9 +149,9 @@ impl StandardsHotReloader {
         let loader = StandardsConfigLoader::new(config_path.to_path_buf());
         let standards = loader.load_from_file()?;
 
-        let mut reg = registry
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e)))?;
+        let mut reg = registry.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to acquire lock: {}", e))
+        })?;
 
         reg.clear()?;
         reg.load_standards(standards)?;

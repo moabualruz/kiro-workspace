@@ -133,10 +133,7 @@ impl ApprovalHistoryManager {
     /// Get approval records for a specific action
     pub fn get_by_action(&self, action: ApprovalAction) -> Result<Vec<ApprovalRecord>> {
         let records = self.load_all()?;
-        Ok(records
-            .into_iter()
-            .filter(|r| r.action == action)
-            .collect())
+        Ok(records.into_iter().filter(|r| r.action == action).collect())
     }
 
     /// Get approval records within a time range
@@ -172,9 +169,18 @@ impl ApprovalHistoryManager {
         let records = self.load_all()?;
 
         let total = records.len();
-        let approved = records.iter().filter(|r| r.action == ApprovalAction::Approved).count();
-        let rejected = records.iter().filter(|r| r.action == ApprovalAction::Rejected).count();
-        let skipped = records.iter().filter(|r| r.action == ApprovalAction::Skipped).count();
+        let approved = records
+            .iter()
+            .filter(|r| r.action == ApprovalAction::Approved)
+            .count();
+        let rejected = records
+            .iter()
+            .filter(|r| r.action == ApprovalAction::Rejected)
+            .count();
+        let skipped = records
+            .iter()
+            .filter(|r| r.action == ApprovalAction::Skipped)
+            .count();
 
         let unique_snapshots = records
             .iter()

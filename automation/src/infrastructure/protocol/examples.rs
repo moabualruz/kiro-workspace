@@ -437,4 +437,3 @@ pub fn example_metadata_with_all_fields() -> MessageMetadata {
     .with_model("gpt-4-turbo".to_string())
     .with_version("1.0.0".to_string())
 }
-

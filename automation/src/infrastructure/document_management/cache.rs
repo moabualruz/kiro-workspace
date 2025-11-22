@@ -49,8 +49,9 @@ pub struct DocumentCache {
 impl DocumentCache {
     /// Create new document cache
     pub fn new(config: CacheConfig) -> Self {
-        let max_docs = NonZeroUsize::new(config.max_documents).unwrap_or(NonZeroUsize::new(1000).unwrap());
-        
+        let max_docs =
+            NonZeroUsize::new(config.max_documents).unwrap_or(NonZeroUsize::new(1000).unwrap());
+
         DocumentCache {
             config,
             metadata_cache: Arc::new(RwLock::new(LruCache::new(max_docs))),
@@ -87,14 +88,14 @@ impl DocumentCache {
         }
 
         let content_size = content.len() as u64;
-        
+
         // Check if content exceeds max size
         if content_size > self.config.max_content_size {
             return Ok(()); // Don't cache oversized content
         }
 
         let mut total_size = self.total_cached_size.write().await;
-        
+
         // Check if adding this content would exceed total cache size
         if *total_size + content_size > self.config.max_content_size {
             // Clear cache to make room
@@ -106,7 +107,7 @@ impl DocumentCache {
         let mut cache = self.content_cache.write().await;
         cache.put(document_id.to_string(), content);
         *total_size += content_size;
-        
+
         Ok(())
     }
 
@@ -141,7 +142,7 @@ impl DocumentCache {
         // In production, you'd want to track which documents belong to which project
         let mut metadata_cache = self.metadata_cache.write().await;
         let mut content_cache = self.content_cache.write().await;
-        
+
         // Get all document IDs for this project
         let doc_ids: Vec<String> = metadata_cache
             .iter()
@@ -164,7 +165,7 @@ impl DocumentCache {
         let mut metadata_cache = self.metadata_cache.write().await;
         let mut content_cache = self.content_cache.write().await;
         let mut total_size = self.total_cached_size.write().await;
-        
+
         metadata_cache.clear();
         content_cache.clear();
         *total_size = 0;
@@ -193,4 +194,3 @@ pub struct CacheStats {
     pub total_cached_size: u64,
     pub max_cached_size: u64,
 }
-

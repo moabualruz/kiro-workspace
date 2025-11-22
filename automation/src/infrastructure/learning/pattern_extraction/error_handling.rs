@@ -24,25 +24,13 @@ pub enum PatternExtractionError {
         message: String,
     },
     /// Storage error
-    StorageError {
-        operation: String,
-        message: String,
-    },
+    StorageError { operation: String, message: String },
     /// Validation error
-    ValidationError {
-        field: String,
-        message: String,
-    },
+    ValidationError { field: String, message: String },
     /// Configuration error
-    ConfigError {
-        setting: String,
-        message: String,
-    },
+    ConfigError { setting: String, message: String },
     /// Integration error
-    IntegrationError {
-        component: String,
-        message: String,
-    },
+    IntegrationError { component: String, message: String },
 }
 
 impl fmt::Display for PatternExtractionError {
@@ -53,11 +41,7 @@ impl fmt::Display for PatternExtractionError {
                 language,
                 message,
             } => {
-                write!(
-                    f,
-                    "Parsing error in {} ({}): {}",
-                    file, language, message
-                )
+                write!(f, "Parsing error in {} ({}): {}", file, language, message)
             }
             PatternExtractionError::ExtractionError {
                 pattern_type,
@@ -69,15 +53,8 @@ impl fmt::Display for PatternExtractionError {
                     pattern_type, message
                 )
             }
-            PatternExtractionError::StorageError {
-                operation,
-                message,
-            } => {
-                write!(
-                    f,
-                    "Storage error during {}: {}",
-                    operation, message
-                )
+            PatternExtractionError::StorageError { operation, message } => {
+                write!(f, "Storage error during {}: {}", operation, message)
             }
             PatternExtractionError::ValidationError { field, message } => {
                 write!(f, "Validation error in {}: {}", field, message)
@@ -85,15 +62,8 @@ impl fmt::Display for PatternExtractionError {
             PatternExtractionError::ConfigError { setting, message } => {
                 write!(f, "Configuration error for {}: {}", setting, message)
             }
-            PatternExtractionError::IntegrationError {
-                component,
-                message,
-            } => {
-                write!(
-                    f,
-                    "Integration error with {}: {}",
-                    component, message
-                )
+            PatternExtractionError::IntegrationError { component, message } => {
+                write!(f, "Integration error with {}: {}", component, message)
             }
         }
     }
@@ -197,53 +167,32 @@ impl ErrorHandler {
     }
 
     /// Log a parsing error
-    pub async fn log_parsing_error(
-        &self,
-        file: &str,
-        language: &str,
-        error: &str,
-    ) {
+    pub async fn log_parsing_error(&self, file: &str, language: &str, error: &str) {
         let message = format!("Parsing error in {} ({})", file, language);
         let context = Some(format!("File: {}, Language: {}", file, language));
         self.error(&message, context.as_deref(), Some(error)).await;
     }
 
     /// Log an extraction error
-    pub async fn log_extraction_error(
-        &self,
-        pattern_type: &str,
-        error: &str,
-    ) {
+    pub async fn log_extraction_error(&self, pattern_type: &str, error: &str) {
         let message = format!("Extraction error for {} patterns", pattern_type);
         self.error(&message, Some(pattern_type), Some(error)).await;
     }
 
     /// Log a storage error
-    pub async fn log_storage_error(
-        &self,
-        operation: &str,
-        error: &str,
-    ) {
+    pub async fn log_storage_error(&self, operation: &str, error: &str) {
         let message = format!("Storage error during {}", operation);
         self.error(&message, Some(operation), Some(error)).await;
     }
 
     /// Log a validation error
-    pub async fn log_validation_error(
-        &self,
-        field: &str,
-        error: &str,
-    ) {
+    pub async fn log_validation_error(&self, field: &str, error: &str) {
         let message = format!("Validation error in {}", field);
         self.error(&message, Some(field), Some(error)).await;
     }
 
     /// Log an integration error
-    pub async fn log_integration_error(
-        &self,
-        component: &str,
-        error: &str,
-    ) {
+    pub async fn log_integration_error(&self, component: &str, error: &str) {
         let message = format!("Integration error with {}", component);
         self.error(&message, Some(component), Some(error)).await;
     }
@@ -382,10 +331,7 @@ impl ErrorRecovery {
     }
 
     /// Retry with exponential backoff
-    pub async fn retry_with_backoff<F, T>(
-        mut f: F,
-        max_retries: u32,
-    ) -> Result<T>
+    pub async fn retry_with_backoff<F, T>(mut f: F, max_retries: u32) -> Result<T>
     where
         F: FnMut() -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<T>>>>,
     {
@@ -397,9 +343,8 @@ impl ErrorRecovery {
                 Err(e) => {
                     last_error = Some(e);
                     if attempt < max_retries - 1 {
-                        let delay = std::time::Duration::from_millis(
-                            100 * (2_u64.pow(attempt as u32)),
-                        );
+                        let delay =
+                            std::time::Duration::from_millis(100 * (2_u64.pow(attempt as u32)));
                         tokio::time::sleep(delay).await;
                     }
                 }

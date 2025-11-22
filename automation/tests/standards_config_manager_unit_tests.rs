@@ -1,7 +1,7 @@
 use workspace_tools::standards::{
-    DefaultStandardsConfigManager, ExportFormat, Severity, StandardCategory,
-    StandardDefinition, StandardProfile, StandardReference, StandardRuleDefinition,
-    StandardsConfigManager, VersionChange,
+    DefaultStandardsConfigManager, ExportFormat, Severity, StandardCategory, StandardDefinition,
+    StandardProfile, StandardReference, StandardRuleDefinition, StandardsConfigManager,
+    VersionChange,
 };
 
 /// Helper function to create a test standard
@@ -76,7 +76,9 @@ fn test_update_standard() {
     // Update the standard
     standard.name = "Updated Naming Conventions".to_string();
     standard.description = "Updated description".to_string();
-    manager.update_standard("naming-conventions", standard.clone()).unwrap();
+    manager
+        .update_standard("naming-conventions", standard.clone())
+        .unwrap();
 
     let retrieved = manager.get_standard("naming-conventions").unwrap();
     assert_eq!(retrieved.name, "Updated Naming Conventions");
@@ -95,7 +97,9 @@ fn test_version_standard_with_changes() {
         VersionChange::RuleAdded("new-rule-2".to_string()),
     ];
 
-    let version = manager.version_standard("naming-conventions", changes).unwrap();
+    let version = manager
+        .version_standard("naming-conventions", changes)
+        .unwrap();
     assert_eq!(version, "1.0.0");
 
     let history = manager.get_version_history("naming-conventions").unwrap();
@@ -114,10 +118,14 @@ fn test_get_version_history() {
 
     // Create multiple versions
     let changes1 = vec![VersionChange::RuleAdded("rule-1".to_string())];
-    manager.version_standard("naming-conventions", changes1).unwrap();
+    manager
+        .version_standard("naming-conventions", changes1)
+        .unwrap();
 
     let changes2 = vec![VersionChange::RuleAdded("rule-2".to_string())];
-    manager.version_standard("naming-conventions", changes2).unwrap();
+    manager
+        .version_standard("naming-conventions", changes2)
+        .unwrap();
 
     let history = manager.get_version_history("naming-conventions").unwrap();
     // History includes initial version + 2 new versions

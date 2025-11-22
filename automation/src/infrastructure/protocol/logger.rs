@@ -437,4 +437,3 @@ impl InteractionLogger for AuditTrailLogger {
         Ok(filtered)
     }
 }
-

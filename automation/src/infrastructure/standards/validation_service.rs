@@ -1,9 +1,9 @@
 use crate::infrastructure::standards::validation_config_manager::{
-    StandardsConfig, StandardsConfigurationManager, ConfigValidationResult,
+    ConfigValidationResult, StandardsConfig, StandardsConfigurationManager,
 };
 use crate::infrastructure::standards::validation_models::ViolationReport;
-use crate::infrastructure::standards::validator_registry::ValidatorRegistry;
 use crate::infrastructure::standards::validator_factory::ValidatorFactory;
+use crate::infrastructure::standards::validator_registry::ValidatorRegistry;
 use anyhow::{anyhow, Result};
 use std::sync::Arc;
 
@@ -225,7 +225,10 @@ impl StandardsValidationService for DefaultStandardsValidationService {
         self.validate_code_internal(code, language, file_path, config)
     }
 
-    fn get_standards_config(&self, _workspace_id: &str) -> ValidationServiceResult<StandardsConfig> {
+    fn get_standards_config(
+        &self,
+        _workspace_id: &str,
+    ) -> ValidationServiceResult<StandardsConfig> {
         self.config_manager.get_config()
     }
 
@@ -245,4 +248,3 @@ impl StandardsValidationService for DefaultStandardsValidationService {
         Ok(result)
     }
 }
-

@@ -838,4 +838,3 @@ async fn list_{2}(req: Request, res: Response) {{
         )
     }
 }
-

@@ -1,6 +1,8 @@
 //! Audit Log Security - Immutability, Encryption, and Integrity Verification
 
-use crate::infrastructure::document_management::{AuditEvent, DocumentError, DocumentResult, EncryptionService};
+use crate::infrastructure::document_management::{
+    AuditEvent, DocumentError, DocumentResult, EncryptionService,
+};
 use async_trait::async_trait;
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
@@ -56,7 +58,10 @@ impl SecureAuditLogEntry {
     }
 
     /// Verify chain integrity with previous entry
-    pub fn verify_chain_integrity(&self, previous_entry: &SecureAuditLogEntry) -> DocumentResult<()> {
+    pub fn verify_chain_integrity(
+        &self,
+        previous_entry: &SecureAuditLogEntry,
+    ) -> DocumentResult<()> {
         if self.previous_hash != previous_entry.event_hash {
             return Err(DocumentError::audit_tampering_detected(
                 "Chain hash mismatch - audit log chain is broken",
@@ -180,11 +185,10 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
 
         // Encrypt if encryption service is available
         if let Some(encryption_service) = &self.encryption_service {
-            let event_json = serde_json::to_string(&entry.event)
-                .map_err(|_| DocumentError::serialization_error("Failed to serialize audit event"))?;
-            let encrypted = encryption_service
-                .encrypt(event_json.as_bytes())
-                .await?;
+            let event_json = serde_json::to_string(&entry.event).map_err(|_| {
+                DocumentError::serialization_error("Failed to serialize audit event")
+            })?;
+            let encrypted = encryption_service.encrypt(event_json.as_bytes()).await?;
             entry.encrypted_data = Some(encrypted.to_bytes());
         }
 
@@ -222,7 +226,10 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
             log_entries[i].verify_chain_integrity(&log_entries[i - 1])?;
         }
 
-        let events = log_entries.iter().map(|entry| entry.event.clone()).collect();
+        let events = log_entries
+            .iter()
+            .map(|entry| entry.event.clone())
+            .collect();
         Ok(events)
     }
 
@@ -317,4 +324,3 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
         Ok(detections)
     }
 }
-

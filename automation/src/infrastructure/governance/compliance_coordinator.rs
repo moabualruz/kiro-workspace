@@ -7,7 +7,7 @@
 use crate::infrastructure::governance::compliance_reporting::*;
 use crate::infrastructure::governance::compliance_storage::*;
 use crate::infrastructure::governance::{
-    ReportGenerator, TrendAnalyzer, ProjectRanker, ExportEngine, ComplianceAuditLogger,
+    ComplianceAuditLogger, ExportEngine, ProjectRanker, ReportGenerator, TrendAnalyzer,
 };
 
 use chrono::Utc;
@@ -303,9 +303,7 @@ impl ComplianceReportingCoordinator {
     }
 
     /// Get storage statistics
-    pub async fn get_storage_statistics(
-        &self,
-    ) -> ComplianceCoordinationResult<StorageStatistics> {
+    pub async fn get_storage_statistics(&self) -> ComplianceCoordinationResult<StorageStatistics> {
         self.storage_manager
             .get_statistics()
             .await
@@ -330,4 +328,3 @@ impl ComplianceReportingCoordinator {
         self.current_user = user;
     }
 }
-

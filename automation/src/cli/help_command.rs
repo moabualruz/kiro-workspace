@@ -2,7 +2,6 @@
 ///
 /// Handles help display for commands and the general help system.
 /// Implements REQ-F6-1-2.1, REQ-F6-1-2.2, REQ-F6-1-2.3
-
 use crate::cli::CliIntegration;
 use anyhow::Result;
 
@@ -20,7 +19,7 @@ impl HelpCommandHandler {
     }
 
     /// Handle help request for a specific command
-    /// 
+    ///
     /// Implements REQ-F6-1-2.1: Display comprehensive help information
     /// including command description, usage syntax, available options, and examples
     pub fn handle_command_help(&self, command: &str) -> Result<()> {
@@ -28,7 +27,7 @@ impl HelpCommandHandler {
     }
 
     /// Handle general help request (no specific command)
-    /// 
+    ///
     /// Implements REQ-F6-1-1.1, REQ-F6-1-1.2: Display command list
     /// when no arguments provided
     pub fn handle_general_help(&self) -> Result<()> {
@@ -38,7 +37,7 @@ impl HelpCommandHandler {
     /// Handle help for all commands in a category
     pub fn handle_category_help(&self, category: &str) -> Result<()> {
         let commands = self.integration.registry().list_by_category(category);
-        
+
         if commands.is_empty() {
             println!("No commands found in category: {}", category);
             return Ok(());
@@ -55,9 +54,9 @@ impl HelpCommandHandler {
     /// Display help for all available commands
     pub fn handle_all_commands_help(&self) -> Result<()> {
         let categories = self.integration.registry().get_categories();
-        
+
         println!("Available Commands:\n");
-        
+
         for category in categories {
             println!("{}:", category);
             let commands = self.integration.registry().list_by_category(&category);

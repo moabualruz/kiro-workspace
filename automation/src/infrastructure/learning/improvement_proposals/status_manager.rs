@@ -29,7 +29,10 @@ pub trait StatusManager: Send + Sync {
     ) -> ImprovementProposalResult<bool>;
 
     /// Get the status history of a proposal
-    fn get_status_history(&self, proposal_id: &str) -> ImprovementProposalResult<Vec<StatusTransition>>;
+    fn get_status_history(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<Vec<StatusTransition>>;
 
     /// Register a proposal for status tracking
     fn register_proposal(&self, proposal: &ImprovementProposal) -> ImprovementProposalResult<()>;
@@ -100,10 +103,9 @@ impl StatusManager for DefaultStatusManager {
     ) -> ImprovementProposalResult<()> {
         // Get current status
         let current_status = {
-            let statuses = self
-                .statuses
-                .read()
-                .map_err(|e| ImprovementProposalError::workflow_error(format!("Lock error: {}", e)))?;
+            let statuses = self.statuses.read().map_err(|e| {
+                ImprovementProposalError::workflow_error(format!("Lock error: {}", e))
+            })?;
 
             statuses
                 .get(proposal_id)
@@ -133,11 +135,8 @@ impl StatusManager for DefaultStatusManager {
                 ImprovementProposalError::workflow_error(format!("Lock error: {}", e))
             })?;
 
-            let transition = StatusTransition::new(
-                proposal_id.to_string(),
-                current_status,
-                new_status,
-            );
+            let transition =
+                StatusTransition::new(proposal_id.to_string(), current_status, new_status);
 
             history
                 .entry(proposal_id.to_string())
@@ -169,16 +168,16 @@ impl StatusManager for DefaultStatusManager {
         Ok(new_status.is_valid_transition_from(current_status))
     }
 
-    fn get_status_history(&self, proposal_id: &str) -> ImprovementProposalResult<Vec<StatusTransition>> {
+    fn get_status_history(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<Vec<StatusTransition>> {
         let history = self
             .history
             .read()
             .map_err(|e| ImprovementProposalError::workflow_error(format!("Lock error: {}", e)))?;
 
-        Ok(history
-            .get(proposal_id)
-            .cloned()
-            .unwrap_or_default())
+        Ok(history.get(proposal_id).cloned().unwrap_or_default())
     }
 
     fn register_proposal(&self, proposal: &ImprovementProposal) -> ImprovementProposalResult<()> {
@@ -190,9 +189,10 @@ impl StatusManager for DefaultStatusManager {
         statuses.insert(proposal.id.clone(), proposal.status);
 
         // Initialize history with creation transition
-        let mut history = self.history.write().map_err(|e| {
-            ImprovementProposalError::workflow_error(format!("Lock error: {}", e))
-        })?;
+        let mut history = self
+            .history
+            .write()
+            .map_err(|e| ImprovementProposalError::workflow_error(format!("Lock error: {}", e)))?;
 
         let creation_transition = StatusTransition::new(
             proposal.id.clone(),
@@ -208,4 +208,3 @@ impl StatusManager for DefaultStatusManager {
         Ok(())
     }
 }
-

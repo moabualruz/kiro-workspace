@@ -1,11 +1,11 @@
+use chrono::Utc;
 use proptest::prelude::*;
 use std::sync::Arc;
-use workspace_tools::standards::exception_management::{
-    ApprovedExceptionRecord, DefaultExceptionReporter, ExceptionDuration, ExceptionReporter,
-    ExceptionRegistry, ExceptionScope, InMemoryExceptionRegistry, ReportQuery,
-};
 use workspace_tools::standards::enforcement_types::CodeLocation;
-use chrono::Utc;
+use workspace_tools::standards::exception_management::{
+    ApprovedExceptionRecord, DefaultExceptionReporter, ExceptionDuration, ExceptionRegistry,
+    ExceptionReporter, ExceptionScope, InMemoryExceptionRegistry, ReportQuery,
+};
 
 // Strategy for generating valid exception records
 fn arb_exception_record(workspace_id: String) -> impl Strategy<Value = ApprovedExceptionRecord> {

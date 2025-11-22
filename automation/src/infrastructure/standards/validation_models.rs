@@ -22,11 +22,7 @@ pub struct CorrectionSuggestion {
 
 impl CorrectionSuggestion {
     /// Create a new deterministic correction suggestion
-    pub fn deterministic(
-        description: String,
-        corrected_code: String,
-        guidance: String,
-    ) -> Self {
+    pub fn deterministic(description: String, corrected_code: String, guidance: String) -> Self {
         Self {
             description,
             corrected_code: Some(corrected_code),
@@ -222,17 +218,14 @@ impl ViolationReport {
 
     /// Sort violations by severity (critical first) and then by location
     pub fn sort_by_severity_and_location(&mut self) {
-        self.violations.sort_by(|a, b| {
-            match b.severity.cmp(&a.severity) {
-                std::cmp::Ordering::Equal => {
-                    match a.location.file.cmp(&b.location.file) {
-                        std::cmp::Ordering::Equal => a.location.line.cmp(&b.location.line),
-                        other => other,
-                    }
-                }
+        self.violations
+            .sort_by(|a, b| match b.severity.cmp(&a.severity) {
+                std::cmp::Ordering::Equal => match a.location.file.cmp(&b.location.file) {
+                    std::cmp::Ordering::Equal => a.location.line.cmp(&b.location.line),
+                    other => other,
+                },
                 other => other,
-            }
-        });
+            });
     }
 }
 
@@ -287,11 +280,7 @@ impl StandardsValidationConfig {
     }
 
     /// Add a severity level configuration
-    pub fn add_severity_level(
-        mut self,
-        severity: String,
-        config: SeverityLevelConfig,
-    ) -> Self {
+    pub fn add_severity_level(mut self, severity: String, config: SeverityLevelConfig) -> Self {
         self.severity_levels.insert(severity, config);
         self
     }
@@ -318,4 +307,3 @@ impl StandardsValidationConfig {
         })
     }
 }
-

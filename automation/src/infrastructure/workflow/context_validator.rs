@@ -1,4 +1,6 @@
-use crate::infrastructure::workflow::context::{ContextItem, ContextValidationResult, ContextValidator};
+use crate::infrastructure::workflow::context::{
+    ContextItem, ContextValidationResult, ContextValidator,
+};
 use chrono::Utc;
 use std::collections::HashSet;
 
@@ -202,4 +204,3 @@ impl ContextValidator for DefaultContextValidator {
         errors
     }
 }
-

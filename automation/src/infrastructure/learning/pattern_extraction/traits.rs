@@ -1,10 +1,10 @@
 //! Core trait interfaces for pattern extraction
 
+use crate::infrastructure::learning::pattern_extraction::models::*;
+use crate::infrastructure::learning::pattern_extraction::parsers::{AstNode, CodeStructure};
+use anyhow::Result;
 use async_trait::async_trait;
 use chrono::{DateTime, Utc};
-use crate::infrastructure::learning::pattern_extraction::models::*;
-use crate::infrastructure::learning::pattern_extraction::parsers::{CodeStructure, AstNode};
-use anyhow::Result;
 
 /// Trait for parsing code in different languages
 #[async_trait]
@@ -124,4 +124,3 @@ pub trait PatternStorage: Send + Sync {
     /// Get pattern history by ID
     async fn get_pattern_history(&self, pattern_id: &str) -> Result<Vec<ExtractedPattern>>;
 }
-

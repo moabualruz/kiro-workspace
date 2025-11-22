@@ -318,8 +318,12 @@ async fn test_extract_typescript_function_names() {
     assert!(!function_patterns.is_empty());
     // All functions should use camelCase
     for pattern in function_patterns {
-        assert_eq!(pattern.naming_convention, NamingConvention::CamelCase, 
-                   "Function {} should be camelCase", pattern.identifier_name);
+        assert_eq!(
+            pattern.naming_convention,
+            NamingConvention::CamelCase,
+            "Function {} should be camelCase",
+            pattern.identifier_name
+        );
     }
 }
 
@@ -572,7 +576,7 @@ async fn test_extraction_accuracy_typescript() {
     assert!(result.is_ok());
 
     let patterns = result.unwrap();
-    
+
     // Count patterns by type
     let classes: Vec<_> = patterns
         .iter()
@@ -585,7 +589,7 @@ async fn test_extraction_accuracy_typescript() {
 
     // Should have 2 classes
     assert_eq!(classes.len(), 2);
-    
+
     // Should have 6 functions
     assert_eq!(functions.len(), 6);
 
@@ -623,7 +627,7 @@ async fn test_extraction_accuracy_python() {
     assert!(result.is_ok());
 
     let patterns = result.unwrap();
-    
+
     // Count patterns by type
     let classes: Vec<_> = patterns
         .iter()
@@ -636,7 +640,7 @@ async fn test_extraction_accuracy_python() {
 
     // Should have 2 classes
     assert_eq!(classes.len(), 2);
-    
+
     // Should have 4 functions
     assert_eq!(functions.len(), 4);
 
@@ -658,7 +662,7 @@ async fn test_extraction_accuracy_python() {
 #[tokio::test]
 async fn test_extract_all_languages() {
     let extractor = DefaultNamingPatternExtractor::new();
-    
+
     let test_cases = vec![
         ("typescript", "class User { }"),
         ("python", "class User: pass"),
@@ -673,9 +677,13 @@ async fn test_extract_all_languages() {
     for (language, code) in test_cases {
         let result = extractor.extract(code, language).await;
         assert!(result.is_ok(), "Failed to extract from {}", language);
-        
+
         let patterns = result.unwrap();
-        assert!(!patterns.is_empty(), "No patterns extracted from {}", language);
+        assert!(
+            !patterns.is_empty(),
+            "No patterns extracted from {}",
+            language
+        );
     }
 }
 

@@ -264,10 +264,7 @@ impl StorageIntegration for DefaultStorageIntegration {
         // Create parent directories if needed
         if let Some(parent) = full_path.parent() {
             std::fs::create_dir_all(parent).map_err(|e| {
-                StorageError::WriteFailed(format!(
-                    "Failed to create parent directories: {}",
-                    e
-                ))
+                StorageError::WriteFailed(format!("Failed to create parent directories: {}", e))
             })?;
         }
 
@@ -369,13 +366,9 @@ impl StorageIntegration for DefaultStorageIntegration {
         }
 
         std::fs::copy(backup_path, &full_path).map_err(|e| {
-            StorageError::WriteFailed(format!(
-                "Failed to restore from backup: {}",
-                e
-            ))
+            StorageError::WriteFailed(format!("Failed to restore from backup: {}", e))
         })?;
 
         Ok(())
     }
 }
-

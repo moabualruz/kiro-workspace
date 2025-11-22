@@ -1,10 +1,10 @@
-use workspace_tools::standards::{
-    ImportHandler, StandardDefinition, StandardCategory, StandardRuleDefinition,
-    RuleExample, Severity, ImportSource, DefaultStandardsExportEngine, StandardExportFormat,
-    StandardProfile, StandardReference, StandardsExportEngine,
-};
 use std::fs;
 use tempfile::TempDir;
+use workspace_tools::standards::{
+    DefaultStandardsExportEngine, ImportHandler, ImportSource, RuleExample, Severity,
+    StandardCategory, StandardDefinition, StandardExportFormat, StandardProfile, StandardReference,
+    StandardRuleDefinition, StandardsExportEngine,
+};
 
 /// Helper function to create a test standard
 fn create_test_standard(id: &str, name: &str, category: StandardCategory) -> StandardDefinition {
@@ -204,7 +204,10 @@ fn test_import_from_nonexistent_library() {
 
     let result = handler.import_from_library("nonexistent-lib", "standard-id");
     assert!(result.is_err());
-    assert!(result.unwrap_err().to_string().contains("Library not found"));
+    assert!(result
+        .unwrap_err()
+        .to_string()
+        .contains("Library not found"));
 }
 
 /// Test 9.1.7: Import from library with non-existent standard returns error
@@ -219,7 +222,10 @@ fn test_import_from_library_nonexistent_standard() {
 
     let result = handler.import_from_library("empty-lib", "nonexistent-standard");
     assert!(result.is_err());
-    assert!(result.unwrap_err().to_string().contains("Standard not found"));
+    assert!(result
+        .unwrap_err()
+        .to_string()
+        .contains("Standard not found"));
 }
 
 /// Test 9.1.8: Import standard with complex rules
@@ -301,7 +307,10 @@ documentation_url: "https://example.com/docs"
     assert!(result.is_ok());
 
     let standard = result.unwrap();
-    assert_eq!(standard.documentation_url, Some("https://example.com/docs".to_string()));
+    assert_eq!(
+        standard.documentation_url,
+        Some("https://example.com/docs".to_string())
+    );
 }
 
 /// Test 9.1.10: Create audit record for imported standard
@@ -395,7 +404,11 @@ async fn test_export_standard_to_file_yaml() {
 
     let file_path = temp_dir.path().join("export.yaml");
     let result = engine
-        .export_standard_to_file(&standard, StandardExportFormat::Yaml, file_path.to_str().unwrap())
+        .export_standard_to_file(
+            &standard,
+            StandardExportFormat::Yaml,
+            file_path.to_str().unwrap(),
+        )
         .await;
 
     assert!(result.is_ok());
@@ -415,7 +428,11 @@ async fn test_export_standard_to_file_json() {
 
     let file_path = temp_dir.path().join("export.json");
     let result = engine
-        .export_standard_to_file(&standard, StandardExportFormat::Json, file_path.to_str().unwrap())
+        .export_standard_to_file(
+            &standard,
+            StandardExportFormat::Json,
+            file_path.to_str().unwrap(),
+        )
         .await;
 
     assert!(result.is_ok());
@@ -468,7 +485,11 @@ async fn test_export_profile_to_file_yaml() {
 
     let file_path = temp_dir.path().join("profile.yaml");
     let result = engine
-        .export_profile_to_file(&profile, StandardExportFormat::Yaml, file_path.to_str().unwrap())
+        .export_profile_to_file(
+            &profile,
+            StandardExportFormat::Yaml,
+            file_path.to_str().unwrap(),
+        )
         .await;
 
     assert!(result.is_ok());
@@ -487,7 +508,11 @@ async fn test_export_profile_to_file_json() {
 
     let file_path = temp_dir.path().join("profile.json");
     let result = engine
-        .export_profile_to_file(&profile, StandardExportFormat::Json, file_path.to_str().unwrap())
+        .export_profile_to_file(
+            &profile,
+            StandardExportFormat::Json,
+            file_path.to_str().unwrap(),
+        )
         .await;
 
     assert!(result.is_ok());
@@ -639,7 +664,9 @@ async fn test_import_export_roundtrip() {
     fs::write(&file_path, &exported_yaml).unwrap();
 
     // Import it back
-    let imported = handler.import_from_local_file(file_path.to_str().unwrap()).unwrap();
+    let imported = handler
+        .import_from_local_file(file_path.to_str().unwrap())
+        .unwrap();
 
     // Verify it matches
     assert_eq!(imported.id, original.id);
@@ -656,8 +683,12 @@ async fn test_import_export_metadata_roundtrip() {
     let handler = ImportHandler::new(temp_dir.path().to_path_buf());
     let engine = DefaultStandardsExportEngine::new();
 
-    let original = create_test_standard("meta-roundtrip", "Meta Roundtrip", StandardCategory::Security);
-    
+    let original = create_test_standard(
+        "meta-roundtrip",
+        "Meta Roundtrip",
+        StandardCategory::Security,
+    );
+
     // Export without metadata for round-trip (metadata export wraps the standard)
     let exported_json = engine
         .export_standard(&original, StandardExportFormat::Json)
@@ -667,7 +698,9 @@ async fn test_import_export_metadata_roundtrip() {
     let file_path = temp_dir.path().join("meta-roundtrip.json");
     fs::write(&file_path, &exported_json).unwrap();
 
-    let imported = handler.import_from_local_file(file_path.to_str().unwrap()).unwrap();
+    let imported = handler
+        .import_from_local_file(file_path.to_str().unwrap())
+        .unwrap();
 
     assert_eq!(imported.id, original.id);
     assert_eq!(imported.name, original.name);
@@ -701,7 +734,9 @@ async fn test_multiple_standards_import_export() {
     // Import all standards back
     for i in 0..3 {
         let file_path = temp_dir.path().join(format!("standard-{}.yaml", i));
-        let imported = handler.import_from_local_file(file_path.to_str().unwrap()).unwrap();
+        let imported = handler
+            .import_from_local_file(file_path.to_str().unwrap())
+            .unwrap();
         assert_eq!(imported.id, standards[i].id);
     }
 }
@@ -724,7 +759,10 @@ async fn test_export_format_consistency() {
 
     // Both should contain the same core information
     assert!(yaml_export.contains("id: format-test"));
-    assert!(json_export.contains("\"id\":\"format-test\"") || json_export.contains("\"id\": \"format-test\""));
+    assert!(
+        json_export.contains("\"id\":\"format-test\"")
+            || json_export.contains("\"id\": \"format-test\"")
+    );
 }
 
 /// Test 9.1.30: Import with different versions
@@ -763,8 +801,12 @@ tags: []
     fs::write(&v1_path, v1_content).unwrap();
     fs::write(&v2_path, v2_content).unwrap();
 
-    let v1 = handler.import_from_local_file(v1_path.to_str().unwrap()).unwrap();
-    let v2 = handler.import_from_local_file(v2_path.to_str().unwrap()).unwrap();
+    let v1 = handler
+        .import_from_local_file(v1_path.to_str().unwrap())
+        .unwrap();
+    let v2 = handler
+        .import_from_local_file(v2_path.to_str().unwrap())
+        .unwrap();
 
     assert_eq!(v1.version, "1.0.0");
     assert_eq!(v2.version, "2.0.0");

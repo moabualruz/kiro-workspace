@@ -135,10 +135,9 @@ impl DefaultAuditLogger {
 
         // Store in proposal-specific logs
         {
-            let mut logs = self
-                .logs
-                .write()
-                .map_err(|e| ImprovementProposalError::logging_error(format!("Lock error: {}", e)))?;
+            let mut logs = self.logs.write().map_err(|e| {
+                ImprovementProposalError::logging_error(format!("Lock error: {}", e))
+            })?;
             logs.entry(proposal_id.to_string())
                 .or_insert_with(Vec::new)
                 .push(entry.clone());
@@ -284,10 +283,7 @@ impl AuditLogger for DefaultAuditLogger {
             .read()
             .map_err(|e| ImprovementProposalError::logging_error(format!("Lock error: {}", e)))?;
 
-        Ok(logs
-            .get(proposal_id)
-            .cloned()
-            .unwrap_or_default())
+        Ok(logs.get(proposal_id).cloned().unwrap_or_default())
     }
 
     fn get_all_audit_logs(
@@ -325,4 +321,3 @@ impl AuditLogger for DefaultAuditLogger {
         Ok(all_immutable)
     }
 }
-

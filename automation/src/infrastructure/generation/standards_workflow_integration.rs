@@ -13,8 +13,8 @@
 
 use crate::infrastructure::generation::{GeneratedFile, GenerationError, GenerationResult};
 use crate::infrastructure::standards::{
-    AuditLogger, AuditLoggerResult, EnforcementAuditEvent, ExceptionManager,
-    StandardsEnforcer, StandardsValidator, ValidationAuditEvent,
+    AuditLogger, AuditLoggerResult, EnforcementAuditEvent, ExceptionManager, StandardsEnforcer,
+    StandardsValidator, ValidationAuditEvent,
 };
 use std::sync::Arc;
 use uuid::Uuid;
@@ -197,14 +197,13 @@ impl StandardsWorkflowIntegration {
         // Process each generated file
         for file in files {
             // Step 1: Validate file against standards
-            let validation_result = self
-                .validate_file(file, config)
-                .await
-                .map_err(|e| GenerationError::validation_failed(format!(
+            let validation_result = self.validate_file(file, config).await.map_err(|e| {
+                GenerationError::validation_failed(format!(
                     "Standards validation failed for {}: {}",
                     file.path.display(),
                     e
-                )))?;
+                ))
+            })?;
 
             total_violations += validation_result.violations_count;
             total_critical += validation_result.critical_violations_count;
@@ -221,11 +220,13 @@ impl StandardsWorkflowIntegration {
                 let excepted = self
                     .check_exceptions_for_file(file, &validation_result, config)
                     .await
-                    .map_err(|e| GenerationError::validation_failed(format!(
-                        "Exception checking failed for {}: {}",
-                        file.path.display(),
-                        e
-                    )))?;
+                    .map_err(|e| {
+                        GenerationError::validation_failed(format!(
+                            "Exception checking failed for {}: {}",
+                            file.path.display(),
+                            e
+                        ))
+                    })?;
 
                 total_excepted += excepted;
             }
@@ -251,9 +252,14 @@ impl StandardsWorkflowIntegration {
 
         // Step 5: Log enforcement decision
         if config.log_audit_events {
-            self.log_enforcement_event(&enforcement_result, total_violations, total_critical, config)
-                .await
-                .ok(); // Log errors but don't fail
+            self.log_enforcement_event(
+                &enforcement_result,
+                total_violations,
+                total_critical,
+                config,
+            )
+            .await
+            .ok(); // Log errors but don't fail
         }
 
         Ok(StandardsWorkflowResult {
@@ -280,10 +286,7 @@ impl StandardsWorkflowIntegration {
         let validation_result = self
             .validator
             .validate_code(&file.content, &language)
-            .map_err(|e| GenerationError::validation_failed(format!(
-                "Validation error: {}",
-                e
-            )))?;
+            .map_err(|e| GenerationError::validation_failed(format!("Validation error: {}", e)))?;
 
         Ok(FileValidationResult {
             file_path: file.path.clone(),
@@ -468,5 +471,3 @@ struct EnforcementDecision {
     enforcement_action: String,
     error_message: Option<String>,
 }
-
-

@@ -3,10 +3,10 @@
 //! This module provides functionality for triggering batch proposal generation
 //! when pattern extraction completes, with error handling and recovery.
 
-use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use super::error::ImprovementProposalResult;
 use super::models::ImprovementProposal;
-use super::pattern_consumption::{PatternConsumer, DefaultPatternConsumer};
+use super::pattern_consumption::{DefaultPatternConsumer, PatternConsumer};
+use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use std::sync::Arc;
 
 /// Trigger event for proposal generation
@@ -125,7 +125,9 @@ impl DefaultProposalGenerationTrigger {
     }
 
     /// Generate proposal from pattern
-    fn generate_proposal_from_pattern(pattern: &Pattern) -> ImprovementProposalResult<ImprovementProposal> {
+    fn generate_proposal_from_pattern(
+        pattern: &Pattern,
+    ) -> ImprovementProposalResult<ImprovementProposal> {
         let proposal = ImprovementProposal::new(
             format!("prop-{}", uuid::Uuid::new_v4()),
             pattern.name.clone(),
@@ -236,4 +238,3 @@ impl ProposalGenerationTrigger for DefaultProposalGenerationTrigger {
         Ok(())
     }
 }
-

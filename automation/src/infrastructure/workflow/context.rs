@@ -66,10 +66,7 @@ impl WorkflowContext {
 
     /// Add a context item
     pub fn add_item(&mut self, context_type: ContextType, item: ContextItem) {
-        self.items
-            .entry(context_type)
-            .or_default()
-            .push(item);
+        self.items.entry(context_type).or_default().push(item);
     }
 
     /// Get context items by type

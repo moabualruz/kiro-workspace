@@ -6,7 +6,9 @@
 mod file_validation_tests {
     use std::fs;
     use tempfile::TempDir;
-    use workspace_tools::testing::{FileSystemSnapshot, ValidatorRegistry, JsonValidator, YamlValidator, FileValidator};
+    use workspace_tools::testing::{
+        FileSystemSnapshot, FileValidator, JsonValidator, ValidatorRegistry, YamlValidator,
+    };
 
     #[test]
     fn test_json_validation_valid_file() {
@@ -14,8 +16,11 @@ mod file_validation_tests {
         let root = temp_dir.path();
 
         // Create valid JSON file
-        fs::write(root.join("config.json"), r#"{"key": "value", "number": 42}"#)
-            .expect("Failed to write JSON file");
+        fs::write(
+            root.join("config.json"),
+            r#"{"key": "value", "number": 42}"#,
+        )
+        .expect("Failed to write JSON file");
 
         // Capture snapshot with validation
         let snapshot = FileSystemSnapshot::capture(root).expect("Failed to capture snapshot");
@@ -56,8 +61,11 @@ mod file_validation_tests {
         let root = temp_dir.path();
 
         // Create valid YAML file
-        fs::write(root.join("config.yaml"), "key: value\nnumber: 42\nlist:\n  - item1\n  - item2")
-            .expect("Failed to write YAML file");
+        fs::write(
+            root.join("config.yaml"),
+            "key: value\nnumber: 42\nlist:\n  - item1\n  - item2",
+        )
+        .expect("Failed to write YAML file");
 
         // Capture snapshot with validation
         let snapshot = FileSystemSnapshot::capture(root).expect("Failed to capture snapshot");
@@ -97,17 +105,25 @@ mod file_validation_tests {
 
         // Test JSON validator
         assert!(registry.has_validator("json"));
-        assert!(registry.validate(std::path::Path::new("test.json"), "{}").is_ok());
-        assert!(registry.validate(std::path::Path::new("test.json"), "{invalid}").is_err());
+        assert!(registry
+            .validate(std::path::Path::new("test.json"), "{}")
+            .is_ok());
+        assert!(registry
+            .validate(std::path::Path::new("test.json"), "{invalid}")
+            .is_err());
 
         // Test YAML validator
         assert!(registry.has_validator("yaml"));
         assert!(registry.has_validator("yml"));
-        assert!(registry.validate(std::path::Path::new("test.yaml"), "key: value").is_ok());
+        assert!(registry
+            .validate(std::path::Path::new("test.yaml"), "key: value")
+            .is_ok());
 
         // Test unknown extension (should not fail)
         assert!(!registry.has_validator("unknown"));
-        assert!(registry.validate(std::path::Path::new("test.unknown"), "anything").is_ok());
+        assert!(registry
+            .validate(std::path::Path::new("test.unknown"), "anything")
+            .is_ok());
     }
 
     #[test]
@@ -146,12 +162,10 @@ mod file_validation_tests {
         let root = temp_dir.path();
 
         // Create multiple file types
-        fs::write(root.join("config.json"), r#"{"valid": true}"#)
-            .expect("Failed to write JSON");
+        fs::write(root.join("config.json"), r#"{"valid": true}"#).expect("Failed to write JSON");
         fs::write(root.join("settings.yaml"), "debug: true\nport: 8080")
             .expect("Failed to write YAML");
-        fs::write(root.join("readme.txt"), "This is a text file")
-            .expect("Failed to write text");
+        fs::write(root.join("readme.txt"), "This is a text file").expect("Failed to write text");
 
         // Capture snapshot
         let snapshot = FileSystemSnapshot::capture(root).expect("Failed to capture snapshot");
@@ -163,4 +177,3 @@ mod file_validation_tests {
         assert!(snapshot_str.contains("readme.txt"));
     }
 }
-

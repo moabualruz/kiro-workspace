@@ -3,10 +3,10 @@
 //! **Feature: pattern-extraction, Property 6: Pattern Persistence Round-Trip**
 //! **Validates: Requirements F3-1-5.2**
 
+use chrono::Utc;
 use workspace_tools::learning::pattern_extraction::{
     CodeLocation, ExtractedPattern, InMemoryPatternStorage, PatternStorage, PatternType,
 };
-use chrono::Utc;
 
 #[tokio::test]
 async fn test_pattern_storage_basic_operations() {

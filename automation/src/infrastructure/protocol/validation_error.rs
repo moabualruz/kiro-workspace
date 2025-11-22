@@ -84,7 +84,12 @@ impl ValidationError {
         let error_messages: Vec<String> = self
             .errors
             .iter()
-            .map(|e| format!("{}: {} (expected: {}, got: {})", e.field, e.reason, e.expected, e.actual))
+            .map(|e| {
+                format!(
+                    "{}: {} (expected: {}, got: {})",
+                    e.field, e.reason, e.expected, e.actual
+                )
+            })
             .collect();
 
         ProtocolError::ValidationError(format!(
@@ -284,4 +289,3 @@ impl Default for ValidationErrorHandler {
         Self::new()
     }
 }
-

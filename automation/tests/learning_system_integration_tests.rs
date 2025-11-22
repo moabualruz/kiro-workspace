@@ -9,8 +9,8 @@
 
 #[cfg(test)]
 mod learning_system_integration_tests {
-    use workspace_tools::learning::prelude::*;
     use workspace_tools::learning::improvement_proposals::ResourceType;
+    use workspace_tools::learning::prelude::*;
 
     #[test]
     fn test_learning_system_config_default() {
@@ -120,8 +120,6 @@ mod learning_system_integration_tests {
         assert_eq!(config.min_frequency, 3);
     }
 
-
-
     #[test]
     fn test_learning_system_config_loader_validate() {
         let config = LearningSystemConfiguration::default();
@@ -163,18 +161,13 @@ mod learning_system_integration_tests {
         let integration = ResourceStorageIntegration::new(config);
 
         // Test valid boilerplate
-        let result = integration.validate_resource(
-            ResourceType::Boilerplate,
-            "valid boilerplate content",
-        );
+        let result =
+            integration.validate_resource(ResourceType::Boilerplate, "valid boilerplate content");
         assert!(result.is_ok());
         assert!(result.unwrap());
 
         // Test empty content
-        let result = integration.validate_resource(
-            ResourceType::Template,
-            "",
-        );
+        let result = integration.validate_resource(ResourceType::Template, "");
         assert!(result.is_ok());
         assert!(!result.unwrap());
     }
@@ -263,10 +256,7 @@ mod learning_system_integration_tests {
         assert!(result.is_ok());
 
         // Load the resource
-        let loaded = integration.load_resource(
-            "test-resource",
-            ResourceType::Template,
-        );
+        let loaded = integration.load_resource("test-resource", ResourceType::Template);
         assert!(loaded.is_ok());
         let loaded_resource = loaded.unwrap();
         assert_eq!(loaded_resource.metadata.id, "test-resource");

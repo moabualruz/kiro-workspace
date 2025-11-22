@@ -3,16 +3,20 @@
 //! This module provides the public interface for LLM-based code refinement,
 //! including initialization, configuration, and refinement operations.
 
-use std::sync::Arc;
 use std::path::Path;
+use std::sync::Arc;
 
 use crate::infrastructure::llm_integration::client::LLMClient;
-use crate::infrastructure::llm_integration::clients::{OllamaClient, LMStudioClient};
+use crate::infrastructure::llm_integration::clients::{LMStudioClient, OllamaClient};
 use crate::infrastructure::llm_integration::config::{LLMConfig, LLMPlatform};
 use crate::infrastructure::llm_integration::error::{LLMError, Result};
-use crate::infrastructure::llm_integration::executor::{DefaultLLMExecutor, LLMExecutor, RefinementResult};
+use crate::infrastructure::llm_integration::executor::{
+    DefaultLLMExecutor, LLMExecutor, RefinementResult,
+};
 use crate::infrastructure::llm_integration::feedback::ProgressFeedback;
-use crate::infrastructure::llm_integration::feedback_impl::{CLIProgressFeedback, LogProgressFeedback};
+use crate::infrastructure::llm_integration::feedback_impl::{
+    CLIProgressFeedback, LogProgressFeedback,
+};
 use crate::infrastructure::llm_integration::models::LLMContext;
 use crate::infrastructure::llm_integration::validators::DefaultOutputValidator;
 
@@ -44,7 +48,10 @@ impl LLMIntegrationAPI {
 
         // Create the executor with optional feedback
         let feedback = if config.enabled {
-            Some(Arc::new(LogProgressFeedback::new("llm_integration".to_string())) as Arc<dyn ProgressFeedback>)
+            Some(
+                Arc::new(LogProgressFeedback::new("llm_integration".to_string()))
+                    as Arc<dyn ProgressFeedback>,
+            )
         } else {
             None
         };
@@ -113,11 +120,7 @@ impl LLMIntegrationAPI {
         let validator = Arc::new(DefaultOutputValidator::new());
 
         // Create the executor with custom feedback
-        let feedback = if config.enabled {
-            Some(feedback)
-        } else {
-            None
-        };
+        let feedback = if config.enabled { Some(feedback) } else { None };
 
         let executor = Arc::new(DefaultLLMExecutor::new(
             config.clone(),
@@ -157,8 +160,8 @@ impl LLMIntegrationAPI {
             })
             .unwrap_or(LLMPlatform::Ollama);
 
-        let endpoint = std::env::var("LLM_ENDPOINT")
-            .unwrap_or_else(|_| "http://localhost:11434".to_string());
+        let endpoint =
+            std::env::var("LLM_ENDPOINT").unwrap_or_else(|_| "http://localhost:11434".to_string());
 
         let timeout_ms = std::env::var("LLM_TIMEOUT_MS")
             .ok()
@@ -233,11 +236,7 @@ impl LLMIntegrationAPI {
     /// # Returns
     ///
     /// A RefinementResult with the refined code or fallback information
-    pub async fn refine_code(
-        &self,
-        code: &str,
-        context: &LLMContext,
-    ) -> Result<RefinementResult> {
+    pub async fn refine_code(&self, code: &str, context: &LLMContext) -> Result<RefinementResult> {
         self.executor.execute_with_fallback(code, context).await
     }
 
@@ -273,4 +272,3 @@ impl LLMIntegrationAPI {
         }
     }
 }
-

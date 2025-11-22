@@ -4,10 +4,10 @@
 //! storage usage, and error rates. Metrics are designed to be compatible with
 //! Prometheus and other observability systems.
 
+use chrono::{DateTime, Utc};
+use std::collections::HashMap;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
-use std::collections::HashMap;
-use chrono::{DateTime, Utc};
 
 /// Metrics for document management operations
 #[derive(Debug, Clone)]
@@ -83,13 +83,15 @@ impl DocumentMetrics {
     }
 
     pub fn record_upload_duration(&self, duration_ms: u64) {
-        self.upload_duration_ms.fetch_add(duration_ms, Ordering::Relaxed);
+        self.upload_duration_ms
+            .fetch_add(duration_ms, Ordering::Relaxed);
     }
 
     // Download metrics
     pub fn record_download(&self, bytes: u64) {
         self.download_count.fetch_add(1, Ordering::Relaxed);
-        self.download_total_bytes.fetch_add(bytes, Ordering::Relaxed);
+        self.download_total_bytes
+            .fetch_add(bytes, Ordering::Relaxed);
     }
 
     pub fn record_download_error(&self) {
@@ -97,7 +99,8 @@ impl DocumentMetrics {
     }
 
     pub fn record_download_duration(&self, duration_ms: u64) {
-        self.download_duration_ms.fetch_add(duration_ms, Ordering::Relaxed);
+        self.download_duration_ms
+            .fetch_add(duration_ms, Ordering::Relaxed);
     }
 
     // Storage metrics
@@ -135,7 +138,8 @@ impl DocumentMetrics {
     }
 
     pub fn record_validation_duration(&self, duration_ms: u64) {
-        self.validation_duration_ms.fetch_add(duration_ms, Ordering::Relaxed);
+        self.validation_duration_ms
+            .fetch_add(duration_ms, Ordering::Relaxed);
     }
 
     // Document type metrics

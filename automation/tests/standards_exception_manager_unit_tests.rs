@@ -1,9 +1,11 @@
+use chrono::Utc;
+use workspace_tools::standards::enforcement_types::{
+    CodeLocation, StandardViolation, ViolationSeverity,
+};
 use workspace_tools::standards::exception_management::{
     CreateExceptionRequest, ExceptionDuration, ExceptionScope, RequestStatus,
 };
-use workspace_tools::standards::enforcement_types::{CodeLocation, ViolationSeverity, StandardViolation};
 use workspace_tools::standards::{DefaultExceptionManager, ExceptionManager};
-use chrono::Utc;
 
 fn create_test_request(
     developer_id: &str,
@@ -16,22 +18,14 @@ fn create_test_request(
         workspace_id: workspace_id.to_string(),
         standard_id: standard_id.to_string(),
         standard_name: format!("Standard {}", standard_id),
-        violation_location: CodeLocation::new(
-            file_path.to_string(),
-            10,
-            5,
-            "context".to_string(),
-        ),
+        violation_location: CodeLocation::new(file_path.to_string(), 10, 5, "context".to_string()),
         rationale: "This is a valid rationale for the exception".to_string(),
         scope: ExceptionScope::SingleFile(file_path.to_string()),
         duration: ExceptionDuration::Permanent,
     }
 }
 
-fn create_test_violation(
-    standard_id: &str,
-    file_path: &str,
-) -> StandardViolation {
+fn create_test_violation(standard_id: &str, file_path: &str) -> StandardViolation {
     StandardViolation::new(
         standard_id.to_string(),
         format!("Standard {}", standard_id),
@@ -191,7 +185,9 @@ fn test_list_pending_exceptions_excludes_approved() {
     let exc1 = manager.request_exception(request1).unwrap();
     manager.request_exception(request2).unwrap();
 
-    manager.approve_exception(&exc1.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exc1.id, "admin-1", None)
+        .unwrap();
 
     let pending = manager.list_pending_exceptions("ws-1").unwrap();
     assert_eq!(pending.len(), 1);
@@ -228,7 +224,10 @@ fn test_approve_exception_with_notes() {
     assert!(result.is_ok());
 
     let approved = result.unwrap();
-    assert_eq!(approved.approval_notes, Some("Approved for legacy code".to_string()));
+    assert_eq!(
+        approved.approval_notes,
+        Some("Approved for legacy code".to_string())
+    );
 }
 
 #[test]
@@ -244,7 +243,11 @@ fn test_reject_exception_updates_status() {
     let request = create_test_request("dev-1", "ws-1", "std-1", "src/main.rs");
 
     let exception_request = manager.request_exception(request).unwrap();
-    let result = manager.reject_exception(&exception_request.id, "admin-1", "Not justified".to_string());
+    let result = manager.reject_exception(
+        &exception_request.id,
+        "admin-1",
+        "Not justified".to_string(),
+    );
 
     assert!(result.is_ok());
 
@@ -274,7 +277,10 @@ fn test_request_modifications_updates_status() {
     assert!(result.is_ok());
 
     let updated = manager.get_request(&exception_request.id).unwrap().unwrap();
-    assert!(matches!(updated.status, RequestStatus::ModificationRequested(_)));
+    assert!(matches!(
+        updated.status,
+        RequestStatus::ModificationRequested(_)
+    ));
 }
 
 #[test]
@@ -298,7 +304,9 @@ fn test_check_exception_finds_matching_single_file_exception() {
     let request = create_test_request("dev-1", "ws-1", "std-1", "src/main.rs");
 
     let exception_request = manager.request_exception(request).unwrap();
-    manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let violation = create_test_violation("std-1", "src/main.rs");
     let result = manager.check_exception(&violation, "ws-1").unwrap();
@@ -313,7 +321,9 @@ fn test_check_exception_does_not_match_different_file() {
     let request = create_test_request("dev-1", "ws-1", "std-1", "src/main.rs");
 
     let exception_request = manager.request_exception(request).unwrap();
-    manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let violation = create_test_violation("std-1", "src/other.rs");
     let result = manager.check_exception(&violation, "ws-1").unwrap();
@@ -327,7 +337,9 @@ fn test_check_exception_does_not_match_different_standard() {
     let request = create_test_request("dev-1", "ws-1", "std-1", "src/main.rs");
 
     let exception_request = manager.request_exception(request).unwrap();
-    manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let violation = create_test_violation("std-2", "src/main.rs");
     let result = manager.check_exception(&violation, "ws-1").unwrap();
@@ -342,7 +354,9 @@ fn test_check_exception_with_project_scope() {
     request.scope = ExceptionScope::Project("project-1".to_string());
 
     let exception_request = manager.request_exception(request).unwrap();
-    manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let violation = create_test_violation("std-1", "project-1/src/other.rs");
     let result = manager.check_exception(&violation, "ws-1").unwrap();
@@ -357,7 +371,9 @@ fn test_check_exception_with_workspace_scope() {
     request.scope = ExceptionScope::Workspace;
 
     let exception_request = manager.request_exception(request).unwrap();
-    manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let violation = create_test_violation("std-1", "any/path/file.rs");
     let result = manager.check_exception(&violation, "ws-1").unwrap();
@@ -391,8 +407,12 @@ fn test_list_active_exceptions_returns_approved_exceptions() {
     let exc1 = manager.request_exception(request1).unwrap();
     let exc2 = manager.request_exception(request2).unwrap();
 
-    manager.approve_exception(&exc1.id, "admin-1", None).unwrap();
-    manager.approve_exception(&exc2.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exc1.id, "admin-1", None)
+        .unwrap();
+    manager
+        .approve_exception(&exc2.id, "admin-1", None)
+        .unwrap();
 
     let active = manager.list_active_exceptions("ws-1").unwrap();
     assert_eq!(active.len(), 2);
@@ -407,7 +427,9 @@ fn test_list_active_exceptions_excludes_pending() {
     let exc1 = manager.request_exception(request1).unwrap();
     manager.request_exception(request2).unwrap();
 
-    manager.approve_exception(&exc1.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exc1.id, "admin-1", None)
+        .unwrap();
 
     let active = manager.list_active_exceptions("ws-1").unwrap();
     assert_eq!(active.len(), 1);
@@ -419,7 +441,9 @@ fn test_get_exception_returns_approved_exception() {
     let request = create_test_request("dev-1", "ws-1", "std-1", "src/main.rs");
 
     let exception_request = manager.request_exception(request).unwrap();
-    let approved = manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    let approved = manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let result = manager.get_exception(&approved.id).unwrap();
     assert!(result.is_some());
@@ -439,13 +463,18 @@ fn test_revoke_exception_updates_status() {
     let request = create_test_request("dev-1", "ws-1", "std-1", "src/main.rs");
 
     let exception_request = manager.request_exception(request).unwrap();
-    let approved = manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    let approved = manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
 
     let result = manager.revoke_exception(&approved.id, "No longer needed".to_string());
     assert!(result.is_ok());
 
     let revoked = manager.get_exception(&approved.id).unwrap().unwrap();
-    assert!(matches!(revoked.status, workspace_tools::standards::exception_management::ExceptionStatus::Revoked(_)));
+    assert!(matches!(
+        revoked.status,
+        workspace_tools::standards::exception_management::ExceptionStatus::Revoked(_)
+    ));
 }
 
 #[test]
@@ -473,7 +502,9 @@ fn test_full_exception_workflow() {
     assert_eq!(pending.len(), 1);
 
     // Step 3: Admin approves exception
-    let approved = manager.approve_exception(&exception_request.id, "admin-1", None).unwrap();
+    let approved = manager
+        .approve_exception(&exception_request.id, "admin-1", None)
+        .unwrap();
     assert_eq!(approved.approver_id, "admin-1");
 
     // Step 4: Exception is now active
@@ -486,9 +517,14 @@ fn test_full_exception_workflow() {
     assert!(found.is_some());
 
     // Step 6: Admin can revoke the exception
-    manager.revoke_exception(&approved.id, "No longer needed".to_string()).unwrap();
+    manager
+        .revoke_exception(&approved.id, "No longer needed".to_string())
+        .unwrap();
     let revoked = manager.get_exception(&approved.id).unwrap().unwrap();
-    assert!(matches!(revoked.status, workspace_tools::standards::exception_management::ExceptionStatus::Revoked(_)));
+    assert!(matches!(
+        revoked.status,
+        workspace_tools::standards::exception_management::ExceptionStatus::Revoked(_)
+    ));
 }
 
 #[test]
@@ -502,8 +538,12 @@ fn test_multiple_exceptions_for_same_standard() {
     let exc1 = manager.request_exception(request1).unwrap();
     let exc2 = manager.request_exception(request2).unwrap();
 
-    manager.approve_exception(&exc1.id, "admin-1", None).unwrap();
-    manager.approve_exception(&exc2.id, "admin-1", None).unwrap();
+    manager
+        .approve_exception(&exc1.id, "admin-1", None)
+        .unwrap();
+    manager
+        .approve_exception(&exc2.id, "admin-1", None)
+        .unwrap();
 
     // Check that violations in different files find their respective exceptions
     let violation1 = create_test_violation("std-1", "src/main.rs");
@@ -528,7 +568,13 @@ fn test_exception_request_rejection_workflow() {
     let exception_request = manager.request_exception(request).unwrap();
 
     // Admin rejects the request
-    manager.reject_exception(&exception_request.id, "admin-1", "Not justified".to_string()).unwrap();
+    manager
+        .reject_exception(
+            &exception_request.id,
+            "admin-1",
+            "Not justified".to_string(),
+        )
+        .unwrap();
 
     // Request should be rejected
     let updated = manager.get_request(&exception_request.id).unwrap().unwrap();
@@ -547,15 +593,20 @@ fn test_exception_request_modification_workflow() {
     let exception_request = manager.request_exception(request).unwrap();
 
     // Admin requests modifications
-    manager.request_modifications(
-        &exception_request.id,
-        "admin-1",
-        "Please provide more details about the business case".to_string(),
-    ).unwrap();
+    manager
+        .request_modifications(
+            &exception_request.id,
+            "admin-1",
+            "Please provide more details about the business case".to_string(),
+        )
+        .unwrap();
 
     // Request should be in modification requested state
     let updated = manager.get_request(&exception_request.id).unwrap().unwrap();
-    assert!(matches!(updated.status, RequestStatus::ModificationRequested(_)));
+    assert!(matches!(
+        updated.status,
+        RequestStatus::ModificationRequested(_)
+    ));
 
     // No active exceptions should exist
     let active = manager.list_active_exceptions("ws-1").unwrap();

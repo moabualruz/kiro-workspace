@@ -1,8 +1,14 @@
-use crate::infrastructure::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 use crate::infrastructure::standards::enforcement_config::EnforcementConfig;
-use crate::infrastructure::standards::enforcement_types::{EnforcementResult, StandardViolation, ValidationResult};
-use crate::infrastructure::standards::errors::{StandardsEnforcementError, StandardsEnforcementResult};
-use crate::infrastructure::standards::exception_management::{ExceptionMatcher, ExceptionManagementResult};
+use crate::infrastructure::standards::enforcement_types::{
+    EnforcementResult, StandardViolation, ValidationResult,
+};
+use crate::infrastructure::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
+use crate::infrastructure::standards::errors::{
+    StandardsEnforcementError, StandardsEnforcementResult,
+};
+use crate::infrastructure::standards::exception_management::{
+    ExceptionManagementResult, ExceptionMatcher,
+};
 use std::sync::Arc;
 
 /// Trait for enforcing standards with exception support
@@ -30,10 +36,7 @@ pub struct DefaultExceptionAwareEnforcer {
 
 impl DefaultExceptionAwareEnforcer {
     /// Create a new exception-aware enforcer
-    pub fn new(
-        config: EnforcementConfig,
-        exception_matcher: Arc<dyn ExceptionMatcher>,
-    ) -> Self {
+    pub fn new(config: EnforcementConfig, exception_matcher: Arc<dyn ExceptionMatcher>) -> Self {
         Self {
             base_enforcer: DefaultStandardsEnforcer::new(config),
             exception_matcher,
@@ -48,12 +51,14 @@ impl ExceptionAwareEnforcer for DefaultExceptionAwareEnforcer {
         workspace_id: &str,
     ) -> StandardsEnforcementResult<EnforcementResult> {
         // Filter out violations that have active exceptions
-        let filtered_violations = self.filter_violations_with_exceptions(
-            &validation_result.violations,
-            workspace_id,
-        ).map_err(|e| StandardsEnforcementError::EnforcementFailed(
-            format!("Exception management error: {}", e)
-        ))?;
+        let filtered_violations = self
+            .filter_violations_with_exceptions(&validation_result.violations, workspace_id)
+            .map_err(|e| {
+                StandardsEnforcementError::EnforcementFailed(format!(
+                    "Exception management error: {}",
+                    e
+                ))
+            })?;
 
         // Create a new validation result with filtered violations
         let mut filtered_result = ValidationResult::new();
@@ -74,10 +79,9 @@ impl ExceptionAwareEnforcer for DefaultExceptionAwareEnforcer {
 
         for violation in violations {
             // Check if there's an active exception for this violation
-            let exception = self.exception_matcher.find_exception_for_violation(
-                violation,
-                workspace_id,
-            )?;
+            let exception = self
+                .exception_matcher
+                .find_exception_for_violation(violation, workspace_id)?;
 
             // If no exception applies, keep the violation
             if exception.is_none() {
@@ -89,4 +93,3 @@ impl ExceptionAwareEnforcer for DefaultExceptionAwareEnforcer {
         Ok(filtered)
     }
 }
-

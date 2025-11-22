@@ -1,6 +1,8 @@
 //! Documentation generator for enterprise boilerplates
 
-use crate::infrastructure::boilerplate_management::{BoilerplateResult, DocumentationFile, GeneratedProject};
+use crate::infrastructure::boilerplate_management::{
+    BoilerplateResult, DocumentationFile, GeneratedProject,
+};
 
 /// Documentation generator for enterprise projects
 pub struct DocumentationGenerator;
@@ -99,7 +101,10 @@ impl DocumentationGenerator {
 
         for feature in features {
             guide.push_str(&format!("### {}\n\n", feature));
-            guide.push_str(&format!("The {} feature is included in this boilerplate.\n\n", feature));
+            guide.push_str(&format!(
+                "The {} feature is included in this boilerplate.\n\n",
+                feature
+            ));
         }
 
         guide.push_str("## Configuration\n\n\
@@ -610,4 +615,3 @@ impl DocumentationGenerator {
         )
     }
 }
-

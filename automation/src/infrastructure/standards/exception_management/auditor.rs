@@ -4,8 +4,8 @@ use std::sync::Arc;
 use tokio::sync::RwLock;
 use uuid::Uuid;
 
-use crate::infrastructure::standards::enforcement_types::CodeLocation;
 use super::errors::ExceptionManagementResult;
+use crate::infrastructure::standards::enforcement_types::CodeLocation;
 
 /// Type of audit event
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq, Hash)]
@@ -254,7 +254,10 @@ pub trait ExceptionAuditor: Send + Sync {
     ) -> ExceptionManagementResult<()>;
 
     /// Query audit logs
-    async fn query_audit_log(&self, query: AuditLogQuery) -> ExceptionManagementResult<Vec<AuditLogEntry>>;
+    async fn query_audit_log(
+        &self,
+        query: AuditLogQuery,
+    ) -> ExceptionManagementResult<Vec<AuditLogEntry>>;
 }
 
 /// In-memory implementation of ExceptionAuditor for testing
@@ -273,7 +276,8 @@ impl InMemoryExceptionAuditor {
     /// Get all audit logs (for testing)
     pub async fn get_all_logs(&self) -> Vec<AuditLogEntry> {
         self.logs.read().await.clone()
-    }    pub async fn clear_logs(&self) {
+    }
+    pub async fn clear_logs(&self) {
         self.logs.write().await.clear();
     }
 }
@@ -403,7 +407,10 @@ impl ExceptionAuditor for InMemoryExceptionAuditor {
         Ok(())
     }
 
-    async fn query_audit_log(&self, query: AuditLogQuery) -> ExceptionManagementResult<Vec<AuditLogEntry>> {
+    async fn query_audit_log(
+        &self,
+        query: AuditLogQuery,
+    ) -> ExceptionManagementResult<Vec<AuditLogEntry>> {
         let logs = self.logs.read().await;
         let results: Vec<AuditLogEntry> = logs
             .iter()
@@ -413,4 +420,3 @@ impl ExceptionAuditor for InMemoryExceptionAuditor {
         Ok(results)
     }
 }
-

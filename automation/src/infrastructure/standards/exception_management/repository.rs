@@ -13,13 +13,22 @@ pub trait ExceptionRequestRepository: Send + Sync {
     fn get_by_id(&self, id: &str) -> ExceptionManagementResult<Option<ExceptionRequest>>;
 
     /// Retrieve all exception requests for a developer
-    fn get_by_developer(&self, developer_id: &str) -> ExceptionManagementResult<Vec<ExceptionRequest>>;
+    fn get_by_developer(
+        &self,
+        developer_id: &str,
+    ) -> ExceptionManagementResult<Vec<ExceptionRequest>>;
 
     /// Retrieve all exception requests for a workspace
-    fn get_by_workspace(&self, workspace_id: &str) -> ExceptionManagementResult<Vec<ExceptionRequest>>;
+    fn get_by_workspace(
+        &self,
+        workspace_id: &str,
+    ) -> ExceptionManagementResult<Vec<ExceptionRequest>>;
 
     /// Retrieve all pending exception requests for a workspace
-    fn get_pending_by_workspace(&self, workspace_id: &str) -> ExceptionManagementResult<Vec<ExceptionRequest>>;
+    fn get_pending_by_workspace(
+        &self,
+        workspace_id: &str,
+    ) -> ExceptionManagementResult<Vec<ExceptionRequest>>;
 
     /// Update an exception request
     fn update(&self, request: &ExceptionRequest) -> ExceptionManagementResult<()>;
@@ -50,15 +59,15 @@ impl Default for InMemoryExceptionRequestRepository {
 
 impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     fn store(&self, request: &ExceptionRequest) -> ExceptionManagementResult<()> {
-        let mut requests = self.requests.write()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire write lock: {}", e)
-            ))?;
+        let mut requests = self.requests.write().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+        })?;
 
         if requests.contains_key(&request.id) {
-            return Err(ExceptionManagementError::StorageError(
-                format!("Exception request with ID {} already exists", request.id)
-            ));
+            return Err(ExceptionManagementError::StorageError(format!(
+                "Exception request with ID {} already exists",
+                request.id
+            )));
         }
 
         requests.insert(request.id.clone(), request.clone());
@@ -66,19 +75,20 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     }
 
     fn get_by_id(&self, id: &str) -> ExceptionManagementResult<Option<ExceptionRequest>> {
-        let requests = self.requests.read()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire read lock: {}", e)
-            ))?;
+        let requests = self.requests.read().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+        })?;
 
         Ok(requests.get(id).cloned())
     }
 
-    fn get_by_developer(&self, developer_id: &str) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
-        let requests = self.requests.read()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire read lock: {}", e)
-            ))?;
+    fn get_by_developer(
+        &self,
+        developer_id: &str,
+    ) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
+        let requests = self.requests.read().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+        })?;
 
         let result = requests
             .values()
@@ -89,11 +99,13 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
         Ok(result)
     }
 
-    fn get_by_workspace(&self, workspace_id: &str) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
-        let requests = self.requests.read()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire read lock: {}", e)
-            ))?;
+    fn get_by_workspace(
+        &self,
+        workspace_id: &str,
+    ) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
+        let requests = self.requests.read().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+        })?;
 
         let result = requests
             .values()
@@ -104,11 +116,13 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
         Ok(result)
     }
 
-    fn get_pending_by_workspace(&self, workspace_id: &str) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
-        let requests = self.requests.read()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire read lock: {}", e)
-            ))?;
+    fn get_pending_by_workspace(
+        &self,
+        workspace_id: &str,
+    ) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
+        let requests = self.requests.read().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+        })?;
 
         let result = requests
             .values()
@@ -123,15 +137,15 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     }
 
     fn update(&self, request: &ExceptionRequest) -> ExceptionManagementResult<()> {
-        let mut requests = self.requests.write()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire write lock: {}", e)
-            ))?;
+        let mut requests = self.requests.write().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+        })?;
 
         if !requests.contains_key(&request.id) {
-            return Err(ExceptionManagementError::NotFound(
-                format!("Exception request with ID {} not found", request.id)
-            ));
+            return Err(ExceptionManagementError::NotFound(format!(
+                "Exception request with ID {} not found",
+                request.id
+            )));
         }
 
         requests.insert(request.id.clone(), request.clone());
@@ -139,19 +153,17 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     }
 
     fn delete(&self, id: &str) -> ExceptionManagementResult<()> {
-        let mut requests = self.requests.write()
-            .map_err(|e| ExceptionManagementError::StorageError(
-                format!("Failed to acquire write lock: {}", e)
-            ))?;
+        let mut requests = self.requests.write().map_err(|e| {
+            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+        })?;
 
         if requests.remove(id).is_none() {
-            return Err(ExceptionManagementError::NotFound(
-                format!("Exception request with ID {} not found", id)
-            ));
+            return Err(ExceptionManagementError::NotFound(format!(
+                "Exception request with ID {} not found",
+                id
+            )));
         }
 
         Ok(())
     }
 }
-
-

@@ -167,4 +167,3 @@ impl MetricsStorage for JsonFileStorage {
         Ok(metrics_list)
     }
 }
-

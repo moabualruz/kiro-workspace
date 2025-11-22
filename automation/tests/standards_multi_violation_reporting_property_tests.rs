@@ -5,17 +5,19 @@
 //! These tests verify the correctness properties of multi-violation reporting:
 //! - Property 6: Multi-Violation Reporting - All violations should be reported in a single message organized by severity
 
-use workspace_tools::standards::enforcement_types::{StandardViolation, ViolationSeverity, CodeLocation};
-use workspace_tools::standards::organization::{
-    DefaultViolationOrganizer, ViolationOrganizer, ViolationsByStandard, ViolationsBySeverity,
-    ViolationsByFile,
-};
-use workspace_tools::standards::summary_generator::{
-    DefaultSummaryGenerator, SummaryGenerator, ViolationCountsSummary, SeverityBreakdown,
-    AffectedFilesSummary, RemediationSummary, CompleteSummary,
+use workspace_tools::standards::enforcement_types::{
+    CodeLocation, StandardViolation, ViolationSeverity,
 };
 use workspace_tools::standards::multi_violation_reporter::{
-    DefaultMultiViolationReporter, MultiViolationReporter, MultiViolationReportConfig,
+    DefaultMultiViolationReporter, MultiViolationReportConfig, MultiViolationReporter,
+};
+use workspace_tools::standards::organization::{
+    DefaultViolationOrganizer, ViolationOrganizer, ViolationsByFile, ViolationsBySeverity,
+    ViolationsByStandard,
+};
+use workspace_tools::standards::summary_generator::{
+    AffectedFilesSummary, CompleteSummary, DefaultSummaryGenerator, RemediationSummary,
+    SeverityBreakdown, SummaryGenerator, ViolationCountsSummary,
 };
 
 // ============================================================================
@@ -41,12 +43,7 @@ fn create_test_violation(
     file: &str,
     line: usize,
 ) -> StandardViolation {
-    let location = CodeLocation::new(
-        file.to_string(),
-        line,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location = CodeLocation::new(file.to_string(), line, 10, "let x = 5;".to_string());
     StandardViolation::new(
         standard_id.to_string(),
         "Test Standard".to_string(),
@@ -66,24 +63,66 @@ fn create_test_violation(
 fn property_all_violations_included_in_report() {
     // Create violations with different severities
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Error, "Violation 2", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Violation 3", "file2.rs", 50),
-        create_test_violation("style", ViolationSeverity::Info, "Violation 4", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Error,
+            "Violation 2",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Info,
+            "Violation 4",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let reporter = DefaultMultiViolationReporter::new();
     let report = reporter.generate_report(&violations);
 
     // Verify all violations are mentioned in the report
-    assert!(report.contains("Violation 1"), "Critical violation should be in report");
-    assert!(report.contains("Violation 2"), "Error violation should be in report");
-    assert!(report.contains("Violation 3"), "Warning violation should be in report");
-    assert!(report.contains("Violation 4"), "Info violation should be in report");
+    assert!(
+        report.contains("Violation 1"),
+        "Critical violation should be in report"
+    );
+    assert!(
+        report.contains("Violation 2"),
+        "Error violation should be in report"
+    );
+    assert!(
+        report.contains("Violation 3"),
+        "Warning violation should be in report"
+    );
+    assert!(
+        report.contains("Violation 4"),
+        "Info violation should be in report"
+    );
 
     // Verify summary counts are correct
-    assert!(report.contains("4 total violations"), "Report should show total count");
-    assert!(report.contains("1 critical"), "Report should show critical count");
+    assert!(
+        report.contains("4 total violations"),
+        "Report should show total count"
+    );
+    assert!(
+        report.contains("1 critical"),
+        "Report should show critical count"
+    );
 }
 
 // ============================================================================
@@ -93,10 +132,34 @@ fn property_all_violations_included_in_report() {
 #[test]
 fn property_violations_organized_by_severity() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Info, "Info violation", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Critical, "Critical violation", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Warning violation", "file2.rs", 50),
-        create_test_violation("style", ViolationSeverity::Error, "Error violation", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Info,
+            "Info violation",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Critical,
+            "Critical violation",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Warning violation",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Error,
+            "Error violation",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let organizer = DefaultViolationOrganizer::new();
@@ -122,10 +185,34 @@ fn property_violations_organized_by_severity() {
 #[test]
 fn property_severity_order_critical_first() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Info, "Info violation", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Critical, "Critical violation", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Warning violation", "file2.rs", 50),
-        create_test_violation("style", ViolationSeverity::Error, "Error violation", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Info,
+            "Info violation",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Critical,
+            "Critical violation",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Warning violation",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Error,
+            "Error violation",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let organizer = DefaultViolationOrganizer::new();
@@ -146,10 +233,34 @@ fn property_severity_order_critical_first() {
 #[test]
 fn property_violations_sorted_by_severity() {
     let mut violations = vec![
-        create_test_violation("naming", ViolationSeverity::Info, "Info violation", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Critical, "Critical violation", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Warning violation", "file2.rs", 50),
-        create_test_violation("style", ViolationSeverity::Error, "Error violation", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Info,
+            "Info violation",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Critical,
+            "Critical violation",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Warning violation",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Error,
+            "Error violation",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let organizer = DefaultViolationOrganizer::new();
@@ -169,10 +280,34 @@ fn property_violations_sorted_by_severity() {
 #[test]
 fn property_violations_grouped_by_standard() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Error, "Violation 2", "file1.rs", 45),
-        create_test_violation("naming", ViolationSeverity::Warning, "Violation 3", "file2.rs", 50),
-        create_test_violation("documentation", ViolationSeverity::Info, "Violation 4", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Error,
+            "Violation 2",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Info,
+            "Violation 4",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let organizer = DefaultViolationOrganizer::new();
@@ -195,10 +330,34 @@ fn property_violations_grouped_by_standard() {
 #[test]
 fn property_violations_grouped_by_file() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Error, "Violation 2", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Violation 3", "file2.rs", 50),
-        create_test_violation("style", ViolationSeverity::Info, "Violation 4", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Error,
+            "Violation 2",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Info,
+            "Violation 4",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let organizer = DefaultViolationOrganizer::new();
@@ -220,10 +379,34 @@ fn property_violations_grouped_by_file() {
 #[test]
 fn property_summary_statistics_accurate() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Error, "Violation 2", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Violation 3", "file2.rs", 50),
-        create_test_violation("style", ViolationSeverity::Info, "Violation 4", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Error,
+            "Violation 2",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file2.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Info,
+            "Violation 4",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let generator = DefaultSummaryGenerator::new();
@@ -298,7 +481,7 @@ fn property_empty_violations_handled() {
 #[test]
 fn property_large_violation_sets_handled() {
     let mut violations = Vec::new();
-    
+
     // Create 100 violations with mixed severities
     for i in 0..100 {
         let severity = match i % 4 {
@@ -307,7 +490,7 @@ fn property_large_violation_sets_handled() {
             2 => ViolationSeverity::Warning,
             _ => ViolationSeverity::Info,
         };
-        
+
         violations.push(create_test_violation(
             &format!("standard-{}", i % 10),
             severity,
@@ -337,9 +520,27 @@ fn property_large_violation_sets_handled() {
 #[test]
 fn property_severity_breakdown_percentages_accurate() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Critical, "Violation 2", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Violation 3", "file2.rs", 50),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Critical,
+            "Violation 2",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file2.rs",
+            50,
+        ),
     ];
 
     let generator = DefaultSummaryGenerator::new();
@@ -357,10 +558,34 @@ fn property_severity_breakdown_percentages_accurate() {
 #[test]
 fn property_most_affected_file_identified() {
     let violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file1.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Error, "Violation 2", "file1.rs", 45),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Violation 3", "file1.rs", 50),
-        create_test_violation("style", ViolationSeverity::Info, "Violation 4", "file2.rs", 55),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file1.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Error,
+            "Violation 2",
+            "file1.rs",
+            45,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file1.rs",
+            50,
+        ),
+        create_test_violation(
+            "style",
+            ViolationSeverity::Info,
+            "Violation 4",
+            "file2.rs",
+            55,
+        ),
     ];
 
     let generator = DefaultSummaryGenerator::new();
@@ -377,9 +602,27 @@ fn property_most_affected_file_identified() {
 #[test]
 fn property_violations_sorted_by_location() {
     let mut violations = vec![
-        create_test_violation("naming", ViolationSeverity::Critical, "Violation 1", "file2.rs", 42),
-        create_test_violation("formatting", ViolationSeverity::Error, "Violation 2", "file1.rs", 50),
-        create_test_violation("documentation", ViolationSeverity::Warning, "Violation 3", "file1.rs", 45),
+        create_test_violation(
+            "naming",
+            ViolationSeverity::Critical,
+            "Violation 1",
+            "file2.rs",
+            42,
+        ),
+        create_test_violation(
+            "formatting",
+            ViolationSeverity::Error,
+            "Violation 2",
+            "file1.rs",
+            50,
+        ),
+        create_test_violation(
+            "documentation",
+            ViolationSeverity::Warning,
+            "Violation 3",
+            "file1.rs",
+            45,
+        ),
     ];
 
     let organizer = DefaultViolationOrganizer::new();

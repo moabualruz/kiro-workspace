@@ -5,8 +5,8 @@
 
 use crate::infrastructure::generation::{GeneratedFile, GenerationError, GenerationResult};
 use crate::infrastructure::standards::{
-    AuditLogEntry, EnforcementAction, EnforcementResult, StandardsAuditor,
-    StandardsEnforcer, StandardsValidator, ValidationResult, ViolationSeverity,
+    AuditLogEntry, EnforcementAction, EnforcementResult, StandardsAuditor, StandardsEnforcer,
+    StandardsValidator, ValidationResult, ViolationSeverity,
 };
 use chrono::Utc;
 use std::sync::Arc;
@@ -163,12 +163,9 @@ impl StandardsEnforcementMiddleware {
         &self,
         validation_result: &ValidationResult,
     ) -> GenerationResult<bool> {
-        let enforcement_result = self
-            .enforcer
-            .enforce(validation_result)
-            .map_err(|e| {
-                GenerationError::validation_failed(format!("Enforcement check failed: {}", e))
-            })?;
+        let enforcement_result = self.enforcer.enforce(validation_result).map_err(|e| {
+            GenerationError::validation_failed(format!("Enforcement check failed: {}", e))
+        })?;
 
         Ok(!enforcement_result.allowed)
     }
@@ -178,11 +175,9 @@ impl StandardsEnforcementMiddleware {
         &self,
         validation_result: &ValidationResult,
     ) -> GenerationResult<EnforcementResult> {
-        self.enforcer
-            .enforce(validation_result)
-            .map_err(|e| {
-                GenerationError::validation_failed(format!("Enforcement decision failed: {}", e))
-            })
+        self.enforcer.enforce(validation_result).map_err(|e| {
+            GenerationError::validation_failed(format!("Enforcement decision failed: {}", e))
+        })
     }
 
     /// Get correlation ID for tracking
@@ -212,5 +207,3 @@ pub struct PostGenerationResult {
     /// Validation results per file
     pub validation_results: Vec<(std::path::PathBuf, ValidationResult)>,
 }
-
-

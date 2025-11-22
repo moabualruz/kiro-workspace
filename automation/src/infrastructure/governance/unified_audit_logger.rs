@@ -55,9 +55,8 @@ impl UnifiedAuditEventType {
             UnifiedAuditEventType::DocumentUpload
             | UnifiedAuditEventType::DocumentUsage
             | UnifiedAuditEventType::DocumentDeletion => "document_management",
-            UnifiedAuditEventType::BoilerplateSelection | UnifiedAuditEventType::ProjectGeneration => {
-                "boilerplate_generation"
-            }
+            UnifiedAuditEventType::BoilerplateSelection
+            | UnifiedAuditEventType::ProjectGeneration => "boilerplate_generation",
             UnifiedAuditEventType::StandardsApplication
             | UnifiedAuditEventType::ComplianceValidation
             | UnifiedAuditEventType::GovernanceEnforcement => "governance",
@@ -164,11 +163,7 @@ impl AuditSeverity {
 
 impl UnifiedAuditEvent {
     /// Create new audit event
-    pub fn new(
-        event_type: UnifiedAuditEventType,
-        project_id: String,
-        user_id: String,
-    ) -> Self {
+    pub fn new(event_type: UnifiedAuditEventType, project_id: String, user_id: String) -> Self {
         UnifiedAuditEvent {
             id: format!("audit-{}", Uuid::new_v4()),
             timestamp: Utc::now(),
@@ -300,10 +295,7 @@ pub trait UnifiedAuditLogger: Send + Sync {
     async fn count_events(&self, filters: &AuditTrailFilters) -> AuditLoggingResult<usize>;
 
     /// Get audit statistics
-    async fn get_statistics(
-        &self,
-        project_id: &str,
-    ) -> AuditLoggingResult<AuditStatistics>;
+    async fn get_statistics(&self, project_id: &str) -> AuditLoggingResult<AuditStatistics>;
 
     /// Verify audit trail integrity
     async fn verify_integrity(&self) -> AuditLoggingResult<bool>;
@@ -510,10 +502,7 @@ impl UnifiedAuditLogger for InMemoryUnifiedAuditLogger {
         Ok(results.len())
     }
 
-    async fn get_statistics(
-        &self,
-        project_id: &str,
-    ) -> AuditLoggingResult<AuditStatistics> {
+    async fn get_statistics(&self, project_id: &str) -> AuditLoggingResult<AuditStatistics> {
         let events = self.get_project_trail(project_id).await?;
 
         let mut stats = AuditStatistics::new();
@@ -573,4 +562,3 @@ impl UnifiedAuditLogger for InMemoryUnifiedAuditLogger {
         Ok(original_len - events.len())
     }
 }
-

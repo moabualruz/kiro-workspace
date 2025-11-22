@@ -1,5 +1,7 @@
 use crate::core::error::CoreError;
-use crate::infrastructure::workflow::context::{ContextItem, ContextLoader, ContextMetadata, ContextType};
+use crate::infrastructure::workflow::context::{
+    ContextItem, ContextLoader, ContextMetadata, ContextType,
+};
 use std::collections::HashMap;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -149,4 +151,3 @@ impl ContextLoader for FileSystemContextLoader {
         Ok(all_context)
     }
 }
-

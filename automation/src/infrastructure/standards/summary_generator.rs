@@ -55,7 +55,8 @@ impl RemediationSummary {
 /// Trait for generating violation summaries
 pub trait SummaryGenerator: Send + Sync {
     /// Generate violation counts summary
-    fn generate_violation_counts(&self, violations: &[StandardViolation]) -> ViolationCountsSummary;
+    fn generate_violation_counts(&self, violations: &[StandardViolation])
+        -> ViolationCountsSummary;
 
     /// Generate severity breakdown
     fn generate_severity_breakdown(&self, violations: &[StandardViolation]) -> SeverityBreakdown;
@@ -236,7 +237,10 @@ impl Default for DefaultSummaryGenerator {
 }
 
 impl SummaryGenerator for DefaultSummaryGenerator {
-    fn generate_violation_counts(&self, violations: &[StandardViolation]) -> ViolationCountsSummary {
+    fn generate_violation_counts(
+        &self,
+        violations: &[StandardViolation],
+    ) -> ViolationCountsSummary {
         ViolationCountsSummary::from_violations(violations)
     }
 
@@ -256,4 +260,3 @@ impl SummaryGenerator for DefaultSummaryGenerator {
         CompleteSummary::from_violations(violations)
     }
 }
-

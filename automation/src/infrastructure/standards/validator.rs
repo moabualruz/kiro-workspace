@@ -2,7 +2,9 @@ use crate::infrastructure::standards::configuration::{StandardDefinition, Standa
 use crate::infrastructure::standards::enforcement_types::{
     CodeLocation, StandardViolation, ValidationResult, ViolationSeverity,
 };
-use crate::infrastructure::standards::errors::{StandardsEnforcementError, StandardsEnforcementResult};
+use crate::infrastructure::standards::errors::{
+    StandardsEnforcementError, StandardsEnforcementResult,
+};
 use regex::Regex;
 use std::collections::HashMap;
 use std::sync::Mutex;
@@ -10,7 +12,11 @@ use std::sync::Mutex;
 /// Trait for validating code against standards
 pub trait StandardsValidator: Send + Sync {
     /// Validate code against all standards
-    fn validate_code(&self, code: &str, language: &str) -> StandardsEnforcementResult<ValidationResult>;
+    fn validate_code(
+        &self,
+        code: &str,
+        language: &str,
+    ) -> StandardsEnforcementResult<ValidationResult>;
 
     /// Validate code against a specific standard
     fn validate_against_standard(
@@ -46,7 +52,7 @@ impl BasicStandardsValidator {
     /// Get or compile a regex pattern
     fn get_pattern(&self, pattern: &str) -> StandardsEnforcementResult<Regex> {
         let mut cache = self.pattern_cache.lock().unwrap();
-        
+
         if let Some(regex) = cache.get(pattern) {
             return Ok(regex.clone());
         }
@@ -60,12 +66,7 @@ impl BasicStandardsValidator {
     }
 
     /// Extract code location information from code
-    fn extract_location(
-        &self,
-        code: &str,
-        match_text: &str,
-        file: &str,
-    ) -> CodeLocation {
+    fn extract_location(&self, code: &str, match_text: &str, file: &str) -> CodeLocation {
         let mut line = 1;
         let mut column = 1;
         let mut context = String::new();
@@ -166,7 +167,8 @@ impl DocumentationValidator {
         let lines: Vec<&str> = code.lines().collect();
 
         // Pattern to match function declarations
-        let function_pattern = Regex::new(r"(?:pub\s+)?(?:async\s+)?fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").unwrap();
+        let function_pattern =
+            Regex::new(r"(?:pub\s+)?(?:async\s+)?fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").unwrap();
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = function_pattern.captures(line) {
@@ -195,7 +197,9 @@ impl DocumentationValidator {
         let lines: Vec<&str> = code.lines().collect();
 
         // Pattern to match class/struct declarations
-        let class_pattern = Regex::new(r"(?:pub\s+)?(?:struct|class|interface)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*[{<]").unwrap();
+        let class_pattern =
+            Regex::new(r"(?:pub\s+)?(?:struct|class|interface)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*[{<]")
+                .unwrap();
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = class_pattern.captures(line) {
@@ -224,7 +228,9 @@ impl DocumentationValidator {
         let lines: Vec<&str> = code.lines().collect();
 
         // Pattern to match functions without JSDoc
-        let function_pattern = Regex::new(r"(?:export\s+)?(?:async\s+)?function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").unwrap();
+        let function_pattern =
+            Regex::new(r"(?:export\s+)?(?:async\s+)?function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(")
+                .unwrap();
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = function_pattern.captures(line) {
@@ -297,7 +303,10 @@ impl DocumentationValidator {
 
     /// Check if code has any documentation
     pub fn has_any_documentation(code: &str) -> bool {
-        code.contains("///") || code.contains("/**") || code.contains("//") || code.contains("\"\"\"")
+        code.contains("///")
+            || code.contains("/**")
+            || code.contains("//")
+            || code.contains("\"\"\"")
     }
 }
 
@@ -427,7 +436,10 @@ impl NamingConventionValidator {
 
         // Pattern to match identifiers: let/const/var/function/class followed by identifier
         let patterns = vec![
-            (r"(?:let|const|var)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "variable"),
+            (
+                r"(?:let|const|var)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)",
+                "variable",
+            ),
             (r"function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "function"),
             (r"class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "class"),
             (r"interface\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "interface"),
@@ -507,7 +519,11 @@ impl NamingConventionValidator {
                     if ch == '_' || ch == '-' {
                         result.push('_');
                         prev_was_upper = false;
-                    } else if i > 0 && ch.is_uppercase() && !prev_was_upper && !result.ends_with('_') {
+                    } else if i > 0
+                        && ch.is_uppercase()
+                        && !prev_was_upper
+                        && !result.ends_with('_')
+                    {
                         result.push('_');
                         result.push(ch.to_uppercase().next().unwrap());
                         prev_was_upper = true;
@@ -537,7 +553,11 @@ impl NamingConventionValidator {
 }
 
 impl StandardsValidator for BasicStandardsValidator {
-    fn validate_code(&self, _code: &str, _language: &str) -> StandardsEnforcementResult<ValidationResult> {
+    fn validate_code(
+        &self,
+        _code: &str,
+        _language: &str,
+    ) -> StandardsEnforcementResult<ValidationResult> {
         // This is a basic implementation that returns an empty result
         // Subclasses or more specific implementations would validate against standards
         Ok(ValidationResult::new())
@@ -594,4 +614,3 @@ impl StandardsValidator for BasicStandardsValidator {
         Ok(violations)
     }
 }
-

@@ -238,4 +238,3 @@ impl AnalyticsReporter {
         Ok(csv)
     }
 }
-

@@ -1,16 +1,15 @@
+use crate::cli::registry::CommandRegistry;
 /// Shell Completion Generator Module
 ///
 /// Provides shell completion script generation and completion request handling
 /// for bash, zsh, and fish shells.
 /// Implements Requirements REQ-F6-1-4.1, REQ-F6-1-4.2, REQ-F6-1-4.3
 /// for the Complete CLI Commands feature.
-
 use std::collections::HashMap;
 use std::sync::Arc;
-use crate::cli::registry::CommandRegistry;
 
 /// Supported shell types for completion
-/// 
+///
 /// Implements REQ-F6-1-4.1: Define Shell enum (Bash, Zsh, Fish)
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Shell {
@@ -44,7 +43,7 @@ impl Shell {
 }
 
 /// A completion request from the shell
-/// 
+///
 /// Implements REQ-F6-1-4.1: Create CompletionRequest structure
 #[derive(Debug, Clone)]
 pub struct CompletionRequest {
@@ -78,7 +77,8 @@ impl CompletionRequest {
 
     /// Check if we're completing a command name
     pub fn is_completing_command(&self) -> bool {
-        self.previous_words.is_empty() || (self.previous_words.len() == 1 && self.previous_words[0].is_empty())
+        self.previous_words.is_empty()
+            || (self.previous_words.len() == 1 && self.previous_words[0].is_empty())
     }
 
     /// Check if we're completing an option
@@ -97,7 +97,7 @@ impl CompletionRequest {
 }
 
 /// A completion response with suggestions
-/// 
+///
 /// Implements REQ-F6-1-4.1: Create CompletionResponse structure
 #[derive(Debug, Clone)]
 pub struct CompletionResponse {
@@ -150,7 +150,7 @@ impl Default for CompletionResponse {
 }
 
 /// Shell completion generator
-/// 
+///
 /// Implements REQ-F6-1-4.1: Implement CompletionGenerator with registry reference
 pub struct CompletionGenerator {
     registry: Arc<CommandRegistry>,
@@ -163,7 +163,7 @@ impl CompletionGenerator {
     }
 
     /// Generate a completion script for a shell
-    /// 
+    ///
     /// Implements REQ-F6-1-4.1, REQ-F6-1-4.2: Generate valid completion scripts
     pub fn generate_script(&self, shell: Shell) -> String {
         match shell {
@@ -174,11 +174,11 @@ impl CompletionGenerator {
     }
 
     /// Generate bash completion script
-    /// 
+    ///
     /// Implements REQ-F6-1-4.2: Generate valid bash completion script
     fn generate_bash_script(&self) -> String {
         let mut script = String::new();
-        
+
         script.push_str("#!/bin/bash\n");
         script.push_str("# Bash completion script for wst\n");
         script.push_str("# Generated automatically\n\n");
@@ -209,18 +209,19 @@ impl CompletionGenerator {
 
         for cmd in commands {
             script.push_str(&format!("        {})\n", cmd.name));
-            
-            let option_names: Vec<String> = cmd.options
+
+            let option_names: Vec<String> = cmd
+                .options
                 .iter()
                 .map(|opt| format!("--{}", opt.long))
                 .collect();
-            
+
             if !option_names.is_empty() {
                 script.push_str("            COMPREPLY=( $(compgen -W \"");
                 script.push_str(&option_names.join(" "));
                 script.push_str("\" -- \"$cur\") )\n");
             }
-            
+
             script.push_str("            ;;\n");
         }
 
@@ -233,7 +234,7 @@ impl CompletionGenerator {
     }
 
     /// Generate zsh completion script
-    /// 
+    ///
     /// Implements REQ-F6-1-4.3: Generate valid zsh completion script
     fn generate_zsh_script(&self) -> String {
         let mut script = String::new();
@@ -292,7 +293,7 @@ impl CompletionGenerator {
     }
 
     /// Generate fish completion script
-    /// 
+    ///
     /// Implements REQ-F6-1-4.4: Generate valid fish completion script
     fn generate_fish_script(&self) -> String {
         let mut script = String::new();
@@ -338,7 +339,7 @@ impl CompletionGenerator {
     }
 
     /// Handle a completion request
-    /// 
+    ///
     /// Implements REQ-F6-1-4.1, REQ-F6-1-4.2: Parse completion request and generate completions
     pub fn handle_completion(&self, request: CompletionRequest) -> CompletionResponse {
         let mut response = CompletionResponse::new();
@@ -347,10 +348,7 @@ impl CompletionGenerator {
             // Complete command names
             let commands = self.registry.list_all();
             for cmd in commands {
-                response.add_completion_with_description(
-                    cmd.name.clone(),
-                    cmd.description.clone(),
-                );
+                response.add_completion_with_description(cmd.name.clone(), cmd.description.clone());
             }
         } else if request.is_completing_option() {
             // Complete option names
@@ -358,10 +356,8 @@ impl CompletionGenerator {
                 if let Some(cmd) = self.registry.get(cmd_name) {
                     for opt in &cmd.options {
                         let option_str = format!("--{}", opt.long);
-                        response.add_completion_with_description(
-                            option_str,
-                            opt.description.clone(),
-                        );
+                        response
+                            .add_completion_with_description(option_str, opt.description.clone());
 
                         // Add short flag if present
                         if let Some(short) = opt.short {
@@ -381,7 +377,7 @@ impl CompletionGenerator {
     }
 
     /// Get installation instructions for a shell
-    /// 
+    ///
     /// Implements REQ-F6-1-4.3: Create get_installation_instructions() method
     pub fn get_installation_instructions(&self, shell: Shell) -> String {
         match shell {

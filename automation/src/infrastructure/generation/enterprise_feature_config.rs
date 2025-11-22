@@ -19,7 +19,11 @@ pub trait EnterpriseFeatureModule: Send + Sync {
     fn dependencies(&self) -> Vec<String>;
 
     /// Inject feature into project structure
-    fn inject(&self, project: &mut ProjectStructure, config: &FeatureConfig) -> GenerationResult<()>;
+    fn inject(
+        &self,
+        project: &mut ProjectStructure,
+        config: &FeatureConfig,
+    ) -> GenerationResult<()>;
 
     /// Generate feature-specific configuration
     fn generate_config(&self, config: &FeatureConfig) -> GenerationResult<String>;
@@ -245,7 +249,11 @@ impl EnterpriseFeatureModule for SecurityFeatureModule {
         Vec::new()
     }
 
-    fn inject(&self, project: &mut ProjectStructure, config: &FeatureConfig) -> GenerationResult<()> {
+    fn inject(
+        &self,
+        project: &mut ProjectStructure,
+        config: &FeatureConfig,
+    ) -> GenerationResult<()> {
         // Add security configuration directory
         project.add_directory("src/config/security", "Security configuration");
 
@@ -337,7 +345,11 @@ impl EnterpriseFeatureModule for ComplianceFeatureModule {
         vec!["security".to_string()]
     }
 
-    fn inject(&self, project: &mut ProjectStructure, config: &FeatureConfig) -> GenerationResult<()> {
+    fn inject(
+        &self,
+        project: &mut ProjectStructure,
+        config: &FeatureConfig,
+    ) -> GenerationResult<()> {
         // Add compliance configuration directory
         project.add_directory("src/config/compliance", "Compliance configuration");
 
@@ -428,7 +440,11 @@ impl EnterpriseFeatureModule for MonitoringFeatureModule {
         Vec::new()
     }
 
-    fn inject(&self, project: &mut ProjectStructure, config: &FeatureConfig) -> GenerationResult<()> {
+    fn inject(
+        &self,
+        project: &mut ProjectStructure,
+        config: &FeatureConfig,
+    ) -> GenerationResult<()> {
         // Add monitoring configuration directory
         project.add_directory("src/config/monitoring", "Monitoring configuration");
 
@@ -515,7 +531,11 @@ impl EnterpriseFeatureModule for MultiTenancyFeatureModule {
         vec!["security".to_string(), "compliance".to_string()]
     }
 
-    fn inject(&self, project: &mut ProjectStructure, config: &FeatureConfig) -> GenerationResult<()> {
+    fn inject(
+        &self,
+        project: &mut ProjectStructure,
+        config: &FeatureConfig,
+    ) -> GenerationResult<()> {
         // Add multi-tenancy configuration directory
         project.add_directory("src/config/multi_tenancy", "Multi-tenancy configuration");
 
@@ -576,23 +596,38 @@ impl EnterpriseFeatureModule for MultiTenancyFeatureModule {
 // Helper functions for generating configuration content
 
 fn generate_authentication_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Authentication Configuration\nauthentication:\n  provider: oauth2\n  timeout: 30000\n".to_string())
+    Ok(
+        "# Authentication Configuration\nauthentication:\n  provider: oauth2\n  timeout: 30000\n"
+            .to_string(),
+    )
 }
 
 fn generate_authorization_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Authorization Configuration\nauthorization:\n  model: rbac\n  cache_enabled: true\n".to_string())
+    Ok(
+        "# Authorization Configuration\nauthorization:\n  model: rbac\n  cache_enabled: true\n"
+            .to_string(),
+    )
 }
 
 fn generate_encryption_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Encryption Configuration\nencryption:\n  algorithm: AES-256\n  key_rotation_days: 90\n".to_string())
+    Ok(
+        "# Encryption Configuration\nencryption:\n  algorithm: AES-256\n  key_rotation_days: 90\n"
+            .to_string(),
+    )
 }
 
 fn generate_secrets_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Secrets Management Configuration\nsecrets:\n  provider: vault\n  auto_rotation: true\n".to_string())
+    Ok(
+        "# Secrets Management Configuration\nsecrets:\n  provider: vault\n  auto_rotation: true\n"
+            .to_string(),
+    )
 }
 
 fn generate_audit_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Audit Logging Configuration\naudit:\n  enabled: true\n  retention_days: 365\n".to_string())
+    Ok(
+        "# Audit Logging Configuration\naudit:\n  enabled: true\n  retention_days: 365\n"
+            .to_string(),
+    )
 }
 
 fn generate_data_protection_config(_config: &FeatureConfig) -> GenerationResult<String> {
@@ -608,11 +643,17 @@ fn generate_logging_config(_config: &FeatureConfig) -> GenerationResult<String> 
 }
 
 fn generate_metrics_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Metrics Collection Configuration\nmetrics:\n  enabled: true\n  interval_seconds: 60\n".to_string())
+    Ok(
+        "# Metrics Collection Configuration\nmetrics:\n  enabled: true\n  interval_seconds: 60\n"
+            .to_string(),
+    )
 }
 
 fn generate_tracing_config(_config: &FeatureConfig) -> GenerationResult<String> {
-    Ok("# Distributed Tracing Configuration\ntracing:\n  enabled: true\n  sample_rate: 0.1\n".to_string())
+    Ok(
+        "# Distributed Tracing Configuration\ntracing:\n  enabled: true\n  sample_rate: 0.1\n"
+            .to_string(),
+    )
 }
 
 fn generate_tenant_isolation_config(_config: &FeatureConfig) -> GenerationResult<String> {
@@ -622,4 +663,3 @@ fn generate_tenant_isolation_config(_config: &FeatureConfig) -> GenerationResult
 fn generate_per_tenant_config(_config: &FeatureConfig) -> GenerationResult<String> {
     Ok("# Per-Tenant Configuration\nper_tenant:\n  custom_domains: true\n  custom_branding: true\n".to_string())
 }
-

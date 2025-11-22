@@ -182,8 +182,6 @@ impl FallbackProvider {
 
     /// Get minimal default coding standards
     pub fn default_coding_standards(language: &str) -> CodingStandards {
-        
-
         CodingStandards {
             language: language.to_string(),
             quality_rules: vec![

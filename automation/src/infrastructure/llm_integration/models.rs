@@ -56,11 +56,7 @@ pub struct RefinementResponse {
 
 impl LLMContext {
     /// Create a new LLM context
-    pub fn new(
-        project_name: String,
-        file_type: String,
-        language: String,
-    ) -> Self {
+    pub fn new(project_name: String, file_type: String, language: String) -> Self {
         Self {
             project_name,
             file_type,
@@ -97,11 +93,7 @@ impl LLMContext {
 
 impl RefinementRequest {
     /// Create a new refinement request
-    pub fn new(
-        code: String,
-        context: LLMContext,
-        enabled: bool,
-    ) -> Self {
+    pub fn new(code: String, context: LLMContext, enabled: bool) -> Self {
         Self {
             code,
             context,

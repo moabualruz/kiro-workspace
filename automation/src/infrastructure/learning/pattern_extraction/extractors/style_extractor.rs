@@ -3,8 +3,12 @@
 //! This module extracts code style patterns from formatting and conventions.
 //! It analyzes indentation, spacing, comment style, line length, and import organization.
 
-use crate::infrastructure::learning::pattern_extraction::traits::{CodeStylePatternExtractor, FormattingMetrics};
-use crate::infrastructure::learning::pattern_extraction::models::{CodeStylePattern, StylePatternType};
+use crate::infrastructure::learning::pattern_extraction::models::{
+    CodeStylePattern, StylePatternType,
+};
+use crate::infrastructure::learning::pattern_extraction::traits::{
+    CodeStylePatternExtractor, FormattingMetrics,
+};
 use anyhow::Result;
 use async_trait::async_trait;
 use regex::Regex;
@@ -127,10 +131,7 @@ impl DefaultCodeStylePatternExtractor {
     pub fn analyze_comment_style(&self, code: &str, language: &str) -> String {
         let comment_patterns = match language {
             "typescript" | "javascript" | "rust" | "go" | "kotlin" | "java" | "php" => {
-                vec![
-                    ("//", "single_line_comment"),
-                    ("/*", "multi_line_comment"),
-                ]
+                vec![("//", "single_line_comment"), ("/*", "multi_line_comment")]
             }
             "python" | "dart" => {
                 vec![
@@ -238,11 +239,7 @@ impl CodeStylePatternExtractor for DefaultCodeStylePatternExtractor {
         for convention in conventions {
             let (pattern_name, description) = match convention {
                 StylePatternType::IndentationStyle => {
-                    let indent_type = if metrics.uses_tabs {
-                        "tabs"
-                    } else {
-                        "spaces"
-                    };
+                    let indent_type = if metrics.uses_tabs { "tabs" } else { "spaces" };
                     (
                         format!("indentation_{}", indent_type),
                         format!(
@@ -318,4 +315,3 @@ impl CodeStylePatternExtractor for DefaultCodeStylePatternExtractor {
         conventions
     }
 }
-

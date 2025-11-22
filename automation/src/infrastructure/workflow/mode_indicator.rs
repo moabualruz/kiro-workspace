@@ -3,7 +3,9 @@
 //! Provides CLI and dashboard indicators for displaying operational mode,
 //! connectivity status, and queued operations.
 
-use crate::infrastructure::workflow::connectivity_monitor::{ConnectivityStatus, OperationalMode, ServiceStatus};
+use crate::infrastructure::workflow::connectivity_monitor::{
+    ConnectivityStatus, OperationalMode, ServiceStatus,
+};
 use crate::infrastructure::workflow::operation_queue::QueueStatistics;
 use serde::{Deserialize, Serialize};
 
@@ -308,4 +310,3 @@ impl Default for SyncStatusDisplay {
         Self::new()
     }
 }
-

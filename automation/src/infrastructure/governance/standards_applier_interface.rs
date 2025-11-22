@@ -1,6 +1,8 @@
 //! Standards Applier Interface
 
-use crate::infrastructure::governance::enterprise_models::{ComplianceReport, ComplianceStatus, GovernanceRule, Violation};
+use crate::infrastructure::governance::enterprise_models::{
+    ComplianceReport, ComplianceStatus, GovernanceRule, Violation,
+};
 use async_trait::async_trait;
 use std::collections::HashMap;
 
@@ -143,4 +145,3 @@ impl StandardsApplier for DefaultStandardsApplier {
         Ok(())
     }
 }
-

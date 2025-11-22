@@ -1,7 +1,7 @@
 //! JSON Schema definitions for all message types
 //!
 //! Provides pre-defined schemas for validating AI-Automation Protocol messages.
-//! 
+//!
 //! Schemas validate:
 //! - Message structure (message_id, phase, message_type, timestamp, confidence)
 //! - Confidence scores (0.0-1.0 range)

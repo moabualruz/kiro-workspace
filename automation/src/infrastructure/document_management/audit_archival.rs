@@ -79,7 +79,10 @@ impl AuditLogArchivalManager {
             let archive = ArchivedAuditLog {
                 archive_id: format!("archive-{}", uuid::Uuid::new_v4()),
                 event_count: events_to_archive.len(),
-                size_bytes: events_to_archive.iter().map(|e| e.id.len() + e.timestamp.len()).sum(),
+                size_bytes: events_to_archive
+                    .iter()
+                    .map(|e| e.id.len() + e.timestamp.len())
+                    .sum(),
                 events: events_to_archive,
                 created_at: Utc::now().to_rfc3339(),
             };
@@ -140,4 +143,3 @@ pub struct ArchiveStatistics {
     pub total_events: usize,
     pub total_size_bytes: usize,
 }
-

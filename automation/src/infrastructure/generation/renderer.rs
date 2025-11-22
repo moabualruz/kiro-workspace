@@ -165,11 +165,11 @@ impl TemplateRenderer {
                             nested_type.push(ch);
                             chars.next();
                         }
-                        
+
                         if nested_type == condition_type {
                             depth += 1;
                         }
-                        
+
                         content.push('{');
                         content.push('{');
                         content.push('#');
@@ -276,4 +276,3 @@ impl TemplateRenderer {
         placeholders
     }
 }
-

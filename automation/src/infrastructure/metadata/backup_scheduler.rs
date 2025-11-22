@@ -512,4 +512,3 @@ impl Default for BackupScheduler {
         BackupScheduler::new(BackupScheduler::default_config())
     }
 }
-

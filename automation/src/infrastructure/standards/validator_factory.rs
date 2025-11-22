@@ -1,7 +1,7 @@
-use crate::infrastructure::standards::validator_registry::{CodeValidator, ValidatorRegistry};
+use crate::infrastructure::standards::enforcement_types::{CodeLocation, ViolationSeverity};
 use crate::infrastructure::standards::validation_config_manager::StandardRule;
 use crate::infrastructure::standards::validation_models::Violation;
-use crate::infrastructure::standards::enforcement_types::{ViolationSeverity, CodeLocation};
+use crate::infrastructure::standards::validator_registry::{CodeValidator, ValidatorRegistry};
 use anyhow::{anyhow, Result};
 use std::sync::Arc;
 
@@ -33,26 +33,65 @@ impl ValidatorFactory {
     /// Register all default validators for common languages
     pub fn register_default_validators(&self) -> Result<()> {
         // Register validators for TypeScript/JavaScript
-        self.register_validator("typescript", Arc::new(SyntaxValidator::new("typescript".to_string())))?;
-        self.register_validator("typescript", Arc::new(StyleValidator::new("typescript".to_string())))?;
-        self.register_validator("typescript", Arc::new(ComplexityValidator::new("typescript".to_string())))?;
-        self.register_validator("typescript", Arc::new(SecurityValidator::new("typescript".to_string())))?;
+        self.register_validator(
+            "typescript",
+            Arc::new(SyntaxValidator::new("typescript".to_string())),
+        )?;
+        self.register_validator(
+            "typescript",
+            Arc::new(StyleValidator::new("typescript".to_string())),
+        )?;
+        self.register_validator(
+            "typescript",
+            Arc::new(ComplexityValidator::new("typescript".to_string())),
+        )?;
+        self.register_validator(
+            "typescript",
+            Arc::new(SecurityValidator::new("typescript".to_string())),
+        )?;
 
-        self.register_validator("javascript", Arc::new(SyntaxValidator::new("javascript".to_string())))?;
-        self.register_validator("javascript", Arc::new(StyleValidator::new("javascript".to_string())))?;
-        self.register_validator("javascript", Arc::new(ComplexityValidator::new("javascript".to_string())))?;
-        self.register_validator("javascript", Arc::new(SecurityValidator::new("javascript".to_string())))?;
+        self.register_validator(
+            "javascript",
+            Arc::new(SyntaxValidator::new("javascript".to_string())),
+        )?;
+        self.register_validator(
+            "javascript",
+            Arc::new(StyleValidator::new("javascript".to_string())),
+        )?;
+        self.register_validator(
+            "javascript",
+            Arc::new(ComplexityValidator::new("javascript".to_string())),
+        )?;
+        self.register_validator(
+            "javascript",
+            Arc::new(SecurityValidator::new("javascript".to_string())),
+        )?;
 
         // Register validators for Python
-        self.register_validator("python", Arc::new(SyntaxValidator::new("python".to_string())))?;
-        self.register_validator("python", Arc::new(StyleValidator::new("python".to_string())))?;
-        self.register_validator("python", Arc::new(ComplexityValidator::new("python".to_string())))?;
-        self.register_validator("python", Arc::new(SecurityValidator::new("python".to_string())))?;
+        self.register_validator(
+            "python",
+            Arc::new(SyntaxValidator::new("python".to_string())),
+        )?;
+        self.register_validator(
+            "python",
+            Arc::new(StyleValidator::new("python".to_string())),
+        )?;
+        self.register_validator(
+            "python",
+            Arc::new(ComplexityValidator::new("python".to_string())),
+        )?;
+        self.register_validator(
+            "python",
+            Arc::new(SecurityValidator::new("python".to_string())),
+        )?;
 
         // Register validators for Rust
         self.register_validator("rust", Arc::new(SyntaxValidator::new("rust".to_string())))?;
         self.register_validator("rust", Arc::new(StyleValidator::new("rust".to_string())))?;
-        self.register_validator("rust", Arc::new(ComplexityValidator::new("rust".to_string())))?;
+        self.register_validator(
+            "rust",
+            Arc::new(ComplexityValidator::new("rust".to_string())),
+        )?;
         self.register_validator("rust", Arc::new(SecurityValidator::new("rust".to_string())))?;
 
         Ok(())
@@ -198,7 +237,11 @@ impl BaseValidator {
 
             // Extract context
             let context_start = if start > 40 { start - 40 } else { 0 };
-            let context_end = if end + 40 < code.len() { end + 40 } else { code.len() };
+            let context_end = if end + 40 < code.len() {
+                end + 40
+            } else {
+                code.len()
+            };
             let context = code[context_start..context_end].to_string();
 
             let location = crate::infrastructure::standards::enforcement_types::CodeLocation::new(
@@ -232,12 +275,7 @@ impl BaseValidator {
 }
 
 impl CodeValidator for BaseValidator {
-    fn validate(
-        &self,
-        code: &str,
-        rule: &StandardRule,
-        file_path: &str,
-    ) -> Result<Vec<Violation>> {
+    fn validate(&self, code: &str, rule: &StandardRule, file_path: &str) -> Result<Vec<Violation>> {
         self.validate_with_pattern(code, rule, file_path)
     }
 
@@ -282,9 +320,13 @@ impl SyntaxValidator {
         match rule.id.as_str() {
             "ts-missing-semicolon" => {
                 // Find lines that should end with semicolon but don't
-                let pattern = Regex::new(r"^(?!.*[;{}])\s*(?:let|const|var|return|import|export)\s+.*$")?;
+                let pattern =
+                    Regex::new(r"^(?!.*[;{}])\s*(?:let|const|var|return|import|export)\s+.*$")?;
                 for (line_num, line) in code.lines().enumerate() {
-                    if pattern.is_match(line) && !line.trim().ends_with(';') && !line.trim().ends_with('{') {
+                    if pattern.is_match(line)
+                        && !line.trim().ends_with(';')
+                        && !line.trim().ends_with('{')
+                    {
                         let location = CodeLocation::new(
                             file_path.to_string(),
                             line_num + 1,
@@ -305,19 +347,22 @@ impl SyntaxValidator {
             }
             "ts-unused-variable" => {
                 // Find declared but unused variables
-                let declare_pattern = Regex::new(r"(?:let|const|var)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")?;
+                let declare_pattern =
+                    Regex::new(r"(?:let|const|var)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")?;
                 for cap in declare_pattern.captures_iter(code) {
                     if let Some(var_name) = cap.get(1) {
                         let var_str = var_name.as_str();
-                        let usage_pattern = Regex::new(&format!(r"\b{}\b", regex::escape(var_str)))?;
+                        let usage_pattern =
+                            Regex::new(&format!(r"\b{}\b", regex::escape(var_str)))?;
                         let usage_count = usage_pattern.find_iter(code).count();
-                        
+
                         // If variable is declared but only appears once (the declaration), it's unused
                         if usage_count <= 1 {
                             let location = CodeLocation::new(
                                 file_path.to_string(),
                                 code[..var_name.start()].matches('\n').count() + 1,
-                                var_name.start() - code[..var_name.start()].rfind('\n').unwrap_or(0),
+                                var_name.start()
+                                    - code[..var_name.start()].rfind('\n').unwrap_or(0),
                                 var_name.as_str().to_string(),
                             );
                             let violation = Violation::new(
@@ -356,7 +401,9 @@ impl SyntaxValidator {
         match rule.id.as_str() {
             "py-missing-colon" => {
                 // Find lines that should end with colon but don't
-                let pattern = Regex::new(r"^\s*(if|elif|else|for|while|def|class|with|try|except|finally)\b")?;
+                let pattern = Regex::new(
+                    r"^\s*(if|elif|else|for|while|def|class|with|try|except|finally)\b",
+                )?;
                 for (line_num, line) in code.lines().enumerate() {
                     if pattern.is_match(line) && !line.trim().ends_with(':') {
                         let location = CodeLocation::new(
@@ -387,19 +434,12 @@ impl SyntaxValidator {
 }
 
 impl CodeValidator for SyntaxValidator {
-    fn validate(
-        &self,
-        code: &str,
-        rule: &StandardRule,
-        file_path: &str,
-    ) -> Result<Vec<Violation>> {
+    fn validate(&self, code: &str, rule: &StandardRule, file_path: &str) -> Result<Vec<Violation>> {
         match self.language().to_lowercase().as_str() {
             "typescript" | "javascript" | "ts" | "js" => {
                 self.validate_typescript_syntax(code, rule, file_path)
             }
-            "python" | "py" => {
-                self.validate_python_syntax(code, rule, file_path)
-            }
+            "python" | "py" => self.validate_python_syntax(code, rule, file_path),
             _ => {
                 // Fall back to pattern matching for other languages
                 self.base.validate(code, rule, file_path)
@@ -445,10 +485,15 @@ impl StyleValidator {
         let mut violations = Vec::new();
 
         // Extract the expected naming pattern from rule parameters
-        let pattern_name = rule.parameters.get("pattern").map(|s| s.as_str()).unwrap_or("camelCase");
+        let pattern_name = rule
+            .parameters
+            .get("pattern")
+            .map(|s| s.as_str())
+            .unwrap_or("camelCase");
 
         // Pattern to match variable/function declarations
-        let declare_pattern = Regex::new(r"(?:let|const|var|function)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")?;
+        let declare_pattern =
+            Regex::new(r"(?:let|const|var|function)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")?;
 
         for cap in declare_pattern.captures_iter(code) {
             if let Some(name_match) = cap.get(1) {
@@ -482,7 +527,10 @@ impl StyleValidator {
                         rule.name.clone(),
                         ViolationSeverity::Warning,
                         location,
-                        format!("Name '{}' does not follow {} convention", name, pattern_name),
+                        format!(
+                            "Name '{}' does not follow {} convention",
+                            name, pattern_name
+                        ),
                         name.to_string(),
                     );
                     violations.push(violation);
@@ -504,7 +552,8 @@ impl StyleValidator {
 
         match rule.id.as_str() {
             "style-line-length" => {
-                let max_length: usize = rule.parameters
+                let max_length: usize = rule
+                    .parameters
                     .get("max_length")
                     .and_then(|s| s.parse().ok())
                     .unwrap_or(100);
@@ -551,7 +600,8 @@ impl StyleValidator {
                 }
             }
             "style-indentation" => {
-                let indent_size: usize = rule.parameters
+                let indent_size: usize = rule
+                    .parameters
                     .get("indent_size")
                     .and_then(|s| s.parse().ok())
                     .unwrap_or(2);
@@ -574,7 +624,10 @@ impl StyleValidator {
                             rule.name.clone(),
                             ViolationSeverity::Warning,
                             location,
-                            format!("Indentation {} is not a multiple of {}", leading_spaces, indent_size),
+                            format!(
+                                "Indentation {} is not a multiple of {}",
+                                leading_spaces, indent_size
+                            ),
                             line.to_string(),
                         );
                         violations.push(violation);
@@ -591,12 +644,7 @@ impl StyleValidator {
 }
 
 impl CodeValidator for StyleValidator {
-    fn validate(
-        &self,
-        code: &str,
-        rule: &StandardRule,
-        file_path: &str,
-    ) -> Result<Vec<Violation>> {
+    fn validate(&self, code: &str, rule: &StandardRule, file_path: &str) -> Result<Vec<Violation>> {
         if rule.id.contains("naming") {
             self.validate_naming_convention(code, rule, file_path)
         } else if rule.id.contains("style") {
@@ -656,7 +704,8 @@ impl ComplexityValidator {
 
         let mut functions = Vec::new();
         // Simplified pattern that captures function name and approximate body
-        let pattern = Regex::new(r"(?:async\s+)?(?:function|fn)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(")?;
+        let pattern =
+            Regex::new(r"(?:async\s+)?(?:function|fn)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(")?;
 
         for cap in pattern.captures_iter(code) {
             if let Some(name_match) = cap.get(1) {
@@ -678,7 +727,8 @@ impl ComplexityValidator {
         rule: &StandardRule,
         file_path: &str,
     ) -> Result<Vec<Violation>> {
-        let max_complexity: usize = rule.parameters
+        let max_complexity: usize = rule
+            .parameters
             .get("max_complexity")
             .and_then(|s| s.parse().ok())
             .unwrap_or(10);
@@ -700,7 +750,10 @@ impl ComplexityValidator {
                     rule.name.clone(),
                     ViolationSeverity::Warning,
                     location,
-                    format!("Function '{}' has cyclomatic complexity {} (max: {})", func_name, complexity, max_complexity),
+                    format!(
+                        "Function '{}' has cyclomatic complexity {} (max: {})",
+                        func_name, complexity, max_complexity
+                    ),
                     format!("function {} {{ ... }}", func_name),
                 );
                 violations.push(violation);
@@ -717,7 +770,8 @@ impl ComplexityValidator {
         rule: &StandardRule,
         file_path: &str,
     ) -> Result<Vec<Violation>> {
-        let max_lines: usize = rule.parameters
+        let max_lines: usize = rule
+            .parameters
             .get("max_lines")
             .and_then(|s| s.parse().ok())
             .unwrap_or(50);
@@ -739,7 +793,10 @@ impl ComplexityValidator {
                     rule.name.clone(),
                     ViolationSeverity::Warning,
                     location,
-                    format!("Function '{}' has {} lines (max: {})", func_name, line_count, max_lines),
+                    format!(
+                        "Function '{}' has {} lines (max: {})",
+                        func_name, line_count, max_lines
+                    ),
                     format!("function {} {{ ... }}", func_name),
                 );
                 violations.push(violation);
@@ -756,7 +813,8 @@ impl ComplexityValidator {
         rule: &StandardRule,
         file_path: &str,
     ) -> Result<Vec<Violation>> {
-        let max_depth: usize = rule.parameters
+        let max_depth: usize = rule
+            .parameters
             .get("max_depth")
             .and_then(|s| s.parse().ok())
             .unwrap_or(3);
@@ -766,12 +824,8 @@ impl ComplexityValidator {
         for (line_num, line) in code.lines().enumerate() {
             let depth = line.chars().take_while(|c| *c == ' ' || *c == '\t').count() / 2;
             if depth > max_depth {
-                let location = CodeLocation::new(
-                    file_path.to_string(),
-                    line_num + 1,
-                    depth,
-                    line.to_string(),
-                );
+                let location =
+                    CodeLocation::new(file_path.to_string(), line_num + 1, depth, line.to_string());
                 let violation = Violation::new(
                     rule.id.clone(),
                     rule.name.clone(),
@@ -789,12 +843,7 @@ impl ComplexityValidator {
 }
 
 impl CodeValidator for ComplexityValidator {
-    fn validate(
-        &self,
-        code: &str,
-        rule: &StandardRule,
-        file_path: &str,
-    ) -> Result<Vec<Violation>> {
+    fn validate(&self, code: &str, rule: &StandardRule, file_path: &str) -> Result<Vec<Violation>> {
         match rule.id.as_str() {
             "complexity-cyclomatic" => self.validate_cyclomatic_complexity(code, rule, file_path),
             "complexity-function-length" => self.validate_function_length(code, rule, file_path),
@@ -885,10 +934,22 @@ impl SecurityValidator {
 
         // Patterns for common secrets
         let patterns = vec![
-            (r#"(?:password|passwd|pwd)\s*[:=]\s*['"]([^'"]+)['"]"#, "password"),
-            (r#"(?:api_key|apikey|api-key)\s*[:=]\s*['"]([^'"]+)['"]"#, "API key"),
-            (r#"(?:secret|token)\s*[:=]\s*['"]([^'"]+)['"]"#, "secret/token"),
-            (r#"(?:private_key|privatekey)\s*[:=]\s*['"]([^'"]+)['"]"#, "private key"),
+            (
+                r#"(?:password|passwd|pwd)\s*[:=]\s*['"]([^'"]+)['"]"#,
+                "password",
+            ),
+            (
+                r#"(?:api_key|apikey|api-key)\s*[:=]\s*['"]([^'"]+)['"]"#,
+                "API key",
+            ),
+            (
+                r#"(?:secret|token)\s*[:=]\s*['"]([^'"]+)['"]"#,
+                "secret/token",
+            ),
+            (
+                r#"(?:private_key|privatekey)\s*[:=]\s*['"]([^'"]+)['"]"#,
+                "private key",
+            ),
         ];
 
         for (pattern_str, secret_type) in patterns {
@@ -1005,17 +1066,14 @@ impl SecurityValidator {
 }
 
 impl CodeValidator for SecurityValidator {
-    fn validate(
-        &self,
-        code: &str,
-        rule: &StandardRule,
-        file_path: &str,
-    ) -> Result<Vec<Violation>> {
+    fn validate(&self, code: &str, rule: &StandardRule, file_path: &str) -> Result<Vec<Violation>> {
         match rule.id.as_str() {
             "security-sql-injection" => self.check_sql_injection(code, rule, file_path),
             "security-hardcoded-secrets" => self.check_hardcoded_secrets(code, rule, file_path),
             "security-xss" => self.check_xss_vulnerabilities(code, rule, file_path),
-            "security-insecure-deserialization" => self.check_insecure_deserialization(code, rule, file_path),
+            "security-insecure-deserialization" => {
+                self.check_insecure_deserialization(code, rule, file_path)
+            }
             _ => self.base.validate(code, rule, file_path),
         }
     }
@@ -1032,5 +1090,3 @@ impl CodeValidator for SecurityValidator {
         self.base.language()
     }
 }
-
-

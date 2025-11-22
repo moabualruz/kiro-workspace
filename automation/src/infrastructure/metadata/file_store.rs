@@ -21,7 +21,8 @@ impl FileMetadataStore {
         let base_dir = base_dir.as_ref().to_path_buf();
 
         // Create base directory if it doesn't exist
-        fs::create_dir_all(&base_dir).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+        fs::create_dir_all(&base_dir)
+            .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
         // Create subdirectories
         fs::create_dir_all(base_dir.join("projects"))
@@ -86,7 +87,8 @@ impl FileMetadataStore {
 
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
-            fs::create_dir_all(parent).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+            fs::create_dir_all(parent)
+                .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
         }
 
         // Write to temporary file first, then rename (atomic operation)
@@ -94,7 +96,8 @@ impl FileMetadataStore {
         fs::write(&temp_path, &content)
             .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
-        fs::rename(&temp_path, path).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+        fs::rename(&temp_path, path)
+            .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
         Ok(())
     }
@@ -108,10 +111,12 @@ impl FileMetadataStore {
     fn restore_file(&self, path: &Path, backup: &[u8]) -> MetadataResult<()> {
         // Create parent directory if needed
         if let Some(parent) = path.parent() {
-            fs::create_dir_all(parent).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+            fs::create_dir_all(parent)
+                .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
         }
 
-        fs::write(path, backup).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+        fs::write(path, backup)
+            .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
         Ok(())
     }
@@ -147,7 +152,8 @@ impl MetadataStore for FileMetadataStore {
     fn delete(&mut self, project_id: &str) -> MetadataResult<()> {
         let path = self.project_path(project_id);
         if path.exists() {
-            fs::remove_file(&path).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+            fs::remove_file(&path)
+                .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
         }
         Ok(())
     }
@@ -159,8 +165,8 @@ impl MetadataStore for FileMetadataStore {
         }
 
         let mut projects = Vec::new();
-        for entry in
-            fs::read_dir(&projects_dir).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?
+        for entry in fs::read_dir(&projects_dir)
+            .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?
         {
             let entry = entry.map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
@@ -187,5 +193,3 @@ impl MetadataStore for FileMetadataStore {
         self.restore_file(&path, backup)
     }
 }
-
-

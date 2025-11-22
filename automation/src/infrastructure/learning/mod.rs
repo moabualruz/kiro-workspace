@@ -27,26 +27,6 @@ pub use approval_manager::{
     ApprovalDecision, ApprovalDecisionRecord, ApprovalRole, ApprovalStatistics,
     LearningApprovalManager, LearningApprovalRequest, LearningApprovalStatus, ProposalType,
 };
-pub use learning_system_api::{
-    LearningSystemAPI, LearningSystemAPIBuilder, LearningSystemConfig, LearningOperationResult,
-};
-pub use learning_system_config::{
-    LearningSystemConfiguration, LearningSystemConfigLoader, LearningSystemConfigBuilder,
-};
-pub use code_generation_integration::{
-    CodeGenerationIntegration, CodeGenerationIntegrationConfig, CodeGenerationWithPatternsResult,
-    GeneratedCodeInfo, AutomaticExtractionTrigger,
-};
-pub use resource_storage_integration::{
-    ResourceStorageIntegration, ResourceStorageConfig, ResourceMetadata,
-    LoadedResource, ResourceVersion, ResourceUpdateResult,
-};
-pub use improvement_proposals::{
-    ApprovalDecision as ImprovementApprovalDecision, ApprovalRecord as ImprovementApprovalRecord,
-    AuditEventType, AuditLogEntry, ImprovementProposal as ImprovementProposalModel,
-    ImprovementProposalError, ImprovementProposalResult, ProposalStatus as ImprovementProposalStatus,
-    ResourceType,
-};
 pub use boilerplate_improver::{
     BoilerplateImpactAssessment, BoilerplateImprovementDetector, BoilerplateImprovementProposal,
     BoilerplateImprovementType, BoilerplateImprover, BoilerplateProposalStatus,
@@ -56,16 +36,36 @@ pub use boundary_enforcer::{
     AllowedLearningData, DataClassification, EligiblePatterns, ForbiddenLearningData,
     LearningBoundaryConfig, LearningBoundaryEnforcer, ProjectType,
 };
+pub use code_generation_integration::{
+    AutomaticExtractionTrigger, CodeGenerationIntegration, CodeGenerationIntegrationConfig,
+    CodeGenerationWithPatternsResult, GeneratedCodeInfo,
+};
 pub use error::{LearningError, LearningResult};
+pub use improvement_proposals::{
+    ApprovalDecision as ImprovementApprovalDecision, ApprovalRecord as ImprovementApprovalRecord,
+    AuditEventType, AuditLogEntry, ImprovementProposal as ImprovementProposalModel,
+    ImprovementProposalError, ImprovementProposalResult,
+    ProposalStatus as ImprovementProposalStatus, ResourceType,
+};
+pub use learning_system_api::{
+    LearningOperationResult, LearningSystemAPI, LearningSystemAPIBuilder, LearningSystemConfig,
+};
+pub use learning_system_config::{
+    LearningSystemConfigBuilder, LearningSystemConfigLoader, LearningSystemConfiguration,
+};
 pub use pattern_analyzer::{
     ArchitecturalPatternExtractor, CodePatternExtractor, DomainPatternExtractor, NamingConvention,
     NamingPatternExtractor, Pattern, PatternAnalyzer, PatternType,
 };
 pub use pattern_extraction::{
-    PatternExtractionAPI, PatternExtractor, ExtractionConfig, PatternStorage,
-    M2PatternExtractionIntegration, M2IntegrationConfig, GeneratedFileInfo, GenerationWithPatternsResult,
-    PatternQueryInterface, PatternStatistics,
-    ErrorHandler, ErrorRecovery, LogEntry, LogLevel, PatternExtractionError, RecoveryStrategy,
+    ErrorHandler, ErrorRecovery, ExtractionConfig, GeneratedFileInfo, GenerationWithPatternsResult,
+    LogEntry, LogLevel, M2IntegrationConfig, M2PatternExtractionIntegration, PatternExtractionAPI,
+    PatternExtractionError, PatternExtractor, PatternQueryInterface, PatternStatistics,
+    PatternStorage, RecoveryStrategy,
+};
+pub use resource_storage_integration::{
+    LoadedResource, ResourceMetadata, ResourceStorageConfig, ResourceStorageIntegration,
+    ResourceUpdateResult, ResourceVersion,
 };
 pub use rule_learner::{
     EnforcementLevel, RuleImpactAssessment, RuleImprovementDetector, RuleImprovementProposal,
@@ -111,6 +111,7 @@ pub mod prelude {
         ArchitecturalPatternExtractor,
         AuditEventType,
         AuditLogEntry,
+        AutomaticExtractionTrigger,
         BoilerplateImpactAssessment,
         BoilerplateImprovementDetector,
         BoilerplateImprovementProposal,
@@ -122,12 +123,10 @@ pub mod prelude {
         BoilerplateValidationResult,
         BulkLearningCoordinator,
         BulkLearningResult,
-        AutomaticExtractionTrigger,
         CodeGenerationIntegration,
         CodeGenerationIntegrationConfig,
         CodeGenerationWithPatternsResult,
         CodePatternExtractor,
-        GeneratedCodeInfo,
         DataClassification,
         DataFilter,
         DiscoveredPattern,
@@ -151,6 +150,7 @@ pub mod prelude {
         FilteredDataResult,
         FilteringStatistics,
         ForbiddenLearningData,
+        GeneratedCodeInfo,
         GeneratedFileInfo,
         GenerationWithPatternsResult,
         IPBoundaryEnforcer,
@@ -172,15 +172,16 @@ pub mod prelude {
         LearningBoundaryConfig,
         LearningBoundaryEnforcer,
         LearningError,
-        LearningOpportunity,
         LearningOperationResult,
+        LearningOpportunity,
         LearningResult,
         LearningSystemAPI,
         LearningSystemAPIBuilder,
         LearningSystemConfig,
-        LearningSystemConfiguration,
         LearningSystemConfigBuilder,
         LearningSystemConfigLoader,
+        LearningSystemConfiguration,
+        LoadedResource,
         LogEntry,
         LogLevel,
         M2IntegrationConfig,
@@ -203,7 +204,12 @@ pub mod prelude {
         ProposalType,
         ProposalValidator,
         ProposedImprovementRecord,
+        ResourceMetadata,
+        ResourceStorageConfig,
+        ResourceStorageIntegration,
         ResourceType,
+        ResourceUpdateResult,
+        ResourceVersion,
         RiskLevel,
         RollbackInfo,
         RuleImpactAssessment,
@@ -216,15 +222,8 @@ pub mod prelude {
         RuleProposalValidator,
         RuleRiskLevel,
         RuleValidationResult,
-        ResourceMetadata,
-        ResourceStorageConfig,
-        ResourceStorageIntegration,
-        ResourceUpdateResult,
-        ResourceVersion,
-        LoadedResource,
         StateTransition,
         TemplateOptimizer,
         ValidationResult,
     };
 }
-

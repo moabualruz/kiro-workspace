@@ -293,4 +293,3 @@ impl UpgradeValidator {
             || self.target_version.patch != self.current_version.patch
     }
 }
-

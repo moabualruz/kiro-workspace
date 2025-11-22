@@ -1,9 +1,9 @@
 use proptest::prelude::*;
-use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 use workspace_tools::standards::enforcement_config::{EnforcementConfig, EnforcementPolicy};
 use workspace_tools::standards::enforcement_types::{
     CodeLocation, StandardViolation, ValidationResult, ViolationSeverity,
 };
+use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 
 // Strategies for generating test data
 fn arb_file_path() -> impl Strategy<Value = String> {
@@ -310,7 +310,7 @@ proptest! {
         ));
 
         let enforcement_result1 = enforcer.enforce(&result).unwrap();
-        
+
         let mut result2 = ValidationResult::new();
         result2.add_violation(create_test_violation(
             standard_id,

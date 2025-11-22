@@ -13,8 +13,7 @@ impl ConfigurationParser {
 
     /// Parse a standard definition from a JSON string
     pub fn parse_standard_json(content: &str) -> Result<StandardDefinition> {
-        serde_json::from_str(content)
-            .map_err(|e| anyhow!("Failed to parse JSON standard: {}", e))
+        serde_json::from_str(content).map_err(|e| anyhow!("Failed to parse JSON standard: {}", e))
     }
 
     /// Parse a standard definition from a file (auto-detects format)
@@ -22,10 +21,7 @@ impl ConfigurationParser {
         let content = std::fs::read_to_string(path)
             .map_err(|e| anyhow!("Failed to read standard file: {}", e))?;
 
-        let extension = path
-            .extension()
-            .and_then(|ext| ext.to_str())
-            .unwrap_or("");
+        let extension = path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
 
         match extension {
             "yaml" | "yml" => Self::parse_standard_yaml(&content),
@@ -44,8 +40,7 @@ impl ConfigurationParser {
 
     /// Parse a profile from a JSON string
     pub fn parse_profile_json(content: &str) -> Result<StandardProfile> {
-        serde_json::from_str(content)
-            .map_err(|e| anyhow!("Failed to parse JSON profile: {}", e))
+        serde_json::from_str(content).map_err(|e| anyhow!("Failed to parse JSON profile: {}", e))
     }
 
     /// Parse a profile from a file (auto-detects format)
@@ -53,10 +48,7 @@ impl ConfigurationParser {
         let content = std::fs::read_to_string(path)
             .map_err(|e| anyhow!("Failed to read profile file: {}", e))?;
 
-        let extension = path
-            .extension()
-            .and_then(|ext| ext.to_str())
-            .unwrap_or("");
+        let extension = path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
 
         match extension {
             "yaml" | "yml" => Self::parse_profile_yaml(&content),
@@ -109,16 +101,11 @@ impl ConfigurationParser {
             }
         };
 
-        std::fs::write(path, content)
-            .map_err(|e| anyhow!("Failed to write standard file: {}", e))
+        std::fs::write(path, content).map_err(|e| anyhow!("Failed to write standard file: {}", e))
     }
 
     /// Write a profile to a file
-    pub fn write_profile_file(
-        path: &Path,
-        profile: &StandardProfile,
-        format: &str,
-    ) -> Result<()> {
+    pub fn write_profile_file(path: &Path, profile: &StandardProfile, format: &str) -> Result<()> {
         let content = match format {
             "yaml" | "yml" => Self::serialize_profile_yaml(profile)?,
             "json" => Self::serialize_profile_json(profile)?,
@@ -130,8 +117,6 @@ impl ConfigurationParser {
             }
         };
 
-        std::fs::write(path, content)
-            .map_err(|e| anyhow!("Failed to write profile file: {}", e))
+        std::fs::write(path, content).map_err(|e| anyhow!("Failed to write profile file: {}", e))
     }
 }
-

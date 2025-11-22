@@ -344,9 +344,7 @@ impl AlertManager {
         let alert_id = alert.alert_id.clone();
 
         // Check throttling
-        if self.throttling.enabled
-            && !self.should_deliver(&resource, severity)
-        {
+        if self.throttling.enabled && !self.should_deliver(&resource, severity) {
             return Err("Alert throttled".to_string());
         }
 

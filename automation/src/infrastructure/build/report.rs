@@ -573,4 +573,3 @@ impl ReportGenerator {
         )
     }
 }
-

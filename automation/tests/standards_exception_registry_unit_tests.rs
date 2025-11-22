@@ -1,8 +1,8 @@
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     ApprovedExceptionRecord, DateRange, ExceptionDuration, ExceptionQuery, ExceptionRegistry,
     ExceptionScope, ExceptionStatus, InMemoryExceptionRegistry,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
 
 fn create_test_exception(
     id: &str,
@@ -77,7 +77,9 @@ fn test_find_matching_exceptions() {
     assert!(registry.register_exception(&exc2).is_ok());
 
     let location = CodeLocation::new("src/main.rs".to_string(), 10, 5, "context".to_string());
-    let matching = registry.find_matching_exceptions("ws-1", "std-1", &location).unwrap();
+    let matching = registry
+        .find_matching_exceptions("ws-1", "std-1", &location)
+        .unwrap();
 
     assert_eq!(matching.len(), 1);
     assert_eq!(matching[0].id, "exc-1");
@@ -91,7 +93,9 @@ fn test_find_matching_exceptions_no_match() {
     assert!(registry.register_exception(&exc1).is_ok());
 
     let location = CodeLocation::new("src/other.rs".to_string(), 10, 5, "context".to_string());
-    let matching = registry.find_matching_exceptions("ws-1", "std-1", &location).unwrap();
+    let matching = registry
+        .find_matching_exceptions("ws-1", "std-1", &location)
+        .unwrap();
 
     assert_eq!(matching.len(), 0);
 }
@@ -204,7 +208,9 @@ fn test_revoke_exception() {
     let exception = create_test_exception("exc-1", "dev-1", "ws-1", "std-1");
 
     assert!(registry.register_exception(&exception).is_ok());
-    assert!(registry.revoke_exception("exc-1", "No longer needed".to_string()).is_ok());
+    assert!(registry
+        .revoke_exception("exc-1", "No longer needed".to_string())
+        .is_ok());
 
     let retrieved = registry.get_by_id("exc-1").unwrap().unwrap();
     match retrieved.status {
@@ -216,7 +222,9 @@ fn test_revoke_exception() {
 #[test]
 fn test_revoke_exception_not_found() {
     let registry = InMemoryExceptionRegistry::new();
-    assert!(registry.revoke_exception("nonexistent", "reason".to_string()).is_err());
+    assert!(registry
+        .revoke_exception("nonexistent", "reason".to_string())
+        .is_err());
 }
 
 #[test]
@@ -225,10 +233,14 @@ fn test_revoke_already_revoked_exception() {
     let exception = create_test_exception("exc-1", "dev-1", "ws-1", "std-1");
 
     assert!(registry.register_exception(&exception).is_ok());
-    assert!(registry.revoke_exception("exc-1", "reason1".to_string()).is_ok());
+    assert!(registry
+        .revoke_exception("exc-1", "reason1".to_string())
+        .is_ok());
 
     // Try to revoke again
-    assert!(registry.revoke_exception("exc-1", "reason2".to_string()).is_err());
+    assert!(registry
+        .revoke_exception("exc-1", "reason2".to_string())
+        .is_err());
 }
 
 #[test]
@@ -409,7 +421,9 @@ fn test_exception_history_with_revoke() {
     let exception = create_test_exception("exc-1", "dev-1", "ws-1", "std-1");
 
     assert!(registry.register_exception(&exception).is_ok());
-    assert!(registry.revoke_exception("exc-1", "reason".to_string()).is_ok());
+    assert!(registry
+        .revoke_exception("exc-1", "reason".to_string())
+        .is_ok());
 
     let history = registry.get_history("exc-1").unwrap();
     assert_eq!(history.len(), 2);
@@ -419,4 +433,3 @@ fn test_exception_history_with_revoke() {
         _ => panic!("Expected Revoked status"),
     }
 }
-

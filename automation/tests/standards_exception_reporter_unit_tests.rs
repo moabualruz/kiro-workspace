@@ -1,10 +1,10 @@
-use std::sync::Arc;
-use workspace_tools::standards::exception_management::{
-    ApprovedExceptionRecord, DefaultExceptionReporter, ExceptionDuration, ExceptionReporter,
-    ExceptionRegistry, ExceptionScope, InMemoryExceptionRegistry, ReportQuery,
-};
-use workspace_tools::standards::enforcement_types::CodeLocation;
 use chrono::Utc;
+use std::sync::Arc;
+use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::exception_management::{
+    ApprovedExceptionRecord, DefaultExceptionReporter, ExceptionDuration, ExceptionRegistry,
+    ExceptionReporter, ExceptionScope, InMemoryExceptionRegistry, ReportQuery,
+};
 
 fn create_test_exception(
     id: &str,
@@ -35,9 +35,30 @@ async fn test_generate_usage_report_basic() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-2", "ws-1", "std-2", "Standard 2", "project-1/src/lib.rs");
-    let exc3 = create_test_exception("exc-3", "dev-1", "ws-1", "std-1", "Standard 1", "project-2/src/main.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-2",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/lib.rs",
+    );
+    let exc3 = create_test_exception(
+        "exc-3",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-2/src/main.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
@@ -65,8 +86,22 @@ async fn test_generate_usage_report_with_standard_filter() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-2", "ws-1", "std-2", "Standard 2", "project-1/src/lib.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-2",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/lib.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
@@ -91,9 +126,30 @@ async fn test_generate_usage_report_with_developer_filter() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-2", "ws-1", "std-2", "Standard 2", "project-1/src/lib.rs");
-    let exc3 = create_test_exception("exc-3", "dev-1", "ws-1", "std-1", "Standard 1", "project-2/src/main.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-2",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/lib.rs",
+    );
+    let exc3 = create_test_exception(
+        "exc-3",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-2/src/main.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
@@ -119,15 +175,39 @@ async fn test_frequently_excepted_standards() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/lib.rs");
-    let exc3 = create_test_exception("exc-3", "dev-2", "ws-1", "std-2", "Standard 2", "project-1/src/other.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/lib.rs",
+    );
+    let exc3 = create_test_exception(
+        "exc-3",
+        "dev-2",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/other.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
     assert!(registry.register_exception(&exc3).is_ok());
 
-    let standards = reporter.get_frequently_excepted_standards("ws-1", 10).await.unwrap();
+    let standards = reporter
+        .get_frequently_excepted_standards("ws-1", 10)
+        .await
+        .unwrap();
     assert_eq!(standards.len(), 2);
     assert_eq!(standards[0].standard_id, "std-1");
     assert_eq!(standards[0].exception_count, 2);
@@ -140,15 +220,39 @@ async fn test_frequently_excepted_standards_with_limit() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-1", "ws-1", "std-2", "Standard 2", "project-1/src/lib.rs");
-    let exc3 = create_test_exception("exc-3", "dev-2", "ws-1", "std-3", "Standard 3", "project-1/src/other.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-1",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/lib.rs",
+    );
+    let exc3 = create_test_exception(
+        "exc-3",
+        "dev-2",
+        "ws-1",
+        "std-3",
+        "Standard 3",
+        "project-1/src/other.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
     assert!(registry.register_exception(&exc3).is_ok());
 
-    let standards = reporter.get_frequently_excepted_standards("ws-1", 2).await.unwrap();
+    let standards = reporter
+        .get_frequently_excepted_standards("ws-1", 2)
+        .await
+        .unwrap();
     assert_eq!(standards.len(), 2);
 }
 
@@ -157,8 +261,22 @@ async fn test_approval_metrics() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-2", "ws-1", "std-2", "Standard 2", "project-1/src/lib.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-2",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/lib.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
@@ -183,15 +301,39 @@ async fn test_developer_exception_stats() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
-    let exc2 = create_test_exception("exc-2", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/lib.rs");
-    let exc3 = create_test_exception("exc-3", "dev-2", "ws-1", "std-2", "Standard 2", "project-1/src/other.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
+    let exc2 = create_test_exception(
+        "exc-2",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/lib.rs",
+    );
+    let exc3 = create_test_exception(
+        "exc-3",
+        "dev-2",
+        "ws-1",
+        "std-2",
+        "Standard 2",
+        "project-1/src/other.rs",
+    );
 
     assert!(registry.register_exception(&exc1).is_ok());
     assert!(registry.register_exception(&exc2).is_ok());
     assert!(registry.register_exception(&exc3).is_ok());
 
-    let stats = reporter.get_developer_exception_stats("ws-1").await.unwrap();
+    let stats = reporter
+        .get_developer_exception_stats("ws-1")
+        .await
+        .unwrap();
     assert_eq!(stats.len(), 2);
 
     let dev1_stats = stats.iter().find(|s| s.developer_id == "dev-1").unwrap();
@@ -208,7 +350,14 @@ async fn test_report_filtering_empty_result() {
     let registry = Arc::new(InMemoryExceptionRegistry::new());
     let reporter = DefaultExceptionReporter::new(registry.clone());
 
-    let exc1 = create_test_exception("exc-1", "dev-1", "ws-1", "std-1", "Standard 1", "project-1/src/main.rs");
+    let exc1 = create_test_exception(
+        "exc-1",
+        "dev-1",
+        "ws-1",
+        "std-1",
+        "Standard 1",
+        "project-1/src/main.rs",
+    );
     assert!(registry.register_exception(&exc1).is_ok());
 
     let query = ReportQuery {

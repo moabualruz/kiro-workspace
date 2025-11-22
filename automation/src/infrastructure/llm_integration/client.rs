@@ -3,9 +3,9 @@
 //! The LLMClient trait defines the interface for communicating with local LLM platforms
 //! such as Ollama and LM Studio.
 
-use async_trait::async_trait;
 use crate::infrastructure::llm_integration::error::Result;
 use crate::infrastructure::llm_integration::models::LLMContext;
+use async_trait::async_trait;
 
 /// Response from an LLM refinement operation
 #[derive(Debug, Clone)]
@@ -65,11 +65,7 @@ pub trait LLMClient: Send + Sync {
     ///
     /// An LLMResponse containing the refined code and metadata, or an error if
     /// the refinement fails.
-    async fn refine_code(
-        &self,
-        code: &str,
-        context: &LLMContext,
-    ) -> Result<LLMResponse>;
+    async fn refine_code(&self, code: &str, context: &LLMContext) -> Result<LLMResponse>;
 
     /// Check the health status of the LLM component
     ///
@@ -91,4 +87,3 @@ pub trait LLMClient: Send + Sync {
     /// The capabilities of the LLM component.
     fn get_capabilities(&self) -> LLMCapabilities;
 }
-

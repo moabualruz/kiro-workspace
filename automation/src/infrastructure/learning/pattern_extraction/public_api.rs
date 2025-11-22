@@ -4,9 +4,11 @@
 //! enabling external code to extract patterns from generated code and query stored patterns.
 
 use crate::infrastructure::learning::pattern_extraction::models::*;
-use crate::infrastructure::learning::pattern_extraction::pattern_extractor::{PatternExtractor, ExtractionConfig};
-use crate::infrastructure::learning::pattern_extraction::traits::PatternStorage;
+use crate::infrastructure::learning::pattern_extraction::pattern_extractor::{
+    ExtractionConfig, PatternExtractor,
+};
 use crate::infrastructure::learning::pattern_extraction::storage::query_operations::PatternQuery;
+use crate::infrastructure::learning::pattern_extraction::traits::PatternStorage;
 use anyhow::Result;
 use chrono::{DateTime, Utc};
 use std::sync::Arc;
@@ -22,10 +24,7 @@ pub struct PatternExtractionAPI {
 
 impl PatternExtractionAPI {
     /// Create a new pattern extraction API
-    pub fn new(
-        extractor: Arc<PatternExtractor>,
-        storage: Arc<dyn PatternStorage>,
-    ) -> Self {
+    pub fn new(extractor: Arc<PatternExtractor>, storage: Arc<dyn PatternStorage>) -> Self {
         PatternExtractionAPI { extractor, storage }
     }
 
@@ -46,7 +45,9 @@ impl PatternExtractionAPI {
         language: &str,
         source_file: &str,
     ) -> Result<Vec<ExtractedPattern>> {
-        self.extractor.extract_from_file(code, language, source_file).await
+        self.extractor
+            .extract_from_file(code, language, source_file)
+            .await
     }
 
     /// Extract patterns from multiple code files
@@ -146,10 +147,7 @@ impl PatternExtractionAPI {
     /// # Returns
     ///
     /// A vector of all versions of the pattern in chronological order
-    pub async fn get_pattern_history(
-        &self,
-        pattern_id: &str,
-    ) -> Result<Vec<ExtractedPattern>> {
+    pub async fn get_pattern_history(&self, pattern_id: &str) -> Result<Vec<ExtractedPattern>> {
         self.storage.get_pattern_history(pattern_id).await
     }
 
@@ -236,15 +234,18 @@ impl PatternExtractionAPI {
 pub mod prelude {
     pub use super::PatternExtractionAPI;
     pub use crate::infrastructure::learning::pattern_extraction::models::{
-        ArchitecturalPattern, ArchitecturalPatternType, Cardinality, CodeLocation, CodeStylePattern,
-        DomainPattern, DomainPatternType, EntityRelationship, ExtractedPattern, IdentifierType,
-        NamingConvention, NamingPattern, PatternType, RelationshipType, StylePatternType,
+        ArchitecturalPattern, ArchitecturalPatternType, Cardinality, CodeLocation,
+        CodeStylePattern, DomainPattern, DomainPatternType, EntityRelationship, ExtractedPattern,
+        IdentifierType, NamingConvention, NamingPattern, PatternType, RelationshipType,
+        StylePatternType,
     };
     pub use crate::infrastructure::learning::pattern_extraction::pattern_extractor::ExtractionConfig;
-    pub use crate::infrastructure::learning::pattern_extraction::storage::query_operations::{PatternQuery, QueryExecutor};
+    pub use crate::infrastructure::learning::pattern_extraction::storage::query_operations::{
+        PatternQuery, QueryExecutor,
+    };
     pub use crate::infrastructure::learning::pattern_extraction::traits::{
-        ArchitecturalPatternExtractor, CodeParser, CodeStylePatternExtractor, DomainPatternExtractor,
-        FormattingMetrics, MetadataCalculator, NamingPatternExtractor, PatternStorage,
+        ArchitecturalPatternExtractor, CodeParser, CodeStylePatternExtractor,
+        DomainPatternExtractor, FormattingMetrics, MetadataCalculator, NamingPatternExtractor,
+        PatternStorage,
     };
 }
-

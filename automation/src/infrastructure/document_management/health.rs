@@ -47,7 +47,12 @@ pub struct ComponentHealth {
 
 impl ComponentHealth {
     /// Create a new component health check result
-    pub fn new(name: impl Into<String>, status: HealthStatus, response_time_ms: u64, details: impl Into<String>) -> Self {
+    pub fn new(
+        name: impl Into<String>,
+        status: HealthStatus,
+        response_time_ms: u64,
+        details: impl Into<String>,
+    ) -> Self {
         Self {
             name: name.into(),
             status,
@@ -89,7 +94,10 @@ impl SystemHealth {
     pub fn new(components: Vec<ComponentHealth>) -> Self {
         let status = if components.iter().all(|c| c.status == HealthStatus::Healthy) {
             HealthStatus::Healthy
-        } else if components.iter().any(|c| c.status == HealthStatus::Unhealthy) {
+        } else if components
+            .iter()
+            .any(|c| c.status == HealthStatus::Unhealthy)
+        {
             HealthStatus::Unhealthy
         } else {
             HealthStatus::Degraded
@@ -175,7 +183,11 @@ impl std::fmt::Display for AlertSeverity {
 
 impl HealthAlert {
     /// Create a new health alert
-    pub fn new(component: impl Into<String>, severity: AlertSeverity, message: impl Into<String>) -> Self {
+    pub fn new(
+        component: impl Into<String>,
+        severity: AlertSeverity,
+        message: impl Into<String>,
+    ) -> Self {
         Self {
             id: uuid::Uuid::new_v4().to_string(),
             component: component.into(),
@@ -257,7 +269,9 @@ impl HealthAlertHandler for InMemoryHealthAlertHandler {
     }
 
     fn handle_recovery(&self, component: &str) {
-        self.recoveries.write().push((component.to_string(), Utc::now()));
+        self.recoveries
+            .write()
+            .push((component.to_string(), Utc::now()));
     }
 }
 

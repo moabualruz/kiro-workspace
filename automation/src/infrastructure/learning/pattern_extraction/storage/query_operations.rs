@@ -241,10 +241,7 @@ impl QueryExecutor {
     }
 
     /// Get recent patterns
-    pub fn get_recent_patterns(
-        patterns: &[ExtractedPattern],
-        hours: i64,
-    ) -> Vec<ExtractedPattern> {
+    pub fn get_recent_patterns(patterns: &[ExtractedPattern], hours: i64) -> Vec<ExtractedPattern> {
         let now = Utc::now();
         let start = now - chrono::Duration::hours(hours);
         PatternQuery::new()
@@ -252,4 +249,3 @@ impl QueryExecutor {
             .execute(patterns)
     }
 }
-

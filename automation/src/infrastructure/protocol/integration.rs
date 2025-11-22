@@ -4,9 +4,11 @@
 //! comprehensive error handling, logging, and fallback mechanisms.
 
 use crate::infrastructure::protocol::error::ProtocolResult;
-use crate::infrastructure::protocol::logger::InteractionLogger;
-use crate::infrastructure::protocol::llm_health_check::{LLMHealthCheckManager, LLMUnavailabilityHandler};
+use crate::infrastructure::protocol::llm_health_check::{
+    LLMHealthCheckManager, LLMUnavailabilityHandler,
+};
 use crate::infrastructure::protocol::llm_output_validation::LLMOutputValidationErrorHandler;
+use crate::infrastructure::protocol::logger::InteractionLogger;
 use crate::infrastructure::protocol::low_confidence_handler::LowConfidenceHandler;
 use crate::infrastructure::protocol::validation_error::ValidationErrorHandler;
 use std::sync::Arc;
@@ -34,13 +36,10 @@ pub struct ProtocolLLMIntegration {
 
 impl ProtocolLLMIntegration {
     /// Creates a new integration context
-    pub fn new(
-        health_check_manager: Arc<LLMHealthCheckManager>,
-    ) -> Self {
+    pub fn new(health_check_manager: Arc<LLMHealthCheckManager>) -> Self {
         let validation_error_handler = Arc::new(ValidationErrorHandler::default());
-        let unavailability_handler = Arc::new(LLMUnavailabilityHandler::new(
-            health_check_manager.clone(),
-        ));
+        let unavailability_handler =
+            Arc::new(LLMUnavailabilityHandler::new(health_check_manager.clone()));
         let output_validation_handler = Arc::new(LLMOutputValidationErrorHandler::default());
         let low_confidence_handler = Arc::new(LowConfidenceHandler::default());
 
@@ -103,11 +102,7 @@ impl ProtocolLLMIntegration {
     }
 
     /// Handles message validation errors with logging
-    pub fn handle_validation_error(
-        &self,
-        request_id: &str,
-        error_msg: &str,
-    ) -> ProtocolResult<()> {
+    pub fn handle_validation_error(&self, request_id: &str, error_msg: &str) -> ProtocolResult<()> {
         // Log the error
         if let Some(ref logger) = self.logger {
             logger.log_error(request_id, error_msg)?;
@@ -156,11 +151,7 @@ impl ProtocolLLMIntegration {
     }
 
     /// Handles low confidence response with logging and clarification
-    pub fn handle_low_confidence(
-        &self,
-        request_id: &str,
-        confidence: f32,
-    ) -> ProtocolResult<()> {
+    pub fn handle_low_confidence(&self, request_id: &str, confidence: f32) -> ProtocolResult<()> {
         // Log the low confidence
         if let Some(ref logger) = self.logger {
             let warning_msg = format!(
@@ -200,4 +191,3 @@ impl Default for ProtocolLLMIntegration {
         Self::new(health_check_manager)
     }
 }
-

@@ -1,3 +1,4 @@
+use chrono::Utc;
 /// Exception Management CLI Integration Tests
 ///
 /// Tests the CLI commands for exception management:
@@ -8,16 +9,13 @@
 ///
 /// **Feature: standards-exception-management**
 /// **Validates: Requirements F4-5-1.1, F4-5-2.2, F4-5-5.1**
-
 use std::sync::Arc;
-use workspace_tools::standards::exception_management::{
-    ApprovedExceptionRecord, ExceptionDuration, ExceptionRegistry,
-    ExceptionRequest, ExceptionRequestRepository, ExceptionScope, ExceptionStatus,
-    InMemoryExceptionRegistry, InMemoryExceptionRequestRepository,
-    RequestStatus,
-};
 use workspace_tools::standards::enforcement_types::CodeLocation;
-use chrono::Utc;
+use workspace_tools::standards::exception_management::{
+    ApprovedExceptionRecord, ExceptionDuration, ExceptionRegistry, ExceptionRequest,
+    ExceptionRequestRepository, ExceptionScope, ExceptionStatus, InMemoryExceptionRegistry,
+    InMemoryExceptionRequestRepository, RequestStatus,
+};
 
 // ============================================================================
 // Developer CLI Command Tests
@@ -414,13 +412,13 @@ fn test_cli_exception_modification_workflow() {
     request_repo.store(&request).unwrap();
 
     // Admin requests modifications
-    request.status = RequestStatus::ModificationRequested(
-        "Please provide more specific rationale".to_string(),
-    );
+    request.status =
+        RequestStatus::ModificationRequested("Please provide more specific rationale".to_string());
     request_repo.update(&request).unwrap();
 
     // Developer updates request
-    request.rationale = "Legacy code pattern used in database layer for backward compatibility".to_string();
+    request.rationale =
+        "Legacy code pattern used in database layer for backward compatibility".to_string();
     request.status = RequestStatus::Pending;
     request_repo.update(&request).unwrap();
 

@@ -6,7 +6,7 @@
 use crate::infrastructure::governance::compliance_reporting::*;
 use crate::infrastructure::governance::compliance_storage::*;
 use async_trait::async_trait;
-use chrono::{DateTime, Duration, Utc, Datelike};
+use chrono::{DateTime, Datelike, Duration, Utc};
 use std::collections::HashMap;
 
 /// Error type for trend analysis operations
@@ -30,7 +30,9 @@ impl std::fmt::Display for TrendAnalysisError {
             TrendAnalysisError::StorageError(msg) => write!(f, "Storage error: {}", msg),
             TrendAnalysisError::InvalidTimeRange(msg) => write!(f, "Invalid time range: {}", msg),
             TrendAnalysisError::InsufficientData(msg) => write!(f, "Insufficient data: {}", msg),
-            TrendAnalysisError::InvalidGranularity(msg) => write!(f, "Invalid granularity: {}", msg),
+            TrendAnalysisError::InvalidGranularity(msg) => {
+                write!(f, "Invalid granularity: {}", msg)
+            }
             TrendAnalysisError::Internal(msg) => write!(f, "Internal error: {}", msg),
         }
     }
@@ -136,19 +138,19 @@ impl DefaultTrendAnalyzer {
 
         for snapshot in snapshots {
             let bucket_key = match granularity {
-                TimeGranularity::Daily => {
-                    snapshot.timestamp.format("%Y-%m-%d").to_string()
-                }
+                TimeGranularity::Daily => snapshot.timestamp.format("%Y-%m-%d").to_string(),
                 TimeGranularity::Weekly => {
-                    let week_start = snapshot.timestamp - Duration::days(snapshot.timestamp.weekday().num_days_from_monday() as i64);
+                    let week_start = snapshot.timestamp
+                        - Duration::days(snapshot.timestamp.weekday().num_days_from_monday() as i64);
                     week_start.format("%Y-W%V").to_string()
                 }
-                TimeGranularity::Monthly => {
-                    snapshot.timestamp.format("%Y-%m").to_string()
-                }
+                TimeGranularity::Monthly => snapshot.timestamp.format("%Y-%m").to_string(),
             };
 
-            aggregated.entry(bucket_key).or_insert_with(Vec::new).push(snapshot.clone());
+            aggregated
+                .entry(bucket_key)
+                .or_insert_with(Vec::new)
+                .push(snapshot.clone());
         }
 
         // Convert aggregated data to data points
@@ -156,11 +158,24 @@ impl DefaultTrendAnalyzer {
             .into_iter()
             .map(|(_, bucket_snapshots)| {
                 // Calculate average for the bucket
-                let avg_compliance = bucket_snapshots.iter().map(|s| s.compliance_percentage).sum::<f32>() / bucket_snapshots.len() as f32;
-                let avg_violation_count = (bucket_snapshots.iter().map(|s| s.violation_count).sum::<usize>() as f32 / bucket_snapshots.len() as f32) as usize;
+                let avg_compliance = bucket_snapshots
+                    .iter()
+                    .map(|s| s.compliance_percentage)
+                    .sum::<f32>()
+                    / bucket_snapshots.len() as f32;
+                let avg_violation_count = (bucket_snapshots
+                    .iter()
+                    .map(|s| s.violation_count)
+                    .sum::<usize>() as f32
+                    / bucket_snapshots.len() as f32)
+                    as usize;
 
                 // Use the latest timestamp in the bucket
-                let timestamp = bucket_snapshots.iter().max_by_key(|s| s.timestamp).unwrap().timestamp;
+                let timestamp = bucket_snapshots
+                    .iter()
+                    .max_by_key(|s| s.timestamp)
+                    .unwrap()
+                    .timestamp;
 
                 ComplianceDataPoint {
                     timestamp,
@@ -215,15 +230,17 @@ impl TrendAnalyzer for DefaultTrendAnalyzer {
         }
 
         // Retrieve snapshots for the project within the date range
-        let snapshots = self.snapshot_repo
+        let snapshots = self
+            .snapshot_repo
             .get_by_project_and_date_range(project_id, start, end)
             .await
             .map_err(|e| TrendAnalysisError::StorageError(e.to_string()))?;
 
         if snapshots.is_empty() {
-            return Err(TrendAnalysisError::InsufficientData(
-                format!("No snapshots found for project {} in the specified range", project_id),
-            ));
+            return Err(TrendAnalysisError::InsufficientData(format!(
+                "No snapshots found for project {} in the specified range",
+                project_id
+            )));
         }
 
         // Aggregate snapshots by granularity
@@ -271,4 +288,3 @@ impl TrendAnalyzer for DefaultTrendAnalyzer {
             .map_err(|e| TrendAnalysisError::StorageError(e.to_string()))
     }
 }
-

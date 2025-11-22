@@ -492,4 +492,3 @@ impl PhaseHandler for ValidationHandler {
         message_type == "ValidationRequest"
     }
 }
-

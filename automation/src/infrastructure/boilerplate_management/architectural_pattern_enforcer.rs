@@ -3,7 +3,9 @@
 //! This module provides layer definitions, dependency validation between layers,
 //! pattern application to project structure, and pattern documentation generation.
 
-use crate::infrastructure::boilerplate_management::{BoilerplateError, BoilerplateResult, GeneratedProject};
+use crate::infrastructure::boilerplate_management::{
+    BoilerplateError, BoilerplateResult, GeneratedProject,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -240,10 +242,7 @@ impl ArchitecturalPatternEnforcer {
     }
 
     /// Generate pattern documentation
-    pub fn generate_pattern_documentation(
-        &self,
-        pattern_id: &str,
-    ) -> BoilerplateResult<String> {
+    pub fn generate_pattern_documentation(&self, pattern_id: &str) -> BoilerplateResult<String> {
         let pattern = self
             .patterns
             .get(pattern_id)
@@ -322,7 +321,8 @@ pub fn create_layered_pattern() -> ArchitecturalPatternDefinition {
     ArchitecturalPatternDefinition {
         id: "layered".to_string(),
         name: "Layered Architecture".to_string(),
-        description: "A traditional layered architecture with clear separation of concerns".to_string(),
+        description: "A traditional layered architecture with clear separation of concerns"
+            .to_string(),
         layers: vec![
             LayerDefinition {
                 name: "presentation".to_string(),
@@ -438,14 +438,12 @@ pub fn create_hexagonal_pattern() -> ArchitecturalPatternDefinition {
                 required: true,
             },
         ],
-        constraints: vec![
-            DependencyConstraint {
-                from_layer: "core".to_string(),
-                to_layer: "adapters".to_string(),
-                allowed: false,
-                reason: "Core should not depend on adapters".to_string(),
-            },
-        ],
+        constraints: vec![DependencyConstraint {
+            from_layer: "core".to_string(),
+            to_layer: "adapters".to_string(),
+            allowed: false,
+            reason: "Core should not depend on adapters".to_string(),
+        }],
         best_practices: vec![
             "Define clear ports for external dependencies".to_string(),
             "Implement multiple adapters for flexibility".to_string(),
@@ -457,4 +455,3 @@ pub fn create_hexagonal_pattern() -> ArchitecturalPatternDefinition {
         ],
     }
 }
-

@@ -80,13 +80,25 @@ pub trait StandardsAuditor: Send + Sync {
     fn log_enforcement(&mut self, entry: AuditLogEntry) -> AuditorResult<()>;
 
     /// Query audit logs by standard ID
-    fn query_by_standard(&self, standard_id: &str, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>>;
+    fn query_by_standard(
+        &self,
+        standard_id: &str,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>>;
 
     /// Query audit logs by severity
-    fn query_by_severity(&self, severity: ViolationSeverity, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>>;
+    fn query_by_severity(
+        &self,
+        severity: ViolationSeverity,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>>;
 
     /// Query audit logs by project
-    fn query_by_project(&self, project_id: &str, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>>;
+    fn query_by_project(
+        &self,
+        project_id: &str,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>>;
 
     /// Get all audit logs within a date range
     fn query_by_date_range(&self, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>>;
@@ -95,7 +107,8 @@ pub trait StandardsAuditor: Send + Sync {
     fn get_compliance_metrics(&self, range: &DateRange) -> AuditorResult<ComplianceMetrics>;
 
     /// Get all audit logs
-    fn get_all_entries(&self) -> AuditorResult<Vec<AuditLogEntry>>;    fn clear(&mut self) -> AuditorResult<()>;
+    fn get_all_entries(&self) -> AuditorResult<Vec<AuditLogEntry>>;
+    fn clear(&mut self) -> AuditorResult<()>;
 }
 
 /// In-memory implementation of StandardsAuditor
@@ -128,7 +141,11 @@ impl StandardsAuditor for InMemoryAuditor {
         Ok(())
     }
 
-    fn query_by_standard(&self, standard_id: &str, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>> {
+    fn query_by_standard(
+        &self,
+        standard_id: &str,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>> {
         let results: Vec<_> = self
             .entries
             .iter()
@@ -138,20 +155,27 @@ impl StandardsAuditor for InMemoryAuditor {
         Ok(results)
     }
 
-    fn query_by_severity(&self, severity: ViolationSeverity, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>> {
+    fn query_by_severity(
+        &self,
+        severity: ViolationSeverity,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>> {
         let results: Vec<_> = self
             .entries
             .iter()
             .filter(|e| {
-                range.contains(e.timestamp)
-                    && e.violations.iter().any(|v| v.severity == severity)
+                range.contains(e.timestamp) && e.violations.iter().any(|v| v.severity == severity)
             })
             .cloned()
             .collect();
         Ok(results)
     }
 
-    fn query_by_project(&self, project_id: &str, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>> {
+    fn query_by_project(
+        &self,
+        project_id: &str,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>> {
         let results: Vec<_> = self
             .entries
             .iter()
@@ -218,7 +242,8 @@ impl StandardsAuditor for InMemoryAuditor {
         // Calculate compliance percentage
         if metrics.total_enforcements > 0 {
             let compliant = metrics.total_enforcements - metrics.blocked_generations;
-            metrics.compliance_percentage = (compliant as f64 / metrics.total_enforcements as f64) * 100.0;
+            metrics.compliance_percentage =
+                (compliant as f64 / metrics.total_enforcements as f64) * 100.0;
         }
 
         Ok(metrics)
@@ -275,8 +300,9 @@ pub struct FileBasedAuditor {
 impl FileBasedAuditor {
     pub fn new(log_directory: PathBuf, retention_days: i64) -> AuditorResult<Self> {
         // Create log directory if it doesn't exist
-        fs::create_dir_all(&log_directory)
-            .map_err(|e| AuditorError::StorageError(format!("Failed to create log directory: {}", e)))?;
+        fs::create_dir_all(&log_directory).map_err(|e| {
+            AuditorError::StorageError(format!("Failed to create log directory: {}", e))
+        })?;
 
         let mut auditor = Self {
             log_directory,
@@ -301,16 +327,18 @@ impl FileBasedAuditor {
             return Ok(());
         }
 
-        for entry in fs::read_dir(&self.log_directory)
-            .map_err(|e| AuditorError::RetrievalError(format!("Failed to read log directory: {}", e)))?
-        {
-            let entry = entry
-                .map_err(|e| AuditorError::RetrievalError(format!("Failed to read directory entry: {}", e)))?;
+        for entry in fs::read_dir(&self.log_directory).map_err(|e| {
+            AuditorError::RetrievalError(format!("Failed to read log directory: {}", e))
+        })? {
+            let entry = entry.map_err(|e| {
+                AuditorError::RetrievalError(format!("Failed to read directory entry: {}", e))
+            })?;
             let path = entry.path();
 
             if path.extension().map_or(false, |ext| ext == "json") {
-                let content = fs::read_to_string(&path)
-                    .map_err(|e| AuditorError::RetrievalError(format!("Failed to read log file: {}", e)))?;
+                let content = fs::read_to_string(&path).map_err(|e| {
+                    AuditorError::RetrievalError(format!("Failed to read log file: {}", e))
+                })?;
 
                 match serde_json::from_str::<AuditLogEntry>(&content) {
                     Ok(log_entry) => self.entries.push(log_entry),
@@ -349,24 +377,28 @@ impl FileBasedAuditor {
             return Ok(());
         }
 
-        for entry in fs::read_dir(&self.log_directory)
-            .map_err(|e| AuditorError::StorageError(format!("Failed to read log directory: {}", e)))?
-        {
-            let entry = entry
-                .map_err(|e| AuditorError::StorageError(format!("Failed to read directory entry: {}", e)))?;
+        for entry in fs::read_dir(&self.log_directory).map_err(|e| {
+            AuditorError::StorageError(format!("Failed to read log directory: {}", e))
+        })? {
+            let entry = entry.map_err(|e| {
+                AuditorError::StorageError(format!("Failed to read directory entry: {}", e))
+            })?;
             let path = entry.path();
 
             if path.extension().map_or(false, |ext| ext == "json") {
-                let metadata = fs::metadata(&path)
-                    .map_err(|e| AuditorError::StorageError(format!("Failed to get file metadata: {}", e)))?;
+                let metadata = fs::metadata(&path).map_err(|e| {
+                    AuditorError::StorageError(format!("Failed to get file metadata: {}", e))
+                })?;
 
-                let modified = metadata
-                    .modified()
-                    .map_err(|e| AuditorError::StorageError(format!("Failed to get modification time: {}", e)))?;
+                let modified = metadata.modified().map_err(|e| {
+                    AuditorError::StorageError(format!("Failed to get modification time: {}", e))
+                })?;
 
                 let duration = std::time::SystemTime::now()
                     .duration_since(modified)
-                    .map_err(|e| AuditorError::StorageError(format!("Failed to calculate duration: {}", e)))?;
+                    .map_err(|e| {
+                        AuditorError::StorageError(format!("Failed to calculate duration: {}", e))
+                    })?;
 
                 let days_old = duration.as_secs() / (24 * 3600);
 
@@ -400,7 +432,11 @@ impl StandardsAuditor for FileBasedAuditor {
         Ok(())
     }
 
-    fn query_by_standard(&self, standard_id: &str, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>> {
+    fn query_by_standard(
+        &self,
+        standard_id: &str,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>> {
         let results: Vec<_> = self
             .entries
             .iter()
@@ -410,20 +446,27 @@ impl StandardsAuditor for FileBasedAuditor {
         Ok(results)
     }
 
-    fn query_by_severity(&self, severity: ViolationSeverity, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>> {
+    fn query_by_severity(
+        &self,
+        severity: ViolationSeverity,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>> {
         let results: Vec<_> = self
             .entries
             .iter()
             .filter(|e| {
-                range.contains(e.timestamp)
-                    && e.violations.iter().any(|v| v.severity == severity)
+                range.contains(e.timestamp) && e.violations.iter().any(|v| v.severity == severity)
             })
             .cloned()
             .collect();
         Ok(results)
     }
 
-    fn query_by_project(&self, project_id: &str, range: &DateRange) -> AuditorResult<Vec<AuditLogEntry>> {
+    fn query_by_project(
+        &self,
+        project_id: &str,
+        range: &DateRange,
+    ) -> AuditorResult<Vec<AuditLogEntry>> {
         let results: Vec<_> = self
             .entries
             .iter()
@@ -490,7 +533,8 @@ impl StandardsAuditor for FileBasedAuditor {
         // Calculate compliance percentage
         if metrics.total_enforcements > 0 {
             let compliant = metrics.total_enforcements - metrics.blocked_generations;
-            metrics.compliance_percentage = (compliant as f64 / metrics.total_enforcements as f64) * 100.0;
+            metrics.compliance_percentage =
+                (compliant as f64 / metrics.total_enforcements as f64) * 100.0;
         }
 
         Ok(metrics)
@@ -518,4 +562,3 @@ impl StandardsAuditor for FileBasedAuditor {
         Ok(())
     }
 }
-

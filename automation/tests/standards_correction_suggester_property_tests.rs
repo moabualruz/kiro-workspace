@@ -1,16 +1,11 @@
 use proptest::prelude::*;
 use workspace_tools::standards::correction_suggester::CorrectionSuggester;
-use workspace_tools::standards::validation_models::Violation;
 use workspace_tools::standards::enforcement_types::{CodeLocation, ViolationSeverity};
+use workspace_tools::standards::validation_models::Violation;
 
 // Helper function to create a test violation
 fn create_violation(rule_id: &str, code_snippet: &str) -> Violation {
-    let location = CodeLocation::new(
-        "test.rs".to_string(),
-        1,
-        1,
-        code_snippet.to_string(),
-    );
+    let location = CodeLocation::new("test.rs".to_string(), 1, 1, code_snippet.to_string());
 
     Violation::new(
         rule_id.to_string(),

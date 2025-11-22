@@ -35,4 +35,3 @@ pub trait MetadataStore: Send + Sync {
     /// Restore metadata from a backup
     fn restore(&mut self, project_id: &str, backup: &[u8]) -> MetadataResult<()>;
 }
-

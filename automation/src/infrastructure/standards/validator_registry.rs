@@ -1,6 +1,6 @@
+use crate::infrastructure::standards::enforcement_types::{CodeLocation, ViolationSeverity};
 use crate::infrastructure::standards::validation_config_manager::StandardRule;
 use crate::infrastructure::standards::validation_models::{CorrectionSuggestion, Violation};
-use crate::infrastructure::standards::enforcement_types::{CodeLocation, ViolationSeverity};
 use anyhow::{anyhow, Result};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
@@ -8,12 +8,7 @@ use std::sync::{Arc, RwLock};
 /// Trait for code validators that check code against specific standards
 pub trait CodeValidator: Send + Sync {
     /// Validate code against a specific rule
-    fn validate(
-        &self,
-        code: &str,
-        rule: &StandardRule,
-        file_path: &str,
-    ) -> Result<Vec<Violation>>;
+    fn validate(&self, code: &str, rule: &StandardRule, file_path: &str) -> Result<Vec<Violation>>;
 
     /// Check if this validator supports the given language
     fn supports_language(&self, language: &str) -> bool;
@@ -154,7 +149,14 @@ impl ValidatorUtils {
         message: String,
         code_snippet: String,
     ) -> Violation {
-        Violation::new(rule_id, rule_name, severity, location, message, code_snippet)
+        Violation::new(
+            rule_id,
+            rule_name,
+            severity,
+            location,
+            message,
+            code_snippet,
+        )
     }
 
     /// Create a deterministic correction suggestion
@@ -167,7 +169,10 @@ impl ValidatorUtils {
     }
 
     /// Create a guidance-only correction suggestion
-    pub fn create_guidance_suggestion(description: String, guidance: String) -> CorrectionSuggestion {
+    pub fn create_guidance_suggestion(
+        description: String,
+        guidance: String,
+    ) -> CorrectionSuggestion {
         CorrectionSuggestion::guidance_only(description, guidance)
     }
 
@@ -189,8 +194,7 @@ pub struct PatternMatcher;
 impl PatternMatcher {
     /// Compile a regex pattern with error handling
     pub fn compile_pattern(pattern: &str) -> Result<regex::Regex> {
-        regex::Regex::new(pattern)
-            .map_err(|e| anyhow!("Failed to compile regex pattern: {}", e))
+        regex::Regex::new(pattern).map_err(|e| anyhow!("Failed to compile regex pattern: {}", e))
     }
 
     /// Check if a string matches a pattern
@@ -237,7 +241,10 @@ impl AstParser {
 
         // Pattern to match identifiers: let/const/var/function/class followed by identifier
         let patterns = vec![
-            (r"(?:let|const|var)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "variable"),
+            (
+                r"(?:let|const|var)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)",
+                "variable",
+            ),
             (r"function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "function"),
             (r"class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "class"),
             (r"interface\s+([a-zA-Z_$][a-zA-Z0-9_$]*)", "interface"),
@@ -264,8 +271,8 @@ impl AstParser {
     /// Extract function declarations from code
     pub fn extract_functions(code: &str) -> Vec<(String, usize)> {
         let mut functions = Vec::new();
-        let pattern = regex::Regex::new(r"(?:async\s+)?function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")
-            .unwrap();
+        let pattern =
+            regex::Regex::new(r"(?:async\s+)?function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)").unwrap();
 
         for cap in pattern.captures_iter(code) {
             if let Some(name_match) = cap.get(1) {
@@ -313,4 +320,3 @@ impl AstParser {
         complexity
     }
 }
-

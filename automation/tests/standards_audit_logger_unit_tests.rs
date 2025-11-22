@@ -6,11 +6,11 @@
 //! - Correlation ID tracking
 //! - Statistics calculation
 
+use chrono::{Duration, Utc};
 use workspace_tools::standards::{
     AuditFilters, AuditLogger, AuditStatistics, CodeLocation, EnforcementAuditEvent,
     InMemoryAuditLogger, StandardViolation, ValidationAuditEvent, ViolationSeverity,
 };
-use chrono::{Duration, Utc};
 
 // ============================================================================
 // Helper Functions
@@ -22,12 +22,7 @@ fn create_test_violation(severity: ViolationSeverity) -> StandardViolation {
         "Test Standard".to_string(),
         "test-rule".to_string(),
         severity,
-        CodeLocation::new(
-            "src/main.rs".to_string(),
-            42,
-            10,
-            "let x = 5;".to_string(),
-        ),
+        CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string()),
         "Test violation".to_string(),
         "let myVar = 5;".to_string(),
     )

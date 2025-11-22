@@ -1,6 +1,6 @@
 //! Document Archival System
 
-use crate::infrastructure::document_management::{DocumentMetadata, DocumentResult, DocumentError};
+use crate::infrastructure::document_management::{DocumentError, DocumentMetadata, DocumentResult};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use uuid::Uuid;
@@ -102,13 +102,19 @@ impl ArchivedDocument {
     /// Validate archived document
     pub fn validate(&self) -> DocumentResult<()> {
         if self.archive_id.is_empty() {
-            return Err(DocumentError::validation_error("Archive ID cannot be empty"));
+            return Err(DocumentError::validation_error(
+                "Archive ID cannot be empty",
+            ));
         }
         if self.archive_location.is_empty() {
-            return Err(DocumentError::validation_error("Archive location cannot be empty"));
+            return Err(DocumentError::validation_error(
+                "Archive location cannot be empty",
+            ));
         }
         if self.retention_days == 0 {
-            return Err(DocumentError::validation_error("Retention days must be > 0"));
+            return Err(DocumentError::validation_error(
+                "Retention days must be > 0",
+            ));
         }
         self.original_metadata.validate()?;
         Ok(())
@@ -162,7 +168,9 @@ impl ArchivalPolicy {
             ));
         }
         if self.retention_days == 0 {
-            return Err(DocumentError::validation_error("Retention days must be > 0"));
+            return Err(DocumentError::validation_error(
+                "Retention days must be > 0",
+            ));
         }
         Ok(())
     }
@@ -187,10 +195,7 @@ pub struct ArchivalSchedule {
 
 impl ArchivalSchedule {
     /// Create new archival schedule
-    pub fn new(
-        project_id: impl Into<String>,
-        cron_expression: impl Into<String>,
-    ) -> Self {
+    pub fn new(project_id: impl Into<String>, cron_expression: impl Into<String>) -> Self {
         let now = chrono::Utc::now().to_rfc3339();
         ArchivalSchedule {
             schedule_id: Uuid::new_v4().to_string(),
@@ -405,10 +410,9 @@ impl DocumentArchivalManager for DefaultDocumentArchivalManager {
 
     async fn get_archival_schedule(&self, project_id: &str) -> DocumentResult<ArchivalSchedule> {
         let store = self.schedule_store.lock().await;
-        store
-            .get(project_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::not_found(format!("Schedule for {} not found", project_id)))
+        store.get(project_id).cloned().ok_or_else(|| {
+            DocumentError::not_found(format!("Schedule for {} not found", project_id))
+        })
     }
 
     async fn should_archive_document(
@@ -429,9 +433,9 @@ impl DocumentArchivalManager for DefaultDocumentArchivalManager {
             .map_err(|_| DocumentError::validation_error("Invalid timestamp format"))?;
 
         let now = chrono::Utc::now();
-        let days_since_access = (now.signed_duration_since(last_accessed_time.with_timezone(&chrono::Utc))).num_days();
+        let days_since_access =
+            (now.signed_duration_since(last_accessed_time.with_timezone(&chrono::Utc))).num_days();
 
         Ok(days_since_access > policy.inactivity_threshold_days as i64)
     }
 }
-

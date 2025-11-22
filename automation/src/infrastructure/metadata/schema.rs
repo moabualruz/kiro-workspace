@@ -92,9 +92,11 @@ impl LearningConfig {
     /// Validate learning configuration
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.boundaries.is_empty() && self.enabled {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Learning boundaries cannot be empty when learning is enabled",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Learning boundaries cannot be empty when learning is enabled",
+                ),
+            );
         }
         Ok(())
     }
@@ -131,15 +133,19 @@ impl LicensingConfig {
     /// Validate licensing configuration
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.default_license.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Default license cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Default license cannot be empty",
+                ),
+            );
         }
 
         if self.enforce_compatibility && self.allowed_licenses.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Allowed licenses cannot be empty when enforcement is enabled",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Allowed licenses cannot be empty when enforcement is enabled",
+                ),
+            );
         }
 
         Ok(())
@@ -180,15 +186,19 @@ impl NamespaceConfig {
     /// Validate namespace configuration
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.root.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Namespace root cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Namespace root cannot be empty",
+                ),
+            );
         }
 
         if self.strategy.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Namespace strategy cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Namespace strategy cannot be empty",
+                ),
+            );
         }
 
         Ok(())
@@ -229,28 +239,34 @@ impl IpBoundaryConfig {
 
         for project in &self.private_projects {
             if !all_projects.insert(project) {
-                return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                    "Project {} appears in multiple categories",
-                    project
-                )));
+                return Err(
+                    crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                        "Project {} appears in multiple categories",
+                        project
+                    )),
+                );
             }
         }
 
         for project in &self.commercial_projects {
             if !all_projects.insert(project) {
-                return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                    "Project {} appears in multiple categories",
-                    project
-                )));
+                return Err(
+                    crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                        "Project {} appears in multiple categories",
+                        project
+                    )),
+                );
             }
         }
 
         for project in &self.open_source_projects {
             if !all_projects.insert(project) {
-                return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                    "Project {} appears in multiple categories",
-                    project
-                )));
+                return Err(
+                    crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                        "Project {} appears in multiple categories",
+                        project
+                    )),
+                );
             }
         }
 
@@ -323,9 +339,11 @@ impl ProjectMetadataSchema {
     /// Validate project metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Project name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Project name cannot be empty",
+                ),
+            );
         }
 
         // Validate entities
@@ -372,9 +390,11 @@ impl EntityMetadata {
     /// Validate entity metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Entity name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Entity name cannot be empty",
+                ),
+            );
         }
 
         for field in &self.fields {
@@ -405,15 +425,19 @@ impl FieldMetadata {
     /// Validate field metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Field name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Field name cannot be empty",
+                ),
+            );
         }
 
         if self.field_type.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Field type cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Field type cannot be empty",
+                ),
+            );
         }
 
         Ok(())
@@ -437,15 +461,19 @@ impl RelationshipMetadata {
     /// Validate relationship metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Relationship name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Relationship name cannot be empty",
+                ),
+            );
         }
 
         if self.target_entity.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Target entity cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Target entity cannot be empty",
+                ),
+            );
         }
 
         Ok(())
@@ -472,9 +500,11 @@ impl EventMetadata {
     /// Validate event metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Event name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Event name cannot be empty",
+                ),
+            );
         }
 
         Ok(())
@@ -504,15 +534,19 @@ impl ApiMetadata {
     /// Validate API metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "API name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "API name cannot be empty",
+                ),
+            );
         }
 
         if self.api_type.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "API type cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "API type cannot be empty",
+                ),
+            );
         }
 
         Ok(())
@@ -542,18 +576,21 @@ impl IntegrationMetadata {
     /// Validate integration metadata
     pub fn validate(&self) -> crate::infrastructure::metadata::MetadataResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Integration name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Integration name cannot be empty",
+                ),
+            );
         }
 
         if self.integration_type.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(
-                "Integration type cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(
+                    "Integration type cannot be empty",
+                ),
+            );
         }
 
         Ok(())
     }
 }
-

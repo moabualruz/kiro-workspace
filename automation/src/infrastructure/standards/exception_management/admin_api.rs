@@ -7,9 +7,9 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::infrastructure::standards::exception_management::ExceptionApprovalWorkflow;
-use crate::infrastructure::standards::exception_management::repository::ExceptionRequestRepository;
 use crate::infrastructure::standards::exception_management::registry::ExceptionRegistry;
+use crate::infrastructure::standards::exception_management::repository::ExceptionRequestRepository;
+use crate::infrastructure::standards::exception_management::ExceptionApprovalWorkflow;
 
 use super::api::{ApprovedExceptionResponseDto, ErrorResponse, ExceptionManagementState};
 
@@ -118,16 +118,14 @@ pub async fn reject_exception(
         .approval_workflow
         .reject_exception(&request_id, &dto.approver_id, dto.reason)
     {
-        Ok(_) => {
-            Ok((
-                StatusCode::OK,
-                Json(serde_json::json!({
-                    "status": "rejected",
-                    "request_id": request_id,
-                    "reason": reason
-                })),
-            ))
-        }
+        Ok(_) => Ok((
+            StatusCode::OK,
+            Json(serde_json::json!({
+                "status": "rejected",
+                "request_id": request_id,
+                "reason": reason
+            })),
+        )),
         Err(e) => Err((
             StatusCode::BAD_REQUEST,
             Json(ErrorResponse {
@@ -149,16 +147,14 @@ pub async fn request_modifications(
         .approval_workflow
         .request_modifications(&request_id, &dto.approver_id, dto.feedback)
     {
-        Ok(_) => {
-            Ok((
-                StatusCode::OK,
-                Json(serde_json::json!({
-                    "status": "modification_requested",
-                    "request_id": request_id,
-                    "feedback": feedback
-                })),
-            ))
-        }
+        Ok(_) => Ok((
+            StatusCode::OK,
+            Json(serde_json::json!({
+                "status": "modification_requested",
+                "request_id": request_id,
+                "feedback": feedback
+            })),
+        )),
         Err(e) => Err((
             StatusCode::BAD_REQUEST,
             Json(ErrorResponse {
@@ -209,4 +205,3 @@ pub fn create_admin_router() -> Router<Arc<ExceptionManagementState>> {
         .route("/reject/:request_id", post(reject_exception))
         .route("/modify/:request_id", post(request_modifications))
 }
-

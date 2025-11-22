@@ -4,7 +4,9 @@
 //! Guides developers through glossary extraction, entity discovery, and event discovery.
 
 use super::domain_discovery::*;
-use crate::infrastructure::workflow::message_protocol::{AIPayload, MessageMetadata, MessageType, ProtocolMessage};
+use crate::infrastructure::workflow::message_protocol::{
+    AIPayload, MessageMetadata, MessageType, ProtocolMessage,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -280,5 +282,3 @@ impl DomainDiscoverySessionHandler {
         }
     }
 }
-
-

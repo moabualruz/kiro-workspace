@@ -1,3 +1,4 @@
+use std::sync::Arc;
 /// Property-Based Tests for CLI Error Handler
 ///
 /// Tests the Error Message Completeness and Missing Required Options Reporting properties:
@@ -14,12 +15,9 @@
 /// **Feature: complete-cli-commands, Property 4: Error Message Completeness**
 /// **Feature: complete-cli-commands, Property 5: Missing Required Options Reporting**
 /// **Validates: Requirements REQ-F6-1-3.1, REQ-F6-1-3.2, REQ-F6-1-3.3**
-
 use workspace_tools::cli::{
-    CommandMetadata, CommandRegistry, CliErrorType, ErrorFormatter, OptionMetadata,
-    OptionValueType,
+    CliErrorType, CommandMetadata, CommandRegistry, ErrorFormatter, OptionMetadata, OptionValueType,
 };
-use std::sync::Arc;
 
 /// Property 4: Error Message Completeness - Invalid Argument
 ///
@@ -230,7 +228,11 @@ fn property_missing_required_options_multiple() {
     let formatter = ErrorFormatter::new(registry);
 
     let error = CliErrorType::MissingRequired {
-        options: vec!["--target".to_string(), "--output".to_string(), "--mode".to_string()],
+        options: vec![
+            "--target".to_string(),
+            "--output".to_string(),
+            "--mode".to_string(),
+        ],
     };
 
     let output = formatter.format_error(error, Some("build"));

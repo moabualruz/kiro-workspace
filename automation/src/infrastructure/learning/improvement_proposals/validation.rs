@@ -92,8 +92,12 @@ impl ApprovalRecordValidator {
         }
 
         // Validate rejection reason if rejected
-        if record.decision == crate::infrastructure::learning::improvement_proposals::ApprovalDecision::Rejected {
-            if record.rejection_reason.is_none() || record.rejection_reason.as_ref().unwrap().is_empty() {
+        if record.decision
+            == crate::infrastructure::learning::improvement_proposals::ApprovalDecision::Rejected
+        {
+            if record.rejection_reason.is_none()
+                || record.rejection_reason.as_ref().unwrap().is_empty()
+            {
                 return Err(ImprovementProposalError::validation_error(
                     "Rejection reason is required when rejecting a proposal",
                 ));
@@ -154,14 +158,18 @@ pub struct StatusConsistencyValidator;
 
 impl StatusConsistencyValidator {
     /// Validate that a proposal's status is consistent
-    pub fn validate_status_consistency(proposal: &ImprovementProposal) -> ImprovementProposalResult<()> {
+    pub fn validate_status_consistency(
+        proposal: &ImprovementProposal,
+    ) -> ImprovementProposalResult<()> {
         // All proposals must have a valid status
         match proposal.status {
             crate::infrastructure::learning::improvement_proposals::ProposalStatus::Pending
             | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Approved
             | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Rejected
             | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Applied
-            | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Failed => Ok(()),
+            | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Failed => {
+                Ok(())
+            }
         }
     }
 
@@ -187,7 +195,9 @@ impl StatusConsistencyValidator {
         audit_entries: &[AuditLogEntry],
     ) -> ImprovementProposalResult<()> {
         // If proposal is rejected, there should be a rejection record
-        if proposal.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Rejected {
+        if proposal.status
+            == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Rejected
+        {
             let has_rejection = approval_records.iter().any(|r| {
                 r.proposal_id == proposal.id
                     && r.decision == crate::infrastructure::learning::improvement_proposals::ApprovalDecision::Rejected
@@ -201,9 +211,12 @@ impl StatusConsistencyValidator {
         }
 
         // If proposal is approved, there should be an approval record
-        if proposal.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Approved
-            || proposal.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Applied
-            || proposal.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Failed
+        if proposal.status
+            == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Approved
+            || proposal.status
+                == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Applied
+            || proposal.status
+                == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Failed
         {
             let has_approval = approval_records.iter().any(|r| {
                 r.proposal_id == proposal.id
@@ -218,7 +231,9 @@ impl StatusConsistencyValidator {
         }
 
         // If proposal is applied, there should be an application audit entry
-        if proposal.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Applied {
+        if proposal.status
+            == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Applied
+        {
             let has_application = audit_entries.iter().any(|e| {
                 e.proposal_id == proposal.id
                     && e.event_type == crate::infrastructure::learning::improvement_proposals::AuditEventType::ImprovementApplied
@@ -234,5 +249,3 @@ impl StatusConsistencyValidator {
         Ok(())
     }
 }
-
-

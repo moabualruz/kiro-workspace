@@ -5,7 +5,9 @@
 
 use crate::infrastructure::metadata::audit_trail::{AuditEntry, AuditTrail};
 use crate::infrastructure::metadata::error::{MetadataError, MetadataResult};
-use crate::infrastructure::metadata::sync::{Conflict, ConflictDetector, ConflictResolver, Resolution};
+use crate::infrastructure::metadata::sync::{
+    Conflict, ConflictDetector, ConflictResolver, Resolution,
+};
 use crate::infrastructure::metadata::versioning::VersionedMetadata;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -330,4 +332,3 @@ impl ConcurrentUpdateHandler {
         });
     }
 }
-

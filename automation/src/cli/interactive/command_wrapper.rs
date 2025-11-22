@@ -3,8 +3,10 @@
 //! Wraps existing CLI commands to provide interactive mode support.
 //! Enables both interactive and non-interactive execution of commands.
 
-use super::orchestrator::{InteractiveWorkflowDefinition, InteractiveWorkflowOrchestrator, WorkflowStep};
 use super::models::InputPrompt;
+use super::orchestrator::{
+    InteractiveWorkflowDefinition, InteractiveWorkflowOrchestrator, WorkflowStep,
+};
 use std::collections::HashMap;
 
 /// Represents a command that can be executed interactively
@@ -106,7 +108,11 @@ impl InteractiveCommandWrapper {
             .ok_or(format!("Command '{}' not found", command_name))?;
 
         if !command.supports_interactive {
-            return Err(format!("Command '{}' does not support interactive mode", command_name).into());
+            return Err(format!(
+                "Command '{}' does not support interactive mode",
+                command_name
+            )
+            .into());
         }
 
         // Create workflow definition from command

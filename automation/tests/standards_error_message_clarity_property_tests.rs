@@ -1,7 +1,8 @@
 use proptest::prelude::*;
 use workspace_tools::standards::{
-    CodeLocation, DefaultMultiViolationReporter, DefaultRemediationEngine, DefaultViolationFormatter,
-    MultiViolationReporter, RemediationEngine, StandardViolation, ViolationFormatter, ViolationSeverity,
+    CodeLocation, DefaultMultiViolationReporter, DefaultRemediationEngine,
+    DefaultViolationFormatter, MultiViolationReporter, RemediationEngine, StandardViolation,
+    ViolationFormatter, ViolationSeverity,
 };
 
 // Strategy for generating valid file paths

@@ -92,9 +92,11 @@ impl Transaction {
     /// Add an operation to the transaction
     pub fn add_operation(&mut self, operation: MetadataOperation) -> MetadataResult<()> {
         if self.state != TransactionState::Active {
-            return Err(crate::infrastructure::metadata::error::MetadataError::transaction_failed(
-                "Cannot add operation to non-active transaction",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::transaction_failed(
+                    "Cannot add operation to non-active transaction",
+                ),
+            );
         }
         self.operations.push(operation);
         Ok(())
@@ -103,9 +105,11 @@ impl Transaction {
     /// Mark transaction as committed
     pub fn commit(&mut self) -> MetadataResult<()> {
         if self.state != TransactionState::Active {
-            return Err(crate::infrastructure::metadata::error::MetadataError::transaction_failed(
-                "Cannot commit non-active transaction",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::transaction_failed(
+                    "Cannot commit non-active transaction",
+                ),
+            );
         }
         self.state = TransactionState::Committed;
         self.ended_at = Some(Utc::now());
@@ -115,9 +119,11 @@ impl Transaction {
     /// Mark transaction as rolled back
     pub fn rollback(&mut self) -> MetadataResult<()> {
         if self.state != TransactionState::Active {
-            return Err(crate::infrastructure::metadata::error::MetadataError::transaction_failed(
-                "Cannot rollback non-active transaction",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::transaction_failed(
+                    "Cannot rollback non-active transaction",
+                ),
+            );
         }
         self.state = TransactionState::RolledBack;
         self.ended_at = Some(Utc::now());
@@ -173,9 +179,11 @@ impl TransactionLog {
     /// Record a transaction in the log
     pub fn record(&mut self, transaction: Transaction) -> MetadataResult<()> {
         if !transaction.is_complete() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::transaction_failed(
-                "Cannot record incomplete transaction",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::transaction_failed(
+                    "Cannot record incomplete transaction",
+                ),
+            );
         }
         self.transactions.push(transaction);
         Ok(())
@@ -261,7 +269,8 @@ impl VersionTracker {
     /// Reset version for a project
     pub fn reset_version(&mut self, project_id: &str) {
         self.versions.remove(project_id);
-    }    pub fn clear(&mut self) {
+    }
+    pub fn clear(&mut self) {
         self.versions.clear();
     }
 }
@@ -271,5 +280,3 @@ impl Default for VersionTracker {
         Self::new()
     }
 }
-
-

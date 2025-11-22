@@ -326,4 +326,3 @@ impl MetricsSummary {
         report
     }
 }
-

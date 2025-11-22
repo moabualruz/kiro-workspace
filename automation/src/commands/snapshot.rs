@@ -55,10 +55,7 @@ pub fn accept(pattern: Option<String>) -> Result<()> {
     header("Snapshot Approval");
 
     if let Some(ref p) = pattern {
-        warning(&format!(
-            "Approving snapshots matching pattern: {}",
-            p
-        ));
+        warning(&format!("Approving snapshots matching pattern: {}", p));
     } else {
         warning("Approving ALL pending snapshots");
     }
@@ -103,10 +100,7 @@ pub fn reject(pattern: Option<String>) -> Result<()> {
     header("Snapshot Rejection");
 
     if let Some(ref p) = pattern {
-        warning(&format!(
-            "Rejecting snapshots matching pattern: {}",
-            p
-        ));
+        warning(&format!("Rejecting snapshots matching pattern: {}", p));
     } else {
         warning("Rejecting ALL pending snapshots");
     }

@@ -66,7 +66,9 @@ impl WorkflowRegistry {
 
     /// Create project creation workflow
     fn create_project_workflow(&self) -> InteractiveCommand {
-        use crate::cli::interactive::models::{Constraints, InputType, ValidationRules, InputPrompt};
+        use crate::cli::interactive::models::{
+            Constraints, InputPrompt, InputType, ValidationRules,
+        };
 
         let mut cmd = InteractiveCommand::new(
             "project-create".to_string(),
@@ -159,7 +161,9 @@ impl WorkflowRegistry {
 
     /// Create entity creation workflow
     fn create_entity_workflow(&self) -> InteractiveCommand {
-        use crate::cli::interactive::models::{Constraints, InputType, ValidationRules, InputPrompt};
+        use crate::cli::interactive::models::{
+            Constraints, InputPrompt, InputType, ValidationRules,
+        };
 
         let mut cmd = InteractiveCommand::new(
             "entity-create".to_string(),
@@ -225,7 +229,9 @@ impl WorkflowRegistry {
 
     /// Create code generation workflow
     fn create_generate_workflow(&self) -> InteractiveCommand {
-        use crate::cli::interactive::models::{Constraints, InputType, ValidationRules, InputPrompt};
+        use crate::cli::interactive::models::{
+            Constraints, InputPrompt, InputType, ValidationRules,
+        };
 
         let mut cmd = InteractiveCommand::new(
             "generate-code".to_string(),
@@ -293,7 +299,9 @@ impl WorkflowRegistry {
 
     /// Create specification workflow
     fn create_spec_workflow(&self) -> InteractiveCommand {
-        use crate::cli::interactive::models::{Constraints, InputType, ValidationRules, InputPrompt};
+        use crate::cli::interactive::models::{
+            Constraints, InputPrompt, InputType, ValidationRules,
+        };
 
         let mut cmd = InteractiveCommand::new(
             "spec-create".to_string(),

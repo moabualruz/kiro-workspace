@@ -14,62 +14,32 @@ pub enum ComplianceError {
         details: Option<String>,
     },
     /// Trend analysis failed
-    TrendAnalysisFailed {
-        project_id: String,
-        reason: String,
-    },
+    TrendAnalysisFailed { project_id: String, reason: String },
     /// Project ranking failed
-    ProjectRankingFailed {
-        reason: String,
-    },
+    ProjectRankingFailed { reason: String },
     /// Export failed
-    ExportFailed {
-        format: String,
-        reason: String,
-    },
+    ExportFailed { format: String, reason: String },
     /// Audit logging failed
-    AuditLoggingFailed {
-        reason: String,
-    },
+    AuditLoggingFailed { reason: String },
     /// Storage operation failed
-    StorageError {
-        operation: String,
-        reason: String,
-    },
+    StorageError { operation: String, reason: String },
     /// Invalid input
-    InvalidInput {
-        field: String,
-        reason: String,
-    },
+    InvalidInput { field: String, reason: String },
     /// Data not found
     NotFound {
         resource_type: String,
         resource_id: String,
     },
     /// Permission denied
-    PermissionDenied {
-        operation: String,
-        reason: String,
-    },
+    PermissionDenied { operation: String, reason: String },
     /// Validation failed
-    ValidationFailed {
-        field: String,
-        reason: String,
-    },
+    ValidationFailed { field: String, reason: String },
     /// Integrity check failed
-    IntegrityCheckFailed {
-        check_type: String,
-        reason: String,
-    },
+    IntegrityCheckFailed { check_type: String, reason: String },
     /// Configuration error
-    ConfigurationError {
-        setting: String,
-        reason: String,
-    },
+    ConfigurationError { setting: String, reason: String },
     /// Internal error
-    Internal {
-        reason: String,
-    },
+    Internal { reason: String },
 }
 
 impl fmt::Display for ComplianceError {
@@ -83,7 +53,11 @@ impl fmt::Display for ComplianceError {
                 Ok(())
             }
             ComplianceError::TrendAnalysisFailed { project_id, reason } => {
-                write!(f, "Trend analysis failed for project {}: {}", project_id, reason)
+                write!(
+                    f,
+                    "Trend analysis failed for project {}: {}",
+                    project_id, reason
+                )
             }
             ComplianceError::ProjectRankingFailed { reason } => {
                 write!(f, "Project ranking failed: {}", reason)
@@ -107,7 +81,11 @@ impl fmt::Display for ComplianceError {
                 write!(f, "{} '{}' not found", resource_type, resource_id)
             }
             ComplianceError::PermissionDenied { operation, reason } => {
-                write!(f, "Permission denied for operation '{}': {}", operation, reason)
+                write!(
+                    f,
+                    "Permission denied for operation '{}': {}",
+                    operation, reason
+                )
             }
             ComplianceError::ValidationFailed { field, reason } => {
                 write!(f, "Validation failed for field '{}': {}", field, reason)
@@ -116,7 +94,11 @@ impl fmt::Display for ComplianceError {
                 write!(f, "Integrity check '{}' failed: {}", check_type, reason)
             }
             ComplianceError::ConfigurationError { setting, reason } => {
-                write!(f, "Configuration error for setting '{}': {}", setting, reason)
+                write!(
+                    f,
+                    "Configuration error for setting '{}': {}",
+                    setting, reason
+                )
             }
             ComplianceError::Internal { reason } => {
                 write!(f, "Internal error: {}", reason)
@@ -164,7 +146,9 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n1. Verify that the project ID is correct");
                 msg.push_str("\n2. Check that historical snapshots exist for the project");
                 msg.push_str("\n3. Verify the date range is valid");
-                msg.push_str("\n4. Ensure the time granularity is supported (daily, weekly, monthly)");
+                msg.push_str(
+                    "\n4. Ensure the time granularity is supported (daily, weekly, monthly)",
+                );
                 msg
             }
             _ => format!("Unexpected error during trend analysis: {}", error),
@@ -259,7 +243,10 @@ impl ComplianceErrorHandler {
             } => {
                 let mut msg = format!("{} '{}' not found", resource_type, resource_id);
                 msg.push_str("\n\nTroubleshooting steps:");
-                msg.push_str(&format!("\n1. Verify that the {} ID is correct", resource_type));
+                msg.push_str(&format!(
+                    "\n1. Verify that the {} ID is correct",
+                    resource_type
+                ));
                 msg.push_str(&format!("\n2. Check that the {} exists", resource_type));
                 msg.push_str("\n3. Ensure that you have permission to access this resource");
                 msg.push_str("\n4. Try listing available resources to find the correct ID");
@@ -358,31 +345,21 @@ impl ComplianceErrorHandler {
             ComplianceError::ReportGenerationFailed { .. } => {
                 Self::handle_report_generation_error(error)
             }
-            ComplianceError::TrendAnalysisFailed { .. } => {
-                Self::handle_trend_analysis_error(error)
-            }
+            ComplianceError::TrendAnalysisFailed { .. } => Self::handle_trend_analysis_error(error),
             ComplianceError::ProjectRankingFailed { .. } => {
                 Self::handle_project_ranking_error(error)
             }
             ComplianceError::ExportFailed { .. } => Self::handle_export_error(error),
-            ComplianceError::AuditLoggingFailed { .. } => {
-                Self::handle_audit_logging_error(error)
-            }
+            ComplianceError::AuditLoggingFailed { .. } => Self::handle_audit_logging_error(error),
             ComplianceError::StorageError { .. } => Self::handle_storage_error(error),
             ComplianceError::InvalidInput { .. } => Self::handle_invalid_input_error(error),
             ComplianceError::NotFound { .. } => Self::handle_not_found_error(error),
-            ComplianceError::PermissionDenied { .. } => {
-                Self::handle_permission_denied_error(error)
-            }
-            ComplianceError::ValidationFailed { .. } => {
-                Self::handle_validation_error(error)
-            }
+            ComplianceError::PermissionDenied { .. } => Self::handle_permission_denied_error(error),
+            ComplianceError::ValidationFailed { .. } => Self::handle_validation_error(error),
             ComplianceError::IntegrityCheckFailed { .. } => {
                 Self::handle_integrity_check_error(error)
             }
-            ComplianceError::ConfigurationError { .. } => {
-                Self::handle_configuration_error(error)
-            }
+            ComplianceError::ConfigurationError { .. } => Self::handle_configuration_error(error),
             ComplianceError::Internal { .. } => Self::handle_internal_error(error),
         }
     }

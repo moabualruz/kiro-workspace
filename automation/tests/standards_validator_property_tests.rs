@@ -1,11 +1,11 @@
 use proptest::prelude::*;
-use workspace_tools::standards::validator_factory::{
-    ValidatorFactory, SyntaxValidator, StyleValidator, ComplexityValidator, SecurityValidator,
-};
-use workspace_tools::standards::validation_config_manager::{StandardRule, SeverityLevel};
-use workspace_tools::standards::validator_registry::CodeValidator;
 use std::collections::HashMap;
 use std::sync::Arc;
+use workspace_tools::standards::validation_config_manager::{SeverityLevel, StandardRule};
+use workspace_tools::standards::validator_factory::{
+    ComplexityValidator, SecurityValidator, StyleValidator, SyntaxValidator, ValidatorFactory,
+};
+use workspace_tools::standards::validator_registry::CodeValidator;
 
 // Helper function to create a test rule
 fn create_test_rule(id: &str, name: &str, pattern: &str) -> StandardRule {
@@ -46,7 +46,7 @@ proptest! {
         if validators.is_ok() {
             for validator in validators.unwrap() {
                 let violations = validator.validate(code, &rule, "test_ts");
-                
+
                 // The validator should either find violations or handle the code gracefully
                 assert!(violations.is_ok(), "Validator should not error on valid code");
             }
@@ -83,14 +83,14 @@ proptest! {
         if validators.is_ok() {
             for validator in validators.unwrap() {
                 let violations = validator.validate(&code, &rule, "test_ts");
-                
+
                 if let Ok(vios) = violations {
                     // If violations were found, check that line numbers are reasonable
                     for violation in vios {
                         // Line number should be within the code
                         assert!(violation.location.line > 0, "Line number should be positive");
                         assert!(violation.location.line <= code.lines().count(), "Line number should not exceed code lines");
-                        
+
                         // Column number should be positive
                         assert!(violation.location.column > 0, "Column number should be positive");
                     }
@@ -109,11 +109,11 @@ proptest! {
     ) {
         let factory = ValidatorFactory::new();
         let syntax_validator = Arc::new(SyntaxValidator::new(language.clone()));
-        
+
         // Register the validator
         let register_result = factory.register_validator(&language, syntax_validator);
         assert!(register_result.is_ok(), "Registration should succeed");
-        
+
         // Retrieve the validator
         let validators = factory.get_validators(&language);
         assert!(validators.is_ok(), "Should be able to retrieve registered validators");
@@ -130,16 +130,16 @@ proptest! {
     ) {
         let validator = SyntaxValidator::new("typescript".to_string());
         let code = format!("let {} = 5;", var_name);
-        
+
         let rule = create_test_rule(
             "ts_naming",
             "TypeScript Naming",
             "let\\s+([A-Z][a-zA-Z0-9]*)\\s*=",
         );
-        
+
         let violations = validator.validate(&code, &rule, "test_ts");
         assert!(violations.is_ok(), "Validator should not error");
-        
+
         // If the variable name starts with uppercase, we should get a violation
         if var_name.chars().next().unwrap().is_uppercase() {
             let vios = violations.unwrap();
@@ -157,10 +157,10 @@ proptest! {
     ) {
         let validator = StyleValidator::new("typescript".to_string());
         let code = format!("let {} = 5;", var_name);
-        
+
         let mut params = HashMap::new();
         params.insert("pattern".to_string(), "camelCase".to_string());
-        
+
         let rule = StandardRule {
             id: "naming_camel".to_string(),
             name: "Camel Case Naming".to_string(),
@@ -170,10 +170,10 @@ proptest! {
             enabled: true,
             parameters: params,
         };
-        
+
         let violations = validator.validate(&code, &rule, "test_ts");
         assert!(violations.is_ok(), "Validator should not error");
-        
+
         // If the variable name starts with uppercase, it violates camelCase
         if var_name.chars().next().unwrap().is_uppercase() {
             let vios = violations.unwrap();
@@ -190,7 +190,7 @@ proptest! {
         if_count in 5usize..20
     ) {
         let validator = ComplexityValidator::new("typescript".to_string());
-        
+
         // Create code with multiple if statements
         let mut code = String::from("function test() {\n");
         for i in 0..if_count {
@@ -199,10 +199,10 @@ proptest! {
             code.push_str("  }\n");
         }
         code.push_str("}\n");
-        
+
         let mut params = HashMap::new();
         params.insert("max_complexity".to_string(), "5".to_string());
-        
+
         let rule = StandardRule {
             id: "complexity_cyclomatic".to_string(),
             name: "Cyclomatic Complexity".to_string(),
@@ -212,10 +212,10 @@ proptest! {
             enabled: true,
             parameters: params,
         };
-        
+
         let violations = validator.validate(&code, &rule, "test_ts");
         assert!(violations.is_ok(), "Validator should not error");
-        
+
         // With many if statements, complexity should be high
         if if_count > 5 {
             let vios = violations.unwrap();
@@ -233,16 +233,16 @@ proptest! {
     ) {
         let validator = SecurityValidator::new("typescript".to_string());
         let code = format!("const query = `SELECT * FROM users WHERE id = ${{{}}}`", user_input);
-        
+
         let rule = create_test_rule(
             "security_sql_injection",
             "SQL Injection",
             "SELECT.*\\$\\{.*\\}",
         );
-        
+
         let violations = validator.validate(&code, &rule, "test_ts");
         assert!(violations.is_ok(), "Validator should not error");
-        
+
         // Code with template literal in SQL should be detected
         let vios = violations.unwrap();
         assert!(!vios.is_empty(), "Should detect SQL injection pattern");
@@ -258,13 +258,13 @@ proptest! {
     ) {
         let validator = SecurityValidator::new("typescript".to_string());
         let code = format!("const apiKey = \"{}\"", secret);
-        
+
         let rule = create_test_rule(
             "security_hardcoded_secrets",
             "Hardcoded Secrets",
             "api_key\\s*[:=]\\s*['\"]",
         );
-        
+
         let violations = validator.validate(&code, &rule, "test_ts");
         assert!(violations.is_ok(), "Validator should not error");
     }
@@ -278,12 +278,12 @@ proptest! {
         languages in prop::collection::vec("[a-z]{2,10}", 1..5)
     ) {
         let factory = ValidatorFactory::new();
-        
+
         for language in languages {
             let syntax_validator = Arc::new(SyntaxValidator::new(language.clone()));
             let register_result = factory.register_validator(&language, syntax_validator);
             assert!(register_result.is_ok(), "Should register validator for {}", language);
-            
+
             let validators = factory.get_validators(&language);
             assert!(validators.is_ok(), "Should retrieve validators for {}", language);
         }
@@ -301,18 +301,33 @@ fn prop_violation_contains_required_fields() {
         "Test Naming",
         "let\\s+([A-Z][a-zA-Z0-9]*)\\s*=",
     );
-    
+
     let violations = validator.validate(code, &rule, "test_ts");
-    
+
     if let Ok(vios) = violations {
         for violation in vios {
             // Check that all required fields are present
-            assert!(!violation.rule_id.is_empty(), "Violation should have rule_id");
-            assert!(!violation.rule_name.is_empty(), "Violation should have rule_name");
-            assert!(!violation.message.is_empty(), "Violation should have message");
-            assert!(!violation.location.file.is_empty(), "Violation should have file");
+            assert!(
+                !violation.rule_id.is_empty(),
+                "Violation should have rule_id"
+            );
+            assert!(
+                !violation.rule_name.is_empty(),
+                "Violation should have rule_name"
+            );
+            assert!(
+                !violation.message.is_empty(),
+                "Violation should have message"
+            );
+            assert!(
+                !violation.location.file.is_empty(),
+                "Violation should have file"
+            );
             assert!(violation.location.line > 0, "Violation should have line");
-            assert!(violation.location.column > 0, "Violation should have column");
+            assert!(
+                violation.location.column > 0,
+                "Violation should have column"
+            );
         }
     }
 }

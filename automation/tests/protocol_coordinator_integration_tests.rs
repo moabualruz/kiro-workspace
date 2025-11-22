@@ -11,15 +11,18 @@
 use std::sync::Arc;
 use std::time::Duration;
 use tempfile::TempDir;
-use workspace_tools::protocol::{
-    ProtocolCoordinator, Message, MessageMetadata, TimeoutManager, InteractionLogger, FallbackHandler,
+use workspace_tools::protocol::disagreement::{
+    DefaultDisagreementDetector, DefaultDisagreementEscalator,
 };
-use workspace_tools::protocol::validator::JsonSchemaValidator;
+use workspace_tools::protocol::fallback::DefaultFallbackHandler;
+use workspace_tools::protocol::logger::{AuditTrailLogger, InteractionFilter};
 use workspace_tools::protocol::router::PhaseAwareRouter;
 use workspace_tools::protocol::timeout::DefaultTimeoutManager;
-use workspace_tools::protocol::logger::{AuditTrailLogger, InteractionFilter};
-use workspace_tools::protocol::fallback::DefaultFallbackHandler;
-use workspace_tools::protocol::disagreement::{DefaultDisagreementDetector, DefaultDisagreementEscalator};
+use workspace_tools::protocol::validator::JsonSchemaValidator;
+use workspace_tools::protocol::{
+    FallbackHandler, InteractionLogger, Message, MessageMetadata, ProtocolCoordinator,
+    TimeoutManager,
+};
 
 // ============================================================================
 // COMPLETE REQUEST-RESPONSE CYCLE TESTS
@@ -186,7 +189,6 @@ fn test_complete_validation_request_response_cycle() {
     assert_eq!(response.phase(), "validation");
 }
 
-
 // ============================================================================
 // TIMEOUT HANDLING WITH FALLBACK TESTS
 // ============================================================================
@@ -281,21 +283,17 @@ fn test_fallback_handler_logs_fallback_events() {
     let fallback = Arc::new(DefaultFallbackHandler::new());
 
     // Trigger fallback
-    let result = fallback
-        .trigger_fallback_on_timeout("req-1");
+    let result = fallback.trigger_fallback_on_timeout("req-1");
 
     // Verify fallback was triggered successfully
     assert!(result.is_ok());
 
     // Log the fallback event
-    logger
-        .log_fallback("req-1", "timeout")
-        .unwrap();
+    logger.log_fallback("req-1", "timeout").unwrap();
 
     // Verify log file was created
     assert!(log_path.exists());
 }
-
 
 // ============================================================================
 // DISAGREEMENT DETECTION AND RESOLUTION TESTS
@@ -306,11 +304,7 @@ fn test_disagreement_detection_identical_results() {
     let detector = Arc::new(DefaultDisagreementDetector::new());
     let coordinator = ProtocolCoordinator::new().with_disagreement_detector(detector);
 
-    let result = coordinator.handle_disagreement(
-        "req-1",
-        "Use approach A",
-        "Use approach A",
-    );
+    let result = coordinator.handle_disagreement("req-1", "Use approach A", "Use approach A");
 
     assert!(result.is_ok());
 }
@@ -386,19 +380,13 @@ fn test_multiple_disagreements_in_sequence() {
         .with_disagreement_escalator(escalator);
 
     // First disagreement
-    let result1 = coordinator.handle_disagreement(
-        "req-1",
-        "AI: Use JWT",
-        "Automation: Use sessions",
-    );
+    let result1 =
+        coordinator.handle_disagreement("req-1", "AI: Use JWT", "Automation: Use sessions");
     assert!(result1.is_ok());
 
     // Second disagreement
-    let result2 = coordinator.handle_disagreement(
-        "req-2",
-        "AI: Use PostgreSQL",
-        "Automation: Use MongoDB",
-    );
+    let result2 =
+        coordinator.handle_disagreement("req-2", "AI: Use PostgreSQL", "Automation: Use MongoDB");
     assert!(result2.is_ok());
 
     // Third disagreement
@@ -409,7 +397,6 @@ fn test_multiple_disagreements_in_sequence() {
     );
     assert!(result3.is_ok());
 }
-
 
 // ============================================================================
 // INTERACTION LOGGING AND QUERYING TESTS
@@ -596,9 +583,7 @@ fn test_interaction_logging_with_error_logging() {
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
 
     // Log an error
-    logger
-        .log_error("req-9", "Test error message")
-        .unwrap();
+    logger.log_error("req-9", "Test error message").unwrap();
 
     // Query interactions
     let filter = InteractionFilter::new();
@@ -630,9 +615,7 @@ fn test_interaction_logging_with_fallback_logging() {
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
 
     // Log a fallback
-    logger
-        .log_fallback("req-11", "AI unavailable")
-        .unwrap();
+    logger.log_fallback("req-11", "AI unavailable").unwrap();
 
     // Query interactions
     let filter = InteractionFilter::new();
@@ -640,7 +623,6 @@ fn test_interaction_logging_with_fallback_logging() {
     assert!(!interactions.is_empty());
     assert!(interactions.iter().any(|i| i.request_id == "req-11"));
 }
-
 
 // ============================================================================
 // ERROR SCENARIO TESTS
@@ -743,9 +725,8 @@ fn test_error_handling_invalid_phase() {
 fn test_error_handling_missing_router() {
     let validator = Arc::new(JsonSchemaValidator::new());
 
-    let coordinator = ProtocolCoordinator::new()
-        .with_validator(validator);
-        // No router configured
+    let coordinator = ProtocolCoordinator::new().with_validator(validator);
+    // No router configured
 
     let metadata = MessageMetadata::new(
         "project-1".to_string(),
@@ -882,7 +863,6 @@ fn test_error_handling_all_phases() {
         assert!(result.is_err());
     }
 }
-
 
 // ============================================================================
 // COMPREHENSIVE END-TO-END WORKFLOW TESTS
@@ -1120,34 +1100,46 @@ fn test_workflow_with_all_components_integrated() {
     // Process multiple requests through all phases
     // Note: Clarification is handled within Analysis phase through low confidence responses
     let phases = vec![
-        ("AnalysisRequest", "analysis", serde_json::json!({
-            "requirements": {
-                "description": "Test",
-                "context": "Testing",
-                "constraints": []
-            }
-        })),
-        ("RefinementRequest", "refinement", serde_json::json!({
-            "artifact": {
-                "artifact_type": "code",
-                "content": "test",
-                "language": "rust",
-                "context": "test"
-            },
-            "refinement_goals": ["Test"]
-        })),
-        ("ValidationRequest", "validation", serde_json::json!({
-            "artifact": {
-                "artifact_type": "code",
-                "content": "test",
-                "language": "rust",
-                "context": "test"
-            },
-            "requirements": {
-                "description": "Test",
-                "acceptance_criteria": ["Test"]
-            }
-        })),
+        (
+            "AnalysisRequest",
+            "analysis",
+            serde_json::json!({
+                "requirements": {
+                    "description": "Test",
+                    "context": "Testing",
+                    "constraints": []
+                }
+            }),
+        ),
+        (
+            "RefinementRequest",
+            "refinement",
+            serde_json::json!({
+                "artifact": {
+                    "artifact_type": "code",
+                    "content": "test",
+                    "language": "rust",
+                    "context": "test"
+                },
+                "refinement_goals": ["Test"]
+            }),
+        ),
+        (
+            "ValidationRequest",
+            "validation",
+            serde_json::json!({
+                "artifact": {
+                    "artifact_type": "code",
+                    "content": "test",
+                    "language": "rust",
+                    "context": "test"
+                },
+                "requirements": {
+                    "description": "Test",
+                    "acceptance_criteria": ["Test"]
+                }
+            }),
+        ),
     ];
 
     for (i, (msg_type, phase, content)) in phases.iter().enumerate() {
@@ -1185,7 +1177,6 @@ fn test_workflow_with_all_components_integrated() {
     assert!(interactions.len() >= 3);
 }
 
-
 // ============================================================================
 // ERROR HANDLING INTEGRATION TESTS
 // ============================================================================
@@ -1193,51 +1184,53 @@ fn test_workflow_with_all_components_integrated() {
 #[test]
 fn test_validation_error_handling_with_logging() {
     use workspace_tools::protocol::validation_error::ValidationErrorHandler;
-    
+
     let temp_dir = TempDir::new().unwrap();
     let log_path = temp_dir.path().join("test.jsonl");
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
-    
+
     let handler = ValidationErrorHandler::missing_required_field(
         "msg-1".to_string(),
         "corr-1".to_string(),
         "confidence".to_string(),
     );
-    
+
     // Log the error
     let _ = handler.log(logger.as_ref());
-    
+
     // Verify log file was created
     assert!(log_path.exists());
 }
 
 #[tokio::test]
 async fn test_llm_health_check_integration() {
-    use workspace_tools::protocol::llm_health_check::{LLMHealthCheckManager, HealthCheckConfig};
-    
+    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
+
     let config = HealthCheckConfig::default();
     let manager = Arc::new(LLMHealthCheckManager::new(config));
-    
+
     // Check health
     let health_result = manager.check_health().await;
     assert!(health_result.is_ok());
-    
+
     let result = health_result.unwrap();
     assert!(result.is_available());
 }
 
 #[tokio::test]
 async fn test_llm_unavailability_handling_integration() {
-    use workspace_tools::protocol::llm_health_check::{LLMHealthCheckManager, LLMUnavailabilityHandler, HealthCheckConfig};
-    
+    use workspace_tools::protocol::llm_health_check::{
+        HealthCheckConfig, LLMHealthCheckManager, LLMUnavailabilityHandler,
+    };
+
     let config = HealthCheckConfig::default();
     let health_manager = Arc::new(LLMHealthCheckManager::new(config));
     let handler = Arc::new(LLMUnavailabilityHandler::new(health_manager));
-    
+
     // Initially, refinement should not be attempted (no health check yet)
     let should_attempt_initial = handler.should_attempt_refinement().await;
     assert!(!should_attempt_initial);
-    
+
     // After health check, refinement should be attempted
     let _ = handler.get_health_status().await;
     let should_attempt_after = handler.should_attempt_refinement().await;
@@ -1249,13 +1242,13 @@ fn test_llm_output_validation_error_handling() {
     use workspace_tools::protocol::llm_output_validation::{
         LLMOutputValidationErrorHandler, LLMOutputValidationResult,
     };
-    
+
     let _handler = LLMOutputValidationErrorHandler::new();
-    
+
     // Create a validation result with errors
     let result = LLMOutputValidationResult::new(false, 0.0)
         .add_breaking_change("Function signature changed".to_string());
-    
+
     // Verify error message
     let message = result.error_message();
     assert!(message.contains("validation failed"));
@@ -1264,15 +1257,17 @@ fn test_llm_output_validation_error_handling() {
 
 #[test]
 fn test_low_confidence_response_handling() {
-    use workspace_tools::protocol::low_confidence_handler::{LowConfidenceHandler, ConfidenceThresholdConfig};
-    
+    use workspace_tools::protocol::low_confidence_handler::{
+        ConfidenceThresholdConfig, LowConfidenceHandler,
+    };
+
     let config = ConfidenceThresholdConfig::default();
     let handler = LowConfidenceHandler::new(config);
-    
+
     // Check if confidence is low
     assert!(handler.is_low_confidence(0.5));
     assert!(!handler.is_low_confidence(0.8));
-    
+
     // Check if we should request clarification
     assert!(handler.should_request_clarification(0.5, 1));
     assert!(!handler.should_request_clarification(0.8, 1));
@@ -1280,13 +1275,13 @@ fn test_low_confidence_response_handling() {
 
 #[tokio::test]
 async fn test_protocol_llm_integration_with_error_handling() {
+    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
     use workspace_tools::protocol::ProtocolLLMIntegration;
-    use workspace_tools::protocol::llm_health_check::{LLMHealthCheckManager, HealthCheckConfig};
-    
+
     let config = HealthCheckConfig::default();
     let health_manager = Arc::new(LLMHealthCheckManager::new(config));
     let integration = ProtocolLLMIntegration::new(health_manager);
-    
+
     // Check LLM availability
     let availability = integration.check_llm_availability("req-1").await;
     assert!(availability.is_ok());
@@ -1300,12 +1295,12 @@ fn test_error_handling_across_all_phases() {
     let temp_dir = TempDir::new().unwrap();
     let log_path = temp_dir.path().join("test.jsonl");
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
-    
+
     let coordinator = ProtocolCoordinator::new()
         .with_validator(validator)
         .with_router(router)
         .with_logger(logger.clone());
-    
+
     // Test error handling in each phase
     let phases = vec![
         ("analysis", "AnalysisRequest"),
@@ -1313,7 +1308,7 @@ fn test_error_handling_across_all_phases() {
         ("refinement", "RefinementRequest"),
         ("validation", "ValidationRequest"),
     ];
-    
+
     let mut error_count = 0;
     for (phase, _message_type) in phases {
         let metadata = MessageMetadata::new(
@@ -1321,7 +1316,7 @@ fn test_error_handling_across_all_phases() {
             "user-1".to_string(),
             format!("corr-error-{}", phase),
         );
-        
+
         // Create a message with invalid type to trigger error
         let request = Message::new(
             "InvalidType".to_string(),
@@ -1330,13 +1325,13 @@ fn test_error_handling_across_all_phases() {
             serde_json::json!({}),
             metadata,
         );
-        
+
         let result = coordinator.process_message(&request);
         if result.is_err() {
             error_count += 1;
         }
     }
-    
+
     // Verify errors occurred
     assert!(error_count >= 2);
 }
@@ -1348,19 +1343,19 @@ fn test_validation_error_recovery_workflow() {
     let temp_dir = TempDir::new().unwrap();
     let log_path = temp_dir.path().join("test.jsonl");
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
-    
+
     let coordinator = ProtocolCoordinator::new()
         .with_validator(validator)
         .with_router(router)
         .with_logger(logger.clone());
-    
+
     // First: Send invalid message
     let metadata1 = MessageMetadata::new(
         "project-1".to_string(),
         "user-1".to_string(),
         "corr-recovery-1".to_string(),
     );
-    
+
     let invalid_request = Message::new(
         "InvalidType".to_string(),
         "analysis".to_string(),
@@ -1368,17 +1363,17 @@ fn test_validation_error_recovery_workflow() {
         serde_json::json!({}),
         metadata1,
     );
-    
+
     let result1 = coordinator.process_message(&invalid_request);
     assert!(result1.is_err());
-    
+
     // Second: Send valid message (recovery)
     let metadata2 = MessageMetadata::new(
         "project-1".to_string(),
         "user-1".to_string(),
         "corr-recovery-2".to_string(),
     );
-    
+
     let valid_request = Message::new(
         "AnalysisRequest".to_string(),
         "analysis".to_string(),
@@ -1392,10 +1387,10 @@ fn test_validation_error_recovery_workflow() {
         }),
         metadata2,
     );
-    
+
     let result2 = coordinator.process_message(&valid_request);
     assert!(result2.is_ok());
-    
+
     // Verify both interactions were logged
     let filter = InteractionFilter::new();
     let interactions = logger.query_interactions(&filter).unwrap();
@@ -1404,44 +1399,43 @@ fn test_validation_error_recovery_workflow() {
 
 #[test]
 fn test_comprehensive_error_handling_workflow() {
+    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
     use workspace_tools::protocol::ProtocolLLMIntegration;
-    use workspace_tools::protocol::llm_health_check::{LLMHealthCheckManager, HealthCheckConfig};
-    
+
     let validator = Arc::new(JsonSchemaValidator::new());
     let router = Arc::new(PhaseAwareRouter::with_default_handlers());
     let temp_dir = TempDir::new().unwrap();
     let log_path = temp_dir.path().join("test.jsonl");
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
-    
+
     let coordinator = ProtocolCoordinator::new()
         .with_validator(validator)
         .with_router(router)
         .with_logger(logger.clone());
-    
+
     // Set up integration
     let health_config = HealthCheckConfig::default();
     let health_manager = Arc::new(LLMHealthCheckManager::new(health_config));
-    let integration = ProtocolLLMIntegration::new(health_manager)
-        .with_logger(logger.clone());
-    
+    let integration = ProtocolLLMIntegration::new(health_manager).with_logger(logger.clone());
+
     // Test validation error handling
     let _ = integration.handle_validation_error("req-1", "Test validation error");
-    
+
     // Test LLM unavailability handling (synchronous)
     let _ = integration.handle_llm_unavailability("req-2");
-    
+
     // Test validation failure handling
     let _ = integration.handle_validation_failure("req-3", 2, 1);
-    
+
     // Test low confidence handling
     let _ = integration.handle_low_confidence("req-4", 0.5);
-    
+
     // Test phase transition logging
     let _ = integration.log_phase_transition("req-5", "Analysis");
-    
+
     // Test completion logging
     let _ = integration.log_completion("req-6", "Completed successfully");
-    
+
     // Verify all interactions were logged
     let filter = InteractionFilter::new();
     let interactions = logger.query_interactions(&filter).unwrap();

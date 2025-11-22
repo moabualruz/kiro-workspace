@@ -194,10 +194,7 @@ impl ErrorHandler {
     /// Handle a timeout error
     pub fn handle_timeout(&self, step_name: &str, timeout: Duration) -> RecoveryStrategy {
         if self.config.log_errors {
-            eprintln!(
-                "Step '{}' timed out after {:?}",
-                step_name, timeout
-            );
+            eprintln!("Step '{}' timed out after {:?}", step_name, timeout);
         }
 
         if self.config.show_details {
@@ -377,9 +374,7 @@ impl ErrorHandler {
                 ]
             }
             ValidationError::NotInAllowedValues { allowed, .. } => {
-                vec![
-                    format!("Please choose one of: {}", allowed.join(", ")),
-                ]
+                vec![format!("Please choose one of: {}", allowed.join(", "))]
             }
             ValidationError::RequiredFieldMissing(_) => {
                 vec!["This field is required".to_string()]
@@ -401,7 +396,9 @@ impl ErrorHandler {
         // Add specific suggestions based on error type (case-insensitive)
         let error_lower = error.to_lowercase();
         if error_lower.contains("timeout") {
-            suggestions.push("The operation took too long. Try again or increase the timeout.".to_string());
+            suggestions.push(
+                "The operation took too long. Try again or increase the timeout.".to_string(),
+            );
         } else if error_lower.contains("connection") {
             suggestions.push("Check your network connection".to_string());
         } else if error_lower.contains("permission") {

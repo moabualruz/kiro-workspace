@@ -224,8 +224,14 @@ mod enterprise_integrated_workflow_e2e_tests {
 
         // Verify documents are available in project
         assert_eq!(project.documents.len(), 3);
-        assert!(project.documents.iter().any(|d| d.name == "requirements.md"));
-        assert!(project.documents.iter().any(|d| d.name == "architecture.md"));
+        assert!(project
+            .documents
+            .iter()
+            .any(|d| d.name == "requirements.md"));
+        assert!(project
+            .documents
+            .iter()
+            .any(|d| d.name == "architecture.md"));
         assert!(project.documents.iter().any(|d| d.name == "api-spec.yaml"));
 
         // Verify documents directory exists
@@ -285,7 +291,11 @@ mod enterprise_integrated_workflow_e2e_tests {
     #[test]
     fn test_audit_trail_contains_complete_information() {
         // Create documents
-        let docs = vec![create_document("requirements.md", "REQUIREMENT", "# Requirements")];
+        let docs = vec![create_document(
+            "requirements.md",
+            "REQUIREMENT",
+            "# Requirements",
+        )];
 
         // Select boilerplate
         let boilerplate = create_boilerplate("nestjs", "NestJS Enterprise");
@@ -308,7 +318,11 @@ mod enterprise_integrated_workflow_e2e_tests {
     #[test]
     fn test_project_structure_includes_boilerplate_features() {
         // Create documents
-        let docs = vec![create_document("requirements.md", "REQUIREMENT", "# Requirements")];
+        let docs = vec![create_document(
+            "requirements.md",
+            "REQUIREMENT",
+            "# Requirements",
+        )];
 
         // Select boilerplate
         let boilerplate = create_boilerplate("fastapi", "FastAPI Enterprise");
@@ -357,11 +371,27 @@ mod enterprise_integrated_workflow_e2e_tests {
     fn test_multiple_documents_with_boilerplate_integration() {
         // Create multiple documents
         let docs = vec![
-            create_document("requirements.md", "REQUIREMENT", "# Requirements\n\nProject requirements."),
-            create_document("architecture.md", "DIAGRAM", "# Architecture\n\nSystem design."),
-            create_document("api-spec.yaml", "SPECIFICATION", "openapi: 3.0.0\ninfo:\n  title: API"),
+            create_document(
+                "requirements.md",
+                "REQUIREMENT",
+                "# Requirements\n\nProject requirements.",
+            ),
+            create_document(
+                "architecture.md",
+                "DIAGRAM",
+                "# Architecture\n\nSystem design.",
+            ),
+            create_document(
+                "api-spec.yaml",
+                "SPECIFICATION",
+                "openapi: 3.0.0\ninfo:\n  title: API",
+            ),
             create_document("sample.rs", "SAMPLE", "fn main() {}"),
-            create_document("pattern.md", "PATTERN", "# Design Pattern\n\nPattern description."),
+            create_document(
+                "pattern.md",
+                "PATTERN",
+                "# Design Pattern\n\nPattern description.",
+            ),
         ];
 
         // Select boilerplate
@@ -525,12 +555,21 @@ mod enterprise_integrated_workflow_e2e_tests {
         assert!(project.project_structure.contains(&"config".to_string()));
         assert!(project.project_structure.contains(&"docs".to_string()));
         assert!(project.project_structure.contains(&"documents".to_string()));
-        println!("Step 4: Project structure verified ({} directories)", project.project_structure.len());
+        println!(
+            "Step 4: Project structure verified ({} directories)",
+            project.project_structure.len()
+        );
 
         // Step 5: Verify documents are available
         assert_eq!(project.documents.len(), 3);
-        assert!(project.documents.iter().any(|d| d.name == "requirements.md"));
-        assert!(project.documents.iter().any(|d| d.name == "architecture.md"));
+        assert!(project
+            .documents
+            .iter()
+            .any(|d| d.name == "requirements.md"));
+        assert!(project
+            .documents
+            .iter()
+            .any(|d| d.name == "architecture.md"));
         assert!(project.documents.iter().any(|d| d.name == "api-spec.yaml"));
         println!("Step 5: Documents available in project");
 
@@ -549,7 +588,10 @@ mod enterprise_integrated_workflow_e2e_tests {
             .filter(|e| e.event_type == "DOCUMENT_COLLECTED")
             .count();
         assert_eq!(doc_events, 3);
-        println!("Step 7: Audit trail verified ({} events)", project.audit_trail.len());
+        println!(
+            "Step 7: Audit trail verified ({} events)",
+            project.audit_trail.len()
+        );
 
         // Step 8: Verify compliance
         assert_eq!(project.compliance_status, "COMPLIANT");
@@ -591,8 +633,14 @@ mod enterprise_integrated_workflow_e2e_tests {
         // Verify all projects have same documents
         for project in &projects {
             assert_eq!(project.documents.len(), 2);
-            assert!(project.documents.iter().any(|d| d.name == "requirements.md"));
-            assert!(project.documents.iter().any(|d| d.name == "architecture.md"));
+            assert!(project
+                .documents
+                .iter()
+                .any(|d| d.name == "requirements.md"));
+            assert!(project
+                .documents
+                .iter()
+                .any(|d| d.name == "architecture.md"));
         }
 
         // Verify each project has different boilerplate
@@ -620,11 +668,7 @@ mod enterprise_integrated_workflow_e2e_tests {
         let project = generate_integrated_project("audit-comprehensive-app", &boilerplate, &docs);
 
         // Verify complete audit trail
-        let event_types: Vec<_> = project
-            .audit_trail
-            .iter()
-            .map(|e| &e.event_type)
-            .collect();
+        let event_types: Vec<_> = project.audit_trail.iter().map(|e| &e.event_type).collect();
 
         // Should have document collection events
         assert!(event_types.contains(&&"DOCUMENT_COLLECTED".to_string()));

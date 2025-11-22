@@ -119,4 +119,3 @@ pub fn create_test_audit_events(count: usize) -> Vec<AuditEvent> {
         })
         .collect()
 }
-

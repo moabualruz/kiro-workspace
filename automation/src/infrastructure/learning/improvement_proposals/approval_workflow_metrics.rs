@@ -24,10 +24,7 @@ pub struct MetricsAwareApprovalWorkflow {
 
 impl MetricsAwareApprovalWorkflow {
     /// Create new metrics-aware approval workflow
-    pub fn new(
-        inner: Arc<dyn ApprovalWorkflow>,
-        collector: Arc<MetricsCollector>,
-    ) -> Self {
+    pub fn new(inner: Arc<dyn ApprovalWorkflow>, collector: Arc<MetricsCollector>) -> Self {
         Self {
             inner,
             metrics: ImprovementProposalsMetrics::new(collector),
@@ -43,7 +40,10 @@ impl MetricsAwareApprovalWorkflow {
 }
 
 impl ApprovalWorkflow for MetricsAwareApprovalWorkflow {
-    fn present_for_approval(&self, proposal_id: &str) -> ImprovementProposalResult<ProposalPresentation> {
+    fn present_for_approval(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<ProposalPresentation> {
         self.inner.present_for_approval(proposal_id)
     }
 
@@ -64,7 +64,9 @@ impl ApprovalWorkflow for MetricsAwareApprovalWorkflow {
         // Record metrics
         let duration_ms = start.elapsed().as_millis() as u64;
         let _ = self.metrics.record_proposal_approved(&resource_type);
-        let _ = self.metrics.record_approval_decision_time(duration_ms, "approved");
+        let _ = self
+            .metrics
+            .record_approval_decision_time(duration_ms, "approved");
 
         // Update pending count
         let _ = self.record_pending_count();
@@ -85,12 +87,16 @@ impl ApprovalWorkflow for MetricsAwareApprovalWorkflow {
         let resource_type = presentation.proposal.resource_type.to_string();
 
         // Perform rejection
-        let record = self.inner.reject_proposal(proposal_id, approver_id, reason)?;
+        let record = self
+            .inner
+            .reject_proposal(proposal_id, approver_id, reason)?;
 
         // Record metrics
         let duration_ms = start.elapsed().as_millis() as u64;
         let _ = self.metrics.record_proposal_rejected(&resource_type);
-        let _ = self.metrics.record_approval_decision_time(duration_ms, "rejected");
+        let _ = self
+            .metrics
+            .record_approval_decision_time(duration_ms, "rejected");
 
         // Update pending count
         let _ = self.record_pending_count();
@@ -102,7 +108,10 @@ impl ApprovalWorkflow for MetricsAwareApprovalWorkflow {
         self.inner.get_approval_status(proposal_id)
     }
 
-    fn get_approval_history(&self, proposal_id: &str) -> ImprovementProposalResult<Vec<ApprovalRecord>> {
+    fn get_approval_history(
+        &self,
+        proposal_id: &str,
+    ) -> ImprovementProposalResult<Vec<ApprovalRecord>> {
         self.inner.get_approval_history(proposal_id)
     }
 
@@ -112,4 +121,3 @@ impl ApprovalWorkflow for MetricsAwareApprovalWorkflow {
         Ok(pending)
     }
 }
-

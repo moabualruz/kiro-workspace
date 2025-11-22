@@ -12,10 +12,10 @@
 
 #[cfg(test)]
 mod enterprise_document_collection_e2e_tests {
+    use std::collections::HashMap;
     use std::fs;
     use std::path::{Path, PathBuf};
     use tempfile::TempDir;
-    use std::collections::HashMap;
 
     /// Helper to get workspace root
     fn get_workspace_root() -> PathBuf {
@@ -157,12 +157,7 @@ mod enterprise_document_collection_e2e_tests {
             "REQUIREMENT",
             "# Requirements",
         );
-        let doc2 = upload_document(
-            &mut project,
-            "architecture.md",
-            "DIAGRAM",
-            "# Architecture",
-        );
+        let doc2 = upload_document(&mut project, "architecture.md", "DIAGRAM", "# Architecture");
         let doc3 = upload_document(
             &mut project,
             "api-spec.yaml",
@@ -190,12 +185,7 @@ mod enterprise_document_collection_e2e_tests {
         let mut project = create_mock_project("proj-3", "Metadata Test Project");
 
         let content = "# Test Document\n\nThis is test content.";
-        let doc = upload_document(
-            &mut project,
-            "test.md",
-            "REQUIREMENT",
-            content,
-        );
+        let doc = upload_document(&mut project, "test.md", "REQUIREMENT", content);
 
         // Verify metadata
         assert_eq!(doc.name, "test.md");
@@ -236,7 +226,12 @@ mod enterprise_document_collection_e2e_tests {
         let mut project = create_mock_project("proj-5", "Audit Test Project");
 
         // Upload document
-        upload_document(&mut project, "requirements.md", "REQUIREMENT", "# Requirements");
+        upload_document(
+            &mut project,
+            "requirements.md",
+            "REQUIREMENT",
+            "# Requirements",
+        );
 
         // Get audit trail
         let audit_trail = get_audit_trail(&project);
@@ -265,8 +260,14 @@ mod enterprise_document_collection_e2e_tests {
         // Verify audit details
         assert_eq!(audit_trail.len(), 1);
         let event = &audit_trail[0];
-        assert_eq!(event.details.get("document_name"), Some(&"spec.yaml".to_string()));
-        assert_eq!(event.details.get("document_type"), Some(&"SPECIFICATION".to_string()));
+        assert_eq!(
+            event.details.get("document_name"),
+            Some(&"spec.yaml".to_string())
+        );
+        assert_eq!(
+            event.details.get("document_type"),
+            Some(&"SPECIFICATION".to_string())
+        );
     }
 
     /// Test 7: Document lifecycle - upload and retrieve
@@ -375,8 +376,14 @@ mod enterprise_document_collection_e2e_tests {
         assert_eq!(doc.doc_type, "REQUIREMENT", "Document type should match");
         assert!(!doc.mime_type.is_empty(), "MIME type should not be empty");
         assert!(doc.size > 0, "Document size should be greater than 0");
-        assert!(!doc.uploaded_at.is_empty(), "Upload timestamp should not be empty");
-        assert!(!doc.storage_reference.is_empty(), "Storage reference should not be empty");
+        assert!(
+            !doc.uploaded_at.is_empty(),
+            "Upload timestamp should not be empty"
+        );
+        assert!(
+            !doc.storage_reference.is_empty(),
+            "Storage reference should not be empty"
+        );
     }
 
     /// Test 11: Audit trail captures all operations

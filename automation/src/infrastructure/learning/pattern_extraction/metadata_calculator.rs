@@ -3,10 +3,10 @@
 //! This module provides functionality to calculate frequency, confidence, and consistency
 //! metrics for extracted patterns.
 
-use async_trait::async_trait;
 use crate::infrastructure::learning::pattern_extraction::models::ExtractedPattern;
 use crate::infrastructure::learning::pattern_extraction::traits::MetadataCalculator;
 use anyhow::Result;
+use async_trait::async_trait;
 
 /// Default implementation of MetadataCalculator
 pub struct DefaultMetadataCalculator;
@@ -47,9 +47,7 @@ impl MetadataCalculator for DefaultMetadataCalculator {
         pattern: &ExtractedPattern,
         history: &[ExtractedPattern],
     ) -> Result<f64> {
-        let frequency = self
-            .calculate_frequency(pattern, history)
-            .await?;
+        let frequency = self.calculate_frequency(pattern, history).await?;
 
         let consistency = self.calculate_consistency(history).await?;
 
@@ -106,4 +104,3 @@ impl DefaultMetadataCalculator {
         p1.pattern_type == p2.pattern_type && p1.description == p2.description
     }
 }
-

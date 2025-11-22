@@ -139,4 +139,3 @@ impl TimeoutManager for DefaultTimeoutManager {
             .and_then(|timeouts| timeouts.get(request_id).map(|state| state.elapsed()))
     }
 }
-

@@ -1,6 +1,6 @@
 use workspace_tools::standards::{
-    ConflictResolver, ResolutionStrategy, StandardConflict, StandardCategory, StandardDefinition,
-    StandardRuleDefinition, Severity, RuleExample,
+    ConflictResolver, ResolutionStrategy, RuleExample, Severity, StandardCategory,
+    StandardConflict, StandardDefinition, StandardRuleDefinition,
 };
 
 fn create_test_standard(

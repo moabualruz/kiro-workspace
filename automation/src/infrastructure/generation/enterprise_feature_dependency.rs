@@ -34,7 +34,9 @@ impl FeatureDependencyGraph {
     pub fn add_feature(&mut self, feature_id: impl Into<String>) {
         let feature_id = feature_id.into();
         self.features.insert(feature_id.clone());
-        self.dependencies.entry(feature_id.clone()).or_insert_with(Vec::new);
+        self.dependencies
+            .entry(feature_id.clone())
+            .or_insert_with(Vec::new);
         self.dependents.entry(feature_id).or_insert_with(Vec::new);
     }
 
@@ -52,13 +54,19 @@ impl FeatureDependencyGraph {
         self.add_feature(dependency_id.clone());
 
         // Add dependency
-        let deps = self.dependencies.entry(feature_id.clone()).or_insert_with(Vec::new);
+        let deps = self
+            .dependencies
+            .entry(feature_id.clone())
+            .or_insert_with(Vec::new);
         if !deps.contains(&dependency_id) {
             deps.push(dependency_id.clone());
         }
 
         // Add dependent
-        let dependents = self.dependents.entry(dependency_id).or_insert_with(Vec::new);
+        let dependents = self
+            .dependents
+            .entry(dependency_id)
+            .or_insert_with(Vec::new);
         if !dependents.contains(&feature_id) {
             dependents.push(feature_id);
         }
@@ -76,10 +84,7 @@ impl FeatureDependencyGraph {
 
     /// Get dependents for a feature
     pub fn get_dependents(&self, feature_id: &str) -> Vec<String> {
-        self.dependents
-            .get(feature_id)
-            .cloned()
-            .unwrap_or_default()
+        self.dependents.get(feature_id).cloned().unwrap_or_default()
     }
 
     /// Check if feature exists
@@ -96,9 +101,10 @@ impl FeatureDependencyGraph {
     pub fn detect_circular_dependencies(&self) -> GenerationResult<()> {
         for feature in &self.features {
             if self.has_circular_dependency(feature)? {
-                return Err(GenerationError::validation_failed(
-                    format!("Circular dependency detected involving feature: {}", feature),
-                ));
+                return Err(GenerationError::validation_failed(format!(
+                    "Circular dependency detected involving feature: {}",
+                    feature
+                )));
             }
         }
         Ok(())
@@ -202,9 +208,10 @@ impl FeatureDependencyGraph {
         // Add all requested features to queue
         for feature_id in feature_ids {
             if !self.has_feature(feature_id) {
-                return Err(GenerationError::validation_failed(
-                    format!("Feature not found: {}", feature_id),
-                ));
+                return Err(GenerationError::validation_failed(format!(
+                    "Feature not found: {}",
+                    feature_id
+                )));
             }
             queue.push_back(feature_id.clone());
         }
@@ -244,9 +251,10 @@ impl FeatureDependencyGraph {
         // Check that all features exist
         for feature_id in feature_ids {
             if !self.has_feature(feature_id) {
-                return Err(GenerationError::validation_failed(
-                    format!("Feature not found: {}", feature_id),
-                ));
+                return Err(GenerationError::validation_failed(format!(
+                    "Feature not found: {}",
+                    feature_id
+                )));
             }
         }
 
@@ -293,4 +301,3 @@ impl FeatureCompatibilityValidator {
         Ok(true)
     }
 }
-

@@ -217,7 +217,10 @@ async fn property_export_format_support_with_violations() {
                     output.contains("Test Project"),
                     "CSV must contain project name"
                 );
-                assert!(output.contains("50.00"), "CSV must contain compliance percentage");
+                assert!(
+                    output.contains("50.00"),
+                    "CSV must contain compliance percentage"
+                );
             }
             ExportFormat::JSON => {
                 assert!(
@@ -405,7 +408,10 @@ async fn property_export_filtering_by_project() {
     let csv = result.unwrap();
 
     // Property: Filtered export must include proj-1
-    assert!(csv.contains("proj-1"), "Export must include filtered project");
+    assert!(
+        csv.contains("proj-1"),
+        "Export must include filtered project"
+    );
 
     // Property: Filtered export must not include other projects
     assert!(
@@ -514,10 +520,7 @@ async fn property_export_audit_trail_inclusion_json() {
 
     // Property: Audit trail must contain events
     let audit_trail = json_obj.get("audit_trail").unwrap();
-    assert!(
-        audit_trail.is_array(),
-        "Audit trail must be an array"
-    );
+    assert!(audit_trail.is_array(), "Audit trail must be an array");
 }
 
 #[tokio::test]

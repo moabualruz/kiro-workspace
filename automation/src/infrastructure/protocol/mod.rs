@@ -207,8 +207,8 @@ pub mod router;
 pub mod schemas;
 pub mod timeout;
 pub mod types;
-pub mod validator;
 pub mod validation_error;
+pub mod validator;
 
 // ============================================================================
 // Public API Exports
@@ -227,31 +227,29 @@ pub use types::{
 pub use error::{ProtocolError, ProtocolResult};
 
 // Traits
-pub use validator::{MessageValidator, JsonSchemaValidator};
+pub use fallback::FallbackHandler;
+pub use logger::InteractionLogger;
 pub use router::MessageRouter;
 pub use timeout::TimeoutManager;
-pub use logger::InteractionLogger;
-pub use fallback::FallbackHandler;
+pub use validator::{JsonSchemaValidator, MessageValidator};
 
 // Validation Error Handling
 pub use validation_error::{ValidationError, ValidationErrorHandler, ValidationFailure};
 
 // LLM Health Check and Unavailability Handling
 pub use llm_health_check::{
-    LLMHealthStatus, HealthCheckResult, HealthCheckConfig, LLMHealthCheckManager,
+    HealthCheckConfig, HealthCheckResult, LLMHealthCheckManager, LLMHealthStatus,
     LLMUnavailabilityHandler,
 };
 
 // LLM Output Validation Error Handling
 pub use llm_output_validation::{
-    ValidationIssueSeverity, ValidationIssue as LLMValidationIssue, LLMOutputValidationResult,
-    LLMOutputValidationErrorHandler,
+    LLMOutputValidationErrorHandler, LLMOutputValidationResult,
+    ValidationIssue as LLMValidationIssue, ValidationIssueSeverity,
 };
 
 // Low Confidence Response Handling
-pub use low_confidence_handler::{
-    ConfidenceThresholdConfig, LowConfidenceHandler,
-};
+pub use low_confidence_handler::{ConfidenceThresholdConfig, LowConfidenceHandler};
 
 // Protocol and LLM Integration
 pub use integration::ProtocolLLMIntegration;

@@ -62,7 +62,9 @@ impl ImportHandler {
         // Try to parse as YAML first, then JSON
         let standard = ConfigurationParser::parse_standard_yaml(&content)
             .or_else(|_| ConfigurationParser::parse_standard_json(&content))
-            .map_err(|e| ImportError::ParseError(format!("Failed to parse {}: {}", file_path, e)))?;
+            .map_err(|e| {
+                ImportError::ParseError(format!("Failed to parse {}: {}", file_path, e))
+            })?;
 
         Ok(standard)
     }
@@ -100,7 +102,11 @@ impl ImportHandler {
     }
 
     /// Import a standard from a standard library
-    pub fn import_from_library(&self, library_name: &str, standard_id: &str) -> ImportResult<StandardDefinition> {
+    pub fn import_from_library(
+        &self,
+        library_name: &str,
+        standard_id: &str,
+    ) -> ImportResult<StandardDefinition> {
         // Construct the path to the standard in the library
         let library_path = self.cache_dir.join("libraries").join(library_name);
 
@@ -135,9 +141,7 @@ impl ImportHandler {
         file_path: Option<&str>,
     ) -> ImportResult<StandardDefinition> {
         match source {
-            ImportSource::Local => {
-                self.import_from_local_file(source_url)
-            }
+            ImportSource::Local => self.import_from_local_file(source_url),
             ImportSource::Remote => {
                 let file_path = file_path.ok_or(ImportError::InvalidImportSource)?;
                 self.import_from_remote_repository(source_url, file_path)
@@ -167,4 +171,3 @@ impl ImportHandler {
         }
     }
 }
-

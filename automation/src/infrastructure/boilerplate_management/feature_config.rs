@@ -10,7 +10,9 @@ pub struct FeatureConfigurator;
 
 impl FeatureConfigurator {
     /// Validate feature compatibility
-    pub fn validate_compatibility(features: &[EnterpriseFeature]) -> BoilerplateResult<ValidationResult> {
+    pub fn validate_compatibility(
+        features: &[EnterpriseFeature],
+    ) -> BoilerplateResult<ValidationResult> {
         let mut errors = Vec::new();
         let mut warnings = Vec::new();
 
@@ -27,10 +29,7 @@ impl FeatureConfigurator {
         }
 
         // Check for conflicting features
-        let conflicting_pairs = vec![
-            ("basic-auth", "oauth2"),
-            ("local-storage", "cloud-storage"),
-        ];
+        let conflicting_pairs = vec![("basic-auth", "oauth2"), ("local-storage", "cloud-storage")];
 
         for (feature1, feature2) in conflicting_pairs {
             let has_feature1 = features.iter().any(|f| f.name == feature1);
@@ -64,13 +63,17 @@ impl FeatureConfigurator {
              # Rate Limiting: {}",
             config.get("auth_type").unwrap_or(&"jwt".to_string()),
             config.get("encryption").unwrap_or(&"aes256".to_string()),
-            config.get("rate_limiting").unwrap_or(&"enabled".to_string())
+            config
+                .get("rate_limiting")
+                .unwrap_or(&"enabled".to_string())
         );
 
-        project.configuration_files.push(crate::infrastructure::boilerplate_management::ConfigurationFile {
-            path: "config/security.yaml".to_string(),
-            content: security_config,
-        });
+        project.configuration_files.push(
+            crate::infrastructure::boilerplate_management::ConfigurationFile {
+                path: "config/security.yaml".to_string(),
+                content: security_config,
+            },
+        );
 
         Ok(())
     }
@@ -86,15 +89,21 @@ impl FeatureConfigurator {
              # Audit Logging: {}\n\
              # Data Protection: {}\n\
              # Retention Policy: {}",
-            config.get("audit_logging").unwrap_or(&"enabled".to_string()),
-            config.get("data_protection").unwrap_or(&"enabled".to_string()),
+            config
+                .get("audit_logging")
+                .unwrap_or(&"enabled".to_string()),
+            config
+                .get("data_protection")
+                .unwrap_or(&"enabled".to_string()),
             config.get("retention_days").unwrap_or(&"90".to_string())
         );
 
-        project.configuration_files.push(crate::infrastructure::boilerplate_management::ConfigurationFile {
-            path: "config/compliance.yaml".to_string(),
-            content: compliance_config,
-        });
+        project.configuration_files.push(
+            crate::infrastructure::boilerplate_management::ConfigurationFile {
+                path: "config/compliance.yaml".to_string(),
+                content: compliance_config,
+            },
+        );
 
         Ok(())
     }
@@ -115,10 +124,12 @@ impl FeatureConfigurator {
             config.get("tracing").unwrap_or(&"jaeger".to_string())
         );
 
-        project.configuration_files.push(crate::infrastructure::boilerplate_management::ConfigurationFile {
-            path: "config/monitoring.yaml".to_string(),
-            content: monitoring_config,
-        });
+        project.configuration_files.push(
+            crate::infrastructure::boilerplate_management::ConfigurationFile {
+                path: "config/monitoring.yaml".to_string(),
+                content: monitoring_config,
+            },
+        );
 
         Ok(())
     }
@@ -134,18 +145,24 @@ impl FeatureConfigurator {
              # Isolation Level: {}\n\
              # Tenant Resolution: {}\n\
              # Data Segregation: {}",
-            config.get("isolation_level").unwrap_or(&"database".to_string()),
-            config.get("tenant_resolution").unwrap_or(&"header".to_string()),
-            config.get("data_segregation").unwrap_or(&"enabled".to_string())
+            config
+                .get("isolation_level")
+                .unwrap_or(&"database".to_string()),
+            config
+                .get("tenant_resolution")
+                .unwrap_or(&"header".to_string()),
+            config
+                .get("data_segregation")
+                .unwrap_or(&"enabled".to_string())
         );
 
-        project.configuration_files.push(crate::infrastructure::boilerplate_management::ConfigurationFile {
-            path: "config/multi-tenancy.yaml".to_string(),
-            content: multi_tenancy_config,
-        });
+        project.configuration_files.push(
+            crate::infrastructure::boilerplate_management::ConfigurationFile {
+                path: "config/multi-tenancy.yaml".to_string(),
+                content: multi_tenancy_config,
+            },
+        );
 
         Ok(())
     }
 }
-
-

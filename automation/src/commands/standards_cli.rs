@@ -31,21 +31,31 @@ impl StandardsCliHandler {
         println!("Listing configured standards...\n");
 
         // Display standards table
-        println!("{:<30} {:<50} {:<10} {:<15}", "ID", "Name", "Status", "Severity");
+        println!(
+            "{:<30} {:<50} {:<10} {:<15}",
+            "ID", "Name", "Status", "Severity"
+        );
         println!("{}", "=".repeat(105));
 
         // Example standards
         let standards = vec![
-            ("naming-conventions", "Naming Conventions", "Enabled", "Critical"),
+            (
+                "naming-conventions",
+                "Naming Conventions",
+                "Enabled",
+                "Critical",
+            ),
             ("formatting", "Code Formatting", "Enabled", "Warning"),
-            ("documentation", "Documentation Requirements", "Disabled", "Warning"),
+            (
+                "documentation",
+                "Documentation Requirements",
+                "Disabled",
+                "Warning",
+            ),
         ];
 
         for (id, name, status, severity) in &standards {
-            println!(
-                "{:<30} {:<50} {:<10} {:<15}",
-                id, name, status, severity
-            );
+            println!("{:<30} {:<50} {:<10} {:<15}", id, name, status, severity);
         }
 
         println!("\nTotal standards: {}", standards.len());
@@ -107,7 +117,7 @@ impl StandardsCliHandler {
         if let Some(f) = file {
             // Load standard from file
             println!("Loading standard from file: {}", f);
-            
+
             // Validate file exists
             if !Path::new(&f).exists() {
                 return Err(anyhow!("File not found: {}", f));
@@ -118,26 +128,26 @@ impl StandardsCliHandler {
             println!("✓ Standard loaded successfully");
             println!("  File: {}", f);
             println!("  Size: {} bytes", content.len());
-            
+
             Ok(())
         } else if interactive {
             // Interactive standard definition wizard
             println!("Starting interactive standard definition wizard...\n");
-            
+
             let standard_name = name.unwrap_or_else(|| "my-standard".to_string());
             let standard_category = category.unwrap_or_else(|| "naming".to_string());
-            
+
             println!("Standard name: {}", standard_name);
             println!("Category: {}", standard_category);
             println!("\nDefining rules...");
             println!("  Rule 1: Naming convention for classes");
             println!("  Rule 2: Naming convention for functions");
             println!("  Rule 3: Naming convention for variables");
-            
+
             println!("\n✓ Standard defined successfully");
             println!("  ID: {}", standard_name.to_lowercase().replace(" ", "-"));
             println!("  Rules: 3");
-            
+
             Ok(())
         } else {
             println!("Please provide either --file or --interactive flag");
@@ -158,28 +168,28 @@ impl StandardsCliHandler {
             println!("Validating all standards...\n");
             println!("{:<30} {:<20} {:<10}", "Standard", "Status", "Issues");
             println!("{}", "=".repeat(60));
-            
+
             let standards = vec![
                 ("naming-conventions", "Valid", "0"),
                 ("formatting", "Valid", "0"),
                 ("documentation", "Valid", "0"),
             ];
-            
+
             for (id, status, issues) in &standards {
                 println!("{:<30} {:<20} {:<10}", id, status, issues);
             }
-            
+
             println!("\n✓ All standards are valid");
         } else if let Some(s) = standard {
             // Validate specific standard
             println!("Validating standard: {}", s);
-            
+
             // Check if standard exists
             let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
             if !valid_standards.contains(&s.as_str()) {
                 return Err(anyhow!("Standard '{}' not found", s));
             }
-            
+
             println!("✓ Standard '{}' is valid", s);
         } else {
             println!("Please provide either --all flag or a specific standard ID");
@@ -225,9 +235,15 @@ impl StandardsCliHandler {
             println!("  - Improved formatting validation");
             println!("  - Fixed edge cases");
         } else if let Some(version) = deprecate {
-            println!("Marking version {} as deprecated for standard: {}", version, standard);
+            println!(
+                "Marking version {} as deprecated for standard: {}",
+                version, standard
+            );
             println!("✓ Version {} marked as deprecated", version);
-            println!("Migration guidance available with: wst standards version {} --guidance", standard);
+            println!(
+                "Migration guidance available with: wst standards version {} --guidance",
+                standard
+            );
         } else if guidance {
             println!("Migration guidance for standard: {}\n", standard);
             println!("To migrate from 0.9.0 to 1.0.0:");
@@ -235,7 +251,9 @@ impl StandardsCliHandler {
             println!("  2. Update your code to follow new conventions");
             println!("  3. Run validation: wst standards validate {}", standard);
         } else {
-            println!("Please provide one of: --list, --changelog, --deprecate <version>, --guidance");
+            println!(
+                "Please provide one of: --list, --changelog, --deprecate <version>, --guidance"
+            );
             println!("Usage: wst standards version <STANDARD> [--list | --changelog | --deprecate <version> | --guidance]");
         }
 
@@ -270,7 +288,10 @@ impl StandardsCliHandler {
             println!("Listing all profiles...\n");
             println!("{:<30} {:<20} {:<30}", "Profile", "Technology", "Standards");
             println!("{}", "=".repeat(80));
-            println!("{:<30} {:<20} {:<30}", "typescript-strict", "TypeScript", "3");
+            println!(
+                "{:<30} {:<20} {:<30}",
+                "typescript-strict", "TypeScript", "3"
+            );
             println!("{:<30} {:<20} {:<30}", "python-pep8", "Python", "2");
             println!("{:<30} {:<20} {:<30}", "rust-clippy", "Rust", "2");
         } else if let Some(profile_name) = show {
@@ -288,7 +309,9 @@ impl StandardsCliHandler {
                 println!("Please provide --name when applying a profile");
             }
         } else {
-            println!("Please provide one of: --create, --list, --show <profile>, --apply <project>");
+            println!(
+                "Please provide one of: --create, --list, --show <profile>, --apply <project>"
+            );
             println!("Usage: wst standards profile [--name <name>] [--create | --list | --show <profile> | --apply <project>] [--technology <tech>] [--standards <standards>]");
         }
 
@@ -360,10 +383,7 @@ impl StandardsCliHandler {
                 // Valid format
             }
             _ => {
-                return Err(anyhow!(
-                    "Invalid format: {}. Use 'yaml' or 'json'",
-                    format
-                ));
+                return Err(anyhow!("Invalid format: {}. Use 'yaml' or 'json'", format));
             }
         }
 
@@ -442,7 +462,8 @@ impl StandardsCliHandler {
         if let Some(path) = export_path {
             match output_format.as_str() {
                 "json" => {
-                    let json = r#"{"total_standards": 3, "compliant": 2, "compliance_percentage": 66.67}"#;
+                    let json =
+                        r#"{"total_standards": 3, "compliant": 2, "compliance_percentage": 66.67}"#;
                     std::fs::write(&path, json)?;
                     println!("\n✓ Report exported to: {}", path);
                 }
@@ -459,11 +480,7 @@ impl StandardsCliHandler {
     }
 
     /// Handle standards validate command (code validation)
-    pub async fn handle_validate_code(
-        &self,
-        file: &str,
-        standard: Option<String>,
-    ) -> Result<()> {
+    pub async fn handle_validate_code(&self, file: &str, standard: Option<String>) -> Result<()> {
         println!("Validating code in file: {}", file);
 
         // Check if file exists

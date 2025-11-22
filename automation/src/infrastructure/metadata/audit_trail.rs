@@ -226,7 +226,8 @@ impl AuditTrail {
 
             let reader = BufReader::new(file);
             for line in reader.lines() {
-                let line = line.map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+                let line =
+                    line.map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
                 if let Ok(entry) = serde_json::from_str::<AuditEntry>(&line) {
                     next_id = next_id.max(entry.id + 1);
@@ -243,7 +244,10 @@ impl AuditTrail {
     }
 
     /// Record an audit entry
-    pub fn record(&mut self, mut entry: AuditEntry) -> crate::infrastructure::metadata::MetadataResult<()> {
+    pub fn record(
+        &mut self,
+        mut entry: AuditEntry,
+    ) -> crate::infrastructure::metadata::MetadataResult<()> {
         entry.id = self.next_id;
         self.next_id += 1;
 
@@ -261,7 +265,8 @@ impl AuditTrail {
             ))
         })?;
 
-        writeln!(file, "{}", line).map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
+        writeln!(file, "{}", line)
+            .map_err(crate::infrastructure::metadata::error::MetadataError::Io)?;
 
         // Add to in-memory cache
         self.entries.push(entry);
@@ -331,4 +336,3 @@ impl AuditTrail {
         Ok(())
     }
 }
-

@@ -1,8 +1,8 @@
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     ApprovedExceptionRecord, ExceptionDuration, ExceptionRegistry, ExceptionScope, ExceptionStatus,
     InMemoryExceptionRegistry,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
 
 /// Property 6: Exception Recording
 /// For any approved exception, the system should record it with approval timestamp, approver,
@@ -151,7 +151,12 @@ fn test_exception_recording_with_different_scopes() {
         "ws-1".to_string(),
         "std-1".to_string(),
         "Standard 1".to_string(),
-        CodeLocation::new("project-1/src/main.rs".to_string(), 10, 5, "context".to_string()),
+        CodeLocation::new(
+            "project-1/src/main.rs".to_string(),
+            10,
+            5,
+            "context".to_string(),
+        ),
         "This is a valid rationale for the exception".to_string(),
         ExceptionScope::Project("project-1".to_string()),
         ExceptionDuration::Permanent,
@@ -325,7 +330,12 @@ fn test_exception_recording_metadata_preservation() {
         "ws-456".to_string(),
         "std-789".to_string(),
         "Custom Standard Name".to_string(),
-        CodeLocation::new("src/custom/path.rs".to_string(), 42, 15, "custom context".to_string()),
+        CodeLocation::new(
+            "src/custom/path.rs".to_string(),
+            42,
+            15,
+            "custom context".to_string(),
+        ),
         "This is a custom rationale with special characters: !@#$%".to_string(),
         ExceptionScope::Project("custom-project".to_string()),
         ExceptionDuration::Permanent,
@@ -345,8 +355,13 @@ fn test_exception_recording_metadata_preservation() {
     assert_eq!(retrieved.violation_location.file, "src/custom/path.rs");
     assert_eq!(retrieved.violation_location.line, 42);
     assert_eq!(retrieved.violation_location.column, 15);
-    assert_eq!(retrieved.rationale, "This is a custom rationale with special characters: !@#$%");
+    assert_eq!(
+        retrieved.rationale,
+        "This is a custom rationale with special characters: !@#$%"
+    );
     assert_eq!(retrieved.approver_id, "admin-xyz");
-    assert_eq!(retrieved.approval_notes, Some("Custom approval notes".to_string()));
+    assert_eq!(
+        retrieved.approval_notes,
+        Some("Custom approval notes".to_string())
+    );
 }
-

@@ -358,4 +358,3 @@ impl Default for RuleRegistry {
         Self::new()
     }
 }
-

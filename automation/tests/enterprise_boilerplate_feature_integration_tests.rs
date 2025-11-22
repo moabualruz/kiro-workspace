@@ -269,13 +269,15 @@ mod enterprise_boilerplate_feature_integration_tests {
             fs::write(
                 feature_dir.join("mod.rs"),
                 &format!("// {} module", feature),
-            ).ok();
+            )
+            .ok();
 
             // Create feature configuration
             fs::write(
                 project_dir.join("config").join(format!("{}.yaml", feature)),
                 &format!("# {} configuration", feature),
-            ).ok();
+            )
+            .ok();
         }
 
         // Verify all features are implemented
@@ -312,7 +314,8 @@ mod enterprise_boilerplate_feature_integration_tests {
         fs::write(
             project_dir.join("src/integration/security_compliance.rs"),
             "// Security and compliance integration",
-        ).ok();
+        )
+        .ok();
 
         // Verify both features exist
         assert!(
@@ -326,7 +329,9 @@ mod enterprise_boilerplate_feature_integration_tests {
 
         // Verify integration point
         assert!(
-            project_dir.join("src/integration/security_compliance.rs").exists(),
+            project_dir
+                .join("src/integration/security_compliance.rs")
+                .exists(),
             "Integration point should exist"
         );
     }
@@ -349,7 +354,8 @@ mod enterprise_boilerplate_feature_integration_tests {
         fs::write(
             project_dir.join("src/integration/monitoring_compliance.rs"),
             "// Monitoring and compliance integration",
-        ).ok();
+        )
+        .ok();
 
         // Verify both features exist
         assert!(
@@ -363,7 +369,9 @@ mod enterprise_boilerplate_feature_integration_tests {
 
         // Verify integration point
         assert!(
-            project_dir.join("src/integration/monitoring_compliance.rs").exists(),
+            project_dir
+                .join("src/integration/monitoring_compliance.rs")
+                .exists(),
             "Integration point should exist"
         );
     }
@@ -386,7 +394,8 @@ mod enterprise_boilerplate_feature_integration_tests {
         fs::write(
             project_dir.join("src/multi_tenancy/tenant_security.rs"),
             "// Tenant-specific security",
-        ).ok();
+        )
+        .ok();
 
         // Verify both features exist
         assert!(
@@ -400,7 +409,9 @@ mod enterprise_boilerplate_feature_integration_tests {
 
         // Verify tenant security integration
         assert!(
-            project_dir.join("src/multi_tenancy/tenant_security.rs").exists(),
+            project_dir
+                .join("src/multi_tenancy/tenant_security.rs")
+                .exists(),
             "Tenant security integration should exist"
         );
     }
@@ -419,10 +430,22 @@ mod enterprise_boilerplate_feature_integration_tests {
 
         // Create valid YAML configuration files
         let configs = vec![
-            ("config/security.yaml", "security:\n  authentication: enabled\n  encryption: aes-256"),
-            ("config/compliance.yaml", "compliance:\n  audit_logging: enabled\n  frameworks:\n    - HIPAA\n    - SOC2"),
-            ("config/monitoring.yaml", "monitoring:\n  logging: enabled\n  metrics: enabled\n  tracing: enabled"),
-            ("config/multi-tenancy.yaml", "multi_tenancy:\n  isolation: strict\n  per_tenant_config: enabled"),
+            (
+                "config/security.yaml",
+                "security:\n  authentication: enabled\n  encryption: aes-256",
+            ),
+            (
+                "config/compliance.yaml",
+                "compliance:\n  audit_logging: enabled\n  frameworks:\n    - HIPAA\n    - SOC2",
+            ),
+            (
+                "config/monitoring.yaml",
+                "monitoring:\n  logging: enabled\n  metrics: enabled\n  tracing: enabled",
+            ),
+            (
+                "config/multi-tenancy.yaml",
+                "multi_tenancy:\n  isolation: strict\n  per_tenant_config: enabled",
+            ),
         ];
 
         for (path, content) in &configs {
@@ -477,7 +500,8 @@ mod enterprise_boilerplate_feature_integration_tests {
              - compliance: requires security\n\
              - monitoring: no dependencies\n\
              - multi_tenancy: requires security",
-        ).ok();
+        )
+        .ok();
 
         // Verify dependency manifest exists
         assert!(
@@ -511,13 +535,15 @@ mod enterprise_boilerplate_feature_integration_tests {
         fs::write(
             project_dir.join("config/security.yaml"),
             "security:\n  authentication: enabled\n  encryption: aes-256",
-        ).ok();
+        )
+        .ok();
 
         // Create custom configuration override
         fs::write(
             project_dir.join("config/security.custom.yaml"),
             "security:\n  authentication: enabled\n  encryption: aes-512\n  mfa: enabled",
-        ).ok();
+        )
+        .ok();
 
         // Verify both configurations exist
         assert!(
@@ -531,10 +557,17 @@ mod enterprise_boilerplate_feature_integration_tests {
 
         // Verify custom configuration can override base
         let base_config = fs::read_to_string(project_dir.join("config/security.yaml")).ok();
-        let custom_config = fs::read_to_string(project_dir.join("config/security.custom.yaml")).ok();
+        let custom_config =
+            fs::read_to_string(project_dir.join("config/security.custom.yaml")).ok();
 
-        assert!(base_config.is_some(), "Base configuration should be readable");
-        assert!(custom_config.is_some(), "Custom configuration should be readable");
+        assert!(
+            base_config.is_some(),
+            "Base configuration should be readable"
+        );
+        assert!(
+            custom_config.is_some(),
+            "Custom configuration should be readable"
+        );
     }
 
     /// Test 12: Feature implementations are isolated

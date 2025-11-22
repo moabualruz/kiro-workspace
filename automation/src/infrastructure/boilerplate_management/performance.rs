@@ -1,8 +1,8 @@
 //! Boilerplate generation performance optimization
 
 use std::sync::Arc;
-use tokio::sync::RwLock;
 use std::time::Instant;
+use tokio::sync::RwLock;
 
 /// Boilerplate generation performance metrics
 #[derive(Debug, Clone)]
@@ -116,9 +116,21 @@ impl BoilerplatePerformanceTracker {
              Generation: {} ops (avg: {:.2}ms, min: {}ms, max: {}ms, errors: {})\n\
              Registry Lookup: {} ops (avg: {:.2}ms, min: {}ms, max: {}ms, errors: {})\n\
              Feature Injection: {} ops (avg: {:.2}ms, min: {}ms, max: {}ms, errors: {})",
-            gen.total_generations, gen.avg_time_ms, gen.min_time_ms, gen.max_time_ms, gen.error_count,
-            reg.total_generations, reg.avg_time_ms, reg.min_time_ms, reg.max_time_ms, reg.error_count,
-            feat.total_generations, feat.avg_time_ms, feat.min_time_ms, feat.max_time_ms, feat.error_count,
+            gen.total_generations,
+            gen.avg_time_ms,
+            gen.min_time_ms,
+            gen.max_time_ms,
+            gen.error_count,
+            reg.total_generations,
+            reg.avg_time_ms,
+            reg.min_time_ms,
+            reg.max_time_ms,
+            reg.error_count,
+            feat.total_generations,
+            feat.avg_time_ms,
+            feat.min_time_ms,
+            feat.max_time_ms,
+            feat.error_count,
         )
     }
 

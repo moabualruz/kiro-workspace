@@ -101,4 +101,3 @@ impl DocumentStorage for FilesystemStorage {
         Ok(metadata.len())
     }
 }
-

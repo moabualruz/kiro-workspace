@@ -1,7 +1,8 @@
+use std::sync::Arc;
 /// Property-Based Tests for CLI Help System
 ///
 /// Tests the Help Information Completeness and Required vs Optional Option Distinction properties:
-/// 
+///
 /// Property 2: Help Information Completeness
 /// For any command with options and examples, when help is requested with --help or -h,
 /// the displayed help output SHALL include the command description, usage syntax,
@@ -14,11 +15,9 @@
 /// **Feature: complete-cli-commands, Property 2: Help Information Completeness**
 /// **Feature: complete-cli-commands, Property 3: Required vs Optional Option Distinction**
 /// **Validates: Requirements REQ-F6-1-2.1, REQ-F6-1-2.2, REQ-F6-1-2.3**
-
 use workspace_tools::cli::{
     CommandMetadata, CommandRegistry, HelpFormatter, OptionMetadata, OptionValueType,
 };
-use std::sync::Arc;
 
 /// Property 2: Help Information Completeness
 ///
@@ -38,16 +37,14 @@ fn property_help_information_completeness_basic() {
         long_description: Some("Compile and link the project".to_string()),
         usage: "build [OPTIONS]".to_string(),
         examples: vec!["build --release".to_string()],
-        options: vec![
-            OptionMetadata {
-                short: Some('r'),
-                long: "release".to_string(),
-                description: "Build in release mode".to_string(),
-                required: false,
-                value_type: OptionValueType::Flag,
-                default_value: None,
-            },
-        ],
+        options: vec![OptionMetadata {
+            short: Some('r'),
+            long: "release".to_string(),
+            description: "Build in release mode".to_string(),
+            required: false,
+            value_type: OptionValueType::Flag,
+            default_value: None,
+        }],
     };
 
     registry.register(cmd).unwrap();
@@ -103,10 +100,7 @@ fn property_help_information_completeness_multiple_options() {
         description: "Run tests".to_string(),
         long_description: Some("Execute all test suites in the project".to_string()),
         usage: "test [OPTIONS]".to_string(),
-        examples: vec![
-            "test --all".to_string(),
-            "test --filter unit".to_string(),
-        ],
+        examples: vec!["test --all".to_string(), "test --filter unit".to_string()],
         options: vec![
             OptionMetadata {
                 short: Some('a'),
@@ -134,8 +128,14 @@ fn property_help_information_completeness_multiple_options() {
     let formatted = formatter.format_help_output(&help);
 
     // Property: All options are present
-    assert!(formatted.contains("--all"), "Help must include --all option");
-    assert!(formatted.contains("--filter"), "Help must include --filter option");
+    assert!(
+        formatted.contains("--all"),
+        "Help must include --all option"
+    );
+    assert!(
+        formatted.contains("--filter"),
+        "Help must include --filter option"
+    );
 
     // Property: All examples are present
     assert!(
@@ -148,8 +148,14 @@ fn property_help_information_completeness_multiple_options() {
     );
 
     // Property: Description and usage are present
-    assert!(formatted.contains("Run tests"), "Help must include description");
-    assert!(formatted.contains("test [OPTIONS]"), "Help must include usage");
+    assert!(
+        formatted.contains("Run tests"),
+        "Help must include description"
+    );
+    assert!(
+        formatted.contains("test [OPTIONS]"),
+        "Help must include usage"
+    );
 }
 
 /// Property 3: Required vs Optional Option Distinction
@@ -344,10 +350,7 @@ fn property_all_optional_options() {
     );
 
     // Property: No options are marked as required
-    let optional_section = formatted
-        .split("OPTIONAL:")
-        .last()
-        .unwrap_or("");
+    let optional_section = formatted.split("OPTIONAL:").last().unwrap_or("");
     assert!(
         !optional_section.contains("(required)"),
         "Optional options must not be marked as required"
@@ -371,16 +374,14 @@ fn property_help_completeness_no_examples() {
         long_description: None,
         usage: "validate [OPTIONS]".to_string(),
         examples: vec![], // No examples
-        options: vec![
-            OptionMetadata {
-                short: Some('s'),
-                long: "strict".to_string(),
-                description: "Use strict validation".to_string(),
-                required: false,
-                value_type: OptionValueType::Flag,
-                default_value: None,
-            },
-        ],
+        options: vec![OptionMetadata {
+            short: Some('s'),
+            long: "strict".to_string(),
+            description: "Use strict validation".to_string(),
+            required: false,
+            value_type: OptionValueType::Flag,
+            default_value: None,
+        }],
     };
 
     registry.register(cmd).unwrap();

@@ -2,7 +2,9 @@
 //!
 //! Handles discovery, loading, and validation of boilerplates from the workspace.
 
-use crate::infrastructure::generation::{Boilerplate, BoilerplateFile, GenerationError, GenerationResult};
+use crate::infrastructure::generation::{
+    Boilerplate, BoilerplateFile, GenerationError, GenerationResult,
+};
 use std::fs;
 use std::path::Path;
 
@@ -171,4 +173,3 @@ impl BoilerplateLoader {
         Ok(boilerplates)
     }
 }
-

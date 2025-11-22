@@ -246,12 +246,20 @@ impl CsrfProtection {
     ) -> CsrfValidationResult {
         // Check for token in X-CSRF-Token header
         if let Some(token) = headers.get("X-CSRF-Token") {
-            return self.validate_token(token, session_id, headers.get("Origin").map(|s| s.as_str()));
+            return self.validate_token(
+                token,
+                session_id,
+                headers.get("Origin").map(|s| s.as_str()),
+            );
         }
 
         // Check for token in X-XSRF-TOKEN header
         if let Some(token) = headers.get("X-XSRF-TOKEN") {
-            return self.validate_token(token, session_id, headers.get("Origin").map(|s| s.as_str()));
+            return self.validate_token(
+                token,
+                session_id,
+                headers.get("Origin").map(|s| s.as_str()),
+            );
         }
 
         CsrfValidationResult {

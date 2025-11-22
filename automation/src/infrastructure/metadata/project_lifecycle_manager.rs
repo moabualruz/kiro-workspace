@@ -7,7 +7,9 @@
 //! 97 (Project Lifecycle Enforcement).
 
 use crate::infrastructure::metadata::error::{MetadataError, MetadataResult};
-use crate::infrastructure::metadata::project_lifecycle::{LifecycleValidator, ProjectLifecycle, ProjectState};
+use crate::infrastructure::metadata::project_lifecycle::{
+    LifecycleValidator, ProjectLifecycle, ProjectState,
+};
 use parking_lot::RwLock;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -262,4 +264,3 @@ impl Default for ProjectLifecycleManager {
         Self::new()
     }
 }
-

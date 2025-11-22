@@ -71,17 +71,21 @@ impl DocumentMetadata {
     /// Validate metadata
     pub fn validate(&self) -> crate::infrastructure::document_management::DocumentResult<()> {
         if self.name.is_empty() {
-            return Err(crate::infrastructure::document_management::DocumentError::validation_error(
-                "Document name cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::validation_error(
+                    "Document name cannot be empty",
+                ),
+            );
         }
         if self.size == 0 {
             return Err(crate::infrastructure::document_management::DocumentError::empty_file());
         }
         if self.checksum.is_empty() {
-            return Err(crate::infrastructure::document_management::DocumentError::validation_error(
-                "Checksum cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::validation_error(
+                    "Checksum cannot be empty",
+                ),
+            );
         }
         Ok(())
     }
@@ -119,15 +123,19 @@ impl DocumentContent {
     }
 
     /// Validate content integrity using checksum
-    pub fn validate_checksum(&self) -> crate::infrastructure::document_management::DocumentResult<()> {
+    pub fn validate_checksum(
+        &self,
+    ) -> crate::infrastructure::document_management::DocumentResult<()> {
         let calculated = calculate_sha256(&self.content);
         if calculated != self.metadata.checksum {
-            return Err(crate::infrastructure::document_management::DocumentError::corrupted_document(
-                format!(
-                    "Checksum mismatch: expected {}, got {}",
-                    self.metadata.checksum, calculated
+            return Err(
+                crate::infrastructure::document_management::DocumentError::corrupted_document(
+                    format!(
+                        "Checksum mismatch: expected {}, got {}",
+                        self.metadata.checksum, calculated
+                    ),
                 ),
-            ));
+            );
         }
         Ok(())
     }
@@ -233,19 +241,25 @@ impl AuditEvent {
     /// Validate audit event
     pub fn validate(&self) -> crate::infrastructure::document_management::DocumentResult<()> {
         if self.document_id.is_empty() {
-            return Err(crate::infrastructure::document_management::DocumentError::validation_error(
-                "Document ID cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::validation_error(
+                    "Document ID cannot be empty",
+                ),
+            );
         }
         if self.project_id.is_empty() {
-            return Err(crate::infrastructure::document_management::DocumentError::validation_error(
-                "Project ID cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::validation_error(
+                    "Project ID cannot be empty",
+                ),
+            );
         }
         if self.user_id.is_empty() {
-            return Err(crate::infrastructure::document_management::DocumentError::validation_error(
-                "User ID cannot be empty",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::validation_error(
+                    "User ID cannot be empty",
+                ),
+            );
         }
         Ok(())
     }
@@ -305,9 +319,11 @@ impl ProjectDocumentMetadata {
     /// Validate metadata
     pub fn validate(&self) -> crate::infrastructure::document_management::DocumentResult<()> {
         if self.document_count != self.references.len() {
-            return Err(crate::infrastructure::document_management::DocumentError::metadata_error(
-                "Document count mismatch",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::metadata_error(
+                    "Document count mismatch",
+                ),
+            );
         }
 
         let mut total = 0u64;
@@ -317,9 +333,11 @@ impl ProjectDocumentMetadata {
         }
 
         if total != self.total_size {
-            return Err(crate::infrastructure::document_management::DocumentError::metadata_error(
-                "Total size mismatch",
-            ));
+            return Err(
+                crate::infrastructure::document_management::DocumentError::metadata_error(
+                    "Total size mismatch",
+                ),
+            );
         }
 
         Ok(())
@@ -334,9 +352,8 @@ impl Default for ProjectDocumentMetadata {
 
 /// Calculate SHA-256 checksum
 fn calculate_sha256(data: &[u8]) -> String {
-    use sha2::{Sha256, Digest};
+    use sha2::{Digest, Sha256};
     let mut hasher = Sha256::new();
     hasher.update(data);
     format!("{:x}", hasher.finalize())
 }
-

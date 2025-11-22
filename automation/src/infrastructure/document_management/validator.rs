@@ -88,7 +88,9 @@ impl DocumentValidator {
     /// Validate document name
     pub fn validate_name(&self, name: &str) -> DocumentResult<()> {
         if name.is_empty() {
-            return Err(DocumentError::validation_error("Document name cannot be empty"));
+            return Err(DocumentError::validation_error(
+                "Document name cannot be empty",
+            ));
         }
 
         if name.len() > 255 {
@@ -134,4 +136,3 @@ impl Default for DocumentValidator {
         Self::new()
     }
 }
-

@@ -6,7 +6,7 @@
 use std::sync::Arc;
 use std::time::Instant;
 
-use crate::infrastructure::llm_integration::client::{LLMClient, HealthStatus};
+use crate::infrastructure::llm_integration::client::{HealthStatus, LLMClient};
 use crate::infrastructure::llm_integration::config::LLMConfig;
 use crate::infrastructure::llm_integration::error::{LLMError, Result};
 use crate::infrastructure::llm_integration::feedback::ProgressFeedback;
@@ -130,7 +130,11 @@ impl DefaultLLMExecutor {
     }
 
     /// Report progress to the feedback handler if available
-    fn report_progress(&self, stage: crate::infrastructure::llm_integration::feedback::RefinementStage, message: &str) {
+    fn report_progress(
+        &self,
+        stage: crate::infrastructure::llm_integration::feedback::RefinementStage,
+        message: &str,
+    ) {
         if let Some(feedback) = &self.feedback {
             feedback.report_progress(stage, message);
         }
@@ -170,7 +174,11 @@ impl DefaultLLMExecutor {
         refined: &str,
         requirements: &[String],
     ) -> Result<bool> {
-        match self.validator.validate(original, refined, requirements).await {
+        match self
+            .validator
+            .validate(original, refined, requirements)
+            .await
+        {
             Ok(result) => Ok(result.is_valid),
             Err(e) => Err(e),
         }
@@ -281,7 +289,10 @@ impl LLMExecutor for DefaultLLMExecutor {
             "Sending code to LLM",
         );
 
-        let llm_result = match self.execute_refinement_with_timeout(code, &refined_context).await {
+        let llm_result = match self
+            .execute_refinement_with_timeout(code, &refined_context)
+            .await
+        {
             Ok(response) => response,
             Err(e) => {
                 let error_msg = format!("LLM refinement failed: {}", e);
@@ -303,7 +314,10 @@ impl LLMExecutor for DefaultLLMExecutor {
             "Validating refined code",
         );
 
-        let is_valid = match self.validate_output(code, &llm_result.refined_code, &context.constraints).await {
+        let is_valid = match self
+            .validate_output(code, &llm_result.refined_code, &context.constraints)
+            .await
+        {
             Ok(valid) => valid,
             Err(e) => {
                 let error_msg = format!("Output validation failed: {}", e);
@@ -420,7 +434,9 @@ impl LLMExecutor for DefaultLLMExecutor {
             "LLM is processing the code",
         );
 
-        let llm_result = self.execute_refinement_with_timeout(code, &refined_context).await?;
+        let llm_result = self
+            .execute_refinement_with_timeout(code, &refined_context)
+            .await?;
 
         // Step 4: Validate output
         self.report_progress(
@@ -428,7 +444,9 @@ impl LLMExecutor for DefaultLLMExecutor {
             "Validating refined code",
         );
 
-        let is_valid = self.validate_output(code, &llm_result.refined_code, &context.constraints).await?;
+        let is_valid = self
+            .validate_output(code, &llm_result.refined_code, &context.constraints)
+            .await?;
 
         if !is_valid {
             return Err(LLMError::InvalidOutput(
@@ -469,5 +487,3 @@ impl LLMExecutor for DefaultLLMExecutor {
         self.health_check().await
     }
 }
-
-

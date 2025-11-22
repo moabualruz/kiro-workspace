@@ -1,9 +1,9 @@
 //! Optimized document management service with caching and performance tracking
 
 use crate::infrastructure::document_management::{
-    DocumentManagementService, DocumentContent, DocumentError, DocumentMetadata, DocumentResult,
-    DocumentStorage, DocumentValidator, AuditLogger, DocumentCache, CacheConfig, PerformanceTracker,
-    OperationTimer,
+    AuditLogger, CacheConfig, DocumentCache, DocumentContent, DocumentError,
+    DocumentManagementService, DocumentMetadata, DocumentResult, DocumentStorage,
+    DocumentValidator, OperationTimer, PerformanceTracker,
 };
 use async_trait::async_trait;
 use sha2::{Digest, Sha256};
@@ -21,17 +21,12 @@ pub struct OptimizedDocumentManagementService {
 
 impl OptimizedDocumentManagementService {
     /// Create new optimized document management service
-    pub fn new(
-        storage: Arc<dyn DocumentStorage>,
-        audit_logger: Arc<dyn AuditLogger>,
-    ) -> Self {
+    pub fn new(storage: Arc<dyn DocumentStorage>, audit_logger: Arc<dyn AuditLogger>) -> Self {
         OptimizedDocumentManagementService {
             storage,
             validator: DocumentValidator::new(),
             audit_logger,
-            metadata_store: Arc::new(tokio::sync::Mutex::new(
-                std::collections::HashMap::new(),
-            )),
+            metadata_store: Arc::new(tokio::sync::Mutex::new(std::collections::HashMap::new())),
             cache: DocumentCache::new(CacheConfig::default()),
             performance_tracker: PerformanceTracker::new(),
         }
@@ -45,7 +40,9 @@ impl OptimizedDocumentManagementService {
     }
 
     /// Get performance metrics
-    pub async fn get_performance_metrics(&self) -> crate::infrastructure::document_management::PerformanceMetrics {
+    pub async fn get_performance_metrics(
+        &self,
+    ) -> crate::infrastructure::document_management::PerformanceMetrics {
         self.performance_tracker.get_metrics().await
     }
 
@@ -103,7 +100,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
 
         // Cache metadata and content
         self.cache.cache_metadata(metadata.clone()).await?;
-        self.cache.cache_content(&metadata.id, content.to_vec()).await?;
+        self.cache
+            .cache_content(&metadata.id, content.to_vec())
+            .await?;
 
         // Log audit event
         self.audit_logger
@@ -125,9 +124,11 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
             let metadata = self.get_document_metadata(document_id).await?;
             let doc_content = DocumentContent::new(metadata, cached_content);
             doc_content.validate_checksum()?;
-            
+
             let duration = timer.elapsed_ms();
-            self.performance_tracker.record_download(duration, true).await;
+            self.performance_tracker
+                .record_download(duration, true)
+                .await;
             return Ok(doc_content);
         }
 
@@ -138,7 +139,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
         let content = self.storage.retrieve(document_id).await?;
 
         // Cache content for future access
-        self.cache.cache_content(document_id, content.clone()).await?;
+        self.cache
+            .cache_content(document_id, content.clone())
+            .await?;
 
         // Create document content
         let doc_content = DocumentContent::new(metadata, content);
@@ -148,7 +151,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
 
         // Record performance
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_download(duration, true).await;
+        self.performance_tracker
+            .record_download(duration, true)
+            .await;
 
         Ok(doc_content)
     }
@@ -159,12 +164,15 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
         // Try cache first
         if let Some(cached_metadata) = self.cache.get_cached_metadata(document_id).await {
             let duration = timer.elapsed_ms();
-            self.performance_tracker.record_metadata_query(duration, true).await;
+            self.performance_tracker
+                .record_metadata_query(duration, true)
+                .await;
             return Ok(cached_metadata);
         }
 
         // Get from store
-        let metadata = self.metadata_store
+        let metadata = self
+            .metadata_store
             .lock()
             .await
             .get(document_id)
@@ -175,7 +183,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
         self.cache.cache_metadata(metadata.clone()).await?;
 
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_metadata_query(duration, true).await;
+        self.performance_tracker
+            .record_metadata_query(duration, true)
+            .await;
 
         Ok(metadata)
     }
@@ -191,7 +201,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
             .collect();
 
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_metadata_query(duration, true).await;
+        self.performance_tracker
+            .record_metadata_query(duration, true)
+            .await;
 
         Ok(documents)
     }
@@ -218,7 +230,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
             .await?;
 
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_storage_operation(duration, true).await;
+        self.performance_tracker
+            .record_storage_operation(duration, true)
+            .await;
 
         Ok(())
     }
@@ -255,7 +269,9 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
 
         // Update cache
         self.cache.cache_metadata(metadata.clone()).await?;
-        self.cache.cache_content(document_id, content.to_vec()).await?;
+        self.cache
+            .cache_content(document_id, content.to_vec())
+            .await?;
 
         // Log audit event
         self.audit_logger
@@ -263,10 +279,10 @@ impl DocumentManagementService for OptimizedDocumentManagementService {
             .await?;
 
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_storage_operation(duration, true).await;
+        self.performance_tracker
+            .record_storage_operation(duration, true)
+            .await;
 
         Ok(metadata)
     }
 }
-
-

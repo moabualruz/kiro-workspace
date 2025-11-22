@@ -1,11 +1,11 @@
-use proptest::prelude::*;
-use workspace_tools::standards::{
-    CodeLocation, ComplianceExportFormat, ComplianceReport, ComplianceReporter,
-    DefaultComplianceReporter, EnforcementAction, ProjectCompliance, StandardViolation,
-    ViolationSeverity, AuditLogEntry, AuditEventType,
-};
 use chrono::Utc;
+use proptest::prelude::*;
 use std::collections::HashMap;
+use workspace_tools::standards::{
+    AuditEventType, AuditLogEntry, CodeLocation, ComplianceExportFormat, ComplianceReport,
+    ComplianceReporter, DefaultComplianceReporter, EnforcementAction, ProjectCompliance,
+    StandardViolation, ViolationSeverity,
+};
 
 // Strategy for generating valid project IDs
 fn project_id_strategy() -> impl Strategy<Value = String> {
@@ -32,12 +32,8 @@ fn audit_log_strategy() -> impl Strategy<Value = AuditLogEntry> {
         .prop_map(|(project_id, standard_id, violation_count)| {
             let mut violations = Vec::new();
             for i in 0..violation_count {
-                let location = CodeLocation::new(
-                    format!("file{}.rs", i),
-                    i,
-                    0,
-                    "test code".to_string(),
-                );
+                let location =
+                    CodeLocation::new(format!("file{}.rs", i), i, 0, "test code".to_string());
                 violations.push(StandardViolation::new(
                     standard_id.clone(),
                     "Test Standard".to_string(),

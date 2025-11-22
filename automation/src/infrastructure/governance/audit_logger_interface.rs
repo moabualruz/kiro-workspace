@@ -209,4 +209,3 @@ impl AuditLoggerTrait for DefaultAuditLogger {
             .collect())
     }
 }
-

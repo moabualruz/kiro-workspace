@@ -47,8 +47,8 @@ impl RetryStrategy {
 
     /// Calculate backoff duration for attempt
     pub fn calculate_backoff(&self, attempt: u32) -> Duration {
-        let backoff_ms = (self.initial_backoff_ms as f64
-            * self.backoff_multiplier.powi(attempt as i32)) as u64;
+        let backoff_ms =
+            (self.initial_backoff_ms as f64 * self.backoff_multiplier.powi(attempt as i32)) as u64;
         let backoff_ms = backoff_ms.min(self.max_backoff_ms);
         Duration::from_millis(backoff_ms)
     }
@@ -138,9 +138,9 @@ impl FailureRecoveryHandler {
     pub fn new() -> Self {
         FailureRecoveryHandler {
             retry_strategy: RetryStrategy::new(),
-            failures: std::sync::Arc::new(tokio::sync::Mutex::new(
-                std::collections::HashMap::new(),
-            )),
+            failures: std::sync::Arc::new(
+                tokio::sync::Mutex::new(std::collections::HashMap::new()),
+            ),
             fallback_storages: vec![FallbackStorage::Memory, FallbackStorage::Temporary],
         }
     }
@@ -175,10 +175,9 @@ impl FailureRecoveryHandler {
     /// Get failure information
     pub async fn get_failure(&self, failure_id: &str) -> DocumentResult<StorageFailure> {
         let failures = self.failures.lock().await;
-        failures
-            .get(failure_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::validation_error(format!("Failure not found: {}", failure_id)))
+        failures.get(failure_id).cloned().ok_or_else(|| {
+            DocumentError::validation_error(format!("Failure not found: {}", failure_id))
+        })
     }
 
     /// Update failure with retry attempt
@@ -188,9 +187,9 @@ impl FailureRecoveryHandler {
         error: impl Into<String>,
     ) -> DocumentResult<()> {
         let mut failures = self.failures.lock().await;
-        let failure = failures
-            .get_mut(failure_id)
-            .ok_or_else(|| DocumentError::validation_error(format!("Failure not found: {}", failure_id)))?;
+        let failure = failures.get_mut(failure_id).ok_or_else(|| {
+            DocumentError::validation_error(format!("Failure not found: {}", failure_id))
+        })?;
 
         failure.increment_attempts();
         failure.set_last_error(error);
@@ -205,7 +204,8 @@ impl FailureRecoveryHandler {
 
     /// Get next retry backoff
     pub fn get_next_backoff(&self, failure: &StorageFailure) -> Duration {
-        self.retry_strategy.calculate_backoff(failure.retry_attempts)
+        self.retry_strategy
+            .calculate_backoff(failure.retry_attempts)
     }
 
     /// Get available fallback storages
@@ -276,4 +276,3 @@ impl RetryExecutor {
         }
     }
 }
-

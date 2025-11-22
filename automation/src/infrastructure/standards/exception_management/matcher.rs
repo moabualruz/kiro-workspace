@@ -1,7 +1,7 @@
+use crate::infrastructure::standards::enforcement_types::StandardViolation;
 use crate::infrastructure::standards::exception_management::{
     ApprovedExceptionRecord, ExceptionManagementResult, ExceptionRegistry,
 };
-use crate::infrastructure::standards::enforcement_types::StandardViolation;
 use std::sync::Arc;
 
 /// Trait for matching violations to active exceptions
@@ -14,7 +14,11 @@ pub trait ExceptionMatcher: Send + Sync {
     ) -> ExceptionManagementResult<Option<ApprovedExceptionRecord>>;
 
     /// Check if an exception matches a violation based on scope
-    fn matches_scope(&self, exception: &ApprovedExceptionRecord, violation: &StandardViolation) -> bool;
+    fn matches_scope(
+        &self,
+        exception: &ApprovedExceptionRecord,
+        violation: &StandardViolation,
+    ) -> bool;
 
     /// Check if an exception is currently active
     fn is_active(&self, exception: &ApprovedExceptionRecord) -> bool;
@@ -58,7 +62,11 @@ impl ExceptionMatcher for DefaultExceptionMatcher {
         Ok(None)
     }
 
-    fn matches_scope(&self, exception: &ApprovedExceptionRecord, violation: &StandardViolation) -> bool {
+    fn matches_scope(
+        &self,
+        exception: &ApprovedExceptionRecord,
+        violation: &StandardViolation,
+    ) -> bool {
         exception.scope.matches(&violation.location.file)
     }
 
@@ -70,4 +78,3 @@ impl ExceptionMatcher for DefaultExceptionMatcher {
         exception.duration.is_expired()
     }
 }
-

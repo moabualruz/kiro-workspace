@@ -5,8 +5,8 @@
 
 #[cfg(test)]
 mod tests {
-    use workspace_tools::learning::prelude::*;
     use chrono::Utc;
+    use workspace_tools::learning::prelude::*;
 
     // ============================================================================
     // Tests for Trait Definitions Compilation
@@ -283,7 +283,10 @@ mod tests {
         assert_eq!(proposal.affected_resource, "boilerplates/rust-axum");
         assert_eq!(proposal.resource_type, ResourceType::Boilerplate);
         assert_eq!(proposal.proposed_changes, "Add try-catch blocks");
-        assert_eq!(proposal.expected_impact, "Improved error handling in generated code");
+        assert_eq!(
+            proposal.expected_impact,
+            "Improved error handling in generated code"
+        );
         assert_eq!(proposal.pattern_confidence, 0.85);
         assert_eq!(proposal.pattern_frequency, 5);
         assert_eq!(proposal.status, ImprovementProposalStatus::Pending);
@@ -367,17 +370,38 @@ mod tests {
 
     #[test]
     fn test_approval_decision_variants() {
-        assert_eq!(ImprovementApprovalDecision::Approved.to_string(), "Approved");
-        assert_eq!(ImprovementApprovalDecision::Rejected.to_string(), "Rejected");
+        assert_eq!(
+            ImprovementApprovalDecision::Approved.to_string(),
+            "Approved"
+        );
+        assert_eq!(
+            ImprovementApprovalDecision::Rejected.to_string(),
+            "Rejected"
+        );
     }
 
     #[test]
     fn test_audit_event_type_variants() {
-        assert_eq!(AuditEventType::ProposalCreated.to_string(), "ProposalCreated");
-        assert_eq!(AuditEventType::ProposalApproved.to_string(), "ProposalApproved");
-        assert_eq!(AuditEventType::ProposalRejected.to_string(), "ProposalRejected");
-        assert_eq!(AuditEventType::ImprovementApplied.to_string(), "ImprovementApplied");
-        assert_eq!(AuditEventType::ValidationFailed.to_string(), "ValidationFailed");
+        assert_eq!(
+            AuditEventType::ProposalCreated.to_string(),
+            "ProposalCreated"
+        );
+        assert_eq!(
+            AuditEventType::ProposalApproved.to_string(),
+            "ProposalApproved"
+        );
+        assert_eq!(
+            AuditEventType::ProposalRejected.to_string(),
+            "ProposalRejected"
+        );
+        assert_eq!(
+            AuditEventType::ImprovementApplied.to_string(),
+            "ImprovementApplied"
+        );
+        assert_eq!(
+            AuditEventType::ValidationFailed.to_string(),
+            "ValidationFailed"
+        );
     }
 
     // ============================================================================

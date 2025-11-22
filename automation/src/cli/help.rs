@@ -1,3 +1,4 @@
+use crate::cli::registry::CommandRegistry;
 /// Help System Module
 ///
 /// Provides comprehensive help formatting and documentation.
@@ -5,7 +6,6 @@
 /// for the Complete CLI Commands feature.
 use std::fmt;
 use std::sync::Arc;
-use crate::cli::registry::CommandRegistry;
 
 /// Output structure for formatted help information
 #[derive(Debug, Clone)]
@@ -30,7 +30,7 @@ pub struct OptionHelp {
 }
 
 /// Help formatter for CLI commands
-/// 
+///
 /// Implements REQ-F6-1-2.1: Comprehensive help information including
 /// command description, usage syntax, available options, and examples.
 pub struct HelpFormatter {
@@ -39,7 +39,7 @@ pub struct HelpFormatter {
 
 impl HelpFormatter {
     /// Create a new HelpFormatter with a command registry reference
-    /// 
+    ///
     /// Implements REQ-F6-1-2.1: HelpFormatter with registry reference
     pub fn new(registry: Arc<CommandRegistry>) -> Self {
         HelpFormatter { registry }
@@ -80,19 +80,25 @@ impl HelpFormatter {
     }
 
     /// Generate help output for a command from the registry
-    /// 
+    ///
     /// Implements REQ-F6-1-2.1: Generate command description section,
     /// usage syntax section, and options section with descriptions
     pub fn generate_command_help(&self, command_name: &str) -> Result<HelpOutput, String> {
-        let cmd = self.registry.get(command_name)
+        let cmd = self
+            .registry
+            .get(command_name)
             .ok_or_else(|| format!("Command '{}' not found", command_name))?;
 
         let mut options = Vec::new();
 
         // Separate required and optional options
-        let required_opts = self.registry.get_required_options(command_name)
+        let required_opts = self
+            .registry
+            .get_required_options(command_name)
             .unwrap_or_default();
-        let optional_opts = self.registry.get_optional_options(command_name)
+        let optional_opts = self
+            .registry
+            .get_optional_options(command_name)
             .unwrap_or_default();
 
         // Add required options first
@@ -130,7 +136,7 @@ impl HelpFormatter {
     }
 
     /// Format help output as a displayable string
-    /// 
+    ///
     /// Implements REQ-F6-1-2.1: Generate command description section,
     /// usage syntax section, and options section with descriptions
     /// Implements REQ-F6-1-2.2: Distinguish required vs optional options visually
@@ -220,7 +226,7 @@ impl HelpFormatter {
     }
 
     /// Format examples section for display
-    /// 
+    ///
     /// Implements REQ-F6-1-2.3: Add examples section to help output,
     /// format examples with descriptions, include expected output when available
     pub fn format_examples_section(&self, examples: &[String]) -> String {
@@ -237,7 +243,7 @@ impl HelpFormatter {
     }
 
     /// Format the command list for display
-    /// 
+    ///
     /// Implements REQ-F6-1-1.1 and REQ-F6-1-1.2: Display all commands
     /// with categories and descriptions, organized by category
     pub fn format_command_list(&self) -> String {
@@ -260,7 +266,7 @@ impl HelpFormatter {
     }
 
     /// Format command list with detailed information
-    /// 
+    ///
     /// Implements REQ-F6-1-1.1 and REQ-F6-1-1.2: Display all commands
     /// organized by category with name, category, and description
     pub fn format_detailed_command_list(&self) -> String {

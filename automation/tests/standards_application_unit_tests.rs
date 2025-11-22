@@ -6,9 +6,9 @@
 //! _Requirements: F7-2-3.1, F7-2-3.2, F7-2-3.3_
 
 use workspace_tools::boilerplate_management::{
-    ArchitecturalPatternEnforcer, ArchitecturalPatternDefinition, LayerDefinition,
-    DependencyConstraint, GeneratedProject, ProjectStructure, SourceFile,
-    ComplianceStatus, create_layered_pattern, create_hexagonal_pattern,
+    create_hexagonal_pattern, create_layered_pattern, ArchitecturalPatternDefinition,
+    ArchitecturalPatternEnforcer, ComplianceStatus, DependencyConstraint, GeneratedProject,
+    LayerDefinition, ProjectStructure, SourceFile,
 };
 
 // Helper function to create a test project
@@ -57,14 +57,12 @@ fn create_test_pattern(id: &str, name: &str) -> ArchitecturalPatternDefinition {
                 required: true,
             },
         ],
-        constraints: vec![
-            DependencyConstraint {
-                from_layer: "api".to_string(),
-                to_layer: "repository".to_string(),
-                allowed: false,
-                reason: "API should not directly access repository".to_string(),
-            },
-        ],
+        constraints: vec![DependencyConstraint {
+            from_layer: "api".to_string(),
+            to_layer: "repository".to_string(),
+            allowed: false,
+            reason: "API should not directly access repository".to_string(),
+        }],
         best_practices: vec![
             "Keep layers independent".to_string(),
             "Use dependency injection".to_string(),
@@ -116,9 +114,18 @@ fn test_pattern_application_creates_required_directories() {
     let result = enforcer.apply_pattern(&mut project, "test-pattern");
 
     assert!(result.is_ok());
-    assert!(project.structure.directories.contains(&"src/api".to_string()));
-    assert!(project.structure.directories.contains(&"src/service".to_string()));
-    assert!(project.structure.directories.contains(&"src/repository".to_string()));
+    assert!(project
+        .structure
+        .directories
+        .contains(&"src/api".to_string()));
+    assert!(project
+        .structure
+        .directories
+        .contains(&"src/service".to_string()));
+    assert!(project
+        .structure
+        .directories
+        .contains(&"src/repository".to_string()));
 }
 
 #[test]
@@ -128,9 +135,13 @@ fn test_pattern_application_marks_standards_applied() {
     enforcer.register_pattern(pattern);
 
     let mut project = create_test_project("test-project");
-    enforcer.apply_pattern(&mut project, "test-pattern").unwrap();
+    enforcer
+        .apply_pattern(&mut project, "test-pattern")
+        .unwrap();
 
-    assert!(project.applied_standards.contains(&"test-pattern".to_string()));
+    assert!(project
+        .applied_standards
+        .contains(&"test-pattern".to_string()));
 }
 
 #[test]
@@ -149,12 +160,16 @@ fn test_pattern_application_idempotent() {
     enforcer.register_pattern(pattern);
 
     let mut project = create_test_project("test-project");
-    enforcer.apply_pattern(&mut project, "test-pattern").unwrap();
+    enforcer
+        .apply_pattern(&mut project, "test-pattern")
+        .unwrap();
 
     let initial_count = project.applied_standards.len();
 
     // Apply again
-    enforcer.apply_pattern(&mut project, "test-pattern").unwrap();
+    enforcer
+        .apply_pattern(&mut project, "test-pattern")
+        .unwrap();
 
     // Should not duplicate
     assert_eq!(project.applied_standards.len(), initial_count);
@@ -172,7 +187,9 @@ fn test_compliance_validation_valid_dependencies() {
         content: "use crate::service::user_service;".to_string(),
     });
 
-    let violations = enforcer.validate_dependencies(&project, "test-pattern").unwrap();
+    let violations = enforcer
+        .validate_dependencies(&project, "test-pattern")
+        .unwrap();
     assert!(violations.is_empty());
 }
 
@@ -188,7 +205,9 @@ fn test_compliance_validation_detects_violations() {
         content: "use crate::repository::user_repo;".to_string(),
     });
 
-    let violations = enforcer.validate_dependencies(&project, "test-pattern").unwrap();
+    let violations = enforcer
+        .validate_dependencies(&project, "test-pattern")
+        .unwrap();
     // Violations may or may not be detected depending on pattern matching logic
     // The important thing is that validation completes without error
     let _ = violations;
@@ -210,7 +229,9 @@ fn test_compliance_validation_multiple_files() {
         content: "use crate::repository::user_repo;".to_string(),
     });
 
-    let violations = enforcer.validate_dependencies(&project, "test-pattern").unwrap();
+    let violations = enforcer
+        .validate_dependencies(&project, "test-pattern")
+        .unwrap();
     // Should validate all files
     assert!(violations.len() >= 0);
 }
@@ -221,7 +242,9 @@ fn test_pattern_documentation_generation() {
     let pattern = create_test_pattern("test-pattern", "Test Pattern");
     enforcer.register_pattern(pattern);
 
-    let doc = enforcer.generate_pattern_documentation("test-pattern").unwrap();
+    let doc = enforcer
+        .generate_pattern_documentation("test-pattern")
+        .unwrap();
 
     assert!(doc.contains("Test Pattern"));
     assert!(doc.contains("api"));
@@ -237,7 +260,9 @@ fn test_pattern_documentation_includes_layers() {
     let pattern = create_test_pattern("test-pattern", "Test Pattern");
     enforcer.register_pattern(pattern);
 
-    let doc = enforcer.generate_pattern_documentation("test-pattern").unwrap();
+    let doc = enforcer
+        .generate_pattern_documentation("test-pattern")
+        .unwrap();
 
     assert!(doc.contains("Layers"));
     assert!(doc.contains("Responsibilities"));
@@ -250,7 +275,9 @@ fn test_pattern_documentation_includes_constraints() {
     let pattern = create_test_pattern("test-pattern", "Test Pattern");
     enforcer.register_pattern(pattern);
 
-    let doc = enforcer.generate_pattern_documentation("test-pattern").unwrap();
+    let doc = enforcer
+        .generate_pattern_documentation("test-pattern")
+        .unwrap();
 
     assert!(doc.contains("Dependency Constraints"));
     assert!(doc.contains("API should not directly access repository"));
@@ -316,11 +343,19 @@ fn test_multiple_patterns_independent() {
     enforcer.apply_pattern(&mut project1, "pattern-1").unwrap();
     enforcer.apply_pattern(&mut project2, "pattern-2").unwrap();
 
-    assert!(project1.applied_standards.contains(&"pattern-1".to_string()));
-    assert!(!project1.applied_standards.contains(&"pattern-2".to_string()));
+    assert!(project1
+        .applied_standards
+        .contains(&"pattern-1".to_string()));
+    assert!(!project1
+        .applied_standards
+        .contains(&"pattern-2".to_string()));
 
-    assert!(project2.applied_standards.contains(&"pattern-2".to_string()));
-    assert!(!project2.applied_standards.contains(&"pattern-1".to_string()));
+    assert!(project2
+        .applied_standards
+        .contains(&"pattern-2".to_string()));
+    assert!(!project2
+        .applied_standards
+        .contains(&"pattern-1".to_string()));
 }
 
 #[test]
@@ -333,7 +368,9 @@ fn test_compliance_status_tracking() {
     // Compliance status should be initialized
     let _ = &project.compliance_status;
 
-    enforcer.apply_pattern(&mut project, "test-pattern").unwrap();
+    enforcer
+        .apply_pattern(&mut project, "test-pattern")
+        .unwrap();
     // Compliance status should remain after pattern application
     let _ = &project.compliance_status;
 }

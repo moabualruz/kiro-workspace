@@ -3,7 +3,6 @@
 /// Provides the core command registry data structures and metadata storage
 /// for all available CLI commands. Implements the command discovery system
 /// required by REQ-F6-1-1.1 and REQ-F6-1-1.2.
-
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -83,10 +82,7 @@ impl CommandMetadata {
         }
 
         if self.description.is_empty() {
-            return Err(format!(
-                "Command '{}' must have a description",
-                self.name
-            ));
+            return Err(format!("Command '{}' must have a description", self.name));
         }
 
         if self.usage.is_empty() {
@@ -134,10 +130,7 @@ impl CommandRegistry {
 
         // Check for duplicates
         if self.commands.contains_key(&metadata.name) {
-            return Err(format!(
-                "Command '{}' is already registered",
-                metadata.name
-            ));
+            return Err(format!("Command '{}' is already registered", metadata.name));
         }
 
         self.commands.insert(metadata.name.clone(), metadata);
@@ -234,15 +227,12 @@ impl CommandRegistry {
         };
 
         match &opt.value_type {
-            OptionValueType::Flag => {
-                Err("Flag options do not accept values".to_string())
-            }
+            OptionValueType::Flag => Err("Flag options do not accept values".to_string()),
             OptionValueType::String => Ok(()),
-            OptionValueType::Integer => {
-                value.parse::<i64>().map(|_| ()).map_err(|_| {
-                    format!("'{}' is not a valid integer", value)
-                })
-            }
+            OptionValueType::Integer => value
+                .parse::<i64>()
+                .map(|_| ())
+                .map_err(|_| format!("'{}' is not a valid integer", value)),
             OptionValueType::Path => {
                 // Basic path validation - just check it's not empty
                 if value.is_empty() {
@@ -267,22 +257,16 @@ impl CommandRegistry {
 
     /// Get all required options for a command
     pub fn get_required_options(&self, command: &str) -> Option<Vec<&OptionMetadata>> {
-        self.commands.get(command).map(|cmd| {
-            cmd.options
-                .iter()
-                .filter(|opt| opt.required)
-                .collect()
-        })
+        self.commands
+            .get(command)
+            .map(|cmd| cmd.options.iter().filter(|opt| opt.required).collect())
     }
 
     /// Get all optional options for a command
     pub fn get_optional_options(&self, command: &str) -> Option<Vec<&OptionMetadata>> {
-        self.commands.get(command).map(|cmd| {
-            cmd.options
-                .iter()
-                .filter(|opt| !opt.required)
-                .collect()
-        })
+        self.commands
+            .get(command)
+            .map(|cmd| cmd.options.iter().filter(|opt| !opt.required).collect())
     }
 }
 

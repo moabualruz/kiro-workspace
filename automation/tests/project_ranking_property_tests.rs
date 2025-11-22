@@ -6,9 +6,9 @@
 //!
 //! **Feature: standards-compliance-reporting**
 
+use std::collections::HashMap;
 use workspace_tools::governance::compliance_reporting::*;
 use workspace_tools::governance::project_ranker::*;
-use std::collections::HashMap;
 
 // ============================================================================
 // Property 7: Project Ranking Consistency
@@ -91,9 +91,18 @@ async fn property_project_ranking_consistency_violation_count_multiple() {
 
     // Property: Projects must be ordered by violation count (ascending)
     assert_eq!(ranked.len(), 3, "Should have three ranked projects");
-    assert_eq!(ranked[0].violation_count, 5, "First project should have 5 violations");
-    assert_eq!(ranked[1].violation_count, 10, "Second project should have 10 violations");
-    assert_eq!(ranked[2].violation_count, 15, "Third project should have 15 violations");
+    assert_eq!(
+        ranked[0].violation_count, 5,
+        "First project should have 5 violations"
+    );
+    assert_eq!(
+        ranked[1].violation_count, 10,
+        "Second project should have 10 violations"
+    );
+    assert_eq!(
+        ranked[2].violation_count, 15,
+        "Third project should have 15 violations"
+    );
 
     // Property: Ranks must be sequential
     assert_eq!(ranked[0].rank, 1, "First project must have rank 1");
@@ -144,9 +153,18 @@ async fn property_project_ranking_consistency_compliance_percentage() {
         .expect("Should rank projects");
 
     // Property: Projects must be ordered by compliance percentage (descending)
-    assert_eq!(ranked[0].compliance_percentage, 95.0, "First project should have 95% compliance");
-    assert_eq!(ranked[1].compliance_percentage, 85.0, "Second project should have 85% compliance");
-    assert_eq!(ranked[2].compliance_percentage, 75.0, "Third project should have 75% compliance");
+    assert_eq!(
+        ranked[0].compliance_percentage, 95.0,
+        "First project should have 95% compliance"
+    );
+    assert_eq!(
+        ranked[1].compliance_percentage, 85.0,
+        "Second project should have 85% compliance"
+    );
+    assert_eq!(
+        ranked[2].compliance_percentage, 75.0,
+        "Third project should have 75% compliance"
+    );
 }
 
 // ============================================================================
@@ -185,7 +203,10 @@ async fn property_project_list_completeness_single_project() {
         .expect("Should rank projects");
 
     // Property: Each project must have compliance percentage
-    assert_eq!(ranked[0].compliance_percentage, 80.0, "Project must have compliance percentage");
+    assert_eq!(
+        ranked[0].compliance_percentage, 80.0,
+        "Project must have compliance percentage"
+    );
 
     // Property: Each project must have violation count by severity
     assert_eq!(
@@ -292,8 +313,15 @@ async fn property_violation_drill_down_access_single_violation() {
 
     // Property: Each violation must have complete details
     assert_eq!(details[0].violation_id, "v1", "Violation must have ID");
-    assert_eq!(details[0].standard_id, "std-001", "Violation must have standard ID");
-    assert_eq!(details[0].severity, Severity::High, "Violation must have severity");
+    assert_eq!(
+        details[0].standard_id, "std-001",
+        "Violation must have standard ID"
+    );
+    assert_eq!(
+        details[0].severity,
+        Severity::High,
+        "Violation must have severity"
+    );
     assert_eq!(
         details[0].location.file, "test.rs",
         "Violation must have location"
@@ -346,7 +374,10 @@ async fn property_violation_drill_down_access_multiple_violations() {
     // Property: Each violation must have complete details
     for detail in &details {
         assert!(!detail.violation_id.is_empty(), "Violation must have ID");
-        assert!(!detail.standard_id.is_empty(), "Violation must have standard ID");
+        assert!(
+            !detail.standard_id.is_empty(),
+            "Violation must have standard ID"
+        );
     }
 }
 
@@ -377,7 +408,10 @@ async fn property_violation_drill_down_with_remediation_guidance() {
     assert!(!guidance.steps.is_empty(), "Guidance must include steps");
 
     // Property: Guidance must include effort estimate
-    assert!(!guidance.estimated_effort.is_empty(), "Guidance must include effort estimate");
+    assert!(
+        !guidance.estimated_effort.is_empty(),
+        "Guidance must include effort estimate"
+    );
 
     // Property: Guidance must include related standards
     assert!(
@@ -443,7 +477,10 @@ async fn property_violation_filtering_by_standard() {
 
     // Property: Only violations matching standard filter should be returned
     assert_eq!(details.len(), 1, "Should return only matching violations");
-    assert_eq!(details[0].standard_id, "std-001", "Should return correct standard");
+    assert_eq!(
+        details[0].standard_id, "std-001",
+        "Should return correct standard"
+    );
 }
 
 #[tokio::test]
@@ -492,7 +529,11 @@ async fn property_violation_filtering_by_severity() {
 
     // Property: Only violations matching severity filter should be returned
     assert_eq!(details.len(), 1, "Should return only matching violations");
-    assert_eq!(details[0].severity, Severity::Critical, "Should return correct severity");
+    assert_eq!(
+        details[0].severity,
+        Severity::Critical,
+        "Should return correct severity"
+    );
 }
 
 #[tokio::test]
@@ -553,7 +594,18 @@ async fn property_violation_filtering_multiple_criteria() {
         .expect("Should get violations");
 
     // Property: Only violations matching ALL criteria should be returned
-    assert_eq!(details.len(), 1, "Should return only violations matching all criteria");
-    assert_eq!(details[0].standard_id, "std-001", "Should match standard filter");
-    assert_eq!(details[0].severity, Severity::Critical, "Should match severity filter");
+    assert_eq!(
+        details.len(),
+        1,
+        "Should return only violations matching all criteria"
+    );
+    assert_eq!(
+        details[0].standard_id, "std-001",
+        "Should match standard filter"
+    );
+    assert_eq!(
+        details[0].severity,
+        Severity::Critical,
+        "Should match severity filter"
+    );
 }

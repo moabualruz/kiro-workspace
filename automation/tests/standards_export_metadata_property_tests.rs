@@ -108,8 +108,8 @@ async fn property_export_metadata_inclusion_standard_json() {
         .await
         .expect("Failed to export with metadata");
 
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON export");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON export");
 
     // Property: Metadata object must exist
     assert!(
@@ -133,16 +133,12 @@ async fn property_export_metadata_inclusion_standard_json() {
 
     // Property: Description must be included in metadata
     assert_eq!(
-        metadata["description"],
-        "A standard for testing metadata inclusion in JSON",
+        metadata["description"], "A standard for testing metadata inclusion in JSON",
         "Metadata must include description"
     );
 
     // Property: License must be included in metadata
-    assert_eq!(
-        metadata["license"], "MIT",
-        "Metadata must include license"
-    );
+    assert_eq!(metadata["license"], "MIT", "Metadata must include license");
 
     // Property: Exported timestamp must be included
     assert!(
@@ -226,8 +222,8 @@ async fn property_export_metadata_inclusion_profile_json() {
         .await
         .expect("Failed to export profile with metadata");
 
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON export");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON export");
 
     // Property: Metadata object must exist
     assert!(
@@ -239,8 +235,7 @@ async fn property_export_metadata_inclusion_profile_json() {
 
     // Property: Description must be included in metadata
     assert_eq!(
-        metadata["description"],
-        "A profile for testing metadata in JSON",
+        metadata["description"], "A profile for testing metadata in JSON",
         "Metadata must include description"
     );
 
@@ -278,22 +273,20 @@ async fn property_export_metadata_all_fields_preserved() {
         version: "3.2.1".to_string(),
         author: "Architecture Team".to_string(),
         license: "GPL-3.0".to_string(),
-        rules: vec![
-            StandardRuleDefinition {
-                id: "arch-rule-1".to_string(),
-                name: "Architecture Rule 1".to_string(),
-                description: "First architecture rule".to_string(),
-                pattern: ".*".to_string(),
-                severity: Severity::Error,
-                auto_fixable: false,
-                fix_template: None,
-                examples: vec![RuleExample {
-                    valid: "valid_example".to_string(),
-                    invalid: "invalid_example".to_string(),
-                    explanation: "Example explanation".to_string(),
-                }],
-            },
-        ],
+        rules: vec![StandardRuleDefinition {
+            id: "arch-rule-1".to_string(),
+            name: "Architecture Rule 1".to_string(),
+            description: "First architecture rule".to_string(),
+            pattern: ".*".to_string(),
+            severity: Severity::Error,
+            auto_fixable: false,
+            fix_template: None,
+            examples: vec![RuleExample {
+                valid: "valid_example".to_string(),
+                invalid: "invalid_example".to_string(),
+                explanation: "Example explanation".to_string(),
+            }],
+        }],
         tags: vec!["architecture".to_string(), "comprehensive".to_string()],
         documentation_url: Some("https://arch.example.com".to_string()),
     };
@@ -310,8 +303,8 @@ async fn property_export_metadata_all_fields_preserved() {
         .expect("Failed to export JSON");
 
     // Parse JSON to verify all fields
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON");
 
     let metadata = json_obj.get("metadata").unwrap();
     let std_obj = json_obj.get("standard").unwrap();
@@ -322,10 +315,7 @@ async fn property_export_metadata_all_fields_preserved() {
     assert_eq!(metadata["description"], "Testing all metadata fields");
     assert_eq!(metadata["license"], "GPL-3.0");
     assert!(metadata.get("exported_at").is_some());
-    assert_eq!(
-        metadata["documentation_url"],
-        "https://arch.example.com"
-    );
+    assert_eq!(metadata["documentation_url"], "https://arch.example.com");
 
     // Property: Standard must be complete
     assert_eq!(std_obj["id"], "comprehensive-metadata");

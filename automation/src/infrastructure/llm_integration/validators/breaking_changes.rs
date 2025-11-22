@@ -117,7 +117,9 @@ impl BreakingChangeDetector {
         let mut sigs = std::collections::HashMap::new();
 
         // Rust function pattern
-        if let Ok(re) = Regex::new(r"(?:pub\s+)?(?:async\s+)?fn\s+(\w+)\s*\([^)]*\)(?:\s*->\s*[^{]+)?") {
+        if let Ok(re) =
+            Regex::new(r"(?:pub\s+)?(?:async\s+)?fn\s+(\w+)\s*\([^)]*\)(?:\s*->\s*[^{]+)?")
+        {
             for cap in re.captures_iter(code) {
                 if let Some(name) = cap.get(1) {
                     let full_sig = cap.get(0).map(|m| m.as_str()).unwrap_or("");
@@ -165,7 +167,9 @@ impl BreakingChangeDetector {
         let original_returns = Self::extract_return_types(original);
         let refined_returns = Self::extract_return_types(refined);
 
-        original_returns != refined_returns && !original_returns.is_empty() && !refined_returns.is_empty()
+        original_returns != refined_returns
+            && !original_returns.is_empty()
+            && !refined_returns.is_empty()
     }
 
     /// Extract return types from code
@@ -199,7 +203,9 @@ impl BreakingChangeDetector {
         let original_params = Self::extract_parameters(original);
         let refined_params = Self::extract_parameters(refined);
 
-        original_params != refined_params && !original_params.is_empty() && !refined_params.is_empty()
+        original_params != refined_params
+            && !original_params.is_empty()
+            && !refined_params.is_empty()
     }
 
     /// Extract parameters from code
@@ -269,7 +275,8 @@ impl BreakingChangeDetector {
             + refined.matches("while ").count()
             + refined.matches("loop").count();
 
-        let original_conditions = original.matches("if ").count() + original.matches("else").count();
+        let original_conditions =
+            original.matches("if ").count() + original.matches("else").count();
         let refined_conditions = refined.matches("if ").count() + refined.matches("else").count();
 
         (original_loops != refined_loops) || (original_conditions != refined_conditions)
@@ -318,4 +325,3 @@ impl BreakingChangeDetector {
         deps
     }
 }
-

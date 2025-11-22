@@ -42,11 +42,13 @@ impl BoilerplateManagementService {
         let boilerplate = self.registry.get(&config.boilerplate_id)?;
 
         // Validate feature compatibility
-        let validation = FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
+        let validation =
+            FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
         if !validation.is_valid {
-            return Err(BoilerplateError::FeatureCompatibility(
-                format!("Feature compatibility errors: {:?}", validation.errors),
-            ));
+            return Err(BoilerplateError::FeatureCompatibility(format!(
+                "Feature compatibility errors: {:?}",
+                validation.errors
+            )));
         }
 
         // Create project structure
@@ -66,7 +68,8 @@ impl BoilerplateManagementService {
             documentation_files: vec![],
             cicd_files: vec![],
             applied_standards: boilerplate.included_features.clone(),
-            compliance_status: crate::infrastructure::boilerplate_management::ComplianceStatus::Pending,
+            compliance_status:
+                crate::infrastructure::boilerplate_management::ComplianceStatus::Pending,
         };
 
         // Inject enabled features
@@ -74,16 +77,28 @@ impl BoilerplateManagementService {
             if config.enabled_features.contains(&feature.name) {
                 match feature.name.as_str() {
                     "security" => {
-                        FeatureConfigurator::inject_security_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_security_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     "compliance" => {
-                        FeatureConfigurator::inject_compliance_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_compliance_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     "monitoring" => {
-                        FeatureConfigurator::inject_monitoring_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_monitoring_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     "multi-tenancy" => {
-                        FeatureConfigurator::inject_multi_tenancy_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_multi_tenancy_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     _ => {}
                 }
@@ -91,13 +106,17 @@ impl BoilerplateManagementService {
         }
 
         // Update compliance status
-        project.compliance_status = crate::infrastructure::boilerplate_management::ComplianceStatus::Compliant;
+        project.compliance_status =
+            crate::infrastructure::boilerplate_management::ComplianceStatus::Compliant;
 
         Ok(project)
     }
 
     /// Validate boilerplate
-    pub fn validate_boilerplate(&self, id: &str) -> BoilerplateResult<crate::infrastructure::boilerplate_management::ValidationResult> {
+    pub fn validate_boilerplate(
+        &self,
+        id: &str,
+    ) -> BoilerplateResult<crate::infrastructure::boilerplate_management::ValidationResult> {
         let boilerplate = self.registry.get(id)?;
 
         // Validate boilerplate structure
@@ -117,19 +136,26 @@ impl BoilerplateManagementService {
         }
 
         // Validate features
-        let feature_validation = FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
+        let feature_validation =
+            FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
         errors.extend(feature_validation.errors);
         warnings.extend(feature_validation.warnings);
 
-        Ok(crate::infrastructure::boilerplate_management::ValidationResult {
-            is_valid: errors.is_empty(),
-            errors,
-            warnings,
-        })
+        Ok(
+            crate::infrastructure::boilerplate_management::ValidationResult {
+                is_valid: errors.is_empty(),
+                errors,
+                warnings,
+            },
+        )
     }
 
     /// Get features for a boilerplate
-    pub fn get_features(&self, id: &str) -> BoilerplateResult<Vec<crate::infrastructure::boilerplate_management::EnterpriseFeature>> {
+    pub fn get_features(
+        &self,
+        id: &str,
+    ) -> BoilerplateResult<Vec<crate::infrastructure::boilerplate_management::EnterpriseFeature>>
+    {
         let boilerplate = self.registry.get(id)?;
         Ok(boilerplate.enterprise_features)
     }

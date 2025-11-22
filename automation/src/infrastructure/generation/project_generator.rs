@@ -475,11 +475,7 @@ impl ProjectMetadata {
     }
 
     /// Set boilerplate information
-    pub fn with_boilerplate(
-        mut self,
-        id: impl Into<String>,
-        version: impl Into<String>,
-    ) -> Self {
+    pub fn with_boilerplate(mut self, id: impl Into<String>, version: impl Into<String>) -> Self {
         self.boilerplate_id = id.into();
         self.boilerplate_version = version.into();
         self
@@ -589,8 +585,7 @@ impl ProjectGenerator {
                 .with_purpose("Application configuration"),
         );
         structure.add_directory(
-            DirectoryDefinition::new("docs", "Documentation")
-                .with_purpose("Project documentation"),
+            DirectoryDefinition::new("docs", "Documentation").with_purpose("Project documentation"),
         );
         structure.add_directory(
             DirectoryDefinition::new(".github/workflows", "GitHub Actions workflows")
@@ -606,13 +601,8 @@ impl ProjectGenerator {
         for dir in &structure.directories {
             let dir_path = self.output_dir.join(&dir.path);
 
-            std::fs::create_dir_all(&dir_path).map_err(|e| {
-                format!(
-                    "Failed to create directory {}: {}",
-                    dir_path.display(),
-                    e
-                )
-            })?;
+            std::fs::create_dir_all(&dir_path)
+                .map_err(|e| format!("Failed to create directory {}: {}", dir_path.display(), e))?;
         }
 
         Ok(())
@@ -634,13 +624,8 @@ impl ProjectGenerator {
         }
 
         // Write file
-        std::fs::write(&file_path, content).map_err(|e| {
-            format!(
-                "Failed to write file {}: {}",
-                file_path.display(),
-                e
-            )
-        })?;
+        std::fs::write(&file_path, content)
+            .map_err(|e| format!("Failed to write file {}: {}", file_path.display(), e))?;
 
         Ok(())
     }

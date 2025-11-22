@@ -166,10 +166,7 @@ impl PatternPersistenceManager {
 
     /// Get history count for a pattern
     pub fn history_count(&self, pattern_id: &str) -> usize {
-        self.history
-            .get(pattern_id)
-            .map(|h| h.len())
-            .unwrap_or(0)
+        self.history.get(pattern_id).map(|h| h.len()).unwrap_or(0)
     }
 }
 
@@ -178,4 +175,3 @@ impl Default for PatternPersistenceManager {
         Self::new()
     }
 }
-

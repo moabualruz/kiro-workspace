@@ -1,3 +1,4 @@
+use crate::cli::registry::CommandRegistry;
 /// CLI Error Handling Module
 ///
 /// Provides standardized error codes and messages for CLI operations.
@@ -6,7 +7,6 @@
 use std::fmt;
 use std::process;
 use std::sync::Arc;
-use crate::cli::registry::CommandRegistry;
 
 /// CLI error codes
 ///
@@ -103,25 +103,18 @@ impl fmt::Display for CliErrorCode {
 }
 
 /// CLI error types for different failure scenarios
-/// 
+///
 /// Implements REQ-F6-1-3.1: Create enum for different error categories
 /// with InvalidArgument, MissingRequired, UnknownCommand variants,
 /// and InvalidOptionValue and MissingValue variants.
 #[derive(Debug, Clone)]
 pub enum CliErrorType {
     /// Invalid argument provided
-    InvalidArgument {
-        arg: String,
-        reason: String,
-    },
+    InvalidArgument { arg: String, reason: String },
     /// Missing required option(s)
-    MissingRequired {
-        options: Vec<String>,
-    },
+    MissingRequired { options: Vec<String> },
     /// Unknown command
-    UnknownCommand {
-        command: String,
-    },
+    UnknownCommand { command: String },
     /// Invalid option value
     InvalidOptionValue {
         option: String,
@@ -129,9 +122,7 @@ pub enum CliErrorType {
         expected: String,
     },
     /// Missing value for option
-    MissingValue {
-        option: String,
-    },
+    MissingValue { option: String },
 }
 
 /// CLI error with context and suggestions
@@ -228,7 +219,7 @@ impl From<std::io::Error> for CliError {
 }
 
 /// Formatted error output for display
-/// 
+///
 /// Implements REQ-F6-1-3.1: Generate specific error messages for each error type
 /// Implements REQ-F6-1-3.2: Add help command reference to all error messages
 /// Implements REQ-F6-1-3.3: List all missing required options in error message
@@ -250,7 +241,7 @@ impl ErrorOutput {
     /// Display the error output to stderr
     pub fn display(&self) {
         eprintln!("Error: {}", self.message);
-        
+
         if let Some(missing) = &self.missing_options {
             if !missing.is_empty() {
                 eprintln!("\nMissing required options:");
@@ -259,7 +250,7 @@ impl ErrorOutput {
                 }
             }
         }
-        
+
         eprintln!("\nSuggestion: {}", self.suggestion);
         eprintln!("\n{}", self.help_reference);
     }
@@ -268,7 +259,7 @@ impl ErrorOutput {
 impl fmt::Display for ErrorOutput {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         write!(f, "Error: {}\n", self.message)?;
-        
+
         if let Some(missing) = &self.missing_options {
             if !missing.is_empty() {
                 write!(f, "\nMissing required options:\n")?;
@@ -277,16 +268,16 @@ impl fmt::Display for ErrorOutput {
                 }
             }
         }
-        
+
         write!(f, "\nSuggestion: {}\n", self.suggestion)?;
         write!(f, "\n{}", self.help_reference)?;
-        
+
         Ok(())
     }
 }
 
 /// Error formatter for CLI errors
-/// 
+///
 /// Implements REQ-F6-1-3.1: Create ErrorFormatter with registry reference
 /// Implements REQ-F6-1-3.2: Implement suggestion generation for invalid arguments
 /// Implements REQ-F6-1-3.3: Detect missing required options and list them
@@ -301,7 +292,7 @@ impl ErrorFormatter {
     }
 
     /// Format an error with context
-    /// 
+    ///
     /// Implements REQ-F6-1-3.1: Generate specific error messages for each error type
     /// Implements REQ-F6-1-3.2: Add help command reference to all error messages
     pub fn format_error(&self, error: CliErrorType, command: Option<&str>) -> ErrorOutput {
@@ -312,34 +303,40 @@ impl ErrorFormatter {
             CliErrorType::MissingRequired { options } => {
                 self.format_missing_required(&options, command)
             }
-            CliErrorType::UnknownCommand { command: cmd } => {
-                self.format_unknown_command(&cmd)
-            }
-            CliErrorType::InvalidOptionValue { option, value, expected } => {
-                self.format_invalid_option_value(&option, &value, &expected, command)
-            }
-            CliErrorType::MissingValue { option } => {
-                self.format_missing_value(&option, command)
-            }
+            CliErrorType::UnknownCommand { command: cmd } => self.format_unknown_command(&cmd),
+            CliErrorType::InvalidOptionValue {
+                option,
+                value,
+                expected,
+            } => self.format_invalid_option_value(&option, &value, &expected, command),
+            CliErrorType::MissingValue { option } => self.format_missing_value(&option, command),
         }
     }
 
     /// Format invalid argument error
-    fn format_invalid_argument(&self, arg: &str, reason: &str, command: Option<&str>) -> ErrorOutput {
+    fn format_invalid_argument(
+        &self,
+        arg: &str,
+        reason: &str,
+        command: Option<&str>,
+    ) -> ErrorOutput {
         let message = format!("Invalid argument '{}': {}", arg, reason);
-        
+
         let suggestion = if let Some(cmd) = command {
-            format!("Check the command syntax. Use 'wst {} --help' for correct usage.", cmd)
+            format!(
+                "Check the command syntax. Use 'wst {} --help' for correct usage.",
+                cmd
+            )
         } else {
             "Check the command syntax. Use 'wst --help' for more information.".to_string()
         };
-        
+
         let help_reference = if let Some(cmd) = command {
             format!("Run 'wst {} --help' for more information.", cmd)
         } else {
             "Run 'wst --help' for more information.".to_string()
         };
-        
+
         ErrorOutput {
             error_type: "InvalidArgument".to_string(),
             message,
@@ -350,7 +347,7 @@ impl ErrorFormatter {
     }
 
     /// Format missing required options error
-    /// 
+    ///
     /// Implements REQ-F6-1-3.3: List all missing required options in error message
     fn format_missing_required(&self, options: &[String], command: Option<&str>) -> ErrorOutput {
         let message = if options.len() == 1 {
@@ -358,19 +355,19 @@ impl ErrorFormatter {
         } else {
             format!("Missing {} required options", options.len())
         };
-        
+
         let suggestion = if let Some(cmd) = command {
             format!("Provide all required options. Use 'wst {} --help' to see which options are required.", cmd)
         } else {
             "Provide all required options. Use 'wst --help' for more information.".to_string()
         };
-        
+
         let help_reference = if let Some(cmd) = command {
             format!("Run 'wst {} --help' for more information.", cmd)
         } else {
             "Run 'wst --help' for more information.".to_string()
         };
-        
+
         ErrorOutput {
             error_type: "MissingRequired".to_string(),
             message,
@@ -381,13 +378,14 @@ impl ErrorFormatter {
     }
 
     /// Format unknown command error
-    /// 
+    ///
     /// Implements REQ-F6-1-3.2: Implement fuzzy matching for command suggestions
     fn format_unknown_command(&self, command: &str) -> ErrorOutput {
         let message = format!("Unknown command: '{}'", command);
-        
+
         // Try to find similar commands using fuzzy matching
-        let suggestion = self.find_similar_commands(command)
+        let suggestion = self
+            .find_similar_commands(command)
             .map(|cmds| {
                 if cmds.len() == 1 {
                     format!("Did you mean '{}'?", cmds[0])
@@ -396,9 +394,9 @@ impl ErrorFormatter {
                 }
             })
             .unwrap_or_else(|| "Use 'wst --help' to see available commands.".to_string());
-        
+
         let help_reference = "Run 'wst --help' to see all available commands.".to_string();
-        
+
         ErrorOutput {
             error_type: "UnknownCommand".to_string(),
             message,
@@ -409,21 +407,33 @@ impl ErrorFormatter {
     }
 
     /// Format invalid option value error
-    fn format_invalid_option_value(&self, option: &str, value: &str, expected: &str, command: Option<&str>) -> ErrorOutput {
-        let message = format!("Invalid value '{}' for option '{}': expected {}", value, option, expected);
-        
+    fn format_invalid_option_value(
+        &self,
+        option: &str,
+        value: &str,
+        expected: &str,
+        command: Option<&str>,
+    ) -> ErrorOutput {
+        let message = format!(
+            "Invalid value '{}' for option '{}': expected {}",
+            value, option, expected
+        );
+
         let suggestion = if let Some(cmd) = command {
-            format!("Provide a valid value for '{}'. Use 'wst {} --help' for valid options.", option, cmd)
+            format!(
+                "Provide a valid value for '{}'. Use 'wst {} --help' for valid options.",
+                option, cmd
+            )
         } else {
             format!("Provide a valid value for '{}'.", option)
         };
-        
+
         let help_reference = if let Some(cmd) = command {
             format!("Run 'wst {} --help' for more information.", cmd)
         } else {
             "Run 'wst --help' for more information.".to_string()
         };
-        
+
         ErrorOutput {
             error_type: "InvalidOptionValue".to_string(),
             message,
@@ -436,19 +446,22 @@ impl ErrorFormatter {
     /// Format missing value error
     fn format_missing_value(&self, option: &str, command: Option<&str>) -> ErrorOutput {
         let message = format!("Option '{}' requires a value", option);
-        
+
         let suggestion = if let Some(cmd) = command {
-            format!("Provide a value for '{}'. Use 'wst {} --help' for details.", option, cmd)
+            format!(
+                "Provide a value for '{}'. Use 'wst {} --help' for details.",
+                option, cmd
+            )
         } else {
             format!("Provide a value for '{}'.", option)
         };
-        
+
         let help_reference = if let Some(cmd) = command {
             format!("Run 'wst {} --help' for more information.", cmd)
         } else {
             "Run 'wst --help' for more information.".to_string()
         };
-        
+
         ErrorOutput {
             error_type: "MissingValue".to_string(),
             message,
@@ -459,11 +472,11 @@ impl ErrorFormatter {
     }
 
     /// Find similar commands using simple fuzzy matching
-    /// 
+    ///
     /// Implements REQ-F6-1-3.2: Implement fuzzy matching for command suggestions
     fn find_similar_commands(&self, input: &str) -> Option<Vec<String>> {
         let all_commands = self.registry.list_all();
-        
+
         let mut similar: Vec<_> = all_commands
             .iter()
             .filter_map(|cmd| {
@@ -476,19 +489,15 @@ impl ErrorFormatter {
                 }
             })
             .collect();
-        
+
         if similar.is_empty() {
             return None;
         }
-        
+
         // Sort by distance (ascending) and take top 3
         similar.sort_by_key(|a| a.1);
-        let result: Vec<String> = similar
-            .into_iter()
-            .take(3)
-            .map(|(name, _)| name)
-            .collect();
-        
+        let result: Vec<String> = similar.into_iter().take(3).map(|(name, _)| name).collect();
+
         Some(result)
     }
 }
@@ -498,38 +507,42 @@ impl ErrorFormatter {
 fn levenshtein_distance(s1: &str, s2: &str) -> usize {
     let len1 = s1.len();
     let len2 = s2.len();
-    
+
     if len1 == 0 {
         return len2;
     }
     if len2 == 0 {
         return len1;
     }
-    
+
     let mut matrix = vec![vec![0; len2 + 1]; len1 + 1];
-    
+
     for i in 0..=len1 {
         matrix[i][0] = i;
     }
     for j in 0..=len2 {
         matrix[0][j] = j;
     }
-    
+
     let s1_chars: Vec<char> = s1.chars().collect();
     let s2_chars: Vec<char> = s2.chars().collect();
-    
+
     for i in 1..=len1 {
         for j in 1..=len2 {
-            let cost = if s1_chars[i - 1] == s2_chars[j - 1] { 0 } else { 1 };
+            let cost = if s1_chars[i - 1] == s2_chars[j - 1] {
+                0
+            } else {
+                1
+            };
             matrix[i][j] = std::cmp::min(
                 std::cmp::min(
-                    matrix[i - 1][j] + 1,      // deletion
-                    matrix[i][j - 1] + 1       // insertion
+                    matrix[i - 1][j] + 1, // deletion
+                    matrix[i][j - 1] + 1, // insertion
                 ),
-                matrix[i - 1][j - 1] + cost    // substitution
+                matrix[i - 1][j - 1] + cost, // substitution
             );
         }
     }
-    
+
     matrix[len1][len2]
 }

@@ -260,4 +260,3 @@ impl RuleEvaluator {
             .unwrap_or_else(|| Action::new(ActionType::Allow)))
     }
 }
-

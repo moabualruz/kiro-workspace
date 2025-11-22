@@ -1,11 +1,10 @@
+use anyhow::{anyhow, Result};
 /// Snapshot size reporting and management
 ///
 /// This module provides utilities for tracking and reporting snapshot sizes,
 /// warning about large snapshots, and managing snapshot storage.
-
 use std::fs;
 use std::path::{Path, PathBuf};
-use anyhow::{anyhow, Result};
 
 /// Configuration for snapshot size warnings
 #[derive(Debug, Clone)]
@@ -19,8 +18,8 @@ pub struct SnapshotSizeConfig {
 impl Default for SnapshotSizeConfig {
     fn default() -> Self {
         Self {
-            individual_threshold: 100 * 1024,      // 100 KB
-            total_threshold: 10 * 1024 * 1024,     // 10 MB
+            individual_threshold: 100 * 1024,  // 100 KB
+            total_threshold: 10 * 1024 * 1024, // 10 MB
         }
     }
 }
@@ -69,9 +68,15 @@ impl SnapshotSizeStats {
     pub fn generate_report(&self) -> String {
         let mut report = String::new();
         report.push_str("=== Snapshot Size Report ===\n\n");
-        report.push_str(&format!("Total snapshot size: {}\n", Self::format_size(self.total_size)));
+        report.push_str(&format!(
+            "Total snapshot size: {}\n",
+            Self::format_size(self.total_size)
+        ));
         report.push_str(&format!("Number of snapshot files: {}\n", self.file_count));
-        report.push_str(&format!("Largest snapshot: {}\n", Self::format_size(self.largest_file_size)));
+        report.push_str(&format!(
+            "Largest snapshot: {}\n",
+            Self::format_size(self.largest_file_size)
+        ));
 
         if let Some(path) = &self.largest_file_path {
             report.push_str(&format!("  Location: {}\n", path.display()));
@@ -80,7 +85,11 @@ impl SnapshotSizeStats {
         if !self.oversized_files.is_empty() {
             report.push_str("\nOversized snapshots (> 100 KB):\n");
             for (path, size) in &self.oversized_files {
-                report.push_str(&format!("  {} ({})\n", path.display(), Self::format_size(*size)));
+                report.push_str(&format!(
+                    "  {} ({})\n",
+                    path.display(),
+                    Self::format_size(*size)
+                ));
             }
         }
 
@@ -173,7 +182,8 @@ impl SnapshotSizeReporter {
                 SnapshotSizeStats::format_size(stats.total_size)
             ));
             warnings.push("  Consider:".to_string());
-            warnings.push("  - Reducing snapshot content (e.g., truncate large outputs)".to_string());
+            warnings
+                .push("  - Reducing snapshot content (e.g., truncate large outputs)".to_string());
             warnings.push("  - Using binary file hashing instead of full content".to_string());
             warnings.push("  - Splitting large tests into smaller ones".to_string());
         }

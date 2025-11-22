@@ -46,10 +46,7 @@ pub trait ReportGenerator: Send + Sync {
     ) -> ReportGenerationResult<ComplianceReport>;
 
     /// Aggregate violations by project
-    fn aggregate_by_project(
-        &self,
-        violations: Vec<Violation>,
-    ) -> HashMap<String, Vec<Violation>>;
+    fn aggregate_by_project(&self, violations: Vec<Violation>) -> HashMap<String, Vec<Violation>>;
 
     /// Calculate compliance percentage
     fn calculate_compliance_percentage(
@@ -59,16 +56,10 @@ pub trait ReportGenerator: Send + Sync {
     ) -> f32;
 
     /// Group violations by standard
-    fn group_by_standard(
-        &self,
-        violations: &[Violation],
-    ) -> HashMap<String, usize>;
+    fn group_by_standard(&self, violations: &[Violation]) -> HashMap<String, usize>;
 
     /// Group violations by severity
-    fn group_by_severity(
-        &self,
-        violations: &[Violation],
-    ) -> HashMap<String, usize>;
+    fn group_by_severity(&self, violations: &[Violation]) -> HashMap<String, usize>;
 }
 
 /// Default implementation of Report Generator
@@ -93,10 +84,7 @@ impl DefaultReportGenerator {
     }
 
     /// Filter violations by criteria
-    fn filter_violations(
-        violations: Vec<Violation>,
-        filters: &ReportFilters,
-    ) -> Vec<Violation> {
+    fn filter_violations(violations: Vec<Violation>, filters: &ReportFilters) -> Vec<Violation> {
         violations
             .into_iter()
             .filter(|v| {
@@ -112,9 +100,7 @@ impl DefaultReportGenerator {
     }
 
     /// Calculate remediation status from violations
-    fn calculate_remediation_status(
-        violations: &[Violation],
-    ) -> RemediationStatus {
+    fn calculate_remediation_status(violations: &[Violation]) -> RemediationStatus {
         // In a real implementation, this would query the remediation status
         // from a database or tracking system. For now, we assume all are pending.
         RemediationStatus {
@@ -148,9 +134,7 @@ impl DefaultReportGenerator {
     }
 
     /// Aggregate violations by standard across all projects
-    fn aggregate_violations_by_standard(
-        projects: &[ProjectCompliance],
-    ) -> HashMap<String, usize> {
+    fn aggregate_violations_by_standard(projects: &[ProjectCompliance]) -> HashMap<String, usize> {
         let mut aggregated = HashMap::new();
 
         for project in projects {
@@ -163,9 +147,7 @@ impl DefaultReportGenerator {
     }
 
     /// Aggregate violations by severity across all projects
-    fn aggregate_violations_by_severity(
-        projects: &[ProjectCompliance],
-    ) -> HashMap<String, usize> {
+    fn aggregate_violations_by_severity(projects: &[ProjectCompliance]) -> HashMap<String, usize> {
         let mut aggregated = HashMap::new();
 
         for project in projects {
@@ -254,10 +236,7 @@ impl ReportGenerator for DefaultReportGenerator {
         Ok(report)
     }
 
-    fn aggregate_by_project(
-        &self,
-        violations: Vec<Violation>,
-    ) -> HashMap<String, Vec<Violation>> {
+    fn aggregate_by_project(&self, violations: Vec<Violation>) -> HashMap<String, Vec<Violation>> {
         let mut aggregated: HashMap<String, Vec<Violation>> = HashMap::new();
 
         for violation in violations {
@@ -285,25 +264,17 @@ impl ReportGenerator for DefaultReportGenerator {
         ((1.0 - violation_ratio) * 100.0).max(0.0).min(100.0)
     }
 
-    fn group_by_standard(
-        &self,
-        violations: &[Violation],
-    ) -> HashMap<String, usize> {
+    fn group_by_standard(&self, violations: &[Violation]) -> HashMap<String, usize> {
         let mut grouped: HashMap<String, usize> = HashMap::new();
 
         for violation in violations {
-            *grouped
-                .entry(violation.standard_id.clone())
-                .or_insert(0) += 1;
+            *grouped.entry(violation.standard_id.clone()).or_insert(0) += 1;
         }
 
         grouped
     }
 
-    fn group_by_severity(
-        &self,
-        violations: &[Violation],
-    ) -> HashMap<String, usize> {
+    fn group_by_severity(&self, violations: &[Violation]) -> HashMap<String, usize> {
         let mut grouped: HashMap<String, usize> = HashMap::new();
 
         for violation in violations {

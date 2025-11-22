@@ -68,7 +68,10 @@ impl SafeRegenerationEngine {
     }
 
     /// Verify compliance
-    pub fn verify_compliance(&self, generated_metadata: &ProjectMetadataSchema) -> Result<(), String> {
+    pub fn verify_compliance(
+        &self,
+        generated_metadata: &ProjectMetadataSchema,
+    ) -> Result<(), String> {
         // Check name consistency
         if self.current_metadata.name != generated_metadata.name {
             return Err("Project name changed during regeneration".to_string());
@@ -218,4 +221,3 @@ impl SafeRegenerationEngine {
         changes
     }
 }
-

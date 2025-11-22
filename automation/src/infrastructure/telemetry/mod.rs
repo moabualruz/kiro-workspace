@@ -21,4 +21,3 @@ pub mod prelude {
         PrivacyProtector, TelemetryError, TelemetryResult,
     };
 }
-

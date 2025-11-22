@@ -331,4 +331,3 @@ pub struct VersionStatistics {
     /// Last updated timestamp
     pub last_updated: DateTime<Utc>,
 }
-

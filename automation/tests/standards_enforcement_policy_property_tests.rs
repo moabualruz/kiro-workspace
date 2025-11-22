@@ -1,9 +1,9 @@
 use proptest::prelude::*;
 use proptest::strategy::ValueTree;
 use workspace_tools::standards::{
-    DefaultEnforcementDecisionMaker, DefaultStandardsEnforcer, DefaultViolationFormatter,
-    EnforcementConfig, EnforcementPolicy, StandardViolation, ValidationResult, ViolationSeverity,
-    CodeLocation, StandardsEnforcer, EnforcementDecisionMaker, ViolationFormatter,
+    CodeLocation, DefaultEnforcementDecisionMaker, DefaultStandardsEnforcer,
+    DefaultViolationFormatter, EnforcementConfig, EnforcementDecisionMaker, EnforcementPolicy,
+    StandardViolation, StandardsEnforcer, ValidationResult, ViolationFormatter, ViolationSeverity,
 };
 
 /// Property 2: Enforcement Policy Consistency
@@ -59,29 +59,25 @@ fn arb_violation(severity: ViolationSeverity) -> impl Strategy<Value = StandardV
         1usize..100,
         1usize..100,
     )
-        .prop_map(move |(standard_id, standard_name, rule_id, file, line, column)| {
-            let location = CodeLocation::new(
-                file.to_string(),
-                line,
-                column,
-                "test code".to_string(),
-            );
-            StandardViolation::new(
-                standard_id.to_string(),
-                standard_name.to_string(),
-                rule_id.to_string(),
-                severity,
-                location,
-                "Test violation".to_string(),
-                "test snippet".to_string(),
-            )
-        })
+        .prop_map(
+            move |(standard_id, standard_name, rule_id, file, line, column)| {
+                let location =
+                    CodeLocation::new(file.to_string(), line, column, "test code".to_string());
+                StandardViolation::new(
+                    standard_id.to_string(),
+                    standard_name.to_string(),
+                    rule_id.to_string(),
+                    severity,
+                    location,
+                    "Test violation".to_string(),
+                    "test snippet".to_string(),
+                )
+            },
+        )
 }
 
 // Strategy for generating validation results with violations
-fn arb_validation_result(
-    severity: ViolationSeverity,
-) -> impl Strategy<Value = ValidationResult> {
+fn arb_validation_result(severity: ViolationSeverity) -> impl Strategy<Value = ValidationResult> {
     prop::collection::vec(arb_violation(severity), 0..10).prop_map(|violations| {
         let mut result = ValidationResult::new();
         for violation in violations {
@@ -105,20 +101,20 @@ proptest! {
         ),
     ) {
         let enforcer = DefaultStandardsEnforcer::new(config.clone());
-        
+
         let mut result1 = ValidationResult::new();
         for violation in violations.iter() {
             result1.add_violation(violation.clone());
         }
-        
+
         let mut result2 = ValidationResult::new();
         for violation in violations.iter() {
             result2.add_violation(violation.clone());
         }
-        
+
         let enforcement1 = enforcer.enforce(&result1).unwrap();
         let enforcement2 = enforcer.enforce(&result2).unwrap();
-        
+
         // Both enforcement results should be identical
         prop_assert_eq!(enforcement1.allowed, enforcement2.allowed);
         prop_assert_eq!(enforcement1.action, enforcement2.action);
@@ -134,16 +130,16 @@ proptest! {
     ) {
         let enforcer = DefaultStandardsEnforcer::new(config.clone());
         let decision_maker = DefaultEnforcementDecisionMaker::new(config.clone());
-        
+
         let mut result = ValidationResult::new();
         let violation = arb_violation(severity).new_tree(&mut prop::test_runner::TestRunner::default())
             .unwrap()
             .current();
         result.add_violation(violation.clone());
-        
+
         let enforcement = enforcer.enforce(&result).unwrap();
         let should_block = decision_maker.should_block(&result);
-        
+
         // If decision maker says block, enforcement should not allow
         if should_block {
             prop_assert!(!enforcement.allowed);
@@ -161,10 +157,10 @@ proptest! {
         ),
     ) {
         let formatter = workspace_tools::standards::DefaultViolationFormatter::new();
-        
+
         let message1 = formatter.format_violations(&violations);
         let message2 = formatter.format_violations(&violations);
-        
+
         // Both messages should be identical
         prop_assert_eq!(message1, message2);
     }
@@ -178,21 +174,21 @@ proptest! {
         severity in arb_violation_severity(),
     ) {
         let enforcer = DefaultStandardsEnforcer::new(config.clone());
-        
+
         // Create result with single violation
         let mut result_single = ValidationResult::new();
         let violation = arb_violation(severity).new_tree(&mut prop::test_runner::TestRunner::default())
             .unwrap()
             .current();
         result_single.add_violation(violation.clone());
-        
+
         // Create result with same violation plus others
         let mut result_multiple = ValidationResult::new();
         result_multiple.add_violation(violation.clone());
-        
+
         let enforcement_single = enforcer.enforce(&result_single).unwrap();
         let enforcement_multiple = enforcer.enforce(&result_multiple).unwrap();
-        
+
         // The blocking decision should be the same (single violation determines blocking)
         // because the first violation's policy determines the action
         if result_single.violations.len() == 1 && result_multiple.violations.len() >= 1 {
@@ -211,10 +207,10 @@ proptest! {
         severity in arb_violation_severity(),
     ) {
         let decision_maker = DefaultEnforcementDecisionMaker::new(config.clone());
-        
+
         let policy1 = decision_maker.get_policy_for_severity(severity);
         let policy2 = decision_maker.get_policy_for_severity(severity);
-        
+
         // Policy should be identical for same severity
         prop_assert_eq!(policy1, policy2);
     }
@@ -225,7 +221,7 @@ proptest! {
     fn prop_empty_violations_always_allow(config in arb_enforcement_config()) {
         let enforcer = DefaultStandardsEnforcer::new(config);
         let result = ValidationResult::new();
-        
+
         let enforcement = enforcer.enforce(&result).unwrap();
         prop_assert!(enforcement.allowed);
     }
@@ -241,12 +237,12 @@ proptest! {
     ) {
         let config = EnforcementConfig::default();
         let enforcer = DefaultStandardsEnforcer::new(config);
-        
+
         let mut result = ValidationResult::new();
         for violation in violations {
             result.add_violation(violation);
         }
-        
+
         let enforcement = enforcer.enforce(&result).unwrap();
         prop_assert!(!enforcement.allowed);
     }
@@ -263,10 +259,10 @@ proptest! {
     ) {
         let config = EnforcementConfig::default();
         let enforcer = DefaultStandardsEnforcer::new(config);
-        
+
         let suggestions1 = enforcer.generate_remediation_suggestions(&violations);
         let suggestions2 = enforcer.generate_remediation_suggestions(&violations);
-        
+
         // Suggestions should be identical
         prop_assert_eq!(suggestions1, suggestions2);
     }
@@ -282,10 +278,10 @@ proptest! {
         ),
     ) {
         let formatter = workspace_tools::standards::DefaultViolationFormatter::new();
-        
+
         let grouped1 = formatter.format_by_standard(&violations);
         let grouped2 = formatter.format_by_standard(&violations);
-        
+
         // Grouped output should be identical
         prop_assert_eq!(grouped1, grouped2);
     }
@@ -304,26 +300,26 @@ proptest! {
             ViolationSeverity::Warning => EnforcementConfig::default().with_warning_policy(policy1),
             ViolationSeverity::Info => EnforcementConfig::default().with_info_policy(policy1),
         };
-        
+
         let config2 = match severity {
             ViolationSeverity::Critical => EnforcementConfig::default().with_critical_policy(policy2),
             ViolationSeverity::Error => EnforcementConfig::default().with_error_policy(policy2),
             ViolationSeverity::Warning => EnforcementConfig::default().with_warning_policy(policy2),
             ViolationSeverity::Info => EnforcementConfig::default().with_info_policy(policy2),
         };
-        
+
         let enforcer1 = DefaultStandardsEnforcer::new(config1);
         let enforcer2 = DefaultStandardsEnforcer::new(config2);
-        
+
         let mut result = ValidationResult::new();
         let violation = arb_violation(severity).new_tree(&mut prop::test_runner::TestRunner::default())
             .unwrap()
             .current();
         result.add_violation(violation);
-        
+
         let enforcement1 = enforcer1.enforce(&result).unwrap();
         let enforcement2 = enforcer2.enforce(&result).unwrap();
-        
+
         // If policies are different, enforcement results might differ
         // If policies are the same, enforcement results should be identical
         if policy1 == policy2 {

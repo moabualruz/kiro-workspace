@@ -1,10 +1,10 @@
-use workspace_tools::standards::{
-    CodeLocation, ComplianceExportFormat, ComplianceReport, ComplianceReporter,
-    DefaultComplianceReporter, EnforcementAction, ProjectCompliance, StandardViolation,
-    TrendDirection, ViolationSeverity, AuditLogEntry,
-};
 use chrono::Utc;
 use std::collections::HashMap;
+use workspace_tools::standards::{
+    AuditLogEntry, CodeLocation, ComplianceExportFormat, ComplianceReport, ComplianceReporter,
+    DefaultComplianceReporter, EnforcementAction, ProjectCompliance, StandardViolation,
+    TrendDirection, ViolationSeverity,
+};
 
 fn create_test_audit_log(
     project_id: &str,
@@ -170,7 +170,7 @@ fn test_get_trends_no_data_for_project() {
 fn test_get_trends_improving() {
     let reporter = DefaultComplianceReporter::new();
     let mut logs = vec![create_test_audit_log("project1", "standard1", 10)];
-    
+
     // Add another log with fewer violations
     let mut log2 = create_test_audit_log("project1", "standard1", 2);
     log2.timestamp = Utc::now();
@@ -237,7 +237,9 @@ fn test_export_report_json() {
 fn test_export_report_csv() {
     let reporter = DefaultComplianceReporter::new();
     let mut report = ComplianceReport::new("test_user".to_string());
-    report.projects.push(ProjectCompliance::new("project1".to_string()));
+    report
+        .projects
+        .push(ProjectCompliance::new("project1".to_string()));
 
     let csv = reporter
         .export_report(&report, ComplianceExportFormat::Csv)
@@ -281,7 +283,7 @@ fn test_project_compliance_calculation_all_violations() {
 
 #[test]
 fn test_trend_direction_stable() {
-    use workspace_tools::standards::{ComplianceTrends, ComplianceDataPoint};
+    use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
     let mut trends = ComplianceTrends::new("project1".to_string());
     trends.data_points.push(ComplianceDataPoint {
         timestamp: Utc::now(),
@@ -302,7 +304,7 @@ fn test_trend_direction_stable() {
 
 #[test]
 fn test_trend_direction_improving() {
-    use workspace_tools::standards::{ComplianceTrends, ComplianceDataPoint};
+    use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
     let mut trends = ComplianceTrends::new("project1".to_string());
     trends.data_points.push(ComplianceDataPoint {
         timestamp: Utc::now(),
@@ -324,7 +326,7 @@ fn test_trend_direction_improving() {
 
 #[test]
 fn test_trend_direction_declining() {
-    use workspace_tools::standards::{ComplianceTrends, ComplianceDataPoint};
+    use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
     let mut trends = ComplianceTrends::new("project1".to_string());
     trends.data_points.push(ComplianceDataPoint {
         timestamp: Utc::now(),
@@ -374,7 +376,7 @@ fn test_report_generation_preserves_metadata() {
 fn test_csv_export_format() {
     let reporter = DefaultComplianceReporter::new();
     let mut report = ComplianceReport::new("test_user".to_string());
-    
+
     let mut project = ProjectCompliance::new("project1".to_string());
     project.compliance_percentage = 85.5;
     project.violation_count = 15;

@@ -174,10 +174,7 @@ impl ViolationDetector {
             .filter(|v| v.severity == ComplianceSeverity::Low)
             .count();
 
-        report.push_str(&format!(
-            "Summary: {} total violations\n",
-            violations.len()
-        ));
+        report.push_str(&format!("Summary: {} total violations\n", violations.len()));
         report.push_str(&format!("  Critical: {}\n", critical_count));
         report.push_str(&format!("  High: {}\n", high_count));
         report.push_str(&format!("  Medium: {}\n", medium_count));
@@ -199,10 +196,7 @@ impl ViolationDetector {
                     violation.requirement_id,
                     violation.description
                 ));
-                report.push_str(&format!(
-                    "     Location: {}",
-                    violation.location.file
-                ));
+                report.push_str(&format!("     Location: {}", violation.location.file));
                 if let Some(line) = violation.location.line {
                     report.push_str(&format!(":{}", line));
                 }
@@ -252,7 +246,8 @@ impl ViolationDetector {
                 if !violation.remediation.examples.is_empty() {
                     guidance.push_str("Examples:\n");
                     for example in &violation.remediation.examples {
-                        guidance.push_str(&format!("  - {} ({})\n", example.code, example.language));
+                        guidance
+                            .push_str(&format!("  - {} ({})\n", example.code, example.language));
                     }
                 }
 
@@ -318,4 +313,3 @@ impl Default for ViolationDetector {
         Self::new()
     }
 }
-

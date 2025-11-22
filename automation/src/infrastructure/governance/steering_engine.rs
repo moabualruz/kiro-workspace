@@ -140,10 +140,7 @@ impl SteeringRuleEngine {
 
         for rule in rules {
             let scope = format!("{:?}", rule.inclusion);
-            scope_map
-                .entry(scope)
-                .or_default()
-                .push(rule.id.clone());
+            scope_map.entry(scope).or_default().push(rule.id.clone());
         }
 
         for (scope, rule_ids) in scope_map {
@@ -254,4 +251,3 @@ pub struct RuleStatistics {
     /// Rules by language
     pub by_language: std::collections::HashMap<String, usize>,
 }
-

@@ -1,8 +1,8 @@
-use workspace_tools::standards::exception_management::{
-    CreateExceptionRequest, DefaultExceptionRequestHandler, ExceptionDuration, ExceptionRequestHandler,
-    ExceptionScope, RequestStatus,
-};
 use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::exception_management::{
+    CreateExceptionRequest, DefaultExceptionRequestHandler, ExceptionDuration,
+    ExceptionRequestHandler, ExceptionScope, RequestStatus,
+};
 
 /// Property 1: Exception Request Validation Completeness
 /// For any exception request, if it is created successfully, it must contain all required fields
@@ -38,7 +38,10 @@ fn test_exception_request_validation_completeness() {
     assert_eq!(exception_request.developer_id, "dev-1");
     assert_eq!(exception_request.workspace_id, "ws-1");
     assert_eq!(exception_request.standard_id, "std-1");
-    assert_eq!(exception_request.rationale, "This is a valid rationale for the exception");
+    assert_eq!(
+        exception_request.rationale,
+        "This is a valid rationale for the exception"
+    );
     assert_eq!(exception_request.status, RequestStatus::Pending);
 }
 
@@ -95,7 +98,9 @@ fn test_rationale_validation_boundaries() {
     assert!(handler.validate_rationale("1234567890").is_ok());
 
     // Test valid rationale
-    assert!(handler.validate_rationale("This is a valid rationale").is_ok());
+    assert!(handler
+        .validate_rationale("This is a valid rationale")
+        .is_ok());
 
     // Test exactly 1000 characters (should be valid)
     let max_valid = "a".repeat(1000);
@@ -116,13 +121,21 @@ fn test_scope_validation() {
     let handler = DefaultExceptionRequestHandler;
 
     // Valid scopes
-    assert!(handler.validate_scope(&ExceptionScope::SingleFile("src/main.rs".to_string())).is_ok());
-    assert!(handler.validate_scope(&ExceptionScope::Project("project-1".to_string())).is_ok());
+    assert!(handler
+        .validate_scope(&ExceptionScope::SingleFile("src/main.rs".to_string()))
+        .is_ok());
+    assert!(handler
+        .validate_scope(&ExceptionScope::Project("project-1".to_string()))
+        .is_ok());
     assert!(handler.validate_scope(&ExceptionScope::Workspace).is_ok());
 
     // Invalid scopes
-    assert!(handler.validate_scope(&ExceptionScope::SingleFile(String::new())).is_err());
-    assert!(handler.validate_scope(&ExceptionScope::Project(String::new())).is_err());
+    assert!(handler
+        .validate_scope(&ExceptionScope::SingleFile(String::new()))
+        .is_err());
+    assert!(handler
+        .validate_scope(&ExceptionScope::Project(String::new()))
+        .is_err());
 }
 
 /// Property 5: Duration Validation
@@ -135,14 +148,20 @@ fn test_duration_validation() {
     let handler = DefaultExceptionRequestHandler;
 
     // Valid durations
-    assert!(handler.validate_duration(&ExceptionDuration::Permanent).is_ok());
+    assert!(handler
+        .validate_duration(&ExceptionDuration::Permanent)
+        .is_ok());
 
     let future = chrono::Utc::now() + chrono::Duration::days(1);
-    assert!(handler.validate_duration(&ExceptionDuration::TimeLimited { expires_at: future }).is_ok());
+    assert!(handler
+        .validate_duration(&ExceptionDuration::TimeLimited { expires_at: future })
+        .is_ok());
 
     // Invalid durations
     let past = chrono::Utc::now() - chrono::Duration::days(1);
-    assert!(handler.validate_duration(&ExceptionDuration::TimeLimited { expires_at: past }).is_err());
+    assert!(handler
+        .validate_duration(&ExceptionDuration::TimeLimited { expires_at: past })
+        .is_err());
 }
 
 /// Property 6: Request Rejection on Missing Fields

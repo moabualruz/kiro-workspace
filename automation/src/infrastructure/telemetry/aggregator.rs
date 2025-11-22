@@ -173,4 +173,3 @@ pub struct PercentileSummary {
     pub max: f64,
     pub mean: f64,
 }
-

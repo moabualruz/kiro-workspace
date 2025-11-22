@@ -6,8 +6,8 @@
 //! - Filtering logic
 //! - Retention policy enforcement
 
-use workspace_tools::governance::compliance_reporting::*;
 use chrono::{Duration, Utc};
+use workspace_tools::governance::compliance_reporting::*;
 
 // ============================================================================
 // Unit Tests: Audit Event Creation and Hashing
@@ -20,7 +20,11 @@ fn test_audit_event_creation() {
         "violations": 5
     });
 
-    let event = AuditEvent::new("user1".to_string(), "enforcement".to_string(), details.clone());
+    let event = AuditEvent::new(
+        "user1".to_string(),
+        "enforcement".to_string(),
+        details.clone(),
+    );
 
     assert_eq!(event.user, "user1");
     assert_eq!(event.action, "enforcement");
@@ -62,7 +66,11 @@ fn test_audit_event_hash_chain() {
 fn test_audit_event_hash_deterministic() {
     let details = serde_json::json!({ "data": "test" });
 
-    let mut event1 = AuditEvent::new("user1".to_string(), "enforcement".to_string(), details.clone());
+    let mut event1 = AuditEvent::new(
+        "user1".to_string(),
+        "enforcement".to_string(),
+        details.clone(),
+    );
     event1.calculate_hash();
     let hash1 = event1.hash.clone();
 
@@ -115,21 +123,19 @@ fn test_enforcement_audit_event_creation() {
 
 #[test]
 fn test_enforcement_audit_event_with_violations() {
-    let violations = vec![
-        Violation {
-            id: "v1".to_string(),
-            standard_id: "standard-1".to_string(),
-            rule_id: "rule1".to_string(),
-            severity: Severity::High,
-            location: CodeLocation {
-                file: "test.rs".to_string(),
-                line: Some(10),
-                column: Some(5),
-            },
-            message: "Test violation".to_string(),
-            suggestion: Some("Fix this".to_string()),
+    let violations = vec![Violation {
+        id: "v1".to_string(),
+        standard_id: "standard-1".to_string(),
+        rule_id: "rule1".to_string(),
+        severity: Severity::High,
+        location: CodeLocation {
+            file: "test.rs".to_string(),
+            line: Some(10),
+            column: Some(5),
         },
-    ];
+        message: "Test violation".to_string(),
+        suggestion: Some("Fix this".to_string()),
+    }];
 
     let event = EnforcementAuditEvent {
         timestamp: Utc::now(),

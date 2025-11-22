@@ -89,7 +89,7 @@ impl PromptRenderer {
     fn render_compact(&self, prompt: &InputPrompt) -> String {
         let mut output = String::new();
 
-        // Compact format: field_name (format) [optional]: 
+        // Compact format: field_name (format) [optional]:
         output.push_str(&prompt.field_name);
         output.push_str(" (");
         output.push_str(&prompt.format);
@@ -303,14 +303,12 @@ impl DefaultPromptEngine {
             InputType::Text => Ok(input.to_string()),
             InputType::Number => {
                 // Validate that input can be parsed as a number
-                input
-                    .parse::<f64>()
-                    .map_err(|_| {
-                        PromptError::InvalidConfiguration(format!(
-                            "Input '{}' is not a valid number",
-                            input
-                        ))
-                    })?;
+                input.parse::<f64>().map_err(|_| {
+                    PromptError::InvalidConfiguration(format!(
+                        "Input '{}' is not a valid number",
+                        input
+                    ))
+                })?;
                 Ok(input.to_string())
             }
             InputType::Path => {
@@ -350,7 +348,8 @@ impl DefaultPromptEngine {
                     Ok(input.to_string())
                 } else {
                     Err(PromptError::InvalidConfiguration(
-                        "Input is not a valid URL (must start with http:// or https://)".to_string(),
+                        "Input is not a valid URL (must start with http:// or https://)"
+                            .to_string(),
                     ))
                 }
             }

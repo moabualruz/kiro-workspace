@@ -166,7 +166,7 @@ impl LearningSystemConfigLoader {
     /// A configuration loaded from the file
     pub fn load_from_file<P: AsRef<Path>>(path: P) -> LearningResult<LearningSystemConfiguration> {
         let path = path.as_ref();
-        
+
         // For now, return default config
         // In a real implementation, this would parse TOML
         if !path.exists() {
@@ -348,4 +348,3 @@ impl Default for LearningSystemConfigBuilder {
         Self::new()
     }
 }
-

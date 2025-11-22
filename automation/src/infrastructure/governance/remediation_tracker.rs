@@ -145,9 +145,7 @@ pub trait RemediationTracker: Send + Sync {
     ) -> RemediationTrackingResult<RemediationStatus>;
 
     /// Get remediation statistics
-    async fn get_statistics(
-        &self,
-    ) -> RemediationTrackingResult<RemediationStatistics>;
+    async fn get_statistics(&self) -> RemediationTrackingResult<RemediationStatistics>;
 }
 
 /// Remediation statistics

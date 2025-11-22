@@ -1,9 +1,9 @@
 //! Performance optimization for document operations
 
-use std::sync::Arc;
-use tokio::sync::RwLock;
 use std::collections::HashMap;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
+use tokio::sync::RwLock;
 
 /// Performance metrics for document operations
 #[derive(Debug, Clone)]
@@ -87,8 +87,10 @@ impl PerformanceTracker {
         let mut metrics = self.metrics.write().await;
         metrics.download_metrics.total_operations += 1;
         metrics.download_metrics.total_time_ms += duration_ms;
-        metrics.download_metrics.min_time_ms = metrics.download_metrics.min_time_ms.min(duration_ms);
-        metrics.download_metrics.max_time_ms = metrics.download_metrics.max_time_ms.max(duration_ms);
+        metrics.download_metrics.min_time_ms =
+            metrics.download_metrics.min_time_ms.min(duration_ms);
+        metrics.download_metrics.max_time_ms =
+            metrics.download_metrics.max_time_ms.max(duration_ms);
         if !success {
             metrics.download_metrics.error_count += 1;
         }
@@ -101,12 +103,15 @@ impl PerformanceTracker {
         let mut metrics = self.metrics.write().await;
         metrics.metadata_query_metrics.total_operations += 1;
         metrics.metadata_query_metrics.total_time_ms += duration_ms;
-        metrics.metadata_query_metrics.min_time_ms = metrics.metadata_query_metrics.min_time_ms.min(duration_ms);
-        metrics.metadata_query_metrics.max_time_ms = metrics.metadata_query_metrics.max_time_ms.max(duration_ms);
+        metrics.metadata_query_metrics.min_time_ms =
+            metrics.metadata_query_metrics.min_time_ms.min(duration_ms);
+        metrics.metadata_query_metrics.max_time_ms =
+            metrics.metadata_query_metrics.max_time_ms.max(duration_ms);
         if !success {
             metrics.metadata_query_metrics.error_count += 1;
         }
-        metrics.metadata_query_metrics.avg_time_ms = metrics.metadata_query_metrics.total_time_ms as f64
+        metrics.metadata_query_metrics.avg_time_ms = metrics.metadata_query_metrics.total_time_ms
+            as f64
             / metrics.metadata_query_metrics.total_operations as f64;
     }
 
@@ -138,7 +143,7 @@ impl PerformanceTracker {
             metadata_query_metrics: OperationMetrics::default(),
             storage_metrics: OperationMetrics::default(),
         };
-        
+
         let mut timings = self.operation_timings.write().await;
         timings.clear();
     }

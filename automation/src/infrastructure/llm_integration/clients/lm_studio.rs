@@ -9,7 +9,9 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use std::time::Instant;
 
-use crate::infrastructure::llm_integration::client::{LLMClient, LLMResponse, HealthStatus, LLMCapabilities};
+use crate::infrastructure::llm_integration::client::{
+    HealthStatus, LLMCapabilities, LLMClient, LLMResponse,
+};
 use crate::infrastructure::llm_integration::error::{LLMError, Result};
 use crate::infrastructure::llm_integration::models::LLMContext;
 
@@ -168,11 +170,7 @@ impl LMStudioClient {
 
 #[async_trait]
 impl LLMClient for LMStudioClient {
-    async fn refine_code(
-        &self,
-        code: &str,
-        context: &LLMContext,
-    ) -> Result<LLMResponse> {
+    async fn refine_code(&self, code: &str, context: &LLMContext) -> Result<LLMResponse> {
         let start_time = Instant::now();
 
         // Build the refinement prompt
@@ -197,12 +195,15 @@ impl LLMClient for LMStudioClient {
 
         // Send the request to LM Studio
         let url = format!("{}/v1/chat/completions", self.endpoint);
-        let response = self.http_client
+        let response = self
+            .http_client
             .post(&url)
             .json(&request)
             .send()
             .await
-            .map_err(|e| LLMError::NetworkError(format!("Failed to connect to LM Studio: {}", e)))?;
+            .map_err(|e| {
+                LLMError::NetworkError(format!("Failed to connect to LM Studio: {}", e))
+            })?;
 
         // Check response status
         if !response.status().is_success() {
@@ -213,10 +214,9 @@ impl LLMClient for LMStudioClient {
         }
 
         // Parse the response
-        let lm_studio_response: LMStudioResponse = response
-            .json()
-            .await
-            .map_err(|e| LLMError::SerializationError(format!("Failed to parse LM Studio response: {}", e)))?;
+        let lm_studio_response: LMStudioResponse = response.json().await.map_err(|e| {
+            LLMError::SerializationError(format!("Failed to parse LM Studio response: {}", e))
+        })?;
 
         // Extract the message content
         if lm_studio_response.choices.is_empty() {
@@ -252,7 +252,7 @@ impl LLMClient for LMStudioClient {
     async fn health_check(&self) -> Result<HealthStatus> {
         // LM Studio uses OpenAI-compatible API, so we check the models endpoint
         let url = format!("{}/v1/models", self.endpoint);
-        
+
         match self.http_client.get(&url).send().await {
             Ok(response) => {
                 if response.status().is_success() {
@@ -289,4 +289,3 @@ impl LLMClient for LMStudioClient {
         }
     }
 }
-

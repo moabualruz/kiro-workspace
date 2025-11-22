@@ -81,7 +81,10 @@ mod standards_workflow_integration_tests {
             ))
         }
 
-        fn should_block(&self, _violations: &[workspace_tools::standards::StandardViolation]) -> bool {
+        fn should_block(
+            &self,
+            _violations: &[workspace_tools::standards::StandardViolation],
+        ) -> bool {
             false
         }
 
@@ -118,9 +121,11 @@ mod standards_workflow_integration_tests {
         ) -> workspace_tools::standards::ExceptionManagementResult<
             workspace_tools::standards::ExceptionRequest,
         > {
-            Err(workspace_tools::standards::ExceptionManagementError::ValidationError(
-                "Not implemented".to_string(),
-            ))
+            Err(
+                workspace_tools::standards::ExceptionManagementError::ValidationError(
+                    "Not implemented".to_string(),
+                ),
+            )
         }
 
         fn list_pending_exceptions(
@@ -140,9 +145,11 @@ mod standards_workflow_integration_tests {
         ) -> workspace_tools::standards::ExceptionManagementResult<
             workspace_tools::standards::ApprovedExceptionRecord,
         > {
-            Err(workspace_tools::standards::ExceptionManagementError::ValidationError(
-                "Not implemented".to_string(),
-            ))
+            Err(
+                workspace_tools::standards::ExceptionManagementError::ValidationError(
+                    "Not implemented".to_string(),
+                ),
+            )
         }
 
         fn reject_exception(
@@ -151,9 +158,11 @@ mod standards_workflow_integration_tests {
             _approver_id: &str,
             _reason: String,
         ) -> workspace_tools::standards::ExceptionManagementResult<()> {
-            Err(workspace_tools::standards::ExceptionManagementError::ValidationError(
-                "Not implemented".to_string(),
-            ))
+            Err(
+                workspace_tools::standards::ExceptionManagementError::ValidationError(
+                    "Not implemented".to_string(),
+                ),
+            )
         }
 
         fn request_modifications(
@@ -162,9 +171,11 @@ mod standards_workflow_integration_tests {
             _approver_id: &str,
             _feedback: String,
         ) -> workspace_tools::standards::ExceptionManagementResult<()> {
-            Err(workspace_tools::standards::ExceptionManagementError::ValidationError(
-                "Not implemented".to_string(),
-            ))
+            Err(
+                workspace_tools::standards::ExceptionManagementError::ValidationError(
+                    "Not implemented".to_string(),
+                ),
+            )
         }
 
         fn check_exception(
@@ -199,9 +210,11 @@ mod standards_workflow_integration_tests {
             _exception_id: &str,
             _reason: String,
         ) -> workspace_tools::standards::ExceptionManagementResult<()> {
-            Err(workspace_tools::standards::ExceptionManagementError::ValidationError(
-                "Not implemented".to_string(),
-            ))
+            Err(
+                workspace_tools::standards::ExceptionManagementError::ValidationError(
+                    "Not implemented".to_string(),
+                ),
+            )
         }
 
         fn get_exception(
@@ -270,7 +283,9 @@ mod standards_workflow_integration_tests {
         fn get_statistics(
             &self,
             _filters: &workspace_tools::standards::AuditFilters,
-        ) -> workspace_tools::standards::AuditLoggerResult<workspace_tools::standards::AuditStatistics> {
+        ) -> workspace_tools::standards::AuditLoggerResult<
+            workspace_tools::standards::AuditStatistics,
+        > {
             Ok(workspace_tools::standards::AuditStatistics::new())
         }
     }

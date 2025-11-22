@@ -15,8 +15,8 @@
 //! assert_snapshot!("test_dir_structure", snapshot_str);
 //! ```
 
+use crate::infrastructure::testing::{SnapshotResult, ValidationError, ValidatorRegistry};
 use std::path::{Path, PathBuf};
-use crate::infrastructure::testing::{SnapshotResult, ValidatorRegistry, ValidationError};
 
 /// Represents a snapshot of a file system directory structure
 ///
@@ -241,11 +241,44 @@ impl FileSystemSnapshot {
         matches!(
             path.extension().and_then(|s| s.to_str()),
             Some(
-                "rs" | "toml" | "md" | "txt" | "json" | "yaml" | "yml" | "js" | "ts" | "tsx"
-                    | "jsx" | "py" | "go" | "java" | "kt" | "php" | "rb" | "sh" | "bash"
-                    | "sql" | "xml" | "html" | "css" | "scss" | "less" | "graphql" | "gql"
-                    | "proto" | "gradle" | "maven" | "cargo" | "lock" | "log" | "env"
-                    | "properties" | "conf" | "config" | "ini" | "cfg"
+                "rs" | "toml"
+                    | "md"
+                    | "txt"
+                    | "json"
+                    | "yaml"
+                    | "yml"
+                    | "js"
+                    | "ts"
+                    | "tsx"
+                    | "jsx"
+                    | "py"
+                    | "go"
+                    | "java"
+                    | "kt"
+                    | "php"
+                    | "rb"
+                    | "sh"
+                    | "bash"
+                    | "sql"
+                    | "xml"
+                    | "html"
+                    | "css"
+                    | "scss"
+                    | "less"
+                    | "graphql"
+                    | "gql"
+                    | "proto"
+                    | "gradle"
+                    | "maven"
+                    | "cargo"
+                    | "lock"
+                    | "log"
+                    | "env"
+                    | "properties"
+                    | "conf"
+                    | "config"
+                    | "ini"
+                    | "cfg"
             )
         )
     }
@@ -289,7 +322,12 @@ impl FileSystemSnapshot {
                     metadata,
                 } => {
                     let indent = "  ".repeat(depth);
-                    output.push_str(&format!("{}📄 {} ({} bytes)\n", indent, path.display(), metadata.size));
+                    output.push_str(&format!(
+                        "{}📄 {} ({} bytes)\n",
+                        indent,
+                        path.display(),
+                        metadata.size
+                    ));
 
                     // Include validation result if present
                     if let Some(validation_result) = &metadata.validation_result {
@@ -298,7 +336,10 @@ impl FileSystemSnapshot {
                                 output.push_str(&format!("{}  ✓ Valid\n", indent));
                             }
                             Err(error) => {
-                                output.push_str(&format!("{}  ✗ Validation Error: {}\n", indent, error));
+                                output.push_str(&format!(
+                                    "{}  ✗ Validation Error: {}\n",
+                                    indent, error
+                                ));
                             }
                         }
                     }
@@ -338,4 +379,3 @@ impl FileSystemSnapshot {
         &self.entries
     }
 }
-

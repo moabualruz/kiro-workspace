@@ -1,6 +1,6 @@
 //! Document Versioning System
 
-use crate::infrastructure::document_management::{DocumentMetadata, DocumentResult, DocumentError};
+use crate::infrastructure::document_management::{DocumentError, DocumentMetadata, DocumentResult};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -54,7 +54,9 @@ impl DocumentVersion {
     /// Validate version
     pub fn validate(&self) -> DocumentResult<()> {
         if self.version_number == 0 {
-            return Err(DocumentError::validation_error("Version number must be >= 1"));
+            return Err(DocumentError::validation_error(
+                "Version number must be >= 1",
+            ));
         }
         self.metadata.validate()?;
         Ok(())
@@ -207,7 +209,10 @@ pub trait DocumentVersioningManager: Send + Sync {
     ) -> DocumentResult<DocumentVersion>;
 
     /// Get version history
-    async fn get_version_history(&self, document_id: &str) -> DocumentResult<DocumentVersionHistory>;
+    async fn get_version_history(
+        &self,
+        document_id: &str,
+    ) -> DocumentResult<DocumentVersionHistory>;
 
     /// Get specific version
     async fn get_version(
@@ -289,12 +294,14 @@ impl DocumentVersioningManager for DefaultDocumentVersioningManager {
         Ok(version)
     }
 
-    async fn get_version_history(&self, document_id: &str) -> DocumentResult<DocumentVersionHistory> {
+    async fn get_version_history(
+        &self,
+        document_id: &str,
+    ) -> DocumentResult<DocumentVersionHistory> {
         let store = self.version_store.lock().await;
-        store
-            .get(document_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::not_found(format!("No version history for {}", document_id)))
+        store.get(document_id).cloned().ok_or_else(|| {
+            DocumentError::not_found(format!("No version history for {}", document_id))
+        })
     }
 
     async fn get_version(
@@ -303,21 +310,20 @@ impl DocumentVersioningManager for DefaultDocumentVersioningManager {
         version_number: u32,
     ) -> DocumentResult<DocumentVersion> {
         let store = self.version_store.lock().await;
-        let history = store
-            .get(document_id)
-            .ok_or_else(|| DocumentError::not_found(format!("No version history for {}", document_id)))?;
+        let history = store.get(document_id).ok_or_else(|| {
+            DocumentError::not_found(format!("No version history for {}", document_id))
+        })?;
 
-        history
-            .get_version(version_number)
-            .cloned()
-            .ok_or_else(|| DocumentError::not_found(format!("Version {} not found", version_number)))
+        history.get_version(version_number).cloned().ok_or_else(|| {
+            DocumentError::not_found(format!("Version {} not found", version_number))
+        })
     }
 
     async fn get_current_version(&self, document_id: &str) -> DocumentResult<DocumentVersion> {
         let store = self.version_store.lock().await;
-        let history = store
-            .get(document_id)
-            .ok_or_else(|| DocumentError::not_found(format!("No version history for {}", document_id)))?;
+        let history = store.get(document_id).ok_or_else(|| {
+            DocumentError::not_found(format!("No version history for {}", document_id))
+        })?;
 
         history
             .get_current_version()
@@ -332,9 +338,9 @@ impl DocumentVersioningManager for DefaultDocumentVersioningManager {
         version2: u32,
     ) -> DocumentResult<VersionComparison> {
         let store = self.version_store.lock().await;
-        let history = store
-            .get(document_id)
-            .ok_or_else(|| DocumentError::not_found(format!("No version history for {}", document_id)))?;
+        let history = store.get(document_id).ok_or_else(|| {
+            DocumentError::not_found(format!("No version history for {}", document_id))
+        })?;
 
         history.compare_versions(version1, version2)
     }
@@ -346,14 +352,16 @@ impl DocumentVersioningManager for DefaultDocumentVersioningManager {
         rolled_back_by: &str,
     ) -> DocumentResult<DocumentVersion> {
         let mut store = self.version_store.lock().await;
-        let history = store
-            .get_mut(document_id)
-            .ok_or_else(|| DocumentError::not_found(format!("No version history for {}", document_id)))?;
+        let history = store.get_mut(document_id).ok_or_else(|| {
+            DocumentError::not_found(format!("No version history for {}", document_id))
+        })?;
 
         // Get the version to rollback to
         let version_to_restore = history
             .get_version(version_number)
-            .ok_or_else(|| DocumentError::not_found(format!("Version {} not found", version_number)))?
+            .ok_or_else(|| {
+                DocumentError::not_found(format!("Version {} not found", version_number))
+            })?
             .clone();
 
         // Create new version as rollback
@@ -363,10 +371,8 @@ impl DocumentVersioningManager for DefaultDocumentVersioningManager {
             rolled_back_by,
         );
 
-        rollback_version = rollback_version.with_change_description(format!(
-            "Rollback to version {}",
-            version_number
-        ));
+        rollback_version = rollback_version
+            .with_change_description(format!("Rollback to version {}", version_number));
 
         history.add_version(rollback_version.clone())?;
 
@@ -375,11 +381,10 @@ impl DocumentVersioningManager for DefaultDocumentVersioningManager {
 
     async fn get_version_count(&self, document_id: &str) -> DocumentResult<u32> {
         let store = self.version_store.lock().await;
-        let history = store
-            .get(document_id)
-            .ok_or_else(|| DocumentError::not_found(format!("No version history for {}", document_id)))?;
+        let history = store.get(document_id).ok_or_else(|| {
+            DocumentError::not_found(format!("No version history for {}", document_id))
+        })?;
 
         Ok(history.current_version)
     }
 }
-

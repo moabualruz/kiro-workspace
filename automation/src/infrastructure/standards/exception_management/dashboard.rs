@@ -81,17 +81,19 @@ pub trait ExceptionDashboard {
 
 /// Default implementation of ExceptionDashboard
 pub struct DefaultExceptionDashboard {
-    request_repository: std::sync::Arc<dyn crate::infrastructure::standards::exception_management::ExceptionRequestRepository>,
+    request_repository: std::sync::Arc<
+        dyn crate::infrastructure::standards::exception_management::ExceptionRequestRepository,
+    >,
 }
 
 impl DefaultExceptionDashboard {
     /// Create a new dashboard service
     pub fn new(
-        request_repository: std::sync::Arc<dyn crate::infrastructure::standards::exception_management::ExceptionRequestRepository>,
+        request_repository: std::sync::Arc<
+            dyn crate::infrastructure::standards::exception_management::ExceptionRequestRepository,
+        >,
     ) -> Self {
-        Self {
-            request_repository,
-        }
+        Self { request_repository }
     }
 }
 
@@ -101,7 +103,8 @@ impl ExceptionDashboard for DefaultExceptionDashboard {
         query: &DashboardQuery,
     ) -> ExceptionManagementResult<Vec<PendingRequestDashboardItem>> {
         // Get all pending requests for the workspace
-        let mut requests = self.request_repository
+        let mut requests = self
+            .request_repository
             .get_pending_by_workspace(&query.workspace_id)?;
 
         // Filter by developer ID if provided
@@ -158,9 +161,9 @@ impl ExceptionDashboard for DefaultExceptionDashboard {
     }
 
     fn get_pending_count(&self, workspace_id: &str) -> ExceptionManagementResult<usize> {
-        let requests = self.request_repository.get_pending_by_workspace(workspace_id)?;
+        let requests = self
+            .request_repository
+            .get_pending_by_workspace(workspace_id)?;
         Ok(requests.len())
     }
 }
-
-

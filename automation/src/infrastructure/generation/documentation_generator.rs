@@ -1082,7 +1082,9 @@ When reporting issues, include:
     }
 
     /// Generate complete documentation
-    pub fn generate(config: &DocumentationGeneratorConfig) -> Result<EnterpriseDocumentation, String> {
+    pub fn generate(
+        config: &DocumentationGeneratorConfig,
+    ) -> Result<EnterpriseDocumentation, String> {
         config.validate()?;
 
         let mut docs = EnterpriseDocumentation::new();

@@ -26,7 +26,11 @@ impl InteractiveHelpFormatter {
         if !command.input_prompts.is_empty() {
             help.push_str("INPUT PROMPTS:\n");
             for prompt in &command.input_prompts {
-                let optional = if prompt.is_optional { " (optional)" } else { "" };
+                let optional = if prompt.is_optional {
+                    " (optional)"
+                } else {
+                    ""
+                };
                 help.push_str(&format!("  - {}{}\n", prompt.field_name, optional));
                 help.push_str(&format!("    Description: {}\n", prompt.description));
                 help.push_str(&format!("    Format: {}\n", prompt.format));
@@ -54,7 +58,10 @@ impl InteractiveHelpFormatter {
         help.push_str("    This will prompt you for each required input.\n\n");
 
         help.push_str("  Non-interactive mode:\n");
-        help.push_str(&format!("    $ wst {} --name value --other-param value\n", command.name));
+        help.push_str(&format!(
+            "    $ wst {} --name value --other-param value\n",
+            command.name
+        ));
         help.push_str("    Provide all parameters as command-line arguments.\n\n");
 
         help
@@ -92,7 +99,11 @@ impl InteractiveHelpFormatter {
             help.push_str("  No inputs required.\n\n");
         } else {
             for prompt in &command.input_prompts {
-                let optional = if prompt.is_optional { " (optional)" } else { " (required)" };
+                let optional = if prompt.is_optional {
+                    " (optional)"
+                } else {
+                    " (required)"
+                };
                 help.push_str(&format!("  - {}{}\n", prompt.field_name, optional));
                 help.push_str(&format!("    {}\n", prompt.description));
             }

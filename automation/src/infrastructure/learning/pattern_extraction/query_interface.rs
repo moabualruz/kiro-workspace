@@ -80,10 +80,7 @@ impl PatternQueryInterface {
     /// # Returns
     ///
     /// A vector of all versions of the pattern in chronological order
-    pub async fn get_pattern_history(
-        &self,
-        pattern_id: &str,
-    ) -> Result<Vec<ExtractedPattern>> {
+    pub async fn get_pattern_history(&self, pattern_id: &str) -> Result<Vec<ExtractedPattern>> {
         self.storage.get_pattern_history(pattern_id).await
     }
 
@@ -120,10 +117,7 @@ impl PatternQueryInterface {
     /// # Returns
     ///
     /// A vector of patterns for the specified language
-    pub async fn get_patterns_by_language(
-        &self,
-        language: &str,
-    ) -> Result<Vec<ExtractedPattern>> {
+    pub async fn get_patterns_by_language(&self, language: &str) -> Result<Vec<ExtractedPattern>> {
         // Get all patterns and filter by language
         // In production, this would be optimized with database queries
         let all_patterns = self.storage.query_by_type(PatternType::Naming).await?;
@@ -161,7 +155,10 @@ impl PatternQueryInterface {
     /// Statistics about all patterns in storage
     pub async fn get_pattern_statistics(&self) -> Result<PatternStatistics> {
         let naming_patterns = self.storage.query_by_type(PatternType::Naming).await?;
-        let architectural_patterns = self.storage.query_by_type(PatternType::Architectural).await?;
+        let architectural_patterns = self
+            .storage
+            .query_by_type(PatternType::Architectural)
+            .await?;
         let domain_patterns = self.storage.query_by_type(PatternType::Domain).await?;
         let style_patterns = self.storage.query_by_type(PatternType::CodeStyle).await?;
 
@@ -180,10 +177,7 @@ impl PatternQueryInterface {
             0.0
         };
 
-        let high_confidence_count = all_patterns
-            .iter()
-            .filter(|p| p.confidence >= 0.8)
-            .count();
+        let high_confidence_count = all_patterns.iter().filter(|p| p.confidence >= 0.8).count();
 
         let languages: std::collections::HashSet<_> =
             all_patterns.iter().map(|p| p.language.clone()).collect();
@@ -235,7 +229,10 @@ impl PatternQueryInterface {
         let naming = self.storage.query_by_type(PatternType::Naming).await?;
         grouped.insert("Naming".to_string(), naming);
 
-        let architectural = self.storage.query_by_type(PatternType::Architectural).await?;
+        let architectural = self
+            .storage
+            .query_by_type(PatternType::Architectural)
+            .await?;
         grouped.insert("Architectural".to_string(), architectural);
 
         let domain = self.storage.query_by_type(PatternType::Domain).await?;
@@ -326,4 +323,3 @@ pub struct PatternStatistics {
     /// Languages represented in patterns
     pub languages: Vec<String>,
 }
-

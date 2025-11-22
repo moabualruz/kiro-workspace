@@ -1,6 +1,8 @@
 //! Project Metadata Manager for document references
 
-use crate::infrastructure::document_management::{DocumentError, DocumentMetadata, DocumentResult, ProjectDocumentMetadata};
+use crate::infrastructure::document_management::{
+    DocumentError, DocumentMetadata, DocumentResult, ProjectDocumentMetadata,
+};
 use async_trait::async_trait;
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -43,11 +45,7 @@ pub trait ProjectMetadataManager: Send + Sync {
     ) -> DocumentResult<ProjectDocumentMetadata>;
 
     /// Check if document exists in project
-    async fn document_exists(
-        &self,
-        project_id: &str,
-        document_id: &str,
-    ) -> DocumentResult<bool>;
+    async fn document_exists(&self, project_id: &str, document_id: &str) -> DocumentResult<bool>;
 
     /// Get document count for project
     async fn get_document_count(&self, project_id: &str) -> DocumentResult<usize>;
@@ -71,10 +69,7 @@ impl InMemoryProjectMetadataManager {
     }
 
     /// Get or create project metadata
-    async fn get_or_create_project_metadata(
-        &self,
-        project_id: &str,
-    ) -> ProjectDocumentMetadata {
+    async fn get_or_create_project_metadata(&self, project_id: &str) -> ProjectDocumentMetadata {
         let mut metadata = self.metadata.write().await;
         metadata
             .entry(project_id.to_string())
@@ -205,11 +200,7 @@ impl ProjectMetadataManager for InMemoryProjectMetadataManager {
             .unwrap_or_else(ProjectDocumentMetadata::new))
     }
 
-    async fn document_exists(
-        &self,
-        project_id: &str,
-        document_id: &str,
-    ) -> DocumentResult<bool> {
+    async fn document_exists(&self, project_id: &str, document_id: &str) -> DocumentResult<bool> {
         let metadata_store = self.metadata.read().await;
 
         if let Some(project_metadata) = metadata_store.get(project_id) {
@@ -237,4 +228,3 @@ impl ProjectMetadataManager for InMemoryProjectMetadataManager {
             .unwrap_or(0))
     }
 }
-

@@ -319,4 +319,3 @@ impl Default for BoilerplateRegistry {
         Self::new()
     }
 }
-

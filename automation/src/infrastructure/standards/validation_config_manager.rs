@@ -3,7 +3,10 @@ use anyhow::{anyhow, Result};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::Path;
-use std::sync::{Arc, RwLock, atomic::{AtomicU64, Ordering}};
+use std::sync::{
+    atomic::{AtomicU64, Ordering},
+    Arc, RwLock,
+};
 
 /// Represents a standards configuration with version, standards map, severity levels, and critical rules
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -133,10 +136,7 @@ impl StandardsConfigurationManager {
         let content = std::fs::read_to_string(path)
             .map_err(|e| anyhow!("Failed to read configuration file: {}", e))?;
 
-        let extension = path
-            .extension()
-            .and_then(|ext| ext.to_str())
-            .unwrap_or("");
+        let extension = path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
 
         let config = match extension {
             "yaml" | "yml" => self.parse_yaml(&content)?,
@@ -388,11 +388,9 @@ impl StandardsConfigurationManager {
         for critical_rule in &config.critical_rules {
             let mut found = false;
             for lang_standards in config.standards.values() {
-                if lang_standards
-                    .rules
-                    .iter()
-                    .any(|r| r.id == *critical_rule || r.id.starts_with(&format!("{}*", critical_rule)))
-                {
+                if lang_standards.rules.iter().any(|r| {
+                    r.id == *critical_rule || r.id.starts_with(&format!("{}*", critical_rule))
+                }) {
                     found = true;
                     break;
                 }
@@ -529,11 +527,9 @@ impl StandardsConfigurationManager {
         for critical_rule in &config.critical_rules {
             let mut found = false;
             for lang_standards in config.standards.values() {
-                if lang_standards
-                    .rules
-                    .iter()
-                    .any(|r| r.id == *critical_rule || r.id.starts_with(&format!("{}*", critical_rule)))
-                {
+                if lang_standards.rules.iter().any(|r| {
+                    r.id == *critical_rule || r.id.starts_with(&format!("{}*", critical_rule))
+                }) {
                     found = true;
                     break;
                 }
@@ -559,4 +555,3 @@ impl Default for StandardsConfigurationManager {
         Self::new()
     }
 }
-

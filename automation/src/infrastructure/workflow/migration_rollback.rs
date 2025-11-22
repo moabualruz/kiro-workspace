@@ -265,8 +265,7 @@ impl ProjectRollbackSystem {
             ));
         }
 
-        let record =
-            RollbackExecutionRecord::new(project_name, snapshot_id, from_level, to_level);
+        let record = RollbackExecutionRecord::new(project_name, snapshot_id, from_level, to_level);
         self.execution_records.push(record.clone());
 
         Ok(record)

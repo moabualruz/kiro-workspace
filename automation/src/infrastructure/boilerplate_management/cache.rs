@@ -33,9 +33,9 @@ pub struct BoilerplateCache {
 impl BoilerplateCache {
     /// Create new boilerplate cache
     pub fn new(config: BoilerplateCacheConfig) -> Self {
-        let max = NonZeroUsize::new(config.max_boilerplates)
-            .unwrap_or(NonZeroUsize::new(100).unwrap());
-        
+        let max =
+            NonZeroUsize::new(config.max_boilerplates).unwrap_or(NonZeroUsize::new(100).unwrap());
+
         BoilerplateCache {
             config,
             cache: Arc::new(RwLock::new(LruCache::new(max))),
@@ -81,4 +81,3 @@ impl BoilerplateCache {
         cache.len()
     }
 }
-

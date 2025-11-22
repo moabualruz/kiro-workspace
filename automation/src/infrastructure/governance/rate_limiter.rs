@@ -157,14 +157,9 @@ impl RateLimiter {
 
         // Use token bucket algorithm
         let mut buckets = self.buckets.write();
-        let bucket = buckets
-            .entry(identifier.to_string())
-            .or_insert_with(|| {
-                TokenBucket::new(
-                    self.config.burst_size as f64,
-                    self.config.refill_rate,
-                )
-            });
+        let bucket = buckets.entry(identifier.to_string()).or_insert_with(|| {
+            TokenBucket::new(self.config.burst_size as f64, self.config.refill_rate)
+        });
 
         let allowed = bucket.try_consume(1.0);
         let remaining = bucket.remaining().max(0.0) as u32;
@@ -208,7 +203,9 @@ impl RateLimiter {
         let window_start = now - Duration::seconds(self.config.window_seconds as i64);
 
         let mut counts = self.request_counts.write();
-        let requests = counts.entry(identifier.to_string()).or_insert_with(Vec::new);
+        let requests = counts
+            .entry(identifier.to_string())
+            .or_insert_with(Vec::new);
 
         // Remove old requests outside the window
         requests.retain(|&req_time| req_time > window_start);
@@ -239,7 +236,11 @@ impl RateLimiter {
             reset_in_seconds,
             current_count,
             limit: self.config.max_requests,
-            retry_after: if allowed { None } else { Some(reset_in_seconds) },
+            retry_after: if allowed {
+                None
+            } else {
+                Some(reset_in_seconds)
+            },
         }
     }
 

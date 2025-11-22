@@ -25,7 +25,11 @@ pub struct UpdateResult {
 
 impl UpdateResult {
     /// Create a successful update result
-    pub fn success(path: String, resource_type: ResourceType, backup_path: Option<PathBuf>) -> Self {
+    pub fn success(
+        path: String,
+        resource_type: ResourceType,
+        backup_path: Option<PathBuf>,
+    ) -> Self {
         Self {
             path,
             resource_type,
@@ -134,7 +138,9 @@ impl DefaultResourceUpdater {
             Err(e) => {
                 // If update failed and we have a backup, try to restore it
                 if let Some(backup) = &backup_path {
-                    let _ = self.storage.restore_from_backup(path, backup, resource_type);
+                    let _ = self
+                        .storage
+                        .restore_from_backup(path, backup, resource_type);
                 }
                 Ok(UpdateResult::failure(
                     path.to_string(),
@@ -210,4 +216,3 @@ impl ResourceUpdater for DefaultResourceUpdater {
         }
     }
 }
-

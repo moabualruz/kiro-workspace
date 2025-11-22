@@ -1,7 +1,7 @@
 //! Test Fixtures for Document Management
 
 use crate::infrastructure::document_management::{
-    DocumentMetadata, DocumentContent, AuditEvent, AuditEventType, ProjectDocumentMetadata,
+    AuditEvent, AuditEventType, DocumentContent, DocumentMetadata, ProjectDocumentMetadata,
 };
 use uuid::Uuid;
 
@@ -172,73 +172,38 @@ pub struct AuditEventFixture;
 impl AuditEventFixture {
     /// Create basic audit event
     pub fn basic() -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Upload,
-            "doc-1",
-            "proj-1",
-            "user-1",
-        )
+        AuditEvent::new(AuditEventType::Upload, "doc-1", "proj-1", "user-1")
     }
 
     /// Create upload event
     pub fn upload() -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Upload,
-            "doc-1",
-            "proj-1",
-            "user-1",
-        )
+        AuditEvent::new(AuditEventType::Upload, "doc-1", "proj-1", "user-1")
     }
 
     /// Create access event
     pub fn access() -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Access,
-            "doc-1",
-            "proj-1",
-            "user-1",
-        )
+        AuditEvent::new(AuditEventType::Access, "doc-1", "proj-1", "user-1")
     }
 
     /// Create usage event
     pub fn usage() -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Usage,
-            "doc-1",
-            "proj-1",
-            "user-1",
-        )
-        .with_generation_id("gen-1")
+        AuditEvent::new(AuditEventType::Usage, "doc-1", "proj-1", "user-1")
+            .with_generation_id("gen-1")
     }
 
     /// Create deletion event
     pub fn deletion() -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Deletion,
-            "doc-1",
-            "proj-1",
-            "user-1",
-        )
+        AuditEvent::new(AuditEventType::Deletion, "doc-1", "proj-1", "user-1")
     }
 
     /// Create event with custom project
     pub fn with_project(project_id: &str) -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Upload,
-            "doc-1",
-            project_id,
-            "user-1",
-        )
+        AuditEvent::new(AuditEventType::Upload, "doc-1", project_id, "user-1")
     }
 
     /// Create event with custom document
     pub fn with_document(document_id: &str) -> AuditEvent {
-        AuditEvent::new(
-            AuditEventType::Upload,
-            document_id,
-            "proj-1",
-            "user-1",
-        )
+        AuditEvent::new(AuditEventType::Upload, document_id, "proj-1", "user-1")
     }
 
     /// Create multiple events
@@ -326,4 +291,3 @@ impl TestUtils {
         content
     }
 }
-

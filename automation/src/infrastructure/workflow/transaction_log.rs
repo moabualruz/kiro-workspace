@@ -430,4 +430,3 @@ impl Default for TransactionLogStatistics {
         Self::new()
     }
 }
-

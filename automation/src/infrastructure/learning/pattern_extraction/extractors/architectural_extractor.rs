@@ -3,10 +3,10 @@
 //! This module extracts architectural patterns from code structure.
 //! It detects patterns like Repository, Dependency Injection, Layered Architecture, etc.
 
-use crate::infrastructure::learning::pattern_extraction::traits::ArchitecturalPatternExtractor;
 use crate::infrastructure::learning::pattern_extraction::models::{
     ArchitecturalPattern, ArchitecturalPatternType,
 };
+use crate::infrastructure::learning::pattern_extraction::traits::ArchitecturalPatternExtractor;
 use anyhow::Result;
 use async_trait::async_trait;
 use regex::Regex;
@@ -24,19 +24,19 @@ impl DefaultArchitecturalPatternExtractor {
     /// Looks for classes with names ending in "Repository" or "Repo"
     /// and methods like find, save, delete, query
     pub fn detect_repository_pattern(&self, code: &str) -> Option<ArchitecturalPattern> {
-        let repo_class_pattern = Regex::new(r"(?:class|struct|interface)\s+(\w*(?:Repository|Repo)\w*)")
-            .ok()?;
-        
+        let repo_class_pattern =
+            Regex::new(r"(?:class|struct|interface)\s+(\w*(?:Repository|Repo)\w*)").ok()?;
+
         if let Some(cap) = repo_class_pattern.captures(code) {
             let class_name = cap.get(1)?.as_str();
-            
+
             // Check for repository methods
             let repo_methods = vec!["find", "save", "delete", "query", "get", "update"];
             let has_repo_methods = repo_methods.iter().any(|method| {
-                code.contains(&format!("fn {}", method)) || 
-                code.contains(&format!("def {}", method)) ||
-                code.contains(&format!("function {}", method)) ||
-                code.contains(&format!("public {} {}", method, method))
+                code.contains(&format!("fn {}", method))
+                    || code.contains(&format!("def {}", method))
+                    || code.contains(&format!("function {}", method))
+                    || code.contains(&format!("public {} {}", method, method))
             });
 
             if has_repo_methods {
@@ -63,10 +63,9 @@ impl DefaultArchitecturalPatternExtractor {
     /// Looks for constructor injection or field injection patterns
     pub fn detect_dependency_injection_pattern(&self, code: &str) -> Option<ArchitecturalPattern> {
         // Look for constructor parameters or @Inject annotations
-        let constructor_injection = Regex::new(r"(?:constructor|__init__|fn new)\s*\([^)]*:\s*\w+[^)]*\)")
-            .ok()?;
-        let inject_annotation = Regex::new(r"@(?:Inject|inject|autowired|Autowired)")
-            .ok()?;
+        let constructor_injection =
+            Regex::new(r"(?:constructor|__init__|fn new)\s*\([^)]*:\s*\w+[^)]*\)").ok()?;
+        let inject_annotation = Regex::new(r"@(?:Inject|inject|autowired|Autowired)").ok()?;
 
         if constructor_injection.is_match(code) || inject_annotation.is_match(code) {
             let involved_files = self.extract_involved_files(code, "DependencyInjection");
@@ -126,15 +125,19 @@ impl DefaultArchitecturalPatternExtractor {
     /// Detect Service Locator pattern
     /// Looks for a central registry or locator class
     pub fn detect_service_locator_pattern(&self, code: &str) -> Option<ArchitecturalPattern> {
-        let locator_pattern = Regex::new(r"(?:class|struct)\s+(\w*(?:ServiceLocator|Locator|Registry|Container)\w*)")
-            .ok()?;
-        
+        let locator_pattern =
+            Regex::new(r"(?:class|struct)\s+(\w*(?:ServiceLocator|Locator|Registry|Container)\w*)")
+                .ok()?;
+
         if let Some(cap) = locator_pattern.captures(code) {
             let class_name = cap.get(1)?.as_str();
-            
+
             // Check for get/resolve methods
-            if code.contains("fn get") || code.contains("def get") || 
-               code.contains("fn resolve") || code.contains("def resolve") {
+            if code.contains("fn get")
+                || code.contains("def get")
+                || code.contains("fn resolve")
+                || code.contains("def resolve")
+            {
                 let involved_files = self.extract_involved_files(code, class_name);
                 let involved_modules = self.extract_involved_modules(code, class_name);
 
@@ -157,15 +160,17 @@ impl DefaultArchitecturalPatternExtractor {
     /// Detect Factory pattern
     /// Looks for factory methods or factory classes
     pub fn detect_factory_pattern(&self, code: &str) -> Option<ArchitecturalPattern> {
-        let factory_pattern = Regex::new(r"(?:class|struct)\s+(\w*Factory\w*)")
-            .ok()?;
-        
+        let factory_pattern = Regex::new(r"(?:class|struct)\s+(\w*Factory\w*)").ok()?;
+
         if let Some(cap) = factory_pattern.captures(code) {
             let class_name = cap.get(1)?.as_str();
-            
+
             // Check for create/build methods
-            if code.contains("fn create") || code.contains("def create") ||
-               code.contains("fn build") || code.contains("def build") {
+            if code.contains("fn create")
+                || code.contains("def create")
+                || code.contains("fn build")
+                || code.contains("def build")
+            {
                 let involved_files = self.extract_involved_files(code, class_name);
                 let involved_modules = self.extract_involved_modules(code, class_name);
 
@@ -191,13 +196,13 @@ impl DefaultArchitecturalPatternExtractor {
         // Look for static instance declaration (various language syntaxes)
         // Matches: static instance, pub static instance, private static instance, etc.
         let has_static_instance = code.contains("static") && code.contains("instance");
-        
+
         // Look for getInstance/get_instance/instance methods
-        let has_get_instance = code.contains("getInstance") || 
-                               code.contains("get_instance") || 
-                               code.contains("fn instance") ||
-                               code.contains("def instance") ||
-                               code.contains("function instance");
+        let has_get_instance = code.contains("getInstance")
+            || code.contains("get_instance")
+            || code.contains("fn instance")
+            || code.contains("def instance")
+            || code.contains("function instance");
 
         if has_static_instance && has_get_instance {
             let involved_files = self.extract_involved_files(code, "Singleton");
@@ -208,7 +213,8 @@ impl DefaultArchitecturalPatternExtractor {
                 pattern_type: ArchitecturalPatternType::SingletonPattern,
                 involved_files,
                 involved_modules,
-                description: "Singleton pattern detected. Ensures single instance of a class.".to_string(),
+                description: "Singleton pattern detected. Ensures single instance of a class."
+                    .to_string(),
             });
         }
 
@@ -218,12 +224,11 @@ impl DefaultArchitecturalPatternExtractor {
     /// Detect Decorator pattern
     /// Looks for wrapper classes or decorator implementations
     pub fn detect_decorator_pattern(&self, code: &str) -> Option<ArchitecturalPattern> {
-        let decorator_pattern = Regex::new(r"(?:class|struct)\s+(\w*Decorator\w*)")
-            .ok()?;
-        
+        let decorator_pattern = Regex::new(r"(?:class|struct)\s+(\w*Decorator\w*)").ok()?;
+
         if let Some(cap) = decorator_pattern.captures(code) {
             let class_name = cap.get(1)?.as_str();
-            
+
             // Check for wrapped component
             if code.contains("wrapped") || code.contains("component") || code.contains("delegate") {
                 let involved_files = self.extract_involved_files(code, class_name);
@@ -274,8 +279,8 @@ impl DefaultArchitecturalPatternExtractor {
         let mut modules = Vec::new();
 
         // Extract class/struct names that might be modules
-        let class_pattern = Regex::new(r"(?:class|struct|interface)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")
-            .ok();
+        let class_pattern =
+            Regex::new(r"(?:class|struct|interface)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)").ok();
 
         if let Some(re) = class_pattern {
             for cap in re.captures_iter(code) {
@@ -372,4 +377,3 @@ impl ArchitecturalPatternExtractor for DefaultArchitecturalPatternExtractor {
         pattern.involved_modules.clone()
     }
 }
-

@@ -6,7 +6,10 @@ use std::sync::{Arc, RwLock};
 /// Trait for managing standards lifecycle
 pub trait StandardsRegistry: Send + Sync {
     /// Load standards from configuration
-    fn load_standards(&mut self, standards: Vec<StandardDefinition>) -> StandardsEnforcementResult<()>;
+    fn load_standards(
+        &mut self,
+        standards: Vec<StandardDefinition>,
+    ) -> StandardsEnforcementResult<()>;
 
     /// Get a standard by ID
     fn get_standard(&self, id: &str) -> StandardsEnforcementResult<StandardDefinition>;
@@ -15,7 +18,10 @@ pub trait StandardsRegistry: Send + Sync {
     fn get_all_standards(&self) -> StandardsEnforcementResult<Vec<StandardDefinition>>;
 
     /// Get standards for a specific language
-    fn get_standards_for_language(&self, language: &str) -> StandardsEnforcementResult<Vec<StandardDefinition>>;
+    fn get_standards_for_language(
+        &self,
+        language: &str,
+    ) -> StandardsEnforcementResult<Vec<StandardDefinition>>;
 
     /// Check if a standard is enabled
     fn is_enabled(&self, standard_id: &str) -> StandardsEnforcementResult<bool>;
@@ -58,19 +64,17 @@ impl InMemoryStandardsRegistry {
 
     /// Get the number of standards in the registry
     pub fn count(&self) -> StandardsEnforcementResult<usize> {
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
         Ok(standards.len())
     }
 
     /// Check if registry is empty
     pub fn is_empty(&self) -> StandardsEnforcementResult<bool> {
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
         Ok(standards.is_empty())
     }
 }
@@ -91,16 +95,20 @@ impl Default for InMemoryStandardsRegistry {
 }
 
 impl StandardsRegistry for InMemoryStandardsRegistry {
-    fn load_standards(&mut self, standards: Vec<StandardDefinition>) -> StandardsEnforcementResult<()> {
-        let mut standards_map = self
-            .standards
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to write standards: {}", e)))?;
+    fn load_standards(
+        &mut self,
+        standards: Vec<StandardDefinition>,
+    ) -> StandardsEnforcementResult<()> {
+        let mut standards_map = self.standards.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to write standards: {}", e))
+        })?;
 
-        let mut enabled_map = self
-            .enabled
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to write enabled map: {}", e)))?;
+        let mut enabled_map = self.enabled.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!(
+                "Failed to write enabled map: {}",
+                e
+            ))
+        })?;
 
         for standard in standards {
             let id = standard.id.clone();
@@ -113,31 +121,30 @@ impl StandardsRegistry for InMemoryStandardsRegistry {
     }
 
     fn get_standard(&self, id: &str) -> StandardsEnforcementResult<StandardDefinition> {
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
 
-        standards
-            .get(id)
-            .cloned()
-            .ok_or_else(|| StandardsEnforcementError::StandardNotFound(format!("Standard '{}' not found", id)))
+        standards.get(id).cloned().ok_or_else(|| {
+            StandardsEnforcementError::StandardNotFound(format!("Standard '{}' not found", id))
+        })
     }
 
     fn get_all_standards(&self) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
 
         Ok(standards.values().cloned().collect())
     }
 
-    fn get_standards_for_language(&self, language: &str) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+    fn get_standards_for_language(
+        &self,
+        language: &str,
+    ) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
 
         let language_lower = language.to_lowercase();
         Ok(standards
@@ -152,20 +159,18 @@ impl StandardsRegistry for InMemoryStandardsRegistry {
     }
 
     fn is_enabled(&self, standard_id: &str) -> StandardsEnforcementResult<bool> {
-        let enabled = self
-            .enabled
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read enabled map: {}", e)))?;
+        let enabled = self.enabled.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read enabled map: {}", e))
+        })?;
 
         Ok(enabled.get(standard_id).copied().unwrap_or(false))
     }
 
     fn enable_standard(&mut self, standard_id: &str) -> StandardsEnforcementResult<()> {
         // Verify standard exists
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
 
         if !standards.contains_key(standard_id) {
             return Err(StandardsEnforcementError::StandardNotFound(format!(
@@ -176,10 +181,12 @@ impl StandardsRegistry for InMemoryStandardsRegistry {
 
         drop(standards);
 
-        let mut enabled = self
-            .enabled
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to write enabled map: {}", e)))?;
+        let mut enabled = self.enabled.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!(
+                "Failed to write enabled map: {}",
+                e
+            ))
+        })?;
 
         enabled.insert(standard_id.to_string(), true);
         Ok(())
@@ -187,10 +194,9 @@ impl StandardsRegistry for InMemoryStandardsRegistry {
 
     fn disable_standard(&mut self, standard_id: &str) -> StandardsEnforcementResult<()> {
         // Verify standard exists
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
 
         if !standards.contains_key(standard_id) {
             return Err(StandardsEnforcementError::StandardNotFound(format!(
@@ -201,25 +207,25 @@ impl StandardsRegistry for InMemoryStandardsRegistry {
 
         drop(standards);
 
-        let mut enabled = self
-            .enabled
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to write enabled map: {}", e)))?;
+        let mut enabled = self.enabled.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!(
+                "Failed to write enabled map: {}",
+                e
+            ))
+        })?;
 
         enabled.insert(standard_id.to_string(), false);
         Ok(())
     }
 
     fn get_enabled_standards(&self) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
-        let standards = self
-            .standards
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e)))?;
+        let standards = self.standards.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read standards: {}", e))
+        })?;
 
-        let enabled = self
-            .enabled
-            .read()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to read enabled map: {}", e)))?;
+        let enabled = self.enabled.read().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to read enabled map: {}", e))
+        })?;
 
         Ok(standards
             .values()
@@ -229,15 +235,16 @@ impl StandardsRegistry for InMemoryStandardsRegistry {
     }
 
     fn clear(&mut self) -> StandardsEnforcementResult<()> {
-        let mut standards = self
-            .standards
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to write standards: {}", e)))?;
+        let mut standards = self.standards.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Failed to write standards: {}", e))
+        })?;
 
-        let mut enabled = self
-            .enabled
-            .write()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Failed to write enabled map: {}", e)))?;
+        let mut enabled = self.enabled.write().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!(
+                "Failed to write enabled map: {}",
+                e
+            ))
+        })?;
 
         standards.clear();
         enabled.clear();

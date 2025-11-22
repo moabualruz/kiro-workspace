@@ -1,10 +1,6 @@
-use workspace_tools::standards::{
-    DefaultStandardsValidationService, StandardsValidationService,
-};
-use workspace_tools::standards::validation_config_manager::{
-    StandardsConfig, LanguageStandards,
-};
 use std::collections::HashMap;
+use workspace_tools::standards::validation_config_manager::{LanguageStandards, StandardsConfig};
+use workspace_tools::standards::{DefaultStandardsValidationService, StandardsValidationService};
 
 #[test]
 fn test_validation_service_creation() {
@@ -22,7 +18,9 @@ fn test_validation_service_update_config() {
         critical_rules: vec![],
     };
 
-    assert!(service.update_standards_config("workspace-1", config).is_ok());
+    assert!(service
+        .update_standards_config("workspace-1", config)
+        .is_ok());
     let retrieved = service.get_standards_config("workspace-1").unwrap();
     assert_eq!(retrieved.version, "1.0.0");
 }
@@ -59,7 +57,9 @@ fn test_validation_service_validate_code_unsupported_language() {
         critical_rules: vec![],
     };
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
     let result = service.validate_code("let x = 5;", "typescript", "test.ts");
     assert!(result.is_err());
 }
@@ -147,13 +147,15 @@ fn test_validation_service_multiple_languages() {
         critical_rules: vec![],
     };
 
-    service.update_standards_config("workspace-1", config).unwrap();
-    
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
+
     // Validators are registered by default, so validation should succeed
     // even with an empty rules list
     let ts_result = service.validate_code("let x = 5;", "typescript", "test.ts");
     assert!(ts_result.is_ok());
-    
+
     let py_result = service.validate_code("x = 5", "python", "test.py");
     assert!(py_result.is_ok());
 }

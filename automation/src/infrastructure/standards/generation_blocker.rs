@@ -125,10 +125,7 @@ impl GenerationBlocker {
         if reasons.is_empty() {
             Some("Generation blocked due to standards violations".to_string())
         } else {
-            Some(format!(
-                "Generation blocked: {}",
-                reasons.join("; ")
-            ))
+            Some(format!("Generation blocked: {}", reasons.join("; ")))
         }
     }
 
@@ -234,4 +231,3 @@ impl ViolationSummary {
         )
     }
 }
-

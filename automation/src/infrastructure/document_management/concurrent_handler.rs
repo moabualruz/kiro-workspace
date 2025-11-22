@@ -179,14 +179,16 @@ impl ConcurrentOperationHandler {
                 locks.remove(document_id);
             } else if existing_lock.lock_type == LockType::Write {
                 // Write lock exists, cannot acquire
-                return Err(DocumentError::validation_error(
-                    format!("Document is locked by {}", existing_lock.holder)
-                ));
+                return Err(DocumentError::validation_error(format!(
+                    "Document is locked by {}",
+                    existing_lock.holder
+                )));
             } else if lock_type == LockType::Write {
                 // Trying to acquire write lock while read lock exists
-                return Err(DocumentError::validation_error(
-                    format!("Document is locked by {}", existing_lock.holder)
-                ));
+                return Err(DocumentError::validation_error(format!(
+                    "Document is locked by {}",
+                    existing_lock.holder
+                )));
             }
         }
 
@@ -202,14 +204,18 @@ impl ConcurrentOperationHandler {
 
         if let Some(lock) = locks.get(document_id) {
             if lock.holder != holder {
-                return Err(DocumentError::unauthorized(
-                    format!("Lock held by {}, not {}", lock.holder, holder)
-                ));
+                return Err(DocumentError::unauthorized(format!(
+                    "Lock held by {}, not {}",
+                    lock.holder, holder
+                )));
             }
             locks.remove(document_id);
             Ok(())
         } else {
-            Err(DocumentError::validation_error(format!("No lock found for document {}", document_id)))
+            Err(DocumentError::validation_error(format!(
+                "No lock found for document {}",
+                document_id
+            )))
         }
     }
 
@@ -226,14 +232,16 @@ impl ConcurrentOperationHandler {
     /// Get lock information
     pub async fn get_lock(&self, document_id: &str) -> DocumentResult<DocumentLock> {
         let locks = self.locks.read().await;
-        locks
-            .get(document_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::validation_error(format!("No lock found for document {}", document_id)))
+        locks.get(document_id).cloned().ok_or_else(|| {
+            DocumentError::validation_error(format!("No lock found for document {}", document_id))
+        })
     }
 
     /// Start transaction
-    pub async fn start_transaction(&self, document_id: &str) -> DocumentResult<DocumentTransaction> {
+    pub async fn start_transaction(
+        &self,
+        document_id: &str,
+    ) -> DocumentResult<DocumentTransaction> {
         let transaction = DocumentTransaction::new(document_id);
         let transaction_id = transaction.transaction_id.clone();
 
@@ -244,20 +252,22 @@ impl ConcurrentOperationHandler {
     }
 
     /// Get transaction
-    pub async fn get_transaction(&self, transaction_id: &str) -> DocumentResult<DocumentTransaction> {
+    pub async fn get_transaction(
+        &self,
+        transaction_id: &str,
+    ) -> DocumentResult<DocumentTransaction> {
         let transactions = self.transactions.read().await;
-        transactions
-            .get(transaction_id)
-            .cloned()
-            .ok_or_else(|| DocumentError::validation_error(format!("Transaction not found: {}", transaction_id)))
+        transactions.get(transaction_id).cloned().ok_or_else(|| {
+            DocumentError::validation_error(format!("Transaction not found: {}", transaction_id))
+        })
     }
 
     /// Commit transaction
     pub async fn commit_transaction(&self, transaction_id: &str) -> DocumentResult<()> {
         let mut transactions = self.transactions.write().await;
-        let transaction = transactions
-            .get_mut(transaction_id)
-            .ok_or_else(|| DocumentError::validation_error(format!("Transaction not found: {}", transaction_id)))?;
+        let transaction = transactions.get_mut(transaction_id).ok_or_else(|| {
+            DocumentError::validation_error(format!("Transaction not found: {}", transaction_id))
+        })?;
 
         transaction.mark_committed();
         Ok(())
@@ -266,9 +276,9 @@ impl ConcurrentOperationHandler {
     /// Rollback transaction
     pub async fn rollback_transaction(&self, transaction_id: &str) -> DocumentResult<()> {
         let mut transactions = self.transactions.write().await;
-        let transaction = transactions
-            .get_mut(transaction_id)
-            .ok_or_else(|| DocumentError::validation_error(format!("Transaction not found: {}", transaction_id)))?;
+        let transaction = transactions.get_mut(transaction_id).ok_or_else(|| {
+            DocumentError::validation_error(format!("Transaction not found: {}", transaction_id))
+        })?;
 
         transaction.mark_rolled_back();
         Ok(())
@@ -294,4 +304,3 @@ impl Default for ConcurrentOperationHandler {
         Self::new()
     }
 }
-

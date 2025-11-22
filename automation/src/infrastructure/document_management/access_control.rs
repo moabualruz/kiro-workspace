@@ -2,8 +2,8 @@
 
 use crate::infrastructure::document_management::{DocumentError, DocumentResult};
 use async_trait::async_trait;
-use std::collections::HashMap;
 use chrono;
+use std::collections::HashMap;
 
 /// User role for document operations
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -28,7 +28,10 @@ impl DocumentRole {
     pub fn can_access(&self) -> bool {
         matches!(
             self,
-            DocumentRole::Admin | DocumentRole::Owner | DocumentRole::Developer | DocumentRole::Viewer
+            DocumentRole::Admin
+                | DocumentRole::Owner
+                | DocumentRole::Developer
+                | DocumentRole::Viewer
         )
     }
 
@@ -92,7 +95,8 @@ impl UserContext {
 
     /// Check if user has access to project
     pub fn has_project_access(&self, project_id: &str) -> bool {
-        self.role == DocumentRole::Admin || self.accessible_projects.contains(&project_id.to_string())
+        self.role == DocumentRole::Admin
+            || self.accessible_projects.contains(&project_id.to_string())
     }
 }
 
@@ -128,10 +132,7 @@ pub trait AccessControl: Send + Sync {
     ) -> DocumentResult<()>;
 
     /// Check if user can modify audit logs
-    async fn check_audit_modify_permission(
-        &self,
-        user: &UserContext,
-    ) -> DocumentResult<()>;
+    async fn check_audit_modify_permission(&self, user: &UserContext) -> DocumentResult<()>;
 
     /// Log access attempt to audit logs
     async fn log_audit_access_attempt(
@@ -142,28 +143,16 @@ pub trait AccessControl: Send + Sync {
     ) -> DocumentResult<()>;
 
     /// Grant project access to user
-    async fn grant_project_access(
-        &self,
-        user_id: &str,
-        project_id: &str,
-    ) -> DocumentResult<()>;
+    async fn grant_project_access(&self, user_id: &str, project_id: &str) -> DocumentResult<()>;
 
     /// Revoke project access from user
-    async fn revoke_project_access(
-        &self,
-        user_id: &str,
-        project_id: &str,
-    ) -> DocumentResult<()>;
+    async fn revoke_project_access(&self, user_id: &str, project_id: &str) -> DocumentResult<()>;
 
     /// Get user role
     async fn get_user_role(&self, user_id: &str) -> DocumentResult<DocumentRole>;
 
     /// Set user role
-    async fn set_user_role(
-        &self,
-        user_id: &str,
-        role: DocumentRole,
-    ) -> DocumentResult<()>;
+    async fn set_user_role(&self, user_id: &str, role: DocumentRole) -> DocumentResult<()>;
 }
 
 /// Access attempt record
@@ -311,10 +300,7 @@ impl AccessControl for DefaultAccessControl {
         Ok(())
     }
 
-    async fn check_audit_modify_permission(
-        &self,
-        user: &UserContext,
-    ) -> DocumentResult<()> {
+    async fn check_audit_modify_permission(&self, user: &UserContext) -> DocumentResult<()> {
         if !user.role.can_modify_audit_logs() {
             return Err(DocumentError::unauthorized(
                 "User does not have permission to modify audit logs",
@@ -342,11 +328,7 @@ impl AccessControl for DefaultAccessControl {
         Ok(())
     }
 
-    async fn grant_project_access(
-        &self,
-        user_id: &str,
-        project_id: &str,
-    ) -> DocumentResult<()> {
+    async fn grant_project_access(&self, user_id: &str, project_id: &str) -> DocumentResult<()> {
         let mut access = self.project_access.lock().await;
         access
             .entry(user_id.to_string())
@@ -355,11 +337,7 @@ impl AccessControl for DefaultAccessControl {
         Ok(())
     }
 
-    async fn revoke_project_access(
-        &self,
-        user_id: &str,
-        project_id: &str,
-    ) -> DocumentResult<()> {
+    async fn revoke_project_access(&self, user_id: &str, project_id: &str) -> DocumentResult<()> {
         let mut access = self.project_access.lock().await;
         if let Some(projects) = access.get_mut(user_id) {
             projects.retain(|p| p != project_id);
@@ -375,14 +353,9 @@ impl AccessControl for DefaultAccessControl {
             .ok_or_else(|| DocumentError::not_found(format!("User {} not found", user_id)))
     }
 
-    async fn set_user_role(
-        &self,
-        user_id: &str,
-        role: DocumentRole,
-    ) -> DocumentResult<()> {
+    async fn set_user_role(&self, user_id: &str, role: DocumentRole) -> DocumentResult<()> {
         let mut roles = self.user_roles.lock().await;
         roles.insert(user_id.to_string(), role);
         Ok(())
     }
 }
-

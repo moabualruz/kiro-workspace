@@ -530,4 +530,3 @@ impl Default for BackupVerifier {
         BackupVerifier::new(BackupVerifier::default_config())
     }
 }
-

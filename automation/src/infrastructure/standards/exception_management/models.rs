@@ -1,7 +1,7 @@
+use crate::infrastructure::standards::enforcement_types::CodeLocation;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::fmt;
-use crate::infrastructure::standards::enforcement_types::CodeLocation;
 
 /// Scope of an exception
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -300,4 +300,3 @@ impl ApprovedExceptionRecord {
         self.is_active() && self.scope.matches(&location.file)
     }
 }
-

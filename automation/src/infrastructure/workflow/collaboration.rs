@@ -262,4 +262,3 @@ pub struct ApprovalRecord {
     /// Timestamp of decision
     pub timestamp: DateTime<Utc>,
 }
-

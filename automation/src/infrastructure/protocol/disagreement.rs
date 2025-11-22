@@ -295,4 +295,3 @@ impl DisagreementEscalator for DefaultDisagreementEscalator {
         )
     }
 }
-

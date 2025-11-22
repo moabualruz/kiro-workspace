@@ -28,12 +28,7 @@ fn test_violation_severity_ordering() {
 
 #[test]
 fn test_code_location_creation() {
-    let location = CodeLocation::new(
-        "src/main.rs".to_string(),
-        42,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location = CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string());
 
     assert_eq!(location.file, "src/main.rs");
     assert_eq!(location.line, 42);
@@ -111,12 +106,7 @@ fn test_validation_result_empty() {
 fn test_validation_result_add_critical_violation() {
     let mut result = ValidationResult::new();
 
-    let location = CodeLocation::new(
-        "src/main.rs".to_string(),
-        42,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location = CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string());
 
     let violation = StandardViolation::new(
         "naming".to_string(),
@@ -142,12 +132,7 @@ fn test_validation_result_add_critical_violation() {
 fn test_validation_result_add_multiple_violations() {
     let mut result = ValidationResult::new();
 
-    let location1 = CodeLocation::new(
-        "src/main.rs".to_string(),
-        42,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location1 = CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string());
 
     let violation1 = StandardViolation::new(
         "naming".to_string(),
@@ -218,7 +203,8 @@ fn test_enforcement_result_blocked() {
 #[test]
 fn test_enforcement_result_warned() {
     let suggestions = vec!["Consider fixing naming".to_string()];
-    let result = EnforcementResult::warned("Generation allowed with warnings".to_string(), suggestions);
+    let result =
+        EnforcementResult::warned("Generation allowed with warnings".to_string(), suggestions);
 
     assert!(result.allowed);
     assert_eq!(result.action, EnforcementAction::Warned);
@@ -260,12 +246,7 @@ fn test_audit_log_entry_creation() {
 
 #[test]
 fn test_audit_log_entry_with_violations() {
-    let location = CodeLocation::new(
-        "src/main.rs".to_string(),
-        42,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location = CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string());
 
     let violation1 = StandardViolation::new(
         "naming".to_string(),
@@ -359,11 +340,26 @@ fn test_audit_log_entry_with_event_type() {
 
 #[test]
 fn test_audit_event_type_display() {
-    assert_eq!(AuditEventType::StandardsEnforced.to_string(), "standards_enforced");
-    assert_eq!(AuditEventType::ViolationDetected.to_string(), "violation_detected");
-    assert_eq!(AuditEventType::GenerationBlocked.to_string(), "generation_blocked");
-    assert_eq!(AuditEventType::GenerationApproved.to_string(), "generation_approved");
-    assert_eq!(AuditEventType::StandardsUpdated.to_string(), "standards_updated");
+    assert_eq!(
+        AuditEventType::StandardsEnforced.to_string(),
+        "standards_enforced"
+    );
+    assert_eq!(
+        AuditEventType::ViolationDetected.to_string(),
+        "violation_detected"
+    );
+    assert_eq!(
+        AuditEventType::GenerationBlocked.to_string(),
+        "generation_blocked"
+    );
+    assert_eq!(
+        AuditEventType::GenerationApproved.to_string(),
+        "generation_approved"
+    );
+    assert_eq!(
+        AuditEventType::StandardsUpdated.to_string(),
+        "standards_updated"
+    );
 }
 
 #[test]
@@ -415,8 +411,7 @@ fn test_enforcement_config_can_auto_fix() {
 
 #[test]
 fn test_enforcement_config_auto_fix_disabled() {
-    let config = EnforcementConfig::new()
-        .add_auto_fix_standard("naming".to_string());
+    let config = EnforcementConfig::new().add_auto_fix_standard("naming".to_string());
 
     assert!(!config.can_auto_fix("naming"));
 }
@@ -430,12 +425,7 @@ fn test_enforcement_policy_display() {
 
 #[test]
 fn test_standard_violation_serialization() {
-    let location = CodeLocation::new(
-        "src/main.rs".to_string(),
-        42,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location = CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string());
 
     let violation = StandardViolation::new(
         "naming".to_string(),
@@ -454,19 +444,17 @@ fn test_standard_violation_serialization() {
 
     assert_eq!(violation.standard_id, deserialized.standard_id);
     assert_eq!(violation.severity, deserialized.severity);
-    assert_eq!(violation.remediation_suggestion, deserialized.remediation_suggestion);
+    assert_eq!(
+        violation.remediation_suggestion,
+        deserialized.remediation_suggestion
+    );
 }
 
 #[test]
 fn test_validation_result_serialization() {
     let mut result = ValidationResult::new();
 
-    let location = CodeLocation::new(
-        "src/main.rs".to_string(),
-        42,
-        10,
-        "let x = 5;".to_string(),
-    );
+    let location = CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string());
 
     let violation = StandardViolation::new(
         "naming".to_string(),
@@ -516,8 +504,7 @@ fn test_audit_log_entry_serialization() {
     .with_action(EnforcementAction::Blocked);
 
     let json = serde_json::to_string(&entry).expect("Failed to serialize");
-    let deserialized: AuditLogEntry =
-        serde_json::from_str(&json).expect("Failed to deserialize");
+    let deserialized: AuditLogEntry = serde_json::from_str(&json).expect("Failed to deserialize");
 
     assert_eq!(entry.standard_id, deserialized.standard_id);
     assert_eq!(entry.user_id, deserialized.user_id);

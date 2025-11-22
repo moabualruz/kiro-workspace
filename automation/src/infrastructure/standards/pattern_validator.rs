@@ -68,13 +68,9 @@ impl PatternValidator {
 
     /// Test a pattern against sample strings
     pub fn test_pattern(pattern: &str, test_strings: &[&str]) -> Result<Vec<bool>> {
-        let regex = Regex::new(pattern)
-            .map_err(|e| anyhow!("Invalid regex pattern: {}", e))?;
+        let regex = Regex::new(pattern).map_err(|e| anyhow!("Invalid regex pattern: {}", e))?;
 
-        Ok(test_strings
-            .iter()
-            .map(|s| regex.is_match(s))
-            .collect())
+        Ok(test_strings.iter().map(|s| regex.is_match(s)).collect())
     }
 
     /// Get helpful guidance for common regex errors
@@ -111,7 +107,11 @@ impl PatternValidator {
             ("PascalCase", "^[A-Z][a-zA-Z0-9]*$", "MyClassName"),
             ("camelCase", "^[a-z][a-zA-Z0-9]*$", "myFunctionName"),
             ("snake_case", "^[a-z_][a-z0-9_]*$", "my_variable_name"),
-            ("SCREAMING_SNAKE_CASE", "^[A-Z_][A-Z0-9_]*$", "MY_CONSTANT_NAME"),
+            (
+                "SCREAMING_SNAKE_CASE",
+                "^[A-Z_][A-Z0-9_]*$",
+                "MY_CONSTANT_NAME",
+            ),
             ("kebab-case", "^[a-z][a-z0-9-]*$", "my-component-name"),
             ("UPPERCASE", "^[A-Z]+$", "CONSTANT"),
             ("lowercase", "^[a-z]+$", "variable"),

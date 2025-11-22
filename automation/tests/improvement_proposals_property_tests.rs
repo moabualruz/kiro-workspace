@@ -7,11 +7,12 @@
 //! **Feature: m3-learning-system, Property 1: Proposal Completeness**
 //! **Validates: Requirements F3-2-2.1**
 
-use workspace_tools::learning::improvement_proposals::{
-    ApprovalDecision, ApprovalRecord, AuditEventType, AuditLogEntry, ImprovementProposal,
-    ProposalStatus, ResourceType, ProposalValidator, ApprovalRecordValidator, AuditLogValidator, PatternAnalyzer,
-};
 use uuid::Uuid;
+use workspace_tools::learning::improvement_proposals::{
+    ApprovalDecision, ApprovalRecord, ApprovalRecordValidator, AuditEventType, AuditLogEntry,
+    AuditLogValidator, ImprovementProposal, PatternAnalyzer, ProposalStatus, ProposalValidator,
+    ResourceType,
+};
 
 // ============================================================================
 // Property 1: Proposal Completeness
@@ -44,10 +45,22 @@ fn prop_proposal_completeness_high_confidence_iteration_1() {
 
     // Verify all required components are present
     assert!(!proposal.id.is_empty(), "Proposal ID must not be empty");
-    assert!(!proposal.description.is_empty(), "Description must not be empty");
-    assert!(!proposal.rationale.is_empty(), "Rationale must not be empty");
-    assert!(!proposal.affected_resource.is_empty(), "Affected resource must not be empty");
-    assert!(!proposal.expected_impact.is_empty(), "Expected impact must not be empty");
+    assert!(
+        !proposal.description.is_empty(),
+        "Description must not be empty"
+    );
+    assert!(
+        !proposal.rationale.is_empty(),
+        "Rationale must not be empty"
+    );
+    assert!(
+        !proposal.affected_resource.is_empty(),
+        "Affected resource must not be empty"
+    );
+    assert!(
+        !proposal.expected_impact.is_empty(),
+        "Expected impact must not be empty"
+    );
 
     // Verify proposal is complete
     assert!(proposal.is_complete(), "Proposal must be complete");
@@ -209,8 +222,14 @@ fn prop_approval_decision_recording_approved_iteration_1() {
     assert_eq!(record.proposal_id, proposal_id);
     assert_eq!(record.approver_id, approver_id);
     assert_eq!(record.decision, ApprovalDecision::Approved);
-    assert!(!record.timestamp.to_rfc3339().is_empty(), "Timestamp must be present");
-    assert!(record.rejection_reason.is_none(), "Rejection reason should be None for approval");
+    assert!(
+        !record.timestamp.to_rfc3339().is_empty(),
+        "Timestamp must be present"
+    );
+    assert!(
+        record.rejection_reason.is_none(),
+        "Rejection reason should be None for approval"
+    );
 
     // Verify validation passes
     assert!(
@@ -236,7 +255,10 @@ fn prop_approval_decision_recording_rejected_iteration_1() {
     assert_eq!(record.proposal_id, proposal_id);
     assert_eq!(record.approver_id, approver_id);
     assert_eq!(record.decision, ApprovalDecision::Rejected);
-    assert!(!record.timestamp.to_rfc3339().is_empty(), "Timestamp must be present");
+    assert!(
+        !record.timestamp.to_rfc3339().is_empty(),
+        "Timestamp must be present"
+    );
     assert_eq!(
         record.rejection_reason,
         Some(rejection_reason),
@@ -278,7 +300,9 @@ fn prop_approval_decision_recording_rejected_iteration_2() {
 
 #[test]
 fn prop_approval_decision_recording_via_workflow_approved_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ApprovalWorkflow, DefaultApprovalWorkflow};
+    use workspace_tools::learning::improvement_proposals::{
+        ApprovalWorkflow, DefaultApprovalWorkflow,
+    };
 
     let workflow = DefaultApprovalWorkflow::new();
 
@@ -307,8 +331,14 @@ fn prop_approval_decision_recording_via_workflow_approved_iteration_1() {
     assert_eq!(record.proposal_id, proposal_id);
     assert_eq!(record.approver_id, "admin-1");
     assert_eq!(record.decision, ApprovalDecision::Approved);
-    assert!(!record.timestamp.to_rfc3339().is_empty(), "Timestamp must be present");
-    assert!(record.rejection_reason.is_none(), "Rejection reason should be None for approval");
+    assert!(
+        !record.timestamp.to_rfc3339().is_empty(),
+        "Timestamp must be present"
+    );
+    assert!(
+        record.rejection_reason.is_none(),
+        "Rejection reason should be None for approval"
+    );
 
     // Verify validation passes
     assert!(ApprovalRecordValidator::validate_approval_record(&record).is_ok());
@@ -316,7 +346,9 @@ fn prop_approval_decision_recording_via_workflow_approved_iteration_1() {
 
 #[test]
 fn prop_approval_decision_recording_via_workflow_rejected_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ApprovalWorkflow, DefaultApprovalWorkflow};
+    use workspace_tools::learning::improvement_proposals::{
+        ApprovalWorkflow, DefaultApprovalWorkflow,
+    };
 
     let workflow = DefaultApprovalWorkflow::new();
 
@@ -340,13 +372,18 @@ fn prop_approval_decision_recording_via_workflow_rejected_iteration_1() {
 
     // Reject the proposal
     let rejection_reason = "Needs more evidence before applying";
-    let record = workflow.reject_proposal(&proposal_id, "admin-2", rejection_reason).unwrap();
+    let record = workflow
+        .reject_proposal(&proposal_id, "admin-2", rejection_reason)
+        .unwrap();
 
     // Verify all required fields are present
     assert_eq!(record.proposal_id, proposal_id);
     assert_eq!(record.approver_id, "admin-2");
     assert_eq!(record.decision, ApprovalDecision::Rejected);
-    assert!(!record.timestamp.to_rfc3339().is_empty(), "Timestamp must be present");
+    assert!(
+        !record.timestamp.to_rfc3339().is_empty(),
+        "Timestamp must be present"
+    );
     assert_eq!(
         record.rejection_reason,
         Some(rejection_reason.to_string()),
@@ -359,7 +396,9 @@ fn prop_approval_decision_recording_via_workflow_rejected_iteration_1() {
 
 #[test]
 fn prop_approval_decision_recording_via_workflow_approved_iteration_2() {
-    use workspace_tools::learning::improvement_proposals::{ApprovalWorkflow, DefaultApprovalWorkflow};
+    use workspace_tools::learning::improvement_proposals::{
+        ApprovalWorkflow, DefaultApprovalWorkflow,
+    };
 
     let workflow = DefaultApprovalWorkflow::new();
 
@@ -389,7 +428,9 @@ fn prop_approval_decision_recording_via_workflow_approved_iteration_2() {
 
 #[test]
 fn prop_approval_decision_recording_via_workflow_rejected_iteration_2() {
-    use workspace_tools::learning::improvement_proposals::{ApprovalWorkflow, DefaultApprovalWorkflow};
+    use workspace_tools::learning::improvement_proposals::{
+        ApprovalWorkflow, DefaultApprovalWorkflow,
+    };
 
     let workflow = DefaultApprovalWorkflow::new();
 
@@ -574,15 +615,28 @@ fn prop_proposal_generation_threshold_high_confidence_high_frequency_iteration_1
         "error-handling",
         "Missing error handling in generated code",
         0.85,
-        vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string(), "project-4".to_string(), "project-5".to_string()],
+        vec![
+            "project-1".to_string(),
+            "project-2".to_string(),
+            "project-3".to_string(),
+            "project-4".to_string(),
+            "project-5".to_string(),
+        ],
         "try-catch blocks",
     );
 
     let proposals = analyzer.analyze_patterns(vec![pattern]).unwrap();
 
     // Should generate proposal (confidence >= 0.8 and frequency >= 3)
-    assert_eq!(proposals.len(), 1, "Should generate proposal for high confidence and high frequency pattern");
-    assert!(proposals[0].is_complete(), "Generated proposal must be complete");
+    assert_eq!(
+        proposals.len(),
+        1,
+        "Should generate proposal for high confidence and high frequency pattern"
+    );
+    assert!(
+        proposals[0].is_complete(),
+        "Generated proposal must be complete"
+    );
 }
 
 #[test]
@@ -598,14 +652,23 @@ fn prop_proposal_generation_threshold_low_confidence_iteration_1() {
         "logging",
         "Inconsistent logging patterns",
         0.5, // Low confidence
-        vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string(), "project-4".to_string()],
+        vec![
+            "project-1".to_string(),
+            "project-2".to_string(),
+            "project-3".to_string(),
+            "project-4".to_string(),
+        ],
         "logger initialization",
     );
 
     let proposals = analyzer.analyze_patterns(vec![pattern]).unwrap();
 
     // Should NOT generate proposal (confidence < 0.8)
-    assert_eq!(proposals.len(), 0, "Should not generate proposal for low confidence pattern");
+    assert_eq!(
+        proposals.len(),
+        0,
+        "Should not generate proposal for low confidence pattern"
+    );
 }
 
 #[test]
@@ -620,7 +683,7 @@ fn prop_proposal_generation_threshold_low_frequency_iteration_1() {
         PatternType::Code,
         "validation",
         "Missing input validation",
-        0.9, // High confidence
+        0.9,                           // High confidence
         vec!["project-1".to_string()], // Only 1 project (< 3)
         "validation decorators",
     );
@@ -628,7 +691,11 @@ fn prop_proposal_generation_threshold_low_frequency_iteration_1() {
     let proposals = analyzer.analyze_patterns(vec![pattern]).unwrap();
 
     // Should NOT generate proposal (frequency < 3)
-    assert_eq!(proposals.len(), 0, "Should not generate proposal for low frequency pattern");
+    assert_eq!(
+        proposals.len(),
+        0,
+        "Should not generate proposal for low frequency pattern"
+    );
 }
 
 #[test]
@@ -644,14 +711,22 @@ fn prop_proposal_generation_threshold_boundary_confidence_iteration_1() {
         "boundary-test",
         "Boundary confidence test",
         0.8, // Exactly at threshold
-        vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()],
+        vec![
+            "project-1".to_string(),
+            "project-2".to_string(),
+            "project-3".to_string(),
+        ],
         "test example",
     );
 
     let proposals = analyzer.analyze_patterns(vec![pattern]).unwrap();
 
     // Should generate proposal (confidence >= 0.8 and frequency >= 3)
-    assert_eq!(proposals.len(), 1, "Should generate proposal at confidence boundary");
+    assert_eq!(
+        proposals.len(),
+        1,
+        "Should generate proposal at confidence boundary"
+    );
 }
 
 #[test]
@@ -667,14 +742,22 @@ fn prop_proposal_generation_threshold_boundary_frequency_iteration_1() {
         "frequency-boundary",
         "Frequency boundary test",
         0.85,
-        vec!["project-1".to_string(), "project-2".to_string(), "project-3".to_string()], // Exactly 3
+        vec![
+            "project-1".to_string(),
+            "project-2".to_string(),
+            "project-3".to_string(),
+        ], // Exactly 3
         "test example",
     );
 
     let proposals = analyzer.analyze_patterns(vec![pattern]).unwrap();
 
     // Should generate proposal (confidence >= 0.8 and frequency >= 3)
-    assert_eq!(proposals.len(), 1, "Should generate proposal at frequency boundary");
+    assert_eq!(
+        proposals.len(),
+        1,
+        "Should generate proposal at frequency boundary"
+    );
 }
 
 #[test]
@@ -691,7 +774,12 @@ fn prop_proposal_generation_threshold_mixed_patterns_iteration_1() {
             "pattern-1",
             "High confidence and frequency",
             0.85,
-            vec!["p1".to_string(), "p2".to_string(), "p3".to_string(), "p4".to_string()],
+            vec![
+                "p1".to_string(),
+                "p2".to_string(),
+                "p3".to_string(),
+                "p4".to_string(),
+            ],
             "example",
         ),
         // Should NOT generate proposal (low confidence)
@@ -709,7 +797,13 @@ fn prop_proposal_generation_threshold_mixed_patterns_iteration_1() {
             "pattern-3",
             "High confidence and frequency",
             0.90,
-            vec!["p1".to_string(), "p2".to_string(), "p3".to_string(), "p4".to_string(), "p5".to_string()],
+            vec![
+                "p1".to_string(),
+                "p2".to_string(),
+                "p3".to_string(),
+                "p4".to_string(),
+                "p5".to_string(),
+            ],
             "example",
         ),
         // Should NOT generate proposal (low frequency)
@@ -726,8 +820,15 @@ fn prop_proposal_generation_threshold_mixed_patterns_iteration_1() {
     let proposals = analyzer.analyze_patterns(patterns).unwrap();
 
     // Should generate exactly 2 proposals (pattern-1 and pattern-3)
-    assert_eq!(proposals.len(), 2, "Should generate proposals only for patterns meeting both thresholds");
-    assert!(proposals.iter().all(|p| p.is_complete()), "All generated proposals must be complete");
+    assert_eq!(
+        proposals.len(),
+        2,
+        "Should generate proposals only for patterns meeting both thresholds"
+    );
+    assert!(
+        proposals.iter().all(|p| p.is_complete()),
+        "All generated proposals must be complete"
+    );
 }
 
 // ============================================================================
@@ -747,7 +848,8 @@ fn prop_proposal_generation_threshold_mixed_patterns_iteration_1() {
 fn prop_proposal_completeness_via_generator_iteration_1() {
     use workspace_tools::learning::improvement_proposals::ProposalGenerator;
 
-    let generator = workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
+    let generator =
+        workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
 
     let proposal = generator
         .generate_proposal(
@@ -765,10 +867,22 @@ fn prop_proposal_completeness_via_generator_iteration_1() {
 
     // Verify all required components are present
     assert!(!proposal.id.is_empty(), "Proposal ID must not be empty");
-    assert!(!proposal.description.is_empty(), "Description must not be empty");
-    assert!(!proposal.rationale.is_empty(), "Rationale must not be empty");
-    assert!(!proposal.affected_resource.is_empty(), "Affected resource must not be empty");
-    assert!(!proposal.expected_impact.is_empty(), "Expected impact must not be empty");
+    assert!(
+        !proposal.description.is_empty(),
+        "Description must not be empty"
+    );
+    assert!(
+        !proposal.rationale.is_empty(),
+        "Rationale must not be empty"
+    );
+    assert!(
+        !proposal.affected_resource.is_empty(),
+        "Affected resource must not be empty"
+    );
+    assert!(
+        !proposal.expected_impact.is_empty(),
+        "Expected impact must not be empty"
+    );
 
     // Verify proposal is complete
     assert!(proposal.is_complete(), "Proposal must be complete");
@@ -784,7 +898,8 @@ fn prop_proposal_completeness_via_generator_iteration_1() {
 fn prop_proposal_completeness_via_generator_iteration_2() {
     use workspace_tools::learning::improvement_proposals::ProposalGenerator;
 
-    let generator = workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
+    let generator =
+        workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
 
     let proposal = generator
         .generate_proposal(
@@ -818,7 +933,8 @@ fn prop_proposal_completeness_via_generator_iteration_2() {
 fn prop_proposal_completeness_via_generator_iteration_3() {
     use workspace_tools::learning::improvement_proposals::ProposalGenerator;
 
-    let generator = workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
+    let generator =
+        workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
 
     let proposal = generator
         .generate_proposal(
@@ -852,7 +968,8 @@ fn prop_proposal_completeness_via_generator_iteration_3() {
 fn prop_proposal_completeness_via_generator_iteration_4() {
     use workspace_tools::learning::improvement_proposals::ProposalGenerator;
 
-    let generator = workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
+    let generator =
+        workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
 
     let proposal = generator
         .generate_proposal(
@@ -886,7 +1003,8 @@ fn prop_proposal_completeness_via_generator_iteration_4() {
 fn prop_proposal_completeness_via_generator_iteration_5() {
     use workspace_tools::learning::improvement_proposals::ProposalGenerator;
 
-    let generator = workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
+    let generator =
+        workspace_tools::learning::improvement_proposals::DefaultProposalGenerator::new();
 
     let proposal = generator
         .generate_proposal(
@@ -930,8 +1048,8 @@ fn prop_proposal_completeness_via_generator_iteration_5() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_approval_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
 
     let logger = DefaultAuditLogger::new();
 
@@ -953,8 +1071,8 @@ fn prop_audit_trail_immutability_via_logger_approval_iteration_1() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_rejection_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
 
     let logger = DefaultAuditLogger::new();
 
@@ -976,8 +1094,8 @@ fn prop_audit_trail_immutability_via_logger_rejection_iteration_1() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_application_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
 
     let logger = DefaultAuditLogger::new();
 
@@ -999,14 +1117,18 @@ fn prop_audit_trail_immutability_via_logger_application_iteration_1() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_multiple_entries_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
 
     let logger = DefaultAuditLogger::new();
 
     // Log multiple events for the same proposal
-    logger.log_approval("prop-4", "admin-1", Utc::now()).unwrap();
-    logger.log_application("prop-4", "boilerplates/rust-axum", Utc::now()).unwrap();
+    logger
+        .log_approval("prop-4", "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_application("prop-4", "boilerplates/rust-axum", Utc::now())
+        .unwrap();
 
     // Retrieve the audit trail
     let trail = logger.get_audit_trail("prop-4").unwrap();
@@ -1024,15 +1146,21 @@ fn prop_audit_trail_immutability_via_logger_multiple_entries_iteration_1() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_multiple_proposals_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
 
     let logger = DefaultAuditLogger::new();
 
     // Log events for multiple proposals
-    logger.log_approval("prop-5", "admin-1", Utc::now()).unwrap();
-    logger.log_rejection("prop-6", "admin-2", "Not ready", Utc::now()).unwrap();
-    logger.log_application("prop-7", "templates/api-endpoint.ts", Utc::now()).unwrap();
+    logger
+        .log_approval("prop-5", "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_rejection("prop-6", "admin-2", "Not ready", Utc::now())
+        .unwrap();
+    logger
+        .log_application("prop-7", "templates/api-endpoint.ts", Utc::now())
+        .unwrap();
 
     // Retrieve all audit logs
     let all_logs = logger.get_all_audit_logs(None, None).unwrap();
@@ -1050,15 +1178,23 @@ fn prop_audit_trail_immutability_via_logger_multiple_proposals_iteration_1() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_filtering_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger, AuditEventType};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{
+        AuditEventType, AuditLogger, DefaultAuditLogger,
+    };
 
     let logger = DefaultAuditLogger::new();
 
     // Log different types of events
-    logger.log_approval("prop-8", "admin-1", Utc::now()).unwrap();
-    logger.log_rejection("prop-9", "admin-2", "Not ready", Utc::now()).unwrap();
-    logger.log_approval("prop-10", "admin-3", Utc::now()).unwrap();
+    logger
+        .log_approval("prop-8", "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_rejection("prop-9", "admin-2", "Not ready", Utc::now())
+        .unwrap();
+    logger
+        .log_approval("prop-10", "admin-3", Utc::now())
+        .unwrap();
 
     // Filter by event type
     let approvals = logger
@@ -1079,20 +1215,24 @@ fn prop_audit_trail_immutability_via_logger_filtering_iteration_1() {
 
 #[test]
 fn prop_audit_trail_immutability_via_logger_actor_filtering_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
     use chrono::Utc;
+    use workspace_tools::learning::improvement_proposals::{AuditLogger, DefaultAuditLogger};
 
     let logger = DefaultAuditLogger::new();
 
     // Log events from different actors
-    logger.log_approval("prop-11", "admin-1", Utc::now()).unwrap();
-    logger.log_rejection("prop-12", "admin-2", "Not ready", Utc::now()).unwrap();
-    logger.log_approval("prop-13", "admin-1", Utc::now()).unwrap();
+    logger
+        .log_approval("prop-11", "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_rejection("prop-12", "admin-2", "Not ready", Utc::now())
+        .unwrap();
+    logger
+        .log_approval("prop-13", "admin-1", Utc::now())
+        .unwrap();
 
     // Filter by actor ID
-    let admin1_logs = logger
-        .get_all_audit_logs(None, Some("admin-1"))
-        .unwrap();
+    let admin1_logs = logger.get_all_audit_logs(None, Some("admin-1")).unwrap();
     assert_eq!(admin1_logs.len(), 2, "Should have two entries from admin-1");
 
     // Verify all filtered entries are immutable
@@ -1121,7 +1261,9 @@ fn prop_audit_trail_immutability_via_logger_actor_filtering_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_valid_rust_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1133,13 +1275,18 @@ fn prop_improvement_application_validation_valid_rust_syntax_iteration_1() {
         .unwrap();
 
     // Should succeed
-    assert!(result.success, "Valid changes should be applied successfully");
+    assert!(
+        result.success,
+        "Valid changes should be applied successfully"
+    );
     assert_eq!(result.changes_applied, 1);
 }
 
 #[test]
 fn prop_improvement_application_validation_invalid_rust_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1157,7 +1304,9 @@ fn prop_improvement_application_validation_invalid_rust_syntax_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_valid_json_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1174,7 +1323,9 @@ fn prop_improvement_application_validation_valid_json_syntax_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_invalid_json_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1192,7 +1343,9 @@ fn prop_improvement_application_validation_invalid_json_syntax_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_valid_typescript_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1204,12 +1357,17 @@ fn prop_improvement_application_validation_valid_typescript_syntax_iteration_1()
         .unwrap();
 
     // Should succeed
-    assert!(result.success, "Valid TypeScript should be applied successfully");
+    assert!(
+        result.success,
+        "Valid TypeScript should be applied successfully"
+    );
 }
 
 #[test]
 fn prop_improvement_application_validation_invalid_typescript_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1227,7 +1385,9 @@ fn prop_improvement_application_validation_invalid_typescript_syntax_iteration_1
 
 #[test]
 fn prop_improvement_application_validation_valid_python_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1239,12 +1399,17 @@ fn prop_improvement_application_validation_valid_python_syntax_iteration_1() {
         .unwrap();
 
     // Should succeed
-    assert!(result.success, "Valid Python should be applied successfully");
+    assert!(
+        result.success,
+        "Valid Python should be applied successfully"
+    );
 }
 
 #[test]
 fn prop_improvement_application_validation_invalid_python_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1262,24 +1427,32 @@ fn prop_improvement_application_validation_invalid_python_syntax_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_template_schema_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
     // Valid template with template markers
-    let valid_template = "export const {{ComponentName}} = () => { return <div>{{content}}</div>; };";
+    let valid_template =
+        "export const {{ComponentName}} = () => { return <div>{{content}}</div>; };";
 
     let result = applicator
         .apply_improvement("prop-9", "templates/component.template.ts", valid_template)
         .unwrap();
 
     // Should succeed
-    assert!(result.success, "Valid template should be applied successfully");
+    assert!(
+        result.success,
+        "Valid template should be applied successfully"
+    );
 }
 
 #[test]
 fn prop_improvement_application_validation_rollback_on_failure_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1312,7 +1485,9 @@ fn prop_improvement_application_validation_rollback_on_failure_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_multiple_validations_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1337,14 +1512,22 @@ fn prop_improvement_application_validation_multiple_validations_iteration_1() {
     assert!(result3.success, "Third improvement should succeed");
 
     // Verify all were applied
-    assert!(applicator.verify_application("prop-12", "boilerplates/rust-axum").unwrap());
-    assert!(applicator.verify_application("prop-13", "templates/config.json").unwrap());
-    assert!(applicator.verify_application("prop-14", "templates/component.ts").unwrap());
+    assert!(applicator
+        .verify_application("prop-12", "boilerplates/rust-axum")
+        .unwrap());
+    assert!(applicator
+        .verify_application("prop-13", "templates/config.json")
+        .unwrap());
+    assert!(applicator
+        .verify_application("prop-14", "templates/component.ts")
+        .unwrap());
 }
 
 #[test]
 fn prop_improvement_application_validation_empty_changes_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1357,7 +1540,9 @@ fn prop_improvement_application_validation_empty_changes_iteration_1() {
 
 #[test]
 fn prop_improvement_application_validation_whitespace_only_changes_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1365,12 +1550,17 @@ fn prop_improvement_application_validation_whitespace_only_changes_iteration_1()
     let result = applicator.apply_improvement("prop-16", "boilerplates/rust-axum", "   \n\t  ");
 
     // Should fail (empty after trimming)
-    assert!(result.is_err(), "Whitespace-only changes should be rejected");
+    assert!(
+        result.is_err(),
+        "Whitespace-only changes should be rejected"
+    );
 }
 
 #[test]
 fn prop_improvement_application_validation_complex_rust_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1399,12 +1589,17 @@ fn prop_improvement_application_validation_complex_rust_syntax_iteration_1() {
         .unwrap();
 
     // Should succeed
-    assert!(result.success, "Complex valid Rust should be applied successfully");
+    assert!(
+        result.success,
+        "Complex valid Rust should be applied successfully"
+    );
 }
 
 #[test]
 fn prop_improvement_application_validation_complex_invalid_rust_syntax_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{ImprovementApplicator, DefaultImprovementApplicator};
+    use workspace_tools::learning::improvement_proposals::{
+        DefaultImprovementApplicator, ImprovementApplicator,
+    };
 
     let applicator = DefaultImprovementApplicator::new();
 
@@ -1425,17 +1620,19 @@ fn prop_improvement_application_validation_complex_invalid_rust_syntax_iteration
                     _ => Response::not_found(),
                 }
             }
-        "#;  // Missing closing brace for impl block
+        "#; // Missing closing brace for impl block
 
     let result = applicator
         .apply_improvement("prop-18", "boilerplates/rust-axum", invalid_changes)
         .unwrap();
 
     // Should fail validation
-    assert!(!result.success, "Complex invalid Rust should not be applied");
+    assert!(
+        !result.success,
+        "Complex invalid Rust should not be applied"
+    );
     assert!(result.error.is_some(), "Should have error message");
 }
-
 
 // ============================================================================
 // Property 5: Proposal Status Consistency
@@ -1456,7 +1653,7 @@ fn prop_improvement_application_validation_complex_invalid_rust_syntax_iteration
 
 #[test]
 fn prop_proposal_status_consistency_pending_to_approved_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1479,7 +1676,10 @@ fn prop_proposal_status_consistency_pending_to_approved_iteration_1() {
 
     // Transition from Pending to Approved
     let result = manager.transition_status(&proposal_id, ProposalStatus::Approved);
-    assert!(result.is_ok(), "Pending → Approved transition must be valid");
+    assert!(
+        result.is_ok(),
+        "Pending → Approved transition must be valid"
+    );
 
     // Verify status changed
     let status = manager.get_status(&proposal_id).unwrap();
@@ -1487,12 +1687,15 @@ fn prop_proposal_status_consistency_pending_to_approved_iteration_1() {
 
     // Verify transition is recorded in history
     let history = manager.get_status_history(&proposal_id).unwrap();
-    assert!(history.len() >= 2, "History should contain at least creation and transition");
+    assert!(
+        history.len() >= 2,
+        "History should contain at least creation and transition"
+    );
 }
 
 #[test]
 fn prop_proposal_status_consistency_pending_to_rejected_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1515,7 +1718,10 @@ fn prop_proposal_status_consistency_pending_to_rejected_iteration_1() {
 
     // Transition from Pending to Rejected
     let result = manager.transition_status(&proposal_id, ProposalStatus::Rejected);
-    assert!(result.is_ok(), "Pending → Rejected transition must be valid");
+    assert!(
+        result.is_ok(),
+        "Pending → Rejected transition must be valid"
+    );
 
     // Verify status changed
     let status = manager.get_status(&proposal_id).unwrap();
@@ -1524,7 +1730,7 @@ fn prop_proposal_status_consistency_pending_to_rejected_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_approved_to_applied_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1552,7 +1758,10 @@ fn prop_proposal_status_consistency_approved_to_applied_iteration_1() {
 
     // Transition from Approved to Applied
     let result = manager.transition_status(&proposal_id, ProposalStatus::Applied);
-    assert!(result.is_ok(), "Approved → Applied transition must be valid");
+    assert!(
+        result.is_ok(),
+        "Approved → Applied transition must be valid"
+    );
 
     // Verify status changed
     let status = manager.get_status(&proposal_id).unwrap();
@@ -1561,7 +1770,7 @@ fn prop_proposal_status_consistency_approved_to_applied_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_approved_to_failed_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1598,7 +1807,7 @@ fn prop_proposal_status_consistency_approved_to_failed_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_invalid_pending_to_applied_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1621,7 +1830,10 @@ fn prop_proposal_status_consistency_invalid_pending_to_applied_iteration_1() {
 
     // Try to transition directly from Pending to Applied (invalid)
     let result = manager.transition_status(&proposal_id, ProposalStatus::Applied);
-    assert!(result.is_err(), "Pending → Applied transition must be invalid");
+    assert!(
+        result.is_err(),
+        "Pending → Applied transition must be invalid"
+    );
 
     // Verify status did not change
     let status = manager.get_status(&proposal_id).unwrap();
@@ -1630,7 +1842,7 @@ fn prop_proposal_status_consistency_invalid_pending_to_applied_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_invalid_rejected_to_approved_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1658,7 +1870,10 @@ fn prop_proposal_status_consistency_invalid_rejected_to_approved_iteration_1() {
 
     // Try to transition from Rejected to Approved (invalid)
     let result = manager.transition_status(&proposal_id, ProposalStatus::Approved);
-    assert!(result.is_err(), "Rejected → Approved transition must be invalid");
+    assert!(
+        result.is_err(),
+        "Rejected → Approved transition must be invalid"
+    );
 
     // Verify status did not change
     let status = manager.get_status(&proposal_id).unwrap();
@@ -1667,7 +1882,7 @@ fn prop_proposal_status_consistency_invalid_rejected_to_approved_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_invalid_applied_to_pending_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1698,7 +1913,10 @@ fn prop_proposal_status_consistency_invalid_applied_to_pending_iteration_1() {
 
     // Try to transition from Applied back to Pending (invalid)
     let result = manager.transition_status(&proposal_id, ProposalStatus::Pending);
-    assert!(result.is_err(), "Applied → Pending transition must be invalid");
+    assert!(
+        result.is_err(),
+        "Applied → Pending transition must be invalid"
+    );
 
     // Verify status did not change
     let status = manager.get_status(&proposal_id).unwrap();
@@ -1707,7 +1925,7 @@ fn prop_proposal_status_consistency_invalid_applied_to_pending_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_is_valid_transition_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1747,7 +1965,7 @@ fn prop_proposal_status_consistency_is_valid_transition_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_full_workflow_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1794,12 +2012,15 @@ fn prop_proposal_status_consistency_full_workflow_iteration_1() {
 
     // Verify complete history
     let history = manager.get_status_history(&proposal_id).unwrap();
-    assert!(history.len() >= 3, "History should contain creation, approval, and application");
+    assert!(
+        history.len() >= 3,
+        "History should contain creation, approval, and application"
+    );
 }
 
 #[test]
 fn prop_proposal_status_consistency_multiple_proposals_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1866,7 +2087,7 @@ fn prop_proposal_status_consistency_multiple_proposals_iteration_1() {
 
 #[test]
 fn prop_proposal_status_consistency_same_status_transition_iteration_1() {
-    use workspace_tools::learning::improvement_proposals::{StatusManager, DefaultStatusManager};
+    use workspace_tools::learning::improvement_proposals::{DefaultStatusManager, StatusManager};
 
     let manager = DefaultStatusManager::new();
 
@@ -1889,7 +2110,10 @@ fn prop_proposal_status_consistency_same_status_transition_iteration_1() {
 
     // Transition to same status (should be allowed as no-op)
     let result = manager.transition_status(&proposal_id, ProposalStatus::Pending);
-    assert!(result.is_ok(), "Transitioning to same status should be allowed");
+    assert!(
+        result.is_ok(),
+        "Transitioning to same status should be allowed"
+    );
 
     // Verify status unchanged
     assert_eq!(

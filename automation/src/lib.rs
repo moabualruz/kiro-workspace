@@ -25,6 +25,16 @@ pub mod infrastructure;
 /// Shared utilities
 pub mod utils;
 
+// Re-export infrastructure modules for easier access in tests
+pub use infrastructure::generation;
+pub use infrastructure::governance;
+pub use infrastructure::learning;
+pub use infrastructure::llm_integration;
+pub use infrastructure::protocol;
+pub use infrastructure::standards;
+pub use infrastructure::testing;
+pub use infrastructure::workflow;
+
 // Re-export commonly used types
 #[allow(ambiguous_glob_reexports)]
 pub mod prelude {

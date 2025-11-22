@@ -1,7 +1,7 @@
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     AuditLogQuery, ExceptionAuditEventType, ExceptionAuditor, InMemoryExceptionAuditor,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
 
 #[tokio::test]
 async fn test_log_exception_applied_creates_entry() {
@@ -15,7 +15,10 @@ async fn test_log_exception_applied_creates_entry() {
 
     let logs = auditor.get_all_logs().await;
     assert_eq!(logs.len(), 1);
-    assert_eq!(logs[0].event_type, ExceptionAuditEventType::ExceptionApplied);
+    assert_eq!(
+        logs[0].event_type,
+        ExceptionAuditEventType::ExceptionApplied
+    );
     assert_eq!(logs[0].exception_id, Some("exc-1".to_string()));
     assert_eq!(logs[0].actor_id, "dev-1");
     assert_eq!(logs[0].workspace_id, "ws-1");
@@ -84,7 +87,10 @@ async fn test_log_exception_expired_creates_entry() {
 
     let logs = auditor.get_all_logs().await;
     assert_eq!(logs.len(), 1);
-    assert_eq!(logs[0].event_type, ExceptionAuditEventType::ExceptionExpired);
+    assert_eq!(
+        logs[0].event_type,
+        ExceptionAuditEventType::ExceptionExpired
+    );
     assert_eq!(logs[0].exception_id, Some("exc-1".to_string()));
     assert_eq!(logs[0].actor_id, "system");
 }
@@ -103,12 +109,14 @@ async fn test_query_audit_log_by_event_type() {
         .await
         .unwrap();
 
-    let query = AuditLogQuery::new()
-        .with_event_type(ExceptionAuditEventType::RequestCreated);
+    let query = AuditLogQuery::new().with_event_type(ExceptionAuditEventType::RequestCreated);
     let results = auditor.query_audit_log(query).await.unwrap();
 
     assert_eq!(results.len(), 1);
-    assert_eq!(results[0].event_type, ExceptionAuditEventType::RequestCreated);
+    assert_eq!(
+        results[0].event_type,
+        ExceptionAuditEventType::RequestCreated
+    );
 }
 
 #[tokio::test]
@@ -216,7 +224,10 @@ async fn test_query_audit_log_with_multiple_filters() {
     let results = auditor.query_audit_log(query).await.unwrap();
 
     assert_eq!(results.len(), 1);
-    assert_eq!(results[0].event_type, ExceptionAuditEventType::RequestCreated);
+    assert_eq!(
+        results[0].event_type,
+        ExceptionAuditEventType::RequestCreated
+    );
     assert_eq!(results[0].actor_id, "dev-1");
     assert_eq!(results[0].workspace_id, "ws-1");
 }
@@ -281,7 +292,14 @@ async fn test_multiple_audit_entries_are_stored() {
         .unwrap();
 
     auditor
-        .log_exception_applied("exc-1", "dev-1", "ws-1", "std-1", &CodeLocation::new("src/main.rs".to_string(), 10, 5, "context".to_string()), "corr-1")
+        .log_exception_applied(
+            "exc-1",
+            "dev-1",
+            "ws-1",
+            "std-1",
+            &CodeLocation::new("src/main.rs".to_string(), 10, 5, "context".to_string()),
+            "corr-1",
+        )
         .await
         .unwrap();
 

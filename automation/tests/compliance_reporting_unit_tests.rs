@@ -6,9 +6,9 @@
 //! **Feature: standards-compliance-reporting**
 
 use workspace_tools::governance::compliance_reporting::*;
-use workspace_tools::governance::report_generator::*;
-use workspace_tools::governance::report_filter::*;
 use workspace_tools::governance::remediation_tracker::*;
+use workspace_tools::governance::report_filter::*;
+use workspace_tools::governance::report_generator::*;
 use workspace_tools::governance::report_metadata::*;
 
 // ============================================================================
@@ -209,10 +209,7 @@ fn test_report_filter_validate_filters_valid() {
     let filters = ReportFilters {
         projects: None,
         standards: None,
-        date_range: Some(DateRange::new(
-            now - chrono::Duration::days(7),
-            now,
-        )),
+        date_range: Some(DateRange::new(now - chrono::Duration::days(7), now)),
     };
 
     assert!(ReportFilter::validate_filters(&filters).is_ok());
@@ -511,8 +508,7 @@ fn test_report_metadata_manager_prepare() {
 #[test]
 fn test_report_metadata_manager_verify() {
     let report = ComplianceReport::new("report-001".to_string(), "admin".to_string());
-    let metadata = ReportMetadataManager::prepare_metadata(&report, "1.0.0".to_string())
-        .unwrap();
+    let metadata = ReportMetadataManager::prepare_metadata(&report, "1.0.0".to_string()).unwrap();
 
     let result = ReportMetadataManager::verify_metadata(&metadata);
     assert!(result.is_ok());
@@ -522,8 +518,7 @@ fn test_report_metadata_manager_verify() {
 #[test]
 fn test_report_metadata_manager_get_summary() {
     let report = ComplianceReport::new("report-001".to_string(), "admin".to_string());
-    let metadata = ReportMetadataManager::prepare_metadata(&report, "1.0.0".to_string())
-        .unwrap();
+    let metadata = ReportMetadataManager::prepare_metadata(&report, "1.0.0".to_string()).unwrap();
 
     let summary = ReportMetadataManager::get_summary(&metadata);
 

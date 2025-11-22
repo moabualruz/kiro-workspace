@@ -7,9 +7,7 @@
 
 #[cfg(test)]
 mod cli_e2e_shell_completion_tests {
-    use workspace_tools::cli::{
-        CliIntegration, CompletionGenerator, Shell, CommandRegistry,
-    };
+    use workspace_tools::cli::{CliIntegration, CommandRegistry, CompletionGenerator, Shell};
 
     // ============================================================================
     // Test 11.4.1: User enables shell completion
@@ -36,8 +34,14 @@ mod cli_e2e_shell_completion_tests {
         // Step 2: Verify script is valid bash
         assert!(!bash_script.is_empty(), "Bash script should not be empty");
         assert!(bash_script.contains("#!/bin/bash"), "Should be bash script");
-        assert!(bash_script.contains("_wst_completion"), "Should have completion function");
-        assert!(bash_script.contains("complete"), "Should have complete command");
+        assert!(
+            bash_script.contains("_wst_completion"),
+            "Should have completion function"
+        );
+        assert!(
+            bash_script.contains("complete"),
+            "Should have complete command"
+        );
 
         // Step 3: Get installation instructions
         let instructions = integration
@@ -46,7 +50,10 @@ mod cli_e2e_shell_completion_tests {
 
         assert!(!instructions.is_empty(), "Instructions should not be empty");
         assert!(instructions.contains("Bash"), "Should mention Bash");
-        assert!(instructions.contains("~/.bashrc"), "Should mention bashrc file");
+        assert!(
+            instructions.contains("~/.bashrc"),
+            "Should mention bashrc file"
+        );
         assert!(
             instructions.contains("source") || instructions.contains("eval"),
             "Should explain how to source the script"
@@ -73,7 +80,10 @@ mod cli_e2e_shell_completion_tests {
 
         // Step 2: Verify script is valid zsh
         assert!(!zsh_script.is_empty(), "Zsh script should not be empty");
-        assert!(zsh_script.contains("#compdef"), "Should have compdef directive");
+        assert!(
+            zsh_script.contains("#compdef"),
+            "Should have compdef directive"
+        );
         assert!(zsh_script.contains("wst"), "Should reference wst command");
 
         // Step 3: Get installation instructions
@@ -109,7 +119,10 @@ mod cli_e2e_shell_completion_tests {
 
         // Step 2: Verify script is valid fish
         assert!(!fish_script.is_empty(), "Fish script should not be empty");
-        assert!(fish_script.contains("complete -c wst"), "Should have complete command");
+        assert!(
+            fish_script.contains("complete -c wst"),
+            "Should have complete command"
+        );
         assert!(fish_script.contains("wst"), "Should reference wst command");
 
         // Step 3: Get installation instructions
@@ -150,7 +163,10 @@ mod cli_e2e_shell_completion_tests {
             .filter(|cmd| cmd.name.starts_with("pro"))
             .collect();
 
-        assert!(!matching.is_empty(), "Should find commands starting with 'pro'");
+        assert!(
+            !matching.is_empty(),
+            "Should find commands starting with 'pro'"
+        );
 
         // Verify all matches are project commands
         for cmd in &matching {
@@ -163,7 +179,10 @@ mod cli_e2e_shell_completion_tests {
             .filter(|cmd| cmd.name.starts_with("ent"))
             .collect();
 
-        assert!(!matching.is_empty(), "Should find commands starting with 'ent'");
+        assert!(
+            !matching.is_empty(),
+            "Should find commands starting with 'ent'"
+        );
 
         // Test case 3: Complete "gen" to "generate" commands
         let matching: Vec<_> = all_commands
@@ -171,7 +190,10 @@ mod cli_e2e_shell_completion_tests {
             .filter(|cmd| cmd.name.starts_with("gen"))
             .collect();
 
-        assert!(!matching.is_empty(), "Should find commands starting with 'gen'");
+        assert!(
+            !matching.is_empty(),
+            "Should find commands starting with 'gen'"
+        );
     }
 
     /// Test that completion includes all command names
@@ -224,9 +246,9 @@ mod cli_e2e_shell_completion_tests {
 
         // Test various partial matches
         let test_cases = vec![
-            ("p", "project"), // Should match project commands
-            ("e", "entity"),  // Should match entity commands
-            ("g", "generate"), // Should match generate commands
+            ("p", "project"),   // Should match project commands
+            ("e", "entity"),    // Should match entity commands
+            ("g", "generate"),  // Should match generate commands
             ("w", "workspace"), // Should match workspace commands
         ];
 
@@ -237,7 +259,11 @@ mod cli_e2e_shell_completion_tests {
                 .filter(|cmd| cmd.name.starts_with(prefix))
                 .collect();
 
-            assert!(!matching.is_empty(), "Should find commands starting with '{}'", prefix);
+            assert!(
+                !matching.is_empty(),
+                "Should find commands starting with '{}'",
+                prefix
+            );
 
             // Verify at least one match contains expected word
             assert!(
@@ -307,7 +333,9 @@ mod cli_e2e_shell_completion_tests {
         if let Some(cmd) = registry.get("project create") {
             // Find options with allowed values
             for opt in &cmd.options {
-                if let workspace_tools::cli::registry::OptionValueType::Choice(ref allowed) = opt.value_type {
+                if let workspace_tools::cli::registry::OptionValueType::Choice(ref allowed) =
+                    opt.value_type
+                {
                     // Verify allowed values are present
                     assert!(!allowed.is_empty(), "Should have allowed values");
 
@@ -376,22 +404,37 @@ mod cli_e2e_shell_completion_tests {
         let bash_script = integration
             .completion_generator()
             .generate_script(Shell::Bash);
-        assert!(bash_script.contains("#!/bin/bash"), "Bash script should have shebang");
-        assert!(bash_script.contains("_wst_completion"), "Should have completion function");
-        assert!(bash_script.contains("complete"), "Should have complete command");
+        assert!(
+            bash_script.contains("#!/bin/bash"),
+            "Bash script should have shebang"
+        );
+        assert!(
+            bash_script.contains("_wst_completion"),
+            "Should have completion function"
+        );
+        assert!(
+            bash_script.contains("complete"),
+            "Should have complete command"
+        );
 
         // Test zsh script validity
         let zsh_script = integration
             .completion_generator()
             .generate_script(Shell::Zsh);
-        assert!(zsh_script.contains("#compdef"), "Zsh script should have compdef");
+        assert!(
+            zsh_script.contains("#compdef"),
+            "Zsh script should have compdef"
+        );
         assert!(zsh_script.contains("wst"), "Should reference wst command");
 
         // Test fish script validity
         let fish_script = integration
             .completion_generator()
             .generate_script(Shell::Fish);
-        assert!(fish_script.contains("complete -c wst"), "Fish script should have complete");
+        assert!(
+            fish_script.contains("complete -c wst"),
+            "Fish script should have complete"
+        );
         assert!(fish_script.contains("wst"), "Should reference wst command");
     }
 
@@ -449,9 +492,15 @@ mod cli_e2e_shell_completion_tests {
             .completion_generator()
             .get_installation_instructions(Shell::Bash);
 
-        assert!(!bash_instructions.is_empty(), "Instructions should not be empty");
+        assert!(
+            !bash_instructions.is_empty(),
+            "Instructions should not be empty"
+        );
         assert!(bash_instructions.contains("Bash"), "Should mention Bash");
-        assert!(bash_instructions.contains("~/.bashrc"), "Should mention bashrc");
+        assert!(
+            bash_instructions.contains("~/.bashrc"),
+            "Should mention bashrc"
+        );
         assert!(
             bash_instructions.contains("source") || bash_instructions.contains("eval"),
             "Should explain how to source"
@@ -462,7 +511,10 @@ mod cli_e2e_shell_completion_tests {
             .completion_generator()
             .get_installation_instructions(Shell::Zsh);
 
-        assert!(!zsh_instructions.is_empty(), "Instructions should not be empty");
+        assert!(
+            !zsh_instructions.is_empty(),
+            "Instructions should not be empty"
+        );
         assert!(zsh_instructions.contains("Zsh"), "Should mention Zsh");
         assert!(
             zsh_instructions.contains("~/.zsh") || zsh_instructions.contains("~/.zshrc"),
@@ -474,7 +526,10 @@ mod cli_e2e_shell_completion_tests {
             .completion_generator()
             .get_installation_instructions(Shell::Fish);
 
-        assert!(!fish_instructions.is_empty(), "Instructions should not be empty");
+        assert!(
+            !fish_instructions.is_empty(),
+            "Instructions should not be empty"
+        );
         assert!(fish_instructions.contains("Fish"), "Should mention Fish");
         assert!(
             fish_instructions.contains("~/.config/fish"),
@@ -584,7 +639,11 @@ mod cli_e2e_shell_completion_tests {
         for (shell, shell_name) in shells {
             // Generate script
             let script = integration.completion_generator().generate_script(shell);
-            assert!(!script.is_empty(), "Script for {} should not be empty", shell_name);
+            assert!(
+                !script.is_empty(),
+                "Script for {} should not be empty",
+                shell_name
+            );
 
             // Get instructions
             let instructions = integration

@@ -168,28 +168,30 @@ impl IPBoundaryEnforcer {
         target_type: ProjectType,
     ) -> LearningResult<()> {
         // Check cross-project sharing
-        if self.rules.prevent_cross_project_sharing && source_project != target_project
-            && !self.has_permission(target_project, source_project) {
-                let violation = IPBoundaryViolation::new(
-                    IPBoundaryViolationType::CrossProjectContamination,
-                    source_project,
-                    format!(
-                        "Cross-project learning from {} to {} without permission",
-                        source_project, target_project
-                    ),
-                    0.7,
-                )
-                .with_target_project(target_project);
-
-                if self.rules.audit_boundary_decisions {
-                    self.violations.push(violation.clone());
-                }
-
-                return Err(LearningError::BoundaryViolation(format!(
-                    "Cross-project learning not permitted: {} -> {}",
+        if self.rules.prevent_cross_project_sharing
+            && source_project != target_project
+            && !self.has_permission(target_project, source_project)
+        {
+            let violation = IPBoundaryViolation::new(
+                IPBoundaryViolationType::CrossProjectContamination,
+                source_project,
+                format!(
+                    "Cross-project learning from {} to {} without permission",
                     source_project, target_project
-                )));
+                ),
+                0.7,
+            )
+            .with_target_project(target_project);
+
+            if self.rules.audit_boundary_decisions {
+                self.violations.push(violation.clone());
             }
+
+            return Err(LearningError::BoundaryViolation(format!(
+                "Cross-project learning not permitted: {} -> {}",
+                source_project, target_project
+            )));
+        }
 
         // Check cross-type contamination
         if self.rules.prevent_cross_type_contamination && source_type != target_type {
@@ -215,28 +217,30 @@ impl IPBoundaryEnforcer {
         }
 
         // Check proprietary learning permission
-        if self.rules.require_permission_for_proprietary && source_type == ProjectType::Commercial
-            && !self.has_permission(target_project, source_project) {
-                let violation = IPBoundaryViolation::new(
-                    IPBoundaryViolationType::UnauthorizedProprietaryLearning,
-                    source_project,
-                    format!(
-                        "Learning from proprietary project {} without explicit permission",
-                        source_project
-                    ),
-                    0.9,
-                )
-                .with_target_project(target_project);
-
-                if self.rules.audit_boundary_decisions {
-                    self.violations.push(violation);
-                }
-
-                return Err(LearningError::BoundaryViolation(format!(
-                    "Proprietary learning not permitted: {}",
+        if self.rules.require_permission_for_proprietary
+            && source_type == ProjectType::Commercial
+            && !self.has_permission(target_project, source_project)
+        {
+            let violation = IPBoundaryViolation::new(
+                IPBoundaryViolationType::UnauthorizedProprietaryLearning,
+                source_project,
+                format!(
+                    "Learning from proprietary project {} without explicit permission",
                     source_project
-                )));
+                ),
+                0.9,
+            )
+            .with_target_project(target_project);
+
+            if self.rules.audit_boundary_decisions {
+                self.violations.push(violation);
             }
+
+            return Err(LearningError::BoundaryViolation(format!(
+                "Proprietary learning not permitted: {}",
+                source_project
+            )));
+        }
 
         Ok(())
     }

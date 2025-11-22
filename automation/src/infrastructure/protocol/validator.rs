@@ -8,7 +8,9 @@
 
 use crate::infrastructure::protocol::error::{ProtocolError, ProtocolResult};
 use crate::infrastructure::protocol::schemas::SchemaRegistry;
-use crate::infrastructure::protocol::types::{AIMessageType, AutomationMessageType, Message, WorkflowPhase};
+use crate::infrastructure::protocol::types::{
+    AIMessageType, AutomationMessageType, Message, WorkflowPhase,
+};
 
 /// Trait for message validation
 pub trait MessageValidator {
@@ -141,9 +143,8 @@ impl JsonSchemaValidator {
         message_type: &str,
     ) -> ProtocolResult<()> {
         // Parse phase
-        let phase_enum = WorkflowPhase::from_str(phase).ok_or_else(|| {
-            ProtocolError::ValidationError(format!("Invalid phase: {}", phase))
-        })?;
+        let phase_enum = WorkflowPhase::from_str(phase)
+            .ok_or_else(|| ProtocolError::ValidationError(format!("Invalid phase: {}", phase)))?;
 
         // Check if it's an AI message type
         if let Some(ai_type) = AIMessageType::from_str(message_type) {
@@ -230,4 +231,3 @@ impl MessageValidator for JsonSchemaValidator {
         self.registry.get(message_type)
     }
 }
-

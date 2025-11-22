@@ -168,4 +168,3 @@ impl ContextApplier for DefaultContextApplier {
         Ok(())
     }
 }
-

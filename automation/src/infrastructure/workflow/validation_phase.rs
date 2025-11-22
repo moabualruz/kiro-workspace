@@ -640,4 +640,3 @@ impl ValidationPhaseHandler {
         result
     }
 }
-

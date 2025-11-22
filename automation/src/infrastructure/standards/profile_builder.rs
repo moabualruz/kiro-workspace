@@ -93,9 +93,12 @@ impl ProfileBuilder {
     }
 
     /// Add a technology to the stack
-    pub fn add_technology(mut self, technology: impl Into<String>) -> Result<Self, ProfileBuilderError> {
+    pub fn add_technology(
+        mut self,
+        technology: impl Into<String>,
+    ) -> Result<Self, ProfileBuilderError> {
         let tech = technology.into();
-        
+
         // Validate technology
         if !SUPPORTED_TECHNOLOGIES.contains(&tech.as_str()) {
             return Err(ProfileBuilderError::InvalidTechnologyStack(format!(
@@ -230,8 +233,7 @@ impl ProfileApplicator {
 
     /// Register a standard definition
     pub fn register_standard(&mut self, standard: StandardDefinition) {
-        self.standards_store
-            .insert(standard.id.clone(), standard);
+        self.standards_store.insert(standard.id.clone(), standard);
     }
 
     /// Register multiple standards
@@ -297,4 +299,3 @@ impl Default for ProfileApplicator {
         Self::new()
     }
 }
-

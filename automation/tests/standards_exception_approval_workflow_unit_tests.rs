@@ -1,11 +1,11 @@
+use std::sync::Arc;
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     ApprovalDecision, CreateExceptionRequest, DefaultExceptionApprovalWorkflow,
     DefaultExceptionRequestHandler, DefaultNotificationService, ExceptionApprovalWorkflow,
     ExceptionDuration, ExceptionRequestHandler, ExceptionRequestRepository, ExceptionScope,
     ExceptionStatus, InMemoryExceptionRequestRepository, RequestStatus,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
-use std::sync::Arc;
 
 fn create_valid_request(
     _id: &str,
@@ -102,11 +102,18 @@ fn test_approval_decision_with_notes() {
 
     repo.store(&request).unwrap();
 
-    let result = workflow.approve_exception(&request_id, "admin-1", Some("Approved for this use case".to_string()));
+    let result = workflow.approve_exception(
+        &request_id,
+        "admin-1",
+        Some("Approved for this use case".to_string()),
+    );
     assert!(result.is_ok());
 
     let approved = result.unwrap();
-    assert_eq!(approved.approval_notes, Some("Approved for this use case".to_string()));
+    assert_eq!(
+        approved.approval_notes,
+        Some("Approved for this use case".to_string())
+    );
 }
 
 /// Test rejection decision
@@ -144,11 +151,18 @@ fn test_modification_request() {
 
     repo.store(&request).unwrap();
 
-    let result = workflow.request_modifications(&request_id, "admin-1", "Please provide more details".to_string());
+    let result = workflow.request_modifications(
+        &request_id,
+        "admin-1",
+        "Please provide more details".to_string(),
+    );
     assert!(result.is_ok());
 
     let updated = repo.get_by_id(&request_id).unwrap().unwrap();
-    assert!(matches!(updated.status, RequestStatus::ModificationRequested(_)));
+    assert!(matches!(
+        updated.status,
+        RequestStatus::ModificationRequested(_)
+    ));
 }
 
 /// Test developer notification
@@ -198,7 +212,11 @@ fn test_modification_request_with_invalid_request_id() {
     let notification = Arc::new(DefaultNotificationService);
     let workflow = DefaultExceptionApprovalWorkflow::new(repo, notification);
 
-    let result = workflow.request_modifications("nonexistent", "admin-1", "Please provide more details".to_string());
+    let result = workflow.request_modifications(
+        "nonexistent",
+        "admin-1",
+        "Please provide more details".to_string(),
+    );
     assert!(result.is_err());
 }
 
@@ -295,7 +313,8 @@ fn test_rejection_of_already_rejected_request() {
     assert!(result1.is_ok());
 
     // Second rejection should fail
-    let result2 = workflow.reject_exception(&request_id, "admin-1", "Still not justified".to_string());
+    let result2 =
+        workflow.reject_exception(&request_id, "admin-1", "Still not justified".to_string());
     assert!(result2.is_err());
 }
 
@@ -313,7 +332,9 @@ fn test_approval_preserves_request_data() {
 
     repo.store(&request).unwrap();
 
-    let approved = workflow.approve_exception(&request_id, "admin-1", None).unwrap();
+    let approved = workflow
+        .approve_exception(&request_id, "admin-1", None)
+        .unwrap();
 
     assert_eq!(approved.developer_id, "dev-1");
     assert_eq!(approved.workspace_id, "ws-1");
@@ -403,7 +424,9 @@ fn test_approval_updates_request_status() {
     assert_eq!(initial.status, RequestStatus::Pending);
 
     // Approve the request
-    workflow.approve_exception(&request_id, "admin-1", None).unwrap();
+    workflow
+        .approve_exception(&request_id, "admin-1", None)
+        .unwrap();
 
     // Verify status is now approved
     let updated = repo.get_by_id(&request_id).unwrap().unwrap();
@@ -429,7 +452,9 @@ fn test_rejection_updates_request_status() {
     assert_eq!(initial.status, RequestStatus::Pending);
 
     // Reject the request
-    workflow.reject_exception(&request_id, "admin-1", "Not justified".to_string()).unwrap();
+    workflow
+        .reject_exception(&request_id, "admin-1", "Not justified".to_string())
+        .unwrap();
 
     // Verify status is now rejected
     let updated = repo.get_by_id(&request_id).unwrap().unwrap();
@@ -455,9 +480,18 @@ fn test_modification_request_updates_request_status() {
     assert_eq!(initial.status, RequestStatus::Pending);
 
     // Request modifications
-    workflow.request_modifications(&request_id, "admin-1", "Please provide more details".to_string()).unwrap();
+    workflow
+        .request_modifications(
+            &request_id,
+            "admin-1",
+            "Please provide more details".to_string(),
+        )
+        .unwrap();
 
     // Verify status is now modification requested
     let updated = repo.get_by_id(&request_id).unwrap().unwrap();
-    assert!(matches!(updated.status, RequestStatus::ModificationRequested(_)));
+    assert!(matches!(
+        updated.status,
+        RequestStatus::ModificationRequested(_)
+    ));
 }

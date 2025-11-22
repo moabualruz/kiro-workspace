@@ -73,7 +73,10 @@ pub struct ApprovalMetrics {
 #[async_trait::async_trait]
 pub trait ExceptionReporter: Send + Sync {
     /// Generate a usage report
-    async fn generate_usage_report(&self, query: ReportQuery) -> ExceptionManagementResult<ExceptionUsageReport>;
+    async fn generate_usage_report(
+        &self,
+        query: ReportQuery,
+    ) -> ExceptionManagementResult<ExceptionUsageReport>;
 
     /// Get frequently excepted standards
     async fn get_frequently_excepted_standards(
@@ -111,11 +114,7 @@ impl DefaultExceptionReporter {
     /// Extract project ID from file path
     pub fn extract_project_id(file_path: &str) -> String {
         // Extract the first component of the path as project ID
-        file_path
-            .split('/')
-            .next()
-            .unwrap_or("unknown")
-            .to_string()
+        file_path.split('/').next().unwrap_or("unknown").to_string()
     }
 
     /// Calculate average duration in days
@@ -145,7 +144,10 @@ impl DefaultExceptionReporter {
 
 #[async_trait::async_trait]
 impl ExceptionReporter for DefaultExceptionReporter {
-    async fn generate_usage_report(&self, query: ReportQuery) -> ExceptionManagementResult<ExceptionUsageReport> {
+    async fn generate_usage_report(
+        &self,
+        query: ReportQuery,
+    ) -> ExceptionManagementResult<ExceptionUsageReport> {
         // Get all exceptions for the workspace
         let all_exceptions = self.registry.get_active_exceptions(&query.workspace_id)?;
 
@@ -154,7 +156,8 @@ impl ExceptionReporter for DefaultExceptionReporter {
             .into_iter()
             .filter(|e| {
                 // Filter by date range
-                if e.approval_timestamp < query.start_date || e.approval_timestamp > query.end_date {
+                if e.approval_timestamp < query.start_date || e.approval_timestamp > query.end_date
+                {
                     return false;
                 }
 
@@ -230,7 +233,9 @@ impl ExceptionReporter for DefaultExceptionReporter {
                 // Find most common standard
                 let mut standard_counts: HashMap<String, usize> = HashMap::new();
                 for exception in &exceptions {
-                    *standard_counts.entry(exception.standard_id.clone()).or_insert(0) += 1;
+                    *standard_counts
+                        .entry(exception.standard_id.clone())
+                        .or_insert(0) += 1;
                 }
 
                 let most_common_standard = standard_counts
@@ -402,7 +407,9 @@ impl ExceptionReporter for DefaultExceptionReporter {
                 // Find most common standard
                 let mut standard_counts: HashMap<String, usize> = HashMap::new();
                 for exception in &exceptions {
-                    *standard_counts.entry(exception.standard_id.clone()).or_insert(0) += 1;
+                    *standard_counts
+                        .entry(exception.standard_id.clone())
+                        .or_insert(0) += 1;
                 }
 
                 let most_common_standard = standard_counts

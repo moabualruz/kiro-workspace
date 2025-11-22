@@ -1,9 +1,9 @@
 //! Optimized boilerplate management service with caching and performance tracking
 
 use crate::infrastructure::boilerplate_management::{
-    BoilerplateError, BoilerplateGenerationConfig, BoilerplateMetadata, BoilerplateRegistry,
-    BoilerplateResult, FeatureConfigurator, GeneratedProject, ProjectStructure,
-    BoilerplateCache, BoilerplateCacheConfig, BoilerplatePerformanceTracker, GenerationTimer,
+    BoilerplateCache, BoilerplateCacheConfig, BoilerplateError, BoilerplateGenerationConfig,
+    BoilerplateMetadata, BoilerplatePerformanceTracker, BoilerplateRegistry, BoilerplateResult,
+    FeatureConfigurator, GeneratedProject, GenerationTimer, ProjectStructure,
 };
 
 /// Optimized boilerplate management service with caching
@@ -44,7 +44,9 @@ impl OptimizedBoilerplateManagementService {
         // Try cache first
         if let Some(cached) = self.cache.get(id).await {
             let duration = timer.elapsed_ms();
-            self.performance_tracker.record_registry_lookup(duration, true).await;
+            self.performance_tracker
+                .record_registry_lookup(duration, true)
+                .await;
             return Ok(cached);
         }
 
@@ -55,18 +57,23 @@ impl OptimizedBoilerplateManagementService {
         self.cache.cache(metadata.clone()).await?;
 
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_registry_lookup(duration, true).await;
+        self.performance_tracker
+            .record_registry_lookup(duration, true)
+            .await;
 
         Ok(metadata)
     }
 
     /// Register a new boilerplate
-    pub async fn register_boilerplate(&mut self, metadata: BoilerplateMetadata) -> BoilerplateResult<()> {
+    pub async fn register_boilerplate(
+        &mut self,
+        metadata: BoilerplateMetadata,
+    ) -> BoilerplateResult<()> {
         self.registry.register(metadata.clone())?;
-        
+
         // Cache the newly registered boilerplate
         self.cache.cache(metadata).await?;
-        
+
         Ok(())
     }
 
@@ -81,13 +88,17 @@ impl OptimizedBoilerplateManagementService {
         let boilerplate = self.get_boilerplate(&config.boilerplate_id).await?;
 
         // Validate feature compatibility
-        let validation = FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
+        let validation =
+            FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
         if !validation.is_valid {
             let duration = timer.elapsed_ms();
-            self.performance_tracker.record_generation(duration, false).await;
-            return Err(BoilerplateError::FeatureCompatibility(
-                format!("Feature compatibility errors: {:?}", validation.errors),
-            ));
+            self.performance_tracker
+                .record_generation(duration, false)
+                .await;
+            return Err(BoilerplateError::FeatureCompatibility(format!(
+                "Feature compatibility errors: {:?}",
+                validation.errors
+            )));
         }
 
         // Create project structure
@@ -107,7 +118,8 @@ impl OptimizedBoilerplateManagementService {
             documentation_files: vec![],
             cicd_files: vec![],
             applied_standards: boilerplate.included_features.clone(),
-            compliance_status: crate::infrastructure::boilerplate_management::ComplianceStatus::Pending,
+            compliance_status:
+                crate::infrastructure::boilerplate_management::ComplianceStatus::Pending,
         };
 
         // Inject enabled features with performance tracking
@@ -117,36 +129,56 @@ impl OptimizedBoilerplateManagementService {
 
                 match feature.name.as_str() {
                     "security" => {
-                        FeatureConfigurator::inject_security_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_security_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     "compliance" => {
-                        FeatureConfigurator::inject_compliance_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_compliance_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     "monitoring" => {
-                        FeatureConfigurator::inject_monitoring_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_monitoring_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     "multi-tenancy" => {
-                        FeatureConfigurator::inject_multi_tenancy_features(&mut project, &feature.config)?;
+                        FeatureConfigurator::inject_multi_tenancy_features(
+                            &mut project,
+                            &feature.config,
+                        )?;
                     }
                     _ => {}
                 }
 
                 let feature_duration = feature_timer.elapsed_ms();
-                self.performance_tracker.record_feature_injection(feature_duration, true).await;
+                self.performance_tracker
+                    .record_feature_injection(feature_duration, true)
+                    .await;
             }
         }
 
         // Update compliance status
-        project.compliance_status = crate::infrastructure::boilerplate_management::ComplianceStatus::Compliant;
+        project.compliance_status =
+            crate::infrastructure::boilerplate_management::ComplianceStatus::Compliant;
 
         let duration = timer.elapsed_ms();
-        self.performance_tracker.record_generation(duration, true).await;
+        self.performance_tracker
+            .record_generation(duration, true)
+            .await;
 
         Ok(project)
     }
 
     /// Validate boilerplate
-    pub fn validate_boilerplate(&self, id: &str) -> BoilerplateResult<crate::infrastructure::boilerplate_management::ValidationResult> {
+    pub fn validate_boilerplate(
+        &self,
+        id: &str,
+    ) -> BoilerplateResult<crate::infrastructure::boilerplate_management::ValidationResult> {
         let boilerplate = self.registry.get(id)?;
 
         // Validate boilerplate structure
@@ -166,36 +198,51 @@ impl OptimizedBoilerplateManagementService {
         }
 
         // Validate features
-        let feature_validation = FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
+        let feature_validation =
+            FeatureConfigurator::validate_compatibility(&boilerplate.enterprise_features)?;
         errors.extend(feature_validation.errors);
         warnings.extend(feature_validation.warnings);
 
-        Ok(crate::infrastructure::boilerplate_management::ValidationResult {
-            is_valid: errors.is_empty(),
-            errors,
-            warnings,
-        })
+        Ok(
+            crate::infrastructure::boilerplate_management::ValidationResult {
+                is_valid: errors.is_empty(),
+                errors,
+                warnings,
+            },
+        )
     }
 
     /// Get features for a boilerplate
-    pub fn get_features(&self, id: &str) -> BoilerplateResult<Vec<crate::infrastructure::boilerplate_management::EnterpriseFeature>> {
+    pub fn get_features(
+        &self,
+        id: &str,
+    ) -> BoilerplateResult<Vec<crate::infrastructure::boilerplate_management::EnterpriseFeature>>
+    {
         let boilerplate = self.registry.get(id)?;
         Ok(boilerplate.enterprise_features)
     }
 
     /// Get performance metrics
-    pub async fn get_performance_metrics(&self) -> crate::infrastructure::boilerplate_management::performance::GenerationMetrics {
+    pub async fn get_performance_metrics(
+        &self,
+    ) -> crate::infrastructure::boilerplate_management::performance::GenerationMetrics {
         self.performance_tracker.get_generation_metrics().await
     }
 
     /// Get registry lookup metrics
-    pub async fn get_registry_lookup_metrics(&self) -> crate::infrastructure::boilerplate_management::performance::GenerationMetrics {
+    pub async fn get_registry_lookup_metrics(
+        &self,
+    ) -> crate::infrastructure::boilerplate_management::performance::GenerationMetrics {
         self.performance_tracker.get_registry_lookup_metrics().await
     }
 
     /// Get feature injection metrics
-    pub async fn get_feature_injection_metrics(&self) -> crate::infrastructure::boilerplate_management::performance::GenerationMetrics {
-        self.performance_tracker.get_feature_injection_metrics().await
+    pub async fn get_feature_injection_metrics(
+        &self,
+    ) -> crate::infrastructure::boilerplate_management::performance::GenerationMetrics {
+        self.performance_tracker
+            .get_feature_injection_metrics()
+            .await
     }
 
     /// Get performance report
@@ -219,5 +266,3 @@ impl Default for OptimizedBoilerplateManagementService {
         Self::new()
     }
 }
-
-

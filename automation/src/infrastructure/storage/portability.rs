@@ -355,4 +355,3 @@ impl WorkspaceMerger {
         }
     }
 }
-

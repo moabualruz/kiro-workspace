@@ -598,7 +598,10 @@ fn test_serialization_compliance_snapshot() {
     let deserialized: ComplianceSnapshot = serde_json::from_str(&json).unwrap();
 
     assert_eq!(deserialized.project_id, snapshot.project_id);
-    assert_eq!(deserialized.compliance_percentage, snapshot.compliance_percentage);
+    assert_eq!(
+        deserialized.compliance_percentage,
+        snapshot.compliance_percentage
+    );
 }
 
 #[test]

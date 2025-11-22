@@ -327,4 +327,3 @@ impl SnapshotComparison {
         self.total_changes() == 0
     }
 }
-

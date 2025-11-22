@@ -80,11 +80,7 @@ pub struct Alert {
 
 impl Alert {
     /// Create new alert
-    pub fn new(
-        alert_type: AlertType,
-        severity: AlertSeverity,
-        message: impl Into<String>,
-    ) -> Self {
+    pub fn new(alert_type: AlertType, severity: AlertSeverity, message: impl Into<String>) -> Self {
         Self {
             alert_type,
             severity,
@@ -261,8 +257,7 @@ impl AlertManager {
         tags.insert("alert_type".to_string(), alert.alert_type.to_string());
         tags.insert("severity".to_string(), alert.severity.to_string());
 
-        self.collector
-            .record_counter("alerts_triggered", 1, tags)?;
+        self.collector.record_counter("alerts_triggered", 1, tags)?;
 
         Ok(())
     }
@@ -283,8 +278,7 @@ impl AlertManager {
             let mut tags = std::collections::HashMap::new();
             tags.insert("alert_type".to_string(), alert.alert_type.to_string());
 
-            self.collector
-                .record_counter("alerts_resolved", 1, tags)?;
+            self.collector.record_counter("alerts_resolved", 1, tags)?;
         }
 
         Ok(())
@@ -299,11 +293,7 @@ impl AlertManager {
             ))
         })?;
 
-        Ok(alerts
-            .values()
-            .filter(|a| a.active)
-            .cloned()
-            .collect())
+        Ok(alerts.values().filter(|a| a.active).cloned().collect())
     }
 
     /// Get all alerts
@@ -339,5 +329,3 @@ fn current_timestamp() -> u64 {
         .unwrap_or_default()
         .as_secs()
 }
-
-

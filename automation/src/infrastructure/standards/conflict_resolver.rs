@@ -110,7 +110,9 @@ impl ConflictResolver {
     }
 
     /// Merge two standards (if compatible)
-    pub fn merge_standards(conflict: &StandardConflict) -> ConflictResolutionResult<StandardDefinition> {
+    pub fn merge_standards(
+        conflict: &StandardConflict,
+    ) -> ConflictResolutionResult<StandardDefinition> {
         // Check if standards can be merged
         if conflict.existing_standard.category != conflict.imported_standard.category {
             return Err(ConflictResolutionError::IncompatibleForMerge(
@@ -176,13 +178,10 @@ impl ConflictResolver {
 
         // Check if merge is possible
         if conflict.existing_standard.category == conflict.imported_standard.category {
-            recommendations.push(
-                "Merge: Standards have the same category and can be merged".to_string(),
-            );
+            recommendations
+                .push("Merge: Standards have the same category and can be merged".to_string());
         } else {
-            recommendations.push(
-                "Cannot merge: Standards have different categories".to_string(),
-            );
+            recommendations.push("Cannot merge: Standards have different categories".to_string());
         }
 
         // Check version compatibility
@@ -201,4 +200,3 @@ impl ConflictResolver {
         recommendations
     }
 }
-

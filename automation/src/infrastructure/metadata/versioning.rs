@@ -47,21 +47,23 @@ impl MetadataVersion {
     pub fn parse(version_str: &str) -> MetadataResult<Self> {
         let parts: Vec<&str> = version_str.split('.').collect();
         if parts.len() != 3 {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                "Invalid version format: {}",
-                version_str
-            )));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                    "Invalid version format: {}",
+                    version_str
+                )),
+            );
         }
 
-        let major = parts[0]
-            .parse::<u32>()
-            .map_err(|_| crate::infrastructure::metadata::error::MetadataError::invalid("Invalid major version"))?;
-        let minor = parts[1]
-            .parse::<u32>()
-            .map_err(|_| crate::infrastructure::metadata::error::MetadataError::invalid("Invalid minor version"))?;
-        let patch = parts[2]
-            .parse::<u32>()
-            .map_err(|_| crate::infrastructure::metadata::error::MetadataError::invalid("Invalid patch version"))?;
+        let major = parts[0].parse::<u32>().map_err(|_| {
+            crate::infrastructure::metadata::error::MetadataError::invalid("Invalid major version")
+        })?;
+        let minor = parts[1].parse::<u32>().map_err(|_| {
+            crate::infrastructure::metadata::error::MetadataError::invalid("Invalid minor version")
+        })?;
+        let patch = parts[2].parse::<u32>().map_err(|_| {
+            crate::infrastructure::metadata::error::MetadataError::invalid("Invalid patch version")
+        })?;
 
         Ok(MetadataVersion {
             major,
@@ -138,15 +140,19 @@ impl VersionedMetadata {
     /// Validate metadata integrity
     pub fn validate(&self) -> MetadataResult<()> {
         if self.schema_version.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::corrupted(
-                "Schema version is empty",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::corrupted(
+                    "Schema version is empty",
+                ),
+            );
         }
 
         if self.created > self.last_modified {
-            return Err(crate::infrastructure::metadata::error::MetadataError::corrupted(
-                "Creation time is after last modification time",
-            ));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::corrupted(
+                    "Creation time is after last modification time",
+                ),
+            );
         }
 
         Ok(())
@@ -164,5 +170,3 @@ pub trait MetadataMigration: Send + Sync {
     /// Perform the migration
     fn migrate(&self, metadata: &mut VersionedMetadata) -> MetadataResult<()>;
 }
-
-

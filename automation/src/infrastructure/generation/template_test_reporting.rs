@@ -17,9 +17,15 @@ impl TestReportGenerator {
         let mut output = String::new();
 
         // Header
-        output.push_str(&"╔════════════════════════════════════════════════════════════════╗\n".to_string());
-        output.push_str(&"║ Template Test Report                                           ║\n".to_string());
-        output.push_str(&"╚════════════════════════════════════════════════════════════════╝\n\n".to_string());
+        output.push_str(
+            &"╔════════════════════════════════════════════════════════════════╗\n".to_string(),
+        );
+        output.push_str(
+            &"║ Template Test Report                                           ║\n".to_string(),
+        );
+        output.push_str(
+            &"╚════════════════════════════════════════════════════════════════╝\n\n".to_string(),
+        );
 
         // Template info
         output.push_str(&format!("Template: {}\n", report.template_name));

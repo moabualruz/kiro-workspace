@@ -7,7 +7,9 @@ use async_trait::async_trait;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-use crate::infrastructure::llm_integration::client::{LLMClient, LLMResponse, HealthStatus, LLMCapabilities};
+use crate::infrastructure::llm_integration::client::{
+    HealthStatus, LLMCapabilities, LLMClient, LLMResponse,
+};
 use crate::infrastructure::llm_integration::error::{LLMError, Result};
 use crate::infrastructure::llm_integration::models::LLMContext;
 
@@ -143,18 +145,16 @@ impl Default for MockLLMClient {
 
 #[async_trait]
 impl LLMClient for MockLLMClient {
-    async fn refine_code(
-        &self,
-        code: &str,
-        _context: &LLMContext,
-    ) -> Result<LLMResponse> {
+    async fn refine_code(&self, code: &str, _context: &LLMContext) -> Result<LLMResponse> {
         // Increment call count
         if let Ok(mut count) = self.call_count.lock() {
             *count += 1;
         }
 
         // Get current configuration
-        let config = self.config.lock()
+        let config = self
+            .config
+            .lock()
             .map_err(|_| LLMError::Other("Failed to acquire config lock".to_string()))?
             .clone();
 
@@ -174,7 +174,9 @@ impl LLMClient for MockLLMClient {
         }
 
         // Generate response
-        let refined_code = config.custom_response.clone()
+        let refined_code = config
+            .custom_response
+            .clone()
             .unwrap_or_else(|| self.generate_default_response(code));
 
         Ok(LLMResponse {
@@ -193,7 +195,9 @@ impl LLMClient for MockLLMClient {
     }
 
     async fn health_check(&self) -> Result<HealthStatus> {
-        let config = self.config.lock()
+        let config = self
+            .config
+            .lock()
             .map_err(|_| LLMError::Other("Failed to acquire config lock".to_string()))?;
 
         if config.should_timeout {
@@ -232,4 +236,3 @@ impl LLMClient for MockLLMClient {
         }
     }
 }
-

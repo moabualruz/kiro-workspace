@@ -230,7 +230,10 @@ impl LLMOutputValidationErrorHandler {
     }
 
     /// Creates a validation result for syntax error
-    pub fn syntax_error(description: String, location: Option<String>) -> LLMOutputValidationResult {
+    pub fn syntax_error(
+        description: String,
+        location: Option<String>,
+    ) -> LLMOutputValidationResult {
         LLMOutputValidationResult::new(false, 0.0).add_issue(
             ValidationIssue::new(ValidationIssueSeverity::Error, description, location)
                 .with_suggestion("Review the syntax and fix any errors".to_string()),
@@ -238,10 +241,7 @@ impl LLMOutputValidationErrorHandler {
     }
 
     /// Creates a validation result for breaking change
-    pub fn breaking_change(
-        description: String,
-        suggestion: String,
-    ) -> LLMOutputValidationResult {
+    pub fn breaking_change(description: String, suggestion: String) -> LLMOutputValidationResult {
         LLMOutputValidationResult::new(false, 0.5)
             .add_issue(
                 ValidationIssue::new(
@@ -290,4 +290,3 @@ impl Default for LLMOutputValidationErrorHandler {
         Self::new()
     }
 }
-

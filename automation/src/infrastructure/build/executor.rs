@@ -414,4 +414,3 @@ pub struct Error {
     pub line: Option<usize>,
     pub column: Option<usize>,
 }
-

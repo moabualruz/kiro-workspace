@@ -3,9 +3,7 @@
 //! Logs all generation attempts, enforcement decisions, and violations detected
 //! during the code generation pipeline.
 
-use crate::infrastructure::standards::{
-    StandardViolation, ViolationSeverity,
-};
+use crate::infrastructure::standards::{StandardViolation, ViolationSeverity};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -183,13 +181,19 @@ pub trait GenerationAuditLogger: Send + Sync {
     fn log_event(&self, event: GenerationAuditEvent) -> Result<(), String>;
 
     /// Query events by correlation ID
-    fn query_by_correlation_id(&self, correlation_id: &str) -> Result<Vec<GenerationAuditEvent>, String>;
+    fn query_by_correlation_id(
+        &self,
+        correlation_id: &str,
+    ) -> Result<Vec<GenerationAuditEvent>, String>;
 
     /// Query events by project ID
     fn query_by_project(&self, project_id: &str) -> Result<Vec<GenerationAuditEvent>, String>;
 
     /// Query events by event type
-    fn query_by_event_type(&self, event_type: GenerationEventType) -> Result<Vec<GenerationAuditEvent>, String>;
+    fn query_by_event_type(
+        &self,
+        event_type: GenerationEventType,
+    ) -> Result<Vec<GenerationAuditEvent>, String>;
 
     /// Get events for a specific generation attempt
     fn get_generation_attempt(&self, correlation_id: &str) -> Result<GenerationAttempt, String>;
@@ -262,9 +266,7 @@ impl GenerationAttempt {
     pub fn complete(&mut self) {
         self.end_time = Some(Utc::now().to_rfc3339());
         if let Ok(start) = chrono::DateTime::parse_from_rfc3339(&self.start_time) {
-            if let Ok(end) = chrono::DateTime::parse_from_rfc3339(
-                self.end_time.as_ref().unwrap(),
-            ) {
+            if let Ok(end) = chrono::DateTime::parse_from_rfc3339(self.end_time.as_ref().unwrap()) {
                 self.duration_ms = Some((end.timestamp_millis() - start.timestamp_millis()) as u64);
             }
         }
@@ -334,7 +336,10 @@ impl GenerationAuditLogger for InMemoryGenerationAuditLogger {
         Ok(())
     }
 
-    fn query_by_correlation_id(&self, correlation_id: &str) -> Result<Vec<GenerationAuditEvent>, String> {
+    fn query_by_correlation_id(
+        &self,
+        correlation_id: &str,
+    ) -> Result<Vec<GenerationAuditEvent>, String> {
         let events = self.events.read();
         Ok(events
             .iter()
@@ -352,7 +357,10 @@ impl GenerationAuditLogger for InMemoryGenerationAuditLogger {
             .collect())
     }
 
-    fn query_by_event_type(&self, event_type: GenerationEventType) -> Result<Vec<GenerationAuditEvent>, String> {
+    fn query_by_event_type(
+        &self,
+        event_type: GenerationEventType,
+    ) -> Result<Vec<GenerationAuditEvent>, String> {
         let events = self.events.read();
         Ok(events
             .iter()
@@ -365,7 +373,10 @@ impl GenerationAuditLogger for InMemoryGenerationAuditLogger {
         let events = self.query_by_correlation_id(correlation_id)?;
 
         if events.is_empty() {
-            return Err(format!("No events found for correlation ID: {}", correlation_id));
+            return Err(format!(
+                "No events found for correlation ID: {}",
+                correlation_id
+            ));
         }
 
         let first_event = &events[0];
@@ -384,4 +395,3 @@ impl GenerationAuditLogger for InMemoryGenerationAuditLogger {
         Ok(attempt)
     }
 }
-

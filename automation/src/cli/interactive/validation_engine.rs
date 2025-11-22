@@ -9,7 +9,11 @@ use regex::Regex;
 /// Trait for validating user input
 pub trait InputValidationEngine {
     /// Validate input against the given validation rules
-    fn validate_input(&self, input: &str, rules: &ValidationRules) -> Result<String, ValidationError>;
+    fn validate_input(
+        &self,
+        input: &str,
+        rules: &ValidationRules,
+    ) -> Result<String, ValidationError>;
 
     /// Check if input matches the expected type
     fn check_type(&self, input: &str, input_type: &InputType) -> Result<(), ValidationError>;

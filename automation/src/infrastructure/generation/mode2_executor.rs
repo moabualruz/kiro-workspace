@@ -11,7 +11,9 @@
 //! - Mode 2 can be rolled back to Mode 1 output if validation fails
 
 use crate::infrastructure::generation::error::{GenerationError, GenerationResult};
-use crate::infrastructure::generation::orchestrator::{GeneratedFile, GenerationOutput, ValidationResults};
+use crate::infrastructure::generation::orchestrator::{
+    GeneratedFile, GenerationOutput, ValidationResults,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
@@ -447,28 +449,31 @@ impl Mode2Executor {
             .config
             .refinement_goals
             .contains(&"readability".to_string())
-            && refined.len() > original.len() && refined.lines().count() > original.lines().count()
-            {
-                improvements.push("readability".to_string());
-            }
+            && refined.len() > original.len()
+            && refined.lines().count() > original.lines().count()
+        {
+            improvements.push("readability".to_string());
+        }
 
         // Check for performance improvements
         if self
             .config
             .refinement_goals
             .contains(&"performance".to_string())
-            && (refined.contains("cache") || refined.contains("optimize")) {
-                improvements.push("performance".to_string());
-            }
+            && (refined.contains("cache") || refined.contains("optimize"))
+        {
+            improvements.push("performance".to_string());
+        }
 
         // Check for security improvements
         if self
             .config
             .refinement_goals
             .contains(&"security".to_string())
-            && (refined.contains("validate") || refined.contains("sanitize")) {
-                improvements.push("security".to_string());
-            }
+            && (refined.contains("validate") || refined.contains("sanitize"))
+        {
+            improvements.push("security".to_string());
+        }
 
         Ok(improvements)
     }
@@ -503,24 +508,28 @@ impl Mode2Executor {
             if !result.validation_errors.is_empty() {
                 files_with_errors += 1;
                 for error in &result.validation_errors {
-                    errors.push(crate::infrastructure::generation::orchestrator::ValidationError {
-                        file: result.file_path.to_string_lossy().to_string(),
-                        message: error.clone(),
-                        code: "MODE2_VALIDATION_ERROR".to_string(),
-                        line: None,
-                    });
+                    errors.push(
+                        crate::infrastructure::generation::orchestrator::ValidationError {
+                            file: result.file_path.to_string_lossy().to_string(),
+                            message: error.clone(),
+                            code: "MODE2_VALIDATION_ERROR".to_string(),
+                            line: None,
+                        },
+                    );
                 }
             }
 
             if !result.validation_warnings.is_empty() {
                 files_with_warnings += 1;
                 for warning in &result.validation_warnings {
-                    warnings.push(crate::infrastructure::generation::orchestrator::ValidationWarning {
-                        file: result.file_path.to_string_lossy().to_string(),
-                        message: warning.clone(),
-                        code: "MODE2_VALIDATION_WARNING".to_string(),
-                        line: None,
-                    });
+                    warnings.push(
+                        crate::infrastructure::generation::orchestrator::ValidationWarning {
+                            file: result.file_path.to_string_lossy().to_string(),
+                            message: warning.clone(),
+                            code: "MODE2_VALIDATION_WARNING".to_string(),
+                            line: None,
+                        },
+                    );
                 }
             }
         }
@@ -537,5 +546,3 @@ impl Mode2Executor {
         })
     }
 }
-
-

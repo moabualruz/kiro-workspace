@@ -1,11 +1,9 @@
-use workspace_tools::standards::{
-    DefaultStandardsValidationService, StandardsValidationService,
-};
-use workspace_tools::standards::validation_config_manager::{
-    StandardsConfig, LanguageStandards, StandardRule, SeverityLevel,
-};
-use workspace_tools::standards::enforcement_types::CodeLocation;
 use std::collections::HashMap;
+use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::validation_config_manager::{
+    LanguageStandards, SeverityLevel, StandardRule, StandardsConfig,
+};
+use workspace_tools::standards::{DefaultStandardsValidationService, StandardsValidationService};
 
 // ============================================================================
 // Test Fixtures
@@ -67,7 +65,7 @@ fn create_config_with_critical_rules() -> StandardsConfig {
 
 fn create_config_with_multiple_languages() -> StandardsConfig {
     let mut standards = HashMap::new();
-    
+
     standards.insert(
         "typescript".to_string(),
         LanguageStandards {
@@ -123,16 +121,18 @@ fn test_end_to_end_validation_workflow_generate_validate_report() {
     let config = create_basic_config();
 
     // Update configuration
-    assert!(service.update_standards_config("workspace-1", config.clone()).is_ok());
+    assert!(service
+        .update_standards_config("workspace-1", config.clone())
+        .is_ok());
 
     // Validate code
     let code = "const userName = 'John';";
     let result = service.validate_code(code, "typescript", "src/user.ts");
-    
+
     // Should succeed with configuration
     assert!(result.is_ok());
     let report = result.unwrap();
-    
+
     // Verify report structure
     assert!(!report.generated_at.is_empty());
     assert!(report.total_violations >= 0);
@@ -143,7 +143,9 @@ fn test_end_to_end_validation_with_violations() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Code with potential violations
     let code = "const UserName = 'John'; // This violates naming convention";
@@ -151,7 +153,7 @@ fn test_end_to_end_validation_with_violations() {
 
     assert!(result.is_ok());
     let report = result.unwrap();
-    
+
     // Report should contain violation information
     assert!(report.total_violations >= 0);
 }
@@ -161,7 +163,9 @@ fn test_end_to_end_enforcement_workflow_generate_enforce_block() {
     let service = DefaultStandardsValidationService::new();
     let config = create_config_with_critical_rules();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Code that violates critical rule
     let code = "const UserName = 'John';";
@@ -169,7 +173,7 @@ fn test_end_to_end_enforcement_workflow_generate_enforce_block() {
 
     assert!(result.is_ok());
     let report = result.unwrap();
-    
+
     // Check if critical violations are detected
     assert!(report.has_critical_violations || report.total_violations >= 0);
 }
@@ -179,7 +183,9 @@ fn test_end_to_end_enforcement_workflow_allow_compliant_code() {
     let service = DefaultStandardsValidationService::new();
     let config = create_config_with_critical_rules();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Compliant code
     let code = "const userName = 'John';";
@@ -187,7 +193,7 @@ fn test_end_to_end_enforcement_workflow_allow_compliant_code() {
 
     assert!(result.is_ok());
     let report = result.unwrap();
-    
+
     // Should not have critical violations for compliant code
     assert!(!report.has_critical_violations);
 }
@@ -240,7 +246,7 @@ fn test_configuration_validation_on_load() {
 fn test_configuration_validation_rejects_invalid_config() {
     let service = DefaultStandardsValidationService::new();
     let mut config = create_basic_config();
-    
+
     // Make configuration invalid by clearing version
     config.version = String::new();
 
@@ -257,12 +263,16 @@ fn test_configuration_application_consistency() {
     config2.version = "2.0.0".to_string();
 
     // Apply first configuration
-    service.update_standards_config("workspace-1", config1).unwrap();
+    service
+        .update_standards_config("workspace-1", config1)
+        .unwrap();
     let result1 = service.validate_code("const x = 1;", "typescript", "test.ts");
     assert!(result1.is_ok());
 
     // Update to second configuration
-    service.update_standards_config("workspace-1", config2).unwrap();
+    service
+        .update_standards_config("workspace-1", config2)
+        .unwrap();
     let result2 = service.validate_code("const x = 1;", "typescript", "test.ts");
     assert!(result2.is_ok());
 
@@ -276,7 +286,9 @@ fn test_configuration_language_compatibility_checking() {
     let service = DefaultStandardsValidationService::new();
     let config = create_config_with_multiple_languages();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Verify both languages are supported
     let retrieved = service.get_standards_config("workspace-1").unwrap();
@@ -288,13 +300,13 @@ fn test_configuration_language_compatibility_checking() {
 fn test_configuration_error_reporting_with_guidance() {
     let service = DefaultStandardsValidationService::new();
     let mut config = create_basic_config();
-    
+
     // Create invalid configuration
     config.version = String::new();
 
     let validation_result = service.validate_config(&config).unwrap();
     assert!(!validation_result.is_valid);
-    
+
     // Errors should contain guidance
     for error in &validation_result.errors {
         assert!(!error.is_empty());
@@ -310,7 +322,9 @@ fn test_violation_report_contains_all_required_fields() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const x = 1;";
     let result = service.validate_code(code, "typescript", "src/test.ts");
@@ -329,7 +343,9 @@ fn test_violation_report_categorization_by_file() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const x = 1;";
     let result = service.validate_code(code, "typescript", "src/test.ts");
@@ -346,7 +362,9 @@ fn test_violation_report_categorization_by_severity() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const x = 1;";
     let result = service.validate_code(code, "typescript", "src/test.ts");
@@ -365,7 +383,9 @@ fn test_violation_report_includes_violation_metadata() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const x = 1;";
     let result = service.validate_code(code, "typescript", "src/test.ts");
@@ -385,7 +405,9 @@ fn test_violation_report_summary_statistics() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const x = 1;";
     let result = service.validate_code(code, "typescript", "src/test.ts");
@@ -407,7 +429,9 @@ fn test_correction_suggestions_for_deterministic_fixes() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Code with naming violation (deterministic fix)
     let code = "const UserName = 'John';";
@@ -428,7 +452,9 @@ fn test_correction_suggestions_include_corrected_code() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const UserName = 'John';";
     let result = service.validate_code(code, "typescript", "src/user.ts");
@@ -445,7 +471,9 @@ fn test_correction_suggestions_include_transformation_rationale() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const UserName = 'John';";
     let result = service.validate_code(code, "typescript", "src/user.ts");
@@ -462,7 +490,9 @@ fn test_correction_suggestions_prioritization() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let code = "const UserName = 'John'; // Long line that might exceed max length";
     let result = service.validate_code(code, "typescript", "src/user.ts");
@@ -486,14 +516,18 @@ fn test_configuration_update_applies_to_subsequent_operations() {
     config2.version = "2.0.0".to_string();
 
     // Apply first configuration
-    service.update_standards_config("workspace-1", config1).unwrap();
+    service
+        .update_standards_config("workspace-1", config1)
+        .unwrap();
 
     // Validate with first configuration
     let result1 = service.validate_code("const x = 1;", "typescript", "test.ts");
     assert!(result1.is_ok());
 
     // Update configuration
-    service.update_standards_config("workspace-1", config2).unwrap();
+    service
+        .update_standards_config("workspace-1", config2)
+        .unwrap();
 
     // Validate with second configuration
     let result2 = service.validate_code("const x = 1;", "typescript", "test.ts");
@@ -513,7 +547,7 @@ fn test_configuration_update_without_system_restart() {
     for i in 0..3 {
         let mut updated_config = config.clone();
         updated_config.version = format!("1.0.{}", i);
-        
+
         let result = service.update_standards_config("workspace-1", updated_config.clone());
         assert!(result.is_ok());
 
@@ -529,12 +563,16 @@ fn test_configuration_hot_reload_consistency() {
     let config2 = create_config_with_multiple_languages();
 
     // Apply first configuration
-    service.update_standards_config("workspace-1", config1).unwrap();
+    service
+        .update_standards_config("workspace-1", config1)
+        .unwrap();
     let result1 = service.validate_code("const x = 1;", "typescript", "test.ts");
     assert!(result1.is_ok());
 
     // Hot-reload to second configuration
-    service.update_standards_config("workspace-1", config2).unwrap();
+    service
+        .update_standards_config("workspace-1", config2)
+        .unwrap();
     let result2 = service.validate_code("const x = 1;", "typescript", "test.ts");
     assert!(result2.is_ok());
 
@@ -552,7 +590,9 @@ fn test_validation_with_multiple_languages() {
     let service = DefaultStandardsValidationService::new();
     let config = create_config_with_multiple_languages();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Validate TypeScript code
     let ts_result = service.validate_code("const x = 1;", "typescript", "test.ts");
@@ -568,11 +608,13 @@ fn test_language_specific_standards_application() {
     let service = DefaultStandardsValidationService::new();
     let config = create_config_with_multiple_languages();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Get configuration and verify language-specific rules
     let retrieved = service.get_standards_config("workspace-1").unwrap();
-    
+
     let ts_standards = retrieved.standards.get("typescript").unwrap();
     assert!(ts_standards.enabled);
     assert!(!ts_standards.rules.is_empty());
@@ -591,7 +633,9 @@ fn test_validation_with_empty_code() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let result = service.validate_code("", "typescript", "test.ts");
     assert!(result.is_ok());
@@ -602,7 +646,9 @@ fn test_validation_with_large_code_file() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Create large code
     let large_code = "const x = 1;\n".repeat(1000);
@@ -615,7 +661,9 @@ fn test_validation_with_special_characters_in_path() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let result = service.validate_code("const x = 1;", "typescript", "src/special-chars_test.ts");
     assert!(result.is_ok());
@@ -625,17 +673,19 @@ fn test_validation_with_special_characters_in_path() {
 fn test_configuration_with_disabled_language() {
     let service = DefaultStandardsValidationService::new();
     let mut config = create_basic_config();
-    
+
     // Disable TypeScript
     if let Some(ts_standards) = config.standards.get_mut("typescript") {
         ts_standards.enabled = false;
     }
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let result = service.validate_code("const x = 1;", "typescript", "test.ts");
     assert!(result.is_ok());
-    
+
     let report = result.unwrap();
     assert_eq!(report.total_violations, 0);
 }
@@ -645,7 +695,9 @@ fn test_validation_with_unsupported_language() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     // Try to validate unsupported language
     let result = service.validate_code("x = 1", "rust", "test.rs");
@@ -662,7 +714,9 @@ fn test_violation_report_structure_completeness() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let result = service.validate_code("const x = 1;", "typescript", "src/test.ts");
     assert!(result.is_ok());
@@ -680,7 +734,9 @@ fn test_violation_report_sorting_by_severity() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let result = service.validate_code("const x = 1;", "typescript", "src/test.ts");
     assert!(result.is_ok());
@@ -688,11 +744,13 @@ fn test_violation_report_sorting_by_severity() {
     let report = result.unwrap();
 
     // Violations should be categorized by severity
-    assert!(report.violations_by_severity.contains_key("info") ||
-            report.violations_by_severity.contains_key("warning") ||
-            report.violations_by_severity.contains_key("error") ||
-            report.violations_by_severity.contains_key("critical") ||
-            report.total_violations == 0);
+    assert!(
+        report.violations_by_severity.contains_key("info")
+            || report.violations_by_severity.contains_key("warning")
+            || report.violations_by_severity.contains_key("error")
+            || report.violations_by_severity.contains_key("critical")
+            || report.total_violations == 0
+    );
 }
 
 #[test]
@@ -700,7 +758,9 @@ fn test_violation_report_statistics_calculation() {
     let service = DefaultStandardsValidationService::new();
     let config = create_basic_config();
 
-    service.update_standards_config("workspace-1", config).unwrap();
+    service
+        .update_standards_config("workspace-1", config)
+        .unwrap();
 
     let result = service.validate_code("const x = 1;", "typescript", "src/test.ts");
     assert!(result.is_ok());

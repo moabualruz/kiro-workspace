@@ -1,6 +1,8 @@
 //! Boilerplate registry management
 
-use crate::infrastructure::boilerplate_management::{BoilerplateError, BoilerplateMetadata, BoilerplateResult};
+use crate::infrastructure::boilerplate_management::{
+    BoilerplateError, BoilerplateMetadata, BoilerplateResult,
+};
 use std::collections::HashMap;
 
 /// Registry for managing enterprise boilerplates
@@ -72,4 +74,3 @@ impl Default for BoilerplateRegistry {
         Self::new()
     }
 }
-

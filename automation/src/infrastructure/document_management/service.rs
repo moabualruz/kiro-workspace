@@ -47,7 +47,8 @@ pub struct DefaultDocumentManagementService {
     storage: std::sync::Arc<dyn DocumentStorage>,
     validator: DocumentValidator,
     audit_logger: std::sync::Arc<dyn AuditLogger>,
-    metadata_store: std::sync::Arc<tokio::sync::Mutex<std::collections::HashMap<String, DocumentMetadata>>>,
+    metadata_store:
+        std::sync::Arc<tokio::sync::Mutex<std::collections::HashMap<String, DocumentMetadata>>>,
 }
 
 impl DefaultDocumentManagementService {
@@ -111,9 +112,7 @@ impl DocumentManagementService for DefaultDocumentManagementService {
         );
 
         // Store document
-        self.storage
-            .store(&metadata.id, content)
-            .await?;
+        self.storage.store(&metadata.id, content).await?;
 
         // Store metadata
         self.metadata_store
@@ -218,4 +217,3 @@ impl DocumentManagementService for DefaultDocumentManagementService {
         Ok(metadata)
     }
 }
-

@@ -1,9 +1,9 @@
-use workspace_tools::standards::{
-    StandardsConfigurationManager, StandardsConfig, LanguageStandards, StandardRule, SeverityLevel,
-};
 use std::collections::HashMap;
 use std::sync::Arc;
 use std::thread;
+use workspace_tools::standards::{
+    LanguageStandards, SeverityLevel, StandardRule, StandardsConfig, StandardsConfigurationManager,
+};
 
 /// Property 10: Standards Configuration Application Consistency
 /// For any standards configuration update, all subsequent code generation operations SHALL apply
@@ -119,7 +119,10 @@ fn test_configuration_application_consistency_multiple_updates() {
 
         // Verify each update is immediately applied
         let config = manager.get_config().unwrap();
-        assert_eq!(config.standards["typescript"].rules[0].id, format!("ts-rule-{}", i));
+        assert_eq!(
+            config.standards["typescript"].rules[0].id,
+            format!("ts-rule-{}", i)
+        );
         assert_eq!(config.version, format!("1.0.{}", i));
     }
 }

@@ -460,10 +460,9 @@ impl ImprovementApplicator for DefaultImprovementApplicator {
         let backup = format!("backup_of_{}", target_resource);
 
         // Store the applied improvement
-        let mut improvements = self
-            .applied_improvements
-            .lock()
-            .map_err(|e| ImprovementProposalError::application_error(format!("Lock error: {}", e)))?;
+        let mut improvements = self.applied_improvements.lock().map_err(|e| {
+            ImprovementProposalError::application_error(format!("Lock error: {}", e))
+        })?;
 
         let key = format!("{}:{}", proposal_id, target_resource);
         improvements.insert(key, changes.to_string());
@@ -528,18 +527,15 @@ impl ImprovementApplicator for DefaultImprovementApplicator {
         }
 
         // Remove the applied improvement with error recovery
-        let mut improvements = self
-            .applied_improvements
-            .lock()
-            .map_err(|e| {
-                ImprovementProposalError::application_error(format!(
-                    "Failed to acquire lock for rollback: {}",
-                    e
-                ))
-            })?;
+        let mut improvements = self.applied_improvements.lock().map_err(|e| {
+            ImprovementProposalError::application_error(format!(
+                "Failed to acquire lock for rollback: {}",
+                e
+            ))
+        })?;
 
         let key = format!("{}:{}", proposal_id, resource_path);
-        
+
         // Check if improvement exists before removing
         if !improvements.contains_key(&key) {
             return Err(ImprovementProposalError::application_error(format!(
@@ -572,13 +568,11 @@ impl ImprovementApplicator for DefaultImprovementApplicator {
         }
 
         // Check if the improvement was applied
-        let improvements = self
-            .applied_improvements
-            .lock()
-            .map_err(|e| ImprovementProposalError::application_error(format!("Lock error: {}", e)))?;
+        let improvements = self.applied_improvements.lock().map_err(|e| {
+            ImprovementProposalError::application_error(format!("Lock error: {}", e))
+        })?;
 
         let key = format!("{}:{}", proposal_id, resource_path);
         Ok(improvements.contains_key(&key))
     }
 }
-

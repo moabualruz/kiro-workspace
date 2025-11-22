@@ -34,7 +34,10 @@ impl StandardsConfigLoader {
     }
 
     /// Load standards from a directory containing YAML files
-    fn load_from_directory(&self, dir: &Path) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
+    fn load_from_directory(
+        &self,
+        dir: &Path,
+    ) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
         let mut standards = Vec::new();
 
         // Read all YAML files in the directory
@@ -62,17 +65,18 @@ impl StandardsConfigLoader {
             }
 
             // Only process YAML files
-            let extension = path
-                .extension()
-                .and_then(|ext| ext.to_str())
-                .unwrap_or("");
+            let extension = path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
 
             if extension == "yaml" || extension == "yml" || extension == "json" {
                 match self.load_single_file(&path) {
                     Ok(mut file_standards) => standards.append(&mut file_standards),
                     Err(e) => {
                         // Log error but continue loading other files
-                        eprintln!("Warning: Failed to load standards from {}: {}", path.display(), e);
+                        eprintln!(
+                            "Warning: Failed to load standards from {}: {}",
+                            path.display(),
+                            e
+                        );
                     }
                 }
             }
@@ -105,7 +109,10 @@ impl StandardsConfigLoader {
     }
 
     /// Load standards from YAML content string
-    pub fn load_from_yaml(&self, content: &str) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
+    pub fn load_from_yaml(
+        &self,
+        content: &str,
+    ) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
         // Try to parse as a single standard
         match ConfigurationParser::parse_standard_yaml(content) {
             Ok(standard) => Ok(vec![standard]),
@@ -117,7 +124,10 @@ impl StandardsConfigLoader {
     }
 
     /// Load standards from JSON content string
-    pub fn load_from_json(&self, content: &str) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
+    pub fn load_from_json(
+        &self,
+        content: &str,
+    ) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
         // Try to parse as a single standard
         match ConfigurationParser::parse_standard_json(content) {
             Ok(standard) => Ok(vec![standard]),
@@ -129,9 +139,7 @@ impl StandardsConfigLoader {
     }
 
     /// Load standards into a registry
-    pub fn load_into_registry(
-        &self,
-    ) -> StandardsEnforcementResult<InMemoryStandardsRegistry> {
+    pub fn load_into_registry(&self) -> StandardsEnforcementResult<InMemoryStandardsRegistry> {
         let standards = self.load_from_file()?;
         InMemoryStandardsRegistry::with_standards(standards)
     }

@@ -7,8 +7,8 @@ use crate::infrastructure::boilerplate_management::{
     BoilerplateError, BoilerplateResult, GeneratedProject,
 };
 use crate::infrastructure::document_management::{
-    GenerationContextProvider, GenerationContextSummary, GenerationReport,
-    DocumentUsage, GenerationStatus, DocumentContext,
+    DocumentContext, DocumentUsage, GenerationContextProvider, GenerationContextSummary,
+    GenerationReport, GenerationStatus,
 };
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
@@ -127,10 +127,12 @@ impl DocumentIntegrationService {
             .context_provider
             .get_documents_for_generation(project_id)
             .await
-            .map_err(|e| BoilerplateError::DocumentIntegration(format!(
-                "Failed to retrieve documents: {}",
-                e
-            )))?;
+            .map_err(|e| {
+                BoilerplateError::DocumentIntegration(format!(
+                    "Failed to retrieve documents: {}",
+                    e
+                ))
+            })?;
 
         if contexts.is_empty() {
             result.add_warning("No documents found for project".to_string());
@@ -147,7 +149,10 @@ impl DocumentIntegrationService {
                 result.add_warning(format!(
                     "Document {} not available: {}",
                     context.metadata.name,
-                    context.error.as_ref().unwrap_or(&"Unknown error".to_string())
+                    context
+                        .error
+                        .as_ref()
+                        .unwrap_or(&"Unknown error".to_string())
                 ));
                 continue;
             }
@@ -215,10 +220,12 @@ impl DocumentIntegrationService {
             .context_provider
             .get_context_summary(project_id)
             .await
-            .map_err(|e| BoilerplateError::DocumentIntegration(format!(
-                "Failed to get context summary: {}",
-                e
-            )))?;
+            .map_err(|e| {
+                BoilerplateError::DocumentIntegration(format!(
+                    "Failed to get context summary: {}",
+                    e
+                ))
+            })?;
 
         report.set_context_summary(summary);
 
@@ -229,7 +236,11 @@ impl DocumentIntegrationService {
             } else {
                 DocumentUsage::error(
                     &context.metadata,
-                    context.error.as_ref().unwrap_or(&"Unknown error".to_string()).clone(),
+                    context
+                        .error
+                        .as_ref()
+                        .unwrap_or(&"Unknown error".to_string())
+                        .clone(),
                 )
             };
             report.add_document_usage(usage);
@@ -269,17 +280,22 @@ impl DocumentIntegrationService {
             .context_provider
             .get_documents_for_generation(project_id)
             .await
-            .map_err(|e| BoilerplateError::DocumentIntegration(format!(
-                "Failed to retrieve documents: {}",
-                e
-            )))?;
+            .map_err(|e| {
+                BoilerplateError::DocumentIntegration(format!(
+                    "Failed to retrieve documents: {}",
+                    e
+                ))
+            })?;
 
         if contexts.is_empty() {
             return Ok(());
         }
 
         // Create documents directory in project
-        project.structure.directories.push("docs/business-documents".to_string());
+        project
+            .structure
+            .directories
+            .push("docs/business-documents".to_string());
 
         // Add each document to project
         for context in contexts {
@@ -295,33 +311,31 @@ impl DocumentIntegrationService {
             }
 
             // Add document file to project
-            let file_path = format!(
-                "docs/business-documents/{}",
-                context.metadata.name
-            );
+            let file_path = format!("docs/business-documents/{}", context.metadata.name);
 
-            project.documentation_files.push(crate::infrastructure::boilerplate_management::DocumentationFile {
-                path: file_path,
-                content: context.content.clone(),
-            });
+            project.documentation_files.push(
+                crate::infrastructure::boilerplate_management::DocumentationFile {
+                    path: file_path,
+                    content: context.content.clone(),
+                },
+            );
         }
 
         Ok(())
     }
 
     /// Get document context for generation
-    pub async fn get_generation_context(
-        &self,
-        project_id: &str,
-    ) -> BoilerplateResult<String> {
+    pub async fn get_generation_context(&self, project_id: &str) -> BoilerplateResult<String> {
         let contexts = self
             .context_provider
             .get_documents_for_generation(project_id)
             .await
-            .map_err(|e| BoilerplateError::DocumentIntegration(format!(
-                "Failed to retrieve documents: {}",
-                e
-            )))?;
+            .map_err(|e| {
+                BoilerplateError::DocumentIntegration(format!(
+                    "Failed to retrieve documents: {}",
+                    e
+                ))
+            })?;
 
         Ok(self.context_provider.format_for_generation(&contexts))
     }
@@ -334,11 +348,11 @@ impl DocumentIntegrationService {
         self.context_provider
             .get_context_summary(project_id)
             .await
-            .map_err(|e| BoilerplateError::DocumentIntegration(format!(
-                "Failed to get context summary: {}",
-                e
-            )))
+            .map_err(|e| {
+                BoilerplateError::DocumentIntegration(format!(
+                    "Failed to get context summary: {}",
+                    e
+                ))
+            })
     }
 }
-
-

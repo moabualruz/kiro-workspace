@@ -5,11 +5,11 @@
 //!
 //! **Feature: standards-compliance-reporting**
 
+use chrono::{Duration, Utc};
+use std::collections::HashMap;
 use workspace_tools::governance::compliance_reporting::*;
 use workspace_tools::governance::compliance_storage::*;
 use workspace_tools::governance::trend_analyzer::*;
-use chrono::{Duration, Utc};
-use std::collections::HashMap;
 
 // ============================================================================
 // Property 3: Historical Data Persistence
@@ -355,7 +355,6 @@ async fn property_historical_data_persistence_date_range_query() {
     }
 }
 
-
 // ============================================================================
 // Property 4: Trend Analysis Completeness
 // **Feature: standards-compliance-reporting, Property 4: Trend Analysis Completeness**
@@ -409,7 +408,10 @@ async fn property_trend_analysis_completeness_includes_all_metrics() {
         .expect("Should get trends");
 
     // Property: Trends must include data points
-    assert!(!trends.data_points.is_empty(), "Trends must include data points");
+    assert!(
+        !trends.data_points.is_empty(),
+        "Trends must include data points"
+    );
 
     // Property: Trends must include violation count changes
     let has_violation_changes = trends
@@ -541,7 +543,10 @@ async fn property_trend_analysis_completeness_identifies_resolved_violations() {
         .expect("Should get trends");
 
     // Property: Trends must identify resolved violations
-    let has_resolved_violations = trends.data_points.iter().any(|dp| dp.resolved_violations > 0);
+    let has_resolved_violations = trends
+        .data_points
+        .iter()
+        .any(|dp| dp.resolved_violations > 0);
     assert!(
         has_resolved_violations,
         "Trends must identify resolved violations when violation count decreases"

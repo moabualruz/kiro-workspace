@@ -6,18 +6,22 @@
 //! - Guidance generation
 //! - Violation categorization and grouping
 
-use workspace_tools::governance::compliance::{
-    CodeExample, ComplianceCategory, ComplianceCriterion, ComplianceRequirement,
-    ComplianceSeverity, ComplianceContext, EnforcementLevel, EnforcementPoint,
-    EnforcementPolicy, RemediationGuide, RequirementScope, ScopeType,
-};
-use workspace_tools::governance::violation_detector::{
-    ViolationDetector, ViolationDetectionResult,
-};
 use chrono::Utc;
 use std::collections::HashMap;
+use workspace_tools::governance::compliance::{
+    CodeExample, ComplianceCategory, ComplianceContext, ComplianceCriterion, ComplianceRequirement,
+    ComplianceSeverity, EnforcementLevel, EnforcementPoint, EnforcementPolicy, RemediationGuide,
+    RequirementScope, ScopeType,
+};
+use workspace_tools::governance::violation_detector::{
+    ViolationDetectionResult, ViolationDetector,
+};
 
-fn create_test_standard(id: &str, name: &str, severity: ComplianceSeverity) -> ComplianceRequirement {
+fn create_test_standard(
+    id: &str,
+    name: &str,
+    severity: ComplianceSeverity,
+) -> ComplianceRequirement {
     ComplianceRequirement {
         id: id.to_string(),
         name: name.to_string(),
@@ -490,11 +494,7 @@ fn test_violation_severity_levels() {
 
     assert_eq!(result.violations.len(), 4);
 
-    let severities: Vec<_> = result
-        .violations
-        .iter()
-        .map(|v| &v.severity)
-        .collect();
+    let severities: Vec<_> = result.violations.iter().map(|v| &v.severity).collect();
 
     assert!(severities.contains(&&ComplianceSeverity::Critical));
     assert!(severities.contains(&&ComplianceSeverity::High));

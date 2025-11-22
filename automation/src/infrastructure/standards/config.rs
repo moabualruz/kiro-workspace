@@ -1,9 +1,9 @@
 use crate::infrastructure::standards::configuration::{
-    StandardDefinition, StandardProfile, StandardVersion, VersionChange,
-    ImportAuditRecord, ImportSource,
+    ImportAuditRecord, ImportSource, StandardDefinition, StandardProfile, StandardVersion,
+    VersionChange,
 };
-use crate::infrastructure::standards::schema_validator::StandardSchemaValidator;
 use crate::infrastructure::standards::pattern_validator::PatternValidator;
+use crate::infrastructure::standards::schema_validator::StandardSchemaValidator;
 use anyhow::{anyhow, Result};
 use chrono::Utc;
 use std::collections::HashMap;
@@ -28,7 +28,11 @@ pub trait StandardsConfigManager: Send + Sync {
     fn update_standard(&self, id: &str, updates: StandardDefinition) -> ConfigManagerResult<()>;
 
     /// Create a new version of a standard
-    fn version_standard(&self, id: &str, changes: Vec<VersionChange>) -> ConfigManagerResult<String>;
+    fn version_standard(
+        &self,
+        id: &str,
+        changes: Vec<VersionChange>,
+    ) -> ConfigManagerResult<String>;
 
     /// Get version history for a standard
     fn get_version_history(&self, id: &str) -> ConfigManagerResult<Vec<StandardVersion>>;
@@ -46,13 +50,23 @@ pub trait StandardsConfigManager: Send + Sync {
     fn import_standards(&self, source: &ImportSource) -> ConfigManagerResult<Vec<String>>;
 
     /// Export standards to a format
-    fn export_standards(&self, ids: &[String], format: ExportFormat) -> ConfigManagerResult<String>;
+    fn export_standards(&self, ids: &[String], format: ExportFormat)
+        -> ConfigManagerResult<String>;
 
     /// Pin a project to a specific standard version
-    fn pin_standard_version(&self, project: &str, standard_id: &str, version: &str) -> ConfigManagerResult<()>;
+    fn pin_standard_version(
+        &self,
+        project: &str,
+        standard_id: &str,
+        version: &str,
+    ) -> ConfigManagerResult<()>;
 
     /// Get pinned version for a project
-    fn get_pinned_version(&self, project: &str, standard_id: &str) -> ConfigManagerResult<Option<String>>;
+    fn get_pinned_version(
+        &self,
+        project: &str,
+        standard_id: &str,
+    ) -> ConfigManagerResult<Option<String>>;
 }
 
 /// Export format for standards
@@ -99,8 +113,8 @@ impl DefaultStandardsConfigManager {
 
     /// Load standards from YAML string
     pub fn load_from_yaml(&self, content: &str) -> ConfigManagerResult<()> {
-        let standards: Vec<StandardDefinition> = serde_yaml::from_str(content)
-            .map_err(|e| anyhow!("Failed to parse YAML: {}", e))?;
+        let standards: Vec<StandardDefinition> =
+            serde_yaml::from_str(content).map_err(|e| anyhow!("Failed to parse YAML: {}", e))?;
 
         for standard in standards {
             self.define_standard(standard)?;
@@ -111,8 +125,8 @@ impl DefaultStandardsConfigManager {
 
     /// Load standards from JSON string
     pub fn load_from_json(&self, content: &str) -> ConfigManagerResult<()> {
-        let standards: Vec<StandardDefinition> = serde_json::from_str(content)
-            .map_err(|e| anyhow!("Failed to parse JSON: {}", e))?;
+        let standards: Vec<StandardDefinition> =
+            serde_json::from_str(content).map_err(|e| anyhow!("Failed to parse JSON: {}", e))?;
 
         for standard in standards {
             self.define_standard(standard)?;
@@ -128,8 +142,7 @@ impl DefaultStandardsConfigManager {
             standards.push(self.get_standard(id)?);
         }
 
-        serde_yaml::to_string(&standards)
-            .map_err(|e| anyhow!("Failed to serialize to YAML: {}", e))
+        serde_yaml::to_string(&standards).map_err(|e| anyhow!("Failed to serialize to YAML: {}", e))
     }
 
     /// Export standards to JSON string
@@ -228,7 +241,11 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
         Ok(())
     }
 
-    fn version_standard(&self, id: &str, changes: Vec<VersionChange>) -> ConfigManagerResult<String> {
+    fn version_standard(
+        &self,
+        id: &str,
+        changes: Vec<VersionChange>,
+    ) -> ConfigManagerResult<String> {
         // Get the current standard
         let standard = self.get_standard(id)?;
 
@@ -292,34 +309,46 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
     fn import_standards(&self, source: &ImportSource) -> ConfigManagerResult<Vec<String>> {
         // For now, we'll just return an error for all import sources
         // In a real implementation, this would handle different source types
-        Err(anyhow!(
-            "Import from {:?} not yet implemented",
-            source
-        ))
+        Err(anyhow!("Import from {:?} not yet implemented", source))
     }
 
-    fn export_standards(&self, ids: &[String], format: ExportFormat) -> ConfigManagerResult<String> {
+    fn export_standards(
+        &self,
+        ids: &[String],
+        format: ExportFormat,
+    ) -> ConfigManagerResult<String> {
         match format {
             ExportFormat::Yaml => self.export_to_yaml(ids),
             ExportFormat::Json => self.export_to_json(ids),
         }
     }
 
-    fn pin_standard_version(&self, project: &str, standard_id: &str, version: &str) -> ConfigManagerResult<()> {
+    fn pin_standard_version(
+        &self,
+        project: &str,
+        standard_id: &str,
+        version: &str,
+    ) -> ConfigManagerResult<()> {
         // Verify the standard exists
         self.get_standard(standard_id)?;
 
         // Store the pinned version
         {
             let mut pinned = self.pinned_versions.write().unwrap();
-            let project_pins = pinned.entry(project.to_string()).or_insert_with(HashMap::new);
+            let project_pins = pinned
+                .entry(project.to_string())
+                .or_insert_with(HashMap::new);
             project_pins.insert(standard_id.to_string(), version.to_string());
         }
 
         Ok(())
     }
 
-    fn get_pinned_version(&self, project: &str, standard_id: &str) -> ConfigManagerResult<Option<String>> {
+    fn get_pinned_version(
+        &self,
+        project: &str,
+        standard_id: &str,
+    ) -> ConfigManagerResult<Option<String>> {
         let pinned = self.pinned_versions.read().unwrap();
         Ok(pinned
             .get(project)
@@ -384,4 +413,3 @@ fn generate_changelog(changes: &[VersionChange]) -> String {
 
     changelog
 }
-

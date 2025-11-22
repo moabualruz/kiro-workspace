@@ -3,8 +3,10 @@
 //! This module provides language-agnostic code parsing using regex-based analysis.
 //! For production use, language-specific parsers (tree-sitter, syn, etc.) should be integrated.
 
+use crate::infrastructure::learning::pattern_extraction::parsers::{
+    AstNode, Class, CodeStructure, Function, Identifier, Import,
+};
 use crate::infrastructure::learning::pattern_extraction::traits::CodeParser;
-use crate::infrastructure::learning::pattern_extraction::parsers::{AstNode, CodeStructure, Class, Function, Identifier, Import};
 use anyhow::{anyhow, Result};
 use async_trait::async_trait;
 use regex::Regex;
@@ -21,16 +23,20 @@ impl GenericCodeParser {
     /// Parse identifiers from code
     fn parse_identifiers(&self, code: &str, language: &str) -> Vec<Identifier> {
         let mut identifiers = Vec::new();
-        
+
         // Simple regex-based identifier extraction
         // This is a basic implementation; production code should use language-specific parsers
         let identifier_pattern = match language {
-            "typescript" | "javascript" => r"(?:const|let|var|function|class|interface|type)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)",
+            "typescript" | "javascript" => {
+                r"(?:const|let|var|function|class|interface|type)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)"
+            }
             "python" => r"(?:def|class)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "rust" => r"(?:fn|struct|enum|trait|impl|pub fn|pub struct)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "go" => r"(?:func|type|const|var)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "kotlin" => r"(?:fun|class|interface|object|data class)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
-            "java" => r"(?:public|private|protected)?\s*(?:static)?\s*(?:class|interface|enum)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+            "java" => {
+                r"(?:public|private|protected)?\s*(?:static)?\s*(?:class|interface|enum)\s+([a-zA-Z_][a-zA-Z0-9_]*)"
+            }
             "php" => r"(?:function|class|interface)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "dart" => r"(?:class|void|int|String|bool|dynamic)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             _ => r"([a-zA-Z_][a-zA-Z0-9_]*)",
@@ -59,12 +65,16 @@ impl GenericCodeParser {
         let mut functions = Vec::new();
 
         let function_pattern = match language {
-            "typescript" | "javascript" => r"(?:async\s+)?(?:function\s+)?([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\(",
+            "typescript" | "javascript" => {
+                r"(?:async\s+)?(?:function\s+)?([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\("
+            }
             "python" => r"def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "rust" => r"(?:pub\s+)?(?:async\s+)?fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "go" => r"func\s+(?:\([^)]*\)\s+)?([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "kotlin" => r"(?:fun|suspend fun)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
-            "java" => r"(?:public|private|protected)?\s*(?:static)?\s*(?:void|int|String|boolean|[A-Z][a-zA-Z0-9_]*)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
+            "java" => {
+                r"(?:public|private|protected)?\s*(?:static)?\s*(?:void|int|String|boolean|[A-Z][a-zA-Z0-9_]*)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\("
+            }
             "php" => r"function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "dart" => r"(?:void|int|String|bool|dynamic|Future)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             _ => r"(?:function|fn|def)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
@@ -93,12 +103,16 @@ impl GenericCodeParser {
         let mut classes = Vec::new();
 
         let class_pattern = match language {
-            "typescript" | "javascript" => r"(?:export\s+)?(?:abstract\s+)?class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)",
+            "typescript" | "javascript" => {
+                r"(?:export\s+)?(?:abstract\s+)?class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)"
+            }
             "python" => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "rust" => r"(?:pub\s+)?struct\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "go" => r"type\s+([a-zA-Z_][a-zA-Z0-9_]*)\s+struct",
             "kotlin" => r"(?:data\s+)?class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
-            "java" => r"(?:public|private|protected)?\s*(?:abstract)?\s*class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
+            "java" => {
+                r"(?:public|private|protected)?\s*(?:abstract)?\s*class\s+([a-zA-Z_][a-zA-Z0-9_]*)"
+            }
             "php" => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "dart" => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             _ => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
@@ -127,7 +141,9 @@ impl GenericCodeParser {
         let mut imports = Vec::new();
 
         let import_pattern = match language {
-            "typescript" | "javascript" => r#"(?:import|require)\s+(?:\{[^}]*\}|[a-zA-Z_$][a-zA-Z0-9_$]*)\s+from\s+['"]([^'"]+)['"]"#,
+            "typescript" | "javascript" => {
+                r#"(?:import|require)\s+(?:\{[^}]*\}|[a-zA-Z_$][a-zA-Z0-9_$]*)\s+from\s+['"]([^'"]+)['"]"#
+            }
             "python" => r"(?:import|from)\s+([a-zA-Z0-9_.]+)",
             "rust" => r"use\s+([a-zA-Z0-9_:]+)",
             "go" => r#"import\s+(?:\(|")?([a-zA-Z0-9_/]+)"#,
@@ -190,9 +206,17 @@ impl CodeParser for GenericCodeParser {
     async fn parse(&self, code: &str, language: &str) -> Result<CodeStructure> {
         // Validate language is supported
         let supported_languages = vec![
-            "typescript", "javascript", "python", "rust", "go", "kotlin", "java", "php", "dart",
+            "typescript",
+            "javascript",
+            "python",
+            "rust",
+            "go",
+            "kotlin",
+            "java",
+            "php",
+            "dart",
         ];
-        
+
         if !supported_languages.contains(&language) {
             return Err(anyhow!(
                 "Unsupported language: {}. Supported languages: {}",
@@ -261,4 +285,3 @@ impl CodeParser for GenericCodeParser {
         Ok(self.build_ast(code))
     }
 }
-

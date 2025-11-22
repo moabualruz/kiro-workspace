@@ -8,15 +8,15 @@
 //! 2. Proposal Generation - Generate improvement proposals from patterns
 //! 3. Approval Workflow - Manage administrator approval and application of improvements
 
-use crate::infrastructure::learning::pattern_extraction::PatternExtractionAPI;
-use crate::infrastructure::learning::improvement_proposals::{
-    PatternAnalyzer, ProposalGenerator, ApprovalWorkflow, ImprovementApplicator,
-    AuditLogger, ImprovementProposal, AuditLogEntry,
-};
 use crate::infrastructure::learning::error::{LearningError, LearningResult};
+use crate::infrastructure::learning::improvement_proposals::{
+    ApprovalWorkflow, AuditLogEntry, AuditLogger, ImprovementApplicator, ImprovementProposal,
+    PatternAnalyzer, ProposalGenerator,
+};
+use crate::infrastructure::learning::pattern_extraction::PatternExtractionAPI;
 use anyhow::Result;
-use std::sync::Arc;
 use chrono::{DateTime, Utc};
+use std::sync::Arc;
 
 /// Configuration for the Learning System
 #[derive(Debug, Clone)]
@@ -127,7 +127,8 @@ impl LearningSystemAPI {
             return Ok(0);
         }
 
-        let patterns = self.pattern_extraction_api
+        let patterns = self
+            .pattern_extraction_api
             .extract_from_file(code, language, source_file)
             .await
             .map_err(|e| LearningError::pattern_extraction_failed(e.to_string()))?;
@@ -152,7 +153,8 @@ impl LearningSystemAPI {
             return Ok(0);
         }
 
-        let patterns = self.pattern_extraction_api
+        let patterns = self
+            .pattern_extraction_api
             .extract_from_files(files)
             .await
             .map_err(|e| LearningError::pattern_extraction_failed(e.to_string()))?;
@@ -171,7 +173,8 @@ impl LearningSystemAPI {
         }
 
         // Get high-confidence patterns
-        let patterns = self.pattern_extraction_api
+        let patterns = self
+            .pattern_extraction_api
             .get_high_confidence_patterns()
             .await
             .map_err(|e| LearningError::analysis_failed(e.to_string()))?;
@@ -184,7 +187,10 @@ impl LearningSystemAPI {
 
         // Generate proposals
         let mut proposals = Vec::new();
-        for pattern in filtered_patterns.iter().take(self.config.max_proposals_per_cycle) {
+        for pattern in filtered_patterns
+            .iter()
+            .take(self.config.max_proposals_per_cycle)
+        {
             // Generate rationale and impact from pattern
             let rationale = self.proposal_generator.generate_rationale(
                 &pattern.id,
@@ -192,11 +198,10 @@ impl LearningSystemAPI {
                 pattern.confidence,
                 pattern.frequency,
             );
-            
-            let impact = self.proposal_generator.estimate_impact(
-                pattern.frequency,
-                pattern.confidence,
-            );
+
+            let impact = self
+                .proposal_generator
+                .estimate_impact(pattern.frequency, pattern.confidence);
 
             // Generate proposal
             match self.proposal_generator.generate_proposal(
@@ -259,10 +264,7 @@ impl LearningSystemAPI {
     /// # Returns
     ///
     /// A result containing the number of improvements applied
-    pub fn apply_improvements(
-        &self,
-        proposal_ids: Vec<String>,
-    ) -> LearningResult<usize> {
+    pub fn apply_improvements(&self, proposal_ids: Vec<String>) -> LearningResult<usize> {
         let mut applied_count = 0;
 
         for proposal_id in proposal_ids {
@@ -333,7 +335,7 @@ impl LearningSystemAPI {
                     .filter(|p| p.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Approved)
                     .map(|p| p.id.clone())
                     .collect();
-                
+
                 let improvements_applied = self.apply_improvements(approved_ids).unwrap_or(0);
 
                 Ok(LearningOperationResult {
@@ -346,17 +348,15 @@ impl LearningSystemAPI {
                     error: None,
                 })
             }
-            Err(e) => {
-                Ok(LearningOperationResult {
-                    success: false,
-                    patterns_processed: patterns_extracted,
-                    proposals_generated,
-                    proposals_approved: proposals_presented,
-                    improvements_applied: 0,
-                    timestamp: start_time,
-                    error: Some(e.to_string()),
-                })
-            }
+            Err(e) => Ok(LearningOperationResult {
+                success: false,
+                patterns_processed: patterns_extracted,
+                proposals_generated,
+                proposals_approved: proposals_presented,
+                improvements_applied: 0,
+                timestamp: start_time,
+                error: Some(e.to_string()),
+            }),
         }
     }
 
@@ -452,7 +452,10 @@ impl LearningSystemAPIBuilder {
     }
 
     /// Set the improvement applicator
-    pub fn with_improvement_applicator(mut self, applicator: Arc<dyn ImprovementApplicator>) -> Self {
+    pub fn with_improvement_applicator(
+        mut self,
+        applicator: Arc<dyn ImprovementApplicator>,
+    ) -> Self {
         self.improvement_applicator = Some(applicator);
         self
     }
@@ -465,17 +468,23 @@ impl LearningSystemAPIBuilder {
 
     /// Build the LearningSystemAPI
     pub fn build(self) -> Result<LearningSystemAPI> {
-        let pattern_extraction_api = self.pattern_extraction_api
+        let pattern_extraction_api = self
+            .pattern_extraction_api
             .ok_or_else(|| anyhow::anyhow!("Pattern extraction API is required"))?;
-        let pattern_analyzer = self.pattern_analyzer
+        let pattern_analyzer = self
+            .pattern_analyzer
             .ok_or_else(|| anyhow::anyhow!("Pattern analyzer is required"))?;
-        let proposal_generator = self.proposal_generator
+        let proposal_generator = self
+            .proposal_generator
             .ok_or_else(|| anyhow::anyhow!("Proposal generator is required"))?;
-        let approval_workflow = self.approval_workflow
+        let approval_workflow = self
+            .approval_workflow
             .ok_or_else(|| anyhow::anyhow!("Approval workflow is required"))?;
-        let improvement_applicator = self.improvement_applicator
+        let improvement_applicator = self
+            .improvement_applicator
             .ok_or_else(|| anyhow::anyhow!("Improvement applicator is required"))?;
-        let audit_logger = self.audit_logger
+        let audit_logger = self
+            .audit_logger
             .ok_or_else(|| anyhow::anyhow!("Audit logger is required"))?;
 
         Ok(LearningSystemAPI::new(
@@ -495,5 +504,3 @@ impl Default for LearningSystemAPIBuilder {
         Self::new()
     }
 }
-
-

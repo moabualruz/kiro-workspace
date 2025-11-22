@@ -125,14 +125,26 @@ impl ComplianceValidationResult {
     /// Get detailed report
     pub fn get_detailed_report(&self) -> String {
         let mut report = String::new();
-        report.push_str(&format!("Compliance Status: {}\n", if self.is_compliant { "COMPLIANT" } else { "NON-COMPLIANT" }));
+        report.push_str(&format!(
+            "Compliance Status: {}\n",
+            if self.is_compliant {
+                "COMPLIANT"
+            } else {
+                "NON-COMPLIANT"
+            }
+        ));
         report.push_str(&format!("Validated At: {}\n", self.validated_at));
         report.push_str(&format!("Duration: {} ms\n\n", self.duration_ms));
 
         if !self.violations.is_empty() {
             report.push_str("Violations:\n");
             for (idx, violation) in self.violations.iter().enumerate() {
-                report.push_str(&format!("{}. {} ({})\n", idx + 1, violation.description, violation.severity));
+                report.push_str(&format!(
+                    "{}. {} ({})\n",
+                    idx + 1,
+                    violation.description,
+                    violation.severity
+                ));
             }
             report.push('\n');
         }
@@ -345,7 +357,9 @@ impl UnifiedComplianceValidator {
 
         // Add recommendations
         if document_count == 0 {
-            result.add_recommendation("Upload business documents to improve code generation quality".to_string());
+            result.add_recommendation(
+                "Upload business documents to improve code generation quality".to_string(),
+            );
         }
 
         if self.document_rules.require_encryption {
@@ -372,7 +386,10 @@ impl UnifiedComplianceValidator {
 
         // Check boilerplate is allowed
         if !self.boilerplate_rules.allowed_boilerplates.is_empty()
-            && !self.boilerplate_rules.allowed_boilerplates.contains(&boilerplate_id.to_string())
+            && !self
+                .boilerplate_rules
+                .allowed_boilerplates
+                .contains(&boilerplate_id.to_string())
         {
             result.add_violation(SimpleComplianceViolation {
                 id: "BOILERPLATE_NOT_ALLOWED".to_string(),
@@ -393,7 +410,9 @@ impl UnifiedComplianceValidator {
                 id: "SECURITY_FEATURES_REQUIRED".to_string(),
                 description: "Security features are required but not enabled".to_string(),
                 severity: "Error".to_string(),
-                remediation: Some("Enable security features in boilerplate configuration".to_string()),
+                remediation: Some(
+                    "Enable security features in boilerplate configuration".to_string(),
+                ),
             });
         }
 
@@ -404,7 +423,9 @@ impl UnifiedComplianceValidator {
                 id: "COMPLIANCE_FEATURES_REQUIRED".to_string(),
                 description: "Compliance features are required but not enabled".to_string(),
                 severity: "Error".to_string(),
-                remediation: Some("Enable compliance features in boilerplate configuration".to_string()),
+                remediation: Some(
+                    "Enable compliance features in boilerplate configuration".to_string(),
+                ),
             });
         }
 
@@ -415,7 +436,9 @@ impl UnifiedComplianceValidator {
                 id: "MONITORING_FEATURES_REQUIRED".to_string(),
                 description: "Monitoring features are required but not enabled".to_string(),
                 severity: "Error".to_string(),
-                remediation: Some("Enable monitoring features in boilerplate configuration".to_string()),
+                remediation: Some(
+                    "Enable monitoring features in boilerplate configuration".to_string(),
+                ),
             });
         }
 
@@ -425,7 +448,9 @@ impl UnifiedComplianceValidator {
                 id: "DOCUMENTATION_REQUIRED".to_string(),
                 description: "Documentation is required but not generated".to_string(),
                 severity: "Error".to_string(),
-                remediation: Some("Enable documentation generation in boilerplate configuration".to_string()),
+                remediation: Some(
+                    "Enable documentation generation in boilerplate configuration".to_string(),
+                ),
             });
         }
 
@@ -440,7 +465,9 @@ impl UnifiedComplianceValidator {
         }
 
         // Add recommendations
-        result.add_recommendation("Review generated code for compliance with organizational standards".to_string());
+        result.add_recommendation(
+            "Review generated code for compliance with organizational standards".to_string(),
+        );
         result.add_recommendation("Run security scanning on generated code".to_string());
 
         Ok(result)
@@ -480,13 +507,18 @@ impl UnifiedComplianceValidator {
         // Combine results
         combined_result.is_compliant = doc_result.is_compliant && boilerplate_result.is_compliant;
         combined_result.violations.extend(doc_result.violations);
-        combined_result.violations.extend(boilerplate_result.violations);
+        combined_result
+            .violations
+            .extend(boilerplate_result.violations);
         combined_result.warnings.extend(doc_result.warnings);
         combined_result.warnings.extend(boilerplate_result.warnings);
-        combined_result.recommendations.extend(doc_result.recommendations);
-        combined_result.recommendations.extend(boilerplate_result.recommendations);
+        combined_result
+            .recommendations
+            .extend(doc_result.recommendations);
+        combined_result
+            .recommendations
+            .extend(boilerplate_result.recommendations);
 
         Ok(combined_result)
     }
 }
-

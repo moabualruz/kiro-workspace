@@ -297,4 +297,3 @@ pub struct ExecutionStatistics {
     /// Success rate as percentage
     pub success_rate: f64,
 }
-

@@ -9,8 +9,8 @@ use crate::infrastructure::generation::{
     ValidationError, ValidationResults, ValidationWarning,
 };
 use crate::infrastructure::standards::{
-    GenerationBlockerConfig, StandardsValidator, StandardDefinition, StandardViolation,
-    StandardRuleDefinition, StandardsEnforcementResult,
+    GenerationBlockerConfig, StandardDefinition, StandardRuleDefinition, StandardViolation,
+    StandardsEnforcementResult, StandardsValidator,
 };
 use std::collections::HashMap;
 use std::sync::Arc;
@@ -169,5 +169,3 @@ pub trait StandardsValidationExtension {
         GenerationStage::OutputValidation
     }
 }
-
-

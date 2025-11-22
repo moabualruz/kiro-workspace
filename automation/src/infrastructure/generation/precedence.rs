@@ -3,7 +3,9 @@
 //! Provides template selection based on priority hierarchy and conflict resolution
 //! for templates that apply to the same file.
 
-use crate::infrastructure::generation::{GenerationError, GenerationResult, Template, TemplateContext};
+use crate::infrastructure::generation::{
+    GenerationError, GenerationResult, Template, TemplateContext,
+};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
@@ -302,4 +304,3 @@ impl Default for TemplatePrecedenceEngine {
         Self::new()
     }
 }
-

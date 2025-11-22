@@ -1,6 +1,8 @@
 //! Document Query Operations
 
-use crate::infrastructure::document_management::{DocumentError, DocumentMetadata, DocumentResult, ProjectMetadataManager};
+use crate::infrastructure::document_management::{
+    DocumentError, DocumentMetadata, DocumentResult, ProjectMetadataManager,
+};
 use async_trait::async_trait;
 
 /// Pagination parameters
@@ -110,16 +112,10 @@ pub trait DocumentQueryManager: Send + Sync {
     ) -> DocumentResult<PaginatedResult<DocumentMetadata>>;
 
     /// Get documents sorted by upload date (newest first)
-    async fn get_sorted_by_date(
-        &self,
-        project_id: &str,
-    ) -> DocumentResult<Vec<DocumentMetadata>>;
+    async fn get_sorted_by_date(&self, project_id: &str) -> DocumentResult<Vec<DocumentMetadata>>;
 
     /// Get documents sorted by size (largest first)
-    async fn get_sorted_by_size(
-        &self,
-        project_id: &str,
-    ) -> DocumentResult<Vec<DocumentMetadata>>;
+    async fn get_sorted_by_size(&self, project_id: &str) -> DocumentResult<Vec<DocumentMetadata>>;
 }
 
 /// Default document query manager implementation
@@ -197,9 +193,7 @@ impl DocumentQueryManager for DefaultDocumentQueryManager {
         let offset = pagination.offset();
 
         if offset >= total && total > 0 {
-            return Err(DocumentError::validation_error(
-                "Page number out of range",
-            ));
+            return Err(DocumentError::validation_error("Page number out of range"));
         }
 
         let items: Vec<DocumentMetadata> = documents
@@ -222,17 +216,13 @@ impl DocumentQueryManager for DefaultDocumentQueryManager {
         document_type: &str,
         pagination: PaginationParams,
     ) -> DocumentResult<PaginatedResult<DocumentMetadata>> {
-        let filtered = self
-            .filter_by_type(project_id, document_type)
-            .await?;
+        let filtered = self.filter_by_type(project_id, document_type).await?;
 
         let total = filtered.len();
         let offset = pagination.offset();
 
         if offset >= total && total > 0 {
-            return Err(DocumentError::validation_error(
-                "Page number out of range",
-            ));
+            return Err(DocumentError::validation_error("Page number out of range"));
         }
 
         let items: Vec<DocumentMetadata> = filtered
@@ -249,10 +239,7 @@ impl DocumentQueryManager for DefaultDocumentQueryManager {
         ))
     }
 
-    async fn get_sorted_by_date(
-        &self,
-        project_id: &str,
-    ) -> DocumentResult<Vec<DocumentMetadata>> {
+    async fn get_sorted_by_date(&self, project_id: &str) -> DocumentResult<Vec<DocumentMetadata>> {
         let mut documents = self
             .metadata_manager
             .get_document_references(project_id)
@@ -264,10 +251,7 @@ impl DocumentQueryManager for DefaultDocumentQueryManager {
         Ok(documents)
     }
 
-    async fn get_sorted_by_size(
-        &self,
-        project_id: &str,
-    ) -> DocumentResult<Vec<DocumentMetadata>> {
+    async fn get_sorted_by_size(&self, project_id: &str) -> DocumentResult<Vec<DocumentMetadata>> {
         let mut documents = self
             .metadata_manager
             .get_document_references(project_id)
@@ -279,4 +263,3 @@ impl DocumentQueryManager for DefaultDocumentQueryManager {
         Ok(documents)
     }
 }
-

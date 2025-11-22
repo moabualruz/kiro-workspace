@@ -308,4 +308,3 @@ fn compare_versions(v1: &str, v2: &str) -> std::cmp::Ordering {
 
     std::cmp::Ordering::Equal
 }
-

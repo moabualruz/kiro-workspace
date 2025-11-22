@@ -507,11 +507,7 @@ async fn property_report_completeness_violation_grouping_consistency() {
         total_by_severity, 3,
         "Total violations by severity must be 3"
     );
-    assert_eq!(
-        report.total_violations(),
-        3,
-        "Total violations must be 3"
-    );
+    assert_eq!(report.total_violations(), 3, "Total violations must be 3");
 }
 
 // ============================================================================
@@ -535,7 +531,10 @@ async fn property_metadata_accuracy_timestamp_present() {
         .expect("Should prepare metadata");
 
     // Property: Metadata must have a valid timestamp
-    assert!(!metadata.generated_at.to_rfc3339().is_empty(), "Metadata must have timestamp");
+    assert!(
+        !metadata.generated_at.to_rfc3339().is_empty(),
+        "Metadata must have timestamp"
+    );
 
     // Property: Timestamp must be recent (within last minute)
     let now = chrono::Utc::now();
@@ -561,7 +560,10 @@ async fn property_metadata_accuracy_generated_by_present() {
     );
 
     // Property: generated_by must not be empty
-    assert!(!metadata.generated_by.is_empty(), "generated_by must not be empty");
+    assert!(
+        !metadata.generated_by.is_empty(),
+        "generated_by must not be empty"
+    );
 }
 
 #[tokio::test]
@@ -573,11 +575,20 @@ async fn property_metadata_accuracy_immutability() {
         .expect("Should prepare metadata");
 
     // Property: Metadata must be locked (immutable)
-    assert!(metadata.is_locked, "Metadata must be locked after generation");
+    assert!(
+        metadata.is_locked,
+        "Metadata must be locked after generation"
+    );
 
     // Property: Locked metadata must have valid hashes
-    assert!(!metadata.content_hash.is_empty(), "Content hash must be present");
-    assert!(!metadata.metadata_hash.is_empty(), "Metadata hash must be present");
+    assert!(
+        !metadata.content_hash.is_empty(),
+        "Content hash must be present"
+    );
+    assert!(
+        !metadata.metadata_hash.is_empty(),
+        "Metadata hash must be present"
+    );
 }
 
 #[tokio::test]
@@ -589,8 +600,8 @@ async fn property_metadata_accuracy_integrity_verification() {
         .expect("Should prepare metadata");
 
     // Property: Metadata integrity must be verifiable
-    let is_valid = ReportMetadataManager::verify_metadata(&metadata)
-        .expect("Should verify metadata");
+    let is_valid =
+        ReportMetadataManager::verify_metadata(&metadata).expect("Should verify metadata");
     assert!(is_valid, "Metadata integrity must be valid");
 }
 
@@ -708,10 +719,7 @@ async fn property_metadata_accuracy_multiple_reports() {
 
     // Create multiple reports with different data
     for i in 0..5 {
-        let report = ComplianceReport::new(
-            format!("report-{:03}", i),
-            format!("user-{}", i),
-        );
+        let report = ComplianceReport::new(format!("report-{:03}", i), format!("user-{}", i));
         let metadata = ReportMetadataManager::prepare_metadata(&report, "1.0.0".to_string())
             .expect("Should prepare metadata");
 
@@ -722,12 +730,20 @@ async fn property_metadata_accuracy_multiple_reports() {
     // Property: Each metadata must be unique and valid
     for (i, metadata) in metadatas.iter().enumerate() {
         assert!(metadata.is_locked, "Metadata {} must be locked", i);
-        assert!(!metadata.content_hash.is_empty(), "Metadata {} must have content hash", i);
-        assert!(!metadata.metadata_hash.is_empty(), "Metadata {} must have metadata hash", i);
+        assert!(
+            !metadata.content_hash.is_empty(),
+            "Metadata {} must have content hash",
+            i
+        );
+        assert!(
+            !metadata.metadata_hash.is_empty(),
+            "Metadata {} must have metadata hash",
+            i
+        );
 
         // Verify integrity
-        let is_valid = ReportMetadataManager::verify_metadata(metadata)
-            .expect("Should verify metadata");
+        let is_valid =
+            ReportMetadataManager::verify_metadata(metadata).expect("Should verify metadata");
         assert!(is_valid, "Metadata {} integrity must be valid", i);
     }
 
@@ -735,10 +751,7 @@ async fn property_metadata_accuracy_multiple_reports() {
     let hashes: Vec<_> = metadatas.iter().map(|m| &m.metadata_hash).collect();
     for i in 0..hashes.len() {
         for j in (i + 1)..hashes.len() {
-            assert_ne!(
-                hashes[i], hashes[j],
-                "Metadata hashes must be unique"
-            );
+            assert_ne!(hashes[i], hashes[j], "Metadata hashes must be unique");
         }
     }
 }

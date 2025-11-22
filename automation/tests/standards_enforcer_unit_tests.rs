@@ -1,8 +1,8 @@
-use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 use workspace_tools::standards::enforcement_config::{EnforcementConfig, EnforcementPolicy};
 use workspace_tools::standards::enforcement_types::{
-    StandardViolation, ValidationResult, ViolationSeverity, EnforcementAction, CodeLocation,
+    CodeLocation, EnforcementAction, StandardViolation, ValidationResult, ViolationSeverity,
 };
+use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 
 // ============================================================================
 // Test Fixtures
@@ -80,7 +80,7 @@ fn create_strict_config() -> EnforcementConfig {
 fn test_enforcer_creation() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     // Should be created successfully
     let result = enforcer.enforce(&ValidationResult::new());
     assert!(result.is_ok());
@@ -90,7 +90,7 @@ fn test_enforcer_creation() {
 fn test_enforcer_with_default_config() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",
@@ -109,7 +109,7 @@ fn test_enforcer_with_default_config() {
 fn test_enforcer_with_permissive_config() {
     let config = create_permissive_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",
@@ -128,7 +128,7 @@ fn test_enforcer_with_permissive_config() {
 fn test_enforcer_with_strict_config() {
     let config = create_strict_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",
@@ -151,7 +151,7 @@ fn test_enforcer_with_strict_config() {
 fn test_critical_violation_blocking() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-security",
@@ -171,7 +171,7 @@ fn test_critical_violation_blocking() {
 fn test_error_violation_blocking() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-syntax",
@@ -191,7 +191,7 @@ fn test_error_violation_blocking() {
 fn test_warning_violation_not_blocking() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",
@@ -211,7 +211,7 @@ fn test_warning_violation_not_blocking() {
 fn test_info_violation_not_blocking() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-info",
@@ -231,7 +231,7 @@ fn test_info_violation_not_blocking() {
 fn test_multiple_violations_with_critical() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",
@@ -263,7 +263,7 @@ fn test_multiple_violations_with_critical() {
 fn test_error_message_generation_for_critical() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-security",
         "Security Issue",
@@ -275,14 +275,18 @@ fn test_error_message_generation_for_critical() {
 
     let message = enforcer.generate_error_message(&violations);
     assert!(!message.is_empty());
-    assert!(message.contains("Critical") || message.contains("critical") || message.contains("Security"));
+    assert!(
+        message.contains("Critical")
+            || message.contains("critical")
+            || message.contains("Security")
+    );
 }
 
 #[test]
 fn test_error_message_generation_for_multiple_violations() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![
         create_test_violation(
             "ts-naming",
@@ -311,7 +315,7 @@ fn test_error_message_generation_for_multiple_violations() {
 fn test_error_message_includes_file_information() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention",
@@ -329,7 +333,7 @@ fn test_error_message_includes_file_information() {
 fn test_error_message_includes_line_information() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention",
@@ -347,7 +351,7 @@ fn test_error_message_includes_line_information() {
 fn test_error_message_includes_rule_information() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention",
@@ -369,7 +373,7 @@ fn test_error_message_includes_rule_information() {
 fn test_non_zero_exit_status_on_critical_violation() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-security",
@@ -389,7 +393,7 @@ fn test_non_zero_exit_status_on_critical_violation() {
 fn test_zero_exit_status_on_no_violations() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let result = ValidationResult::new();
 
     let enforcement = enforcer.enforce(&result).unwrap();
@@ -401,7 +405,7 @@ fn test_zero_exit_status_on_no_violations() {
 fn test_zero_exit_status_on_warning_only() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",
@@ -425,7 +429,7 @@ fn test_zero_exit_status_on_warning_only() {
 fn test_should_block_on_critical() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-security",
         "Security Issue",
@@ -442,7 +446,7 @@ fn test_should_block_on_critical() {
 fn test_should_block_on_error() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-syntax",
         "Syntax Error",
@@ -459,7 +463,7 @@ fn test_should_block_on_error() {
 fn test_should_not_block_on_warning() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention",
@@ -476,7 +480,7 @@ fn test_should_not_block_on_warning() {
 fn test_should_not_block_on_info() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-info",
         "Info Message",
@@ -493,7 +497,7 @@ fn test_should_not_block_on_info() {
 fn test_should_block_on_empty_violations() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![];
 
     assert!(!enforcer.should_block(&violations));
@@ -507,7 +511,7 @@ fn test_should_block_on_empty_violations() {
 fn test_remediation_suggestions_generation() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention",
@@ -515,7 +519,8 @@ fn test_remediation_suggestions_generation() {
         "test.ts",
         1,
         1,
-    ).with_remediation("Use camelCase for variable names".to_string())];
+    )
+    .with_remediation("Use camelCase for variable names".to_string())];
 
     let suggestions = enforcer.generate_remediation_suggestions(&violations);
     assert!(!suggestions.is_empty());
@@ -525,7 +530,7 @@ fn test_remediation_suggestions_generation() {
 fn test_remediation_suggestions_for_multiple_violations() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![
         create_test_violation(
             "ts-naming",
@@ -534,7 +539,8 @@ fn test_remediation_suggestions_for_multiple_violations() {
             "test.ts",
             1,
             1,
-        ).with_remediation("Use camelCase for variable names".to_string()),
+        )
+        .with_remediation("Use camelCase for variable names".to_string()),
         create_test_violation(
             "ts-security",
             "Security Issue",
@@ -542,7 +548,8 @@ fn test_remediation_suggestions_for_multiple_violations() {
             "test.ts",
             2,
             1,
-        ).with_remediation("Remove hardcoded credentials".to_string()),
+        )
+        .with_remediation("Remove hardcoded credentials".to_string()),
     ];
 
     let suggestions = enforcer.generate_remediation_suggestions(&violations);
@@ -553,7 +560,7 @@ fn test_remediation_suggestions_for_multiple_violations() {
 fn test_remediation_suggestions_are_actionable() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention",
@@ -578,7 +585,7 @@ fn test_remediation_suggestions_are_actionable() {
 fn test_enforcer_with_empty_violations() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let result = ValidationResult::new();
 
     let enforcement = enforcer.enforce(&result).unwrap();
@@ -589,13 +596,17 @@ fn test_enforcer_with_empty_violations() {
 fn test_enforcer_with_many_violations() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     for i in 0..100 {
         result.add_violation(create_test_violation(
             &format!("rule-{}", i),
             &format!("Rule {}", i),
-            if i % 2 == 0 { ViolationSeverity::Warning } else { ViolationSeverity::Error },
+            if i % 2 == 0 {
+                ViolationSeverity::Warning
+            } else {
+                ViolationSeverity::Error
+            },
             "test.ts",
             i,
             1,
@@ -610,7 +621,7 @@ fn test_enforcer_with_many_violations() {
 fn test_enforcer_with_special_characters_in_message() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "Naming Convention: <special> & \"quoted\"",
@@ -628,7 +639,7 @@ fn test_enforcer_with_special_characters_in_message() {
 fn test_enforcer_with_unicode_in_message() {
     let config = create_default_config();
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let violations = vec![create_test_violation(
         "ts-naming",
         "命名约定",
@@ -661,7 +672,7 @@ fn test_policy_application_critical_block() {
         max_violations_per_message: 100,
     };
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-security",
@@ -691,7 +702,7 @@ fn test_policy_application_error_warn() {
         max_violations_per_message: 100,
     };
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-syntax",
@@ -721,7 +732,7 @@ fn test_policy_application_warning_report() {
         max_violations_per_message: 100,
     };
     let enforcer = DefaultStandardsEnforcer::new(config);
-    
+
     let mut result = ValidationResult::new();
     result.add_violation(create_test_violation(
         "ts-naming",

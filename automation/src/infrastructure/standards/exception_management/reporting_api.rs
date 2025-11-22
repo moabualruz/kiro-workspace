@@ -7,9 +7,7 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::infrastructure::standards::exception_management::{
-    ExceptionReporter, ReportQuery,
-};
+use crate::infrastructure::standards::exception_management::{ExceptionReporter, ReportQuery};
 
 use super::api::{ErrorResponse, ExceptionManagementState};
 
@@ -102,29 +100,27 @@ pub async fn get_usage_report(
     Query(query): Query<UsageReportQuery>,
 ) -> Result<Json<UsageReportDto>, (StatusCode, Json<ErrorResponse>)> {
     // Parse dates if provided
-    let (start_date, end_date) = if let (Some(start), Some(end)) = (query.start_date, query.end_date) {
-        match (
-            chrono::DateTime::parse_from_rfc3339(&start),
-            chrono::DateTime::parse_from_rfc3339(&end),
-        ) {
-            (Ok(s), Ok(e)) => (
-                s.with_timezone(&chrono::Utc),
-                e.with_timezone(&chrono::Utc),
-            ),
-            _ => {
-                return Err((
-                    StatusCode::BAD_REQUEST,
-                    Json(ErrorResponse {
-                        error: "InvalidDateFormat".to_string(),
-                        message: "Invalid date format for start_date or end_date".to_string(),
-                    }),
-                ))
+    let (start_date, end_date) =
+        if let (Some(start), Some(end)) = (query.start_date, query.end_date) {
+            match (
+                chrono::DateTime::parse_from_rfc3339(&start),
+                chrono::DateTime::parse_from_rfc3339(&end),
+            ) {
+                (Ok(s), Ok(e)) => (s.with_timezone(&chrono::Utc), e.with_timezone(&chrono::Utc)),
+                _ => {
+                    return Err((
+                        StatusCode::BAD_REQUEST,
+                        Json(ErrorResponse {
+                            error: "InvalidDateFormat".to_string(),
+                            message: "Invalid date format for start_date or end_date".to_string(),
+                        }),
+                    ))
+                }
             }
-        }
-    } else {
-        let now = chrono::Utc::now();
-        (now - chrono::Duration::days(30), now)
-    };
+        } else {
+            let now = chrono::Utc::now();
+            (now - chrono::Duration::days(30), now)
+        };
 
     let report_query = ReportQuery {
         workspace_id: query.workspace_id,
@@ -232,29 +228,27 @@ pub async fn get_approval_metrics(
     Query(query): Query<ApprovalMetricsQuery>,
 ) -> Result<Json<ApprovalMetricsDto>, (StatusCode, Json<ErrorResponse>)> {
     // Parse dates if provided
-    let (start_date, end_date) = if let (Some(start), Some(end)) = (query.start_date, query.end_date) {
-        match (
-            chrono::DateTime::parse_from_rfc3339(&start),
-            chrono::DateTime::parse_from_rfc3339(&end),
-        ) {
-            (Ok(s), Ok(e)) => (
-                s.with_timezone(&chrono::Utc),
-                e.with_timezone(&chrono::Utc),
-            ),
-            _ => {
-                return Err((
-                    StatusCode::BAD_REQUEST,
-                    Json(ErrorResponse {
-                        error: "InvalidDateFormat".to_string(),
-                        message: "Invalid date format for start_date or end_date".to_string(),
-                    }),
-                ))
+    let (start_date, end_date) =
+        if let (Some(start), Some(end)) = (query.start_date, query.end_date) {
+            match (
+                chrono::DateTime::parse_from_rfc3339(&start),
+                chrono::DateTime::parse_from_rfc3339(&end),
+            ) {
+                (Ok(s), Ok(e)) => (s.with_timezone(&chrono::Utc), e.with_timezone(&chrono::Utc)),
+                _ => {
+                    return Err((
+                        StatusCode::BAD_REQUEST,
+                        Json(ErrorResponse {
+                            error: "InvalidDateFormat".to_string(),
+                            message: "Invalid date format for start_date or end_date".to_string(),
+                        }),
+                    ))
+                }
             }
-        }
-    } else {
-        let now = chrono::Utc::now();
-        (now - chrono::Duration::days(30), now)
-    };
+        } else {
+            let now = chrono::Utc::now();
+            (now - chrono::Duration::days(30), now)
+        };
 
     match state
         .reporter
@@ -287,7 +281,9 @@ pub async fn get_approval_metrics(
 pub fn create_reporting_router() -> Router<Arc<ExceptionManagementState>> {
     Router::new()
         .route("/usage", get(get_usage_report))
-        .route("/frequently-excepted", get(get_frequently_excepted_standards))
+        .route(
+            "/frequently-excepted",
+            get(get_frequently_excepted_standards),
+        )
         .route("/metrics", get(get_approval_metrics))
 }
-

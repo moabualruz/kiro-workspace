@@ -697,6 +697,551 @@ audit_entry:
 
 ---
 
+## 11. Final Directory Structure and Module Organization
+
+### Project Root Structure
+
+```
+automation/
+├── src/                        # Source code
+│   ├── lib.rs                 # Library root - exports public API
+│   ├── main.rs                # Binary entry point
+│   ├── cli/                   # CLI framework and command routing
+│   ├── commands/              # Command implementations
+│   ├── core/                  # Core domain models and abstractions
+│   └── infrastructure/        # Infrastructure layer services
+├── tests/                     # Integration tests
+├── benches/                   # Benchmark tests
+├── config/                    # Configuration files
+├── resources/                 # Resource files (templates, schemas, examples)
+├── docs/                      # Documentation
+├── Cargo.toml                 # Package manifest
+├── Cargo.lock                 # Dependency lock file
+└── README.md                  # Project README
+```
+
+### Source Code Organization (`src/`)
+
+#### 1. CLI Module (`src/cli/`)
+
+**Purpose**: Command-line interface framework and routing
+
+**Key Components**:
+
+- `mod.rs` - Module root and public exports
+- `parser.rs` - Command-line argument parsing using clap
+- `router.rs` - Command routing and dispatch
+- `error.rs` - CLI-specific error handling
+- `help.rs` - Help text and documentation
+- `completion.rs` - Shell completion generation
+- `prompts.rs` - Interactive prompts and user input
+- `validation_commands.rs` - Validation command implementations
+- `standards_commands.rs` - Standards command implementations
+- `compliance_commands.rs` - Compliance command implementations
+- `exception_commands.rs` - Exception handling commands
+- `error_command.rs` - Error reporting commands
+- `help_command.rs` - Help command implementation
+- `completion_command.rs` - Completion command implementation
+- `backward_compat.rs` - Backward compatibility layer
+- `registry.rs` - Command registry
+- `integration.rs` - Integration utilities
+- `interactive/` - Interactive mode implementations
+
+**Visibility**: Public API for CLI operations
+
+#### 2. Commands Module (`src/commands/`)
+
+**Purpose**: Implementation of all CLI commands
+
+**Key Components**:
+
+- `mod.rs` - Module root and command exports
+- `project.rs` - Project management commands
+- `entity.rs` - Entity management commands
+- `generate.rs` - Code generation commands
+- `boilerplate.rs` - Boilerplate scaffolding commands
+- `scaffold.rs` - Project scaffolding commands
+- `test.rs` - Test execution commands
+- `build.rs` - Build commands
+- `lint.rs` - Linting commands
+- `validate_schemas.rs` - Schema validation commands
+- `standards.rs` - Standards management commands
+- `standards_cli.rs` - Standards CLI interface
+- `standards_validation_cli.rs` - Standards validation CLI
+- `spec.rs` - Specification commands
+- `learning.rs` - Learning system commands
+- `document.rs` - Documentation generation commands
+- `migrate.rs` - Migration commands
+- `archival.rs` - Archival commands
+- `portability.rs` - Portability commands
+- `snapshot.rs` - Snapshot testing commands
+- `generation.rs` - Generation utilities
+- `dataset_builder/` - Dataset builder submodule
+
+**Visibility**: Internal to CLI, not exposed in library API
+
+#### 3. Core Module (`src/core/`)
+
+**Purpose**: Core domain models and abstractions
+
+**Key Components**:
+
+- `mod.rs` - Module root and public exports
+- `workspace.rs` - Workspace abstraction and identity
+- `project.rs` - Project abstraction and metadata
+- `entity.rs` - Entity domain model
+- `identity.rs` - Identity and namespace management
+- `namespace.rs` - Namespace handling
+- `versioning.rs` - Version management
+- `initialization.rs` - Workspace initialization
+- `error.rs` - Core error types
+- `tests.rs` - Core module tests
+
+**Visibility**: Public API for domain models
+
+**Key Abstractions**:
+
+```rust
+pub trait Workspace {
+    fn identity(&self) -> WorkspaceIdentity;
+    fn metadata(&self) -> &MetadataStore;
+    fn projects(&self) -> Vec<Project>;
+}
+
+pub trait Project {
+    fn name(&self) -> &str;
+    fn metadata(&self) -> &ProjectMetadata;
+    fn entities(&self) -> Vec<Entity>;
+}
+```
+
+#### 4. Infrastructure Module (`src/infrastructure/`)
+
+**Purpose**: Infrastructure layer containing all service implementations
+
+**Key Submodules**:
+
+- `mod.rs` - Module root and public exports
+- `generation/` - Code generation engine
+  - Template processing
+  - Boilerplate application
+  - Placeholder substitution
+  - Output validation
+- `metadata/` - Metadata storage and management
+  - Metadata persistence
+  - Metadata queries
+  - Metadata validation
+  - Version tracking
+- `governance/` - Governance rules engine
+  - Rule definition and storage
+  - Rule validation
+  - Compliance checking
+  - Access control
+- `workflow/` - Workflow orchestration
+  - Multi-stage workflow execution
+  - Approval management
+  - State tracking
+  - Error recovery
+- `learning/` - Learning system
+  - Pattern extraction
+  - Opportunity identification
+  - Proposal generation
+  - Impact analysis
+- `standards/` - Standards management
+  - Standard definition
+  - Standard validation
+  - Correction suggestion
+  - Report generation
+- `testing/` - Testing infrastructure
+  - Test execution
+  - Test result collection
+  - Coverage analysis
+  - Report generation
+- `build/` - Build infrastructure
+  - Build execution
+  - Build result collection
+  - Error analysis
+  - Performance tracking
+- `migration/` - Migration utilities
+  - Schema migration
+  - Data migration
+  - Rollback support
+- `storage/` - Storage abstraction
+  - File system operations
+  - Metadata storage
+  - Cache management
+- `boilerplate_management/` - Boilerplate management
+  - Boilerplate discovery
+  - Boilerplate application
+  - Boilerplate validation
+- `document_management/` - Document generation
+  - Documentation generation
+  - Template processing
+  - Output formatting
+- `llm_integration/` - LLM integration
+  - LLM API communication
+  - Prompt engineering
+  - Response processing
+- `mcp/` - Model Context Protocol
+  - MCP server implementation
+  - Protocol handling
+  - Tool registration
+- `protocol/` - Protocol definitions
+  - Message formats
+  - Protocol handlers
+  - Serialization
+- `telemetry/` - Observability
+  - Logging
+  - Metrics collection
+  - Tracing
+
+**Visibility**: Internal to library, exposed through prelude
+
+#### 5. Utils Module (`src/utils/`)
+
+**Purpose**: Shared utilities and helpers
+
+**Key Components**:
+
+- `mod.rs` - Module root and public exports
+- `fs.rs` - File system utilities
+  - File operations
+  - Directory traversal
+  - Path handling
+- `exec.rs` - Command execution utilities
+  - Process execution
+  - Output capture
+  - Error handling
+- `colors.rs` - Terminal color utilities
+  - Color formatting
+  - ANSI codes
+  - Color detection
+- `project.rs` - Project utilities
+  - Project discovery
+  - Project validation
+  - Project metadata
+
+**Visibility**: Public API for utilities
+
+### Configuration Directory (`config/`)
+
+**Purpose**: Configuration files for the project
+
+**Contents**:
+
+- `clippy.toml` - Clippy linting configuration
+- `rust-toolchain.toml` - Rust toolchain specification
+- `.env.example` - Environment variable template
+- `insta.yaml` - Snapshot testing configuration
+
+**Usage**: Loaded at build time or runtime as needed
+
+### Resources Directory (`resources/`)
+
+**Purpose**: Resource files including templates, schemas, and examples
+
+**Structure**:
+
+```
+resources/
+├── templates/          # Code generation templates
+│   ├── entity/        # Entity templates
+│   ├── service/       # Service templates
+│   ├── controller/    # Controller templates
+│   └── ...
+├── schemas/           # JSON schemas and validation schemas
+│   ├── entity.schema.json
+│   ├── project.schema.json
+│   └── ...
+├── examples/          # Example files and configurations
+│   ├── project-example/
+│   ├── entity-example/
+│   └── ...
+└── README.md          # Resources documentation
+```
+
+**Usage**: Loaded at runtime for template processing and validation
+
+### Tests Directory (`tests/`)
+
+**Purpose**: Integration tests
+
+**Organization**:
+
+- Integration tests for CLI commands
+- End-to-end workflow tests
+- Cross-module integration tests
+
+### Benchmarks Directory (`benches/`)
+
+**Purpose**: Performance benchmarks
+
+**Organization**:
+
+- Code generation performance
+- Metadata query performance
+- Validation performance
+
+### Documentation Directory (`docs/`)
+
+**Purpose**: Project documentation
+
+**Contents**:
+
+- Architecture documentation
+- API documentation
+- User guides
+- Developer guides
+
+## Module Visibility and Boundaries
+
+### Public API (Exported from `lib.rs`)
+
+```rust
+pub mod core;              // Domain models
+pub mod cli;               // CLI framework
+pub mod commands;          // Command implementations
+pub mod infrastructure;    // Infrastructure services
+pub mod utils;             // Utilities
+
+pub use infrastructure::governance;
+pub use infrastructure::learning;
+pub use infrastructure::protocol;
+pub use infrastructure::standards;
+pub use infrastructure::workflow;
+
+pub mod prelude {
+    // Re-exports commonly used types
+}
+```
+
+### Internal Modules (Not Exported)
+
+- `commands::*` - Command implementations (internal to CLI)
+- `infrastructure::*` - Most infrastructure modules (exposed via prelude)
+- `cli::interactive::*` - Interactive mode (internal to CLI)
+
+### Module Dependencies
+
+```
+main.rs / lib.rs
+├── cli/
+│   ├── commands/
+│   │   ├── core/
+│   │   ├── infrastructure/
+│   │   └── utils/
+│   ├── core/
+│   ├── infrastructure/
+│   └── utils/
+├── commands/
+│   ├── core/
+│   ├── infrastructure/
+│   └── utils/
+├── core/
+├── infrastructure/
+│   ├── core/
+│   └── utils/
+└── utils/
+```
+
+## Module Documentation Comments
+
+Each module includes documentation comments explaining its purpose:
+
+### Core Module
+
+```rust
+/// Core abstractions and traits
+///
+/// This module contains the fundamental domain models and abstractions
+/// that form the foundation of the workspace automation system.
+///
+/// # Key Types
+///
+/// - `Workspace` - Workspace abstraction
+/// - `Project` - Project abstraction
+/// - `Entity` - Entity domain model
+/// - `WorkspaceIdentity` - Workspace identity and type
+pub mod core;
+```
+
+### CLI Module
+
+```rust
+/// Command-line interface framework
+///
+/// This module provides the CLI framework for parsing commands,
+/// routing to handlers, and displaying results to users.
+///
+/// # Key Components
+///
+/// - `parser` - Command-line argument parsing
+/// - `router` - Command routing and dispatch
+/// - `error` - CLI error handling
+pub mod cli;
+```
+
+### Commands Module
+
+```rust
+/// Command implementations
+///
+/// This module contains implementations of all CLI commands,
+/// organized by functional area.
+///
+/// # Command Categories
+///
+/// - Project management: `project`, `entity`
+/// - Code generation: `generate`, `boilerplate`, `scaffold`
+/// - Quality: `test`, `build`, `lint`
+/// - Standards: `standards`, `standards_cli`
+pub mod commands;
+```
+
+### Infrastructure Module
+
+```rust
+/// Infrastructure layer
+///
+/// This module contains all service implementations for:
+/// - Code generation
+/// - Metadata management
+/// - Governance enforcement
+/// - Workflow orchestration
+/// - Learning and analysis
+/// - Standards management
+pub mod infrastructure;
+```
+
+### Utils Module
+
+```rust
+/// Shared utilities
+///
+/// This module provides utility functions for:
+/// - File system operations
+/// - Command execution
+/// - Terminal formatting
+/// - Project utilities
+pub mod utils;
+```
+
+## Import Paths and Module Access
+
+### From Binary (`main.rs`)
+
+```rust
+mod cli;
+mod commands;
+mod core;
+mod infrastructure;
+mod utils;
+
+// Direct access to modules
+use cli::parser;
+use commands::project;
+use core::workspace;
+use infrastructure::generation;
+use utils::fs;
+```
+
+### From Library (`lib.rs`)
+
+```rust
+pub mod core;
+pub mod cli;
+pub mod commands;
+pub mod infrastructure;
+pub mod utils;
+
+// Re-exports for convenience
+pub use infrastructure::governance;
+pub use infrastructure::learning;
+
+// Prelude for common types
+pub mod prelude {
+    pub use crate::infrastructure::generation::prelude::*;
+}
+```
+
+### From Tests
+
+```rust
+use automation::core::workspace;
+use automation::infrastructure::generation;
+use automation::prelude::*;
+```
+
+## Circular Dependency Prevention
+
+**Design Principles**:
+
+1. **Layered Architecture**: Dependencies flow downward
+   - CLI depends on Commands, Core, Infrastructure, Utils
+   - Commands depend on Core, Infrastructure, Utils
+   - Infrastructure depends on Core, Utils
+   - Core depends on Utils only
+   - Utils has no dependencies on other modules
+
+2. **No Circular Dependencies**: Verified by Rust compiler
+   - Each module has clear responsibilities
+   - Dependencies are explicit and acyclic
+   - Trait-based abstractions prevent tight coupling
+
+3. **Module Boundaries**: Clear separation of concerns
+   - CLI handles user interaction
+   - Commands implement business logic
+   - Core defines domain models
+   - Infrastructure provides services
+   - Utils provides helpers
+
+## Configuration File Locations
+
+### Build Configuration
+
+- `Cargo.toml` - Package manifest and dependencies
+- `Cargo.lock` - Dependency lock file
+- `config/rust-toolchain.toml` - Rust toolchain version
+
+### Linting Configuration
+
+- `config/clippy.toml` - Clippy linting rules
+
+### Testing Configuration
+
+- `config/insta.yaml` - Snapshot testing configuration
+
+### Environment Configuration
+
+- `config/.env.example` - Environment variable template
+
+## Resource File Locations
+
+### Templates
+
+- `resources/templates/` - Code generation templates
+  - Entity templates
+  - Service templates
+  - Controller templates
+  - Other domain-specific templates
+
+### Schemas
+
+- `resources/schemas/` - JSON schemas for validation
+  - Entity schema
+  - Project schema
+  - Workspace schema
+  - Other validation schemas
+
+### Examples
+
+- `resources/examples/` - Example files and configurations
+  - Project examples
+  - Entity examples
+  - Configuration examples
+
+---
+
 ## 12. Glossary
 
 | Term | Definition |

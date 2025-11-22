@@ -11,7 +11,7 @@
 
 use workspace_tools::learning::pattern_extraction::traits::ArchitecturalPatternExtractor;
 use workspace_tools::learning::pattern_extraction::{
-    DefaultArchitecturalPatternExtractor, ArchitecturalPatternType,
+    ArchitecturalPatternType, DefaultArchitecturalPatternExtractor,
 };
 
 // ============================================================================
@@ -34,7 +34,7 @@ fn test_detect_repository_pattern_basic() {
 
     let pattern = extractor.detect_repository_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::Repository);
     assert!(p.pattern_name.contains("UserRepository"));
@@ -55,7 +55,7 @@ fn test_detect_repository_pattern_with_delete() {
 
     let pattern = extractor.detect_repository_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::Repository);
 }
@@ -72,7 +72,7 @@ fn test_detect_repository_pattern_with_repo_suffix() {
 
     let pattern = extractor.detect_repository_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::Repository);
 }
@@ -93,9 +93,12 @@ fn test_detect_dependency_injection_constructor() {
 
     let pattern = extractor.detect_dependency_injection_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
-    assert_eq!(p.pattern_type, ArchitecturalPatternType::DependencyInjection);
+    assert_eq!(
+        p.pattern_type,
+        ArchitecturalPatternType::DependencyInjection
+    );
 }
 
 #[test]
@@ -110,9 +113,12 @@ fn test_detect_dependency_injection_with_annotation() {
 
     let pattern = extractor.detect_dependency_injection_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
-    assert_eq!(p.pattern_type, ArchitecturalPatternType::DependencyInjection);
+    assert_eq!(
+        p.pattern_type,
+        ArchitecturalPatternType::DependencyInjection
+    );
 }
 
 #[test]
@@ -127,9 +133,12 @@ fn test_detect_dependency_injection_autowired() {
 
     let pattern = extractor.detect_dependency_injection_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
-    assert_eq!(p.pattern_type, ArchitecturalPatternType::DependencyInjection);
+    assert_eq!(
+        p.pattern_type,
+        ArchitecturalPatternType::DependencyInjection
+    );
 }
 
 // ============================================================================
@@ -159,9 +168,12 @@ fn test_detect_layered_architecture_basic() {
 
     let pattern = extractor.detect_layered_architecture_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
-    assert_eq!(p.pattern_type, ArchitecturalPatternType::LayeredArchitecture);
+    assert_eq!(
+        p.pattern_type,
+        ArchitecturalPatternType::LayeredArchitecture
+    );
     assert!(p.description.contains("Controller"));
     assert!(p.description.contains("Service"));
     assert!(p.description.contains("Repository"));
@@ -179,9 +191,12 @@ fn test_detect_layered_architecture_with_dto() {
 
     let pattern = extractor.detect_layered_architecture_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
-    assert_eq!(p.pattern_type, ArchitecturalPatternType::LayeredArchitecture);
+    assert_eq!(
+        p.pattern_type,
+        ArchitecturalPatternType::LayeredArchitecture
+    );
 }
 
 #[test]
@@ -196,9 +211,12 @@ fn test_detect_layered_architecture_with_entity() {
 
     let pattern = extractor.detect_layered_architecture_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
-    assert_eq!(p.pattern_type, ArchitecturalPatternType::LayeredArchitecture);
+    assert_eq!(
+        p.pattern_type,
+        ArchitecturalPatternType::LayeredArchitecture
+    );
 }
 
 // ============================================================================
@@ -218,7 +236,7 @@ fn test_detect_service_locator_pattern() {
 
     let pattern = extractor.detect_service_locator_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::ServiceLocator);
 }
@@ -236,7 +254,7 @@ fn test_detect_service_locator_with_resolve() {
 
     let pattern = extractor.detect_service_locator_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::ServiceLocator);
 }
@@ -258,7 +276,7 @@ fn test_detect_factory_pattern_basic() {
 
     let pattern = extractor.detect_factory_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::FactoryPattern);
     assert!(p.pattern_name.contains("UserFactory"));
@@ -277,7 +295,7 @@ fn test_detect_factory_pattern_with_build() {
 
     let pattern = extractor.detect_factory_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::FactoryPattern);
 }
@@ -301,7 +319,7 @@ fn test_detect_singleton_pattern() {
 
     let pattern = extractor.detect_singleton_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::SingletonPattern);
 }
@@ -321,7 +339,7 @@ fn test_detect_singleton_pattern_with_get_instance() {
 
     let pattern = extractor.detect_singleton_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::SingletonPattern);
 }
@@ -346,7 +364,7 @@ fn test_detect_decorator_pattern() {
 
     let pattern = extractor.detect_decorator_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::DecoratorPattern);
 }
@@ -367,7 +385,7 @@ fn test_detect_decorator_pattern_with_component() {
 
     let pattern = extractor.detect_decorator_pattern(code);
     assert!(pattern.is_some());
-    
+
     let p = pattern.unwrap();
     assert_eq!(p.pattern_type, ArchitecturalPatternType::DecoratorPattern);
 }
@@ -424,7 +442,9 @@ fn test_extract_involved_modules() {
     let modules = extractor.extract_involved_modules(code, "UserService");
     assert!(!modules.is_empty());
     // Should contain other classes
-    assert!(modules.iter().any(|m| m.contains("Repository") || m.contains("User")));
+    assert!(modules
+        .iter()
+        .any(|m| m.contains("Repository") || m.contains("User")));
 }
 
 // ============================================================================
@@ -457,7 +477,10 @@ fn test_detect_pattern_type_factory() {
 
     let pattern_type = extractor.detect_pattern(code);
     assert!(pattern_type.is_some());
-    assert_eq!(pattern_type.unwrap(), ArchitecturalPatternType::FactoryPattern);
+    assert_eq!(
+        pattern_type.unwrap(),
+        ArchitecturalPatternType::FactoryPattern
+    );
 }
 
 #[test]
@@ -518,14 +541,18 @@ async fn test_extract_multiple_patterns() {
 
     let result = extractor.extract(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let patterns = result.unwrap();
     assert!(!patterns.is_empty());
-    
+
     // Should detect at least Repository and Factory patterns
-    let has_repository = patterns.iter().any(|p| p.pattern_type == ArchitecturalPatternType::Repository);
-    let has_factory = patterns.iter().any(|p| p.pattern_type == ArchitecturalPatternType::FactoryPattern);
-    
+    let has_repository = patterns
+        .iter()
+        .any(|p| p.pattern_type == ArchitecturalPatternType::Repository);
+    let has_factory = patterns
+        .iter()
+        .any(|p| p.pattern_type == ArchitecturalPatternType::FactoryPattern);
+
     assert!(has_repository || has_factory);
 }
 
@@ -552,9 +579,11 @@ async fn test_extract_layered_architecture_full() {
 
     let result = extractor.extract(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let patterns = result.unwrap();
-    let has_layered = patterns.iter().any(|p| p.pattern_type == ArchitecturalPatternType::LayeredArchitecture);
+    let has_layered = patterns
+        .iter()
+        .any(|p| p.pattern_type == ArchitecturalPatternType::LayeredArchitecture);
     assert!(has_layered);
 }
 
@@ -570,7 +599,7 @@ async fn test_extract_no_patterns() {
 
     let result = extractor.extract(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let patterns = result.unwrap();
     // Should return empty or minimal patterns for simple code
     assert!(patterns.is_empty() || patterns.len() <= 1);

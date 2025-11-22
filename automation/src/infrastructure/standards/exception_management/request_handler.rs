@@ -1,8 +1,8 @@
-use crate::infrastructure::standards::exception_management::{
-    ExceptionManagementError, ExceptionManagementResult, ExceptionRequest, ExceptionScope,
-    ExceptionDuration,
-};
 use crate::infrastructure::standards::enforcement_types::CodeLocation;
+use crate::infrastructure::standards::exception_management::{
+    ExceptionDuration, ExceptionManagementError, ExceptionManagementResult, ExceptionRequest,
+    ExceptionScope,
+};
 use uuid::Uuid;
 
 /// Input for creating an exception request
@@ -21,7 +21,10 @@ pub struct CreateExceptionRequest {
 /// Handler for exception requests
 pub trait ExceptionRequestHandler: Send + Sync {
     /// Create a new exception request
-    fn create_request(&self, request: CreateExceptionRequest) -> ExceptionManagementResult<ExceptionRequest>;
+    fn create_request(
+        &self,
+        request: CreateExceptionRequest,
+    ) -> ExceptionManagementResult<ExceptionRequest>;
 
     /// Validate an exception request
     fn validate_request(&self, request: &CreateExceptionRequest) -> ExceptionManagementResult<()>;
@@ -40,7 +43,10 @@ pub trait ExceptionRequestHandler: Send + Sync {
 pub struct DefaultExceptionRequestHandler;
 
 impl ExceptionRequestHandler for DefaultExceptionRequestHandler {
-    fn create_request(&self, request: CreateExceptionRequest) -> ExceptionManagementResult<ExceptionRequest> {
+    fn create_request(
+        &self,
+        request: CreateExceptionRequest,
+    ) -> ExceptionManagementResult<ExceptionRequest> {
         // Validate the request first
         self.validate_request(&request)?;
 
@@ -61,7 +67,8 @@ impl ExceptionRequestHandler for DefaultExceptionRequestHandler {
         );
 
         // Validate the created request
-        exception_request.validate()
+        exception_request
+            .validate()
             .map_err(|e| ExceptionManagementError::ValidationError(e))?;
 
         Ok(exception_request)
@@ -137,13 +144,14 @@ impl ExceptionRequestHandler for DefaultExceptionRequestHandler {
     }
 
     fn validate_scope(&self, scope: &ExceptionScope) -> ExceptionManagementResult<()> {
-        scope.validate()
+        scope
+            .validate()
             .map_err(|e| ExceptionManagementError::InvalidScope(e))
     }
 
     fn validate_duration(&self, duration: &ExceptionDuration) -> ExceptionManagementResult<()> {
-        duration.validate()
+        duration
+            .validate()
             .map_err(|e| ExceptionManagementError::InvalidDuration(e))
     }
 }
-

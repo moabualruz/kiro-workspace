@@ -51,14 +51,16 @@ impl MetadataSyncEngine {
             Err(_) => {
                 // First sync - no current metadata exists
                 drop(store);
-                
+
                 // 4. Validate consistency
                 let consistency_issues = ConsistencyValidator::validate(&new_metadata)?;
                 if !consistency_issues.is_empty() {
-                    return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                        "Consistency validation failed: {}",
-                        consistency_issues.join("; ")
-                    )));
+                    return Err(
+                        crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                            "Consistency validation failed: {}",
+                            consistency_issues.join("; ")
+                        )),
+                    );
                 }
 
                 // 5. Commit to store
@@ -108,10 +110,12 @@ impl MetadataSyncEngine {
         // 4. Validate consistency
         let consistency_issues = ConsistencyValidator::validate(&resolved)?;
         if !consistency_issues.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                "Consistency validation failed: {}",
-                consistency_issues.join("; ")
-            )));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                    "Consistency validation failed: {}",
+                    consistency_issues.join("; ")
+                )),
+            );
         }
 
         // 5. Commit to store
@@ -168,10 +172,12 @@ impl MetadataSyncEngine {
         // 3. Validate consistency
         let consistency_issues = ConsistencyValidator::validate(&resolved)?;
         if !consistency_issues.is_empty() {
-            return Err(crate::infrastructure::metadata::error::MetadataError::invalid(format!(
-                "Consistency validation failed: {}",
-                consistency_issues.join("; ")
-            )));
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::invalid(format!(
+                    "Consistency validation failed: {}",
+                    consistency_issues.join("; ")
+                )),
+            );
         }
 
         // 4. Commit to store
@@ -254,5 +260,3 @@ impl MetadataSyncEngine {
         Ok(audit_trail.all_entries().to_vec())
     }
 }
-
-

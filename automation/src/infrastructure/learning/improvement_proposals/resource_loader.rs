@@ -58,7 +58,7 @@ impl DefaultResourceLoader {
     pub fn new(storage: Box<dyn StorageIntegration>) -> Self {
         Self {
             storage,
-            cache: std::sync::Arc::new(std::sync::Mutex::new(HashMap::new()),),
+            cache: std::sync::Arc::new(std::sync::Mutex::new(HashMap::new())),
         }
     }
 
@@ -71,10 +71,7 @@ impl DefaultResourceLoader {
 
     /// Get cache size
     pub fn cache_size(&self) -> usize {
-        self.cache
-            .lock()
-            .map(|cache| cache.len())
-            .unwrap_or(0)
+        self.cache.lock().map(|cache| cache.len()).unwrap_or(0)
     }
 
     /// Load a resource with caching
@@ -93,12 +90,15 @@ impl DefaultResourceLoader {
         }
 
         // Load from storage
-        let content = self.storage.load_resource(path, resource_type).map_err(|e| {
-            ImprovementProposalError::ApplicationError(format!(
-                "Failed to load {} resource '{}': {}",
-                resource_type, path, e
-            ))
-        })?;
+        let content = self
+            .storage
+            .load_resource(path, resource_type)
+            .map_err(|e| {
+                ImprovementProposalError::ApplicationError(format!(
+                    "Failed to load {} resource '{}': {}",
+                    resource_type, path, e
+                ))
+            })?;
 
         let resource = LoadedResource {
             path: path.to_string(),
@@ -150,4 +150,3 @@ impl ResourceLoader for DefaultResourceLoader {
         Ok(Vec::new())
     }
 }
-

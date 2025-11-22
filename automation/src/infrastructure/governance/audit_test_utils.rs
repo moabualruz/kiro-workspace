@@ -12,9 +12,9 @@ impl AuditLogVerifier {
         event_type: AuditEventType,
         project_id: &str,
     ) -> bool {
-        events.iter().any(|e| {
-            e.event_type == event_type && e.project_id == project_id
-        })
+        events
+            .iter()
+            .any(|e| e.event_type == event_type && e.project_id == project_id)
     }
 
     /// Verify that an event exists with specific details
@@ -28,7 +28,9 @@ impl AuditLogVerifier {
         events.iter().any(|e| {
             e.event_type == event_type
                 && e.project_id == project_id
-                && e.details.get(detail_key).map_or(false, |v| v == detail_value)
+                && e.details
+                    .get(detail_key)
+                    .map_or(false, |v| v == detail_value)
         })
     }
 
@@ -52,7 +54,10 @@ impl AuditLogVerifier {
     }
 
     /// Get events of a specific type
-    pub fn get_events_by_type(events: &[AuditEvent], event_type: AuditEventType) -> Vec<AuditEvent> {
+    pub fn get_events_by_type(
+        events: &[AuditEvent],
+        event_type: AuditEventType,
+    ) -> Vec<AuditEvent> {
         events
             .iter()
             .filter(|e| e.event_type == event_type)
@@ -66,9 +71,7 @@ impl AuditLogVerifier {
         first_event_type: AuditEventType,
         second_event_type: AuditEventType,
     ) -> bool {
-        let first_index = events
-            .iter()
-            .position(|e| e.event_type == first_event_type);
+        let first_index = events.iter().position(|e| e.event_type == first_event_type);
         let second_index = events
             .iter()
             .position(|e| e.event_type == second_event_type);
@@ -94,4 +97,3 @@ impl AuditLogVerifier {
         events.iter().all(|e| !e.project_id.is_empty())
     }
 }
-

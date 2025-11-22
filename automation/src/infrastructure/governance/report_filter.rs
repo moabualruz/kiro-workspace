@@ -89,23 +89,20 @@ impl ReportFilter {
 
         // Filter violations by standard in each project
         for project in &mut filtered_report.projects {
-            project.violations_by_standard.retain(|standard, _| {
-                standard_ids.contains(standard)
-            });
+            project
+                .violations_by_standard
+                .retain(|standard, _| standard_ids.contains(standard));
 
             // Recalculate violation count
             let new_count: usize = project.violations_by_standard.values().sum();
             project.violation_count = new_count;
 
             // Recalculate compliance percentage
-            project.compliance_percentage =
-                Self::calculate_compliance_percentage(new_count, 100);
+            project.compliance_percentage = Self::calculate_compliance_percentage(new_count, 100);
         }
 
         // Remove projects with no violations
-        filtered_report
-            .projects
-            .retain(|p| p.violation_count > 0);
+        filtered_report.projects.retain(|p| p.violation_count > 0);
 
         if filtered_report.projects.is_empty() {
             return Err(FilterError::NoResults);

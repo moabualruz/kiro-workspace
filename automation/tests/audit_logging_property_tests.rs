@@ -8,8 +8,8 @@
 //! - Property 17: Audit Log Filtering
 //! - Property 18: Retention Policy Enforcement
 
-use workspace_tools::governance::compliance_reporting::*;
 use chrono::{Duration, Utc};
+use workspace_tools::governance::compliance_reporting::*;
 
 // ============================================================================
 // Property 15: Audit Log Completeness
@@ -39,21 +39,19 @@ fn property_audit_log_completeness_enforcement_action() {
                     user: user.to_string(),
                     project: project.to_string(),
                     standard_id: standard.to_string(),
-                    violations: vec![
-                        Violation {
-                            id: "v1".to_string(),
-                            standard_id: standard.to_string(),
-                            rule_id: "rule1".to_string(),
-                            severity: Severity::High,
-                            location: CodeLocation {
-                                file: "test.rs".to_string(),
-                                line: Some(10),
-                                column: Some(5),
-                            },
-                            message: "Test violation".to_string(),
-                            suggestion: Some("Fix this".to_string()),
+                    violations: vec![Violation {
+                        id: "v1".to_string(),
+                        standard_id: standard.to_string(),
+                        rule_id: "rule1".to_string(),
+                        severity: Severity::High,
+                        location: CodeLocation {
+                            file: "test.rs".to_string(),
+                            line: Some(10),
+                            column: Some(5),
                         },
-                    ],
+                        message: "Test violation".to_string(),
+                        suggestion: Some("Fix this".to_string()),
+                    }],
                     action_taken: EnforcementAction::Blocked,
                     result: EnforcementResult::Success,
                 };
@@ -92,8 +90,14 @@ fn property_audit_log_completeness_report_generation() {
             // Verify all required fields are present
             assert!(!event.user.is_empty(), "User must be present");
             assert!(!event.report_id.is_empty(), "Report ID must be present");
-            assert!(event.projects_included > 0, "Projects included must be positive");
-            assert!(event.violations_found >= 0, "Violations found must be non-negative");
+            assert!(
+                event.projects_included > 0,
+                "Projects included must be positive"
+            );
+            assert!(
+                event.violations_found >= 0,
+                "Violations found must be non-negative"
+            );
         }
     }
 }
@@ -123,18 +127,18 @@ fn property_audit_log_immutability_hash_chain() {
             "data": format!("event-{}", i)
         });
 
-        let mut event = AuditEvent::new(
-            format!("user-{}", i),
-            "enforcement".to_string(),
-            details,
-        );
+        let mut event = AuditEvent::new(format!("user-{}", i), "enforcement".to_string(), details);
 
         event.previous_hash = previous_hash.clone();
         event.calculate_hash();
 
         // Verify hash is not empty
         assert!(!event.hash.is_empty(), "Hash must not be empty");
-        assert_eq!(event.hash.len(), 64, "SHA256 hash must be 64 hex characters");
+        assert_eq!(
+            event.hash.len(),
+            64,
+            "SHA256 hash must be 64 hex characters"
+        );
 
         // Verify hash chain is maintained
         if i > 0 {
@@ -176,11 +180,7 @@ fn property_audit_log_immutability_previous_hash_chain() {
 
     for i in 0..3 {
         let details = serde_json::json!({ "index": i });
-        let mut event = AuditEvent::new(
-            "user".to_string(),
-            "action".to_string(),
-            details,
-        );
+        let mut event = AuditEvent::new("user".to_string(), "action".to_string(), details);
 
         event.previous_hash = previous_hash.clone();
         event.calculate_hash();
@@ -200,7 +200,8 @@ fn property_audit_log_immutability_previous_hash_chain() {
 
     // The chain is now broken
     assert_ne!(
-        broken_chain[1].previous_hash, Some(events[0].hash.clone()),
+        broken_chain[1].previous_hash,
+        Some(events[0].hash.clone()),
         "Chain should be broken"
     );
 }
@@ -227,20 +228,13 @@ fn property_audit_log_filtering_by_user() {
     for user in &users {
         for i in 0..3 {
             let details = serde_json::json!({ "index": i });
-            let event = AuditEvent::new(
-                user.to_string(),
-                "enforcement".to_string(),
-                details,
-            );
+            let event = AuditEvent::new(user.to_string(), "enforcement".to_string(), details);
             events.push(event);
         }
     }
 
     // Filter by user1
-    let filtered: Vec<_> = events
-        .iter()
-        .filter(|e| e.user == "user1")
-        .collect();
+    let filtered: Vec<_> = events.iter().filter(|e| e.user == "user1").collect();
 
     // Verify all filtered events are from user1
     assert_eq!(filtered.len(), 3);
@@ -258,11 +252,7 @@ fn property_audit_log_filtering_by_action_type() {
     for action in &actions {
         for i in 0..2 {
             let details = serde_json::json!({ "index": i });
-            let event = AuditEvent::new(
-                "user".to_string(),
-                action.to_string(),
-                details,
-            );
+            let event = AuditEvent::new("user".to_string(), action.to_string(), details);
             events.push(event);
         }
     }
@@ -289,11 +279,7 @@ fn property_audit_log_filtering_by_date_range() {
     for i in 0..5 {
         let timestamp = now - Duration::days(i as i64);
         let details = serde_json::json!({ "index": i });
-        let mut event = AuditEvent::new(
-            "user".to_string(),
-            "enforcement".to_string(),
-            details,
-        );
+        let mut event = AuditEvent::new("user".to_string(), "enforcement".to_string(), details);
         event.timestamp = timestamp;
         events.push(event);
     }
@@ -350,7 +336,10 @@ fn property_audit_log_filtering_combined_filters() {
     let filtered: Vec<_> = events
         .iter()
         .filter(|e| {
-            e.user == "user0" && e.action == "enforcement" && e.timestamp >= start && e.timestamp <= end
+            e.user == "user0"
+                && e.action == "enforcement"
+                && e.timestamp >= start
+                && e.timestamp <= end
         })
         .collect();
 
@@ -398,17 +387,23 @@ fn property_retention_policy_should_delete() {
 #[test]
 fn property_retention_policy_boundary() {
     let policy = RetentionPolicy::new(30);
-    
+
     // Use a fixed reference time to avoid timing issues
     let reference_time = Utc::now();
-    
+
     // Event just past the boundary (31 days old)
     let past_boundary = reference_time - Duration::days(31);
-    assert!(policy.should_delete(past_boundary), "Events older than 30 days should be deleted");
+    assert!(
+        policy.should_delete(past_boundary),
+        "Events older than 30 days should be deleted"
+    );
 
     // Event just before the boundary (29 days old)
     let before_boundary = reference_time - Duration::days(29);
-    assert!(!policy.should_delete(before_boundary), "Events younger than 30 days should not be deleted");
+    assert!(
+        !policy.should_delete(before_boundary),
+        "Events younger than 30 days should not be deleted"
+    );
 }
 
 #[test]
@@ -453,13 +448,19 @@ fn property_retention_policy_multiple_events() {
     }
 
     // Count how many should be deleted
-    let should_delete_count = events.iter().filter(|&&ts| policy.should_delete(ts)).count();
+    let should_delete_count = events
+        .iter()
+        .filter(|&&ts| policy.should_delete(ts))
+        .count();
 
     // Should delete events older than 30 days (60 events: days 30-89)
     assert_eq!(should_delete_count, 60);
 
     // Count how many should be kept
-    let should_keep_count = events.iter().filter(|&&ts| !policy.should_delete(ts)).count();
+    let should_keep_count = events
+        .iter()
+        .filter(|&&ts| !policy.should_delete(ts))
+        .count();
 
     // Should keep events 0-29 days old (30 events)
     assert_eq!(should_keep_count, 30);

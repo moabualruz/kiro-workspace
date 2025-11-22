@@ -3,12 +3,14 @@
 //! This module provides the main orchestrator that coordinates all four pattern extractors
 //! (naming, architectural, domain, and style) and manages the extraction workflow.
 
+use crate::infrastructure::learning::pattern_extraction::models::*;
+use crate::infrastructure::learning::pattern_extraction::parsers::error_handler::{
+    ParsingErrorHandler, RecoveryStrategy,
+};
 use crate::infrastructure::learning::pattern_extraction::traits::{
     ArchitecturalPatternExtractor, CodeParser, CodeStylePatternExtractor, DomainPatternExtractor,
     MetadataCalculator, NamingPatternExtractor, PatternStorage,
 };
-use crate::infrastructure::learning::pattern_extraction::models::*;
-use crate::infrastructure::learning::pattern_extraction::parsers::error_handler::{ParsingErrorHandler, RecoveryStrategy};
 use anyhow::{anyhow, Result};
 use chrono::Utc;
 use std::collections::HashMap;
@@ -113,13 +115,15 @@ impl PatternExtractor {
     ) -> Result<Vec<ExtractedPattern>> {
         // Step 1: Validate language
         if let Err(e) = self.error_handler.validate_language(language) {
-            self.error_handler.log_parsing_failure(source_file, language, &e);
+            self.error_handler
+                .log_parsing_failure(source_file, language, &e);
             return Err(anyhow!("Unsupported language: {}", language));
         }
 
         // Step 2: Validate syntax
         if let Err(e) = self.error_handler.validate_syntax(code, language) {
-            self.error_handler.log_parsing_failure(source_file, language, &e);
+            self.error_handler
+                .log_parsing_failure(source_file, language, &e);
             if !self.error_handler.should_continue_on_error() {
                 return Err(anyhow!("Syntax validation failed: {}", e));
             }
@@ -128,10 +132,7 @@ impl PatternExtractor {
 
         // Step 3: Parse code
         if let Err(e) = self.code_parser.validate_syntax(code, language).await {
-            eprintln!(
-                "Code parser validation failed for {}: {}",
-                source_file, e
-            );
+            eprintln!("Code parser validation failed for {}: {}", source_file, e);
             if !self.error_handler.should_continue_on_error() {
                 return Err(e);
             }
@@ -142,23 +143,33 @@ impl PatternExtractor {
         let naming_patterns = match self.naming_extractor.extract(code, language).await {
             Ok(patterns) => patterns,
             Err(e) => {
-                eprintln!("Naming pattern extraction failed for {}: {}", source_file, e);
+                eprintln!(
+                    "Naming pattern extraction failed for {}: {}",
+                    source_file, e
+                );
                 Vec::new() // Continue with empty patterns
             }
         };
 
-        let architectural_patterns = match self.architectural_extractor.extract(code, language).await {
-            Ok(patterns) => patterns,
-            Err(e) => {
-                eprintln!("Architectural pattern extraction failed for {}: {}", source_file, e);
-                Vec::new() // Continue with empty patterns
-            }
-        };
+        let architectural_patterns =
+            match self.architectural_extractor.extract(code, language).await {
+                Ok(patterns) => patterns,
+                Err(e) => {
+                    eprintln!(
+                        "Architectural pattern extraction failed for {}: {}",
+                        source_file, e
+                    );
+                    Vec::new() // Continue with empty patterns
+                }
+            };
 
         let domain_patterns = match self.domain_extractor.extract(code, language).await {
             Ok(patterns) => patterns,
             Err(e) => {
-                eprintln!("Domain pattern extraction failed for {}: {}", source_file, e);
+                eprintln!(
+                    "Domain pattern extraction failed for {}: {}",
+                    source_file, e
+                );
                 Vec::new() // Continue with empty patterns
             }
         };
@@ -256,10 +267,7 @@ impl PatternExtractor {
                 match self.extract_from_file(&code, &language, &source_file).await {
                     Ok(patterns) => all_patterns.extend(patterns),
                     Err(e) => {
-                        eprintln!(
-                            "Error extracting patterns from {}: {}",
-                            source_file, e
-                        );
+                        eprintln!("Error extracting patterns from {}: {}", source_file, e);
                         // Continue with next file on error
                     }
                 }
@@ -351,14 +359,16 @@ impl PatternExtractor {
                     last_error = Some(e);
                     if attempt < max_retries - 1 {
                         // Exponential backoff: 100ms, 200ms, 400ms
-                        let delay = std::time::Duration::from_millis(100 * (2_u64.pow(attempt as u32)));
+                        let delay =
+                            std::time::Duration::from_millis(100 * (2_u64.pow(attempt as u32)));
                         tokio::time::sleep(delay).await;
                     }
                 }
             }
         }
 
-        Err(last_error.unwrap_or_else(|| anyhow!("Failed to store pattern after {} retries", max_retries)))
+        Err(last_error
+            .unwrap_or_else(|| anyhow!("Failed to store pattern after {} retries", max_retries)))
     }
 
     /// Clone the extractor for use in async tasks
@@ -446,7 +456,10 @@ impl PatternExtractor {
             return;
         }
 
-        self.parse_cache.lock().await.insert(file_hash.to_string(), data);
+        self.parse_cache
+            .lock()
+            .await
+            .insert(file_hash.to_string(), data);
     }
 
     /// Compute hash of code for caching
@@ -469,4 +482,3 @@ impl PatternExtractor {
         &self.config
     }
 }
-

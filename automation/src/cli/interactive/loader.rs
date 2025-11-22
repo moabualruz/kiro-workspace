@@ -2,7 +2,7 @@
 //!
 //! Loads and validates workflow definitions from various file formats (JSON, YAML).
 
-use super::models::{InputPrompt, InputType, ValidationRules, Constraints};
+use super::models::{Constraints, InputPrompt, InputType, ValidationRules};
 use super::orchestrator::{InteractiveWorkflowDefinition, WorkflowStep};
 use std::fs;
 use std::path::Path;
@@ -50,7 +50,9 @@ pub struct WorkflowDefinitionLoader;
 
 impl WorkflowDefinitionLoader {
     /// Load a workflow definition from a file
-    pub fn load_from_file<P: AsRef<Path>>(path: P) -> Result<InteractiveWorkflowDefinition, LoaderError> {
+    pub fn load_from_file<P: AsRef<Path>>(
+        path: P,
+    ) -> Result<InteractiveWorkflowDefinition, LoaderError> {
         let path = path.as_ref();
 
         // Check if file exists
@@ -61,14 +63,11 @@ impl WorkflowDefinitionLoader {
         }
 
         // Read file contents
-        let contents = fs::read_to_string(path)
-            .map_err(|e| LoaderError::ReadError(e.to_string()))?;
+        let contents =
+            fs::read_to_string(path).map_err(|e| LoaderError::ReadError(e.to_string()))?;
 
         // Determine format based on file extension
-        let extension = path
-            .extension()
-            .and_then(|ext| ext.to_str())
-            .unwrap_or("");
+        let extension = path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
 
         match extension {
             "json" => Self::load_from_json(&contents),
@@ -82,27 +81,28 @@ impl WorkflowDefinitionLoader {
 
     /// Load a workflow definition from JSON string
     pub fn load_from_json(json_str: &str) -> Result<InteractiveWorkflowDefinition, LoaderError> {
-        let json: serde_json::Value = serde_json::from_str(json_str)
-            .map_err(|e| LoaderError::InvalidJson(e.to_string()))?;
+        let json: serde_json::Value =
+            serde_json::from_str(json_str).map_err(|e| LoaderError::InvalidJson(e.to_string()))?;
 
         Self::parse_workflow_definition(&json)
     }
 
     /// Load a workflow definition from YAML string
     pub fn load_from_yaml(yaml_str: &str) -> Result<InteractiveWorkflowDefinition, LoaderError> {
-        let yaml: serde_json::Value = serde_yaml::from_str(yaml_str)
-            .map_err(|e| LoaderError::InvalidYaml(e.to_string()))?;
+        let yaml: serde_json::Value =
+            serde_yaml::from_str(yaml_str).map_err(|e| LoaderError::InvalidYaml(e.to_string()))?;
 
         Self::parse_workflow_definition(&yaml)
     }
 
     /// Parse a workflow definition from a JSON value
-    fn parse_workflow_definition(value: &serde_json::Value) -> Result<InteractiveWorkflowDefinition, LoaderError> {
-        let obj = value.as_object()
-            .ok_or_else(|| LoaderError::InvalidField {
-                field: "root".to_string(),
-                reason: "Expected object".to_string(),
-            })?;
+    fn parse_workflow_definition(
+        value: &serde_json::Value,
+    ) -> Result<InteractiveWorkflowDefinition, LoaderError> {
+        let obj = value.as_object().ok_or_else(|| LoaderError::InvalidField {
+            field: "root".to_string(),
+            reason: "Expected object".to_string(),
+        })?;
 
         // Extract required fields
         let id = obj
@@ -145,7 +145,8 @@ impl WorkflowDefinitionLoader {
         }
 
         // Validate the definition
-        definition.validate()
+        definition
+            .validate()
             .map_err(|e| LoaderError::ValidationFailed(e))?;
 
         Ok(definition)
@@ -153,11 +154,10 @@ impl WorkflowDefinitionLoader {
 
     /// Parse an input prompt from a JSON value
     fn parse_input_prompt(value: &serde_json::Value) -> Result<InputPrompt, LoaderError> {
-        let obj = value.as_object()
-            .ok_or_else(|| LoaderError::InvalidField {
-                field: "input_prompt".to_string(),
-                reason: "Expected object".to_string(),
-            })?;
+        let obj = value.as_object().ok_or_else(|| LoaderError::InvalidField {
+            field: "input_prompt".to_string(),
+            reason: "Expected object".to_string(),
+        })?;
 
         let field_name = obj
             .get("field_name")
@@ -209,7 +209,10 @@ impl WorkflowDefinitionLoader {
     }
 
     /// Parse an input type from a string
-    fn parse_input_type(type_str: &str, obj: &serde_json::Map<String, serde_json::Value>) -> Result<InputType, LoaderError> {
+    fn parse_input_type(
+        type_str: &str,
+        obj: &serde_json::Map<String, serde_json::Value>,
+    ) -> Result<InputType, LoaderError> {
         match type_str {
             "text" => Ok(InputType::Text),
             "number" => Ok(InputType::Number),
@@ -234,7 +237,10 @@ impl WorkflowDefinitionLoader {
     }
 
     /// Parse validation rules from a JSON object
-    fn parse_validation_rules(input_type: &InputType, obj: &serde_json::Map<String, serde_json::Value>) -> Result<ValidationRules, LoaderError> {
+    fn parse_validation_rules(
+        input_type: &InputType,
+        obj: &serde_json::Map<String, serde_json::Value>,
+    ) -> Result<ValidationRules, LoaderError> {
         let mut rules = ValidationRules::new(input_type.clone());
 
         // Parse constraints
@@ -273,11 +279,10 @@ impl WorkflowDefinitionLoader {
 
     /// Parse a workflow step from a JSON value
     fn parse_workflow_step(value: &serde_json::Value) -> Result<WorkflowStep, LoaderError> {
-        let obj = value.as_object()
-            .ok_or_else(|| LoaderError::InvalidField {
-                field: "step".to_string(),
-                reason: "Expected object".to_string(),
-            })?;
+        let obj = value.as_object().ok_or_else(|| LoaderError::InvalidField {
+            field: "step".to_string(),
+            reason: "Expected object".to_string(),
+        })?;
 
         let name = obj
             .get("name")

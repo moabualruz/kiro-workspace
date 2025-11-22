@@ -32,7 +32,7 @@ async fn test_typescript_parser_basic_class() {
 
     let result = parser.parse(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "typescript");
     assert!(!structure.classes.is_empty());
@@ -54,7 +54,7 @@ async fn test_typescript_parser_functions() {
 
     let result = parser.parse(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.functions.is_empty());
     assert!(structure.functions.iter().any(|f| f.name == "fetchUser"));
@@ -72,7 +72,7 @@ async fn test_typescript_parser_imports() {
 
     let result = parser.parse(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.imports.is_empty());
     assert!(structure.imports.iter().any(|i| i.module.contains("user")));
@@ -97,7 +97,7 @@ async fn test_python_parser_basic_class() {
 
     let result = parser.parse(code, "python").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "python");
     assert!(!structure.classes.is_empty());
@@ -117,7 +117,7 @@ async fn test_python_parser_functions() {
 
     let result = parser.parse(code, "python").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.functions.is_empty());
     assert!(structure.functions.iter().any(|f| f.name == "create_user"));
@@ -135,7 +135,7 @@ async fn test_python_parser_imports() {
 
     let result = parser.parse(code, "python").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.imports.is_empty());
 }
@@ -162,7 +162,7 @@ async fn test_rust_parser_basic_struct() {
 
     let result = parser.parse(code, "rust").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "rust");
     assert!(!structure.classes.is_empty());
@@ -184,7 +184,7 @@ async fn test_rust_parser_functions() {
 
     let result = parser.parse(code, "rust").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.functions.is_empty());
     assert!(structure.functions.iter().any(|f| f.name == "create_user"));
@@ -202,7 +202,7 @@ async fn test_rust_parser_imports() {
 
     let result = parser.parse(code, "rust").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.imports.is_empty());
 }
@@ -227,7 +227,7 @@ async fn test_go_parser_basic_struct() {
 
     let result = parser.parse(code, "go").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "go");
     assert!(!structure.classes.is_empty());
@@ -249,7 +249,7 @@ async fn test_go_parser_functions() {
 
     let result = parser.parse(code, "go").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.functions.is_empty());
     assert!(structure.functions.iter().any(|f| f.name == "CreateUser"));
@@ -278,7 +278,7 @@ async fn test_kotlin_parser_basic_class() {
 
     let result = parser.parse(code, "kotlin").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "kotlin");
     assert!(!structure.classes.is_empty());
@@ -309,7 +309,7 @@ async fn test_java_parser_basic_class() {
 
     let result = parser.parse(code, "java").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "java");
     assert!(!structure.classes.is_empty());
@@ -342,7 +342,7 @@ async fn test_php_parser_basic_class() {
 
     let result = parser.parse(code, "php").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "php");
     assert!(!structure.classes.is_empty());
@@ -371,7 +371,7 @@ async fn test_dart_parser_basic_class() {
 
     let result = parser.parse(code, "dart").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "dart");
     assert!(!structure.classes.is_empty());
@@ -460,7 +460,7 @@ async fn test_extract_ast_basic() {
 
     let result = parser.extract_ast(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let ast = result.unwrap();
     assert_eq!(ast.node_type, "Program");
     assert!(!ast.children.is_empty());
@@ -483,7 +483,7 @@ async fn test_extract_ast_complex() {
 
     let result = parser.extract_ast(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let ast = result.unwrap();
     assert_eq!(ast.node_type, "Program");
     assert!(!ast.children.is_empty());
@@ -509,7 +509,7 @@ async fn test_empty_code() {
 
     let result = parser.parse(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert_eq!(structure.language, "typescript");
 }
@@ -529,7 +529,7 @@ async fn test_code_with_comments() {
 
     let result = parser.parse(code, "typescript").await;
     assert!(result.is_ok());
-    
+
     let structure = result.unwrap();
     assert!(!structure.classes.is_empty());
 }
@@ -586,9 +586,18 @@ fn test_error_handler_recovery_strategy_fail() {
 #[tokio::test]
 async fn test_parse_multiple_languages() {
     let parser = GenericCodeParser::new();
-    
-    let languages = vec!["typescript", "python", "rust", "go", "kotlin", "java", "php", "dart"];
-    
+
+    let languages = vec![
+        "typescript",
+        "python",
+        "rust",
+        "go",
+        "kotlin",
+        "java",
+        "php",
+        "dart",
+    ];
+
     for lang in languages {
         let code = "class Test { }";
         let result = parser.parse(code, lang).await;

@@ -99,10 +99,14 @@ impl AIMessageType {
     pub fn from_str(s: &str) -> Option<Self> {
         match s {
             "AnalysisResponse" | "analysisresponse" => Some(AIMessageType::AnalysisResponse),
-            "ClarificationResponse" | "clarificationresponse" => Some(AIMessageType::ClarificationResponse),
+            "ClarificationResponse" | "clarificationresponse" => {
+                Some(AIMessageType::ClarificationResponse)
+            }
             "RefinementResponse" | "refinementresponse" => Some(AIMessageType::RefinementResponse),
             "ValidationResponse" | "validationresponse" => Some(AIMessageType::ValidationResponse),
-            "DisagreementNotification" | "disagreementnotification" => Some(AIMessageType::DisagreementNotification),
+            "DisagreementNotification" | "disagreementnotification" => {
+                Some(AIMessageType::DisagreementNotification)
+            }
             _ => None,
         }
     }
@@ -162,9 +166,15 @@ impl AutomationMessageType {
     pub fn from_str(s: &str) -> Option<Self> {
         match s {
             "AnalysisRequest" | "analysisrequest" => Some(AutomationMessageType::AnalysisRequest),
-            "ClarificationRequest" | "clarificationrequest" => Some(AutomationMessageType::ClarificationRequest),
-            "RefinementRequest" | "refinementrequest" => Some(AutomationMessageType::RefinementRequest),
-            "ValidationRequest" | "validationrequest" => Some(AutomationMessageType::ValidationRequest),
+            "ClarificationRequest" | "clarificationrequest" => {
+                Some(AutomationMessageType::ClarificationRequest)
+            }
+            "RefinementRequest" | "refinementrequest" => {
+                Some(AutomationMessageType::RefinementRequest)
+            }
+            "ValidationRequest" | "validationrequest" => {
+                Some(AutomationMessageType::ValidationRequest)
+            }
             "ApprovalRequest" | "approvalrequest" => Some(AutomationMessageType::ApprovalRequest),
             _ => None,
         }

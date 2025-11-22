@@ -6,8 +6,8 @@
 //! - Application performance
 
 use crate::infrastructure::learning::improvement_proposals::{
-    ApplicationResult, ImprovementApplicator, ImprovementProposalResult, ImprovementProposalsMetrics,
-    ValidationResult,
+    ApplicationResult, ImprovementApplicator, ImprovementProposalResult,
+    ImprovementProposalsMetrics, ValidationResult,
 };
 use crate::infrastructure::telemetry::collector::MetricsCollector;
 use std::sync::Arc;
@@ -24,10 +24,7 @@ pub struct MetricsAwareImprovementApplicator {
 
 impl MetricsAwareImprovementApplicator {
     /// Create new metrics-aware improvement applicator
-    pub fn new(
-        inner: Arc<dyn ImprovementApplicator>,
-        collector: Arc<MetricsCollector>,
-    ) -> Self {
+    pub fn new(inner: Arc<dyn ImprovementApplicator>, collector: Arc<MetricsCollector>) -> Self {
         Self {
             inner,
             metrics: ImprovementProposalsMetrics::new(collector),
@@ -56,11 +53,15 @@ impl ImprovementApplicator for MetricsAwareImprovementApplicator {
         };
 
         // Perform application
-        let result = self.inner.apply_improvement(proposal_id, target_resource, changes)?;
+        let result = self
+            .inner
+            .apply_improvement(proposal_id, target_resource, changes)?;
 
         // Record metrics
         let duration_ms = start.elapsed().as_millis() as u64;
-        let _ = self.metrics.record_improvement_application_duration(duration_ms, resource_type);
+        let _ = self
+            .metrics
+            .record_improvement_application_duration(duration_ms, resource_type);
 
         if result.success {
             let _ = self.metrics.record_improvement_applied(resource_type);
@@ -85,12 +86,18 @@ impl ImprovementApplicator for MetricsAwareImprovementApplicator {
         let _duration_ms = start.elapsed().as_millis() as u64;
 
         if result.is_valid {
-            let _ = self.metrics.record_validation_success("syntax", resource_type);
+            let _ = self
+                .metrics
+                .record_validation_success("syntax", resource_type);
         } else {
-            let _ = self.metrics.record_validation_failure("syntax", resource_type);
+            let _ = self
+                .metrics
+                .record_validation_failure("syntax", resource_type);
             // Record count of validation errors
             if !result.errors.is_empty() {
-                let _ = self.metrics.record_validation_failure("schema", resource_type);
+                let _ = self
+                    .metrics
+                    .record_validation_failure("schema", resource_type);
             }
         }
 
@@ -103,7 +110,8 @@ impl ImprovementApplicator for MetricsAwareImprovementApplicator {
         resource_path: &str,
         backup: &str,
     ) -> ImprovementProposalResult<()> {
-        self.inner.rollback_improvement(proposal_id, resource_path, backup)
+        self.inner
+            .rollback_improvement(proposal_id, resource_path, backup)
     }
 
     fn verify_application(
@@ -114,4 +122,3 @@ impl ImprovementApplicator for MetricsAwareImprovementApplicator {
         self.inner.verify_application(proposal_id, resource_path)
     }
 }
-

@@ -560,4 +560,3 @@ pub struct ApprovalAuditEntry {
     /// Additional details
     pub details: String,
 }
-

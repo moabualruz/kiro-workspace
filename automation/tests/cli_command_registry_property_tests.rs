@@ -7,7 +7,6 @@
 ///
 /// **Feature: complete-cli-commands, Property 1: Command List Completeness**
 /// **Validates: Requirements REQ-F6-1-1.1, REQ-F6-1-1.2**
-
 use workspace_tools::cli::{CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType};
 
 /// Property 1: Command List Completeness
@@ -45,7 +44,7 @@ fn property_command_list_completeness_two_commands() {
     registry.register(cmd2.clone()).unwrap();
 
     let listed = registry.list_all();
-    
+
     // Property: All registered commands appear in the list
     assert_eq!(listed.len(), 2, "Command list size mismatch");
 
@@ -91,7 +90,7 @@ fn property_command_list_completeness_five_commands() {
     }
 
     let listed = registry.list_all();
-    
+
     // Property: All registered commands appear in the list
     assert_eq!(listed.len(), 5, "Command list size mismatch");
 
@@ -104,7 +103,7 @@ fn property_command_list_completeness_five_commands() {
     for (name, category, description) in &commands {
         let found = listed.iter().find(|c| &c.name == name);
         assert!(found.is_some(), "Command '{}' not found in list", name);
-        
+
         let cmd = found.unwrap();
         assert_eq!(&cmd.category, category);
         assert_eq!(&cmd.description, description);
@@ -318,7 +317,12 @@ fn property_sorted_output_consistency() {
 
     // Check that names are sorted
     for i in 0..names.len() - 1 {
-        assert!(names[i] <= names[i + 1], "Commands not sorted: {} > {}", names[i], names[i + 1]);
+        assert!(
+            names[i] <= names[i + 1],
+            "Commands not sorted: {} > {}",
+            names[i],
+            names[i + 1]
+        );
     }
 
     // Verify expected order

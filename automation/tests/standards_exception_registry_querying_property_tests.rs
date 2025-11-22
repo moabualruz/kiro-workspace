@@ -1,8 +1,8 @@
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     ApprovedExceptionRecord, DateRange, ExceptionDuration, ExceptionQuery, ExceptionRegistry,
     ExceptionScope, ExceptionStatus, InMemoryExceptionRegistry,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
 
 fn create_test_exception(
     id: &str,
@@ -119,7 +119,9 @@ fn test_exception_querying_by_project() {
 
     let results = registry.query_exceptions(query).unwrap();
     assert_eq!(results.len(), 2);
-    assert!(results.iter().all(|e| e.violation_location.file.contains("proj-1")));
+    assert!(results
+        .iter()
+        .all(|e| e.violation_location.file.contains("proj-1")));
 }
 
 /// Property 11: Exception Querying by Status
@@ -357,4 +359,3 @@ fn test_exception_querying_consistency() {
         assert_eq!(r2.id, r3.id);
     }
 }
-

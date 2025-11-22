@@ -1,6 +1,8 @@
 //! Audit Logging for Document Operations
 
-use crate::infrastructure::document_management::{AuditEvent, AuditEventType, DocumentResult, DocumentError};
+use crate::infrastructure::document_management::{
+    AuditEvent, AuditEventType, DocumentError, DocumentResult,
+};
 use async_trait::async_trait;
 use chrono::{DateTime, Duration, Utc};
 use std::sync::Arc;
@@ -51,10 +53,7 @@ pub trait AuditLogger: Send + Sync {
     ) -> DocumentResult<Vec<AuditEvent>>;
 
     /// Get audit trail for a document
-    async fn get_document_audit_trail(
-        &self,
-        document_id: &str,
-    ) -> DocumentResult<Vec<AuditEvent>>;
+    async fn get_document_audit_trail(&self, document_id: &str) -> DocumentResult<Vec<AuditEvent>>;
 
     /// Get audit trail filtered by event type
     async fn get_audit_trail_by_type(
@@ -84,11 +83,7 @@ pub trait AuditLogger: Send + Sync {
     ) -> DocumentResult<String>;
 
     /// Check if user can access audit logs
-    async fn check_audit_access(
-        &self,
-        user_id: &str,
-        is_admin: bool,
-    ) -> DocumentResult<()>;
+    async fn check_audit_access(&self, user_id: &str, is_admin: bool) -> DocumentResult<()>;
 
     /// Cleanup expired audit logs (retention policy)
     async fn cleanup_expired_logs(&self, retention_days: i64) -> DocumentResult<usize>;
@@ -136,7 +131,8 @@ impl InMemoryAuditLogger {
     /// Get all events (for testing)
     pub async fn get_all_events(&self) -> Vec<AuditEvent> {
         self.events.lock().await.clone()
-    }    pub async fn clear(&self) {
+    }
+    pub async fn clear(&self) {
         self.events.lock().await.clear();
     }
 
@@ -160,12 +156,7 @@ impl AuditLogger for InMemoryAuditLogger {
         project_id: &str,
         user_id: &str,
     ) -> DocumentResult<()> {
-        let event = AuditEvent::new(
-            AuditEventType::Upload,
-            document_id,
-            project_id,
-            user_id,
-        );
+        let event = AuditEvent::new(AuditEventType::Upload, document_id, project_id, user_id);
         event.validate()?;
         self.events.lock().await.push(event);
         Ok(())
@@ -177,12 +168,7 @@ impl AuditLogger for InMemoryAuditLogger {
         project_id: &str,
         user_id: &str,
     ) -> DocumentResult<()> {
-        let event = AuditEvent::new(
-            AuditEventType::Access,
-            document_id,
-            project_id,
-            user_id,
-        );
+        let event = AuditEvent::new(AuditEventType::Access, document_id, project_id, user_id);
         event.validate()?;
         self.events.lock().await.push(event);
         Ok(())
@@ -195,13 +181,8 @@ impl AuditLogger for InMemoryAuditLogger {
         user_id: &str,
         generation_id: &str,
     ) -> DocumentResult<()> {
-        let event = AuditEvent::new(
-            AuditEventType::Usage,
-            document_id,
-            project_id,
-            user_id,
-        )
-        .with_generation_id(generation_id);
+        let event = AuditEvent::new(AuditEventType::Usage, document_id, project_id, user_id)
+            .with_generation_id(generation_id);
         event.validate()?;
         self.events.lock().await.push(event);
         Ok(())
@@ -213,12 +194,7 @@ impl AuditLogger for InMemoryAuditLogger {
         project_id: &str,
         user_id: &str,
     ) -> DocumentResult<()> {
-        let event = AuditEvent::new(
-            AuditEventType::Deletion,
-            document_id,
-            project_id,
-            user_id,
-        );
+        let event = AuditEvent::new(AuditEventType::Deletion, document_id, project_id, user_id);
         event.validate()?;
         self.events.lock().await.push(event);
         Ok(())
@@ -250,10 +226,7 @@ impl AuditLogger for InMemoryAuditLogger {
         Ok(filtered)
     }
 
-    async fn get_document_audit_trail(
-        &self,
-        document_id: &str,
-    ) -> DocumentResult<Vec<AuditEvent>> {
+    async fn get_document_audit_trail(&self, document_id: &str) -> DocumentResult<Vec<AuditEvent>> {
         let events = self.events.lock().await;
         let filtered: Vec<AuditEvent> = events
             .iter()
@@ -325,9 +298,10 @@ impl AuditLogger for InMemoryAuditLogger {
         let total_pages = (total + page_size - 1) / page_size;
 
         if page > total_pages && total > 0 {
-            return Err(DocumentError::validation_error(
-                format!("Page {} exceeds total pages {}", page, total_pages),
-            ));
+            return Err(DocumentError::validation_error(format!(
+                "Page {} exceeds total pages {}",
+                page, total_pages
+            )));
         }
 
         let start_idx = (page - 1) * page_size;
@@ -350,26 +324,31 @@ impl AuditLogger for InMemoryAuditLogger {
         start_date: Option<DateTime<Utc>>,
         end_date: Option<DateTime<Utc>>,
     ) -> DocumentResult<String> {
-        let trail = self.get_audit_trail(project_id, start_date, end_date).await?;
+        let trail = self
+            .get_audit_trail(project_id, start_date, end_date)
+            .await?;
 
-        let mut csv = String::from("id,timestamp,event_type,document_id,project_id,user_id,generation_id\n");
+        let mut csv =
+            String::from("id,timestamp,event_type,document_id,project_id,user_id,generation_id\n");
 
         for event in trail {
             let gen_id = event.generation_id.unwrap_or_default();
             csv.push_str(&format!(
                 "{},{},{},{},{},{},{}\n",
-                event.id, event.timestamp, event.event_type, event.document_id, event.project_id, event.user_id, gen_id
+                event.id,
+                event.timestamp,
+                event.event_type,
+                event.document_id,
+                event.project_id,
+                event.user_id,
+                gen_id
             ));
         }
 
         Ok(csv)
     }
 
-    async fn check_audit_access(
-        &self,
-        _user_id: &str,
-        is_admin: bool,
-    ) -> DocumentResult<()> {
+    async fn check_audit_access(&self, _user_id: &str, is_admin: bool) -> DocumentResult<()> {
         if !is_admin {
             return Err(DocumentError::unauthorized(
                 "Only administrators can access audit logs",
@@ -390,4 +369,3 @@ impl AuditLogger for InMemoryAuditLogger {
         Ok(original_len - events.len())
     }
 }
-

@@ -1,3 +1,4 @@
+use std::sync::Arc;
 use workspace_tools::standards::enforcement_config::EnforcementConfig;
 use workspace_tools::standards::enforcement_types::{
     CodeLocation, EnforcementAction, StandardViolation, ValidationResult, ViolationSeverity,
@@ -7,7 +8,6 @@ use workspace_tools::standards::exception_management::{
     ApprovedExceptionRecord, DefaultExceptionMatcher, ExceptionDuration, ExceptionRegistry,
     ExceptionScope, InMemoryExceptionRegistry,
 };
-use std::sync::Arc;
 
 fn create_test_violation(
     standard_id: &str,
@@ -74,7 +74,9 @@ fn test_code_validation_with_active_exception() {
     assert!(enforcement_result.allowed);
     assert_eq!(enforcement_result.action, EnforcementAction::Reported);
     assert!(!enforcement_result.exceptions_applied.is_empty());
-    assert!(enforcement_result.message.contains("All 1 violations have active exceptions"));
+    assert!(enforcement_result
+        .message
+        .contains("All 1 violations have active exceptions"));
 }
 
 #[test]
@@ -144,11 +146,7 @@ fn test_multiple_exceptions_for_same_violation() {
         "std-1",
         ExceptionScope::SingleFile("src/main.rs".to_string()),
     );
-    let exc2 = create_test_exception(
-        "exc-2",
-        "std-1",
-        ExceptionScope::Workspace,
-    );
+    let exc2 = create_test_exception("exc-2", "std-1", ExceptionScope::Workspace);
     registry.register_exception(&exc1).unwrap();
     registry.register_exception(&exc2).unwrap();
 
@@ -174,11 +172,7 @@ fn test_mixed_violations_with_and_without_exceptions() {
     let enforcer = DefaultStandardsEnforcer::with_exception_matcher(config, matcher);
 
     // Register exception for std-1 only
-    let exception = create_test_exception(
-        "exc-1",
-        "std-1",
-        ExceptionScope::Workspace,
-    );
+    let exception = create_test_exception("exc-1", "std-1", ExceptionScope::Workspace);
     registry.register_exception(&exception).unwrap();
 
     let mut result = ValidationResult::new();
@@ -200,7 +194,9 @@ fn test_mixed_violations_with_and_without_exceptions() {
     assert_eq!(enforcement_result.action, EnforcementAction::Blocked);
     // But should show that one exception was applied
     assert!(!enforcement_result.exceptions_applied.is_empty());
-    assert!(enforcement_result.message.contains("Violations with Active Exceptions"));
+    assert!(enforcement_result
+        .message
+        .contains("Violations with Active Exceptions"));
 }
 
 #[test]
@@ -235,10 +231,14 @@ fn test_exception_information_in_error_message() {
     let enforcement_result = enforcer.enforce_with_exceptions(&result, "ws-1").unwrap();
 
     // Should include exception details in the message
-    assert!(enforcement_result.message.contains("Violations with Active Exceptions"));
+    assert!(enforcement_result
+        .message
+        .contains("Violations with Active Exceptions"));
     assert!(enforcement_result.message.contains("EXCEPTION APPLIED"));
     assert!(enforcement_result.message.contains("admin-1"));
-    assert!(enforcement_result.message.contains("Approved for legacy code compatibility"));
+    assert!(enforcement_result
+        .message
+        .contains("Approved for legacy code compatibility"));
 }
 
 #[test]
@@ -276,7 +276,9 @@ fn test_time_limited_exception_expiration_date_in_message() {
     let enforcement_result = enforcer.enforce_with_exceptions(&result, "ws-1").unwrap();
 
     // Should include expiration date in the message
-    assert!(enforcement_result.message.contains("Time-limited (expires:"));
+    assert!(enforcement_result
+        .message
+        .contains("Time-limited (expires:"));
     assert!(enforcement_result.message.contains("UTC"));
 }
 
@@ -360,11 +362,7 @@ fn test_scope_matching_workspace_level() {
     let enforcer = DefaultStandardsEnforcer::with_exception_matcher(config, matcher);
 
     // Register workspace-level exception
-    let exception = create_test_exception(
-        "exc-1",
-        "std-1",
-        ExceptionScope::Workspace,
-    );
+    let exception = create_test_exception("exc-1", "std-1", ExceptionScope::Workspace);
     registry.register_exception(&exception).unwrap();
 
     // Any violation in workspace should be allowed
@@ -413,16 +411,8 @@ fn test_all_violations_have_exceptions() {
     let enforcer = DefaultStandardsEnforcer::with_exception_matcher(config, matcher);
 
     // Register exceptions for both standards
-    let exc1 = create_test_exception(
-        "exc-1",
-        "std-1",
-        ExceptionScope::Workspace,
-    );
-    let exc2 = create_test_exception(
-        "exc-2",
-        "std-2",
-        ExceptionScope::Workspace,
-    );
+    let exc1 = create_test_exception("exc-1", "std-1", ExceptionScope::Workspace);
+    let exc2 = create_test_exception("exc-2", "std-2", ExceptionScope::Workspace);
     registry.register_exception(&exc1).unwrap();
     registry.register_exception(&exc2).unwrap();
 
@@ -443,5 +433,7 @@ fn test_all_violations_have_exceptions() {
     // Should be allowed because all violations have exceptions
     assert!(enforcement_result.allowed);
     assert_eq!(enforcement_result.exceptions_applied.len(), 2);
-    assert!(enforcement_result.message.contains("All 2 violations have active exceptions"));
+    assert!(enforcement_result
+        .message
+        .contains("All 2 violations have active exceptions"));
 }

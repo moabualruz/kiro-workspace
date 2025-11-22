@@ -76,7 +76,8 @@ headers:
   x-xss-protection: "1; mode=block"
   strict-transport-security: "max-age=31536000; includeSubDomains"
   content-security-policy: "default-src 'self'"
-"#.to_string()
+"#
+        .to_string()
     }
 
     /// Generate security configuration for TypeScript/NestJS
@@ -131,7 +132,8 @@ export const securityConfig = {
     'Content-Security-Policy': "default-src 'self'",
   },
 };
-"#.to_string()
+"#
+        .to_string()
     }
 
     /// Generate security configuration for Python/FastAPI
@@ -187,7 +189,8 @@ class SecurityConfig:
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
         "Content-Security-Policy": "default-src 'self'",
     }
-"#.to_string()
+"#
+        .to_string()
     }
 }
 
@@ -288,7 +291,8 @@ compliance:
     notification-days: 72
     authorities: enabled
     users: enabled
-"#.to_string()
+"#
+        .to_string()
     }
 }
 
@@ -402,7 +406,8 @@ monitoring:
       - database-connection-pool-exhausted
       - memory-usage-high
       - disk-space-low
-"#.to_string()
+"#
+        .to_string()
     }
 }
 
@@ -518,7 +523,8 @@ multi-tenancy:
       enabled: true
       data-retention-days: 30
       audit: enabled
-"#.to_string()
+"#
+        .to_string()
     }
 }
 
@@ -547,10 +553,19 @@ impl ConfigurationFileGenerator {
         // Generate security config based on technology stack
         if enabled_features.contains(&"security".to_string()) {
             let security_config = match technology_stack {
-                "java" | "kotlin" => SecurityConfigurationGenerator::generate_spring_boot_security(),
-                "typescript" | "javascript" => SecurityConfigurationGenerator::generate_nestjs_security(),
+                "java" | "kotlin" => {
+                    SecurityConfigurationGenerator::generate_spring_boot_security()
+                }
+                "typescript" | "javascript" => {
+                    SecurityConfigurationGenerator::generate_nestjs_security()
+                }
                 "python" => SecurityConfigurationGenerator::generate_fastapi_security(),
-                _ => return Err(format!("Unsupported technology stack: {}", technology_stack)),
+                _ => {
+                    return Err(format!(
+                        "Unsupported technology stack: {}",
+                        technology_stack
+                    ))
+                }
             };
 
             configs.push(("config/security.yml".to_string(), security_config));

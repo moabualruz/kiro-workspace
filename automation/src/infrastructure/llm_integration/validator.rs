@@ -3,8 +3,8 @@
 //! The OutputValidator trait defines the interface for validating LLM-refined code
 //! against requirements and quality standards.
 
-use async_trait::async_trait;
 use crate::infrastructure::llm_integration::error::Result;
+use async_trait::async_trait;
 
 /// Severity level of a validation issue
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -101,4 +101,3 @@ pub trait OutputValidator: Send + Sync {
     /// A list of breaking changes detected, or an error if the check fails.
     fn check_breaking_changes(&self, original: &str, refined: &str) -> Result<Vec<String>>;
 }
-

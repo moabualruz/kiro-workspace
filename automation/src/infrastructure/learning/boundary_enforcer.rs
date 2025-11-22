@@ -349,22 +349,26 @@ impl LearningBoundaryEnforcer {
 
         // Replace email addresses
         result = regex::Regex::new(r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}")
-            .ok().map(|re| re.replace_all(&result, "[EMAIL]").to_string())
+            .ok()
+            .map(|re| re.replace_all(&result, "[EMAIL]").to_string())
             .unwrap_or(result);
 
         // Replace phone numbers
         result = regex::Regex::new(r"\b\d{3}[-.]?\d{3}[-.]?\d{4}\b")
-            .ok().map(|re| re.replace_all(&result, "[PHONE]").to_string())
+            .ok()
+            .map(|re| re.replace_all(&result, "[PHONE]").to_string())
             .unwrap_or(result);
 
         // Replace URLs
         result = regex::Regex::new(r"https?://[^\s]+")
-            .ok().map(|re| re.replace_all(&result, "[URL]").to_string())
+            .ok()
+            .map(|re| re.replace_all(&result, "[URL]").to_string())
             .unwrap_or(result);
 
         // Replace IP addresses
         result = regex::Regex::new(r"\b(?:\d{1,3}\.){3}\d{1,3}\b")
-            .ok().map(|re| re.replace_all(&result, "[IP]").to_string())
+            .ok()
+            .map(|re| re.replace_all(&result, "[IP]").to_string())
             .unwrap_or(result);
 
         result

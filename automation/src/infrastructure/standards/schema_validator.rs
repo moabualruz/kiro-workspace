@@ -36,7 +36,9 @@ impl StandardSchemaValidator {
             errors.push(ValidationError {
                 field: "id".to_string(),
                 message: "Standard ID cannot be empty".to_string(),
-                guidance: "Provide a unique identifier for the standard (e.g., 'naming-conventions-v1')".to_string(),
+                guidance:
+                    "Provide a unique identifier for the standard (e.g., 'naming-conventions-v1')"
+                        .to_string(),
             });
         } else if !Self::is_valid_id(&standard.id) {
             errors.push(ValidationError {
@@ -51,7 +53,9 @@ impl StandardSchemaValidator {
             errors.push(ValidationError {
                 field: "name".to_string(),
                 message: "Standard name cannot be empty".to_string(),
-                guidance: "Provide a descriptive name for the standard (e.g., 'Naming Conventions')".to_string(),
+                guidance:
+                    "Provide a descriptive name for the standard (e.g., 'Naming Conventions')"
+                        .to_string(),
             });
         } else if standard.name.len() > 200 {
             errors.push(ValidationError {
@@ -81,7 +85,8 @@ impl StandardSchemaValidator {
             errors.push(ValidationError {
                 field: "version".to_string(),
                 message: format!("Invalid version format: '{}'", standard.version),
-                guidance: "Use semantic versioning format: MAJOR.MINOR.PATCH (e.g., '1.0.0')".to_string(),
+                guidance: "Use semantic versioning format: MAJOR.MINOR.PATCH (e.g., '1.0.0')"
+                    .to_string(),
             });
         }
 
@@ -152,7 +157,9 @@ impl StandardSchemaValidator {
         if rule.id.is_empty() {
             errors.push("Rule ID cannot be empty".to_string());
         } else if !Self::is_valid_id(&rule.id) {
-            errors.push("Rule ID must contain only lowercase letters, numbers, and hyphens".to_string());
+            errors.push(
+                "Rule ID must contain only lowercase letters, numbers, and hyphens".to_string(),
+            );
         }
 
         // Validate rule name
@@ -189,13 +196,15 @@ impl StandardSchemaValidator {
             errors.push(ValidationError {
                 field: "id".to_string(),
                 message: "Profile ID cannot be empty".to_string(),
-                guidance: "Provide a unique identifier for the profile (e.g., 'typescript-strict')".to_string(),
+                guidance: "Provide a unique identifier for the profile (e.g., 'typescript-strict')"
+                    .to_string(),
             });
         } else if !Self::is_valid_id(&profile.id) {
             errors.push(ValidationError {
                 field: "id".to_string(),
                 message: format!("Invalid ID format: '{}'", profile.id),
-                guidance: "ID must contain only lowercase letters, numbers, and hyphens".to_string(),
+                guidance: "ID must contain only lowercase letters, numbers, and hyphens"
+                    .to_string(),
             });
         }
 
@@ -213,7 +222,8 @@ impl StandardSchemaValidator {
             errors.push(ValidationError {
                 field: "description".to_string(),
                 message: "Profile description cannot be empty".to_string(),
-                guidance: "Describe what this profile is for and which projects should use it".to_string(),
+                guidance: "Describe what this profile is for and which projects should use it"
+                    .to_string(),
             });
         }
 
@@ -307,4 +317,3 @@ impl StandardSchemaValidator {
         }
     }
 }
-

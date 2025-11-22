@@ -1,10 +1,10 @@
-use workspace_tools::standards::validator_factory::{
-    ValidatorFactory, SyntaxValidator, StyleValidator, ComplexityValidator, SecurityValidator,
-};
-use workspace_tools::standards::validation_config_manager::{StandardRule, SeverityLevel};
-use workspace_tools::standards::validator_registry::CodeValidator;
 use std::collections::HashMap;
 use std::sync::Arc;
+use workspace_tools::standards::validation_config_manager::{SeverityLevel, StandardRule};
+use workspace_tools::standards::validator_factory::{
+    ComplexityValidator, SecurityValidator, StyleValidator, SyntaxValidator, ValidatorFactory,
+};
+use workspace_tools::standards::validator_registry::CodeValidator;
 
 // ============================================================================
 // Test Fixtures
@@ -50,12 +50,7 @@ fn create_complexity_rule() -> StandardRule {
 }
 
 fn create_security_rule() -> StandardRule {
-    create_test_rule(
-        "ts-eval",
-        "No Eval",
-        "eval\\(",
-        SeverityLevel::Critical,
-    )
+    create_test_rule("ts-eval", "No Eval", "eval\\(", SeverityLevel::Critical)
 }
 
 // ============================================================================
@@ -164,10 +159,10 @@ fn test_style_validator_location_tracking() {
 
     let code = "let x = 1;\nlet UserName = 'John';\nlet y = 2;";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     // If violations found, check location information
     for violation in violations {
         assert!(violation.location.line > 0);
@@ -286,10 +281,10 @@ fn test_security_validator_location_tracking() {
 
     let code = "const x = 1;\nconst result = eval(data);\nconst y = 2;";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     // If violations found, check location information
     for violation in violations {
         assert!(violation.location.line > 0);
@@ -306,7 +301,7 @@ fn test_security_validator_location_tracking() {
 fn test_validator_factory_registration() {
     let factory = ValidatorFactory::new();
     let validator = Arc::new(SyntaxValidator::new("typescript".to_string()));
-    
+
     let result = factory.register_validator("typescript", validator);
     assert!(result.is_ok());
 }
@@ -325,10 +320,10 @@ fn test_validator_factory_retrieval() {
 #[test]
 fn test_validator_factory_multiple_validators() {
     let factory = ValidatorFactory::new();
-    
+
     let syntax = Arc::new(SyntaxValidator::new("typescript".to_string()));
     let style = Arc::new(StyleValidator::new("typescript".to_string()));
-    
+
     factory.register_validator("typescript", syntax).unwrap();
     factory.register_validator("typescript", style).unwrap();
 
@@ -340,16 +335,18 @@ fn test_validator_factory_multiple_validators() {
 #[test]
 fn test_validator_factory_language_isolation() {
     let factory = ValidatorFactory::new();
-    
+
     let ts_validator = Arc::new(SyntaxValidator::new("typescript".to_string()));
     let py_validator = Arc::new(SyntaxValidator::new("python".to_string()));
-    
-    factory.register_validator("typescript", ts_validator).unwrap();
+
+    factory
+        .register_validator("typescript", ts_validator)
+        .unwrap();
     factory.register_validator("python", py_validator).unwrap();
 
     let ts_validators = factory.get_validators("typescript");
     let py_validators = factory.get_validators("python");
-    
+
     assert!(ts_validators.is_ok());
     assert!(py_validators.is_ok());
 }
@@ -365,10 +362,10 @@ fn test_violation_detection_accuracy_naming() {
 
     let code = "let UserName = 'John';";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     // Verify violation details
     for violation in violations {
         assert_eq!(violation.rule_id, "ts-naming");
@@ -385,13 +382,13 @@ fn test_violation_detection_accuracy_multiple_violations() {
 
     let code = "let UserName = 'John';\nlet AnotherVar = 'Jane';";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     // Should detect multiple violations
     assert!(violations.len() >= 0);
-    
+
     for violation in violations {
         assert_eq!(violation.rule_id, "ts-naming");
         assert!(violation.location.line > 0);
@@ -405,10 +402,10 @@ fn test_violation_detection_no_false_positives() {
 
     let code = "let userName = 'John';\nlet anotherVar = 'Jane';";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     // Compliant code should have no violations
     assert_eq!(violations.len(), 0);
 }
@@ -424,10 +421,10 @@ fn test_location_tracking_line_numbers() {
 
     let code = "let x = 1;\nlet UserName = 'John';\nlet y = 2;";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     for violation in violations {
         // Line number should be 2 (where UserName is)
         assert!(violation.location.line >= 1);
@@ -442,10 +439,10 @@ fn test_location_tracking_column_numbers() {
 
     let code = "let UserName = 'John';";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     for violation in violations {
         // Column should be positive
         assert!(violation.location.column > 0);
@@ -459,10 +456,10 @@ fn test_location_tracking_file_path() {
 
     let code = "let UserName = 'John';";
     let result = validator.validate(code, &rule, "src/user.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     for violation in violations {
         assert_eq!(violation.location.file, "src/user.ts");
     }
@@ -475,10 +472,10 @@ fn test_location_tracking_context() {
 
     let code = "let UserName = 'John';";
     let result = validator.validate(code, &rule, "test.ts");
-    
+
     assert!(result.is_ok());
     let violations = result.unwrap();
-    
+
     for violation in violations {
         // Context should contain the problematic code
         assert!(!violation.location.context.is_empty());

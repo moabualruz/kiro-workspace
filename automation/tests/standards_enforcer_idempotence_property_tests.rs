@@ -1,9 +1,9 @@
 use proptest::prelude::*;
-use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 use workspace_tools::standards::enforcement_config::{EnforcementConfig, EnforcementPolicy};
 use workspace_tools::standards::enforcement_types::{
     CodeLocation, StandardViolation, ValidationResult, ViolationSeverity,
 };
+use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 
 // Strategies for generating test data
 fn arb_file_path() -> impl Strategy<Value = String> {
@@ -217,7 +217,7 @@ proptest! {
         // Both should block
         prop_assert!(!enforcement_result_1.allowed);
         prop_assert!(!enforcement_result_2.allowed);
-        
+
         // Blocking action should be consistent
         prop_assert_eq!(
             enforcement_result_1.action,
@@ -258,7 +258,7 @@ proptest! {
         // Both should warn
         prop_assert!(enforcement_result_1.allowed);
         prop_assert!(enforcement_result_2.allowed);
-        
+
         // Warning action should be consistent
         prop_assert_eq!(
             enforcement_result_1.action,

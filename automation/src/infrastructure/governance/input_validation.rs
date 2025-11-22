@@ -161,7 +161,9 @@ impl InputValidator {
                 field: "project_name".to_string(),
                 message: "Project name contains invalid characters".to_string(),
                 rule: "format".to_string(),
-                suggestion: Some("Use only alphanumeric characters, hyphens, and underscores".to_string()),
+                suggestion: Some(
+                    "Use only alphanumeric characters, hyphens, and underscores".to_string(),
+                ),
             });
         }
 
@@ -226,7 +228,10 @@ impl InputValidator {
                 field: "filepath".to_string(),
                 message: "File path contains invalid characters".to_string(),
                 rule: "format".to_string(),
-                suggestion: Some("Use only alphanumeric characters, dots, slashes, hyphens, and underscores".to_string()),
+                suggestion: Some(
+                    "Use only alphanumeric characters, dots, slashes, hyphens, and underscores"
+                        .to_string(),
+                ),
             });
         }
 
@@ -252,10 +257,7 @@ impl InputValidator {
         if value.len() > max_length {
             return Err(ValidationError {
                 field: field_name.to_string(),
-                message: format!(
-                    "{} is too long (max {} characters)",
-                    field_name, max_length
-                ),
+                message: format!("{} is too long (max {} characters)", field_name, max_length),
                 rule: "max_length".to_string(),
                 suggestion: Some(format!("Use a shorter {}", field_name)),
             });
@@ -275,15 +277,9 @@ impl InputValidator {
         if value < min || value > max {
             return Err(ValidationError {
                 field: field_name.to_string(),
-                message: format!(
-                    "{} must be between {} and {}",
-                    field_name, min, max
-                ),
+                message: format!("{} must be between {} and {}", field_name, min, max),
                 rule: "range".to_string(),
-                suggestion: Some(format!(
-                    "Use a value between {} and {}",
-                    min, max
-                )),
+                suggestion: Some(format!("Use a value between {} and {}", min, max)),
             });
         }
 

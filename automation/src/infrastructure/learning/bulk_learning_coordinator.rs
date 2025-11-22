@@ -484,5 +484,3 @@ impl std::fmt::Display for Priority {
         }
     }
 }
-
-

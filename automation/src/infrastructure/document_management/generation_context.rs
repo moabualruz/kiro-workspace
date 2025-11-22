@@ -5,8 +5,8 @@
 //! Includes fallback handling for graceful degradation when documents are unavailable.
 
 use crate::infrastructure::document_management::{
-    DocumentManagementService, DocumentMetadata, DocumentResult, FallbackContext, FallbackContextHandler,
-    DefaultFallbackContextHandler, DocumentErrorRecovery,
+    DefaultFallbackContextHandler, DocumentErrorRecovery, DocumentManagementService,
+    DocumentMetadata, DocumentResult, FallbackContext, FallbackContextHandler,
 };
 use async_trait::async_trait;
 use serde::{Deserialize, Serialize};
@@ -166,7 +166,9 @@ impl GenerationContextSummary {
     pub fn calculate_quality(&mut self) {
         if self.used_fallback {
             self.quality = ContextQuality::Fallback;
-            self.quality_guidance = "Using fallback context. Generated code may not align with business requirements.".to_string();
+            self.quality_guidance =
+                "Using fallback context. Generated code may not align with business requirements."
+                    .to_string();
             return;
         }
 
@@ -207,19 +209,35 @@ impl GenerationContextSummary {
             ContextQuality::Good => {
                 self.recommendations.push("Good context quality. Consider uploading missing documents for better results.".to_string());
                 if self.failed_documents > 0 {
-                    self.recommendations.push(format!("Fix {} document retrieval errors", self.failed_documents));
+                    self.recommendations.push(format!(
+                        "Fix {} document retrieval errors",
+                        self.failed_documents
+                    ));
                 }
             }
             ContextQuality::Fair => {
-                self.recommendations.push("Fair context quality. Upload more documents to improve code generation.".to_string());
-                self.recommendations.push("Review generated code carefully for alignment with requirements.".to_string());
+                self.recommendations.push(
+                    "Fair context quality. Upload more documents to improve code generation."
+                        .to_string(),
+                );
+                self.recommendations.push(
+                    "Review generated code carefully for alignment with requirements.".to_string(),
+                );
             }
             ContextQuality::Poor => {
-                self.recommendations.push("Poor context quality. Upload more documents before generating code.".to_string());
-                self.recommendations.push("Consider collecting requirements, diagrams, and specifications.".to_string());
+                self.recommendations.push(
+                    "Poor context quality. Upload more documents before generating code."
+                        .to_string(),
+                );
+                self.recommendations.push(
+                    "Consider collecting requirements, diagrams, and specifications.".to_string(),
+                );
             }
             ContextQuality::Fallback => {
-                self.recommendations.push("Using fallback context. Upload documents to improve generation quality.".to_string());
+                self.recommendations.push(
+                    "Using fallback context. Upload documents to improve generation quality."
+                        .to_string(),
+                );
             }
         }
     }
@@ -340,10 +358,7 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
         project_id: &str,
     ) -> DocumentResult<Vec<DocumentContext>> {
         // Get all documents for project
-        let metadata_list = self
-            .document_service
-            .list_documents(project_id)
-            .await?;
+        let metadata_list = self.document_service.list_documents(project_id).await?;
 
         if metadata_list.is_empty() {
             Self::log_fallback_usage(project_id, "No documents found for project");
@@ -445,7 +460,11 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
         formatted.push_str(&format!("Total Documents: {}\n\n", contexts.len()));
 
         for (idx, context) in contexts.iter().enumerate() {
-            formatted.push_str(&format!("## Document {}: {}\n", idx + 1, context.metadata.name));
+            formatted.push_str(&format!(
+                "## Document {}: {}\n",
+                idx + 1,
+                context.metadata.name
+            ));
             formatted.push_str(&format!("Type: {}\n", context.metadata.document_type));
             formatted.push_str(&format!("Size: {} bytes\n", context.metadata.size));
             formatted.push_str(&format!("Uploaded: {}\n", context.metadata.uploaded_at));
@@ -489,12 +508,11 @@ No business documents are available for this project.
 - Re-run generation with document context
 - Review and refine generated code based on your requirements
 "#
-            .to_string()
+        .to_string()
     }
 
     fn get_fallback_context(&self, project_id: &str) -> FallbackContext {
-        self.fallback_handler
-            .handle_no_documents(project_id)
+        self.fallback_handler.handle_no_documents(project_id)
     }
 
     fn get_fallback_notification(&self, project_id: &str) -> Option<String> {
@@ -506,4 +524,3 @@ No business documents are available for this project.
         summary.get_user_guidance()
     }
 }
-

@@ -106,10 +106,7 @@ mod enterprise_boilerplate_generation_e2e_tests {
     }
 
     /// Helper to generate a project from boilerplate
-    fn generate_project(
-        boilerplate: &BoilerplateMetadata,
-        project_name: &str,
-    ) -> GeneratedProject {
+    fn generate_project(boilerplate: &BoilerplateMetadata, project_name: &str) -> GeneratedProject {
         let mut directories = vec![
             "src".to_string(),
             "config".to_string(),
@@ -174,7 +171,12 @@ mod enterprise_boilerplate_generation_e2e_tests {
         // Check for required directories
         let required_dirs = vec!["src", "config", "docs", "tests"];
         for dir in required_dirs {
-            if !project.structure.directories.iter().any(|d| d.contains(dir)) {
+            if !project
+                .structure
+                .directories
+                .iter()
+                .any(|d| d.contains(dir))
+            {
                 violations.push(format!("Missing required directory: {}", dir));
             }
         }
@@ -188,7 +190,10 @@ mod enterprise_boilerplate_generation_e2e_tests {
         }
 
         // Check for security features
-        if !project.applied_standards.contains(&"security_standards".to_string()) {
+        if !project
+            .applied_standards
+            .contains(&"security_standards".to_string())
+        {
             violations.push("Security standards not applied".to_string());
         }
 
@@ -241,7 +246,9 @@ mod enterprise_boilerplate_generation_e2e_tests {
         assert_eq!(feature_configs.len(), 4);
         assert!(feature_configs.iter().all(|f| f.enabled));
         assert!(feature_configs.iter().any(|f| f.feature_name == "security"));
-        assert!(feature_configs.iter().any(|f| f.feature_name == "compliance"));
+        assert!(feature_configs
+            .iter()
+            .any(|f| f.feature_name == "compliance"));
     }
 
     /// Test 3: Generate project from boilerplate
@@ -262,7 +269,10 @@ mod enterprise_boilerplate_generation_e2e_tests {
 
         // Verify essential directories
         assert!(project.structure.directories.contains(&"src".to_string()));
-        assert!(project.structure.directories.contains(&"config".to_string()));
+        assert!(project
+            .structure
+            .directories
+            .contains(&"config".to_string()));
         assert!(project.structure.directories.contains(&"docs".to_string()));
     }
 
@@ -307,7 +317,10 @@ mod enterprise_boilerplate_generation_e2e_tests {
 
         // Verify configuration files
         assert!(!project.configuration_files.is_empty());
-        assert!(project.configuration_files.iter().all(|f| f.ends_with(".yaml")));
+        assert!(project
+            .configuration_files
+            .iter()
+            .all(|f| f.ends_with(".yaml")));
 
         // Verify each feature has a configuration
         for feature in &boilerplate.included_features {
@@ -326,18 +339,29 @@ mod enterprise_boilerplate_generation_e2e_tests {
     /// **Validates: Requirements F7-2-4.1, F7-2-4.2, F7-2-4.3**
     #[test]
     fn test_generated_project_includes_comprehensive_documentation() {
-        let boilerplate = create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot");
+        let boilerplate =
+            create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot");
         let project = generate_project(&boilerplate, "doc-test-app");
 
         // Verify documentation files
         assert!(!project.documentation_files.is_empty());
 
         // Verify essential documentation
-        assert!(project.documentation_files.contains(&"README.md".to_string()));
-        assert!(project.documentation_files.contains(&"docs/ARCHITECTURE.md".to_string()));
-        assert!(project.documentation_files.contains(&"docs/SECURITY.md".to_string()));
-        assert!(project.documentation_files.contains(&"docs/COMPLIANCE.md".to_string()));
-        assert!(project.documentation_files.contains(&"docs/DEPLOYMENT.md".to_string()));
+        assert!(project
+            .documentation_files
+            .contains(&"README.md".to_string()));
+        assert!(project
+            .documentation_files
+            .contains(&"docs/ARCHITECTURE.md".to_string()));
+        assert!(project
+            .documentation_files
+            .contains(&"docs/SECURITY.md".to_string()));
+        assert!(project
+            .documentation_files
+            .contains(&"docs/COMPLIANCE.md".to_string()));
+        assert!(project
+            .documentation_files
+            .contains(&"docs/DEPLOYMENT.md".to_string()));
     }
 
     /// Test 7: Generated project applies governance standards
@@ -351,10 +375,18 @@ mod enterprise_boilerplate_generation_e2e_tests {
 
         // Verify standards are applied
         assert!(!project.applied_standards.is_empty());
-        assert!(project.applied_standards.contains(&"naming_convention".to_string()));
-        assert!(project.applied_standards.contains(&"architecture_pattern".to_string()));
-        assert!(project.applied_standards.contains(&"code_style".to_string()));
-        assert!(project.applied_standards.contains(&"security_standards".to_string()));
+        assert!(project
+            .applied_standards
+            .contains(&"naming_convention".to_string()));
+        assert!(project
+            .applied_standards
+            .contains(&"architecture_pattern".to_string()));
+        assert!(project
+            .applied_standards
+            .contains(&"code_style".to_string()));
+        assert!(project
+            .applied_standards
+            .contains(&"security_standards".to_string()));
     }
 
     /// Test 8: Generated project passes compliance validation
@@ -371,7 +403,10 @@ mod enterprise_boilerplate_generation_e2e_tests {
 
         // Verify compliance
         assert!(compliance.is_compliant, "Project should be compliant");
-        assert!(compliance.violations.is_empty(), "Should have no violations");
+        assert!(
+            compliance.violations.is_empty(),
+            "Should have no violations"
+        );
     }
 
     /// Test 9: Multiple boilerplates generate consistent structure
@@ -397,12 +432,18 @@ mod enterprise_boilerplate_generation_e2e_tests {
         for project in &projects {
             // All should have essential directories
             assert!(project.structure.directories.contains(&"src".to_string()));
-            assert!(project.structure.directories.contains(&"config".to_string()));
+            assert!(project
+                .structure
+                .directories
+                .contains(&"config".to_string()));
             assert!(project.structure.directories.contains(&"docs".to_string()));
 
             // All should have essential files
             assert!(project.structure.files.contains(&"README.md".to_string()));
-            assert!(project.structure.files.contains(&"package.json".to_string()));
+            assert!(project
+                .structure
+                .files
+                .contains(&"package.json".to_string()));
 
             // All should have applied standards
             assert!(!project.applied_standards.is_empty());
@@ -483,7 +524,8 @@ mod enterprise_boilerplate_generation_e2e_tests {
     /// **Validates: Requirements F7-2-4.1, F7-2-4.2, F7-2-4.3**
     #[test]
     fn test_documentation_files_generated_for_all_features() {
-        let boilerplate = create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot");
+        let boilerplate =
+            create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot");
         let project = generate_project(&boilerplate, "doc-features-app");
 
         // Verify documentation exists

@@ -178,7 +178,8 @@ impl AuditTracker {
         }
 
         Ok(report)
-    }}
+    }
+}
 
 impl Default for AuditTracker {
     fn default() -> Self {
@@ -203,7 +204,10 @@ impl AuditReport {
 
         report.push_str("=== Audit Report ===\n\n");
         report.push_str(&format!("Total Imports: {}\n", self.total_imports));
-        report.push_str(&format!("Standards Imported: {}\n\n", self.standards_imported.len()));
+        report.push_str(&format!(
+            "Standards Imported: {}\n\n",
+            self.standards_imported.len()
+        ));
 
         report.push_str("Imports by Source:\n");
         for (source, count) in &self.imports_by_source {
@@ -218,4 +222,3 @@ impl AuditReport {
         report
     }
 }
-

@@ -104,10 +104,16 @@ pub trait AutoFixDecisionMaker: Send + Sync {
     fn can_auto_fix_all(&self, violations: &[StandardViolation]) -> bool;
 
     /// Get violations that can be auto-fixed
-    fn get_auto_fixable<'a>(&self, violations: &'a [StandardViolation]) -> Vec<&'a StandardViolation>;
+    fn get_auto_fixable<'a>(
+        &self,
+        violations: &'a [StandardViolation],
+    ) -> Vec<&'a StandardViolation>;
 
     /// Get violations that cannot be auto-fixed
-    fn get_non_auto_fixable<'a>(&self, violations: &'a [StandardViolation]) -> Vec<&'a StandardViolation>;
+    fn get_non_auto_fixable<'a>(
+        &self,
+        violations: &'a [StandardViolation],
+    ) -> Vec<&'a StandardViolation>;
 }
 
 /// Default implementation of AutoFixDecisionMaker
@@ -140,12 +146,20 @@ impl AutoFixDecisionMaker for DefaultAutoFixDecisionMaker {
         violations.iter().all(|v| self.can_auto_fix(v))
     }
 
-    fn get_auto_fixable<'a>(&self, violations: &'a [StandardViolation]) -> Vec<&'a StandardViolation> {
+    fn get_auto_fixable<'a>(
+        &self,
+        violations: &'a [StandardViolation],
+    ) -> Vec<&'a StandardViolation> {
         violations.iter().filter(|v| self.can_auto_fix(v)).collect()
     }
 
-    fn get_non_auto_fixable<'a>(&self, violations: &'a [StandardViolation]) -> Vec<&'a StandardViolation> {
-        violations.iter().filter(|v| !self.can_auto_fix(v)).collect()
+    fn get_non_auto_fixable<'a>(
+        &self,
+        violations: &'a [StandardViolation],
+    ) -> Vec<&'a StandardViolation> {
+        violations
+            .iter()
+            .filter(|v| !self.can_auto_fix(v))
+            .collect()
     }
 }
-

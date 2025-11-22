@@ -515,4 +515,3 @@ impl Default for ProjectSnapshotStats {
         Self::new()
     }
 }
-

@@ -1,6 +1,6 @@
 use workspace_tools::standards::{
-    ProfileBuilder, ProfileApplicator, Severity, StandardCategory, StandardDefinition,
-    StandardRuleDefinition, RuleExample,
+    ProfileApplicator, ProfileBuilder, RuleExample, Severity, StandardCategory, StandardDefinition,
+    StandardRuleDefinition,
 };
 
 /// Helper function to create a test standard
@@ -96,14 +96,18 @@ fn test_profile_creation_with_severity_override() {
 
     assert!(profile.is_ok());
     let p = profile.unwrap();
-    
+
     // Find each standard and check its severity override
-    let naming_standard = p.standards.iter()
+    let naming_standard = p
+        .standards
+        .iter()
         .find(|s| s.standard_id == "naming-conventions")
         .unwrap();
     assert_eq!(naming_standard.severity_override, Some(Severity::Critical));
-    
-    let formatting_standard = p.standards.iter()
+
+    let formatting_standard = p
+        .standards
+        .iter()
         .find(|s| s.standard_id == "formatting-rules")
         .unwrap();
     assert_eq!(formatting_standard.severity_override, Some(Severity::Error));
@@ -129,8 +133,7 @@ fn test_profile_override_severity() {
 /// Test 8.1.5: Reject invalid technology
 #[test]
 fn test_profile_reject_invalid_technology() {
-    let result = ProfileBuilder::new("test", "Test")
-        .add_technology("InvalidTech".to_string());
+    let result = ProfileBuilder::new("test", "Test").add_technology("InvalidTech".to_string());
 
     assert!(result.is_err());
     match result {
@@ -188,7 +191,9 @@ fn test_profile_reject_empty_technology_stack() {
     assert!(result.is_err());
     match result {
         Err(e) => {
-            assert!(e.to_string().contains("must specify at least one technology"));
+            assert!(e
+                .to_string()
+                .contains("must specify at least one technology"));
         }
         Ok(_) => panic!("Should have rejected profile without technology"),
     }
@@ -217,10 +222,29 @@ fn test_profile_override_severity_nonexistent() {
 #[test]
 fn test_profile_with_all_supported_technologies() {
     let technologies = vec![
-        "TypeScript", "Python", "Rust", "Go", "Kotlin", "Java", "PHP",
-        "Node.js", "React", "Vue", "Angular", "Django", "FastAPI",
-        "Spring Boot", "Axum", "Gin", "Fiber", "Echo", "Ktor",
-        "Symfony", "Laravel", "Flutter", "Dart",
+        "TypeScript",
+        "Python",
+        "Rust",
+        "Go",
+        "Kotlin",
+        "Java",
+        "PHP",
+        "Node.js",
+        "React",
+        "Vue",
+        "Angular",
+        "Django",
+        "FastAPI",
+        "Spring Boot",
+        "Axum",
+        "Gin",
+        "Fiber",
+        "Echo",
+        "Ktor",
+        "Symfony",
+        "Laravel",
+        "Flutter",
+        "Dart",
     ];
 
     let mut builder = ProfileBuilder::new("all-tech", "All Technologies")
@@ -246,8 +270,16 @@ fn test_profile_with_all_supported_technologies() {
 fn test_profile_application_resolve_standards() {
     let mut applicator = ProfileApplicator::new();
 
-    let standard1 = create_test_standard("naming-conventions", "Naming Conventions", StandardCategory::Naming);
-    let standard2 = create_test_standard("formatting-rules", "Formatting Rules", StandardCategory::Formatting);
+    let standard1 = create_test_standard(
+        "naming-conventions",
+        "Naming Conventions",
+        StandardCategory::Naming,
+    );
+    let standard2 = create_test_standard(
+        "formatting-rules",
+        "Formatting Rules",
+        StandardCategory::Formatting,
+    );
 
     applicator.register_standard(standard1);
     applicator.register_standard(standard2);
@@ -275,7 +307,11 @@ fn test_profile_application_resolve_standards() {
 fn test_profile_application_with_severity_override() {
     let mut applicator = ProfileApplicator::new();
 
-    let standard = create_test_standard("naming-conventions", "Naming Conventions", StandardCategory::Naming);
+    let standard = create_test_standard(
+        "naming-conventions",
+        "Naming Conventions",
+        StandardCategory::Naming,
+    );
     applicator.register_standard(standard);
 
     let profile = ProfileBuilder::new("test", "Test")
@@ -318,8 +354,16 @@ fn test_profile_application_missing_standard() {
 fn test_profile_get_standards_with_overrides() {
     let mut applicator = ProfileApplicator::new();
 
-    let standard1 = create_test_standard("naming-conventions", "Naming Conventions", StandardCategory::Naming);
-    let standard2 = create_test_standard("formatting-rules", "Formatting Rules", StandardCategory::Formatting);
+    let standard1 = create_test_standard(
+        "naming-conventions",
+        "Naming Conventions",
+        StandardCategory::Naming,
+    );
+    let standard2 = create_test_standard(
+        "formatting-rules",
+        "Formatting Rules",
+        StandardCategory::Formatting,
+    );
 
     applicator.register_standard(standard1);
     applicator.register_standard(standard2);
@@ -337,14 +381,16 @@ fn test_profile_get_standards_with_overrides() {
     let standards = applicator.get_profile_standards(&profile).unwrap();
 
     assert_eq!(standards.len(), 2);
-    
+
     // Find each standard and check its override
-    let naming_standard = standards.iter()
+    let naming_standard = standards
+        .iter()
         .find(|(s, _)| s.id == "naming-conventions")
         .unwrap();
     assert_eq!(naming_standard.1, None);
-    
-    let formatting_standard = standards.iter()
+
+    let formatting_standard = standards
+        .iter()
         .find(|(s, _)| s.id == "formatting-rules")
         .unwrap();
     assert_eq!(formatting_standard.1, Some(Severity::Error));
@@ -392,9 +438,11 @@ fn test_profile_builder_fluent_api() {
     assert_eq!(profile.description, "Testing fluent API");
     assert_eq!(profile.technology_stack.len(), 2);
     assert_eq!(profile.standards.len(), 2);
-    
+
     // Find the naming-conventions standard and check its severity override
-    let naming_standard = profile.standards.iter()
+    let naming_standard = profile
+        .standards
+        .iter()
         .find(|s| s.standard_id == "naming-conventions")
         .unwrap();
     assert_eq!(naming_standard.severity_override, Some(Severity::Error));
@@ -413,7 +461,7 @@ fn test_profile_timestamps() {
 
     assert!(profile.created_at.is_some());
     assert!(profile.updated_at.is_some());
-    
+
     // Timestamps should be recent (within last minute)
     let now = chrono::Utc::now();
     let created = profile.created_at.unwrap();
@@ -471,19 +519,25 @@ fn test_profile_multiple_standards_with_overrides() {
         .unwrap();
 
     assert_eq!(profile.standards.len(), 3);
-    
+
     // Check each standard has the correct severity override
-    let naming_standard = profile.standards.iter()
+    let naming_standard = profile
+        .standards
+        .iter()
         .find(|s| s.standard_id == "naming-conventions")
         .unwrap();
     assert_eq!(naming_standard.severity_override, Some(Severity::Critical));
-    
-    let formatting_standard = profile.standards.iter()
+
+    let formatting_standard = profile
+        .standards
+        .iter()
         .find(|s| s.standard_id == "formatting-rules")
         .unwrap();
     assert_eq!(formatting_standard.severity_override, Some(Severity::Error));
-    
-    let security_standard = profile.standards.iter()
+
+    let security_standard = profile
+        .standards
+        .iter()
         .find(|s| s.standard_id == "security-rules")
         .unwrap();
     assert_eq!(security_standard.severity_override, Some(Severity::Warning));
@@ -495,9 +549,21 @@ fn test_profile_applicator_multiple_standards() {
     let mut applicator = ProfileApplicator::new();
 
     let standards = vec![
-        create_test_standard("naming-conventions", "Naming Conventions", StandardCategory::Naming),
-        create_test_standard("formatting-rules", "Formatting Rules", StandardCategory::Formatting),
-        create_test_standard("security-rules", "Security Rules", StandardCategory::Security),
+        create_test_standard(
+            "naming-conventions",
+            "Naming Conventions",
+            StandardCategory::Naming,
+        ),
+        create_test_standard(
+            "formatting-rules",
+            "Formatting Rules",
+            StandardCategory::Formatting,
+        ),
+        create_test_standard(
+            "security-rules",
+            "Security Rules",
+            StandardCategory::Security,
+        ),
     ];
 
     applicator.register_standards(standards);

@@ -15,8 +15,8 @@
 //! }
 //! ```
 
-use std::path::Path;
 use crate::infrastructure::testing::SnapshotResult;
+use std::path::Path;
 
 /// Result type for validation operations
 pub type ValidationResult<T> = Result<T, ValidationError>;
@@ -74,11 +74,7 @@ impl std::fmt::Display for ValidationError {
                 write!(f, "Unsupported file format: .{}", extension)
             }
             ValidationError::ValidationNotApplicable { extension } => {
-                write!(
-                    f,
-                    "Validation not applicable for .{} files",
-                    extension
-                )
+                write!(f, "Validation not applicable for .{} files", extension)
             }
         }
     }
@@ -206,8 +202,7 @@ impl ValidatorRegistry {
     /// * `extension` - File extension (without the dot)
     /// * `validator` - The validator to register
     pub fn register(&mut self, extension: &str, validator: Box<dyn FileValidator>) {
-        self.validators
-            .insert(extension.to_lowercase(), validator);
+        self.validators.insert(extension.to_lowercase(), validator);
     }
 
     /// Validate a file by its path and content
@@ -253,4 +248,3 @@ impl Default for ValidatorRegistry {
         Self::new()
     }
 }
-

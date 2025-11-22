@@ -3,15 +3,14 @@
 //! **Feature: pattern-extraction, Property 7: Confidence Calculation Consistency**
 //! **Validates: Requirements F3-1-5.3**
 
-use workspace_tools::learning::pattern_extraction::{
-    PatternExtractionAPI, PatternExtractor, ExtractionConfig, PatternStorage,
-    M2PatternExtractionIntegration, M2IntegrationConfig, GeneratedFileInfo, GenerationWithPatternsResult,
-    PatternQueryInterface, PatternStatistics,
-    ErrorHandler, ErrorRecovery, LogEntry, LogLevel, PatternExtractionError, RecoveryStrategy,
-    InMemoryPatternStorage,
-};
-use workspace_tools::learning::pattern_extraction::models::PatternType;
 use std::sync::Arc;
+use workspace_tools::learning::pattern_extraction::models::PatternType;
+use workspace_tools::learning::pattern_extraction::{
+    ErrorHandler, ErrorRecovery, ExtractionConfig, GeneratedFileInfo, GenerationWithPatternsResult,
+    InMemoryPatternStorage, LogEntry, LogLevel, M2IntegrationConfig,
+    M2PatternExtractionIntegration, PatternExtractionAPI, PatternExtractionError, PatternExtractor,
+    PatternQueryInterface, PatternStatistics, PatternStorage, RecoveryStrategy,
+};
 
 // Note: These tests are simplified to focus on the public API integration
 // Full end-to-end testing would require more complex setup with actual extractors

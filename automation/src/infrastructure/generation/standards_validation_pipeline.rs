@@ -6,9 +6,9 @@
 
 use crate::infrastructure::generation::{GeneratedFile, GenerationError, GenerationResult};
 use crate::infrastructure::standards::{
-    GenerationBlocker, GenerationBlockerConfig, StandardsValidator, ValidationResult,
-    ViolationSeverity, StandardDefinition, StandardViolation, StandardRuleDefinition,
-    StandardsEnforcementResult,
+    GenerationBlocker, GenerationBlockerConfig, StandardDefinition, StandardRuleDefinition,
+    StandardViolation, StandardsEnforcementResult, StandardsValidator, ValidationResult,
+    ViolationSeverity,
 };
 use std::collections::HashMap;
 use std::path::PathBuf;
@@ -81,10 +81,7 @@ impl StandardsValidationPipeline {
     }
 
     /// Validate a single generated file
-    pub fn validate_file(
-        &self,
-        file: &GeneratedFile,
-    ) -> GenerationResult<ValidationResult> {
+    pub fn validate_file(&self, file: &GeneratedFile) -> GenerationResult<ValidationResult> {
         let language = self.detect_language(&file.path)?;
 
         self.validator
@@ -145,19 +142,13 @@ impl StandardsValidationPipeline {
     }
 
     /// Get violation report for display
-    pub fn generate_violation_report(
-        &self,
-        result: &PipelineValidationResult,
-    ) -> String {
+    pub fn generate_violation_report(&self, result: &PipelineValidationResult) -> String {
         let mut report = String::new();
 
         report.push_str("Standards Validation Report\n");
         report.push_str("============================\n\n");
 
-        report.push_str(&format!(
-            "Total Files: {}\n",
-            result.total_files
-        ));
+        report.push_str(&format!("Total Files: {}\n", result.total_files));
         report.push_str(&format!(
             "Files with Violations: {}\n",
             result.files_with_violations
@@ -167,22 +158,10 @@ impl StandardsValidationPipeline {
             result.total_violations
         ));
 
-        report.push_str(&format!(
-            "Critical: {}\n",
-            result.summary.critical
-        ));
-        report.push_str(&format!(
-            "Errors: {}\n",
-            result.summary.errors
-        ));
-        report.push_str(&format!(
-            "Warnings: {}\n",
-            result.summary.warnings
-        ));
-        report.push_str(&format!(
-            "Info: {}\n\n",
-            result.summary.info
-        ));
+        report.push_str(&format!("Critical: {}\n", result.summary.critical));
+        report.push_str(&format!("Errors: {}\n", result.summary.errors));
+        report.push_str(&format!("Warnings: {}\n", result.summary.warnings));
+        report.push_str(&format!("Info: {}\n\n", result.summary.info));
 
         if result.summary.should_block {
             report.push_str("Status: BLOCKED\n");
@@ -279,5 +258,3 @@ pub struct PipelineValidationResult {
     /// Reason for blocking (if blocked)
     pub blocking_reason: Option<String>,
 }
-
-

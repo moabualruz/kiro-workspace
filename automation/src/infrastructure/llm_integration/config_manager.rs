@@ -42,8 +42,8 @@ impl LLMConfigManager {
             })
             .unwrap_or(LLMPlatform::Ollama);
 
-        let endpoint = std::env::var("LLM_ENDPOINT")
-            .unwrap_or_else(|_| "http://localhost:11434".to_string());
+        let endpoint =
+            std::env::var("LLM_ENDPOINT").unwrap_or_else(|_| "http://localhost:11434".to_string());
 
         let timeout_ms = std::env::var("LLM_TIMEOUT_MS")
             .ok()
@@ -134,10 +134,7 @@ impl LLMConfigManager {
     /// LLM configuration loaded from file or an error
     pub fn load_from_file<P: AsRef<Path>>(path: P) -> Result<LLMConfig> {
         let path = path.as_ref();
-        let extension = path
-            .extension()
-            .and_then(|ext| ext.to_str())
-            .unwrap_or("");
+        let extension = path.extension().and_then(|ext| ext.to_str()).unwrap_or("");
 
         match extension {
             "toml" => Self::load_from_toml_file(path),
@@ -262,7 +259,11 @@ impl LLMConfigManager {
             } else {
                 base_config.timeout_ms
             },
-            confidence_threshold: if (override_config.confidence_threshold - base_config.confidence_threshold).abs() > f32::EPSILON {
+            confidence_threshold: if (override_config.confidence_threshold
+                - base_config.confidence_threshold)
+                .abs()
+                > f32::EPSILON
+            {
                 override_config.confidence_threshold
             } else {
                 base_config.confidence_threshold
@@ -275,4 +276,3 @@ impl LLMConfigManager {
         }
     }
 }
-

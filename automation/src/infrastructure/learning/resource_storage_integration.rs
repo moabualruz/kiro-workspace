@@ -4,8 +4,8 @@
 //! enabling loading, validation, updating, and versioning of resources.
 
 use crate::infrastructure::learning::error::{LearningError, LearningResult};
-use std::collections::HashMap;
 use chrono::{DateTime, Utc};
+use std::collections::HashMap;
 
 /// Type of resource being managed (re-exported from improvement_proposals)
 pub use crate::infrastructure::learning::improvement_proposals::ResourceType;
@@ -128,7 +128,8 @@ impl ResourceStorageIntegration {
         resource_id: &str,
         _resource_type: ResourceType,
     ) -> LearningResult<LoadedResource> {
-        let resources = self.resources
+        let resources = self
+            .resources
             .read()
             .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
@@ -187,22 +188,26 @@ impl ResourceStorageIntegration {
         new_content: &str,
         _change_description: &str,
     ) -> LearningResult<ResourceUpdateResult> {
-        let mut resources = self.resources
+        let mut resources = self
+            .resources
             .write()
             .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
-        let resource = resources
-            .get_mut(resource_id)
-            .ok_or_else(|| LearningError::internal(format!("Resource not found: {}", resource_id)))?;
+        let resource = resources.get_mut(resource_id).ok_or_else(|| {
+            LearningError::internal(format!("Resource not found: {}", resource_id))
+        })?;
 
         // Store previous version if versioning is enabled
         if self.config.enable_versioning {
-            let mut history = self.version_history
+            let mut history = self
+                .version_history
                 .write()
                 .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
-            let versions = history.entry(resource_id.to_string()).or_insert_with(Vec::new);
-            
+            let versions = history
+                .entry(resource_id.to_string())
+                .or_insert_with(Vec::new);
+
             versions.push(ResourceVersion {
                 version: resource.metadata.version.clone(),
                 content: resource.content.clone(),
@@ -217,7 +222,11 @@ impl ResourceStorageIntegration {
         }
 
         let previous_version = resource.metadata.version.clone();
-        let new_version = format!("{}.{}", previous_version, resource.metadata.update_count + 1);
+        let new_version = format!(
+            "{}.{}",
+            previous_version,
+            resource.metadata.update_count + 1
+        );
 
         // Update resource
         resource.content = new_content.to_string();
@@ -249,18 +258,13 @@ impl ResourceStorageIntegration {
     /// # Returns
     ///
     /// A result containing the version history
-    pub fn get_version_history(
-        &self,
-        resource_id: &str,
-    ) -> LearningResult<Vec<ResourceVersion>> {
-        let history = self.version_history
+    pub fn get_version_history(&self, resource_id: &str) -> LearningResult<Vec<ResourceVersion>> {
+        let history = self
+            .version_history
             .read()
             .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
-        Ok(history
-            .get(resource_id)
-            .cloned()
-            .unwrap_or_default())
+        Ok(history.get(resource_id).cloned().unwrap_or_default())
     }
 
     /// Rollback a resource to a previous version
@@ -273,12 +277,9 @@ impl ResourceStorageIntegration {
     /// # Returns
     ///
     /// A result indicating success or failure
-    pub fn rollback_resource(
-        &self,
-        resource_id: &str,
-        version: &str,
-    ) -> LearningResult<()> {
-        let history = self.version_history
+    pub fn rollback_resource(&self, resource_id: &str, version: &str) -> LearningResult<()> {
+        let history = self
+            .version_history
             .read()
             .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
@@ -295,7 +296,11 @@ impl ResourceStorageIntegration {
         drop(history);
 
         // Update resource to target version
-        self.update_resource(resource_id, &target_content, &format!("Rollback to {}", version))?;
+        self.update_resource(
+            resource_id,
+            &target_content,
+            &format!("Rollback to {}", version),
+        )?;
 
         Ok(())
     }
@@ -310,7 +315,8 @@ impl ResourceStorageIntegration {
     ///
     /// A result indicating success or failure
     pub fn store_resource(&self, resource: LoadedResource) -> LearningResult<()> {
-        let mut resources = self.resources
+        let mut resources = self
+            .resources
             .write()
             .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
@@ -338,7 +344,8 @@ impl ResourceStorageIntegration {
     ///
     /// A result containing the resource metadata
     pub fn get_resource_metadata(&self, resource_id: &str) -> LearningResult<ResourceMetadata> {
-        let resources = self.resources
+        let resources = self
+            .resources
             .read()
             .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
@@ -358,4 +365,3 @@ fn calculate_checksum(content: &str) -> String {
     content.hash(&mut hasher);
     format!("{:x}", hasher.finish())
 }
-

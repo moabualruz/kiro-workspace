@@ -3,6 +3,8 @@
 //! Tests the complete flow of code generation with standards enforcement,
 //! including validation, blocking, and audit logging.
 
+use std::path::PathBuf;
+use std::sync::Arc;
 use workspace_tools::generation::GeneratedFile;
 use workspace_tools::standards::{
     BasicStandardsValidator, CodeLocation, DefaultStandardsEnforcer, DefaultViolationFormatter,
@@ -11,8 +13,6 @@ use workspace_tools::standards::{
     InMemoryGenerationAuditLogger, InMemoryStandardsRegistry, StandardViolation,
     StandardsEnforcementMiddleware, ViolationSeverity,
 };
-use std::path::PathBuf;
-use std::sync::Arc;
 
 /// Helper to create a test generated file
 fn create_test_file(path: &str, content: &str) -> GeneratedFile {
@@ -32,12 +32,7 @@ fn create_test_violation(
     severity: ViolationSeverity,
     message: &str,
 ) -> StandardViolation {
-    let location = CodeLocation::new(
-        "test.rs".to_string(),
-        1,
-        1,
-        "test code".to_string(),
-    );
+    let location = CodeLocation::new("test.rs".to_string(), 1, 1, "test code".to_string());
     StandardViolation::new(
         standard_id.to_string(),
         "Test Standard".to_string(),
@@ -64,8 +59,7 @@ fn test_generation_with_standards_enforcement_allowed() {
 
     // Execute post-generation hook
     let correlation_id = "test-correlation-123".to_string();
-    let result = middleware
-        .post_generation_hook(&files, "test-project", "rust", &correlation_id);
+    let result = middleware.post_generation_hook(&files, "test-project", "rust", &correlation_id);
 
     // Verify
     assert!(result.is_ok());
@@ -76,11 +70,10 @@ fn test_generation_with_standards_enforcement_allowed() {
 #[test]
 fn test_generation_blocking_on_critical_violations() {
     // Setup
-    
+
     let validator = Arc::new(BasicStandardsValidator::new());
     let formatter = Arc::new(DefaultViolationFormatter::new());
-    let config = EnforcementConfig::default()
-        .with_critical_policy(EnforcementPolicy::Block);
+    let config = EnforcementConfig::default().with_critical_policy(EnforcementPolicy::Block);
     let enforcer = Arc::new(DefaultStandardsEnforcer::new(config));
     let auditor = Arc::new(InMemoryAuditor::new());
 
@@ -91,8 +84,7 @@ fn test_generation_blocking_on_critical_violations() {
 
     // Execute post-generation hook
     let correlation_id = "test-correlation-456".to_string();
-    let result = middleware
-        .post_generation_hook(&files, "test-project", "rust", &correlation_id);
+    let result = middleware.post_generation_hook(&files, "test-project", "rust", &correlation_id);
 
     // Verify
     assert!(result.is_ok());
@@ -263,7 +255,9 @@ fn test_generation_audit_logger_query_by_event_type() {
     logger.log_event(event2).unwrap();
 
     // Query by event type
-    let events = logger.query_by_event_type(GenerationEventType::GenerationStarted).unwrap();
+    let events = logger
+        .query_by_event_type(GenerationEventType::GenerationStarted)
+        .unwrap();
     assert_eq!(events.len(), 1);
 }
 
@@ -352,7 +346,7 @@ fn test_generation_blocker_violation_summary() {
 #[test]
 fn test_middleware_pre_generation_hook() {
     // Setup
-    
+
     let validator = Arc::new(BasicStandardsValidator::new());
     let formatter = Arc::new(DefaultViolationFormatter::new());
     let enforcer = Arc::new(DefaultStandardsEnforcer::new(EnforcementConfig::default()));
@@ -361,8 +355,7 @@ fn test_middleware_pre_generation_hook() {
     let middleware = StandardsEnforcementMiddleware::new(validator, enforcer, auditor);
 
     // Execute pre-generation hook
-    let result = middleware
-        .pre_generation_hook("test-project", "rust");
+    let result = middleware.pre_generation_hook("test-project", "rust");
 
     // Verify
     assert!(result.is_ok());
@@ -373,7 +366,7 @@ fn test_middleware_pre_generation_hook() {
 #[test]
 fn test_middleware_get_correlation_id() {
     // Setup
-    
+
     let validator = Arc::new(BasicStandardsValidator::new());
     let formatter = Arc::new(DefaultViolationFormatter::new());
     let enforcer = Arc::new(DefaultStandardsEnforcer::new(EnforcementConfig::default()));

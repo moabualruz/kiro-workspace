@@ -47,10 +47,7 @@ pub type AuditLoggingResult<T> = Result<T, AuditLoggingError>;
 #[async_trait]
 pub trait ComplianceAuditLogger: Send + Sync {
     /// Log an enforcement action
-    async fn log_enforcement(
-        &self,
-        event: EnforcementAuditEvent,
-    ) -> AuditLoggingResult<String>;
+    async fn log_enforcement(&self, event: EnforcementAuditEvent) -> AuditLoggingResult<String>;
 
     /// Log a report generation event
     async fn log_report_generation(
@@ -65,10 +62,8 @@ pub trait ComplianceAuditLogger: Send + Sync {
     async fn verify_integrity(&self) -> AuditLoggingResult<bool>;
 
     /// Enforce retention policies
-    async fn enforce_retention_policy(
-        &self,
-        policy: &RetentionPolicy,
-    ) -> AuditLoggingResult<usize>;
+    async fn enforce_retention_policy(&self, policy: &RetentionPolicy)
+        -> AuditLoggingResult<usize>;
 
     /// Get audit logs for a specific project
     async fn get_project_logs(&self, project_id: &str) -> AuditLoggingResult<Vec<AuditEvent>>;
@@ -94,18 +89,24 @@ pub trait ComplianceAuditLogger: Send + Sync {
 
 /// Default implementation of audit logger
 pub struct DefaultAuditLogger {
-    storage: std::sync::Arc<dyn crate::infrastructure::governance::compliance_storage::AuditEventRepository>,
-    enforcement_storage:
-        std::sync::Arc<dyn crate::infrastructure::governance::compliance_storage::EnforcementAuditEventRepository>,
-    report_gen_storage:
-        std::sync::Arc<dyn crate::infrastructure::governance::compliance_storage::ReportGenerationEventRepository>,
+    storage: std::sync::Arc<
+        dyn crate::infrastructure::governance::compliance_storage::AuditEventRepository,
+    >,
+    enforcement_storage: std::sync::Arc<
+        dyn crate::infrastructure::governance::compliance_storage::EnforcementAuditEventRepository,
+    >,
+    report_gen_storage: std::sync::Arc<
+        dyn crate::infrastructure::governance::compliance_storage::ReportGenerationEventRepository,
+    >,
     last_hash: parking_lot::RwLock<Option<String>>,
 }
 
 impl DefaultAuditLogger {
     /// Create a new audit logger
     pub fn new(
-        storage: std::sync::Arc<dyn crate::infrastructure::governance::compliance_storage::AuditEventRepository>,
+        storage: std::sync::Arc<
+            dyn crate::infrastructure::governance::compliance_storage::AuditEventRepository,
+        >,
         enforcement_storage: std::sync::Arc<
             dyn crate::infrastructure::governance::compliance_storage::EnforcementAuditEventRepository,
         >,
@@ -200,10 +201,7 @@ impl DefaultAuditLogger {
 
 #[async_trait]
 impl ComplianceAuditLogger for DefaultAuditLogger {
-    async fn log_enforcement(
-        &self,
-        event: EnforcementAuditEvent,
-    ) -> AuditLoggingResult<String> {
+    async fn log_enforcement(&self, event: EnforcementAuditEvent) -> AuditLoggingResult<String> {
         // Create audit event from enforcement action
         let audit_event = self.create_enforcement_audit_event(&event);
         let event_id = audit_event.id.clone();
@@ -367,9 +365,7 @@ impl ComplianceAuditLogger for DefaultAuditLogger {
             .get_by_id(event_id)
             .await
             .map_err(|e| AuditLoggingError::StorageError(e.to_string()))?
-            .ok_or_else(|| {
-                AuditLoggingError::Internal(format!("Event {} not found", event_id))
-            })?;
+            .ok_or_else(|| AuditLoggingError::Internal(format!("Event {} not found", event_id)))?;
 
         // Build the chain by following previous hashes
         let mut chain = vec![event.hash.clone()];
@@ -416,5 +412,3 @@ impl ComplianceAuditLogger for DefaultAuditLogger {
         self.count_logs(&filters).await
     }
 }
-
-

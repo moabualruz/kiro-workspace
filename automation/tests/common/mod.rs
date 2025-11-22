@@ -6,10 +6,10 @@ use assert_cmd::Command;
 use insta::assert_snapshot;
 use std::fs;
 use std::path::PathBuf;
+use std::process::Command as ProcessCommand;
 use tempfile::TempDir;
 use workspace_tools::testing::normalization::Normalizer;
 use workspace_tools::testing::FileSystemSnapshot;
-use std::process::Command as ProcessCommand;
 
 /// Test workspace helper for end-to-end tests
 ///
@@ -239,18 +239,14 @@ impl E2ETestWorkspace {
     /// # use workspace_tools::testing::Normalizer;
     /// let workspace = E2ETestWorkspace::new();
     /// workspace.init();
-    /// 
+    ///
     /// let mut normalizer = Normalizer::new();
     /// normalizer.add_rule(r"version:\s*\d+\.\d+\.\d+", "version: [version]", "Version numbers")
     ///     .expect("Valid regex");
-    /// 
+    ///
     /// workspace.assert_workspace_snapshot_with_normalizer("generated_project", &normalizer);
     /// ```
-    pub fn assert_workspace_snapshot_with_normalizer(
-        &self,
-        name: &str,
-        normalizer: &Normalizer,
-    ) {
+    pub fn assert_workspace_snapshot_with_normalizer(&self, name: &str, normalizer: &Normalizer) {
         let snapshot = self.capture_snapshot();
         let mut snapshot_str = snapshot.to_snapshot_string();
 
@@ -371,7 +367,11 @@ mod tests {
         // Create custom normalizer
         let mut normalizer = Normalizer::new();
         normalizer
-            .add_rule(r"version:\s*\d+\.\d+\.\d+", "version: [version]", "Version numbers")
+            .add_rule(
+                r"version:\s*\d+\.\d+\.\d+",
+                "version: [version]",
+                "Version numbers",
+            )
             .expect("Valid regex");
 
         // Capture and normalize

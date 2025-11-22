@@ -50,7 +50,10 @@ pub trait AuditIntegrityVerifier: Send + Sync {
     async fn stop_scheduled_checks(&self) -> DocumentResult<()>;
 
     /// Get last integrity check result
-    async fn get_last_check_result(&self, project_id: &str) -> DocumentResult<Option<IntegrityCheckResult>>;
+    async fn get_last_check_result(
+        &self,
+        project_id: &str,
+    ) -> DocumentResult<Option<IntegrityCheckResult>>;
 
     /// Attempt recovery from tampering
     async fn attempt_recovery(&self, project_id: &str) -> DocumentResult<RecoveryStatus>;
@@ -101,7 +104,11 @@ impl AuditIntegrityVerifier for DefaultAuditIntegrityVerifier {
         let (passed, detections) = match verify_result {
             Ok(_) => {
                 // Verify no tampering detected
-                let detections = self.storage.detect_tampering(project_id).await.unwrap_or_default();
+                let detections = self
+                    .storage
+                    .detect_tampering(project_id)
+                    .await
+                    .unwrap_or_default();
                 (detections.is_empty(), detections)
             }
             Err(_) => (false, Vec::new()),
@@ -134,7 +141,9 @@ impl AuditIntegrityVerifier for DefaultAuditIntegrityVerifier {
     async fn start_scheduled_checks(&self, interval_secs: u64) -> DocumentResult<()> {
         let mut running = self.checks_running.lock().await;
         if *running {
-            return Err(DocumentError::invalid_format("Scheduled checks already running"));
+            return Err(DocumentError::invalid_format(
+                "Scheduled checks already running",
+            ));
         }
         *running = true;
 
@@ -154,7 +163,10 @@ impl AuditIntegrityVerifier for DefaultAuditIntegrityVerifier {
 
                 for project_id in projects {
                     let verify_result = storage.verify_log_integrity(project_id).await;
-                    let detections = storage.detect_tampering(project_id).await.unwrap_or_default();
+                    let detections = storage
+                        .detect_tampering(project_id)
+                        .await
+                        .unwrap_or_default();
 
                     let passed = verify_result.is_ok() && detections.is_empty();
 
@@ -185,13 +197,18 @@ impl AuditIntegrityVerifier for DefaultAuditIntegrityVerifier {
     async fn stop_scheduled_checks(&self) -> DocumentResult<()> {
         let mut running = self.checks_running.lock().await;
         if !*running {
-            return Err(DocumentError::invalid_format("Scheduled checks not running"));
+            return Err(DocumentError::invalid_format(
+                "Scheduled checks not running",
+            ));
         }
         *running = false;
         Ok(())
     }
 
-    async fn get_last_check_result(&self, project_id: &str) -> DocumentResult<Option<IntegrityCheckResult>> {
+    async fn get_last_check_result(
+        &self,
+        project_id: &str,
+    ) -> DocumentResult<Option<IntegrityCheckResult>> {
         Ok(self.last_results.lock().await.get(project_id).cloned())
     }
 
@@ -219,4 +236,3 @@ impl AuditIntegrityVerifier for DefaultAuditIntegrityVerifier {
         Ok(self.all_results.lock().await.clone())
     }
 }
-

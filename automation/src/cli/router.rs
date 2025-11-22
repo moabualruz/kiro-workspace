@@ -1,12 +1,12 @@
+use crate::cli::compliance_commands::ComplianceCommands;
 /// Command Router Module
 ///
 /// Routes parsed commands to appropriate handlers.
 /// Implements hierarchical command routing with support for nested subcommands.
 use crate::cli::parser::{
-    Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands, LearnCommands,
-    ProjectCommands, SpecCommands, WorkspaceCommands, BoilerplateCommands,
+    BoilerplateCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
+    LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
 };
-use crate::cli::compliance_commands::ComplianceCommands;
 use crate::cli::validation_commands::ValidationCommands;
 use crate::commands::document::DocumentCommandHandler;
 use crate::commands::entity::EntityCommandHandler;
@@ -498,19 +498,11 @@ impl CommandRouter {
             DocumentCommands::Get {
                 document_id,
                 output,
-            } => {
-                self.handle_document_get(&document_id, output).await
-            }
-            DocumentCommands::Update {
-                document_id,
-                file,
-            } => {
+            } => self.handle_document_get(&document_id, output).await,
+            DocumentCommands::Update { document_id, file } => {
                 self.handle_document_update(&document_id, &file).await
             }
-            DocumentCommands::Delete {
-                document_id,
-                force,
-            } => {
+            DocumentCommands::Delete { document_id, force } => {
                 self.handle_document_delete(&document_id, force).await
             }
             DocumentCommands::AuditTrail {
@@ -550,29 +542,17 @@ impl CommandRouter {
         handler.list(project, document_type).await
     }
 
-    async fn handle_document_get(
-        &self,
-        document_id: &str,
-        output: Option<String>,
-    ) -> Result<()> {
+    async fn handle_document_get(&self, document_id: &str, output: Option<String>) -> Result<()> {
         let handler = DocumentCommandHandler::new();
         handler.retrieve(document_id, output).await
     }
 
-    async fn handle_document_update(
-        &self,
-        document_id: &str,
-        file: &str,
-    ) -> Result<()> {
+    async fn handle_document_update(&self, document_id: &str, file: &str) -> Result<()> {
         let handler = DocumentCommandHandler::new();
         handler.update(document_id, file).await
     }
 
-    async fn handle_document_delete(
-        &self,
-        document_id: &str,
-        force: bool,
-    ) -> Result<()> {
+    async fn handle_document_delete(&self, document_id: &str, force: bool) -> Result<()> {
         let handler = DocumentCommandHandler::new();
         handler.delete(document_id, force).await
     }
@@ -601,8 +581,10 @@ impl CommandRouter {
                 format,
                 output,
             } => {
-                self.handle_compliance_report(projects, standards, start_date, end_date, format, output)
-                    .await
+                self.handle_compliance_report(
+                    projects, standards, start_date, end_date, format, output,
+                )
+                .await
             }
             ComplianceCommands::Trends {
                 project,
@@ -612,8 +594,15 @@ impl CommandRouter {
                 format,
                 output,
             } => {
-                self.handle_compliance_trends(&project, start_date, end_date, &granularity, &format, output)
-                    .await
+                self.handle_compliance_trends(
+                    &project,
+                    start_date,
+                    end_date,
+                    &granularity,
+                    &format,
+                    output,
+                )
+                .await
             }
             ComplianceCommands::Projects {
                 sort_by,
@@ -622,8 +611,14 @@ impl CommandRouter {
                 format,
                 output,
             } => {
-                self.handle_compliance_projects(&sort_by, standards, min_compliance, &format, output)
-                    .await
+                self.handle_compliance_projects(
+                    &sort_by,
+                    standards,
+                    min_compliance,
+                    &format,
+                    output,
+                )
+                .await
             }
             ComplianceCommands::Export {
                 report_id,
@@ -659,7 +654,15 @@ impl CommandRouter {
                 limit,
             } => {
                 self.handle_compliance_audit(
-                    projects, users, standards, action_type, start_date, end_date, &format, output, limit,
+                    projects,
+                    users,
+                    standards,
+                    action_type,
+                    start_date,
+                    end_date,
+                    &format,
+                    output,
+                    limit,
                 )
                 .await
             }
@@ -757,25 +760,20 @@ impl CommandRouter {
         Ok(())
     }
 
-    async fn handle_compliance_stats(
-        &self,
-        _format: &str,
-        _output: Option<String>,
-    ) -> Result<()> {
+    async fn handle_compliance_stats(&self, _format: &str, _output: Option<String>) -> Result<()> {
         println!("Getting compliance statistics...");
         Ok(())
     }
 
     /// Route standards commands
-    async fn route_standards(&self, command: crate::cli::standards_commands::StandardsCommands) -> Result<()> {
+    async fn route_standards(
+        &self,
+        command: crate::cli::standards_commands::StandardsCommands,
+    ) -> Result<()> {
         use crate::cli::standards_commands::StandardsCommands;
         match command {
-            StandardsCommands::List { language } => {
-                self.handle_standards_list(language).await
-            }
-            StandardsCommands::Enable { standard } => {
-                self.handle_standards_enable(&standard).await
-            }
+            StandardsCommands::List { language } => self.handle_standards_list(language).await,
+            StandardsCommands::Enable { standard } => self.handle_standards_enable(&standard).await,
             StandardsCommands::Disable { standard } => {
                 self.handle_standards_disable(&standard).await
             }
@@ -800,9 +798,11 @@ impl CommandRouter {
                 self.handle_standards_define(name, category, file, interactive)
                     .await
             }
-            StandardsCommands::Validate { standard, all, format } => {
-                self.handle_standards_validate(standard, all, &format).await
-            }
+            StandardsCommands::Validate {
+                standard,
+                all,
+                format,
+            } => self.handle_standards_validate(standard, all, &format).await,
             StandardsCommands::Version {
                 standard,
                 list,
@@ -822,8 +822,10 @@ impl CommandRouter {
                 technology,
                 standards,
             } => {
-                self.handle_standards_profile(name, create, list, show, apply, technology, standards)
-                    .await
+                self.handle_standards_profile(
+                    name, create, list, show, apply, technology, standards,
+                )
+                .await
             }
             StandardsCommands::Import {
                 source,
@@ -833,8 +835,15 @@ impl CommandRouter {
                 on_conflict,
                 skip_validation,
             } => {
-                self.handle_standards_import(&source, local, remote, library, &on_conflict, skip_validation)
-                    .await
+                self.handle_standards_import(
+                    &source,
+                    local,
+                    remote,
+                    library,
+                    &on_conflict,
+                    skip_validation,
+                )
+                .await
             }
             StandardsCommands::Export {
                 standard,
@@ -844,8 +853,15 @@ impl CommandRouter {
                 include_examples,
                 publish,
             } => {
-                self.handle_standards_export(&standard, &format, output, include_docs, include_examples, publish)
-                    .await
+                self.handle_standards_export(
+                    &standard,
+                    &format,
+                    output,
+                    include_docs,
+                    include_examples,
+                    publish,
+                )
+                .await
             }
         }
     }
@@ -883,14 +899,18 @@ impl CommandRouter {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_audit_query(standard, start_date, end_date, _severity).await
+        handler
+            .handle_audit_query(standard, start_date, end_date, _severity)
+            .await
     }
 
     async fn handle_standards_report(&self, format: &str, output: Option<String>) -> Result<()> {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_compliance_report(format.to_string(), output).await
+        handler
+            .handle_compliance_report(format.to_string(), output)
+            .await
     }
 
     async fn handle_standards_define(
@@ -903,7 +923,9 @@ impl CommandRouter {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_define(name, category, file, interactive).await
+        handler
+            .handle_define(name, category, file, interactive)
+            .await
     }
 
     async fn handle_standards_validate(
@@ -929,7 +951,9 @@ impl CommandRouter {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_version(standard, list, changelog, deprecate, guidance).await
+        handler
+            .handle_version(standard, list, changelog, deprecate, guidance)
+            .await
     }
 
     async fn handle_standards_profile(
@@ -945,7 +969,9 @@ impl CommandRouter {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_profile(name, create, list, show, apply, technology, standards).await
+        handler
+            .handle_profile(name, create, list, show, apply, technology, standards)
+            .await
     }
 
     async fn handle_standards_import(
@@ -960,7 +986,9 @@ impl CommandRouter {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_import(source, local, remote, library, on_conflict, skip_validation).await
+        handler
+            .handle_import(source, local, remote, library, on_conflict, skip_validation)
+            .await
     }
 
     async fn handle_standards_export(
@@ -975,10 +1003,22 @@ impl CommandRouter {
         use crate::commands::standards_cli::StandardsCliHandler;
 
         let handler = StandardsCliHandler::new(None);
-        handler.handle_export(standard, format, output, include_docs, include_examples, publish).await
+        handler
+            .handle_export(
+                standard,
+                format,
+                output,
+                include_docs,
+                include_examples,
+                publish,
+            )
+            .await
     }
     /// Route exception commands
-    async fn route_exception(&self, command: crate::cli::exception_commands::ExceptionCommands) -> Result<()> {
+    async fn route_exception(
+        &self,
+        command: crate::cli::exception_commands::ExceptionCommands,
+    ) -> Result<()> {
         use crate::cli::exception_commands::ExceptionCommands;
 
         match command {
@@ -992,8 +1032,17 @@ impl CommandRouter {
                 duration,
                 interactive,
             } => {
-                self.handle_exception_request(&standard, &file, line, column, &rationale, &scope, &duration, interactive)
-                    .await
+                self.handle_exception_request(
+                    &standard,
+                    &file,
+                    line,
+                    column,
+                    &rationale,
+                    &scope,
+                    &duration,
+                    interactive,
+                )
+                .await
             }
             ExceptionCommands::Status {
                 request_id,
@@ -1001,7 +1050,8 @@ impl CommandRouter {
                 status,
                 format,
             } => {
-                self.handle_exception_status(request_id, all, status, &format).await
+                self.handle_exception_status(request_id, all, status, &format)
+                    .await
             }
             ExceptionCommands::Admin(admin_cmd) => self.route_exception_admin(admin_cmd).await,
             ExceptionCommands::Report(report_cmd) => self.route_exception_report(report_cmd).await,
@@ -1009,7 +1059,10 @@ impl CommandRouter {
     }
 
     /// Route exception admin commands
-    async fn route_exception_admin(&self, command: crate::cli::exception_commands::AdminExceptionCommands) -> Result<()> {
+    async fn route_exception_admin(
+        &self,
+        command: crate::cli::exception_commands::AdminExceptionCommands,
+    ) -> Result<()> {
         use crate::cli::exception_commands::AdminExceptionCommands;
 
         match command {
@@ -1019,41 +1072,49 @@ impl CommandRouter {
                 sort,
                 format,
             } => {
-                self.handle_exception_admin_pending(standard, developer, &sort, &format).await
+                self.handle_exception_admin_pending(standard, developer, &sort, &format)
+                    .await
             }
             AdminExceptionCommands::Approve {
                 request_id,
                 notes,
                 notify,
             } => {
-                self.handle_exception_admin_approve(&request_id, notes, notify).await
+                self.handle_exception_admin_approve(&request_id, notes, notify)
+                    .await
             }
             AdminExceptionCommands::Reject {
                 request_id,
                 reason,
                 notify,
             } => {
-                self.handle_exception_admin_reject(&request_id, &reason, notify).await
+                self.handle_exception_admin_reject(&request_id, &reason, notify)
+                    .await
             }
             AdminExceptionCommands::Modify {
                 request_id,
                 feedback,
                 notify,
             } => {
-                self.handle_exception_admin_modify(&request_id, &feedback, notify).await
+                self.handle_exception_admin_modify(&request_id, &feedback, notify)
+                    .await
             }
             AdminExceptionCommands::Revoke {
                 exception_id,
                 reason,
                 notify,
             } => {
-                self.handle_exception_admin_revoke(&exception_id, &reason, notify).await
+                self.handle_exception_admin_revoke(&exception_id, &reason, notify)
+                    .await
             }
         }
     }
 
     /// Route exception report commands
-    async fn route_exception_report(&self, command: crate::cli::exception_commands::ReportExceptionCommands) -> Result<()> {
+    async fn route_exception_report(
+        &self,
+        command: crate::cli::exception_commands::ReportExceptionCommands,
+    ) -> Result<()> {
         use crate::cli::exception_commands::ReportExceptionCommands;
 
         match command {
@@ -1065,8 +1126,10 @@ impl CommandRouter {
                 format,
                 output,
             } => {
-                self.handle_exception_report_usage(start_date, end_date, standard, project, &format, output)
-                    .await
+                self.handle_exception_report_usage(
+                    start_date, end_date, standard, project, &format, output,
+                )
+                .await
             }
             ReportExceptionCommands::FrequentlyExcepted {
                 limit,
@@ -1074,21 +1137,25 @@ impl CommandRouter {
                 end_date,
                 format,
             } => {
-                self.handle_exception_report_frequently_excepted(limit, start_date, end_date, &format)
-                    .await
+                self.handle_exception_report_frequently_excepted(
+                    limit, start_date, end_date, &format,
+                )
+                .await
             }
             ReportExceptionCommands::Metrics {
                 start_date,
                 end_date,
                 format,
             } => {
-                self.handle_exception_report_metrics(start_date, end_date, &format).await
+                self.handle_exception_report_metrics(start_date, end_date, &format)
+                    .await
             }
             ReportExceptionCommands::Developer {
                 developer_id,
                 format,
             } => {
-                self.handle_exception_report_developer(developer_id, &format).await
+                self.handle_exception_report_developer(developer_id, &format)
+                    .await
             }
         }
     }
@@ -1128,7 +1195,10 @@ impl CommandRouter {
                 // Valid scope
             }
             _ => {
-                println!("Invalid scope: {}. Use 'file', 'project', or 'workspace'", scope);
+                println!(
+                    "Invalid scope: {}. Use 'file', 'project', or 'workspace'",
+                    scope
+                );
                 return Ok(());
             }
         }
@@ -1230,7 +1300,10 @@ impl CommandRouter {
         feedback: &str,
         notify: bool,
     ) -> Result<()> {
-        println!("Requesting modifications for exception request: {}", request_id);
+        println!(
+            "Requesting modifications for exception request: {}",
+            request_id
+        );
         println!("  Feedback: {}", feedback);
         println!("  Notify developer: {}", notify);
 
@@ -1383,9 +1456,7 @@ impl CommandRouter {
                 language,
                 detailed,
                 format,
-            } => {
-                handler.handle_list(language, detailed, &format).await
-            }
+            } => handler.handle_list(language, detailed, &format).await,
             ValidationCommands::Config {
                 show,
                 load,
@@ -1433,10 +1504,7 @@ impl CommandRouter {
             BoilerplateCommands::Info {
                 boilerplate,
                 detailed,
-            } => {
-                self.handle_boilerplate_info(&boilerplate, detailed)
-                    .await
-            }
+            } => self.handle_boilerplate_info(&boilerplate, detailed).await,
             BoilerplateCommands::Configure {
                 boilerplate,
                 feature,
@@ -1493,7 +1561,6 @@ impl CommandRouter {
     ) -> Result<()> {
         crate::commands::boilerplate::configure(boilerplate, feature, config, interactive).await
     }
-
 }
 
 impl Default for CommandRouter {
@@ -1501,4 +1568,3 @@ impl Default for CommandRouter {
         Self::new()
     }
 }
-

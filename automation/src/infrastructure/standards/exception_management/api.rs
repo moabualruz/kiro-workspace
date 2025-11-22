@@ -7,14 +7,14 @@ use axum::{
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
-use crate::infrastructure::standards::exception_management::{
-    ApprovedExceptionRecord, CreateExceptionRequest, ExceptionDuration, ExceptionMatcher, ExceptionReporter,
-    ExceptionRequestHandler, ExceptionScope, InMemoryExceptionRegistry,
-    InMemoryExceptionRequestRepository, ExceptionManagementError, ExceptionManagementResult,
-    ExceptionApprovalWorkflow,
-};
-use crate::infrastructure::standards::exception_management::repository::ExceptionRequestRepository;
 use crate::infrastructure::standards::enforcement_types::CodeLocation;
+use crate::infrastructure::standards::exception_management::repository::ExceptionRequestRepository;
+use crate::infrastructure::standards::exception_management::{
+    ApprovedExceptionRecord, CreateExceptionRequest, ExceptionApprovalWorkflow, ExceptionDuration,
+    ExceptionManagementError, ExceptionManagementResult, ExceptionMatcher, ExceptionReporter,
+    ExceptionRequestHandler, ExceptionScope, InMemoryExceptionRegistry,
+    InMemoryExceptionRequestRepository,
+};
 
 /// API request for creating an exception request
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -55,9 +55,9 @@ impl ExceptionScopeDto {
 
     fn from_domain(scope: &ExceptionScope) -> Self {
         match scope {
-            ExceptionScope::SingleFile(file) => ExceptionScopeDto::SingleFile {
-                file: file.clone(),
-            },
+            ExceptionScope::SingleFile(file) => {
+                ExceptionScopeDto::SingleFile { file: file.clone() }
+            }
             ExceptionScope::Project(project_id) => ExceptionScopeDto::Project {
                 project_id: project_id.clone(),
             },
@@ -123,7 +123,9 @@ pub struct ExceptionRequestResponseDto {
 }
 
 impl ExceptionRequestResponseDto {
-    fn from_domain(request: &crate::infrastructure::standards::exception_management::ExceptionRequest) -> Self {
+    fn from_domain(
+        request: &crate::infrastructure::standards::exception_management::ExceptionRequest,
+    ) -> Self {
         Self {
             id: request.id.clone(),
             developer_id: request.developer_id.clone(),
@@ -299,5 +301,3 @@ pub fn create_request_router() -> Router<Arc<ExceptionManagementState>> {
         .route("/", post(create_exception_request))
         .route("/:request_id", get(get_exception_request))
 }
-
-

@@ -312,7 +312,9 @@ impl ImprovementDetector {
             (pattern.projects.len() as f64 * 0.5) as usize, // Estimate future benefit
         );
 
-        let rollback_plan = "Revert template to previous version. Previous version is stored in template history.".to_string();
+        let rollback_plan =
+            "Revert template to previous version. Previous version is stored in template history."
+                .to_string();
 
         Ok(ImprovementProposal::new(
             proposal_id,

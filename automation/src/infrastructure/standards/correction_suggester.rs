@@ -140,7 +140,9 @@ impl SuggestionStrategy for FormattingSuggestionStrategy {
                     corrected,
                     "Remove unnecessary trailing whitespace".to_string(),
                 )
-                .with_rationale("Trailing whitespace can cause issues in version control".to_string())
+                .with_rationale(
+                    "Trailing whitespace can cause issues in version control".to_string(),
+                )
                 .with_effort("low".to_string()),
             );
         }
@@ -236,9 +238,7 @@ impl SuggestionStrategy for NamingConventionSuggestionStrategy {
         if let Some(identifier) = Self::extract_identifier(&violation.code_snippet) {
             if violation.rule_id.contains("camel-case") {
                 let corrected_name = Self::to_camel_case(&identifier);
-                let corrected_code = violation
-                    .code_snippet
-                    .replace(&identifier, &corrected_name);
+                let corrected_code = violation.code_snippet.replace(&identifier, &corrected_name);
 
                 return Some(
                     CorrectionSuggestion::deterministic(
@@ -246,16 +246,17 @@ impl SuggestionStrategy for NamingConventionSuggestionStrategy {
                         corrected_code,
                         "Use camelCase for variable and function names".to_string(),
                     )
-                    .with_rationale("camelCase is the standard naming convention for JavaScript/TypeScript".to_string())
+                    .with_rationale(
+                        "camelCase is the standard naming convention for JavaScript/TypeScript"
+                            .to_string(),
+                    )
                     .with_effort("low".to_string()),
                 );
             }
 
             if violation.rule_id.contains("snake-case") {
                 let corrected_name = Self::to_snake_case(&identifier);
-                let corrected_code = violation
-                    .code_snippet
-                    .replace(&identifier, &corrected_name);
+                let corrected_code = violation.code_snippet.replace(&identifier, &corrected_name);
 
                 return Some(
                     CorrectionSuggestion::deterministic(
@@ -263,16 +264,16 @@ impl SuggestionStrategy for NamingConventionSuggestionStrategy {
                         corrected_code,
                         "Use snake_case for variable and function names".to_string(),
                     )
-                    .with_rationale("snake_case is the standard naming convention for Python".to_string())
+                    .with_rationale(
+                        "snake_case is the standard naming convention for Python".to_string(),
+                    )
                     .with_effort("low".to_string()),
                 );
             }
 
             if violation.rule_id.contains("pascal-case") {
                 let corrected_name = Self::to_pascal_case(&identifier);
-                let corrected_code = violation
-                    .code_snippet
-                    .replace(&identifier, &corrected_name);
+                let corrected_code = violation.code_snippet.replace(&identifier, &corrected_name);
 
                 return Some(
                     CorrectionSuggestion::deterministic(
@@ -280,7 +281,10 @@ impl SuggestionStrategy for NamingConventionSuggestionStrategy {
                         corrected_code,
                         "Use PascalCase for class and type names".to_string(),
                     )
-                    .with_rationale("PascalCase is the standard naming convention for classes and types".to_string())
+                    .with_rationale(
+                        "PascalCase is the standard naming convention for classes and types"
+                            .to_string(),
+                    )
                     .with_effort("low".to_string()),
                 );
             }
@@ -307,7 +311,8 @@ impl GuidanceStrategy {
              2. Using early returns to reduce nesting\n\
              3. Extracting complex conditions into named variables\n\
              4. Using switch statements instead of nested if-else\n\
-             See: https://en.wikipedia.org/wiki/Cyclomatic_complexity".to_string(),
+             See: https://en.wikipedia.org/wiki/Cyclomatic_complexity"
+                .to_string(),
         );
 
         templates.insert(
@@ -317,7 +322,8 @@ impl GuidanceStrategy {
              2. Extracting each block into a separate function\n\
              3. Using descriptive function names to clarify intent\n\
              4. Aiming for functions under 20 lines\n\
-             See: https://refactoring.guru/refactoring/techniques/extract-method".to_string(),
+             See: https://refactoring.guru/refactoring/techniques/extract-method"
+                .to_string(),
         );
 
         templates.insert(
@@ -327,7 +333,8 @@ impl GuidanceStrategy {
              2. Using the builder pattern for complex configurations\n\
              3. Extracting parameters into a configuration class\n\
              4. Aiming for 3-4 parameters maximum\n\
-             See: https://refactoring.guru/refactoring/techniques/introduce-parameter-object".to_string(),
+             See: https://refactoring.guru/refactoring/techniques/introduce-parameter-object"
+                .to_string(),
         );
 
         // Security guidance
@@ -338,7 +345,8 @@ impl GuidanceStrategy {
              2. ORM frameworks that handle escaping\n\
              3. Input validation and sanitization\n\
              4. Principle of least privilege for database accounts\n\
-             See: https://owasp.org/www-community/attacks/SQL_Injection".to_string(),
+             See: https://owasp.org/www-community/attacks/SQL_Injection"
+                .to_string(),
         );
 
         templates.insert(
@@ -348,7 +356,8 @@ impl GuidanceStrategy {
              2. Content Security Policy (CSP) headers\n\
              3. Input validation and sanitization\n\
              4. Avoid innerHTML with user input\n\
-             See: https://owasp.org/www-community/attacks/xss/".to_string(),
+             See: https://owasp.org/www-community/attacks/xss/"
+                .to_string(),
         );
 
         // Type safety guidance
@@ -359,7 +368,8 @@ impl GuidanceStrategy {
              2. Refactoring to use the correct type from the start\n\
              3. Using type guards or type assertions carefully\n\
              4. Enabling strict type checking in your compiler\n\
-             See: https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html".to_string(),
+             See: https://www.typescriptlang.org/docs/handbook/type-checking-javascript-files.html"
+                .to_string(),
         );
 
         templates.insert(
@@ -369,7 +379,8 @@ impl GuidanceStrategy {
              2. Using optional chaining (?.) in TypeScript/JavaScript\n\
              3. Using null coalescing (??) for default values\n\
              4. Using non-null assertions (!) only when certain\n\
-             See: https://www.typescriptlang.org/docs/handbook/2/narrowing.html".to_string(),
+             See: https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+                .to_string(),
         );
 
         Self {
@@ -432,7 +443,10 @@ impl CorrectionSuggester {
     }
 
     /// Generate suggestions for multiple violations
-    pub fn suggest_batch(&self, violations: &[Violation]) -> Vec<(Violation, Option<CorrectionSuggestion>)> {
+    pub fn suggest_batch(
+        &self,
+        violations: &[Violation],
+    ) -> Vec<(Violation, Option<CorrectionSuggestion>)> {
         violations
             .iter()
             .map(|v| (v.clone(), self.suggest(v)))
@@ -458,8 +472,16 @@ impl CorrectionSuggester {
                         (false, true) => std::cmp::Ordering::Less,
                         _ => {
                             // Low effort before high effort
-                            let a_effort = a.1.as_ref().and_then(|s| s.effort.as_ref()).map(|e| e.as_str()).unwrap_or("medium");
-                            let b_effort = b.1.as_ref().and_then(|s| s.effort.as_ref()).map(|e| e.as_str()).unwrap_or("medium");
+                            let a_effort =
+                                a.1.as_ref()
+                                    .and_then(|s| s.effort.as_ref())
+                                    .map(|e| e.as_str())
+                                    .unwrap_or("medium");
+                            let b_effort =
+                                b.1.as_ref()
+                                    .and_then(|s| s.effort.as_ref())
+                                    .map(|e| e.as_str())
+                                    .unwrap_or("medium");
 
                             let effort_order = |e: &str| match e {
                                 "low" => 0,
@@ -485,4 +507,3 @@ impl Default for CorrectionSuggester {
         Self::new()
     }
 }
-

@@ -151,7 +151,10 @@ async fn test_export_json_with_projects() {
     let json_obj: serde_json::Value = serde_json::from_str(&json_str).unwrap();
     let projects = json_obj.get("projects").unwrap().as_array().unwrap();
     assert_eq!(projects.len(), 1);
-    assert_eq!(projects[0].get("project_id").unwrap().as_str().unwrap(), "proj-1");
+    assert_eq!(
+        projects[0].get("project_id").unwrap().as_str().unwrap(),
+        "proj-1"
+    );
 }
 
 #[tokio::test]
@@ -339,7 +342,10 @@ async fn test_export_filtering_by_project_json() {
 
     let projects = json_obj.get("projects").unwrap().as_array().unwrap();
     assert_eq!(projects.len(), 1);
-    assert_eq!(projects[0].get("project_id").unwrap().as_str().unwrap(), "proj-2");
+    assert_eq!(
+        projects[0].get("project_id").unwrap().as_str().unwrap(),
+        "proj-2"
+    );
 }
 
 // ============================================================================
@@ -351,17 +357,15 @@ async fn test_export_with_audit_trail_csv() {
     let engine = DefaultExportEngine::new();
     let report = ComplianceReport::new("report-1".to_string(), "admin".to_string());
 
-    let audit_events = vec![
-        AuditEvent {
-            id: "event-1".to_string(),
-            timestamp: chrono::Utc::now(),
-            user: "user1".to_string(),
-            action: "enforcement".to_string(),
-            details: serde_json::json!({"project": "proj-1"}),
-            hash: "hash1".to_string(),
-            previous_hash: None,
-        },
-    ];
+    let audit_events = vec![AuditEvent {
+        id: "event-1".to_string(),
+        timestamp: chrono::Utc::now(),
+        user: "user1".to_string(),
+        action: "enforcement".to_string(),
+        details: serde_json::json!({"project": "proj-1"}),
+        hash: "hash1".to_string(),
+        previous_hash: None,
+    }];
 
     let filters = ExportFilters::default();
 
@@ -383,17 +387,15 @@ async fn test_export_with_audit_trail_json() {
     let engine = DefaultExportEngine::new();
     let report = ComplianceReport::new("report-1".to_string(), "admin".to_string());
 
-    let audit_events = vec![
-        AuditEvent {
-            id: "event-1".to_string(),
-            timestamp: chrono::Utc::now(),
-            user: "user1".to_string(),
-            action: "enforcement".to_string(),
-            details: serde_json::json!({"project": "proj-1"}),
-            hash: "hash1".to_string(),
-            previous_hash: None,
-        },
-    ];
+    let audit_events = vec![AuditEvent {
+        id: "event-1".to_string(),
+        timestamp: chrono::Utc::now(),
+        user: "user1".to_string(),
+        action: "enforcement".to_string(),
+        details: serde_json::json!({"project": "proj-1"}),
+        hash: "hash1".to_string(),
+        previous_hash: None,
+    }];
 
     let filters = ExportFilters::default();
 
@@ -416,17 +418,15 @@ async fn test_export_with_audit_trail_pdf() {
     let engine = DefaultExportEngine::new();
     let report = ComplianceReport::new("report-1".to_string(), "admin".to_string());
 
-    let audit_events = vec![
-        AuditEvent {
-            id: "event-1".to_string(),
-            timestamp: chrono::Utc::now(),
-            user: "user1".to_string(),
-            action: "enforcement".to_string(),
-            details: serde_json::json!({"project": "proj-1"}),
-            hash: "hash1".to_string(),
-            previous_hash: None,
-        },
-    ];
+    let audit_events = vec![AuditEvent {
+        id: "event-1".to_string(),
+        timestamp: chrono::Utc::now(),
+        user: "user1".to_string(),
+        action: "enforcement".to_string(),
+        details: serde_json::json!({"project": "proj-1"}),
+        hash: "hash1".to_string(),
+        previous_hash: None,
+    }];
 
     let filters = ExportFilters::default();
 

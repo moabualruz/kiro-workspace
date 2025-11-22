@@ -606,4 +606,3 @@ impl Default for SecurityEnforcer {
         Self::new()
     }
 }
-

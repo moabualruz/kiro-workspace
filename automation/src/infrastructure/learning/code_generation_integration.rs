@@ -3,10 +3,10 @@
 //! This module integrates pattern extraction into the code generation workflow,
 //! enabling automatic pattern extraction after code generation and storage integration.
 
-use crate::infrastructure::learning::pattern_extraction::PatternExtractionAPI;
 use crate::infrastructure::learning::error::{LearningError, LearningResult};
-use std::sync::Arc;
+use crate::infrastructure::learning::pattern_extraction::PatternExtractionAPI;
 use chrono::{DateTime, Utc};
+use std::sync::Arc;
 
 /// Information about generated code
 #[derive(Debug, Clone)]
@@ -106,19 +106,18 @@ impl CodeGenerationIntegration {
         }
 
         // Extract patterns from generated code
-        match self.pattern_extraction_api
+        match self
+            .pattern_extraction_api
             .extract_from_file(&code_info.code, &code_info.language, &code_info.source_file)
             .await
         {
-            Ok(patterns) => {
-                Ok(CodeGenerationWithPatternsResult {
-                    success: true,
-                    code: code_info.code,
-                    patterns_extracted: patterns.len(),
-                    timestamp: start_time,
-                    error: None,
-                })
-            }
+            Ok(patterns) => Ok(CodeGenerationWithPatternsResult {
+                success: true,
+                code: code_info.code,
+                patterns_extracted: patterns.len(),
+                timestamp: start_time,
+                error: None,
+            }),
             Err(e) => {
                 if self.config.enable_error_recovery {
                     // Log error but continue
@@ -163,7 +162,11 @@ impl CodeGenerationIntegration {
                 .map(|f| (f.code.clone(), f.language.clone(), f.source_file.clone()))
                 .collect();
 
-            match self.pattern_extraction_api.extract_from_files(batch_files).await {
+            match self
+                .pattern_extraction_api
+                .extract_from_files(batch_files)
+                .await
+            {
                 Ok(patterns) => {
                     total_patterns += patterns.len();
                 }
@@ -221,8 +224,10 @@ impl AutomaticExtractionTrigger {
     }
 
     /// Trigger batch pattern extraction for multiple files
-    pub async fn trigger_batch_extraction(&self, files: Vec<GeneratedCodeInfo>) -> LearningResult<usize> {
+    pub async fn trigger_batch_extraction(
+        &self,
+        files: Vec<GeneratedCodeInfo>,
+    ) -> LearningResult<usize> {
         self.integration.process_generated_files(files).await
     }
 }
-

@@ -138,7 +138,11 @@ impl StructuredLogEntry {
     }
 
     /// Set error details
-    pub fn with_error(mut self, error_type: impl Into<String>, error_message: impl Into<String>) -> Self {
+    pub fn with_error(
+        mut self,
+        error_type: impl Into<String>,
+        error_message: impl Into<String>,
+    ) -> Self {
         self.error = Some(ErrorDetails {
             error_type: error_type.into(),
             error_message: error_message.into(),
@@ -149,7 +153,12 @@ impl StructuredLogEntry {
     }
 
     /// Set error details with code
-    pub fn with_error_code(mut self, error_type: impl Into<String>, error_message: impl Into<String>, error_code: impl Into<String>) -> Self {
+    pub fn with_error_code(
+        mut self,
+        error_type: impl Into<String>,
+        error_message: impl Into<String>,
+        error_code: impl Into<String>,
+    ) -> Self {
         self.error = Some(ErrorDetails {
             error_type: error_type.into(),
             error_message: error_message.into(),
@@ -182,7 +191,12 @@ pub trait StructuredLogger: Send + Sync {
     fn log(&self, entry: StructuredLogEntry);
 
     /// Log operation start
-    fn log_operation_start(&self, operation: &str, document_id: Option<&str>, project_id: Option<&str>) {
+    fn log_operation_start(
+        &self,
+        operation: &str,
+        document_id: Option<&str>,
+        project_id: Option<&str>,
+    ) {
         let entry = StructuredLogEntry::new(operation, format!("Starting {}", operation))
             .with_level(LogLevel::Debug);
         let entry = if let Some(doc_id) = document_id {
@@ -199,10 +213,17 @@ pub trait StructuredLogger: Send + Sync {
     }
 
     /// Log operation success
-    fn log_operation_success(&self, operation: &str, document_id: Option<&str>, project_id: Option<&str>, duration_ms: u64) {
-        let entry = StructuredLogEntry::new(operation, format!("{} completed successfully", operation))
-            .with_level(LogLevel::Info)
-            .with_duration(duration_ms);
+    fn log_operation_success(
+        &self,
+        operation: &str,
+        document_id: Option<&str>,
+        project_id: Option<&str>,
+        duration_ms: u64,
+    ) {
+        let entry =
+            StructuredLogEntry::new(operation, format!("{} completed successfully", operation))
+                .with_level(LogLevel::Info)
+                .with_duration(duration_ms);
         let entry = if let Some(doc_id) = document_id {
             entry.with_document_id(doc_id)
         } else {
@@ -217,9 +238,19 @@ pub trait StructuredLogger: Send + Sync {
     }
 
     /// Log operation error
-    fn log_operation_error(&self, operation: &str, error_type: &str, error_message: &str, document_id: Option<&str>, project_id: Option<&str>) {
-        let entry = StructuredLogEntry::new(operation, format!("{} failed: {}", operation, error_message))
-            .with_error(error_type, error_message);
+    fn log_operation_error(
+        &self,
+        operation: &str,
+        error_type: &str,
+        error_message: &str,
+        document_id: Option<&str>,
+        project_id: Option<&str>,
+    ) {
+        let entry = StructuredLogEntry::new(
+            operation,
+            format!("{} failed: {}", operation, error_message),
+        )
+        .with_error(error_type, error_message);
         let entry = if let Some(doc_id) = document_id {
             entry.with_document_id(doc_id)
         } else {
@@ -235,8 +266,9 @@ pub trait StructuredLogger: Send + Sync {
 
     /// Log validation error
     fn log_validation_error(&self, reason: &str, document_id: Option<&str>) {
-        let mut entry = StructuredLogEntry::new("validation", format!("Validation failed: {}", reason))
-            .with_level(LogLevel::Warn);
+        let mut entry =
+            StructuredLogEntry::new("validation", format!("Validation failed: {}", reason))
+                .with_level(LogLevel::Warn);
         entry.error = Some(ErrorDetails {
             error_type: "ValidationError".to_string(),
             error_message: reason.to_string(),
@@ -252,9 +284,10 @@ pub trait StructuredLogger: Send + Sync {
 
     /// Log performance metric
     fn log_performance(&self, operation: &str, duration_ms: u64, document_id: Option<&str>) {
-        let entry = StructuredLogEntry::new(operation, format!("{} took {}ms", operation, duration_ms))
-            .with_level(LogLevel::Debug)
-            .with_duration(duration_ms);
+        let entry =
+            StructuredLogEntry::new(operation, format!("{} took {}ms", operation, duration_ms))
+                .with_level(LogLevel::Debug)
+                .with_duration(duration_ms);
         let entry = if let Some(doc_id) = document_id {
             entry.with_document_id(doc_id)
         } else {
@@ -264,7 +297,14 @@ pub trait StructuredLogger: Send + Sync {
     }
 
     /// Log audit event
-    fn log_audit(&self, event_type: &str, document_id: &str, project_id: &str, user_id: Option<&str>, details: HashMap<String, serde_json::Value>) {
+    fn log_audit(
+        &self,
+        event_type: &str,
+        document_id: &str,
+        project_id: &str,
+        user_id: Option<&str>,
+        details: HashMap<String, serde_json::Value>,
+    ) {
         let entry = StructuredLogEntry::new("audit", format!("Audit event: {}", event_type))
             .with_level(LogLevel::Info)
             .with_document_id(document_id)

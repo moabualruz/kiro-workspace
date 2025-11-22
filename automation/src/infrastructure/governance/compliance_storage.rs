@@ -132,7 +132,8 @@ pub trait EnforcementAuditEventRepository: Send + Sync {
     async fn get_by_project(&self, project_id: &str) -> StorageResult<Vec<EnforcementAuditEvent>>;
 
     /// Get enforcement events for a standard
-    async fn get_by_standard(&self, standard_id: &str) -> StorageResult<Vec<EnforcementAuditEvent>>;
+    async fn get_by_standard(&self, standard_id: &str)
+        -> StorageResult<Vec<EnforcementAuditEvent>>;
 
     /// Count enforcement events
     async fn count(&self, filters: &AuditFilters) -> StorageResult<usize>;
@@ -259,7 +260,9 @@ impl Default for InMemoryComplianceStorage {
 #[async_trait]
 impl ComplianceReportRepository for InMemoryComplianceStorage {
     async fn save(&self, report: &ComplianceReport) -> StorageResult<()> {
-        self.reports.write().insert(report.id.clone(), report.clone());
+        self.reports
+            .write()
+            .insert(report.id.clone(), report.clone());
         Ok(())
     }
 
@@ -313,9 +316,7 @@ impl ComplianceSnapshotRepository for InMemoryComplianceStorage {
             .snapshots
             .read()
             .values()
-            .filter(|s| {
-                s.project_id == project_id && s.timestamp >= start && s.timestamp <= end
-            })
+            .filter(|s| s.project_id == project_id && s.timestamp >= start && s.timestamp <= end)
             .cloned()
             .collect())
     }
@@ -464,4 +465,3 @@ impl AuditEventRepository for InMemoryComplianceStorage {
         Ok(result)
     }
 }
-

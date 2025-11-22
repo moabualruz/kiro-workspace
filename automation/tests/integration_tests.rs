@@ -180,7 +180,7 @@ mod fixture_tests {
         let workspace = TestWorkspace::new();
         workspace.create_file("test.txt", "content");
         assert!(workspace.file_exists("test.txt"));
-        
+
         // Snapshot the file content
         let content = workspace.read_file("test.txt");
         assert_snapshot!("file_creation_content", content);
@@ -205,7 +205,7 @@ mod fixture_tests {
         // Check unknown directories exist
         assert!(workspace.file_exists("unknown-dir/file.txt"));
         assert!(workspace.file_exists("drafts/notes.md"));
-        
+
         // Snapshot the workspace structure
         let structure = format!(
             "Allowlisted files:\n  {}\n  {}\n  {}\n  {}\n  {}\n  {}\nBlocklisted files:\n  {}\n  {}\nUnknown files:\n  {}\n  {}",
@@ -362,7 +362,7 @@ mod integration_tests {
                 "Blocklisted projects/ should not be in dataset"
             );
         }
-        
+
         // Snapshot the dataset generation result
         let summary = format!(
             "Dataset generation completed successfully\nTotal entries: {}\nUnknown folders: {}\nDataset files created: training-data.jsonl, unknown_report.json",
@@ -445,7 +445,7 @@ mod integration_tests {
             report_json1["unknown_files"], report_json2["unknown_files"],
             "Unknown files should be the same"
         );
-        
+
         // Snapshot the regeneration behavior
         let regeneration_result = format!(
             "Regeneration test passed\nFirst run entries: {}\nSecond run entries: {}\nEntry counts match: {}\nReports match: {}",
@@ -468,7 +468,7 @@ mod integration_tests {
 
         assert!(result.is_ok(), "Should work with YAML config");
         assert!(workspace.file_exists("training-data.jsonl"));
-        
+
         assert_snapshot!("yaml_config_result", "YAML configuration test passed");
     }
 
@@ -483,7 +483,7 @@ mod integration_tests {
 
         assert!(result.is_ok(), "Should work with TOML config");
         assert!(workspace.file_exists("training-data.jsonl"));
-        
+
         assert_snapshot!("toml_config_result", "TOML configuration test passed");
     }
 
@@ -501,7 +501,7 @@ mod integration_tests {
             "Should work with partial config (merging with defaults)"
         );
         assert!(workspace.file_exists("training-data.jsonl"));
-        
+
         assert_snapshot!("partial_config_result", "Partial configuration test passed");
     }
 
@@ -522,8 +522,11 @@ mod integration_tests {
                 || error_msg.contains("invalid"),
             "Error message should indicate syntax/parse error"
         );
-        
-        assert_snapshot!("invalid_syntax_error", format!("Configuration error: {}", error_msg));
+
+        assert_snapshot!(
+            "invalid_syntax_error",
+            format!("Configuration error: {}", error_msg)
+        );
     }
 
     // Test 13.4: Invalid configuration values
@@ -543,8 +546,11 @@ mod integration_tests {
                 || error_msg.contains("validation"),
             "Error message should indicate validation error"
         );
-        
-        assert_snapshot!("invalid_values_error", format!("Validation error: {}", error_msg));
+
+        assert_snapshot!(
+            "invalid_values_error",
+            format!("Validation error: {}", error_msg)
+        );
     }
 
     // Test 13.4: No configuration (use defaults)
@@ -562,7 +568,7 @@ mod integration_tests {
 
         assert!(result.is_ok(), "Should work with default configuration");
         assert!(workspace.file_exists("training-data.jsonl"));
-        
+
         assert_snapshot!("default_config_result", "Default configuration test passed");
     }
 
@@ -583,8 +589,11 @@ mod integration_tests {
 
         // Should still succeed (graceful error handling)
         assert!(result.is_ok(), "Should handle unreadable files gracefully");
-        
-        assert_snapshot!("unreadable_files_handling", "Unreadable files handled gracefully");
+
+        assert_snapshot!(
+            "unreadable_files_handling",
+            "Unreadable files handled gracefully"
+        );
     }
 
     // Test 13.5: Error scenarios - missing directories
@@ -603,8 +612,11 @@ mod integration_tests {
             result.is_ok(),
             "Should handle missing directories gracefully"
         );
-        
-        assert_snapshot!("missing_directories_handling", "Missing directories handled gracefully");
+
+        assert_snapshot!(
+            "missing_directories_handling",
+            "Missing directories handled gracefully"
+        );
     }
 
     // Test 13.5: Error scenarios - invalid UTF-8 content
@@ -635,8 +647,11 @@ mod integration_tests {
 
         // The invalid UTF-8 should be replaced with replacement characters
         assert!(dataset.len() > 0, "Dataset should contain entries");
-        
-        assert_snapshot!("invalid_utf8_handling", "Invalid UTF-8 handled with lossy conversion");
+
+        assert_snapshot!(
+            "invalid_utf8_handling",
+            "Invalid UTF-8 handled with lossy conversion"
+        );
     }
 
     // Test 13.6: Split-mode dataset generation
@@ -780,7 +795,7 @@ mod integration_tests {
             unique_ids.len(),
             "No entry should appear in multiple datasets"
         );
-        
+
         // Snapshot the split-mode generation result
         let split_result = format!(
             "Split-mode generation completed successfully\nShared entries: {}\nPlanner entries: {}\nCoder entries: {}\nTotal unique entries: {}\nNo duplication: {}",
@@ -825,8 +840,11 @@ mod integration_tests {
         let coder = workspace.read_file("coder.jsonl");
         assert_eq!(planner.trim(), "", "Planner dataset should be empty");
         assert_eq!(coder.trim(), "", "Coder dataset should be empty");
-        
-        assert_snapshot!("split_mode_empty_categories", "Split-mode with empty categories handled correctly");
+
+        assert_snapshot!(
+            "split_mode_empty_categories",
+            "Split-mode with empty categories handled correctly"
+        );
     }
 
     // Test 13.6: Unknown files excluded from all datasets
@@ -867,8 +885,11 @@ mod integration_tests {
             unknown_folders.len() > 0,
             "Unknown directories should be in report"
         );
-        
-        assert_snapshot!("unknown_files_excluded", "Unknown files correctly excluded from datasets");
+
+        assert_snapshot!(
+            "unknown_files_excluded",
+            "Unknown files correctly excluded from datasets"
+        );
     }
 
     // Test 13.6: Combined mode does not create split-mode files
@@ -902,8 +923,11 @@ mod integration_tests {
             !workspace.file_exists("coder.jsonl"),
             "coder.jsonl should NOT be created in combined mode"
         );
-        
-        assert_snapshot!("combined_mode_no_split_files", "Combined mode correctly avoids creating split-mode files");
+
+        assert_snapshot!(
+            "combined_mode_no_split_files",
+            "Combined mode correctly avoids creating split-mode files"
+        );
     }
 
     // Test 13.6: Split-mode with config file
@@ -927,7 +951,10 @@ mod integration_tests {
         assert!(workspace.file_exists("planner.jsonl"));
         assert!(workspace.file_exists("coder.jsonl"));
         assert!(!workspace.file_exists("training-data.jsonl"));
-        
-        assert_snapshot!("split_mode_with_config", "Split-mode correctly enabled via config file");
+
+        assert_snapshot!(
+            "split_mode_with_config",
+            "Split-mode correctly enabled via config file"
+        );
     }
 }

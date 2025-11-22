@@ -158,4 +158,3 @@ pub fn create_sample_style_pattern() -> CodeStylePattern {
         description: "2-space indentation".to_string(),
     }
 }
-

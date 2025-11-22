@@ -6,13 +6,13 @@
 //! - Compliance metrics calculation
 //! - Retention policy enforcement
 
+use chrono::{Duration, Utc};
+use std::path::PathBuf;
+use tempfile::TempDir;
 use workspace_tools::standards::{
     AuditLogEntry, CodeLocation, ComplianceMetrics, DateRange, EnforcementAction, FileBasedAuditor,
     InMemoryAuditor, RetentionPolicy, StandardViolation, StandardsAuditor, ViolationSeverity,
 };
-use chrono::{Duration, Utc};
-use std::path::PathBuf;
-use tempfile::TempDir;
 
 // ============================================================================
 // Helper Functions
@@ -33,21 +33,13 @@ fn create_test_entry(
     )
 }
 
-fn create_test_violation(
-    standard_id: &str,
-    severity: ViolationSeverity,
-) -> StandardViolation {
+fn create_test_violation(standard_id: &str, severity: ViolationSeverity) -> StandardViolation {
     StandardViolation::new(
         standard_id.to_string(),
         format!("Standard {}", standard_id),
         "rule-1".to_string(),
         severity,
-        CodeLocation::new(
-            "src/main.rs".to_string(),
-            42,
-            10,
-            "let x = 5;".to_string(),
-        ),
+        CodeLocation::new("src/main.rs".to_string(), 42, 10, "let x = 5;".to_string()),
         "Test violation".to_string(),
         "let myVar = 5;".to_string(),
     )
@@ -100,10 +92,14 @@ fn test_in_memory_auditor_query_by_severity() {
     auditor.log_enforcement(entry1).unwrap();
     auditor.log_enforcement(entry2).unwrap();
 
-    let critical_results = auditor.query_by_severity(ViolationSeverity::Critical, &range).unwrap();
+    let critical_results = auditor
+        .query_by_severity(ViolationSeverity::Critical, &range)
+        .unwrap();
     assert_eq!(critical_results.len(), 1);
 
-    let warning_results = auditor.query_by_severity(ViolationSeverity::Warning, &range).unwrap();
+    let warning_results = auditor
+        .query_by_severity(ViolationSeverity::Warning, &range)
+        .unwrap();
     assert_eq!(warning_results.len(), 1);
 }
 
@@ -433,13 +429,23 @@ fn test_compliance_metrics_percentage_calculation() {
 
     // 3 blocked, 2 approved = 40% compliance
     for i in 0..3 {
-        let mut entry = create_test_entry("naming", "workspace-1", "src/main.rs", &format!("corr-{}", i));
+        let mut entry = create_test_entry(
+            "naming",
+            "workspace-1",
+            "src/main.rs",
+            &format!("corr-{}", i),
+        );
         entry = entry.with_action(EnforcementAction::Blocked);
         auditor.log_enforcement(entry).unwrap();
     }
 
     for i in 3..5 {
-        let mut entry = create_test_entry("naming", "workspace-1", "src/main.rs", &format!("corr-{}", i));
+        let mut entry = create_test_entry(
+            "naming",
+            "workspace-1",
+            "src/main.rs",
+            &format!("corr-{}", i),
+        );
         entry = entry.with_action(EnforcementAction::Warned);
         auditor.log_enforcement(entry).unwrap();
     }

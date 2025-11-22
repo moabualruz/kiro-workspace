@@ -397,4 +397,3 @@ impl MergeConflictResolver {
         matches!(val, Some(Value::Object(_)))
     }
 }
-

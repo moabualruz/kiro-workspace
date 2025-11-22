@@ -10,7 +10,7 @@ use dialoguer::{Input, MultiSelect, Select};
 use std::path::{Path, PathBuf};
 
 use crate::infrastructure::generation::{
-    EnterpriseBoilerplateDiscovery, BoilerplateMetadata, FeatureConfig,
+    BoilerplateMetadata, EnterpriseBoilerplateDiscovery, FeatureConfig,
 };
 use crate::utils::*;
 
@@ -41,7 +41,10 @@ pub async fn list(
         .iter()
         .filter(|bp| {
             if let Some(ref tech) = technology {
-                bp.technology_stack.framework.to_lowercase().contains(&tech.to_lowercase())
+                bp.technology_stack
+                    .framework
+                    .to_lowercase()
+                    .contains(&tech.to_lowercase())
             } else {
                 true
             }
@@ -206,7 +209,10 @@ pub async fn generate(
             .collect()
     };
 
-    success(&format!("Enabled features: {}", enabled_features.join(", ")));
+    success(&format!(
+        "Enabled features: {}",
+        enabled_features.join(", ")
+    ));
 
     // Create feature configuration
     let _feature_config = FeatureConfig {
@@ -260,7 +266,9 @@ pub async fn show_info(boilerplate_id: &str, detailed: bool) -> Result<()> {
 
     let boilerplate = boilerplates
         .iter()
-        .find(|bp| bp.id == boilerplate_id || bp.name.to_lowercase() == boilerplate_id.to_lowercase())
+        .find(|bp| {
+            bp.id == boilerplate_id || bp.name.to_lowercase() == boilerplate_id.to_lowercase()
+        })
         .context("Boilerplate not found")?;
 
     println!("Name: {}", boilerplate.name);
@@ -273,7 +281,10 @@ pub async fn show_info(boilerplate_id: &str, detailed: bool) -> Result<()> {
     println!("  Language: {}", boilerplate.technology_stack.language);
     println!("  Framework: {}", boilerplate.technology_stack.framework);
     println!("  Runtime: {}", boilerplate.technology_stack.runtime);
-    println!("  Package Manager: {}", boilerplate.technology_stack.package_manager);
+    println!(
+        "  Package Manager: {}",
+        boilerplate.technology_stack.package_manager
+    );
     println!();
 
     println!("Included Features:");
@@ -318,7 +329,9 @@ pub async fn configure(
 
     let boilerplate = boilerplates
         .iter()
-        .find(|bp| bp.id == boilerplate_id || bp.name.to_lowercase() == boilerplate_id.to_lowercase())
+        .find(|bp| {
+            bp.id == boilerplate_id || bp.name.to_lowercase() == boilerplate_id.to_lowercase()
+        })
         .context("Boilerplate not found")?;
 
     success(&format!("Configuring boilerplate: {}", boilerplate.name));

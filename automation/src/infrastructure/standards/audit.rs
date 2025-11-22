@@ -39,12 +39,7 @@ pub struct ValidationAuditEvent {
 }
 
 impl ValidationAuditEvent {
-    pub fn new(
-        project: String,
-        file: String,
-        language: String,
-        correlation_id: String,
-    ) -> Self {
+    pub fn new(project: String, file: String, language: String, correlation_id: String) -> Self {
         Self {
             timestamp: Utc::now(),
             project,
@@ -57,10 +52,7 @@ impl ValidationAuditEvent {
         }
     }
 
-    pub fn with_violations(
-        mut self,
-        violations: &[StandardViolation],
-    ) -> Self {
+    pub fn with_violations(mut self, violations: &[StandardViolation]) -> Self {
         self.violations_found = violations.len();
         self.critical_violations = violations
             .iter()
@@ -87,11 +79,7 @@ pub struct EnforcementAuditEvent {
 }
 
 impl EnforcementAuditEvent {
-    pub fn new(
-        project: String,
-        file: String,
-        correlation_id: String,
-    ) -> Self {
+    pub fn new(project: String, file: String, correlation_id: String) -> Self {
         Self {
             timestamp: Utc::now(),
             project,
@@ -141,11 +129,7 @@ impl AuditFilters {
         self
     }
 
-    pub fn with_time_range(
-        mut self,
-        start: DateTime<Utc>,
-        end: DateTime<Utc>,
-    ) -> Self {
+    pub fn with_time_range(mut self, start: DateTime<Utc>, end: DateTime<Utc>) -> Self {
         self.start_time = Some(start);
         self.end_time = Some(end);
         self
@@ -183,10 +167,7 @@ pub trait AuditLogger: Send + Sync {
     ) -> AuditLoggerResult<Vec<EnforcementAuditEvent>>;
 
     /// Get all events for a correlation ID
-    fn get_correlation_events(
-        &self,
-        correlation_id: &str,
-    ) -> AuditLoggerResult<CorrelationEvents>;
+    fn get_correlation_events(&self, correlation_id: &str) -> AuditLoggerResult<CorrelationEvents>;
 
     /// Get audit statistics
     fn get_statistics(&self, filters: &AuditFilters) -> AuditLoggerResult<AuditStatistics>;
@@ -384,10 +365,7 @@ impl AuditLogger for InMemoryAuditLogger {
         Ok(filtered)
     }
 
-    fn get_correlation_events(
-        &self,
-        correlation_id: &str,
-    ) -> AuditLoggerResult<CorrelationEvents> {
+    fn get_correlation_events(&self, correlation_id: &str) -> AuditLoggerResult<CorrelationEvents> {
         let mut result = CorrelationEvents::new(correlation_id.to_string());
 
         let validation_events = self.validation_events.read();
@@ -455,4 +433,3 @@ impl AuditLogger for InMemoryAuditLogger {
         Ok(stats)
     }
 }
-

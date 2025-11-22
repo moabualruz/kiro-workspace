@@ -5,28 +5,42 @@ use workspace_tools::standards::{
 
 fn create_test_report() -> ComplianceReport {
     let mut report = ComplianceReport::new("test_user".to_string());
-    
+
     let mut project1 = ProjectCompliance::new("project1".to_string());
     project1.compliance_percentage = 85.5;
     project1.violation_count = 15;
-    project1.violations_by_severity.insert("error".to_string(), 5);
-    project1.violations_by_severity.insert("warning".to_string(), 10);
-    
+    project1
+        .violations_by_severity
+        .insert("error".to_string(), 5);
+    project1
+        .violations_by_severity
+        .insert("warning".to_string(), 10);
+
     let mut project2 = ProjectCompliance::new("project2".to_string());
     project2.compliance_percentage = 92.0;
     project2.violation_count = 8;
-    project2.violations_by_severity.insert("error".to_string(), 3);
-    project2.violations_by_severity.insert("warning".to_string(), 5);
-    
+    project2
+        .violations_by_severity
+        .insert("error".to_string(), 3);
+    project2
+        .violations_by_severity
+        .insert("warning".to_string(), 5);
+
     report.projects.push(project1);
     report.projects.push(project2);
-    report.violations_by_standard.insert("standard1".to_string(), 10);
-    report.violations_by_standard.insert("standard2".to_string(), 13);
+    report
+        .violations_by_standard
+        .insert("standard1".to_string(), 10);
+    report
+        .violations_by_standard
+        .insert("standard2".to_string(), 13);
     report.violations_by_severity.insert("error".to_string(), 8);
-    report.violations_by_severity.insert("warning".to_string(), 15);
+    report
+        .violations_by_severity
+        .insert("warning".to_string(), 15);
     report.total_violations = 23;
     report.overall_compliance = 88.75;
-    
+
     report
 }
 
@@ -59,18 +73,18 @@ fn test_export_json_format() {
         .unwrap();
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
-    
+
     assert!(json_obj.get("generated_by").is_some());
     assert_eq!(json_obj["generated_by"], "test_user");
-    
+
     assert!(json_obj.get("projects").is_some());
     assert_eq!(json_obj["projects"].as_array().unwrap().len(), 2);
-    
+
     assert!(json_obj.get("violations_by_standard").is_some());
     assert!(json_obj.get("violations_by_severity").is_some());
     assert!(json_obj.get("overall_compliance").is_some());
     assert_eq!(json_obj["overall_compliance"], 88.75);
-    
+
     assert!(json_obj.get("total_violations").is_some());
     assert_eq!(json_obj["total_violations"], 23);
 }
@@ -129,14 +143,14 @@ fn test_export_json_with_metadata() {
         .unwrap();
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
-    
+
     // Check metadata is present
     assert!(json_obj.get("metadata").is_some());
     let metadata = json_obj.get("metadata").unwrap();
     assert_eq!(metadata["exported_by"], "admin_user");
     assert_eq!(metadata["format"], "json");
     assert!(metadata.get("exported_at").is_some());
-    
+
     // Check report is present
     assert!(json_obj.get("report").is_some());
     let report_obj = json_obj.get("report").unwrap();
@@ -170,12 +184,12 @@ fn test_export_to_file_csv() {
     let result = exporter.export_report_to_file(&report, ComplianceExportFormat::Csv, temp_path);
 
     assert!(result.is_ok());
-    
+
     // Verify file was created and contains expected content
     let content = std::fs::read_to_string(temp_path).unwrap();
     assert!(content.contains("Project ID"));
     assert!(content.contains("project1"));
-    
+
     // Clean up
     let _ = std::fs::remove_file(temp_path);
 }
@@ -189,12 +203,12 @@ fn test_export_to_file_json() {
     let result = exporter.export_report_to_file(&report, ComplianceExportFormat::Json, temp_path);
 
     assert!(result.is_ok());
-    
+
     // Verify file was created and contains valid JSON
     let content = std::fs::read_to_string(temp_path).unwrap();
     let json_obj: serde_json::Value = serde_json::from_str(&content).unwrap();
     assert!(json_obj.get("generated_by").is_some());
-    
+
     // Clean up
     let _ = std::fs::remove_file(temp_path);
 }
@@ -208,11 +222,11 @@ fn test_export_to_file_pdf() {
     let result = exporter.export_report_to_file(&report, ComplianceExportFormat::Pdf, temp_path);
 
     assert!(result.is_ok());
-    
+
     // Verify file was created and contains expected content
     let content = std::fs::read_to_string(temp_path).unwrap();
     assert!(content.contains("COMPLIANCE REPORT"));
-    
+
     // Clean up
     let _ = std::fs::remove_file(temp_path);
 }
@@ -231,12 +245,12 @@ fn test_export_with_metadata_to_file_csv() {
     );
 
     assert!(result.is_ok());
-    
+
     // Verify file was created and contains metadata
     let content = std::fs::read_to_string(temp_path).unwrap();
     assert!(content.contains("# COMPLIANCE REPORT EXPORT"));
     assert!(content.contains("# Exported By: admin_user"));
-    
+
     // Clean up
     let _ = std::fs::remove_file(temp_path);
 }
@@ -255,13 +269,13 @@ fn test_export_with_metadata_to_file_json() {
     );
 
     assert!(result.is_ok());
-    
+
     // Verify file was created and contains metadata
     let content = std::fs::read_to_string(temp_path).unwrap();
     let json_obj: serde_json::Value = serde_json::from_str(&content).unwrap();
     assert!(json_obj.get("metadata").is_some());
     assert_eq!(json_obj["metadata"]["exported_by"], "admin_user");
-    
+
     // Clean up
     let _ = std::fs::remove_file(temp_path);
 }
@@ -280,12 +294,12 @@ fn test_export_with_metadata_to_file_pdf() {
     );
 
     assert!(result.is_ok());
-    
+
     // Verify file was created and contains metadata
     let content = std::fs::read_to_string(temp_path).unwrap();
     assert!(content.contains("EXPORT INFORMATION"));
     assert!(content.contains("Exported By: admin_user"));
-    
+
     // Clean up
     let _ = std::fs::remove_file(temp_path);
 }
@@ -300,7 +314,7 @@ fn test_csv_includes_all_projects() {
         .unwrap();
 
     let lines: Vec<&str> = csv.lines().collect();
-    
+
     // Should have header + 2 projects
     assert_eq!(lines.len(), 3);
     assert!(lines[1].contains("project1"));
@@ -318,7 +332,7 @@ fn test_json_includes_all_violations_by_standard() {
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
     let violations_by_standard = json_obj["violations_by_standard"].as_object().unwrap();
-    
+
     assert_eq!(violations_by_standard.len(), 2);
     assert_eq!(violations_by_standard["standard1"], 10);
     assert_eq!(violations_by_standard["standard2"], 13);
@@ -335,7 +349,7 @@ fn test_json_includes_all_violations_by_severity() {
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
     let violations_by_severity = json_obj["violations_by_severity"].as_object().unwrap();
-    
+
     assert_eq!(violations_by_severity.len(), 2);
     assert_eq!(violations_by_severity["error"], 8);
     assert_eq!(violations_by_severity["warning"], 15);
@@ -407,7 +421,7 @@ fn test_metadata_includes_export_timestamp() {
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
     let metadata = json_obj["metadata"].as_object().unwrap();
-    
+
     assert!(metadata.contains_key("exported_at"));
     let exported_at = metadata["exported_at"].as_str().unwrap();
     assert!(!exported_at.is_empty());
@@ -426,7 +440,7 @@ fn test_metadata_includes_export_user() {
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
     let metadata = json_obj["metadata"].as_object().unwrap();
-    
+
     assert_eq!(metadata["exported_by"], "admin_user");
 }
 
@@ -441,7 +455,7 @@ fn test_metadata_includes_format() {
 
     let json_obj: serde_json::Value = serde_json::from_str(&json).unwrap();
     let metadata = json_obj["metadata"].as_object().unwrap();
-    
+
     assert_eq!(metadata["format"], "json");
 }
 
@@ -449,11 +463,11 @@ fn test_metadata_includes_format() {
 fn test_csv_format_with_special_characters() {
     let exporter = DefaultReportExporter::new();
     let mut report = ComplianceReport::new("test_user".to_string());
-    
+
     let mut project = ProjectCompliance::new("project-with-dashes".to_string());
     project.compliance_percentage = 75.5;
     project.violation_count = 25;
-    
+
     report.projects.push(project);
 
     let csv = exporter

@@ -6,11 +6,8 @@
 //!
 //! **Feature: m2-ai-integration**
 
-use workspace_tools::protocol::{
-    Message, MessageMetadata,
-    JsonSchemaValidator, MessageValidator,
-};
 use uuid::Uuid;
+use workspace_tools::protocol::{JsonSchemaValidator, Message, MessageMetadata, MessageValidator};
 
 // ============================================================================
 // Property 1: Message Schema Validation
@@ -49,7 +46,10 @@ fn prop_message_schema_validation_valid_analysis_request_iteration_1() {
 
     // Valid messages should pass validation
     let result = validator.validate(&message);
-    assert!(result.is_ok(), "Valid AnalysisRequest should pass validation");
+    assert!(
+        result.is_ok(),
+        "Valid AnalysisRequest should pass validation"
+    );
 }
 
 #[test]
@@ -60,7 +60,7 @@ fn prop_message_schema_validation_valid_analysis_response_iteration_1() {
         "user-1".to_string(),
         "corr-1".to_string(),
     );
-    
+
     let message = Message::new(
         "AnalysisResponse".to_string(),
         "analysis".to_string(),
@@ -79,7 +79,10 @@ fn prop_message_schema_validation_valid_analysis_response_iteration_1() {
 
     // Valid messages should pass validation
     let result = validator.validate(&message);
-    assert!(result.is_ok(), "Valid AnalysisResponse should pass validation");
+    assert!(
+        result.is_ok(),
+        "Valid AnalysisResponse should pass validation"
+    );
 }
 
 #[test]
@@ -90,7 +93,7 @@ fn prop_message_schema_validation_valid_analysis_response_iteration_2() {
         "user-2".to_string(),
         "corr-2".to_string(),
     );
-    
+
     let message = Message::new(
         "AnalysisResponse".to_string(),
         "analysis".to_string(),
@@ -109,7 +112,10 @@ fn prop_message_schema_validation_valid_analysis_response_iteration_2() {
 
     // Valid messages should pass validation
     let result = validator.validate(&message);
-    assert!(result.is_ok(), "Valid AnalysisResponse should pass validation");
+    assert!(
+        result.is_ok(),
+        "Valid AnalysisResponse should pass validation"
+    );
 }
 
 #[test]
@@ -131,7 +137,10 @@ fn prop_message_schema_validation_missing_required_field_iteration_1() {
 
     // Invalid messages should fail validation
     let result = validator.validate(&message);
-    assert!(result.is_err(), "Message with missing required fields should fail validation");
+    assert!(
+        result.is_err(),
+        "Message with missing required fields should fail validation"
+    );
 }
 
 #[test]
@@ -157,7 +166,10 @@ fn prop_message_schema_validation_missing_required_field_iteration_2() {
 
     // Invalid messages should fail validation
     let result = validator.validate(&message);
-    assert!(result.is_err(), "Message with missing confidence should fail validation");
+    assert!(
+        result.is_err(),
+        "Message with missing confidence should fail validation"
+    );
 }
 
 // ============================================================================
@@ -176,42 +188,68 @@ fn prop_message_schema_validation_missing_required_field_iteration_2() {
 #[test]
 fn prop_phase_specific_message_types_valid_combinations_iteration_1() {
     let validator = JsonSchemaValidator::new();
-    
+
     // Valid combinations
-    assert!(validator.validate_phase_type_combination("Analysis", "AnalysisResponse").is_ok());
-    assert!(validator.validate_phase_type_combination("Refinement", "RefinementResponse").is_ok());
-    assert!(validator.validate_phase_type_combination("Validation", "ValidationResponse").is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Analysis", "AnalysisResponse")
+        .is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Refinement", "RefinementResponse")
+        .is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Validation", "ValidationResponse")
+        .is_ok());
 }
 
 #[test]
 fn prop_phase_specific_message_types_valid_combinations_iteration_2() {
     let validator = JsonSchemaValidator::new();
-    
+
     // Valid automation message combinations
-    assert!(validator.validate_phase_type_combination("Analysis", "AnalysisRequest").is_ok());
-    assert!(validator.validate_phase_type_combination("Generation", "ApprovalRequest").is_ok());
-    assert!(validator.validate_phase_type_combination("Refinement", "RefinementRequest").is_ok());
-    assert!(validator.validate_phase_type_combination("Validation", "ValidationRequest").is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Analysis", "AnalysisRequest")
+        .is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Generation", "ApprovalRequest")
+        .is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Refinement", "RefinementRequest")
+        .is_ok());
+    assert!(validator
+        .validate_phase_type_combination("Validation", "ValidationRequest")
+        .is_ok());
 }
 
 #[test]
 fn prop_phase_specific_message_types_invalid_combinations_iteration_1() {
     let validator = JsonSchemaValidator::new();
-    
+
     // Invalid combinations - wrong phase for message type
-    assert!(validator.validate_phase_type_combination("Analysis", "RefinementResponse").is_err());
-    assert!(validator.validate_phase_type_combination("Refinement", "AnalysisResponse").is_err());
-    assert!(validator.validate_phase_type_combination("Validation", "RefinementResponse").is_err());
+    assert!(validator
+        .validate_phase_type_combination("Analysis", "RefinementResponse")
+        .is_err());
+    assert!(validator
+        .validate_phase_type_combination("Refinement", "AnalysisResponse")
+        .is_err());
+    assert!(validator
+        .validate_phase_type_combination("Validation", "RefinementResponse")
+        .is_err());
 }
 
 #[test]
 fn prop_phase_specific_message_types_invalid_combinations_iteration_2() {
     let validator = JsonSchemaValidator::new();
-    
+
     // Invalid combinations - wrong phase for automation message type
-    assert!(validator.validate_phase_type_combination("Analysis", "RefinementRequest").is_err());
-    assert!(validator.validate_phase_type_combination("Refinement", "AnalysisRequest").is_err());
-    assert!(validator.validate_phase_type_combination("Validation", "ApprovalRequest").is_err());
+    assert!(validator
+        .validate_phase_type_combination("Analysis", "RefinementRequest")
+        .is_err());
+    assert!(validator
+        .validate_phase_type_combination("Refinement", "AnalysisRequest")
+        .is_err());
+    assert!(validator
+        .validate_phase_type_combination("Validation", "ApprovalRequest")
+        .is_err());
 }
 
 // ============================================================================
@@ -230,7 +268,7 @@ fn prop_phase_specific_message_types_invalid_combinations_iteration_2() {
 #[test]
 fn prop_confidence_score_valid_range_iteration_1() {
     let validator = JsonSchemaValidator::new();
-    
+
     // Valid confidence scores should pass
     assert!(validator.validate_confidence_score(0.0).is_ok());
     assert!(validator.validate_confidence_score(0.5).is_ok());
@@ -242,7 +280,7 @@ fn prop_confidence_score_valid_range_iteration_1() {
 #[test]
 fn prop_confidence_score_valid_range_iteration_2() {
     let validator = JsonSchemaValidator::new();
-    
+
     // More valid confidence scores
     assert!(validator.validate_confidence_score(0.1).is_ok());
     assert!(validator.validate_confidence_score(0.9).is_ok());
@@ -253,7 +291,7 @@ fn prop_confidence_score_valid_range_iteration_2() {
 #[test]
 fn prop_confidence_score_invalid_range_iteration_1() {
     let validator = JsonSchemaValidator::new();
-    
+
     // Invalid confidence scores should fail
     assert!(validator.validate_confidence_score(-0.1).is_err());
     assert!(validator.validate_confidence_score(-1.0).is_err());
@@ -264,7 +302,7 @@ fn prop_confidence_score_invalid_range_iteration_1() {
 #[test]
 fn prop_confidence_score_invalid_range_iteration_2() {
     let validator = JsonSchemaValidator::new();
-    
+
     // More invalid confidence scores
     assert!(validator.validate_confidence_score(-0.5).is_err());
     assert!(validator.validate_confidence_score(1.5).is_err());
@@ -279,7 +317,7 @@ fn prop_confidence_score_in_message_iteration_1() {
         "user-1".to_string(),
         "corr-1".to_string(),
     );
-    
+
     let message = Message::new(
         "AnalysisResponse".to_string(),
         "analysis".to_string(),
@@ -298,7 +336,10 @@ fn prop_confidence_score_in_message_iteration_1() {
 
     // Messages with valid confidence scores should pass
     let result = validator.validate(&message);
-    assert!(result.is_ok(), "Message with valid confidence 0.85 should pass");
+    assert!(
+        result.is_ok(),
+        "Message with valid confidence 0.85 should pass"
+    );
 }
 
 #[test]
@@ -309,7 +350,7 @@ fn prop_confidence_score_in_message_iteration_2() {
         "user-2".to_string(),
         "corr-2".to_string(),
     );
-    
+
     let message = Message::new(
         "AnalysisResponse".to_string(),
         "analysis".to_string(),
@@ -328,5 +369,8 @@ fn prop_confidence_score_in_message_iteration_2() {
 
     // Messages with valid confidence scores should pass
     let result = validator.validate(&message);
-    assert!(result.is_ok(), "Message with valid confidence 0.95 should pass");
+    assert!(
+        result.is_ok(),
+        "Message with valid confidence 0.95 should pass"
+    );
 }

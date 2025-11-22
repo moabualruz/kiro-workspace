@@ -1,10 +1,10 @@
-use workspace_tools::standards::exception_management::{
-    CreateExceptionRequest, DashboardQuery, DefaultExceptionDashboard, DefaultExceptionRequestHandler,
-    ExceptionDashboard, ExceptionDuration, ExceptionRequestHandler, ExceptionRequestRepository,
-    ExceptionScope, InMemoryExceptionRequestRepository, RequestStatus,
-};
-use workspace_tools::standards::enforcement_types::CodeLocation;
 use std::sync::Arc;
+use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::exception_management::{
+    CreateExceptionRequest, DashboardQuery, DefaultExceptionDashboard,
+    DefaultExceptionRequestHandler, ExceptionDashboard, ExceptionDuration, ExceptionRequestHandler,
+    ExceptionRequestRepository, ExceptionScope, InMemoryExceptionRequestRepository, RequestStatus,
+};
 
 fn create_valid_request(
     _id: &str,
@@ -324,12 +324,7 @@ fn test_pending_request_visibility_pagination() {
 
     // Create 10 requests
     for i in 1..=10 {
-        let create_request = create_valid_request(
-            &format!("req-{}", i),
-            "dev-1",
-            "ws-1",
-            "std-1",
-        );
+        let create_request = create_valid_request(&format!("req-{}", i), "dev-1", "ws-1", "std-1");
         let request = handler.create_request(create_request).unwrap();
         repo.store(&request).unwrap();
     }
@@ -393,12 +388,7 @@ fn test_pending_request_visibility_deterministic_ordering() {
 
     // Create requests
     for i in 1..=5 {
-        let create_request = create_valid_request(
-            &format!("req-{}", i),
-            "dev-1",
-            "ws-1",
-            "std-1",
-        );
+        let create_request = create_valid_request(&format!("req-{}", i), "dev-1", "ws-1", "std-1");
         let request = handler.create_request(create_request).unwrap();
         repo.store(&request).unwrap();
     }

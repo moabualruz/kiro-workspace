@@ -6,7 +6,7 @@
 
 use crate::infrastructure::generation::error::{GenerationError, GenerationResult};
 use crate::infrastructure::generation::orchestrator::GeneratedFile;
-use crate::infrastructure::llm_integration::{LLMIntegrationAPI, LLMContext};
+use crate::infrastructure::llm_integration::{LLMContext, LLMIntegrationAPI};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -153,7 +153,9 @@ impl LLMRefinementIntegration {
         // Create refinement context
         let context = LLMContext {
             project_name: project_id.to_string(),
-            file_type: file.path.extension()
+            file_type: file
+                .path
+                .extension()
                 .and_then(|ext| ext.to_str())
                 .unwrap_or("unknown")
                 .to_string(),
@@ -167,8 +169,13 @@ impl LLMRefinementIntegration {
         };
 
         // Refine the code
-        let result = self.api.refine_code(&file.content, &context).await
-            .map_err(|e| GenerationError::ValidationFailed(format!("LLM refinement failed: {}", e)))?;
+        let result = self
+            .api
+            .refine_code(&file.content, &context)
+            .await
+            .map_err(|e| {
+                GenerationError::ValidationFailed(format!("LLM refinement failed: {}", e))
+            })?;
 
         // Check confidence threshold
         if result.confidence < self.config.confidence_threshold {
@@ -251,4 +258,3 @@ impl LLMRefinementIntegration {
         }
     }
 }
-

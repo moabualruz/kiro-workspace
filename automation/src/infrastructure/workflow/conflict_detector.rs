@@ -15,7 +15,10 @@ pub struct ConflictDetector {
 
 impl ConflictDetector {
     /// Create new conflict detector
-    pub fn new(current_metadata: ProjectMetadataSchema, generated_metadata: ProjectMetadataSchema) -> Self {
+    pub fn new(
+        current_metadata: ProjectMetadataSchema,
+        generated_metadata: ProjectMetadataSchema,
+    ) -> Self {
         ConflictDetector {
             current_metadata,
             previous_metadata: None,
@@ -67,8 +70,16 @@ impl ConflictDetector {
             conflicts.push(RegenerationConflict::MetadataConflict {
                 entity: "metadata".to_string(),
                 field: "description".to_string(),
-                current: self.current_metadata.description.clone().unwrap_or_default(),
-                new: self.generated_metadata.description.clone().unwrap_or_default(),
+                current: self
+                    .current_metadata
+                    .description
+                    .clone()
+                    .unwrap_or_default(),
+                new: self
+                    .generated_metadata
+                    .description
+                    .clone()
+                    .unwrap_or_default(),
             });
         }
 
@@ -167,4 +178,3 @@ impl ConflictDetector {
         conflicts
     }
 }
-

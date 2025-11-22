@@ -106,4 +106,3 @@ impl ProgressFeedback for CallbackProgressFeedback {
         }
     }
 }
-

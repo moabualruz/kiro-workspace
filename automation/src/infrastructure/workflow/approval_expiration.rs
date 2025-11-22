@@ -265,4 +265,3 @@ impl Default for ApprovalExpirationEngine {
         Self::new(ApprovalExpirationConfig::default())
     }
 }
-

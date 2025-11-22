@@ -362,12 +362,12 @@ impl ProjectIsolationEnforcer {
                 && declaration
                     .shared_projects
                     .contains(&source_project.to_string())
-                    && declaration
-                        .shared_projects
-                        .contains(&target_project.to_string())
-                {
-                    return Ok(true);
-                }
+                && declaration
+                    .shared_projects
+                    .contains(&target_project.to_string())
+            {
+                return Ok(true);
+            }
         }
 
         Ok(false)

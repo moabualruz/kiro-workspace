@@ -261,7 +261,11 @@ impl GenerationReport {
 
         let mut details = String::new();
         for (idx, usage) in self.document_usage.iter().enumerate() {
-            details.push_str(&format!("### Document {}: {}\n", idx + 1, usage.document_name));
+            details.push_str(&format!(
+                "### Document {}: {}\n",
+                idx + 1,
+                usage.document_name
+            ));
             details.push_str(&format!("- Type: {}\n", usage.document_type));
             details.push_str(&format!("- Included: {}\n", usage.included));
             details.push_str(&format!("- References: {}\n", usage.reference_count));
@@ -394,10 +398,6 @@ impl DocumentContextCommentGenerator {
 
     /// Generate inline comment for document reference
     pub fn generate_inline_comment(document_name: &str, section: &str) -> String {
-        format!(
-            "// Based on: {} - {}",
-            document_name, section
-        )
+        format!("// Based on: {} - {}", document_name, section)
     }
 }
-

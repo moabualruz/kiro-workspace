@@ -140,29 +140,27 @@ async fn property_export_documentation_inclusion_json() {
         version: "2.0.0".to_string(),
         author: "Security Team".to_string(),
         license: "Apache-2.0".to_string(),
-        rules: vec![
-            StandardRuleDefinition {
-                id: "sec-rule-1".to_string(),
-                name: "No Hardcoded Secrets".to_string(),
-                description: "Secrets should not be hardcoded".to_string(),
-                pattern: "password|secret|api_key".to_string(),
-                severity: Severity::Critical,
-                auto_fixable: false,
-                fix_template: None,
-                examples: vec![
-                    RuleExample {
-                        valid: "const apiKey = process.env.API_KEY;".to_string(),
-                        invalid: "const apiKey = 'secret123';".to_string(),
-                        explanation: "Use environment variables for secrets".to_string(),
-                    },
-                    RuleExample {
-                        valid: "const password = getPasswordFromVault();".to_string(),
-                        invalid: "const password = 'admin123';".to_string(),
-                        explanation: "Retrieve secrets from secure storage".to_string(),
-                    },
-                ],
-            },
-        ],
+        rules: vec![StandardRuleDefinition {
+            id: "sec-rule-1".to_string(),
+            name: "No Hardcoded Secrets".to_string(),
+            description: "Secrets should not be hardcoded".to_string(),
+            pattern: "password|secret|api_key".to_string(),
+            severity: Severity::Critical,
+            auto_fixable: false,
+            fix_template: None,
+            examples: vec![
+                RuleExample {
+                    valid: "const apiKey = process.env.API_KEY;".to_string(),
+                    invalid: "const apiKey = 'secret123';".to_string(),
+                    explanation: "Use environment variables for secrets".to_string(),
+                },
+                RuleExample {
+                    valid: "const password = getPasswordFromVault();".to_string(),
+                    invalid: "const password = 'admin123';".to_string(),
+                    explanation: "Retrieve secrets from secure storage".to_string(),
+                },
+            ],
+        }],
         tags: vec!["security".to_string(), "secrets".to_string()],
         documentation_url: Some("https://security.example.com/secrets".to_string()),
     };
@@ -173,8 +171,8 @@ async fn property_export_documentation_inclusion_json() {
         .await
         .expect("Failed to export with documentation");
 
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON export");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON export");
 
     // Property: Documentation object must exist
     assert!(
@@ -296,8 +294,8 @@ async fn property_export_documentation_multiple_examples_per_rule() {
         .await
         .expect("Failed to export with documentation");
 
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON export");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON export");
 
     let doc = json_obj.get("documentation").unwrap();
     let examples = doc.get("examples").unwrap().as_array().unwrap();
@@ -353,8 +351,8 @@ async fn property_export_documentation_no_examples() {
         .await
         .expect("Failed to export with documentation");
 
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON export");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON export");
 
     let doc = json_obj.get("documentation").unwrap();
 
@@ -403,8 +401,8 @@ async fn property_export_documentation_no_url() {
         .await
         .expect("Failed to export with documentation");
 
-    let json_obj: serde_json::Value = serde_json::from_str(&json_export)
-        .expect("Failed to parse JSON export");
+    let json_obj: serde_json::Value =
+        serde_json::from_str(&json_export).expect("Failed to parse JSON export");
 
     let doc = json_obj.get("documentation").unwrap();
 

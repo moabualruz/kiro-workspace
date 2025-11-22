@@ -466,4 +466,3 @@ impl Default for RecoveryTestManager {
         RecoveryTestManager::new(RecoveryTestManager::default_config())
     }
 }
-

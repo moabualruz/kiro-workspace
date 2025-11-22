@@ -3,8 +3,8 @@
 //! This component analyzes extracted patterns and identifies improvement opportunities
 //! based on confidence and frequency thresholds.
 
-use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use super::{ImprovementProposal, ImprovementProposalResult, ResourceType};
+use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use uuid::Uuid;
 
 /// Trait for pattern analysis and proposal generation
@@ -81,11 +81,8 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
         }
 
         // Filter patterns by thresholds
-        let high_confidence_patterns = self.filter_high_confidence_patterns(
-            patterns,
-            self.min_confidence,
-            self.min_frequency,
-        );
+        let high_confidence_patterns =
+            self.filter_high_confidence_patterns(patterns, self.min_confidence, self.min_frequency);
 
         // If no patterns meet the threshold, return empty list (not an error)
         // This is expected behavior - patterns below threshold simply don't generate proposals
@@ -134,9 +131,10 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
 
         // If all patterns failed, return error
         if proposals.is_empty() && !errors.is_empty() {
-            return Err(super::ImprovementProposalError::analysis_failed(
-                format!("All patterns failed to process: {}", errors.join("; ")),
-            ));
+            return Err(super::ImprovementProposalError::analysis_failed(format!(
+                "All patterns failed to process: {}",
+                errors.join("; ")
+            )));
         }
 
         Ok(proposals)
@@ -169,7 +167,10 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
         let (resource_type, base_path) = match pattern.pattern_type {
             PatternType::Naming => {
                 // Naming patterns affect standards
-                ("standards/naming-conventions.md".to_string(), ResourceType::Standard)
+                (
+                    "standards/naming-conventions.md".to_string(),
+                    ResourceType::Standard,
+                )
             }
             PatternType::Architectural => {
                 // Architectural patterns affect boilerplates
@@ -219,4 +220,3 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
         )
     }
 }
-

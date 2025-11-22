@@ -3,7 +3,9 @@
 //! This module provides specialized parsers for different programming languages.
 //! Each parser is optimized for the specific syntax and structure of its language.
 
-use crate::infrastructure::learning::pattern_extraction::parsers::{CodeStructure, Class, Function, Import};
+use crate::infrastructure::learning::pattern_extraction::parsers::{
+    Class, CodeStructure, Function, Import,
+};
 use anyhow::Result;
 use regex::Regex;
 
@@ -378,7 +380,9 @@ impl JavaParser {
         }
 
         // Parse methods
-        if let Ok(method_re) = Regex::new(r"(?:public|private|protected)?\s*(?:static)?\s*(?:void|int|String|boolean|[A-Z][a-zA-Z0-9_]*)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(") {
+        if let Ok(method_re) = Regex::new(
+            r"(?:public|private|protected)?\s*(?:static)?\s*(?:void|int|String|boolean|[A-Z][a-zA-Z0-9_]*)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
+        ) {
             for (line_num, line) in code.lines().enumerate() {
                 for cap in method_re.captures_iter(line) {
                     if let Some(name) = cap.get(1) {
@@ -508,7 +512,9 @@ impl DartParser {
         }
 
         // Parse functions
-        if let Ok(func_re) = Regex::new(r"(?:void|int|String|bool|dynamic|Future)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(") {
+        if let Ok(func_re) =
+            Regex::new(r"(?:void|int|String|bool|dynamic|Future)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(")
+        {
             for (line_num, line) in code.lines().enumerate() {
                 for cap in func_re.captures_iter(line) {
                     if let Some(name) = cap.get(1) {
@@ -526,4 +532,3 @@ impl DartParser {
         Ok(structure)
     }
 }
-

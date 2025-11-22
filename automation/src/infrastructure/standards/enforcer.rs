@@ -3,13 +3,18 @@ use crate::infrastructure::standards::enforcement_types::{
     EnforcementAction, EnforcementResult, StandardViolation, ValidationResult, ViolationSeverity,
 };
 use crate::infrastructure::standards::errors::StandardsEnforcementResult;
-use crate::infrastructure::standards::exception_management::{ApprovedExceptionRecord, ExceptionMatcher};
+use crate::infrastructure::standards::exception_management::{
+    ApprovedExceptionRecord, ExceptionMatcher,
+};
 use std::sync::Arc;
 
 /// Trait for enforcing standards and making enforcement decisions
 pub trait StandardsEnforcer: Send + Sync {
     /// Enforce standards based on validation result and policy
-    fn enforce(&self, validation_result: &ValidationResult) -> StandardsEnforcementResult<EnforcementResult>;
+    fn enforce(
+        &self,
+        validation_result: &ValidationResult,
+    ) -> StandardsEnforcementResult<EnforcementResult>;
 
     /// Enforce standards with exception checking
     fn enforce_with_exceptions(
@@ -117,7 +122,11 @@ impl DefaultStandardsEnforcer {
     fn group_violations_by_severity<'a>(
         &self,
         violations: &'a [StandardViolation],
-    ) -> (Vec<&'a StandardViolation>, Vec<&'a StandardViolation>, Vec<&'a StandardViolation>) {
+    ) -> (
+        Vec<&'a StandardViolation>,
+        Vec<&'a StandardViolation>,
+        Vec<&'a StandardViolation>,
+    ) {
         let mut critical = Vec::new();
         let mut warnings = Vec::new();
         let mut info = Vec::new();
@@ -159,7 +168,10 @@ impl DefaultStandardsEnforcer {
 }
 
 impl StandardsEnforcer for DefaultStandardsEnforcer {
-    fn enforce(&self, validation_result: &ValidationResult) -> StandardsEnforcementResult<EnforcementResult> {
+    fn enforce(
+        &self,
+        validation_result: &ValidationResult,
+    ) -> StandardsEnforcementResult<EnforcementResult> {
         if validation_result.violations.is_empty() {
             return Ok(EnforcementResult::allowed(
                 "No violations detected. Code generation allowed.".to_string(),
@@ -239,7 +251,8 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
 
         // Otherwise, enforce based on remaining violations
         let action = self.determine_action(&filtered_violations);
-        let message = self.generate_error_message_with_exceptions(&filtered_violations, &exceptions_applied);
+        let message =
+            self.generate_error_message_with_exceptions(&filtered_violations, &exceptions_applied);
         let suggestions = self.generate_remediation_suggestions(&filtered_violations);
 
         let mut result = match action {
@@ -281,10 +294,7 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
 
         // Report critical violations
         if !critical.is_empty() {
-            output.push_str(&format!(
-                "Critical Violations ({}):\n",
-                critical.len()
-            ));
+            output.push_str(&format!("Critical Violations ({}):\n", critical.len()));
             for (idx, violation) in critical.iter().enumerate() {
                 output.push_str(&self.format_violation(violation, idx + 1));
             }
@@ -293,10 +303,7 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
 
         // Report warnings
         if !warnings.is_empty() {
-            output.push_str(&format!(
-                "Warnings ({}):\n",
-                warnings.len()
-            ));
+            output.push_str(&format!("Warnings ({}):\n", warnings.len()));
             for (idx, violation) in warnings.iter().enumerate() {
                 output.push_str(&self.format_violation(violation, idx + 1));
             }
@@ -305,10 +312,7 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
 
         // Report info
         if !info.is_empty() {
-            output.push_str(&format!(
-                "Information ({}):\n",
-                info.len()
-            ));
+            output.push_str(&format!("Information ({}):\n", info.len()));
             for (idx, violation) in info.iter().enumerate() {
                 output.push_str(&self.format_violation(violation, idx + 1));
             }
@@ -341,10 +345,7 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
             let (critical, warnings, info) = self.group_violations_by_severity(violations);
 
             if !critical.is_empty() {
-                output.push_str(&format!(
-                    "Critical Violations ({}):\n",
-                    critical.len()
-                ));
+                output.push_str(&format!("Critical Violations ({}):\n", critical.len()));
                 for (idx, violation) in critical.iter().enumerate() {
                     output.push_str(&self.format_violation(violation, idx + 1));
                 }
@@ -352,10 +353,7 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
             }
 
             if !warnings.is_empty() {
-                output.push_str(&format!(
-                    "Warnings ({}):\n",
-                    warnings.len()
-                ));
+                output.push_str(&format!("Warnings ({}):\n", warnings.len()));
                 for (idx, violation) in warnings.iter().enumerate() {
                     output.push_str(&self.format_violation(violation, idx + 1));
                 }
@@ -363,10 +361,7 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
             }
 
             if !info.is_empty() {
-                output.push_str(&format!(
-                    "Information ({}):\n",
-                    info.len()
-                ));
+                output.push_str(&format!("Information ({}):\n", info.len()));
                 for (idx, violation) in info.iter().enumerate() {
                     output.push_str(&self.format_violation(violation, idx + 1));
                 }
@@ -383,17 +378,16 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
             for (idx, (violation, exception)) in exceptions.iter().enumerate() {
                 output.push_str(&format!(
                     "  {}. [{}] {} (EXCEPTION APPLIED)\n",
-                    idx + 1, violation.standard_id, violation.message
+                    idx + 1,
+                    violation.standard_id,
+                    violation.message
                 ));
                 output.push_str(&format!(
                     "     File: {}, Line {}, Column {}\n",
                     violation.location.file, violation.location.line, violation.location.column
                 ));
-                output.push_str(&format!(
-                    "     Exception Scope: {}\n",
-                    exception.scope
-                ));
-                
+                output.push_str(&format!("     Exception Scope: {}\n", exception.scope));
+
                 // Include expiration date for time-limited exceptions
                 match &exception.duration {
                     crate::infrastructure::standards::exception_management::ExceptionDuration::Permanent => {
@@ -406,16 +400,10 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
                         ));
                     }
                 }
-                
-                output.push_str(&format!(
-                    "     Approved by: {}\n",
-                    exception.approver_id
-                ));
+
+                output.push_str(&format!("     Approved by: {}\n", exception.approver_id));
                 if let Some(notes) = &exception.approval_notes {
-                    output.push_str(&format!(
-                        "     Approval Notes: {}\n",
-                        notes
-                    ));
+                    output.push_str(&format!("     Approval Notes: {}\n", notes));
                 }
             }
             output.push('\n');
@@ -447,5 +435,3 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
         suggestions
     }
 }
-
-

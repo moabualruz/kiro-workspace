@@ -64,10 +64,7 @@ pub enum ValidationError {
     /// Required field is missing
     RequiredFieldMissing(String),
     /// Custom validation error
-    Custom {
-        field: String,
-        message: String,
-    },
+    Custom { field: String, message: String },
 }
 
 impl fmt::Display for ValidationError {
@@ -146,10 +143,7 @@ pub enum ProgressError {
     /// Failed to render progress display
     RenderFailed(String),
     /// Invalid progress state transition
-    InvalidStateTransition {
-        current: String,
-        attempted: String,
-    },
+    InvalidStateTransition { current: String, attempted: String },
     /// Step number out of range
     StepOutOfRange {
         total_steps: usize,

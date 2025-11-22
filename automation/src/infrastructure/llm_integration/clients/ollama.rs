@@ -8,7 +8,9 @@ use reqwest::Client;
 use serde::{Deserialize, Serialize};
 use std::time::Instant;
 
-use crate::infrastructure::llm_integration::client::{LLMClient, LLMResponse, HealthStatus, LLMCapabilities};
+use crate::infrastructure::llm_integration::client::{
+    HealthStatus, LLMCapabilities, LLMClient, LLMResponse,
+};
 use crate::infrastructure::llm_integration::error::{LLMError, Result};
 use crate::infrastructure::llm_integration::models::LLMContext;
 
@@ -164,11 +166,7 @@ impl OllamaClient {
 
 #[async_trait]
 impl LLMClient for OllamaClient {
-    async fn refine_code(
-        &self,
-        code: &str,
-        context: &LLMContext,
-    ) -> Result<LLMResponse> {
+    async fn refine_code(&self, code: &str, context: &LLMContext) -> Result<LLMResponse> {
         let start_time = Instant::now();
 
         // Build the refinement prompt
@@ -183,7 +181,8 @@ impl LLMClient for OllamaClient {
 
         // Send the request to Ollama
         let url = format!("{}/api/generate", self.endpoint);
-        let response = self.http_client
+        let response = self
+            .http_client
             .post(&url)
             .json(&request)
             .send()
@@ -199,10 +198,9 @@ impl LLMClient for OllamaClient {
         }
 
         // Parse the response
-        let ollama_response: OllamaResponse = response
-            .json()
-            .await
-            .map_err(|e| LLMError::SerializationError(format!("Failed to parse Ollama response: {}", e)))?;
+        let ollama_response: OllamaResponse = response.json().await.map_err(|e| {
+            LLMError::SerializationError(format!("Failed to parse Ollama response: {}", e))
+        })?;
 
         // Extract code from the response
         let refined_code = self.extract_code_from_response(&ollama_response.response);
@@ -228,7 +226,7 @@ impl LLMClient for OllamaClient {
 
     async fn health_check(&self) -> Result<HealthStatus> {
         let url = format!("{}/api/tags", self.endpoint);
-        
+
         match self.http_client.get(&url).send().await {
             Ok(response) => {
                 if response.status().is_success() {
@@ -269,4 +267,3 @@ impl LLMClient for OllamaClient {
         }
     }
 }
-

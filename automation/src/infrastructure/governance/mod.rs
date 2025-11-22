@@ -59,10 +59,10 @@ pub mod steering_tests;
 pub mod test_fixtures;
 
 // Re-export commonly used types
-pub use error::GovernanceError;
 pub use audit_logger::{AuditLoggingError, AuditLoggingResult, ComplianceAuditLogger};
 pub use compliance_error_handler::{ComplianceError, ComplianceResult};
+pub use error::GovernanceError;
+pub use export_engine::ExportEngine;
+pub use project_ranker::ProjectRanker;
 pub use report_generator::ReportGenerator;
 pub use trend_analyzer::TrendAnalyzer;
-pub use project_ranker::ProjectRanker;
-pub use export_engine::ExportEngine;

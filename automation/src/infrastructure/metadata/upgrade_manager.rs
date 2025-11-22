@@ -5,9 +5,15 @@
 
 use crate::core::versioning::SemanticVersion;
 use crate::infrastructure::metadata::error::{MetadataError, MetadataResult};
-use crate::infrastructure::metadata::upgrade_backup::{BackupManager, BackupMetadata, RecoveryExecutionRecord};
-use crate::infrastructure::metadata::upgrade_migration::{MigrationExecutionRecord, MigrationExecutor};
-use crate::infrastructure::metadata::upgrade_validation::{UpgradeValidationResult, UpgradeValidator};
+use crate::infrastructure::metadata::upgrade_backup::{
+    BackupManager, BackupMetadata, RecoveryExecutionRecord,
+};
+use crate::infrastructure::metadata::upgrade_migration::{
+    MigrationExecutionRecord, MigrationExecutor,
+};
+use crate::infrastructure::metadata::upgrade_validation::{
+    UpgradeValidationResult, UpgradeValidator,
+};
 use crate::infrastructure::metadata::workspace_versioning::WorkspaceVersioningManager;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
@@ -94,8 +100,7 @@ pub struct UpgradeHistoryEntry {
 }
 
 /// Upgrade manager
-#[derive(Debug, Clone)]
-#[derive(Default)]
+#[derive(Debug, Clone, Default)]
 pub struct UpgradeManager {
     /// Backup manager
     backup_manager: BackupManager,
@@ -410,5 +415,3 @@ impl UpgradeExecutionRecord {
         });
     }
 }
-
-

@@ -16,7 +16,11 @@ pub trait RemediationEngine: Send + Sync {
     fn suggest_documentation_fix(&self, violation: &StandardViolation) -> Option<String>;
 
     /// Generate language-specific suggestions
-    fn suggest_language_specific_fix(&self, violation: &StandardViolation, language: &str) -> Option<String>;
+    fn suggest_language_specific_fix(
+        &self,
+        violation: &StandardViolation,
+        language: &str,
+    ) -> Option<String>;
 
     /// Generate suggestions for all violations
     fn generate_all_suggestions(&self, violations: &[StandardViolation]) -> Vec<String>;
@@ -105,7 +109,9 @@ impl DefaultRemediationEngine {
         // Try to infer language from file extension
         if violation.location.file.ends_with(".ts") || violation.location.file.ends_with(".tsx") {
             "typescript".to_string()
-        } else if violation.location.file.ends_with(".js") || violation.location.file.ends_with(".jsx") {
+        } else if violation.location.file.ends_with(".js")
+            || violation.location.file.ends_with(".jsx")
+        {
             "typescript".to_string()
         } else if violation.location.file.ends_with(".rs") {
             "rust".to_string()
@@ -184,12 +190,16 @@ impl DefaultRemediationEngine {
     }
 
     /// Generate language-specific suggestion
-    fn generate_language_suggestion(&self, violation: &StandardViolation, language: &str) -> Option<String> {
+    fn generate_language_suggestion(
+        &self,
+        violation: &StandardViolation,
+        language: &str,
+    ) -> Option<String> {
         let templates = self.language_templates.get(language)?;
-        
+
         // Try to match violation message with templates
         let message = violation.message.to_lowercase();
-        
+
         for template in templates {
             let template_lower = template.to_lowercase();
             if message.contains(&template_lower) || template_lower.contains(&message) {
@@ -199,11 +209,26 @@ impl DefaultRemediationEngine {
 
         // Return first matching template based on violation type
         if message.contains("naming") || message.contains("name") {
-            templates.iter().find(|t| t.to_lowercase().contains("case")).cloned()
-        } else if message.contains("documentation") || message.contains("comment") || message.contains("doc") {
-            templates.iter().find(|t| t.to_lowercase().contains("doc") || t.to_lowercase().contains("comment")).cloned()
-        } else if message.contains("indentation") || message.contains("indent") || message.contains("space") {
-            templates.iter().find(|t| t.to_lowercase().contains("indent") || t.to_lowercase().contains("space")).cloned()
+            templates
+                .iter()
+                .find(|t| t.to_lowercase().contains("case"))
+                .cloned()
+        } else if message.contains("documentation")
+            || message.contains("comment")
+            || message.contains("doc")
+        {
+            templates
+                .iter()
+                .find(|t| t.to_lowercase().contains("doc") || t.to_lowercase().contains("comment"))
+                .cloned()
+        } else if message.contains("indentation")
+            || message.contains("indent")
+            || message.contains("space")
+        {
+            templates
+                .iter()
+                .find(|t| t.to_lowercase().contains("indent") || t.to_lowercase().contains("space"))
+                .cloned()
         } else {
             // Return first template as fallback
             templates.first().cloned()
@@ -246,8 +271,9 @@ impl RemediationEngine for DefaultRemediationEngine {
     }
 
     fn suggest_formatting_fix(&self, violation: &StandardViolation) -> Option<String> {
-        if violation.standard_id.to_lowercase().contains("formatting") 
-            || violation.standard_id.to_lowercase().contains("format") {
+        if violation.standard_id.to_lowercase().contains("formatting")
+            || violation.standard_id.to_lowercase().contains("format")
+        {
             self.generate_formatting_suggestion(violation)
         } else {
             None
@@ -255,15 +281,23 @@ impl RemediationEngine for DefaultRemediationEngine {
     }
 
     fn suggest_documentation_fix(&self, violation: &StandardViolation) -> Option<String> {
-        if violation.standard_id.to_lowercase().contains("documentation") 
-            || violation.standard_id.to_lowercase().contains("doc") {
+        if violation
+            .standard_id
+            .to_lowercase()
+            .contains("documentation")
+            || violation.standard_id.to_lowercase().contains("doc")
+        {
             self.generate_documentation_suggestion(violation)
         } else {
             None
         }
     }
 
-    fn suggest_language_specific_fix(&self, violation: &StandardViolation, language: &str) -> Option<String> {
+    fn suggest_language_specific_fix(
+        &self,
+        violation: &StandardViolation,
+        language: &str,
+    ) -> Option<String> {
         self.generate_language_suggestion(violation, language)
     }
 
@@ -283,4 +317,3 @@ impl RemediationEngine for DefaultRemediationEngine {
         suggestions
     }
 }
-

@@ -195,7 +195,10 @@ impl SummaryFormatter {
     pub fn format_results(summary: &WorkflowSummary) -> String {
         format!(
             "Total: {} | Success: {} | Failed: {} | Skipped: {}",
-            summary.total_steps, summary.successful_steps, summary.failed_steps, summary.skipped_steps
+            summary.total_steps,
+            summary.successful_steps,
+            summary.failed_steps,
+            summary.skipped_steps
         )
     }
 
@@ -237,11 +240,13 @@ impl RecommendationGenerator {
                 recommendations.push("All steps completed successfully!".to_string());
             }
             WorkflowStatus::PartialSuccess => {
-                recommendations.push("Some steps failed. Review the failed steps above.".to_string());
+                recommendations
+                    .push("Some steps failed. Review the failed steps above.".to_string());
                 recommendations.push("Consider retrying the failed steps.".to_string());
             }
             WorkflowStatus::Failure => {
-                recommendations.push("Workflow failed. Check the error messages above.".to_string());
+                recommendations
+                    .push("Workflow failed. Check the error messages above.".to_string());
                 recommendations.push("Verify your inputs and try again.".to_string());
             }
             WorkflowStatus::Cancelled => {
@@ -263,11 +268,7 @@ impl RecommendationGenerator {
             recommendations.push("Review the failed step details for error messages.".to_string());
 
             // Find the first failed step and provide specific guidance
-            if let Some(failed_step) = summary
-                .step_results
-                .iter()
-                .find(|r| r.status.is_failure())
-            {
+            if let Some(failed_step) = summary.step_results.iter().find(|r| r.status.is_failure()) {
                 recommendations.push(format!(
                     "Failed step: '{}'. Check the error details for more information.",
                     failed_step.step_name
@@ -285,7 +286,8 @@ impl RecommendationGenerator {
 
         // Success rate recommendations
         if summary.total_steps > 0 {
-            let success_rate = (summary.successful_steps as f64 / summary.total_steps as f64) * 100.0;
+            let success_rate =
+                (summary.successful_steps as f64 / summary.total_steps as f64) * 100.0;
             if success_rate < 50.0 {
                 recommendations.push(
                     "Success rate is below 50%. Consider reviewing the workflow configuration."

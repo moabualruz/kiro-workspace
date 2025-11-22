@@ -59,11 +59,7 @@ pub struct ImmutableReportMetadata {
 
 impl ImmutableReportMetadata {
     /// Create new report metadata
-    pub fn new(
-        report_id: String,
-        generated_by: String,
-        standards_version: String,
-    ) -> Self {
+    pub fn new(report_id: String, generated_by: String, standards_version: String) -> Self {
         ImmutableReportMetadata {
             report_id,
             generated_at: Utc::now(),

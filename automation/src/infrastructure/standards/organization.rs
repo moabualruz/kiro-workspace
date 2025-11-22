@@ -1,5 +1,5 @@
 use crate::infrastructure::standards::enforcement_types::{StandardViolation, ViolationSeverity};
-use std::collections::{HashMap, BTreeMap};
+use std::collections::{BTreeMap, HashMap};
 
 /// Statistics about violations
 #[derive(Clone, Debug)]
@@ -102,9 +102,7 @@ impl ViolationsByStandard {
 
     /// Get count of violations for a specific standard
     pub fn count_for_standard(&self, standard_id: &str) -> usize {
-        self.get_standard(standard_id)
-            .map(|v| v.len())
-            .unwrap_or(0)
+        self.get_standard(standard_id).map(|v| v.len()).unwrap_or(0)
     }
 }
 
@@ -136,9 +134,7 @@ impl ViolationsBySeverity {
 
     /// Get count of violations for a specific severity
     pub fn count_for_severity(&self, severity: ViolationSeverity) -> usize {
-        self.get_severity(severity)
-            .map(|v| v.len())
-            .unwrap_or(0)
+        self.get_severity(severity).map(|v| v.len()).unwrap_or(0)
     }
 
     /// Get violations in severity order (critical first)
@@ -195,9 +191,7 @@ impl ViolationsByFile {
 
     /// Get count of violations for a specific file
     pub fn count_for_file(&self, file_path: &str) -> usize {
-        self.get_file(file_path)
-            .map(|v| v.len())
-            .unwrap_or(0)
+        self.get_file(file_path).map(|v| v.len()).unwrap_or(0)
     }
 }
 
@@ -290,4 +284,3 @@ impl ViolationOrganizer for DefaultViolationOrganizer {
         });
     }
 }
-

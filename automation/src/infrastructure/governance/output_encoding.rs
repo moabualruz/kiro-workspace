@@ -117,8 +117,7 @@ impl OutputEncoder {
             .decode(data)
             .map_err(|e| format!("Base64 decode error: {}", e))
             .and_then(|bytes| {
-                String::from_utf8(bytes)
-                    .map_err(|e| format!("UTF-8 decode error: {}", e))
+                String::from_utf8(bytes).map_err(|e| format!("UTF-8 decode error: {}", e))
             })
     }
 

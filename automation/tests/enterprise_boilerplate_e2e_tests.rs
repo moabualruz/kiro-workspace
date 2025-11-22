@@ -170,12 +170,18 @@ mod enterprise_boilerplate_e2e_tests {
         );
 
         // Verify directories exist
-        assert!(project_dir.join("src").exists(), "src directory should exist");
+        assert!(
+            project_dir.join("src").exists(),
+            "src directory should exist"
+        );
         assert!(
             project_dir.join("config").exists(),
             "config directory should exist"
         );
-        assert!(project_dir.join("docs").exists(), "docs directory should exist");
+        assert!(
+            project_dir.join("docs").exists(),
+            "docs directory should exist"
+        );
     }
 
     /// Test 3: Generated project includes all enterprise features
@@ -194,7 +200,8 @@ mod enterprise_boilerplate_e2e_tests {
         let features = vec!["security", "compliance", "monitoring", "multi_tenancy"];
         for feature in &features {
             let feature_dir = project_dir.join("src").join(feature);
-            fs::create_dir_all(&feature_dir).expect(&format!("Failed to create {} directory", feature));
+            fs::create_dir_all(&feature_dir)
+                .expect(&format!("Failed to create {} directory", feature));
         }
 
         // Verify all features are present
@@ -231,15 +238,13 @@ mod enterprise_boilerplate_e2e_tests {
         for config_file in &config_files {
             let path = project_dir.join(config_file);
             fs::create_dir_all(path.parent().unwrap()).ok();
-            fs::write(&path, "# Configuration file").expect(&format!("Failed to create {}", config_file));
+            fs::write(&path, "# Configuration file")
+                .expect(&format!("Failed to create {}", config_file));
         }
 
         // Verify configuration files
         let found_configs = verify_configuration_files(&project_dir);
-        assert!(
-            !found_configs.is_empty(),
-            "Should have configuration files"
-        );
+        assert!(!found_configs.is_empty(), "Should have configuration files");
     }
 
     /// Test 5: Generated project includes comprehensive documentation
@@ -257,11 +262,23 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Create documentation files
         let doc_files = vec![
-            ("README.md", "# Enterprise Project\n\nThis is an enterprise project."),
-            ("docs/ARCHITECTURE.md", "# Architecture\n\nArchitecture documentation."),
+            (
+                "README.md",
+                "# Enterprise Project\n\nThis is an enterprise project.",
+            ),
+            (
+                "docs/ARCHITECTURE.md",
+                "# Architecture\n\nArchitecture documentation.",
+            ),
             ("docs/SECURITY.md", "# Security\n\nSecurity documentation."),
-            ("docs/COMPLIANCE.md", "# Compliance\n\nCompliance documentation."),
-            ("docs/DEPLOYMENT.md", "# Deployment\n\nDeployment documentation."),
+            (
+                "docs/COMPLIANCE.md",
+                "# Compliance\n\nCompliance documentation.",
+            ),
+            (
+                "docs/DEPLOYMENT.md",
+                "# Deployment\n\nDeployment documentation.",
+            ),
         ];
 
         for (file_path, content) in &doc_files {
@@ -272,16 +289,14 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Verify documentation files
         let found_docs = verify_documentation_files(&project_dir);
-        assert!(
-            !found_docs.is_empty(),
-            "Should have documentation files"
-        );
+        assert!(!found_docs.is_empty(), "Should have documentation files");
 
         // Verify documentation content
         for (file_path, _) in &doc_files {
             let path = project_dir.join(file_path);
             if path.exists() {
-                let content = fs::read_to_string(&path).expect(&format!("Failed to read {}", file_path));
+                let content =
+                    fs::read_to_string(&path).expect(&format!("Failed to read {}", file_path));
                 assert!(
                     !content.is_empty(),
                     "Documentation file {} should not be empty",
@@ -331,7 +346,8 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Create project structure
         fs::create_dir_all(&project_dir).expect("Failed to create project directory");
-        fs::create_dir_all(project_dir.join("src/security")).expect("Failed to create security directory");
+        fs::create_dir_all(project_dir.join("src/security"))
+            .expect("Failed to create security directory");
 
         // Create security feature files
         let security_files = vec![
@@ -349,10 +365,7 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Verify security features
         let security_dir = project_dir.join("src/security");
-        assert!(
-            security_dir.exists(),
-            "Security directory should exist"
-        );
+        assert!(security_dir.exists(), "Security directory should exist");
 
         let security_files_count = fs::read_dir(&security_dir)
             .ok()
@@ -376,7 +389,8 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Create project structure
         fs::create_dir_all(&project_dir).expect("Failed to create project directory");
-        fs::create_dir_all(project_dir.join("src/compliance")).expect("Failed to create compliance directory");
+        fs::create_dir_all(project_dir.join("src/compliance"))
+            .expect("Failed to create compliance directory");
 
         // Create compliance feature files
         let compliance_files = vec![
@@ -393,10 +407,7 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Verify compliance features
         let compliance_dir = project_dir.join("src/compliance");
-        assert!(
-            compliance_dir.exists(),
-            "Compliance directory should exist"
-        );
+        assert!(compliance_dir.exists(), "Compliance directory should exist");
 
         let compliance_files_count = fs::read_dir(&compliance_dir)
             .ok()
@@ -420,7 +431,8 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Create project structure
         fs::create_dir_all(&project_dir).expect("Failed to create project directory");
-        fs::create_dir_all(project_dir.join("src/monitoring")).expect("Failed to create monitoring directory");
+        fs::create_dir_all(project_dir.join("src/monitoring"))
+            .expect("Failed to create monitoring directory");
 
         // Create monitoring feature files
         let monitoring_files = vec![
@@ -438,10 +450,7 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Verify monitoring features
         let monitoring_dir = project_dir.join("src/monitoring");
-        assert!(
-            monitoring_dir.exists(),
-            "Monitoring directory should exist"
-        );
+        assert!(monitoring_dir.exists(), "Monitoring directory should exist");
 
         let monitoring_files_count = fs::read_dir(&monitoring_dir)
             .ok()
@@ -465,7 +474,8 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Create project structure
         fs::create_dir_all(&project_dir).expect("Failed to create project directory");
-        fs::create_dir_all(project_dir.join("src/multi_tenancy")).expect("Failed to create multi_tenancy directory");
+        fs::create_dir_all(project_dir.join("src/multi_tenancy"))
+            .expect("Failed to create multi_tenancy directory");
 
         // Create multi-tenancy feature files
         let multi_tenancy_files = vec![
@@ -515,7 +525,8 @@ mod enterprise_boilerplate_e2e_tests {
         fs::write(
             project_dir.join("governance/standards.yaml"),
             "standards:\n  - naming_convention\n  - architecture_pattern\n  - code_style",
-        ).ok();
+        )
+        .ok();
 
         // Verify governance configuration exists
         assert!(
@@ -552,7 +563,8 @@ mod enterprise_boilerplate_e2e_tests {
         for (path, expected_content) in &docs {
             let full_path = project_dir.join(path);
             if full_path.exists() {
-                let content = fs::read_to_string(&full_path).expect(&format!("Failed to read {}", path));
+                let content =
+                    fs::read_to_string(&full_path).expect(&format!("Failed to read {}", path));
                 assert!(
                     content.contains("# "),
                     "Documentation {} should have proper markdown headers",
@@ -620,9 +632,18 @@ mod enterprise_boilerplate_e2e_tests {
         fs::write(project_dir.join("src/main.rs"), "fn main() {}").ok();
 
         // Verify files exist and are readable
-        assert!(project_dir.join("README.md").exists(), "README should exist");
-        assert!(project_dir.join(".gitignore").exists(), ".gitignore should exist");
-        assert!(project_dir.join("src/main.rs").exists(), "main.rs should exist");
+        assert!(
+            project_dir.join("README.md").exists(),
+            "README should exist"
+        );
+        assert!(
+            project_dir.join(".gitignore").exists(),
+            ".gitignore should exist"
+        );
+        assert!(
+            project_dir.join("src/main.rs").exists(),
+            "main.rs should exist"
+        );
 
         // Verify we can read files
         let readme = fs::read_to_string(project_dir.join("README.md")).ok();
@@ -693,17 +714,11 @@ mod enterprise_boilerplate_e2e_tests {
 
         // Step 8: Verify configuration files
         let found_configs = verify_configuration_files(&project_dir);
-        assert!(
-            !found_configs.is_empty(),
-            "Should have configuration files"
-        );
+        assert!(!found_configs.is_empty(), "Should have configuration files");
 
         // Step 9: Verify documentation
         let found_docs = verify_documentation_files(&project_dir);
-        assert!(
-            !found_docs.is_empty(),
-            "Should have documentation files"
-        );
+        assert!(!found_docs.is_empty(), "Should have documentation files");
 
         println!("End-to-end workflow completed successfully");
         println!("Found {} configuration files", found_configs.len());

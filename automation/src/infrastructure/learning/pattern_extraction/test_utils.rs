@@ -7,10 +7,7 @@ pub struct PatternComparator;
 
 impl PatternComparator {
     /// Compare two naming patterns for equality
-    pub fn compare_naming_patterns(
-        pattern1: &NamingPattern,
-        pattern2: &NamingPattern,
-    ) -> bool {
+    pub fn compare_naming_patterns(pattern1: &NamingPattern, pattern2: &NamingPattern) -> bool {
         pattern1.identifier_name == pattern2.identifier_name
             && pattern1.identifier_type == pattern2.identifier_type
             && pattern1.naming_convention == pattern2.naming_convention
@@ -28,10 +25,7 @@ impl PatternComparator {
     }
 
     /// Compare two domain patterns for equality
-    pub fn compare_domain_patterns(
-        pattern1: &DomainPattern,
-        pattern2: &DomainPattern,
-    ) -> bool {
+    pub fn compare_domain_patterns(pattern1: &DomainPattern, pattern2: &DomainPattern) -> bool {
         pattern1.pattern_name == pattern2.pattern_name
             && pattern1.pattern_type == pattern2.pattern_type
             && pattern1.entity_references == pattern2.entity_references
@@ -160,4 +154,3 @@ impl Default for MockPatternStorage {
         Self::new()
     }
 }
-

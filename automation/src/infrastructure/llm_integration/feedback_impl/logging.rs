@@ -80,7 +80,8 @@ impl ProgressFeedback for LogProgressFeedback {
         let timestamp = Self::get_timestamp();
         let level = Self::get_log_level(stage);
         let stage_name = Self::get_stage_name(stage);
-        let log_entry = Self::format_log_entry(&self.logger_name, level, stage_name, message, &timestamp);
+        let log_entry =
+            Self::format_log_entry(&self.logger_name, level, stage_name, message, &timestamp);
         eprintln!("{}", log_entry);
     }
 
@@ -94,14 +95,20 @@ impl ProgressFeedback for LogProgressFeedback {
                 result.confidence * 100.0,
                 result.changes_made.len()
             );
-            let log_entry = Self::format_log_entry(&self.logger_name, "INFO", stage_name, &message, &timestamp);
+            let log_entry =
+                Self::format_log_entry(&self.logger_name, "INFO", stage_name, &message, &timestamp);
             eprintln!("{}", log_entry);
 
             if !result.suggestions.is_empty() {
                 for (i, suggestion) in result.suggestions.iter().enumerate() {
                     let message = format!("Suggestion {}: {}", i + 1, suggestion);
-                    let log_entry =
-                        Self::format_log_entry(&self.logger_name, "DEBUG", stage_name, &message, &timestamp);
+                    let log_entry = Self::format_log_entry(
+                        &self.logger_name,
+                        "DEBUG",
+                        stage_name,
+                        &message,
+                        &timestamp,
+                    );
                     eprintln!("{}", log_entry);
                 }
             }
@@ -109,8 +116,13 @@ impl ProgressFeedback for LogProgressFeedback {
             if !result.changes_made.is_empty() {
                 for (i, change) in result.changes_made.iter().enumerate() {
                     let message = format!("Change {}: {}", i + 1, change);
-                    let log_entry =
-                        Self::format_log_entry(&self.logger_name, "DEBUG", stage_name, &message, &timestamp);
+                    let log_entry = Self::format_log_entry(
+                        &self.logger_name,
+                        "DEBUG",
+                        stage_name,
+                        &message,
+                        &timestamp,
+                    );
                     eprintln!("{}", log_entry);
                 }
             }
@@ -121,7 +133,8 @@ impl ProgressFeedback for LogProgressFeedback {
                 .map(|r| r.as_str())
                 .unwrap_or("Unknown reason");
             let message = format!("Fallback to static generation: {}", reason);
-            let log_entry = Self::format_log_entry(&self.logger_name, "WARN", stage_name, &message, &timestamp);
+            let log_entry =
+                Self::format_log_entry(&self.logger_name, "WARN", stage_name, &message, &timestamp);
             eprintln!("{}", log_entry);
         }
     }
@@ -129,8 +142,8 @@ impl ProgressFeedback for LogProgressFeedback {
     fn report_error(&self, error: &str) {
         let timestamp = Self::get_timestamp();
         let message = format!("Error: {}", error);
-        let log_entry = Self::format_log_entry(&self.logger_name, "ERROR", "ERROR", &message, &timestamp);
+        let log_entry =
+            Self::format_log_entry(&self.logger_name, "ERROR", "ERROR", &message, &timestamp);
         eprintln!("{}", log_entry);
     }
 }
-

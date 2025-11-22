@@ -1,7 +1,7 @@
-use workspace_tools::standards::{
-    StandardsConfigurationManager, StandardsConfig, LanguageStandards, StandardRule, SeverityLevel,
-};
 use std::collections::HashMap;
+use workspace_tools::standards::{
+    LanguageStandards, SeverityLevel, StandardRule, StandardsConfig, StandardsConfigurationManager,
+};
 
 /// Property 11: Configuration Format Support
 /// For any standards configuration in JSON or YAML format, the system SHALL successfully load

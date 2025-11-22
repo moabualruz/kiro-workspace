@@ -6,9 +6,9 @@
 //! - Efficient metadata caching
 //! - Reduced memory allocations
 
-use std::path::{Path, PathBuf};
+use crate::infrastructure::testing::{SnapshotResult, ValidationError, ValidatorRegistry};
 use std::io::{self, Read};
-use crate::infrastructure::testing::{SnapshotResult, ValidatorRegistry, ValidationError};
+use std::path::{Path, PathBuf};
 
 /// Configuration for optimized snapshot capture
 #[derive(Debug, Clone)]
@@ -64,11 +64,44 @@ pub fn is_text_file_optimized(path: &Path) -> bool {
         .map(|ext| {
             matches!(
                 ext,
-                "rs" | "toml" | "md" | "txt" | "json" | "yaml" | "yml" | "js" | "ts"
-                    | "tsx" | "jsx" | "py" | "go" | "java" | "kt" | "php" | "rb" | "sh"
-                    | "bash" | "sql" | "xml" | "html" | "css" | "scss" | "less" | "graphql"
-                    | "gql" | "proto" | "gradle" | "maven" | "cargo" | "lock" | "log"
-                    | "env" | "properties" | "conf" | "config" | "ini" | "cfg"
+                "rs" | "toml"
+                    | "md"
+                    | "txt"
+                    | "json"
+                    | "yaml"
+                    | "yml"
+                    | "js"
+                    | "ts"
+                    | "tsx"
+                    | "jsx"
+                    | "py"
+                    | "go"
+                    | "java"
+                    | "kt"
+                    | "php"
+                    | "rb"
+                    | "sh"
+                    | "bash"
+                    | "sql"
+                    | "xml"
+                    | "html"
+                    | "css"
+                    | "scss"
+                    | "less"
+                    | "graphql"
+                    | "gql"
+                    | "proto"
+                    | "gradle"
+                    | "maven"
+                    | "cargo"
+                    | "lock"
+                    | "log"
+                    | "env"
+                    | "properties"
+                    | "conf"
+                    | "config"
+                    | "ini"
+                    | "cfg"
             )
         })
         .unwrap_or(false)
@@ -143,4 +176,3 @@ impl FileMetadataOptimized {
         })
     }
 }
-

@@ -312,4 +312,3 @@ pub struct AuditLogStats {
     /// Operations by actor
     pub actors: std::collections::HashMap<String, usize>,
 }
-

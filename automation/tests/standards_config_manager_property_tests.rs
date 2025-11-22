@@ -1,7 +1,7 @@
 use workspace_tools::standards::{
-    DefaultStandardsConfigManager, ExportFormat, Severity, StandardCategory,
-    StandardDefinition, StandardProfile, StandardReference, StandardRuleDefinition,
-    StandardsConfigManager, VersionChange,
+    DefaultStandardsConfigManager, ExportFormat, Severity, StandardCategory, StandardDefinition,
+    StandardProfile, StandardReference, StandardRuleDefinition, StandardsConfigManager,
+    VersionChange,
 };
 
 /// Helper function to create a test standard
@@ -112,7 +112,9 @@ fn test_property_definition_consistency_after_update() {
     // Update the standard
     standard.name = "Updated Name".to_string();
     standard.description = "Updated description".to_string();
-    manager.update_standard("test-standard", standard.clone()).unwrap();
+    manager
+        .update_standard("test-standard", standard.clone())
+        .unwrap();
 
     // Retrieve and verify
     let retrieved = manager.get_standard("test-standard").unwrap();
@@ -222,13 +224,17 @@ fn test_property_definition_consistency_version_history() {
 
     // Create versions with changes
     let changes1 = vec![VersionChange::RuleAdded("rule-1".to_string())];
-    manager.version_standard("test-standard", changes1.clone()).unwrap();
+    manager
+        .version_standard("test-standard", changes1.clone())
+        .unwrap();
 
     let changes2 = vec![
         VersionChange::RuleAdded("rule-2".to_string()),
         VersionChange::RuleRemoved("rule-1".to_string()),
     ];
-    manager.version_standard("test-standard", changes2.clone()).unwrap();
+    manager
+        .version_standard("test-standard", changes2.clone())
+        .unwrap();
 
     // Retrieve history
     let history = manager.get_version_history("test-standard").unwrap();
@@ -238,7 +244,9 @@ fn test_property_definition_consistency_version_history() {
 
     // Verify changes are recorded
     let has_rule_added = history.iter().any(|v| {
-        v.changes.iter().any(|c| matches!(c, VersionChange::RuleAdded(_)))
+        v.changes
+            .iter()
+            .any(|c| matches!(c, VersionChange::RuleAdded(_)))
     });
     assert!(has_rule_added);
 }

@@ -3,9 +3,9 @@
 //! These tests verify the correctness of the project ranking algorithm,
 //! drill-down functionality, and filtering logic.
 
+use std::collections::HashMap;
 use workspace_tools::governance::compliance_reporting::*;
 use workspace_tools::governance::project_ranker::*;
-use std::collections::HashMap;
 
 // ============================================================================
 // Unit Tests for Project Ranking Algorithm
@@ -433,7 +433,9 @@ async fn test_filter_violations_by_severity() {
         .expect("Should get violations");
 
     assert_eq!(details.len(), 2);
-    assert!(details.iter().all(|d| d.severity == Severity::Critical || d.severity == Severity::High));
+    assert!(details
+        .iter()
+        .all(|d| d.severity == Severity::Critical || d.severity == Severity::High));
 }
 
 #[tokio::test]

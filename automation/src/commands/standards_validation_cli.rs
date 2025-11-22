@@ -4,7 +4,6 @@
 /// - validate: Validate code against standards
 /// - standards list: List available standards
 /// - standards config: Manage standards configuration
-
 use anyhow::Result;
 
 /// Handler for standards validation CLI commands
@@ -38,13 +37,13 @@ impl StandardsValidationCliHandler {
         println!("File: {}", file_path);
         println!("Language: {}", lang);
         println!("Format: {}", format);
-        
+
         if critical_only {
             println!("Filter: Critical violations only");
         } else if warnings_only {
             println!("Filter: Warnings only");
         }
-        
+
         if suggestions {
             println!("Include: Correction suggestions");
         }
@@ -54,7 +53,9 @@ impl StandardsValidationCliHandler {
         }
 
         println!("\n✓ Validation command configured successfully");
-        println!("Note: Full validation implementation requires integration with standards service");
+        println!(
+            "Note: Full validation implementation requires integration with standards service"
+        );
 
         Ok(())
     }

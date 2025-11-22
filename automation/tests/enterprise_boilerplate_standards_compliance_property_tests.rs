@@ -142,7 +142,10 @@ mod tests {
                     violations.push(Violation {
                         id: format!("violation-{}", violations.len()),
                         rule_id: "required-config".to_string(),
-                        description: format!("Missing required configuration file: {}", required_config),
+                        description: format!(
+                            "Missing required configuration file: {}",
+                            required_config
+                        ),
                         severity: RuleSeverity::Error,
                         location: "project root".to_string(),
                         remediation: format!("Add {} to project configuration", required_config),
@@ -153,7 +156,8 @@ mod tests {
             // Check for applied standards
             if project.applied_standards.is_empty() {
                 warnings.push("No standards applied to project".to_string());
-                recommendations.push("Consider applying security and compliance standards".to_string());
+                recommendations
+                    .push("Consider applying security and compliance standards".to_string());
             }
 
             // Validate governance rules
@@ -316,24 +320,18 @@ mod tests {
                     directories: vec!["src".to_string(), "config".to_string(), "tests".to_string()],
                 },
                 configuration_files: config_files,
-                source_files: vec![
-                    SourceFile {
-                        path: "src/main.rs".to_string(),
-                        content: "fn main() {}".to_string(),
-                    },
-                ],
-                documentation_files: vec![
-                    DocumentationFile {
-                        path: "README.md".to_string(),
-                        content: "# Project".to_string(),
-                    },
-                ],
-                cicd_files: vec![
-                    CICDFile {
-                        path: ".github/workflows/ci.yml".to_string(),
-                        content: "# CI/CD".to_string(),
-                    },
-                ],
+                source_files: vec![SourceFile {
+                    path: "src/main.rs".to_string(),
+                    content: "fn main() {}".to_string(),
+                }],
+                documentation_files: vec![DocumentationFile {
+                    path: "README.md".to_string(),
+                    content: "# Project".to_string(),
+                }],
+                cicd_files: vec![CICDFile {
+                    path: ".github/workflows/ci.yml".to_string(),
+                    content: "# CI/CD".to_string(),
+                }],
                 applied_standards,
                 compliance_status: ComplianceStatus::Pending,
             }

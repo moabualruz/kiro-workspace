@@ -10,7 +10,9 @@
 //! Integrates with ProjectLifecycleManager to enforce state transitions.
 
 use crate::infrastructure::metadata::error::{MetadataError, MetadataResult};
-use crate::infrastructure::metadata::project_archival::{ArchivalMetadata, ArchivalReason, ArchivalValidator};
+use crate::infrastructure::metadata::project_archival::{
+    ArchivalMetadata, ArchivalReason, ArchivalValidator,
+};
 use crate::infrastructure::metadata::project_lifecycle::ProjectState;
 use crate::infrastructure::metadata::project_lifecycle_manager::ProjectLifecycleManager;
 use parking_lot::RwLock;
@@ -240,4 +242,3 @@ impl Default for ProjectArchivalManager {
         Self::new(Arc::new(ProjectLifecycleManager::new()))
     }
 }
-

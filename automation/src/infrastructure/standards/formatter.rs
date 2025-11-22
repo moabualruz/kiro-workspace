@@ -80,7 +80,12 @@ impl DefaultViolationFormatter {
     fn group_by_severity<'a>(
         &self,
         violations: &'a [StandardViolation],
-    ) -> (Vec<&'a StandardViolation>, Vec<&'a StandardViolation>, Vec<&'a StandardViolation>, Vec<&'a StandardViolation>) {
+    ) -> (
+        Vec<&'a StandardViolation>,
+        Vec<&'a StandardViolation>,
+        Vec<&'a StandardViolation>,
+        Vec<&'a StandardViolation>,
+    ) {
         let mut critical = Vec::new();
         let mut errors = Vec::new();
         let mut warnings = Vec::new();
@@ -114,8 +119,15 @@ impl DefaultViolationFormatter {
 
         // Add column indicator
         if column > 0 {
-            output.push_str(&format!("       {} | {}\n", " ".repeat(line.to_string().len()), " ".repeat(column - 1)));
-            output.push_str(&format!("       {} | ^\n", " ".repeat(line.to_string().len())));
+            output.push_str(&format!(
+                "       {} | {}\n",
+                " ".repeat(line.to_string().len()),
+                " ".repeat(column - 1)
+            ));
+            output.push_str(&format!(
+                "       {} | ^\n",
+                " ".repeat(line.to_string().len())
+            ));
         }
 
         output
@@ -397,4 +409,3 @@ impl ViolationFormatter for DefaultViolationFormatter {
         )
     }
 }
-

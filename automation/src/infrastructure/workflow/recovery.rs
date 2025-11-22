@@ -455,4 +455,3 @@ impl ErrorRecoveryManager {
         self.snapshots.len()
     }
 }
-

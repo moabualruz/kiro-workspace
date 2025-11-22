@@ -1,7 +1,7 @@
 pub mod backward_compat;
-pub mod compliance_commands;
 pub mod completion;
 pub mod completion_command;
+pub mod compliance_commands;
 pub mod error;
 pub mod error_command;
 pub mod exception_commands;

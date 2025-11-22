@@ -228,10 +228,7 @@ impl VersionManager {
     }
 
     /// Get all pinned versions for a project
-    pub fn get_project_pinned_versions(
-        &self,
-        project_id: &str,
-    ) -> Vec<ProjectStandardBinding> {
+    pub fn get_project_pinned_versions(&self, project_id: &str) -> Vec<ProjectStandardBinding> {
         self.pinned_versions
             .values()
             .filter(|binding| binding.project_id == project_id)
@@ -240,20 +237,17 @@ impl VersionManager {
     }
 
     /// Get all pinned versions for a standard
-    pub fn get_standard_pinned_versions(
-        &self,
-        standard_id: &str,
-    ) -> Vec<ProjectStandardBinding> {
+    pub fn get_standard_pinned_versions(&self, standard_id: &str) -> Vec<ProjectStandardBinding> {
         self.pinned_versions
             .values()
             .filter(|binding| binding.standard_id == standard_id)
             .cloned()
             .collect()
-    }}
+    }
+}
 
 impl Default for VersionManager {
     fn default() -> Self {
         Self::new()
     }
 }
-

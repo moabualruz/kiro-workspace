@@ -109,4 +109,3 @@ impl ProgressFeedback for CLIProgressFeedback {
         }
     }
 }
-

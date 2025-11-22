@@ -424,4 +424,3 @@ impl BackupManager {
         Ok(total)
     }
 }
-

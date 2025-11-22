@@ -4,9 +4,9 @@
 //! and the Pattern Extraction component. It defines the contract for consuming extracted
 //! patterns and triggering proposal generation.
 
-use crate::infrastructure::learning::pattern_analyzer::Pattern;
 use super::error::ImprovementProposalResult;
 use super::models::ImprovementProposal;
+use crate::infrastructure::learning::pattern_analyzer::Pattern;
 
 /// Integration contract with Pattern Extraction component
 ///
@@ -185,4 +185,3 @@ impl PatternExtractionIntegration for DefaultPatternExtractionIntegration {
         Ok(())
     }
 }
-

@@ -134,7 +134,9 @@ impl DefaultReportGenerator {
     }
 
     /// Group violations by severity
-    fn group_by_severity(violations: &[StandardViolation]) -> HashMap<String, Vec<&StandardViolation>> {
+    fn group_by_severity(
+        violations: &[StandardViolation],
+    ) -> HashMap<String, Vec<&StandardViolation>> {
         let mut groups: HashMap<String, Vec<&StandardViolation>> = HashMap::new();
         for violation in violations {
             let severity_str = violation.severity.to_string();
@@ -154,7 +156,11 @@ impl DefaultReportGenerator {
             output.push_str(&format!("  {} | {}\n", line_num, code_line));
         }
         if column > 0 {
-            output.push_str(&format!("  {} | {}\n", " ".repeat(line.to_string().len()), " ".repeat(column - 1)));
+            output.push_str(&format!(
+                "  {} | {}\n",
+                " ".repeat(line.to_string().len()),
+                " ".repeat(column - 1)
+            ));
             output.push_str(&format!("  {} | ^\n", " ".repeat(line.to_string().len())));
         }
         output
@@ -304,7 +310,9 @@ impl DefaultReportGenerator {
         html.push_str("    <style>\n");
         html.push_str("        body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }\n");
         html.push_str("        .container { max-width: 1200px; margin: 0 auto; background-color: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }\n");
-        html.push_str("        h1 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }\n");
+        html.push_str(
+            "        h1 { color: #333; border-bottom: 2px solid #007bff; padding-bottom: 10px; }\n",
+        );
         html.push_str("        h2 { color: #555; margin-top: 30px; }\n");
         html.push_str("        .summary { background-color: #f9f9f9; padding: 15px; border-radius: 5px; margin: 20px 0; }\n");
         html.push_str("        .summary-item { display: inline-block; margin-right: 30px; }\n");
@@ -331,23 +339,38 @@ impl DefaultReportGenerator {
         html.push_str("        <div class=\"summary\">\n");
         html.push_str("            <div class=\"summary-item\">\n");
         html.push_str("                <div class=\"summary-label\">Total Violations</div>\n");
-        html.push_str(&format!("                <div class=\"summary-value\">{}</div>\n", summary.total_violations));
+        html.push_str(&format!(
+            "                <div class=\"summary-value\">{}</div>\n",
+            summary.total_violations
+        ));
         html.push_str("            </div>\n");
         html.push_str("            <div class=\"summary-item\">\n");
         html.push_str("                <div class=\"summary-label\">Critical</div>\n");
-        html.push_str(&format!("                <div class=\"summary-value critical\">{}</div>\n", summary.critical_count));
+        html.push_str(&format!(
+            "                <div class=\"summary-value critical\">{}</div>\n",
+            summary.critical_count
+        ));
         html.push_str("            </div>\n");
         html.push_str("            <div class=\"summary-item\">\n");
         html.push_str("                <div class=\"summary-label\">Errors</div>\n");
-        html.push_str(&format!("                <div class=\"summary-value error\">{}</div>\n", summary.error_count));
+        html.push_str(&format!(
+            "                <div class=\"summary-value error\">{}</div>\n",
+            summary.error_count
+        ));
         html.push_str("            </div>\n");
         html.push_str("            <div class=\"summary-item\">\n");
         html.push_str("                <div class=\"summary-label\">Warnings</div>\n");
-        html.push_str(&format!("                <div class=\"summary-value warning\">{}</div>\n", summary.warning_count));
+        html.push_str(&format!(
+            "                <div class=\"summary-value warning\">{}</div>\n",
+            summary.warning_count
+        ));
         html.push_str("            </div>\n");
         html.push_str("            <div class=\"summary-item\">\n");
         html.push_str("                <div class=\"summary-label\">Info</div>\n");
-        html.push_str(&format!("                <div class=\"summary-value info\">{}</div>\n", summary.info_count));
+        html.push_str(&format!(
+            "                <div class=\"summary-value info\">{}</div>\n",
+            summary.info_count
+        ));
         html.push_str("            </div>\n");
         html.push_str("        </div>\n");
 
@@ -360,7 +383,10 @@ impl DefaultReportGenerator {
         for file in files {
             let file_violations = &by_file[file];
             html.push_str("        <div class=\"file-section\">\n");
-            html.push_str(&format!("            <h3>{}</h3>\n", Self::escape_html(file)));
+            html.push_str(&format!(
+                "            <h3>{}</h3>\n",
+                Self::escape_html(file)
+            ));
 
             for violation in file_violations {
                 html.push_str("            <div class=\"violation\">\n");
@@ -380,14 +406,22 @@ impl DefaultReportGenerator {
 
                 if !violation.code_snippet.is_empty() {
                     html.push_str("                <div class=\"code-snippet\">\n");
-                    html.push_str(&format!("                    {}\n", Self::escape_html(&violation.code_snippet)));
+                    html.push_str(&format!(
+                        "                    {}\n",
+                        Self::escape_html(&violation.code_snippet)
+                    ));
                     html.push_str("                </div>\n");
                 }
 
                 if let Some(suggestion) = &violation.remediation_suggestion {
                     html.push_str("                <div class=\"suggestion\">\n");
-                    html.push_str("                    <div class=\"suggestion-label\">Suggestion:</div>\n");
-                    html.push_str(&format!("                    {}\n", Self::escape_html(suggestion)));
+                    html.push_str(
+                        "                    <div class=\"suggestion-label\">Suggestion:</div>\n",
+                    );
+                    html.push_str(&format!(
+                        "                    {}\n",
+                        Self::escape_html(suggestion)
+                    ));
                     html.push_str("                </div>\n");
                 }
 
@@ -432,4 +466,3 @@ impl ReportGenerator for DefaultReportGenerator {
         self.generate_html_report(violations)
     }
 }
-

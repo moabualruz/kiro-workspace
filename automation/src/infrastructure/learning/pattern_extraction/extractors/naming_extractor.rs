@@ -3,11 +3,13 @@
 //! This module extracts naming conventions from identifiers in code.
 //! It classifies identifiers by type and detects naming conventions.
 
-use crate::infrastructure::learning::pattern_extraction::traits::{CodeParser, NamingPatternExtractor};
 use crate::infrastructure::learning::pattern_extraction::models::{
     IdentifierType, NamingConvention, NamingPattern,
 };
 use crate::infrastructure::learning::pattern_extraction::parsers::CodeStructure;
+use crate::infrastructure::learning::pattern_extraction::traits::{
+    CodeParser, NamingPatternExtractor,
+};
 use anyhow::Result;
 use async_trait::async_trait;
 
@@ -90,7 +92,10 @@ impl DefaultNamingPatternExtractor {
         for identifier in &structure.identifiers {
             // Skip if it's already captured as class or function
             let is_class = structure.classes.iter().any(|c| c.name == identifier.name);
-            let is_function = structure.functions.iter().any(|f| f.name == identifier.name);
+            let is_function = structure
+                .functions
+                .iter()
+                .any(|f| f.name == identifier.name);
 
             if !is_class && !is_function {
                 identifiers.push((
@@ -115,7 +120,8 @@ impl Default for DefaultNamingPatternExtractor {
 impl NamingPatternExtractor for DefaultNamingPatternExtractor {
     async fn extract(&self, code: &str, language: &str) -> Result<Vec<NamingPattern>> {
         // Parse code to extract structure
-        let parser = crate::infrastructure::learning::pattern_extraction::parsers::GenericCodeParser::new();
+        let parser =
+            crate::infrastructure::learning::pattern_extraction::parsers::GenericCodeParser::new();
         let structure = parser.parse(code, language).await?;
 
         let mut patterns = Vec::new();
@@ -174,5 +180,3 @@ impl NamingPatternExtractor for DefaultNamingPatternExtractor {
             .unwrap_or(NamingConvention::CamelCase)
     }
 }
-
-

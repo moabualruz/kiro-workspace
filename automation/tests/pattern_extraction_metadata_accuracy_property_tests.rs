@@ -10,13 +10,13 @@
 //!
 //! **Validates: Requirements REQ-M3-1.2**
 
+use std::sync::Arc;
+use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
 use workspace_tools::learning::pattern_extraction::{
     DefaultArchitecturalPatternExtractor, DefaultCodeStylePatternExtractor,
-    DefaultDomainPatternExtractor, DefaultNamingPatternExtractor, DefaultMetadataCalculator,
+    DefaultDomainPatternExtractor, DefaultMetadataCalculator, DefaultNamingPatternExtractor,
     InMemoryPatternStorage, PatternExtractor,
 };
-use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
-use std::sync::Arc;
 
 /// Helper function to create a test pattern extractor
 async fn create_test_extractor() -> PatternExtractor {
@@ -103,10 +103,17 @@ async fn property_metadata_accuracy_typescript_code() {
         assert!(!pattern.id.is_empty(), "Pattern should have non-empty ID");
 
         // Verify description is present and non-empty
-        assert!(!pattern.description.is_empty(), "Pattern should have non-empty description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have non-empty description"
+        );
 
         // Verify frequency is valid (≥ 1)
-        assert!(pattern.frequency >= 1, "Pattern frequency should be ≥ 1, got {}", pattern.frequency);
+        assert!(
+            pattern.frequency >= 1,
+            "Pattern frequency should be ≥ 1, got {}",
+            pattern.frequency
+        );
 
         // Verify confidence is in valid range [0, 1]
         assert!(
@@ -116,15 +123,27 @@ async fn property_metadata_accuracy_typescript_code() {
         );
 
         // Verify source file is present and non-empty
-        assert!(!pattern.source_file.is_empty(), "Pattern should have non-empty source file");
-        assert_eq!(pattern.source_file, "user.service.ts", "Source file should match");
+        assert!(
+            !pattern.source_file.is_empty(),
+            "Pattern should have non-empty source file"
+        );
+        assert_eq!(
+            pattern.source_file, "user.service.ts",
+            "Source file should match"
+        );
 
         // Verify language is present and non-empty
-        assert!(!pattern.language.is_empty(), "Pattern should have non-empty language");
+        assert!(
+            !pattern.language.is_empty(),
+            "Pattern should have non-empty language"
+        );
         assert_eq!(pattern.language, "typescript", "Language should match");
 
         // Verify source location is valid (line can be 0 if not tracked)
-        assert!(pattern.source_location.line >= 0, "Source location line should be >= 0");
+        assert!(
+            pattern.source_location.line >= 0,
+            "Source location line should be >= 0"
+        );
 
         // Verify metadata JSON is present
         assert!(!pattern.metadata.is_null(), "Pattern should have metadata");
@@ -175,15 +194,24 @@ async fn property_metadata_accuracy_rust_code() {
     // Verify metadata completeness for each pattern
     for pattern in &patterns {
         assert!(!pattern.id.is_empty(), "Pattern should have non-empty ID");
-        assert!(!pattern.description.is_empty(), "Pattern should have non-empty description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have non-empty description"
+        );
         assert!(pattern.frequency >= 1, "Pattern frequency should be ≥ 1");
         assert!(
             pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
             "Pattern confidence should be in [0, 1]"
         );
-        assert_eq!(pattern.source_file, "user_repository.rs", "Source file should match");
+        assert_eq!(
+            pattern.source_file, "user_repository.rs",
+            "Source file should match"
+        );
         assert_eq!(pattern.language, "rust", "Language should match");
-        assert!(pattern.source_location.line >= 0, "Source location line should be >= 0");
+        assert!(
+            pattern.source_location.line >= 0,
+            "Source location line should be >= 0"
+        );
     }
 }
 
@@ -233,15 +261,24 @@ async fn property_metadata_accuracy_python_code() {
     // Verify metadata completeness for each pattern
     for pattern in &patterns {
         assert!(!pattern.id.is_empty(), "Pattern should have non-empty ID");
-        assert!(!pattern.description.is_empty(), "Pattern should have non-empty description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have non-empty description"
+        );
         assert!(pattern.frequency >= 1, "Pattern frequency should be ≥ 1");
         assert!(
             pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
             "Pattern confidence should be in [0, 1]"
         );
-        assert_eq!(pattern.source_file, "user_repository.py", "Source file should match");
+        assert_eq!(
+            pattern.source_file, "user_repository.py",
+            "Source file should match"
+        );
         assert_eq!(pattern.language, "python", "Language should match");
-        assert!(pattern.source_location.line >= 0, "Source location line should be >= 0");
+        assert!(
+            pattern.source_location.line >= 0,
+            "Source location line should be >= 0"
+        );
     }
 }
 
@@ -303,15 +340,24 @@ async fn property_metadata_accuracy_go_code() {
     // Verify metadata completeness for each pattern
     for pattern in &patterns {
         assert!(!pattern.id.is_empty(), "Pattern should have non-empty ID");
-        assert!(!pattern.description.is_empty(), "Pattern should have non-empty description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have non-empty description"
+        );
         assert!(pattern.frequency >= 1, "Pattern frequency should be ≥ 1");
         assert!(
             pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
             "Pattern confidence should be in [0, 1]"
         );
-        assert_eq!(pattern.source_file, "user_repository.go", "Source file should match");
+        assert_eq!(
+            pattern.source_file, "user_repository.go",
+            "Source file should match"
+        );
         assert_eq!(pattern.language, "go", "Language should match");
-        assert!(pattern.source_location.line >= 0, "Source location line should be >= 0");
+        assert!(
+            pattern.source_location.line >= 0,
+            "Source location line should be >= 0"
+        );
     }
 }
 
@@ -373,15 +419,24 @@ async fn property_metadata_accuracy_kotlin_code() {
     // Verify metadata completeness for each pattern
     for pattern in &patterns {
         assert!(!pattern.id.is_empty(), "Pattern should have non-empty ID");
-        assert!(!pattern.description.is_empty(), "Pattern should have non-empty description");
+        assert!(
+            !pattern.description.is_empty(),
+            "Pattern should have non-empty description"
+        );
         assert!(pattern.frequency >= 1, "Pattern frequency should be ≥ 1");
         assert!(
             pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
             "Pattern confidence should be in [0, 1]"
         );
-        assert_eq!(pattern.source_file, "user_repository.kt", "Source file should match");
+        assert_eq!(
+            pattern.source_file, "user_repository.kt",
+            "Source file should match"
+        );
         assert_eq!(pattern.language, "kotlin", "Language should match");
-        assert!(pattern.source_location.line >= 0, "Source location line should be >= 0");
+        assert!(
+            pattern.source_location.line >= 0,
+            "Source location line should be >= 0"
+        );
     }
 }
 
@@ -460,13 +515,22 @@ async fn property_metadata_consistency_same_file() {
 
     // Verify all patterns have consistent source file and language
     for pattern in &patterns {
-        assert_eq!(pattern.source_file, "user.service.ts", "All patterns should have same source file");
-        assert_eq!(pattern.language, "typescript", "All patterns should have same language");
+        assert_eq!(
+            pattern.source_file, "user.service.ts",
+            "All patterns should have same source file"
+        );
+        assert_eq!(
+            pattern.language, "typescript",
+            "All patterns should have same language"
+        );
     }
 
     // Verify all patterns have valid metadata
     for pattern in &patterns {
-        assert!(pattern.frequency >= 1, "All patterns should have frequency ≥ 1");
+        assert!(
+            pattern.frequency >= 1,
+            "All patterns should have frequency ≥ 1"
+        );
         assert!(
             pattern.confidence >= 0.0 && pattern.confidence <= 1.0,
             "All patterns should have confidence in [0, 1]"

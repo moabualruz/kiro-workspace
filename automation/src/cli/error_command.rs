@@ -2,8 +2,7 @@
 ///
 /// Handles error formatting and display for CLI operations.
 /// Implements REQ-F6-1-3.1, REQ-F6-1-3.2, REQ-F6-1-3.3
-
-use crate::cli::{CliIntegration, CliErrorType};
+use crate::cli::{CliErrorType, CliIntegration};
 
 /// Error command handler
 pub struct ErrorCommandHandler {
@@ -19,7 +18,7 @@ impl ErrorCommandHandler {
     }
 
     /// Handle invalid argument error
-    /// 
+    ///
     /// Implements REQ-F6-1-3.1: Display error message that identifies
     /// the specific problem and suggests correct usage
     pub fn handle_invalid_argument(&self, arg: &str, reason: &str, command: Option<&str>) {
@@ -31,7 +30,7 @@ impl ErrorCommandHandler {
     }
 
     /// Handle missing required options error
-    /// 
+    ///
     /// Implements REQ-F6-1-3.3: List which required options are missing
     pub fn handle_missing_required(&self, options: Vec<String>, command: Option<&str>) {
         let error = CliErrorType::MissingRequired { options };
@@ -39,7 +38,7 @@ impl ErrorCommandHandler {
     }
 
     /// Handle unknown command error
-    /// 
+    ///
     /// Implements REQ-F6-1-3.2: Include reference to help command
     pub fn handle_unknown_command(&self, command: &str) {
         let error = CliErrorType::UnknownCommand {
@@ -73,7 +72,7 @@ impl ErrorCommandHandler {
     }
 
     /// Validate command and report errors
-    /// 
+    ///
     /// Implements REQ-F6-1-3.1, REQ-F6-1-3.2, REQ-F6-1-3.3: Catch parsing
     /// and validation errors, format and display them with help references
     pub fn validate_and_report(&self, command: &str, provided_options: &[&str]) -> bool {
@@ -87,13 +86,11 @@ impl ErrorCommandHandler {
     }
 
     /// Validate option value and report errors
-    pub fn validate_option_and_report(
-        &self,
-        command: &str,
-        option: &str,
-        value: &str,
-    ) -> bool {
-        match self.integration.validate_option_value(command, option, value) {
+    pub fn validate_option_and_report(&self, command: &str, option: &str, value: &str) -> bool {
+        match self
+            .integration
+            .validate_option_value(command, option, value)
+        {
             Ok(()) => true,
             Err(reason) => {
                 self.handle_invalid_option_value(option, value, &reason, Some(command));

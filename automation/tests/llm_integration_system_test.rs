@@ -6,6 +6,8 @@
 //! - Integration with Protocol Layer
 //! - Configuration loading and validation
 
+use std::path::PathBuf;
+use std::sync::Arc;
 use workspace_tools::generation::{GeneratedFile, LLMRefinementConfig, LLMRefinementIntegration};
 use workspace_tools::llm_integration::{
     LLMConfig, LLMConfigManager, LLMIntegrationAPI, LLMPlatform,
@@ -13,8 +15,6 @@ use workspace_tools::llm_integration::{
 use workspace_tools::protocol::{
     Artifact, LLMRefinementHandler, Message, PhaseHandler, RefinementRequest, RefinementResponse,
 };
-use std::path::PathBuf;
-use std::sync::Arc;
 
 #[tokio::test]
 async fn test_end_to_end_refinement_workflow() {
@@ -29,7 +29,9 @@ async fn test_end_to_end_refinement_workflow() {
     };
 
     // Create LLM Integration API
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
 
     // Verify API is available
     assert!(api.is_available().await);
@@ -51,7 +53,10 @@ fn add(a: i32, b: i32) -> i32 {
     };
 
     // Refine code
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
 
     // Verify result
     assert!(!result.refined_code.is_empty());
@@ -71,7 +76,9 @@ async fn test_integration_with_code_generation() {
     };
 
     // Create LLM Integration API
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
 
     // Create refinement configuration
     let refinement_config = LLMRefinementConfig {
@@ -133,7 +140,9 @@ async fn test_integration_with_protocol_layer() {
     };
 
     // Create LLM Integration API
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
 
     // Create LLM refinement handler
     let handler = LLMRefinementHandler::new(Arc::new(api));

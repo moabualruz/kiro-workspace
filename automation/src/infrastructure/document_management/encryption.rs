@@ -99,7 +99,9 @@ impl EncryptedDocument {
 
         // Read key_id
         if offset + 4 > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid encrypted document format"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid encrypted document format",
+            ));
         }
         let key_id_len = u32::from_le_bytes([
             data[offset],
@@ -110,7 +112,9 @@ impl EncryptedDocument {
         offset += 4;
 
         if offset + key_id_len > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid key_id in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid key_id in encrypted document",
+            ));
         }
         let key_id = String::from_utf8(data[offset..offset + key_id_len].to_vec())
             .map_err(|_| DocumentError::corrupted_document("Invalid key_id encoding"))?;
@@ -118,7 +122,9 @@ impl EncryptedDocument {
 
         // Read nonce
         if offset + 4 > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid nonce length in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid nonce length in encrypted document",
+            ));
         }
         let nonce_len = u32::from_le_bytes([
             data[offset],
@@ -129,14 +135,18 @@ impl EncryptedDocument {
         offset += 4;
 
         if offset + nonce_len > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid nonce in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid nonce in encrypted document",
+            ));
         }
         let nonce = data[offset..offset + nonce_len].to_vec();
         offset += nonce_len;
 
         // Read tag
         if offset + 4 > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid tag length in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid tag length in encrypted document",
+            ));
         }
         let tag_len = u32::from_le_bytes([
             data[offset],
@@ -147,14 +157,18 @@ impl EncryptedDocument {
         offset += 4;
 
         if offset + tag_len > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid tag in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid tag in encrypted document",
+            ));
         }
         let tag = data[offset..offset + tag_len].to_vec();
         offset += tag_len;
 
         // Read ciphertext
         if offset + 4 > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid ciphertext length in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid ciphertext length in encrypted document",
+            ));
         }
         let ciphertext_len = u32::from_le_bytes([
             data[offset],
@@ -165,7 +179,9 @@ impl EncryptedDocument {
         offset += 4;
 
         if offset + ciphertext_len > data.len() {
-            return Err(DocumentError::corrupted_document("Invalid ciphertext in encrypted document"));
+            return Err(DocumentError::corrupted_document(
+                "Invalid ciphertext in encrypted document",
+            ));
         }
         let ciphertext = data[offset..offset + ciphertext_len].to_vec();
 
@@ -278,14 +294,12 @@ impl EncryptionService for DefaultEncryptionService {
     async fn decrypt(&self, encrypted: &EncryptedDocument) -> DocumentResult<Vec<u8>> {
         let history = self.key_history.lock().await;
 
-        let key = history
-            .get(&encrypted.key_id)
-            .ok_or_else(|| {
-                DocumentError::encryption_error(format!(
-                    "Key {} not found for decryption",
-                    encrypted.key_id
-                ))
-            })?;
+        let key = history.get(&encrypted.key_id).ok_or_else(|| {
+            DocumentError::encryption_error(format!(
+                "Key {} not found for decryption",
+                encrypted.key_id
+            ))
+        })?;
 
         // Reconstruct nonce
         if encrypted.nonce.len() != 12 {
@@ -346,4 +360,3 @@ impl EncryptionService for DefaultEncryptionService {
         Ok(())
     }
 }
-

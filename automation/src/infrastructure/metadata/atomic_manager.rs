@@ -90,12 +90,12 @@ impl AtomicTransactionManager {
         let current_version = tracker.get_version(project_id);
 
         if expected_version != current_version {
-            return Err(crate::infrastructure::metadata::error::MetadataError::transaction_failed(
-                format!(
+            return Err(
+                crate::infrastructure::metadata::error::MetadataError::transaction_failed(format!(
                     "Version mismatch for {}: expected {}, got {}",
                     project_id, expected_version, current_version
-                ),
-            ));
+                )),
+            );
         }
 
         drop(tracker);
@@ -151,12 +151,14 @@ impl AtomicTransactionManager {
         for (project_id, expected_version) in &tx.versions {
             let current_version = tracker.get_version(project_id);
             if *expected_version != current_version {
-                return Err(crate::infrastructure::metadata::error::MetadataError::transaction_failed(
-                    format!(
-                        "Version mismatch during commit for {}: expected {}, got {}",
-                        project_id, expected_version, current_version
+                return Err(
+                    crate::infrastructure::metadata::error::MetadataError::transaction_failed(
+                        format!(
+                            "Version mismatch during commit for {}: expected {}, got {}",
+                            project_id, expected_version, current_version
+                        ),
                     ),
-                ));
+                );
             }
         }
 
@@ -245,5 +247,3 @@ impl AtomicTransactionManager {
         Ok(tracker.get_version(project_id))
     }
 }
-
-

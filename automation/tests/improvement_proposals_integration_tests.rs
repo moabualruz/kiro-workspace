@@ -11,14 +11,14 @@
 //! **Feature: m3-learning-system, Improvement Proposals Integration Tests**
 //! **Validates: Requirements F3-2-1.1, F3-2-2.1, F3-2-3.1, F3-2-4.1, F3-2-5.1**
 
-use workspace_tools::learning::improvement_proposals::{
-    ApprovalDecision, ApprovalWorkflow, AuditEventType, AuditLogger,
-    DefaultApprovalWorkflow, DefaultAuditLogger, DefaultImprovementApplicator, DefaultPatternAnalyzer,
-    ImprovementApplicator, ImprovementProposal, PatternAnalyzer,
-    ProposalStatus, ResourceType, StatusManager, DefaultStatusManager,
-};
-use uuid::Uuid;
 use chrono::Utc;
+use uuid::Uuid;
+use workspace_tools::learning::improvement_proposals::{
+    ApprovalDecision, ApprovalWorkflow, AuditEventType, AuditLogger, DefaultApprovalWorkflow,
+    DefaultAuditLogger, DefaultImprovementApplicator, DefaultPatternAnalyzer, DefaultStatusManager,
+    ImprovementApplicator, ImprovementProposal, PatternAnalyzer, ProposalStatus, ResourceType,
+    StatusManager,
+};
 
 // ============================================================================
 // Integration Test 1: Complete Workflow from Pattern Analysis to Application
@@ -36,40 +36,55 @@ use chrono::Utc;
 fn integration_complete_workflow_pattern_to_application() {
     // Step 1: Analyze patterns
     let analyzer = DefaultPatternAnalyzer::new();
-    
+
     use workspace_tools::learning::pattern_analyzer::{Pattern, PatternType};
-    
-    let patterns = vec![
-        Pattern::new(
-            PatternType::Code,
-            "error-handling",
-            "Missing error handling in generated code",
-            0.85,
-            vec![
-                "project-1".to_string(),
-                "project-2".to_string(),
-                "project-3".to_string(),
-                "project-4".to_string(),
-                "project-5".to_string(),
-            ],
-            "try-catch blocks",
-        ),
-    ];
+
+    let patterns = vec![Pattern::new(
+        PatternType::Code,
+        "error-handling",
+        "Missing error handling in generated code",
+        0.85,
+        vec![
+            "project-1".to_string(),
+            "project-2".to_string(),
+            "project-3".to_string(),
+            "project-4".to_string(),
+            "project-5".to_string(),
+        ],
+        "try-catch blocks",
+    )];
 
     let proposals = analyzer.analyze_patterns(patterns).unwrap();
-    assert_eq!(proposals.len(), 1, "Should generate one proposal from pattern analysis");
-    
+    assert_eq!(
+        proposals.len(),
+        1,
+        "Should generate one proposal from pattern analysis"
+    );
+
     let proposal = &proposals[0];
-    assert!(proposal.is_complete(), "Generated proposal must be complete");
-    assert_eq!(proposal.status, ProposalStatus::Pending, "Proposal should start in Pending status");
+    assert!(
+        proposal.is_complete(),
+        "Generated proposal must be complete"
+    );
+    assert_eq!(
+        proposal.status,
+        ProposalStatus::Pending,
+        "Proposal should start in Pending status"
+    );
 
     // Step 2: Present proposal for approval
     let workflow = DefaultApprovalWorkflow::new();
     workflow.add_proposal(proposal.clone()).unwrap();
-    
+
     let presentation = workflow.present_for_approval(&proposal.id).unwrap();
-    assert!(!presentation.proposal.description.is_empty(), "Presentation should include description");
-    assert!(!presentation.proposal.rationale.is_empty(), "Presentation should include rationale");
+    assert!(
+        !presentation.proposal.description.is_empty(),
+        "Presentation should include description"
+    );
+    assert!(
+        !presentation.proposal.rationale.is_empty(),
+        "Presentation should include rationale"
+    );
 
     // Step 3: Record approval decision
     let approval_record = workflow.approve_proposal(&proposal.id, "admin-1").unwrap();
@@ -80,8 +95,10 @@ fn integration_complete_workflow_pattern_to_application() {
     // Step 4: Update proposal status
     let status_manager = DefaultStatusManager::new();
     status_manager.register_proposal(proposal).unwrap();
-    status_manager.transition_status(&proposal.id, ProposalStatus::Approved).unwrap();
-    
+    status_manager
+        .transition_status(&proposal.id, ProposalStatus::Approved)
+        .unwrap();
+
     let current_status = status_manager.get_status(&proposal.id).unwrap();
     assert_eq!(current_status, ProposalStatus::Approved);
 
@@ -93,22 +110,28 @@ fn integration_complete_workflow_pattern_to_application() {
     let result = applicator
         .apply_improvement(&proposal.id, &resource_with_ext, valid_changes)
         .unwrap();
-    
+
     assert!(result.success, "Improvement application should succeed");
-    
+
     // Update status to Applied
-    status_manager.transition_status(&proposal.id, ProposalStatus::Applied).unwrap();
+    status_manager
+        .transition_status(&proposal.id, ProposalStatus::Applied)
+        .unwrap();
     let final_status = status_manager.get_status(&proposal.id).unwrap();
     assert_eq!(final_status, ProposalStatus::Applied);
 
     // Step 6: Verify audit trail
     let logger = DefaultAuditLogger::new();
-    logger.log_approval(&proposal.id, "admin-1", Utc::now()).unwrap();
-    logger.log_application(&proposal.id, &proposal.affected_resource, Utc::now()).unwrap();
-    
+    logger
+        .log_approval(&proposal.id, "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_application(&proposal.id, &proposal.affected_resource, Utc::now())
+        .unwrap();
+
     let audit_trail = logger.get_audit_trail(&proposal.id).unwrap();
     assert_eq!(audit_trail.len(), 2, "Should have two audit entries");
-    
+
     for entry in &audit_trail {
         assert!(entry.immutable, "All audit entries must be immutable");
     }
@@ -124,7 +147,7 @@ fn integration_complete_workflow_pattern_to_application() {
 #[test]
 fn integration_pattern_extraction_interaction() {
     use workspace_tools::learning::pattern_analyzer::{Pattern, PatternType};
-    
+
     let analyzer = DefaultPatternAnalyzer::new();
 
     // Simulate patterns from Pattern Extraction component
@@ -173,15 +196,25 @@ fn integration_pattern_extraction_interaction() {
 
     // Analyze patterns
     let proposals = analyzer.analyze_patterns(extracted_patterns).unwrap();
-    
+
     // Should generate 2 proposals (filtering out low-confidence pattern)
-    assert_eq!(proposals.len(), 2, "Should generate proposals for high-confidence patterns only");
-    
+    assert_eq!(
+        proposals.len(),
+        2,
+        "Should generate proposals for high-confidence patterns only"
+    );
+
     // Verify all generated proposals are complete
     for proposal in &proposals {
         assert!(proposal.is_complete(), "All proposals must be complete");
-        assert!(proposal.pattern_confidence >= 0.8, "All proposals must have confidence >= 0.8");
-        assert!(proposal.pattern_frequency >= 3, "All proposals must have frequency >= 3");
+        assert!(
+            proposal.pattern_confidence >= 0.8,
+            "All proposals must have confidence >= 0.8"
+        );
+        assert!(
+            proposal.pattern_frequency >= 3,
+            "All proposals must have frequency >= 3"
+        );
     }
 }
 
@@ -226,23 +259,25 @@ fn integration_storage_component_interaction() {
             ResourceType::Template => format!("{}.ts", resource_path),
             ResourceType::Standard => format!("{}.md", resource_path),
         };
-        
+
         // Apply improvement
         let result = applicator
             .apply_improvement(proposal_id, &resource_with_ext, changes)
             .unwrap();
-        
+
         assert!(result.success, "Improvement should be applied successfully");
-        
+
         // Verify application
         let verified = applicator
             .verify_application(proposal_id, &resource_with_ext)
             .unwrap();
         assert!(verified, "Improvement should be verified as applied");
-        
+
         // Log application
-        logger.log_application(proposal_id, &resource_with_ext, Utc::now()).unwrap();
-        
+        logger
+            .log_application(proposal_id, &resource_with_ext, Utc::now())
+            .unwrap();
+
         // Verify audit trail
         let trail = logger.get_audit_trail(proposal_id).unwrap();
         assert_eq!(trail.len(), 1, "Should have one audit entry");
@@ -293,7 +328,7 @@ fn integration_concurrent_proposal_approvals() {
 
     // Spawn threads to approve proposals concurrently
     let mut handles = vec![];
-    
+
     for (i, proposal) in proposals.iter().enumerate() {
         let workflow_clone = Arc::clone(&workflow);
         let status_manager_clone = Arc::clone(&status_manager);
@@ -302,35 +337,32 @@ fn integration_concurrent_proposal_approvals() {
 
         let handle = thread::spawn(move || {
             let approver_id = format!("admin-{}", i);
-            
+
             // Approve proposal
             let record = workflow_clone
                 .approve_proposal(&proposal_id, &approver_id)
                 .unwrap();
-            
+
             assert_eq!(record.decision, ApprovalDecision::Approved);
-            
+
             // Update status
             status_manager_clone
                 .transition_status(&proposal_id, ProposalStatus::Approved)
                 .unwrap();
-            
+
             // Log approval
             logger_clone
                 .log_approval(&proposal_id, &approver_id, Utc::now())
                 .unwrap();
-            
+
             (proposal_id, approver_id)
         });
-        
+
         handles.push(handle);
     }
 
     // Wait for all threads to complete
-    let results: Vec<_> = handles
-        .into_iter()
-        .map(|h| h.join().unwrap())
-        .collect();
+    let results: Vec<_> = handles.into_iter().map(|h| h.join().unwrap()).collect();
 
     assert_eq!(results.len(), 5, "All approvals should complete");
 
@@ -338,7 +370,7 @@ fn integration_concurrent_proposal_approvals() {
     for (proposal_id, approver_id) in results {
         let status = status_manager.get_status(&proposal_id).unwrap();
         assert_eq!(status, ProposalStatus::Approved);
-        
+
         let trail = logger.get_audit_trail(&proposal_id).unwrap();
         assert_eq!(trail.len(), 1);
         assert_eq!(trail[0].actor_id, approver_id);
@@ -374,34 +406,42 @@ fn integration_audit_trail_consistency() {
     );
 
     let proposal_id = proposal.id.clone();
-    
+
     // Log proposal creation
-    logger.log_approval(&proposal_id, "system", Utc::now()).unwrap();
-    
+    logger
+        .log_approval(&proposal_id, "system", Utc::now())
+        .unwrap();
+
     // Approve proposal
     workflow.add_proposal(proposal.clone()).unwrap();
     let approval_record = workflow.approve_proposal(&proposal_id, "admin-1").unwrap();
-    logger.log_approval(&proposal_id, "admin-1", Utc::now()).unwrap();
-    
+    logger
+        .log_approval(&proposal_id, "admin-1", Utc::now())
+        .unwrap();
+
     // Update status
     status_manager.register_proposal(&proposal).unwrap();
-    status_manager.transition_status(&proposal_id, ProposalStatus::Approved).unwrap();
-    
+    status_manager
+        .transition_status(&proposal_id, ProposalStatus::Approved)
+        .unwrap();
+
     // Apply improvement
-    logger.log_application(&proposal_id, &proposal.affected_resource, Utc::now()).unwrap();
+    logger
+        .log_application(&proposal_id, &proposal.affected_resource, Utc::now())
+        .unwrap();
 
     // Retrieve complete audit trail
     let trail = logger.get_audit_trail(&proposal_id).unwrap();
-    
+
     // Verify trail consistency
     assert!(trail.len() >= 3, "Should have at least 3 audit entries");
-    
+
     // Verify all entries are immutable
     for entry in &trail {
         assert!(entry.immutable, "All entries must be immutable");
         assert_eq!(entry.proposal_id, proposal_id);
     }
-    
+
     // Verify entry types
     let event_types: Vec<_> = trail.iter().map(|e| &e.event_type).collect();
     assert!(
@@ -412,7 +452,7 @@ fn integration_audit_trail_consistency() {
         event_types.contains(&&AuditEventType::ImprovementApplied),
         "Should have application event"
     );
-    
+
     // Verify immutability is enforced
     let is_immutable = logger.verify_immutability().unwrap();
     assert!(is_immutable, "All audit logs must be immutable");
@@ -446,32 +486,39 @@ fn integration_rejection_workflow_audit_trail() {
     );
 
     let proposal_id = proposal.id.clone();
-    
+
     // Add proposal to workflow
     workflow.add_proposal(proposal.clone()).unwrap();
     status_manager.register_proposal(&proposal).unwrap();
-    
+
     // Reject proposal
     let rejection_reason = "Needs more evidence before applying";
     let rejection_record = workflow
         .reject_proposal(&proposal_id, "admin-2", rejection_reason)
         .unwrap();
-    
+
     assert_eq!(rejection_record.decision, ApprovalDecision::Rejected);
-    assert_eq!(rejection_record.rejection_reason, Some(rejection_reason.to_string()));
-    
+    assert_eq!(
+        rejection_record.rejection_reason,
+        Some(rejection_reason.to_string())
+    );
+
     // Update status
-    status_manager.transition_status(&proposal_id, ProposalStatus::Rejected).unwrap();
-    
+    status_manager
+        .transition_status(&proposal_id, ProposalStatus::Rejected)
+        .unwrap();
+
     // Log rejection
-    logger.log_rejection(&proposal_id, "admin-2", rejection_reason, Utc::now()).unwrap();
-    
+    logger
+        .log_rejection(&proposal_id, "admin-2", rejection_reason, Utc::now())
+        .unwrap();
+
     // Verify audit trail
     let trail = logger.get_audit_trail(&proposal_id).unwrap();
     assert_eq!(trail.len(), 1);
     assert_eq!(trail[0].event_type, AuditEventType::ProposalRejected);
     assert!(trail[0].immutable);
-    
+
     // Verify status
     let status = status_manager.get_status(&proposal_id).unwrap();
     assert_eq!(status, ProposalStatus::Rejected);
@@ -506,22 +553,28 @@ fn integration_validation_failure_handling() {
 
     let proposal_id = proposal.id.clone();
     status_manager.register_proposal(&proposal).unwrap();
-    status_manager.transition_status(&proposal_id, ProposalStatus::Approved).unwrap();
+    status_manager
+        .transition_status(&proposal_id, ProposalStatus::Approved)
+        .unwrap();
 
     // Try to apply invalid changes
     let invalid_changes = "export const handler = (req: Request => { return { status: 200 }; };";
     let result = applicator
         .apply_improvement(&proposal_id, &proposal.affected_resource, invalid_changes)
         .unwrap();
-    
+
     // Should fail validation
     assert!(!result.success, "Invalid changes should not be applied");
     assert!(result.error.is_some(), "Should have error message");
-    
+
     // Status should remain Approved (not changed to Failed)
     let status = status_manager.get_status(&proposal_id).unwrap();
-    assert_eq!(status, ProposalStatus::Approved, "Status should not change on validation failure");
-    
+    assert_eq!(
+        status,
+        ProposalStatus::Approved,
+        "Status should not change on validation failure"
+    );
+
     // Verify improvement was not applied
     let verified = applicator
         .verify_application(&proposal_id, &proposal.affected_resource)
@@ -593,35 +646,55 @@ fn integration_multiple_proposals_different_outcomes() {
             "approved_and_applied" => {
                 // Approve and apply
                 workflow.approve_proposal(prop_id, "admin-1").unwrap();
-                status_manager.transition_status(prop_id, ProposalStatus::Approved).unwrap();
+                status_manager
+                    .transition_status(prop_id, ProposalStatus::Approved)
+                    .unwrap();
                 logger.log_approval(prop_id, "admin-1", Utc::now()).unwrap();
-                
+
                 let resource_with_ext = format!("{}.rs", resource);
-                let result = applicator.apply_improvement(prop_id, &resource_with_ext, changes).unwrap();
+                let result = applicator
+                    .apply_improvement(prop_id, &resource_with_ext, changes)
+                    .unwrap();
                 assert!(result.success);
-                
-                status_manager.transition_status(prop_id, ProposalStatus::Applied).unwrap();
-                logger.log_application(prop_id, &resource_with_ext, Utc::now()).unwrap();
+
+                status_manager
+                    .transition_status(prop_id, ProposalStatus::Applied)
+                    .unwrap();
+                logger
+                    .log_application(prop_id, &resource_with_ext, Utc::now())
+                    .unwrap();
             }
             "rejected" => {
                 // Reject
-                workflow.reject_proposal(prop_id, "admin-2", "Not ready").unwrap();
-                status_manager.transition_status(prop_id, ProposalStatus::Rejected).unwrap();
-                logger.log_rejection(prop_id, "admin-2", "Not ready", Utc::now()).unwrap();
+                workflow
+                    .reject_proposal(prop_id, "admin-2", "Not ready")
+                    .unwrap();
+                status_manager
+                    .transition_status(prop_id, ProposalStatus::Rejected)
+                    .unwrap();
+                logger
+                    .log_rejection(prop_id, "admin-2", "Not ready", Utc::now())
+                    .unwrap();
             }
             "approved_but_failed" => {
                 // Approve but fail application
                 workflow.approve_proposal(prop_id, "admin-1").unwrap();
-                status_manager.transition_status(prop_id, ProposalStatus::Approved).unwrap();
+                status_manager
+                    .transition_status(prop_id, ProposalStatus::Approved)
+                    .unwrap();
                 logger.log_approval(prop_id, "admin-1", Utc::now()).unwrap();
-                
+
                 // Try to apply invalid Rust changes (unbalanced braces)
                 let invalid_changes = "fn handler() { println!(\"test\"); ";
                 let resource_with_ext = format!("{}.rs", resource);
-                let result = applicator.apply_improvement(prop_id, &resource_with_ext, invalid_changes).unwrap();
+                let result = applicator
+                    .apply_improvement(prop_id, &resource_with_ext, invalid_changes)
+                    .unwrap();
                 assert!(!result.success, "Invalid Rust code should fail validation");
-                
-                status_manager.transition_status(prop_id, ProposalStatus::Failed).unwrap();
+
+                status_manager
+                    .transition_status(prop_id, ProposalStatus::Failed)
+                    .unwrap();
             }
             _ => panic!("Unknown outcome"),
         }
@@ -643,13 +716,23 @@ fn integration_multiple_proposals_different_outcomes() {
 
     // Verify audit trails
     let trail1 = logger.get_audit_trail("prop-1").unwrap();
-    assert!(trail1.len() >= 2, "Applied proposal should have multiple audit entries");
-    
+    assert!(
+        trail1.len() >= 2,
+        "Applied proposal should have multiple audit entries"
+    );
+
     let trail2 = logger.get_audit_trail("prop-2").unwrap();
-    assert_eq!(trail2.len(), 1, "Rejected proposal should have one audit entry");
-    
+    assert_eq!(
+        trail2.len(),
+        1,
+        "Rejected proposal should have one audit entry"
+    );
+
     let trail3 = logger.get_audit_trail("prop-3").unwrap();
-    assert!(trail3.len() >= 1, "Failed proposal should have audit entries");
+    assert!(
+        trail3.len() >= 1,
+        "Failed proposal should have audit entries"
+    );
 }
 
 // ============================================================================
@@ -664,10 +747,18 @@ fn integration_audit_trail_filtering() {
     let logger = DefaultAuditLogger::new();
 
     // Create multiple audit entries
-    logger.log_approval("prop-1", "admin-1", Utc::now()).unwrap();
-    logger.log_rejection("prop-2", "admin-2", "Not ready", Utc::now()).unwrap();
-    logger.log_approval("prop-3", "admin-1", Utc::now()).unwrap();
-    logger.log_application("prop-4", "boilerplates/rust-axum", Utc::now()).unwrap();
+    logger
+        .log_approval("prop-1", "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_rejection("prop-2", "admin-2", "Not ready", Utc::now())
+        .unwrap();
+    logger
+        .log_approval("prop-3", "admin-1", Utc::now())
+        .unwrap();
+    logger
+        .log_application("prop-4", "boilerplates/rust-axum", Utc::now())
+        .unwrap();
 
     // Filter by event type
     let approvals = logger
@@ -681,18 +772,18 @@ fn integration_audit_trail_filtering() {
     assert_eq!(rejections.len(), 1, "Should have 1 rejection entry");
 
     // Filter by actor ID
-    let admin1_logs = logger
-        .get_all_audit_logs(None, Some("admin-1"))
-        .unwrap();
+    let admin1_logs = logger.get_all_audit_logs(None, Some("admin-1")).unwrap();
     assert_eq!(admin1_logs.len(), 2, "Should have 2 entries from admin-1");
 
-    let admin2_logs = logger
-        .get_all_audit_logs(None, Some("admin-2"))
-        .unwrap();
+    let admin2_logs = logger.get_all_audit_logs(None, Some("admin-2")).unwrap();
     assert_eq!(admin2_logs.len(), 1, "Should have 1 entry from admin-2");
 
     // Verify all entries are immutable
-    for entry in approvals.iter().chain(rejections.iter()).chain(admin1_logs.iter()) {
+    for entry in approvals
+        .iter()
+        .chain(rejections.iter())
+        .chain(admin1_logs.iter())
+    {
         assert!(entry.immutable, "All entries must be immutable");
     }
 }
@@ -730,21 +821,40 @@ fn integration_complete_workflow_status_history() {
     assert_eq!(initial_status, ProposalStatus::Pending);
 
     // Transition to Approved
-    status_manager.transition_status(&proposal_id, ProposalStatus::Approved).unwrap();
+    status_manager
+        .transition_status(&proposal_id, ProposalStatus::Approved)
+        .unwrap();
     let approved_status = status_manager.get_status(&proposal_id).unwrap();
     assert_eq!(approved_status, ProposalStatus::Approved);
 
     // Transition to Applied
-    status_manager.transition_status(&proposal_id, ProposalStatus::Applied).unwrap();
+    status_manager
+        .transition_status(&proposal_id, ProposalStatus::Applied)
+        .unwrap();
     let applied_status = status_manager.get_status(&proposal_id).unwrap();
     assert_eq!(applied_status, ProposalStatus::Applied);
 
     // Verify complete history
     let history = status_manager.get_status_history(&proposal_id).unwrap();
-    assert!(history.len() >= 3, "History should contain at least 3 entries");
+    assert!(
+        history.len() >= 3,
+        "History should contain at least 3 entries"
+    );
 
     // Verify history order
-    assert_eq!(history[0].to_status, ProposalStatus::Pending, "First status should be Pending");
-    assert_eq!(history[1].to_status, ProposalStatus::Approved, "Second status should be Approved");
-    assert_eq!(history[2].to_status, ProposalStatus::Applied, "Third status should be Applied");
+    assert_eq!(
+        history[0].to_status,
+        ProposalStatus::Pending,
+        "First status should be Pending"
+    );
+    assert_eq!(
+        history[1].to_status,
+        ProposalStatus::Approved,
+        "Second status should be Approved"
+    );
+    assert_eq!(
+        history[2].to_status,
+        ProposalStatus::Applied,
+        "Third status should be Applied"
+    );
 }

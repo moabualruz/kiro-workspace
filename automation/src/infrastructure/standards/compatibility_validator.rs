@@ -143,10 +143,7 @@ impl CompatibilityValidator {
     }
 
     /// Get detailed compatibility report
-    pub fn get_compatibility_report(
-        &self,
-        standard: &StandardDefinition,
-    ) -> CompatibilityReport {
+    pub fn get_compatibility_report(&self, standard: &StandardDefinition) -> CompatibilityReport {
         let mut issues = Vec::new();
 
         // Check version
@@ -207,7 +204,11 @@ impl CompatibilityValidator {
 
     fn validate_required_standards(&self, standard_id: &str) -> CompatibilityResult<()> {
         // Check if this standard is required
-        if self.rules.required_standards.contains(&standard_id.to_string()) {
+        if self
+            .rules
+            .required_standards
+            .contains(&standard_id.to_string())
+        {
             // This is a required standard, so it's compatible
             Ok(())
         } else {
@@ -301,7 +302,14 @@ impl CompatibilityReport {
     /// Get a formatted report as a string
     pub fn format_report(&self) -> String {
         let mut report = format!("Compatibility Report for: {}\n", self.standard_id);
-        report.push_str(&format!("Status: {}\n", if self.is_compatible { "Compatible" } else { "Incompatible" }));
+        report.push_str(&format!(
+            "Status: {}\n",
+            if self.is_compatible {
+                "Compatible"
+            } else {
+                "Incompatible"
+            }
+        ));
 
         if !self.issues.is_empty() {
             report.push_str("\nIssues:\n");
@@ -317,4 +325,3 @@ impl CompatibilityReport {
         report
     }
 }
-

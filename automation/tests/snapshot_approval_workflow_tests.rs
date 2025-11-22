@@ -216,12 +216,7 @@ fn test_get_by_action() {
         .expect("Failed to record approval 3");
 
     manager
-        .record_approval(
-            "snapshot4".to_string(),
-            ApprovalAction::Skipped,
-            None,
-            None,
-        )
+        .record_approval("snapshot4".to_string(), ApprovalAction::Skipped, None, None)
         .expect("Failed to record approval 4");
 
     // Get by action

@@ -27,41 +27,40 @@ impl LanguageSyntaxValidator for RustSyntaxValidator {
         let open_braces = code.matches('{').count();
         let close_braces = code.matches('}').count();
         if open_braces != close_braces {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced braces: {} open, {} close", open_braces, close_braces),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced braces: {} open, {} close",
+                open_braces, close_braces
+            )));
         }
 
         // Check for balanced parentheses
         let open_parens = code.matches('(').count();
         let close_parens = code.matches(')').count();
         if open_parens != close_parens {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced parentheses: {} open, {} close", open_parens, close_parens),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced parentheses: {} open, {} close",
+                open_parens, close_parens
+            )));
         }
 
         // Check for balanced brackets
         let open_brackets = code.matches('[').count();
         let close_brackets = code.matches(']').count();
         if open_brackets != close_brackets {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced brackets: {} open, {} close", open_brackets, close_brackets),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced brackets: {} open, {} close",
+                open_brackets, close_brackets
+            )));
         }
 
         // Check for unclosed strings
         let single_quotes = code.matches('\'').count();
         let double_quotes = code.matches('"').count();
         if single_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed single quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed single quote".to_string()));
         }
         if double_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed double quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
 
         Ok(())
@@ -86,27 +85,30 @@ impl LanguageSyntaxValidator for TypeScriptSyntaxValidator {
         let open_braces = code.matches('{').count();
         let close_braces = code.matches('}').count();
         if open_braces != close_braces {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced braces: {} open, {} close", open_braces, close_braces),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced braces: {} open, {} close",
+                open_braces, close_braces
+            )));
         }
 
         // Check for balanced parentheses
         let open_parens = code.matches('(').count();
         let close_parens = code.matches(')').count();
         if open_parens != close_parens {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced parentheses: {} open, {} close", open_parens, close_parens),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced parentheses: {} open, {} close",
+                open_parens, close_parens
+            )));
         }
 
         // Check for balanced brackets
         let open_brackets = code.matches('[').count();
         let close_brackets = code.matches(']').count();
         if open_brackets != close_brackets {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced brackets: {} open, {} close", open_brackets, close_brackets),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced brackets: {} open, {} close",
+                open_brackets, close_brackets
+            )));
         }
 
         // Check for unclosed strings
@@ -114,19 +116,13 @@ impl LanguageSyntaxValidator for TypeScriptSyntaxValidator {
         let double_quotes = code.matches('"').count();
         let backticks = code.matches('`').count();
         if single_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed single quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed single quote".to_string()));
         }
         if double_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed double quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
         if backticks % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed backtick".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed backtick".to_string()));
         }
 
         Ok(())
@@ -151,41 +147,40 @@ impl LanguageSyntaxValidator for PythonSyntaxValidator {
         let open_parens = code.matches('(').count();
         let close_parens = code.matches(')').count();
         if open_parens != close_parens {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced parentheses: {} open, {} close", open_parens, close_parens),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced parentheses: {} open, {} close",
+                open_parens, close_parens
+            )));
         }
 
         // Check for balanced brackets
         let open_brackets = code.matches('[').count();
         let close_brackets = code.matches(']').count();
         if open_brackets != close_brackets {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced brackets: {} open, {} close", open_brackets, close_brackets),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced brackets: {} open, {} close",
+                open_brackets, close_brackets
+            )));
         }
 
         // Check for balanced braces
         let open_braces = code.matches('{').count();
         let close_braces = code.matches('}').count();
         if open_braces != close_braces {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced braces: {} open, {} close", open_braces, close_braces),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced braces: {} open, {} close",
+                open_braces, close_braces
+            )));
         }
 
         // Check for unclosed strings
         let single_quotes = code.matches('\'').count();
         let double_quotes = code.matches('"').count();
         if single_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed single quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed single quote".to_string()));
         }
         if double_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed double quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
 
         Ok(())
@@ -210,41 +205,40 @@ impl LanguageSyntaxValidator for GoSyntaxValidator {
         let open_braces = code.matches('{').count();
         let close_braces = code.matches('}').count();
         if open_braces != close_braces {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced braces: {} open, {} close", open_braces, close_braces),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced braces: {} open, {} close",
+                open_braces, close_braces
+            )));
         }
 
         // Check for balanced parentheses
         let open_parens = code.matches('(').count();
         let close_parens = code.matches(')').count();
         if open_parens != close_parens {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced parentheses: {} open, {} close", open_parens, close_parens),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced parentheses: {} open, {} close",
+                open_parens, close_parens
+            )));
         }
 
         // Check for balanced brackets
         let open_brackets = code.matches('[').count();
         let close_brackets = code.matches(']').count();
         if open_brackets != close_brackets {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced brackets: {} open, {} close", open_brackets, close_brackets),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced brackets: {} open, {} close",
+                open_brackets, close_brackets
+            )));
         }
 
         // Check for unclosed strings
         let double_quotes = code.matches('"').count();
         let backticks = code.matches('`').count();
         if double_quotes % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed double quote".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
         if backticks % 2 != 0 {
-            return Err(LLMError::InvalidOutput(
-                "Unclosed backtick".to_string(),
-            ));
+            return Err(LLMError::InvalidOutput("Unclosed backtick".to_string()));
         }
 
         Ok(())
@@ -268,10 +262,22 @@ impl SyntaxValidator {
 
         validators.insert("Rust".to_string(), Box::new(RustSyntaxValidator));
         validators.insert("rust".to_string(), Box::new(RustSyntaxValidator));
-        validators.insert("TypeScript".to_string(), Box::new(TypeScriptSyntaxValidator));
-        validators.insert("typescript".to_string(), Box::new(TypeScriptSyntaxValidator));
-        validators.insert("JavaScript".to_string(), Box::new(TypeScriptSyntaxValidator));
-        validators.insert("javascript".to_string(), Box::new(TypeScriptSyntaxValidator));
+        validators.insert(
+            "TypeScript".to_string(),
+            Box::new(TypeScriptSyntaxValidator),
+        );
+        validators.insert(
+            "typescript".to_string(),
+            Box::new(TypeScriptSyntaxValidator),
+        );
+        validators.insert(
+            "JavaScript".to_string(),
+            Box::new(TypeScriptSyntaxValidator),
+        );
+        validators.insert(
+            "javascript".to_string(),
+            Box::new(TypeScriptSyntaxValidator),
+        );
         validators.insert("Python".to_string(), Box::new(PythonSyntaxValidator));
         validators.insert("python".to_string(), Box::new(PythonSyntaxValidator));
         validators.insert("Go".to_string(), Box::new(GoSyntaxValidator));
@@ -300,9 +306,10 @@ impl SyntaxValidator {
         let open_braces = code.matches('{').count();
         let close_braces = code.matches('}').count();
         if open_braces != close_braces {
-            return Err(LLMError::InvalidOutput(
-                format!("Unbalanced braces: {} open, {} close", open_braces, close_braces),
-            ));
+            return Err(LLMError::InvalidOutput(format!(
+                "Unbalanced braces: {} open, {} close",
+                open_braces, close_braces
+            )));
         }
 
         Ok(())
@@ -314,4 +321,3 @@ impl Default for SyntaxValidator {
         Self::new()
     }
 }
-

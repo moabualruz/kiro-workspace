@@ -1,8 +1,8 @@
-use workspace_tools::standards::exception_management::{
-    CreateExceptionRequest, DefaultExceptionRequestHandler, ExceptionDuration, ExceptionRequestHandler,
-    ExceptionScope, RequestStatus,
-};
 use workspace_tools::standards::enforcement_types::CodeLocation;
+use workspace_tools::standards::exception_management::{
+    CreateExceptionRequest, DefaultExceptionRequestHandler, ExceptionDuration,
+    ExceptionRequestHandler, ExceptionScope, RequestStatus,
+};
 
 fn create_valid_request() -> CreateExceptionRequest {
     CreateExceptionRequest {
@@ -36,7 +36,10 @@ fn test_valid_request_creation() {
     assert_eq!(exception_request.workspace_id, "ws-1");
     assert_eq!(exception_request.standard_id, "std-1");
     assert_eq!(exception_request.standard_name, "Standard 1");
-    assert_eq!(exception_request.rationale, "This is a valid rationale for the exception");
+    assert_eq!(
+        exception_request.rationale,
+        "This is a valid rationale for the exception"
+    );
     assert_eq!(exception_request.status, RequestStatus::Pending);
     assert!(!exception_request.id.is_empty());
 }
@@ -120,7 +123,10 @@ fn test_valid_request_with_time_limited_duration() {
     assert!(result.is_ok());
 
     let exception_request = result.unwrap();
-    assert_eq!(exception_request.duration, ExceptionDuration::TimeLimited { expires_at: future });
+    assert_eq!(
+        exception_request.duration,
+        ExceptionDuration::TimeLimited { expires_at: future }
+    );
 }
 
 /// Test valid request with project scope
@@ -134,7 +140,10 @@ fn test_valid_request_with_project_scope() {
     assert!(result.is_ok());
 
     let exception_request = result.unwrap();
-    assert_eq!(exception_request.scope, ExceptionScope::Project("project-1".to_string()));
+    assert_eq!(
+        exception_request.scope,
+        ExceptionScope::Project("project-1".to_string())
+    );
 }
 
 /// Test valid request with workspace scope

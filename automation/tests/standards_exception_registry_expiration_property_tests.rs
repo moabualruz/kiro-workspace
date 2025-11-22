@@ -1,8 +1,8 @@
+use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
     ApprovedExceptionRecord, ExceptionDuration, ExceptionRegistry, ExceptionScope, ExceptionStatus,
     InMemoryExceptionRegistry,
 };
-use workspace_tools::standards::enforcement_types::CodeLocation;
 
 fn create_test_exception(
     id: &str,
@@ -283,7 +283,9 @@ fn test_exception_expiration_does_not_affect_revoked() {
     assert!(registry.register_exception(&exception).is_ok());
 
     // Revoke the exception
-    assert!(registry.revoke_exception("exc-1", "No longer needed".to_string()).is_ok());
+    assert!(registry
+        .revoke_exception("exc-1", "No longer needed".to_string())
+        .is_ok());
 
     // Check expiration
     assert!(registry.check_expiration().is_ok());
@@ -361,4 +363,3 @@ fn test_exception_expiration_history() {
     // Last entry should be Expired
     assert_eq!(history[history.len() - 1].status, ExceptionStatus::Expired);
 }
-

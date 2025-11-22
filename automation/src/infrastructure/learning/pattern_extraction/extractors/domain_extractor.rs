@@ -3,10 +3,10 @@
 //! This module extracts domain patterns from entity definitions.
 //! It detects patterns like Entity Relationships, Value Objects, Aggregate Roots, and Inheritance Hierarchies.
 
-use crate::infrastructure::learning::pattern_extraction::traits::DomainPatternExtractor;
 use crate::infrastructure::learning::pattern_extraction::models::{
-    DomainPattern, DomainPatternType, EntityRelationship, RelationshipType, Cardinality,
+    Cardinality, DomainPattern, DomainPatternType, EntityRelationship, RelationshipType,
 };
+use crate::infrastructure::learning::pattern_extraction::traits::DomainPatternExtractor;
 use anyhow::Result;
 use async_trait::async_trait;
 use regex::Regex;
@@ -26,16 +26,17 @@ impl DefaultDomainPatternExtractor {
         let mut entities = Vec::new();
 
         // Pattern to match class/struct definitions
-        let entity_pattern = Regex::new(r"(?:class|struct|interface)\s+([A-Z][a-zA-Z0-9]*)\s*(?:\{|:|\()")
-            .unwrap_or_else(|_| Regex::new(r"(?:class|struct)\s+([A-Z][a-zA-Z0-9]*)").unwrap());
+        let entity_pattern =
+            Regex::new(r"(?:class|struct|interface)\s+([A-Z][a-zA-Z0-9]*)\s*(?:\{|:|\()")
+                .unwrap_or_else(|_| Regex::new(r"(?:class|struct)\s+([A-Z][a-zA-Z0-9]*)").unwrap());
 
         for cap in entity_pattern.captures_iter(code) {
             if let Some(name) = cap.get(1) {
                 let entity_name = name.as_str().to_string();
-                
+
                 // Extract the entity's properties/fields
                 let properties = self.extract_entity_properties(code, &entity_name);
-                
+
                 // Determine if it's a value object, aggregate root, or regular entity
                 let entity_type = self.classify_entity(&entity_name, &properties, code);
 
@@ -55,9 +56,11 @@ impl DefaultDomainPatternExtractor {
         let mut properties = Vec::new();
 
         // Find the entity definition block
-        let entity_start = match code.find(&format!("class {}", entity_name))
+        let entity_start = match code
+            .find(&format!("class {}", entity_name))
             .or_else(|| code.find(&format!("struct {}", entity_name)))
-            .or_else(|| code.find(&format!("interface {}", entity_name))) {
+            .or_else(|| code.find(&format!("interface {}", entity_name)))
+        {
             Some(pos) => pos,
             None => return properties,
         };
@@ -97,16 +100,24 @@ impl DefaultDomainPatternExtractor {
     /// Classify an entity as ValueObject, AggregateRoot, or regular Entity
     fn classify_entity(&self, _entity_name: &str, properties: &[String], code: &str) -> EntityType {
         // Value Objects are typically immutable and have no ID
-        let has_id = properties.iter().any(|p| p.contains("id") || p.contains("Id"));
-        
+        let has_id = properties
+            .iter()
+            .any(|p| p.contains("id") || p.contains("Id"));
+
         // Check if entity is marked as immutable or has value object indicators
-        let is_immutable = code.contains("immutable") || code.contains("readonly") || 
-                          code.contains("final class") || code.contains("data class");
-        
+        let is_immutable = code.contains("immutable")
+            || code.contains("readonly")
+            || code.contains("final class")
+            || code.contains("data class");
+
         // Check for aggregate root indicators (has ID and manages other entities)
         let manages_entities = properties.iter().any(|p| {
-            p.contains("items") || p.contains("children") || p.contains("members") ||
-            p.contains("entities") || p.contains("list") || p.contains("collection")
+            p.contains("items")
+                || p.contains("children")
+                || p.contains("members")
+                || p.contains("entities")
+                || p.contains("list")
+                || p.contains("collection")
         });
 
         if !has_id && is_immutable {
@@ -119,7 +130,11 @@ impl DefaultDomainPatternExtractor {
     }
 
     /// Detect relationships between entities
-    pub fn detect_entity_relationships(&self, code: &str, entities: &[EntityDefinition]) -> Vec<EntityRelationship> {
+    pub fn detect_entity_relationships(
+        &self,
+        code: &str,
+        entities: &[EntityDefinition],
+    ) -> Vec<EntityRelationship> {
         let mut relationships = Vec::new();
 
         for entity in entities {
@@ -129,7 +144,8 @@ impl DefaultDomainPatternExtractor {
                     if entity.name != other_entity.name {
                         // Check if property type matches another entity
                         if self.is_property_of_type(code, property, &other_entity.name) {
-                            let cardinality = self.detect_cardinality(code, property, &other_entity.name);
+                            let cardinality =
+                                self.detect_cardinality(code, property, &other_entity.name);
                             let relationship_type = self.detect_relationship_type(&cardinality);
 
                             relationships.push(EntityRelationship {
@@ -173,17 +189,17 @@ impl DefaultDomainPatternExtractor {
     /// Detect cardinality of a relationship
     fn detect_cardinality(&self, code: &str, property: &str, entity_type: &str) -> Cardinality {
         // Check for collection types (Vec, List, Array, Set)
-        let is_collection = code.contains(&format!("{}: Vec<{}>", property, entity_type)) ||
-                           code.contains(&format!("{}: List<{}>", property, entity_type)) ||
-                           code.contains(&format!("{}: {}[]", property, entity_type)) ||
-                           code.contains(&format!("{}: Set<{}>", property, entity_type)) ||
-                           code.contains(&format!("{}: Collection<{}>", property, entity_type));
+        let is_collection = code.contains(&format!("{}: Vec<{}>", property, entity_type))
+            || code.contains(&format!("{}: List<{}>", property, entity_type))
+            || code.contains(&format!("{}: {}[]", property, entity_type))
+            || code.contains(&format!("{}: Set<{}>", property, entity_type))
+            || code.contains(&format!("{}: Collection<{}>", property, entity_type));
 
         // Check for optional types (Option, ?, nullable)
-        let is_optional = code.contains(&format!("{}: Option<{}>", property, entity_type)) ||
-                         code.contains(&format!("{}: {}?", property, entity_type)) ||
-                         code.contains(&format!("{}: Optional<{}>", property, entity_type)) ||
-                         code.contains(&format!("{}: Nullable<{}>", property, entity_type));
+        let is_optional = code.contains(&format!("{}: Option<{}>", property, entity_type))
+            || code.contains(&format!("{}: {}?", property, entity_type))
+            || code.contains(&format!("{}: Optional<{}>", property, entity_type))
+            || code.contains(&format!("{}: Nullable<{}>", property, entity_type));
 
         match (is_collection, is_optional) {
             (true, true) => Cardinality::ZeroOrMany,
@@ -204,13 +220,13 @@ impl DefaultDomainPatternExtractor {
     /// Detect Entity Relationship pattern
     pub fn detect_entity_relationship_pattern(&self, code: &str) -> Option<DomainPattern> {
         let entities = self.identify_entity_definitions(code);
-        
+
         if entities.is_empty() {
             return None;
         }
 
         let relationships = self.detect_entity_relationships(code, &entities);
-        
+
         if relationships.is_empty() {
             return None;
         }
@@ -229,8 +245,9 @@ impl DefaultDomainPatternExtractor {
     /// Detect Value Object pattern
     pub fn detect_value_object_pattern(&self, code: &str) -> Option<DomainPattern> {
         let entities = self.identify_entity_definitions(code);
-        
-        let value_objects: Vec<String> = entities.iter()
+
+        let value_objects: Vec<String> = entities
+            .iter()
             .filter(|e| e.entity_type == EntityType::ValueObject)
             .map(|e| e.name.clone())
             .collect();
@@ -244,15 +261,17 @@ impl DefaultDomainPatternExtractor {
             pattern_type: DomainPatternType::ValueObject,
             entity_references: value_objects,
             relationships: Vec::new(),
-            description: "Value Object pattern detected. Immutable objects with no identity.".to_string(),
+            description: "Value Object pattern detected. Immutable objects with no identity."
+                .to_string(),
         })
     }
 
     /// Detect Aggregate Root pattern
     pub fn detect_aggregate_root_pattern(&self, code: &str) -> Option<DomainPattern> {
         let entities = self.identify_entity_definitions(code);
-        
-        let aggregate_roots: Vec<String> = entities.iter()
+
+        let aggregate_roots: Vec<String> = entities
+            .iter()
             .filter(|e| e.entity_type == EntityType::AggregateRoot)
             .map(|e| e.name.clone())
             .collect();
@@ -266,7 +285,8 @@ impl DefaultDomainPatternExtractor {
             pattern_type: DomainPatternType::AggregateRoot,
             entity_references: aggregate_roots,
             relationships: Vec::new(),
-            description: "Aggregate Root pattern detected. Entities that manage other entities.".to_string(),
+            description: "Aggregate Root pattern detected. Entities that manage other entities."
+                .to_string(),
         })
     }
 
@@ -287,7 +307,8 @@ impl DefaultDomainPatternExtractor {
             return None;
         }
 
-        let entity_refs: Vec<String> = hierarchies.iter()
+        let entity_refs: Vec<String> = hierarchies
+            .iter()
             .flat_map(|h| h.split(" -> ").map(|s| s.to_string()).collect::<Vec<_>>())
             .collect();
 
@@ -296,18 +317,49 @@ impl DefaultDomainPatternExtractor {
             pattern_type: DomainPatternType::InheritanceHierarchy,
             entity_references: entity_refs,
             relationships: Vec::new(),
-            description: format!("Inheritance Hierarchy pattern detected. {} inheritance relationships found.", hierarchies.len()),
+            description: format!(
+                "Inheritance Hierarchy pattern detected. {} inheritance relationships found.",
+                hierarchies.len()
+            ),
         })
     }
 
     /// Check if a string is a keyword
     fn is_keyword(&self, word: &str) -> bool {
-        matches!(word, 
-            "fn" | "function" | "def" | "class" | "struct" | "interface" | 
-            "public" | "private" | "protected" | "static" | "const" | "let" | "var" |
-            "return" | "if" | "else" | "for" | "while" | "match" | "case" |
-            "new" | "this" | "super" | "self" | "impl" | "trait" | "type" |
-            "async" | "await" | "try" | "catch" | "throw" | "finally"
+        matches!(
+            word,
+            "fn" | "function"
+                | "def"
+                | "class"
+                | "struct"
+                | "interface"
+                | "public"
+                | "private"
+                | "protected"
+                | "static"
+                | "const"
+                | "let"
+                | "var"
+                | "return"
+                | "if"
+                | "else"
+                | "for"
+                | "while"
+                | "match"
+                | "case"
+                | "new"
+                | "this"
+                | "super"
+                | "self"
+                | "impl"
+                | "trait"
+                | "type"
+                | "async"
+                | "await"
+                | "try"
+                | "catch"
+                | "throw"
+                | "finally"
         )
     }
 }
@@ -370,4 +422,3 @@ impl DomainPatternExtractor for DefaultDomainPatternExtractor {
         Vec::new()
     }
 }
-

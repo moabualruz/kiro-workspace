@@ -6,9 +6,7 @@
 //!
 //! **Feature: m2-ai-integration**
 
-use workspace_tools::llm_integration::{
-    LLMConfig, LLMIntegrationAPI, LLMPlatform, LLMContext,
-};
+use workspace_tools::llm_integration::{LLMConfig, LLMContext, LLMIntegrationAPI, LLMPlatform};
 
 // ============================================================================
 // Property 1: Optional LLM Refinement
@@ -33,7 +31,9 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_1
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn add(a: i32, b: i32) -> i32 { a + b }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -43,10 +43,16 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_1
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     // Property: When disabled, output equals input
-    assert_eq!(result.refined_code, code, "Disabled refinement should return original code");
+    assert_eq!(
+        result.refined_code, code,
+        "Disabled refinement should return original code"
+    );
     assert!(!result.used_llm, "Disabled refinement should not use LLM");
 }
 
@@ -61,7 +67,9 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_2
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "pub struct User { name: String, age: u32 }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -71,8 +79,11 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_2
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert_eq!(result.refined_code, code);
     assert!(!result.used_llm);
 }
@@ -88,7 +99,9 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_3
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "impl User { fn new(name: String) -> Self { Self { name, age: 0 } } }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -98,8 +111,11 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_3
         workspace_rules: vec!["follow_rust_idioms".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert_eq!(result.refined_code, code);
     assert!(!result.used_llm);
 }
@@ -115,7 +131,9 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_4
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn main() { println!(\"Hello, world!\"); }";
     let context = LLMContext {
         project_name: "hello-world".to_string(),
@@ -125,8 +143,11 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_4
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert_eq!(result.refined_code, code);
     assert!(!result.used_llm);
 }
@@ -142,7 +163,9 @@ async fn prop_optional_llm_refinement_disabled_returns_original_code_iteration_5
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = r#"
 #[derive(Debug, Clone)]
 pub struct Config {
@@ -158,12 +181,14 @@ pub struct Config {
         workspace_rules: vec!["use_derives".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert_eq!(result.refined_code, code);
     assert!(!result.used_llm);
 }
-
 
 // ============================================================================
 // Property 2: Local LLM Execution
@@ -188,7 +213,9 @@ async fn prop_local_llm_execution_no_external_calls_iteration_1() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn add(a: i32, b: i32) -> i32 { a + b }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -199,11 +226,20 @@ async fn prop_local_llm_execution_no_external_calls_iteration_1() {
     };
 
     // Mock client ensures local execution - no external calls
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     // Property: Result should be valid (either refined or fallback)
-    assert!(!result.refined_code.is_empty(), "Result should not be empty");
-    assert!(result.confidence >= 0.0 && result.confidence <= 1.0, "Confidence should be in valid range");
+    assert!(
+        !result.refined_code.is_empty(),
+        "Result should not be empty"
+    );
+    assert!(
+        result.confidence >= 0.0 && result.confidence <= 1.0,
+        "Confidence should be in valid range"
+    );
 }
 
 #[tokio::test]
@@ -217,7 +253,9 @@ async fn prop_local_llm_execution_no_external_calls_iteration_2() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "pub fn multiply(x: f64, y: f64) -> f64 { x * y }";
     let context = LLMContext {
         project_name: "math-lib".to_string(),
@@ -227,8 +265,11 @@ async fn prop_local_llm_execution_no_external_calls_iteration_2() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
@@ -244,7 +285,9 @@ async fn prop_local_llm_execution_no_external_calls_iteration_3() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "async fn fetch_data(url: &str) -> Result<String> { Ok(String::new()) }";
     let context = LLMContext {
         project_name: "async-lib".to_string(),
@@ -254,8 +297,11 @@ async fn prop_local_llm_execution_no_external_calls_iteration_3() {
         workspace_rules: vec!["use_tokio".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
@@ -271,7 +317,9 @@ async fn prop_local_llm_execution_no_external_calls_iteration_4() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = r#"
 #[test]
 fn test_addition() {
@@ -286,8 +334,11 @@ fn test_addition() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
@@ -303,7 +354,9 @@ async fn prop_local_llm_execution_no_external_calls_iteration_5() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "const MAX_SIZE: usize = 1024; const MIN_SIZE: usize = 1;";
     let context = LLMContext {
         project_name: "constants".to_string(),
@@ -313,12 +366,14 @@ async fn prop_local_llm_execution_no_external_calls_iteration_5() {
         workspace_rules: vec!["use_constants".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
-
 
 // ============================================================================
 // Property 3: Output Validation Against Requirements
@@ -344,7 +399,9 @@ async fn prop_output_validation_against_requirements_iteration_1() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn add(a: i32, b: i32) -> i32 { a + b }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -354,13 +411,19 @@ async fn prop_output_validation_against_requirements_iteration_1() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     // Property: Result must be valid code (either original or refined)
     assert!(!result.refined_code.is_empty(), "Result must not be empty");
     // If LLM was used, code should be refined
     if result.used_llm {
-        assert!(result.confidence >= 0.6, "Used LLM should have confidence >= threshold");
+        assert!(
+            result.confidence >= 0.6,
+            "Used LLM should have confidence >= threshold"
+        );
     }
 }
 
@@ -375,7 +438,9 @@ async fn prop_output_validation_against_requirements_iteration_2() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "pub struct Point { x: f64, y: f64 }";
     let context = LLMContext {
         project_name: "geometry".to_string(),
@@ -385,8 +450,11 @@ async fn prop_output_validation_against_requirements_iteration_2() {
         workspace_rules: vec!["use_derives".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if result.used_llm {
         assert!(result.confidence >= 0.6);
@@ -404,7 +472,9 @@ async fn prop_output_validation_against_requirements_iteration_3() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "impl Point { fn distance(&self, other: &Point) -> f64 { 0.0 } }";
     let context = LLMContext {
         project_name: "geometry".to_string(),
@@ -414,8 +484,11 @@ async fn prop_output_validation_against_requirements_iteration_3() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if result.used_llm {
         assert!(result.confidence >= 0.6);
@@ -433,7 +506,9 @@ async fn prop_output_validation_against_requirements_iteration_4() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn factorial(n: u32) -> u32 { if n <= 1 { 1 } else { n * factorial(n - 1) } }";
     let context = LLMContext {
         project_name: "math".to_string(),
@@ -443,8 +518,11 @@ async fn prop_output_validation_against_requirements_iteration_4() {
         workspace_rules: vec!["follow_rust_idioms".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if result.used_llm {
         assert!(result.confidence >= 0.6);
@@ -462,7 +540,9 @@ async fn prop_output_validation_against_requirements_iteration_5() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = r#"
 pub fn parse_config(content: &str) -> Result<Config, Error> {
     serde_json::from_str(content).map_err(|e| Error::ParseError(e.to_string()))
@@ -476,14 +556,16 @@ pub fn parse_config(content: &str) -> Result<Config, Error> {
         workspace_rules: vec!["use_result".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if result.used_llm {
         assert!(result.confidence >= 0.6);
     }
 }
-
 
 // ============================================================================
 // Property 4: Fallback on LLM Failure
@@ -509,7 +591,9 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_1() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn add(a: i32, b: i32) -> i32 { a + b }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -519,13 +603,19 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_1() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     // Property: Output is always valid code (either original or refined)
     assert!(!result.refined_code.is_empty(), "Output must not be empty");
     // If fallback occurred, output should be original code
     if !result.used_llm {
-        assert_eq!(result.refined_code, code, "Fallback should return original code");
+        assert_eq!(
+            result.refined_code, code,
+            "Fallback should return original code"
+        );
     }
 }
 
@@ -540,7 +630,9 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_2() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "pub fn greet(name: &str) -> String { format!(\"Hello, {}!\", name) }";
     let context = LLMContext {
         project_name: "greeting".to_string(),
@@ -550,8 +642,11 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_2() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if !result.used_llm {
         assert_eq!(result.refined_code, code);
@@ -569,7 +664,9 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_3() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = r#"
 #[derive(Debug, Clone, PartialEq)]
 pub struct User {
@@ -586,8 +683,11 @@ pub struct User {
         workspace_rules: vec!["use_derives".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if !result.used_llm {
         assert_eq!(result.refined_code, code);
@@ -605,7 +705,9 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_4() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "pub enum Result<T, E> { Ok(T), Err(E) }";
     let context = LLMContext {
         project_name: "result-type".to_string(),
@@ -615,8 +717,11 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_4() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if !result.used_llm {
         assert_eq!(result.refined_code, code);
@@ -634,7 +739,9 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_5() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn main() { let x = 42; println!(\"The answer is {}\", x); }";
     let context = LLMContext {
         project_name: "main-app".to_string(),
@@ -644,14 +751,16 @@ async fn prop_fallback_on_llm_failure_returns_valid_code_iteration_5() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     if !result.used_llm {
         assert_eq!(result.refined_code, code);
     }
 }
-
 
 // ============================================================================
 // Property 5: Progress Feedback During Processing
@@ -676,7 +785,9 @@ async fn prop_progress_feedback_during_processing_iteration_1() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "fn add(a: i32, b: i32) -> i32 { a + b }";
     let context = LLMContext {
         project_name: "test".to_string(),
@@ -687,11 +798,17 @@ async fn prop_progress_feedback_during_processing_iteration_1() {
     };
 
     // Property: Refinement completes and returns result
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     // Result indicates processing occurred
     assert!(!result.refined_code.is_empty(), "Result must not be empty");
-    assert!(result.confidence >= 0.0 && result.confidence <= 1.0, "Confidence must be valid");
+    assert!(
+        result.confidence >= 0.0 && result.confidence <= 1.0,
+        "Confidence must be valid"
+    );
 }
 
 #[tokio::test]
@@ -705,7 +822,9 @@ async fn prop_progress_feedback_during_processing_iteration_2() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "pub fn multiply(x: f64, y: f64) -> f64 { x * y }";
     let context = LLMContext {
         project_name: "math".to_string(),
@@ -715,8 +834,11 @@ async fn prop_progress_feedback_during_processing_iteration_2() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
@@ -732,7 +854,9 @@ async fn prop_progress_feedback_during_processing_iteration_3() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "async fn fetch_data(url: &str) -> Result<String> { Ok(String::new()) }";
     let context = LLMContext {
         project_name: "async-lib".to_string(),
@@ -742,8 +866,11 @@ async fn prop_progress_feedback_during_processing_iteration_3() {
         workspace_rules: vec!["use_tokio".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
@@ -759,7 +886,9 @@ async fn prop_progress_feedback_during_processing_iteration_4() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = r#"
 #[test]
 fn test_addition() {
@@ -774,8 +903,11 @@ fn test_addition() {
         workspace_rules: vec![],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }
@@ -791,7 +923,9 @@ async fn prop_progress_feedback_during_processing_iteration_5() {
         max_retries: 3,
     };
 
-    let api = LLMIntegrationAPI::new(config).await.expect("Failed to create API");
+    let api = LLMIntegrationAPI::new(config)
+        .await
+        .expect("Failed to create API");
     let code = "const MAX_SIZE: usize = 1024; const MIN_SIZE: usize = 1;";
     let context = LLMContext {
         project_name: "constants".to_string(),
@@ -801,8 +935,11 @@ async fn prop_progress_feedback_during_processing_iteration_5() {
         workspace_rules: vec!["use_constants".to_string()],
     };
 
-    let result = api.refine_code(code, &context).await.expect("Refinement failed");
-    
+    let result = api
+        .refine_code(code, &context)
+        .await
+        .expect("Refinement failed");
+
     assert!(!result.refined_code.is_empty());
     assert!(result.confidence >= 0.0 && result.confidence <= 1.0);
 }

@@ -210,4 +210,3 @@ pub trait PhaseHandler: Send + Sync {
         format!("Phase: {}", self.phase())
     }
 }
-

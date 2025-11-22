@@ -13,8 +13,8 @@ use std::path::Path;
 use std::time::Instant;
 use tempfile::TempDir;
 use workspace_tools::testing::{
-    Normalizer, FileSystemSnapshot, SnapshotCache, hash_file_streaming,
-    is_text_file_optimized, read_file_optimized,
+    hash_file_streaming, is_text_file_optimized, read_file_optimized, FileSystemSnapshot,
+    Normalizer, SnapshotCache,
 };
 
 /// Benchmark result containing timing information
@@ -48,7 +48,12 @@ impl BenchmarkResult {
     fn print(&self) {
         println!(
             "{}: {} iterations, avg: {:.3}ms, min: {:.3}ms, max: {:.3}ms, total: {:.3}ms",
-            self.name, self.iterations, self.avg_time_ms, self.min_time_ms, self.max_time_ms, self.total_time_ms
+            self.name,
+            self.iterations,
+            self.avg_time_ms,
+            self.min_time_ms,
+            self.max_time_ms,
+            self.total_time_ms
         );
     }
 }
@@ -78,7 +83,8 @@ fn bench_normalization_timestamps() {
 #[test]
 fn bench_normalization_uuids() {
     let normalizer = Normalizer::new();
-    let input = "ID: 550e8400-e29b-41d4-a716-446655440000, Parent: 550e8400-e29b-41d4-a716-446655440001";
+    let input =
+        "ID: 550e8400-e29b-41d4-a716-446655440000, Parent: 550e8400-e29b-41d4-a716-446655440001";
     let iterations = 1000;
     let mut times = Vec::new();
 
@@ -190,7 +196,7 @@ fn bench_file_hashing_small() {
 fn bench_file_hashing_medium() {
     let temp_dir = TempDir::new().expect("Failed to create temp dir");
     let file_path = temp_dir.path().join("medium_file.txt");
-    
+
     // Create a 1MB file
     let content = "x".repeat(1024 * 1024);
     fs::write(&file_path, &content).expect("Failed to write file");
@@ -216,7 +222,9 @@ fn bench_snapshot_cache_hit() {
     fs::write(&file_path, "Snapshot content").expect("Failed to write file");
 
     // Warm up cache
-    cache.get_or_load(&file_path).expect("Failed to load snapshot");
+    cache
+        .get_or_load(&file_path)
+        .expect("Failed to load snapshot");
 
     let iterations = 1000;
     let mut times = Vec::new();
@@ -244,7 +252,8 @@ fn bench_directory_snapshot_small() {
     fs::create_dir(root.join("src")).expect("Failed to create src dir");
     fs::write(root.join("src/main.rs"), "fn main() {}").expect("Failed to write main.rs");
     fs::write(root.join("README.md"), "# Project").expect("Failed to write README.md");
-    fs::write(root.join("Cargo.toml"), "[package]\nname = \"test\"").expect("Failed to write Cargo.toml");
+    fs::write(root.join("Cargo.toml"), "[package]\nname = \"test\"")
+        .expect("Failed to write Cargo.toml");
 
     let iterations = 100;
     let mut times = Vec::new();
@@ -268,12 +277,13 @@ fn bench_directory_snapshot_medium() {
     for i in 0..10 {
         let dir = root.join(format!("module_{}", i));
         fs::create_dir(&dir).expect("Failed to create module dir");
-        
+
         for j in 0..5 {
             fs::write(
                 dir.join(format!("file_{}.rs", j)),
-                format!("// File {}\nfn func_{}() {{}}", j, j)
-            ).expect("Failed to write file");
+                format!("// File {}\nfn func_{}() {{}}", j, j),
+            )
+            .expect("Failed to write file");
         }
     }
 

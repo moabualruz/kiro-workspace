@@ -9,7 +9,9 @@
 //! **Feature: pattern-extraction, Property 4: Code Style Pattern Extraction Completeness**
 //! **Validates: Requirements F3-1-4.1, F3-1-4.2**
 
-use workspace_tools::learning::pattern_extraction::traits::{CodeStylePatternExtractor, FormattingMetrics};
+use workspace_tools::learning::pattern_extraction::traits::{
+    CodeStylePatternExtractor, FormattingMetrics,
+};
 use workspace_tools::learning::pattern_extraction::{
     DefaultCodeStylePatternExtractor, StylePatternType,
 };

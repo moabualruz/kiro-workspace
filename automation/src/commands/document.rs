@@ -17,9 +17,9 @@ impl DocumentCommandHandler {
     }
 
     /// Handle document upload command
-    /// 
+    ///
     /// Uploads a document to a project
-    /// 
+    ///
     /// # Arguments
     /// * `project_id` - The project ID
     /// * `file_path` - Path to the document file
@@ -62,9 +62,7 @@ impl DocumentCommandHandler {
         // Validate file size (max 100MB)
         const MAX_SIZE: u64 = 100 * 1024 * 1024;
         if content.len() as u64 > MAX_SIZE {
-            return Err(anyhow!(
-                "File size exceeds maximum allowed size of 100MB"
-            ));
+            return Err(anyhow!("File size exceeds maximum allowed size of 100MB"));
         }
 
         // Validate file is not empty
@@ -88,17 +86,13 @@ impl DocumentCommandHandler {
     }
 
     /// Handle document list command
-    /// 
+    ///
     /// Lists all documents for a project
-    /// 
+    ///
     /// # Arguments
     /// * `project_id` - The project ID
     /// * `document_type` - Optional filter by document type
-    pub async fn list(
-        &self,
-        project_id: &str,
-        document_type: Option<String>,
-    ) -> Result<()> {
+    pub async fn list(&self, project_id: &str, document_type: Option<String>) -> Result<()> {
         println!("\n📋 Listing documents for project: {}\n", project_id);
 
         if let Some(dtype) = &document_type {
@@ -113,17 +107,13 @@ impl DocumentCommandHandler {
     }
 
     /// Handle document retrieve command
-    /// 
+    ///
     /// Retrieves a specific document
-    /// 
+    ///
     /// # Arguments
     /// * `document_id` - The document ID
     /// * `output_path` - Optional output file path
-    pub async fn retrieve(
-        &self,
-        document_id: &str,
-        output_path: Option<String>,
-    ) -> Result<()> {
+    pub async fn retrieve(&self, document_id: &str, output_path: Option<String>) -> Result<()> {
         println!("\n📥 Retrieving document: {}\n", document_id);
 
         if document_id.is_empty() {
@@ -141,17 +131,13 @@ impl DocumentCommandHandler {
     }
 
     /// Handle document update command
-    /// 
+    ///
     /// Updates an existing document
-    /// 
+    ///
     /// # Arguments
     /// * `document_id` - The document ID
     /// * `file_path` - Path to the new document file
-    pub async fn update(
-        &self,
-        document_id: &str,
-        file_path: &str,
-    ) -> Result<()> {
+    pub async fn update(&self, document_id: &str, file_path: &str) -> Result<()> {
         println!("\n🔄 Updating document: {}\n", document_id);
 
         if document_id.is_empty() {
@@ -180,17 +166,13 @@ impl DocumentCommandHandler {
     }
 
     /// Handle document delete command
-    /// 
+    ///
     /// Deletes a document
-    /// 
+    ///
     /// # Arguments
     /// * `document_id` - The document ID
     /// * `force` - Skip confirmation
-    pub async fn delete(
-        &self,
-        document_id: &str,
-        force: bool,
-    ) -> Result<()> {
+    pub async fn delete(&self, document_id: &str, force: bool) -> Result<()> {
         println!("\n🗑️  Deleting document: {}\n", document_id);
 
         if document_id.is_empty() {
@@ -210,9 +192,9 @@ impl DocumentCommandHandler {
     }
 
     /// Handle audit trail command
-    /// 
+    ///
     /// Retrieves audit trail for a project
-    /// 
+    ///
     /// # Arguments
     /// * `project_id` - The project ID
     /// * `start_date` - Optional start date filter

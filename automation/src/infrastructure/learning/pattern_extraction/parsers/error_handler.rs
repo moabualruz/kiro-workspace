@@ -123,11 +123,7 @@ impl ParsingErrorHandler {
     }
 
     /// Validate syntax with error context
-    pub fn validate_syntax(
-        &self,
-        code: &str,
-        language: &str,
-    ) -> Result<(), ParsingError> {
+    pub fn validate_syntax(&self, code: &str, language: &str) -> Result<(), ParsingError> {
         // Check for balanced braces/brackets/parentheses
         let mut brace_count: i32 = 0;
         let mut bracket_count: i32 = 0;
@@ -238,7 +234,15 @@ impl ParsingErrorHandler {
     /// Validate language is supported
     pub fn validate_language(&self, language: &str) -> Result<(), ParsingError> {
         let supported = vec![
-            "typescript", "javascript", "python", "rust", "go", "kotlin", "java", "php", "dart",
+            "typescript",
+            "javascript",
+            "python",
+            "rust",
+            "go",
+            "kotlin",
+            "java",
+            "php",
+            "dart",
         ];
 
         if !supported.contains(&language) {

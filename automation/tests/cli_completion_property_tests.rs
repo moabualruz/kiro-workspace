@@ -1,17 +1,16 @@
+use proptest::prelude::*;
+use proptest::strategy::Just;
+use std::sync::Arc;
 /// Property-Based Tests for Shell Completion Generator
 ///
 /// Tests the correctness properties of the shell completion system
 /// using property-based testing with proptest.
 ///
 /// **Feature: complete-cli-commands**
-
 use workspace_tools::cli::{
     CommandMetadata, CommandRegistry, CompletionGenerator, CompletionRequest, OptionMetadata,
     OptionValueType, Shell,
 };
-use proptest::prelude::*;
-use proptest::strategy::Just;
-use std::sync::Arc;
 
 // ============================================================================
 // Generators for Property-Based Testing
@@ -58,14 +57,16 @@ fn arb_option_metadata() -> impl Strategy<Value = OptionMetadata> {
             Just(OptionValueType::Path),
         ],
     )
-        .prop_map(|(short, long, description, required, value_type)| OptionMetadata {
-            short,
-            long,
-            description,
-            required,
-            value_type,
-            default_value: None,
-        })
+        .prop_map(
+            |(short, long, description, required, value_type)| OptionMetadata {
+                short,
+                long,
+                description,
+                required,
+                value_type,
+                default_value: None,
+            },
+        )
 }
 
 /// Generate a command metadata
