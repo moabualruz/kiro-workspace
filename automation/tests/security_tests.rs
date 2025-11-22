@@ -7,11 +7,12 @@
 //! - Permission enforcement
 
 use std::collections::HashMap;
-use workspace_tools::governance::{
+use workspace_tools::governance::security::{
     CsrfProtection, InputValidator, OutputEncoder, RateLimiter, RateLimitConfig,
     SecurityContext, SecurityEnforcer, SecurityConstraint, SecurityConstraintType,
     SecuritySeverity, ConstraintScope, ScopeTarget, SecurityEnforcement, 
     SecurityEnforcementLevel, SecurityEnforcementPoint, EncodingFormat,
+    SecurityEventType, OperationResult, CsrfConfig,
 };
 
 #[test]

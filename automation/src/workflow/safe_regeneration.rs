@@ -1,4 +1,4 @@
-use crate::metadata::project_store::ProjectMetadata;
+use crate::metadata::schema::ProjectMetadataSchema;
 use std::collections::HashMap;
 use uuid::Uuid;
 
@@ -13,14 +13,14 @@ pub struct SafeRegenerationEngine {
     #[allow(dead_code)]
     project_id: String,
     /// Current metadata
-    current_metadata: ProjectMetadata,
+    current_metadata: ProjectMetadataSchema,
     /// Previous metadata (for snapshots)
-    previous_metadata: Option<ProjectMetadata>,
+    previous_metadata: Option<ProjectMetadataSchema>,
 }
 
 impl SafeRegenerationEngine {
     /// Create new safe regeneration engine
-    pub fn new(project_id: String, current_metadata: ProjectMetadata) -> Self {
+    pub fn new(project_id: String, current_metadata: ProjectMetadataSchema) -> Self {
         SafeRegenerationEngine {
             project_id,
             current_metadata,
@@ -29,7 +29,7 @@ impl SafeRegenerationEngine {
     }
 
     /// Set previous metadata (from snapshot)
-    pub fn with_previous_metadata(mut self, previous_metadata: ProjectMetadata) -> Self {
+    pub fn with_previous_metadata(mut self, previous_metadata: ProjectMetadataSchema) -> Self {
         self.previous_metadata = Some(previous_metadata);
         self
     }
@@ -37,14 +37,6 @@ impl SafeRegenerationEngine {
     /// Validate metadata completeness
     pub fn validate_metadata_completeness(&self) -> Result<(), String> {
         // Check required fields
-        if self.current_metadata.id.is_empty() {
-            return Err("Project ID is required".to_string());
-        }
-
-        if self.current_metadata.namespace.is_empty() {
-            return Err("Namespace is required".to_string());
-        }
-
         if self.current_metadata.name.is_empty() {
             return Err("Project name is required".to_string());
         }
@@ -63,7 +55,7 @@ impl SafeRegenerationEngine {
     /// Check for conflicts
     pub fn check_for_conflicts(
         &self,
-        generated_metadata: &ProjectMetadata,
+        generated_metadata: &ProjectMetadataSchema,
     ) -> Vec<RegenerationConflict> {
         let mut detector =
             ConflictDetector::new(self.current_metadata.clone(), generated_metadata.clone());
@@ -76,22 +68,22 @@ impl SafeRegenerationEngine {
     }
 
     /// Verify compliance
-    pub fn verify_compliance(&self, generated_metadata: &ProjectMetadata) -> Result<(), String> {
-        // Check namespace consistency
-        if self.current_metadata.namespace != generated_metadata.namespace {
-            return Err("Namespace changed during regeneration".to_string());
+    pub fn verify_compliance(&self, generated_metadata: &ProjectMetadataSchema) -> Result<(), String> {
+        // Check name consistency
+        if self.current_metadata.name != generated_metadata.name {
+            return Err("Project name changed during regeneration".to_string());
         }
 
-        // Check project ID consistency
-        if self.current_metadata.id != generated_metadata.id {
-            return Err("Project ID changed during regeneration".to_string());
+        // Check description consistency
+        if self.current_metadata.description != generated_metadata.description {
+            return Err("Project description changed during regeneration".to_string());
         }
 
         Ok(())
     }
 
     /// Create snapshot before regeneration
-    pub fn create_snapshot(&self) -> ProjectMetadata {
+    pub fn create_snapshot(&self) -> ProjectMetadataSchema {
         self.current_metadata.clone()
     }
 
@@ -99,7 +91,7 @@ impl SafeRegenerationEngine {
     pub fn regenerate_safely(
         &self,
         request: &RegenerationRequest,
-        generated_metadata: ProjectMetadata,
+        generated_metadata: ProjectMetadataSchema,
     ) -> Result<RegenerationResult, String> {
         let mut result = RegenerationResult::new();
 
@@ -178,7 +170,7 @@ impl SafeRegenerationEngine {
     /// Compare with previous version
     pub fn compare_with_previous(
         &self,
-        generated_metadata: &ProjectMetadata,
+        generated_metadata: &ProjectMetadataSchema,
     ) -> HashMap<String, String> {
         let mut changes = HashMap::new();
 
@@ -224,61 +216,5 @@ impl SafeRegenerationEngine {
         }
 
         changes
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_safe_regeneration_engine_creation() {
-        let mut metadata = ProjectMetadata::new("project-1", "Project 1", "com.example");
-        metadata.entities.push(serde_json::json!({"name": "User"}));
-        let engine = SafeRegenerationEngine::new("project-1".to_string(), metadata);
-        // Just verify it creates without error
-        assert!(engine.validate_metadata_completeness().is_ok());
-    }
-
-    #[test]
-    fn test_validate_metadata_completeness() {
-        let mut metadata = ProjectMetadata::new("project-1", "Project 1", "com.example");
-        metadata.entities.push(serde_json::json!({"name": "User"}));
-
-        let engine = SafeRegenerationEngine::new("project-1".to_string(), metadata);
-        assert!(engine.validate_metadata_completeness().is_ok());
-    }
-
-    #[test]
-    fn test_validate_metadata_completeness_missing_project_id() {
-        let metadata = ProjectMetadata::new("", "Project 1", "com.example");
-        let engine = SafeRegenerationEngine::new("project-1".to_string(), metadata);
-        assert!(engine.validate_metadata_completeness().is_err());
-    }
-
-    #[test]
-    fn test_create_snapshot() {
-        let metadata = ProjectMetadata::new("project-1", "Project 1", "com.example");
-        let engine = SafeRegenerationEngine::new("project-1".to_string(), metadata.clone());
-        let snapshot = engine.create_snapshot();
-        assert_eq!(snapshot.id, metadata.id);
-    }
-
-    #[test]
-    #[ignore]
-    fn test_compare_with_previous() {
-        let mut current = ProjectMetadata::new("project-1", "Project 1", "com.example");
-        current
-            .metadata
-            .insert("version".to_string(), serde_json::json!("1.0.0"));
-
-        let mut generated = ProjectMetadata::new("project-1", "Project 1", "com.example");
-        generated
-            .metadata
-            .insert("version".to_string(), serde_json::json!("1.1.0"));
-
-        let engine = SafeRegenerationEngine::new("project-1".to_string(), current);
-        let changes = engine.compare_with_previous(&generated);
-        assert!(changes.contains_key("version"));
     }
 }

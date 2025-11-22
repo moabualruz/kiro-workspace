@@ -304,11 +304,11 @@ mod cli_e2e_error_handling_tests {
 
             // Simulate user input
             let input = if attempt == 1 {
-                "ab" // Invalid
+                "ab".to_string() // Invalid
             } else if attempt == 2 {
                 "a".repeat(51) // Invalid
             } else {
-                "my-project" // Valid
+                "my-project".to_string() // Valid
             };
 
             // Validate input
@@ -339,11 +339,12 @@ mod cli_e2e_error_handling_tests {
     fn test_system_allows_multiple_retry_attempts() {
         let max_retries = 3;
         let mut attempts = vec![];
+        let long_input = "a".repeat(51);
 
         for attempt in 1..=max_retries {
             let input = match attempt {
                 1 => "ab", // Too short
-                2 => "a".repeat(51).as_str(), // Too long
+                2 => long_input.as_str(), // Too long
                 3 => "my-project", // Valid
                 _ => "invalid",
             };
@@ -467,9 +468,10 @@ mod cli_e2e_error_handling_tests {
         assert!(corrected_input.len() >= min_length);
 
         // Test case 2: Multiple validation errors
+        let long_input = "a".repeat(51);
         let test_cases = vec![
             ("ab", "too short"),
-            ("a".repeat(51).as_str(), "too long"),
+            (long_input.as_str(), "too long"),
             ("my_project!", "invalid characters"),
         ];
 

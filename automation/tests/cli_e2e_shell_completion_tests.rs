@@ -307,7 +307,7 @@ mod cli_e2e_shell_completion_tests {
         if let Some(cmd) = registry.get("project create") {
             // Find options with allowed values
             for opt in &cmd.options {
-                if let Some(ref allowed) = opt.allowed_values {
+                if let workspace_tools::cli::registry::OptionValueType::Choice(ref allowed) = opt.value_type {
                     // Verify allowed values are present
                     assert!(!allowed.is_empty(), "Should have allowed values");
 

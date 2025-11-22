@@ -3,7 +3,7 @@ use std::path::{Path, PathBuf};
 use tempfile::TempDir;
 
 // Re-export snapshot testing utilities
-use automation::testing::{assert_snapshot, Normalizer};
+use workspace_tools::testing::{assert_snapshot, Normalizer};
 
 /// Helper to create a test workspace with sample files
 pub struct TestWorkspace {

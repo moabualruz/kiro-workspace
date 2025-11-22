@@ -69,10 +69,6 @@ pub use project_archival::{
 pub use project_archival_manager::ProjectArchivalManager;
 pub use project_lifecycle::{LifecycleValidator, ProjectLifecycle, ProjectState, StateTransition};
 pub use project_lifecycle_manager::ProjectLifecycleManager;
-pub use project_store::{
-    BoilerplateApplication, MetadataNormalizer, ProjectMetadata, ProjectMetadataStore,
-    TemplateApplication,
-};
 pub use recovery_procedures::{
     RecoveryExecution, RecoveryExecutionStatus, RecoveryProcedure, RecoveryProceduresManager,
     RecoveryStatistics, RecoveryStep, RecoveryStepType, RecoveryType as RecoveryProcedureType,
@@ -137,11 +133,11 @@ pub mod prelude {
         ExecutionStatistics, ExecutionStatus, FeatureReservation, FeatureReservationManager,
         FileMetadataStore, LifecycleValidator, MergeConflict, MergeConflictResolver,
         MergeConflictType, MergeResolutionStrategy, MetadataError, MetadataMigration,
-        MetadataNormalizer, MetadataResult, MetadataStore, MetadataSyncEngine, MetadataVersion,
+        MetadataResult, MetadataStore, MetadataSyncEngine, MetadataVersion,
         MigrationExecutionRecord, MigrationExecutor, MigrationScript, MigrationStatus,
         MigrationStep, OperationExecutionRecord, PreservationMetadata, ProjectArchivalManager,
-        ProjectLifecycle, ProjectLifecycleManager, ProjectMetadata, ProjectMetadataSchema,
-        ProjectMetadataStore, ProjectState, RecoveryExecution, RecoveryExecutionRecord,
+        ProjectLifecycle, ProjectLifecycleManager, ProjectMetadataSchema,
+        ProjectState, RecoveryExecution, RecoveryExecutionRecord,
         RecoveryExecutionStatus, RecoveryPoint, RecoveryProcedure, RecoveryProceduresManager,
         RecoveryStatus, RecoveryStep, RecoveryStepType, RecoveryTest, RecoveryTestConfig,
         RecoveryTestManager, RecoveryTestResult, RecoveryType, ReservationType, Resolution,

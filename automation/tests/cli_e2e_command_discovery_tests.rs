@@ -144,7 +144,7 @@ mod cli_e2e_command_discovery_tests {
         // Step 1: Request help for a specific command
         let help = integration
             .help_formatter()
-            .format_command_help("project create")
+            .generate_command_help("project create")
             .expect("Should generate help for project create");
         
         // Step 2: Verify help contains command name
@@ -183,7 +183,7 @@ mod cli_e2e_command_discovery_tests {
         // Step 1: Get help for a command with options
         let help = integration
             .help_formatter()
-            .format_command_help("project create")
+            .generate_command_help("project create")
             .expect("Should generate help");
         
         // Step 2: Verify options are present
@@ -219,7 +219,7 @@ mod cli_e2e_command_discovery_tests {
         // Step 1: Get help for a command
         let help = integration
             .help_formatter()
-            .format_command_help("project create")
+            .generate_command_help("project create")
             .expect("Should generate help");
         
         // Step 2: Verify examples are present
@@ -254,7 +254,7 @@ mod cli_e2e_command_discovery_tests {
         // Step 1: Get help for a command
         let help = integration
             .help_formatter()
-            .format_command_help("project create")
+            .generate_command_help("project create")
             .expect("Should generate help");
         
         // Step 2: Separate required and optional options
@@ -300,7 +300,7 @@ mod cli_e2e_command_discovery_tests {
             // Step 2: Get help for each command
             let help = integration
                 .help_formatter()
-                .format_command_help(cmd_name)
+                .generate_command_help(cmd_name)
                 .expect(&format!("Should generate help for {}", cmd_name));
             
             // Step 3: Verify all required sections are present
@@ -338,7 +338,7 @@ mod cli_e2e_command_discovery_tests {
         // Step 1: Get help for a command
         let help = integration
             .help_formatter()
-            .format_command_help("project create")
+            .generate_command_help("project create")
             .expect("Should generate help");
         
         // Step 2: Verify usage syntax is clear
@@ -381,7 +381,7 @@ mod cli_e2e_command_discovery_tests {
             // Step 3: Get help for each command
             let help = integration
                 .help_formatter()
-                .format_command_help(&cmd.name)
+                .generate_command_help(&cmd.name)
                 .expect(&format!("Should generate help for {}", cmd.name));
             
             // Step 4: Verify consistent structure
@@ -423,7 +423,7 @@ mod cli_e2e_command_discovery_tests {
         // Phase 3: User runs command with --help
         let help = integration
             .help_formatter()
-            .format_command_help("project create")
+            .generate_command_help("project create")
             .expect("Should generate help");
         
         // Phase 4: User gets clear help information
@@ -456,7 +456,7 @@ mod cli_e2e_command_discovery_tests {
         if let Some(cmd) = all_commands.first() {
             let help = integration
                 .help_formatter()
-                .format_command_help(&cmd.name)
+                .generate_command_help(&cmd.name)
                 .expect("Should generate help");
             
             // Even if no options, help should be complete

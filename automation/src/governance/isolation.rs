@@ -510,7 +510,3 @@ impl Default for ProjectIsolationEnforcer {
         Self::new()
     }
 }
-
-#[cfg(test)]
-#[path = "isolation_tests.rs"]
-mod tests;

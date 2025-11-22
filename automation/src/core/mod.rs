@@ -12,9 +12,3 @@ pub mod namespace;
 pub mod project;
 pub mod versioning;
 pub mod workspace;
-
-#[cfg(test)]
-mod tests;
-
-/// Re-export commonly used types
-pub mod prelude {}

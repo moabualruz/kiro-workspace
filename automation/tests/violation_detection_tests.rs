@@ -6,11 +6,13 @@
 //! - Guidance generation
 //! - Violation categorization and grouping
 
-use workspace_tools::governance::{
+use workspace_tools::governance::compliance::{
     CodeExample, ComplianceCategory, ComplianceCriterion, ComplianceRequirement,
     ComplianceSeverity, ComplianceContext, EnforcementLevel, EnforcementPoint,
-    EnforcementPolicy, RemediationGuide, RequirementScope, ScopeType, ViolationDetector,
-    ViolationDetectionResult,
+    EnforcementPolicy, RemediationGuide, RequirementScope, ScopeType,
+};
+use workspace_tools::governance::violation_detector::{
+    ViolationDetector, ViolationDetectionResult,
 };
 use chrono::Utc;
 use std::collections::HashMap;

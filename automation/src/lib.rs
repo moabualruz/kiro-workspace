@@ -71,7 +71,6 @@ pub mod boilerplate_management;
 pub mod prelude {
     
     pub use crate::generation::prelude::*;
-    pub use crate::governance::prelude::*;
     pub use crate::learning::prelude::*;
     pub use crate::metadata::prelude::*;
     pub use crate::telemetry::prelude::*;

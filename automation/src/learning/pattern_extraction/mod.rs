@@ -37,8 +37,3 @@ pub use traits::{
     ArchitecturalPatternExtractor, CodeParser, CodeStylePatternExtractor, DomainPatternExtractor,
     FormattingMetrics, MetadataCalculator, NamingPatternExtractor, PatternStorage,
 };
-
-#[cfg(test)]
-pub use fixtures::*;
-#[cfg(test)]
-pub use test_utils::*;

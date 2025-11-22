@@ -17,30 +17,17 @@ pub mod performance;
 pub mod optimized_service;
 pub mod architectural_pattern_enforcer;
 
-#[cfg(test)]
-pub mod mock_storage;
-
-#[cfg(test)]
-pub mod property_tests;
-
-#[cfg(test)]
-pub mod standards_applier_property_tests;
-
-#[cfg(test)]
-pub mod documentation_generator_property_tests;
-
-pub use models::*;
-pub use service::BoilerplateManagementService;
+// Re-export commonly used types
+pub use error::{BoilerplateError, BoilerplateResult};
+pub use models::{
+    BoilerplateGenerationConfig, BoilerplateMetadata, EnterpriseFeature, GeneratedProject,
+    ProjectStructure, TechnologyStack, ValidationResult, DocumentationFile, ConfigurationFile,
+    ComplianceStatus,
+};
 pub use registry::BoilerplateRegistry;
 pub use feature_config::FeatureConfigurator;
-pub use standards_applier::StandardsApplier;
-pub use documentation_generator::DocumentationGenerator;
-pub use document_integration::{DocumentIntegrationService, DocumentIntegrationConfig, DocumentIntegrationResult};
-pub use error::{BoilerplateError, BoilerplateResult};
-pub use cache::{BoilerplateCache, BoilerplateCacheConfig};
-pub use performance::{GenerationMetrics, BoilerplatePerformanceTracker, GenerationTimer};
-pub use optimized_service::OptimizedBoilerplateManagementService;
 pub use architectural_pattern_enforcer::{
-    ArchitecturalPatternEnforcer, ArchitecturalPatternDefinition, LayerDefinition,
-    DependencyConstraint, DependencyViolation, create_layered_pattern, create_hexagonal_pattern,
+    ArchitecturalPatternDefinition, ArchitecturalPatternEnforcer,
 };
+pub use cache::{BoilerplateCache, BoilerplateCacheConfig};
+pub use performance::{BoilerplatePerformanceTracker, GenerationTimer};

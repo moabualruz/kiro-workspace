@@ -1,0 +1,25 @@
+---
+source: src/build/report.rs
+assertion_line: 892
+expression: json_value
+---
+{
+  "build_duration_seconds": 87.0,
+  "dependencies": {
+    "direct": 0,
+    "duplicates": [],
+    "total": 0,
+    "transitive": 0
+  },
+  "errors": {
+    "compilation": 2,
+    "lint": 1,
+    "total": 3
+  },
+  "rust_version": "1.75.0",
+  "timestamp": "2024-11-18T10:30:00Z",
+  "warnings": {
+    "by_category": {},
+    "total": 0
+  }
+}

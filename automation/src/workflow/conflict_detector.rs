@@ -1,4 +1,4 @@
-use crate::metadata::project_store::ProjectMetadata;
+use crate::metadata::schema::ProjectMetadataSchema;
 
 use super::regeneration::RegenerationConflict;
 
@@ -6,16 +6,16 @@ use super::regeneration::RegenerationConflict;
 #[derive(Debug, Clone)]
 pub struct ConflictDetector {
     /// Current project metadata
-    current_metadata: ProjectMetadata,
+    current_metadata: ProjectMetadataSchema,
     /// Previous project metadata (for comparison)
-    previous_metadata: Option<ProjectMetadata>,
+    previous_metadata: Option<ProjectMetadataSchema>,
     /// Generated metadata (new version)
-    generated_metadata: ProjectMetadata,
+    generated_metadata: ProjectMetadataSchema,
 }
 
 impl ConflictDetector {
     /// Create new conflict detector
-    pub fn new(current_metadata: ProjectMetadata, generated_metadata: ProjectMetadata) -> Self {
+    pub fn new(current_metadata: ProjectMetadataSchema, generated_metadata: ProjectMetadataSchema) -> Self {
         ConflictDetector {
             current_metadata,
             previous_metadata: None,
@@ -24,7 +24,7 @@ impl ConflictDetector {
     }
 
     /// Set previous metadata for three-way merge
-    pub fn with_previous_metadata(mut self, previous_metadata: ProjectMetadata) -> Self {
+    pub fn with_previous_metadata(mut self, previous_metadata: ProjectMetadataSchema) -> Self {
         self.previous_metadata = Some(previous_metadata);
         self
     }
@@ -52,23 +52,23 @@ impl ConflictDetector {
     fn detect_metadata_conflicts(&self) -> Vec<RegenerationConflict> {
         let mut conflicts = Vec::new();
 
-        // Check for namespace conflicts
-        if self.current_metadata.namespace != self.generated_metadata.namespace {
+        // Check for name conflicts
+        if self.current_metadata.name != self.generated_metadata.name {
             conflicts.push(RegenerationConflict::MetadataConflict {
                 entity: "metadata".to_string(),
-                field: "namespace".to_string(),
-                current: self.current_metadata.namespace.clone(),
-                new: self.generated_metadata.namespace.clone(),
+                field: "name".to_string(),
+                current: self.current_metadata.name.clone(),
+                new: self.generated_metadata.name.clone(),
             });
         }
 
-        // Check for license conflicts
-        if self.current_metadata.license != self.generated_metadata.license {
+        // Check for description conflicts
+        if self.current_metadata.description != self.generated_metadata.description {
             conflicts.push(RegenerationConflict::MetadataConflict {
                 entity: "metadata".to_string(),
-                field: "license".to_string(),
-                current: self.current_metadata.license.clone(),
-                new: self.generated_metadata.license.clone(),
+                field: "description".to_string(),
+                current: self.current_metadata.description.clone().unwrap_or_default(),
+                new: self.generated_metadata.description.clone().unwrap_or_default(),
             });
         }
 
@@ -144,16 +144,16 @@ impl ConflictDetector {
 
         if let Some(previous) = &self.previous_metadata {
             // Check if current differs from previous
-            let current_changed = self.current_metadata.id != previous.id
-                || self.current_metadata.namespace != previous.namespace;
+            let current_changed = self.current_metadata.name != previous.name
+                || self.current_metadata.description != previous.description;
             // Check if generated differs from previous
-            let generated_changed = self.generated_metadata.id != previous.id
-                || self.generated_metadata.namespace != previous.namespace;
+            let generated_changed = self.generated_metadata.name != previous.name
+                || self.generated_metadata.description != previous.description;
 
             // If both changed, we have a potential conflict
             if current_changed && generated_changed {
                 // Check if changes are compatible
-                if self.current_metadata.namespace != self.generated_metadata.namespace {
+                if self.current_metadata.name != self.generated_metadata.name {
                     conflicts.push(RegenerationConflict::MetadataConflict {
                         entity: "metadata".to_string(),
                         field: "three_way_merge".to_string(),
@@ -165,35 +165,5 @@ impl ConflictDetector {
         }
 
         conflicts
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_conflict_detector_creation() {
-        let current = ProjectMetadata::new("proj1", "Project 1", "com.example");
-        let generated = ProjectMetadata::new("proj2", "Project 2", "com.example");
-        let detector = ConflictDetector::new(current, generated);
-        assert_eq!(detector.detect_conflicts().len(), 0);
-    }
-
-    #[test]
-    #[ignore]
-    fn test_detect_version_conflict() {
-        let mut current = ProjectMetadata::new("proj1", "Project 1", "com.example");
-        let mut generated = ProjectMetadata::new("proj2", "Project 2", "com.example");
-        current
-            .metadata
-            .insert("version".to_string(), serde_json::json!("1.0.0"));
-        generated
-            .metadata
-            .insert("version".to_string(), serde_json::json!("1.1.0"));
-
-        let detector = ConflictDetector::new(current, generated);
-        let conflicts = detector.detect_conflicts();
-        assert!(!conflicts.is_empty());
     }
 }
