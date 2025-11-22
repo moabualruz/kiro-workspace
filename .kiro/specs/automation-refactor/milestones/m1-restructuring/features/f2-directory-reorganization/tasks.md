@@ -13,6 +13,7 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
 - [x] `cargo build` succeeds
 - [ ] `cargo test --all` passes
 - [ ] No functionality lost
+- [ ] All compiler warnings fixed
 
 ## Tasks
 
@@ -101,6 +102,67 @@ Feature F2 tasks for reorganizing the project directory structure to follow Rust
   - Verify no functionality has been lost
   - Check that all imports are correct
   - Verify directory structure matches design
+  - _Requirements: F2-1, F2-2, F2-3_
+
+- [x] 12. Fix Test Compilation Errors - Learning System Integration Tests
+
+
+
+
+
+
+  - Fix missing imports in `tests/learning_system_integration_tests.rs`
+  - Resolve `ResourceMetadata` type not found errors
+  - Resolve `LoadedResource` type not found errors
+  - Resolve `LearningSystemConfig` type not found errors
+  - Remove unused imports (e.g., `workspace_tools::learning::prelude::*`)
+  - Verify all test types are properly imported from the crate
+  - _Requirements: F2-1, F2-2_
+
+
+
+
+
+- [ ] 13. Fix Test Compilation Errors - Validation Phase Tests
+
+  - Fix missing imports in `tests/validation_phase_test.rs`
+  - Resolve `ValidationPhaseIssue` type not found errors (use `ValidationPhaseResult` or correct type)
+  - Verify all validation phase types are properly imported
+  - Ensure test code matches the actual API
+  - _Requirements: F2-1, F2-2_
+
+
+- [x] 14. Fix Test Compilation Errors - AI Automation Interaction Tests
+
+
+
+
+  - Fix missing imports in `tests/ai_automation_interaction_integration_test.rs`
+  - Resolve any type not found errors
+  - Verify all AI automation types are properly imported
+  - _Requirements: F2-1, F2-2_
+
+
+
+- [x] 15. Fix Compiler Warnings
+
+
+
+
+  - Fix unused variable warning in `src/infrastructure/testing/fs_snapshot.rs:316`
+  - Prefix unused variables with underscore or remove if not needed
+  - Run `cargo clippy -- -D warnings` to ensure zero warnings
+  - _Requirements: F2-1_
+
+
+
+- [ ] 16. Final Test Verification
+
+  - Run `cargo test --all` to verify all tests pass
+  - Run `cargo build --release` to verify full compilation
+  - Run `cargo clippy -- -D warnings` to ensure zero warnings
+  - Run `cargo fmt --check` to verify code formatting
+  - Verify no functionality has been lost
   - _Requirements: F2-1, F2-2, F2-3_
 
 ## Validation Commands

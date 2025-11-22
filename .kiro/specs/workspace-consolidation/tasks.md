@@ -194,10 +194,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
 - [x] 8. Implement standard generalization
 
-
-
-
-
   - Convert specific requirements to general standards
   - Create standard documents
   - Map standards to canonical folders
@@ -239,8 +235,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
 - [x] 10. Implement file mapping and conflict resolution
 
-
-
   - Map files from extra folders to canonical destinations
   - Resolve conflicts using defined strategy
   - Create migration plan
@@ -248,12 +242,10 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 10.1 Implement file mapper
 
-
     - Map each file to canonical destination
     - Use content type and topic for mapping
     - Handle edge cases
     - _Requirements: 4.1_
-
 
   - [x] 10.2 Implement conflict resolver
 
@@ -261,7 +253,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Apply conflict resolution strategy
     - Document resolution decisions
     - _Requirements: 4.2_
-
 
   - [x] 10.3 Create migration plan
 
@@ -272,20 +263,15 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 10.4 Write property test for file mapping
 
-
     - **Property 9: File Mapping Correctness**
     - **Validates: Requirements 4.1**
-
 
   - [x] 10.5 Write property test for conflict resolution
 
     - **Property 10: Conflict Resolution Consistency**
     - **Validates: Requirements 4.2**
 
-
 - [x] 11. Implement content rewriting and link updating
-
-
 
   - Rewrite content for canonical folder consistency
   - Update all internal links
@@ -294,12 +280,10 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 11.1 Implement content rewriter
 
-
     - Rewrite content to fit canonical standards
     - Update terminology and formatting
     - Maintain semantic equivalence
     - _Requirements: 4.3_
-
 
   - [x] 11.2 Implement link updater
 
@@ -308,14 +292,12 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Verify all links are valid
     - _Requirements: 4.4_
 
-
   - [x] 11.3 Execute migration
 
     - Move files to canonical destinations
     - Apply content rewrites
     - Update all links
     - _Requirements: 4.3, 4.4_
-
 
   - [x] 11.4 Write property test for content rewriting
 
@@ -324,21 +306,16 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 11.5 Write property test for link updates
 
-
     - **Property 12: Link Update Completeness**
     - **Validates: Requirements 4.4**
 -
 
 - [x] 12. Implement folder cleanup
 
-
-
-
   - Delete all extra folders
   - Verify no orphaned references
   - Create cleanup report
   - _Requirements: 4.5_
-
 
   - [x] 12.1 Implement folder deleter
 
@@ -347,7 +324,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Handle deletion errors
     - _Requirements: 4.5_
 
-
   - [x] 12.2 Implement orphan detector
 
     - Scan workspace for references to deleted folders
@@ -355,14 +331,12 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Report findings
     - _Requirements: 4.5_
 
-
   - [x] 12.3 Execute cleanup
 
     - Delete all extra folders
     - Verify no orphaned references
     - Create cleanup report
     - _Requirements: 4.5_
-
 
   - [x] 12.4 Write property test for folder cleanup
 
@@ -373,18 +347,15 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
 - [x] 13. Checkpoint - Verify migration completeness
 
-
-
   - Ensure all tests pass, ask the user if questions arise.
 
 ---
 
 ## Phase 5: Steering Documentation Update
+
 -
 
 - [x] 14. Implement steering file analysis and update
-
-
 
   - Analyze steering files for outdated references
   - Update links to canonical locations
@@ -393,12 +364,10 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 14.1 Implement steering analyzer
 
-
     - Scan all `.kiro/steering/` files
     - Identify references to deleted folders
     - Find outdated structure references
     - _Requirements: 5.1_
-
 
   - [x] 14.2 Implement steering updater
 
@@ -407,7 +376,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Improve clarity and consistency
     - _Requirements: 5.2, 5.3_
 
-
   - [x] 14.3 Execute steering updates
 
     - Update all steering files
@@ -415,22 +383,17 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Create update report
     - _Requirements: 5.1, 5.2, 5.3_
 
-
   - [x] 14.4 Write property test for steering reference accuracy
 
     - **Property 14: Steering File Reference Accuracy**
     - **Validates: Requirements 5.1, 5.2, 5.3**
 
-
 - [x] 15. Create new steering documents for new standards
-
-
 
   - Create steering documents for new standards
   - Document overarching principles
   - Link to canonical locations
   - _Requirements: 5.5_
-
 
   - [x] 15.1 Identify new standards requiring steering
 
@@ -439,7 +402,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Determine steering document needs
     - _Requirements: 5.5_
 
-
   - [x] 15.2 Create new steering documents
 
     - Generate steering documents for new standards
@@ -447,15 +409,12 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Ensure consistency with existing steering
     - _Requirements: 5.5_
 
-
   - [x] 15.3 Write property test for new steering documents
 
     - **Property 15: New Steering Document Creation**
     - **Validates: Requirements 5.5**
 
 - [x] 16. Checkpoint - Verify steering updates
-
-
 
   - Ensure all tests pass, ask the user if questions arise.
 
@@ -465,9 +424,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
 - [x] 17. Implement comprehensive audit
 
-
-
-
   - Verify canonical folder organization
   - Check for contradictions
   - Validate link structure
@@ -475,12 +431,10 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 17.1 Implement structure validator
 
-
     - Verify canonical folder organization
     - Check file placement
     - Identify structural issues
     - _Requirements: 6.1_
-
 
   - [x] 17.2 Implement contradiction detector
 
@@ -488,8 +442,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Identify conflicting guidance
     - Flag for manual review
     - _Requirements: 6.2_
-
-
 
   - [x] 17.3 Implement coverage analyzer
 
@@ -510,31 +462,22 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - **Property 16: Canonical Folder Organization**
     - **Validates: Requirements 6.1, 8.1, 8.2, 8.3, 8.4**
 
-
   - [x] 17.6 Write property test for contradiction detection
 
     - **Property 17: Contradiction Detection**
     - **Validates: Requirements 6.2**
-
-
 
   - [x] 17.7 Write property test for standard representation
 
     - **Property 18: Standard Representation Completeness**
     - **Validates: Requirements 6.3**
 
-
-
-
   - [x] 17.8 Write property test for link validation
 
     - **Property 19: Link Validation Completeness**
     - **Validates: Requirements 6.4**
 
-
 - [x] 18. Generate comprehensive audit report
-
-
 
   - Document all audit findings
   - Create final report
@@ -543,12 +486,10 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
   - [x] 18.1 Implement audit report generator
 
-
     - Collect all audit findings
     - Organize by category
     - Generate comprehensive report
     - _Requirements: 6.5_
-
 
   - [x] 18.2 Create final audit report
 
@@ -558,7 +499,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Report consistency findings
     - _Requirements: 6.5_
 
-
   - [x] 18.3 Write property test for audit report completeness
 
     - **Property 20: Audit Report Completeness**
@@ -567,25 +507,18 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
 - [x] 19. Checkpoint - Verify audit completeness
 
-
-
-
   - Ensure all tests pass, ask the user if questions arise.
 
 ---
 
 ## Phase 7: Documentation and Final Validation
 
-
 - [x] 20. Create comprehensive migration documentation
-
-
 
   - Document extracted topics and requirements
   - List research findings
   - Create file mapping documentation
   - _Requirements: 7.1, 7.2, 7.3, 7.4_
-
 
   - [x] 20.1 Create extracted topics documentation
 
@@ -594,13 +527,11 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Create searchable index
     - _Requirements: 7.1_
 
-
   - [x] 20.2 Create research findings documentation
     - Document all research findings
     - Include sources and rationale
     - Create reference guide
     - _Requirements: 7.2_
-
 
   - [x] 20.3 Create file mapping documentation
     - Document all file migrations
@@ -608,13 +539,11 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Record consolidation decisions
     - _Requirements: 7.3_
 
-
   - [x] 20.4 Create deleted folders documentation
     - List all deleted folders
     - Document what was merged from each
     - Create consolidation summary
     - _Requirements: 7.4_
-
 
   - [x] 20.5 Write property test for migration documentation
 
@@ -623,15 +552,10 @@ This implementation plan breaks down the workspace consolidation into discrete, 
 
 - [x] 21. Create final audit report and validation
 
-
-
-
-
   - Confirm consistency and completeness
   - Document any remaining issues
   - Create final validation report
   - _Requirements: 7.5_
-
 
   - [x] 21.1 Create final audit report
 
@@ -640,7 +564,6 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Verify completeness
     - _Requirements: 7.5_
 
-
   - [x] 21.2 Document organizational needs
 
     - Identify new organizational needs
@@ -648,22 +571,17 @@ This implementation plan breaks down the workspace consolidation into discrete, 
     - Create recommendations
     - _Requirements: 8.5_
 
-
   - [x] 21.3 Write property test for final audit report
 
     - **Property 22: Final Audit Report Completeness**
     - **Validates: Requirements 7.5**
-
 
   - [x] 21.4 Write property test for organizational needs
 
     - **Property 23: Organizational Needs Documentation**
     - **Validates: Requirements 8.5**
 
-
 - [x] 22. Final Checkpoint - Verify all consolidation complete
-
-
 
   - Ensure all tests pass, ask the user if questions arise.
 

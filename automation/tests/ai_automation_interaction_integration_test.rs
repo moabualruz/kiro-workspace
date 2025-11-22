@@ -11,12 +11,14 @@ use serde_json::json;
 use std::fs;
 use tempfile::TempDir;
 use workspace_tools::workflow::{
-    context::WorkflowContext as ContextWorkflowContext, AIPayload, Authority, AutomationPayload,
-    ContextApplier, ContextLoader, ContextType, ContextValidator, DefaultContextApplier,
-    DefaultContextValidator, Disagreement, DisagreementApprovalRequest, DisagreementDetector,
-    DisagreementLogger, DisagreementResolver, DisagreementType, FileSystemContextLoader,
-    MessageConstraints, MessageMetadata, MessageRouter, MessageValidator, ProtocolMessage,
-    ProtocolMessageType, WorkflowPhase,
+    context::{ContextApplier, ContextLoader, ContextType, ContextValidator, WorkflowContext as ContextWorkflowContext},
+    context_applier::DefaultContextApplier,
+    context_validator::DefaultContextValidator,
+    context_loader::FileSystemContextLoader,
+    disagreement_resolution::{Authority, Disagreement, DisagreementApprovalRequest, DisagreementDetector,
+        DisagreementLogger, DisagreementResolver, DisagreementType},
+    message_protocol::{MessageConstraints, MessageValidator, ProtocolMessage, MessageType},
+    WorkflowPhase,
 };
 
 // ============================================================================
@@ -28,7 +30,7 @@ use workspace_tools::workflow::{
 fn test_ai_to_automation_message_protocol() {
     // Create AI analysis complete message
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -47,7 +49,7 @@ fn test_ai_to_automation_message_protocol() {
 
     // Validate message
     assert!(MessageValidator::validate(&message).is_ok());
-    assert_eq!(message.message_type, ProtocolMessageType::AnalysisComplete);
+    assert_eq!(message.message_type, MessageType::AnalysisComplete);
     assert_eq!(message.phase, WorkflowPhase::Analysis);
     assert_eq!(message.metadata.sender, "AI");
     assert_eq!(message.metadata.receiver, "Automation");
@@ -68,7 +70,7 @@ fn test_ai_to_automation_message_protocol() {
 fn test_automation_to_ai_message_protocol() {
     // Create Automation request analysis message
     let mut message = ProtocolMessage::from_automation(
-        ProtocolMessageType::RequestAnalysis,
+        MessageType::RequestAnalysis,
         WorkflowPhase::Analysis,
         "Automation".to_string(),
         "AI".to_string(),
@@ -94,7 +96,7 @@ fn test_automation_to_ai_message_protocol() {
 
     // Validate message
     assert!(MessageValidator::validate(&message).is_ok());
-    assert_eq!(message.message_type, ProtocolMessageType::RequestAnalysis);
+    assert_eq!(message.message_type, MessageType::RequestAnalysis);
     assert_eq!(message.phase, WorkflowPhase::Analysis);
 
     // Verify payload
@@ -115,7 +117,7 @@ fn test_automation_to_ai_message_protocol() {
 fn test_message_serialization_deserialization() {
     // Create original message
     let mut original = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -150,7 +152,7 @@ fn test_message_serialization_deserialization() {
 #[test]
 fn test_message_validation_invalid_confidence() {
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -173,7 +175,7 @@ fn test_message_validation_invalid_confidence() {
 #[test]
 fn test_message_validation_missing_payload() {
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -197,7 +199,7 @@ fn test_message_validation_missing_payload() {
 fn test_phase_handoff_analysis_to_clarification() {
     // AI completes analysis
     let mut analysis_message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -215,7 +217,7 @@ fn test_phase_handoff_analysis_to_clarification() {
     // Automation receives analysis and requests clarification
     let correlation_id = analysis_message.metadata.correlation_id.clone();
     let mut clarification_message = ProtocolMessage::from_automation(
-        ProtocolMessageType::RequestClarification,
+        MessageType::RequestClarification,
         WorkflowPhase::Clarification,
         "Automation".to_string(),
         "AI".to_string(),
@@ -255,7 +257,7 @@ fn test_phase_handoff_analysis_to_clarification() {
 fn test_phase_handoff_clarification_to_refinement() {
     // Automation sends clarification answers
     let mut clarification_message = ProtocolMessage::from_automation(
-        ProtocolMessageType::RequestClarification,
+        MessageType::RequestClarification,
         WorkflowPhase::Clarification,
         "Automation".to_string(),
         "AI".to_string(),
@@ -276,7 +278,7 @@ fn test_phase_handoff_clarification_to_refinement() {
 
     // AI refines understanding based on answers
     let mut refinement_message = ProtocolMessage::from_ai(
-        ProtocolMessageType::RefinementComplete,
+        MessageType::RefinementComplete,
         WorkflowPhase::Refinement,
         "AI".to_string(),
         "Automation".to_string(),
@@ -308,7 +310,7 @@ fn test_phase_handoff_clarification_to_refinement() {
 fn test_phase_handoff_refinement_to_generation() {
     // AI completes refinement
     let mut refinement_message = ProtocolMessage::from_ai(
-        ProtocolMessageType::RefinementComplete,
+        MessageType::RefinementComplete,
         WorkflowPhase::Refinement,
         "AI".to_string(),
         "Automation".to_string(),
@@ -323,7 +325,7 @@ fn test_phase_handoff_refinement_to_generation() {
 
     // Automation generates code
     let mut generation_message = ProtocolMessage::from_automation(
-        ProtocolMessageType::RequestValidation,
+        MessageType::RequestValidation,
         WorkflowPhase::Generation,
         "Automation".to_string(),
         "AI".to_string(),
@@ -351,7 +353,7 @@ fn test_phase_handoff_refinement_to_generation() {
 fn test_phase_handoff_generation_to_validation() {
     // Automation generates code
     let mut generation_message = ProtocolMessage::from_automation(
-        ProtocolMessageType::RequestValidation,
+        MessageType::RequestValidation,
         WorkflowPhase::Generation,
         "Automation".to_string(),
         "AI".to_string(),
@@ -365,7 +367,7 @@ fn test_phase_handoff_generation_to_validation() {
 
     // AI validates generated code
     let mut validation_message = ProtocolMessage::from_ai(
-        ProtocolMessageType::ValidationResult,
+        MessageType::ValidationResult,
         WorkflowPhase::Validation,
         "AI".to_string(),
         "Automation".to_string(),
@@ -392,7 +394,7 @@ fn test_phase_handoff_generation_to_validation() {
 #[test]
 fn test_disagreement_detection_in_protocol() {
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -688,7 +690,7 @@ fn test_context_application_to_workflow_state() {
 fn test_complete_ai_automation_workflow() {
     // Phase 1: Analysis
     let mut analysis_msg = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -705,7 +707,7 @@ fn test_complete_ai_automation_workflow() {
 
     // Phase 2: Refinement
     let mut refinement_msg = ProtocolMessage::from_ai(
-        ProtocolMessageType::RefinementComplete,
+        MessageType::RefinementComplete,
         WorkflowPhase::Refinement,
         "AI".to_string(),
         "Automation".to_string(),
@@ -722,7 +724,7 @@ fn test_complete_ai_automation_workflow() {
 
     // Phase 3: Generation
     let mut generation_msg = ProtocolMessage::from_automation(
-        ProtocolMessageType::RequestValidation,
+        MessageType::RequestValidation,
         WorkflowPhase::Generation,
         "Automation".to_string(),
         "AI".to_string(),
@@ -738,7 +740,7 @@ fn test_complete_ai_automation_workflow() {
 
     // Phase 4: Validation
     let mut validation_msg = ProtocolMessage::from_ai(
-        ProtocolMessageType::ValidationResult,
+        MessageType::ValidationResult,
         WorkflowPhase::Validation,
         "AI".to_string(),
         "Automation".to_string(),
@@ -771,7 +773,7 @@ fn test_complete_ai_automation_workflow() {
 fn test_workflow_with_disagreement_detection_and_resolution() {
     // Create analysis message with recommendation that violates workspace rules
     let mut analysis_msg = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),

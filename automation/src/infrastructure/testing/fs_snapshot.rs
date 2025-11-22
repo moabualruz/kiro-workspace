@@ -313,7 +313,7 @@ impl FileSystemSnapshot {
         for entry in entries {
             match entry {
                 SnapshotEntry::Directory { path, children } => {
-                    let indent = "  ".repeat(depth);
+                    let _indent = "  ".repeat(depth);
                     output.push_str(&format!("📁 {}/\n", path.display()));
                     self.write_entries(children, output, depth + 1);
                 }

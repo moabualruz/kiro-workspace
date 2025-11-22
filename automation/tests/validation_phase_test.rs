@@ -9,10 +9,9 @@
 use workspace_tools::workflow::{
     Location, PhaseHandler, Severity, ValidationCategory, WorkflowPhase,
 };
-use workspace_tools::workflow::validation_phase::ValidationMetrics;
-use workspace_tools::workflow::validation_phase::ValidationPhaseHandler;
-use workspace_tools::workflow::validation_phase::ValidationPhaseResult;
-use workspace_tools::generation::standards_validation_metrics::ValidationMetrics as GenValidationMetrics;
+use workspace_tools::workflow::validation_phase::{
+    ValidationMetrics, ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue,
+};
 
 #[test]
 fn test_validation_phase_handler_creation() {
@@ -49,7 +48,7 @@ fn test_validation_issue_with_error() {
     let code = "fn main() { password = \"secret123\"; }".to_string();
     let mut result = ValidationPhaseResult::new(code);
 
-    let error = ValidationPhaseIssue::new(
+    let error = ValidationIssue::new(
         ValidationCategory::Security,
         Severity::Error,
         "Hardcoded secret detected".to_string(),
@@ -71,7 +70,7 @@ fn test_validation_issue_with_warning() {
     let code = "fn main() { println!(\"Hello\"); }".to_string();
     let mut result = ValidationPhaseResult::new(code);
 
-    let warning = ValidationPhaseIssue::new(
+    let warning = ValidationIssue::new(
         ValidationCategory::Quality,
         Severity::Warning,
         "Missing documentation".to_string(),
@@ -108,7 +107,7 @@ fn test_validation_result_summary() {
     let code = "fn main() {}".to_string();
     let mut result = ValidationPhaseResult::new(code);
 
-    let error = ValidationPhaseIssue::new(
+    let error = ValidationIssue::new(
         ValidationCategory::Syntax,
         Severity::Error,
         "Syntax error".to_string(),
@@ -117,7 +116,7 @@ fn test_validation_result_summary() {
     );
     result = result.add_error(error);
 
-    let warning = ValidationPhaseIssue::new(
+    let warning = ValidationIssue::new(
         ValidationCategory::Quality,
         Severity::Warning,
         "Quality warning".to_string(),
@@ -136,7 +135,7 @@ fn test_validation_with_multiple_errors() {
     let code = "fn main() { password = \"secret\"; api_key = \"key123\"; }".to_string();
     let mut result = ValidationPhaseResult::new(code);
 
-    let error1 = ValidationPhaseIssue::new(
+    let error1 = ValidationIssue::new(
         ValidationCategory::Security,
         Severity::Error,
         "Hardcoded password".to_string(),
@@ -145,7 +144,7 @@ fn test_validation_with_multiple_errors() {
     );
     result = result.add_error(error1);
 
-    let error2 = ValidationPhaseIssue::new(
+    let error2 = ValidationIssue::new(
         ValidationCategory::Security,
         Severity::Error,
         "Hardcoded API key".to_string(),
@@ -172,7 +171,7 @@ fn test_validation_approval_requirement() {
     let code = "fn main() {}".to_string();
     let mut result = ValidationPhaseResult::new(code);
 
-    let error = ValidationPhaseIssue::new(
+    let error = ValidationIssue::new(
         ValidationCategory::Security,
         Severity::Error,
         "Security violation".to_string(),
@@ -219,7 +218,7 @@ fn test_validation_phase_handler_with_rules() {
 
 #[test]
 fn test_validation_issue_with_context() {
-    let issue = ValidationPhaseIssue::new(
+    let issue = ValidationIssue::new(
         ValidationCategory::Syntax,
         Severity::Error,
         "Missing semicolon".to_string(),
@@ -250,6 +249,26 @@ fn test_validation_result_serialization() {
 }
 
 #[test]
+fn test_validation_issue_serialization() {
+    let issue = ValidationIssue::new(
+        ValidationCategory::Security,
+        Severity::Error,
+        "Security issue".to_string(),
+        Location::new("test.rs".to_string()),
+        "security_rule".to_string(),
+    );
+
+    let json = serde_json::to_string(&issue).expect("Failed to serialize");
+    assert!(json.contains("Security"));
+    assert!(json.contains("Error"));
+
+    let deserialized: ValidationIssue =
+        serde_json::from_str(&json).expect("Failed to deserialize");
+    assert_eq!(deserialized.category, ValidationCategory::Security);
+    assert_eq!(deserialized.severity, Severity::Error);
+}
+
+#[test]
 fn test_validation_metrics_serialization() {
     let mut metrics = ValidationMetrics::new();
     metrics.total_lines = 100;
@@ -266,31 +285,11 @@ fn test_validation_metrics_serialization() {
 }
 
 #[test]
-fn test_validation_issue_serialization() {
-    let issue = ValidationPhaseIssue::new(
-        ValidationCategory::Security,
-        Severity::Error,
-        "Security issue".to_string(),
-        Location::new("test.rs".to_string()),
-        "security_rule".to_string(),
-    );
-
-    let json = serde_json::to_string(&issue).expect("Failed to serialize");
-    assert!(json.contains("Security"));
-    assert!(json.contains("Error"));
-
-    let deserialized: ValidationPhaseIssue =
-        serde_json::from_str(&json).expect("Failed to deserialize");
-    assert_eq!(deserialized.category, ValidationCategory::Security);
-    assert_eq!(deserialized.severity, Severity::Error);
-}
-
-#[test]
 fn test_validation_phase_result_with_suggestions() {
     let code = "fn main() { unwrap() }".to_string();
     let mut result = ValidationPhaseResult::new(code);
 
-    let error = ValidationPhaseIssue::new(
+    let error = ValidationIssue::new(
         ValidationCategory::Quality,
         Severity::Warning,
         "Avoid using unwrap()".to_string(),
@@ -322,7 +321,7 @@ fn test_validation_categories() {
     ];
 
     for category in categories {
-        let issue = ValidationPhaseIssue::new(
+        let issue = ValidationIssue::new(
             category,
             Severity::Warning,
             "Test issue".to_string(),
@@ -340,7 +339,7 @@ fn test_validation_severity_levels() {
     let severities = vec![Severity::Info, Severity::Warning, Severity::Error];
 
     for severity in severities {
-        let issue = ValidationPhaseIssue::new(
+        let issue = ValidationIssue::new(
             ValidationCategory::Quality,
             severity,
             "Test issue".to_string(),
