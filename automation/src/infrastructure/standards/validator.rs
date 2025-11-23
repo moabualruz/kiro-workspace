@@ -51,7 +51,8 @@ impl BasicStandardsValidator {
 
     /// Get or compile a regex pattern
     fn get_pattern(&self, pattern: &str) -> StandardsEnforcementResult<Regex> {
-        let mut cache = self.pattern_cache.lock().unwrap();
+        let mut cache = self.pattern_cache.lock()
+            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Lock error: {}", e)))?;
 
         if let Some(regex) = cache.get(pattern) {
             return Ok(regex.clone());

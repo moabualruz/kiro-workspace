@@ -10,8 +10,8 @@ pub fn run(
     name: Option<String>,
     technology: Option<String>,
     location: Option<String>,
-    skip_deps: bool,
-    skip_tests: bool,
+    should_skip_deps: bool,
+    should_skip_tests: bool,
 ) -> Result<()> {
     header("Project Scaffolding Tool");
 
@@ -179,13 +179,13 @@ pub fn run(
     }
 
     // Install dependencies
-    if !skip_deps {
+    if !should_skip_deps {
         info("\nInstalling dependencies...");
         install_dependencies(&target_path)?;
     }
 
     // Run initial tests
-    if !skip_tests {
+    if !should_skip_tests {
         let run_tests = dialoguer::Confirm::new()
             .with_prompt("Run initial tests?")
             .interact()?;

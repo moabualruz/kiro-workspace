@@ -154,11 +154,11 @@ impl SnapshotValidator {
         }
 
         // Check for required metadata fields
-        let metadata_obj = snapshot.metadata.as_object().unwrap();
-
-        // Metadata should not be empty (but can be minimal)
-        if metadata_obj.is_empty() {
-            result.add_warning("Metadata is empty".to_string());
+        if let Some(metadata_obj) = snapshot.metadata.as_object() {
+            // Metadata should not be empty (but can be minimal)
+            if metadata_obj.is_empty() {
+                result.add_warning("Metadata is empty".to_string());
+            }
         }
     }
 
@@ -172,9 +172,10 @@ impl SnapshotValidator {
         }
 
         // Configuration can be empty
-        let config_obj = snapshot.configuration.as_object().unwrap();
-        if config_obj.is_empty() {
-            result.add_warning("Configuration is empty".to_string());
+        if let Some(config_obj) = snapshot.configuration.as_object() {
+            if config_obj.is_empty() {
+                result.add_warning("Configuration is empty".to_string());
+            }
         }
     }
 
@@ -272,11 +273,11 @@ impl SnapshotValidator {
         }
 
         // Find deleted files
-        for path in files1.keys() {
-            if !files2.contains_key(path) {
-                comparison.deleted_files.push(path.clone());
-            }
-        }
+        comparison.deleted_files.extend(
+            files1.keys()
+                .filter(|path| !files2.contains_key(*path))
+                .cloned()
+        );
     }
 }
 

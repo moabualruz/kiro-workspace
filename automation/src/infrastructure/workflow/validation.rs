@@ -13,7 +13,7 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 
-/// Validation rule identifier
+/// Validation rule identifier - newtype for type safety
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub struct ValidationRuleId(String);
 
@@ -25,6 +25,23 @@ impl ValidationRuleId {
 }
 
 impl std::fmt::Display for ValidationRuleId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+/// Validation session identifier - newtype for type safety
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct ValidationSessionId(String);
+
+impl ValidationSessionId {
+    /// Create a new validation session ID
+    pub fn new(id: String) -> Self {
+        ValidationSessionId(id)
+    }
+}
+
+impl std::fmt::Display for ValidationSessionId {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         write!(f, "{}", self.0)
     }
@@ -153,7 +170,7 @@ pub struct CorrectionSuggestion {
     /// Confidence score (0.0-1.0)
     pub confidence: f32,
     /// Whether this fix can be applied automatically
-    pub auto_applicable: bool,
+    pub is_auto_applicable: bool,
     /// Category of suggestion
     pub category: SuggestionCategory,
 }
@@ -172,7 +189,7 @@ impl CorrectionSuggestion {
             description,
             fix: None,
             confidence: 0.5,
-            auto_applicable: false,
+            is_auto_applicable: false,
             category,
         }
     }
@@ -191,7 +208,7 @@ impl CorrectionSuggestion {
 
     /// Mark as auto-applicable
     pub fn auto_applicable(mut self) -> Self {
-        self.auto_applicable = true;
+        self.is_auto_applicable = true;
         self
     }
 }
@@ -445,20 +462,23 @@ impl ValidationResult {
 
     /// Get all issues (errors + warnings) sorted by severity
     pub fn all_issues(&self) -> Vec<String> {
-        let mut issues = Vec::new();
-
         // Add errors first (highest severity)
-        for error in &self.errors {
-            issues.push(format!(
-                "[{}] {}: {}",
-                error.severity, error.code, error.message
-            ));
-        }
+        let mut issues: Vec<String> = self.errors
+            .iter()
+            .map(|error| {
+                format!(
+                    "[{}] {}: {}",
+                    error.severity, error.code, error.message
+                )
+            })
+            .collect();
 
         // Add warnings
-        for warning in &self.warnings {
-            issues.push(format!("[Warning] {}: {}", warning.code, warning.message));
-        }
+        issues.extend(
+            self.warnings
+                .iter()
+                .map(|warning| format!("[Warning] {}: {}", warning.code, warning.message))
+        );
 
         issues
     }
@@ -467,7 +487,7 @@ impl ValidationResult {
     pub fn auto_applicable_suggestions(&self) -> Vec<&CorrectionSuggestion> {
         self.suggestions
             .iter()
-            .filter(|s| s.auto_applicable && s.confidence > 0.8)
+            .filter(|s| s.is_auto_applicable && s.confidence > 0.8)
             .collect()
     }
 
@@ -494,11 +514,11 @@ pub struct ValidationRule {
     /// Rule description
     pub description: String,
     /// Whether this rule can auto-fix issues
-    pub auto_fixable: bool,
+    pub is_auto_fixable: bool,
     /// Rule version
     pub version: String,
     /// Whether rule is enabled
-    pub enabled: bool,
+    pub is_enabled: bool,
 }
 
 impl ValidationRule {
@@ -516,15 +536,15 @@ impl ValidationRule {
             category,
             severity,
             description,
-            auto_fixable: false,
+            is_auto_fixable: false,
             version: "1.0.0".to_string(),
-            enabled: true,
+            is_enabled: true,
         }
     }
 
     /// Mark rule as auto-fixable
     pub fn auto_fixable(mut self) -> Self {
-        self.auto_fixable = true;
+        self.is_auto_fixable = true;
         self
     }
 
@@ -536,7 +556,7 @@ impl ValidationRule {
 
     /// Disable rule
     pub fn disabled(mut self) -> Self {
-        self.enabled = false;
+        self.is_enabled = false;
         self
     }
 }
@@ -568,14 +588,14 @@ impl ValidationRuleRegistry {
 
     /// Get all enabled rules
     pub fn enabled_rules(&self) -> Vec<&ValidationRule> {
-        self.rules.values().filter(|r| r.enabled).collect()
+        self.rules.values().filter(|r| r.is_enabled).collect()
     }
 
     /// Get rules by category
     pub fn rules_by_category(&self, category: ValidationCategory) -> Vec<&ValidationRule> {
         self.rules
             .values()
-            .filter(|r| r.category == category && r.enabled)
+            .filter(|r| r.category == category && r.is_enabled)
             .collect()
     }
 
@@ -583,7 +603,7 @@ impl ValidationRuleRegistry {
     pub fn rules_by_severity(&self, severity: Severity) -> Vec<&ValidationRule> {
         self.rules
             .values()
-            .filter(|r| r.severity == severity && r.enabled)
+            .filter(|r| r.severity == severity && r.is_enabled)
             .collect()
     }
 
@@ -594,7 +614,7 @@ impl ValidationRuleRegistry {
 
     /// Number of enabled rules
     pub fn enabled_count(&self) -> usize {
-        self.rules.values().filter(|r| r.enabled).count()
+        self.rules.values().filter(|r| r.is_enabled).count()
     }
 }
 

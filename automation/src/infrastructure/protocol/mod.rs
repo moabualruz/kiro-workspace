@@ -214,7 +214,7 @@ pub mod validator;
 // Public API Exports
 // ============================================================================
 
-// Core Types
+// Re-export core types
 pub use types::{
     Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse, Artifact,
     Clarification, ClarificationRequest, ClarificationResponse, ConfidenceScore, Message,
@@ -222,30 +222,70 @@ pub use types::{
     ValidationIssue, ValidationRequest, ValidationRequirements, ValidationResponse,
 };
 
-// Error Types
+// Re-export error types
+pub use error::{ProtocolError, ProtocolResult};
 
-// Traits
+// Re-export configuration types
+pub use config::ProtocolConfig;
 
-// Validation Error Handling
+// Re-export coordinator types
+pub use coordinator::ProtocolCoordinator;
 
-// LLM Health Check and Unavailability Handling
+// Re-export fallback types
+pub use fallback::FallbackHandler;
 
-// LLM Output Validation Error Handling
+// Re-export logger types
+pub use logger::InteractionLogger;
 
-// Low Confidence Response Handling
+// Re-export metrics types
+pub use metrics::ProtocolMetrics;
 
-// Protocol and LLM Integration
+// Re-export router types
+pub use router::MessageRouter;
 
-// Handlers
+// Re-export timeout types
+pub use timeout::TimeoutManager;
 
-// Coordinator
+// Re-export validator types
+pub use validator::MessageValidator;
 
-// Configuration
+// Re-export LLM integration types
+pub use low_confidence_handler::LowConfidenceHandler;
+pub use validation_error::ValidationErrorHandler;
 
-// Schemas
-
-// Disagreement
-
-// Metrics
-
-// Confidence (re-export with clearer name)
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::protocol::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Core types
+        Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse, Artifact,
+        Clarification, ClarificationRequest, ClarificationResponse, ConfidenceScore, Message,
+        MessageMetadata, RefinedArtifact, RefinementRequest, RefinementResponse, Validation,
+        ValidationIssue, ValidationRequest, ValidationRequirements, ValidationResponse,
+        // Error types
+        ProtocolError, ProtocolResult,
+        // Configuration types
+        ProtocolConfig,
+        // Coordinator types
+        ProtocolCoordinator,
+        // Fallback types
+        FallbackHandler,
+        // Logger types
+        InteractionLogger,
+        // Metrics types
+        ProtocolMetrics,
+        // Router types
+        MessageRouter,
+        // Timeout types
+        TimeoutManager,
+        // Validator types
+        MessageValidator,
+        // LLM integration types
+        LowConfidenceHandler, ValidationErrorHandler,
+    };
+}

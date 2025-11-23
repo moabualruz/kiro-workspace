@@ -116,7 +116,7 @@ impl ArchivalCommandHandler {
             return Ok(());
         }
 
-        for project_id in archived {
+        archived.iter().for_each(|project_id| {
             if let Ok(metadata) = self.archival_manager.get_archival_metadata(&project_id) {
                 println!("  • {} ({})", project_id, metadata.reason);
                 println!("    Archived: {}", metadata.archived_at);
@@ -131,7 +131,7 @@ impl ArchivalCommandHandler {
                 }
                 println!();
             }
-        }
+        });
 
         Ok(())
     }
@@ -155,9 +155,9 @@ impl ArchivalCommandHandler {
 
         if !metadata.related_projects.is_empty() {
             println!("Related projects:");
-            for related in &metadata.related_projects {
+            metadata.related_projects.iter().for_each(|related| {
                 println!("  • {}", related);
-            }
+            });
         }
 
         if let Some(notes) = &metadata.notes {

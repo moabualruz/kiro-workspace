@@ -58,7 +58,7 @@ pub struct PhaseTransition {
     pub reason: String,
 
     /// Whether transition was successful
-    pub success: bool,
+    pub is_successful: bool,
 
     /// Error message if transition failed
     pub error: Option<String>,
@@ -73,7 +73,7 @@ impl PhaseTransition {
             timestamp: Utc::now(),
             approved_by: None,
             reason,
-            success: true,
+            is_successful: true,
             error: None,
         }
     }
@@ -86,7 +86,7 @@ impl PhaseTransition {
 
     /// Mark transition as failed
     pub fn with_error(mut self, error: String) -> Self {
-        self.success = false;
+        self.is_successful = false;
         self.error = Some(error);
         self
     }
@@ -199,7 +199,7 @@ impl WorkflowState {
 
     /// Get the number of completed phases
     pub fn completed_phases(&self) -> usize {
-        self.phase_history.iter().filter(|t| t.success).count()
+        self.phase_history.iter().filter(|t| t.is_successful).count()
     }
 
     /// Check if workflow is active

@@ -551,7 +551,7 @@ impl PhaseHandler for RefinementPhaseHandler {
         let mut transparency = TransparencyInfo::new();
 
         // Add inferences
-        for refinement in &refinements_made {
+        for refinement in refinements_made.iter() {
             transparency = transparency.add_inference(Inference::new(
                 refinement.clone(),
                 "Based on clarification answers".to_string(),
@@ -560,7 +560,7 @@ impl PhaseHandler for RefinementPhaseHandler {
         }
 
         // Add validated assumptions
-        for rule in &validation_results.passed_rules {
+        for rule in validation_results.passed_rules.iter() {
             transparency = transparency.add_validated_assumption(rule.clone());
         }
 
@@ -795,9 +795,9 @@ impl DomainModelRefiner {
         // Common relationship patterns
         if answer.contains("has many") || answer.contains("has_many") {
             // Find entities and create has_many relationship
-            for entity in &domain_logic.entities {
+            for entity in domain_logic.entities.iter() {
                 if answer.contains(&entity.name.to_lowercase()) {
-                    for other in &domain_logic.entities {
+                    for other in domain_logic.entities.iter() {
                         if entity.name != other.name && answer.contains(&other.name.to_lowercase())
                         {
                             relationships.push((
@@ -813,9 +813,9 @@ impl DomainModelRefiner {
 
         if answer.contains("belongs to") || answer.contains("belongs_to") {
             // Find entities and create belongs_to relationship
-            for entity in &domain_logic.entities {
+            for entity in domain_logic.entities.iter() {
                 if answer.contains(&entity.name.to_lowercase()) {
-                    for other in &domain_logic.entities {
+                    for other in domain_logic.entities.iter() {
                         if entity.name != other.name && answer.contains(&other.name.to_lowercase())
                         {
                             relationships.push((
@@ -935,7 +935,7 @@ impl RuleValidator {
         domain_logic: &DomainLogic,
         mut results: ValidationResults,
     ) -> ValidationResults {
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             // Check PascalCase naming
             if entity.name.chars().next().unwrap_or('a').is_lowercase() {
                 results = results.add_failed_rule(
@@ -971,7 +971,7 @@ impl RuleValidator {
         domain_logic: &DomainLogic,
         mut results: ValidationResults,
     ) -> ValidationResults {
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             // Check for required attributes in aggregate roots
             if entity.is_aggregate_root {
                 if !entity.attributes.iter().any(|a| a.name == "id") {
@@ -1033,7 +1033,7 @@ impl RuleValidator {
         domain_logic: &DomainLogic,
         mut results: ValidationResults,
     ) -> ValidationResults {
-        for rel in &domain_logic.relationships {
+        for rel in domain_logic.relationships.iter() {
             // Check that both entities exist
             let from_exists = domain_logic
                 .entities
@@ -1135,7 +1135,7 @@ impl RuleValidator {
         let mut visited = std::collections::HashSet::new();
         let mut rec_stack = std::collections::HashSet::new();
 
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             if !visited.contains(&entity.name)
                 && Self::has_cycle_dfs(&entity.name, domain_logic, &mut visited, &mut rec_stack)
             {
@@ -1157,7 +1157,7 @@ impl RuleValidator {
         rec_stack.insert(entity.to_string());
 
         // Find all relationships from this entity
-        for rel in &domain_logic.relationships {
+        for rel in domain_logic.relationships.iter() {
             if rel.from_entity == entity {
                 if !visited.contains(&rel.to_entity) {
                     if Self::has_cycle_dfs(&rel.to_entity, domain_logic, visited, rec_stack) {
@@ -1205,7 +1205,7 @@ impl ConflictDetector {
 
         // Check for duplicate entity names
         let mut entity_names = std::collections::HashSet::new();
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             if !entity_names.insert(&entity.name) {
                 conflicts.push(
                     DomainConflict::new(
@@ -1220,9 +1220,9 @@ impl ConflictDetector {
         }
 
         // Check for duplicate attribute names within entities
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             let mut attr_names = std::collections::HashSet::new();
-            for attr in &entity.attributes {
+            for attr in entity.attributes.iter() {
                 if !attr_names.insert(&attr.name) {
                     conflicts.push(
                         DomainConflict::new(
@@ -1240,7 +1240,7 @@ impl ConflictDetector {
         }
 
         // Check for self-referential relationships
-        for rel in &domain_logic.relationships {
+        for rel in domain_logic.relationships.iter() {
             if rel.from_entity == rel.to_entity {
                 conflicts.push(
                     DomainConflict::new(
@@ -1269,7 +1269,7 @@ impl ConflictDetector {
     ) -> Vec<DomainConflict> {
         let mut conflicts = Vec::new();
 
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             if existing.entities.iter().any(|e| e.name == entity.name) {
                 conflicts.push(
                     DomainConflict::new(
@@ -1296,10 +1296,10 @@ impl ConflictDetector {
     ) -> Vec<DomainConflict> {
         let mut conflicts = Vec::new();
 
-        for entity in &domain_logic.entities {
+        for entity in domain_logic.entities.iter() {
             if let Some(existing_entity) = existing.entities.iter().find(|e| e.name == entity.name)
             {
-                for attr in &entity.attributes {
+                for attr in entity.attributes.iter() {
                     if let Some(existing_attr) = existing_entity
                         .attributes
                         .iter()
@@ -1339,7 +1339,7 @@ impl ConflictDetector {
     ) -> Vec<DomainConflict> {
         let mut conflicts = Vec::new();
 
-        for rel in &domain_logic.relationships {
+        for rel in domain_logic.relationships.iter() {
             if let Some(existing_rel) = existing
                 .relationships
                 .iter()
@@ -1380,8 +1380,8 @@ impl ConflictDetector {
             "Object",
         ];
 
-        for entity in &domain_logic.entities {
-            for attr in &entity.attributes {
+        for entity in domain_logic.entities.iter() {
+            for attr in entity.attributes.iter() {
                 if !valid_types.contains(&attr.attribute_type.as_str()) {
                     conflicts.push(
                         DomainConflict::new(

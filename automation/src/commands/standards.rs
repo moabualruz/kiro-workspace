@@ -12,11 +12,13 @@ pub struct StandardsCommandHandler {
 
 impl StandardsCommandHandler {
     /// Create a new standards command handler
-    pub fn new(workspace_root: Option<PathBuf>) -> Self {
-        let root = workspace_root.unwrap_or_else(|| std::env::current_dir().unwrap());
-        Self {
+    pub fn new(workspace_root: Option<PathBuf>) -> Result<Self> {
+        let root = workspace_root
+            .or_else(|| std::env::current_dir().ok())
+            .ok_or_else(|| anyhow::anyhow!("Failed to determine workspace root"))?;
+        Ok(Self {
             workspace_root: root,
-        }
+        })
     }
 
     /// Validate all standards files
@@ -33,7 +35,7 @@ pub fn run(
     workspace_root: Option<String>,
 ) -> Result<()> {
     let root = workspace_root.map(PathBuf::from);
-    let handler = StandardsCommandHandler::new(root);
+    let handler = StandardsCommandHandler::new(root)?;
 
     match subcommand {
         "validate" => handler.validate(),

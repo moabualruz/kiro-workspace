@@ -44,7 +44,7 @@ pub struct ValidationPhaseResult {
     pub metrics: ValidationMetrics,
 
     /// Whether approval is required
-    pub requires_approval: bool,
+    pub is_approval_required: bool,
 
     /// Approval reason if required
     pub approval_reason: Option<String>,
@@ -64,7 +64,7 @@ impl ValidationPhaseResult {
             correction_suggestions: Vec::new(),
             validation_status: "Pending".to_string(),
             metrics: ValidationMetrics::new(),
-            requires_approval: false,
+            is_approval_required: false,
             approval_reason: None,
             validated_at: chrono::Utc::now().to_rfc3339(),
         }
@@ -94,7 +94,7 @@ impl ValidationPhaseResult {
 
     /// Mark as requiring approval
     pub fn with_approval_required(mut self, reason: String) -> Self {
-        self.requires_approval = true;
+        self.is_approval_required = true;
         self.approval_reason = Some(reason);
         self
     }
@@ -400,7 +400,7 @@ impl PhaseHandler for ValidationPhaseHandler {
         // Add messages
         output = output.with_message(validation.summary());
 
-        if validation.requires_approval {
+        if validation.is_approval_required {
             output = output.with_approval_required(
                 validation
                     .approval_reason
@@ -629,13 +629,9 @@ impl ValidationPhaseHandler {
             })
             .collect();
 
-        // Add all suggestions
-        for suggestion in error_suggestions {
-            result.correction_suggestions.push(suggestion);
-        }
-        for suggestion in warning_suggestions {
-            result.correction_suggestions.push(suggestion);
-        }
+        // Add all suggestions using iterator chains
+        result.correction_suggestions.extend(error_suggestions);
+        result.correction_suggestions.extend(warning_suggestions);
 
         result
     }

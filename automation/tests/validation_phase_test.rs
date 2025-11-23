@@ -181,7 +181,7 @@ fn test_validation_approval_requirement() {
     result = result.add_error(error);
     result = result.with_approval_required("Fix security violations before proceeding".to_string());
 
-    assert!(result.requires_approval);
+    assert!(result.is_approval_required);
     assert_eq!(
         result.approval_reason,
         Some("Fix security violations before proceeding".to_string())

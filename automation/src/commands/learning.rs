@@ -211,7 +211,7 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
 
     // Display patterns
     println!("\n=== PATTERNS DISCOVERED ===");
-    for pattern in &session.patterns_discovered {
+    session.patterns_discovered.iter().for_each(|pattern| {
         println!(
             "\n  Pattern: {} ({})",
             pattern.pattern_name, pattern.pattern_type
@@ -221,11 +221,11 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
         if detailed {
             println!("    Example: {}", pattern.example);
         }
-    }
+    });
 
     // Display improvements
     println!("\n=== IMPROVEMENTS PROPOSED ===");
-    for improvement in &session.improvements_proposed {
+    session.improvements_proposed.iter().for_each(|improvement| {
         println!(
             "\n  Improvement: {} ({})",
             improvement.improvement_id, improvement.improvement_type
@@ -240,19 +240,19 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
                 improvement.affected_projects.join(", ")
             );
         }
-    }
+    });
 
     // Display approvals
     if !session.approvals.is_empty() {
         println!("\n=== APPROVALS ===");
-        for approval in &session.approvals {
+        session.approvals.iter().for_each(|approval| {
             println!("\n  Approved by: {}", approval.approved_by);
             println!("    Improvement: {}", approval.improvement_id);
             println!("    Timestamp: {}", approval.timestamp);
             if detailed {
                 println!("    Rationale: {}", approval.rationale);
             }
-        }
+        });
     }
 
     println!("\nSession status: {:?}", session.status);
@@ -306,15 +306,16 @@ pub async fn learn_approve(
 
     // Record approvals
     let username = std::env::var("USER").unwrap_or_else(|_| "unknown".to_string());
-    for improvement in &session.improvements_proposed {
-        let approval = Approval {
-            improvement_id: improvement.improvement_id.clone(),
-            approved_by: username.clone(),
-            timestamp: Utc::now(),
-            rationale: "Approved via CLI".to_string(),
-        };
-        session.approvals.push(approval);
-    }
+    session.approvals.extend(
+        session.improvements_proposed.iter().map(|improvement| {
+            Approval {
+                improvement_id: improvement.improvement_id.clone(),
+                approved_by: username.clone(),
+                timestamp: Utc::now(),
+                rationale: "Approved via CLI".to_string(),
+            }
+        })
+    );
 
     // Update session status
     session.status = SessionStatus::Approved;
@@ -440,10 +441,11 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
         if path.extension().is_some_and(|ext| ext == "json") {
             let session_json = fs::read_to_string(&path)?;
             if let Ok(session) = serde_json::from_str::<LearningSession>(&session_json) {
-                sessions.push((
-                    path.file_stem().unwrap().to_string_lossy().to_string(),
-                    session,
-                ));
+                let session_id = path
+                    .file_stem()
+                    .map(|s| s.to_string_lossy().to_string())
+                    .unwrap_or_else(|| "unknown".to_string());
+                sessions.push((session_id, session));
             }
         }
     }
@@ -474,18 +476,18 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
 
         if detailed {
             println!("  Details:");
-            for pattern in &session.patterns_discovered {
+            session.patterns_discovered.iter().for_each(|pattern| {
                 println!(
                     "    - Pattern: {} ({})",
                     pattern.pattern_name, pattern.pattern_type
                 );
-            }
-            for improvement in &session.improvements_proposed {
+            });
+            session.improvements_proposed.iter().for_each(|improvement| {
                 println!(
                     "    - Improvement: {} ({})",
                     improvement.improvement_id, improvement.improvement_type
                 );
-            }
+            });
         }
         println!();
     }

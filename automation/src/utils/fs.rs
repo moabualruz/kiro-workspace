@@ -7,22 +7,21 @@ use walkdir::WalkDir;
 
 /// Get the workspace root directory
 pub fn get_workspace_root() -> Result<PathBuf> {
-    let current = std::env::current_dir()?;
+    let mut current = std::env::current_dir()?;
 
     // Look for .kiro directory
-    let mut path = current.clone();
     loop {
-        if path.join(".kiro").exists() {
-            return Ok(path);
+        if current.join(".kiro").exists() {
+            return Ok(current);
         }
 
-        if !path.pop() {
+        if !current.pop() {
             break;
         }
     }
 
     // Fallback to current directory
-    Ok(current)
+    Ok(std::env::current_dir()?)
 }
 
 /// Copy directory recursively
@@ -53,7 +52,7 @@ pub fn replace_placeholders_in_file(
     let content = fs::read_to_string(path)
         .with_context(|| format!("Failed to read file: {}", path.display()))?;
 
-    let mut modified = content.clone();
+    let mut modified = content;
     let mut changed = false;
 
     for (placeholder, value) in placeholders {

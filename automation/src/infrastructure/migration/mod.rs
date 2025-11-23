@@ -17,10 +17,51 @@ pub mod domain_extractor;
 pub mod error;
 pub mod executor;
 
+// Re-export analyzer types
+// pub use analyzer::CodebaseAnalyzer; // Not available
+
+// Re-export API extractor types
+// pub use api_extractor::ApiExtractor; // Not available
+
+// Re-export config migration types
 pub use config_migration::ConfigMigrator;
+
+// Re-export detection types
 pub use detection::{
     load_migration_status, record_command_usage, save_migration_status, MigrationStatus,
 };
+
+// Re-export domain extractor types
+// pub use domain_extractor::DomainExtractor; // Not available
+
+// Re-export error types
+pub use error::{MigrationError, MigrationResult};
+
+// Re-export executor types
+pub use executor::MigrationExecutor;
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::migration::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Config migration types
+        ConfigMigrator,
+        // Detection types
+        load_migration_status, record_command_usage, save_migration_status, MigrationStatus,
+        // Error types
+        MigrationError, MigrationResult,
+        // Executor types
+        MigrationExecutor,
+        // Data types
+        CodebaseAnalysis, TechnologyStack, ArchitecturePattern, DomainModel, DomainField,
+        DomainRelationship, APIDefinition, APIEndpoint, FileStructureSummary, MigrationOptions,
+    };
+}
 
 use serde::{Deserialize, Serialize};
 

@@ -78,24 +78,16 @@ impl DefaultStandardsEnforcer {
 
     /// Determine the enforcement action based on violations and policies
     fn determine_action(&self, violations: &[StandardViolation]) -> EnforcementAction {
-        // Check if any violation should block generation
-        for violation in violations {
-            let policy = self.get_policy_for_severity(violation.severity);
-            if policy == EnforcementPolicy::Block {
-                return EnforcementAction::Blocked;
-            }
-        }
-
-        // Check if any violation should warn
-        for violation in violations {
-            let policy = self.get_policy_for_severity(violation.severity);
-            if policy == EnforcementPolicy::Warn {
-                return EnforcementAction::Warned;
-            }
-        }
-
-        // Otherwise, just report
-        EnforcementAction::Reported
+        // Use iterator to find the highest priority action
+        violations
+            .iter()
+            .map(|violation| self.get_policy_for_severity(violation.severity))
+            .find_map(|policy| match policy {
+                EnforcementPolicy::Block => Some(EnforcementAction::Blocked),
+                EnforcementPolicy::Warn => Some(EnforcementAction::Warned),
+                EnforcementPolicy::Report => None,
+            })
+            .unwrap_or(EnforcementAction::Reported)
     }
 
     /// Group violations by standard for better organization
@@ -272,13 +264,12 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
     }
 
     fn should_block(&self, violations: &[StandardViolation]) -> bool {
-        for violation in violations {
-            let policy = self.get_policy_for_severity(violation.severity);
-            if policy == EnforcementPolicy::Block {
-                return true;
-            }
-        }
-        false
+        violations.iter().any(|violation| {
+            matches!(
+                self.get_policy_for_severity(violation.severity),
+                EnforcementPolicy::Block
+            )
+        })
     }
 
     fn generate_error_message(&self, violations: &[StandardViolation]) -> String {

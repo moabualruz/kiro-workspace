@@ -36,7 +36,59 @@ pub mod upgrade_validation;
 pub mod versioning;
 pub mod workspace_versioning;
 
+// Re-export error types
 pub use error::MetadataResult;
 
-/// Re-export commonly used types
-pub mod prelude {}
+// Re-export manager types
+pub use project_lifecycle_manager::ProjectLifecycleManager;
+pub use project_archival_manager::ProjectArchivalManager;
+pub use upgrade_manager::UpgradeManager;
+
+// Re-export audit types
+pub use audit_trail::AuditTrail;
+pub use collaboration_audit_trail::CollaborationAuditTrail;
+
+// Re-export backup types
+pub use backup_scheduler::BackupScheduler;
+
+// Re-export lifecycle types
+pub use project_lifecycle::ProjectLifecycle;
+
+// Re-export sync types
+pub use concurrent_update_handler::ConcurrentUpdateHandler;
+pub use merge_conflict_resolver::MergeConflictResolver;
+
+// Re-export transaction types
+pub use transaction::Transaction;
+
+// Re-export utility types
+pub use feature_reservation::FeatureReservation;
+pub use scheduled_operations_executor::ScheduledOperationsExecutor;
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::metadata::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Error types
+        MetadataResult,
+        // Manager types
+        ProjectLifecycleManager, ProjectArchivalManager, UpgradeManager,
+        // Audit types
+        AuditTrail, CollaborationAuditTrail,
+        // Backup types
+        BackupScheduler,
+        // Lifecycle types
+        ProjectLifecycle,
+        // Sync types
+        ConcurrentUpdateHandler, MergeConflictResolver,
+        // Transaction types
+        Transaction,
+        // Utility types
+        FeatureReservation, ScheduledOperationsExecutor,
+    };
+}

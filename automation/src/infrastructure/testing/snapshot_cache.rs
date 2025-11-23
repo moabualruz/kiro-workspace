@@ -87,15 +87,16 @@ impl SnapshotCache {
 
         // Try to get from cache
         {
-            let mut cache = self.cache.lock().unwrap();
-            if let Some(entry) = cache.get_mut(&path) {
-                // Check if cache entry is still valid
-                if entry.modified_time == modified_time {
-                    entry.hit_count += 1;
-                    return Ok(entry.content.clone());
-                } else {
-                    // File was modified, remove stale entry
-                    cache.remove(&path);
+            if let Ok(mut cache) = self.cache.lock() {
+                if let Some(entry) = cache.get_mut(&path) {
+                    // Check if cache entry is still valid
+                    if entry.modified_time == modified_time {
+                        entry.hit_count += 1;
+                        return Ok(entry.content.clone());
+                    } else {
+                        // File was modified, remove stale entry
+                        cache.remove(&path);
+                    }
                 }
             }
         }
@@ -105,27 +106,27 @@ impl SnapshotCache {
 
         // Update cache
         {
-            let mut cache = self.cache.lock().unwrap();
-
-            // Evict least recently used entry if cache is full
-            if cache.len() >= self.max_entries {
-                if let Some(lru_key) = cache
-                    .iter()
-                    .min_by_key(|(_, entry)| entry.hit_count)
-                    .map(|(k, _)| k.clone())
-                {
-                    cache.remove(&lru_key);
+            if let Ok(mut cache) = self.cache.lock() {
+                // Evict least recently used entry if cache is full
+                if cache.len() >= self.max_entries {
+                    if let Some(lru_key) = cache
+                        .iter()
+                        .min_by_key(|(_, entry)| entry.hit_count)
+                        .map(|(k, _)| k.clone())
+                    {
+                        cache.remove(&lru_key);
+                    }
                 }
-            }
 
-            cache.insert(
-                path,
-                CacheEntry {
-                    content: content.clone(),
-                    modified_time,
-                    hit_count: 1,
-                },
-            );
+                cache.insert(
+                    path,
+                    CacheEntry {
+                        content: content.clone(),
+                        modified_time,
+                        hit_count: 1,
+                    },
+                );
+            }
         }
 
         Ok(content)
@@ -133,7 +134,9 @@ impl SnapshotCache {
 
     /// Clear all cached entries
     pub fn clear(&self) {
-        self.cache.lock().unwrap().clear();
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.clear();
+        }
     }
 
     /// Get cache statistics
@@ -142,20 +145,30 @@ impl SnapshotCache {
     ///
     /// A tuple of (total_entries, total_hits)
     pub fn stats(&self) -> (usize, u64) {
-        let cache = self.cache.lock().unwrap();
-        let total_entries = cache.len();
-        let total_hits = cache.values().map(|e| e.hit_count).sum();
-        (total_entries, total_hits)
+        self.cache
+            .lock()
+            .map(|cache| {
+                let total_entries = cache.len();
+                let total_hits = cache.values().map(|e| e.hit_count).sum();
+                (total_entries, total_hits)
+            })
+            .unwrap_or((0, 0))
     }
 
     /// Get the number of cached entries
     pub fn len(&self) -> usize {
-        self.cache.lock().unwrap().len()
+        self.cache
+            .lock()
+            .map(|cache| cache.len())
+            .unwrap_or(0)
     }
 
     /// Check if cache is empty
     pub fn is_empty(&self) -> bool {
-        self.cache.lock().unwrap().is_empty()
+        self.cache
+            .lock()
+            .map(|cache| cache.is_empty())
+            .unwrap_or(true)
     }
 
     /// Invalidate a specific cache entry
@@ -164,7 +177,9 @@ impl SnapshotCache {
     ///
     /// * `path` - Path to the snapshot file to invalidate
     pub fn invalidate(&self, path: &Path) {
-        self.cache.lock().unwrap().remove(path);
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.remove(path);
+        }
     }
 }
 

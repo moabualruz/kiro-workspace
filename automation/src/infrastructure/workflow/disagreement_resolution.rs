@@ -416,9 +416,9 @@ impl DisagreementApprovalRequest {
         );
 
         // Check if all required approvals are obtained
-        self.all_approved = self.required_approvers.iter().all(|approver| {
+        self.all_approved = self.required_approvers.iter().all(|a| {
             self.approvals
-                .get(approver)
+                .get(a)
                 .map(|decision| decision.approved)
                 .unwrap_or(false)
         });

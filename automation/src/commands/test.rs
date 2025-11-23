@@ -15,7 +15,7 @@ struct TestResult {
     output: String,
 }
 
-pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Result<()> {
+pub fn run(filter: Option<String>, is_verbose: bool, should_stop_on_failure: bool) -> Result<()> {
     header("Test Runner");
 
     let workspace_root = get_workspace_root()?;
@@ -56,7 +56,7 @@ pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Resu
             warning("No test framework found");
             skipped += 1;
             results.push(TestResult {
-                project: project.name.clone(),
+                project: project.name.to_string(),
                 project_type: project.project_type.as_str().to_string(),
                 command: String::new(),
                 passed: false,
@@ -66,7 +66,7 @@ pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Resu
             continue;
         }
 
-        let test_passed = if verbose {
+        let test_passed = if is_verbose {
             execute_command_streaming(test_cmd, &test_args, &project.path).unwrap_or(false)
         } else {
             let output = execute_command(test_cmd, &test_args, &project.path)?;
@@ -80,7 +80,7 @@ pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Resu
             }
 
             results.push(TestResult {
-                project: project.name.clone(),
+                project: project.name.to_string(),
                 project_type: project.project_type.as_str().to_string(),
                 command: format!("{} {}", test_cmd, test_args.join(" ")),
                 passed: success,
@@ -98,7 +98,7 @@ pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Resu
             failed += 1;
             error("✗ Failed\n");
 
-            if stop_on_failure {
+            if should_stop_on_failure {
                 error("Stopping due to test failure");
                 break;
             }
@@ -114,11 +114,12 @@ pub fn run(filter: Option<String>, verbose: bool, stop_on_failure: bool) -> Resu
 
     if failed > 0 {
         info("Failed projects:");
-        for result in &results {
-            if !result.passed && !result.skipped {
+        results
+            .iter()
+            .filter(|result| !result.passed && !result.skipped)
+            .for_each(|result| {
                 error(&format!("  - {} ({})", result.project, result.project_type));
-            }
-        }
+            });
         println!();
     }
 

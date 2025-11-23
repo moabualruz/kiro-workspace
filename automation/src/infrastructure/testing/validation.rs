@@ -119,14 +119,13 @@ impl Default for JsonValidator {
 
 impl FileValidator for JsonValidator {
     fn validate(&self, content: &str) -> ValidationResult<()> {
-        match serde_json::from_str::<serde_json::Value>(content) {
-            Ok(_) => Ok(()),
-            Err(e) => Err(ValidationError::InvalidJson {
+        serde_json::from_str::<serde_json::Value>(content)
+            .map(|_| ())
+            .map_err(|e| ValidationError::InvalidJson {
                 line: e.line(),
                 column: e.column(),
                 message: e.to_string(),
-            }),
-        }
+            })
     }
 
     fn extension(&self) -> &str {
@@ -156,12 +155,11 @@ impl Default for YamlValidator {
 
 impl FileValidator for YamlValidator {
     fn validate(&self, content: &str) -> ValidationResult<()> {
-        match serde_yaml::from_str::<serde_yaml::Value>(content) {
-            Ok(_) => Ok(()),
-            Err(e) => Err(ValidationError::InvalidYaml {
+        serde_yaml::from_str::<serde_yaml::Value>(content)
+            .map(|_| ())
+            .map_err(|e| ValidationError::InvalidYaml {
                 message: e.to_string(),
-            }),
-        }
+            })
     }
 
     fn extension(&self) -> &str {

@@ -17,9 +17,9 @@ struct SchemaResult {
 
 pub fn run(
     path: Option<String>,
-    check_breaking: bool,
-    generate_sdk: bool,
-    verbose: bool,
+    should_check_breaking: bool,
+    should_generate_sdk: bool,
+    is_verbose: bool,
 ) -> Result<()> {
     header("Schema Validation Tool");
 
@@ -81,7 +81,7 @@ pub fn run(
     if !json_schemas.is_empty() {
         header("Validating JSON Schemas");
         for schema in json_schemas {
-            validate_json_schema(&schema, &mut results, &mut passed, &mut failed, verbose)?;
+            validate_json_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
         }
     }
 
@@ -89,7 +89,7 @@ pub fn run(
     if !openapi_schemas.is_empty() {
         header("Validating OpenAPI Schemas");
         for schema in openapi_schemas {
-            validate_openapi_schema(&schema, &mut results, &mut passed, &mut failed, verbose)?;
+            validate_openapi_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
         }
     }
 
@@ -97,7 +97,7 @@ pub fn run(
     if !graphql_schemas.is_empty() {
         header("Validating GraphQL Schemas");
         for schema in graphql_schemas {
-            validate_graphql_schema(&schema, &mut results, &mut passed, &mut failed, verbose)?;
+            validate_graphql_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
         }
     }
 
@@ -105,19 +105,19 @@ pub fn run(
     if !proto_schemas.is_empty() {
         header("Validating Protocol Buffer Schemas");
         for schema in proto_schemas {
-            validate_proto_schema(&schema, &mut results, &mut passed, &mut failed, verbose)?;
+            validate_proto_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
         }
     }
 
     // Check breaking changes
-    if check_breaking {
+    if should_check_breaking {
         header("Checking for Breaking Changes");
         warning("Breaking change detection not yet implemented");
         info("This feature requires version comparison logic\n");
     }
 
     // Generate SDK
-    if generate_sdk {
+    if should_generate_sdk {
         header("Generating SDKs");
         warning("SDK generation requires language selection");
         info(
@@ -133,14 +133,15 @@ pub fn run(
 
     if failed > 0 {
         info("Failed schemas:");
-        for result in &results {
-            if !result.valid {
+        results
+            .iter()
+            .filter(|result| !result.valid)
+            .for_each(|result| {
                 error(&format!("  - {}", result.file));
                 if !result.error.is_empty() {
                     println!("    Error: {}", result.error);
                 }
-            }
-        }
+            });
         println!();
     }
 
@@ -168,28 +169,30 @@ pub fn run(
 }
 
 fn find_files(root: &PathBuf, patterns: &[&str]) -> Vec<PathBuf> {
-    let mut files = Vec::new();
-
-    for entry in WalkDir::new(root).into_iter().filter_map(|e| e.ok()) {
-        let path = entry.path();
-        if path.is_file() {
+    WalkDir::new(root)
+        .into_iter()
+        .filter_map(|e| e.ok())
+        .filter(|entry| entry.path().is_file())
+        .filter_map(|entry| {
+            let path = entry.path();
             let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-            for pattern in patterns {
+            
+            patterns.iter().find_map(|pattern| {
                 if pattern.contains('*') {
                     let suffix = pattern.trim_start_matches('*');
                     if file_name.ends_with(suffix) {
-                        files.push(path.to_path_buf());
-                        break;
+                        Some(path.to_path_buf())
+                    } else {
+                        None
                     }
                 } else if file_name == *pattern {
-                    files.push(path.to_path_buf());
-                    break;
+                    Some(path.to_path_buf())
+                } else {
+                    None
                 }
-            }
-        }
-    }
-
-    files
+            })
+        })
+        .collect()
 }
 
 fn validate_json_schema(
@@ -199,10 +202,11 @@ fn validate_json_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!(
-        "Validating: {}",
-        path.file_name().unwrap().to_string_lossy()
-    ));
+    let file_name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "unknown".to_string());
+    info(&format!("Validating: {}", file_name));
 
     let content = fs::read_to_string(path)?;
     let valid = serde_json::from_str::<serde_json::Value>(&content).is_ok();
@@ -236,10 +240,11 @@ fn validate_openapi_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!(
-        "Validating: {}",
-        path.file_name().unwrap().to_string_lossy()
-    ));
+    let file_name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "unknown".to_string());
+    info(&format!("Validating: {}", file_name));
 
     let content = fs::read_to_string(path)?;
     let has_openapi = content.contains("openapi:") || content.contains("swagger:");
@@ -277,10 +282,11 @@ fn validate_graphql_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!(
-        "Validating: {}",
-        path.file_name().unwrap().to_string_lossy()
-    ));
+    let file_name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "unknown".to_string());
+    info(&format!("Validating: {}", file_name));
 
     let content = fs::read_to_string(path)?;
     let has_types = content.contains("type ")
@@ -323,10 +329,11 @@ fn validate_proto_schema(
     failed: &mut usize,
     _verbose: bool,
 ) -> Result<()> {
-    info(&format!(
-        "Validating: {}",
-        path.file_name().unwrap().to_string_lossy()
-    ));
+    let file_name = path
+        .file_name()
+        .map(|n| n.to_string_lossy().to_string())
+        .unwrap_or_else(|| "unknown".to_string());
+    info(&format!("Validating: {}", file_name));
 
     let content = fs::read_to_string(path)?;
     let has_syntax = content.contains("syntax") && content.contains("message ");

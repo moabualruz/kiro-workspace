@@ -95,17 +95,16 @@ impl StandardsConfigLoader {
     /// Load standards from a single file
     fn load_single_file(&self, path: &Path) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
         // Try to parse as a single standard
-        match ConfigurationParser::parse_standard_file(path) {
-            Ok(standard) => Ok(vec![standard]),
-            Err(_) => {
+        ConfigurationParser::parse_standard_file(path)
+            .map(|standard| vec![standard])
+            .map_err(|_| {
                 // If it fails, it might be a collection of standards
                 // For now, return error
-                Err(StandardsEnforcementError::ConfigurationParseError(format!(
+                StandardsEnforcementError::ConfigurationParseError(format!(
                     "Failed to parse standards from file: {}",
                     path.display()
-                )))
-            }
-        }
+                ))
+            })
     }
 
     /// Load standards from YAML content string
@@ -114,13 +113,12 @@ impl StandardsConfigLoader {
         content: &str,
     ) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
         // Try to parse as a single standard
-        match ConfigurationParser::parse_standard_yaml(content) {
-            Ok(standard) => Ok(vec![standard]),
-            Err(e) => Err(StandardsEnforcementError::ConfigurationParseError(format!(
+        ConfigurationParser::parse_standard_yaml(content)
+            .map(|standard| vec![standard])
+            .map_err(|e| StandardsEnforcementError::ConfigurationParseError(format!(
                 "Failed to parse YAML standards: {}",
                 e
-            ))),
-        }
+            )))
     }
 
     /// Load standards from JSON content string
@@ -129,13 +127,12 @@ impl StandardsConfigLoader {
         content: &str,
     ) -> StandardsEnforcementResult<Vec<StandardDefinition>> {
         // Try to parse as a single standard
-        match ConfigurationParser::parse_standard_json(content) {
-            Ok(standard) => Ok(vec![standard]),
-            Err(e) => Err(StandardsEnforcementError::ConfigurationParseError(format!(
+        ConfigurationParser::parse_standard_json(content)
+            .map(|standard| vec![standard])
+            .map_err(|e| StandardsEnforcementError::ConfigurationParseError(format!(
                 "Failed to parse JSON standards: {}",
                 e
-            ))),
-        }
+            )))
     }
 
     /// Load standards into a registry

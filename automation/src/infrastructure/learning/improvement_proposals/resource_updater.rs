@@ -129,13 +129,13 @@ impl DefaultResourceUpdater {
         };
 
         // Update the resource
-        match self.storage.update_resource(path, resource_type, content) {
-            Ok(()) => Ok(UpdateResult::success(
+        self.storage.update_resource(path, resource_type, content)
+            .map(|()| UpdateResult::success(
                 path.to_string(),
                 resource_type,
-                backup_path,
-            )),
-            Err(e) => {
+                backup_path.clone(),
+            ))
+            .or_else(|e| {
                 // If update failed and we have a backup, try to restore it
                 if let Some(backup) = &backup_path {
                     let _ = self
@@ -147,8 +147,7 @@ impl DefaultResourceUpdater {
                     resource_type,
                     format!("Failed to update resource: {}", e),
                 ))
-            }
-        }
+            })
     }
 }
 

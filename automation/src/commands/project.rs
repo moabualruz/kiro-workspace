@@ -269,9 +269,9 @@ impl ProjectCommandHandler {
 
         if !metadata.compliance_requirements.is_empty() {
             println!("  Compliance Requirements:");
-            for req in &metadata.compliance_requirements {
+            metadata.compliance_requirements.iter().for_each(|req| {
                 println!("    - {}", req);
-            }
+            });
         }
 
         println!();

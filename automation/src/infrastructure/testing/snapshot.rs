@@ -47,7 +47,7 @@ macro_rules! assert_snapshot {
 macro_rules! assert_file_snapshot {
     ($name:expr, $path:expr) => {{
         let content = std::fs::read_to_string($path)
-            .expect(&format!("Failed to read file for snapshot: {}", $path));
+            .unwrap_or_else(|e| panic!("Failed to read file for snapshot: {}: {}", $path, e));
 
         let normalizer = $crate::infrastructure::testing::Normalizer::new();
         let normalized = normalizer.normalize(&content);
@@ -80,7 +80,7 @@ macro_rules! assert_file_snapshot {
 macro_rules! assert_file_snapshot_with_normalizer {
     ($name:expr, $path:expr, $normalizer:expr) => {{
         let content = std::fs::read_to_string($path)
-            .expect(&format!("Failed to read file for snapshot: {}", $path));
+            .unwrap_or_else(|e| panic!("Failed to read file for snapshot: {}: {}", $path, e));
 
         let normalized = $normalizer.normalize(&content);
 
@@ -121,7 +121,7 @@ macro_rules! assert_dir_snapshot {
         let snapshot = $crate::infrastructure::testing::FileSystemSnapshot::capture(
             std::path::Path::new($dir),
         )
-        .expect(&format!("Failed to capture directory snapshot: {}", $dir));
+        .unwrap_or_else(|e| panic!("Failed to capture directory snapshot: {}: {}", $dir, e));
 
         let mut snapshot_str = snapshot.to_snapshot_string();
 
@@ -158,7 +158,7 @@ macro_rules! assert_dir_snapshot_with_normalizer {
         let snapshot = $crate::infrastructure::testing::FileSystemSnapshot::capture(
             std::path::Path::new($dir),
         )
-        .expect(&format!("Failed to capture directory snapshot: {}", $dir));
+        .unwrap_or_else(|e| panic!("Failed to capture directory snapshot: {}: {}", $dir, e));
 
         let mut snapshot_str = snapshot.to_snapshot_string();
         snapshot_str = $normalizer.normalize(&snapshot_str);

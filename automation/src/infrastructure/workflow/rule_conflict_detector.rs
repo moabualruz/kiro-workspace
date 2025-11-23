@@ -97,7 +97,7 @@ pub struct ConflictDetectionResult {
     /// High priority conflicts count
     pub high_count: usize,
     /// Detection passed (no critical/high conflicts)
-    pub passed: bool,
+    pub is_passed: bool,
     /// Execution time in milliseconds
     pub execution_time_ms: u64,
 }
@@ -111,7 +111,7 @@ impl ConflictDetectionResult {
             total_conflicts: 0,
             critical_count: 0,
             high_count: 0,
-            passed: true,
+            is_passed: true,
             execution_time_ms: 0,
         }
     }
@@ -121,11 +121,11 @@ impl ConflictDetectionResult {
         match conflict.severity {
             ConflictSeverity::Critical => {
                 self.critical_count += 1;
-                self.passed = false;
+                self.is_passed = false;
             }
             ConflictSeverity::High => {
                 self.high_count += 1;
-                self.passed = false;
+                self.is_passed = false;
             }
             _ => {}
         }
@@ -432,28 +432,28 @@ impl RuleConflictDetector {
         // Detect governance rule conflicts
         let governance_conflicts =
             GovernanceRuleConflictDetector::detect_conflicts(governance_rules);
-        for conflict in governance_conflicts {
+        governance_conflicts.into_iter().for_each(|conflict| {
             result.add_conflict(conflict);
-        }
+        });
 
         // Detect validation rule conflicts
         let validation_conflicts =
             ValidationRuleConflictDetector::detect_conflicts(validation_rules);
-        for conflict in validation_conflicts {
+        validation_conflicts.into_iter().for_each(|conflict| {
             result.add_conflict(conflict);
-        }
+        });
 
         // Detect naming convention conflicts
         let naming_conflicts = NamingConventionConflictDetector::detect_conflicts(naming_rules);
-        for conflict in naming_conflicts {
+        naming_conflicts.into_iter().for_each(|conflict| {
             result.add_conflict(conflict);
-        }
+        });
 
         // Detect policy conflicts
         let policy_conflicts = PolicyConflictDetector::detect_conflicts(policies);
-        for conflict in policy_conflicts {
+        policy_conflicts.into_iter().for_each(|conflict| {
             result.add_conflict(conflict);
-        }
+        });
 
         result.execution_time_ms = start.elapsed().as_millis() as u64;
         result
@@ -475,29 +475,29 @@ impl RuleConflictDetector {
                 "governance" => {
                     let conflicts =
                         GovernanceRuleConflictDetector::detect_conflicts(governance_rules);
-                    for conflict in conflicts {
+                    conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
-                    }
+                    });
                 }
                 "validation" => {
                     let conflicts =
                         ValidationRuleConflictDetector::detect_conflicts(validation_rules);
-                    for conflict in conflicts {
+                    conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
-                    }
+                    });
                 }
                 "naming" => {
                     let conflicts =
                         NamingConventionConflictDetector::detect_conflicts(naming_rules);
-                    for conflict in conflicts {
+                    conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
-                    }
+                    });
                 }
                 "policy" => {
                     let conflicts = PolicyConflictDetector::detect_conflicts(policies);
-                    for conflict in conflicts {
+                    conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
-                    }
+                    });
                 }
                 _ => {}
             }

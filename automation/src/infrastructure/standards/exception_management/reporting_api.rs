@@ -131,8 +131,8 @@ pub async fn get_usage_report(
         developer_id: None,
     };
 
-    match state.reporter.generate_usage_report(report_query).await {
-        Ok(report) => {
+    state.reporter.generate_usage_report(report_query).await
+        .map(|report| {
             let dto = UsageReportDto {
                 period_start: report.period_start.to_rfc3339(),
                 period_end: report.period_end.to_rfc3339(),
@@ -172,16 +172,15 @@ pub async fn get_usage_report(
                     .collect(),
             };
 
-            Ok(Json(dto))
-        }
-        Err(e) => Err((
+            Json(dto)
+        })
+        .map_err(|e| (
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ErrorResponse {
                 error: "ReportGenerationError".to_string(),
                 message: format!("{:?}", e),
             }),
-        )),
-    }
+        ))
 }
 
 /// Get frequently excepted standards endpoint

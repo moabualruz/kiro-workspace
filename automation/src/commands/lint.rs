@@ -16,10 +16,10 @@ struct LintResult {
     output: String,
 }
 
-pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bool) -> Result<()> {
+pub fn run(filter: Option<String>, should_fix: bool, is_verbose: bool, should_stop_on_failure: bool) -> Result<()> {
     header("Linting Tool");
 
-    if fix {
+    if should_fix {
         warning("Auto-fix mode enabled\n");
     }
 
@@ -56,13 +56,13 @@ pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bo
         info(&format!("Type: {}", project.project_type.as_str()));
         info(&format!("Path: {}\n", project.path.display()));
 
-        let (lint_cmd, lint_args) = get_lint_command(&project.project_type, fix);
+        let (lint_cmd, lint_args) = get_lint_command(&project.project_type, should_fix);
 
         if lint_cmd.is_empty() {
             warning("No linter found");
             skipped += 1;
             results.push(LintResult {
-                project: project.name.clone(),
+                project: project.name.to_string(),
                 project_type: project.project_type.as_str().to_string(),
                 command: String::new(),
                 passed: false,
@@ -73,32 +73,32 @@ pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bo
             continue;
         }
 
-        let (lint_passed, was_fixed) = if verbose {
+        let (lint_passed, was_fixed) = if is_verbose {
             let success =
                 execute_command_streaming(lint_cmd, &lint_args, &project.path).unwrap_or(false);
-            (success, fix && success)
+            (success, should_fix && success)
         } else {
             let output = execute_command(lint_cmd, &lint_args, &project.path)?;
             let success = output.status.success();
             let output_str = String::from_utf8_lossy(&output.stdout).to_string()
                 + String::from_utf8_lossy(&output.stderr).as_ref();
 
-            if !success && !fix {
+            if !success && !should_fix {
                 info("\nLinter output:");
                 println!("{}", output_str);
             }
 
             results.push(LintResult {
-                project: project.name.clone(),
+                project: project.name.to_string(),
                 project_type: project.project_type.as_str().to_string(),
                 command: format!("{} {}", lint_cmd, lint_args.join(" ")),
                 passed: success,
-                fixed: fix && success,
+                fixed: should_fix && success,
                 skipped: false,
                 output: output_str,
             });
 
-            (success, fix && success)
+            (success, should_fix && success)
         };
 
         if was_fixed {
@@ -111,7 +111,7 @@ pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bo
             failed += 1;
             error("✗ Failed\n");
 
-            if stop_on_failure {
+            if should_stop_on_failure {
                 error("Stopping due to linting failure");
                 break;
             }
@@ -122,7 +122,7 @@ pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bo
     header("Linting Summary");
     info(&format!("Total projects: {}", projects.len()));
     success(&format!("Passed: {}", passed));
-    if fix {
+    if should_fix {
         success(&format!("Fixed: {}", fixed_count));
     }
     error(&format!("Failed: {}", failed));
@@ -130,11 +130,12 @@ pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bo
 
     if failed > 0 {
         info("Failed projects:");
-        for result in &results {
-            if !result.passed && !result.skipped && !result.fixed {
+        results
+            .iter()
+            .filter(|result| !result.passed && !result.skipped && !result.fixed)
+            .for_each(|result| {
                 error(&format!("  - {} ({})", result.project, result.project_type));
-            }
-        }
+            });
         println!();
     }
 
@@ -158,17 +159,17 @@ pub fn run(filter: Option<String>, fix: bool, verbose: bool, stop_on_failure: bo
     Ok(())
 }
 
-fn get_lint_command(project_type: &ProjectType, fix: bool) -> (&'static str, Vec<&'static str>) {
+fn get_lint_command(project_type: &ProjectType, should_fix: bool) -> (&'static str, Vec<&'static str>) {
     match project_type {
         ProjectType::Node => {
-            if fix {
+            if should_fix {
                 ("npx", vec!["eslint", ".", "--fix"])
             } else {
                 ("npx", vec!["eslint", "."])
             }
         }
         ProjectType::Rust => {
-            if fix {
+            if should_fix {
                 ("cargo", vec!["clippy", "--fix", "--allow-dirty"])
             } else {
                 ("cargo", vec!["clippy", "--", "-D", "warnings"])
@@ -176,7 +177,7 @@ fn get_lint_command(project_type: &ProjectType, fix: bool) -> (&'static str, Vec
         }
         ProjectType::Go => {
             if command_exists("golangci-lint") {
-                if fix {
+                if should_fix {
                     ("golangci-lint", vec!["run", "--fix"])
                 } else {
                     ("golangci-lint", vec!["run"])
@@ -197,7 +198,7 @@ fn get_lint_command(project_type: &ProjectType, fix: bool) -> (&'static str, Vec
         ProjectType::GradleKotlin => {
             #[cfg(target_os = "windows")]
             {
-                if fix {
+                if should_fix {
                     ("gradlew.bat", vec!["ktlintFormat"])
                 } else {
                     ("gradlew.bat", vec!["ktlintCheck"])
@@ -206,7 +207,7 @@ fn get_lint_command(project_type: &ProjectType, fix: bool) -> (&'static str, Vec
 
             #[cfg(not(target_os = "windows"))]
             {
-                if fix {
+                if should_fix {
                     return ("./gradlew", vec!["ktlintFormat"]);
                 } else {
                     return ("./gradlew", vec!["ktlintCheck"]);
@@ -222,7 +223,7 @@ fn get_lint_command(project_type: &ProjectType, fix: bool) -> (&'static str, Vec
         }
         ProjectType::Php => {
             if command_exists("php-cs-fixer") {
-                if fix {
+                if should_fix {
                     ("php-cs-fixer", vec!["fix"])
                 } else {
                     ("php-cs-fixer", vec!["fix", "--dry-run"])

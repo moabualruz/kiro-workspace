@@ -183,16 +183,19 @@ async fn scaffold_tool(params: Value) -> Result<Value> {
         .and_then(|v| v.as_bool())
         .unwrap_or(false);
 
-    // Validate required parameters
-    if name.is_none() {
-        return Err(anyhow!(
-            "Missing required parameter 'name': Project name (kebab-case recommended)"
-        ));
-    }
-    if technology.is_none() {
-        return Err(anyhow!(
-            "Missing required parameter 'technology': Technology/boilerplate to use"
-        ));
+    // Validate required parameters using pattern matching
+    match (&name, &technology) {
+        (None, _) => {
+            return Err(anyhow!(
+                "Missing required parameter 'name': Project name (kebab-case recommended)"
+            ));
+        }
+        (_, None) => {
+            return Err(anyhow!(
+                "Missing required parameter 'technology': Technology/boilerplate to use"
+            ));
+        }
+        _ => {}
     }
 
     crate::commands::scaffold::run(name, technology, location, skip_deps, skip_tests)?;
@@ -221,21 +224,24 @@ async fn generate_tool(params: Value) -> Result<Value> {
         .and_then(|v| v.as_str())
         .map(String::from);
 
-    // Validate required parameters
-    if template.is_none() {
-        return Err(anyhow!(
-            "Missing required parameter 'template': Template type (e.g., 'domain/entity')"
-        ));
-    }
-    if language.is_none() {
-        return Err(anyhow!(
-            "Missing required parameter 'language': Target language"
-        ));
-    }
-    if name.is_none() {
-        return Err(anyhow!(
-            "Missing required parameter 'name': Name for the generated code"
-        ));
+    // Validate required parameters using pattern matching
+    match (&template, &language, &name) {
+        (None, _, _) => {
+            return Err(anyhow!(
+                "Missing required parameter 'template': Template type (e.g., 'domain/entity')"
+            ));
+        }
+        (_, None, _) => {
+            return Err(anyhow!(
+                "Missing required parameter 'language': Target language"
+            ));
+        }
+        (_, _, None) => {
+            return Err(anyhow!(
+                "Missing required parameter 'name': Name for the generated code"
+            ));
+        }
+        _ => {}
     }
 
     crate::commands::generate::run(template, language, name, output, false)?;

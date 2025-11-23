@@ -178,9 +178,9 @@ pub async fn review(project: &str, detailed: bool) -> Result<()> {
         } else {
             // Show first 20 lines
             let lines: Vec<&str> = content.lines().collect();
-            for line in lines.iter().take(20) {
+            lines.iter().take(20).for_each(|line| {
                 println!("{}", line);
-            }
+            });
             if lines.len() > 20 {
                 println!("... ({} more lines)", lines.len() - 20);
             }
@@ -197,9 +197,9 @@ pub async fn review(project: &str, detailed: bool) -> Result<()> {
         } else {
             // Show first 20 lines
             let lines: Vec<&str> = content.lines().collect();
-            for line in lines.iter().take(20) {
+            lines.iter().take(20).for_each(|line| {
                 println!("{}", line);
-            }
+            });
             if lines.len() > 20 {
                 println!("... ({} more lines)", lines.len() - 20);
             }
@@ -216,9 +216,9 @@ pub async fn review(project: &str, detailed: bool) -> Result<()> {
         } else {
             // Show first 20 lines
             let lines: Vec<&str> = content.lines().collect();
-            for line in lines.iter().take(20) {
+            lines.iter().take(20).for_each(|line| {
                 println!("{}", line);
-            }
+            });
             if lines.len() > 20 {
                 println!("... ({} more lines)", lines.len() - 20);
             }

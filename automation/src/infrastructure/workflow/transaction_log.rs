@@ -330,19 +330,21 @@ impl TransactionLogManager {
                     if let Some(dir_str) = dir_name.to_str() {
                         // Try to parse as date
                         if let Ok(date) = chrono::NaiveDate::parse_from_str(dir_str, "%Y-%m-%d") {
-                            let date_utc = DateTime::<Utc>::from_naive_utc_and_offset(
-                                date.and_hms_opt(0, 0, 0).unwrap(),
-                                Utc,
-                            );
+                            if let Some(datetime) = date.and_hms_opt(0, 0, 0) {
+                                let date_utc = DateTime::<Utc>::from_naive_utc_and_offset(
+                                    datetime,
+                                    Utc,
+                                );
 
-                            if date_utc < before_date {
-                                // Archive this directory
-                                let archive_name = format!("{}.tar.gz", dir_str);
-                                let _archive_path = self.base_path.join(archive_name);
+                                if date_utc < before_date {
+                                    // Archive this directory
+                                    let archive_name = format!("{}.tar.gz", dir_str);
+                                    let _archive_path = self.base_path.join(archive_name);
 
-                                // For now, just count it
-                                // In a real implementation, we would create a tar.gz file
-                                archived_count += 1;
+                                    // For now, just count it
+                                    // In a real implementation, we would create a tar.gz file
+                                    archived_count += 1;
+                                }
                             }
                         }
                     }
@@ -357,7 +359,7 @@ impl TransactionLogManager {
     pub fn get_statistics(&self) -> TransactionLogStatistics {
         let mut stats = TransactionLogStatistics::new();
 
-        for entry in &self.index.entries {
+        for entry in self.index.entries.iter() {
             stats.total_transactions += 1;
 
             match entry.status {

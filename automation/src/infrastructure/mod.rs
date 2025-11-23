@@ -320,3 +320,58 @@ pub mod storage;
 pub mod telemetry;
 pub mod testing;
 pub mod workflow;
+
+// Re-export key types from build
+pub use build::{BuildConfig, BuildExecutor};
+
+// Re-export key types from document_management
+pub use document_management::DocumentManagementService;
+
+// Re-export key types from generation
+pub use generation::{
+    Boilerplate, GenerationConfig, GenerationError, GenerationOrchestrator, GenerationOutput,
+    Template, TemplateRenderer,
+};
+
+// Re-export key types from governance
+pub use governance::GovernanceError;
+
+// Re-export key types from llm_integration
+pub use llm_integration::LLMClient;
+
+// Re-export key types from metadata
+pub use metadata::MetadataResult;
+
+// Re-export key types from protocol
+pub use protocol::ProtocolCoordinator;
+
+// Re-export key types from standards
+pub use standards::StandardsValidator;
+
+// Re-export key types from storage
+pub use storage::StorageError;
+
+// Re-export key types from workflow
+pub use workflow::{WorkflowEngine, WorkflowError, WorkflowId};
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::infrastructure::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Generation types
+        Boilerplate, GenerationError, Template, TemplateRenderer,
+        // Governance types
+        GovernanceError,
+        // Standards types
+        StandardsValidator,
+        // Workflow types
+        WorkflowEngine, WorkflowError, WorkflowId,
+        // Storage types
+        StorageError,
+    };
+}

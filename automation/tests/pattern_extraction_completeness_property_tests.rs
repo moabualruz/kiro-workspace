@@ -16,7 +16,7 @@ use workspace_tools::learning::pattern_extraction::extractors::naming_extractor:
 use workspace_tools::learning::pattern_extraction::metadata_calculator::DefaultMetadataCalculator;
 use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
 use workspace_tools::learning::pattern_extraction::pattern_extractor::PatternExtractor;
-use workspace_tools::learning::PatternType;
+use workspace_tools::learning::pattern_extraction::models::PatternType;
 
 /// Helper function to create a test pattern extractor
 async fn create_test_extractor() -> PatternExtractor {

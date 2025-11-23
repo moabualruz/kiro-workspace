@@ -294,12 +294,11 @@ impl FileScanner {
         // Try to read as UTF-8 first
         // Security: All content is treated as plain text (Requirement 10.5)
         // No execution, evaluation, or dynamic loading occurs
-        match std::fs::read_to_string(path) {
-            Ok(content) => Ok(content),
-            Err(_) => {
+        std::fs::read_to_string(path)
+            .or_else(|_| {
                 // Try to read as bytes and convert with lossy UTF-8 (Requirement 8.2)
-                match std::fs::read(path) {
-                    Ok(bytes) => {
+                std::fs::read(path)
+                    .map(|bytes| {
                         // Successfully read bytes, use lossy conversion
                         let content = String::from_utf8_lossy(&bytes).into_owned();
 
@@ -312,18 +311,16 @@ impl FileScanner {
                             );
                         }
 
-                        Ok(content)
-                    }
-                    Err(read_err) => {
+                        content
+                    })
+                    .map_err(|read_err| {
                         // Cannot read file at all (Requirement 8.1)
-                        Err(DatasetBuilderError::FileReadError {
+                        DatasetBuilderError::FileReadError {
                             path: path.to_path_buf(),
                             error: format!("Failed to read file: {}", read_err),
-                        })
-                    }
-                }
-            }
-        }
+                        }
+                    })
+            })
     }
 
     /// Validate that a path is within the workspace root

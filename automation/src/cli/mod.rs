@@ -192,20 +192,72 @@ pub use super::deprecated::modules::backward_compat::{
     check_legacy_flag_requirement, show_deprecation_warning, CommandName, DeprecationConfig,
 };
 
-pub use completion::{CompletionGenerator, CompletionRequest, Shell};
-pub use error::{CliErrorType, ErrorFormatter};
-pub use help::HelpFormatter;
+// Re-export commonly used types from completion module
+pub use completion::{CompletionGenerator, CompletionRequest, CompletionResponse, Shell};
+
+// Re-export error types
+pub use error::{CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput};
+
+// Re-export help types
+pub use help::{CommandDoc, HelpFormatter, HelpOutput, OptionHelp};
+
+// Re-export integration types
 pub use integration::CliIntegration;
-pub use parser::CliParser;
+
+// Re-export parser types
+pub use parser::{CliParser, Commands, OutputFormat};
+
+// Re-export registry types
 pub use registry::{CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType};
+
+// Re-export router types
 pub use router::CommandRouter;
-// TODO: Fix prompts module exports
-// pub use prompts::{
-//     ProjectCreationWizard, EntityCreationWizard, ApprovalCheckpoint,
-//     ProjectCreationInput, EntityCreationInput, ApprovalDecision,
-// };
+
+// Re-export command types
+pub use compliance_commands::ComplianceCommands;
+pub use exception_commands::{AdminExceptionCommands, ExceptionCommands, ReportExceptionCommands};
+pub use standards_commands::StandardsCommands;
+pub use validation_commands::ValidationCommands;
+
+// Re-export prompt types
+pub use prompts::{
+    ApprovalCheckpoint, ApprovalDecision, EntityCreationInput, EntityCreationWizard,
+    ProjectCreationInput, ProjectCreationWizard,
+};
 
 use anyhow::Result;
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::cli::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Completion types
+        CompletionGenerator, CompletionRequest, CompletionResponse, Shell,
+        // Error types
+        CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput,
+        // Help types
+        CommandDoc, HelpFormatter, HelpOutput, OptionHelp,
+        // Integration types
+        CliIntegration,
+        // Parser types
+        CliParser, Commands, OutputFormat,
+        // Registry types
+        CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType,
+        // Router types
+        CommandRouter,
+        // Command types
+        ComplianceCommands, AdminExceptionCommands, ExceptionCommands, ReportExceptionCommands,
+        StandardsCommands, ValidationCommands,
+        // Prompt types
+        ApprovalCheckpoint, ApprovalDecision, EntityCreationInput, EntityCreationWizard,
+        ProjectCreationInput, ProjectCreationWizard,
+    };
+}
 
 /// Main CLI entry point
 ///

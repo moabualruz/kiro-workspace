@@ -125,25 +125,17 @@ impl IpBoundaryEnforcer {
         source_classification: IpClassification,
         target_classification: IpClassification,
     ) -> bool {
-        // Never allow inference from proprietary to other projects
-        if source_classification == IpClassification::Proprietary {
-            return false;
-        }
-
-        // Never allow inference from personal to other projects
-        if source_classification == IpClassification::Personal {
-            return false;
-        }
-
-        // Allow open-source and public to infer to compatible targets
-        match target_classification {
-            IpClassification::Personal => false,
-            IpClassification::Proprietary => false,
-            IpClassification::OpenSource => {
-                source_classification == IpClassification::OpenSource
-                    || source_classification == IpClassification::Public
-            }
-            IpClassification::Public => true,
+        // Use exhaustive pattern matching for all combinations
+        match (source_classification, target_classification) {
+            // Never allow inference from proprietary or personal sources
+            (IpClassification::Proprietary, _) | (IpClassification::Personal, _) => false,
+            // Allow open-source and public to infer to compatible targets
+            (IpClassification::OpenSource, IpClassification::OpenSource) => true,
+            (IpClassification::OpenSource, IpClassification::Public) => true,
+            (IpClassification::Public, IpClassification::OpenSource) => true,
+            (IpClassification::Public, IpClassification::Public) => true,
+            // Disallow inference to personal or proprietary targets
+            (_, IpClassification::Personal) | (_, IpClassification::Proprietary) => false,
         }
     }
 

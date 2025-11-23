@@ -79,19 +79,16 @@ impl FileClassifier {
     /// println!("Unknown files: {}", result.unknown_files.len());
     /// ```
     pub fn classify(&self, files: Vec<ScannedFile>) -> ClassificationResult {
-        let mut classified = Vec::new();
-        let mut unknown_files = Vec::new();
+        let classified: Vec<ClassifiedFile> = files
+            .into_iter()
+            .map(|file| self.classify_file(file))
+            .collect();
 
-        for file in files {
-            let classified_file = self.classify_file(file);
-
-            // Track files that couldn't be classified
-            if classified_file.file_type == FileType::Unknown {
-                unknown_files.push(classified_file.file.relative_path.clone());
-            }
-
-            classified.push(classified_file);
-        }
+        let unknown_files: Vec<String> = classified
+            .iter()
+            .filter(|cf| cf.file_type == FileType::Unknown)
+            .map(|cf| cf.file.relative_path.clone())
+            .collect();
 
         ClassificationResult {
             classified,

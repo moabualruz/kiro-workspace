@@ -112,42 +112,42 @@ impl Normalizer {
                 "[timestamp]",
                 "ISO 8601 timestamps",
             )
-            .expect("Valid regex"),
+            .unwrap_or_else(|e| panic!("Failed to create ISO 8601 timestamp rule: {}", e)),
             // UUIDs → [uuid]
             NormalizationRule::new(
                 r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}",
                 "[uuid]",
                 "UUIDs",
             )
-            .expect("Valid regex"),
+            .unwrap_or_else(|e| panic!("Failed to create UUID rule: {}", e)),
             // Unix home paths → [home]
             NormalizationRule::new(
                 r"/(?:home|Users)/[^/\s]+",
                 "[home]",
                 "Unix home directory paths",
             )
-            .expect("Valid regex"),
+            .unwrap_or_else(|e| panic!("Failed to create Unix home path rule: {}", e)),
             // Windows home paths → [home]
             NormalizationRule::new(
                 r"C:\\Users\\[^\\]+",
                 "[home]",
                 "Windows home directory paths",
             )
-            .expect("Valid regex"),
+            .unwrap_or_else(|e| panic!("Failed to create Windows home path rule: {}", e)),
             // Temp directories (Unix) → [temp]
             NormalizationRule::new(
                 r"/tmp/[a-zA-Z0-9_-]+",
                 "[temp]",
                 "Unix temporary directories",
             )
-            .expect("Valid regex"),
+            .unwrap_or_else(|e| panic!("Failed to create Unix temp directory rule: {}", e)),
             // Temp directories (Windows) → [temp]
             NormalizationRule::new(
                 r"C:\\(?:Temp|TEMP|Windows\\Temp)\\[a-zA-Z0-9_-]+",
                 "[temp]",
                 "Windows temporary directories",
             )
-            .expect("Valid regex"),
+            .unwrap_or_else(|e| panic!("Failed to create Windows temp directory rule: {}", e)),
         ]
     }
 

@@ -256,14 +256,14 @@ impl AuditLog {
         let text = String::from_utf8(content)
             .map_err(|_| StorageError::internal("Invalid UTF-8 in audit log"))?;
 
-        // Verify each line is valid JSON
+        // Verify each line is valid JSON using exhaustive pattern matching
         for line in text.lines() {
-            if line.is_empty() {
-                continue;
-            }
-
-            if serde_json::from_str::<AuditEntry>(line).is_err() {
-                return Ok(false);
+            match line {
+                "" => continue, // Skip empty lines
+                _ => match serde_json::from_str::<AuditEntry>(line) {
+                    Ok(_) => continue,
+                    Err(_) => return Ok(false),
+                },
             }
         }
 

@@ -71,23 +71,23 @@ pub async fn validate_import(
         println!("✓ Archive is valid");
     } else {
         println!("✗ Archive validation failed:");
-        for error in &validation.errors {
+        validation.errors.iter().for_each(|error| {
             println!("  Error: {}", error);
-        }
+        });
     }
 
     if !validation.warnings.is_empty() {
         println!("\n⚠ Warnings:");
-        for warning in &validation.warnings {
+        validation.warnings.iter().for_each(|warning| {
             println!("  {}", warning);
-        }
+        });
     }
 
     if !validation.compatibility_issues.is_empty() {
         println!("\n⚠ Compatibility issues:");
-        for issue in &validation.compatibility_issues {
+        validation.compatibility_issues.iter().for_each(|issue| {
             println!("  {}", issue);
-        }
+        });
     }
 
     Ok(validation)
@@ -132,9 +132,9 @@ pub async fn import_workspace(
         println!("✓ Workspace imported successfully");
     } else {
         println!("✗ Import failed:");
-        for error in &report.errors {
+        report.errors.iter().for_each(|error| {
             println!("  Error: {}", error);
-        }
+        });
     }
 
     println!("\nImport Report:");
@@ -143,9 +143,9 @@ pub async fn import_workspace(
 
     if !report.warnings.is_empty() {
         println!("\n⚠ Warnings:");
-        for warning in &report.warnings {
+        report.warnings.iter().for_each(|warning| {
             println!("  {}", warning);
-        }
+        });
     }
 
     Ok(report)

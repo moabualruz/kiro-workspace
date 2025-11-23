@@ -193,12 +193,15 @@ impl SteeringRuleEngine {
                 ));
             }
 
-            // Check deprecation consistency
-            if rule.deprecated && rule.deprecation_date.is_none() {
-                errors.push(format!(
-                    "Deprecated rule '{}' must have deprecation_date",
-                    rule.title
-                ));
+            // Check deprecation consistency using pattern matching
+            match (rule.deprecated, &rule.deprecation_date) {
+                (true, None) => {
+                    errors.push(format!(
+                        "Deprecated rule '{}' must have deprecation_date",
+                        rule.title
+                    ));
+                }
+                _ => {}
             }
         }
 

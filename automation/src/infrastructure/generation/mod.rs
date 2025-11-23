@@ -48,26 +48,78 @@ pub mod template_test_reporting;
 pub mod template_testing;
 pub mod template_validator;
 
+// Re-export key types from boilerplate module
 pub use boilerplate::{Boilerplate, BoilerplateFile};
-pub use cicd_generator::{
-    CicdConfig, CicdPlatform, DeploymentManifest, DeploymentTarget, GeneratedCicdConfig,
-    ObservabilityConfig,
-};
-pub use docker_compose_generator::{DockerComposeConfig, DockerComposeGenerator};
+
+// Re-export key types from enterprise boilerplate module
 pub use enterprise_boilerplate::{BoilerplateMetadata, FeatureCategory};
-pub use enterprise_boilerplate_discovery::EnterpriseBoilerplateDiscovery;
+
+// Re-export key types from enterprise feature config module
 pub use enterprise_feature_config::FeatureConfig;
+
+// Re-export key types from enterprise boilerplate discovery module
+pub use enterprise_boilerplate_discovery::EnterpriseBoilerplateDiscovery;
+
+// Re-export key types from error module
 pub use error::{GenerationError, GenerationResult};
-pub use github_actions_generator::{GitHubActionsConfig, GitHubActionsGenerator};
-pub use kubernetes_generator::{KubernetesConfig, KubernetesGenerator};
-pub use observability_generator::{ObservabilityGenerator, ObservabilityGeneratorConfig};
+
+// Re-export key types from orchestrator module
 pub use orchestrator::{
-    GeneratedFile, GenerationConfig, GenerationOutput, GenerationStage, GenerationStatistics,
-    ValidationError, ValidationResults, ValidationWarning,
+    GeneratedFile, GenerationConfig, GenerationOutput, GenerationOrchestrator, GenerationStage,
+    GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
 };
+
+// Re-export key types from renderer module
 pub use renderer::TemplateRenderer;
-pub use standards_validation_pipeline::{PipelineValidationResult, StandardsValidationPipeline};
+
+// Re-export key types from template module
 pub use template::{Template, TemplateContext};
 
-/// Re-export commonly used types
-pub mod prelude {}
+// Re-export key types from CICD generator module
+pub use cicd_generator::{
+    CicdConfig, CicdPlatform, DeploymentManifest, DeploymentTarget, GeneratedCicdConfig,
+};
+
+// Re-export key types from CICD orchestrator module
+pub use cicd_orchestrator::CicdOrchestrator;
+
+// Re-export key types from Docker Compose generator module
+pub use docker_compose_generator::{DockerComposeConfig, DockerComposeGenerator};
+
+// Re-export key types from GitHub Actions generator module
+pub use github_actions_generator::{GitHubActionsConfig, GitHubActionsGenerator};
+
+// Re-export key types from Kubernetes generator module
+pub use kubernetes_generator::{KubernetesConfig, KubernetesGenerator};
+
+// Re-export key types from observability generator module
+pub use observability_generator::{ObservabilityGenerator, ObservabilityGeneratorConfig};
+
+// Re-export key types from CICD generator module (for observability config)
+pub use cicd_generator::ObservabilityConfig;
+
+// Re-export key types from standards validation pipeline module
+pub use standards_validation_pipeline::{
+    PipelineValidationResult, StandardsValidationPipeline,
+};
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::generation::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        Boilerplate, BoilerplateFile, BoilerplateMetadata, FeatureCategory, FeatureConfig,
+        EnterpriseBoilerplateDiscovery, GenerationError, GenerationResult, GeneratedFile,
+        GenerationConfig, GenerationOutput, GenerationOrchestrator, GenerationStage,
+        GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
+        TemplateRenderer, Template, TemplateContext, CicdConfig, CicdPlatform,
+        DeploymentManifest, DeploymentTarget, GeneratedCicdConfig, CicdOrchestrator,
+        DockerComposeConfig, DockerComposeGenerator, GitHubActionsConfig, GitHubActionsGenerator,
+        KubernetesConfig, KubernetesGenerator, ObservabilityConfig, ObservabilityGenerator,
+        ObservabilityGeneratorConfig, PipelineValidationResult, StandardsValidationPipeline,
+    };
+}

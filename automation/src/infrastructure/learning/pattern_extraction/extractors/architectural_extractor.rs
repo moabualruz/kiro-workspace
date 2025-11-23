@@ -347,30 +347,31 @@ impl ArchitecturalPatternExtractor for DefaultArchitecturalPatternExtractor {
     }
 
     fn detect_pattern(&self, code: &str) -> Option<ArchitecturalPatternType> {
-        // Try each pattern detection in order
-        if self.detect_repository_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::Repository);
+        // Try each pattern detection in order using exhaustive pattern matching
+        match () {
+            _ if self.detect_repository_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::Repository)
+            }
+            _ if self.detect_dependency_injection_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::DependencyInjection)
+            }
+            _ if self.detect_layered_architecture_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::LayeredArchitecture)
+            }
+            _ if self.detect_service_locator_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::ServiceLocator)
+            }
+            _ if self.detect_factory_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::FactoryPattern)
+            }
+            _ if self.detect_singleton_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::SingletonPattern)
+            }
+            _ if self.detect_decorator_pattern(code).is_some() => {
+                Some(ArchitecturalPatternType::DecoratorPattern)
+            }
+            _ => None,
         }
-        if self.detect_dependency_injection_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::DependencyInjection);
-        }
-        if self.detect_layered_architecture_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::LayeredArchitecture);
-        }
-        if self.detect_service_locator_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::ServiceLocator);
-        }
-        if self.detect_factory_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::FactoryPattern);
-        }
-        if self.detect_singleton_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::SingletonPattern);
-        }
-        if self.detect_decorator_pattern(code).is_some() {
-            return Some(ArchitecturalPatternType::DecoratorPattern);
-        }
-
-        None
     }
 
     fn map_modules(&self, pattern: &ArchitecturalPattern) -> Vec<String> {

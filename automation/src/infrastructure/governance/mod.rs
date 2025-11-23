@@ -49,11 +49,123 @@ pub mod unified_audit_logger;
 pub mod unified_compliance_validator;
 pub mod violation_detector;
 
-// Re-export commonly used types
-pub use audit_logger::ComplianceAuditLogger;
+// Re-export access control types
+pub use access_control::{
+    AccessControlContext, AccessControlResult, AccessDecision, AccessLogEntry, ApprovalRequest,
+    ApprovalStatus, Permission, Role, User, RolePermissions,
+};
+pub use access_control_manager::AccessControlManager;
+
+// Re-export audit types
+pub use audit_logger::{ComplianceAuditLogger, DefaultAuditLogger, AuditLoggingError, AuditLoggingResult};
+pub use audit_logger_interface::{AuditError, AuditLoggerTrait, AuditResult};
+
+// Re-export compliance types
+pub use compliance::{
+    ComplianceCategory, ComplianceCriterion, ComplianceRequirement, ComplianceSeverity,
+    EnforcementLevel, EnforcementPoint, EnforcementPolicy, RemediationGuide, RequirementScope,
+    ScopeType,
+};
 pub use compliance_error_handler::ComplianceResult;
+pub use compliance_validator::ComplianceValidator;
+pub use compliance_reporting::ComplianceReport;
+pub use compliance_schema::ComplianceSchema;
+
+// Re-export CSRF protection types
+pub use csrf_protection::CsrfConfig;
+
+// Re-export report metadata types
+pub use report_metadata::ImmutableReportMetadata;
+
+// Re-export error types
 pub use error::GovernanceError;
+
+// Re-export export types
 pub use export_engine::ExportEngine;
+
+// Re-export feature flag types
+pub use feature_flag::FeatureFlag;
+
+// Re-export project ranking types
 pub use project_ranker::ProjectRanker;
+
+// Re-export report types
 pub use report_generator::ReportGenerator;
+pub use report_filter::ReportFilter;
+
+// Re-export rule types
+pub use rule::Rule;
+
+// Re-export security types
+pub use security::{
+    ConstraintScope, OperationResult, ScopeTarget, SecurityConstraint, SecurityConstraintType,
+    SecurityContext, SecurityEnforcement, SecurityEventType, SecuritySeverity,
+};
+pub use security_enforcer::SecurityEnforcer;
+
+// Re-export steering types
+pub use steering::SteeringRule;
+pub use steering_loader::SteeringRuleLoader;
+
+// Re-export trend analysis types
 pub use trend_analyzer::TrendAnalyzer;
+
+// Re-export unified types
+pub use unified_audit_logger::UnifiedAuditLogger;
+pub use unified_compliance_validator::UnifiedComplianceValidator;
+
+// Re-export violation types
+pub use violation_detector::ViolationDetector;
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::governance::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Access control types
+        AccessControlContext, AccessControlResult, AccessDecision, AccessLogEntry,
+        ApprovalRequest, ApprovalStatus, Permission, Role, User, RolePermissions,
+        AccessControlManager,
+        // Audit types
+        ComplianceAuditLogger, DefaultAuditLogger, AuditLoggingError, AuditLoggingResult,
+        AuditError, AuditLoggerTrait, AuditResult,
+        // Compliance types
+        ComplianceCategory, ComplianceCriterion, ComplianceRequirement, ComplianceSeverity,
+        EnforcementLevel, EnforcementPoint, EnforcementPolicy, RemediationGuide,
+        RequirementScope, ScopeType, ComplianceValidator,
+        ComplianceReport, ComplianceSchema,
+        ComplianceResult,
+        // CSRF protection types
+        CsrfConfig,
+        // Report metadata types
+        ImmutableReportMetadata,
+        // Error types
+        GovernanceError,
+        // Export types
+        ExportEngine,
+        // Feature flag types
+        FeatureFlag,
+        // Project ranking types
+        ProjectRanker,
+        // Report types
+        ReportGenerator, ReportFilter,
+        // Rule types
+        Rule,
+        // Security types
+        ConstraintScope, OperationResult, ScopeTarget, SecurityConstraint,
+        SecurityConstraintType, SecurityContext, SecurityEnforcement, SecurityEventType,
+        SecuritySeverity, SecurityEnforcer,
+        // Steering types
+        SteeringRule, SteeringRuleLoader,
+        // Trend analysis types
+        TrendAnalyzer,
+        // Unified types
+        UnifiedAuditLogger, UnifiedComplianceValidator,
+        // Violation types
+        ViolationDetector,
+    };
+}

@@ -58,8 +58,8 @@ pub fn run(
     target_dir: Option<String>,
     output_dir: Option<String>,
     config_file: Option<String>,
-    split_mode: bool,
-    verbose: bool,
+    should_split_mode: bool,
+    is_verbose: bool,
 ) -> Result<()> {
     // Determine target directory (Requirement 1.1, 1.2)
     let target_root = if let Some(dir) = target_dir {
@@ -75,7 +75,7 @@ pub fn run(
         target_root.clone()
     };
 
-    if verbose {
+    if is_verbose {
         println!("{}", "Dataset Builder".bold().cyan());
         println!("{} {}", "Target directory:".bold(), target_root.display());
         println!("{} {}", "Output directory:".bold(), output_root.display());
@@ -85,7 +85,7 @@ pub fn run(
     // Load configuration (Requirements 11.1, 11.2, 11.8)
     let mut config = if let Some(config_path) = config_file.as_ref() {
         let path = PathBuf::from(config_path);
-        if verbose {
+        if is_verbose {
             println!(
                 "{} {}",
                 "Loading configuration from:".bold(),
@@ -103,21 +103,21 @@ pub fn run(
             }
         }
     } else {
-        if verbose {
+        if is_verbose {
             println!("{}", "Using default configuration".bold());
         }
         DatasetConfig::default()
     };
 
     // Override split_mode if CLI flag is provided (CLI takes precedence - Requirement 13.1)
-    if split_mode {
+    if should_split_mode {
         config.split_mode = true;
-        if verbose {
+        if is_verbose {
             println!("{}", "Split-mode enabled via CLI flag".yellow());
         }
     }
 
-    if verbose {
+    if is_verbose {
         println!();
     }
 
@@ -128,7 +128,7 @@ pub fn run(
     }
 
     // Execute the dataset generation
-    execute(target_root, output_root, config, verbose)
+    execute(target_root, output_root, config, is_verbose)
 }
 
 /// Execute the dataset generation process
@@ -143,19 +143,19 @@ fn execute(
     target_root: PathBuf,
     output_root: PathBuf,
     config: DatasetConfig,
-    verbose: bool,
+    is_verbose: bool,
 ) -> Result<()> {
     let config = Arc::new(config);
 
     // Step 1: Scan file system
-    if verbose {
+    if is_verbose {
         println!("{}", "Scanning workspace...".bold().green());
     }
 
     let mut scanner = FileScanner::new(Arc::clone(&config), target_root.clone());
     let scan_result = scanner.scan().context("Failed to scan workspace")?;
 
-    if verbose {
+    if is_verbose {
         println!("  {} {} files", "Found".green(), scan_result.files.len());
         if !scan_result.errors.is_empty() {
             println!(
@@ -258,20 +258,25 @@ fn execute(
 
     if verbose {
         for dataset_path in &write_result.dataset_paths {
+            let file_name = dataset_path
+                .file_name()
+                .map(|n| n.to_string_lossy().to_string())
+                .unwrap_or_else(|| "unknown".to_string());
             println!(
                 "  {} {}",
                 "Created".green(),
-                dataset_path.file_name().unwrap().to_string_lossy()
+                file_name
             );
         }
+        let report_name = write_result
+            .report_path
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_else(|| "report".to_string());
         println!(
             "  {} {}",
             "Created".green(),
-            write_result
-                .report_path
-                .file_name()
-                .unwrap()
-                .to_string_lossy()
+            report_name
         );
         println!();
     }

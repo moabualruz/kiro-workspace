@@ -218,7 +218,7 @@ impl EntityCommandHandler {
 
         // Display entities
         if detailed {
-            for entity in entities {
+            entities.iter().for_each(|entity| {
                 println!("  📦 {}", entity.name);
                 if let Some(desc) = &entity.description {
                     println!("     Description: {}", desc);
@@ -227,19 +227,19 @@ impl EntityCommandHandler {
                 println!("     Relationships: {}", entity.relationships.len());
                 println!("     Created: {}", entity.created_at);
                 println!();
-            }
+            });
         } else {
             // Table format
             println!("  {:<30} {:<10} {:<15}", "Name", "Fields", "Relationships");
             println!("  {}", "-".repeat(55));
-            for entity in entities {
+            entities.iter().for_each(|entity| {
                 println!(
                     "  {:<30} {:<10} {:<15}",
                     entity.name,
                     entity.fields.len(),
                     entity.relationships.len()
                 );
-            }
+            });
         }
 
         Ok(())
@@ -275,7 +275,7 @@ impl EntityCommandHandler {
         if metadata.fields.is_empty() {
             println!("    (none)");
         } else {
-            for field in &metadata.fields {
+            metadata.fields.iter().for_each(|field| {
                 let mut field_info = format!("    - {}: {}", field.name, field.field_type);
                 if field.required {
                     field_info.push_str(" (required)");
@@ -287,14 +287,14 @@ impl EntityCommandHandler {
                 if let Some(desc) = &field.description {
                     println!("      {}", desc);
                 }
-            }
+            });
         }
 
         println!("\n  Relationships:");
         if metadata.relationships.is_empty() {
             println!("    (none)");
         } else {
-            for rel in &metadata.relationships {
+            metadata.relationships.iter().for_each(|rel| {
                 println!(
                     "    - {} ({}): {}",
                     rel.name, rel.relationship_type, rel.target_entity
@@ -302,7 +302,7 @@ impl EntityCommandHandler {
                 if let Some(fk) = &rel.foreign_key {
                     println!("      Foreign Key: {}", fk);
                 }
-            }
+            });
         }
 
         println!("\n  Created: {}", metadata.created_at);

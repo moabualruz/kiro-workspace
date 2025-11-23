@@ -76,9 +76,9 @@ pub async fn list(
         if detailed {
             println!("   Description: {}", bp.description);
             println!("   Features:");
-            for feature in &bp.included_features {
+            bp.included_features.iter().for_each(|feature| {
                 println!("     - {}", feature);
-            }
+            });
             println!();
         }
     }
@@ -286,18 +286,18 @@ pub async fn show_info(boilerplate_id: &str, detailed: bool) -> Result<()> {
     println!();
 
     println!("Included Features:");
-    for feature in &boilerplate.included_features {
+    boilerplate.included_features.iter().for_each(|feature| {
         println!("  - {}", feature);
-    }
+    });
     println!();
 
     if detailed {
         println!("Enterprise Features:");
-        for feature in &boilerplate.enterprise_features {
+        boilerplate.enterprise_features.iter().for_each(|feature| {
             println!("  - {} ({})", feature.name, feature.id);
             println!("    Category: {:?}", feature.category);
             println!("    Enabled by default: {}", feature.enabled_by_default);
-        }
+        });
         println!();
 
         println!("Documentation: {}", boilerplate.documentation_url);

@@ -89,11 +89,12 @@ impl RollbackTriggerDetector {
 
     /// Detect if file system operation failed
     pub fn detect_file_system_error(&mut self, error: Option<&str>) -> bool {
-        if error.is_some() {
-            self.triggers.push(RollbackTrigger::FileSystemError);
-            true
-        } else {
-            false
+        match error {
+            Some(_) => {
+                self.triggers.push(RollbackTrigger::FileSystemError);
+                true
+            }
+            None => false,
         }
     }
 

@@ -201,7 +201,7 @@ impl ApprovalGate {
         self.all_approved = self
             .required_approvers
             .iter()
-            .all(|approver| self.approvals.contains_key(approver));
+            .all(|a| self.approvals.contains_key(a));
 
         if self.all_approved {
             self.resolved_at = Some(Utc::now());

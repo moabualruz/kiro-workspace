@@ -78,7 +78,7 @@ pub struct SyncResult {
     /// Operation ID
     pub operation_id: String,
     /// Whether sync was successful
-    pub success: bool,
+    pub is_successful: bool,
     /// Conflicts detected
     pub conflicts: Vec<SyncConflict>,
     /// Sync message
@@ -134,12 +134,10 @@ impl SynchronizationEngine {
         &mut self,
         operations: Vec<QueuedOperation>,
     ) -> Vec<SyncResult> {
-        let mut results = Vec::new();
-
-        for operation in operations {
-            let result = self.sync_operation(&operation);
-            results.push(result);
-        }
+        let results: Vec<SyncResult> = operations
+            .iter()
+            .map(|operation| self.sync_operation(operation))
+            .collect();
 
         self.statistics.total_operations += results.len();
         results
@@ -160,13 +158,13 @@ impl SynchronizationEngine {
         }
 
         // Store conflicts
-        for conflict in &conflicts {
+        conflicts.iter().for_each(|conflict| {
             self.conflicts.insert(conflict.id.clone(), conflict.clone());
-        }
+        });
 
         SyncResult {
             operation_id: operation.id.clone(),
-            success,
+            is_successful: success,
             conflicts,
             message: if success {
                 "Operation synced successfully".to_string()
@@ -216,13 +214,13 @@ impl SynchronizationEngine {
     }
 
     /// Get all conflicts
-    pub fn get_conflicts(&self) -> Vec<SyncConflict> {
-        self.conflicts.values().cloned().collect()
+    pub fn get_conflicts(&self) -> Vec<&SyncConflict> {
+        self.conflicts.values().collect()
     }
 
     /// Get conflict by ID
-    pub fn get_conflict(&self, conflict_id: &str) -> Option<SyncConflict> {
-        self.conflicts.get(conflict_id).cloned()
+    pub fn get_conflict(&self, conflict_id: &str) -> Option<&SyncConflict> {
+        self.conflicts.get(conflict_id)
     }
 
     /// Clear resolved conflicts
@@ -231,13 +229,13 @@ impl SynchronizationEngine {
     }
 
     /// Get sync statistics
-    pub fn get_statistics(&self) -> SyncStatistics {
-        self.statistics.clone()
+    pub fn get_statistics(&self) -> &SyncStatistics {
+        &self.statistics
     }
 
     /// Get sync results history
-    pub fn get_results_history(&self) -> Vec<SyncResult> {
-        self.results.clone()
+    pub fn get_results_history(&self) -> &[SyncResult] {
+        &self.results
     }
 
     /// Add sync result to history
@@ -277,11 +275,10 @@ impl SynchronizationEngine {
     }
 
     /// Get pending conflicts
-    pub fn get_pending_conflicts(&self) -> Vec<SyncConflict> {
+    pub fn get_pending_conflicts(&self) -> Vec<&SyncConflict> {
         self.conflicts
             .values()
             .filter(|c| c.suggested_resolution == ResolutionStrategy::Manual)
-            .cloned()
             .collect()
     }
 

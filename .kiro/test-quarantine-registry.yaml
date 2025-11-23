@@ -1,0 +1,16 @@
+# Test Quarantine Registry
+#
+# This file tracks all temporarily quarantined tests across the workspace.
+# Tests are quarantined when they fail due to structural/environmental errors
+# after the configured number of fix attempts.
+#
+# DO NOT manually edit this file. Use the test quarantine management tools.
+# Manual edits may cause inconsistencies in the quarantine system.
+
+version: "1.0"
+last_updated: "2024-11-21T00:00:00Z"
+quarantined_tests: []
+
+# Historical records of resolved quarantines (for audit trail)
+# Entries are moved here when tests pass after expiration
+resolved_quarantines: []

@@ -69,18 +69,18 @@ pub async fn run_migration() -> Result<()> {
 
         if !result.warnings.is_empty() {
             println!("\n⚠️  Warnings:");
-            for warning in &result.warnings {
+            result.warnings.iter().for_each(|warning| {
                 println!("  - {}", warning);
-            }
+            });
         }
     } else {
         println!("✗ Migration failed: {}\n", result.message);
 
         if !result.errors.is_empty() {
             println!("Errors:");
-            for error in &result.errors {
+            result.errors.iter().for_each(|error| {
                 println!("  - {}", error);
-            }
+            });
         }
 
         return Err(anyhow::anyhow!("Migration failed"));

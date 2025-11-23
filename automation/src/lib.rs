@@ -255,16 +255,26 @@ pub mod infrastructure;
 /// - Project-related utilities
 pub mod utils;
 
-// Re-export infrastructure modules for easier access in tests
-pub use infrastructure::build;
-pub use infrastructure::generation;
-pub use infrastructure::governance;
-pub use infrastructure::learning;
-pub use infrastructure::llm_integration;
-pub use infrastructure::protocol;
-pub use infrastructure::standards;
-pub use infrastructure::testing;
-pub use infrastructure::workflow;
+// Re-export infrastructure modules for easier access
+pub use infrastructure::{
+    boilerplate_management, build, document_management, generation, governance, learning,
+    llm_integration, mcp, metadata, migration, protocol, standards, storage, telemetry, testing,
+    workflow,
+};
+
+// Re-export key infrastructure types
+pub use infrastructure::{
+    Boilerplate, BuildConfig, BuildExecutor, DocumentManagementService, GenerationConfig,
+    GenerationOutput, GenerationOrchestrator, GovernanceError, LLMClient, MetadataResult,
+    ProtocolCoordinator, StandardsValidator, StorageError, Template, TemplateRenderer,
+    WorkflowEngine, WorkflowError,
+};
+
+// Re-export core types
+pub use core::{CoreError, CoreResult, Entity, Project, Workspace, WorkspaceType};
+
+// Re-export CLI types
+pub use cli::{CliError, CliParser};
 
 /// Commonly used types and traits
 ///
@@ -278,12 +288,15 @@ pub use infrastructure::workflow;
 /// ```
 #[allow(ambiguous_glob_reexports)]
 pub mod prelude {
-    #[allow(unused_imports)]
-    pub use crate::infrastructure::generation::prelude::*;
-    #[allow(unused_imports)]
-    pub use crate::infrastructure::learning::prelude::*;
-    #[allow(unused_imports)]
-    pub use crate::infrastructure::metadata::prelude::*;
-    #[allow(unused_imports)]
-    pub use crate::infrastructure::telemetry::prelude::*;
+    // Core types
+    pub use crate::core::prelude::*;
+
+    // CLI types
+    pub use crate::cli::prelude::*;
+
+    // Infrastructure types
+    pub use crate::infrastructure::prelude::*;
+
+    // Utils types
+    pub use crate::utils::*;
 }

@@ -55,7 +55,7 @@ enum EntityCommands {
 
         /// Show detailed information
         #[arg(short, long)]
-        detailed: bool,
+        is_detailed: bool,
     },
 
     /// Show entity details
@@ -81,7 +81,7 @@ enum EntityCommands {
 
         /// Skip confirmation
         #[arg(short, long)]
-        force: bool,
+        should_force: bool,
     },
 }
 
@@ -110,7 +110,7 @@ enum SpecCommands {
 
         /// Skip confirmation
         #[arg(long)]
-        force: bool,
+        should_force: bool,
     },
 
     /// Review specifications for a project
@@ -121,7 +121,7 @@ enum SpecCommands {
 
         /// Show detailed information
         #[arg(short, long)]
-        detailed: bool,
+        is_detailed: bool,
     },
 
     /// Approve specifications for a project
@@ -132,7 +132,7 @@ enum SpecCommands {
 
         /// Skip confirmation
         #[arg(long)]
-        force: bool,
+        should_force: bool,
     },
 
     /// Show workflow status
@@ -143,7 +143,7 @@ enum SpecCommands {
 
         /// Show detailed information
         #[arg(short, long)]
-        detailed: bool,
+        is_detailed: bool,
     },
 
     /// Reset workflow to initial state
@@ -154,7 +154,7 @@ enum SpecCommands {
 
         /// Skip confirmation
         #[arg(long)]
-        force: bool,
+        should_force: bool,
     },
 }
 
@@ -176,11 +176,11 @@ enum Commands {
 
         /// Skip dependency installation
         #[arg(long)]
-        skip_deps: bool,
+        should_skip_deps: bool,
 
         /// Skip initial tests
         #[arg(long)]
-        skip_tests: bool,
+        should_skip_tests: bool,
     },
 
     /// Generate code from a template
@@ -203,7 +203,7 @@ enum Commands {
 
         /// Print to console instead of file
         #[arg(long)]
-        print: bool,
+        should_print: bool,
     },
 
     /// Run tests across all projects
@@ -214,11 +214,11 @@ enum Commands {
 
         /// Show verbose output
         #[arg(short, long)]
-        verbose: bool,
+        is_verbose: bool,
 
         /// Stop on first failure
         #[arg(long)]
-        stop_on_failure: bool,
+        should_stop_on_failure: bool,
     },
 
     /// Run linters across all projects
@@ -229,15 +229,15 @@ enum Commands {
 
         /// Auto-fix issues where possible
         #[arg(long)]
-        fix: bool,
+        should_fix: bool,
 
         /// Show verbose output
         #[arg(short, long)]
-        verbose: bool,
+        is_verbose: bool,
 
         /// Stop on first failure
         #[arg(long)]
-        stop_on_failure: bool,
+        should_stop_on_failure: bool,
     },
 
     /// Validate shared schemas
@@ -248,15 +248,15 @@ enum Commands {
 
         /// Check for breaking changes
         #[arg(long)]
-        check_breaking: bool,
+        should_check_breaking: bool,
 
         /// Generate SDK from schemas
         #[arg(long)]
-        generate_sdk: bool,
+        should_generate_sdk: bool,
 
         /// Show verbose output
         #[arg(short, long)]
-        verbose: bool,
+        is_verbose: bool,
     },
 
     /// Manage project entities
@@ -284,11 +284,11 @@ enum Commands {
 
         /// Skip validation
         #[arg(long)]
-        skip_validation: bool,
+        should_skip_validation: bool,
 
         /// Skip approval
         #[arg(long)]
-        skip_approval: bool,
+        should_skip_approval: bool,
     },
 
     /// Validate generated code
@@ -371,7 +371,7 @@ enum Commands {
         /// warnings, errors, and dependency information. Report is saved to
         /// automation/logs/build-YYYYMMDD-HHMMSS.json
         #[arg(short, long)]
-        report: bool,
+        should_report: bool,
 
         /// Check build time threshold in seconds
         ///
@@ -387,7 +387,7 @@ enum Commands {
         /// Builds the project twice and compares artifact hashes to ensure
         /// deterministic builds. Fails if hashes don't match.
         #[arg(short = 'v', long)]
-        verify_reproducible: bool,
+        should_verify_reproducible: bool,
     },
 
     /// Generate training datasets from workspace files
@@ -490,7 +490,7 @@ enum Commands {
         ///
         /// Example: wst dataset-builder --split-mode
         #[arg(long)]
-        split_mode: bool,
+        should_split_mode: bool,
 
         /// Show detailed progress information
         ///
@@ -499,7 +499,7 @@ enum Commands {
         ///
         /// Example: wst dataset-builder --verbose
         #[arg(short, long)]
-        verbose: bool,
+        is_verbose: bool,
     },
 
     /// Manage snapshot testing and approvals
@@ -616,75 +616,75 @@ async fn main() -> Result<()> {
             name,
             technology,
             location,
-            skip_deps,
-            skip_tests,
-        } => commands::scaffold::run(name, technology, location, skip_deps, skip_tests),
+            should_skip_deps,
+            should_skip_tests,
+        } => commands::scaffold::run(name, technology, location, should_skip_deps, should_skip_tests),
 
         Commands::Generate {
             template,
             language,
             name,
             output,
-            print,
-        } => commands::generate::run(template, language, name, output, print),
+            should_print,
+        } => commands::generate::run(template, language, name, output, should_print),
 
         Commands::Test {
             filter,
-            verbose,
-            stop_on_failure,
-        } => commands::test::run(filter, verbose, stop_on_failure),
+            is_verbose,
+            should_stop_on_failure,
+        } => commands::test::run(filter, is_verbose, should_stop_on_failure),
 
         Commands::Lint {
             filter,
-            fix,
-            verbose,
-            stop_on_failure,
-        } => commands::lint::run(filter, fix, verbose, stop_on_failure),
+            should_fix,
+            is_verbose,
+            should_stop_on_failure,
+        } => commands::lint::run(filter, should_fix, is_verbose, should_stop_on_failure),
 
         Commands::ValidateSchemas {
             path,
-            check_breaking,
-            generate_sdk,
-            verbose,
-        } => commands::validate_schemas::run(path, check_breaking, generate_sdk, verbose),
+            should_check_breaking,
+            should_generate_sdk,
+            is_verbose,
+        } => commands::validate_schemas::run(path, should_check_breaking, should_generate_sdk, is_verbose),
 
         Commands::Entity { command } => {
             let handler = commands::entity::EntityCommandHandler::new();
             match command {
                 EntityCommands::Add { project, name } => handler.add(&project, name).await,
-                EntityCommands::List { project, detailed } => {
-                    handler.list(&project, detailed).await
+                EntityCommands::List { project, is_detailed } => {
+                    handler.list(&project, is_detailed).await
                 }
                 EntityCommands::Show { project, entity } => handler.show(&project, &entity).await,
                 EntityCommands::Remove {
                     project,
                     entity,
-                    force,
-                } => handler.remove(&project, &entity, force).await,
+                    should_force,
+                } => handler.remove(&project, &entity, should_force).await,
             }
         }
 
         Commands::Mcp { port, host } => infrastructure::mcp::server::run(host, port).await,
 
         Commands::Build {
-            report,
+            should_report,
             check_threshold,
-            verify_reproducible,
-        } => commands::build::run(report, check_threshold, verify_reproducible).await,
+            should_verify_reproducible,
+        } => commands::build::run(should_report, check_threshold, should_verify_reproducible).await,
 
         Commands::DatasetBuilder {
             target_dir,
             output_dir,
             config,
-            split_mode,
-            verbose,
-        } => commands::dataset_builder::run(target_dir, output_dir, config, split_mode, verbose),
+            should_split_mode,
+            is_verbose,
+        } => commands::dataset_builder::run(target_dir, output_dir, config, should_split_mode, is_verbose),
 
         Commands::GenerateCode {
             project,
-            skip_validation,
-            skip_approval,
-        } => commands::generation::generate(&project, skip_validation, skip_approval).await,
+            should_skip_validation,
+            should_skip_approval,
+        } => commands::generation::generate(&project, should_skip_validation, should_skip_approval).await,
 
         Commands::Validate { project } => commands::generation::validate(&project).await,
 
@@ -693,20 +693,20 @@ async fn main() -> Result<()> {
         Commands::Approve { project } => commands::generation::approve(&project).await,
 
         Commands::Spec { command } => match command {
-            SpecCommands::Create { project, force } => {
-                commands::spec::create(&project, force).await
+            SpecCommands::Create { project, should_force } => {
+                commands::spec::create(&project, should_force).await
             }
-            SpecCommands::Review { project, detailed } => {
-                commands::spec::review(&project, detailed).await
+            SpecCommands::Review { project, is_detailed } => {
+                commands::spec::review(&project, is_detailed).await
             }
-            SpecCommands::Approve { project, force } => {
-                commands::spec::approve(&project, force).await
+            SpecCommands::Approve { project, should_force } => {
+                commands::spec::approve(&project, should_force).await
             }
-            SpecCommands::Status { project, detailed } => {
-                commands::spec::workflow_status(project, detailed).await
+            SpecCommands::Status { project, is_detailed } => {
+                commands::spec::workflow_status(project, is_detailed).await
             }
-            SpecCommands::Reset { project, force } => {
-                commands::spec::workflow_reset(&project, force).await
+            SpecCommands::Reset { project, should_force } => {
+                commands::spec::workflow_reset(&project, should_force).await
             }
         },
 

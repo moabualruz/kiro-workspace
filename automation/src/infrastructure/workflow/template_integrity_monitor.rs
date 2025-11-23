@@ -103,7 +103,7 @@ pub struct IntegrityCheckResult {
     /// High priority issues count
     pub high_count: usize,
     /// Check passed (no critical/high issues)
-    pub passed: bool,
+    pub is_passed: bool,
     /// Execution time in milliseconds
     pub execution_time_ms: u64,
 }
@@ -117,7 +117,7 @@ impl IntegrityCheckResult {
             total_issues: 0,
             critical_count: 0,
             high_count: 0,
-            passed: true,
+            is_passed: true,
             execution_time_ms: 0,
         }
     }
@@ -127,11 +127,11 @@ impl IntegrityCheckResult {
         match issue.severity {
             IntegritySeverity::Critical => {
                 self.critical_count += 1;
-                self.passed = false;
+                self.is_passed = false;
             }
             IntegritySeverity::High => {
                 self.high_count += 1;
-                self.passed = false;
+                self.is_passed = false;
             }
             _ => {}
         }
@@ -438,9 +438,9 @@ impl TemplateIntegrityMonitor {
 
         // Run syntax validation
         let syntax_issues = TemplateSyntaxValidator::validate_syntax(template_path, template_name);
-        for issue in syntax_issues {
+        syntax_issues.into_iter().for_each(|issue| {
             result.add_issue(issue);
-        }
+        });
 
         // Run completeness check
         let required_sections = vec!["{{", "}}"];
@@ -449,9 +449,9 @@ impl TemplateIntegrityMonitor {
             template_name,
             &required_sections,
         );
-        for issue in completeness_issues {
+        completeness_issues.into_iter().for_each(|issue| {
             result.add_issue(issue);
-        }
+        });
 
         // Run corruption detection
         let expected_checksum = template_metadata.get("checksum").and_then(|v| v.as_str());
@@ -460,16 +460,16 @@ impl TemplateIntegrityMonitor {
             template_name,
             expected_checksum,
         );
-        for issue in corruption_issues {
+        corruption_issues.into_iter().for_each(|issue| {
             result.add_issue(issue);
-        }
+        });
 
         // Run dependency validation
         let dependency_issues =
             TemplateDependencyValidator::validate_dependencies(template_metadata, template_name);
-        for issue in dependency_issues {
+        dependency_issues.into_iter().for_each(|issue| {
             result.add_issue(issue);
-        }
+        });
 
         result.execution_time_ms = start.elapsed().as_millis() as u64;
         result

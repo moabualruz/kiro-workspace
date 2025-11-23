@@ -49,7 +49,7 @@ pub struct SourceIdentification {
     /// Method used for identification
     pub analysis_method: String,
     /// Whether identification has been verified
-    pub verified: bool,
+    pub is_verified: bool,
     /// Timestamp of identification
     pub identified_at: DateTime<Utc>,
     /// Who performed the identification
@@ -77,7 +77,7 @@ impl SourceIdentification {
             source_version,
             confidence,
             analysis_method,
-            verified: false,
+            is_verified: false,
             identified_at: Utc::now(),
             identified_by,
             metadata: HashMap::new(),
@@ -86,7 +86,7 @@ impl SourceIdentification {
 
     /// Mark as verified
     pub fn mark_verified(mut self) -> Self {
-        self.verified = true;
+        self.is_verified = true;
         self
     }
 
@@ -227,49 +227,62 @@ impl SourceIdentificationEngine {
         identified_by: String,
     ) -> Result<SourceIdentification, String> {
         // Try pattern matching against templates
-        let mut candidates = Vec::new();
-
-        for template in self.templates.values() {
-            for pattern in &template.patterns {
-                if code_pattern.contains(pattern) {
-                    candidates.push(IdentificationCandidate::new(
-                        SourceType::Template,
-                        template.path.clone(),
-                        template.version.clone(),
-                        0.9,
-                        IdentificationMethod::PatternMatching,
-                    ));
-                }
-            }
-        }
-
-        for boilerplate in self.boilerplates.values() {
-            for pattern in &boilerplate.patterns {
-                if code_pattern.contains(pattern) {
-                    candidates.push(IdentificationCandidate::new(
-                        SourceType::Boilerplate,
-                        boilerplate.path.clone(),
-                        boilerplate.version.clone(),
-                        0.85,
-                        IdentificationMethod::PatternMatching,
-                    ));
-                }
-            }
-        }
+        let mut candidates: Vec<IdentificationCandidate> = self
+            .templates
+            .values()
+            .flat_map(|template| {
+                template
+                    .patterns
+                    .iter()
+                    .filter(|pattern| code_pattern.contains(*pattern))
+                    .map(move |_| {
+                        IdentificationCandidate::new(
+                            SourceType::Template,
+                            template.path.clone(),
+                            template.version.clone(),
+                            0.9,
+                            IdentificationMethod::PatternMatching,
+                        )
+                    })
+            })
+            .chain(
+                self.boilerplates
+                    .values()
+                    .flat_map(|boilerplate| {
+                        boilerplate
+                            .patterns
+                            .iter()
+                            .filter(|pattern| code_pattern.contains(*pattern))
+                            .map(move |_| {
+                                IdentificationCandidate::new(
+                                    SourceType::Boilerplate,
+                                    boilerplate.path.clone(),
+                                    boilerplate.version.clone(),
+                                    0.85,
+                                    IdentificationMethod::PatternMatching,
+                                )
+                            })
+                    }),
+            )
+            .collect();
 
         if candidates.is_empty() {
             return Err("No source identified for issue".to_string());
         }
 
         // Sort by confidence (highest first)
-        candidates.sort_by(|a, b| b.confidence.partial_cmp(&a.confidence).unwrap());
+        candidates.sort_by(|a, b| {
+            b.confidence
+                .partial_cmp(&a.confidence)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
 
-        let best = &candidates[0];
+        let best = candidates.into_iter().next().unwrap();
         let identification = SourceIdentification::new(
             issue_id,
             best.source_type,
-            best.source_path.clone(),
-            best.source_version.clone(),
+            best.source_path,
+            best.source_version,
             best.confidence,
             best.method.to_string(),
             identified_by,
@@ -281,38 +294,51 @@ impl SourceIdentificationEngine {
 
     /// Get all candidates for an issue
     pub fn get_candidates(&self, code_pattern: String) -> Vec<IdentificationCandidate> {
-        let mut candidates = Vec::new();
-
-        for template in self.templates.values() {
-            for pattern in &template.patterns {
-                if code_pattern.contains(pattern) {
-                    candidates.push(IdentificationCandidate::new(
-                        SourceType::Template,
-                        template.path.clone(),
-                        template.version.clone(),
-                        0.9,
-                        IdentificationMethod::PatternMatching,
-                    ));
-                }
-            }
-        }
-
-        for boilerplate in self.boilerplates.values() {
-            for pattern in &boilerplate.patterns {
-                if code_pattern.contains(pattern) {
-                    candidates.push(IdentificationCandidate::new(
-                        SourceType::Boilerplate,
-                        boilerplate.path.clone(),
-                        boilerplate.version.clone(),
-                        0.85,
-                        IdentificationMethod::PatternMatching,
-                    ));
-                }
-            }
-        }
+        let mut candidates: Vec<IdentificationCandidate> = self
+            .templates
+            .values()
+            .flat_map(|template| {
+                template
+                    .patterns
+                    .iter()
+                    .filter(|pattern| code_pattern.contains(*pattern))
+                    .map(move |_| {
+                        IdentificationCandidate::new(
+                            SourceType::Template,
+                            template.path.clone(),
+                            template.version.clone(),
+                            0.9,
+                            IdentificationMethod::PatternMatching,
+                        )
+                    })
+            })
+            .chain(
+                self.boilerplates
+                    .values()
+                    .flat_map(|boilerplate| {
+                        boilerplate
+                            .patterns
+                            .iter()
+                            .filter(|pattern| code_pattern.contains(*pattern))
+                            .map(move |_| {
+                                IdentificationCandidate::new(
+                                    SourceType::Boilerplate,
+                                    boilerplate.path.clone(),
+                                    boilerplate.version.clone(),
+                                    0.85,
+                                    IdentificationMethod::PatternMatching,
+                                )
+                            })
+                    }),
+            )
+            .collect();
 
         // Sort by confidence (highest first)
-        candidates.sort_by(|a, b| b.confidence.partial_cmp(&a.confidence).unwrap());
+        candidates.sort_by(|a, b| {
+            b.confidence
+                .partial_cmp(&a.confidence)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
         candidates
     }
 
@@ -337,19 +363,20 @@ impl SourceIdentificationEngine {
     /// Get statistics
     pub fn statistics(&self) -> SourceIdentificationStatistics {
         let total_identifications = self.identifications.len();
-        let verified_count = self.identifications.iter().filter(|i| i.verified).count();
+        let verified_count = self.identifications.iter().filter(|i| i.is_verified).count();
         let high_confidence_count = self
             .identifications
             .iter()
             .filter(|i| i.is_high_confidence())
             .count();
 
-        let mut by_source_type = HashMap::new();
-        for identification in &self.identifications {
-            *by_source_type
-                .entry(identification.source_type.to_string())
-                .or_insert(0) += 1;
-        }
+        let by_source_type = self.identifications
+            .iter()
+            .fold(HashMap::new(), |mut map, identification| {
+                *map.entry(identification.source_type.to_string())
+                    .or_insert(0) += 1;
+                map
+            });
 
         SourceIdentificationStatistics {
             total_identifications,

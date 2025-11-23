@@ -201,10 +201,9 @@ impl HybridModeManager {
     /// Get project type based on migration level
     pub fn get_project_type(&self, project_name: &str) -> Result<ProjectType, CoreError> {
         let level = self.get_level(project_name)?;
-        Ok(if level == MigrationLevel::Unmanaged {
-            ProjectType::Unmanaged
-        } else {
-            ProjectType::Managed
+        Ok(match level {
+            MigrationLevel::Unmanaged => ProjectType::Unmanaged,
+            MigrationLevel::Metadata | MigrationLevel::Generation | MigrationLevel::Automation | MigrationLevel::Full => ProjectType::Managed,
         })
     }
 

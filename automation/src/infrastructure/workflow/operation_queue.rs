@@ -185,15 +185,11 @@ impl OperationQueue {
     /// Get next pending operation
     pub fn dequeue_pending(&mut self) -> Option<QueuedOperation> {
         // Find first pending operation
-        if let Some(pos) = self
-            .queue
+        self.queue
             .iter()
             .position(|op| op.status == OperationStatus::Pending)
-        {
-            Some(self.queue.remove(pos).unwrap())
-        } else {
-            None
-        }
+            .map(|pos| self.queue.remove(pos))
+            .flatten()
     }
 
     /// Get operation by ID
@@ -292,11 +288,11 @@ impl OperationQueue {
 
     /// Remove operation from queue
     pub fn remove_operation(&mut self, id: &str) -> Option<QueuedOperation> {
-        if let Some(pos) = self.queue.iter().position(|op| op.id == id) {
-            Some(self.queue.remove(pos).unwrap())
-        } else {
-            None
-        }
+        self.queue
+            .iter()
+            .position(|op| op.id == id)
+            .map(|pos| self.queue.remove(pos))
+            .flatten()
     }
 
     /// Get operations by type

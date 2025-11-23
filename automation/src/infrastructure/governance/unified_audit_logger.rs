@@ -534,12 +534,16 @@ impl UnifiedAuditLogger for InMemoryUnifiedAuditLogger {
                 stats.critical_events += 1;
             }
 
-            // Track date range
-            if min_date.is_none() || event.timestamp < min_date.unwrap() {
-                min_date = Some(event.timestamp);
+            // Track date range using pattern matching
+            match min_date {
+                None => min_date = Some(event.timestamp),
+                Some(current_min) if event.timestamp < current_min => min_date = Some(event.timestamp),
+                _ => {}
             }
-            if max_date.is_none() || event.timestamp > max_date.unwrap() {
-                max_date = Some(event.timestamp);
+            match max_date {
+                None => max_date = Some(event.timestamp),
+                Some(current_max) if event.timestamp > current_max => max_date = Some(event.timestamp),
+                _ => {}
             }
         }
 

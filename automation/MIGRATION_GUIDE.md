@@ -1,699 +1,755 @@
-# Migration Guide - Milestone 1 Restructuring
+# Milestone 1 Migration Guide
 
 ## Overview
 
-This guide explains how to work with the restructured automation project after Milestone 1. It covers the new directory structure, test organization, configuration file locations, and common development tasks.
+This guide explains how to work with the new directory structure and import patterns after Milestone 1 restructuring. It covers the new filesystem organization, test structure, configuration locations, and common development tasks.
 
 ## Quick Start
 
-### Understanding the New Structure
+### 1. Understand the New Structure
 
-The project is now organized according to Rust conventions:
+The project is now organized as follows:
 
 ```
 automation/
-├── src/              # Production code only (no tests)
-├── tests/            # All test code (organized by module)
-├── config/           # Configuration files
-├── scripts/          # Build scripts (ready for future use)
-├── legacy/           # Deprecated code (preserved)
-├── logs/             # Build logs and artifacts
-└── docs/             # Documentation
+├── src/                    # Production code only (no tests)
+├── tests/                  # All test code (organized by module)
+├── config/                 # Configuration files (centralized)
+├── scripts/                # Build scripts (organized)
+├── legacy/                 # Deprecated code (preserved)
+└── logs/                   # Build artifacts (organized)
 ```
 
-### Key Changes
+**Key Change**: Tests are no longer embedded in `src/` files. They're now in `tests/` directory.
 
-1. **Tests Moved**: All test code moved from `src/` to `tests/`
-2. **Configuration Centralized**: Config files in `config/` directory
-3. **Logs Organized**: Build logs in `logs/` directory
-4. **Deprecated Code Preserved**: Legacy code in `legacy/` directory
-5. **Binary Size Reduced**: 5-10% smaller due to test extraction
+### 2. Update Your Imports
 
-## Working with the New Structure
+Use the re-export pattern for simpler imports:
 
-### Adding Production Code
+**Before**:
+```rust
+use workspace_tools::infrastructure::generation::template::Template;
+use workspace_tools::infrastructure::standards::validator::StandardsValidator;
+```
 
-#### Step 1: Create Source File
+**After**:
+```rust
+use workspace_tools::generation::Template;
+use workspace_tools::standards::StandardsValidator;
+// or
+use workspace_tools::prelude::*;
+```
+
+### 3. Run Tests
+
+Tests are now in `tests/` directory:
+
 ```bash
-# Create a new module in src/
-touch src/cli/new_command.rs
-```
-
-#### Step 2: Add Module Declaration
-```rust
-// In src/cli/mod.rs
-pub mod new_command;
-```
-
-#### Step 3: Implement Code
-```rust
-// In src/cli/new_command.rs
-pub fn execute() {
-    println!("New command executed");
-}
-```
-
-#### Step 4: Use in CLI
-```rust
-// In src/cli/router.rs
-use crate::cli::new_command;
-
-// Route to new command
-```
-
-### Adding Tests
-
-#### Step 1: Create Test File
-```bash
-# Create test file mirroring src/ structure
-touch tests/cli/new_command_test.rs
-```
-
-#### Step 2: Write Tests
-```rust
-// In tests/cli/new_command_test.rs
-#[cfg(test)]
-mod tests {
-    use automation::cli::new_command;
-
-    #[test]
-    fn test_execute() {
-        // Test implementation
-    }
-}
-```
-
-#### Step 3: Run Tests
-```bash
-# Run specific test file
-cargo test --test new_command_test
-
 # Run all tests
 cargo test --all
 
-# Run tests for specific module
-cargo test cli::
+# Run specific test module
+cargo test --test '*standards*'
+
+# Run with output
+cargo test --all -- --nocapture
 ```
 
-### Test Organization
+## Directory Structure Guide
 
-#### Directory Structure
+### Source Code (`src/`)
+
+**Purpose**: Production code only
+
+**Organization**:
+- `src/cli/` - CLI layer (user interface)
+- `src/commands/` - Command implementations
+- `src/core/` - Domain models and business logic
+- `src/infrastructure/` - Cross-cutting concerns
+- `src/utils/` - Shared utilities
+- `src/deprecated/` - Legacy code (preserved)
+
+**Key Rule**: No test code in `src/`. All tests moved to `tests/`.
+
+**Example**:
+```
+src/
+├── cli/
+│   ├── mod.rs              # CLI module root
+│   ├── parser.rs           # CLI parser
+│   ├── router.rs           # Command routing
+│   └── interactive/        # Interactive CLI
+├── commands/
+│   ├── mod.rs
+│   ├── build.rs
+│   ├── generate.rs
+│   └── dataset_builder/
+├── core/
+│   ├── mod.rs
+│   ├── entity.rs
+│   ├── project.rs
+│   └── workspace.rs
+├── infrastructure/
+│   ├── mod.rs
+│   ├── generation/         # Code generation
+│   ├── standards/          # Standards enforcement
+│   ├── governance/         # Governance & compliance
+│   └── ... (other modules)
+└── utils/
+    ├── mod.rs
+    ├── fs.rs
+    └── exec.rs
+```
+
+### Test Code (`tests/`)
+
+**Purpose**: All test code (organized by module)
+
+**Organization**: Mirrors `src/` structure
+
+**Types**:
+- Integration tests: `*_test.rs`, `*_tests.rs`, `*_integration_test.rs`
+- Property-based tests: `*_property_tests.rs`
+- Unit tests: `*_unit_tests.rs`
+- Fixtures: `tests/fixtures/`
+- Examples: `tests/examples/`
+
+**Example**:
 ```
 tests/
-├── cli/                    # Tests for CLI module
-│   ├── new_command_test.rs
-│   └── interactive/        # Tests for interactive CLI
-├── commands/               # Tests for commands module
-├── core/                   # Tests for core module
-├── infrastructure/         # Tests for infrastructure module
-│   ├── boilerplate_management/
-│   ├── build/
-│   ├── document_management/
+├── cli/                    # Tests for src/cli/
+│   ├── parser_test.rs
+│   ├── router_test.rs
+│   └── interactive/
+├── commands/               # Tests for src/commands/
+│   ├── build_test.rs
+│   └── generate_test.rs
+├── core/                   # Tests for src/core/
+│   ├── entity_test.rs
+│   └── project_test.rs
+├── infrastructure/         # Tests for src/infrastructure/
 │   ├── generation/
-│   ├── governance/
-│   ├── learning/
-│   ├── llm_integration/
-│   ├── mcp/
-│   ├── metadata/
-│   ├── migration/
-│   ├── protocol/
 │   ├── standards/
-│   ├── storage/
-│   ├── telemetry/
-│   ├── testing/
-│   └── workflow/
-├── utils/                  # Tests for utils module
+│   └── governance/
 ├── fixtures/               # Shared test data
-├── snapshots/              # Snapshot testing data
+│   ├── test-config.yaml
+│   └── test-data.json
 └── examples/               # Example tests
+    └── snapshot_example.rs
 ```
 
-#### Test File Naming
-- **Unit Tests**: `*_test.rs` or `*_tests.rs`
-- **Integration Tests**: `*_integration_test.rs`
-- **Property-Based Tests**: `*_property_tests.rs`
-- **Example Tests**: `*_example.rs`
+### Configuration (`config/`)
 
-#### Test Module Organization
+**Purpose**: Centralized configuration files
+
+**Files**:
+- `config/clippy.toml` - Linting rules
+- `config/rust-toolchain.toml` - Rust version
+- `config/insta.yaml` - Snapshot testing configuration
+- `config/.env.example` - Environment variables template
+
+**Key Change**: Configuration files moved from root to `config/` directory.
+
+**Example**:
+```bash
+# Before
+cat clippy.toml
+
+# After
+cat config/clippy.toml
+```
+
+### Build Scripts (`scripts/`)
+
+**Purpose**: Build automation and scripts
+
+**Organization**:
+- `scripts/build/` - Build automation scripts
+- `scripts/legacy/` - Deprecated scripts
+
+**Key Change**: Scripts organized in `scripts/` directory.
+
+### Deprecated Code (`legacy/`)
+
+**Purpose**: Preserved obsolete code
+
+**Organization**:
+- `legacy/deprecated/` - Deprecated code from `src/deprecated/`
+- `legacy/deprecated/DEPRECATION.md` - Deprecation documentation
+- `legacy/deprecated/INVENTORY.md` - Inventory of deprecated items
+- `legacy/deprecated/MIGRATION.md` - Migration guide
+
+**Key Rule**: Deprecated code preserved without modification.
+
+### Build Artifacts (`logs/`)
+
+**Purpose**: Build output and artifacts
+
+**Files**:
+- `logs/build-output.log` - Build output
+- `logs/test-results.log` - Test results
+- `logs/check-output.log` - Cargo check output
+
+**Key Change**: Build artifacts organized in `logs/` directory.
+
+## Import Patterns
+
+### Re-Export Pattern
+
+All modules use re-exports to simplify imports. This is documented in:
+- `automation/REEXPORT_STRATEGY.md` - Comprehensive strategy
+- `.kiro/steering/rust-module-organization.md` - Best practices
+
+### Import Examples
+
+#### Example 1: Generation Module
+
+**Before**:
 ```rust
-// In tests/cli/new_command_test.rs
-
-// Unit tests
-#[cfg(test)]
-mod unit_tests {
-    #[test]
-    fn test_function() { }
-}
-
-// Integration tests
-#[cfg(test)]
-mod integration_tests {
-    #[test]
-    fn test_integration() { }
-}
-
-// Property-based tests
-#[cfg(test)]
-mod property_tests {
-    use proptest::prelude::*;
-
-    proptest! {
-        #[test]
-        fn test_property(x in any::<i32>()) {
-            // Property test
-        }
-    }
-}
+use workspace_tools::infrastructure::generation::template::Template;
+use workspace_tools::infrastructure::generation::orchestrator::GenerationOrchestrator;
+use workspace_tools::infrastructure::generation::error::GenerationError;
 ```
 
-### Configuration Files
-
-#### Location
-```
-config/
-├── clippy.toml              # Clippy linting rules
-├── rust-toolchain.toml      # Rust version specification
-├── insta.yaml               # Snapshot testing configuration
-└── .env.example             # Environment variables template
-```
-
-#### Using Configuration
-
-##### Clippy Configuration
-```bash
-# Run clippy with configuration
-cargo clippy --all-targets
-
-# Configuration is automatically loaded from config/clippy.toml
-```
-
-##### Rust Toolchain
-```bash
-# Rust version is automatically loaded from config/rust-toolchain.toml
-rustc --version
-
-# Override if needed
-rustup override set stable
-```
-
-##### Environment Variables
-```bash
-# Copy example to .env
-cp config/.env.example .env
-
-# Edit .env with your values
-# Load in your shell or application
-```
-
-##### Snapshot Testing
-```bash
-# Snapshot configuration is automatically loaded from config/insta.yaml
-cargo test --lib
-
-# Review snapshots
-cargo insta review
-```
-
-#### Adding New Configuration
-
-1. **Create Configuration File**
-   ```bash
-   touch config/new_config.toml
-   ```
-
-2. **Add Configuration**
-   ```toml
-   [section]
-   key = "value"
-   ```
-
-3. **Load in Code**
-   ```rust
-   use std::fs;
-   
-   let config = fs::read_to_string("config/new_config.toml")?;
-   let parsed: Config = toml::from_str(&config)?;
-   ```
-
-4. **Document in README**
-   - Add to configuration section
-   - Explain purpose and usage
-   - Provide examples
-
-### Build Logs and Artifacts
-
-#### Location
-```
-logs/
-├── build-output.log
-├── test-results.log
-├── clippy-verification.log
-└── ... (other logs)
-```
-
-#### Viewing Logs
-```bash
-# View build output
-cat logs/build-output.log
-
-# View test results
-cat logs/test-results.log
-
-# Search logs
-grep "error" logs/*.log
-
-# Follow log file
-tail -f logs/build-output.log
-```
-
-#### Managing Logs
-```bash
-# Clear old logs
-rm logs/*.log
-
-# Archive logs
-tar -czf logs-backup.tar.gz logs/
-
-# Rotate logs
-mv logs/build-output.log logs/build-output.log.1
-```
-
-#### Adding to .gitignore
-```gitignore
-# Build logs
-logs/*.log
-logs/*.txt
-
-# Keep directory
-!logs/.gitkeep
-```
-
-### Deprecated Code
-
-#### Location
-```
-legacy/deprecated/
-├── DEPRECATION.md           # Deprecation timeline
-├── INVENTORY.md             # List of deprecated items
-├── lib.rs                   # Deprecated library code
-├── mod.rs                   # Deprecated module root
-└── modules/                 # Deprecated sub-modules
-    ├── backward_compat.rs
-    └── MIGRATION.md
-```
-
-#### Understanding Deprecation
-
-1. **Check DEPRECATION.md**
-   - Understand why code is deprecated
-   - Check deprecation timeline
-   - Find migration path
-
-2. **Review INVENTORY.md**
-   - List of deprecated items
-   - Reason for deprecation
-   - Replacement code
-
-3. **Follow MIGRATION.md**
-   - Step-by-step migration guide
-   - Code examples
-   - Common issues
-
-#### Migrating from Deprecated Code
-
+**After**:
 ```rust
-// Before (deprecated)
-use automation::legacy::deprecated::old_function;
-old_function();
+// Option 1: Direct re-export
+use workspace_tools::generation::{Template, GenerationOrchestrator, GenerationError};
 
-// After (new)
-use automation::cli::new_command;
-new_command::execute();
+// Option 2: With prelude
+use workspace_tools::generation::prelude::*;
+
+// Option 3: Root prelude
+use workspace_tools::prelude::*;
 ```
 
-#### Removing Deprecated Code
+#### Example 2: Standards Module
 
-1. **Verify No Usage**
-   ```bash
-   grep -r "old_function" src/
-   ```
+**Before**:
+```rust
+use workspace_tools::infrastructure::standards::validator::StandardsValidator;
+use workspace_tools::infrastructure::standards::config::StandardsConfig;
+use workspace_tools::infrastructure::standards::error::StandardsError;
+```
 
-2. **Update All References**
-   - Replace with new code
-   - Update tests
-   - Update documentation
+**After**:
+```rust
+// Option 1: Direct re-export
+use workspace_tools::standards::{StandardsValidator, StandardsConfig, StandardsError};
 
-3. **Remove from Legacy**
-   ```bash
-   rm legacy/deprecated/old_module.rs
-   ```
+// Option 2: With prelude
+use workspace_tools::standards::prelude::*;
+```
 
-4. **Update INVENTORY.md**
-   - Mark as removed
-   - Document removal date
-   - Link to replacement
+#### Example 3: Core Module
 
-## Common Development Tasks
+**Before**:
+```rust
+use workspace_tools::core::entity::Entity;
+use workspace_tools::core::project::Project;
+use workspace_tools::core::workspace::Workspace;
+```
+
+**After**:
+```rust
+// Option 1: Direct re-export
+use workspace_tools::core::{Entity, Project, Workspace};
+
+// Option 2: With prelude
+use workspace_tools::core::prelude::*;
+```
+
+### Re-Export Hierarchy
+
+**Level 1: Leaf Modules** (Single files)
+- No re-exports needed
+- Example: `src/infrastructure/generation/template.rs`
+
+**Level 2: Parent Modules** (Multiple files)
+- Re-export key types from submodules
+- Example: `src/infrastructure/generation/mod.rs`
+  ```rust
+  pub mod template;
+  pub mod orchestrator;
+  pub mod error;
+  
+  pub use template::Template;
+  pub use orchestrator::GenerationOrchestrator;
+  pub use error::{GenerationError, GenerationResult};
+  
+  pub mod prelude {
+      pub use super::{Template, GenerationOrchestrator, GenerationError, GenerationResult};
+  }
+  ```
+
+**Level 3: Top-Level Modules** (Multiple submodules)
+- Re-export key types from all submodules
+- Example: `src/infrastructure/mod.rs`
+  ```rust
+  pub mod generation;
+  pub mod standards;
+  pub mod governance;
+  
+  pub use generation::{Template, GenerationOrchestrator};
+  pub use standards::StandardsValidator;
+  pub use governance::GovernanceEngine;
+  
+  pub mod prelude {
+      pub use super::{Template, GenerationOrchestrator, StandardsValidator, GovernanceEngine};
+  }
+  ```
+
+**Level 4: Root Library** (lib.rs)
+- Re-export most commonly used types
+- Example: `src/lib.rs`
+  ```rust
+  pub mod core;
+  pub mod cli;
+  pub mod commands;
+  pub mod infrastructure;
+  pub mod utils;
+  
+  pub use core::{Project, Workspace};
+  pub use infrastructure::{Template, StandardsValidator};
+  pub use cli::CliApp;
+  
+  pub mod prelude {
+      pub use super::{Project, Workspace, Template, StandardsValidator, CliApp};
+  }
+  ```
+
+## Test Organization
+
+### Test File Naming
+
+**Convention**:
+- Integration tests: `*_test.rs`, `*_tests.rs`, `*_integration_test.rs`
+- Property-based tests: `*_property_tests.rs`
+- Unit tests: `*_unit_tests.rs`
+
+**Example**:
+```
+tests/
+├── cli/
+│   ├── parser_test.rs              # Integration test
+│   ├── parser_property_tests.rs    # Property-based test
+│   └── parser_unit_tests.rs        # Unit test
+├── standards/
+│   ├── validator_test.rs
+│   ├── validator_property_tests.rs
+│   └── validator_unit_tests.rs
+```
+
+### Test Directory Structure
+
+**Rule**: Mirror `src/` structure in `tests/`
+
+**Example**:
+```
+src/infrastructure/generation/
+├── mod.rs
+├── template.rs
+├── orchestrator.rs
+└── error.rs
+
+tests/generation/
+├── template_test.rs
+├── orchestrator_test.rs
+└── error_test.rs
+```
 
 ### Running Tests
 
-#### Run All Tests
 ```bash
+# Run all tests
 cargo test --all
-```
 
-#### Run Specific Test File
-```bash
-cargo test --test cli_new_command_test
-```
+# Run specific module tests
+cargo test --test '*generation*'
 
-#### Run Tests for Module
-```bash
-cargo test cli::
-```
+# Run specific test file
+cargo test --test 'generation/template_test'
 
-#### Run Unit Tests Only
-```bash
+# Run with output
+cargo test --all -- --nocapture
+
+# Run with specific number of threads
+cargo test --all -- --test-threads=1
+
+# Run only unit tests
 cargo test --lib
-```
 
-#### Run Integration Tests Only
-```bash
+# Run only integration tests
 cargo test --test '*'
 ```
 
-#### Run Property-Based Tests
-```bash
-cargo test property_tests
+### Test Imports
+
+**Pattern**: Import from `src/` normally
+
+```rust
+// tests/generation/template_test.rs
+use workspace_tools::generation::Template;
+use workspace_tools::generation::prelude::*;
+
+#[test]
+fn test_template_creation() {
+    let template = Template::new();
+    assert!(template.is_valid());
+}
 ```
 
-#### Run with Output
-```bash
-cargo test -- --nocapture
+## Configuration Files
+
+### Clippy Configuration
+
+**Location**: `config/clippy.toml`
+
+**Purpose**: Linting rules
+
+**Example**:
+```toml
+[lints.clippy]
+all = "deny"
+pedantic = "warn"
 ```
 
-#### Run Single Test
-```bash
-cargo test test_function_name
+### Rust Toolchain
+
+**Location**: `config/rust-toolchain.toml`
+
+**Purpose**: Rust version specification
+
+**Example**:
+```toml
+[toolchain]
+channel = "stable"
 ```
 
-### Building
+### Snapshot Testing
 
-#### Debug Build
-```bash
-cargo build
+**Location**: `config/insta.yaml`
+
+**Purpose**: Snapshot testing configuration
+
+**Example**:
+```yaml
+snapshot_suffix: ""
 ```
 
-#### Release Build
+### Environment Variables
+
+**Location**: `config/.env.example`
+
+**Purpose**: Environment variables template
+
+**Example**:
 ```bash
-cargo build --release
+DATABASE_URL=postgresql://localhost/automation
+LOG_LEVEL=info
 ```
 
-#### Check Compilation
+## Common Development Tasks
+
+### Adding New Production Code
+
+**Steps**:
+1. Create file in `src/<module>/`
+2. Add to module's `mod.rs`
+3. Add re-export if public type
+4. Update parent module re-exports if needed
+
+**Example**:
 ```bash
+# Create new file
+touch src/infrastructure/generation/new_feature.rs
+
+# Add to mod.rs
+echo "pub mod new_feature;" >> src/infrastructure/generation/mod.rs
+
+# Add re-export
+echo "pub use new_feature::NewFeature;" >> src/infrastructure/generation/mod.rs
+```
+
+### Adding New Tests
+
+**Steps**:
+1. Create file in `tests/<module>/`
+2. Use naming convention (`*_test.rs`, `*_property_tests.rs`, etc.)
+3. Import from `src/` normally
+4. Write tests
+
+**Example**:
+```bash
+# Create new test file
+touch tests/generation/new_feature_test.rs
+
+# Add test code
+cat > tests/generation/new_feature_test.rs << 'EOF'
+use workspace_tools::generation::NewFeature;
+
+#[test]
+fn test_new_feature() {
+    let feature = NewFeature::new();
+    assert!(feature.is_valid());
+}
+EOF
+```
+
+### Moving Files
+
+**Steps**:
+1. Move file to new location
+2. Update module declarations
+3. Update re-exports
+4. Verify imports still work
+
+**Example**:
+```bash
+# Move file
+mv src/infrastructure/old_module/feature.rs src/infrastructure/new_module/feature.rs
+
+# Update old module's mod.rs
+# Remove: pub mod feature;
+# Remove: pub use feature::Feature;
+
+# Update new module's mod.rs
+# Add: pub mod feature;
+# Add: pub use feature::Feature;
+
+# Verify
 cargo check
 ```
 
-#### Check All Targets
+### Refactoring Imports
+
+**Steps**:
+1. Identify old import paths
+2. Update to use re-exports
+3. Run `cargo check` to verify
+4. Run `cargo clippy` to check for issues
+
+**Example**:
 ```bash
+# Before
+use workspace_tools::infrastructure::generation::template::Template;
+
+# After
+use workspace_tools::generation::Template;
+
+# Verify
+cargo check
+cargo clippy
+```
+
+### Running Build Commands
+
+```bash
+# Check compilation
 cargo check --all-targets
-```
 
-### Code Quality
-
-#### Run Clippy
-```bash
-cargo clippy --all-targets
-```
-
-#### Format Code
-```bash
-cargo fmt
-```
-
-#### Check Formatting
-```bash
-cargo fmt -- --check
-```
-
-#### Run Tests and Clippy
-```bash
-cargo test --all && cargo clippy --all-targets
-```
-
-### Documentation
-
-#### Generate Documentation
-```bash
-cargo doc --open
-```
-
-#### Check Documentation
-```bash
-cargo doc --no-deps
-```
-
-#### Document Tests
-```bash
-cargo test --doc
-```
-
-### Performance
-
-#### Benchmark
-```bash
-cargo bench
-```
-
-#### Profile
-```bash
-cargo flamegraph
-```
-
-#### Check Binary Size
-```bash
+# Build release binary
 cargo build --release
-ls -lh target/release/automation
+
+# Run linter
+cargo clippy --all-targets --all-features -- -D warnings
+
+# Run tests
+cargo test --all
+
+# Generate documentation
+cargo doc --no-deps --open
 ```
 
 ## Troubleshooting
 
-### Compilation Errors
+### Import Errors
 
-#### Import Not Found
-```
-error[E0432]: unresolved import `crate::cli::new_command`
-```
+**Problem**: `use of undeclared crate or module`
 
 **Solution**:
-1. Check module is declared in `src/cli/mod.rs`
-2. Verify file exists at `src/cli/new_command.rs`
-3. Check for typos in import path
+1. Check if type is re-exported in module's `mod.rs`
+2. Check if module is re-exported in parent's `mod.rs`
+3. Use full path if re-export not available
+4. Add re-export if needed
 
-#### Test Not Found
+**Example**:
+```rust
+// Error: use of undeclared crate or module `generation`
+use workspace_tools::generation::Template;
+
+// Solution: Check if generation is re-exported in infrastructure/mod.rs
+// If not, add: pub use generation::Template;
 ```
-error: test not found
-```
+
+### Test Not Found
+
+**Problem**: `test not found`
 
 **Solution**:
 1. Check test file is in `tests/` directory
-2. Verify test function has `#[test]` attribute
+2. Check test function has `#[test]` attribute
 3. Check test file name matches pattern
+4. Run `cargo test --all` to list all tests
 
-### Test Failures
+**Example**:
+```bash
+# List all tests
+cargo test --all -- --list
 
-#### Test Panics
+# Run specific test
+cargo test --test 'generation/template_test' -- --exact
 ```
-thread 'test_name' panicked at 'assertion failed'
-```
+
+### Compilation Errors
+
+**Problem**: `error[E0432]: unresolved import`
 
 **Solution**:
-1. Check test logic
-2. Verify test data
-3. Add debug output with `println!`
-4. Run with `-- --nocapture` to see output
+1. Run `cargo check` to see full error
+2. Check import path is correct
+3. Check type is public
+4. Check re-exports are in place
+5. Run `cargo build` to rebuild
 
-#### Test Timeout
+**Example**:
+```bash
+# Check for errors
+cargo check --all-targets
+
+# Build to see full error
+cargo build
+
+# Fix imports based on error message
 ```
-test timed out
-```
+
+### Binary Size Issues
+
+**Problem**: Binary size increased unexpectedly
 
 **Solution**:
-1. Check for infinite loops
-2. Verify async operations complete
-3. Increase timeout if needed
-4. Profile to find bottleneck
+1. Check if test code is in `src/` (should be in `tests/`)
+2. Check if debug symbols are included (use `--release`)
+3. Run `cargo build --release` to verify
+4. Compare with baseline size
 
-### Build Issues
+**Example**:
+```bash
+# Build release binary
+cargo build --release
 
-#### Dependency Conflicts
+# Check size
+ls -lh target/release/automation
+
+# Compare with baseline (should be ~3.5 MB)
 ```
-error: conflicting versions for dependency
-```
-
-**Solution**:
-1. Check `Cargo.toml` for duplicate dependencies
-2. Update to compatible versions
-3. Run `cargo update`
-
-#### Out of Memory
-```
-error: could not compile
-```
-
-**Solution**:
-1. Increase available memory
-2. Build in release mode (smaller)
-3. Build incrementally
-4. Check for memory leaks
 
 ## Best Practices
 
-### Code Organization
+### 1. Keep `src/` Production-Only
 
-1. **Keep `src/` Production-Only**
-   - No test code in `src/`
-   - No `#[cfg(test)]` modules
-   - Clean separation of concerns
+**Rule**: No test code in `src/` directory
 
-2. **Mirror Structure in `tests/`**
-   - `tests/cli/` mirrors `src/cli/`
-   - `tests/commands/` mirrors `src/commands/`
-   - Easy to find related tests
+**Why**: Keeps binary size small, improves compilation speed
 
-3. **Use Consistent Naming**
-   - `*_test.rs` for unit tests
-   - `*_integration_test.rs` for integration tests
-   - `*_property_tests.rs` for property tests
+**Example**:
+```rust
+// ❌ Wrong: Test code in src/
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn test_something() { }
+}
 
-### Test Organization
-
-1. **Group Related Tests**
-   - Unit tests together
-   - Integration tests together
-   - Property tests together
-
-2. **Use Fixtures for Shared Data**
-   - Common test data in `tests/fixtures/`
-   - Reusable test utilities
-   - Consistent test setup
-
-3. **Document Test Purpose**
-   - Clear test names
-   - Comments explaining complex tests
-   - Examples in documentation
-
-### Configuration Management
-
-1. **Centralize Configuration**
-   - All config in `config/` directory
-   - Use `.env.example` for templates
-   - Document all configuration options
-
-2. **Version Configuration**
-   - Track configuration changes
-   - Document breaking changes
-   - Provide migration guides
-
-3. **Secure Sensitive Data**
-   - Never commit `.env` files
-   - Use environment variables
-   - Document security practices
-
-### Documentation
-
-1. **Keep Documentation Updated**
-   - Update when structure changes
-   - Document new modules
-   - Provide examples
-
-2. **Use Clear Examples**
-   - Show common tasks
-   - Provide working code
-   - Explain expected output
-
-3. **Link Related Documentation**
-   - Cross-reference related docs
-   - Provide navigation
-   - Keep documentation organized
-
-## Migration Checklist
-
-### For Developers
-
-- [ ] Understand new directory structure
-- [ ] Know where to add production code
-- [ ] Know where to add tests
-- [ ] Know where configuration files are
-- [ ] Know how to run tests
-- [ ] Know how to build project
-- [ ] Know how to check code quality
-- [ ] Know how to handle deprecated code
-
-### For Maintainers
-
-- [ ] Update CI/CD pipelines if needed
-- [ ] Update development documentation
-- [ ] Communicate changes to team
-- [ ] Monitor for issues
-- [ ] Gather feedback
-- [ ] Plan for improvements
-
-### For New Contributors
-
-- [ ] Read this migration guide
-- [ ] Review DIRECTORY_STRUCTURE.md
-- [ ] Review ARCHITECTURE.md
-- [ ] Review CONTRIBUTING.md
-- [ ] Ask questions if unclear
-- [ ] Follow established patterns
-
-## Getting Help
-
-### Documentation
-- [DIRECTORY_STRUCTURE.md](./DIRECTORY_STRUCTURE.md) - Directory structure
-- [RESTRUCTURING_SUMMARY.md](./RESTRUCTURING_SUMMARY.md) - Changes summary
-- [ARCHITECTURE.md](./ARCHITECTURE.md) - Architecture overview
-- [MODULES.md](./MODULES.md) - Module documentation
-- [CONTRIBUTING.md](./CONTRIBUTING.md) - Contribution guidelines
-
-### Commands
-```bash
-# Get help on cargo commands
-cargo help
-
-# Get help on specific command
-cargo help test
-
-# Get help on clippy
-cargo clippy -- --help
-
-# Get help on rustfmt
-cargo fmt -- --help
+// ✅ Correct: Test code in tests/
+// tests/module_test.rs
+#[test]
+fn test_something() { }
 ```
 
-### Resources
-- [Rust Book](https://doc.rust-lang.org/book/)
-- [Cargo Book](https://doc.rust-lang.org/cargo/)
-- [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
-- [Rust by Example](https://doc.rust-lang.org/rust-by-example/)
+### 2. Use Re-Export Pattern
+
+**Rule**: Re-export public types in `mod.rs`
+
+**Why**: Simplifies imports, enables easier refactoring
+
+**Example**:
+```rust
+// ✅ Correct: Re-export in mod.rs
+pub mod template;
+pub mod orchestrator;
+pub use template::Template;
+pub use orchestrator::GenerationOrchestrator;
+
+// Usage: use workspace_tools::generation::Template;
+```
+
+### 3. Mirror Test Structure
+
+**Rule**: Test directory structure mirrors `src/` structure
+
+**Why**: Easier to find tests, consistent organization
+
+**Example**:
+```
+src/infrastructure/generation/
+├── template.rs
+├── orchestrator.rs
+
+tests/generation/
+├── template_test.rs
+├── orchestrator_test.rs
+```
+
+### 4. Use Prelude for Convenience
+
+**Rule**: Create prelude modules for commonly used types
+
+**Why**: Enables `use module::prelude::*;` for convenience
+
+**Example**:
+```rust
+// src/generation/mod.rs
+pub mod prelude {
+    pub use super::{Template, GenerationOrchestrator, GenerationError};
+}
+
+// Usage: use workspace_tools::generation::prelude::*;
+```
+
+### 5. Document Configuration
+
+**Rule**: Document all configuration files
+
+**Why**: Helps developers understand configuration options
+
+**Example**:
+```bash
+# config/.env.example
+# Database configuration
+DATABASE_URL=postgresql://localhost/automation
+
+# Logging configuration
+LOG_LEVEL=info
+```
+
+## Related Documentation
+
+- [DIRECTORY_STRUCTURE.md](./DIRECTORY_STRUCTURE.md) - Final directory structure
+- [RESTRUCTURING_SUMMARY.md](./RESTRUCTURING_SUMMARY.md) - Summary of changes
+- [REEXPORT_STRATEGY.md](./REEXPORT_STRATEGY.md) - Re-export strategy details
+- [.kiro/steering/rust-module-organization.md](../.kiro/steering/rust-module-organization.md) - Best practices
+- [ARCHITECTURE.md](./ARCHITECTURE.md) - Architecture documentation
+- [MODULES.md](./MODULES.md) - Module documentation
 
 ## Summary
 
-The restructured project follows Rust conventions and best practices:
+The new structure provides:
 
-- ✅ Production code in `src/` (no tests)
-- ✅ Tests in `tests/` (organized by module)
-- ✅ Configuration in `config/` (centralized)
-- ✅ Build logs in `logs/` (organized)
-- ✅ Deprecated code in `legacy/` (preserved)
+✅ **Cleaner Code**: No embedded tests in `src/`
+✅ **Simpler Imports**: Re-export pattern simplifies paths
+✅ **Better Organization**: Clear directory structure
+✅ **Easier Maintenance**: Consistent patterns and conventions
+✅ **Smaller Binary**: Test code not included in release builds
 
-This structure provides a solid foundation for development and maintenance. Follow the guidelines in this document to maintain consistency and quality.
-
----
-
-**Last Updated**: November 2024
-
-**Version**: 1.0
-
-**Status**: Active
+Follow this guide to work effectively with the new structure!

@@ -35,7 +35,8 @@ impl ValidatorRegistry {
 
     /// Register a validator for a language
     pub fn register(&self, language: &str, validator: Arc<dyn CodeValidator>) -> Result<()> {
-        let mut validators = self.validators.write().unwrap();
+        let mut validators = self.validators.write()
+            .map_err(|e| anyhow!("Failed to acquire write lock: {}", e))?;
         validators
             .entry(language.to_string())
             .or_insert_with(Vec::new)
@@ -45,7 +46,8 @@ impl ValidatorRegistry {
 
     /// Get validators for a language
     pub fn get_validators(&self, language: &str) -> Result<Vec<Arc<dyn CodeValidator>>> {
-        let validators = self.validators.read().unwrap();
+        let validators = self.validators.read()
+            .map_err(|e| anyhow!("Failed to acquire read lock: {}", e))?;
         validators
             .get(language)
             .cloned()
@@ -54,20 +56,25 @@ impl ValidatorRegistry {
 
     /// Check if validators are registered for a language
     pub fn has_validators(&self, language: &str) -> bool {
-        let validators = self.validators.read().unwrap();
-        validators.contains_key(language)
+        self.validators
+            .read()
+            .map(|validators| validators.contains_key(language))
+            .unwrap_or(false)
     }
 
     /// Get all registered languages
     pub fn get_languages(&self) -> Vec<String> {
-        let validators = self.validators.read().unwrap();
-        validators.keys().cloned().collect()
+        self.validators
+            .read()
+            .map(|validators| validators.keys().cloned().collect())
+            .unwrap_or_default()
     }
 
     /// Clear all validators
     pub fn clear(&self) {
-        let mut validators = self.validators.write().unwrap();
-        validators.clear();
+        if let Ok(mut validators) = self.validators.write() {
+            validators.clear();
+        }
     }
 }
 

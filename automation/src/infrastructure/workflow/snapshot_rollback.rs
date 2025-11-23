@@ -270,10 +270,9 @@ impl SnapshotRollbackExecutor {
                 let previous_hash = target_snapshot.files.get(file_path).cloned();
 
                 if current_hash != previous_hash {
-                    let action = if previous_hash.is_none() {
-                        RestoreAction::Delete
-                    } else {
-                        RestoreAction::Restore
+                    let action = match previous_hash {
+                        None => RestoreAction::Delete,
+                        Some(_) => RestoreAction::Restore,
                     };
 
                     files_to_restore.push(FileRestoreInfo {
@@ -376,15 +375,23 @@ impl SnapshotRollbackExecutor {
 
         let mut recommendations = Vec::new();
 
-        if risk_level == RiskLevel::High {
-            recommendations.push("Consider creating a backup before rollback".to_string());
-            recommendations.push("Review the rollback preview carefully".to_string());
+        // Add risk-based recommendations
+        match risk_level {
+            RiskLevel::High => {
+                recommendations.push("Consider creating a backup before rollback".to_string());
+                recommendations.push("Review the rollback preview carefully".to_string());
+            }
+            RiskLevel::Medium | RiskLevel::Low => {
+                // No additional recommendations for lower risk levels
+            }
         }
 
+        // Add metadata-related recommendations
         if metadata_affected {
             recommendations.push("Metadata will be reverted - verify this is intended".to_string());
         }
 
+        // Add configuration-related recommendations
         if configuration_affected {
             recommendations
                 .push("Configuration will be reverted - verify this is intended".to_string());

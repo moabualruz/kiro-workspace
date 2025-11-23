@@ -1,12 +1,10 @@
 // Integration tests for telemetry and analytics system
 
 use std::collections::HashMap;
-use workspace_tools::telemetry::collector::Timer;
-use workspace_tools::telemetry::metrics::AggregatedMetric;
-use workspace_tools::telemetry::prelude::*;
-use workspace_tools::telemetry::privacy::{PrivacyLevel, RetentionPolicy};
-use workspace_tools::infrastructure::telemetry::privacy::PrivacyProtector;
-use workspace_tools::infrastructure::telemetry::metrics::Metric;
+use workspace_tools::infrastructure::telemetry::collector::{MetricsCollector, Timer};
+use workspace_tools::infrastructure::telemetry::metrics::{AggregatedMetric, Metric, MetricValue};
+use workspace_tools::infrastructure::telemetry::aggregator::MetricsAggregator;
+use workspace_tools::infrastructure::telemetry::privacy::{PrivacyLevel, RetentionPolicy, PrivacyProtector};
 use workspace_tools::infrastructure::telemetry::reporter::AnalyticsReporter;
 
 #[test]

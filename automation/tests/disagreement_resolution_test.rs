@@ -3,15 +3,16 @@
 //! Tests the complete disagreement detection, resolution, and logging workflow.
 
 use workspace_tools::workflow::{
-    AIPayload, Authority, AutomationPayload, Disagreement, DisagreementApprovalRequest,
+    Authority, Disagreement, DisagreementApprovalRequest,
     DisagreementDetector, DisagreementLogger, DisagreementResolver, DisagreementType,
-    MessageConstraints, ProtocolMessage, ProtocolMessageType, WorkflowPhase,
+    MessageConstraints, ProtocolMessage, MessageType, WorkflowPhase,
 };
+use workspace_tools::workflow::disagreement_resolution::DisagreementApprovalDecision;
 
 #[test]
 fn test_disagreement_detection_workspace_rule_violation() {
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -44,7 +45,7 @@ fn test_disagreement_detection_workspace_rule_violation() {
 #[test]
 fn test_disagreement_detection_low_confidence() {
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),
@@ -68,7 +69,7 @@ fn test_disagreement_detection_low_confidence() {
 #[test]
 fn test_disagreement_detection_validation_errors() {
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::ValidationResult,
+        MessageType::ValidationResult,
         WorkflowPhase::Validation,
         "AI".to_string(),
         "Automation".to_string(),
@@ -432,7 +433,7 @@ fn test_authority_ordering() {
 fn test_complete_disagreement_workflow() {
     // 1. Detect disagreement
     let mut message = ProtocolMessage::from_ai(
-        ProtocolMessageType::AnalysisComplete,
+        MessageType::AnalysisComplete,
         WorkflowPhase::Analysis,
         "AI".to_string(),
         "Automation".to_string(),

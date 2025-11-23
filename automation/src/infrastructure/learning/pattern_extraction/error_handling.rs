@@ -313,9 +313,9 @@ pub struct ErrorRecovery;
 impl ErrorRecovery {
     /// Convert a Result to a recoverable error
     pub fn recover<T>(result: Result<T>, strategy: RecoveryStrategy) -> Result<Option<T>> {
-        match result {
-            Ok(value) => Ok(Some(value)),
-            Err(e) => match strategy {
+        result
+            .map(Some)
+            .or_else(|e| match strategy {
                 RecoveryStrategy::LogAndContinue => {
                     eprintln!("Error (continuing): {}", e);
                     Ok(None)
@@ -326,8 +326,7 @@ impl ErrorRecovery {
                     eprintln!("Error (skipping): {}", e);
                     Ok(None)
                 }
-            },
-        }
+            })
     }
 
     /// Retry with exponential backoff

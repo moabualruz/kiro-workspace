@@ -9,7 +9,7 @@ pub fn run(
     language: Option<String>,
     name: Option<String>,
     output: Option<String>,
-    print: bool,
+    should_print: bool,
 ) -> Result<()> {
     header("Template Generation Tool");
 
@@ -25,21 +25,29 @@ pub fn run(
     }
 
     // Discover templates
-    let mut all_templates = Vec::new();
-    for category in fs::read_dir(&templates_dir)?.filter_map(|e| e.ok()) {
-        if category.path().is_dir() {
+    let all_templates: Vec<_> = fs::read_dir(&templates_dir)?
+        .filter_map(|e| e.ok())
+        .filter(|category| category.path().is_dir())
+        .flat_map(|category| {
             let category_name = category.file_name().to_string_lossy().to_string();
-            for template_dir in fs::read_dir(category.path())?.filter_map(|e| e.ok()) {
-                if template_dir.path().is_dir() {
-                    let template_name = template_dir.file_name().to_string_lossy().to_string();
-                    all_templates.push((
-                        format!("{}/{}", category_name, template_name),
-                        template_dir.path(),
-                    ));
-                }
-            }
-        }
-    }
+            fs::read_dir(category.path())
+                .ok()
+                .into_iter()
+                .flat_map(move |entries| {
+                    let category_name = category_name.clone();
+                    entries
+                        .filter_map(|e| e.ok())
+                        .filter(|template_dir| template_dir.path().is_dir())
+                        .map(move |template_dir| {
+                            let template_name = template_dir.file_name().to_string_lossy().to_string();
+                            (
+                                format!("{}/{}", category_name, template_name),
+                                template_dir.path(),
+                            )
+                        })
+                })
+        })
+        .collect();
 
     if all_templates.is_empty() {
         error("No templates found");
@@ -161,7 +169,7 @@ pub fn run(
     }
 
     // Handle output
-    if print {
+    if should_print {
         info("\nGenerated code:");
         info("===============");
         println!("{}", generated_content);
@@ -183,9 +191,12 @@ pub fn run(
         }
 
         fs::write(&output_path, generated_content)?;
+        let relative_path = output_path
+            .strip_prefix(&workspace_root)
+            .unwrap_or(&output_path);
         success(&format!(
             "✓ Generated file: {}",
-            output_path.strip_prefix(&workspace_root).unwrap().display()
+            relative_path.display()
         ));
     }
 

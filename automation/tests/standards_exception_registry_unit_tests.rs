@@ -1,8 +1,9 @@
 use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
-    ApprovedExceptionRecord, DateRange, ExceptionDuration, ExceptionQuery, ExceptionRegistry,
+    ApprovedExceptionRecord, ExceptionDuration, ExceptionQuery, ExceptionRegistry,
     ExceptionScope, ExceptionStatus, InMemoryExceptionRegistry,
 };
+use workspace_tools::standards::exception_management::registry::DateRange;
 
 fn create_test_exception(
     id: &str,

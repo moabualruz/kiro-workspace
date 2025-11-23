@@ -120,8 +120,39 @@ pub mod report;
 pub mod reproducible;
 pub mod storage;
 
+// Re-export executor types
 pub use executor::{BuildConfig, BuildExecutor, LintConfig};
+
+// Re-export metrics types
 pub use metrics::{BuildMetrics, MetricsCollector};
+
+// Re-export report types
 pub use report::ReportGenerator;
+
+// Re-export reproducible types
 pub use reproducible::ReproducibleBuild;
+
+// Re-export storage types
 pub use storage::{JsonFileStorage, MetricsStorage};
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::build::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Executor types
+        BuildConfig, BuildExecutor, LintConfig,
+        // Metrics types
+        BuildMetrics, MetricsCollector,
+        // Report types
+        ReportGenerator,
+        // Reproducible types
+        ReproducibleBuild,
+        // Storage types
+        JsonFileStorage, MetricsStorage,
+    };
+}

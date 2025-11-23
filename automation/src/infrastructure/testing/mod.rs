@@ -18,11 +18,26 @@ pub mod snapshot;
 #[cfg(any(test, feature = "testing"))]
 pub mod fs_snapshot;
 
-// Re-export commonly used items
+// Re-export snapshot types
+pub use snapshot_cache::SnapshotCache;
+pub use snapshot_size_reporter::SnapshotSizeReporter;
 
 #[cfg(any(test, feature = "testing"))]
-// pub use snapshot::*;
-
-#[cfg(any(test, feature = "testing"))]
-#[allow(unused_imports)]
 pub use fs_snapshot::FileSystemSnapshot;
+
+/// Prelude module for convenient imports
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::testing::prelude::*;
+/// ```
+pub mod prelude {
+    pub use super::{
+        // Snapshot types
+        SnapshotCache, SnapshotSizeReporter,
+    };
+
+    #[cfg(any(test, feature = "testing"))]
+    pub use super::FileSystemSnapshot;
+}

@@ -1172,12 +1172,12 @@ impl ViolationReport {
         if !self.violations_by_severity.is_empty() {
             report.push_str("Violations by Severity:\n\n");
 
-            for severity in &[
+            for severity in [
                 ViolationSeverity::Error,
                 ViolationSeverity::Warning,
                 ViolationSeverity::Info,
             ] {
-                if let Some(violations) = self.violations_by_severity.get(severity) {
+                if let Some(violations) = self.violations_by_severity.get(&severity) {
                     if !violations.is_empty() {
                         report.push_str(&format!("{}s ({}):\n", severity, violations.len()));
                         for violation in violations {

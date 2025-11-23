@@ -38,7 +38,7 @@ pub struct SnapshotMetadata {
     /// Retention policy
     pub retention_policy: RetentionPolicy,
     /// Whether snapshot is archived
-    pub archived: bool,
+    pub is_archived: bool,
 }
 
 /// Retention policy for snapshots
@@ -243,7 +243,7 @@ impl SnapshotStorageManager {
             content_hash,
             parent_snapshot_id: None,
             retention_policy,
-            archived: false,
+            is_archived: false,
         };
 
         self.index.add_entry(metadata);
@@ -333,11 +333,12 @@ impl SnapshotStorageManager {
         let mut snapshots_to_archive = Vec::new();
 
         // Find snapshots that should be archived
-        for entry in &self.index.entries {
-            if !entry.archived && !entry.retention_policy.should_retain(entry.timestamp) {
-                snapshots_to_archive.push(entry.snapshot_id.clone());
-            }
-        }
+        snapshots_to_archive.extend(
+            self.index.entries
+                .iter()
+                .filter(|entry| !entry.is_archived && !entry.retention_policy.should_retain(entry.timestamp))
+                .map(|entry| entry.snapshot_id.clone())
+        );
 
         // Archive snapshots
         for snapshot_id in snapshots_to_archive {
@@ -365,7 +366,7 @@ impl SnapshotStorageManager {
                     .iter_mut()
                     .find(|e| e.snapshot_id == snapshot_id)
                 {
-                    entry.archived = true;
+                    entry.is_archived = true;
                     entry.file_path = archive_file_path.to_string_lossy().to_string();
                 }
 
@@ -413,11 +414,11 @@ impl SnapshotStorageManager {
     pub fn get_statistics(&self) -> SnapshotStorageStatistics {
         let mut stats = SnapshotStorageStatistics::new();
 
-        for entry in &self.index.entries {
+        for entry in self.index.entries.iter() {
             stats.total_snapshots += 1;
             stats.total_size_bytes += entry.size_bytes;
 
-            if entry.archived {
+            if entry.is_archived {
                 stats.archived_snapshots += 1;
             } else {
                 stats.active_snapshots += 1;
@@ -428,7 +429,7 @@ impl SnapshotStorageManager {
                 .projects
                 .entry(entry.project.clone())
                 .or_default()
-                .add_snapshot(entry.size_bytes, entry.archived);
+                .add_snapshot(entry.size_bytes, entry.is_archived);
         }
 
         stats
@@ -496,10 +497,10 @@ impl ProjectSnapshotStats {
     }
 
     /// Add a snapshot to statistics
-    pub fn add_snapshot(&mut self, size_bytes: usize, archived: bool) {
+    pub fn add_snapshot(&mut self, size_bytes: usize, is_archived: bool) {
         self.snapshot_count += 1;
         self.total_size_bytes += size_bytes;
-        if archived {
+        if is_archived {
             self.archived_count += 1;
         }
     }

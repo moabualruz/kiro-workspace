@@ -29,17 +29,16 @@ impl PatternValidator {
             return Err(anyhow!("Pattern cannot be empty"));
         }
 
-        match Regex::new(pattern) {
-            Ok(_) => Ok(()),
-            Err(e) => {
+        Regex::new(pattern)
+            .map(|_| ())
+            .map_err(|e| {
                 let guidance = Self::get_guidance_for_error(&e.to_string());
-                Err(anyhow!(
+                anyhow!(
                     "Invalid regex pattern: {}\n\nGuidance: {}",
                     e,
                     guidance
-                ))
-            }
-        }
+                )
+            })
     }
 
     /// Validate a pattern and return detailed error information
@@ -52,18 +51,17 @@ impl PatternValidator {
             });
         }
 
-        match Regex::new(pattern) {
-            Ok(_) => Ok(()),
-            Err(e) => {
+        Regex::new(pattern)
+            .map(|_| ())
+            .map_err(|e| {
                 let error_msg = e.to_string();
                 let guidance = Self::get_guidance_for_error(&error_msg);
-                Err(PatternValidationError {
+                PatternValidationError {
                     pattern: pattern.to_string(),
                     error: error_msg,
                     guidance,
-                })
-            }
-        }
+                }
+            })
     }
 
     /// Test a pattern against sample strings

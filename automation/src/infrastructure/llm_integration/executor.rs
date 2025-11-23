@@ -156,10 +156,9 @@ impl DefaultLLMExecutor {
 
     /// Perform health check on the LLM component
     async fn health_check(&self) -> bool {
-        match self.client.health_check().await {
-            Ok(status) => status != HealthStatus::Unavailable,
-            Err(_) => false,
-        }
+        self.client.health_check().await
+            .map(|status| status != HealthStatus::Unavailable)
+            .unwrap_or(false)
     }
 
     /// Prepare the refinement context

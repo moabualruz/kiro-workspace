@@ -21,3 +21,5 @@ pub mod test_utils;
 pub mod traits;
 
 pub use public_api::PatternExtractionAPI;
+pub use models::{ArchitecturalPattern, ArchitecturalPatternType};
+pub use extractors::architectural_extractor::DefaultArchitecturalPatternExtractor;

@@ -8,9 +8,9 @@ use crate::infrastructure::build::{
 
 /// Run the build command with quality checks
 pub async fn run(
-    report: bool,
+    should_report: bool,
     check_threshold: Option<f64>,
-    verify_reproducible: bool,
+    should_verify_reproducible: bool,
 ) -> Result<()> {
     println!("🔨 Building automation tool...\n");
 
@@ -31,9 +31,9 @@ pub async fn run(
     // Check for errors
     if !result.success {
         eprintln!("❌ Build failed with {} errors", result.errors.len());
-        for error in &result.errors {
+        result.errors.iter().for_each(|error| {
             eprintln!("  Error: {}", error.message);
-        }
+        });
         std::process::exit(1);
     }
 
@@ -43,9 +43,9 @@ pub async fn run(
             "⚠️  Build succeeded but found {} warnings (zero-warning policy violated)",
             result.warnings.len()
         );
-        for warning in &result.warnings {
+        result.warnings.iter().for_each(|warning| {
             eprintln!("  Warning: {}", warning.message);
-        }
+        });
         std::process::exit(1);
     }
 
@@ -59,7 +59,7 @@ pub async fn run(
         .context("Failed to save build metrics")?;
 
     // Generate report if requested
-    if report {
+    if should_report {
         let report_generator = ReportGenerator::new(metrics.clone());
         let report_path = PathBuf::from(format!(
             "automation/logs/build-{}.json",
@@ -93,7 +93,7 @@ pub async fn run(
     }
 
     // Verify reproducibility if requested
-    if verify_reproducible {
+    if should_verify_reproducible {
         println!("\n🔍 Verifying build reproducibility...");
         let reproducible_build = ReproducibleBuild::new()?;
         let report = reproducible_build

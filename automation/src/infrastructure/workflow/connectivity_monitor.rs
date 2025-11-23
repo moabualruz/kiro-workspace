@@ -230,12 +230,18 @@ impl ConnectivityMonitor {
 
     /// Get current connectivity status
     pub fn get_status(&self) -> ConnectivityStatus {
-        self.status.lock().unwrap().clone()
+        self.status
+            .lock()
+            .map(|status| status.clone())
+            .unwrap_or_default()
     }
 
     /// Perform connectivity check
     pub fn check_connectivity(&self) -> ConnectivityStatus {
-        let mut status = self.status.lock().unwrap();
+        let mut status = self.status
+            .lock()
+            .map(|s| s.clone())
+            .unwrap_or_default();
 
         // Check network connectivity
         if let Some(checker) = self.checkers.get("network") {
@@ -265,21 +271,23 @@ impl ConnectivityMonitor {
 
     /// Set network availability (for testing)
     pub fn set_network_available(&self, available: bool) {
-        let mut status = self.status.lock().unwrap();
-        status.network_available = available;
-        status.determine_mode();
+        if let Ok(mut status) = self.status.lock() {
+            status.network_available = available;
+            status.determine_mode();
+        }
     }
 
     /// Set service status (for testing)
     pub fn set_service_status(&self, service: &str, status: ServiceStatus) {
-        let mut conn_status = self.status.lock().unwrap();
-        match service {
-            "metadata" => conn_status.metadata_service = status,
-            "llm" => conn_status.llm_service = status,
-            "template" => conn_status.template_service = status,
-            _ => {}
+        if let Ok(mut conn_status) = self.status.lock() {
+            match service {
+                "metadata" => conn_status.metadata_service = status,
+                "llm" => conn_status.llm_service = status,
+                "template" => conn_status.template_service = status,
+                _ => {}
+            }
+            conn_status.determine_mode();
         }
-        conn_status.determine_mode();
     }
 
     /// Get network check interval
