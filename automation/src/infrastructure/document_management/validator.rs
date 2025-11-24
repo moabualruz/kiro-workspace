@@ -116,7 +116,7 @@ impl DocumentValidator {
 
     /// Infer MIME type from file extension
     pub fn infer_mime_type(&self, filename: &str) -> Option<String> {
-        let extension = filename.split('.').last()?.to_lowercase();
+        let extension = filename.split('.').next_back()?.to_lowercase();
 
         match extension.as_str() {
             "pdf" => Some("application/pdf".to_string()),

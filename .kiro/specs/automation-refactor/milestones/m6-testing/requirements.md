@@ -20,10 +20,10 @@ Milestone M6 focuses on establishing CI/CD standards and automation to ensure co
 
 #### Acceptance Criteria
 
-1. WHEN GitHub Actions workflow is created THEN multi-platform builds SHALL be configured
-2. WHEN toolchain is set up THEN Rust compiler SHALL be available
-3. WHEN caching is configured THEN build times SHALL be optimized
-4. WHEN workflow runs THEN all platforms SHALL build successfully
+1. WHEN GitHub Actions workflow is created THEN multi-platform builds SHALL be configured for Linux, macOS, and Windows
+2. WHEN toolchain is set up THEN Rust compiler version SHALL be pinned and available in all environments
+3. WHEN caching is configured THEN build times SHALL be reduced by at least 30% on subsequent runs
+4. WHEN workflow runs THEN all platforms SHALL build successfully with exit code 0
 
 **Priority**: MUST
 
@@ -33,10 +33,10 @@ Milestone M6 focuses on establishing CI/CD standards and automation to ensure co
 
 #### Acceptance Criteria
 
-1. WHEN formatting checks run THEN code style SHALL be verified
-2. WHEN linting runs THEN code quality SHALL be checked
-3. WHEN compilation checks run THEN errors SHALL be caught
-4. WHEN security audit runs THEN vulnerabilities SHALL be detected
+1. WHEN formatting checks run THEN code style SHALL be verified using rustfmt with zero formatting violations
+2. WHEN linting runs THEN code quality SHALL be checked using clippy with all warnings treated as errors
+3. WHEN compilation checks run THEN errors SHALL be caught and reported with exit code 1
+4. WHEN security audit runs THEN vulnerabilities SHALL be detected using cargo audit with no high-severity issues allowed
 
 **Priority**: MUST
 
@@ -46,10 +46,10 @@ Milestone M6 focuses on establishing CI/CD standards and automation to ensure co
 
 #### Acceptance Criteria
 
-1. WHEN unit tests run THEN all tests SHALL pass
-2. WHEN integration tests run THEN components SHALL work together
-3. WHEN property-based tests run THEN properties SHALL hold
-4. WHEN benchmarks run THEN performance SHALL be measured
+1. WHEN unit tests run THEN all unit tests SHALL pass with 100% success rate
+2. WHEN integration tests run THEN components SHALL work together with all integration tests passing
+3. WHEN property-based tests run THEN properties SHALL hold across all generated test cases with minimum 100 iterations
+4. WHEN benchmarks run THEN performance metrics SHALL be captured and compared against baseline
 
 **Priority**: MUST
 
@@ -59,10 +59,10 @@ Milestone M6 focuses on establishing CI/CD standards and automation to ensure co
 
 #### Acceptance Criteria
 
-1. WHEN workspace structure is validated THEN organization SHALL be correct
-2. WHEN test file locations are checked THEN placement SHALL be correct
-3. WHEN documentation is verified THEN completeness SHALL be confirmed
-4. WHEN imports are validated THEN dependencies SHALL be correct
+1. WHEN workspace structure is validated THEN directory organization SHALL match defined module hierarchy with no orphaned files
+2. WHEN test file locations are checked THEN test files SHALL be co-located with source files or in designated test directories
+3. WHEN documentation is verified THEN all public modules SHALL have documentation comments with examples
+4. WHEN imports are validated THEN circular dependencies SHALL be detected and reported
 
 **Priority**: SHOULD
 

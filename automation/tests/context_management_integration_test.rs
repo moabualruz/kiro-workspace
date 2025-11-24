@@ -30,7 +30,7 @@ fn test_context_loading_from_filesystem() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let items = loader
         .load_context("project-1", &ContextType::Business)
         .unwrap();
@@ -71,7 +71,7 @@ fn test_load_all_context_types() {
     .unwrap();
 
     // Load all context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Verify
@@ -98,7 +98,7 @@ fn test_context_validation() {
     .unwrap();
 
     // Load and validate
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let items = loader
         .load_context("project-1", &ContextType::Business)
         .unwrap();
@@ -124,7 +124,7 @@ fn test_context_validation_empty_content() {
     fs::write(business_dir.join("empty.md"), "").unwrap();
 
     // Load and validate
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let items = loader
         .load_context("project-1", &ContextType::Business)
         .unwrap();
@@ -154,7 +154,7 @@ fn test_context_validation_sensitive_data() {
     .unwrap();
 
     // Load and validate
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let items = loader
         .load_context("project-1", &ContextType::Compliance)
         .unwrap();
@@ -184,7 +184,7 @@ fn test_context_application_to_workflow() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Create workflow context
@@ -224,7 +224,7 @@ fn test_context_application_to_generation() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Create workflow context
@@ -264,7 +264,7 @@ fn test_context_constraint_application() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Create workflow context
@@ -305,7 +305,7 @@ fn test_context_workflow_integration() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Create workflow context
@@ -354,7 +354,7 @@ fn test_context_completeness_score() {
     .unwrap();
 
     // Load all context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Collect all items

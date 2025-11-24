@@ -235,7 +235,7 @@ This document summarizes research findings on Rust project layout standards and 
 - **Large Project Layout**: `best-practices/project-structures/rust/large-project-layout.md`
 - **Test Organization**: `best-practices/testing/rust/test-organization.md`
 - **Rust Code Quality**: `.kiro/steering/rust-code-quality.md`
-- **Testing Strategies**: `.kiro/steering/testing-strategies.md`
+- **Quality Standards**: `.kiro/steering/quality-standards.md`
 
 ## Next Steps
 

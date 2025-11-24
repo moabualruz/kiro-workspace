@@ -152,7 +152,7 @@ fn execute(
         println!("{}", "Scanning workspace...".bold().green());
     }
 
-    let mut scanner = FileScanner::new(Arc::clone(&config), target_root.clone());
+    let mut scanner = FileScanner::new(Arc::clone(&config), &target_root);
     let scan_result = scanner.scan().context("Failed to scan workspace")?;
 
     if is_verbose {
@@ -165,13 +165,18 @@ fn execute(
             );
 
             // Log first few errors for debugging (Requirement 8.5: Add logging for warnings and errors)
-            for (i, error) in scan_result.errors.iter().take(3).enumerate() {
-                println!(
-                    "    {} {}",
-                    format!("[{}]", i + 1).yellow(),
-                    error.error.dimmed()
-                );
-            }
+            scan_result
+                .errors
+                .iter()
+                .take(3)
+                .enumerate()
+                .for_each(|(i, error)| {
+                    println!(
+                        "    {} {}",
+                        format!("[{}]", i + 1).yellow(),
+                        error.error.dimmed()
+                    );
+                });
             if scan_result.errors.len() > 3 {
                 println!(
                     "    {} {} more errors...",
@@ -191,14 +196,14 @@ fn execute(
     }
 
     // Step 2: Classify files
-    if verbose {
+    if is_verbose {
         println!("{}", "Classifying files...".bold().green());
     }
 
     let classifier = FileClassifier::new(Arc::clone(&config));
     let classification_result = classifier.classify(scan_result.files);
 
-    if verbose {
+    if is_verbose {
         println!(
             "  {} {} files classified",
             "Classified".green(),
@@ -215,7 +220,7 @@ fn execute(
     }
 
     // Step 3: Generate dataset entries
-    if verbose {
+    if is_verbose {
         println!("{}", "Generating dataset entries...".bold().green());
     }
 
@@ -225,7 +230,7 @@ fn execute(
         .map(|classified| DatasetEntry::from_classified(classified, config.split_mode))
         .collect();
 
-    if verbose {
+    if is_verbose {
         println!(
             "  {} {} entries generated",
             "Created".green(),
@@ -241,11 +246,11 @@ fn execute(
     );
 
     // Step 5: Write output files
-    if verbose {
+    if is_verbose {
         println!("{}", "Writing output files...".bold().green());
     }
 
-    let writer = DatasetWriter::new(output_root.clone(), config.split_mode);
+    let writer = DatasetWriter::new(&output_root, config.split_mode);
 
     // Write with improved error handling (Requirement 8.5: fail fast with clear messages)
     let write_result = match writer.write_all(entries, &unknown_report) {
@@ -256,7 +261,7 @@ fn execute(
         }
     };
 
-    if verbose {
+    if is_verbose {
         for dataset_path in &write_result.dataset_paths {
             let file_name = dataset_path
                 .file_name()
@@ -282,7 +287,7 @@ fn execute(
     }
 
     // Step 6: Display summary
-    display_summary(&write_result, &unknown_report, &config, verbose);
+    display_summary(&write_result, &unknown_report, &config, is_verbose);
 
     Ok(())
 }

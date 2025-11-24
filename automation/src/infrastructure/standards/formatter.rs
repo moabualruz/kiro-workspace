@@ -67,7 +67,7 @@ impl DefaultViolationFormatter {
         for violation in violations {
             groups
                 .entry(violation.standard_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation);
         }
 

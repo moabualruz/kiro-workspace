@@ -179,7 +179,7 @@ impl BuildExecutor {
             .record_build(duration, warnings.len(), errors.len());
 
         Ok(BuildResult {
-            success: output.status.success(),
+            is_successful: output.status.success(),
             duration,
             warnings,
             errors,
@@ -315,7 +315,7 @@ impl BuildExecutor {
             .record_build(duration, warnings.len(), errors.len());
 
         Ok(BuildResult {
-            success: output.status.success(),
+            is_successful: output.status.success(),
             duration,
             warnings,
             errors,
@@ -367,7 +367,7 @@ impl BuildExecutor {
             .record_build(duration, warnings.len(), errors.len());
 
         Ok(BuildResult {
-            success: output.status.success(),
+            is_successful: output.status.success(),
             duration,
             warnings,
             errors,
@@ -379,7 +379,7 @@ impl BuildExecutor {
 /// Result of a build execution
 #[derive(Debug, Clone)]
 pub struct BuildResult {
-    pub success: bool,
+    pub is_successful: bool,
     pub duration: Duration,
     pub warnings: Vec<Warning>,
     pub errors: Vec<Error>,

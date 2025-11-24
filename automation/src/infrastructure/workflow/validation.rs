@@ -47,6 +47,35 @@ impl std::fmt::Display for ValidationSessionId {
     }
 }
 
+/// Suggestion identifier - newtype for type safety
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub struct SuggestionId(String);
+
+impl SuggestionId {
+    /// Create a new suggestion ID
+    pub fn new(id: String) -> Self {
+        SuggestionId(id)
+    }
+}
+
+impl std::fmt::Display for SuggestionId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+impl From<String> for SuggestionId {
+    fn from(id: String) -> Self {
+        SuggestionId(id)
+    }
+}
+
+impl From<&str> for SuggestionId {
+    fn from(id: &str) -> Self {
+        SuggestionId(id.to_string())
+    }
+}
+
 /// Validation category
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ValidationCategory {
@@ -446,13 +475,11 @@ impl ValidationResult {
 
     /// Update status based on errors and warnings
     fn update_status(&mut self) {
-        if !self.errors.is_empty() {
-            self.status = ValidationStatus::Error;
-        } else if !self.warnings.is_empty() {
-            self.status = ValidationStatus::Warning;
-        } else {
-            self.status = ValidationStatus::Success;
-        }
+        self.status = match (self.errors.is_empty(), self.warnings.is_empty()) {
+            (false, _) => ValidationStatus::Error,
+            (true, false) => ValidationStatus::Warning,
+            (true, true) => ValidationStatus::Success,
+        };
     }
 
     /// Check if validation passed (no errors)

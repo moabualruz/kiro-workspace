@@ -96,7 +96,7 @@ impl ExceptionApprovalWorkflow for DefaultExceptionApprovalWorkflow {
         // For now, we just validate that the request is valid
         request
             .validate()
-            .map_err(|e| ExceptionManagementError::ValidationError(e))?;
+            .map_err(ExceptionManagementError::ValidationError)?;
 
         Ok(())
     }

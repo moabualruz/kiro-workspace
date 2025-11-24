@@ -104,10 +104,10 @@ impl FileScanner {
     ///
     /// * `config` - Dataset configuration with filtering rules
     /// * `workspace_root` - Root directory to scan
-    pub fn new(config: Arc<DatasetConfig>, workspace_root: PathBuf) -> Self {
+    pub fn new(config: Arc<DatasetConfig>, workspace_root: &Path) -> Self {
         Self {
             config,
-            workspace_root,
+            workspace_root: workspace_root.to_path_buf(),
             path_cache: HashMap::new(),
         }
     }

@@ -203,7 +203,7 @@ impl ViolationDetector {
                 if let Some(column) = violation.location.column {
                     report.push_str(&format!(":{}", column));
                 }
-                report.push_str("\n");
+                report.push('\n');
 
                 if let Some(entity) = &violation.location.entity {
                     report.push_str(&format!("     Entity: {}\n", entity));

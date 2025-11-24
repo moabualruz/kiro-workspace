@@ -87,7 +87,8 @@ impl FileClassifier {
         let unknown_files: Vec<String> = classified
             .iter()
             .filter(|cf| cf.file_type == FileType::Unknown)
-            .map(|cf| cf.file.relative_path.clone())
+            .map(|cf| &cf.file.relative_path)
+            .cloned()
             .collect();
 
         ClassificationResult {

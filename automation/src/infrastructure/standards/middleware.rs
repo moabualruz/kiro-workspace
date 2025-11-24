@@ -112,7 +112,7 @@ impl StandardsEnforcementMiddleware {
                 .iter()
                 .filter(|v| v.severity == ViolationSeverity::Warning)
                 .count(),
-            enforcement_action: enforcement_result.action.clone(),
+            enforcement_action: enforcement_result.action,
             user_id: None,
             workspace_id: project_id.to_string(),
             project_id: Some(project_id.to_string()),

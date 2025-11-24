@@ -343,7 +343,8 @@ impl BackupManager {
                 let age_days = (now - backup.created_at).num_days();
                 age_days > backup.retention_days as i64
             })
-            .map(|(id, _)| id.clone())
+            .map(|(id, _)| id)
+            .cloned()
             .collect();
 
         for backup_id in backup_ids_to_delete {

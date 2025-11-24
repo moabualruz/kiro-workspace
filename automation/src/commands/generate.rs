@@ -64,7 +64,7 @@ pub fn run(
             (found.0.clone(), found.1.clone())
         }
         None => {
-            let items: Vec<String> = all_templates.iter().map(|(name, _)| name.clone()).collect();
+            let items: Vec<String> = all_templates.iter().map(|(name, _)| name).cloned().collect();
             let selection = Select::new()
                 .with_prompt("Select template type")
                 .items(&items)

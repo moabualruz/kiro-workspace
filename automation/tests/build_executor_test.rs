@@ -20,7 +20,7 @@ async fn test_build_executor_check_successful() {
     assert!(!build_result.output.is_empty());
 
     // If build is successful, there should be no errors
-    if build_result.success {
+    if build_result.is_successful {
         assert_eq!(
             build_result.errors.len(),
             0,

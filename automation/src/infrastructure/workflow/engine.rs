@@ -308,9 +308,10 @@ impl WorkflowEngine {
         let disagreements = DisagreementDetector::detect(message);
 
         // Store detected disagreements
-        for mut disagreement in disagreements.clone() {
+        for disagreement in &disagreements {
             // Attempt to resolve using authority model
-            let resolved = DisagreementResolver::resolve(&mut disagreement);
+            let mut disagreement_copy = disagreement.clone();
+            let resolved = DisagreementResolver::resolve(&mut disagreement_copy);
 
             // Log the disagreement
             let log_entry = DisagreementLogger::log(&disagreement);
@@ -363,7 +364,8 @@ impl WorkflowEngine {
             .approval_requests
             .iter()
             .find(|(_, req)| req.disagreement_id == disagreement_id)
-            .map(|(id, _)| id.clone());
+            .map(|(id, _)| id)
+            .cloned();
 
         if let Some(request_id) = request_id {
             if let Some(request) = self.approval_requests.get_mut(&request_id) {
@@ -408,7 +410,8 @@ impl WorkflowEngine {
             .approval_requests
             .iter()
             .find(|(_, req)| req.disagreement_id == disagreement_id)
-            .map(|(id, _)| id.clone());
+            .map(|(id, _)| id)
+            .cloned();
 
         if let Some(request_id) = request_id {
             if let Some(request) = self.approval_requests.get_mut(&request_id) {
@@ -442,7 +445,8 @@ impl WorkflowEngine {
         self.approval_requests
             .iter()
             .find(|(_, req)| req.disagreement_id == disagreement_id)
-            .map(|(_, req)| req.clone())
+            .map(|(_, req)| req)
+            .cloned()
     }
 
     /// List all pending approval requests

@@ -38,7 +38,7 @@ impl SteeringRuleEngine {
         let merged = self.merge_rules(&rules)?;
 
         // Build precedence order
-        let precedence_order: Vec<String> = rules.iter().map(|r| r.id.clone()).collect();
+        let precedence_order: Vec<String> = rules.iter().map(|r| &r.id).cloned().collect();
 
         Ok(AppliedSteeringRules {
             rules,

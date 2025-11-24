@@ -443,7 +443,8 @@ impl ApprovalPipeline {
         let required_approvers: Vec<String> = checkpoint
             .required_approvers
             .iter()
-            .map(|req| req.role.clone())
+            .map(|req| &req.role)
+            .cloned()
             .collect();
 
         let request = ApprovalRequest::new(

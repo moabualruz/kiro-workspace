@@ -180,7 +180,7 @@ impl PatternQueryInterface {
         let high_confidence_count = all_patterns.iter().filter(|p| p.confidence >= 0.8).count();
 
         let languages: std::collections::HashSet<_> =
-            all_patterns.iter().map(|p| p.language.clone()).collect();
+            all_patterns.iter().map(|p| &p.language).cloned().collect();
 
         Ok(PatternStatistics {
             total_patterns,

@@ -263,7 +263,7 @@ impl ManualRollbackExecutor {
         self.rollback_history.push(record);
 
         Ok(RollbackResult {
-            success: true,
+            is_successful: true,
             transaction_id: request
                 .transaction_id
                 .unwrap_or_else(|| "manual".to_string()),

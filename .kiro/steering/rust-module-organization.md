@@ -494,7 +494,7 @@ pub use super::super::super::module::Type;  // Too many levels
 
 - **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
 - **Rust CLI Patterns**: [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
-- **Architecture Patterns**: [.kiro/steering/architecture-patterns.md](./architecture-patterns.md)
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
 - **Automation Project Strategy**: [automation/REEXPORT_STRATEGY.md](../automation/REEXPORT_STRATEGY.md)
 
 ## Quick Reference

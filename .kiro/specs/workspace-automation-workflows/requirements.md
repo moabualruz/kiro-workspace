@@ -192,17 +192,19 @@ workspace/
 
 ---
 
-### Requirement 5: Optional Local LLM Refinement
+### Requirement 5: Optional Local LLM Refinement (Per-Project Configuration)
 
-**User Story**: As a developer, I want optional AI refinement of generated code while maintaining workspace integrity.
+**User Story**: As a developer, I want optional AI refinement of generated code while maintaining workspace integrity and project autonomy.
 
 **Acceptance Criteria**:
 
-1. WHERE Local LLM Mode is enabled, THE Workspace_System SHALL use it only after Static Generation completes
-2. THE Workspace_System SHALL activate Local LLM Mode only when explicitly requested by the Developer
-3. WHEN Local LLM Mode is active, THE Workspace_System SHALL respect workspace rules and architecture
-4. THE Validation_Engine SHALL validate Local LLM output before acceptance
-5. THE Workspace_System SHALL execute Local LLM Mode as the final step in the generation workflow
+1. THE Workspace_System SHALL disable Local LLM Mode by default workspace-wide
+2. WHEN a Project enables Local LLM Mode in its configuration, THE Workspace_System SHALL use it only after Static Generation completes
+3. THE Workspace_System SHALL activate Local LLM Mode only when explicitly enabled in Project configuration
+4. WHEN Local LLM Mode is active, THE Workspace_System SHALL respect workspace rules and architecture
+5. THE Validation_Engine SHALL validate Local LLM output before acceptance
+6. THE Workspace_System SHALL execute Local LLM Mode as the final step in the generation workflow
+7. THE Project metadata SHALL include `llm_refinement: enabled/disabled` field for per-project configuration
 
 ---
 
@@ -262,17 +264,19 @@ workspace/
 
 ---
 
-### Requirement 10: Architectural Consistency Enforcement
+### Requirement 10: Architectural Consistency Enforcement (Automatic with Approval)
 
-**User Story**: As a platform architect, I want to enforce consistency across related projects.
+**User Story**: As a platform architect, I want to proactively enforce consistency across related projects while maintaining explicit control.
 
 **Acceptance Criteria**:
 
-1. THE Workspace_System SHALL compare Projects for architectural consistency
-2. THE Workspace_System SHALL identify inconsistencies and violations
-3. WHEN explicitly instructed by the Architect, THE Workspace_System SHALL enforce consistency
-4. THE Workspace_System SHALL perform consistency checks only when explicitly requested
-5. WHEN consistency violations are detected, THE Workspace_System SHALL report them with remediation steps
+1. THE Workspace_System SHALL automatically check Projects for architectural consistency on a configurable schedule
+2. THE Workspace_System SHALL identify inconsistencies and violations automatically
+3. THE Workspace_System SHALL suggest fixes for detected violations
+4. THE Approval_Pipeline SHALL require explicit Architect approval for each suggested fix
+5. WHEN consistency violations are detected, THE Workspace_System SHALL report them with suggested remediation steps
+6. THE Architect SHALL review and approve/reject each consistency fix before application
+7. THE Audit_Trail SHALL track all consistency checks and approvals
 
 ---
 
@@ -290,17 +294,20 @@ workspace/
 
 ---
 
-### Requirement 12: Automatic Correction and Propagation
+### Requirement 12: Automatic Correction and Propagation (Automatic Boilerplate Updates)
 
-**User Story**: As a workspace administrator, I want generated code issues to be automatically corrected in both the code and the source template.
+**User Story**: As a workspace administrator, I want generated code issues to be automatically corrected in both the code and the source boilerplate to prevent recurrence.
 
 **Acceptance Criteria**:
 
-1. WHEN generated code issues are detected, THE Workspace_System SHALL fix them immediately
-2. THE Workspace_System SHALL update source Templates to prevent issue recurrence
-3. THE Workspace_System SHALL document corrections with rationale
-4. THE Workspace_System SHALL ensure future generations benefit from corrections
-5. THE Audit_Trail SHALL track corrections in workspace history
+1. WHEN generated code issues are detected, THE Workspace_System SHALL fix them immediately in the generated code
+2. THE Workspace_System SHALL automatically analyze the fix and update the source Boilerplate to prevent recurrence
+3. THE Workspace_System SHALL automatically update related Templates based on the fix
+4. THE Workspace_System SHALL document all corrections with rationale and source analysis
+5. THE Workspace_System SHALL ensure future generations automatically benefit from corrections
+6. THE Validation_Engine SHALL validate Boilerplate updates before applying
+7. THE Audit_Trail SHALL track all automatic corrections and boilerplate updates
+8. THE Workspace_System SHALL support rollback of automatic corrections if needed
 
 ---
 
@@ -487,17 +494,19 @@ workspace/
 
 ---
 
-### Requirement 26: Local LLM Execution Order
+### Requirement 26: Local LLM Execution Order (Per-Project Opt-In)
 
-**User Story**: As a workspace administrator, I want to enforce that local LLM only runs after static generation.
+**User Story**: As a workspace administrator, I want to enforce that local LLM only runs after static generation and only when explicitly enabled per project.
 
 **Acceptance Criteria**:
 
 1. THE Workspace_System SHALL NOT execute Local LLM Mode before Static Generation
-2. THE Workspace_System SHALL execute Local LLM Mode as the absolute final step
+2. THE Workspace_System SHALL execute Local LLM Mode as the absolute final step when enabled
 3. THE Workspace_System SHALL require Static Generation to complete successfully before Local LLM Mode
-4. THE Workspace_System SHALL make Local LLM Mode available only when explicitly requested
-5. THE Validation_Engine SHALL validate Local LLM output against Static Generation results
+4. THE Workspace_System SHALL disable Local LLM Mode by default workspace-wide
+5. THE Workspace_System SHALL make Local LLM Mode available only when explicitly enabled in Project configuration
+6. THE Validation_Engine SHALL validate Local LLM output against Static Generation results
+7. THE Project metadata SHALL control Local LLM Mode enablement per project
 
 ---
 

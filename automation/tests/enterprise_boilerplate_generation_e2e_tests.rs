@@ -211,7 +211,7 @@ mod enterprise_boilerplate_generation_e2e_tests {
     #[test]
     fn test_discover_available_boilerplates() {
         // Create mock boilerplates for different technology stacks
-        let boilerplates = vec![
+        let boilerplates = [
             create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot"),
             create_mock_boilerplate("nestjs", "NestJS", "TypeScript", "NestJS"),
             create_mock_boilerplate("fastapi", "FastAPI", "Python", "FastAPI"),
@@ -415,7 +415,7 @@ mod enterprise_boilerplate_generation_e2e_tests {
     /// **Validates: Requirements F7-2-5.1, F7-2-5.2, F7-2-5.3**
     #[test]
     fn test_multiple_boilerplates_generate_consistent_structure() {
-        let boilerplates = vec![
+        let boilerplates = [
             create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot"),
             create_mock_boilerplate("nestjs", "NestJS", "TypeScript", "NestJS"),
             create_mock_boilerplate("fastapi", "FastAPI", "Python", "FastAPI"),
@@ -580,7 +580,7 @@ mod enterprise_boilerplate_generation_e2e_tests {
     #[test]
     fn test_end_to_end_boilerplate_generation_workflow() {
         // Step 1: Discover boilerplates
-        let boilerplates = vec![
+        let boilerplates = [
             create_mock_boilerplate("spring-boot", "Spring Boot", "Java", "Spring Boot"),
             create_mock_boilerplate("nestjs", "NestJS", "TypeScript", "NestJS"),
             create_mock_boilerplate("fastapi", "FastAPI", "Python", "FastAPI"),

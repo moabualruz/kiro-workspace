@@ -102,7 +102,7 @@ impl OllamaClient {
             for constraint in &context.constraints {
                 prompt.push_str(&format!("- {}\n", constraint));
             }
-            prompt.push_str("\n");
+            prompt.push('\n');
         }
 
         if !context.workspace_rules.is_empty() {
@@ -110,7 +110,7 @@ impl OllamaClient {
             for rule in &context.workspace_rules {
                 prompt.push_str(&format!("- {}\n", rule));
             }
-            prompt.push_str("\n");
+            prompt.push('\n');
         }
 
         prompt.push_str("Code to refine:\n");
@@ -233,7 +233,7 @@ impl LLMClient for OllamaClient {
                     // Try to parse the response to ensure it's valid
                     response.json::<OllamaTagsResponse>().await
                         .map(|_| HealthStatus::Healthy)
-                        .or_else(|_| Ok(HealthStatus::Degraded))
+                        .or(Ok(HealthStatus::Degraded))
                 } else {
                     Ok(HealthStatus::Degraded)
                 }

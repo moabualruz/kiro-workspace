@@ -7,7 +7,7 @@ The test quarantine system has been successfully set up across the workspace. Th
 ## What Was Created
 
 ### 1. Policy Document
-**Location**: `.kiro/steering/test-failure-handling.md`
+**Location**: `.kiro/steering/quality-standards.md` (Test Failure Handling section)
 
 Comprehensive policy defining:
 - Core principle: Assertion failures must be fixed; structural errors can be quarantined
@@ -228,7 +228,7 @@ max_cycles_before_escalation = 5   # Increase to 5 cycles
 
 ## Documentation
 
-- **Policy**: [.kiro/steering/test-failure-handling.md](./steering/test-failure-handling.md)
+- **Policy**: [.kiro/steering/quality-standards.md](./steering/quality-standards.md) (Test Failure Handling section)
 - **Configuration**: [.kiro/config/test-quarantine.toml](./config/test-quarantine.toml)
 - **Registry**: [.kiro/test-quarantine-registry.yaml](./test-quarantine-registry.yaml)
 - **Framework Guides**: [best-practices/testing/test-frameworks/](../best-practices/testing/test-frameworks/)
@@ -238,7 +238,7 @@ max_cycles_before_escalation = 5   # Increase to 5 cycles
 For questions or issues:
 
 1. Check the relevant framework guide in `.kiro/test-frameworks/`
-2. Review the policy in `.kiro/steering/test-failure-handling.md`
+2. Review the policy in `.kiro/steering/quality-standards.md`
 3. Check the configuration in `.kiro/config/test-quarantine.toml`
 4. Review the quarantine registry for similar cases
 

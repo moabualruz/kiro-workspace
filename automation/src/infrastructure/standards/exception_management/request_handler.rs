@@ -69,7 +69,7 @@ impl ExceptionRequestHandler for DefaultExceptionRequestHandler {
         // Validate the created request
         exception_request
             .validate()
-            .map_err(|e| ExceptionManagementError::ValidationError(e))?;
+            .map_err(ExceptionManagementError::ValidationError)?;
 
         Ok(exception_request)
     }
@@ -146,12 +146,12 @@ impl ExceptionRequestHandler for DefaultExceptionRequestHandler {
     fn validate_scope(&self, scope: &ExceptionScope) -> ExceptionManagementResult<()> {
         scope
             .validate()
-            .map_err(|e| ExceptionManagementError::InvalidScope(e))
+            .map_err(ExceptionManagementError::InvalidScope)
     }
 
     fn validate_duration(&self, duration: &ExceptionDuration) -> ExceptionManagementResult<()> {
         duration
             .validate()
-            .map_err(|e| ExceptionManagementError::InvalidDuration(e))
+            .map_err(ExceptionManagementError::InvalidDuration)
     }
 }

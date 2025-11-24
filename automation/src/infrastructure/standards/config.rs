@@ -261,7 +261,7 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
         // Store the version
         {
             let mut versions = self.versions.write().unwrap();
-            let version_list = versions.entry(id.to_string()).or_insert_with(Vec::new);
+            let version_list = versions.entry(id.to_string()).or_default();
             version_list.push(new_version);
         }
 
@@ -337,7 +337,7 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
             let mut pinned = self.pinned_versions.write().unwrap();
             let project_pins = pinned
                 .entry(project.to_string())
-                .or_insert_with(HashMap::new);
+                .or_default();
             project_pins.insert(standard_id.to_string(), version.to_string());
         }
 

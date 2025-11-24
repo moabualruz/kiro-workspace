@@ -159,10 +159,8 @@ impl GovernanceRuleConflictDetector {
         }
 
         // Check for conflicting rules
-        for i in 0..rules.len() {
-            for j in (i + 1)..rules.len() {
-                let (rule_1_id, rule_1) = &rules[i];
-                let (rule_2_id, rule_2) = &rules[j];
+        for (i, (rule_1_id, rule_1)) in rules.iter().enumerate() {
+            for (rule_2_id, rule_2) in rules.iter().skip(i + 1) {
 
                 // Check if rules have conflicting conditions
                 if let (Some(condition_1), Some(condition_2)) = (
@@ -235,10 +233,8 @@ impl ValidationRuleConflictDetector {
         }
 
         // Check for conflicting validation rules
-        for i in 0..rules.len() {
-            for j in (i + 1)..rules.len() {
-                let (rule_1_id, rule_1) = &rules[i];
-                let (rule_2_id, rule_2) = &rules[j];
+        for (i, (rule_1_id, rule_1)) in rules.iter().enumerate() {
+            for (rule_2_id, rule_2) in rules.iter().skip(i + 1) {
 
                 // Check if rules apply to same field
                 if let (Some(field_1), Some(field_2)) = (
@@ -304,10 +300,8 @@ impl NamingConventionConflictDetector {
         }
 
         // Check for conflicting naming rules
-        for i in 0..rules.len() {
-            for j in (i + 1)..rules.len() {
-                let (rule_1_id, rule_1) = &rules[i];
-                let (rule_2_id, rule_2) = &rules[j];
+        for (i, (rule_1_id, rule_1)) in rules.iter().enumerate() {
+            for (rule_2_id, rule_2) in rules.iter().skip(i + 1) {
 
                 // Check if rules apply to same entity type
                 if let (Some(entity_type_1), Some(entity_type_2)) = (
@@ -373,10 +367,8 @@ impl PolicyConflictDetector {
         }
 
         // Check for conflicting policies
-        for i in 0..policy_list.len() {
-            for j in (i + 1)..policy_list.len() {
-                let (policy_1_id, policy_1) = &policy_list[i];
-                let (policy_2_id, policy_2) = &policy_list[j];
+        for (i, (policy_1_id, policy_1)) in policy_list.iter().enumerate() {
+            for (policy_2_id, policy_2) in policy_list.iter().skip(i + 1) {
 
                 // Check if policies have conflicting requirements
                 if let (Some(requirement_1), Some(requirement_2)) = (

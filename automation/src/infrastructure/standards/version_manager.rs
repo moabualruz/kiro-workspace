@@ -43,7 +43,7 @@ impl VersionManager {
         // Store the version
         self.versions
             .entry(standard.id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(version.clone());
 
         Ok(version)

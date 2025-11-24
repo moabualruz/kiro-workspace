@@ -51,7 +51,7 @@ impl ValidationResult {
 #[derive(Debug, Clone)]
 pub struct ApplicationResult {
     /// Whether application was successful
-    pub success: bool,
+    pub is_successful: bool,
 
     /// Path to the modified resource
     pub resource_path: String,
@@ -70,7 +70,7 @@ impl ApplicationResult {
     /// Create a successful application result
     pub fn success(resource_path: String, changes_applied: usize, backup: String) -> Self {
         Self {
-            success: true,
+            is_successful: true,
             resource_path,
             changes_applied,
             error: None,
@@ -81,7 +81,7 @@ impl ApplicationResult {
     /// Create a failed application result
     pub fn failure(resource_path: String, error: String) -> Self {
         Self {
-            success: false,
+            is_successful: false,
             resource_path,
             changes_applied: 0,
             error: Some(error),

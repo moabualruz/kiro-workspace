@@ -277,7 +277,10 @@ impl SourceIdentificationEngine {
                 .unwrap_or(std::cmp::Ordering::Equal)
         });
 
-        let best = candidates.into_iter().next().unwrap();
+        let best = candidates
+            .into_iter()
+            .next()
+            .expect("candidates is not empty as checked above");
         let identification = SourceIdentification::new(
             issue_id,
             best.source_type,

@@ -71,20 +71,20 @@ impl ExtractedTopicsDocumenter {
             // Index by name
             by_name
                 .entry(topic.name.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(topic.name.clone());
 
             // Index by category
             by_category
                 .entry(topic.category.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(topic.name.clone());
 
             // Index by keywords
             for keyword in &topic.keywords {
                 by_keyword
                     .entry(keyword.clone())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(topic.name.clone());
             }
         }

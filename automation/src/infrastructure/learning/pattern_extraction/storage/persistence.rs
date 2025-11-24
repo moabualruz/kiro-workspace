@@ -80,7 +80,7 @@ impl PatternPersistenceManager {
     pub fn get_pattern_history(&self, pattern_id: &str) -> Vec<ExtractedPattern> {
         self.history
             .get(pattern_id)
-            .map(|h| h.clone())
+            .cloned()
             .unwrap_or_default()
     }
 

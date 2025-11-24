@@ -594,7 +594,7 @@ fn test_context_loading_during_workflow() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Verify context loaded
@@ -625,7 +625,7 @@ fn test_context_validation_during_workflow() {
     .unwrap();
 
     // Load and validate
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let items = loader
         .load_context("project-1", &ContextType::Business)
         .unwrap();
@@ -655,7 +655,7 @@ fn test_context_application_to_workflow_state() {
     .unwrap();
 
     // Load context
-    let loader = FileSystemContextLoader::new(temp_dir.path().to_path_buf());
+    let loader = FileSystemContextLoader::new(temp_dir.path());
     let all_context = loader.load_all_context("project-1").unwrap();
 
     // Create workflow context

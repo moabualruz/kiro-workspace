@@ -52,7 +52,7 @@ impl AuditTracker {
         // Store the record
         self.records
             .entry(standard.id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(record.clone());
 
         Ok(record)

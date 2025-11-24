@@ -366,7 +366,7 @@ When adding new use cases:
 - [MQTT Patterns](../mqtt-patterns.md)
 - [Scaling & High Availability](../scaling-high-availability.md)
 - [Security Patterns](../security-patterns.md)
-- [Testing Strategies](../testing-strategies.md)
+- [Quality Standards](../../../.kiro/steering/quality-standards.md)
 
 ---
 

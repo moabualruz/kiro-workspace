@@ -186,42 +186,43 @@ impl LearningSystemAPI {
             .collect();
 
         // Generate proposals
-        let mut proposals = Vec::new();
-        for pattern in filtered_patterns
+        let proposals = filtered_patterns
             .iter()
             .take(self.config.max_proposals_per_cycle)
-        {
-            // Generate rationale and impact from pattern
-            let rationale = self.proposal_generator.generate_rationale(
-                &pattern.id,
-                &pattern.description,
-                pattern.confidence,
-                pattern.frequency,
-            );
+            .filter_map(|pattern| {
+                // Generate rationale and impact from pattern
+                let rationale = self.proposal_generator.generate_rationale(
+                    &pattern.id,
+                    &pattern.description,
+                    pattern.confidence,
+                    pattern.frequency,
+                );
 
-            let impact = self
-                .proposal_generator
-                .estimate_impact(pattern.frequency, pattern.confidence);
+                let impact = self
+                    .proposal_generator
+                    .estimate_impact(pattern.frequency, pattern.confidence);
 
-            // Generate proposal
-            match self.proposal_generator.generate_proposal(
-                &pattern.id,
-                &pattern.description,
-                &rationale,
-                &pattern.source_file,
-                crate::infrastructure::learning::improvement_proposals::ResourceType::Template,
-                "Apply pattern to template",
-                &impact,
-                pattern.confidence,
-                pattern.frequency,
-            ) {
-                Ok(proposal) => proposals.push(proposal),
-                Err(e) => {
-                    // Log error but continue with other patterns
-                    eprintln!("Failed to generate proposal for pattern: {}", e);
+                // Generate proposal
+                match self.proposal_generator.generate_proposal(
+                    &pattern.id,
+                    &pattern.description,
+                    &rationale,
+                    &pattern.source_file,
+                    crate::infrastructure::learning::improvement_proposals::ResourceType::Template,
+                    "Apply pattern to template",
+                    &impact,
+                    pattern.confidence,
+                    pattern.frequency,
+                ) {
+                    Ok(proposal) => Some(proposal),
+                    Err(e) => {
+                        // Log error but continue with other patterns
+                        eprintln!("Failed to generate proposal for pattern: {}", e);
+                        None
+                    }
                 }
-            }
-        }
+            })
+            .collect();
 
         Ok(proposals)
     }
@@ -333,7 +334,8 @@ impl LearningSystemAPI {
                 let approved_ids: Vec<String> = pending
                     .iter()
                     .filter(|p| p.status == crate::infrastructure::learning::improvement_proposals::ProposalStatus::Approved)
-                    .map(|p| p.id.clone())
+                    .map(|p| &p.id)
+                    .cloned()
                     .collect();
 
                 let improvements_applied = self.apply_improvements(approved_ids).unwrap_or(0);

@@ -22,7 +22,7 @@ Feature F7 focuses on identifying and applying modern Rust patterns and idioms t
 
 **User Story**: As a developer, I want outdated patterns identified systematically, so that modernization efforts are comprehensive and prioritized.
 
-#### Acceptance Criteria
+**Acceptance Criteria**:
 
 1. WHEN the codebase is scanned with Clippy THEN all warnings and suggestions SHALL be documented with file locations and line numbers
 2. WHEN pattern analysis is complete THEN each identified pattern SHALL be categorized by type (error handling, ownership, iterators, etc.)
@@ -35,7 +35,7 @@ Feature F7 focuses on identifying and applying modern Rust patterns and idioms t
 
 **User Story**: As a developer, I want modern idioms applied to the codebase, so that code becomes more idiomatic and maintainable.
 
-#### Acceptance Criteria
+**Acceptance Criteria**:
 
 1. WHEN an outdated pattern is identified THEN the corresponding modern idiom SHALL be applied to all occurrences in the codebase
 2. WHEN code is refactored THEN the refactored code SHALL pass all existing tests without modification
@@ -48,7 +48,7 @@ Feature F7 focuses on identifying and applying modern Rust patterns and idioms t
 
 **User Story**: As a developer, I want new Rust language features leveraged, so that the codebase benefits from language evolution.
 
-#### Acceptance Criteria
+**Acceptance Criteria**:
 
 1. WHEN the Rust edition is updated THEN new features available in that edition SHALL be identified and catalogued
 2. WHEN applicable new features are found THEN they SHALL be applied to code sections where they improve clarity or performance
@@ -61,7 +61,7 @@ Feature F7 focuses on identifying and applying modern Rust patterns and idioms t
 
 **User Story**: As a maintainer, I want measurable code quality improvements, so that maintainability and reliability increase.
 
-#### Acceptance Criteria
+**Acceptance Criteria**:
 
 1. WHEN modernization is complete THEN Clippy warnings SHALL be reduced by at least 50% from baseline
 2. WHEN code metrics are measured THEN cyclomatic complexity SHALL not increase and readability SHALL improve

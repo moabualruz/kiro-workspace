@@ -17,7 +17,7 @@ use crate::commands::dataset_builder::error::{DatasetBuilderError, Result};
 use crate::commands::dataset_builder::models::{DatasetEntry, FileType, UnknownReport};
 use std::fs::File;
 use std::io::{BufWriter, Write};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Dataset category for split-mode output
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -153,9 +153,9 @@ impl DatasetWriter {
     /// // Split mode
     /// let writer = DatasetWriter::new(PathBuf::from("."), true);
     /// ```
-    pub fn new(output_dir: PathBuf, split_mode: bool) -> Self {
+    pub fn new(output_dir: &Path, split_mode: bool) -> Self {
         Self {
-            output_dir,
+            output_dir: output_dir.to_path_buf(),
             split_mode,
         }
     }
@@ -290,10 +290,10 @@ impl DatasetWriter {
     /// # Errors
     ///
     /// Returns `WriteError` if file cannot be created or written (Requirement 8.5: fail fast)
-    fn write_jsonl(&self, path: &PathBuf, entries: &[DatasetEntry]) -> Result<()> {
+    fn write_jsonl(&self, path: &Path, entries: &[DatasetEntry]) -> Result<()> {
         // Create file (overwrites if exists - Requirement 7.1, 7.3, 15.5)
         let file = File::create(path).map_err(|e| DatasetBuilderError::WriteError {
-            path: path.clone(),
+            path: path.to_path_buf(),
             error: format!("Failed to create file: {}", e),
         })?;
 
@@ -301,22 +301,22 @@ impl DatasetWriter {
         let mut writer = BufWriter::new(file);
 
         // Write each entry as a single-line JSON object
-        for entry in entries {
+        entries.iter().try_for_each(|entry| {
             // Serialize without ASCII escaping (Requirement 5.7)
             let json = serde_json::to_string(entry)?;
 
             // Write JSON line with newline (Requirement 5.8)
             writeln!(writer, "{}", json).map_err(|e| DatasetBuilderError::WriteError {
-                path: path.clone(),
+                path: path.to_path_buf(),
                 error: format!("Failed to write entry: {}", e),
-            })?;
-        }
+            })
+        })?;
 
         // Flush buffer to ensure all data is written
         writer
             .flush()
             .map_err(|e| DatasetBuilderError::WriteError {
-                path: path.clone(),
+                path: path.to_path_buf(),
                 error: format!("Failed to flush buffer: {}", e),
             })?;
 

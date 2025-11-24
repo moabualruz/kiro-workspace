@@ -29,7 +29,7 @@ pub async fn run(
     let result = executor.build().await.context("Build execution failed")?;
 
     // Check for errors
-    if !result.success {
+    if !result.is_successful {
         eprintln!("❌ Build failed with {} errors", result.errors.len());
         result.errors.iter().for_each(|error| {
             eprintln!("  Error: {}", error.message);

@@ -6,7 +6,7 @@
 
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Fallback strategy for generation operations
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -75,9 +75,9 @@ pub struct TemplateMetadata {
 
 impl CachedTemplateManager {
     /// Create a new cached template manager
-    pub fn new(cache_dir: PathBuf) -> Self {
+    pub fn new(cache_dir: &Path) -> Self {
         CachedTemplateManager {
-            cache_dir,
+            cache_dir: cache_dir.to_path_buf(),
             templates: HashMap::new(),
             metadata: HashMap::new(),
         }
@@ -223,7 +223,7 @@ pub struct FallbackManager {
 
 impl FallbackManager {
     /// Create a new fallback manager
-    pub fn new(cache_dir: PathBuf) -> Self {
+    pub fn new(cache_dir: &Path) -> Self {
         FallbackManager {
             template_cache: CachedTemplateManager::new(cache_dir),
             validation_engine: LocalValidationEngine::new(),

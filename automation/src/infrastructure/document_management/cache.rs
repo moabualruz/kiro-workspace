@@ -147,7 +147,8 @@ impl DocumentCache {
         let doc_ids: Vec<String> = metadata_cache
             .iter()
             .filter(|(_, meta)| meta.project_id == project_id)
-            .map(|(id, _)| id.clone())
+            .map(|(id, _)| id)
+            .cloned()
             .collect();
 
         // Remove from both caches

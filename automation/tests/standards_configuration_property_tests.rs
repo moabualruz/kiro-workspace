@@ -2291,7 +2291,7 @@ use workspace_tools::standards::configuration::ImportSource;
 #[test]
 fn test_import_source_compatibility_local_file() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create a test YAML file
     let yaml_content = r#"
@@ -2328,7 +2328,7 @@ tags: []
 #[test]
 fn test_import_source_compatibility_local_json() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create a test JSON file
     let json_content = r#"{
@@ -2370,7 +2370,7 @@ fn test_import_source_compatibility_local_json() {
 #[test]
 fn test_import_source_compatibility_library() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create a library structure
     let library_dir = temp_dir.path().join("libraries").join("standard-lib");
@@ -2410,7 +2410,7 @@ tags: ["security"]
 #[test]
 fn test_import_source_compatibility_consistency_across_formats() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create the same standard in both YAML and JSON
     let yaml_content = r#"
@@ -2479,7 +2479,7 @@ tags: ["test"]
 #[test]
 fn test_import_source_compatibility_audit_record_creation() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let standard = StandardDefinition {
         id: "test-standard".to_string(),
@@ -3756,7 +3756,7 @@ tags:
     fs::write(&config_file, initial_config).expect("Failed to write initial config");
 
     let registry = InMemoryStandardsRegistry::new();
-    let reloader = StandardsHotReloader::new(config_file.clone(), registry);
+    let reloader = StandardsHotReloader::new(&config_file, registry);
 
     // Reload to load initial standards
     reloader
@@ -3858,7 +3858,7 @@ tags:
 
     // Load initial standards
     let registry = InMemoryStandardsRegistry::new();
-    let reloader = StandardsHotReloader::new(config_file.clone(), registry);
+    let reloader = StandardsHotReloader::new(&config_file, registry);
     reloader
         .reload()
         .expect("Failed to reload initial standards");
@@ -3963,7 +3963,7 @@ tags:
 
     // Load initial standards
     let registry = InMemoryStandardsRegistry::new();
-    let reloader = StandardsHotReloader::new(config_file.clone(), registry);
+    let reloader = StandardsHotReloader::new(&config_file, registry);
     reloader
         .reload()
         .expect("Failed to reload initial standards");
@@ -4050,7 +4050,7 @@ tags:
 
     // Load initial standards
     let registry = InMemoryStandardsRegistry::new();
-    let reloader = StandardsHotReloader::new(config_file.clone(), registry);
+    let reloader = StandardsHotReloader::new(&config_file, registry);
     reloader
         .reload()
         .expect("Failed to reload initial standards");

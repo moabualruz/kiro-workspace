@@ -7,7 +7,17 @@
 
 ## Introduction
 
-Feature F13 focuses on profiling execution paths to identify performance bottlenecks.
+Feature F13 focuses on profiling execution paths to identify performance bottlenecks in the automation system. This feature enables performance engineers to analyze system behavior, identify slow operations, and establish baseline metrics for measuring improvements.
+
+## Glossary
+
+- **Profiling**: The process of measuring program execution characteristics (CPU time, memory usage, I/O operations) to identify performance bottlenecks
+- **Flamegraph**: A visualization tool that displays CPU time spent in each function as a hierarchical stack trace
+- **Perf**: Linux performance analysis tool for profiling CPU cycles, cache misses, and other hardware events
+- **Execution Path**: A sequence of function calls and operations executed during a specific operation or workflow
+- **Bottleneck**: A function, operation, or resource that consumes disproportionate time or resources, limiting overall performance
+- **Baseline Metrics**: Initial performance measurements used as a reference point for comparing future improvements
+- **Profiling Report**: A documented analysis of profiling data including identified bottlenecks, their impact, and recommendations
 
 ## Requirements
 
@@ -17,10 +27,10 @@ Feature F13 focuses on profiling execution paths to identify performance bottlen
 
 #### Acceptance Criteria
 
-1. WHEN profiling is set up THEN flamegraph and perf SHALL be used
-2. WHEN tools are configured THEN they SHALL be ready for profiling
-3. WHEN documentation is created THEN profiling process SHALL be documented
-4. WHEN validation is performed THEN tools SHALL work correctly
+1. WHEN profiling tools are installed THEN flamegraph and perf tools SHALL be available in the build environment
+2. WHEN profiling is configured THEN the system SHALL generate flamegraph visualizations from profiling data
+3. WHEN profiling documentation is created THEN it SHALL include setup instructions, usage examples, and troubleshooting steps
+4. WHEN profiling tools are validated THEN they SHALL successfully profile a sample workload and produce output files
 
 **Priority**: MUST
 
@@ -30,10 +40,10 @@ Feature F13 focuses on profiling execution paths to identify performance bottlen
 
 #### Acceptance Criteria
 
-1. WHEN execution paths are profiled THEN major paths SHALL be identified
-2. WHEN profiling data is collected THEN it SHALL be comprehensive
-3. WHEN analysis is performed THEN results SHALL be documented
-4. WHEN reports are generated THEN they SHALL be clear
+1. WHEN the system executes major workflows THEN profiling data SHALL capture all function calls with timing information
+2. WHEN profiling data is collected THEN it SHALL include CPU time, call counts, and memory allocations for each function
+3. WHEN profiling analysis is performed THEN the system SHALL identify the top 10 most time-consuming functions
+4. WHEN profiling reports are generated THEN they SHALL include flamegraph visualizations and tabular summaries of function timing
 
 **Priority**: MUST
 
@@ -43,10 +53,10 @@ Feature F13 focuses on profiling execution paths to identify performance bottlen
 
 #### Acceptance Criteria
 
-1. WHEN bottlenecks are analyzed THEN they SHALL be identified
-2. WHEN impact is assessed THEN severity SHALL be documented
-3. WHEN root causes are determined THEN they SHALL be explained
-4. WHEN recommendations are made THEN they SHALL be actionable
+1. WHEN profiling data is analyzed THEN functions consuming more than 5% of total execution time SHALL be flagged as bottlenecks
+2. WHEN bottlenecks are identified THEN the system SHALL calculate the percentage of total time spent in each bottleneck
+3. WHEN root causes are analyzed THEN the system SHALL document the call chain leading to each bottleneck
+4. WHEN recommendations are generated THEN they SHALL include specific optimization strategies (e.g., caching, algorithm improvements, parallelization)
 
 **Priority**: MUST
 
@@ -56,10 +66,10 @@ Feature F13 focuses on profiling execution paths to identify performance bottlen
 
 #### Acceptance Criteria
 
-1. WHEN baseline metrics are established THEN they SHALL be recorded
-2. WHEN documentation is created THEN it SHALL be comprehensive
-3. WHEN reports are generated THEN they SHALL be reproducible
-4. WHEN future comparisons are made THEN they SHALL be valid
+1. WHEN baseline profiling is completed THEN the system SHALL record execution time, memory usage, and function timing for all major workflows
+2. WHEN baseline documentation is created THEN it SHALL include the profiling date, system configuration, and workload parameters
+3. WHEN baseline reports are generated THEN they SHALL be stored in version control with reproducible profiling commands
+4. WHEN future profiling is performed THEN the system SHALL compare results against baseline metrics and report percentage improvements or regressions
 
 **Priority**: SHOULD
 

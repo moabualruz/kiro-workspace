@@ -26,12 +26,7 @@ Feature F4 tasks for updating documentation to reflect the new project structure
 
 - [x] 2. Update Module Documentation
 
-
-
-
-
   - [x] 2.1 Update lib.rs module documentation
-
 
     - Enhance existing module-level documentation with comprehensive descriptions
     - Document the module hierarchy (cli, commands, core, infrastructure, utils, deprecated)
@@ -42,7 +37,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
   
   - [x] 2.2 Update CLI module documentation (src/cli/mod.rs)
 
-
     - Document CLI framework structure and responsibilities
     - Document command routing and dispatch mechanism
     - Add examples for CLI usage patterns
@@ -50,8 +44,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Document parser, router, and command registry
     - _Requirements: F4-1_
   
-
-
   - [x] 2.3 Update Commands module documentation (src/commands/mod.rs)
 
     - Document command organization and structure
@@ -63,7 +55,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
   
   - [x] 2.4 Update Core module documentation (src/core/mod.rs)
 
-
     - Document core abstractions (Workspace, Project, Entity)
     - Document identity and namespace management
     - Add examples for core types and traits
@@ -73,7 +64,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
   
   - [x] 2.5 Update Infrastructure module documentation (src/infrastructure/mod.rs)
 
-
     - Document infrastructure layer organization and purpose
     - Document each submodule (generation, metadata, governance, workflow, standards, testing, build, etc.)
     - Add examples for infrastructure usage patterns
@@ -81,7 +71,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Document how infrastructure components interact
     - _Requirements: F4-1_
   
-
   - [x] 2.6 Update Utils module documentation (src/utils/mod.rs)
 
     - Document utility functions and organization
@@ -90,7 +79,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Document when to use each utility
     - _Requirements: F4-1_
   
-
   - [x] 2.7 Update Deprecated module documentation (src/deprecated/mod.rs)
 
     - Document deprecated code and rationale for deprecation
@@ -99,10 +87,7 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Document timeline for removal
     - _Requirements: F4-1_
 
-
 - [x] 3. Update Architecture Documentation
-
-
 
   - [x] 3.1 Update ARCHITECTURE.md with new structure
 
@@ -113,7 +98,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Verify all sections reference correct module paths
     - _Requirements: F4-2_
   
-
   - [x] 3.2 Create MODULES.md documentation
 
     - Document each module's purpose and responsibilities
@@ -123,7 +107,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Document module organization conventions
     - _Requirements: F4-2_
   
-
   - [x] 3.3 Verify design rationale documentation
 
     - Verify documentation explains why modules are organized this way
@@ -132,12 +115,7 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Verify links to relevant design decisions in ARCHITECTURE.md
     - _Requirements: F4-2_
 
-
-
 - [x] 4. Update README and Getting Started
-
-
-
 
   - [x] 4.1 Update README.md
 
@@ -148,7 +126,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Verify all code examples use correct module paths
     - _Requirements: F4-3_
   
-
   - [x] 4.2 Create GETTING_STARTED.md
 
     - Add step-by-step setup instructions for new developers
@@ -159,7 +136,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Include verification steps to confirm setup
     - _Requirements: F4-3_
   
-
   - [x] 4.3 Update CONTRIBUTING.md
 
     - Update contribution guidelines for new structure
@@ -173,9 +149,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
 
 - [x] 5. Update Code Examples
 
-
-
-
   - [x] 5.1 Update examples in docs/examples/
 
     - Review all example code for outdated module paths
@@ -185,7 +158,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Ensure examples follow current best practices
     - _Requirements: F4-1, F4-3_
   
-
   - [x] 5.2 Update inline code examples in documentation
 
     - Review all documentation comments for code examples
@@ -199,8 +171,6 @@ Feature F4 tasks for updating documentation to reflect the new project structure
 
 - [x] 6. Verify and Validate Documentation
 
-
-
   - [x] 6.1 Run cargo doc and verify output
 
     - Generate documentation with `cargo doc --no-deps`
@@ -210,22 +180,22 @@ Feature F4 tasks for updating documentation to reflect the new project structure
     - Verify generated HTML is correct and complete
     - _Requirements: F4-1, F4-2_
   
-
   - [ ] 6.2 Verify documentation accuracy
-    - Run `cargo test --doc` to verify all examples compile
+    - Run `cargo test --doc` to verify all examples compile and work correctly
     - Verify module paths are correct throughout documentation
     - Verify descriptions match current implementation
-    - Verify all public APIs are documented
+    - Verify all public APIs are documented with examples
     - Verify no outdated references remain
+    - Fix any failing doc tests or broken examples
     - _Requirements: F4-1, F4-2, F4-3_
 
-  
   - [ ] 6.3 Create documentation index
-    - Create index of all documentation files
-    - Add navigation guide for finding information
-    - Document where to find specific information
-    - Link to relevant sections from README
-    - Create quick reference for common tasks
+    - Create DOCUMENTATION_INDEX.md with comprehensive index of all docs
+    - Add navigation guide for finding specific information
+    - Document where to find information by topic (architecture, modules, setup, etc.)
+    - Link to relevant sections from README and GETTING_STARTED
+    - Create quick reference table for common tasks and where to find them
+    - Organize by audience (new developers, architects, contributors, maintainers)
     - _Requirements: F4-3_
 
 ## Validation Commands

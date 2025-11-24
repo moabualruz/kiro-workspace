@@ -6,7 +6,7 @@
 use crate::infrastructure::learning::improvement_proposals::{
     ImprovementProposalResult, ResourceType, StorageIntegration,
 };
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Result of a resource update operation
 #[derive(Debug, Clone)]
@@ -88,7 +88,7 @@ pub trait ResourceUpdater: Send + Sync {
     fn rollback_resource(
         &self,
         path: &str,
-        backup_path: &PathBuf,
+        backup_path: &Path,
         resource_type: ResourceType,
     ) -> ImprovementProposalResult<UpdateResult>;
 }
@@ -195,7 +195,7 @@ impl ResourceUpdater for DefaultResourceUpdater {
     fn rollback_resource(
         &self,
         path: &str,
-        backup_path: &PathBuf,
+        backup_path: &Path,
         resource_type: ResourceType,
     ) -> ImprovementProposalResult<UpdateResult> {
         match self
@@ -205,7 +205,7 @@ impl ResourceUpdater for DefaultResourceUpdater {
             Ok(()) => Ok(UpdateResult::success(
                 path.to_string(),
                 resource_type,
-                Some(backup_path.clone()),
+                Some(backup_path.to_path_buf()),
             )),
             Err(e) => Ok(UpdateResult::failure(
                 path.to_string(),

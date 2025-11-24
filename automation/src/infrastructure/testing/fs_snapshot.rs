@@ -139,9 +139,9 @@ impl FileSystemSnapshot {
         let mut entries = Vec::new();
 
         for entry in std::fs::read_dir(current)? {
-            let entry = match entry {
-                Ok(e) => e,
-                Err(_) => {
+            let entry = match entry.ok() {
+                Some(e) => e,
+                None => {
                     // Skip entries we can't read (permission errors, etc.)
                     continue;
                 }

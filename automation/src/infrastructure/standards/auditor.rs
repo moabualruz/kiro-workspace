@@ -2,7 +2,7 @@ use crate::infrastructure::standards::{AuditLogEntry, EnforcementAction, Violati
 use chrono::{DateTime, Duration, Utc};
 use std::collections::HashMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use thiserror::Error;
 
 /// Errors that can occur during audit operations
@@ -298,14 +298,14 @@ pub struct FileBasedAuditor {
 }
 
 impl FileBasedAuditor {
-    pub fn new(log_directory: PathBuf, retention_days: i64) -> AuditorResult<Self> {
+    pub fn new(log_directory: &Path, retention_days: i64) -> AuditorResult<Self> {
         // Create log directory if it doesn't exist
-        fs::create_dir_all(&log_directory).map_err(|e| {
+        fs::create_dir_all(log_directory).map_err(|e| {
             AuditorError::StorageError(format!("Failed to create log directory: {}", e))
         })?;
 
         let mut auditor = Self {
-            log_directory,
+            log_directory: log_directory.to_path_buf(),
             retention_policy: RetentionPolicy::new(retention_days),
             entries: Vec::new(),
         };
@@ -316,9 +316,9 @@ impl FileBasedAuditor {
         Ok(auditor)
     }
 
-    pub fn with_archive(mut self, archive_location: PathBuf) -> Self {
+    pub fn with_archive(mut self, archive_location: &Path) -> Self {
         self.retention_policy.archive_enabled = true;
-        self.retention_policy.archive_location = Some(archive_location);
+        self.retention_policy.archive_location = Some(archive_location.to_path_buf());
         self
     }
 

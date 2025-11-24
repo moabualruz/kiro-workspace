@@ -31,7 +31,7 @@ impl DefaultArchitecturalPatternExtractor {
             let class_name = cap.get(1)?.as_str();
 
             // Check for repository methods
-            let repo_methods = vec!["find", "save", "delete", "query", "get", "update"];
+            let repo_methods = ["find", "save", "delete", "query", "get", "update"];
             let has_repo_methods = repo_methods.iter().any(|method| {
                 code.contains(&format!("fn {}", method))
                     || code.contains(&format!("def {}", method))

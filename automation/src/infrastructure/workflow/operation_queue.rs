@@ -5,7 +5,7 @@
 
 use serde::{Deserialize, Serialize};
 use std::collections::VecDeque;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Operation type
@@ -169,9 +169,9 @@ pub struct OperationQueue {
 
 impl OperationQueue {
     /// Create a new operation queue
-    pub fn new(storage_path: PathBuf) -> Self {
+    pub fn new(storage_path: &Path) -> Self {
         OperationQueue {
-            storage_path,
+            storage_path: storage_path.to_path_buf(),
             queue: VecDeque::new(),
             completed: Vec::new(),
         }

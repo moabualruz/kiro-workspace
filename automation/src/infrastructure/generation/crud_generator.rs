@@ -429,7 +429,7 @@ impl CrudGenerator {
 
         // Build field list for validation
         if let Ok(fields) = entity.fields() {
-            let field_names: Vec<String> = fields.iter().map(|f| f.name.clone()).collect();
+            let field_names: Vec<String> = fields.iter().map(|f| &f.name).cloned().collect();
             context.insert("fields", field_names.join(", "));
         }
 
@@ -464,7 +464,7 @@ impl CrudGenerator {
         context.insert("operation", "update".to_string());
 
         if let Ok(fields) = entity.fields() {
-            let field_names: Vec<String> = fields.iter().map(|f| f.name.clone()).collect();
+            let field_names: Vec<String> = fields.iter().map(|f| &f.name).cloned().collect();
             context.insert("fields", field_names.join(", "));
         }
 

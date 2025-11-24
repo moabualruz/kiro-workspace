@@ -7,7 +7,20 @@
 
 ## Introduction
 
-Feature F9 focuses on defining and implementing clear architectural layers with proper separation of concerns.
+Feature F9 focuses on defining and implementing clear architectural layers with proper separation of concerns. This feature establishes a modular layered architecture that enables maintainability, testability, and scalability through explicit layer boundaries and well-defined responsibilities.
+
+## Glossary
+
+- **Architectural Layer**: A horizontal slice of the system with a specific responsibility (presentation, application, domain, infrastructure)
+- **Dependency Boundary**: A rule that defines which layers can depend on which other layers
+- **Separation of Concerns**: The principle that each module should have a single, well-defined responsibility
+- **Module Interface**: The public API of a module that defines how other modules interact with it
+- **Cross-Layer Dependency**: A dependency that violates the defined layer hierarchy
+- **Compilation Verification**: Automated checks during build that enforce architectural rules
+- **Domain Layer**: The core business logic and domain models
+- **Application Layer**: Use cases and application services that orchestrate domain logic
+- **Infrastructure Layer**: Technical implementations (databases, APIs, external services)
+- **Presentation Layer**: User-facing interfaces (CLI, REST API, UI)
 
 ## Requirements
 
@@ -17,10 +30,10 @@ Feature F9 focuses on defining and implementing clear architectural layers with 
 
 #### Acceptance Criteria
 
-1. WHEN architecture is analyzed THEN clear architectural layers SHALL be defined
-2. WHEN layers are designed THEN they SHALL include presentation, application, domain, and infrastructure
-3. WHEN layer purposes are documented THEN they SHALL be clear and distinct
-4. WHEN layer responsibilities are defined THEN they SHALL be non-overlapping
+1. WHEN the architecture is designed THEN the system SHALL define exactly four layers: presentation, application, domain, and infrastructure
+2. WHEN layers are documented THEN each layer SHALL have a documented purpose describing its responsibility
+3. WHEN layer responsibilities are assigned THEN each layer SHALL have non-overlapping responsibilities with no module belonging to multiple layers
+4. WHEN the architecture is reviewed THEN all modules SHALL be classified into exactly one layer
 
 **Priority**: MUST
 
@@ -30,10 +43,10 @@ Feature F9 focuses on defining and implementing clear architectural layers with 
 
 #### Acceptance Criteria
 
-1. WHEN layers are implemented THEN dependency boundaries SHALL be enforced
-2. WHEN dependencies are reviewed THEN cross-layer dependencies SHALL be identified
-3. WHEN violations are found THEN they SHALL be documented
-4. WHEN boundaries are enforced THEN compilation SHALL verify them
+1. WHEN the architecture is defined THEN dependency rules SHALL specify that presentation depends on application, application depends on domain and infrastructure, and domain depends on nothing
+2. WHEN code is compiled THEN the build system SHALL reject any cross-layer dependencies that violate the defined rules
+3. WHEN a violation is detected THEN the compiler SHALL report the specific modules and layers involved
+4. WHEN the codebase is analyzed THEN all existing dependencies SHALL comply with the defined layer boundaries
 
 **Priority**: MUST
 
@@ -43,10 +56,10 @@ Feature F9 focuses on defining and implementing clear architectural layers with 
 
 #### Acceptance Criteria
 
-1. WHEN modules are organized THEN separation of concerns SHALL be applied
-2. WHEN responsibilities are assigned THEN each layer SHALL have single responsibility
-3. WHEN code is reviewed THEN concerns SHALL be properly separated
-4. WHEN tests are written THEN they SHALL test single concerns
+1. WHEN a module is created THEN it SHALL have a single, well-defined responsibility that can be described in one sentence
+2. WHEN modules are reviewed THEN no module SHALL contain logic from multiple layers
+3. WHEN the codebase is analyzed THEN each module SHALL have a cohesion score of 80% or higher
+4. WHEN tests are written THEN each test SHALL verify a single concern or behavior
 
 **Priority**: MUST
 
@@ -56,10 +69,10 @@ Feature F9 focuses on defining and implementing clear architectural layers with 
 
 #### Acceptance Criteria
 
-1. WHEN modules are created THEN clear interfaces SHALL be defined
-2. WHEN interfaces are documented THEN they SHALL be comprehensive
-3. WHEN modules are used THEN interfaces SHALL be stable
-4. WHEN changes are made THEN interfaces SHALL be versioned
+1. WHEN a module is created THEN it SHALL define a public interface that specifies all exported types and functions
+2. WHEN a module interface is documented THEN it SHALL include parameter types, return types, and usage examples for all public items
+3. WHEN a module interface is changed THEN the change SHALL be documented with a version number and migration guide
+4. WHEN modules are integrated THEN the integration SHALL only use the public interface and not internal implementation details
 
 **Priority**: SHOULD
 

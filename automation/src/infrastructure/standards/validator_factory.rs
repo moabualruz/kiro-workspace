@@ -321,11 +321,13 @@ impl SyntaxValidator {
             "ts-missing-semicolon" => {
                 // Find lines that should end with semicolon but don't
                 let pattern =
-                    Regex::new(r"^(?!.*[;{}])\s*(?:let|const|var|return|import|export)\s+.*$")?;
+                    Regex::new(r"^\s*(?:let|const|var|return|import|export)\s+.*$")?;
                 for (line_num, line) in code.lines().enumerate() {
                     if pattern.is_match(line)
                         && !line.trim().ends_with(';')
                         && !line.trim().ends_with('{')
+                        && !line.contains(';')
+                        && !line.contains('}')
                     {
                         let location = CodeLocation::new(
                             file_path.to_string(),

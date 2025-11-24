@@ -13,7 +13,7 @@ use crate::infrastructure::workflow::{WorkflowError, WorkflowPhase, WorkflowResu
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Error categories for classification and handling
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -235,7 +235,7 @@ pub enum RollbackReason {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RollbackResult {
     /// Whether rollback succeeded
-    pub success: bool,
+    pub is_successful: bool,
     /// Transaction that was rolled back
     pub transaction_id: String,
     /// Number of files restored
@@ -250,17 +250,17 @@ pub struct RollbackResult {
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 pub struct IntegrityCheck {
     /// Metadata consistency check
-    pub metadata_consistent: bool,
+    pub is_metadata_consistent: bool,
     /// File system consistency check
-    pub file_system_consistent: bool,
+    pub is_file_system_consistent: bool,
     /// Reference integrity check
-    pub references_valid: bool,
+    pub are_references_valid: bool,
     /// Version consistency check
-    pub versions_consistent: bool,
+    pub are_versions_consistent: bool,
     /// Audit trail integrity check
-    pub audit_trail_valid: bool,
+    pub is_audit_trail_valid: bool,
     /// Overall integrity status
-    pub overall_valid: bool,
+    pub is_overall_valid: bool,
     /// Issues found
     pub issues: Vec<String>,
 }
@@ -274,37 +274,37 @@ impl IntegrityCheck {
     /// Add an issue to the integrity check
     pub fn add_issue(&mut self, issue: String) {
         self.issues.push(issue);
-        self.overall_valid = false;
+        self.is_overall_valid = false;
     }
 
     /// Mark metadata as inconsistent
     pub fn mark_metadata_inconsistent(&mut self) {
-        self.metadata_consistent = false;
-        self.overall_valid = false;
+        self.is_metadata_consistent = false;
+        self.is_overall_valid = false;
     }
 
     /// Mark file system as inconsistent
     pub fn mark_file_system_inconsistent(&mut self) {
-        self.file_system_consistent = false;
-        self.overall_valid = false;
+        self.is_file_system_consistent = false;
+        self.is_overall_valid = false;
     }
 
     /// Mark references as invalid
     pub fn mark_references_invalid(&mut self) {
-        self.references_valid = false;
-        self.overall_valid = false;
+        self.are_references_valid = false;
+        self.is_overall_valid = false;
     }
 
     /// Mark versions as inconsistent
     pub fn mark_versions_inconsistent(&mut self) {
-        self.versions_consistent = false;
-        self.overall_valid = false;
+        self.are_versions_consistent = false;
+        self.is_overall_valid = false;
     }
 
     /// Mark audit trail as invalid
     pub fn mark_audit_trail_invalid(&mut self) {
-        self.audit_trail_valid = false;
-        self.overall_valid = false;
+        self.is_audit_trail_valid = false;
+        self.is_overall_valid = false;
     }
 }
 
@@ -320,9 +320,9 @@ pub struct ErrorRecoveryManager {
 
 impl ErrorRecoveryManager {
     /// Create a new error recovery manager
-    pub fn new(transaction_log_path: PathBuf) -> Self {
+    pub fn new(transaction_log_path: &Path) -> Self {
         ErrorRecoveryManager {
-            transaction_log_path,
+            transaction_log_path: transaction_log_path.to_path_buf(),
             active_transactions: HashMap::new(),
             snapshots: HashMap::new(),
         }
@@ -334,9 +334,9 @@ impl ErrorRecoveryManager {
             ErrorCategory::Transient => RecoveryStrategy::Retry,
             ErrorCategory::Validation => RecoveryStrategy::Fallback,
             ErrorCategory::Integrity => RecoveryStrategy::Rollback,
-            ErrorCategory::Permission => RecoveryStrategy::Manual,
-            ErrorCategory::Configuration => RecoveryStrategy::Manual,
-            ErrorCategory::System => RecoveryStrategy::Manual,
+            ErrorCategory::Permission | ErrorCategory::Configuration | ErrorCategory::System => {
+                RecoveryStrategy::Manual
+            }
         }
     }
 
@@ -392,7 +392,7 @@ impl ErrorRecoveryManager {
         transaction.mark_rolled_back();
 
         Ok(RollbackResult {
-            success: true,
+            is_successful: true,
             transaction_id: transaction_id.to_string(),
             files_restored,
             timestamp: Utc::now(),
@@ -441,7 +441,7 @@ impl ErrorRecoveryManager {
     }
 
     /// Get transaction log path
-    pub fn get_transaction_log_path(&self) -> &PathBuf {
+    pub fn get_transaction_log_path(&self) -> &Path {
         &self.transaction_log_path
     }
 

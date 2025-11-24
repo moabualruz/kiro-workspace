@@ -766,8 +766,8 @@ unsafe {
 
 ## Related Documentation
 
-- **Architecture Patterns**: [.kiro/steering/architecture-patterns.md](./architecture-patterns.md)
-- **Testing Strategies**: [.kiro/steering/testing-strategies.md](./testing-strategies.md)
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
 - **Observability**: [.kiro/steering/observability.md](./observability.md)
 - **API Design**: [best-practices/api-design/README.md](../../best-practices/api-design/README.md)
 - **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)

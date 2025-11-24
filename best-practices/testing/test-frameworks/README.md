@@ -142,7 +142,7 @@ pytest -m "not slow"
 
 Test failure handling is configured in:
 
-- **Policy**: [.kiro/steering/test-failure-handling.md](../../steering/test-failure-handling.md)
+- **Policy**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
 - **Configuration**: [.kiro/config/test-quarantine.toml](../../config/test-quarantine.toml)
 - **Registry**: [.kiro/test-quarantine-registry.yaml](../../test-quarantine-registry.yaml)
 
@@ -308,9 +308,9 @@ flutter test --verbose
 
 ## Related Documentation
 
-- **Test Failure Handling Policy**: [.kiro/steering/test-failure-handling.md](../../steering/test-failure-handling.md)
-- **Testing Strategies**: [.kiro/steering/testing-strategies.md](../../steering/testing-strategies.md)
-- **Code Quality Standards**: [.kiro/steering/code-quality-standards.md](../../steering/code-quality-standards.md)
+- **Test Failure Handling Policy**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Testing Strategies**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
+- **Code Quality Standards**: [.kiro/steering/quality-standards.md](../../steering/quality-standards.md)
 
 ## Contributing
 

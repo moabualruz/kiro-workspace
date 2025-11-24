@@ -122,27 +122,30 @@ fn discover_projects_recursive(path: &Path, projects: &mut Vec<Project>) -> Resu
 
 /// Detect project type based on files in directory
 pub fn detect_project_type(path: &Path) -> ProjectType {
-    if path.join("package.json").exists() {
-        ProjectType::Node
-    } else if path.join("Cargo.toml").exists() {
-        ProjectType::Rust
-    } else if path.join("go.mod").exists() {
-        ProjectType::Go
-    } else if path.join("requirements.txt").exists() || path.join("pyproject.toml").exists() {
-        ProjectType::Python
-    } else if path.join("build.gradle.kts").exists() {
-        ProjectType::GradleKotlin
-    } else if path.join("build.gradle").exists() {
-        ProjectType::Gradle
-    } else if path.join("pom.xml").exists() {
-        ProjectType::Maven
-    } else if path.join("composer.json").exists() {
-        ProjectType::Php
-    } else if path.join("pubspec.yaml").exists() {
-        ProjectType::Flutter
-    } else {
-        ProjectType::Unknown
+    // Check for marker files in priority order
+    let markers = [
+        ("package.json", ProjectType::Node),
+        ("Cargo.toml", ProjectType::Rust),
+        ("go.mod", ProjectType::Go),
+        ("build.gradle.kts", ProjectType::GradleKotlin),
+        ("build.gradle", ProjectType::Gradle),
+        ("pom.xml", ProjectType::Maven),
+        ("composer.json", ProjectType::Php),
+        ("pubspec.yaml", ProjectType::Flutter),
+    ];
+
+    // Check for Python files (multiple markers)
+    if path.join("requirements.txt").exists() || path.join("pyproject.toml").exists() {
+        return ProjectType::Python;
     }
+
+    // Use iterator to find first matching marker
+    markers
+        .iter()
+        .find(|(marker, _)| path.join(marker).exists())
+        .map(|(_, project_type)| project_type)
+        .cloned()
+        .unwrap_or(ProjectType::Unknown)
 }
 
 /// Filter projects by name pattern

@@ -80,8 +80,9 @@ impl ValidationPhaseResult {
     /// Add validation warning
     pub fn add_warning(mut self, warning: ValidationIssue) -> Self {
         self.validation_warnings.push(warning);
-        if self.validation_status == "Pending" {
-            self.validation_status = "Warning".to_string();
+        match self.validation_status.as_str() {
+            "Pending" => self.validation_status = "Warning".to_string(),
+            _ => {}
         }
         self
     }
@@ -598,13 +599,14 @@ impl ValidationPhaseHandler {
             .iter()
             .filter_map(|error| {
                 error.suggested_fix.as_ref().map(|suggested_fix| {
+                    let fix = suggested_fix.clone();
                     CorrectionSuggestion::new(
                         Uuid::new_v4().to_string(),
                         format!("Fix: {}", error.message),
-                        suggested_fix.clone(),
+                        fix.clone(),
                         SuggestionCategory::SyntaxFix,
                     )
-                    .with_fix(suggested_fix.clone())
+                    .with_fix(fix)
                     .with_confidence(0.85)
                     .auto_applicable()
                 })
@@ -617,13 +619,14 @@ impl ValidationPhaseHandler {
             .iter()
             .filter_map(|warning| {
                 warning.suggested_fix.as_ref().map(|suggested_fix| {
+                    let fix = suggested_fix.clone();
                     CorrectionSuggestion::new(
                         Uuid::new_v4().to_string(),
                         format!("Improve: {}", warning.message),
-                        suggested_fix.clone(),
+                        fix.clone(),
                         SuggestionCategory::PatternFix,
                     )
-                    .with_fix(suggested_fix.clone())
+                    .with_fix(fix)
                     .with_confidence(0.75)
                 })
             })

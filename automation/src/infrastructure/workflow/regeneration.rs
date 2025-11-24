@@ -187,7 +187,7 @@ impl std::fmt::Display for RegenerationConflict {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RegenerationResult {
     /// Whether regeneration succeeded
-    pub success: bool,
+    pub is_successful: bool,
     /// Number of files generated
     pub files_generated: usize,
     /// Number of files modified
@@ -212,7 +212,7 @@ impl RegenerationResult {
     /// Create new regeneration result
     pub fn new() -> Self {
         RegenerationResult {
-            success: true,
+            is_successful: true,
             files_generated: 0,
             files_modified: 0,
             files_deleted: 0,
@@ -249,7 +249,7 @@ impl RegenerationResult {
 
     /// Set error
     pub fn with_error(mut self, error: String) -> Self {
-        self.success = false;
+        self.is_successful = false;
         self.error = Some(error);
         self
     }

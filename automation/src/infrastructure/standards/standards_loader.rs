@@ -11,8 +11,8 @@ pub struct StandardsConfigLoader {
 
 impl StandardsConfigLoader {
     /// Create a new standards loader with a configuration path
-    pub fn new(config_path: PathBuf) -> Self {
-        Self { config_path }
+    pub fn new(config_path: &Path) -> Self {
+        Self { config_path: config_path.to_path_buf() }
     }
 
     /// Load standards from a YAML configuration file

@@ -658,11 +658,35 @@ perf report
 
 ## Related Documentation
 
-- **Architecture Patterns**: [.kiro/steering/architecture-patterns.md](./architecture-patterns.md)
-- **Testing Strategies**: [.kiro/steering/testing-strategies.md](./testing-strategies.md)
+### Workspace Steering
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
 - **Security & Compliance**: [.kiro/steering/security-compliance.md](./security-compliance.md)
-- **Real-Time Communication**: [knowledge-base/real-time-communication/README.md](../../knowledge-base/real-time-communication/README.md)
 - **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
+
+### Best Practices
+- **Comprehensive Observability Framework**: [best-practices/observability/comprehensive-observability-framework.md](../../best-practices/observability/comprehensive-observability-framework.md)
+  - OpenTelemetry integration (all languages)
+  - Structured logging with Loki
+  - Metrics collection with Prometheus
+  - Distributed tracing with Tempo
+  - Grafana dashboards
+  - Tenant-aware observability
+  - Language-specific implementations
+
+### Knowledge Base
+- **Real-Time Communication**: [knowledge-base/real-time-communication/README.md](../../knowledge-base/real-time-communication/README.md)
+- **Rust Observability**: [knowledge-base/rust/](../../knowledge-base/rust/)
+- **TypeScript Observability**: [knowledge-base/typescript/](../../knowledge-base/typescript/)
+- **Python Observability**: [knowledge-base/python/](../../knowledge-base/python/)
+- **Kotlin Observability**: [knowledge-base/kotlin/](../../knowledge-base/kotlin/)
+- **Java Observability**: [knowledge-base/java/](../../knowledge-base/java/)
+- **Go Observability**: [knowledge-base/go/](../../knowledge-base/go/)
+- **Dart Observability**: [knowledge-base/dart/](../../knowledge-base/dart/)
+
+### Workspace Specs
+- **Enterprise Workspace Enhancement**: [.kiro/specs/enterprise-workspace-enhancement/requirements.md](.kiro/specs/enterprise-workspace-enhancement/requirements.md)
+- **Rust CLI Guide**: [.kiro/specs/rust-cli-guide/requirements.md](.kiro/specs/rust-cli-guide/requirements.md)
 
 ## Quick Reference
 

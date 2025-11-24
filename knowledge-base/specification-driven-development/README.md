@@ -60,7 +60,7 @@ This folder contains comprehensive documentation about Specification-Driven Deve
 
 If you're new to Specification-Driven Development:
 
-1. Start with **specification-driven-development.md** to understand the methodology
+1. Start with **[specification-process.md](../../.kiro/steering/specification-process.md)** to understand the methodology
 2. Reference **spec-file-formats.md** when creating spec files
 3. Use **spec-workflow-guide.md** to understand the workflow
 4. Keep **quick-reference.md** handy for daily use

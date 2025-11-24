@@ -329,6 +329,12 @@ pub struct AuditStatistics {
     pub date_range: Option<(DateTime<Utc>, DateTime<Utc>)>,
 }
 
+impl Default for AuditStatistics {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl AuditStatistics {
     /// Create new statistics
     pub fn new() -> Self {
@@ -365,6 +371,12 @@ impl AuditStatistics {
 /// In-memory unified audit logger implementation
 pub struct InMemoryUnifiedAuditLogger {
     events: parking_lot::RwLock<Vec<UnifiedAuditEvent>>,
+}
+
+impl Default for InMemoryUnifiedAuditLogger {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl InMemoryUnifiedAuditLogger {

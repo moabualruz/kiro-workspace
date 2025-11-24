@@ -1,6 +1,6 @@
 use crate::infrastructure::generation::{GenerationError, GenerationResult, TemplateContext};
 use crate::infrastructure::standards::WorkspaceStandardsLoader;
-use std::path::PathBuf;
+use std::path::Path;
 
 /// Integrates workspace standards with code generation
 pub struct StandardsIntegration {
@@ -9,7 +9,7 @@ pub struct StandardsIntegration {
 
 impl StandardsIntegration {
     /// Create a new standards integration
-    pub fn new(workspace_root: PathBuf) -> Self {
+    pub fn new(workspace_root: &Path) -> Self {
         Self {
             loader: WorkspaceStandardsLoader::new(workspace_root),
         }

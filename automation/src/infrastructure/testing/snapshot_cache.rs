@@ -112,7 +112,8 @@ impl SnapshotCache {
                     if let Some(lru_key) = cache
                         .iter()
                         .min_by_key(|(_, entry)| entry.hit_count)
-                        .map(|(k, _)| k.clone())
+                        .map(|(k, _)| k)
+                        .cloned()
                     {
                         cache.remove(&lru_key);
                     }

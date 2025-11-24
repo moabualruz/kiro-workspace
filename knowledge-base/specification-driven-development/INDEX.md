@@ -201,14 +201,12 @@ knowledge-base/specification-driven-development/
   - Research findings and implementation notes
   - Production-ready example
 
-- **Workspace Rules**: `docs/workspace-rules.md`
+- **Workspace Governance**: `docs/workspace-governance.md`
   - Project isolation principles
   - Sharing rules
   - Workspace organization
-
-- **Research-First**: `docs/research-first-implementation.md`
-  - Research workflow details
-  - Documentation requirements
+  - Research-first workflow details
+  - Communication standards
   - Implementation guidelines
 
 - **Automation Tool**: `automation/README.md`

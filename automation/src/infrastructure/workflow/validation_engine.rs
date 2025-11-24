@@ -19,26 +19,92 @@ pub trait Validator: Send + Sync {
     fn category(&self) -> ValidationCategory;
 }
 
+/// Project name - newtype for type safety
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct ProjectName(String);
+
+impl ProjectName {
+    /// Create a new project name
+    pub fn new(name: impl Into<String>) -> Self {
+        ProjectName(name.into())
+    }
+
+    /// Get the project name as a string
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Display for ProjectName {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+/// File path - newtype for type safety
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct FilePath(String);
+
+impl FilePath {
+    /// Create a new file path
+    pub fn new(path: impl Into<String>) -> Self {
+        FilePath(path.into())
+    }
+
+    /// Get the file path as a string
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Display for FilePath {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
+/// Language identifier - newtype for type safety
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+pub struct Language(String);
+
+impl Language {
+    /// Create a new language identifier
+    pub fn new(lang: impl Into<String>) -> Self {
+        Language(lang.into())
+    }
+
+    /// Get the language as a string
+    pub fn as_str(&self) -> &str {
+        &self.0
+    }
+}
+
+impl std::fmt::Display for Language {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        write!(f, "{}", self.0)
+    }
+}
+
 /// Context for validation operations
 #[derive(Debug, Clone)]
 pub struct ValidationContext {
     /// Project name
-    pub project_name: String,
+    pub project_name: ProjectName,
     /// File being validated
-    pub file_path: String,
+    pub file_path: FilePath,
     /// Language/framework context
-    pub language: String,
+    pub language: Language,
     /// Additional metadata
     pub metadata: HashMap<String, String>,
 }
 
 impl ValidationContext {
     /// Create a new validation context
-    pub fn new(project_name: String, file_path: String, language: String) -> Self {
+    pub fn new(project_name: impl Into<String>, file_path: impl Into<String>, language: impl Into<String>) -> Self {
         ValidationContext {
-            project_name,
-            file_path,
-            language,
+            project_name: ProjectName::new(project_name),
+            file_path: FilePath::new(file_path),
+            language: Language::new(language),
             metadata: HashMap::new(),
         }
     }

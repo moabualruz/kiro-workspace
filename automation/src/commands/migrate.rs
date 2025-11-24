@@ -52,7 +52,7 @@ pub async fn run_migration() -> Result<()> {
     // Run configuration migration
     let result = ConfigMigrator::migrate().await?;
 
-    if result.success {
+    if result.is_successful {
         println!("✓ Migration completed successfully\n");
 
         if let Some(source) = &result.source_config {

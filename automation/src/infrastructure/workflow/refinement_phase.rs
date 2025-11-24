@@ -551,18 +551,18 @@ impl PhaseHandler for RefinementPhaseHandler {
         let mut transparency = TransparencyInfo::new();
 
         // Add inferences
-        for refinement in refinements_made.iter() {
-            transparency = transparency.add_inference(Inference::new(
+        transparency = refinements_made.iter().fold(transparency, |acc, refinement| {
+            acc.add_inference(Inference::new(
                 refinement.clone(),
                 "Based on clarification answers".to_string(),
                 0.85,
-            ));
-        }
+            ))
+        });
 
         // Add validated assumptions
-        for rule in validation_results.passed_rules.iter() {
-            transparency = transparency.add_validated_assumption(rule.clone());
-        }
+        transparency = validation_results.passed_rules.iter().fold(transparency, |acc, rule| {
+            acc.add_validated_assumption(rule.clone())
+        });
 
         // Add recommendations
         if !validation_results.failed_rules.is_empty() {
@@ -684,76 +684,78 @@ pub struct DomainModelRefiner;
 impl DomainModelRefiner {
     /// Refine domain logic based on clarification answers
     pub fn refine(
-        mut domain_logic: DomainLogic,
+        domain_logic: DomainLogic,
         clarification_answers: &HashMap<String, String>,
     ) -> (DomainLogic, Vec<String>) {
-        let mut refinements = Vec::new();
+        let (domain_logic, refinements) = clarification_answers.values().fold(
+            (domain_logic, Vec::new()),
+            |(mut domain_logic, mut refinements), answer| {
+                let answer_lower = answer.to_lowercase();
 
-        // Process each clarification answer
-        for answer in clarification_answers.values() {
-            let answer_lower = answer.to_lowercase();
-
-            // Extract entity names from answer
-            let entities_to_add = Self::extract_entity_names(&answer_lower);
-            for entity_name in entities_to_add {
-                if !domain_logic.entities.iter().any(|e| e.name == entity_name) {
-                    domain_logic = domain_logic.add_entity(
-                        DomainEntity::new(entity_name.clone(), format!("{} entity", entity_name))
-                            .as_aggregate_root(),
-                    );
-                    refinements.push(format!(
-                        "Added {} entity based on clarification",
-                        entity_name
-                    ));
-                }
-            }
-
-            // Extract relationships from answer
-            let relationships = Self::extract_relationships(&answer_lower, &domain_logic);
-            for (from, to, rel_type) in relationships {
-                if !domain_logic
-                    .relationships
-                    .iter()
-                    .any(|r| r.from_entity == from && r.to_entity == to)
-                {
-                    domain_logic = domain_logic.add_relationship(
-                        EntityRelationship::new(
-                            from.clone(),
-                            to.clone(),
-                            rel_type.clone(),
-                            "1:N".to_string(),
-                        )
-                        .with_description(format!("{} {} {}", from, rel_type, to)),
-                    );
-                    refinements.push(format!(
-                        "Added {}-{} relationship based on clarification",
-                        from, to
-                    ));
-                }
-            }
-
-            // Extract attributes from answer
-            let attributes = Self::extract_attributes(&answer_lower);
-            for (entity_name, attr_name, attr_type) in attributes {
-                if let Some(entity) = domain_logic
-                    .entities
-                    .iter_mut()
-                    .find(|e| e.name == entity_name)
-                {
-                    if !entity.attributes.iter().any(|a| a.name == attr_name) {
-                        entity.attributes.push(EntityAttribute::new(
-                            attr_name.clone(),
-                            attr_type.clone(),
-                            false,
-                        ));
+                // Extract entity names from answer
+                let entities_to_add = Self::extract_entity_names(&answer_lower);
+                for entity_name in entities_to_add {
+                    if !domain_logic.entities.iter().any(|e| e.name == entity_name) {
+                        domain_logic = domain_logic.add_entity(
+                            DomainEntity::new(entity_name.clone(), format!("{} entity", entity_name))
+                                .as_aggregate_root(),
+                        );
                         refinements.push(format!(
-                            "Added {} attribute to {} entity",
-                            attr_name, entity_name
+                            "Added {} entity based on clarification",
+                            entity_name
                         ));
                     }
                 }
-            }
-        }
+
+                // Extract relationships from answer
+                let relationships = Self::extract_relationships(&answer_lower, &domain_logic);
+                for (from, to, rel_type) in relationships {
+                    if !domain_logic
+                        .relationships
+                        .iter()
+                        .any(|r| r.from_entity == from && r.to_entity == to)
+                    {
+                        domain_logic = domain_logic.add_relationship(
+                            EntityRelationship::new(
+                                from.clone(),
+                                to.clone(),
+                                rel_type.clone(),
+                                "1:N".to_string(),
+                            )
+                            .with_description(format!("{} {} {}", from, rel_type, to)),
+                        );
+                        refinements.push(format!(
+                            "Added {}-{} relationship based on clarification",
+                            from, to
+                        ));
+                    }
+                }
+
+                // Extract attributes from answer
+                let attributes = Self::extract_attributes(&answer_lower);
+                for (entity_name, attr_name, attr_type) in attributes {
+                    if let Some(entity) = domain_logic
+                        .entities
+                        .iter_mut()
+                        .find(|e| e.name == entity_name)
+                    {
+                        if !entity.attributes.iter().any(|a| a.name == attr_name) {
+                            entity.attributes.push(EntityAttribute::new(
+                                attr_name.clone(),
+                                attr_type.clone(),
+                                false,
+                            ));
+                            refinements.push(format!(
+                                "Added {} attribute to {} entity",
+                                attr_name, entity_name
+                            ));
+                        }
+                    }
+                }
+
+                (domain_logic, refinements)
+            },
+        );
 
         (domain_logic, refinements)
     }
@@ -795,38 +797,54 @@ impl DomainModelRefiner {
         // Common relationship patterns
         if answer.contains("has many") || answer.contains("has_many") {
             // Find entities and create has_many relationship
-            for entity in domain_logic.entities.iter() {
-                if answer.contains(&entity.name.to_lowercase()) {
-                    for other in domain_logic.entities.iter() {
-                        if entity.name != other.name && answer.contains(&other.name.to_lowercase())
-                        {
-                            relationships.push((
-                                entity.name.clone(),
-                                other.name.clone(),
-                                "has_many".to_string(),
-                            ));
-                        }
-                    }
-                }
-            }
+            relationships.extend(
+                domain_logic
+                    .entities
+                    .iter()
+                    .filter(|entity| answer.contains(&entity.name.to_lowercase()))
+                    .flat_map(|entity| {
+                        domain_logic
+                            .entities
+                            .iter()
+                            .filter(move |other| {
+                                entity.name != other.name
+                                    && answer.contains(&other.name.to_lowercase())
+                            })
+                            .map(move |other| {
+                                (
+                                    entity.name.clone(),
+                                    other.name.clone(),
+                                    "has_many".to_string(),
+                                )
+                            })
+                    }),
+            );
         }
 
         if answer.contains("belongs to") || answer.contains("belongs_to") {
             // Find entities and create belongs_to relationship
-            for entity in domain_logic.entities.iter() {
-                if answer.contains(&entity.name.to_lowercase()) {
-                    for other in domain_logic.entities.iter() {
-                        if entity.name != other.name && answer.contains(&other.name.to_lowercase())
-                        {
-                            relationships.push((
-                                entity.name.clone(),
-                                other.name.clone(),
-                                "belongs_to".to_string(),
-                            ));
-                        }
-                    }
-                }
-            }
+            relationships.extend(
+                domain_logic
+                    .entities
+                    .iter()
+                    .filter(|entity| answer.contains(&entity.name.to_lowercase()))
+                    .flat_map(|entity| {
+                        domain_logic
+                            .entities
+                            .iter()
+                            .filter(move |other| {
+                                entity.name != other.name
+                                    && answer.contains(&other.name.to_lowercase())
+                            })
+                            .map(move |other| {
+                                (
+                                    entity.name.clone(),
+                                    other.name.clone(),
+                                    "belongs_to".to_string(),
+                                )
+                            })
+                    }),
+            );
         }
 
         relationships

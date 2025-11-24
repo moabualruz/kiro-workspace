@@ -17,8 +17,8 @@ pub enum WatchEvent {
 }
 
 impl StandardsFileWatcher {
-    pub fn new(paths: Vec<PathBuf>) -> Self {
-        Self { paths, tx: None }
+    pub fn new(paths: &[PathBuf]) -> Self {
+        Self { paths: paths.to_vec(), tx: None }
     }
 
     /// Start watching for file changes

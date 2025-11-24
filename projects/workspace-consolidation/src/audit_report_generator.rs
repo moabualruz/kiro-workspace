@@ -177,7 +177,7 @@ impl AuditReport {
             // Group findings by severity
             let mut by_severity: HashMap<Severity, Vec<&AuditFinding>> = HashMap::new();
             for finding in &self.findings {
-                by_severity.entry(finding.severity).or_insert_with(Vec::new).push(finding);
+                by_severity.entry(finding.severity).or_default().push(finding);
             }
             
             // Sort severities in descending order

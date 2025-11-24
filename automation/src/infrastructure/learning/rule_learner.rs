@@ -457,7 +457,8 @@ impl RuleProposalGenerator {
         let supporting_patterns: Vec<String> = patterns
             .iter()
             .filter(|p| p.confidence >= 0.7)
-            .map(|p| p.name.clone())
+            .map(|p| &p.name)
+            .cloned()
             .collect();
 
         let confidence = if supporting_patterns.is_empty() {

@@ -47,7 +47,7 @@ impl DefaultExportEngine {
         let mut csv = self.export_csv(report, filters)?;
 
         // Add audit trail section
-        csv.push_str("\n");
+        csv.push('\n');
         csv.push_str("# Audit Trail\n");
         csv.push_str("Event ID,Timestamp,User,Action,Details\n");
 
@@ -82,7 +82,7 @@ impl DefaultExportEngine {
             "# Overall Compliance: {:.2}%\n",
             report.overall_compliance
         ));
-        csv.push_str("\n");
+        csv.push('\n');
 
         // Add project compliance data
         csv.push_str("Project ID,Project Name,Compliance %,Violation Count,Resolved,Pending,Blocked,Last Updated\n");
@@ -109,7 +109,7 @@ impl DefaultExportEngine {
             csv.push_str(&csv_line);
         }
 
-        csv.push_str("\n");
+        csv.push('\n');
 
         // Add violations by standard
         csv.push_str("Standard,Violation Count\n");
@@ -117,7 +117,7 @@ impl DefaultExportEngine {
             csv.push_str(&format!("\"{}\",{}\n", escape_csv(standard), count));
         }
 
-        csv.push_str("\n");
+        csv.push('\n');
 
         // Add violations by severity
         csv.push_str("Severity,Violation Count\n");
@@ -234,7 +234,7 @@ impl DefaultExportEngine {
             pdf_content.push_str(&format!("Details: {}\n", event.details));
         }
 
-        pdf_content.push_str("\n");
+        pdf_content.push('\n');
         pdf_content.push_str(
             "================================================================================\n",
         );
@@ -274,7 +274,7 @@ impl DefaultExportEngine {
             "Overall Compliance: {:.2}%\n",
             report.overall_compliance
         ));
-        pdf_content.push_str("\n");
+        pdf_content.push('\n');
 
         // Summary
         pdf_content.push_str("COMPLIANCE SUMMARY\n");
@@ -298,7 +298,7 @@ impl DefaultExportEngine {
             "Blocked: {}\n",
             report.remediation_summary.total_blocked
         ));
-        pdf_content.push_str("\n");
+        pdf_content.push('\n');
 
         // Project details
         pdf_content.push_str("PROJECT COMPLIANCE DETAILS\n");
@@ -341,7 +341,7 @@ impl DefaultExportEngine {
             pdf_content.push_str(&format!("  Last Updated: {}\n", project.last_updated));
         }
 
-        pdf_content.push_str("\n");
+        pdf_content.push('\n');
 
         // Violations by standard
         pdf_content.push_str("VIOLATIONS BY STANDARD\n");
@@ -352,7 +352,7 @@ impl DefaultExportEngine {
             pdf_content.push_str(&format!("{}: {}\n", standard, count));
         }
 
-        pdf_content.push_str("\n");
+        pdf_content.push('\n');
 
         // Violations by severity
         pdf_content.push_str("VIOLATIONS BY SEVERITY\n");
@@ -363,7 +363,7 @@ impl DefaultExportEngine {
             pdf_content.push_str(&format!("{}: {}\n", severity, count));
         }
 
-        pdf_content.push_str("\n");
+        pdf_content.push('\n');
         pdf_content.push_str(
             "================================================================================\n",
         );

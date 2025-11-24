@@ -305,8 +305,8 @@ function getTenantFromDomain(hostname: string): string {
 ## Related Documentation
 
 - **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
-- **Code Quality Standards**: [.kiro/steering/code-quality-standards.md](./code-quality-standards.md)
-- **Security Standards**: [.kiro/steering/security-standards.md](./security-standards.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
+- **Security & Compliance**: [.kiro/steering/security-compliance.md](./security-compliance.md)
 
 ## Tools and Resources
 

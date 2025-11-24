@@ -290,7 +290,8 @@ impl ResourceStorageIntegration {
         let target_content = versions
             .iter()
             .find(|v| v.version == version)
-            .map(|v| v.content.clone())
+            .map(|v| &v.content)
+            .cloned()
             .ok_or_else(|| LearningError::internal(format!("Version not found: {}", version)))?;
 
         drop(history);
@@ -351,7 +352,8 @@ impl ResourceStorageIntegration {
 
         resources
             .get(resource_id)
-            .map(|r| r.metadata.clone())
+            .map(|r| &r.metadata)
+            .cloned()
             .ok_or_else(|| LearningError::internal(format!("Resource not found: {}", resource_id)))
     }
 }

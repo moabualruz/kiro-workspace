@@ -44,8 +44,8 @@ pub struct ImportHandler {
 
 impl ImportHandler {
     /// Create a new import handler with a cache directory
-    pub fn new(cache_dir: PathBuf) -> Self {
-        Self { cache_dir }
+    pub fn new(cache_dir: &Path) -> Self {
+        Self { cache_dir: cache_dir.to_path_buf() }
     }
 
     /// Import a standard from a local file
@@ -127,10 +127,16 @@ impl ImportHandler {
                     standard_id
                 )));
             }
-            return self.import_from_local_file(standard_file_json.to_str().unwrap());
+            let json_path = standard_file_json
+                .to_str()
+                .ok_or_else(|| ImportError::FileReadError("Invalid UTF-8 in JSON file path".to_string()))?;
+            return self.import_from_local_file(json_path);
         }
 
-        self.import_from_local_file(standard_file.to_str().unwrap())
+        let yaml_path = standard_file
+            .to_str()
+            .ok_or_else(|| ImportError::FileReadError("Invalid UTF-8 in YAML file path".to_string()))?;
+        self.import_from_local_file(yaml_path)
     }
 
     /// Import a standard from any source

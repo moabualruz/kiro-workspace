@@ -381,7 +381,7 @@ impl ComplianceAuditLogger for DefaultAuditLogger {
 
         // Create a map of hash -> event for quick lookup
         let hash_map: std::collections::HashMap<String, &AuditEvent> =
-            all_events.iter().map(|e| (e.hash.clone(), e)).collect();
+            all_events.iter().map(|e| ((&e.hash).clone(), e)).collect();
 
         // Follow the chain backwards
         while let Some(hash) = current_hash {

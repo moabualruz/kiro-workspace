@@ -191,7 +191,7 @@ impl ExceptionReporter for DefaultExceptionReporter {
         for exception in &filtered_exceptions {
             by_standard_map
                 .entry(exception.standard_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(exception.clone());
         }
 
@@ -200,7 +200,8 @@ impl ExceptionReporter for DefaultExceptionReporter {
             .map(|(standard_id, exceptions)| {
                 let standard_name = exceptions
                     .first()
-                    .map(|e| e.standard_name.clone())
+                    .map(|e| &e.standard_name)
+                    .cloned()
                     .unwrap_or_else(|| standard_id.clone());
 
                 let exception_count = exceptions.len();
@@ -221,7 +222,7 @@ impl ExceptionReporter for DefaultExceptionReporter {
         for exception in &filtered_exceptions {
             by_developer_map
                 .entry(exception.developer_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(exception.clone());
         }
 
@@ -258,7 +259,7 @@ impl ExceptionReporter for DefaultExceptionReporter {
             let project_id = Self::extract_project_id(&exception.violation_location.file);
             by_project_map
                 .entry(project_id)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(exception.clone());
         }
 
@@ -302,7 +303,7 @@ impl ExceptionReporter for DefaultExceptionReporter {
         for exception in all_exceptions {
             standard_map
                 .entry(exception.standard_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(exception);
         }
 
@@ -312,7 +313,8 @@ impl ExceptionReporter for DefaultExceptionReporter {
             .map(|(standard_id, exceptions)| {
                 let standard_name = exceptions
                     .first()
-                    .map(|e| e.standard_name.clone())
+                    .map(|e| &e.standard_name)
+                    .cloned()
                     .unwrap_or_else(|| standard_id.clone());
 
                 let exception_count = exceptions.len();
@@ -394,7 +396,7 @@ impl ExceptionReporter for DefaultExceptionReporter {
         for exception in all_exceptions {
             developer_map
                 .entry(exception.developer_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(exception);
         }
 

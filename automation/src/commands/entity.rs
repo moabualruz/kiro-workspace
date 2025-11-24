@@ -536,7 +536,7 @@ impl EntityCommandHandler {
         Ok(())
     }
 
-    fn load_entity_metadata(&self, entity_path: &PathBuf) -> Result<EntityMetadata> {
+    fn load_entity_metadata(&self, entity_path: &Path) -> Result<EntityMetadata> {
         if !entity_path.exists() {
             return Err(anyhow!(
                 "Entity metadata not found at {}",

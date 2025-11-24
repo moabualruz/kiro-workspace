@@ -277,33 +277,36 @@ impl DatasetConfig {
     /// Returns `ConfigError` if any configuration values are invalid
     pub fn validate(&self) -> Result<()> {
         // Validate ignore_extensions start with dot (Requirement 11.11)
-        for ext in &self.ignore_extensions {
+        self.ignore_extensions.iter().try_for_each(|ext| {
             if !ext.starts_with('.') {
                 return Err(DatasetBuilderError::ConfigError(format!(
                     "Invalid extension '{}': extensions must start with a dot (e.g., '.log')",
                     ext
                 )));
             }
-        }
+            Ok(())
+        })?;
 
         // Validate classification rules have both pattern and type
-        for rule in &self.classification_rules {
+        self.classification_rules.iter().try_for_each(|rule| {
             if rule.pattern.is_empty() {
                 return Err(DatasetBuilderError::ConfigError(
                     "Classification rule has empty pattern".to_string(),
                 ));
             }
-        }
+            Ok(())
+        })?;
 
         // Validate instruction templates contain {path} placeholder
-        for (file_type, template) in &self.instruction_templates {
+        self.instruction_templates.iter().try_for_each(|(file_type, template)| {
             if !template.contains("{path}") {
                 return Err(DatasetBuilderError::ConfigError(format!(
                     "Instruction template for {:?} must contain {{path}} placeholder",
                     file_type
                 )));
             }
-        }
+            Ok(())
+        })?;
 
         Ok(())
     }

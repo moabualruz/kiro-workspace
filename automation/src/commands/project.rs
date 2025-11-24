@@ -482,7 +482,7 @@ impl ProjectCommandHandler {
         }
     }
 
-    fn create_project_structure(&self, project_path: &PathBuf) -> Result<()> {
+    fn create_project_structure(&self, project_path: &Path) -> Result<()> {
         // Create main project directory
         fs::create_dir_all(project_path)?;
 

@@ -395,7 +395,7 @@ impl WorkspaceIntegrityChecker {
                 check.issues.len()
             ),
             "workspace".to_string(),
-            if check.overall_valid {
+            if check.is_overall_valid {
                 AuditResult::Success
             } else {
                 AuditResult::Failure

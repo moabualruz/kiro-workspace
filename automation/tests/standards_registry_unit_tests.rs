@@ -137,7 +137,7 @@ tags:
     std::fs::write(&config_file, yaml).unwrap();
 
     let registry = InMemoryStandardsRegistry::new();
-    let reloader = StandardsHotReloader::new(config_file, registry);
+    let reloader = StandardsHotReloader::new(&config_file, registry);
 
     // Initial reload
     reloader.reload().unwrap();
@@ -369,7 +369,7 @@ tags:
 "#;
     std::fs::write(&config_file, yaml).unwrap();
 
-    let loader = StandardsConfigLoader::new(config_file);
+    let loader = StandardsConfigLoader::new(config_file.as_path());
     let registry = loader.load_into_registry().unwrap();
 
     assert_eq!(registry.count().unwrap(), 1);
@@ -385,7 +385,7 @@ fn test_registry_configuration_loading_invalid_yaml() {
     let invalid_yaml = "invalid: [yaml: content:";
     std::fs::write(&config_file, invalid_yaml).unwrap();
 
-    let loader = StandardsConfigLoader::new(config_file);
+    let loader = StandardsConfigLoader::new(config_file.as_path());
     let result = loader.load_into_registry();
     assert!(result.is_err());
 }
@@ -434,7 +434,7 @@ tags:
 "#;
     std::fs::write(temp_dir.path().join("formatting.yaml"), yaml2).unwrap();
 
-    let loader = StandardsConfigLoader::new(temp_dir.path().to_path_buf());
+    let loader = StandardsConfigLoader::new(temp_dir.path());
     let registry = loader.load_into_registry().unwrap();
 
     assert_eq!(registry.count().unwrap(), 2);
@@ -466,7 +466,7 @@ tags:
     std::fs::write(&config_file, yaml).unwrap();
 
     let registry = InMemoryStandardsRegistry::new();
-    let reloader = StandardsHotReloader::new(config_file, registry);
+    let reloader = StandardsHotReloader::new(&config_file, registry);
 
     // Initial reload
     reloader.reload().unwrap();

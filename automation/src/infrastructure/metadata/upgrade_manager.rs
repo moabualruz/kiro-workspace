@@ -247,7 +247,7 @@ impl UpgradeManager {
             .migration_executor
             .get_migrations_for_upgrade(from_version, to_version)?;
 
-        let migration_ids: Vec<String> = migrations.iter().map(|m| m.id.clone()).collect();
+        let migration_ids: Vec<String> = migrations.iter().map(|m| &m.id).cloned().collect();
 
         for migration_id in migration_ids {
             let exec_record = self

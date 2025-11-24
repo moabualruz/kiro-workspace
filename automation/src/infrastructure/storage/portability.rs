@@ -8,7 +8,7 @@
 use crate::infrastructure::storage::error::StorageResult;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Export manifest describing workspace contents and versions
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -201,8 +201,8 @@ pub struct WorkspaceExporter {
 
 impl WorkspaceExporter {
     /// Create a new workspace exporter
-    pub fn new(workspace_root: PathBuf) -> Self {
-        Self { workspace_root }
+    pub fn new(workspace_root: &Path) -> Self {
+        Self { workspace_root: workspace_root.to_path_buf() }
     }
 
     /// Export workspace to archive file
@@ -247,8 +247,8 @@ pub struct WorkspaceImporter {
 
 impl WorkspaceImporter {
     /// Create a new workspace importer
-    pub fn new(workspace_root: PathBuf) -> Self {
-        Self { workspace_root }
+    pub fn new(workspace_root: &Path) -> Self {
+        Self { workspace_root: workspace_root.to_path_buf() }
     }
 
     /// Validate import archive
@@ -287,8 +287,8 @@ pub struct WorkspaceMerger {
 
 impl WorkspaceMerger {
     /// Create a new workspace merger
-    pub fn new(workspace_root: PathBuf) -> Self {
-        Self { workspace_root }
+    pub fn new(workspace_root: &Path) -> Self {
+        Self { workspace_root: workspace_root.to_path_buf() }
     }
 
     /// Detect conflicts between existing and imported workspaces

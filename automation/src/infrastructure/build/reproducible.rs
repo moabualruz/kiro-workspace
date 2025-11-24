@@ -30,12 +30,12 @@ impl ReproducibleBuild {
     }
 
     /// Get the toolchain path
-    pub fn toolchain_path(&self) -> &PathBuf {
+    pub fn toolchain_path(&self) -> &Path {
         &self.toolchain_path
     }
 
     /// Get the lock file path
-    pub fn lock_file(&self) -> &PathBuf {
+    pub fn lock_file(&self) -> &Path {
         &self.lock_file
     }
 

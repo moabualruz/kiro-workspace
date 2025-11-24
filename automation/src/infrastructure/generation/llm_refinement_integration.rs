@@ -230,8 +230,7 @@ impl LLMRefinementIntegration {
             return true;
         }
 
-        if pattern.starts_with("*.") {
-            let ext = &pattern[2..];
+        if let Some(ext) = pattern.strip_prefix("*.") {
             return path.ends_with(&format!(".{}", ext));
         }
 

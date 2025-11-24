@@ -39,7 +39,7 @@ impl ValidatorRegistry {
             .map_err(|e| anyhow!("Failed to acquire write lock: {}", e))?;
         validators
             .entry(language.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(validator);
         Ok(())
     }
@@ -227,7 +227,7 @@ impl PatternMatcher {
         let mut results = Vec::new();
         for cap in pattern.captures_iter(text) {
             let mut groups = Vec::new();
-            for i in 0..cap.len() {
+            for (i, _) in cap.iter().enumerate() {
                 if let Some(m) = cap.get(i) {
                     groups.push(m.as_str().to_string());
                 }

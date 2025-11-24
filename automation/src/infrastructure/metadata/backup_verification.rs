@@ -501,7 +501,8 @@ impl BackupVerifier {
         self.periodic_verifications
             .iter()
             .filter(|(_, next_time)| **next_time <= now)
-            .map(|(backup_id, _)| backup_id.clone())
+            .map(|(backup_id, _)| backup_id)
+            .cloned()
             .collect()
     }
 }

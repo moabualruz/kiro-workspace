@@ -36,8 +36,8 @@ impl FeatureDependencyGraph {
         self.features.insert(feature_id.clone());
         self.dependencies
             .entry(feature_id.clone())
-            .or_insert_with(Vec::new);
-        self.dependents.entry(feature_id).or_insert_with(Vec::new);
+            .or_default();
+        self.dependents.entry(feature_id).or_default();
     }
 
     /// Add a dependency between features
@@ -57,7 +57,7 @@ impl FeatureDependencyGraph {
         let deps = self
             .dependencies
             .entry(feature_id.clone())
-            .or_insert_with(Vec::new);
+            .or_default();
         if !deps.contains(&dependency_id) {
             deps.push(dependency_id.clone());
         }
@@ -66,7 +66,7 @@ impl FeatureDependencyGraph {
         let dependents = self
             .dependents
             .entry(dependency_id)
-            .or_insert_with(Vec::new);
+            .or_default();
         if !dependents.contains(&feature_id) {
             dependents.push(feature_id);
         }

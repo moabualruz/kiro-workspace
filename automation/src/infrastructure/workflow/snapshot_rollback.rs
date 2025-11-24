@@ -157,7 +157,7 @@ pub enum RestoreAction {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MetadataChangeInfo {
     /// Whether metadata will change
-    pub will_change: bool,
+    pub will_metadata_change: bool,
     /// Current metadata (summary)
     pub current_summary: String,
     /// Previous metadata (summary)
@@ -168,7 +168,7 @@ pub struct MetadataChangeInfo {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ConfigurationChangeInfo {
     /// Whether configuration will change
-    pub will_change: bool,
+    pub will_configuration_change: bool,
     /// Current configuration (summary)
     pub current_summary: String,
     /// Previous configuration (summary)
@@ -183,9 +183,9 @@ pub struct ImpactAssessment {
     /// Number of files affected
     pub files_affected: usize,
     /// Whether metadata will be affected
-    pub metadata_affected: bool,
+    pub is_metadata_affected: bool,
     /// Whether configuration will be affected
-    pub configuration_affected: bool,
+    pub is_configuration_affected: bool,
     /// Estimated rollback time in seconds
     pub estimated_time_seconds: u32,
     /// Recommendations
@@ -209,7 +209,7 @@ pub struct RollbackResult {
     /// Operation ID
     pub operation_id: String,
     /// Whether rollback succeeded
-    pub success: bool,
+    pub is_successful: bool,
     /// Number of files restored
     pub files_restored: usize,
     /// Timestamp of rollback
@@ -320,14 +320,14 @@ impl SnapshotRollbackExecutor {
 
         // Assess metadata changes
         let metadata_changes = MetadataChangeInfo {
-            will_change: current_snapshot.metadata != target_snapshot.metadata,
+            will_metadata_change: current_snapshot.metadata != target_snapshot.metadata,
             current_summary: format!("{:?}", current_snapshot.metadata),
             previous_summary: format!("{:?}", target_snapshot.metadata),
         };
 
         // Assess configuration changes
         let configuration_changes = ConfigurationChangeInfo {
-            will_change: current_snapshot.configuration != target_snapshot.configuration,
+            will_configuration_change: current_snapshot.configuration != target_snapshot.configuration,
             current_summary: format!("{:?}", current_snapshot.configuration),
             previous_summary: format!("{:?}", target_snapshot.configuration),
         };
@@ -335,13 +335,13 @@ impl SnapshotRollbackExecutor {
         // Calculate impact
         let impact_assessment = Self::assess_impact(
             files_to_restore.len(),
-            metadata_changes.will_change,
-            configuration_changes.will_change,
+            metadata_changes.will_metadata_change,
+            configuration_changes.will_configuration_change,
         );
 
         let total_changes = files_to_restore.len()
-            + (if metadata_changes.will_change { 1 } else { 0 })
-            + (if configuration_changes.will_change {
+            + (if metadata_changes.will_metadata_change { 1 } else { 0 })
+            + (if configuration_changes.will_configuration_change {
                 1
             } else {
                 0
@@ -360,12 +360,12 @@ impl SnapshotRollbackExecutor {
     /// Assess rollback impact
     fn assess_impact(
         files_affected: usize,
-        metadata_affected: bool,
-        configuration_affected: bool,
+        is_metadata_affected: bool,
+        is_configuration_affected: bool,
     ) -> ImpactAssessment {
-        let risk_level = if files_affected > 100 || (metadata_affected && configuration_affected) {
+        let risk_level = if files_affected > 100 || (is_metadata_affected && is_configuration_affected) {
             RiskLevel::High
-        } else if files_affected > 10 || metadata_affected || configuration_affected {
+        } else if files_affected > 10 || is_metadata_affected || is_configuration_affected {
             RiskLevel::Medium
         } else {
             RiskLevel::Low
@@ -387,12 +387,12 @@ impl SnapshotRollbackExecutor {
         }
 
         // Add metadata-related recommendations
-        if metadata_affected {
+        if is_metadata_affected {
             recommendations.push("Metadata will be reverted - verify this is intended".to_string());
         }
 
         // Add configuration-related recommendations
-        if configuration_affected {
+        if is_configuration_affected {
             recommendations
                 .push("Configuration will be reverted - verify this is intended".to_string());
         }
@@ -400,8 +400,8 @@ impl SnapshotRollbackExecutor {
         ImpactAssessment {
             risk_level,
             files_affected,
-            metadata_affected,
-            configuration_affected,
+            is_metadata_affected,
+            is_configuration_affected,
             estimated_time_seconds,
             recommendations,
         }
@@ -453,7 +453,7 @@ impl SnapshotRollbackExecutor {
 
         let result = RollbackResult {
             operation_id: operation.id.clone(),
-            success: true,
+            is_successful: true,
             files_restored,
             timestamp: Utc::now(),
             error: None,
@@ -488,7 +488,7 @@ impl SnapshotRollbackExecutor {
 
     /// Get successful rollback count
     pub fn get_successful_rollback_count(&self) -> usize {
-        self.rollback_history.iter().filter(|r| r.success).count()
+        self.rollback_history.iter().filter(|r| r.is_successful).count()
     }
 
     /// Get pending operation count

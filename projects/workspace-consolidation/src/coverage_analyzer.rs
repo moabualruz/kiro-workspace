@@ -76,7 +76,7 @@ impl CoverageAnalyzer {
             for standard in doc_standards {
                 standards
                     .entry(standard.clone())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(doc_path.clone());
             }
         }

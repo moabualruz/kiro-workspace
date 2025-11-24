@@ -449,7 +449,7 @@ impl CorrectionSuggester {
     ) -> Vec<(Violation, Option<CorrectionSuggestion>)> {
         violations
             .iter()
-            .map(|v| (v.clone(), self.suggest(v)))
+            .map(|v| ((*v).clone(), self.suggest(v)))
             .collect()
     }
 
@@ -464,8 +464,8 @@ impl CorrectionSuggester {
             match b.0.severity.cmp(&a.0.severity) {
                 std::cmp::Ordering::Equal => {
                     // Deterministic fixes before guidance
-                    let a_deterministic = a.1.as_ref().map(|s| s.is_deterministic).unwrap_or(false);
-                    let b_deterministic = b.1.as_ref().map(|s| s.is_deterministic).unwrap_or(false);
+                    let a_deterministic = a.1.as_ref().is_some_and(|s| s.is_deterministic);
+                    let b_deterministic = b.1.as_ref().is_some_and(|s| s.is_deterministic);
 
                     match (b_deterministic, a_deterministic) {
                         (true, false) => std::cmp::Ordering::Greater,

@@ -1081,13 +1081,13 @@ impl ViolationReport {
             // Group by category
             violations_by_category
                 .entry(violation.category)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.clone());
 
             // Group by severity
             violations_by_severity
                 .entry(violation.severity)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.clone());
 
             // Track unique rules

@@ -162,15 +162,18 @@ struct QualityMetrics {
 ## Error Handling
 
 **Pattern Identification Errors**:
+
 - Clippy scan failure: Log error and continue with manual analysis
 - Parse errors: Skip malformed Clippy output, log for review
 
 **Refactoring Errors**:
+
 - Test failures: Revert changes, investigate root cause
 - Compilation errors: Fix compilation issues before proceeding
 - Semantic changes: Verify behavior is preserved
 
 **Verification Errors**:
+
 - Test failures after refactoring: Investigate and fix
 - Clippy warnings remain: Analyze why pattern wasn't eliminated
 - Performance regression: Investigate and optimize
@@ -245,7 +248,8 @@ A property is a characteristic or behavior that should hold true across all vali
 
 **Decision**: Use Clippy as the primary pattern identification tool rather than custom AST analysis.
 
-**Rationale**: 
+**Rationale**:
+
 - Clippy is the standard Rust linting tool with comprehensive pattern detection
 - Reduces development effort by leveraging existing tooling
 - Ensures patterns identified align with community best practices
@@ -256,6 +260,7 @@ A property is a characteristic or behavior that should hold true across all vali
 **Decision**: Refactor patterns systematically by category rather than ad-hoc.
 
 **Rationale**:
+
 - Ensures comprehensive coverage of all pattern types
 - Allows prioritization of high-impact patterns
 - Reduces risk of introducing bugs through organized approach
@@ -266,6 +271,7 @@ A property is a characteristic or behavior that should hold true across all vali
 **Decision**: Use quantifiable metrics (warning reduction, test success rate) to verify improvements.
 
 **Rationale**:
+
 - Provides objective evidence of modernization success
 - Enables tracking progress and identifying remaining work
 - Supports decision-making about which patterns to prioritize
@@ -276,10 +282,22 @@ A property is a characteristic or behavior that should hold true across all vali
 **Decision**: Maintain MSRV compatibility when applying new language features.
 
 **Rationale**:
+
 - Ensures codebase remains usable by projects with older Rust versions
 - Prevents breaking changes for downstream consumers
 - Allows gradual adoption of new features
 - Aligns with Rust ecosystem practices
+
+## Requirements Traceability
+
+This section maps requirements to design components:
+
+| Requirement | Design Section | Rationale |
+|-------------|-----------------|-----------|
+| F7-1: Pattern Identification | Phase 1: Pattern Identification and Analysis | Clippy Scanner and Pattern Analyzer components directly address systematic pattern identification with categorization and frequency analysis |
+| F7-2: Modern Idiom Application | Phase 2: Modern Idiom Application | Refactoring Engine applies modern idioms systematically while maintaining test coverage and code semantics |
+| F7-3: New Language Features | Phase 3: New Language Features | Feature Inventory and Feature Application components identify and apply new Rust edition features while maintaining MSRV compatibility |
+| F7-4: Code Quality Improvement | Phase 4: Quality Improvement Verification | Metrics Collection and Test Verification components measure and verify quality improvements with quantifiable metrics |
 
 ## Related Standards
 

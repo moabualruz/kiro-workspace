@@ -517,7 +517,7 @@ proptest! {
         for violation in violations.iter() {
             expected_file_violations
                 .entry(violation.location.file.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.id.clone());
         }
 
@@ -541,7 +541,7 @@ proptest! {
         for violation in violations.iter() {
             expected_rule_violations
                 .entry(violation.rule_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation.id.clone());
         }
 

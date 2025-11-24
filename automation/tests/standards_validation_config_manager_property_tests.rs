@@ -240,7 +240,7 @@ standards:
     // Try to load invalid YAML
     let result = manager.load_from_yaml(invalid_yaml);
     // This might succeed in parsing but fail in validation
-    if let Ok(_) = result {
+    if result.is_ok() {
         // If it parses, it should fail validation
         let config = manager.get_config();
         assert!(config.is_ok()); // Config was loaded

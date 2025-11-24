@@ -12,7 +12,7 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::recovery::Snapshot;
 
@@ -79,6 +79,12 @@ pub struct SnapshotIndex {
     pub entries: Vec<SnapshotMetadata>,
     /// Last updated timestamp
     pub last_updated: DateTime<Utc>,
+}
+
+impl Default for SnapshotIndex {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl SnapshotIndex {
@@ -152,12 +158,6 @@ impl SnapshotIndex {
     }
 }
 
-impl Default for SnapshotIndex {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
 /// Snapshot storage manager
 pub struct SnapshotStorageManager {
     /// Base path for snapshots
@@ -168,14 +168,14 @@ pub struct SnapshotStorageManager {
 
 impl SnapshotStorageManager {
     /// Create a new snapshot storage manager
-    pub fn new(base_path: PathBuf) -> WorkflowResult<Self> {
+    pub fn new(base_path: &Path) -> WorkflowResult<Self> {
         // Create base directory if it doesn't exist
-        fs::create_dir_all(&base_path).map_err(|e| {
+        fs::create_dir_all(base_path).map_err(|e| {
             WorkflowError::PersistenceError(format!("Failed to create snapshot directory: {}", e))
         })?;
 
         let mut manager = SnapshotStorageManager {
-            base_path,
+            base_path: base_path.to_path_buf(),
             index: SnapshotIndex::new(),
         };
 
@@ -233,8 +233,9 @@ impl SnapshotStorageManager {
         let size_bytes = json.len();
 
         // Add to index
+        let snapshot_id = snapshot.id.clone();
         let metadata = SnapshotMetadata {
-            snapshot_id: snapshot.id.clone(),
+            snapshot_id: snapshot_id.clone(),
             timestamp: snapshot.timestamp,
             project: snapshot.project.clone(),
             phase: format!("{:?}", snapshot.phase),
@@ -251,7 +252,7 @@ impl SnapshotStorageManager {
         // Save updated index
         self.save_index()?;
 
-        Ok(snapshot.id.clone())
+        Ok(snapshot_id)
     }
 
     /// Load a snapshot from storage
@@ -286,7 +287,7 @@ impl SnapshotStorageManager {
         self.index
             .get_project_snapshots_ordered(project)
             .first()
-            .map(|m| (*m).clone())
+            .cloned()
     }
 
     /// Get snapshot count
@@ -337,7 +338,8 @@ impl SnapshotStorageManager {
             self.index.entries
                 .iter()
                 .filter(|entry| !entry.is_archived && !entry.retention_policy.should_retain(entry.timestamp))
-                .map(|entry| entry.snapshot_id.clone())
+                .map(|entry| &entry.snapshot_id)
+                .cloned()
         );
 
         // Archive snapshots
@@ -412,27 +414,28 @@ impl SnapshotStorageManager {
 
     /// Get statistics about snapshots
     pub fn get_statistics(&self) -> SnapshotStorageStatistics {
-        let mut stats = SnapshotStorageStatistics::new();
+        self.index.entries.iter().fold(
+            SnapshotStorageStatistics::new(),
+            |mut stats, entry| {
+                stats.total_snapshots += 1;
+                stats.total_size_bytes += entry.size_bytes;
 
-        for entry in self.index.entries.iter() {
-            stats.total_snapshots += 1;
-            stats.total_size_bytes += entry.size_bytes;
+                if entry.is_archived {
+                    stats.archived_snapshots += 1;
+                } else {
+                    stats.active_snapshots += 1;
+                }
 
-            if entry.is_archived {
-                stats.archived_snapshots += 1;
-            } else {
-                stats.active_snapshots += 1;
-            }
+                // Track per-project statistics
+                stats
+                    .projects
+                    .entry(entry.project.clone())
+                    .or_default()
+                    .add_snapshot(entry.size_bytes, entry.is_archived);
 
-            // Track per-project statistics
-            stats
-                .projects
-                .entry(entry.project.clone())
-                .or_default()
-                .add_snapshot(entry.size_bytes, entry.is_archived);
-        }
-
-        stats
+                stats
+            },
+        )
     }
 }
 

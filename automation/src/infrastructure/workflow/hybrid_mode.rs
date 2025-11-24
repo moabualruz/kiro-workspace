@@ -256,7 +256,8 @@ impl HybridModeManager {
         self.project_levels
             .iter()
             .filter(|(_, opt_in)| opt_in.level == level)
-            .map(|(name, _)| name.clone())
+            .map(|(name, _)| name)
+            .cloned()
             .collect()
     }
 

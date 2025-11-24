@@ -19,11 +19,11 @@ pub fn review(test_name: Option<String>) -> Result<()> {
     info("");
 
     let mut cmd = Command::new("cargo");
-    cmd.args(&["insta", "review"]);
+    cmd.args(["insta", "review"]);
 
     // Add test name filter if provided
     if let Some(name) = test_name {
-        cmd.args(&["--test-name", &name]);
+        cmd.args(["--test-name", &name]);
         info(&format!("Filtering by test name: {}", name));
     }
 
@@ -65,11 +65,11 @@ pub fn accept(pattern: Option<String>) -> Result<()> {
     info("");
 
     let mut cmd = Command::new("cargo");
-    cmd.args(&["insta", "accept"]);
+    cmd.args(["insta", "accept"]);
 
     // Add pattern filter if provided
     if let Some(p) = pattern {
-        cmd.args(&["--test-name", &p]);
+        cmd.args(["--test-name", &p]);
     }
 
     let status = cmd.status()?;
@@ -110,11 +110,11 @@ pub fn reject(pattern: Option<String>) -> Result<()> {
     info("");
 
     let mut cmd = Command::new("cargo");
-    cmd.args(&["insta", "reject"]);
+    cmd.args(["insta", "reject"]);
 
     // Add pattern filter if provided
     if let Some(p) = pattern {
-        cmd.args(&["--test-name", &p]);
+        cmd.args(["--test-name", &p]);
     }
 
     let status = cmd.status()?;
@@ -142,7 +142,7 @@ pub fn test(filter: Option<String>) -> Result<()> {
     header("Snapshot Testing");
 
     let mut cmd = Command::new("cargo");
-    cmd.args(&["test"]);
+    cmd.args(["test"]);
 
     // Add filter if provided
     if let Some(f) = filter {

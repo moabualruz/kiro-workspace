@@ -10,6 +10,12 @@ use std::path::Path;
 /// Document command handler
 pub struct DocumentCommandHandler;
 
+impl Default for DocumentCommandHandler {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl DocumentCommandHandler {
     /// Create a new document command handler
     pub fn new() -> Self {

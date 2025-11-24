@@ -13,7 +13,8 @@ impl APIExtractor {
     /// Extract APIs from analyzed codebase
     pub fn extract(codebase_path: &Path, analysis: &mut CodebaseAnalysis) -> MigrationResult<()> {
         // Extract based on detected API styles
-        for api_style in &analysis.technology_stack.api_style.clone() {
+        let api_styles = analysis.technology_stack.api_style.clone();
+        for api_style in api_styles {
             match api_style.as_str() {
                 "rest" => {
                     Self::extract_rest_apis(codebase_path, analysis)?;

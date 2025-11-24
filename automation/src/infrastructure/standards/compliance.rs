@@ -140,23 +140,22 @@ impl ComplianceTrends {
 
     /// Calculate trend direction from data points
     pub fn calculate_trend(&mut self) {
-        if self.data_points.len() < 2 {
-            self.trend_direction = TrendDirection::Stable;
-            self.improvement_rate = 0.0;
-            return;
-        }
+        match (self.data_points.first(), self.data_points.last()) {
+            (Some(first), Some(last)) if self.data_points.len() >= 2 => {
+                self.improvement_rate = last.compliance_percentage - first.compliance_percentage;
 
-        let first = self.data_points.first().unwrap().compliance_percentage;
-        let last = self.data_points.last().unwrap().compliance_percentage;
-
-        self.improvement_rate = last - first;
-
-        if self.improvement_rate > 0.5 {
-            self.trend_direction = TrendDirection::Improving;
-        } else if self.improvement_rate < -0.5 {
-            self.trend_direction = TrendDirection::Declining;
-        } else {
-            self.trend_direction = TrendDirection::Stable;
+                if self.improvement_rate > 0.5 {
+                    self.trend_direction = TrendDirection::Improving;
+                } else if self.improvement_rate < -0.5 {
+                    self.trend_direction = TrendDirection::Declining;
+                } else {
+                    self.trend_direction = TrendDirection::Stable;
+                }
+            }
+            _ => {
+                self.trend_direction = TrendDirection::Stable;
+                self.improvement_rate = 0.0;
+            }
         }
     }
 }
@@ -206,7 +205,7 @@ impl DefaultComplianceReporter {
             if let Some(project_id) = &log.project_id {
                 groups
                     .entry(project_id.clone())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(log);
             }
         }
@@ -219,7 +218,7 @@ impl DefaultComplianceReporter {
         for log in audit_logs {
             groups
                 .entry(log.standard_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(log);
         }
         groups
@@ -387,7 +386,7 @@ impl ComplianceReporter for DefaultComplianceReporter {
             let date_key = log.timestamp.format("%Y-%m-%d").to_string();
             daily_data
                 .entry(date_key)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(log);
         }
 
@@ -407,7 +406,7 @@ impl ComplianceReporter for DefaultComplianceReporter {
                 ProjectCompliance::calculate_compliance(total_checks, total_violations);
 
             // Convert Vec<&AuditLogEntry> to Vec<AuditLogEntry> for count_violations_by_severity
-            let logs_owned: Vec<AuditLogEntry> = logs.iter().map(|l| (*l).clone()).collect();
+            let logs_owned: Vec<AuditLogEntry> = logs.iter().cloned().collect();
             let violations_by_severity = Self::count_violations_by_severity(&logs_owned);
 
             trends.data_points.push(ComplianceDataPoint {

@@ -248,7 +248,7 @@ impl LLMConfigManager {
             } else {
                 base_config.enabled
             },
-            platform: override_config.platform.clone(),
+            platform: override_config.platform,
             endpoint: if override_config.endpoint != base_config.endpoint {
                 override_config.endpoint.clone()
             } else {

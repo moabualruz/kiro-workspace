@@ -149,14 +149,14 @@ impl DefaultTrendAnalyzer {
 
             aggregated
                 .entry(bucket_key)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(snapshot.clone());
         }
 
         // Convert aggregated data to data points
         let mut data_points: Vec<ComplianceDataPoint> = aggregated
-            .into_iter()
-            .map(|(_, bucket_snapshots)| {
+            .into_values()
+            .map(|bucket_snapshots| {
                 // Calculate average for the bucket
                 let avg_compliance = bucket_snapshots
                     .iter()

@@ -2,7 +2,7 @@ use anyhow::Result;
 use chrono::Local;
 use serde::{Deserialize, Serialize};
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use walkdir::WalkDir;
 
 use crate::utils::*;
@@ -80,33 +80,33 @@ pub fn run(
     // Validate JSON Schemas
     if !json_schemas.is_empty() {
         header("Validating JSON Schemas");
-        for schema in json_schemas {
-            validate_json_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
-        }
+        json_schemas.iter().try_for_each(|schema| {
+            validate_json_schema(schema, &mut results, &mut passed, &mut failed, is_verbose)
+        })?;
     }
 
     // Validate OpenAPI Schemas
     if !openapi_schemas.is_empty() {
         header("Validating OpenAPI Schemas");
-        for schema in openapi_schemas {
-            validate_openapi_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
-        }
+        openapi_schemas.iter().try_for_each(|schema| {
+            validate_openapi_schema(schema, &mut results, &mut passed, &mut failed, is_verbose)
+        })?;
     }
 
     // Validate GraphQL Schemas
     if !graphql_schemas.is_empty() {
         header("Validating GraphQL Schemas");
-        for schema in graphql_schemas {
-            validate_graphql_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
-        }
+        graphql_schemas.iter().try_for_each(|schema| {
+            validate_graphql_schema(schema, &mut results, &mut passed, &mut failed, is_verbose)
+        })?;
     }
 
     // Validate Protocol Buffer Schemas
     if !proto_schemas.is_empty() {
         header("Validating Protocol Buffer Schemas");
-        for schema in proto_schemas {
-            validate_proto_schema(&schema, &mut results, &mut passed, &mut failed, is_verbose)?;
-        }
+        proto_schemas.iter().try_for_each(|schema| {
+            validate_proto_schema(schema, &mut results, &mut passed, &mut failed, is_verbose)
+        })?;
     }
 
     // Check breaking changes
@@ -168,7 +168,7 @@ pub fn run(
     Ok(())
 }
 
-fn find_files(root: &PathBuf, patterns: &[&str]) -> Vec<PathBuf> {
+fn find_files(root: &Path, patterns: &[&str]) -> Vec<PathBuf> {
     WalkDir::new(root)
         .into_iter()
         .filter_map(|e| e.ok())
@@ -196,7 +196,7 @@ fn find_files(root: &PathBuf, patterns: &[&str]) -> Vec<PathBuf> {
 }
 
 fn validate_json_schema(
-    path: &PathBuf,
+    path: &Path,
     results: &mut Vec<SchemaResult>,
     passed: &mut usize,
     failed: &mut usize,
@@ -234,7 +234,7 @@ fn validate_json_schema(
 }
 
 fn validate_openapi_schema(
-    path: &PathBuf,
+    path: &Path,
     results: &mut Vec<SchemaResult>,
     passed: &mut usize,
     failed: &mut usize,
@@ -276,7 +276,7 @@ fn validate_openapi_schema(
 }
 
 fn validate_graphql_schema(
-    path: &PathBuf,
+    path: &Path,
     results: &mut Vec<SchemaResult>,
     passed: &mut usize,
     failed: &mut usize,
@@ -323,7 +323,7 @@ fn validate_graphql_schema(
 }
 
 fn validate_proto_schema(
-    path: &PathBuf,
+    path: &Path,
     results: &mut Vec<SchemaResult>,
     passed: &mut usize,
     failed: &mut usize,

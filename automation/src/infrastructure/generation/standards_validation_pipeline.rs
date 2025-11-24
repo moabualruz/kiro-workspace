@@ -10,7 +10,7 @@ use crate::infrastructure::standards::{
     ViolationSeverity,
 };
 use std::collections::HashMap;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 
 /// Standards validation pipeline integration
@@ -44,7 +44,7 @@ impl StandardsValidationPipeline {
     }
 
     /// Detect language from file path
-    fn detect_language(&self, file_path: &PathBuf) -> GenerationResult<String> {
+    fn detect_language(&self, file_path: &Path) -> GenerationResult<String> {
         let extension = file_path
             .extension()
             .and_then(|ext| ext.to_str())
@@ -173,7 +173,7 @@ impl StandardsValidationPipeline {
             report.push_str("Status: PASSED\n");
         }
 
-        report.push_str("\n");
+        report.push('\n');
 
         // Group violations by file
         let mut violations_by_file: HashMap<PathBuf, Vec<_>> = HashMap::new();

@@ -106,7 +106,7 @@ impl LMStudioClient {
             for constraint in &context.constraints {
                 prompt.push_str(&format!("- {}\n", constraint));
             }
-            prompt.push_str("\n");
+            prompt.push('\n');
         }
 
         if !context.workspace_rules.is_empty() {
@@ -114,7 +114,7 @@ impl LMStudioClient {
             for rule in &context.workspace_rules {
                 prompt.push_str(&format!("- {}\n", rule));
             }
-            prompt.push_str("\n");
+            prompt.push('\n');
         }
 
         prompt.push_str("Code to refine:\n");
@@ -261,7 +261,7 @@ impl LLMClient for LMStudioClient {
                     HealthStatus::Degraded
                 }
             })
-            .or_else(|_| Ok(HealthStatus::Unavailable))
+            .or(Ok(HealthStatus::Unavailable))
     }
 
     fn get_capabilities(&self) -> LLMCapabilities {

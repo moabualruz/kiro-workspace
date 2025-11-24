@@ -297,7 +297,8 @@ impl MigrationDashboardManager {
             .project_statuses
             .iter()
             .filter(|p| p.migration_status == status)
-            .map(|p| p.project_name.clone())
+            .map(|p| &p.project_name)
+            .cloned()
             .collect()
     }
 
@@ -310,7 +311,8 @@ impl MigrationDashboardManager {
                 p.migration_status == MigrationStatus::Failed
                     || p.migration_status == MigrationStatus::InProgress
             })
-            .map(|p| p.project_name.clone())
+            .map(|p| &p.project_name)
+            .cloned()
             .collect()
     }
 
@@ -320,7 +322,8 @@ impl MigrationDashboardManager {
             .project_statuses
             .iter()
             .filter(|p| p.rollback_available)
-            .map(|p| p.project_name.clone())
+            .map(|p| &p.project_name)
+            .cloned()
             .collect()
     }
 }

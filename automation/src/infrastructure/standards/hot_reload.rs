@@ -15,9 +15,9 @@ pub struct StandardsHotReloader {
 
 impl StandardsHotReloader {
     /// Create a new hot-reloader with a configuration path and registry
-    pub fn new(config_path: PathBuf, registry: InMemoryStandardsRegistry) -> Self {
+    pub fn new(config_path: &Path, registry: InMemoryStandardsRegistry) -> Self {
         Self {
-            config_path,
+            config_path: config_path.to_path_buf(),
             registry: Arc::new(RwLock::new(registry)),
             watching: Arc::new(RwLock::new(false)),
         }
@@ -70,7 +70,7 @@ impl StandardsHotReloader {
 
     /// Manually reload standards from configuration
     pub fn reload(&self) -> StandardsEnforcementResult<()> {
-        let loader = StandardsConfigLoader::new(self.config_path.clone());
+        let loader = StandardsConfigLoader::new(&self.config_path);
         let standards = loader.load_from_file()?;
 
         let mut registry = self.registry.write().map_err(|e| {
@@ -146,7 +146,7 @@ impl StandardsHotReloader {
         config_path: &Path,
         registry: &Arc<RwLock<InMemoryStandardsRegistry>>,
     ) -> StandardsEnforcementResult<()> {
-        let loader = StandardsConfigLoader::new(config_path.to_path_buf());
+        let loader = StandardsConfigLoader::new(config_path);
         let standards = loader.load_from_file()?;
 
         let mut reg = registry.write().map_err(|e| {

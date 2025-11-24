@@ -147,8 +147,8 @@ impl LLMHealthCheckManager {
 
         let response_time_ms = start_time.elapsed().as_millis() as u64;
 
-        let health_result = match result {
-            Ok(status) => {
+        let health_result = result
+            .map(|status| {
                 let details = match status {
                     LLMHealthStatus::Healthy => "LLM is healthy and ready for use".to_string(),
                     LLMHealthStatus::Degraded => {
@@ -158,8 +158,8 @@ impl LLMHealthCheckManager {
                 };
 
                 HealthCheckResult::new(status, response_time_ms, details)
-            }
-            Err(e) => {
+            })
+            .map_err(|e| {
                 let error_msg = format!("Health check failed: {}", e);
                 HealthCheckResult::new(
                     LLMHealthStatus::Unavailable,
@@ -167,8 +167,8 @@ impl LLMHealthCheckManager {
                     "Health check failed".to_string(),
                 )
                 .with_error(error_msg)
-            }
-        };
+            })
+            .unwrap_or_else(|err| err);
 
         // Update consecutive failures counter
         if health_result.is_available() {

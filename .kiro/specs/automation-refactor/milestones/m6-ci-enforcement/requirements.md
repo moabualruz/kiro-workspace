@@ -7,7 +7,21 @@
 
 ## Introduction
 
-Milestone 6 focuses on implementing automated quality checks and standards enforcement through CI/CD pipelines.
+Milestone 6 focuses on implementing automated quality checks and standards enforcement through CI/CD pipelines. This ensures consistent code quality, security, and reliability across the entire Rust automation project through automated GitHub Actions workflows.
+
+## Glossary
+
+- **CI/CD Pipeline**: Continuous Integration/Continuous Deployment automated workflow that runs on code changes
+- **GitHub Actions**: GitHub's native workflow automation platform for CI/CD
+- **Cargo**: Rust's package manager and build system
+- **Clippy**: Rust linter that catches common mistakes and suggests idiomatic patterns
+- **Rustfmt**: Rust code formatter that enforces consistent code style
+- **Cargo Audit**: Security vulnerability scanner for Rust dependencies
+- **Multi-platform Build**: Building and testing code on multiple operating systems (Linux, macOS, Windows)
+- **Quality Checks**: Automated validation of code formatting, linting, type checking, and compilation
+- **Workspace Structure**: Organization of Rust project files and modules according to standards
+- **Property-Based Tests**: Tests that verify properties hold across many randomly generated inputs
+- **Standards Enforcement**: Automated validation that code adheres to project conventions and best practices
 
 ## Requirements
 

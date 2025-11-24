@@ -42,7 +42,7 @@ pub struct BulkLearningResult {
     pub errors: Vec<String>,
 
     /// Whether analysis completed successfully
-    pub success: bool,
+    pub is_successful: bool,
 }
 
 /// A discovered pattern with metadata
@@ -167,7 +167,7 @@ impl BulkLearningCoordinator {
             total_patterns: 0,
             filtering_stats: FilteringStatistics::new(),
             errors: Vec::new(),
-            success: true,
+            is_successful: true,
         };
 
         for project in projects {
@@ -204,7 +204,7 @@ impl BulkLearningCoordinator {
         }
 
         result.completed_at = Utc::now();
-        result.success = result.errors.is_empty();
+        result.is_successful = result.errors.is_empty();
 
         Ok(result)
     }
@@ -293,7 +293,7 @@ impl BulkLearningCoordinator {
                     projects_found: unique_projects,
                     total_occurrences: group.len(),
                     confidence: avg_confidence,
-                    examples: group.iter().map(|p| p.example.clone()).collect(),
+                    examples: group.iter().map(|p| &p.example).cloned().collect(),
                 });
             }
         }

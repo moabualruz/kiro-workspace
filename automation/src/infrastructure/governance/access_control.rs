@@ -461,7 +461,8 @@ impl ApprovalRequest {
         self.approvals
             .iter()
             .filter(|(_, &approved)| !approved)
-            .map(|(role, _)| role.clone())
+            .map(|(role, _)| role)
+            .cloned()
             .collect()
     }
 }

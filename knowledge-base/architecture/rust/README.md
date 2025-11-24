@@ -218,7 +218,7 @@ pub fn process(items: Vec<Item>) -> Vec<Result> {
 - **Best Practices**: [best-practices/rust/](../../best-practices/rust/)
 - **Knowledge Base**: [knowledge-base/rust/](../../knowledge-base/rust/)
 - **Testing**: [testing/rust/](../../testing/rust/)
-- **Steering**: [.kiro/steering/architecture-patterns.md](../../.kiro/steering/architecture-patterns.md)
+- **Steering**: [.kiro/steering/architecture-standards.md](../../.kiro/steering/architecture-standards.md)
 
 ## Further Reading
 

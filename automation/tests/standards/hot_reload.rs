@@ -36,7 +36,7 @@ tags:
         std::fs::write(&config_file, yaml).unwrap();
 
         let registry = InMemoryStandardsRegistry::new();
-        let reloader = StandardsHotReloader::new(config_file, registry);
+        let reloader = StandardsHotReloader::new(&config_file, registry);
 
         assert!(!reloader.is_watching().unwrap());
     }
@@ -50,7 +50,7 @@ tags:
         std::fs::write(&config_file, yaml).unwrap();
 
         let registry = InMemoryStandardsRegistry::new();
-        let reloader = StandardsHotReloader::new(config_file, registry);
+        let reloader = StandardsHotReloader::new(&config_file, registry);
 
         // Reload standards
         reloader.reload().unwrap();
@@ -70,7 +70,7 @@ tags:
         std::fs::write(&config_file, yaml).unwrap();
 
         let registry = InMemoryStandardsRegistry::new();
-        let reloader = StandardsHotReloader::new(config_file, registry);
+        let reloader = StandardsHotReloader::new(&config_file, registry);
 
         // Start watching
         reloader.start_watching().unwrap();
@@ -90,7 +90,7 @@ tags:
         std::fs::write(&config_file, yaml).unwrap();
 
         let registry = InMemoryStandardsRegistry::new();
-        let reloader = StandardsHotReloader::new(config_file, registry);
+        let reloader = StandardsHotReloader::new(&config_file, registry);
 
         // Start watching
         reloader.start_watching().unwrap();
@@ -112,7 +112,7 @@ tags:
         std::fs::write(&config_file, yaml).unwrap();
 
         let registry = InMemoryStandardsRegistry::new();
-        let reloader = StandardsHotReloader::new(config_file.clone(), registry);
+        let reloader = StandardsHotReloader::new(&config_file, registry);
 
         // Initial reload
         reloader.reload().unwrap();
@@ -160,7 +160,7 @@ tags:
         std::fs::write(&config_file, yaml).unwrap();
 
         let registry = InMemoryStandardsRegistry::new();
-        let reloader = StandardsHotReloader::new(config_file, registry);
+        let reloader = StandardsHotReloader::new(&config_file, registry);
 
         // Load initial standards
         reloader.reload().unwrap();

@@ -16,7 +16,7 @@ use std::collections::HashMap;
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ExecutionResult {
     /// Whether execution was successful
-    pub success: bool,
+    pub is_successful: bool,
     /// Result message
     pub message: String,
     /// Error message if failed
@@ -29,7 +29,7 @@ impl ExecutionResult {
     /// Create a successful result
     pub fn success(message: String, duration_ms: u64) -> Self {
         ExecutionResult {
-            success: true,
+            is_successful: true,
             message,
             error: None,
             duration_ms,
@@ -39,7 +39,7 @@ impl ExecutionResult {
     /// Create a failed result
     pub fn failure(message: String, error: String, duration_ms: u64) -> Self {
         ExecutionResult {
-            success: false,
+            is_successful: false,
             message,
             error: Some(error),
             duration_ms,
@@ -250,7 +250,7 @@ impl ScheduledOperationsExecutor {
         let successful_executions = self
             .execution_history
             .iter()
-            .filter(|record| record.result.success)
+            .filter(|record| record.result.is_successful)
             .count();
         let failed_executions = total_executions - successful_executions;
 

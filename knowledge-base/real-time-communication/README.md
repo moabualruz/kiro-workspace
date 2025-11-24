@@ -30,7 +30,7 @@ Real-time communication is essential for modern applications requiring instant d
 - **[Scaling & High Availability](./scaling-high-availability.md)** - Horizontal scaling, load balancing, session affinity
 - **[Security Patterns](./security-patterns.md)** - Authentication, authorization, encryption, rate limiting
 - **[Observability & Metrics](./observability-metrics.md)** - Connection metrics, message throughput, latency tracking
-- **[Testing Strategies](./testing-strategies.md)** - WebSocket/WebRTC/gRPC testing with Testcontainers
+- **[Quality Standards](../../.kiro/steering/quality-standards.md)** - WebSocket/WebRTC/gRPC testing with Testcontainers
 
 ### Use Case Examples
 

@@ -165,7 +165,8 @@ impl CommandRegistry {
         let mut categories: Vec<_> = self
             .commands
             .values()
-            .map(|cmd| cmd.category.clone())
+            .map(|cmd| &cmd.category)
+            .cloned()
             .collect();
         categories.sort();
         categories.dedup();
@@ -199,7 +200,8 @@ impl CommandRegistry {
             .options
             .iter()
             .filter(|opt| opt.required && !provided_options.contains(&opt.long.as_str()))
-            .map(|opt| opt.long.clone())
+            .map(|opt| &opt.long)
+            .cloned()
             .collect();
 
         if missing.is_empty() {

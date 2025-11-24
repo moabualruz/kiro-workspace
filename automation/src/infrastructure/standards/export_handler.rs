@@ -304,7 +304,12 @@ impl DefaultStandardsExportEngine {
             return Err("Registry URL cannot be empty".into());
         }
 
-        if publisher.auth_token.is_none() || publisher.auth_token.as_ref().unwrap().is_empty() {
+        if publisher
+            .auth_token
+            .as_ref()
+            .map(|token| token.is_empty())
+            .unwrap_or(true)
+        {
             return Err("Authentication token is required for publishing".into());
         }
 

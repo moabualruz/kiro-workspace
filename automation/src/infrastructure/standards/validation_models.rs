@@ -174,13 +174,13 @@ impl ViolationReport {
         // Track by file
         self.violations_by_file
             .entry(violation.location.file.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(violation.clone());
 
         // Track by rule
         self.violations_by_rule
             .entry(violation.rule_id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(violation.clone());
 
         self.violations.push(violation);

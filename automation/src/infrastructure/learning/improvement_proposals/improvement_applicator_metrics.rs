@@ -63,7 +63,7 @@ impl ImprovementApplicator for MetricsAwareImprovementApplicator {
             .metrics
             .record_improvement_application_duration(duration_ms, resource_type);
 
-        if result.success {
+        if result.is_successful {
             let _ = self.metrics.record_improvement_applied(resource_type);
         } else if let Some(error) = &result.error {
             let _ = self.metrics.record_improvement_failed(resource_type, error);

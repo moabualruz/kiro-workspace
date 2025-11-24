@@ -80,14 +80,14 @@ impl ResearchFindingsDocumenter {
             // Index sources by topic
             sources_by_topic
                 .entry(finding.topic.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .extend(finding.sources.clone());
 
             // Index topics by source
             for source in &finding.sources {
                 topics_by_source
                     .entry(source.clone())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(finding.topic.clone());
             }
 

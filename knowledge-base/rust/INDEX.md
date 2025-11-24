@@ -9,15 +9,15 @@ This is the master index for the comprehensive Rust programming standards and CL
 ### For CLI Developers
 1. Start: [CLI Design Best Practices](../best-practices/rust/cli-design.md)
 2. Learn: [CLI Argument Parsing](../best-practices/rust/cli-argument-parsing.md)
-3. Implement: [CLI Architecture Patterns](../architecture-patterns/rust/cli-architecture-patterns.md)
+3. Implement: [CLI Architecture Patterns](../architecture/rust/cli-architecture-patterns.md)
 4. Reference: [CLI Checklist](../checklists/rust-cli-checklist.md)
 5. Sample: [CLI Tool Demo](../projects/rust-cli-tool-demo/)
 
 ### For System Architects
-1. Start: [Architecture Patterns Overview](../architecture-patterns/rust/README.md)
-2. Learn: [Domain-Driven Design](../architecture-patterns/rust/domain-driven-design.md)
-3. Learn: [Modular Composition](../architecture-patterns/rust/modular-composition.md)
-4. Implement: [Dependency Inversion](../architecture-patterns/rust/dependency-inversion.md)
+1. Start: [Architecture Patterns Overview](../architecture/rust/README.md)
+2. Learn: [Domain-Driven Design](../architecture/rust/domain-driven-design.md)
+3. Learn: [Modular Composition](../architecture/rust/modular-composition.md)
+4. Implement: [Dependency Inversion](../architecture/rust/dependency-inversion.md)
 5. Sample: [Layered Architecture Demo](../projects/rust-layered-architecture-demo/)
 
 ### For Performance Engineers
@@ -30,7 +30,7 @@ This is the master index for the comprehensive Rust programming standards and CL
 1. Start: [Security Best Practices](../best-practices/rust/security.md)
 2. Reference: [Security Checklist](../checklists/rust-security-checklist.md)
 3. Learn: [Secure String Handling](../best-practices/rust/security.md#secure-string-handling)
-4. Reference: [Workspace Security Guide](.kiro/steering/security-compliance.md)
+4. Reference: [Workspace Security Guide](../../.kiro/steering/security-compliance.md)
 
 ### For DevOps/Release Engineers
 1. Start: [Build Configuration](../operations/rust/build-configuration.md)
@@ -149,11 +149,11 @@ This is the master index for the comprehensive Rust programming standards and CL
 - [Domain-Driven Design](../architecture-patterns/rust/domain-driven-design.md)
 - [Modular Composition](../architecture-patterns/rust/modular-composition.md)
 - [Dependency Inversion](../architecture-patterns/rust/dependency-inversion.md)
-- [Command Bus](../architecture-patterns/rust/command-bus.md)
-- [State Machines](../architecture-patterns/rust/state-machines.md)
-- [CLI Architecture Patterns](../architecture-patterns/rust/cli-architecture-patterns.md)
-- [Microservice Patterns](../architecture-patterns/rust/microservice-patterns.md)
-- [Architecture Patterns README](../architecture-patterns/rust/README.md)
+- [Command Bus](../architecture/rust/command-bus.md)
+- [State Machines](../architecture/rust/state-machines.md)
+- [CLI Architecture Patterns](../architecture/rust/cli-architecture-patterns.md)
+- [Microservice Patterns](../architecture/rust/microservice-patterns.md)
+- [Architecture Patterns README](../architecture/rust/README.md)
 
 ### Testing (10 files)
 
@@ -256,8 +256,8 @@ This is the master index for the comprehensive Rust programming standards and CL
 
 ### Steering Documents
 
-- [Rust Code Quality](../.kiro/steering/rust-code-quality.md) - Code quality standards and clippy configuration
-- [Rust CLI Patterns](../.kiro/steering/rust-cli-patterns.md) - CLI-specific patterns and best practices
+- [Rust Code Quality](../../.kiro/steering/rust-code-quality.md) - Code quality standards and clippy configuration
+- [Rust CLI Patterns](../../.kiro/steering/rust-cli-patterns.md) - CLI-specific patterns and best practices
 
 ## Learning Paths
 
@@ -321,9 +321,9 @@ This is the master index for the comprehensive Rust programming standards and CL
 
 | Topic | Best Practices | Knowledge Base | Architecture | Testing |
 |-------|---|---|---|---|
-| Traits | [Link](../best-practices/rust/trait-based-design.md) | [Link](../knowledge-base/rust/traits/) | [Link](../architecture-patterns/rust/trait-based-polymorphism.md) | - |
-| Async | [Link](../best-practices/rust/async-concurrency.md) | [Link](../knowledge-base/rust/async-rust/) | [Link](../architecture-patterns/rust/event-driven-architecture.md) | [Link](../testing/rust/async-testing.md) |
-| CLI | [Link](../best-practices/rust/cli-design.md) | [Link](../knowledge-base/rust/cli-specific/) | [Link](../architecture-patterns/rust/cli-architecture-patterns.md) | [Link](../testing/rust/cli-testing.md) |
+| Traits | [Link](../best-practices/rust/trait-based-design.md) | [Link](../knowledge-base/rust/traits/) | [Link](../architecture/rust/trait-based-polymorphism.md) | - |
+| Async | [Link](../best-practices/rust/async-concurrency.md) | [Link](../knowledge-base/rust/async-rust/) | [Link](../architecture/rust/event-driven-architecture.md) | [Link](../testing/rust/async-testing.md) |
+| CLI | [Link](../best-practices/rust/cli-design.md) | [Link](../knowledge-base/rust/cli-specific/) | [Link](../architecture/rust/cli-architecture-patterns.md) | [Link](../testing/rust/cli-testing.md) |
 | Testing | - | - | - | [Link](../testing/rust/README.md) |
 | Performance | [Link](../best-practices/rust/performance-optimization.md) | [Link](../knowledge-base/rust/memory-model/) | - | - |
 | Security | [Link](../best-practices/rust/security.md) | - | - | - |
@@ -332,8 +332,8 @@ This is the master index for the comprehensive Rust programming standards and CL
 
 | Role | Start Here | Key Resources | Checklist |
 |------|---|---|---|
-| CLI Developer | [CLI Design](../best-practices/rust/cli-design.md) | [CLI Patterns](../architecture-patterns/rust/cli-architecture-patterns.md), [CLI Testing](../testing/rust/cli-testing.md) | [CLI Checklist](../checklists/rust-cli-checklist.md) |
-| Architect | [Architecture Patterns](../architecture-patterns/rust/README.md) | [DDD](../architecture-patterns/rust/domain-driven-design.md), [Modular Design](../best-practices/rust/modular-design.md) | [Release Checklist](../checklists/rust-release-checklist.md) |
+| CLI Developer | [CLI Design](../best-practices/rust/cli-design.md) | [CLI Patterns](../architecture/rust/cli-architecture-patterns.md), [CLI Testing](../testing/rust/cli-testing.md) | [CLI Checklist](../checklists/rust-cli-checklist.md) |
+| Architect | [Architecture Patterns](../architecture/rust/README.md) | [DDD](../architecture/rust/domain-driven-design.md), [Modular Design](../best-practices/rust/modular-design.md) | [Release Checklist](../checklists/rust-release-checklist.md) |
 | Performance Engineer | [Performance Optimization](../best-practices/rust/performance-optimization.md) | [Profiling](../logging-and-observability/rust/profiling.md), [Memory Model](../knowledge-base/rust/memory-model/) | [Performance Checklist](../checklists/rust-performance-checklist.md) |
 | Security Engineer | [Security Best Practices](../best-practices/rust/security.md) | [Unsafe Rust](../knowledge-base/rust/unsafe-rust/) | [Security Checklist](../checklists/rust-security-checklist.md) |
 | QA Engineer | [Testing Overview](../testing/rust/README.md) | [Unit Testing](../testing/rust/unit-testing.md), [Property-Based Testing](../testing/rust/property-based-testing.md) | [Release Checklist](../checklists/rust-release-checklist.md) |
@@ -384,13 +384,13 @@ When adding new resources to this guide:
 
 ## Related Workspace Resources
 
-- [Workspace Rules](../.kiro/steering/workspace-rules.md)
-- [Architecture Patterns Steering](../.kiro/steering/architecture-patterns.md)
-- [Testing Strategies Steering](../.kiro/steering/testing-strategies.md)
-- [Security Compliance Steering](../.kiro/steering/security-compliance.md)
-- [Observability Steering](../.kiro/steering/observability.md)
-- [Rust Code Quality Steering](../.kiro/steering/rust-code-quality.md)
-- [Rust CLI Patterns Steering](../.kiro/steering/rust-cli-patterns.md)
+- [Workspace Governance](../../.kiro/steering/workspace-governance.md)
+- [Architecture Standards Steering](../../.kiro/steering/architecture-standards.md)
+- [Quality Standards Steering](../../.kiro/steering/quality-standards.md)
+- [Security Compliance Steering](../../.kiro/steering/security-compliance.md)
+- [Observability Steering](../../.kiro/steering/observability.md)
+- [Rust Code Quality Steering](../../.kiro/steering/rust-code-quality.md)
+- [Rust CLI Patterns Steering](../../.kiro/steering/rust-cli-patterns.md)
 
 ---
 

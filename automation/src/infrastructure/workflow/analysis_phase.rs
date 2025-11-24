@@ -93,7 +93,8 @@ impl AnalysisResult {
             .with_assumptions(
                 self.assumptions
                     .iter()
-                    .map(|a| a.description.clone())
+                    .map(|a| &a.description)
+                    .cloned()
                     .collect(),
             )
             .with_confidence(self.confidence)

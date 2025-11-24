@@ -360,7 +360,7 @@ Implement automated quality checks and standards enforcement through CI/CD pipel
 ### Context Files
 
 - [rust-code-quality.md](../../.kiro/steering/rust-code-quality.md)
-- [testing-strategies.md](../../.kiro/steering/testing-strategies.md)
+- [quality-standards.md](../../.kiro/steering/quality-standards.md)
 - [operations/rust/ci-cd-pipelines.md](../../operations/rust/ci-cd-pipelines.md)
 
 ---

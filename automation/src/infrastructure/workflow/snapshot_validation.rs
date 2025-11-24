@@ -20,13 +20,13 @@ pub struct SnapshotValidationResult {
     /// Whether snapshot is valid
     pub is_valid: bool,
     /// File integrity check
-    pub files_valid: bool,
+    pub are_files_valid: bool,
     /// Metadata integrity check
-    pub metadata_valid: bool,
+    pub is_metadata_valid: bool,
     /// Configuration integrity check
-    pub configuration_valid: bool,
+    pub is_configuration_valid: bool,
     /// Reference integrity check
-    pub references_valid: bool,
+    pub are_references_valid: bool,
     /// Issues found
     pub issues: Vec<String>,
     /// Warnings
@@ -39,10 +39,10 @@ impl SnapshotValidationResult {
         SnapshotValidationResult {
             snapshot_id,
             is_valid: true,
-            files_valid: true,
-            metadata_valid: true,
-            configuration_valid: true,
-            references_valid: true,
+            are_files_valid: true,
+            is_metadata_valid: true,
+            is_configuration_valid: true,
+            are_references_valid: true,
             issues: Vec::new(),
             warnings: Vec::new(),
         }
@@ -61,25 +61,25 @@ impl SnapshotValidationResult {
 
     /// Mark files as invalid
     pub fn mark_files_invalid(&mut self) {
-        self.files_valid = false;
+        self.are_files_valid = false;
         self.is_valid = false;
     }
 
     /// Mark metadata as invalid
     pub fn mark_metadata_invalid(&mut self) {
-        self.metadata_valid = false;
+        self.is_metadata_valid = false;
         self.is_valid = false;
     }
 
     /// Mark configuration as invalid
     pub fn mark_configuration_invalid(&mut self) {
-        self.configuration_valid = false;
+        self.is_configuration_valid = false;
         self.is_valid = false;
     }
 
     /// Mark references as invalid
     pub fn mark_references_invalid(&mut self) {
-        self.references_valid = false;
+        self.are_references_valid = false;
         self.is_valid = false;
     }
 }
@@ -246,12 +246,12 @@ impl SnapshotValidator {
 
         // Compare metadata
         if snapshot1.metadata != snapshot2.metadata {
-            comparison.metadata_changed = true;
+            comparison.is_metadata_changed = true;
         }
 
         // Compare configuration
         if snapshot1.configuration != snapshot2.configuration {
-            comparison.configuration_changed = true;
+            comparison.is_configuration_changed = true;
         }
 
         comparison
@@ -295,9 +295,9 @@ pub struct SnapshotComparison {
     /// Files modified in snapshot2
     pub modified_files: Vec<String>,
     /// Whether metadata changed
-    pub metadata_changed: bool,
+    pub is_metadata_changed: bool,
     /// Whether configuration changed
-    pub configuration_changed: bool,
+    pub is_configuration_changed: bool,
 }
 
 impl SnapshotComparison {
@@ -309,8 +309,8 @@ impl SnapshotComparison {
             added_files: Vec::new(),
             deleted_files: Vec::new(),
             modified_files: Vec::new(),
-            metadata_changed: false,
-            configuration_changed: false,
+            is_metadata_changed: false,
+            is_configuration_changed: false,
         }
     }
 
@@ -319,8 +319,8 @@ impl SnapshotComparison {
         self.added_files.len()
             + self.deleted_files.len()
             + self.modified_files.len()
-            + (if self.metadata_changed { 1 } else { 0 })
-            + (if self.configuration_changed { 1 } else { 0 })
+            + (if self.is_metadata_changed { 1 } else { 0 })
+            + (if self.is_configuration_changed { 1 } else { 0 })
     }
 
     /// Check if snapshots are identical

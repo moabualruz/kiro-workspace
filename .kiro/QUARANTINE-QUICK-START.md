@@ -51,7 +51,7 @@ cat .kiro/test-quarantine-registry.yaml
 
 | File | Purpose |
 |------|---------|
-| `.kiro/steering/test-failure-handling.md` | Complete policy |
+| `.kiro/steering/quality-standards.md` | Complete policy (includes test failure handling) |
 | `.kiro/config/test-quarantine.toml` | Configuration (thresholds, etc.) |
 | `.kiro/test-quarantine-registry.yaml` | Registry of quarantined tests |
 | `.kiro/test-frameworks/` | Framework-specific guides |
@@ -140,7 +140,7 @@ When a test reaches `max_cycles_reached: true`:
 
 ## Need Help?
 
-1. **Policy details**: Read [.kiro/steering/test-failure-handling.md](./steering/test-failure-handling.md)
+1. **Policy details**: Read [.kiro/steering/quality-standards.md](./steering/quality-standards.md)
 2. **Framework specifics**: Check [.kiro/test-frameworks/](./test-frameworks/)
 3. **Configuration**: Edit [.kiro/config/test-quarantine.toml](./config/test-quarantine.toml)
 4. **Full setup guide**: See [.kiro/TEST-QUARANTINE-SETUP.md](./TEST-QUARANTINE-SETUP.md)
@@ -149,7 +149,7 @@ When a test reaches `max_cycles_reached: true`:
 
 **Quick Links**:
 - [Full Setup Guide](./TEST-QUARANTINE-SETUP.md)
-- [Policy Document](./steering/test-failure-handling.md)
+- [Policy Document](./steering/quality-standards.md)
 - [Framework Guides](./test-frameworks/)
 - [Configuration](./config/test-quarantine.toml)
 - [Registry](./test-quarantine-registry.yaml)

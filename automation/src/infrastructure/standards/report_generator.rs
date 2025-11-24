@@ -127,7 +127,7 @@ impl DefaultReportGenerator {
         for violation in violations {
             groups
                 .entry(violation.location.file.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation);
         }
         groups
@@ -142,7 +142,7 @@ impl DefaultReportGenerator {
             let severity_str = violation.severity.to_string();
             groups
                 .entry(severity_str)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation);
         }
         groups
@@ -256,13 +256,13 @@ impl DefaultReportGenerator {
                 // Group by file
                 violations_by_file
                     .entry(v.location.file.clone())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(json_v.clone());
 
                 // Group by severity
                 violations_by_severity
                     .entry(v.severity.to_string())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(json_v.clone());
 
                 json_v

@@ -7,59 +7,73 @@
 
 ## Introduction
 
-Milestone 3 focuses on applying architectural patterns from documented standards to improve modularity, maintainability, and extensibility.
+Milestone 3 focuses on applying architectural patterns from documented standards to improve modularity, maintainability, and extensibility. This milestone transforms the automation codebase from a monolithic structure into a modular, layered architecture with clear separation of concerns, dependency inversion, and event-driven patterns.
+
+## Glossary
+
+- **Architectural Layer**: A horizontal slice of the system with specific responsibilities (e.g., domain, application, infrastructure, interface layers)
+- **Dependency Boundary**: A clear separation between layers where dependencies flow in one direction only
+- **Dependency Inversion**: A design principle where high-level modules depend on abstractions rather than low-level implementations
+- **Trait**: A Rust language feature defining a set of methods that types can implement, used for abstraction
+- **Command Bus**: A pattern for dispatching commands to handlers in a decoupled manner
+- **CQRS**: Command Query Responsibility Segregation - separating read and write operations
+- **Event-Driven Architecture**: A pattern where components communicate through events rather than direct calls
+- **Domain Event**: An event that represents something significant that happened in the business domain
+- **Pub/Sub**: Publish-Subscribe pattern where publishers emit events and subscribers receive them
+- **Separation of Concerns**: A design principle where each module has a single, well-defined responsibility
+- **Inversion of Control (IoC)**: A pattern where the framework controls the flow of the program rather than the application code
 
 ## Requirements
 
 ### Requirement M3-1: Modular Layered Architecture
 
-**User Story**: As an architect, I want clear architectural layers defined, so that the system has proper separation of concerns.
+**User Story**: As an architect, I want clear architectural layers defined, so that the system has proper separation of concerns and modules can evolve independently.
 
 #### Acceptance Criteria
 
-1. WHEN architecture is analyzed THEN clear architectural layers SHALL be defined
-2. WHEN layers are implemented THEN dependency boundaries SHALL be enforced
-3. WHEN modules are organized THEN separation of concerns SHALL be applied
-4. WHEN interfaces are created THEN clear module interfaces SHALL be documented
+1. WHEN the codebase is analyzed THEN the system SHALL be organized into four distinct layers: domain, application, infrastructure, and interface
+2. WHEN layers are implemented THEN dependencies SHALL only flow from interface → application → infrastructure → domain (never upward)
+3. WHEN modules are organized THEN each module SHALL have a single primary responsibility
+4. WHEN interfaces are created THEN all public module APIs SHALL be documented with purpose, inputs, outputs, and usage examples
 
 **Priority**: MUST
 
 ### Requirement M3-2: Dependency Inversion
 
-**User Story**: As a maintainer, I want dependency inversion patterns applied, so that high-level modules don't depend on low-level modules.
+**User Story**: As a maintainer, I want dependency inversion patterns applied, so that high-level modules depend on abstractions rather than concrete implementations, enabling easier testing and refactoring.
 
 #### Acceptance Criteria
 
-1. WHEN dependencies are analyzed THEN high-level modules depending on low-level modules SHALL be identified
-2. WHEN abstractions are created THEN abstraction layers SHALL use traits
-3. WHEN dependency injection is implemented THEN inversion of control SHALL be applied
-4. WHEN tests are updated THEN dependency injection SHALL be used
+1. WHEN the codebase is scanned THEN all instances of high-level modules directly depending on low-level implementations SHALL be identified and documented
+2. WHEN abstractions are created THEN all external dependencies SHALL be represented as Rust traits with clear contracts
+3. WHEN dependency injection is implemented THEN all modules SHALL receive their dependencies through constructor injection or trait objects, not through global state
+4. WHEN tests are written THEN all tests SHALL use mock implementations of trait dependencies without modifying production code
 
 **Priority**: MUST
 
 ### Requirement M3-3: Command Bus Patterns
 
-**User Story**: As a CLI developer, I want command bus patterns applied, so that CLI commands are handled consistently.
+**User Story**: As a CLI developer, I want command bus patterns applied, so that CLI commands are dispatched consistently and handlers can be added without modifying the dispatcher.
 
 #### Acceptance Criteria
 
-1. WHEN CLI commands are analyzed THEN command handling SHALL be identified
-2. WHEN command bus is implemented THEN CLI command dispatch SHALL use the bus
-3. WHEN command handlers are created THEN CQRS patterns SHALL be followed
-4. WHEN validation is applied THEN command validation and error handling SHALL be implemented
+1. WHEN CLI commands are analyzed THEN all command types SHALL be identified and categorized by domain responsibility
+2. WHEN the command bus is implemented THEN all CLI command dispatch SHALL route through a central command bus that maps command types to handlers
+3. WHEN command handlers are created THEN each handler SHALL implement a common trait with a single execute method and return a Result type
+4. WHEN commands are processed THEN validation SHALL occur before dispatch and errors SHALL be caught and formatted consistently
 
 **Priority**: SHOULD
 
 ### Requirement M3-4: Event-Driven Patterns
 
-**User Story**: As a system designer, I want event-driven patterns applied, so that components are loosely coupled.
+**User Story**: As a system designer, I want event-driven patterns applied, so that components communicate through events and can be modified independently without affecting other components.
 
 #### Acceptance Criteria
 
-1. WHEN event flows are analyzed THEN event flows SHALL be identified
-2. WHEN event bus is implemented THEN loose coupling SHALL be achieved
-3. WHEN event handlers are created THEN domain events SHALL be handled
-4. WHEN pub/sub is applied THEN appropriate patterns SHALL be used
+1. WHEN domain operations are analyzed THEN all significant state changes SHALL be identified as domain events
+2. WHEN the event bus is implemented THEN domain events SHALL be published through a central event bus that decouples publishers from subscribers
+3. WHEN event handlers are created THEN each handler SHALL implement a common trait and be registered with the event bus without modifying the publisher
+4. WHEN events are processed THEN the system SHALL support multiple subscribers per event type and handle subscriber failures without affecting other subscribers
 
 **Priority**: SHOULD
 

@@ -128,7 +128,7 @@ impl DocumentLifecycleManager for DefaultDocumentLifecycleManager {
         // Validate the metadata structure
         project_metadata.validate()
             .map(|_| true)
-            .or_else(|_| Ok(false))
+            .or(Ok(false))
     }
 
     async fn get_document_with_metadata(

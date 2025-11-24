@@ -8,7 +8,7 @@
 use crate::infrastructure::storage::{FileSystem, StorageError, StorageResult};
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// Audit entry
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -110,11 +110,11 @@ pub struct AuditLog {
 
 impl AuditLog {
     /// Create a new audit log
-    pub fn new(fs: std::sync::Arc<dyn FileSystem>, log_dir: PathBuf) -> Self {
+    pub fn new(fs: std::sync::Arc<dyn FileSystem>, log_dir: &Path) -> Self {
         let log_file = log_dir.join("audit.log");
         AuditLog {
             fs,
-            log_dir,
+            log_dir: log_dir.to_path_buf(),
             log_file,
         }
     }

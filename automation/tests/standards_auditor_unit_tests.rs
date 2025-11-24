@@ -210,14 +210,14 @@ fn test_in_memory_auditor_clear() {
 #[test]
 fn test_file_based_auditor_creation() {
     let temp_dir = TempDir::new().unwrap();
-    let result = FileBasedAuditor::new(temp_dir.path().to_path_buf(), 90);
+    let result = FileBasedAuditor::new(temp_dir.path(), 90);
     assert!(result.is_ok());
 }
 
 #[test]
 fn test_file_based_auditor_log_enforcement() {
     let temp_dir = TempDir::new().unwrap();
-    let mut auditor = FileBasedAuditor::new(temp_dir.path().to_path_buf(), 90).unwrap();
+    let mut auditor = FileBasedAuditor::new(temp_dir.path(), 90).unwrap();
 
     let entry = create_test_entry("naming", "workspace-1", "src/main.rs", "corr-123");
     let result = auditor.log_enforcement(entry);
@@ -231,11 +231,11 @@ fn test_file_based_auditor_log_enforcement() {
 #[test]
 fn test_file_based_auditor_persistence() {
     let temp_dir = TempDir::new().unwrap();
-    let temp_path = temp_dir.path().to_path_buf();
+    let temp_path = temp_dir.path();
 
     // Create and log entry
     {
-        let mut auditor = FileBasedAuditor::new(temp_path.clone(), 90).unwrap();
+        let mut auditor = FileBasedAuditor::new(temp_path, 90).unwrap();
         let entry = create_test_entry("naming", "workspace-1", "src/main.rs", "corr-123");
         auditor.log_enforcement(entry).unwrap();
     }
@@ -252,7 +252,7 @@ fn test_file_based_auditor_persistence() {
 #[test]
 fn test_file_based_auditor_query_by_standard() {
     let temp_dir = TempDir::new().unwrap();
-    let mut auditor = FileBasedAuditor::new(temp_dir.path().to_path_buf(), 90).unwrap();
+    let mut auditor = FileBasedAuditor::new(temp_dir.path(), 90).unwrap();
 
     let now = Utc::now();
     let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
@@ -271,7 +271,7 @@ fn test_file_based_auditor_query_by_standard() {
 #[test]
 fn test_file_based_auditor_compliance_metrics() {
     let temp_dir = TempDir::new().unwrap();
-    let mut auditor = FileBasedAuditor::new(temp_dir.path().to_path_buf(), 90).unwrap();
+    let mut auditor = FileBasedAuditor::new(temp_dir.path(), 90).unwrap();
 
     let now = Utc::now();
     let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));

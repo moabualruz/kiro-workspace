@@ -156,7 +156,8 @@ impl SecureAuditLogStorageImpl {
         entries
             .get(project_id)
             .and_then(|list| list.last())
-            .map(|entry| entry.event_hash.clone())
+            .map(|entry| &entry.event_hash)
+            .cloned()
             .unwrap_or_else(|| "genesis".to_string())
     }
 
@@ -205,7 +206,7 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
         let entries = self.entries.lock().await;
         let events = entries
             .get(project_id)
-            .map(|list| list.iter().map(|entry| entry.event.clone()).collect())
+            .map(|list| list.iter().map(|entry| &entry.event).cloned().collect())
             .unwrap_or_default();
         Ok(events)
     }
@@ -228,7 +229,8 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
 
         let events = log_entries
             .iter()
-            .map(|entry| entry.event.clone())
+            .map(|entry| &entry.event)
+            .cloned()
             .collect();
         Ok(events)
     }
@@ -301,7 +303,7 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
 
         // Check each entry for integrity
         for (i, entry) in log_entries.iter().enumerate() {
-            if let Err(_) = entry.verify_integrity() {
+            if entry.verify_integrity().is_err() {
                 detections.push(TamperingDetection {
                     entry_index: i,
                     tampering_type: "hash_mismatch".to_string(),
@@ -312,7 +314,7 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
 
         // Check chain integrity
         for i in 1..log_entries.len() {
-            if let Err(_) = log_entries[i].verify_chain_integrity(&log_entries[i - 1]) {
+            if log_entries[i].verify_chain_integrity(&log_entries[i - 1]).is_err() {
                 detections.push(TamperingDetection {
                     entry_index: i,
                     tampering_type: "chain_break".to_string(),

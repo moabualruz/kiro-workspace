@@ -108,16 +108,14 @@ impl StructureValidator {
                     if path.is_file() {
                         total_files_checked += 1;
                         // Verify file is in correct location
-                        if let Some(file_name) = path.file_name() {
-                            if let Some(file_str) = file_name.to_str() {
-                                if !file_str.ends_with(".md") && !file_str.ends_with(".json") {
-                                    issues.push(StructuralIssue {
-                                        issue_type: IssueType::InvalidFolderStructure,
-                                        location: path.to_string_lossy().to_string(),
-                                        description: format!("Unexpected file type in canonical folder: {}", file_str),
-                                        severity: Severity::Low,
-                                    });
-                                }
+                        if let Some(file_name) = path.file_name().and_then(|n| n.to_str()) {
+                            if !file_name.ends_with(".md") && !file_name.ends_with(".json") {
+                                issues.push(StructuralIssue {
+                                    issue_type: IssueType::InvalidFolderStructure,
+                                    location: path.to_string_lossy().to_string(),
+                                    description: format!("Unexpected file type in canonical folder: {}", file_name),
+                                    severity: Severity::Low,
+                                });
                             }
                         }
                     }
@@ -130,27 +128,25 @@ impl StructureValidator {
             for entry in entries.flatten() {
                 let path = entry.path();
                 if path.is_file() {
-                    if let Some(file_name) = path.file_name() {
-                        if let Some(file_str) = file_name.to_str() {
-                            // Allow certain root-level files
-                            let allowed_root_files = vec![
-                                "README.md",
-                                "CHANGELOG.md",
-                                "CONTRIBUTING.md",
-                                "LICENSE",
-                                ".gitignore",
-                                "Cargo.toml",
-                                "Cargo.lock",
-                            ];
-                            if !allowed_root_files.contains(&file_str) && file_str.ends_with(".md") {
-                                issues.push(StructuralIssue {
-                                    issue_type: IssueType::OrphanedFile,
-                                    location: path.to_string_lossy().to_string(),
-                                    description: format!("Orphaned file in root directory: {}", file_str),
-                                    severity: Severity::Medium,
-                                });
-                                total_files_checked += 1;
-                            }
+                    if let Some(file_str) = path.file_name().and_then(|n| n.to_str()) {
+                        // Allow certain root-level files
+                        let allowed_root_files = vec![
+                            "README.md",
+                            "CHANGELOG.md",
+                            "CONTRIBUTING.md",
+                            "LICENSE",
+                            ".gitignore",
+                            "Cargo.toml",
+                            "Cargo.lock",
+                        ];
+                        if !allowed_root_files.contains(&file_str) && file_str.ends_with(".md") {
+                            issues.push(StructuralIssue {
+                                issue_type: IssueType::OrphanedFile,
+                                location: path.to_string_lossy().to_string(),
+                                description: format!("Orphaned file in root directory: {}", file_str),
+                                severity: Severity::Medium,
+                            });
+                            total_files_checked += 1;
                         }
                     }
                 }
@@ -171,21 +167,17 @@ impl StructureValidator {
 
     /// Validates that a specific file is in the correct canonical location
     pub fn validate_file_location(&self, file_path: &Path, expected_folder: &str) -> Result<(), StructuralIssue> {
-        if let Some(parent) = file_path.parent() {
-            if let Some(parent_name) = parent.file_name() {
-                if let Some(parent_str) = parent_name.to_str() {
-                    if parent_str != expected_folder {
-                        return Err(StructuralIssue {
-                            issue_type: IssueType::IncorrectFileLocation,
-                            location: file_path.to_string_lossy().to_string(),
-                            description: format!(
-                                "File is in '{}' but should be in '{}'",
-                                parent_str, expected_folder
-                            ),
-                            severity: Severity::High,
-                        });
-                    }
-                }
+        if let Some(parent_str) = file_path.parent().and_then(|p| p.file_name()).and_then(|n| n.to_str()) {
+            if parent_str != expected_folder {
+                return Err(StructuralIssue {
+                    issue_type: IssueType::IncorrectFileLocation,
+                    location: file_path.to_string_lossy().to_string(),
+                    description: format!(
+                        "File is in '{}' but should be in '{}'",
+                        parent_str, expected_folder
+                    ),
+                    severity: Severity::High,
+                });
             }
         }
         Ok(())

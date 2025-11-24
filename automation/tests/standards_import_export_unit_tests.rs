@@ -65,7 +65,7 @@ fn create_test_profile(id: &str, name: &str) -> StandardProfile {
 #[test]
 fn test_import_from_local_yaml_file() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let yaml_content = r#"
 id: test-standard
@@ -96,7 +96,7 @@ tags: []
 #[test]
 fn test_import_from_local_json_file() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let json_content = r#"{
   "id": "json-standard",
@@ -127,7 +127,7 @@ fn test_import_from_local_json_file() {
 #[test]
 fn test_import_from_nonexistent_file() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let result = handler.import_from_local_file("/nonexistent/file.yaml");
     assert!(result.is_err());
@@ -138,7 +138,7 @@ fn test_import_from_nonexistent_file() {
 #[test]
 fn test_import_from_library_yaml() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create library structure
     let library_dir = temp_dir.path().join("libraries").join("test-lib");
@@ -172,7 +172,7 @@ tags: []
 #[test]
 fn test_import_from_library_json() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create library structure
     let library_dir = temp_dir.path().join("libraries").join("json-lib");
@@ -205,7 +205,7 @@ fn test_import_from_library_json() {
 #[test]
 fn test_import_from_nonexistent_library() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let result = handler.import_from_library("nonexistent-lib", "standard-id");
     assert!(result.is_err());
@@ -219,7 +219,7 @@ fn test_import_from_nonexistent_library() {
 #[test]
 fn test_import_from_library_nonexistent_standard() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     // Create library structure but no standard file
     let library_dir = temp_dir.path().join("libraries").join("empty-lib");
@@ -237,7 +237,7 @@ fn test_import_from_library_nonexistent_standard() {
 #[test]
 fn test_import_standard_with_complex_rules() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let yaml_content = r#"
 id: complex-standard
@@ -290,7 +290,7 @@ tags:
 #[test]
 fn test_import_standard_with_documentation_url() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let yaml_content = r#"
 id: documented-standard
@@ -322,7 +322,7 @@ documentation_url: "https://example.com/docs"
 #[test]
 fn test_create_audit_record_for_import() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let standard = create_test_standard("audit-test", "Audit Test", StandardCategory::Naming);
 
@@ -344,7 +344,7 @@ fn test_create_audit_record_for_import() {
 #[test]
 fn test_create_audit_record_for_library_import() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let standard = create_test_standard("lib-audit", "Library Audit", StandardCategory::Security);
 
@@ -654,7 +654,7 @@ async fn test_export_standard_with_documentation_json() {
 #[tokio::test]
 async fn test_import_export_roundtrip() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
     let engine = DefaultStandardsExportEngine::new();
 
     // Create and export a standard
@@ -685,7 +685,7 @@ async fn test_import_export_roundtrip() {
 #[tokio::test]
 async fn test_import_export_metadata_roundtrip() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
     let engine = DefaultStandardsExportEngine::new();
 
     let original = create_test_standard(
@@ -716,7 +716,7 @@ async fn test_import_export_metadata_roundtrip() {
 #[tokio::test]
 async fn test_multiple_standards_import_export() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
     let engine = DefaultStandardsExportEngine::new();
 
     let standards = vec![
@@ -774,7 +774,7 @@ async fn test_export_format_consistency() {
 #[test]
 fn test_import_different_versions() {
     let temp_dir = TempDir::new().unwrap();
-    let handler = ImportHandler::new(temp_dir.path().to_path_buf());
+    let handler = ImportHandler::new(temp_dir.path());
 
     let v1_content = r#"
 id: versioned-standard

@@ -13,9 +13,9 @@ pub struct WorkspaceStandardsLoader {
 
 impl WorkspaceStandardsLoader {
     /// Create a new standards loader
-    pub fn new(workspace_root: PathBuf) -> Self {
+    pub fn new(workspace_root: &Path) -> Self {
         Self {
-            workspace_root,
+            workspace_root: workspace_root.to_path_buf(),
             cache: StandardsCache::new(),
         }
     }

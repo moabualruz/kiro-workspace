@@ -73,7 +73,7 @@ impl StandardsCliHandler {
         }
 
         // Validate standard exists
-        let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
+        let valid_standards = ["naming-conventions", "formatting", "documentation"];
         if !valid_standards.contains(&standard_id) {
             return Err(anyhow!("Standard '{}' not found", standard_id));
         }
@@ -95,7 +95,7 @@ impl StandardsCliHandler {
         }
 
         // Validate standard exists
-        let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
+        let valid_standards = ["naming-conventions", "formatting", "documentation"];
         if !valid_standards.contains(&standard_id) {
             return Err(anyhow!("Standard '{}' not found", standard_id));
         }
@@ -185,7 +185,7 @@ impl StandardsCliHandler {
             println!("Validating standard: {}", s);
 
             // Check if standard exists
-            let valid_standards = vec!["naming-conventions", "formatting", "documentation"];
+            let valid_standards = ["naming-conventions", "formatting", "documentation"];
             if !valid_standards.contains(&s.as_str()) {
                 return Err(anyhow!("Standard '{}' not found", s));
             }

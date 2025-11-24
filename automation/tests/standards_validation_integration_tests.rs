@@ -374,7 +374,7 @@ fn test_violation_report_categorization_by_severity() {
     let report = result.unwrap();
 
     // Violations should be categorized by severity
-    for (_severity, count) in &report.violations_by_severity {
+    for count in report.violations_by_severity.values() {
         assert!(*count >= 0);
     }
 }

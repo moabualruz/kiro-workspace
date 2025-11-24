@@ -115,7 +115,7 @@ fn integration_complete_workflow_pattern_to_application() {
         .apply_improvement(&proposal.id, &resource_with_ext, valid_changes)
         .unwrap();
 
-    assert!(result.success, "Improvement application should succeed");
+    assert!(result.is_successful, "Improvement application should succeed");
 
     // Update status to Applied
     status_manager
@@ -269,7 +269,7 @@ fn integration_storage_component_interaction() {
             .apply_improvement(proposal_id, &resource_with_ext, changes)
             .unwrap();
 
-        assert!(result.success, "Improvement should be applied successfully");
+        assert!(result.is_successful, "Improvement should be applied successfully");
 
         // Verify application
         let verified = applicator
@@ -568,7 +568,7 @@ fn integration_validation_failure_handling() {
         .unwrap();
 
     // Should fail validation
-    assert!(!result.success, "Invalid changes should not be applied");
+    assert!(!result.is_successful, "Invalid changes should not be applied");
     assert!(result.error.is_some(), "Should have error message");
 
     // Status should remain Approved (not changed to Failed)
@@ -659,7 +659,7 @@ fn integration_multiple_proposals_different_outcomes() {
                 let result = applicator
                     .apply_improvement(prop_id, &resource_with_ext, changes)
                     .unwrap();
-                assert!(result.success);
+                assert!(result.is_successful);
 
                 status_manager
                     .transition_status(prop_id, ProposalStatus::Applied)
@@ -694,7 +694,7 @@ fn integration_multiple_proposals_different_outcomes() {
                 let result = applicator
                     .apply_improvement(prop_id, &resource_with_ext, invalid_changes)
                     .unwrap();
-                assert!(!result.success, "Invalid Rust code should fail validation");
+                assert!(!result.is_successful, "Invalid Rust code should fail validation");
 
                 status_manager
                     .transition_status(prop_id, ProposalStatus::Failed)

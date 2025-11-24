@@ -118,20 +118,24 @@ impl MetricsStorage for JsonFileStorage {
 
     fn load_history(&self, limit: usize) -> Result<Vec<BuildMetrics>> {
         let files = self.list_metric_files()?;
-        let mut metrics_list = Vec::new();
 
-        for file in files.iter().take(limit) {
-            match self.load_from_file(file) {
-                Ok(metrics) => metrics_list.push(metrics),
-                Err(e) => {
-                    eprintln!(
-                        "Warning: Failed to load metrics from {}: {}",
-                        file.display(),
-                        e
-                    );
+        let metrics_list = files
+            .iter()
+            .take(limit)
+            .filter_map(|file| {
+                match self.load_from_file(file) {
+                    Ok(metrics) => Some(metrics),
+                    Err(e) => {
+                        eprintln!(
+                            "Warning: Failed to load metrics from {}: {}",
+                            file.display(),
+                            e
+                        );
+                        None
+                    }
                 }
-            }
-        }
+            })
+            .collect::<Vec<_>>();
 
         Ok(metrics_list)
     }

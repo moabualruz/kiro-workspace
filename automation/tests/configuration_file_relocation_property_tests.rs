@@ -58,7 +58,7 @@ fn test_no_configuration_files_in_src_root() {
     let src_dir = PathBuf::from("src");
     
     // List of configuration files that should NOT be in src/
-    let disallowed_configs = vec![
+    let disallowed_configs = [
         "clippy.toml",
         "rust-toolchain.toml",
         "insta.yaml",
@@ -97,7 +97,7 @@ fn test_no_configuration_files_in_project_root() {
     let root_dir = PathBuf::from(".");
     
     // List of configuration files that should NOT be in root
-    let disallowed_configs = vec![
+    let disallowed_configs = [
         "clippy.toml",
         "rust-toolchain.toml",
         "insta.yaml",

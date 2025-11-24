@@ -276,15 +276,15 @@ impl InteractiveWorkflowOrchestrator {
             let step_duration = step_start.elapsed().unwrap_or(Duration::ZERO);
 
             // Record the step result
-            let step_result = match result {
-                Ok(output) => {
+            let step_result = result
+                .map(|output| {
                     StepResult::new(step.name.clone(), StepStatus::Success, step_duration)
                         .with_details(output)
-                }
-                Err(error) => {
+                })
+                .map_err(|error| {
                     StepResult::new(step.name.clone(), StepStatus::Failure(error), step_duration)
-                }
-            };
+                })
+                .unwrap_or_else(|err| err);
 
             self.summary_engine.record_step_result(step_result)?;
 

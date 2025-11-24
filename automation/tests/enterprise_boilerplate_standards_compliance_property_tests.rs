@@ -212,7 +212,7 @@ mod tests {
         }
 
         fn report_violations(&self, violations: &[Violation]) -> HashMap<String, Vec<String>> {
-            let mut report = HashMap::new();
+            let mut report: HashMap<String, Vec<String>> = HashMap::new();
 
             for violation in violations {
                 let severity_key = match violation.severity {
@@ -223,7 +223,7 @@ mod tests {
 
                 report
                     .entry(severity_key.to_string())
-                    .or_insert_with(Vec::new)
+                    .or_default()
                     .push(format!(
                         "{}: {} ({})",
                         violation.rule_id, violation.description, violation.remediation

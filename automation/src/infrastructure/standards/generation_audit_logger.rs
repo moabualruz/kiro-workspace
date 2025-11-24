@@ -266,8 +266,10 @@ impl GenerationAttempt {
     pub fn complete(&mut self) {
         self.end_time = Some(Utc::now().to_rfc3339());
         if let Ok(start) = chrono::DateTime::parse_from_rfc3339(&self.start_time) {
-            if let Ok(end) = chrono::DateTime::parse_from_rfc3339(self.end_time.as_ref().unwrap()) {
-                self.duration_ms = Some((end.timestamp_millis() - start.timestamp_millis()) as u64);
+            if let Some(end_time) = &self.end_time {
+                if let Ok(end) = chrono::DateTime::parse_from_rfc3339(end_time) {
+                    self.duration_ms = Some((end.timestamp_millis() - start.timestamp_millis()) as u64);
+                }
             }
         }
     }

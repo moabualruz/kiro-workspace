@@ -269,7 +269,7 @@ impl ArchitecturalPatternEnforcer {
             for dep in &layer.allowed_dependencies {
                 doc.push_str(&format!("- {}\n", dep));
             }
-            doc.push_str("\n");
+            doc.push('\n');
         }
 
         // Dependency Constraints
@@ -281,14 +281,14 @@ impl ArchitecturalPatternEnforcer {
                 allowed_text, constraint.from_layer, constraint.to_layer, constraint.reason
             ));
         }
-        doc.push_str("\n");
+        doc.push('\n');
 
         // Best Practices
         doc.push_str("## Best Practices\n\n");
         for practice in &pattern.best_practices {
             doc.push_str(&format!("- {}\n", practice));
         }
-        doc.push_str("\n");
+        doc.push('\n');
 
         // Anti-patterns
         doc.push_str("## Anti-patterns to Avoid\n\n");

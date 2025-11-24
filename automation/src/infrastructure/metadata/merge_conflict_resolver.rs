@@ -93,7 +93,7 @@ pub struct ThreeWayMergeResult {
     pub resolutions: HashMap<String, MergeResolutionStrategy>,
 
     /// Whether merge was successful
-    pub success: bool,
+    pub is_successful: bool,
 }
 
 /// Merge conflict resolver
@@ -146,7 +146,7 @@ impl MergeConflictResolver {
             merged: VersionedMetadata::new(merged_content),
             conflicts,
             resolutions,
-            success,
+            is_successful: success,
         })
     }
 
@@ -281,7 +281,7 @@ impl MergeConflictResolver {
         result
             .conflicts
             .retain(|c| !resolved_conflicts.iter().any(|rc| rc.path == c.path));
-        result.success = result.conflicts.is_empty();
+        result.is_successful = result.conflicts.is_empty();
 
         Ok(())
     }

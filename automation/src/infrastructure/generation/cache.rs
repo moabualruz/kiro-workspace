@@ -268,7 +268,8 @@ impl TemplateCache {
         cache
             .iter()
             .min_by_key(|(_, entry)| (entry.hit_count, entry.timestamp))
-            .map(|(key, _)| key.clone())
+            .map(|(key, _)| key)
+            .cloned()
     }
 }
 

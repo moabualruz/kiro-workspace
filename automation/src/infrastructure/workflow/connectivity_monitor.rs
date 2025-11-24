@@ -232,7 +232,8 @@ impl ConnectivityMonitor {
     pub fn get_status(&self) -> ConnectivityStatus {
         self.status
             .lock()
-            .map(|status| status.clone())
+            .ok()
+            .and_then(|status| Some(status.clone()))
             .unwrap_or_default()
     }
 
@@ -240,7 +241,8 @@ impl ConnectivityMonitor {
     pub fn check_connectivity(&self) -> ConnectivityStatus {
         let mut status = self.status
             .lock()
-            .map(|s| s.clone())
+            .ok()
+            .and_then(|s| Some(s.clone()))
             .unwrap_or_default();
 
         // Check network connectivity

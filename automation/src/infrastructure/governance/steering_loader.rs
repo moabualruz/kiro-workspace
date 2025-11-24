@@ -28,9 +28,9 @@ pub struct SteeringRuleLoader {
 
 impl SteeringRuleLoader {
     /// Create a new steering rule loader
-    pub fn new(workspace_path: PathBuf) -> Self {
+    pub fn new(workspace_path: &Path) -> Self {
         Self {
-            workspace_path,
+            workspace_path: workspace_path.to_path_buf(),
             cache: Arc::new(RwLock::new(HashMap::new())),
             file_mtimes: Arc::new(RwLock::new(HashMap::new())),
         }
@@ -112,7 +112,7 @@ impl SteeringRuleLoader {
         if let Ok(entries) = std::fs::read_dir(dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                if path.extension().map(|e| e == "md").unwrap_or(false) {
+                if path.extension().is_some_and(|e| e == "md") {
                     if let Ok(rule) = self.load_rule_from_file(&path).await {
                         rules.push(rule);
                     }
@@ -360,19 +360,18 @@ impl SteeringRuleLoader {
             InclusionStrategy::Language(lang) => Ok(context
                 .language
                 .as_ref()
-                .map(|l| l == lang)
-                .unwrap_or(false)),
+                .is_some_and(|l| l == lang)),
 
             InclusionStrategy::Framework(fw) => {
-                Ok(context.framework.as_ref().map(|f| f == fw).unwrap_or(false))
+                Ok(context.framework.as_ref().is_some_and(|f| f == fw))
             }
 
             InclusionStrategy::Phase(phase) => {
-                Ok(context.phase.as_ref().map(|p| p == phase).unwrap_or(false))
+                Ok(context.phase.as_ref().is_some_and(|p| p == phase))
             }
 
             InclusionStrategy::Operation(op) => {
-                Ok(context.operation.as_ref().map(|o| o == op).unwrap_or(false))
+                Ok(context.operation.as_ref().is_some_and(|o| o == op))
             }
 
             InclusionStrategy::Manual => Ok(false), // Manual rules only included when explicitly referenced

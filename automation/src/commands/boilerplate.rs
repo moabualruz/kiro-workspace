@@ -186,15 +186,11 @@ pub async fn generate(
         // Enable all features by default in non-interactive mode
         selected_boilerplate
             .included_features
-            .iter()
-            .map(|f| f.clone())
-            .collect()
+            .to_vec()
     } else {
         let feature_options: Vec<String> = selected_boilerplate
             .included_features
-            .iter()
-            .map(|f| f.clone())
-            .collect();
+            .to_vec();
 
         let selections = MultiSelect::new()
             .with_prompt("Select features to enable")
@@ -203,7 +199,8 @@ pub async fn generate(
 
         selections
             .iter()
-            .map(|&idx| feature_options[idx].clone())
+            .map(|&idx| &feature_options[idx])
+            .cloned()
             .collect()
     };
 

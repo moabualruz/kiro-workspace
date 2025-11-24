@@ -253,7 +253,8 @@ impl RuleRegistry {
             return Err(GovernanceError::RuleValidationFailed(
                 errors
                     .iter()
-                    .map(|e| e.message.clone())
+                    .map(|e| &e.message)
+                    .cloned()
                     .collect::<Vec<_>>()
                     .join(", "),
             ));

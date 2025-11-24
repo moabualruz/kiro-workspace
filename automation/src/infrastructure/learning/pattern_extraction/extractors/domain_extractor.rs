@@ -231,7 +231,7 @@ impl DefaultDomainPatternExtractor {
             return None;
         }
 
-        let entity_refs: Vec<String> = entities.iter().map(|e| e.name.clone()).collect();
+        let entity_refs: Vec<String> = entities.iter().map(|e| &e.name).cloned().collect();
 
         Some(DomainPattern {
             pattern_name: "Entity Relationship".to_string(),
@@ -249,7 +249,8 @@ impl DefaultDomainPatternExtractor {
         let value_objects: Vec<String> = entities
             .iter()
             .filter(|e| e.entity_type == EntityType::ValueObject)
-            .map(|e| e.name.clone())
+            .map(|e| &e.name)
+            .cloned()
             .collect();
 
         if value_objects.is_empty() {
@@ -273,7 +274,8 @@ impl DefaultDomainPatternExtractor {
         let aggregate_roots: Vec<String> = entities
             .iter()
             .filter(|e| e.entity_type == EntityType::AggregateRoot)
-            .map(|e| e.name.clone())
+            .map(|e| &e.name)
+            .cloned()
             .collect();
 
         if aggregate_roots.is_empty() {
@@ -413,7 +415,7 @@ impl DomainPatternExtractor for DefaultDomainPatternExtractor {
 
     fn identify_entities(&self, code: &str) -> Result<Vec<String>> {
         let entities = self.identify_entity_definitions(code);
-        Ok(entities.iter().map(|e| e.name.clone()).collect())
+        Ok(entities.iter().map(|e| &e.name).cloned().collect())
     }
 
     fn detect_relationships(&self, _entities: &[String]) -> Vec<EntityRelationship> {

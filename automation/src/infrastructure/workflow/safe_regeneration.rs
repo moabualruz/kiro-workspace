@@ -147,7 +147,7 @@ impl SafeRegenerationEngine {
         // Step 8: Create audit trail entry
         // (In real implementation, this would create an audit entry)
 
-        result.success = true;
+        result.is_successful = true;
         Ok(result)
     }
 

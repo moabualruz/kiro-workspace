@@ -12,7 +12,7 @@ use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
 use std::ops::AddAssign;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 use super::recovery::{OperationType, Transaction, TransactionStatus};
 
@@ -117,9 +117,9 @@ pub struct TransactionLogManager {
 
 impl TransactionLogManager {
     /// Create a new transaction log manager
-    pub fn new(base_path: PathBuf) -> WorkflowResult<Self> {
+    pub fn new(base_path: &Path) -> WorkflowResult<Self> {
         // Create base directory if it doesn't exist
-        fs::create_dir_all(&base_path).map_err(|e| {
+        fs::create_dir_all(base_path).map_err(|e| {
             WorkflowError::PersistenceError(format!(
                 "Failed to create transaction log directory: {}",
                 e
@@ -127,7 +127,7 @@ impl TransactionLogManager {
         })?;
 
         let mut manager = TransactionLogManager {
-            base_path,
+            base_path: base_path.to_path_buf(),
             index: TransactionLogIndex::new(),
         };
 
@@ -357,33 +357,34 @@ impl TransactionLogManager {
 
     /// Get statistics about the transaction log
     pub fn get_statistics(&self) -> TransactionLogStatistics {
-        let mut stats = TransactionLogStatistics::new();
+        self.index.entries.iter().fold(
+            TransactionLogStatistics::new(),
+            |mut stats, entry| {
+                stats.total_transactions += 1;
 
-        for entry in self.index.entries.iter() {
-            stats.total_transactions += 1;
+                match entry.status {
+                    TransactionStatus::Pending => stats.pending_transactions += 1,
+                    TransactionStatus::Committed => stats.committed_transactions += 1,
+                    TransactionStatus::RolledBack => stats.rolled_back_transactions += 1,
+                }
 
-            match entry.status {
-                TransactionStatus::Pending => stats.pending_transactions += 1,
-                TransactionStatus::Committed => stats.committed_transactions += 1,
-                TransactionStatus::RolledBack => stats.rolled_back_transactions += 1,
-            }
+                match entry.operation_type {
+                    OperationType::Generation => stats.generation_operations += 1,
+                    OperationType::Validation => stats.validation_operations += 1,
+                    OperationType::MetadataUpdate => stats.metadata_update_operations += 1,
+                    OperationType::FileOperation => stats.file_operations += 1,
+                }
 
-            match entry.operation_type {
-                OperationType::Generation => stats.generation_operations += 1,
-                OperationType::Validation => stats.validation_operations += 1,
-                OperationType::MetadataUpdate => stats.metadata_update_operations += 1,
-                OperationType::FileOperation => stats.file_operations += 1,
-            }
+                // Track projects
+                stats
+                    .projects
+                    .entry(entry.project.clone())
+                    .or_insert(0)
+                    .add_assign(1);
 
-            // Track projects
-            stats
-                .projects
-                .entry(entry.project.clone())
-                .or_insert(0)
-                .add_assign(1);
-        }
-
-        stats
+                stats
+            },
+        )
     }
 }
 

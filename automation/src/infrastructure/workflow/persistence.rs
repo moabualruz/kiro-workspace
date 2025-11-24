@@ -188,7 +188,7 @@ impl WorkflowPersistence for InMemoryPersistence {
             .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
         events
             .entry(event.workflow_id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(event.clone());
         Ok(())
     }
@@ -243,14 +243,17 @@ impl WorkflowPersistence for InMemoryPersistence {
         let mut workflow_snapshots: Vec<_> = snapshots
             .iter()
             .filter(|(_, s)| s.workflow_id == *workflow_id)
-            .map(|(id, s)| (id.clone(), s.created_at))
+            .map(|(id, s)| ((*id).clone(), s.created_at))
             .collect();
 
         workflow_snapshots.sort_by(|a, b| b.1.cmp(&a.1));
 
-        for (id, _) in workflow_snapshots.iter().skip(keep_count) {
-            snapshots.remove(id);
-        }
+        workflow_snapshots
+            .iter()
+            .skip(keep_count)
+            .for_each(|(id, _)| {
+                snapshots.remove(id);
+            });
 
         Ok(())
     }

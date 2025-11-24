@@ -294,7 +294,7 @@ fn test_error_handling_application_validation_failure_syntax() {
 
     assert!(result.is_ok(), "Should return Ok with failure status");
     let app_result = result.unwrap();
-    assert!(!app_result.success, "Application should fail");
+    assert!(!app_result.is_successful, "Application should fail");
     assert!(app_result.error.is_some(), "Should have error message");
     assert!(
         app_result
@@ -316,7 +316,7 @@ fn test_error_handling_application_validation_failure_schema() {
 
     assert!(result.is_ok(), "Should return Ok with failure status");
     let app_result = result.unwrap();
-    assert!(!app_result.success, "Application should fail");
+    assert!(!app_result.is_successful, "Application should fail");
     assert!(app_result.error.is_some(), "Should have error message");
     assert!(
         app_result
@@ -449,7 +449,7 @@ fn test_error_recovery_validation_failure_skips_improvement() {
     // Should return Ok with failure status
     assert!(result.is_ok(), "Should return Ok");
     let app_result = result.unwrap();
-    assert!(!app_result.success, "Application should fail validation");
+    assert!(!app_result.is_successful, "Application should fail validation");
 
     // Log the validation failure
     logger

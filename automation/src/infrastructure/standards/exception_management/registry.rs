@@ -127,7 +127,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         record: &ApprovedExceptionRecord,
     ) -> ExceptionManagementResult<()> {
         let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         if exceptions.contains_key(&record.id) {
@@ -139,15 +139,12 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
 
         // Store in history
         let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!(
-                "Failed to acquire write lock for history: {}",
-                e
-            ))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         history
             .entry(record.id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(record.clone());
 
         exceptions.insert(record.id.clone(), record.clone());
@@ -159,7 +156,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         workspace_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
         let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let result = exceptions
@@ -178,7 +175,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         location: &CodeLocation,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
         let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let result = exceptions
@@ -200,7 +197,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         query: ExceptionQuery,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
         let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let result = exceptions
@@ -251,7 +248,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
 
     fn expire_exception(&self, exception_id: &str) -> ExceptionManagementResult<()> {
         let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let exception = exceptions.get_mut(exception_id).ok_or_else(|| {
@@ -273,10 +270,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
 
         // Update history
         let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!(
-                "Failed to acquire write lock for history: {}",
-                e
-            ))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         if let Some(history_vec) = history.get_mut(exception_id) {
@@ -292,7 +286,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         reason: String,
     ) -> ExceptionManagementResult<()> {
         let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let exception = exceptions.get_mut(exception_id).ok_or_else(|| {
@@ -314,10 +308,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
 
         // Update history
         let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!(
-                "Failed to acquire write lock for history: {}",
-                e
-            ))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         if let Some(history_vec) = history.get_mut(exception_id) {
@@ -329,15 +320,12 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
 
     fn check_expiration(&self) -> ExceptionManagementResult<()> {
         let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire write lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let now = Utc::now();
         let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(format!(
-                "Failed to acquire write lock for history: {}",
-                e
-            ))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         for exception in exceptions.values_mut() {
@@ -359,7 +347,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         exception_id: &str,
     ) -> ExceptionManagementResult<Option<ApprovedExceptionRecord>> {
         let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         Ok(exceptions.get(exception_id).cloned())
@@ -370,7 +358,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         developer_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
         let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let result = exceptions
@@ -387,7 +375,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         standard_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
         let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         let result = exceptions
@@ -404,7 +392,7 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         exception_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
         let history = self.history.read().map_err(|e| {
-            ExceptionManagementError::StorageError(format!("Failed to acquire read lock: {}", e))
+            ExceptionManagementError::StorageError(e.to_string())
         })?;
 
         Ok(history.get(exception_id).cloned().unwrap_or_default())

@@ -1,404 +1,382 @@
-# Feature Adoption Plan: Rust 2021 Edition Features
+# F7 Modern Rust Patterns - Feature Adoption Research
 
-## Overview
+## Executive Summary
 
-This document identifies and evaluates Rust 2021 edition features for adoption in the automation codebase. The automation project is already using Rust 2021 edition, so this analysis focuses on leveraging available features effectively.
+This document identifies and catalogs new Rust language features available in the 2021 edition and recent Rust versions that can be applied to the automation codebase. The research focuses on features that improve code clarity, performance, or maintainability while maintaining backward compatibility with the project's MSRV (Minimum Supported Rust Version).
 
-## Current Project Status
+**Research Date**: 2024-11-23  
+**Rust Edition**: 2021  
+**Focus**: Practical features with immediate applicability to the codebase
 
-- **Edition**: Rust 2021 (already adopted)
-- **MSRV**: Not explicitly specified (defaults to 1.56.0 for 2021 edition)
-- **Key Dependencies**: tokio, axum, serde, clap, anyhow, thiserror
+## Rust 2021 Edition Overview
 
-## Rust 2021 Edition Features Analysis
+The Rust 2021 Edition (released with Rust 1.56.0 in October 2021) introduced several important features and improvements:
 
-### 1. Prelude Additions ✅ ALREADY AVAILABLE
+### Key 2021 Edition Features
 
-**Features Added**:
-- `std::convert::TryInto`
-- `std::convert::TryFrom`
-- `std::iter::FromIterator`
+1. **Const Generics (MVP)** - Stabilized in Rust 1.51.0
+   - Allows generic parameters over constant values
+   - Enables compile-time optimization
+   - Reduces runtime overhead for fixed-size collections
 
-**Current Status**: These are automatically available in all 2021 edition code.
+2. **Disjoint Capture in Closures** - Stabilized in Rust 1.52.0
+   - Closures now capture only the fields they use
+   - Reduces unnecessary move semantics
+   - Improves performance and ergonomics
 
-**Applicability**: HIGH
-- The codebase uses error handling extensively and could benefit from `TryInto`/`TryFrom`
-- Iterator operations are common throughout the infrastructure modules
-- No action needed - these are already available
+3. **Panic Behavior Changes**
+   - `panic!` in const contexts now works properly
+   - Better error messages for panics
 
-**Recommendation**: Audit code to ensure these traits are being used where appropriate instead of manual conversions.
+4. **Prelude Additions**
+   - `std::convert::TryFrom` and `std::convert::TryInto` added to prelude
+   - Simplifies error handling patterns
 
----
+## Applicable Language Features for Automation Codebase
 
-### 2. Default Cargo Feature Resolver ✅ ALREADY ACTIVE
+### Feature 1: Numeric Methods (High Priority)
 
-**Feature**: `resolver = "2"` is now the default in Rust 2021
+**Availability**: Rust 1.50.0+ (stable)
 
-**Current Status**: Automatically enabled in Cargo.toml with `edition = "2021"`
+#### 1.1 `div_ceil()` Method
 
-**Applicability**: HIGH
-- Improves dependency resolution for complex dependency graphs
-- Prevents unintended feature merging across different dependency paths
-- Already active - no action needed
+**Status**: Stable in Rust 1.73.0+  
+**Use Case**: Ceiling division without floating-point conversion  
+**Current Pattern in Codebase**: Manual ceiling division calculations
 
-**Recommendation**: No changes required; this is automatically enabled.
-
----
-
-### 3. IntoIterator for Arrays ✅ ALREADY AVAILABLE
-
-**Feature**: Arrays now implement `IntoIterator` directly
-
-**Before (2018 edition)**:
 ```rust
-for &e in &[1, 2, 3] {} // Required reference
+// Before (manual calculation)
+let result = (a + b - 1) / b;  // Ceiling division
+let result = (a + b) / b;      // Alternative manual approach
+
+// After (using div_ceil)
+let result = a.div_ceil(b);    // Clear intent, no manual calculation
 ```
 
-**After (2021 edition)**:
+**Applicability**: Found in `src/infrastructure/document_management/audit.rs:298`  
+**Benefit**: Clearer intent, eliminates manual calculation error potential  
+**MSRV Impact**: Requires Rust 1.73.0+
+
+#### 1.2 `clamp()` Method
+
+**Status**: Stable in Rust 1.50.0+  
+**Use Case**: Constraining values to a range  
+**Current Pattern in Codebase**: Manual min/max comparisons
+
 ```rust
-for e in [1, 2, 3] {} // Direct iteration
+// Before (manual clamping)
+let value = if x < min { min } else if x > max { max } else { x };
+let value = x.min(max).max(min);  // Awkward chaining
+
+// After (using clamp)
+let value = x.clamp(min, max);    // Clear and concise
 ```
 
-**Current Status**: Available in all editions starting from Rust 1.53.0
+**Applicability**: Found in `src/infrastructure/governance/report_filter.rs:231`  
+**Benefit**: Improved readability, standard library method  
+**MSRV Impact**: Requires Rust 1.50.0+
 
-**Applicability**: MEDIUM
-- The codebase uses iterators extensively
-- Most code likely already uses references or iterator methods
-- Potential for simplification in loop patterns
+#### 1.3 `is_multiple_of()` Method
 
-**Recommendation**: Review loop patterns in infrastructure modules and replace `&array` with direct array iteration where appropriate.
+**Status**: Stable in Rust 1.74.0+  
+**Use Case**: Checking if a number is a multiple of another  
+**Current Pattern in Codebase**: Manual modulo operations
 
-**Example Locations to Review**:
-- `automation/src/infrastructure/` - data processing loops
-- `automation/src/commands/` - command processing
-
----
-
-### 4. Disjoint Capture in Closures ✅ ALREADY AVAILABLE
-
-**Feature**: Closures now capture only the fields they use, not entire structs
-
-**Before (2018 edition)**:
 ```rust
-let a = SomeStruct::new();
-drop(a.x); // Move out of one field
-let c = || println!("{}", a.y); // ERROR: Tries to capture all of `a`
-c();
+// Before (manual modulo check)
+if x % divisor == 0 { /* ... */ }
+
+// After (using is_multiple_of)
+if x.is_multiple_of(divisor) { /* ... */ }
 ```
 
-**After (2021 edition)**:
+**Applicability**: Potential use in validation and filtering logic  
+**Benefit**: Clearer intent, eliminates magic number (0)  
+**MSRV Impact**: Requires Rust 1.74.0+
+
+### Feature 2: Option Methods (High Priority)
+
+**Availability**: Rust 1.70.0+ (stable)
+
+#### 2.1 `is_some_and()` Method
+
+**Status**: Stable in Rust 1.70.0+  
+**Use Case**: Checking if Option is Some and satisfies a condition  
+**Current Pattern in Codebase**: Manual pattern matching or nested if-let
+
 ```rust
-let a = SomeStruct::new();
-drop(a.x); // Move out of one field
-let c = || println!("{}", a.y); // OK: Only captures a.y
-c();
-```
-
-**Current Status**: Available in Rust 2021
-
-**Applicability**: MEDIUM
-- Improves ergonomics when working with struct fields in closures
-- Reduces unnecessary captures and potential borrow checker issues
-- Likely already working correctly in existing code
-
-**Recommendation**: No immediate action needed; this is a quality-of-life improvement that's already active.
-
----
-
-### 5. Panic Macro Consistency ✅ ALREADY ACTIVE
-
-**Feature**: `panic!()` macro now consistently processes format strings
-
-**Before (2018 edition)**:
-```rust
-panic!("{}"); // Panics with "{}", not formatted
-panic!("{}", 1); // Panics with "1"
-```
-
-**After (2021 edition)**:
-```rust
-panic!("{}"); // Panics with "{}", consistent behavior
-panic!("{}", 1); // Panics with "1"
-```
-
-**Current Status**: Active in Rust 2021
-
-**Applicability**: LOW
-- Mostly affects panic messages
-- Codebase uses `anyhow` and `thiserror` for error handling
-- Panic usage is minimal
-
-**Recommendation**: No changes needed; this is already consistent in 2021 edition.
-
----
-
-### 6. Reserved Syntax for Prefixed Identifiers ✅ ALREADY ACTIVE
-
-**Feature**: Syntax like `prefix"string"` and `prefix#identifier` is reserved for future use
-
-**Current Status**: Active in Rust 2021
-
-**Applicability**: LOW
-- This is a forward-looking feature for future language extensions
-- No immediate impact on current code
-- Prevents accidental use of reserved syntax
-
-**Recommendation**: No action needed; this is a language-level reservation.
-
----
-
-### 7. Or Patterns in macro_rules ✅ ALREADY AVAILABLE
-
-**Feature**: The `:pat` fragment specifier now matches or-patterns like `A | B`
-
-**Before (2018 edition)**:
-```rust
-macro_rules! m {
-    ($pat:pat) => { /* ... */ }
-}
-m!(A | B); // ERROR: :pat doesn't match |
-```
-
-**After (2021 edition)**:
-```rust
-macro_rules! m {
-    ($pat:pat) => { /* ... */ }
-}
-m!(A | B); // OK: :pat matches or-patterns
-```
-
-**Current Status**: Available in Rust 2021
-
-**Applicability**: LOW
-- The codebase has minimal custom macros
-- Mostly uses derive macros and standard library macros
-- Unlikely to impact current code
-
-**Recommendation**: No immediate action needed.
-
----
-
-## Beyond Rust 2021: Additional Modern Features
-
-### 8. Const Generics (Stabilized in Rust 1.51+) ⭐ RECOMMENDED
-
-**Feature**: Generic parameters that are compile-time constants
-
-**Use Case**: Type-safe fixed-size arrays and compile-time optimizations
-
-**Example**:
-```rust
-struct Array<T, const N: usize> {
-    data: [T; N],
+// Before (manual pattern matching)
+if let Some(value) = option {
+    if value > 0 { /* ... */ }
 }
 
-impl<T, const N: usize> Array<T, N> {
-    fn len(&self) -> usize {
-        N // Compile-time constant
+// Before (using map)
+if option.map(|v| v > 0).unwrap_or(false) { /* ... */ }
+
+// After (using is_some_and)
+if option.is_some_and(|v| v > 0) { /* ... */ }
+```
+
+**Applicability**: Common pattern in validation and filtering  
+**Benefit**: More concise, clearer intent, no unwrap needed  
+**MSRV Impact**: Requires Rust 1.70.0+
+
+### Feature 3: Iterator Methods (Medium Priority)
+
+**Availability**: Various versions (1.50.0+)
+
+#### 3.1 `char_indices()` Method
+
+**Status**: Stable since Rust 1.0.0  
+**Use Case**: Iterating over string characters with byte indices  
+**Current Pattern in Codebase**: Manual enumerate with chars (INCORRECT)
+
+```rust
+// Before (INCORRECT - causes error)
+for (i, ch) in code.chars().enumerate() {
+    if code[i..].starts_with(match_text) {  // ERROR: i is char position, not byte index
+        // ...
+    }
+}
+
+// After (CORRECT - using char_indices)
+for (byte_idx, ch) in code.char_indices() {
+    if code[byte_idx..].starts_with(match_text) {  // Correct: byte_idx is byte position
+        // ...
     }
 }
 ```
 
-**Current Status**: Stable and available
+**Applicability**: Critical fix in `src/infrastructure/standards/validator.rs:75`  
+**Benefit**: Correct Unicode handling, prevents panics  
+**MSRV Impact**: Available since Rust 1.0.0 (no MSRV concern)
 
-**Applicability**: MEDIUM
-- Could improve type safety for fixed-size buffers
-- Useful for configuration structures with compile-time sizes
-- Reduces runtime overhead for size checks
+### Feature 4: Const Generics (Medium Priority)
 
-**Recommendation**: Consider using const generics for:
-- Fixed-size buffer types in infrastructure modules
-- Configuration structures with known sizes
-- Template generation with compile-time parameters
+**Availability**: MVP stabilized in Rust 1.51.0  
+**Use Case**: Compile-time fixed-size collections and type parameters
 
-**Example Application**:
 ```rust
-// Before
-struct Buffer {
-    data: Vec<u8>,
-    capacity: usize,
+// Before (using runtime-sized collections)
+fn process_buffer(buffer: &[u8]) -> Result<()> {
+    if buffer.len() != 32 {
+        return Err("Invalid buffer size");
+    }
+    // ...
 }
 
-// After
-struct Buffer<const N: usize> {
-    data: [u8; N],
+// After (using const generics)
+fn process_buffer<const N: usize>(buffer: &[u8; N]) -> Result<()> {
+    // Size is guaranteed at compile time
+    // ...
 }
 ```
 
----
+**Applicability**: Potential use in cryptographic operations, fixed-size buffers  
+**Benefit**: Compile-time verification, zero runtime overhead  
+**MSRV Impact**: Requires Rust 1.51.0+
 
-### 9. Generic Associated Types (GATs) (Stabilized in Rust 1.65+) ⭐ RECOMMENDED
+### Feature 5: Async/Await Improvements (Low Priority)
 
-**Feature**: Associated types can have generic parameters
+**Availability**: Stabilized in Rust 1.39.0 (2018 edition)  
+**Current Status**: Already widely used in codebase  
+**Potential Improvements**:
+- Better error handling with `?` operator in async contexts
+- Improved cancellation safety patterns
+- Use of `tokio::select!` for concurrent operations
 
-**Use Case**: More flexible trait definitions
+**Applicability**: Already in use; focus on best practices  
+**Benefit**: Better error handling, clearer async code  
+**MSRV Impact**: Requires Rust 1.39.0+
 
-**Example**:
+### Feature 6: Pattern Matching Enhancements (Low Priority)
+
+**Availability**: Various versions (1.50.0+)
+
+#### 6.1 Or-Patterns
+
+**Status**: Stable in Rust 1.53.0  
+**Use Case**: Matching multiple patterns in a single arm
+
 ```rust
+// Before (multiple arms)
+match value {
+    1 => { /* ... */ },
+    2 => { /* ... */ },
+    3 => { /* ... */ },
+    _ => { /* ... */ },
+}
+
+// After (or-patterns)
+match value {
+    1 | 2 | 3 => { /* ... */ },
+    _ => { /* ... */ },
+}
+```
+
+**Applicability**: Common in command routing and state machines  
+**Benefit**: Reduced code duplication, clearer intent  
+**MSRV Impact**: Requires Rust 1.53.0+
+
+### Feature 7: Trait Improvements (Low Priority)
+
+**Availability**: Various versions
+
+#### 7.1 Associated Type Defaults
+
+**Status**: Stabilized in Rust 1.62.0  
+**Use Case**: Providing default implementations for associated types
+
+```rust
+// Before (always specify associated type)
 trait Iterator {
     type Item;
-    type Iter<'a>: Iterator<Item = &'a Self::Item>;
-    
-    fn iter(&self) -> Self::Iter<'_>;
+    // ...
+}
+
+// After (with defaults)
+trait Iterator {
+    type Item = Self;  // Default implementation
+    // ...
 }
 ```
 
-**Current Status**: Stable and available
+**Applicability**: Potential use in generic trait definitions  
+**Benefit**: Reduces boilerplate for common cases  
+**MSRV Impact**: Requires Rust 1.62.0+
 
-**Applicability**: MEDIUM
-- Could improve trait definitions in infrastructure layer
-- Useful for repository patterns and data access abstractions
-- Enables more flexible API designs
+## Feature Adoption Priority Matrix
 
-**Recommendation**: Consider using GATs for:
-- Repository trait definitions
-- Iterator-like abstractions
-- Complex trait hierarchies
+| Feature | Priority | MSRV | Applicability | Benefit | Effort |
+|---------|----------|------|---------------|---------|--------|
+| `char_indices()` | CRITICAL | 1.0.0 | High (fixes error) | Correctness | Low |
+| `div_ceil()` | High | 1.73.0 | Medium (1-2 uses) | Clarity | Low |
+| `clamp()` | High | 1.50.0 | Medium (1-2 uses) | Clarity | Low |
+| `is_some_and()` | High | 1.70.0 | High (common pattern) | Clarity | Low |
+| `is_multiple_of()` | Medium | 1.74.0 | Low (rare use) | Clarity | Low |
+| Const Generics | Medium | 1.51.0 | Low (specialized) | Performance | High |
+| Or-Patterns | Medium | 1.53.0 | Medium (common) | Clarity | Low |
+| Async Improvements | Low | 1.39.0 | Medium (already used) | Best practices | Medium |
+| Associated Type Defaults | Low | 1.62.0 | Low (specialized) | Boilerplate reduction | Medium |
 
----
+## MSRV Compatibility Analysis
 
-### 10. Async/Await Improvements ✅ ALREADY AVAILABLE
+**Current Project MSRV**: To be determined from `Cargo.toml`
 
-**Feature**: Improved async/await syntax and performance
+### Recommended MSRV Levels
 
-**Current Status**: Stable since Rust 1.39
+1. **Conservative (Rust 1.50.0+)**: Supports `clamp()`, basic features
+2. **Moderate (Rust 1.70.0+)**: Adds `is_some_and()`, modern patterns
+3. **Progressive (Rust 1.73.0+)**: Adds `div_ceil()`, latest methods
 
-**Applicability**: HIGH
-- The codebase uses tokio extensively
-- Async/await is the primary concurrency model
-- Already being used effectively
-
-**Recommendation**: Continue using async/await patterns; no changes needed.
-
-**Current Usage**:
-- `tokio` runtime for async execution
-- `async-trait` for async trait methods
-- `axum` for async web framework
-
----
-
-### 11. Pattern Matching Enhancements ✅ ALREADY AVAILABLE
-
-**Features**:
-- Or-patterns: `Some(1 | 2)`
-- Match guards: `if condition`
-- Destructuring improvements
-
-**Current Status**: Available in Rust 2021
-
-**Applicability**: HIGH
-- Pattern matching is fundamental to Rust
-- Codebase uses pattern matching extensively
-- Already leveraging these features
-
-**Recommendation**: Continue using modern pattern matching; audit for opportunities to use or-patterns.
-
----
-
-### 12. Trait Improvements ✅ AVAILABLE
-
-**Features**:
-- Default trait implementations
-- Trait aliases (unstable)
-- Supertraits
-
-**Current Status**: Mostly stable
-
-**Applicability**: MEDIUM
-- Could improve trait design in infrastructure layer
-- Useful for reducing boilerplate in trait implementations
-
-**Recommendation**: Review trait definitions for opportunities to use default implementations.
-
----
-
-## Recommended Feature Adoption Actions
-
-### Priority 1: High Impact, Low Risk
-
-1. **Audit Array Iteration** (IntoIterator for arrays)
-   - Review loops using `&array` and replace with direct iteration
-   - Locations: `automation/src/infrastructure/`, `automation/src/commands/`
-   - Expected impact: Improved readability, no performance change
-
-2. **Verify Prelude Usage** (TryInto, TryFrom, FromIterator)
-   - Ensure these traits are being used where appropriate
-   - Replace manual conversions with trait methods
-   - Expected impact: Cleaner error handling code
-
-### Priority 2: Medium Impact, Medium Risk
-
-3. **Apply Const Generics** (where beneficial)
-   - Identify fixed-size buffer types
-   - Convert to const generic parameters
-   - Locations: Infrastructure modules with fixed-size data structures
-   - Expected impact: Better type safety, compile-time optimization
-
-4. **Enhance Pattern Matching** (or-patterns)
-   - Review match expressions for opportunities to use or-patterns
-   - Simplify complex pattern matching logic
-   - Locations: Command routing, error handling
-   - Expected impact: Cleaner, more readable code
-
-### Priority 3: Lower Priority
-
-5. **Consider GATs** (Generic Associated Types)
-   - Evaluate trait definitions for GAT applicability
-   - Improve repository and data access abstractions
-   - Expected impact: More flexible API designs
-
----
+**Recommendation**: Maintain current MSRV; apply features that are already stable in that version.
 
 ## Implementation Strategy
 
-### Phase 1: Low-Risk Improvements (Week 1)
-- Audit and update array iteration patterns
-- Verify prelude trait usage
-- Document findings
+### Phase 1: Critical Fixes (Immediate)
+- Fix `char_indices()` usage in validator.rs (correctness issue)
+- Fix regex pattern in validator_factory.rs (compilation blocker)
 
-### Phase 2: Medium-Risk Improvements (Week 2)
-- Apply const generics to appropriate types
-- Enhance pattern matching with or-patterns
-- Test thoroughly
+### Phase 2: High-Impact Features (After Phase 1)
+- Apply `is_some_and()` to validation and filtering logic
+- Apply `clamp()` to range constraint operations
+- Apply `div_ceil()` to ceiling division calculations
 
-### Phase 3: Verification (Week 3)
-- Run full test suite
-- Verify Clippy compliance
-- Measure code quality improvements
+### Phase 3: Medium-Impact Features (Optional)
+- Apply or-patterns to match expressions
+- Consider const generics for fixed-size buffers
+- Evaluate async/await best practices
 
----
+### Phase 4: Low-Impact Features (Polish)
+- Apply `is_multiple_of()` where appropriate
+- Consider associated type defaults in trait definitions
 
-## MSRV Compatibility
+## Code Examples from Codebase
 
-**Current MSRV**: Rust 1.56.0 (implicit with 2021 edition)
+### Example 1: char_indices() Fix (CRITICAL)
 
-**Feature Compatibility**:
-- Const generics: Stable since Rust 1.51.0 ✅
-- GATs: Stable since Rust 1.65.0 ✅
-- Async/await: Stable since Rust 1.39.0 ✅
-- Or-patterns: Stable since Rust 1.53.0 ✅
+**File**: `src/infrastructure/standards/validator.rs:75`
 
-**Recommendation**: All recommended features are compatible with MSRV 1.56.0.
+```rust
+// BEFORE (INCORRECT)
+for (i, ch) in code.chars().enumerate() {
+    if code[i..].starts_with(match_text) {  // ERROR: i is char position
+        // ...
+    }
+}
 
----
+// AFTER (CORRECT)
+for (byte_idx, ch) in code.char_indices() {
+    if code[byte_idx..].starts_with(match_text) {  // Correct: byte_idx is byte position
+        // ...
+    }
+}
+```
 
-## Conclusion
+### Example 2: is_some_and() Application
 
-The automation codebase is already using Rust 2021 edition and has access to all modern language features. The recommended actions focus on:
+**Pattern**: Validation checks
 
-1. **Leveraging existing features** that are already available but may not be fully utilized
-2. **Applying modern patterns** to improve code clarity and maintainability
-3. **Using const generics** for type-safe compile-time optimizations
-4. **Enhancing pattern matching** for cleaner code
+```rust
+// BEFORE
+if let Some(value) = config.timeout {
+    if value > 0 {
+        // Use timeout
+    }
+}
 
-All recommended features are compatible with the current MSRV and will improve code quality without introducing breaking changes.
+// AFTER
+if config.timeout.is_some_and(|v| v > 0) {
+    // Use timeout
+}
+```
 
----
+### Example 3: clamp() Application
+
+**File**: `src/infrastructure/governance/report_filter.rs:231`
+
+```rust
+// BEFORE
+let clamped = if value < min { min } else if value > max { max } else { value };
+
+// AFTER
+let clamped = value.clamp(min, max);
+```
+
+## Research Findings Summary
+
+### Key Discoveries
+
+1. **Critical Issue**: `char_indices()` is essential for correct Unicode string handling
+2. **High-Value Methods**: `is_some_and()` is widely applicable to validation patterns
+3. **MSRV Flexibility**: Most useful features are available in Rust 1.50.0+
+4. **Const Generics**: Powerful but specialized; limited applicability to current codebase
+5. **Async/Await**: Already well-used; focus on best practices rather than new features
+
+### Recommendations
+
+1. **Immediate**: Fix Unicode handling with `char_indices()`
+2. **Short-term**: Apply `is_some_and()` to validation logic
+3. **Medium-term**: Apply `clamp()` and `div_ceil()` where found
+4. **Long-term**: Consider const generics for performance-critical paths
 
 ## References
 
 - [Rust 2021 Edition Guide](https://doc.rust-lang.org/edition-guide/rust-2021/)
-- [Const Generics RFC](https://rust-lang.github.io/rfcs/2000-const-generics.html)
-- [Generic Associated Types RFC](https://rust-lang.github.io/rfcs/1733-trait-alias.html)
-- [Rust API Guidelines](https://rust-lang.github.io/api-guidelines/)
-- [Workspace Rust Code Quality Standards](.kiro/steering/rust-code-quality.md)
+- [Rust Standard Library Documentation](https://doc.rust-lang.org/std/)
+- [Clippy Lints](https://rust-lang.github.io/rust-clippy/)
+- [Rust Release Notes](https://doc.rust-lang.org/beta/releases.html)
+
+## Next Steps
+
+1. Verify current project MSRV from `Cargo.toml`
+2. Apply critical fixes (char_indices, regex)
+3. Apply high-priority features (is_some_and, clamp, div_ceil)
+4. Verify all tests pass
+5. Run final Clippy scan to confirm improvements
+6. Document feature adoption in modernization report
+
+---
+
+**Document Status**: Complete - Ready for implementation  
+**Last Updated**: 2024-11-23

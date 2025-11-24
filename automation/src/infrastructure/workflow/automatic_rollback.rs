@@ -201,7 +201,7 @@ impl AutomaticRollbackExecutor {
 
         // 5. Create rollback result
         let result = RollbackResult {
-            success: verified,
+            is_successful: verified,
             transaction_id: transaction.id.clone(),
             files_restored: transaction.changes.len(),
             timestamp: Utc::now(),

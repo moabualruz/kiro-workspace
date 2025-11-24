@@ -438,7 +438,7 @@ impl GraphQLGenerator {
         context.insert("entity_name_plural", config.entity_name_plural.clone());
 
         if let Ok(fields) = entity.fields() {
-            let field_names: Vec<String> = fields.iter().map(|f| f.name.clone()).collect();
+            let field_names: Vec<String> = fields.iter().map(|f| &f.name).cloned().collect();
             context.insert("fields", field_names.join(", "));
         }
 
@@ -456,7 +456,7 @@ impl GraphQLGenerator {
         context.insert("entity_name_plural", config.entity_name_plural.clone());
 
         if let Ok(fields) = entity.fields() {
-            let field_names: Vec<String> = fields.iter().map(|f| f.name.clone()).collect();
+            let field_names: Vec<String> = fields.iter().map(|f| &f.name).cloned().collect();
             context.insert("fields", field_names.join(", "));
         }
 

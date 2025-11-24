@@ -192,7 +192,8 @@ impl ProjectArchivalManager {
         metadata
             .iter()
             .filter(|(_, meta)| meta.is_past_sunset())
-            .map(|(id, _)| id.clone())
+            .map(|(id, _)| id)
+            .cloned()
             .collect()
     }
 

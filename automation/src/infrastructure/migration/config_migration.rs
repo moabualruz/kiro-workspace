@@ -58,7 +58,7 @@ pub struct MigrationMetadata {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MigrationResult {
     /// Whether migration was successful
-    pub success: bool,
+    pub is_successful: bool,
     /// Migration status message
     pub message: String,
     /// Source configuration path
@@ -77,7 +77,7 @@ impl MigrationResult {
     /// Create a successful migration result
     pub fn success(message: impl Into<String>) -> Self {
         Self {
-            success: true,
+            is_successful: true,
             message: message.into(),
             source_config: None,
             new_config: None,
@@ -90,7 +90,7 @@ impl MigrationResult {
     /// Create a failed migration result
     pub fn failure(message: impl Into<String>) -> Self {
         Self {
-            success: false,
+            is_successful: false,
             message: message.into(),
             source_config: None,
             new_config: None,
@@ -138,7 +138,7 @@ impl ConfigMigrator {
     }
 
     /// Backup legacy configuration
-    pub async fn backup_config(source: &PathBuf) -> Result<PathBuf> {
+    pub async fn backup_config(source: &Path) -> Result<PathBuf> {
         let timestamp = Utc::now().format("%Y%m%d_%H%M%S");
         let backup_name = format!("config.backup.{}.json", timestamp);
 
@@ -154,7 +154,7 @@ impl ConfigMigrator {
     }
 
     /// Convert legacy configuration to new format
-    pub async fn convert_config(source: &PathBuf) -> Result<NewConfig> {
+    pub async fn convert_config(source: &Path) -> Result<NewConfig> {
         let content = tokio::fs::read_to_string(source).await?;
 
         // Try to parse as JSON first
@@ -199,7 +199,7 @@ impl ConfigMigrator {
     }
 
     /// Write new configuration
-    pub async fn write_config(config: &NewConfig, target: &PathBuf) -> Result<()> {
+    pub async fn write_config(config: &NewConfig, target: &Path) -> Result<()> {
         // Create parent directories if needed
         if let Some(parent) = target.parent() {
             tokio::fs::create_dir_all(parent).await?;
@@ -214,7 +214,7 @@ impl ConfigMigrator {
     /// Create migration report
     pub fn create_migration_report(source: &Path, backup: &Path, target: &Path) -> MigrationResult {
         MigrationResult {
-            success: true,
+            is_successful: true,
             message: "Configuration migration completed successfully".to_string(),
             source_config: Some(source.to_path_buf()),
             new_config: Some(target.to_path_buf()),

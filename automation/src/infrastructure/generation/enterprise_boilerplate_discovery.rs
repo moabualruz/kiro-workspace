@@ -62,14 +62,14 @@ impl BoilerplateCache {
         // Add to tech stack index
         self.by_tech_stack
             .entry(tech_stack_key)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(id.clone());
 
         // Add to feature category index
         for feature in &metadata.enterprise_features {
             self.by_feature_category
                 .entry(feature.category)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(id.clone());
         }
 
@@ -77,7 +77,7 @@ impl BoilerplateCache {
         for tag in &metadata.tags {
             self.by_tag
                 .entry(tag.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(id.clone());
         }
     }
@@ -176,7 +176,7 @@ impl EnterpriseBoilerplateDiscovery {
 
             metadata
                 .validate()
-                .map_err(|e| GenerationError::boilerplate(e))?;
+                .map_err(GenerationError::boilerplate)?;
             return Ok(metadata);
         }
 
@@ -193,7 +193,7 @@ impl EnterpriseBoilerplateDiscovery {
 
             metadata
                 .validate()
-                .map_err(|e| GenerationError::boilerplate(e))?;
+                .map_err(GenerationError::boilerplate)?;
             return Ok(metadata);
         }
 

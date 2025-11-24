@@ -29,7 +29,7 @@ This document defines the generic standards and best practices that apply across
 - **Zero Warnings**: Aim for zero compiler and linter warnings in production code
 - **CI/CD Enforcement**: All quality checks must pass in CI/CD pipelines before merging
 
-**Reference**: [.kiro/steering/code-quality-standards.md](.kiro/steering/code-quality-standards.md)
+**Reference**: [.kiro/steering/quality-standards.md](.kiro/steering/quality-standards.md)
 
 ### Code Review Requirements
 
@@ -85,7 +85,7 @@ This document defines the generic standards and best practices that apply across
 #### Git Commits
 - **Standard**: Imperative mood, lowercase, no period
 
-**Reference**: [.kiro/steering/naming-conventions.md](.kiro/steering/naming-conventions.md)
+**Reference**: [.kiro/steering/quality-standards.md](.kiro/steering/quality-standards.md)
 
 ---
 
@@ -125,7 +125,7 @@ This document defines the generic standards and best practices that apply across
 - Configure tests to run minimum 100 iterations
 - Tag each property test with requirement references
 
-**Reference**: [.kiro/steering/testing-strategies.md](.kiro/steering/testing-strategies.md)
+**Reference**: [.kiro/steering/quality-standards.md](.kiro/steering/quality-standards.md)
 
 ---
 
@@ -227,7 +227,7 @@ Every project must have a `README.md` with:
 - **Offline-First**: For mobile and unreliable networks
 - **Modular Monolith**: For starting projects
 
-**Reference**: [.kiro/steering/architecture-patterns.md](.kiro/steering/architecture-patterns.md)
+**Reference**: [.kiro/steering/architecture-standards.md](.kiro/steering/architecture-standards.md)
 
 ### Layered Architecture
 
@@ -278,7 +278,7 @@ Every project must have a `README.md` with:
 3. **Migrate**: Provide migration guides and tools
 4. **Sunset**: Remove after sufficient notice period
 
-**Reference**: [.kiro/steering/api-design-standards.md](.kiro/steering/api-design-standards.md)
+**Reference**: [.kiro/steering/architecture-standards.md](.kiro/steering/architecture-standards.md)
 
 ---
 
@@ -418,7 +418,7 @@ project-name/
 5. **Implementation**: Execute tasks
 6. **Testing**: Verify correctness properties
 
-**Reference**: [.kiro/steering/specification-driven-development.md](.kiro/steering/specification-driven-development.md)
+**Reference**: [.kiro/steering/specification-process.md](.kiro/steering/specification-process.md)
 
 ---
 
@@ -444,13 +444,11 @@ Use this checklist when starting a new project:
 
 ## Related Documentation
 
-- **Workspace Rules**: [.kiro/steering/workspace-rules.md](.kiro/steering/workspace-rules.md)
-- **Code Quality Standards**: [.kiro/steering/code-quality-standards.md](.kiro/steering/code-quality-standards.md)
-- **Testing Strategies**: [.kiro/steering/testing-strategies.md](.kiro/steering/testing-strategies.md)
+- **Workspace Governance**: [.kiro/steering/workspace-governance.md](.kiro/steering/workspace-governance.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](.kiro/steering/quality-standards.md)
 - **Security Compliance**: [.kiro/steering/security-compliance.md](.kiro/steering/security-compliance.md)
-- **Architecture Patterns**: [.kiro/steering/architecture-patterns.md](.kiro/steering/architecture-patterns.md)
-- **API Design Standards**: [.kiro/steering/api-design-standards.md](.kiro/steering/api-design-standards.md)
-- **Specification-Driven Development**: [.kiro/steering/specification-driven-development.md](.kiro/steering/specification-driven-development.md)
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](.kiro/steering/architecture-standards.md)
+- **Specification Process**: [.kiro/steering/specification-process.md](.kiro/steering/specification-process.md)
 
 ---
 
