@@ -1,290 +1,189 @@
-# Language Steering Guide
+---
+inclusion: always
+---
 
-**Purpose**: Language-specific patterns, conventions, and best practices for all workspace projects.
+# Language Steering
 
-**Applies To**: All TypeScript, Python, Rust, Kotlin, Java, Go, and PHP projects in the workspace.
+**Purpose**: Language-specific patterns, conventions, and best practices for all workspace projects. For comprehensive details, see [Language Style Guides](../../style-guides/).
 
 ---
 
-## Quick Reference by Language
+## Core Principles
 
-| Language | Variables | Functions | Classes | Constants | Files | Packages |
-|----------|-----------|-----------|---------|-----------|-------|----------|
-| **TypeScript** | `camelCase` | `camelCase` | `PascalCase` | `SCREAMING_SNAKE_CASE` | `kebab-case` | `kebab-case` |
-| **Python** | `snake_case` | `snake_case` | `PascalCase` | `SCREAMING_SNAKE_CASE` | `snake_case` | `lowercase` |
-| **Rust** | `snake_case` | `snake_case` | `PascalCase` | `SCREAMING_SNAKE_CASE` | `snake_case` | `snake_case` |
-| **Kotlin** | `camelCase` | `camelCase` | `PascalCase` | `SCREAMING_SNAKE_CASE` | `PascalCase` | `lowercase` |
-| **Java** | `camelCase` | `camelCase` | `PascalCase` | `SCREAMING_SNAKE_CASE` | `PascalCase` | `lowercase` |
-| **Go** | `camelCase` | `PascalCase*` | `PascalCase` | `PascalCase` | `snake_case` | `lowercase` |
-| **PHP** | `$camelCase` | `snake_case` | `PascalCase` | `SCREAMING_SNAKE_CASE` | `PascalCase` | `PascalCase` |
-
-*Go uses `PascalCase` for exported (public) functions and `camelCase` for unexported (private) functions.
+1. **Language-First Conventions**: Follow language-specific naming and style conventions before applying workspace preferences. Language idioms take precedence over workspace preferences.
+2. **Consistent Patterns**: Use language-native patterns and idioms; avoid forcing patterns from other languages into contexts where they don't belong.
+3. **Type Safety**: Leverage each language's type system for validation and correctness. Avoid `any` types and unsafe patterns.
+4. **Error Handling**: Use language-native error handling mechanisms with explicit error propagation. Never silently swallow errors.
+5. **Testing**: Write tests using language-native frameworks and patterns. Follow the testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%).
 
 ---
 
-## TypeScript
+## Language Quick Reference
 
-**Reference**: [style-guides/typescript.md](../../style-guides/typescript.md)
-
-### Key Patterns
-
-- **Type Safety**: Strict mode configuration with `noImplicitAny`, `strictNullChecks`, `strictFunctionTypes`
-- **Error Handling**: Custom error classes extending `Error`, discriminated unions for results
-- **Async/Await**: Promise handling with async/await, concurrent operations with `Promise.all`
-- **Frameworks**: NestJS (enterprise), Express (lightweight), Fastify (high performance)
-- **Testing**: Jest for unit tests, integration tests with test modules
-
-### Anti-Patterns to Avoid
-
-- ❌ Using `any` type
-- ❌ Ignoring errors silently
-- ❌ Mutable global state
+| Language | Naming Conventions | Key Patterns | Style Guide |
+|----------|-------------------|--------------|-------------|
+| **TypeScript** | `camelCase` vars/functions, `PascalCase` classes/types | Type safety, async/await, discriminated unions | [style-guides/typescript.md](../../style-guides/typescript.md) |
+| **Python** | `snake_case` vars/functions, `PascalCase` classes | Type hints, async/await, custom exceptions | [style-guides/python.md](../../style-guides/python.md) |
+| **Rust** | `snake_case` vars/functions, `PascalCase` types/traits | Ownership, Result types, trait-based design | [style-guides/rust.md](../../style-guides/rust.md) |
+| **Kotlin** | `camelCase` vars/functions, `PascalCase` classes | Null safety, coroutines, data classes | [style-guides/kotlin.md](../../style-guides/kotlin.md) |
+| **Java** | `camelCase` vars/functions, `PascalCase` classes | Generics, streams, dependency injection | [style-guides/java.md](../../style-guides/java.md) |
+| **Go** | `camelCase` unexported, `PascalCase` exported | Explicit error handling, interfaces, concurrency | [style-guides/go.md](../../style-guides/go.md) |
+| **PHP** | `$camelCase` vars, `snake_case` functions, `PascalCase` classes | Type declarations, dependency injection, traits | [style-guides/php.md](../../style-guides/php.md) |
+| **Dart** | `camelCase` vars/functions, `PascalCase` classes | Null safety, async/await, mixins | [style-guides/dart.md](../../style-guides/dart.md) |
 
 ---
 
-## Python
+## Error Handling by Language
 
-**Reference**: [style-guides/python.md](../../style-guides/python.md)
-
-### Key Patterns
-
-- **Type Hints**: Always use type hints (PEP 8), complex types with `typing` module
-- **Error Handling**: Custom exception classes, specific exception handling
-- **Async/Await**: asyncio for async functions, `asyncio.gather` for concurrent operations
-- **Frameworks**: FastAPI (modern APIs), Django (full-featured), Flask (lightweight)
-- **Testing**: pytest for unit tests, async testing with `@pytest.mark.asyncio`
-
-### Anti-Patterns to Avoid
-
-- ❌ Mutable default arguments
-- ❌ Bare except clauses
-- ❌ Global state
+| Language | Pattern | Example |
+|----------|---------|---------|
+| **TypeScript** | Throw `Error` or custom error classes; use try/catch | `throw new ValidationError("Invalid input")` |
+| **Python** | Raise custom exceptions; use try/except | `raise ValueError("Invalid input")` |
+| **Rust** | Return `Result<T, E>`; use `?` operator for propagation | `fn validate() -> Result<(), Error> { ... }` |
+| **Kotlin** | Throw exceptions or use sealed classes for typed errors | `throw IllegalArgumentException("Invalid input")` |
+| **Java** | Throw checked/unchecked exceptions; use try/catch/finally | `throw new IllegalArgumentException("Invalid input")` |
+| **Go** | Return error as last value; check explicitly | `if err != nil { return err }` |
+| **PHP** | Throw exceptions; use try/catch | `throw new InvalidArgumentException("Invalid input")` |
 
 ---
 
-## Rust
+## Language-Specific Implementation Guidance
 
-**Reference**: [style-guides/rust.md](../../style-guides/rust.md) | [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) | [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
+### Rust
 
-### Key Patterns
+- Always use `Result<T, E>` for fallible operations; never use `unwrap()` in library code
+- Leverage the type system for compile-time correctness
+- Use trait-based design for abstraction and polymorphism
+- See [rust-code-quality.md](./rust-code-quality.md) and [rust-module-organization.md](./rust-module-organization.md) for detailed guidance
 
-- **Type System**: Use types for validation, enums for state, Result for error handling
-- **Ownership**: Prefer borrowing over cloning, use mutable borrowing when needed
-- **Error Handling**: Custom error types with `thiserror`, error propagation with `?`
-- **Async/Await**: Tokio for async runtime, channels for communication
-- **Frameworks**: Axum (modern async), Actix (actor-based), Rocket (ergonomic)
-- **Module Organization**: Re-export public types, use prelude pattern
+### TypeScript
 
-### Anti-Patterns to Avoid
+- Enable strict mode in `tsconfig.json`; never use `any` types
+- Use discriminated unions for type-safe error handling
+- Prefer `const` over `let`; avoid `var`
+- Use async/await over promise chains
 
-- ❌ Excessive cloning
-- ❌ Unwrap in production code
-- ❌ Ignoring errors
-- ❌ Unnecessary allocations
+### Python
 
----
+- Use type hints on all function signatures
+- Leverage dataclasses or Pydantic for data validation
+- Use custom exception classes for domain-specific errors
+- Follow PEP 8 naming conventions strictly
 
-## Kotlin
+### Go
 
-**Reference**: [style-guides/kotlin.md](../../style-guides/kotlin.md) | [style-guides/kotlin-gradle.md](../../style-guides/kotlin-gradle.md)
+- Always check errors explicitly; never ignore error returns
+- Use interfaces for abstraction; keep them small (1-3 methods)
+- Leverage goroutines for concurrency; use channels for communication
+- Avoid global state; prefer dependency injection
 
-### Key Patterns
+### Java/Kotlin
 
-- **Null Safety**: Non-nullable by default, explicit nullable types, safe calls and Elvis operator
-- **Extension Functions**: Add functions to existing types
-- **Coroutines**: Async/await with coroutines, concurrent operations with `coroutineScope`
-- **Data Classes**: Immutable with auto-generated methods, `copy()` for updates
-- **Sealed Classes**: Type-safe results and state management
-- **Frameworks**: Spring Boot (enterprise), Ktor (lightweight async)
+- Use generics for type safety; avoid raw types
+- Leverage streams API for functional operations
+- Use dependency injection frameworks (Spring, Dagger)
+- Kotlin: prefer data classes, sealed classes, and extension functions
 
-### Anti-Patterns to Avoid
+### PHP
 
-- ❌ Using `!!` operator
-- ❌ Mutable global state
-- ❌ Ignoring exceptions
-
----
-
-## Java
-
-**Reference**: [style-guides/java.md](../../style-guides/java.md)
-
-### Key Patterns
-
-- **Type Safety**: Generics, records (Java 16+), bounded generics
-- **Exception Handling**: Custom exception classes, explicit error handling
-- **Dependency Injection**: Spring Framework with constructor injection
-- **Streams**: Stream API for functional programming, collectors for aggregation
-- **Frameworks**: Spring Boot (enterprise), Quarkus (cloud-native), Micronaut (lightweight)
-- **Testing**: JUnit 5 with descriptive test names, integration tests with Spring
-
-### Anti-Patterns to Avoid
-
-- ❌ Null pointer exceptions (use Optional)
-- ❌ Mutable global state
-- ❌ Catching generic Exception
+- Use type declarations on all function parameters and return types
+- Leverage PSR standards for consistency
+- Use dependency injection containers
+- Avoid global state and superglobals
 
 ---
 
-## Go
+## Decision Guide for AI Assistants
 
-**Reference**: [style-guides/go.md](../../style-guides/go.md)
+### When Choosing a Language
 
-### Key Patterns
+- **Rust**: Core tools, performance-critical code, CLI applications, systems programming
+- **TypeScript**: Web frontends, Node.js backends, full-stack applications
+- **Python**: Data processing, scripting, rapid prototyping, machine learning
+- **Go**: Microservices, concurrent systems, cloud-native applications
+- **Java/Kotlin**: Enterprise applications, Android development, large-scale systems
+- **PHP**: Web applications, content management systems
+- **Dart**: Flutter mobile applications, cross-platform UI
 
-- **Error Handling**: Explicit error handling with `if err != nil`, custom error types
-- **Interfaces**: Small, focused interfaces, interface composition
-- **Concurrency**: Goroutines for concurrent execution, channels for communication
-- **Dependency Injection**: Functional options pattern for flexible configuration
-- **Frameworks**: Gin (recommended), Echo (lightweight), Fiber (Express-like)
-- **Testing**: Table-driven tests for comprehensive coverage
+### When to Apply Workspace vs Language Conventions
 
-### Anti-Patterns to Avoid
+**Always apply language conventions for**:
 
-- ❌ Ignoring errors with `_`
-- ❌ Naked returns
-- ❌ Defer in loops
+- Naming (camelCase, snake_case, PascalCase)
+- Error handling patterns
+- Async/concurrency patterns
+- Module/package organization
+- Testing frameworks and patterns
 
----
+**Apply workspace conventions for**:
 
-## PHP
+- File naming (when language doesn't specify)
+- Directory structure (when language doesn't specify)
+- Documentation format (markdown, doc comments)
+- Commit message format
+- CI/CD pipeline structure
 
-**Reference**: [style-guides/php.md](../../style-guides/php.md)
+**When in conflict**: Language conventions always win.
 
-### Key Patterns
+### Common Pitfalls to Avoid
 
-- **Type Declarations**: Type hints (PHP 7.0+), strict types, nullable types (PHP 7.1+)
-- **Error Handling**: Custom exception classes, explicit error handling
-- **Dependency Injection**: Constructor injection, service containers
-- **Traits**: Code reuse with traits, repository pattern
-- **Frameworks**: Laravel (full-featured), Symfony (enterprise), Slim (lightweight)
-- **Testing**: PHPUnit for unit tests, integration tests with Laravel
-
-### Anti-Patterns to Avoid
-
-- ❌ Global variables
-- ❌ Silent failures with `@`
-- ❌ Type juggling issues (use strict comparison `===`)
-
----
-
-## Common Patterns Across All Languages
-
-### Error Handling
-
-All languages should:
-- ✅ Use custom exception/error types
-- ✅ Handle errors explicitly
-- ✅ Provide context in error messages
-- ✅ Log errors appropriately
-
-### Type Safety
-
-All languages should:
-- ✅ Use strict type checking where available
-- ✅ Avoid generic types (any, dynamic, etc.)
-- ✅ Validate input at boundaries
-- ✅ Use type systems for domain modeling
-
-### Async/Await
-
-All languages should:
-- ✅ Use language-native async mechanisms
-- ✅ Handle concurrent operations properly
-- ✅ Implement proper error handling in async code
-- ✅ Avoid blocking operations in async contexts
-
-### Testing
-
-All languages should:
-- ✅ Write unit tests for business logic
-- ✅ Write integration tests for component interactions
-- ✅ Use appropriate testing frameworks
-- ✅ Aim for 80%+ code coverage
-
-### Dependency Injection
-
-All languages should:
-- ✅ Use constructor injection
-- ✅ Depend on abstractions (interfaces/traits)
-- ✅ Avoid global state
-- ✅ Make dependencies explicit
+- ❌ Using `any` types in TypeScript; use proper typing instead
+- ❌ Silently catching exceptions; always handle or propagate errors
+- ❌ Mixing error handling patterns (e.g., exceptions + return codes)
+- ❌ Ignoring language-specific idioms (e.g., using loops instead of streams in Java)
+- ❌ Forcing naming conventions from one language into another
+- ❌ Writing tests in wrong framework for the language
+- ❌ Ignoring null/nil safety features (use Optional, Option, nullable types)
 
 ---
 
-## Framework Selection by Use Case
+## AI Assistant Decision Tree
 
-### Backend APIs
+### Step 1: Identify the Language
 
-| Use Case | Recommended | Alternative | Reason |
-|----------|-------------|-------------|--------|
-| Enterprise | Kotlin Spring Boot | Java Spring Boot | Mature ecosystem, production-ready |
-| High Performance | Rust Axum | Go Gin | Maximum performance, type safety |
-| Rapid Development | Python FastAPI | TypeScript NestJS | Fast development, auto-docs |
-| Microservices | Go Gin | Rust Actix | Fast startup, low memory |
+When working with code, first identify the target language. If not specified, check:
 
-### Frontend
+1. File extension (`.ts`, `.py`, `.rs`, etc.)
+2. Project configuration (package.json, Cargo.toml, pyproject.toml, etc.)
+3. Existing codebase patterns
+4. User request context
 
-| Use Case | Recommended | Alternative | Reason |
-|----------|-------------|-------------|--------|
-| Full-Stack Web | SvelteKit | Next.js | Modern, fast, SSR support |
-| React | TypeScript | JavaScript | Type safety, better IDE support |
+### Step 2: Apply Language-Specific Conventions
 
-### CLI Applications
+Once language is identified:
 
-| Use Case | Recommended | Alternative | Reason |
-|----------|-------------|-------------|--------|
-| High Performance | Rust | Go | Maximum performance, type safety |
-| Rapid Development | Python | TypeScript | Fast development, easy scripting |
+1. **Check the language's style guide** in `style-guides/` directory
+2. **Apply naming conventions** from the quick reference table below
+3. **Use language-native patterns** for error handling, async, testing
+4. **Never override** language conventions with workspace preferences
 
----
+### Step 3: When Language Doesn't Specify
 
-## Related Documentation
+For aspects not covered by language conventions:
 
-### Workspace Steering
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
-- **Rust Module Organization**: [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
-- **Rust CLI Patterns**: [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
+1. Check workspace conventions in `.kiro/steering/`
+2. Apply workspace standards for file naming, directory structure, documentation
+3. Document any custom decisions in code comments
 
-### Style Guides
-- **TypeScript**: [style-guides/typescript.md](../../style-guides/typescript.md)
-- **Python**: [style-guides/python.md](../../style-guides/python.md)
-- **Rust**: [style-guides/rust.md](../../style-guides/rust.md)
-- **Go**: [style-guides/go.md](../../style-guides/go.md)
-- **Kotlin**: [style-guides/kotlin.md](../../style-guides/kotlin.md)
-- **Java**: [style-guides/java.md](../../style-guides/java.md)
-- **PHP**: [style-guides/php.md](../../style-guides/php.md)
-- **Dart**: [style-guides/dart.md](../../style-guides/dart.md)
-- **SvelteKit**: [style-guides/sveltekit.md](../../style-guides/sveltekit.md)
+### Step 4: Validate Against Quality Standards
 
-### Best Practices
-- **Project Structures**: [best-practices/project-structures/](../../best-practices/project-structures/)
-- **Code Quality**: [best-practices/code-quality/](../../best-practices/code-quality/)
-- **Testing**: [best-practices/testing/](../../best-practices/testing/)
-- **Architecture**: [best-practices/architecture/](../../best-practices/architecture/)
+Before finalizing code:
 
-### Knowledge Base
-- **Rust**: [knowledge-base/rust/](../../knowledge-base/rust/)
-- **TypeScript**: [knowledge-base/typescript/](../../knowledge-base/typescript/)
-- **Python**: [knowledge-base/python/](../../knowledge-base/python/)
-- **Kotlin**: [knowledge-base/kotlin/](../../knowledge-base/kotlin/)
-- **Java**: [knowledge-base/java/](../../knowledge-base/java/)
-- **Go**: [knowledge-base/go/](../../knowledge-base/go/)
-- **Dart**: [knowledge-base/dart/](../../knowledge-base/dart/)
+1. Check [quality-standards.md](./quality-standards.md) for code quality requirements
+2. Verify type safety and error handling
+3. Ensure tests follow language-native patterns
+4. Confirm documentation is complete
 
 ---
 
-## Summary
+## See Also
 
-This consolidated language steering guide provides:
+- **Style Guides**: [style-guides/](../../style-guides/) - Language-specific conventions and patterns
+- **Rust Guidance**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md), [.kiro/steering/rust-module-organization.md](./rust-module-organization.md), [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Code quality across all languages
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns and API design
+- **Testing Best Practices**: [best-practices/testing/](../../best-practices/testing/) - Language-agnostic testing strategies
 
-- **Quick reference table** for naming conventions across all languages
-- **Language-specific patterns** for each supported language
-- **Common patterns** that apply across all languages
-- **Framework selection guidance** for different use cases
-- **Links to detailed resources** for each language
+---
 
-For language-specific details, refer to the individual style guides and knowledge base resources linked above.
+**For detailed guidance, examples, implementation details, and best practices, see the [Language Style Guides](../../style-guides/).**

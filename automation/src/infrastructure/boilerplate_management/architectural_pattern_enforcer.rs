@@ -104,10 +104,8 @@ impl ArchitecturalPatternEnforcer {
 
         // Create required directories for each layer
         for layer in &pattern.layers {
-            if layer.required {
-                if !project.structure.directories.contains(&layer.path) {
-                    project.structure.directories.push(layer.path.clone());
-                }
+            if layer.required && !project.structure.directories.contains(&layer.path) {
+                project.structure.directories.push(layer.path.clone());
             }
         }
 

@@ -1,522 +1,301 @@
-# Rust Module Organization and Re-Export Patterns
+---
+inclusion: fileMatch
+fileMatchPattern: ['**/src/**/*.rs', '**/src/lib.rs', '**/src/main.rs']
+---
 
-## Overview
+# Rust Module Organization Steering
 
-This steering document establishes workspace-wide standards for organizing Rust modules and using re-exports to create clean, maintainable public APIs. These patterns ensure consistent module structure, simplified imports, and easier refactoring across all Rust projects.
+**Purpose**: Guidance for organizing Rust modules and using re-exports to create clean, maintainable public APIs. For comprehensive details, see [Module Organization Guide](../../knowledge-base/rust/module-organization.md).
 
-## Core Principle
+---
 
-**Every module's `mod.rs` should re-export all public types from its submodules, allowing simplified imports and creating a clear public API.**
+## Core Principles
 
-## Key Benefits
+1. **Re-Export Public Types**: Every module's `mod.rs` must re-export all public types from submodules. This creates a clean public API and decouples consumers from internal structure.
+2. **Simplified Imports**: Enable clean imports like `use crate::generation::Template` instead of `use crate::generation::templates::Template`. Consumers should never need to know internal file organization.
+3. **Centralized API**: Define all public exports in one place per module. This makes the public API explicit and discoverable.
+4. **Easier Refactoring**: Moving files doesn't break imports if re-exports are maintained. Internal reorganization is transparent to consumers.
+5. **Clear Public API**: Explicit about what's public vs internal. Anything not re-exported is internal; anything re-exported is part of the public contract.
 
-1. **Simplified Imports**: `use workspace_tools::generation::Template` instead of `use workspace_tools::infrastructure::generation::template::Template`
-2. **Centralized API**: All public exports defined in one place per module
-3. **Easier Refactoring**: Moving files doesn't break imports if re-exports are maintained
-4. **Clear Public API**: Explicit about what's public vs internal
-5. **Better IDE Support**: Cleaner autocomplete suggestions
-6. **Reduced Import Churn**: Changing internal structure doesn't affect consumers
+---
 
-## Module Organization Hierarchy
+## Implementation Standards
 
-### Standard Structure
+| Pattern | Structure | When to Use | Example |
+|---------|-----------|------------|---------|
+| **Leaf Module** | Single `.rs` file, no submodules | 1-2 related items, no submodules needed | `src/utils.rs` with `pub struct Config` and `pub fn parse()` |
+| **Parent Module** | Directory with `mod.rs` + submodules | 3+ related items or items with submodules | `src/generation/mod.rs` re-exports from `template.rs`, `engine.rs` |
+| **Nested Modules** | Multi-level hierarchy with re-exports at each level | Complex domains with clear sub-domains | `src/standards/validation/mod.rs` re-exports from `rules.rs`, `engine.rs` |
+| **Prelude Pattern** | `pub mod prelude { pub use super::*; }` | Modules with 5+ commonly-imported types | `src/generation/prelude.rs` for convenience imports |
+| **Error Types** | Always re-export at module level | Every module with fallible operations | `pub use error::{Error, Result};` in `mod.rs` |
 
-```
-crate/
-├── core/
-│   ├── mod.rs (re-exports)
-│   ├── entity.rs
-│   ├── error.rs
-│   └── service.rs
-├── infrastructure/
-│   ├── mod.rs (re-exports)
-│   ├── generation/
-│   │   ├── mod.rs (re-exports)
-│   │   ├── template.rs
-│   │   ├── renderer.rs
-│   │   └── error.rs
-│   ├── storage/
-│   │   ├── mod.rs (re-exports)
-│   │   ├── repository.rs
-│   │   └── error.rs
-│   └── ...
-├── lib.rs (root re-exports)
-└── main.rs (if binary)
-```
+---
 
-## Implementation Patterns
+## Decision Guide for AI Assistants
 
-### Pattern 1: Leaf Module (Single File)
+### When to Create a Module vs. Leaf File
 
-A leaf module is a single `.rs` file with no submodules.
+**Create a module** (directory with `mod.rs`) when:
 
+- You have 3+ related items that belong together
+- Items will have their own submodules
+- You want to control the public API with re-exports
+- The domain is complex enough to warrant organization
+
+**Use a leaf file** when:
+
+- You have 1-2 related items
+- No submodules are needed
+- Simple, self-contained functionality
+- Grouping with other items would be artificial
+
+**Example**:
 ```rust
-// src/core/entity.rs
-pub struct User {
-    pub id: String,
-    pub name: String,
-}
+// Leaf file: src/utils.rs
+pub struct Config { ... }
+pub fn parse_config() -> Result<Config> { ... }
 
-pub struct Project {
-    pub id: String,
-    pub name: String,
-}
-```
-
-### Pattern 2: Parent Module (Multiple Files)
-
-A parent module has multiple files and re-exports their public types.
-
-```rust
-// src/core/mod.rs
-pub mod entity;
-pub mod error;
-pub mod service;
-
-// Re-export commonly used types
-pub use entity::{User, Project};
-pub use error::{CoreError, CoreResult};
-pub use service::CoreService;
-
-// Prelude for convenience imports
-pub mod prelude {
-    pub use super::{User, Project, CoreError, CoreResult, CoreService};
-}
-```
-
-**Usage**:
-```rust
-// Instead of:
-use workspace_tools::core::entity::User;
-use workspace_tools::core::error::CoreError;
-
-// Use:
-use workspace_tools::core::{User, CoreError};
-
-// Or with prelude:
-use workspace_tools::core::prelude::*;
-```
-
-### Pattern 3: Nested Modules
-
-Nested modules follow the same pattern at each level.
-
-```rust
-// src/infrastructure/generation/mod.rs
-pub mod template;
-pub mod renderer;
-pub mod orchestrator;
-pub mod error;
-
-// Re-export key types
+// Module: src/generation/mod.rs
 pub use template::Template;
-pub use renderer::TemplateRenderer;
-pub use orchestrator::GenerationOrchestrator;
-pub use error::{GenerationError, GenerationResult};
-
-pub mod prelude {
-    pub use super::{Template, TemplateRenderer, GenerationOrchestrator, GenerationError, GenerationResult};
-}
+pub use engine::Engine;
+pub use error::{Error, Result};
 ```
 
+### When to Use the Prelude Pattern
+
+**Use prelude** when:
+
+- Module has 5+ commonly-imported types
+- Consumers will typically import multiple items
+- Convenience is more important than explicitness
+
+**Don't use prelude** when:
+
+- Module has <5 items
+- Items are rarely used together
+- Explicitness is more important (e.g., error types)
+
+**Implementation**:
 ```rust
-// src/infrastructure/mod.rs
-pub mod generation;
-pub mod storage;
-pub mod governance;
-pub mod standards;
-// ... other submodules
+// src/generation/prelude.rs
+pub use super::{Template, Engine, Generator};
 
-// Re-export key types from submodules
-pub use generation::{Template, TemplateRenderer, GenerationOrchestrator};
-pub use storage::StorageEngine;
-pub use governance::GovernanceEngine;
-pub use standards::StandardsValidator;
-
-pub mod prelude {
-    pub use super::{
-        Template, TemplateRenderer, GenerationOrchestrator,
-        StorageEngine, GovernanceEngine, StandardsValidator,
-    };
-}
+// Consumer code
+use crate::generation::prelude::*;
 ```
 
-### Pattern 4: Root Library Re-Exports
+### When to Re-Export vs. Keep Internal
 
-The root `lib.rs` re-exports the most commonly used types.
+**Always re-export** when:
 
-```rust
-// src/lib.rs
-pub mod core;
-pub mod infrastructure;
-pub mod cli;
-pub mod utils;
+- Type is part of the public API contract
+- Consumers need to construct or use the type
+- Type appears in public function signatures
+- Error types (always re-export at module level)
 
-// Re-export commonly used types
-pub use core::{User, Project, CoreService};
-pub use infrastructure::{Template, StorageEngine, GovernanceEngine};
-pub use cli::CliApp;
+**Keep internal** when:
 
-// Prelude for convenience
-pub mod prelude {
-    pub use super::{
-        User, Project, CoreService,
-        Template, StorageEngine, GovernanceEngine,
-        CliApp,
-    };
-}
-```
+- Type is only used internally within the module
+- Type is an implementation detail
+- Consumers don't need direct access
+- Type is unstable or experimental
 
-## Import Patterns
-
-### Before Re-Export (Deep Nesting)
-
-```rust
-use workspace_tools::infrastructure::generation::template::Template;
-use workspace_tools::infrastructure::generation::renderer::TemplateRenderer;
-use workspace_tools::infrastructure::generation::orchestrator::GenerationOrchestrator;
-use workspace_tools::infrastructure::generation::error::GenerationError;
-use workspace_tools::infrastructure::storage::repository::Repository;
-use workspace_tools::infrastructure::governance::engine::GovernanceEngine;
-```
-
-### After Re-Export (Simplified)
-
-```rust
-// Option 1: Direct re-export
-use workspace_tools::generation::{Template, TemplateRenderer, GenerationOrchestrator, GenerationError};
-use workspace_tools::storage::Repository;
-use workspace_tools::governance::GovernanceEngine;
-
-// Option 2: With prelude
-use workspace_tools::prelude::*;
-
-// Option 3: Mixed approach
-use workspace_tools::generation::prelude::*;
-use workspace_tools::storage::Repository;
-```
-
-## When to Re-Export
-
-### Always Re-Export
-
-- ✅ Public types that are part of the module's API
-- ✅ Commonly used error types
-- ✅ Main service/handler types
-- ✅ Trait definitions
-- ✅ Enum types used by consumers
-
-### Don't Re-Export
-
-- ❌ Internal implementation details
-- ❌ Private types (marked `pub(crate)`)
-- ❌ Types only used within the module
-- ❌ Temporary/experimental types
-- ❌ Types from external crates (let consumers import directly)
-
-## Prelude Pattern
-
-The prelude pattern provides a convenient way to import all commonly used types at once.
-
-### Creating a Prelude
-
+**Example**:
 ```rust
 // src/generation/mod.rs
-pub mod prelude {
-    pub use super::{
-        Template,
-        TemplateRenderer,
-        GenerationOrchestrator,
-        GenerationError,
-        GenerationResult,
-    };
-}
+pub use template::Template;  // Part of public API
+pub use engine::Engine;      // Part of public API
+pub use error::{Error, Result};  // Always re-export errors
+
+// engine.rs is private; consumers use Engine, not engine module
 ```
 
-### Using a Prelude
+### When to Nest Modules
 
+**Create nested modules** when:
+
+- You have a clear sub-domain within a domain
+- Sub-domain has 3+ related items
+- Sub-domain is logically separate but related
+
+**Keep flat** when:
+
+- All items are equally important
+- Nesting adds complexity without clarity
+- Consumers don't think in terms of sub-domains
+
+**Example**:
 ```rust
-// In test files or examples
-use workspace_tools::generation::prelude::*;
+// Good: Clear sub-domains
+src/standards/
+  mod.rs (re-exports validation, enforcement)
+  validation/
+    mod.rs (re-exports rules, engine)
+    rules.rs
+    engine.rs
+  enforcement/
+    mod.rs (re-exports policy, auditor)
+    policy.rs
+    auditor.rs
 
-// Now all types are available without qualification
-let template = Template::new();
-let renderer = TemplateRenderer::new();
+// Avoid: Unnecessary nesting
+src/standards/
+  validation/
+    rules/
+      mod.rs (only one item)
 ```
 
-## Maintenance Guidelines
-
-### When Adding New Types
-
-1. Add the type to the appropriate module file
-2. Add to the module's `mod.rs` re-exports
-3. Add to the module's `prelude` if commonly used
-4. Update parent module re-exports if top-level
-5. Run `cargo check` to verify
-
-### When Removing Types
-
-1. Remove from the module file
-2. Remove from re-exports
-3. Update prelude
-4. Check for breaking changes
-5. Document deprecation if needed
-
-### When Moving Files
-
-1. Create new file in new location
-2. Add re-exports in new location
-3. Keep old re-export pointing to new location (for compatibility)
-4. Deprecate old path if needed
-5. Update all imports gradually
-
-### When Refactoring
-
-1. Keep re-exports stable
-2. Avoid breaking public API
-3. Use deprecation warnings for changes
-4. Document migration path
-5. Provide examples of new imports
-
-## Example: Complete Module Refactoring
-
-### Before
-
-```
-src/
-├── generation/
-│   ├── template.rs
-│   ├── renderer.rs
-│   └── error.rs
-```
-
-### After (with re-exports)
-
-```
-src/
-├── generation/
-│   ├── mod.rs (NEW - re-exports)
-│   ├── template.rs
-│   ├── renderer.rs
-│   └── error.rs
-```
-
-### Implementation
-
-```rust
-// src/generation/mod.rs (NEW)
-pub mod template;
-pub mod renderer;
-pub mod error;
-
-pub use template::Template;
-pub use renderer::TemplateRenderer;
-pub use error::{GenerationError, GenerationResult};
-
-pub mod prelude {
-    pub use super::{Template, TemplateRenderer, GenerationError, GenerationResult};
-}
-```
-
-### Impact on Imports
-
-```rust
-// Old way (still works if re-export is maintained)
-use workspace_tools::generation::template::Template;
-
-// New way (preferred)
-use workspace_tools::generation::Template;
-
-// With prelude
-use workspace_tools::generation::prelude::*;
-```
-
-## Testing with Re-Exports
-
-### Unit Tests
-
-Keep unit tests in the same file as the implementation:
-
-```rust
-// src/generation/template.rs
-pub struct Template { /* ... */ }
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn test_template_creation() {
-        let template = Template::new();
-        assert!(template.is_valid());
-    }
-}
-```
-
-### Integration Tests
-
-Use re-exported paths in integration tests:
-
-```rust
-// tests/generation_integration_tests.rs
-use workspace_tools::generation::{Template, TemplateRenderer};
-
-#[test]
-fn test_template_rendering() {
-    let template = Template::new();
-    let renderer = TemplateRenderer::new();
-    let result = renderer.render(&template);
-    assert!(result.is_ok());
-}
-```
-
-## Verification Steps
-
-### 1. Check Compilation
-
-```bash
-cargo check --all-targets
-```
-
-### 2. Run Clippy
-
-```bash
-cargo clippy --all-targets --all-features -- -D warnings
-```
-
-### 3. Run Tests
-
-```bash
-cargo test --all-features
-```
-
-### 4. Generate Documentation
-
-```bash
-cargo doc --no-deps --open
-```
-
-### 5. Verify Public API
-
-```bash
-cargo doc --no-deps 2>&1 | grep "warning:"
-```
+---
 
 ## Common Patterns
 
-### Pattern: Error Types
+### ✅ Good Patterns
 
-```rust
-// src/generation/error.rs
-#[derive(Debug)]
-pub enum GenerationError {
-    TemplateNotFound(String),
-    RenderFailed(String),
-}
-
-pub type GenerationResult<T> = Result<T, GenerationError>;
-```
-
+**Clean re-export structure**:
 ```rust
 // src/generation/mod.rs
-pub mod error;
-pub use error::{GenerationError, GenerationResult};
+pub use template::Template;
+pub use engine::Engine;
+pub use error::{Error, Result};
+
+// Consumer: clean, simple import
+use crate::generation::{Template, Engine};
 ```
 
-### Pattern: Trait Definitions
-
+**Prelude for convenience**:
 ```rust
-// src/generation/traits.rs
-pub trait Renderer {
-    fn render(&self, template: &Template) -> Result<String>;
+// src/generation/prelude.rs
+pub use super::{Template, Engine, Generator};
+
+// Consumer: import everything at once
+use crate::generation::prelude::*;
+```
+
+**Error re-export at every level**:
+```rust
+// src/generation/mod.rs
+pub use error::{Error, Result};
+
+// src/generation/validation/mod.rs
+pub use super::error::{Error, Result};
+
+// Consumer: consistent error access
+use crate::generation::Error;
+use crate::generation::validation::Error;  // Same type
+```
+
+**Nested module re-exports**:
+```rust
+// src/standards/mod.rs
+pub use validation::{Validator, ValidationError};
+pub use enforcement::{Enforcer, EnforcementError};
+
+// src/standards/validation/mod.rs
+pub use rules::Rule;
+pub use engine::Engine;
+pub use error::{Error, Result};
+
+// Consumer: access nested items through parent
+use crate::standards::validation::Rule;
+```
+
+### ❌ Anti-Patterns to Avoid
+
+**Exposing internal structure**:
+```rust
+// Bad: Consumers know about internal files
+use crate::generation::templates::Template;
+use crate::generation::engines::Engine;
+
+// Good: Internal structure is hidden
+use crate::generation::{Template, Engine};
+```
+
+**Inconsistent re-exports**:
+```rust
+// Bad: Some items re-exported, some not
+pub use template::Template;
+pub use engine::Engine;
+// error module not re-exported; consumers must use crate::generation::error::Error
+
+// Good: Consistent re-exports
+pub use template::Template;
+pub use engine::Engine;
+pub use error::{Error, Result};
+```
+
+**Over-nesting**:
+```rust
+// Bad: Too many levels
+src/standards/validation/rules/engine/mod.rs
+
+// Good: Reasonable nesting
+src/standards/validation/mod.rs (re-exports rules, engine)
+```
+
+**Unused prelude**:
+```rust
+// Bad: Prelude with only 2 items
+pub mod prelude {
+    pub use super::Template;
+}
+
+// Good: Prelude with 5+ items
+pub mod prelude {
+    pub use super::{Template, Engine, Generator, Validator, Formatter};
 }
 ```
 
-```rust
-// src/generation/mod.rs
-pub mod traits;
-pub use traits::Renderer;
-```
+---
 
-### Pattern: Builder Pattern
+## Integration with Other Steering
 
-```rust
-// src/generation/builder.rs
-pub struct TemplateBuilder { /* ... */ }
+### With Quality Standards
 
-impl TemplateBuilder {
-    pub fn new() -> Self { /* ... */ }
-    pub fn build(self) -> Result<Template> { /* ... */ }
-}
-```
+- All public types must be documented with doc comments
+- All public functions must have examples in doc comments
+- Re-exports should be tested to ensure they work as expected
+- Use `cargo doc --open` to verify public API is clear
 
-```rust
-// src/generation/mod.rs
-pub mod builder;
-pub use builder::TemplateBuilder;
-```
+### With Rust Code Quality
 
-## Anti-Patterns to Avoid
+- Apply clippy lints to module organization
+- Ensure no unused re-exports (clippy will warn)
+- Keep module files focused; split if >300 lines
+- Use `pub use` for re-exports, not `pub mod` for re-exporting modules
 
-### ❌ Re-exporting Everything
+### With Architecture Standards
 
-```rust
-// DON'T do this
-pub use super::*;  // Re-exports everything, including private items
-```
+- Module organization should reflect domain structure
+- Public API should be stable and well-defined
+- Internal modules can be reorganized without breaking consumers
+- Re-exports enable easier refactoring and evolution
 
-### ❌ Circular Re-exports
+---
 
-```rust
-// DON'T do this
-// src/a/mod.rs
-pub use super::b::*;
+## File Organization Checklist
 
-// src/b/mod.rs
-pub use super::a::*;  // Circular!
-```
+When organizing a module, verify:
 
-### ❌ Re-exporting External Crates
+- [ ] Every public type is re-exported in `mod.rs`
+- [ ] Error types are re-exported at module level
+- [ ] Prelude exists if module has 5+ commonly-imported types
+- [ ] No consumers need to know about internal file structure
+- [ ] All public items are documented
+- [ ] `cargo doc` produces clear, navigable documentation
+- [ ] No unused re-exports (clippy clean)
+- [ ] Nesting depth is reasonable (max 3 levels)
 
-```rust
-// DON'T do this
-pub use serde::*;  // Let consumers import serde directly
-```
+---
 
-### ❌ Overly Deep Re-exports
+## See Also
 
-```rust
-// DON'T do this
-pub use super::super::super::module::Type;  // Too many levels
-```
-
-## Related Documentation
-
+- **Module Organization Guide**: [knowledge-base/rust/module-organization.md](../../knowledge-base/rust/module-organization.md)
 - **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
 - **Rust CLI Patterns**: [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
 - **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
-- **Automation Project Strategy**: [automation/REEXPORT_STRATEGY.md](../automation/REEXPORT_STRATEGY.md)
 
-## Quick Reference
+---
 
-| Scenario | Pattern | Example |
-|----------|---------|---------|
-| Single file module | No re-export needed | `pub struct User { ... }` |
-| Multiple files | Re-export in `mod.rs` | `pub use entity::User;` |
-| Nested modules | Re-export at each level | `pub use generation::Template;` |
-| Convenience imports | Create prelude | `pub mod prelude { pub use super::*; }` |
-| Error types | Always re-export | `pub use error::{Error, Result};` |
-| Traits | Always re-export | `pub use traits::Renderer;` |
-| Internal types | Don't re-export | `pub(crate) struct Internal { ... }` |
-
-## Summary
-
-Re-exports create a clean, maintainable public API for Rust modules. By following these patterns:
-
-- Imports are simplified and more readable
-- Internal structure can change without breaking consumers
-- Public API is explicit and well-defined
-- Refactoring becomes safer and easier
-- IDE support improves with cleaner namespaces
-
-Apply these patterns consistently across all Rust projects in the workspace.
+**For detailed guidance, examples, implementation details, and best practices, see the [Module Organization Guide](../../knowledge-base/rust/module-organization.md).**

@@ -140,7 +140,7 @@ impl StatusManager for DefaultStatusManager {
 
             history
                 .entry(proposal_id.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(transition);
         }
 
@@ -202,7 +202,7 @@ impl StatusManager for DefaultStatusManager {
 
         history
             .entry(proposal.id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(creation_transition);
 
         Ok(())

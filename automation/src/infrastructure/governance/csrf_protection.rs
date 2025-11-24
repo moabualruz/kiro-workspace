@@ -150,7 +150,7 @@ impl CsrfProtection {
         let mut session_tokens = self.session_tokens.write();
         session_tokens
             .entry(session_id.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(token_value);
 
         token

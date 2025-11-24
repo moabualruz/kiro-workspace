@@ -110,6 +110,12 @@ pub struct AuditLogQuery {
     pub request_id: Option<String>,
 }
 
+impl Default for AuditLogQuery {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl AuditLogQuery {
     /// Create a new audit log query
     pub fn new() -> Self {

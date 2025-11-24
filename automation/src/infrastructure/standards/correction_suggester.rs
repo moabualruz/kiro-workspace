@@ -14,6 +14,12 @@ pub trait SuggestionStrategy: Send + Sync {
 /// Generates deterministic fixes for formatting violations
 pub struct FormattingSuggestionStrategy;
 
+impl Default for FormattingSuggestionStrategy {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl FormattingSuggestionStrategy {
     pub fn new() -> Self {
         Self
@@ -167,6 +173,12 @@ impl SuggestionStrategy for FormattingSuggestionStrategy {
 /// Generates deterministic fixes for naming convention violations
 pub struct NamingConventionSuggestionStrategy;
 
+impl Default for NamingConventionSuggestionStrategy {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl NamingConventionSuggestionStrategy {
     pub fn new() -> Self {
         Self
@@ -297,6 +309,12 @@ impl SuggestionStrategy for NamingConventionSuggestionStrategy {
 /// Generates guidance for non-deterministic violations
 pub struct GuidanceStrategy {
     guidance_templates: HashMap<String, String>,
+}
+
+impl Default for GuidanceStrategy {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl GuidanceStrategy {

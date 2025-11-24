@@ -1,221 +1,164 @@
-# Architecture Standards
+---
+inclusion: always
+---
 
-**Purpose**: High-level guidance for architecture patterns and API design standards. For comprehensive details, see the linked comprehensive guides.
+# Architecture Standards Steering
+
+**Purpose**: High-level guidance for architecture patterns, workspace organization, and system design standards. For comprehensive details, see [Architecture Standards Guide](../../knowledge-base/architecture/).
 
 ---
 
 ## Core Principles
 
-1. **Pattern-Driven Design**: Choose appropriate architecture patterns based on domain complexity, scalability needs, and team size
-2. **API Stability**: Design APIs with versioning, backward compatibility, and clear deprecation paths from the start
-3. **Technology Independence**: Use patterns that allow technology changes without major refactoring
-4. **Scalability**: Plan for growth and evolution in both architecture and API design
-5. **Consistency**: Maintain consistent patterns and standards across all projects
+1. **Project Isolation by Default**: Each project under `/projects/` is completely independent; shared resources only created when explicitly requested. Never assume cross-project dependencies exist.
+2. **Metadata-Driven Design**: Use metadata and configuration as source of truth; avoid implicit assumptions and magic behavior. All constraints should be explicit and discoverable.
+3. **Deterministic Generation**: All code generation must be reproducible and produce consistent results across runs. Same input → identical output, always.
+4. **Governance Enforcement**: Enforce workspace rules consistently; make all constraints explicit and auditable. Rules defined in `.kiro/steering/` apply uniformly.
+5. **Rust-First Implementation**: Leverage Rust's type system, ownership model, and performance for core tools; prioritize safety and correctness over convenience.
 
 ---
 
-## Quick Reference
+## Workspace Architecture
 
-| Aspect | Standard | Link |
-|--------|----------|------|
-| **Architecture Patterns** | Choose based on complexity and scale | [knowledge-base/architecture/](../../knowledge-base/architecture/) |
-| **Domain-Driven Design** | For complex business domains | [DDD Implementation](../../knowledge-base/architecture/ddd-implementation-guide.md) |
-| **Hexagonal Architecture** | For technology independence | [Hexagonal Guide](../../knowledge-base/architecture/hexagonal-implementation-guide.md) |
-| **CQRS & Event-Driven** | For read/write separation and scalability | [CQRS Patterns](../../knowledge-base/patterns/cqrs-patterns.md) |
-| **Microservices** | For large-scale distributed systems | [Microservices Guide](../../knowledge-base/architecture/microservices/) |
-| **Offline-First** | For mobile and unreliable networks | [Offline-First Guide](../../best-practices/architecture/offline-first.md) |
-| **API Versioning** | URL-based, header-based, or semantic | [API Design](../../best-practices/api-design/) |
-| **Backward Compatibility** | Never remove/rename fields; add with defaults | [Compatibility Guide](../../best-practices/api-design/backward-compatibility.md) |
-| **Deprecation Process** | 6+ months notice; provide migration guides | [Deprecation Guide](../../best-practices/api-design/deprecation-sunset.md) |
-| **Semantic Versioning** | MAJOR.MINOR.PATCH format | [Semantic Versioning](../../best-practices/api-design/semantic-versioning.md) |
+| Aspect | Standard | Details |
+|--------|----------|---------|
+| **Project Structure** | `/projects/` for all project code | Each project is isolated; no implicit cross-project dependencies. Treat each project as independent unless explicitly instructed to share. |
+| **Shared Resources** | `/shared/` for opt-in sharing | Only created when explicitly requested; document all sharing decisions. Default assumption: no sharing. |
+| **Boilerplates** | `/boilerplates/` for scaffolding | Technology-specific project templates with consistent structure. Use to scaffold new projects; customize as needed. |
+| **Templates** | `/templates/` for code generation | Language-specific code templates with placeholder support. Always validate generated code before writing. |
+| **Configuration** | `.kiro/` for workspace config | Specs, steering, and settings; per-project specs in `.kiro/specs/<project>/`. Steering files apply workspace-wide. |
+| **Documentation** | Distributed by type | Best practices, knowledge base, style guides, operations guides. Link to comprehensive guides; don't duplicate content in steering. |
 
 ---
 
-## Architecture Patterns
+## Rust Module Organization
 
-### Core Patterns
-
-**Domain-Driven Design (DDD)**
-- Use for: Complex business domains, multiple bounded contexts, rich domain models
-- Key concepts: Entities, Value Objects, Aggregates, Domain Events, Repositories
-- Best Practices: [DDD Tactical Patterns](../../best-practices/architecture/ddd-tactical-patterns.md)
-
-**Hexagonal Architecture (Ports & Adapters)**
-- Use for: Technology independence, multiple integration points, testability
-- Key concepts: Ports, Adapters, Domain isolation, Dependency inversion
-- Best Practices: [Hexagonal Architecture](../../best-practices/architecture/hexagonal-architecture.md)
-
-**CQRS and Event-Driven Architecture**
-- Use for: Read/write separation, event sourcing, scalability, audit trails
-- Key concepts: Commands, Queries, Events, Event Store, Projections
-- Best Practices: [CQRS & Event-Driven](../../best-practices/architecture/cqrs-event-driven.md)
-
-**Offline-First Architecture**
-- Use for: Mobile apps, unreliable networks, field operations
-- Key concepts: Local storage, sync strategies, conflict resolution
-- Best Practices: [Offline-First](../../best-practices/architecture/offline-first.md)
-
-### Specialized Patterns
-
-**Microservices**: Large-scale systems, independent deployment, technology diversity
-**Modular Monolith**: Starting projects, team size < 20, simpler deployment
-**Event Sourcing**: Complete audit trail, time-travel debugging, event replay
-**Web3 Architecture**: Blockchain integration, decentralized applications
-
-### Rust-Specific Patterns
-
-- **Trait-Based Polymorphism**: Replacing OOP inheritance, extensible systems
-- **Event-Driven Architecture**: Loosely-coupled systems, async/await workflows
-- **Plugin Architecture**: Extensible CLI tools, dynamic loading
-- **ECS (Entity-Component-System)**: High-performance systems, data-oriented design
-- **Domain-Driven Design in Rust**: Type-driven modeling, aggregate design
-- **Modular Composition**: Large projects, workspace organization
-- **Dependency Inversion**: Testable code, loose coupling
-- **Command Bus Pattern**: Command handling, CQRS patterns
-- **State Machines**: Complex state management, workflow engines
-- **CLI Architecture Patterns**: Command hierarchies, configuration management
-- **Microservice Patterns**: Distributed systems, async communication
+| Pattern | Use Case | When to Apply |
+|---------|----------|---------------|
+| **Re-Export Public Types** | Every module's `mod.rs` re-exports public types from submodules | Always. Enables `use crate::generation::Template` instead of `crate::generation::templates::Template`. |
+| **Simplified Imports** | Clean public API without exposing internal structure | Always for public modules. Internal modules can skip if not part of public API. |
+| **Prelude Pattern** | Convenience imports for commonly-used types | Use for modules with 5+ commonly-imported types. Example: `pub mod prelude { pub use super::*; }` |
+| **Error Types** | Always re-export at module level | Always. Enables `use crate::generation::Error` instead of `crate::generation::error::Error`. |
+| **Leaf Modules** | Single file with no submodules | Use when module has <3 related items. Otherwise create submodules with re-exports. |
 
 ---
 
-## API Design Standards
+## Code Generation and Templates
 
-### Versioning Strategies
-
-| Strategy | Format | Use Case | Link |
-|----------|--------|----------|------|
-| URL-Based | `/api/v1/users` | Most common, clear versioning | [Guide](../../best-practices/api-design/) |
-| Header-Based | `Accept: application/vnd.api+json;version=1` | RESTful, cleaner URLs | [Guide](../../best-practices/api-design/) |
-| Semantic | `1.2.3` (MAJOR.MINOR.PATCH) | Version numbering standard | [Guide](../../best-practices/api-design/semantic-versioning.md) |
-
-**Key Requirements**:
-- Choose ONE versioning strategy per API
-- Document versioning strategy clearly
-- Support multiple versions during transition
-- Plan deprecation timeline upfront
-
-### Backward Compatibility
-
-**Key Requirements**:
-- Never remove or rename existing fields
-- Add new fields with sensible defaults
-- Support old field names during transition
-- Document breaking changes clearly
-- Provide migration guides for breaking changes
-
-**Guidance**: [Backward Compatibility Guide](../../best-practices/api-design/backward-compatibility.md)
-
-### Deprecation and Sunset
-
-**Process**:
-1. **Announce**: Communicate deprecation 6+ months in advance
-2. **Support**: Continue supporting deprecated endpoints
-3. **Migrate**: Provide migration guides and tools
-4. **Sunset**: Remove after sufficient notice period
-
-**Deprecation Headers**:
-```
-Deprecation: true
-Sunset: Wed, 21 Nov 2025 07:28:00 GMT
-Link: <https://api.example.com/docs/migration>; rel="deprecation"
-```
-
-**Guidance**: [Deprecation Guide](../../best-practices/api-design/deprecation-sunset.md)
-
-### API Changelog
-
-**Requirements**:
-- Document all changes in each release
-- Categorize changes (Added, Changed, Deprecated, Removed, Fixed)
-- Include migration guides for breaking changes
-- Maintain changelog in version control
-- Link to detailed documentation
-
-**Guidance**: [API Changelog Guide](../../best-practices/api-design/api-changelog.md)
-
-### Client SDK Versioning
-
-**Strategy**:
-- SDKs follow semantic versioning
-- SDK version matches API version for major releases
-- Document SDK compatibility with API versions
-- Provide migration guides for SDK updates
-
-**Guidance**: [SDK Versioning Guide](../../best-practices/api-design/client-sdk-versioning.md)
+| Aspect | Standard | Implementation |
+|--------|----------|-----------------|
+| **Placeholder Support** | Support all name case variations | `{{Name}}`, `{{name}}`, `{{NAME}}`, `{{name-kebab}}`, `{{name_snake}}`, `{{NamePascal}}`, `{{nameCamel}}`. Always provide all variations. |
+| **Determinism** | Reproducible output, always | Same input → identical output. Never include timestamps, random data, or environment-specific values in generated code. |
+| **Language Support** | Multi-language templates | TypeScript, Python, Rust, Kotlin, Java, Go, PHP, Dart. Choose template based on target language. |
+| **Template Organization** | By domain and language | `templates/domain/entity/`, `templates/application/`, `templates/infrastructure/`. Organize for discoverability. |
+| **Validation** | Validate before writing | Always validate generated code syntax and schema before writing to disk. Provide clear error messages with context. |
+| **Idempotency** | Safe to run multiple times | Generating same template twice should produce identical results. Support overwrite and merge modes. |
 
 ---
 
-## API Design Principles
+## API and Interface Design
 
-1. **Consistency**: Use consistent naming, response formats, error handling, authentication
-2. **Clarity**: Clear endpoint names, documented parameters, usage examples, error codes
-3. **Stability**: Maintain backward compatibility, plan for evolution, communicate changes
-4. **Security**: Require authentication, implement rate limiting, validate inputs, use HTTPS
-5. **Performance**: Efficient queries, pagination support, caching, monitoring
-
----
-
-## Architecture Decision Guidelines
-
-### Choosing an Architecture Pattern
-
-1. **Start Simple**: Begin with modular monolith unless you have specific reasons for microservices
-2. **Domain Complexity**: Use DDD for complex business domains
-3. **Technology Independence**: Use hexagonal architecture for long-term flexibility
-4. **Scalability**: Consider CQRS/Event Sourcing for high-scale read/write separation
-5. **Offline Requirements**: Use offline-first patterns for mobile or unreliable networks
-
-### Combining Patterns
-
-Patterns can be combined effectively:
-- **DDD + Hexagonal**: Domain model with clean architecture boundaries
-- **CQRS + Event Sourcing**: Separate read/write models with event store
-- **Microservices + DDD**: Each microservice as a bounded context
-- **Offline-First + CQRS**: Local command queue with eventual consistency
-
-### Anti-Patterns to Avoid
-
-- ❌ **Premature Microservices**: Don't start with microservices for small projects
-- ❌ **Anemic Domain Model**: Don't use DDD if you just have CRUD operations
-- ❌ **Over-Engineering**: Don't apply complex patterns to simple problems
-- ❌ **Inconsistent Patterns**: Don't mix patterns without clear boundaries
+| Aspect | Standard | Implementation |
+|--------|----------|-----------------|
+| **CLI Design** | User-friendly, composable | Support both interactive and parameter modes. Work well with pipes and other CLI tools. Provide sensible defaults. |
+| **Error Messages** | Clear and actionable | Include context, suggestions, and links to documentation. Never output raw stack traces to users. |
+| **Output Formats** | Multiple format support | JSON for automation, human-readable text for CLI, structured logs for analysis. Default to human-readable. |
+| **Versioning** | Semantic versioning | Major.Minor.Patch; document breaking changes clearly. Maintain backward compatibility within major versions. |
+| **Backward Compatibility** | Never remove/rename fields | Add new fields with defaults; provide migration guides for breaking changes. Deprecate before removing. |
+| **Help and Documentation** | Comprehensive and discoverable | Every command should have `--help`. Include examples. Link to detailed documentation. |
 
 ---
 
-## Templates for Architecture Components
+## Governance and Constraints
 
-### Domain Layer
-- **Entity**: [templates/domain/entity/](../../templates/domain/entity/)
-- **Value Object**: [templates/domain/value-object/](../../templates/domain/value-object/)
-- **Domain Event**: [templates/domain/event/](../../templates/domain/event/)
-- **Repository Interface**: [templates/domain/repository/](../../templates/domain/repository/)
-- **Domain Service**: [templates/domain/service/](../../templates/domain/service/)
+| Aspect | Standard | Implementation |
+|--------|----------|-----------------|
+| **Audit Trail** | All operations auditable | Log all significant operations with timestamps and context. Enable compliance and debugging. Store logs persistently. |
+| **Workspace Rules** | Explicit and enforced | Define in `.kiro/steering/`. Apply consistently across all projects. Never make implicit assumptions. |
+| **Approval Workflow** | Human approval required | Significant changes require explicit developer approval before execution. Provide clear diffs and impact analysis. |
+| **Security** | Defense in depth | Prevent cross-project contamination. Validate all inputs. Handle sensitive data carefully. Never log secrets. |
+| **Extensibility** | Plugin-ready design | Support custom generators, validators, and pipelines. Document extension points clearly. Provide examples. |
+| **Constraints** | Make explicit, not implicit | All workspace constraints should be discoverable in steering files or configuration. No magic behavior. |
 
-### Application Layer
-- **Use Case**: [templates/application/use-case/](../../templates/application/use-case/)
-- **CQRS**: [templates/application/cqrs/](../../templates/application/cqrs/)
-- **DTO**: [templates/application/dto/](../../templates/application/dto/)
-- **Validation**: [templates/application/validation/](../../templates/application/validation/)
+---
 
-### Infrastructure Layer
-- **Repository Implementation**: [templates/infrastructure/repository/](../../templates/infrastructure/repository/)
-- **API Client**: [templates/infrastructure/api-client/](../../templates/infrastructure/api-client/)
-- **Exception Handler**: [templates/infrastructure/exception-handler/](../../templates/infrastructure/exception-handler/)
-- **Security**: [templates/infrastructure/security/](../../templates/infrastructure/security/)
-- **GraphQL**: [templates/infrastructure/graphql/](../../templates/infrastructure/graphql/)
+## Decision Guide for AI Assistants
 
-### Interface Layer
-- **REST Controller**: [templates/interfaces/rest-controller/](../../templates/interfaces/rest-controller/)
+### When to Share Code Between Projects
+
+**Default**: Don't share. Each project is independent.
+
+**Share only when**:
+
+- Explicitly requested by user
+- Code is truly generic and language-agnostic
+- Sharing is documented in `.kiro/steering/` or project specs
+- No circular dependencies are created
+- Shared code has clear ownership and versioning
+
+**Never share**:
+
+- Project-specific business logic
+- Configuration or secrets
+- Generated code (regenerate in each project)
+- Language-specific implementations
+
+### When to Create New Modules vs. Leaf Files
+
+**Create a module** (directory with `mod.rs`) when:
+
+- You have 3+ related items
+- Items will have submodules
+- You want to control public API with re-exports
+
+**Use a leaf file** when:
+
+- You have 1-2 related items
+- No submodules needed
+- Simple, self-contained functionality
+
+### When to Use Templates vs. Boilerplates
+
+**Use boilerplates** to:
+
+- Scaffold new projects quickly
+- Establish consistent project structure
+- Provide language-specific setup
+
+**Use templates** to:
+
+- Generate code within existing projects
+- Maintain consistency across similar components
+- Support multiple languages/frameworks
+
+### When to Add to Steering vs. Comprehensive Guides
+
+**Add to steering** when:
+
+- Guidance applies workspace-wide
+- Decision criteria are needed
+- Quick reference is valuable
+- Guidance is stable and unlikely to change
+
+**Link to comprehensive guides** for:
+
+- Detailed implementation examples
+- Step-by-step tutorials
+- Language-specific patterns
+- Troubleshooting and edge cases
 
 ---
 
 ## See Also
 
+- **Architecture Patterns**: [knowledge-base/architecture/](../../knowledge-base/architecture/)
+- **API Design**: [best-practices/api-design/](../../best-practices/api-design/)
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
+- **Rust Module Organization**: [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
+- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md)
 - **Specification-Driven Development**: [.kiro/steering/specification-process.md](./specification-process.md)
 - **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
-- **Security Guidelines**: [.kiro/steering/security-compliance.md](./security-compliance.md)
-- **Observability**: [.kiro/steering/observability.md](./observability.md)
 
 ---
 
-**For detailed guidance, examples, implementation details, and best practices, see the comprehensive guides linked above.**
+**For detailed guidance, examples, implementation details, and best practices, see the [Architecture Standards Guide](../../knowledge-base/architecture/).**

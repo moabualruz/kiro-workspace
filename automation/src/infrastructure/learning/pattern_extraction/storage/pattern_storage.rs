@@ -55,7 +55,7 @@ impl PatternStorage for InMemoryPatternStorage {
         // Add to history
         history
             .entry(pattern_id.clone())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(stored_pattern);
 
         Ok(pattern_id)

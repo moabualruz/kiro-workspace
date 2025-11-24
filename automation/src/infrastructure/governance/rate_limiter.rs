@@ -205,7 +205,7 @@ impl RateLimiter {
         let mut counts = self.request_counts.write();
         let requests = counts
             .entry(identifier.to_string())
-            .or_insert_with(Vec::new);
+            .or_default();
 
         // Remove old requests outside the window
         requests.retain(|&req_time| req_time > window_start);
@@ -265,16 +265,12 @@ impl RateLimiter {
     /// Get current statistics
     pub fn get_stats(&self, identifier: &str) -> Option<RateLimitStats> {
         let buckets = self.buckets.read();
-        if let Some(bucket) = buckets.get(identifier) {
-            Some(RateLimitStats {
-                identifier: identifier.to_string(),
-                tokens_available: bucket.remaining(),
-                capacity: bucket.capacity,
-                refill_rate: bucket.refill_rate,
-            })
-        } else {
-            None
-        }
+        buckets.get(identifier).map(|bucket| RateLimitStats {
+            identifier: identifier.to_string(),
+            tokens_available: bucket.remaining(),
+            capacity: bucket.capacity,
+            refill_rate: bucket.refill_rate,
+        })
     }
 
     /// Update configuration

@@ -217,7 +217,7 @@ impl ApprovalWorkflow for DefaultApprovalWorkflow {
             })?;
             records
                 .entry(proposal_id.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(approval_record.clone());
         }
 
@@ -288,7 +288,7 @@ impl ApprovalWorkflow for DefaultApprovalWorkflow {
             })?;
             records
                 .entry(proposal_id.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(rejection_record.clone());
         }
 

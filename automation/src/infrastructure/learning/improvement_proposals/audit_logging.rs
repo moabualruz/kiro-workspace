@@ -139,7 +139,7 @@ impl DefaultAuditLogger {
                 ImprovementProposalError::logging_error(format!("Lock error: {}", e))
             })?;
             logs.entry(proposal_id.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(entry.clone());
         }
 

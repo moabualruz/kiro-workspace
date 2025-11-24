@@ -244,7 +244,7 @@ impl ReportGenerator for DefaultReportGenerator {
             let project_id = "default-project".to_string();
             aggregated
                 .entry(project_id)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation);
         }
 

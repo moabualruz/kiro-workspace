@@ -196,7 +196,7 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
         let mut entries = self.entries.lock().await;
         entries
             .entry(project_id)
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(entry);
 
         Ok(())

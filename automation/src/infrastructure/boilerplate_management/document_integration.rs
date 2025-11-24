@@ -69,6 +69,12 @@ pub struct DocumentIntegrationResult {
     pub warnings: Vec<String>,
 }
 
+impl Default for DocumentIntegrationResult {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl DocumentIntegrationResult {
     /// Create new integration result
     pub fn new() -> Self {

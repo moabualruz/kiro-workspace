@@ -206,7 +206,7 @@ impl ResourceStorageIntegration {
 
             let versions = history
                 .entry(resource_id.to_string())
-                .or_insert_with(Vec::new);
+                .or_default();
 
             versions.push(ResourceVersion {
                 version: resource.metadata.version.clone(),

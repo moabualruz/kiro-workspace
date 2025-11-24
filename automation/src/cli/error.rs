@@ -517,29 +517,28 @@ fn levenshtein_distance(s1: &str, s2: &str) -> usize {
 
     let mut matrix = vec![vec![0; len2 + 1]; len1 + 1];
 
-    for (i, row) in matrix.iter_mut().enumerate().take(len1 + 1) {
+    // Initialize first column
+    for (i, row) in matrix.iter_mut().enumerate() {
         row[0] = i;
     }
-    for (j, cell) in matrix[0].iter_mut().enumerate().take(len2 + 1) {
+    // Initialize first row
+    for (j, cell) in matrix[0].iter_mut().enumerate() {
         *cell = j;
     }
 
     let s1_chars: Vec<char> = s1.chars().collect();
     let s2_chars: Vec<char> = s2.chars().collect();
 
-    for i in 1..=len1 {
-        for j in 1..=len2 {
-            let cost = if s1_chars[i - 1] == s2_chars[j - 1] {
-                0
-            } else {
-                1
-            };
-            matrix[i][j] = std::cmp::min(
+    // Fill the matrix using iterator-based approach
+    for (i, s1_char) in s1_chars.iter().enumerate() {
+        for (j, s2_char) in s2_chars.iter().enumerate() {
+            let cost = if s1_char == s2_char { 0 } else { 1 };
+            matrix[i + 1][j + 1] = std::cmp::min(
                 std::cmp::min(
-                    matrix[i - 1][j] + 1, // deletion
-                    matrix[i][j - 1] + 1, // insertion
+                    matrix[i][j + 1] + 1, // deletion
+                    matrix[i + 1][j] + 1, // insertion
                 ),
-                matrix[i - 1][j - 1] + cost, // substitution
+                matrix[i][j] + cost, // substitution
             );
         }
     }

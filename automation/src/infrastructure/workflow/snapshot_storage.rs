@@ -146,15 +146,10 @@ impl SnapshotIndex {
 
     /// Remove entry by snapshot ID
     pub fn remove_entry(&mut self, snapshot_id: &str) -> Option<SnapshotMetadata> {
-        if let Some(pos) = self
-            .entries
+        self.entries
             .iter()
             .position(|e| e.snapshot_id == snapshot_id)
-        {
-            Some(self.entries.remove(pos))
-        } else {
-            None
-        }
+            .map(|pos| self.entries.remove(pos))
     }
 }
 
@@ -287,7 +282,7 @@ impl SnapshotStorageManager {
         self.index
             .get_project_snapshots_ordered(project)
             .first()
-            .cloned()
+            .map(|m| (*m).clone())
     }
 
     /// Get snapshot count

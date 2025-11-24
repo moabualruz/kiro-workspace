@@ -9,6 +9,12 @@ use anyhow::Result;
 /// Handler for standards validation CLI commands
 pub struct StandardsValidationCliHandler;
 
+impl Default for StandardsValidationCliHandler {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl StandardsValidationCliHandler {
     /// Create a new standards validation CLI handler
     pub fn new() -> Self {

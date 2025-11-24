@@ -83,6 +83,12 @@ pub struct ComplianceValidationResult {
     pub duration_ms: u64,
 }
 
+impl Default for ComplianceValidationResult {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl ComplianceValidationResult {
     /// Create new validation result
     pub fn new() -> Self {
@@ -264,6 +270,12 @@ impl Default for BoilerplateGenerationComplianceRules {
 pub struct UnifiedComplianceValidator {
     document_rules: DocumentCollectionComplianceRules,
     boilerplate_rules: BoilerplateGenerationComplianceRules,
+}
+
+impl Default for UnifiedComplianceValidator {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl UnifiedComplianceValidator {

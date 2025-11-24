@@ -252,14 +252,14 @@ impl PatternQueryInterface {
     pub async fn get_patterns_grouped_by_language(
         &self,
     ) -> Result<HashMap<String, Vec<ExtractedPattern>>> {
-        let mut grouped = HashMap::new();
+        let mut grouped: HashMap<String, Vec<ExtractedPattern>> = HashMap::new();
 
         let all_patterns = self.storage.query_by_type(PatternType::Naming).await?;
 
         for pattern in all_patterns {
             grouped
                 .entry(pattern.language.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(pattern);
         }
 

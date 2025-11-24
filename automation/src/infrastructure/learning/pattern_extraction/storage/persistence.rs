@@ -50,7 +50,7 @@ impl PatternPersistenceManager {
             // Add to history
             self.history
                 .entry(pattern_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(updated);
         } else {
             // Store new pattern
@@ -59,7 +59,7 @@ impl PatternPersistenceManager {
             // Initialize history
             self.history
                 .entry(pattern_id.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(pattern);
         }
 
@@ -98,7 +98,7 @@ impl PatternPersistenceManager {
             // Add to history
             self.history
                 .entry(pattern_id.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(pattern.clone());
 
             Ok(())
@@ -123,7 +123,7 @@ impl PatternPersistenceManager {
             // Add to history
             self.history
                 .entry(pattern_id.to_string())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(pattern.clone());
 
             Ok(())

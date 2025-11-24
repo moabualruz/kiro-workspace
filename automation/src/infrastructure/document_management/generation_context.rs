@@ -122,6 +122,12 @@ pub struct GenerationContextSummary {
     pub recommendations: Vec<String>,
 }
 
+impl Default for GenerationContextSummary {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl GenerationContextSummary {
     /// Create new summary
     pub fn new() -> Self {

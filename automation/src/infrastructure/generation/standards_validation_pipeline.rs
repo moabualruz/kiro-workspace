@@ -180,7 +180,7 @@ impl StandardsValidationPipeline {
         for violation in &result.violations {
             violations_by_file
                 .entry(PathBuf::from(&violation.location.file))
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(violation);
         }
 

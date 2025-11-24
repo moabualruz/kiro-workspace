@@ -1,467 +1,243 @@
 ---
-inclusion: always
+inclusion: fileMatch
+fileMatchPattern: ['**/src/main.rs', '**/src/cli/**/*.rs', '**/src/commands/**/*.rs']
 ---
 
-# Rust CLI Patterns and Best Practices
+# Rust CLI Patterns Steering
 
-## Overview
+**Purpose**: Guidance on building command-line applications in Rust with best practices for argument parsing, configuration, and output formatting. For comprehensive details, see [Rust CLI Guide](../../best-practices/rust/cli-design.md).
 
-This steering document provides guidance on building command-line applications in Rust. It covers CLI design patterns, argument parsing with clap v4, configuration management, output formatting, and error handling specific to CLI applications.
+---
 
-## Key Principles
+## Core Principles
 
-1. **User-Friendly**: CLIs should be intuitive and provide helpful error messages
-2. **Composable**: Commands should work well with pipes and other CLI tools
-3. **Consistent**: Command structure and output format should be predictable
-4. **Efficient**: CLIs should start quickly and use minimal resources
-5. **Discoverable**: Help text and documentation should be comprehensive
+1. **User-Friendly**: CLIs should be intuitive with helpful error messages. Provide clear feedback for both success and failure cases. Never output raw stack traces to users.
+2. **Composable**: Commands should work well with pipes and other CLI tools. Support both interactive and parameter modes. Respect Unix conventions (exit codes, stdout/stderr separation).
+3. **Consistent**: Command structure and output format should be predictable. Use consistent naming, flag conventions, and behavior across all commands.
+4. **Efficient**: CLIs should start quickly and use minimal resources. Avoid unnecessary allocations; lazy-load configuration only when needed.
+5. **Discoverable**: Help text and documentation should be comprehensive. Every command must have `--help`. Include usage examples and link to detailed documentation.
 
-## When to Apply
+---
 
-Apply these patterns when:
+## Implementation Standards
 
-- Building new CLI applications
-- Designing command hierarchies
-- Implementing configuration management
-- Formatting CLI output
-- Handling user input and errors
+| Aspect | Standard | Details |
+|--------|----------|---------|
+| **Argument Parsing** | clap v4 derive macros | Use `#[derive(Parser)]` for type-safe parsing. Leverage clap's validation for required args, value constraints, and conflicts. Never use `unwrap()` on parsed values. |
+| **Subcommands** | Hierarchical structure with clap | Use `#[command(subcommand)]` for nested commands. Keep command hierarchy shallow (2-3 levels max). Each subcommand should be a distinct operation. |
+| **Configuration** | Layered: defaults → config file → env vars → CLI args | Support `~/.config/app/config.toml` or similar. CLI args override all. Document precedence clearly. Use `serde` for config deserialization. |
+| **Output Formatting** | Multiple formats: text (default), JSON, YAML | Default to human-readable text. Support `--output json` or `--format json` for automation. Use `serde_json` for JSON output. |
+| **Error Handling** | Custom error types with context | Use `thiserror` for error definitions. Include suggestions in error messages. Exit with appropriate codes (1 for general error, 2 for usage error). |
+| **Interactive Input** | dialoguer crate for prompts | Use for confirmations, selections, and user input. Never force interactive mode; support non-interactive alternatives. |
 
-## CLI Design Patterns
+---
 
-### Command Hierarchy
+## Decision Guide for AI Assistants
 
-Use subcommands for complex CLIs:
+### When to Use Subcommands vs. Flags
 
+**Use subcommands** when:
+- Operations are fundamentally different (e.g., `generate`, `validate`, `deploy`)
+- Each operation has its own set of arguments
+- You want to organize related functionality hierarchically
+
+**Use flags** when:
+- Modifying behavior of a single operation (e.g., `--verbose`, `--dry-run`)
+- Options are optional and rarely used
+- Keeping command flat improves discoverability
+
+**Example**:
 ```rust
-use clap::{Parser, Subcommand};
+// Good: Subcommands for different operations
+app generate --template entity
+app validate --strict
+app deploy --environment prod
 
-#[derive(Parser)]
-#[command(name = "myapp")]
-#[command(about = "A powerful CLI tool", long_about = None)]
-struct Cli {
-    #[command(subcommand)]
-    command: Commands,
-}
-
-#[derive(Subcommand)]
-enum Commands {
-    /// Create a new resource
-    Create {
-        #[arg(short, long)]
-        name: String,
-    },
-    
-    /// List all resources
-    List {
-        #[arg(short, long)]
-        format: Option<String>,
-    },
-    
-    /// Delete a resource
-    Delete {
-        #[arg(value_name = "ID")]
-        id: String,
-    },
-}
+// Avoid: Too many flags for single command
+app --generate --template entity --validate --strict --deploy --environment prod
 ```
 
-### Argument Validation
+### When to Support Multiple Output Formats
 
-Validate arguments early:
+**Always support** when:
+- Output is consumed by other tools or scripts
+- Users need to parse or process the output
+- Output is part of a pipeline
 
+**Optional** when:
+- Output is primarily for human consumption
+- Output is simple (single value or status)
+- Parsing is not a use case
+
+**Implementation**:
 ```rust
-use clap::Parser;
-
 #[derive(Parser)]
 struct Args {
-    /// Port number (1-65535)
-    #[arg(short, long, value_parser = clap::value_parser!(u16).range(1..))]
-    port: u16,
-    
-    /// Output format
-    #[arg(short, long, value_parser = ["json", "yaml", "text"])]
-    format: String,
-    
-    /// Number of retries
-    #[arg(short, long, default_value = "3")]
-    retries: u32,
+    #[arg(long, value_parser = ["text", "json", "yaml"])]
+    format: Option<String>,
 }
 ```
 
-### Shell Completion
+### When to Make Configuration Interactive
 
-Generate shell completions:
+**Use interactive mode** when:
+- First-time setup or initialization
+- Complex configuration with many options
+- User needs guidance on valid values
 
+**Avoid interactive mode** when:
+- Running in CI/CD or automated environments
+- Configuration can be provided via flags or files
+- User prefers non-interactive operation
+
+**Pattern**: Always provide non-interactive alternative:
 ```rust
-use clap_complete::{generate, Generator};
-use clap_complete::shells::Bash;
+// Interactive
+app init  // Prompts for configuration
 
-fn print_completions<G: Generator>(gen: G, cmd: &mut clap::Command) {
-    generate(gen, cmd, cmd.get_name().to_string(), &mut std::io::stdout());
-}
-
-// In main:
-if let Some(generator) = args.generate {
-    let mut cmd = Cli::command();
-    eprintln!("Generating completion file for {:?}...", generator);
-    print_completions(generator, &mut cmd);
-    return Ok(());
-}
+// Non-interactive
+app init --name myapp --template standard
 ```
 
-## Configuration Management
+### When to Add Verbose/Debug Output
 
-### Configuration File Handling
+**Add `--verbose` flag** when:
+- Debugging is a common use case
+- Users need to understand what the tool is doing
+- Troubleshooting requires detailed information
 
-Support multiple configuration sources:
-
+**Implementation**:
 ```rust
-use serde::{Deserialize, Serialize};
-use std::path::PathBuf;
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct Config {
-    pub server: ServerConfig,
-    pub database: DatabaseConfig,
-}
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct ServerConfig {
-    pub host: String,
-    pub port: u16,
-}
-
-#[derive(Debug, Serialize, Deserialize)]
-pub struct DatabaseConfig {
-    pub url: String,
-    pub pool_size: u32,
-}
-
-impl Config {
-    pub fn load(path: &PathBuf) -> anyhow::Result<Self> {
-        let content = std::fs::read_to_string(path)?;
-        let config = toml::from_str(&content)?;
-        Ok(config)
-    }
-    
-    pub fn from_env() -> Self {
-        Self {
-            server: ServerConfig {
-                host: std::env::var("SERVER_HOST").unwrap_or_else(|_| "127.0.0.1".to_string()),
-                port: std::env::var("SERVER_PORT")
-                    .ok()
-                    .and_then(|p| p.parse().ok())
-                    .unwrap_or(8080),
-            },
-            database: DatabaseConfig {
-                url: std::env::var("DATABASE_URL").unwrap_or_default(),
-                pool_size: std::env::var("DATABASE_POOL_SIZE")
-                    .ok()
-                    .and_then(|p| p.parse().ok())
-                    .unwrap_or(10),
-            },
-        }
-    }
+#[derive(Parser)]
+struct Args {
+    #[arg(short, long, action = clap::ArgAction::Count)]
+    verbose: u8,  // -v, -vv, -vvv for increasing verbosity
 }
 ```
 
-### Configuration Precedence
+---
 
-Implement proper precedence:
+## Common Patterns and Anti-Patterns
 
+### ✅ Good Patterns
+
+**Clear error messages with context**:
 ```rust
-// 1. Defaults
-let mut config = Config::default();
-
-// 2. Config file
-if let Ok(file_config) = Config::load(&config_path) {
-    config.merge(file_config);
-}
-
-// 3. Environment variables
-config.merge(Config::from_env());
-
-// 4. Command-line arguments (highest priority)
-if let Some(port) = args.port {
-    config.server.port = port;
-}
+// Good: Specific error with suggestion
+Error: Configuration file not found at ~/.config/app/config.toml
+Hint: Run 'app init' to create a default configuration
 ```
 
-## Output Formatting
-
-### Structured Output
-
-Support multiple output formats:
-
+**Consistent flag naming**:
 ```rust
-use serde::Serialize;
-
-#[derive(Serialize)]
-struct User {
-    id: u32,
-    name: String,
-    email: String,
-}
-
-fn print_output(users: &[User], format: &str) -> anyhow::Result<()> {
-    match format {
-        "json" => {
-            println!("{}", serde_json::to_string_pretty(users)?);
-        }
-        "yaml" => {
-            println!("{}", serde_yaml::to_string(users)?);
-        }
-        "text" => {
-            for user in users {
-                println!("{}: {} ({})", user.id, user.name, user.email);
-            }
-        }
-        _ => anyhow::bail!("Unknown format: {}", format),
-    }
-    Ok(())
-}
+// Good: Consistent across commands
+app generate --output file.rs
+app validate --output report.json
+app deploy --output log.txt
 ```
 
-### Colored Output
-
-Use colors for better readability:
-
+**Exit codes that matter**:
 ```rust
-use colored::*;
-
-fn print_status(status: &str, message: &str) {
-    match status {
-        "success" => println!("{} {}", "✓".green(), message),
-        "error" => println!("{} {}", "✗".red(), message),
-        "warning" => println!("{} {}", "⚠".yellow(), message),
-        "info" => println!("{} {}", "ℹ".blue(), message),
-        _ => println!("{}", message),
-    }
-}
+// Good: Meaningful exit codes
+0 = success
+1 = general error
+2 = usage error (invalid arguments)
 ```
 
-### Progress Indicators
-
-Show progress for long operations:
-
+**Help text with examples**:
 ```rust
-use indicatif::{ProgressBar, ProgressStyle};
-
-fn process_items(items: Vec<String>) -> anyhow::Result<()> {
-    let pb = ProgressBar::new(items.len() as u64);
-    pb.set_style(
-        ProgressStyle::default_bar()
-            .template("{spinner:.green} [{elapsed_precise}] [{bar:40.cyan/blue}] {pos}/{len} ({eta})")?
-            .progress_chars("#>-"),
-    );
-
-    for item in items {
-        // Process item
-        pb.inc(1);
-    }
-
-    pb.finish_with_message("Done!");
-    Ok(())
+#[derive(Parser)]
+struct Args {
+    /// Output file path
+    /// 
+    /// Examples:
+    ///   app generate --output src/generated.rs
+    ///   app generate --output - (write to stdout)
+    #[arg(short, long)]
+    output: PathBuf,
 }
 ```
 
-## Error Handling
+### ❌ Anti-Patterns to Avoid
 
-### User-Friendly Error Messages
-
-Provide context and suggestions:
-
+**Raw stack traces to users**:
 ```rust
-use anyhow::{Context, Result};
+// Bad: Exposes internal details
+thread 'main' panicked at 'called `Result::unwrap()` on an `Err` value: ...'
 
-fn load_config(path: &str) -> Result<Config> {
-    let content = std::fs::read_to_string(path)
-        .context(format!("Failed to read config file at '{}'", path))?;
-    
-    toml::from_str(&content)
-        .context("Failed to parse config file. Check TOML syntax.")?
-        .validate()
-        .context("Invalid configuration. See documentation for required fields.")?;
-    
-    Ok(config)
-}
-
-// In main:
-if let Err(e) = run() {
-    eprintln!("Error: {}", e);
-    for cause in e.chain().skip(1) {
-        eprintln!("  Caused by: {}", cause);
-    }
-    std::process::exit(1);
-}
+// Good: User-friendly error message
+Error: Failed to read configuration file: Permission denied
 ```
 
-### Exit Codes
-
-Use meaningful exit codes:
-
+**Inconsistent command structure**:
 ```rust
-fn main() {
-    match run() {
-        Ok(()) => std::process::exit(0),
-        Err(e) => {
-            eprintln!("Error: {}", e);
-            
-            // Use specific exit codes
-            let code = match e.kind() {
-                ErrorKind::NotFound => 2,
-                ErrorKind::InvalidInput => 3,
-                ErrorKind::PermissionDenied => 4,
-                _ => 1,
-            };
-            
-            std::process::exit(code);
-        }
-    }
-}
+// Bad: Inconsistent naming and behavior
+app generate-code --input file.rs
+app validate_schema --schema file.json
+app deploy-app --env prod
+
+// Good: Consistent structure
+app generate --input file.rs
+app validate --schema file.json
+app deploy --environment prod
 ```
 
-## Interactive CLIs
-
-### User Input
-
-Handle interactive input:
-
+**Forcing interactive mode**:
 ```rust
-use dialoguer::{Input, Select, Confirm};
+// Bad: No way to automate
+app init  // Always prompts, can't be scripted
 
-fn interactive_setup() -> anyhow::Result<Config> {
-    let name: String = Input::new()
-        .with_prompt("Project name")
-        .interact_text()?;
-    
-    let items = vec!["development", "staging", "production"];
-    let selection = Select::new()
-        .with_prompt("Select environment")
-        .items(&items)
-        .interact()?;
-    
-    let confirm = Confirm::new()
-        .with_prompt("Create project?")
-        .interact()?;
-    
-    if confirm {
-        Ok(Config { name, environment: items[selection].to_string() })
-    } else {
-        anyhow::bail!("Setup cancelled")
-    }
-}
+// Good: Support both modes
+app init  // Interactive
+app init --name myapp --template standard  // Non-interactive
 ```
 
-### REPL Interface
-
-Build interactive shells:
-
+**Ignoring Unix conventions**:
 ```rust
-use rustyline::DefaultEditor;
+// Bad: Doesn't follow Unix conventions
+app command  // Prints to stderr on success
+app command 2>&1  // Can't separate output
 
-fn repl() -> anyhow::Result<()> {
-    let mut rl = DefaultEditor::new()?;
-    
-    loop {
-        let readline = rl.readline(">> ");
-        match readline {
-            Ok(line) => {
-                rl.add_history_entry(line.as_str())?;
-                match process_command(&line) {
-                    Ok(output) => println!("{}", output),
-                    Err(e) => eprintln!("Error: {}", e),
-                }
-            }
-            Err(rustyline::error::ReadlineError::Interrupted) => {
-                println!("Interrupted");
-                break;
-            }
-            Err(rustyline::error::ReadlineError::Eof) => {
-                println!("Exiting");
-                break;
-            }
-            Err(err) => {
-                eprintln!("Error: {:?}", err);
-                break;
-            }
-        }
-    }
-    
-    Ok(())
-}
+// Good: Follows Unix conventions
+app command  // Prints to stdout on success
+app command 2>errors.log  // Can separate output
 ```
 
-## Performance Optimization
+---
 
-### Startup Time
+## Integration with Other Steering
 
-Minimize startup overhead:
+### With Rust Code Quality
 
-- Use `cargo-strip` to reduce binary size
-- Enable LTO in release builds
-- Use `cargo-bloat` to identify large dependencies
-- Consider using `cargo-flamegraph` for profiling
+- Apply [rust-code-quality.md](./rust-code-quality.md) standards to all CLI code
+- Use `thiserror` for error types (not `anyhow` for libraries)
+- Ensure zero clippy warnings in CLI code
+- Document all public CLI types and functions
 
-### Memory Usage
+### With Module Organization
 
-Optimize memory:
+- Organize CLI code following [rust-module-organization.md](./rust-module-organization.md)
+- Re-export command types from `cli/mod.rs`
+- Use prelude pattern for commonly-used CLI types
+- Keep CLI logic separate from business logic
 
-- Stream large files instead of loading into memory
-- Use iterators instead of collecting into vectors
-- Profile with `valgrind` or `heaptrack`
+### With Quality Standards
 
-## Testing CLI Applications
+- Write tests for all command parsing logic
+- Test error cases and edge cases
+- Verify help text is accurate and complete
+- Test output formatting for all supported formats
 
-### Testing Commands
+---
 
-Test CLI behavior:
+## See Also
 
-```rust
-#[cfg(test)]
-mod tests {
-    use assert_cmd::Command;
-    use predicates::prelude::*;
+- **Rust CLI Best Practices**: [best-practices/rust/cli-design.md](../../best-practices/rust/cli-design.md)
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
+- **Rust Module Organization**: [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
+- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md)
 
-    #[test]
-    fn test_help_command() {
-        let mut cmd = Command::cargo_bin("myapp").unwrap();
-        cmd.arg("--help")
-            .assert().success()
-            .stdout(predicate::str::contains("Usage:"));
-    }
+---
 
-    #[test]
-    fn test_invalid_argument() {
-        let mut cmd = Command::cargo_bin("myapp").unwrap();
-        cmd.arg("--invalid")
-            .assert().failure()
-            .stderr(predicate::str::contains("error"));
-    }
-}
-```
-
-## Related Resources
-
-- **Best Practices**: [best-practices/rust/cli-design.md](../best-practices/rust/cli-design.md)
-- **CLI Argument Parsing**: [best-practices/rust/cli-argument-parsing.md](../best-practices/rust/cli-argument-parsing.md)
-- **CLI Output Formatting**: [best-practices/rust/cli-output-formatting.md](../best-practices/rust/cli-output-formatting.md)
-- **CLI Error Messages**: [best-practices/rust/cli-error-messages.md](../best-practices/rust/cli-error-messages.md)
-- **CLI Interactive**: [best-practices/rust/cli-interactive.md](../best-practices/rust/cli-interactive.md)
-- **CLI Configuration**: [best-practices/rust/cli-configuration.md](../best-practices/rust/cli-configuration.md)
-- **Clap Documentation**: <https://docs.rs/clap/latest/clap/>
-- **CLI Checklist**: [checklists/rust-cli-checklist.md](../checklists/rust-cli-checklist.md)
-
-## Quick Reference
-
-| Aspect | Tool/Pattern | Example |
-|--------|--------------|---------|
-| Argument Parsing | clap v4 derive | `#[derive(Parser)]` |
-| Subcommands | clap Subcommand | `#[command(subcommand)]` |
-| Shell Completion | clap_complete | `clap_complete::generate` |
-| Configuration | serde + toml | `toml::from_str` |
-| Colored Output | colored crate | `"text".green()` |
-| Progress | indicatif | `ProgressBar::new` |
-| Interactive Input | dialoguer | `Input::new().interact_text()` |
-| Error Handling | anyhow | `context("message")?` |
-| Testing | assert_cmd | `Command::cargo_bin` |
+**For detailed guidance, examples, implementation details, and best practices, see the [Rust CLI Guide](../../best-practices/rust/cli-design.md).**

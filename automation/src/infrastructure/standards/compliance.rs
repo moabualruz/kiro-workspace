@@ -406,7 +406,7 @@ impl ComplianceReporter for DefaultComplianceReporter {
                 ProjectCompliance::calculate_compliance(total_checks, total_violations);
 
             // Convert Vec<&AuditLogEntry> to Vec<AuditLogEntry> for count_violations_by_severity
-            let logs_owned: Vec<AuditLogEntry> = logs.iter().cloned().collect();
+            let logs_owned: Vec<AuditLogEntry> = logs.iter().map(|l| (*l).clone()).collect();
             let violations_by_severity = Self::count_violations_by_severity(&logs_owned);
 
             trends.data_points.push(ComplianceDataPoint {

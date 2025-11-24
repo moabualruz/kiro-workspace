@@ -1,379 +1,311 @@
-# Specification Process
+---
+inclusion: always
+---
 
-**Purpose**: High-level guidance for specification-driven development methodology and spec lifecycle management. For comprehensive details, see the linked comprehensive guides.
+# Specification Process Steering
+
+**Purpose**: High-level guidance for specification-driven development methodology and spec lifecycle management. For comprehensive details, see [Specification-Driven Development Guide](../../knowledge-base/specification-driven-development/).
 
 ---
 
 ## Core Principles
 
-1. **Discovery Before Requirements**: Research and understand before writing
-2. **Requirements Before Design**: Define what before how
-3. **Design Before Tasks**: Plan before implementing
-4. **Human Approval Required**: Explicit approval at each phase
-5. **Traceability**: Every task traces to requirements
-6. **Knowledge Transfer**: Specs feed insights into permanent documentation
+1. **Discovery Before Requirements**: Research and understand problem space before writing requirements
+2. **Requirements Before Design**: Define acceptance criteria and what must be built before designing how
+3. **Design Before Tasks**: Create technical design and architecture before breaking into implementation tasks
+4. **Human Approval Required**: Explicit approval at each phase before proceeding to next phase
+5. **Traceability**: Every task must trace back to at least one requirement; every requirement must trace to discovery findings
 
 ---
 
-## Quick Reference
+## Spec File Structure
 
-| Phase | Duration | Purpose | Link |
-|-------|----------|---------|------|
-| **Discovery** | 20-40% | Understand problem space | [Discovery Guide](../../knowledge-base/specification-driven-development/requirements-discovery.md) |
-| **Requirements** | 30% | Transform findings into requirements | [Requirements Format](../../knowledge-base/specification-driven-development/spec-file-formats.md) |
-| **Design** | 30% | Create technical design | [Design Guide](../../knowledge-base/specification-driven-development/spec-file-formats.md) |
-| **Tasks** | 15% | Break into implementation tasks | [Task Format](../../knowledge-base/specification-driven-development/spec-file-formats.md) |
-| **Archive** | 1-2 days | Transfer knowledge to permanent docs | [Archive Process](#archival-process) |
+Specs are organized in `.kiro/specs/<project-name>/` with these core files:
 
----
+| File | Purpose | Contains |
+|------|---------|----------|
+| `requirements.md` | Acceptance criteria and user stories | User stories with acceptance criteria, glossary, competitive context, priority levels |
+| `design.md` | Technical architecture and approach | Architecture overview, design decisions, milestone structure, key activities, exit criteria |
+| `tasks.md` | Actionable implementation plan | Hierarchical tasks with dependencies, time estimates, exit criteria, task checklists |
+| `context/` | Discovery findings and research | Background research, problem analysis, decision rationale, context files |
 
-## When to Use SDD
+### Requirements.md Structure
 
-**Use SDD for**:
-- ✅ New features (5+ user stories)
-- ✅ Complex functionality
-- ✅ Projects with multiple milestones
-- ✅ Features requiring compliance
-- ✅ Multi-team coordination
+- **Introduction**: Problem statement and scope
+- **Glossary**: Domain-specific terms and definitions
+- **Requirements**: User stories with acceptance criteria (WHEN/THEN format)
+  - Each requirement has: user story, acceptance criteria (numbered), competitive context, priority (MUST/SHOULD/COULD)
+  - Acceptance criteria use WHEN/THEN format for clarity
+  - Related context files linked for reference
 
-**Don't use SDD for**:
-- ❌ Bug fixes
-- ❌ Minor tweaks
-- ❌ Urgent hotfixes
-- ❌ Trivial updates
-- ❌ Single-task changes
+### Design.md Structure
 
----
+- **Overview**: High-level approach and philosophy
+- **Architecture**: System design, component relationships, data flow
+- **Milestones**: Sequential phases with dependencies and exit criteria
+- **Detailed Design**: For each milestone: scope, key activities, exit criteria, design decisions
 
-## SDD Workflow Phases
+### Tasks.md Structure
 
-### Phase 0: Discovery (20-40% of time)
-
-**Purpose**: Understand the problem space before writing requirements
-
-**Key Activities**:
-1. **Understand Problem Space**: Define core problem, identify stakeholders, analyze domain
-2. **Competitive Analysis**: Identify competitors, analyze edges (theirs and ours), investigate open-source
-3. **Research & Elicitation**: Conduct interviews, analyze documents, observe users, research technology
-4. **Synthesize & Prioritize**: Create discovery document, prioritize with MoSCoW, validate findings
-
-**Output**: Discovery document with problem analysis, competitive advantages, and prioritized features
-
-**Approval Gate**: Present discovery findings, get user approval to proceed
-
-### Phase 1: Requirements (30% of time)
-
-**Purpose**: Transform findings into structured, unambiguous requirements
-
-**Key Activities**:
-- Use EARS patterns (Ubiquitous, Event-driven, State-driven, Unwanted event, Optional)
-- Apply INCOSE quality rules (active voice, no vague terms, measurable, solution-free)
-- Define glossary with all terms
-- Create requirements.md with user stories and acceptance criteria
-
-**Output**: requirements.md with EARS-formatted requirements, glossary, competitive context
-
-**Approval Gate**: "Do the requirements look good? If so, we can move on to the design."
-
-### Phase 2: Design (30% of time)
-
-**Purpose**: Create comprehensive technical design addressing all requirements
-
-**Key Activities**:
-- Design system architecture
-- Define data models and API contracts
-- Document design decisions
-- Address all requirements
-- Leverage competitive advantages
-- Plan error handling and testing
-
-**Output**: design.md with architecture, components, data models, error handling, testing strategy
-
-**Approval Gate**: "Does the design look good? If so, we can move on to the implementation plan."
-
-### Phase 3: Tasks (15% of time)
-
-**Purpose**: Break down design into actionable implementation tasks
-
-**Key Activities**:
-- Create parent tasks for task groups
-- Define sub-tasks (1.1, 1.2, etc.)
-- Mark optional tasks with `*`
-- Trace all tasks to requirements
-- Ensure incremental building
-
-**Output**: tasks.md with implementation plan, parent tasks, sub-tasks, traceability
-
-**Approval Gate**: "Keep optional tasks (faster MVP) or make all required (comprehensive)?"
-
-### Phase 4: Hierarchical Organization (if needed)
-
-**Use when**:
-- ✅ 5+ features
-- ✅ Multiple milestones/releases
-- ✅ Complex dependencies
-- ✅ Multiple teams
-- ✅ Long-term projects (6+ months)
-
-**Structure**:
-```
-specs/project-name/
-├── requirements.md
-├── design.md
-├── tasks.md
-└── milestones/
-    └── milestone-name/
-        ├── requirements.md
-        ├── design.md
-        ├── tasks.md
-        └── features/
-            └── feature-name/
-                ├── requirements.md
-                ├── design.md
-                ├── tasks.md
-```
+- **Overview**: Implementation approach and time allocation
+- **Milestone Dependencies**: Dependency graph showing sequential order
+- **For Each Milestone**:
+  - Duration, dependencies, status, context files
+  - Exit criteria (checkboxes for validation)
+  - Hierarchical tasks (1.1, 1.2, 1.3, etc.)
+  - Each task has: description, adherence to standards, checklist items
 
 ---
 
-## Spec Lifecycle Management
+## Spec Lifecycle
 
-### Phase 1: Planning (1-2 weeks)
+### Phase 1: Discovery (20-40% of total time)
 
-**Activities**: Conduct discovery, gather requirements, analyze competitive landscape
-**Deliverables**: requirements.md, discovery findings, competitive analysis
-**Knowledge Capture**: Document discovered patterns, competitive insights, domain learnings
+**Goal**: Understand the problem space deeply before writing requirements.
 
-### Phase 2: Design (1-2 weeks)
+**Activities**:
+- Research existing solutions and patterns
+- Analyze current state and pain points
+- Identify constraints and dependencies
+- Document findings in `context/discovery-and-hierarchy.md`
+- Create glossary of domain terms
 
-**Activities**: Design architecture, define data models, plan API contracts
-**Deliverables**: design.md, architecture diagrams, data model specifications
-**Knowledge Capture**: Document architectural patterns, design trade-offs, technology choices
+**Deliverable**: Discovery document with findings, context, and rationale for requirements
 
-### Phase 3: Implementation (2-4 weeks)
+**AI Assistant Role**:
+- Read existing documentation and codebase
+- Identify patterns and standards that apply
+- Research best practices for the domain
+- Document findings with clear reasoning
 
-**Activities**: Break down design, execute implementation, conduct code review
-**Deliverables**: tasks.md, working code, test coverage, code review feedback
-**Knowledge Capture**: Document implementation patterns, performance insights, testing strategies
+### Phase 2: Requirements (30% of total time)
 
-### Phase 4: Completion (1 week)
+**Goal**: Define what must be built with clear acceptance criteria.
 
-**Activities**: Validate against requirements, conduct security review, performance testing
-**Deliverables**: Completion validation report, lessons learned document, performance metrics
-**Knowledge Capture**: Document what worked, what didn't, unexpected challenges, security findings
+**Activities**:
+- Transform discovery findings into user stories
+- Write acceptance criteria in WHEN/THEN format
+- Define glossary of terms
+- Identify competitive context and priority
+- Link to relevant standards and best practices
 
-### Phase 5: Archive (1-2 days)
+**Deliverable**: `requirements.md` with complete acceptance criteria
 
-**Activities**: Identify insights, categorize learnings, migrate to permanent documentation
-**Deliverables**: Archived spec, updated steering files, updated best practices
-**Knowledge Capture**: All insights transferred to permanent documentation
+**AI Assistant Role**:
+- Write user stories from discovery findings
+- Create acceptance criteria that are testable and measurable
+- Reference relevant standards and guidelines
+- Ensure traceability to discovery findings
 
----
+### Phase 3: Design (30% of total time)
 
-## Knowledge Transfer Process
+**Goal**: Create technical design and architecture before implementation.
 
-### Step 1: Identify Valuable Insights
+**Activities**:
+- Design system architecture and components
+- Plan milestone structure with dependencies
+- Define exit criteria for each milestone
+- Document design decisions and rationale
+- Create detailed design for each milestone
 
-After spec completion, identify insights worth preserving:
-- **Architectural Patterns**: New patterns, validated patterns, anti-patterns, trade-offs
-- **Best Practices**: Effective approaches, ineffective approaches, optimizations, security considerations
-- **Domain Knowledge**: Concepts clarified, business rules, integration points, constraints
-- **Technology Insights**: Framework capabilities, library performance, tool effectiveness, compatibility issues
+**Deliverable**: `design.md` with architecture, milestones, and design decisions
 
-### Step 2: Categorize Learnings
+**AI Assistant Role**:
+- Design architecture based on requirements and standards
+- Plan milestone sequence with clear dependencies
+- Define measurable exit criteria (e.g., "cargo test passes")
+- Document design decisions with rationale
 
-Organize insights by category (patterns, practices, anti-patterns, technology insights)
+### Phase 4: Tasks (15% of total time)
 
-### Step 3: Migrate to Permanent Documentation
+**Goal**: Break design into actionable implementation tasks.
 
-Update permanent documentation:
-- **Steering Files** (`.kiro/steering/`): Update architecture, security, quality standards
-- **Best Practices** (`best-practices/`): Update architecture, security, testing guides
-- **Knowledge Base** (`knowledge-base/`): Add patterns, insights, examples
-- **Templates** (`templates/`): Create or update templates for discovered patterns
+**Activities**:
+- Create hierarchical task structure (1.1, 1.2, 1.3, etc.)
+- Estimate time for each task
+- Define task dependencies
+- Create checklists for each task
+- Link tasks to requirements and design
 
-### Step 4: Update Steering Files
+**Deliverable**: `tasks.md` with complete implementation plan
 
-Systematically update steering files with new patterns, practices, and insights
+**AI Assistant Role**:
+- Break milestones into concrete tasks
+- Create detailed checklists for each task
+- Estimate realistic time for each task
+- Ensure tasks are actionable and measurable
 
-### Step 5: Archive Spec
+### Phase 5: Execution (varies)
 
-Mark spec as archived with reference to permanent docs and document lessons learned
+**Goal**: Implement according to spec with human oversight.
 
----
+**Activities**:
+- Execute tasks in order, respecting dependencies
+- Validate exit criteria after each milestone
+- Get human approval before proceeding to next milestone
+- Document any deviations from plan
+- Update spec if requirements change
 
-## Archival Process
+**AI Assistant Role**:
+- Execute tasks according to spec
+- Validate exit criteria (e.g., run tests, check compilation)
+- Report status and blockers
+- Request human approval before proceeding
 
-### Step 1: Create Archive Summary
+### Phase 6: Archive (1-2 days after completion)
 
-Document key learnings:
-- Patterns discovered
-- Best practices identified
-- Anti-patterns avoided
-- Performance insights
-- Security findings
-- Technology evaluations
+**Goal**: Transfer knowledge from spec to permanent documentation.
 
-### Step 2: Update Permanent Documentation
+**Activities**:
+- Extract key learnings and patterns
+- Update relevant best practices guides
+- Create or update architecture documentation
+- Archive spec in version control
+- Link from permanent docs to archived spec
 
-Update all relevant permanent documentation with learnings
+**Deliverable**: Updated documentation and archived spec
 
-### Step 3: Move to Archive
-
-Move spec to archive folder organized by date:
-```
-.kiro/specs/archive/
-├── 2024-11/
-│   ├── user-authentication/
-│   └── payment-processing/
-└── 2024-10/
-    └── user-profile/
-```
-
-### Step 4: Update Index
-
-Update spec index to reference archived specs with descriptions
-
----
-
-## Spec Lifecycle Checklist
-
-**Planning Phase**:
-- [ ] Discovery research completed
-- [ ] Requirements documented
-- [ ] Competitive analysis done
-- [ ] Constraints identified
-- [ ] Risks assessed
-- [ ] requirements.md created
-
-**Design Phase**:
-- [ ] Architecture designed
-- [ ] Data models defined
-- [ ] API contracts specified
-- [ ] Design decisions documented
-- [ ] design.md created
-
-**Implementation Phase**:
-- [ ] Tasks broken down
-- [ ] Implementation completed
-- [ ] Code reviewed
-- [ ] Tests written
-- [ ] tasks.md created
-
-**Completion Phase**:
-- [ ] Requirements validated
-- [ ] Security reviewed
-- [ ] Performance tested
-- [ ] Lessons learned documented
-- [ ] Completion summary created
-
-**Archive Phase**:
-- [ ] Valuable insights identified
-- [ ] Learnings categorized
-- [ ] Permanent documentation updated
-- [ ] Steering files updated
-- [ ] Spec archived
-- [ ] Archive summary created
+**AI Assistant Role**:
+- Identify reusable patterns and learnings
+- Update best practices guides with new patterns
+- Create architecture documentation
+- Archive spec with completion summary
 
 ---
 
-## Best Practices
+## Quick Reference: Spec Phases
 
-### Discovery Phase
-1. Spend 20-40% of time on discovery
-2. Competitive analysis is mandatory
-3. Identify edges explicitly
-4. Investigate open-source
-5. Document everything
-
-### Requirements Phase
-1. Always use EARS patterns
-2. Define all terms in glossary
-3. Keep requirements atomic
-4. Make requirements measurable
-5. Trace to discovery findings
-
-### Design Phase
-1. Address all requirements
-2. Leverage competitive advantages
-3. Mitigate competitor strengths
-4. Use diagrams for clarity
-5. Document design decisions
-
-### Tasks Phase
-1. Research first (always start with X.0)
-2. Trace everything to requirements
-3. Mark optional tasks clearly
-4. Keep tasks 4-40 hours each
-5. Build incrementally
+| Phase | Duration | Purpose | Key Deliverable |
+|-------|----------|---------|-----------------|
+| **Discovery** | 20-40% | Understand problem space | `context/discovery-and-hierarchy.md` |
+| **Requirements** | 30% | Define acceptance criteria | `requirements.md` with user stories |
+| **Design** | 30% | Create technical design | `design.md` with architecture and milestones |
+| **Tasks** | 15% | Break into implementation tasks | `tasks.md` with hierarchical tasks |
+| **Execution** | Varies | Implement according to spec | Working code + validated exit criteria |
+| **Archive** | 1-2 days | Transfer knowledge to permanent docs | Updated best practices and architecture docs |
 
 ---
 
-## Common Pitfalls to Avoid
+## AI Assistant Decision Guide
 
-**Discovery**: Jumping to solutions, skipping competitive analysis, ignoring open-source, not identifying edges, insufficient research
+### When Starting a New Spec
 
-**Requirements**: Vague language, solution-focused, missing glossary, ambiguous criteria, no traceability
+1. **Check if spec exists**: Look in `.kiro/specs/<project-name>/`
+2. **If spec exists**: Read `requirements.md` → `design.md` → `tasks.md` in order
+3. **If spec doesn't exist**: Ask user for discovery findings or start discovery phase
+4. **Always read context files**: Check `context/` directory for background research
 
-**Design**: Missing requirements, no error handling, ignoring competitive context, over-engineering, no diagrams
+### When Reading a Spec
 
-**Tasks**: No research steps, missing traceability, tasks too large, no optional marking, unclear objectives
+**Read in this order**:
+1. `requirements.md` - Understand what must be built
+2. `design.md` - Understand how it will be built
+3. `tasks.md` - Understand the implementation plan
+4. `context/` - Understand the reasoning and background
+
+**Key things to extract**:
+- Acceptance criteria (WHEN/THEN statements)
+- Exit criteria (how to validate completion)
+- Dependencies (what must be done first)
+- Standards and best practices to follow
+- Time estimates and milestone structure
+
+### When Executing Tasks
+
+1. **Validate dependencies**: Ensure all prerequisite tasks are complete
+2. **Read task description**: Understand what needs to be done
+3. **Check adherence requirements**: Follow referenced standards and guidelines
+4. **Execute checklist items**: Complete each item in order
+5. **Validate exit criteria**: Ensure task meets acceptance criteria
+6. **Report status**: Document what was completed and any blockers
+
+### When Requesting Approval
+
+Before proceeding to next milestone:
+
+1. **Validate all exit criteria**: Ensure all checkboxes are complete
+2. **Run validation commands**: Execute tests, checks, builds as specified
+3. **Document completion**: Summarize what was accomplished
+4. **Report any deviations**: Note any changes from original plan
+5. **Request human approval**: Ask user to approve before proceeding
 
 ---
 
-## Approval Gates
+## Spec Quality Checklist
 
-| Gate | Question | Wait For |
-|------|----------|----------|
-| **Discovery → Requirements** | "Based on discovery findings, shall we proceed to write requirements?" | Explicit approval |
-| **Requirements → Design** | "Do the requirements look good? If so, we can move on to the design." | Explicit "yes", "approved", "looks good" |
-| **Design → Tasks** | "Does the design look good? If so, we can move on to the implementation plan." | Explicit approval |
-| **Tasks Finalization** | "Keep optional tasks (faster MVP) or make all required (comprehensive)?" | Explicit choice |
+### Requirements.md
+
+- [ ] Introduction clearly states problem and scope
+- [ ] Glossary defines all domain-specific terms
+- [ ] Each requirement has a user story (As a..., I want..., so that...)
+- [ ] Each requirement has numbered acceptance criteria
+- [ ] Acceptance criteria use WHEN/THEN format
+- [ ] Each requirement has competitive context
+- [ ] Each requirement has priority (MUST/SHOULD/COULD)
+- [ ] Related context files are linked
+- [ ] Requirements are testable and measurable
+
+### Design.md
+
+- [ ] Overview explains high-level approach
+- [ ] Architecture section shows system design
+- [ ] Milestone structure is clear with dependencies
+- [ ] Each milestone has scope, key activities, exit criteria
+- [ ] Design decisions are documented with rationale
+- [ ] Exit criteria are measurable (e.g., "cargo test passes")
+- [ ] Design aligns with requirements
+- [ ] Design follows relevant standards and best practices
+
+### Tasks.md
+
+- [ ] Overview explains implementation approach
+- [ ] Milestone dependencies are clear
+- [ ] Each milestone has duration, dependencies, status
+- [ ] Each task has clear description
+- [ ] Each task has "Adheres to" reference to standards
+- [ ] Each task has detailed checklist items
+- [ ] Tasks are actionable and measurable
+- [ ] Time estimates are realistic
+- [ ] Tasks trace back to requirements
 
 ---
 
-## File Organization
+## Common Spec Patterns
 
-### Simple Feature (Flat Structure)
-```
-specs/feature-name/
-├── requirements.md
-├── design.md
-├── tasks.md
-└── context/
-    ├── discovery.md
-    ├── competitive-analysis.md
-    └── research-*.md
-```
+### Milestone-Based Specs
 
-### Complex Project (Hierarchical Structure)
-```
-specs/project-name/
-├── requirements.md
-├── design.md
-├── tasks.md
-├── dependencies.md
-├── traceability-matrix.md
-└── milestones/
-    └── milestone-name/
-        ├── requirements.md
-        ├── design.md
-        ├── tasks.md
-        └── features/
-            └── feature-name/
-                ├── requirements.md
-                ├── design.md
-                ├── tasks.md
-```
+Large projects broken into sequential milestones:
+- Each milestone is 1-2 weeks of work
+- Milestones have clear dependencies
+- Exit criteria validated after each milestone
+- Example: [automation-refactor spec](./../specs/automation-refactor/)
+
+### Feature-Based Specs
+
+Smaller projects focused on single feature:
+- Single requirements.md with all acceptance criteria
+- Single design.md with architecture
+- Single tasks.md with implementation plan
+- Example: [documentation-maintenance-expansion spec](./../specs/documentation-maintenance-expansion/)
+
+### Research-Based Specs
+
+Exploratory work with uncertain outcomes:
+- Heavy discovery phase with research findings
+- Requirements based on research outcomes
+- Design may evolve during execution
+- Example: [dataset-builder spec](./../specs/dataset-builder/)
 
 ---
 
 ## See Also
 
+- **Specification-Driven Development**: [knowledge-base/specification-driven-development/](../../knowledge-base/specification-driven-development/)
 - **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
 - **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
 - **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md)
-- **Operations**: [.kiro/steering/operations.md](./operations.md)
+- **Example Specs**: [.kiro/specs/](../../.kiro/specs/)
 
 ---
 
-**For detailed guidance, examples, implementation details, and best practices, see the comprehensive guides linked above.**
+**For detailed guidance, examples, implementation details, and best practices, see the [Specification-Driven Development Guide](../../knowledge-base/specification-driven-development/).**

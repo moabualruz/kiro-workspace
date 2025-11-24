@@ -332,7 +332,7 @@ impl AccessControl for DefaultAccessControl {
         let mut access = self.project_access.lock().await;
         access
             .entry(user_id.to_string())
-            .or_insert_with(Vec::new)
+            .or_default()
             .push(project_id.to_string());
         Ok(())
     }

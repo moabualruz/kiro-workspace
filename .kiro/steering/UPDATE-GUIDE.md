@@ -1,602 +1,292 @@
-# Cross-Reference Update Guide
-
-**Purpose**: Document the manual process for updating references after consolidation to ensure all links point to new consolidated file paths.
-
-**Scope**: Applies to all markdown files in `.kiro/steering/`, `best-practices/`, `knowledge-base/`, `templates/`, `checklists/`, `style-guides/`, and `operations/` directories.
-
+---
+inclusion: always
 ---
 
-## Overview
+# Cross-Reference Update Guide
 
-This guide provides step-by-step instructions for manually updating documentation links and references after files have been consolidated. The update process ensures:
+**Purpose**: Guide AI assistants through updating documentation links after file consolidation.
 
-- **Reference Mapping**: Old file paths are mapped to new consolidated paths
-- **Comprehensive Search**: All references to old paths are found across all documentation
-- **Safe Updates**: References are updated without breaking links or introducing errors
-- **Verification**: All updated links are verified to work correctly
-- **Audit Trail**: All changes are documented for tracking and rollback if needed
+**Scope**: Markdown files in `.kiro/steering/`, `best-practices/`, `knowledge-base/`, `templates/`, `checklists/`, `style-guides/`, `operations/`, and `projects/*/docs/`.
+
+**When to use**: After consolidating multiple documentation files into a single file, update all references across the workspace to point to the new consolidated path.
+
+## Quick Summary
+
+1. **Map** old paths to new consolidated paths
+2. **Search** for all references to old paths
+3. **Update** references with new paths
+4. **Verify** all links work correctly
+5. **Track** changes for audit trail
+6. **Validate** no regressions introduced
 
 ---
 
 ## Step 1: Create Reference Mapping
 
-### Objective
+Create a mapping document listing all old file paths and their new consolidated paths.
 
-Create a comprehensive mapping of old file paths to new consolidated file paths.
+**Actions**:
 
-### Process
+1. List all files being consolidated
+2. Identify the new consolidated file path
+3. Document why consolidation occurred
+4. Create mapping table: Old Path → New Path
+5. Save as `.kiro/steering/CONSOLIDATION-MAPPING.md`
 
-1. **Identify consolidation groups**:
-   - List all files being consolidated
-   - Identify the new consolidated file path
-   - Document the consolidation decision
+**Example mapping**:
 
-2. **Create mapping table**:
-   - Old file path → New file path
-   - Include all source files in each consolidation
-   - Example:
-     ```
-     Old Path                                    → New Path
-     .kiro/steering/typescript-steering.md       → .kiro/steering/language-steering.md
-     .kiro/steering/python-steering.md           → .kiro/steering/language-steering.md
-     .kiro/steering/rust-steering.md             → .kiro/steering/language-steering.md
-     .kiro/steering/kotlin-steering.md           → .kiro/steering/language-steering.md
-     .kiro/steering/java-steering.md             → .kiro/steering/language-steering.md
-     .kiro/steering/go-steering.md               → .kiro/steering/language-steering.md
-     .kiro/steering/php-steering.md              → .kiro/steering/language-steering.md
-     ```
+| Old Path | New Path | Reason |
+|----------|----------|--------|
+| `.kiro/steering/typescript-steering.md` | `.kiro/steering/language-steering.md` | Consolidated language-specific guidance |
+| `.kiro/steering/python-steering.md` | `.kiro/steering/language-steering.md` | Consolidated language-specific guidance |
+| `.kiro/steering/rust-steering.md` | `.kiro/steering/language-steering.md` | Consolidated language-specific guidance |
 
-3. **Document consolidation rationale**:
-   - Why these files were consolidated
-   - What content was preserved
-   - Where detailed information can be found
-   - Any special considerations
-
-4. **Create mapping document**:
-   - Save as `.kiro/steering/CONSOLIDATION-MAPPING.md`
-   - Include all mappings
-   - Include rationale for each consolidation
-   - Include date and version information
-
-### Mapping Document Template
+**Mapping document template**:
 
 ```markdown
 # Consolidation Mapping
 
+
 **Date**: [YYYY-MM-DD]
-**Version**: [Version number]
-**Consolidator**: [Name/AI Assistant]
-
-## Consolidation Groups
-
-### Group 1: Language-Specific Steering Files
-
-**Rationale**: Consolidate language-specific guidance into single document with quick reference table
+**Consolidation**: [Old files] → [New file]
+**Rationale**: [Why consolidation occurred]
 
 | Old Path | New Path | Status |
 |----------|----------|--------|
-| .kiro/steering/typescript-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
-| .kiro/steering/python-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
-| .kiro/steering/rust-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
-| .kiro/steering/kotlin-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
-| .kiro/steering/java-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
-| .kiro/steering/go-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
-| .kiro/steering/php-steering.md | .kiro/steering/language-steering.md | ✓ Consolidated |
+| path/to/old1.md | path/to/new.md | ✓ Consolidated |
+| path/to/old2.md | path/to/new.md | ✓ Consolidated |
 
-**Content Preserved**: All language-specific patterns, conventions, and best practices
-**Detailed Information**: See [language-steering.md](./language-steering.md), [style-guides/](../../style-guides/), and [knowledge-base/](../../knowledge-base/) directories
-
-### Group 2: Quality Standards Files
-
-**Rationale**: Consolidate quality-related guidance into single document
-
-| Old Path | New Path | Status |
-|----------|----------|--------|
-| .kiro/steering/code-quality-standards.md | .kiro/steering/quality-standards.md | Consolidated |
-| .kiro/steering/naming-conventions.md | .kiro/steering/quality-standards.md | Consolidated |
-| .kiro/steering/testing-strategies.md | .kiro/steering/quality-standards.md | Consolidated |
-| .kiro/steering/test-failure-handling.md | .kiro/steering/quality-standards.md | Consolidated |
-
-**Content Preserved**: All code quality, naming, testing, and failure handling guidance
-**Detailed Information**: See best-practices/code-quality/ and best-practices/testing/ directories
-
-[Additional consolidation groups...]
+**Content Preserved**: [What was kept from old files]
+**Detailed Info**: [Where to find comprehensive guidance]
 ```
 
 ---
 
 ## Step 2: Search for All References
 
-### Objective
+Find all references to old file paths across documentation.
 
-Find all references to old file paths across all documentation files.
+**Search scope**: `.kiro/steering/`, `best-practices/`, `knowledge-base/`, `templates/`, `checklists/`, `style-guides/`, `operations/`, `projects/*/docs/`
 
-### Process
+**Search commands**:
 
-1. **Identify search scope**:
-   - Search in: `.kiro/steering/`, `best-practices/`, `knowledge-base/`, `templates/`, `checklists/`, `style-guides/`, `operations/`, `projects/*/docs/`
-   - Include: All `.md` files
-   - Exclude: Binary files, images, archives
+```bash
+# Find all references to old file
 
-2. **Search for each old path**:
-   - Use exact filename matching
-   - Include relative path variations
-   - Document all occurrences
+grep -rn "old-filename.md" . --include="*.md"
 
-3. **Record search results**:
-   - File path (where reference is found)
-   - Line number (where reference appears)
-   - Link text (visible text in markdown)
-   - Link target (the old path being referenced)
-   - Context (surrounding text for verification)
+# Find with context (2 lines before/after)
+grep -rn -B2 -A2 "old-filename.md" . --include="*.md"
 
-4. **Create reference inventory**:
-   ```
-   Old Path: .kiro/steering/typescript-steering.md
-   
-   References Found:
-   - File: .kiro/steering/language-steering.md
-     Line: 45
-     Link: [TypeScript Guide](../../style-guides/typescript.md)
-     Context: "For TypeScript-specific patterns, see [TypeScript Guide]"
-   
-   - File: best-practices/code-quality/formatting-standard.md
-     Line: 12
-     Link: [TypeScript Steering](../../.kiro/steering/language-steering.md)
-     Context: "Refer to [TypeScript Steering] for language conventions"
-   
-   - File: knowledge-base/typescript/patterns.md
-     Line: 8
-     Link: [Steering Guide](../../.kiro/steering/language-steering.md)
-     Context: "See [Steering Guide] for workspace standards"
-   ```
+# Find in specific directories
+grep -rn "old-filename.md" .kiro/steering best-practices --include="*.md"
+```
 
-### Tools
+**Record for each reference found**:
 
-**Manual Search**:
-- Use text editor find/replace with regex
-- Search for exact filename
-- Search for partial paths
-- Manually review each result
+- File path (where reference is)
+- Line number
+- Link text (visible text)
+- Link target (the path being referenced)
+- Context (surrounding text)
 
-**Automated Search**:
-- Use grep or ripgrep:
-  ```bash
-  # Find all references to old file
-  grep -rn "typescript-steering.md" . --include="*.md"
-  
-  # Find all references with context
-  grep -rn -B2 -A2 "typescript-steering.md" . --include="*.md"
-  
-  # Find references in specific directories
-  grep -rn "typescript-steering.md" .kiro/steering best-practices knowledge-base --include="*.md"
-  ```
+**Search patterns to try**:
 
-### Search Patterns
-
-Search for these patterns to find all reference types:
-
-| Pattern | Example | Purpose |
-|---------|---------|---------|
-| Exact filename | `language-steering.md` | Find consolidated references |
-| Relative path | `../steering/language-steering.md` | Find relative references |
-| Absolute path | `/steering/language-steering.md` | Find absolute references |
-| In links | `](.*language-steering.md)` | Find markdown links |
-| Old references | `typescript-steering\|python-steering\|rust-steering` | Find remaining old paths |
+| Pattern | Purpose |
+|---------|---------|
+| `old-filename.md` | Exact filename |
+| `../steering/old-filename.md` | Relative path |
+| `](.*old-filename.md)` | Markdown links only |
+| `old1\|old2\|old3` | Multiple old paths |
 
 ---
 
-## Step 3: Update References Safely
+## Step 3: Update References
 
-### Objective
+Replace old paths with new paths while maintaining link integrity.
 
-Replace old file paths with new consolidated file paths while maintaining link integrity.
+**Before updating**:
 
-### Process
+- [ ] Backup all files being modified
+- [ ] Verify old path is correct
+- [ ] Verify new path is correct
+- [ ] Plan for relative path adjustments
 
-1. **Prepare for updates**:
-   - Create backup of all files being modified
-   - Document current state
-   - Prepare rollback plan
+**Update methods**:
 
-2. **Update each reference**:
-   - Open the file containing the reference
-   - Locate the exact line with the old path
-   - Replace old path with new path
-   - Verify link syntax is correct
-   - Save the file
+**Manual (safer for small changes)**:
 
-3. **Maintain link structure**:
-   - Keep markdown link format intact: `[text](path)`
-   - Preserve link text (don't change visible text)
-   - Maintain relative path structure
-   - Preserve anchor links if present
+```bash
+# In text editor: Find and replace
 
-4. **Handle special cases**:
-   - **Relative paths**: Adjust `../` levels if new file is in different location
-   - **Anchor links**: Preserve `#section-name` anchors
-   - **Multiple references**: Update all occurrences in same file
-   - **Cross-references**: Update bidirectional links
-
-### Update Examples
-
-**Example 1: Simple Path Update**
-
-```markdown
-# Before
-[TypeScript Guide](../../.kiro/steering/typescript-steering.md)
-
-# After
-[TypeScript Guide](../../.kiro/steering/language-steering.md)
+# Old: old-filename.md
+# New: new-filename.md
+# Review each match before replacing
 ```
 
-**Example 2: Relative Path Adjustment**
+**Automated (faster for large changes)**:
 
-```markdown
-# Before (from .kiro/steering/typescript-steering.md)
-[Style Guide](../../style-guides/typescript.md)
+```bash
+# Replace in single file
 
-# After (from .kiro/steering/language-steering.md - same location)
-[Style Guide](../../style-guides/typescript.md)
-# No change needed - same relative path
+sed -i 's|old-filename\.md|new-filename.md|g' file.md
+
+# Replace in all markdown files
+find . -name "*.md" -type f -exec sed -i 's|old-filename\.md|new-filename.md|g' {} \;
+
+# Replace with backup (safer)
+find . -name "*.md" -type f -exec sed -i.bak 's|old-filename\.md|new-filename.md|g' {} \;
 ```
 
-**Example 3: With Anchor Link**
+**Common update patterns**:
 
-```markdown
-# Before
-[TypeScript Patterns](../../.kiro/steering/typescript-steering.md#typescript-patterns)
+| Scenario | Before | After | Notes |
+|----------|--------|-------|-------|
+| Simple path | `[text](../../.kiro/steering/old.md)` | `[text](../../.kiro/steering/new.md)` | Same directory, no adjustment needed |
+| With anchor | `[text](../../.kiro/steering/old.md#section)` | `[text](../../.kiro/steering/new.md#section)` | Preserve anchor if it exists in new file |
+| Multiple refs | `[A](old.md) [B](old.md)` | `[A](new.md) [B](new.md)` | Update all occurrences in file |
+| Different dir | `[text](../old/file.md)` | `[text](../new/file.md)` | Adjust relative path if new file location differs |
 
-# After
-[TypeScript Patterns](../../.kiro/steering/language-steering.md#typescript)
-```
+**Safety checks**:
 
-**Example 4: Multiple References in Same File**
-
-```markdown
-# Before
-See [TypeScript Guide](../../.kiro/steering/typescript-steering.md) and 
-[Python Guide](../../.kiro/steering/python-steering.md) for language-specific patterns.
-
-# After
-See [TypeScript Guide](../../.kiro/steering/language-steering.md) and 
-[Python Guide](../../.kiro/steering/language-steering.md) for language-specific patterns.
-```
-
-### Tools
-
-**Manual Update**:
-- Use text editor find/replace
-- Replace one file at a time
-- Verify each change before saving
-- Use undo if needed
-
-**Automated Update**:
-- Use sed or similar tools:
-  ```bash
-  # Replace in single file
-  sed -i 's|typescript-steering\.md|language-steering.md|g' file.md
-  
-  # Replace in all files in directory
-  find . -name "*.md" -type f -exec sed -i 's|typescript-steering\.md|language-steering.md|g' {} \;
-  
-  # Replace with backup
-  find . -name "*.md" -type f -exec sed -i.bak 's|typescript-steering\.md|language-steering.md|g' {} \;
-  ```
-
-### Safety Checklist
-
-Before updating each file:
-
-- [ ] File is backed up
-- [ ] Old path is correct
-- [ ] New path is correct
-- [ ] Link syntax will be valid after update
-- [ ] Relative paths are correct
-- [ ] Anchor links are preserved
-- [ ] No unintended replacements will occur
+- [ ] Link syntax is valid: `[text](path)`
+- [ ] Relative paths are correct (count `../` levels)
+- [ ] Anchor links exist in new file (if present)
+- [ ] No unintended replacements occurred
 
 ---
 
-## Step 4: Verify All Updates
+## Step 4: Verify Updates
 
-### Objective
+Ensure all updated links work and no broken links were introduced.
 
-Ensure all updated links work correctly and no broken links were introduced.
+**Verification checklist**:
 
-### Process
+- [ ] Target files exist
+- [ ] Relative paths resolve correctly
+- [ ] Anchor links exist in target files
+- [ ] Link syntax is valid
+- [ ] No unintended replacements occurred
+- [ ] File formatting is preserved
 
-1. **Verify each updated link**:
-   - Check that target file exists
-   - Check that path is correct
-   - Check that link syntax is valid
-   - Check that anchor links point to valid sections
+**Verification commands**:
 
-2. **Test link resolution**:
-   - Resolve relative paths to absolute paths
-   - Verify resolved path matches target file
-   - Check file permissions (readable)
-   - Verify file is not empty
+```bash
+# Check if target file exists
 
-3. **Check for broken links**:
-   - Identify any links that don't resolve
-   - Identify any malformed link syntax
-   - Identify any incorrect relative paths
-   - Document all issues found
+test -f "path/to/file.md" && echo "EXISTS" || echo "BROKEN"
 
-4. **Verify no unintended changes**:
-   - Check that only intended references were updated
-   - Verify no accidental replacements occurred
-   - Check that file content is otherwise unchanged
-   - Verify formatting is preserved
+# Find all markdown links in a file
+grep -o '\[.*\](.*\.md)' file.md
 
-### Verification Examples
-
-**Example 1: Verify Relative Path**
-
-```
-File: best-practices/code-quality/formatting-standard.md
-Link: [Language Guide](../../.kiro/steering/language-steering.md)
-
-Resolution:
-- Current file: best-practices/code-quality/formatting-standard.md
-- Go up 2 levels: best-practices/
-- Go to: .kiro/steering/language-steering.md
-- Resolved path: .kiro/steering/language-steering.md
-- File exists: ✓ YES
-- Status: ✓ VALID
-```
-
-**Example 2: Verify Anchor Link**
-
-```
-File: knowledge-base/typescript/patterns.md
-Link: [TypeScript Patterns](../../.kiro/steering/language-steering.md#typescript-patterns)
-
-Resolution:
-- Target file: .kiro/steering/language-steering.md
-- File exists: ✓ YES
-- Anchor section: #typescript-patterns
-- Section exists: ✓ YES
-- Status: ✓ VALID
-```
-
-**Example 3: Identify Broken Link**
-
-```
-File: templates/domain/entity.md
-Link: [Quality Standards](../../.kiro/steering/quality-standards.md)
-
-Resolution:
-- Target file: .kiro/steering/quality-standards.md
-- File exists: ✗ NO
-- Status: ✗ BROKEN
-- Action: Check if file was created; if not, update to correct path
-```
-
-### Tools
-
-**Manual Verification**:
-- Open each file in editor
-- Check that links resolve correctly
-- Verify target files exist
-- Test links in markdown preview
-
-**Automated Verification**:
-- Use markdown link checker:
-  ```bash
-  # Check links in markdown files
-  markdown-link-check file.md
-  
-  # Check all markdown files
-  find . -name "*.md" -type f -exec markdown-link-check {} \;
-  ```
-
-- Use custom script:
-  ```bash
-  # Verify relative paths
-  for file in $(find . -name "*.md" -type f); do
-    grep -o '\[.*\](.*\.md)' "$file" | while read link; do
-      path=$(echo "$link" | sed 's/.*(\(.*\)).*/\1/')
-      if [ ! -f "$path" ]; then
-        echo "BROKEN: $file -> $path"
-      fi
-    done
+# Verify all links in directory
+for file in $(find . -name "*.md" -type f); do
+  grep -o '\[.*\](.*\.md)' "$file" | while read link; do
+    path=$(echo "$link" | sed 's/.*(\(.*\)).*/\1/')
+    if [ ! -f "$path" ]; then
+      echo "BROKEN: $file -> $path"
+    fi
   done
-  ```
+done
+```
 
-### Verification Checklist
+**Common verification issues**:
 
-- [ ] All updated links verified
-- [ ] All target files exist
-- [ ] All relative paths resolve correctly
-- [ ] All anchor links point to valid sections
-- [ ] No broken links introduced
-- [ ] No unintended changes made
-- [ ] File formatting preserved
-- [ ] All changes documented
+| Issue | Cause | Fix |
+|-------|-------|-----|
+| Broken link | Target file doesn't exist | Verify new file was created; update path if needed |
+| Wrong relative path | Incorrect `../` count | Count directory levels; adjust `../` accordingly |
+| Anchor not found | Anchor doesn't exist in new file | Check new file for matching section; update anchor name |
+| Syntax error | Malformed markdown link | Verify format: `[text](path)` with no spaces |
 
 ---
 
 ## Step 5: Track Changes
 
-### Objective
+Document all changes for audit trail and rollback capability.
 
-Create comprehensive audit trail of all changes made during update process.
-
-### Process
-
-1. **Document each file updated**:
-   - File path
-   - Number of references changed
-   - Old paths replaced
-   - New paths used
-   - Verification status
-
-2. **Record change details**:
-   - Line numbers of changes
-   - Before/after content
-   - Reason for change
-   - Verification result
-
-3. **Create change log**:
-   - Timestamp of changes
-   - Who made changes (name/AI Assistant)
-   - What was changed
-   - Why it was changed
-   - Verification status
-
-4. **Maintain audit trail**:
-   - Save change log in version control
-   - Include in commit message
-   - Reference consolidation mapping
-   - Enable rollback if needed
-
-### Change Log Template
+**Create change log** (save as `.kiro/logs/UPDATE-[DATE].md`):
 
 ```markdown
 # Cross-Reference Update Log
 
+
 **Date**: [YYYY-MM-DD]
 **Consolidation**: [Old files] → [New file]
 **Updater**: [Name/AI Assistant]
-**Status**: [In Progress / Complete]
 
 ## Summary
 
 - Total files updated: [X]
 - Total references changed: [X]
 - Broken links found: [X]
-- Verification status: [PASS / FAIL / WARNINGS]
+- Status: [PASS / FAIL / WARNINGS]
 
 ## Files Updated
 
-| File | Old References | New References | Status | Notes |
-|------|---|---|---|---|
-| path/to/file.md | 3 | 3 | ✓ Verified | All links updated and verified |
-| path/to/file2.md | 2 | 2 | ✓ Verified | Relative paths adjusted |
-| path/to/file3.md | 1 | 1 | ⚠ Warning | Anchor link needs review |
+| File | Changes | Status |
+|------|---------|--------|
+| path/to/file.md | 3 refs updated | ✓ Verified |
+| path/to/file2.md | 2 refs updated | ✓ Verified |
 
-## Changes Made
+## Changes by File
 
-### File: best-practices/code-quality/formatting-standard.md
+### File: path/to/file.md
 
-**Line 12**: Updated TypeScript reference
-```
-Before: [TypeScript Steering](../../.kiro/steering/typescript-steering.md)
-After:  [TypeScript Steering](../../.kiro/steering/language-steering.md)
-Status: ✓ Verified
-```
+**Line 12**: Updated reference
 
-**Line 45**: Updated Python reference
-```
-Before: [Python Steering](../../.kiro/steering/python-steering.md)
-After:  [Python Steering](../../.kiro/steering/language-steering.md)
-Status: ✓ Verified
+```text
+Before: [text](../../.kiro/steering/old.md)
+After:  [text](../../.kiro/steering/new.md)
 ```
 
-### File: knowledge-base/typescript/patterns.md
+**Line 45**: Updated reference
 
-**Line 8**: Updated steering reference
-```
-Before: [Steering Guide](../../.kiro/steering/typescript-steering.md)
-After:  [Steering Guide](../../.kiro/steering/language-steering.md)
-Status: ✓ Verified
+```text
+Before: [text](../../.kiro/steering/old.md)
+After:  [text](../../.kiro/steering/new.md)
 ```
 
-### File: .kiro/steering/language-steering.md
-
-**Line 15**: Added cross-reference to style guides
-```
-Before: (no reference)
-After:  [style-guides/](../../style-guides/)
-Status: ✓ Verified
-```
-
-## Verification Results
+## Verification
 
 - Total links checked: [X]
 - Valid links: [X]
 - Broken links: [X]
-- Warnings: [X]
 
 ## Issues Found
 
-[List any issues encountered during update]
+[List any issues]
 
-## Rollback Information
+## Rollback
 
-If rollback is needed:
-1. Revert changes in version control
-2. Restore from backup
-3. Re-run validation to confirm
+If needed:
 
-**Backup Location**: [Path to backup]
-**Backup Date**: [Date]
+1. `git revert [commit-hash]`
+2. Restore from backup: [backup-location]
+3. Re-run verification
 
-## Sign-Off
+**Git tracking**:
 
-- [ ] All changes verified
-- [ ] No broken links introduced
-- [ ] Audit trail complete
-- [ ] Ready for deployment
+```bash
+# See what changed
+git diff --name-only
+git diff file.md
+
+# Commit with clear message
+git commit -m "Update cross-references: old-file.md → new-file.md
+
+- Updated 15 references across 8 files
+- All links verified
+- See logs/UPDATE-[DATE].md for details"
 ```
-
-### Change Tracking Tools
-
-**Git Tracking**:
-- Use git diff to see changes:
-  ```bash
-  git diff --name-only
-  git diff file.md
-  ```
-
-- Create meaningful commit messages:
-  ```bash
-  git commit -m "Update cross-references: typescript-steering.md → language-steering.md"
-  ```
-
-**Manual Tracking**:
-- Create change log file
-- Document each change
-- Save with timestamp
-- Include in version control
 
 ---
 
 ## Step 6: Final Validation
 
-### Objective
+Perform comprehensive validation to ensure all updates are complete and correct.
 
-Perform comprehensive final validation to ensure all updates are complete and correct.
-
-### Process
-
-1. **Run full validation**:
-   - Use VALIDATION-GUIDE.md process
-   - Check all markdown files
-   - Verify all links
-   - Identify any remaining issues
-
-2. **Compare with mapping**:
-   - Verify all old paths have been updated
-   - Check that no old paths remain
-   - Confirm all new paths are used
-   - Identify any missed references
-
-3. **Check for regressions**:
-   - Verify no new broken links introduced
-   - Check that existing valid links still work
-   - Ensure no unintended changes made
-   - Validate file integrity
-
-4. **Generate final report**:
-   - Document all findings
-   - List any remaining issues
-   - Provide recommendations
-   - Sign off on completion
-
-### Final Validation Checklist
+**Validation checklist**:
 
 - [ ] All old paths have been updated
 - [ ] No old paths remain in documentation
@@ -606,127 +296,75 @@ Perform comprehensive final validation to ensure all updates are complete and co
 - [ ] No unintended changes made
 - [ ] File formatting preserved
 - [ ] Audit trail complete
-- [ ] Change log documented
-- [ ] Ready for deployment
+
+**Validation commands**:
+
+```bash
+# Search for any remaining old paths
+
+grep -rn "old-filename.md" . --include="*.md"
+
+# If no results, all old paths have been updated
+
+# Verify new paths exist
+test -f "path/to/new-file.md" && echo "✓ New file exists"
+
+# Check for broken links (if markdown-link-check installed)
+find . -name "*.md" -type f -exec markdown-link-check {} \;
+```
+
+**Compare with mapping**:
+
+1. Open `.kiro/steering/CONSOLIDATION-MAPPING.md`
+2. For each old path in mapping:
+   - Search for remaining references: `grep -rn "old-path.md" .`
+   - Should find 0 results (all updated)
+3. For each new path in mapping:
+   - Verify file exists: `test -f "new-path.md"`
+   - Should return success
+
+**Check for regressions**:
+
+- Verify no new broken links introduced
+- Verify existing valid links still work
+- Ensure no unintended changes made
+- Validate file formatting is preserved
 
 ---
 
-## Common Update Issues and Solutions
+## Common Issues and Solutions
 
-### Issue 1: Incorrect Relative Path After Update
-
-**Problem**:
-```markdown
-# Before (in .kiro/steering/typescript-steering.md)
-[Guide](../../style-guides/typescript.md)
-
-# After (in .kiro/steering/language-steering.md - same location)
-[Guide](../../style-guides/typescript.md)  # Still correct!
-```
-
-**Solution**:
-- If new file is in same directory, relative paths don't change
-- If new file is in different directory, adjust `../` levels
-- Test path resolution to verify correctness
-
-### Issue 2: Multiple Old Paths in Same File
-
-**Problem**:
-```markdown
-# Before
-[TypeScript](../../.kiro/steering/typescript-steering.md)
-[Python](../../.kiro/steering/python-steering.md)
-[Rust](../../.kiro/steering/rust-steering.md)
-
-# After - all consolidated to language-steering.md
-[TypeScript](../../.kiro/steering/language-steering.md)
-[Python](../../.kiro/steering/language-steering.md)
-[Rust](../../.kiro/steering/language-steering.md)
-```
-
-**Solution**:
-- Update each reference individually
-- Verify each update separately
-- Use find/replace carefully to avoid unintended changes
-- All language-specific files now point to single consolidated file
-
-### Issue 3: Anchor Links Need Updating
-
-**Problem**:
-```markdown
-# Before
-[TypeScript Patterns](../../.kiro/steering/typescript-steering.md#patterns)
-
-# After - anchor updated to match new file structure
-[TypeScript Patterns](../../.kiro/steering/language-steering.md#typescript)
-```
-
-**Solution**:
-- Check if anchor sections exist in new consolidated file
-- Update anchor names to match new file structure
-- Verify anchor links point to valid sections in language-steering.md
-
-### Issue 4: Missed References
-
-**Problem**:
-```
-Old path: .kiro/steering/typescript-steering.md
-References found: 5
-References updated: 4
-Missing: 1 reference not found
-```
-
-**Solution**:
-- Search again with different patterns
-- Check for variations (with/without .md, different paths)
-- Manually review search results
-- Update any missed references
-
-### Issue 5: Unintended Replacements
-
-**Problem**:
-```markdown
-# Before
-The typescript-steering.md file contains patterns.
-
-# After (unintended replacement)
-The language-steering.md file contains patterns.
-```
-
-**Solution**:
-- Use precise search patterns
-- Search for exact paths, not just filenames
-- Review each replacement before applying
-- Use find/replace with confirmation
+| Issue | Cause | Solution |
+|-------|-------|----------|
+| **Broken link after update** | Target file doesn't exist or path is wrong | Verify new file exists; check relative path levels; test with `test -f "path"` |
+| **Anchor link broken** | Anchor doesn't exist in new file | Check new file for matching section; update anchor name if needed |
+| **Missed references** | Search pattern didn't match all variations | Search again with different patterns; check for path variations |
+| **Unintended replacements** | Search pattern too broad | Use precise patterns; search for exact paths, not just filenames; review each match |
+| **Relative path wrong** | Incorrect `../` count | Count directory levels from current file to workspace root; adjust accordingly |
+| **Multiple old paths in same file** | Need to update multiple references | Update each individually; verify each separately; use find/replace carefully |
 
 ---
 
-## Update Workflow
+## Workflow by Scope
 
-### Quick Update (15-30 minutes)
+**Quick update** (15-30 min for small consolidations):
 
-For small consolidations with few references:
+1. Create mapping (2 min)
+2. Search for references (3 min)
+3. Update references (5 min)
+4. Verify updates (3 min)
+5. Track changes (2 min)
 
-1. **Step 1**: Create mapping (2 min)
-2. **Step 2**: Search for references (3 min)
-3. **Step 3**: Update references (5 min)
-4. **Step 4**: Verify updates (3 min)
-5. **Step 5**: Track changes (2 min)
+**Full update** (1-2 hours for large consolidations):
 
-### Full Update (1-2 hours)
+1. Create mapping (5 min)
+2. Search for references (15 min)
+3. Update references (30 min)
+4. Verify updates (20 min)
+5. Track changes (10 min)
+6. Final validation (10 min)
 
-For large consolidations with many references:
-
-1. **Step 1**: Create mapping (5 min)
-2. **Step 2**: Search for references (15 min)
-3. **Step 3**: Update references (30 min)
-4. **Step 4**: Verify updates (20 min)
-5. **Step 5**: Track changes (10 min)
-6. **Step 6**: Final validation (10 min)
-
-### Automated Update (if scripted)
-
-For continuous or batch updates:
+**Automated update** (if scripted):
 
 1. Create update script
 2. Run on all files
@@ -736,80 +374,67 @@ For continuous or batch updates:
 
 ---
 
-## Update Checklist
-
-Use this checklist to ensure complete and correct updates:
-
-- [ ] Consolidation mapping created
-- [ ] All old paths identified
-- [ ] All references found
-- [ ] All references updated
-- [ ] All updates verified
-- [ ] No broken links introduced
-- [ ] No unintended changes made
-- [ ] Change log created
-- [ ] Audit trail complete
-- [ ] Final validation passed
-- [ ] Ready for deployment
-
----
-
-## Tools and Resources
-
-### Manual Update Tools
-
-- **Text Editor**: VS Code with find/replace
-- **File Explorer**: Navigate and verify files
-- **Terminal**: Use grep and sed for searching/replacing
-
-### Automated Update Tools
-
-- **Markdown Link Checker**: Verify links after update
-- **Sed/Awk**: Batch find and replace
-- **Git**: Track changes and enable rollback
-
-### Recommended Commands
+## Quick Reference: Commands
 
 ```bash
 # Find all references to old file
-grep -rn "typescript-steering.md" . --include="*.md"
+
+grep -rn "old-filename.md" . --include="*.md"
+
+# Find with context
+grep -rn -B2 -A2 "old-filename.md" . --include="*.md"
 
 # Replace in single file
-sed -i 's|typescript-steering\.md|language-steering.md|g' file.md
+sed -i 's|old-filename\.md|new-filename.md|g' file.md
 
-# Replace in all files
-find . -name "*.md" -type f -exec sed -i 's|typescript-steering\.md|language-steering.md|g' {} \;
+# Replace in all markdown files
+find . -name "*.md" -type f -exec sed -i 's|old-filename\.md|new-filename.md|g' {} \;
 
-# Verify links after update
-markdown-link-check file.md
+# Replace with backup
+find . -name "*.md" -type f -exec sed -i.bak 's|old-filename\.md|new-filename.md|g' {} \;
 
-# Check git diff
+# Check if file exists
+test -f "path/to/file.md" && echo "EXISTS" || echo "BROKEN"
+
+# See git changes
 git diff --name-only
 git diff file.md
 ```
 
 ---
 
-## Next Steps
+## AI Assistant Decision Tree
 
-After completing updates:
+**When asked to update cross-references**:
 
-1. **Review the change log**: Understand all changes made
-2. **Run final validation**: Ensure all links work
-3. **Commit changes**: Save to version control
-4. **Deploy**: Make changes available to team
-5. **Monitor**: Watch for any issues with new paths
-6. **Document**: Update any related documentation
+1. **Do I have a mapping?**
+   - No → Create mapping document first (Step 1)
+   - Yes → Proceed to search
+
+2. **Have I found all references?**
+   - No → Run search commands (Step 2)
+   - Yes → Proceed to update
+
+3. **Are updates complete?**
+   - No → Update references (Step 3)
+   - Yes → Proceed to verify
+
+4. **Are all links valid?**
+   - No → Fix broken links (Step 4)
+   - Yes → Proceed to track
+
+5. **Is audit trail complete?**
+   - No → Create change log (Step 5)
+   - Yes → Proceed to final validation
+
+6. **Is final validation passed?**
+   - No → Fix issues (Step 6)
+   - Yes → Complete; commit changes
 
 ---
 
 ## See Also
 
-- **Cross-Reference Validation Guide**: [VALIDATION-GUIDE.md](./VALIDATION-GUIDE.md)
-- **Steering File Template**: [TEMPLATE.md](./TEMPLATE.md)
-- **Workspace Governance**: [workspace-governance.md](./workspace-governance.md)
-- **Operations Guide**: [operations.md](./operations.md)
-
----
-
-**For questions or issues with updates, refer to the comprehensive guides in best-practices/ and knowledge-base/ directories.**
+- **Validation Guide**: [VALIDATION-GUIDE.md](./VALIDATION-GUIDE.md) - Validate links after consolidation
+- **Workspace Governance**: [workspace-governance.md](./workspace-governance.md) - Workspace organization rules
+- **Operations Guide**: [operations.md](./operations.md) - Operational procedures

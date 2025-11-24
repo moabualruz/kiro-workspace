@@ -1,42 +1,60 @@
-# White-Labeling Standards
+---
+inclusion: always
+---
 
-## Overview
+# White-Labeling Standards Steering
 
-This steering document establishes workspace-wide standards for implementing white-labeling and multi-tenant branding customization. These standards ensure consistent, maintainable, and scalable white-label implementations across all projects.
+**Purpose**: High-level guidance for implementing white-labeling and multi-tenant branding customization. For comprehensive details, see [White-Labeling Guide](../../best-practices/white-labeling/).
 
-## Core Principle
+---
 
-**White-labeled applications must support runtime branding customization through design tokens, themes, and configuration.**
+## Core Principles
 
-## Key Standards
+1. **Design Tokens as Source of Truth**: All branding values (colors, typography, spacing, logos) must be defined in a single, language-agnostic token format. Never hardcode branding values in code or components.
+2. **Runtime Customization**: Support runtime branding changes without recompilation or redeployment. Themes must be loadable from API, configuration files, or environment at startup.
+3. **Multi-Tenant Isolation**: Ensure complete branding isolation between tenants. One tenant's theme cannot leak into another's. Validate tenant context on every branding operation.
+4. **Consistency Across Platforms**: Maintain identical branding across web, mobile, email, PDF, and other channels. Use same token definitions everywhere.
+5. **Scalability and Performance**: Design for efficient branding delivery at scale. Cache themes appropriately; minimize runtime token lookups; support bulk tenant operations.
 
-### 1. Design Tokens
+---
 
-**Standard**: [best-practices/white-labeling/design-tokens.md](../../best-practices/white-labeling/design-tokens.md)
+## Quick Reference
 
-**Key Concepts**:
+| Aspect | Standard | Implementation | Link |
+|--------|----------|-----------------|------|
+| **Design Tokens** | Language-agnostic JSON/YAML format with all branding values | Define in `tokens.json` or `tokens.yaml`; include colors, typography, spacing, logos, icons | [Design Tokens Guide](../../best-practices/white-labeling/design-tokens.md) |
+| **Component Theming** | Theme-aware components with context/provider pattern | React: Context API + Provider; Vue: provide/inject; Angular: service + dependency injection | [Component Theming Guide](../../best-practices/white-labeling/component-theming.md) |
+| **CSS Custom Properties** | Runtime customization via CSS variables (--brand-primary, --brand-secondary, etc.) | Set on `:root` or component scope; update dynamically without recompile | [CSS Custom Properties Guide](../../best-practices/white-labeling/css-custom-properties.md) |
+| **Runtime Configuration** | Load themes from API, local storage, or environment at startup | Fetch from `/api/branding/theme` or load from `config/themes/` directory; cache in memory | [Runtime Configuration Guide](../../best-practices/white-labeling/runtime-theme-configuration.md) |
+| **Asset Management** | Organize logos, images, fonts, icons in tenant-specific directories | Structure: `assets/tenants/{tenant-id}/logos/`, `assets/tenants/{tenant-id}/fonts/` | [Asset Management Guide](../../best-practices/white-labeling/asset-management.md) |
+| **Email/PDF Branding** | Branded templates for email and PDF generation | Use template engines (Handlebars, Jinja2) with token substitution; generate at request time | [Email/PDF Branding Guide](../../best-practices/white-labeling/email-pdf-branding.md) |
 
-- Design tokens are the single source of truth for design decisions
-- Tokens include colors, typography, spacing, shadows, etc.
-- Tokens should be language-agnostic and tool-independent
-- Tokens enable consistent branding across platforms
+---
 
-**Token Structure**:
+## Implementation Patterns
+
+### Design Token Structure
+
+All branding must be defined in a single token file (JSON or YAML):
 
 ```json
 {
-  "color": {
+  "brand": {
     "primary": "#007AFF",
     "secondary": "#5AC8FA",
-    "background": "#FFFFFF",
-    "text": "#000000"
+    "accent": "#FF2D55",
+    "neutral": {
+      "50": "#F9FAFB",
+      "900": "#111827"
+    }
   },
   "typography": {
     "fontFamily": "Inter, sans-serif",
     "fontSize": {
-      "small": "12px",
-      "medium": "16px",
-      "large": "20px"
+      "xs": "12px",
+      "sm": "14px",
+      "base": "16px",
+      "lg": "18px"
     }
   },
   "spacing": {
@@ -44,306 +62,224 @@ This steering document establishes workspace-wide standards for implementing whi
     "sm": "8px",
     "md": "16px",
     "lg": "24px"
+  },
+  "assets": {
+    "logo": "/assets/logo.svg",
+    "favicon": "/assets/favicon.ico"
   }
 }
 ```
 
-**Guidance for AI Assistants**:
+### Multi-Tenant Theme Loading
 
-- Use design tokens for all styling decisions
-- Suggest token-based customization
-- Generate token files for new brands
-
-### 2. Component Theming
-
-**Standard**: [best-practices/white-labeling/component-theming.md](../../best-practices/white-labeling/component-theming.md)
-
-**Key Requirements**:
-
-- Components should accept theme props
-- Theming should be composable and hierarchical
-- Support light and dark themes
-- Allow runtime theme switching
-
-**Implementation Patterns**:
-
-- **React**: Context API + CSS-in-JS
-- **Vue**: Provide/Inject + CSS variables
-- **Flutter**: Theme data + Theme widget
-- **Web**: CSS custom properties
-
-**Guidance for AI Assistants**:
-
-- Generate themeable components
-- Suggest theme composition patterns
-- Create theme provider implementations
-
-### 3. CSS Custom Properties
-
-**Standard**: [best-practices/white-labeling/css-custom-properties.md](../../best-practices/white-labeling/css-custom-properties.md)
-
-**Key Benefits**:
-
-- Runtime customization without recompilation
-- Cascading and inheritance support
-- Easy fallback values
-- Browser-native support
-
-**Usage Pattern**:
-
-```css
-:root {
-  --color-primary: #007AFF;
-  --color-secondary: #5AC8FA;
-  --font-family: 'Inter', sans-serif;
-  --spacing-unit: 8px;
-}
-
-.button {
-  background-color: var(--color-primary);
-  font-family: var(--font-family);
-  padding: calc(var(--spacing-unit) * 2);
-}
-```
-
-**Guidance for AI Assistants**:
-
-- Use CSS custom properties for all theming
-- Generate CSS variable definitions
-- Suggest CSS variable naming conventions
-
-### 4. Runtime Theme Configuration
-
-**Standard**: [best-practices/white-labeling/runtime-theme-configuration.md](../../best-practices/white-labeling/runtime-theme-configuration.md)
-
-**Configuration Sources**:
-
-- **API**: Fetch theme from backend
-- **Local Storage**: Cache theme locally
-- **URL Parameters**: Override theme via URL
-- **Environment Variables**: Set default theme
-
-**Implementation Pattern**:
+**Pattern**: Load tenant theme at application startup or on tenant context change.
 
 ```typescript
-// Fetch theme from API
-const theme = await fetch(`/api/tenants/${tenantId}/theme`).then(r => r.json());
+// Load theme for tenant
+async function loadTenantTheme(tenantId: string): Promise<Theme> {
+  const response = await fetch(`/api/branding/themes/${tenantId}`);
+  if (!response.ok) throw new Error(`Failed to load theme for tenant ${tenantId}`);
+  return response.json();
+}
 
-// Apply theme to document
-Object.entries(theme).forEach(([key, value]) => {
-  document.documentElement.style.setProperty(`--${key}`, value);
-});
+// Apply theme to CSS variables
+function applyTheme(theme: Theme): void {
+  const root = document.documentElement;
+  Object.entries(theme.brand).forEach(([key, value]) => {
+    root.style.setProperty(`--brand-${key}`, value);
+  });
+}
 ```
 
-**Guidance for AI Assistants**:
+### Component Theming Pattern
 
-- Suggest runtime configuration approaches
-- Generate theme loading code
-- Create theme application utilities
+**React Example**:
 
-### 5. Asset Management
+```typescript
+// Create theme context
+const ThemeContext = createContext<Theme | null>(null);
 
-**Standard**: [best-practices/white-labeling/asset-management.md](../../best-practices/white-labeling/asset-management.md)
+// Provider component
+export function ThemeProvider({ children, theme }: { children: ReactNode; theme: Theme }) {
+  return <ThemeContext.Provider value={theme}>{children}</ThemeContext.Provider>;
+}
 
-**Asset Types**:
+// Hook for consuming theme
+export function useTheme(): Theme {
+  const theme = useContext(ThemeContext);
+  if (!theme) throw new Error("useTheme must be used within ThemeProvider");
+  return theme;
+}
 
-- Logos (primary, secondary, favicon)
-- Images (backgrounds, illustrations)
-- Fonts (custom typefaces)
-- Icons (branded icon sets)
-
-**Asset Organization**:
-
-```
-assets/
-├── logos/
-│   ├── primary.svg
-│   ├── secondary.svg
-│   └── favicon.ico
-├── images/
-│   ├── background.jpg
-│   └── hero.png
-├── fonts/
-│   ├── custom-font.woff2
-│   └── custom-font.woff
-└── icons/
-    ├── icon-1.svg
-    └── icon-2.svg
-```
-
-**Guidance for AI Assistants**:
-
-- Suggest asset organization patterns
-- Generate asset loading code
-- Create asset management utilities
-
-### 6. Email and PDF Branding
-
-**Standard**: [best-practices/white-labeling/email-pdf-branding.md](../../best-practices/white-labeling/email-pdf-branding.md)
-
-**Email Branding**:
-
-- Use inline CSS for email compatibility
-- Include branded header/footer
-- Use brand colors and fonts
-- Embed logo as image
-
-**PDF Branding**:
-
-- Use branded header/footer
-- Include company logo
-- Apply brand colors
-- Use brand fonts
-
-**Implementation Tools**:
-
-- **Email**: Handlebars, Mjml, Nunjucks
-- **PDF**: PDFKit, ReportLab, wkhtmltopdf
-
-**Guidance for AI Assistants**:
-
-- Generate branded email templates
-- Create branded PDF generators
-- Suggest template customization points
-
-### 7. Flutter Theme Switching
-
-**Standard**: [best-practices/white-labeling/flutter-theme-switching.md](../../best-practices/white-labeling/flutter-theme-switching.md)
-
-**Flutter Theme Implementation**:
-
-```dart
-ThemeData createBrandTheme(BrandConfig config) {
-  return ThemeData(
-    primaryColor: config.primaryColor,
-    accentColor: config.accentColor,
-    fontFamily: config.fontFamily,
-    textTheme: TextTheme(
-      headline1: TextStyle(
-        fontSize: 32,
-        fontWeight: FontWeight.bold,
-        color: config.textColor,
-      ),
-    ),
+// Themed component
+export function Button({ children }: { children: ReactNode }) {
+  const theme = useTheme();
+  return (
+    <button style={{ backgroundColor: theme.brand.primary }}>
+      {children}
+    </button>
   );
 }
 ```
 
-**Runtime Theme Switching**:
+### CSS Variables Pattern
 
-```dart
-MaterialApp(
-  theme: createBrandTheme(brandConfig),
-  home: MyApp(),
-)
-```
+**Apply theme to CSS variables**:
 
-**Guidance for AI Assistants**:
+```css
+:root {
+  --brand-primary: #007AFF;
+  --brand-secondary: #5AC8FA;
+  --font-family: "Inter", sans-serif;
+  --spacing-md: 16px;
+}
 
-- Generate Flutter theme data
-- Create theme switching implementations
-- Suggest Flutter theming patterns
-
-### 8. Custom Domain Mapping
-
-**Standard**: [best-practices/white-labeling/custom-domain-mapping.md](../../best-practices/white-labeling/custom-domain-mapping.md)
-
-**Domain Mapping Strategy**:
-
-- Map custom domains to tenant instances
-- Support subdomain routing (tenant.example.com)
-- Support custom domain routing (custom.com)
-- Implement DNS validation
-
-**Implementation Pattern**:
-
-```typescript
-// Resolve tenant from domain
-function getTenantFromDomain(hostname: string): string {
-  if (hostname.endsWith('example.com')) {
-    return hostname.split('.')[0]; // subdomain
-  }
-  // Look up custom domain mapping
-  return customDomainMap[hostname];
+.button {
+  background-color: var(--brand-primary);
+  font-family: var(--font-family);
+  padding: var(--spacing-md);
 }
 ```
 
-**Guidance for AI Assistants**:
+---
 
-- Suggest domain mapping strategies
-- Generate domain resolution code
-- Create DNS validation utilities
+## Decision Guide for AI Assistants
 
-## White-Labeling Architecture
+### When to Use Design Tokens
 
-### Multi-Tenant Considerations
+**Always use tokens** for:
 
-- **Data Isolation**: Ensure tenant data is isolated
-- **Branding Isolation**: Each tenant has independent branding
-- **Performance**: Minimize branding lookup overhead
-- **Caching**: Cache branding data appropriately
+- Brand colors (primary, secondary, accent, neutral)
+- Typography (font family, sizes, weights, line heights)
+- Spacing (margins, padding, gaps)
+- Border radius and shadows
+- Logo and favicon URLs
+- Any value that might differ between tenants
 
-### Scalability Patterns
+**Never hardcode** branding values in components or styles.
 
-- **Centralized**: Single branding service
-- **Distributed**: Branding cached at edge
-- **Hybrid**: Combination of centralized and distributed
+### When to Load Themes
 
-## Implementation Checklist
+**Load at startup** when:
 
-- [ ] Define design tokens for all brands
-- [ ] Implement component theming
-- [ ] Set up CSS custom properties
-- [ ] Create runtime theme configuration
-- [ ] Organize and manage assets
-- [ ] Implement email/PDF branding
-- [ ] Set up custom domain mapping
-- [ ] Create branding management UI
-- [ ] Document branding customization
-- [ ] Test branding across platforms
+- Application initializes
+- User logs in (tenant context changes)
+- Tenant switches in multi-tenant UI
 
-## Related Documentation
+**Load on-demand** when:
 
+- Generating email/PDF (fetch theme for recipient's tenant)
+- Switching themes in admin panel
+- Updating branding configuration
+
+**Cache themes** when:
+
+- Theme is loaded; store in memory or local storage
+- Tenant context is stable (same tenant for session)
+- Minimize API calls for frequently-accessed themes
+
+### When to Validate Tenant Context
+
+**Always validate** before:
+
+- Applying a theme to UI
+- Generating branded content (email, PDF)
+- Serving branded assets
+- Returning branding data in API responses
+
+**Validation approach**:
+
+1. Extract tenant ID from request context (JWT, session, URL)
+2. Verify tenant ID matches requested theme
+3. Verify user has access to tenant
+4. Apply theme only after validation passes
+
+### When to Support Runtime Theme Updates
+
+**Support runtime updates** for:
+
+- Admin panel theme customization
+- A/B testing different themes
+- Emergency branding changes
+- Tenant-specific overrides
+
+**Implementation**:
+
+- Provide API endpoint to update theme: `PUT /api/branding/themes/{tenantId}`
+- Broadcast theme changes to connected clients (WebSocket, Server-Sent Events)
+- Update CSS variables dynamically without page reload
+- Invalidate cached themes after update
+
+### When to Generate Branded Content
+
+**Generate at request time** for:
+
+- Email templates (use template engine with token substitution)
+- PDF documents (use PDF library with theme values)
+- Dynamic images (use image generation library)
+
+**Pre-generate and cache** for:
+
+- Static branded assets (logos, icons)
+- Frequently-used templates
+- High-volume content (consider performance trade-offs)
+
+---
+
+## Common Patterns by Technology
+
+| Technology | Pattern | Example |
+|-----------|---------|---------|
+| **React** | Context API + Provider + useTheme hook | See Component Theming Pattern above |
+| **Vue** | provide/inject + composable | `provide('theme', theme); const theme = inject('theme')` |
+| **Angular** | Service + dependency injection | `constructor(private themeService: ThemeService)` |
+| **TypeScript/Node** | Singleton theme manager | `ThemeManager.getInstance().getTheme(tenantId)` |
+| **CSS** | CSS custom properties (variables) | `var(--brand-primary)` in stylesheets |
+| **Email** | Template engine (Handlebars, Jinja2) | `<img src="{{theme.assets.logo}}" />` |
+| **PDF** | PDF library with theme values | Pass theme object to PDF generator |
+
+---
+
+## Validation Checklist
+
+Before implementing white-labeling:
+
+- [ ] Design tokens defined in single source file (JSON/YAML)
+- [ ] All branding values use tokens (no hardcoded colors/fonts)
+- [ ] Theme loading implemented (API, config file, or environment)
+- [ ] Multi-tenant isolation enforced (tenant context validated)
+- [ ] CSS variables set dynamically from tokens
+- [ ] Components use theme context/provider pattern
+- [ ] Runtime theme updates supported (if required)
+- [ ] Email/PDF templates use token substitution
+- [ ] Assets organized by tenant (if multi-tenant)
+- [ ] Theme caching implemented (performance optimization)
+- [ ] Tenant context validation on all branding operations
+- [ ] Documentation includes theme structure and loading process
+
+---
+
+## Common Pitfalls to Avoid
+
+- ❌ Hardcoding branding values in components; use tokens instead
+- ❌ Storing themes in component state without caching; fetch once and reuse
+- ❌ Skipping tenant context validation; always verify tenant before applying theme
+- ❌ Mixing token definitions across files; maintain single source of truth
+- ❌ Applying themes synchronously on every render; cache and update only when needed
+- ❌ Forgetting to update CSS variables when theme changes; use dynamic setProperty
+- ❌ Storing sensitive branding data in local storage; use secure session storage
+- ❌ Not supporting theme fallbacks; provide sensible defaults if theme load fails
+
+---
+
+## See Also
+
+- **White-Labeling Best Practices**: [best-practices/white-labeling/](../../best-practices/white-labeling/)
 - **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
+- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md)
+- **Security and Compliance**: [.kiro/steering/security-compliance.md](./security-compliance.md)
 - **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
-- **Security & Compliance**: [.kiro/steering/security-compliance.md](./security-compliance.md)
 
-## Tools and Resources
+---
 
-### Design Token Tools
-
-- Figma Tokens
-- Style Dictionary
-- Token Studio
-- Theo
-
-### Theming Libraries
-
-- **React**: Styled Components, Emotion, Material-UI
-- **Vue**: Vuetify, Tailwind CSS
-- **Flutter**: Flutter Theme
-- **Web**: CSS Custom Properties
-
-### Asset Management
-
-- CDN (Cloudflare, AWS CloudFront)
-- Asset versioning
-- Image optimization
-- Font hosting
-
-## Continuous Improvement
-
-White-labeling standards should be reviewed:
-
-- **Per Release**: Review branding changes
-- **Quarterly**: Review theming effectiveness
-- **Annually**: Evaluate new theming patterns
-
-## Questions and Clarification
-
-For questions about white-labeling standards:
-
-1. Check the relevant standard document
-2. Review examples in existing white-label implementations
-3. Consult during design review
-4. Propose improvements through workspace discussions
+**For detailed guidance, examples, implementation details, and best practices, see the [White-Labeling Guide](../../best-practices/white-labeling/).**
