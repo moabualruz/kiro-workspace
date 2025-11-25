@@ -194,10 +194,7 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
         }
 
         let mut entries = self.entries.lock().await;
-        entries
-            .entry(project_id)
-            .or_default()
-            .push(entry);
+        entries.entry(project_id).or_default().push(entry);
 
         Ok(())
     }
@@ -314,7 +311,10 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
 
         // Check chain integrity
         for i in 1..log_entries.len() {
-            if log_entries[i].verify_chain_integrity(&log_entries[i - 1]).is_err() {
+            if log_entries[i]
+                .verify_chain_integrity(&log_entries[i - 1])
+                .is_err()
+            {
                 detections.push(TamperingDetection {
                     entry_index: i,
                     tampering_type: "chain_break".to_string(),

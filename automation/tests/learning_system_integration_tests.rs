@@ -10,15 +10,15 @@
 #[cfg(test)]
 mod learning_system_integration_tests {
     use workspace_tools::learning::code_generation_integration::{
-        AutomaticExtractionTrigger, CodeGenerationIntegrationConfig, CodeGenerationWithPatternsResult,
-        GeneratedCodeInfo,
+        AutomaticExtractionTrigger, CodeGenerationIntegrationConfig,
+        CodeGenerationWithPatternsResult, GeneratedCodeInfo,
     };
     use workspace_tools::learning::improvement_proposals::ResourceType;
     use workspace_tools::learning::learning_system_api::{
         LearningOperationResult, LearningSystemConfig,
     };
     use workspace_tools::learning::learning_system_config::{
-        LearningSystemConfiguration, LearningSystemConfigLoader,
+        LearningSystemConfigLoader, LearningSystemConfiguration,
     };
     use workspace_tools::learning::resource_storage_integration::{
         LoadedResource, ResourceMetadata, ResourceStorageConfig, ResourceStorageIntegration,

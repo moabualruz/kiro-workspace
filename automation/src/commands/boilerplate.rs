@@ -184,13 +184,9 @@ pub async fn generate(
             .collect()
     } else if non_interactive {
         // Enable all features by default in non-interactive mode
-        selected_boilerplate
-            .included_features
-            .to_vec()
+        selected_boilerplate.included_features.to_vec()
     } else {
-        let feature_options: Vec<String> = selected_boilerplate
-            .included_features
-            .to_vec();
+        let feature_options: Vec<String> = selected_boilerplate.included_features.to_vec();
 
         let selections = MultiSelect::new()
             .with_prompt("Select features to enable")

@@ -203,7 +203,10 @@ impl HybridModeManager {
         let level = self.get_level(project_name)?;
         Ok(match level {
             MigrationLevel::Unmanaged => ProjectType::Unmanaged,
-            MigrationLevel::Metadata | MigrationLevel::Generation | MigrationLevel::Automation | MigrationLevel::Full => ProjectType::Managed,
+            MigrationLevel::Metadata
+            | MigrationLevel::Generation
+            | MigrationLevel::Automation
+            | MigrationLevel::Full => ProjectType::Managed,
         })
     }
 

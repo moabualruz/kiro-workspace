@@ -1,7 +1,7 @@
+use insta::assert_snapshot;
 use std::fs;
 use std::path::{Path, PathBuf};
 use tempfile::TempDir;
-use insta::assert_snapshot;
 
 // Snapshot testing utilities are used via insta crate
 

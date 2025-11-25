@@ -182,8 +182,9 @@ impl EntityProposalGenerator {
 
     /// Export entities as YAML
     pub fn to_yaml(&self) -> DomainDiscoveryResult<String> {
-        let entities_data = serde_yaml::to_string(&self.entities)
-            .map_err(|e| DomainDiscoveryError::ParseError(format!("YAML serialization error: {}", e)))?;
+        let entities_data = serde_yaml::to_string(&self.entities).map_err(|e| {
+            DomainDiscoveryError::ParseError(format!("YAML serialization error: {}", e))
+        })?;
         Ok(entities_data)
     }
 

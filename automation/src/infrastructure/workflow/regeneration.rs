@@ -107,26 +107,26 @@ impl std::fmt::Display for ConflictResolutionStrategy {
 #[serde(rename_all = "snake_case")]
 pub enum RegenerationConflict {
     /// Metadata conflict
-    MetadataConflict {
+    Metadata {
         entity: String,
         field: String,
         current: String,
         new: String,
     },
     /// Code conflict
-    CodeConflict {
+    Code {
         file: String,
         line_number: usize,
         current: String,
         new: String,
     },
     /// Template conflict
-    TemplateConflict {
+    Template {
         file: String,
         templates: Vec<String>,
     },
     /// Rule conflict
-    RuleConflict {
+    Rule {
         rule_id: String,
         conflicting_rule: String,
         description: String,
@@ -136,7 +136,7 @@ pub enum RegenerationConflict {
 impl std::fmt::Display for RegenerationConflict {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            RegenerationConflict::MetadataConflict {
+            RegenerationConflict::Metadata {
                 entity,
                 field,
                 current,
@@ -148,7 +148,7 @@ impl std::fmt::Display for RegenerationConflict {
                     entity, field, current, new
                 )
             }
-            RegenerationConflict::CodeConflict {
+            RegenerationConflict::Code {
                 file,
                 line_number,
                 current,
@@ -160,7 +160,7 @@ impl std::fmt::Display for RegenerationConflict {
                     file, line_number, current, new
                 )
             }
-            RegenerationConflict::TemplateConflict { file, templates } => {
+            RegenerationConflict::Template { file, templates } => {
                 write!(
                     f,
                     "Template conflict in {}: multiple templates apply ({})",
@@ -168,7 +168,7 @@ impl std::fmt::Display for RegenerationConflict {
                     templates.join(", ")
                 )
             }
-            RegenerationConflict::RuleConflict {
+            RegenerationConflict::Rule {
                 rule_id,
                 conflicting_rule,
                 description,

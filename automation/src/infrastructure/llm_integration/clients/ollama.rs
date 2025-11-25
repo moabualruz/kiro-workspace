@@ -231,7 +231,9 @@ impl LLMClient for OllamaClient {
             Ok(response) => {
                 if response.status().is_success() {
                     // Try to parse the response to ensure it's valid
-                    response.json::<OllamaTagsResponse>().await
+                    response
+                        .json::<OllamaTagsResponse>()
+                        .await
                         .map(|_| HealthStatus::Healthy)
                         .or(Ok(HealthStatus::Degraded))
                 } else {

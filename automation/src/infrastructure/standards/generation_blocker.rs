@@ -222,7 +222,6 @@ impl ViolationSummary {
     pub fn has_warnings(&self) -> bool {
         self.warnings > 0
     }
-
 }
 
 impl std::fmt::Display for ViolationSummary {

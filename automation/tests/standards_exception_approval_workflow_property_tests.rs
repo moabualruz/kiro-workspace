@@ -1,10 +1,9 @@
 use std::sync::Arc;
 use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::exception_management::{
-    CreateExceptionRequest, DefaultExceptionApprovalWorkflow,
-    DefaultExceptionRequestHandler, DefaultNotificationService, ExceptionApprovalWorkflow,
-    ExceptionDuration, ExceptionRequestHandler, ExceptionScope, InMemoryExceptionRequestRepository,
-    RequestStatus,
+    CreateExceptionRequest, DefaultExceptionApprovalWorkflow, DefaultExceptionRequestHandler,
+    DefaultNotificationService, ExceptionApprovalWorkflow, ExceptionDuration,
+    ExceptionRequestHandler, ExceptionScope, InMemoryExceptionRequestRepository, RequestStatus,
 };
 
 fn create_valid_request(

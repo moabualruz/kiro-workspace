@@ -242,10 +242,7 @@ impl ReportGenerator for DefaultReportGenerator {
         for violation in violations {
             // Extract project ID from violation location or use default
             let project_id = "default-project".to_string();
-            aggregated
-                .entry(project_id)
-                .or_default()
-                .push(violation);
+            aggregated.entry(project_id).or_default().push(violation);
         }
 
         aggregated

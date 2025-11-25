@@ -148,10 +148,7 @@ impl FileSystemSnapshot {
             };
 
             let path = entry.path();
-            let relative = path
-                .strip_prefix(base)
-                .unwrap_or(&path)
-                .to_path_buf();
+            let relative = path.strip_prefix(base).unwrap_or(&path).to_path_buf();
 
             // Skip symbolic links to avoid infinite loops
             if path.is_symlink() {

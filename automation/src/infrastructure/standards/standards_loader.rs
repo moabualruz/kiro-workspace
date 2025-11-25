@@ -12,7 +12,9 @@ pub struct StandardsConfigLoader {
 impl StandardsConfigLoader {
     /// Create a new standards loader with a configuration path
     pub fn new(config_path: &Path) -> Self {
-        Self { config_path: config_path.to_path_buf() }
+        Self {
+            config_path: config_path.to_path_buf(),
+        }
     }
 
     /// Load standards from a YAML configuration file
@@ -115,10 +117,12 @@ impl StandardsConfigLoader {
         // Try to parse as a single standard
         ConfigurationParser::parse_standard_yaml(content)
             .map(|standard| vec![standard])
-            .map_err(|e| StandardsEnforcementError::ConfigurationParseError(format!(
-                "Failed to parse YAML standards: {}",
-                e
-            )))
+            .map_err(|e| {
+                StandardsEnforcementError::ConfigurationParseError(format!(
+                    "Failed to parse YAML standards: {}",
+                    e
+                ))
+            })
     }
 
     /// Load standards from JSON content string
@@ -129,10 +133,12 @@ impl StandardsConfigLoader {
         // Try to parse as a single standard
         ConfigurationParser::parse_standard_json(content)
             .map(|standard| vec![standard])
-            .map_err(|e| StandardsEnforcementError::ConfigurationParseError(format!(
-                "Failed to parse JSON standards: {}",
-                e
-            )))
+            .map_err(|e| {
+                StandardsEnforcementError::ConfigurationParseError(format!(
+                    "Failed to parse JSON standards: {}",
+                    e
+                ))
+            })
     }
 
     /// Load standards into a registry

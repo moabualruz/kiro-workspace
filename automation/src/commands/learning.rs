@@ -225,22 +225,25 @@ pub async fn learn_review(session_id: &str, detailed: bool) -> Result<()> {
 
     // Display improvements
     println!("\n=== IMPROVEMENTS PROPOSED ===");
-    session.improvements_proposed.iter().for_each(|improvement| {
-        println!(
-            "\n  Improvement: {} ({})",
-            improvement.improvement_id, improvement.improvement_type
-        );
-        println!("    Target: {}", improvement.target);
-        println!("    Change: {}", improvement.change);
-        println!("    Confidence: {:.1}%", improvement.confidence * 100.0);
-        println!("    Impact: {}", improvement.impact);
-        if detailed {
+    session
+        .improvements_proposed
+        .iter()
+        .for_each(|improvement| {
             println!(
-                "    Affected projects: {}",
-                improvement.affected_projects.join(", ")
+                "\n  Improvement: {} ({})",
+                improvement.improvement_id, improvement.improvement_type
             );
-        }
-    });
+            println!("    Target: {}", improvement.target);
+            println!("    Change: {}", improvement.change);
+            println!("    Confidence: {:.1}%", improvement.confidence * 100.0);
+            println!("    Impact: {}", improvement.impact);
+            if detailed {
+                println!(
+                    "    Affected projects: {}",
+                    improvement.affected_projects.join(", ")
+                );
+            }
+        });
 
     // Display approvals
     if !session.approvals.is_empty() {
@@ -307,14 +310,15 @@ pub async fn learn_approve(
     // Record approvals
     let username = std::env::var("USER").unwrap_or_else(|_| "unknown".to_string());
     session.approvals.extend(
-        session.improvements_proposed.iter().map(|improvement| {
-            Approval {
+        session
+            .improvements_proposed
+            .iter()
+            .map(|improvement| Approval {
                 improvement_id: improvement.improvement_id.clone(),
                 approved_by: username.clone(),
                 timestamp: Utc::now(),
                 rationale: "Approved via CLI".to_string(),
-            }
-        })
+            }),
     );
 
     // Update session status
@@ -482,12 +486,15 @@ pub async fn learn_history(filter: Option<String>, detailed: bool) -> Result<()>
                     pattern.pattern_name, pattern.pattern_type
                 );
             });
-            session.improvements_proposed.iter().for_each(|improvement| {
-                println!(
-                    "    - Improvement: {} ({})",
-                    improvement.improvement_id, improvement.improvement_type
-                );
-            });
+            session
+                .improvements_proposed
+                .iter()
+                .for_each(|improvement| {
+                    println!(
+                        "    - Improvement: {} ({})",
+                        improvement.improvement_id, improvement.improvement_type
+                    );
+                });
         }
         println!();
     }

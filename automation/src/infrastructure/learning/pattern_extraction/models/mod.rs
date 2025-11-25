@@ -57,11 +57,11 @@ pub enum IdentifierType {
 /// Naming convention detected
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum NamingConvention {
-    PascalCase,
-    CamelCase,
-    SnakeCase,
-    KebabCase,
-    UpperCase,
+    Pascal,
+    Camel,
+    Snake,
+    Kebab,
+    Upper,
 }
 
 /// Architectural pattern extracted from code structure

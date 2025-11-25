@@ -129,12 +129,9 @@ impl ValidationMetrics {
             let mut rules: Vec<_> = self.violations_by_rule.iter().collect();
             rules.sort_by(|a, b| b.1.cmp(a.1));
 
-            rules
-                .iter()
-                .take(10)
-                .for_each(|(rule, count)| {
-                    report.push_str(&format!("  {}: {}\n", rule, count));
-                });
+            rules.iter().take(10).for_each(|(rule, count)| {
+                report.push_str(&format!("  {}: {}\n", rule, count));
+            });
             report.push('\n');
         }
 
@@ -143,12 +140,9 @@ impl ValidationMetrics {
             let mut files: Vec<_> = self.violations_by_file.iter().collect();
             files.sort_by(|a, b| b.1.cmp(a.1));
 
-            files
-                .iter()
-                .take(10)
-                .for_each(|(file, count)| {
-                    report.push_str(&format!("  {}: {}\n", file, count));
-                });
+            files.iter().take(10).for_each(|(file, count)| {
+                report.push_str(&format!("  {}: {}\n", file, count));
+            });
         }
 
         report

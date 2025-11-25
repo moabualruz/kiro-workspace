@@ -17,7 +17,7 @@ use std::path::PathBuf;
 #[test]
 fn test_binary_files_relocated_to_src_bin() {
     let src_bin_dir = PathBuf::from("src/bin");
-    
+
     // After restructuring, src/bin should exist
     // This test validates the structure is ready for binary relocation
     if src_bin_dir.exists() {
@@ -26,17 +26,17 @@ fn test_binary_files_relocated_to_src_bin() {
             "src/bin must be a directory at {:?}",
             src_bin_dir
         );
-        
+
         // Verify that if binaries exist, they are .rs files
         if let Ok(entries) = fs::read_dir(&src_bin_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // All files should be .rs files
                 if let Some(ext) = path.extension() {
                     assert_eq!(
@@ -57,17 +57,17 @@ fn test_binary_files_relocated_to_src_bin() {
 #[test]
 fn test_binary_entry_points_have_correct_structure() {
     let src_bin_dir = PathBuf::from("src/bin");
-    
+
     if src_bin_dir.exists() {
         if let Ok(entries) = fs::read_dir(&src_bin_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Check .rs files
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
@@ -93,24 +93,19 @@ fn test_binary_entry_points_have_correct_structure() {
 #[test]
 fn test_no_binaries_in_src_root() {
     let src_dir = PathBuf::from("src");
-    
+
     // List of files that should NOT be in src/ root
-    let disallowed_binaries = vec![
-        "cli.rs",
-        "main_cli.rs",
-        "automation.rs",
-        "tool.rs",
-    ];
-    
+    let disallowed_binaries = vec!["cli.rs", "main_cli.rs", "automation.rs", "tool.rs"];
+
     if let Ok(entries) = fs::read_dir(&src_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip directories
             if path.is_dir() {
                 continue;
             }
-            
+
             if let Some(file_name) = path.file_name() {
                 if let Some(name_str) = file_name.to_str() {
                     assert!(
@@ -131,19 +126,19 @@ fn test_no_binaries_in_src_root() {
 #[test]
 fn test_cargo_toml_references_correct_binary_paths() {
     let cargo_toml_path = PathBuf::from("Cargo.toml");
-    
+
     if let Ok(content) = fs::read_to_string(&cargo_toml_path) {
         // If [[bin]] sections exist, they should reference src/bin/ or src/main.rs
         if content.contains("[[bin]]") {
             // Extract all [[bin]] sections
             let lines: Vec<&str> = content.lines().collect();
             let mut in_bin_section = false;
-            
+
             for line in lines {
                 if line.contains("[[bin]]") {
                     in_bin_section = true;
                 }
-                
+
                 if in_bin_section && line.contains("path") {
                     // Path should reference src/bin/, src/main.rs, or be omitted
                     if line.contains("path") && line.contains("=") {
@@ -155,7 +150,7 @@ fn test_cargo_toml_references_correct_binary_paths() {
                         );
                     }
                 }
-                
+
                 if in_bin_section && line.is_empty() {
                     in_bin_section = false;
                 }
@@ -171,17 +166,17 @@ fn test_cargo_toml_references_correct_binary_paths() {
 #[test]
 fn test_binary_files_dont_contain_test_modules() {
     let src_bin_dir = PathBuf::from("src/bin");
-    
+
     if src_bin_dir.exists() {
         if let Ok(entries) = fs::read_dir(&src_bin_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Check .rs files
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
@@ -206,17 +201,17 @@ fn test_binary_files_dont_contain_test_modules() {
 #[test]
 fn test_binary_files_are_documented() {
     let src_bin_dir = PathBuf::from("src/bin");
-    
+
     if src_bin_dir.exists() {
         if let Ok(entries) = fs::read_dir(&src_bin_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Check .rs files
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
@@ -243,7 +238,7 @@ fn test_binary_files_are_documented() {
 fn test_binary_module_declarations_updated() {
     let main_rs = PathBuf::from("src/main.rs");
     let lib_rs = PathBuf::from("src/lib.rs");
-    
+
     // If main.rs exists, verify it has proper structure
     if main_rs.exists() {
         if let Ok(content) = fs::read_to_string(&main_rs) {
@@ -254,7 +249,7 @@ fn test_binary_module_declarations_updated() {
             );
         }
     }
-    
+
     // If lib.rs exists, verify it doesn't declare main as a module
     if lib_rs.exists() {
         if let Ok(content) = fs::read_to_string(&lib_rs) {
@@ -275,39 +270,39 @@ fn test_binary_module_declarations_updated() {
 fn test_no_duplicate_binary_definitions() {
     let cargo_toml_path = PathBuf::from("Cargo.toml");
     let src_bin_dir = PathBuf::from("src/bin");
-    
+
     let mut binaries_in_cargo = Vec::new();
     let mut binaries_in_src_bin = Vec::new();
-    
+
     // Collect binaries from Cargo.toml
     if let Ok(content) = fs::read_to_string(&cargo_toml_path) {
         let lines: Vec<&str> = content.lines().collect();
         let mut in_bin_section = false;
-        
+
         for line in lines {
             if line.contains("[[bin]]") {
                 in_bin_section = true;
             }
-            
+
             if in_bin_section && line.contains("name") && line.contains("=") {
                 if let Some(name) = line.split('=').nth(1) {
                     let name = name.trim().trim_matches('"').to_string();
                     binaries_in_cargo.push(name);
                 }
             }
-            
+
             if in_bin_section && line.is_empty() {
                 in_bin_section = false;
             }
         }
     }
-    
+
     // Collect binaries from src/bin/
     if src_bin_dir.exists() {
         if let Ok(entries) = fs::read_dir(&src_bin_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
                         if let Some(file_name) = path.file_stem() {
@@ -322,7 +317,7 @@ fn test_no_duplicate_binary_definitions() {
             }
         }
     }
-    
+
     // Check for duplicates
     for binary in &binaries_in_cargo {
         assert!(
@@ -340,17 +335,17 @@ fn test_no_duplicate_binary_definitions() {
 #[test]
 fn test_binary_files_use_correct_module_paths() {
     let src_bin_dir = PathBuf::from("src/bin");
-    
+
     if src_bin_dir.exists() {
         if let Ok(entries) = fs::read_dir(&src_bin_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Check .rs files
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
@@ -362,7 +357,8 @@ fn test_binary_files_use_correct_module_paths() {
                                 for line in lines {
                                     if line.contains("use ") && !line.contains("std::") {
                                         // Should use crate:: for library imports
-                                        if !line.contains("std::") && !line.contains("extern crate") {
+                                        if !line.contains("std::") && !line.contains("extern crate")
+                                        {
                                             // This is a soft check - just verify imports exist
                                             assert!(
                                                 line.contains("use "),

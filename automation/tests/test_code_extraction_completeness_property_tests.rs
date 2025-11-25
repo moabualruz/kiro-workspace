@@ -19,7 +19,7 @@ fn test_no_embedded_test_modules_in_src() {
     for entry in WalkDir::new(src_path)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
         if let Ok(content) = fs::read_to_string(path) {
@@ -46,7 +46,7 @@ fn test_no_test_files_in_src_directory() {
     for entry in WalkDir::new(src_path)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
         let file_name = path.file_name().unwrap_or_default().to_string_lossy();
@@ -80,7 +80,7 @@ fn test_test_files_exist_in_tests_directory() {
     let test_files: Vec<_> = WalkDir::new(tests_path)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .collect();
 
     assert!(
@@ -97,7 +97,7 @@ fn test_core_module_has_no_embedded_tests() {
     for entry in WalkDir::new(core_path)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
         if let Ok(content) = fs::read_to_string(path) {
@@ -122,7 +122,7 @@ fn test_cli_module_has_no_embedded_tests() {
     for entry in WalkDir::new(cli_path)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
         if let Ok(content) = fs::read_to_string(path) {
@@ -147,7 +147,7 @@ fn test_infrastructure_module_has_no_embedded_tests() {
     for entry in WalkDir::new(infra_path)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
         if let Ok(content) = fs::read_to_string(path) {

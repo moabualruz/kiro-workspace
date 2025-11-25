@@ -100,7 +100,11 @@ pub struct ValidationContext {
 
 impl ValidationContext {
     /// Create a new validation context
-    pub fn new(project_name: impl Into<String>, file_path: impl Into<String>, language: impl Into<String>) -> Self {
+    pub fn new(
+        project_name: impl Into<String>,
+        file_path: impl Into<String>,
+        language: impl Into<String>,
+    ) -> Self {
         ValidationContext {
             project_name: ProjectName::new(project_name),
             file_path: FilePath::new(file_path),
@@ -254,7 +258,7 @@ impl Validator for SyntaxValidator {
                         "sugg-syntax-001".to_string(),
                         "Provide input".to_string(),
                         "The input cannot be empty".to_string(),
-                        SuggestionCategory::SyntaxFix,
+                        SuggestionCategory::Syntax,
                     )
                     .with_confidence(1.0),
                 ),
@@ -279,7 +283,7 @@ impl Validator for SyntaxValidator {
                         "sugg-syntax-002".to_string(),
                         "Balance braces".to_string(),
                         "Check for missing or extra braces".to_string(),
-                        SuggestionCategory::SyntaxFix,
+                        SuggestionCategory::Syntax,
                     )
                     .with_confidence(0.8),
                 ),
@@ -304,7 +308,7 @@ impl Validator for SyntaxValidator {
                         "sugg-syntax-003".to_string(),
                         "Balance brackets".to_string(),
                         "Check for missing or extra brackets".to_string(),
-                        SuggestionCategory::SyntaxFix,
+                        SuggestionCategory::Syntax,
                     )
                     .with_confidence(0.8),
                 ),
@@ -352,7 +356,7 @@ impl Validator for SchemaValidator {
                             "sugg-schema-001".to_string(),
                             "Fix JSON syntax".to_string(),
                             "Check JSON formatting and syntax".to_string(),
-                            SuggestionCategory::SyntaxFix,
+                            SuggestionCategory::Syntax,
                         )
                         .with_confidence(0.7),
                     ),
@@ -406,7 +410,7 @@ impl Validator for QualityValidator {
                         "sugg-quality-001".to_string(),
                         "Remove trailing whitespace".to_string(),
                         "Trim whitespace from end of lines".to_string(),
-                        SuggestionCategory::StyleFix,
+                        SuggestionCategory::Style,
                     )
                     .with_confidence(0.95)
                     .auto_applicable(),
@@ -426,7 +430,7 @@ impl Validator for QualityValidator {
                         "sugg-quality-002".to_string(),
                         "Break long lines".to_string(),
                         "Split long lines into multiple lines".to_string(),
-                        SuggestionCategory::StyleFix,
+                        SuggestionCategory::Style,
                     )
                     .with_confidence(0.7),
                 ),

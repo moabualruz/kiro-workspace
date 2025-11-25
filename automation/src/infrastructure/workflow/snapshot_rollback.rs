@@ -327,7 +327,8 @@ impl SnapshotRollbackExecutor {
 
         // Assess configuration changes
         let configuration_changes = ConfigurationChangeInfo {
-            will_configuration_change: current_snapshot.configuration != target_snapshot.configuration,
+            will_configuration_change: current_snapshot.configuration
+                != target_snapshot.configuration,
             current_summary: format!("{:?}", current_snapshot.configuration),
             previous_summary: format!("{:?}", target_snapshot.configuration),
         };
@@ -340,7 +341,11 @@ impl SnapshotRollbackExecutor {
         );
 
         let total_changes = files_to_restore.len()
-            + (if metadata_changes.will_metadata_change { 1 } else { 0 })
+            + (if metadata_changes.will_metadata_change {
+                1
+            } else {
+                0
+            })
             + (if configuration_changes.will_configuration_change {
                 1
             } else {
@@ -363,13 +368,14 @@ impl SnapshotRollbackExecutor {
         is_metadata_affected: bool,
         is_configuration_affected: bool,
     ) -> ImpactAssessment {
-        let risk_level = if files_affected > 100 || (is_metadata_affected && is_configuration_affected) {
-            RiskLevel::High
-        } else if files_affected > 10 || is_metadata_affected || is_configuration_affected {
-            RiskLevel::Medium
-        } else {
-            RiskLevel::Low
-        };
+        let risk_level =
+            if files_affected > 100 || (is_metadata_affected && is_configuration_affected) {
+                RiskLevel::High
+            } else if files_affected > 10 || is_metadata_affected || is_configuration_affected {
+                RiskLevel::Medium
+            } else {
+                RiskLevel::Low
+            };
 
         let estimated_time_seconds = (files_affected as u32 / 10) + 1;
 
@@ -488,7 +494,10 @@ impl SnapshotRollbackExecutor {
 
     /// Get successful rollback count
     pub fn get_successful_rollback_count(&self) -> usize {
-        self.rollback_history.iter().filter(|r| r.is_successful).count()
+        self.rollback_history
+            .iter()
+            .filter(|r| r.is_successful)
+            .count()
     }
 
     /// Get pending operation count

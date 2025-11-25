@@ -357,10 +357,9 @@ impl SteeringRuleLoader {
                 Ok(true)
             }
 
-            InclusionStrategy::Language(lang) => Ok(context
-                .language
-                .as_ref()
-                .is_some_and(|l| l == lang)),
+            InclusionStrategy::Language(lang) => {
+                Ok(context.language.as_ref().is_some_and(|l| l == lang))
+            }
 
             InclusionStrategy::Framework(fw) => {
                 Ok(context.framework.as_ref().is_some_and(|f| f == fw))

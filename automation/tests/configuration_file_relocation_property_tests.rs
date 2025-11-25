@@ -17,27 +17,23 @@ use std::path::PathBuf;
 #[test]
 fn test_configuration_files_relocated_to_config_dir() {
     let config_dir = PathBuf::from("config");
-    
+
     // Verify config directory exists
     assert!(
         config_dir.exists(),
         "config directory must exist at {:?}",
         config_dir
     );
-    
+
     assert!(
         config_dir.is_dir(),
         "config must be a directory at {:?}",
         config_dir
     );
-    
+
     // Verify required configuration files exist
-    let required_configs = vec![
-        "clippy.toml",
-        "rust-toolchain.toml",
-        "insta.yaml",
-    ];
-    
+    let required_configs = vec!["clippy.toml", "rust-toolchain.toml", "insta.yaml"];
+
     for config_file in required_configs {
         let config_path = config_dir.join(config_file);
         assert!(
@@ -56,7 +52,7 @@ fn test_configuration_files_relocated_to_config_dir() {
 #[test]
 fn test_no_configuration_files_in_src_root() {
     let src_dir = PathBuf::from("src");
-    
+
     // List of configuration files that should NOT be in src/
     let disallowed_configs = [
         "clippy.toml",
@@ -65,16 +61,16 @@ fn test_no_configuration_files_in_src_root() {
         ".env",
         ".env.example",
     ];
-    
+
     if let Ok(entries) = fs::read_dir(&src_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip directories
             if path.is_dir() {
                 continue;
             }
-            
+
             if let Some(file_name) = path.file_name() {
                 if let Some(name_str) = file_name.to_str() {
                     assert!(
@@ -95,23 +91,19 @@ fn test_no_configuration_files_in_src_root() {
 #[test]
 fn test_no_configuration_files_in_project_root() {
     let root_dir = PathBuf::from(".");
-    
+
     // List of configuration files that should NOT be in root
-    let disallowed_configs = [
-        "clippy.toml",
-        "rust-toolchain.toml",
-        "insta.yaml",
-    ];
-    
+    let disallowed_configs = ["clippy.toml", "rust-toolchain.toml", "insta.yaml"];
+
     if let Ok(entries) = fs::read_dir(&root_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip directories
             if path.is_dir() {
                 continue;
             }
-            
+
             if let Some(file_name) = path.file_name() {
                 if let Some(name_str) = file_name.to_str() {
                     assert!(
@@ -132,7 +124,7 @@ fn test_no_configuration_files_in_project_root() {
 #[test]
 fn test_cargo_toml_references_correct_config_paths() {
     let cargo_toml_path = PathBuf::from("Cargo.toml");
-    
+
     if let Ok(content) = fs::read_to_string(&cargo_toml_path) {
         // Check for references to configuration files
         if content.contains("clippy") {
@@ -142,7 +134,7 @@ fn test_cargo_toml_references_correct_config_paths() {
                 "Cargo.toml should reference config/clippy.toml, not clippy.toml in root"
             );
         }
-        
+
         if content.contains("rust-toolchain") {
             // If rust-toolchain is referenced, it should point to config/
             assert!(
@@ -160,17 +152,17 @@ fn test_cargo_toml_references_correct_config_paths() {
 #[test]
 fn test_configuration_files_not_modified() {
     let config_dir = PathBuf::from("config");
-    
+
     if config_dir.exists() {
         if let Ok(entries) = fs::read_dir(&config_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify file is readable and not empty
                 if let Ok(content) = fs::read_to_string(&path) {
                     assert!(
@@ -190,17 +182,17 @@ fn test_configuration_files_not_modified() {
 #[test]
 fn test_configuration_files_have_correct_permissions() {
     let config_dir = PathBuf::from("config");
-    
+
     if config_dir.exists() {
         if let Ok(entries) = fs::read_dir(&config_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify file is readable
                 assert!(
                     fs::read_to_string(&path).is_ok(),
@@ -219,20 +211,22 @@ fn test_configuration_files_have_correct_permissions() {
 #[test]
 fn test_build_scripts_reference_correct_config_paths() {
     let build_script = PathBuf::from("build.rs");
-    
+
     if build_script.exists() {
         if let Ok(content) = fs::read_to_string(&build_script) {
             // If build script references config files, should use config/ path
             if content.contains("clippy.toml") {
                 assert!(
-                    content.contains("config/clippy.toml") || content.contains("config\\clippy.toml"),
+                    content.contains("config/clippy.toml")
+                        || content.contains("config\\clippy.toml"),
                     "build.rs should reference config/clippy.toml"
                 );
             }
-            
+
             if content.contains("rust-toolchain.toml") {
                 assert!(
-                    content.contains("config/rust-toolchain.toml") || content.contains("config\\rust-toolchain.toml"),
+                    content.contains("config/rust-toolchain.toml")
+                        || content.contains("config\\rust-toolchain.toml"),
                     "build.rs should reference config/rust-toolchain.toml"
                 );
             }
@@ -247,7 +241,7 @@ fn test_build_scripts_reference_correct_config_paths() {
 #[test]
 fn test_source_code_references_correct_config_paths() {
     let src_dir = PathBuf::from("src");
-    
+
     if src_dir.exists() {
         // Walk through source files
         let _ = walk_dir_for_config_refs(&src_dir);
@@ -258,7 +252,7 @@ fn walk_dir_for_config_refs(dir: &PathBuf) -> std::io::Result<()> {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             if path.is_dir() {
                 let _ = walk_dir_for_config_refs(&path);
             } else if let Some(ext) = path.extension() {
@@ -273,7 +267,7 @@ fn walk_dir_for_config_refs(dir: &PathBuf) -> std::io::Result<()> {
                             if line.trim().starts_with("//") {
                                 continue;
                             }
-                            
+
                             // Check for actual code references to clippy.toml
                             if line.contains("clippy.toml") && !line.trim().starts_with("//") {
                                 if !line.contains("config/") && !line.contains("config\\") {
@@ -301,21 +295,21 @@ fn walk_dir_for_config_refs(dir: &PathBuf) -> std::io::Result<()> {
 #[test]
 fn test_configuration_directory_properly_organized() {
     let config_dir = PathBuf::from("config");
-    
+
     if config_dir.exists() {
         if let Ok(entries) = fs::read_dir(&config_dir) {
             let mut file_count = 0;
-            
+
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 file_count += 1;
-                
+
                 // Verify file has a meaningful name
                 if let Some(file_name) = path.file_name() {
                     if let Some(name_str) = file_name.to_str() {
@@ -327,7 +321,7 @@ fn test_configuration_directory_properly_organized() {
                     }
                 }
             }
-            
+
             // Should have at least the required configuration files
             assert!(
                 file_count >= 3,
@@ -343,17 +337,13 @@ fn test_configuration_directory_properly_organized() {
 /// in exactly one location (config/ directory).
 #[test]
 fn test_no_duplicate_configuration_files() {
-    let config_files = vec![
-        "clippy.toml",
-        "rust-toolchain.toml",
-        "insta.yaml",
-    ];
-    
+    let config_files = vec!["clippy.toml", "rust-toolchain.toml", "insta.yaml"];
+
     for config_file in config_files {
         let in_config = PathBuf::from("config").join(config_file).exists();
         let in_root = PathBuf::from(config_file).exists();
         let in_src = PathBuf::from("src").join(config_file).exists();
-        
+
         // File should exist in config/ but not in root or src/
         if in_config {
             assert!(
@@ -377,24 +367,24 @@ fn test_no_duplicate_configuration_files() {
 #[test]
 fn test_configuration_files_are_accessible() {
     let config_dir = PathBuf::from("config");
-    
+
     if config_dir.exists() {
         if let Ok(entries) = fs::read_dir(&config_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify file is accessible
                 assert!(
                     path.exists(),
                     "Configuration file {:?} should be accessible",
                     path
                 );
-                
+
                 // Verify file can be read
                 assert!(
                     fs::read_to_string(&path).is_ok(),
@@ -413,16 +403,13 @@ fn test_configuration_files_are_accessible() {
 #[test]
 fn test_gitignore_includes_config_directory() {
     let gitignore_path = PathBuf::from(".gitignore");
-    
+
     if gitignore_path.exists() {
         if let Ok(content) = fs::read_to_string(&gitignore_path) {
             // .gitignore should have rules for config directory
             // (or config files should be tracked)
             // This is a soft check - just verify .gitignore exists
-            assert!(
-                !content.is_empty(),
-                ".gitignore should not be empty"
-            );
+            assert!(!content.is_empty(), ".gitignore should not be empty");
         }
     }
 }
@@ -434,17 +421,17 @@ fn test_gitignore_includes_config_directory() {
 #[test]
 fn test_configuration_files_match_expected_format() {
     let config_dir = PathBuf::from("config");
-    
+
     if config_dir.exists() {
         if let Ok(entries) = fs::read_dir(&config_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 if let Some(ext) = path.extension() {
                     if let Ok(content) = fs::read_to_string(&path) {
                         match ext.to_str() {

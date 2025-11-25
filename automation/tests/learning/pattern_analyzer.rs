@@ -6,23 +6,23 @@ mod tests {
     fn test_naming_convention_detection() {
         assert_eq!(
             NamingPatternExtractor::detect_convention("camelCase"),
-            Some(NamingConvention::CamelCase)
+            Some(NamingConvention::Camel)
         );
         assert_eq!(
             NamingPatternExtractor::detect_convention("snake_case"),
-            Some(NamingConvention::SnakeCase)
+            Some(NamingConvention::Snake)
         );
         assert_eq!(
             NamingPatternExtractor::detect_convention("PascalCase"),
-            Some(NamingConvention::PascalCase)
+            Some(NamingConvention::Pascal)
         );
         assert_eq!(
             NamingPatternExtractor::detect_convention("SCREAMING_SNAKE_CASE"),
-            Some(NamingConvention::ScreamingSnakeCase)
+            Some(NamingConvention::Upper)
         );
         assert_eq!(
             NamingPatternExtractor::detect_convention("kebab-case"),
-            Some(NamingConvention::KebabCase)
+            Some(NamingConvention::Kebab)
         );
     }
 

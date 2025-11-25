@@ -43,12 +43,14 @@ Feature F8 systematically identifies and replaces deprecated Rust APIs with mode
    - Update function signatures where necessary
    - Adjust error handling if modern API differs
    - Maintain code style and formatting consistency
+   - Follow Rust idioms and best practices per [rust-code-quality.md](../../../../../../.kiro/steering/rust-code-quality.md)
 
 2. **Comprehensive Coverage**
    - Ensure all occurrences of deprecated API are replaced
    - Check both direct usage and indirect usage through other functions
    - Update documentation and comments referencing deprecated APIs
    - Verify no deprecated APIs remain in the codebase
+   - Maintain semver compatibility or document breaking changes
 
 3. **Compilation Verification**
    - Execute `cargo build` to verify compilation succeeds
@@ -85,6 +87,7 @@ Feature F8 systematically identifies and replaces deprecated Rust APIs with mode
 **Responsibility**: Identify deprecated APIs in the codebase.
 
 **Interface**:
+
 ```rust
 pub struct DeprecationScanner {
     project_root: PathBuf,
@@ -104,6 +107,7 @@ impl DeprecationScanner {
 **Responsibility**: Research and document modern alternatives for deprecated APIs.
 
 **Interface**:
+
 ```rust
 pub struct AlternativeResearcher;
 
@@ -120,6 +124,7 @@ impl AlternativeResearcher {
 **Responsibility**: Replace deprecated API usages with modern alternatives.
 
 **Interface**:
+
 ```rust
 pub struct APIReplacer {
     project_root: PathBuf,
@@ -138,6 +143,7 @@ impl APIReplacer {
 **Responsibility**: Verify that API replacements maintain functionality.
 
 **Interface**:
+
 ```rust
 pub struct FunctionalityVerifier {
     project_root: PathBuf,
@@ -157,6 +163,7 @@ impl FunctionalityVerifier {
 **Responsibility**: Create comprehensive replacement report.
 
 **Interface**:
+
 ```rust
 pub struct DocumentationGenerator;
 
@@ -272,6 +279,7 @@ pub enum RegressionStatus {
 ### Unit Tests
 
 **Test Coverage**:
+
 - Deprecation scanner correctly identifies deprecated APIs
 - Alternative researcher finds correct modern alternatives
 - API replacer correctly updates code
@@ -279,6 +287,7 @@ pub enum RegressionStatus {
 - Documentation generator creates valid reports
 
 **Test Approach**:
+
 - Mock file system for scanner tests
 - Use test fixtures with known deprecated APIs
 - Verify replacement logic with sample code
@@ -287,12 +296,14 @@ pub enum RegressionStatus {
 ### Integration Tests
 
 **Test Coverage**:
+
 - End-to-end replacement workflow
 - Compilation verification after replacement
 - Test suite execution after replacement
 - Report generation with real project data
 
 **Test Approach**:
+
 - Use test project with known deprecated APIs
 - Execute full replacement pipeline
 - Verify compilation and tests pass
@@ -300,17 +311,23 @@ pub enum RegressionStatus {
 
 ### Property-Based Tests
 
-**Property 1: Replacement Completeness**
-- *For any* deprecated API, all occurrences in the codebase SHALL be replaced
-- **Validates: Requirements F8-2**
+#### Property 1: Replacement Completeness
 
-**Property 2: Functionality Preservation**
-- *For any* replaced API, the behavior of affected code SHALL remain identical
-- **Validates: Requirements F8-3**
+*For any* deprecated API, all occurrences in the codebase SHALL be replaced
 
-**Property 3: Compilation Success**
-- *For any* successful replacement, `cargo build` SHALL succeed without deprecation warnings
-- **Validates: Requirements F8-2**
+**Validates: Requirements F8-2**
+
+#### Property 2: Functionality Preservation
+
+*For any* replaced API, the behavior of affected code SHALL remain identical
+
+**Validates: Requirements F8-3**
+
+#### Property 3: Compilation Success
+
+*For any* successful replacement, `cargo build` SHALL succeed without deprecation warnings
+
+**Validates: Requirements F8-2**
 
 ## Correctness Properties
 
@@ -355,6 +372,14 @@ A property is a characteristic or behavior that should hold true across all vali
 **Validates: Requirements F8-3**
 
 **Rationale**: API replacements must not break existing tests. This property ensures the test suite continues to pass after replacement.
+
+### Property 6: Rust Idiom Compliance
+
+*For any* replaced API, the replacement code SHALL follow Rust idioms and best practices as documented in [rust-code-quality.md](../../../../../../.kiro/steering/rust-code-quality.md).
+
+**Validates: Requirements F8-2**
+
+**Rationale**: Replacements must not only work correctly but also maintain code quality standards. This property ensures that modernization improves code quality, not just removes warnings.
 
 ## Exit Criteria
 

@@ -335,9 +335,7 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
         // Store the pinned version
         {
             let mut pinned = self.pinned_versions.write().unwrap();
-            let project_pins = pinned
-                .entry(project.to_string())
-                .or_default();
+            let project_pins = pinned.entry(project.to_string()).or_default();
             project_pins.insert(standard_id.to_string(), version.to_string());
         }
 

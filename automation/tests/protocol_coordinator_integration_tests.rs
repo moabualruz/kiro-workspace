@@ -11,18 +11,18 @@
 use std::sync::Arc;
 use std::time::Duration;
 use tempfile::TempDir;
+use workspace_tools::protocol::coordinator::ProtocolCoordinator;
 use workspace_tools::protocol::disagreement::{
     DefaultDisagreementDetector, DefaultDisagreementEscalator,
 };
 use workspace_tools::protocol::fallback::DefaultFallbackHandler;
+use workspace_tools::protocol::fallback::FallbackHandler;
+use workspace_tools::protocol::logger::InteractionLogger;
 use workspace_tools::protocol::logger::{AuditTrailLogger, InteractionFilter};
 use workspace_tools::protocol::router::PhaseAwareRouter;
 use workspace_tools::protocol::timeout::DefaultTimeoutManager;
-use workspace_tools::protocol::validator::JsonSchemaValidator;
-use workspace_tools::protocol::fallback::FallbackHandler;
-use workspace_tools::protocol::logger::InteractionLogger;
-use workspace_tools::protocol::coordinator::ProtocolCoordinator;
 use workspace_tools::protocol::timeout::TimeoutManager;
+use workspace_tools::protocol::validator::JsonSchemaValidator;
 use workspace_tools::protocol::{Message, MessageMetadata};
 
 // ============================================================================
@@ -1100,7 +1100,7 @@ fn test_workflow_with_all_components_integrated() {
 
     // Process multiple requests through all phases
     // Note: Clarification is handled within Analysis phase through low confidence responses
-    let phases = vec![
+    let phases = [
         (
             "AnalysisRequest",
             "analysis",
@@ -1276,8 +1276,8 @@ fn test_low_confidence_response_handling() {
 
 #[tokio::test]
 async fn test_protocol_llm_integration_with_error_handling() {
-    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
     use workspace_tools::protocol::integration::ProtocolLLMIntegration;
+    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
 
     let config = HealthCheckConfig::default();
     let health_manager = Arc::new(LLMHealthCheckManager::new(config));
@@ -1400,8 +1400,8 @@ fn test_validation_error_recovery_workflow() {
 
 #[test]
 fn test_comprehensive_error_handling_workflow() {
-    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
     use workspace_tools::protocol::integration::ProtocolLLMIntegration;
+    use workspace_tools::protocol::llm_health_check::{HealthCheckConfig, LLMHealthCheckManager};
 
     let validator = Arc::new(JsonSchemaValidator::new());
     let router = Arc::new(PhaseAwareRouter::with_default_handlers());
@@ -1409,7 +1409,7 @@ fn test_comprehensive_error_handling_workflow() {
     let log_path = temp_dir.path().join("test.jsonl");
     let logger = Arc::new(AuditTrailLogger::new(&log_path).unwrap());
 
-    let coordinator = ProtocolCoordinator::new()
+    let _coordinator = ProtocolCoordinator::new()
         .with_validator(validator)
         .with_router(router)
         .with_logger(logger.clone());
@@ -1423,13 +1423,13 @@ fn test_comprehensive_error_handling_workflow() {
     let _ = integration.handle_validation_error("req-1", "Test validation error");
 
     // Test LLM unavailability handling (synchronous)
-    let _ = integration.handle_llm_unavailability("req-2");
+    std::mem::drop(integration.handle_llm_unavailability("req-2"));
 
     // Test validation failure handling
-    let _ = integration.handle_validation_failure("req-3", 2, 1);
+    std::mem::drop(integration.handle_validation_failure("req-3", 2, 1));
 
     // Test low confidence handling
-    let _ = integration.handle_low_confidence("req-4", 0.5);
+    std::mem::drop(integration.handle_low_confidence("req-4", 0.5));
 
     // Test phase transition logging
     let _ = integration.log_phase_transition("req-5", "Analysis");

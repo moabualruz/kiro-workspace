@@ -71,8 +71,8 @@ pub use analysis_phase::{DomainEntity, DomainLogic, EntityAttribute, EntityRelat
 // Re-export collaboration types
 pub use collaboration::{ApprovalGate, CollaborationMessage};
 pub use disagreement_resolution::{
-    Disagreement, DisagreementApprovalRequest, DisagreementDetector,
-    DisagreementLogger, DisagreementResolver,
+    Disagreement, DisagreementApprovalRequest, DisagreementDetector, DisagreementLogger,
+    DisagreementResolver,
 };
 
 // Re-export error types

@@ -38,7 +38,9 @@ impl ValidatorRegistry {
 
     /// Register a validator for a language
     pub fn register(&self, language: &str, validator: Arc<dyn CodeValidator>) -> Result<()> {
-        let mut validators = self.validators.write()
+        let mut validators = self
+            .validators
+            .write()
             .map_err(|e| anyhow!("Failed to acquire write lock: {}", e))?;
         validators
             .entry(language.to_string())
@@ -49,7 +51,9 @@ impl ValidatorRegistry {
 
     /// Get validators for a language
     pub fn get_validators(&self, language: &str) -> Result<Vec<Arc<dyn CodeValidator>>> {
-        let validators = self.validators.read()
+        let validators = self
+            .validators
+            .read()
             .map_err(|e| anyhow!("Failed to acquire read lock: {}", e))?;
         validators
             .get(language)

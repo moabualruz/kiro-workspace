@@ -126,9 +126,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         record: &ApprovedExceptionRecord,
     ) -> ExceptionManagementResult<()> {
-        let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut exceptions = self
+            .exceptions
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         if exceptions.contains_key(&record.id) {
             return Err(ExceptionManagementError::StorageError(format!(
@@ -138,9 +139,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         }
 
         // Store in history
-        let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut history = self
+            .history
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         history
             .entry(record.id.clone())
@@ -155,9 +157,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         workspace_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
-        let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let exceptions = self
+            .exceptions
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = exceptions
             .values()
@@ -174,9 +177,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         standard_id: &str,
         location: &CodeLocation,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
-        let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let exceptions = self
+            .exceptions
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = exceptions
             .values()
@@ -196,9 +200,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         query: ExceptionQuery,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
-        let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let exceptions = self
+            .exceptions
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = exceptions
             .values()
@@ -247,9 +252,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
     }
 
     fn expire_exception(&self, exception_id: &str) -> ExceptionManagementResult<()> {
-        let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut exceptions = self
+            .exceptions
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let exception = exceptions.get_mut(exception_id).ok_or_else(|| {
             ExceptionManagementError::NotFound(format!(
@@ -269,9 +275,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         exception.updated_at = Utc::now();
 
         // Update history
-        let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut history = self
+            .history
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         if let Some(history_vec) = history.get_mut(exception_id) {
             history_vec.push(exception.clone());
@@ -285,9 +292,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         exception_id: &str,
         reason: String,
     ) -> ExceptionManagementResult<()> {
-        let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut exceptions = self
+            .exceptions
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let exception = exceptions.get_mut(exception_id).ok_or_else(|| {
             ExceptionManagementError::NotFound(format!(
@@ -307,9 +315,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         exception.updated_at = Utc::now();
 
         // Update history
-        let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut history = self
+            .history
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         if let Some(history_vec) = history.get_mut(exception_id) {
             history_vec.push(exception.clone());
@@ -319,14 +328,16 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
     }
 
     fn check_expiration(&self) -> ExceptionManagementResult<()> {
-        let mut exceptions = self.exceptions.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut exceptions = self
+            .exceptions
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let now = Utc::now();
-        let mut history = self.history.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut history = self
+            .history
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         for exception in exceptions.values_mut() {
             if exception.status == ExceptionStatus::Active && exception.duration.is_expired() {
@@ -346,9 +357,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         exception_id: &str,
     ) -> ExceptionManagementResult<Option<ApprovedExceptionRecord>> {
-        let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let exceptions = self
+            .exceptions
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         Ok(exceptions.get(exception_id).cloned())
     }
@@ -357,9 +369,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         developer_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
-        let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let exceptions = self
+            .exceptions
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = exceptions
             .values()
@@ -374,9 +387,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         standard_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
-        let exceptions = self.exceptions.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let exceptions = self
+            .exceptions
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = exceptions
             .values()
@@ -391,9 +405,10 @@ impl ExceptionRegistry for InMemoryExceptionRegistry {
         &self,
         exception_id: &str,
     ) -> ExceptionManagementResult<Vec<ApprovedExceptionRecord>> {
-        let history = self.history.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let history = self
+            .history
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         Ok(history.get(exception_id).cloned().unwrap_or_default())
     }

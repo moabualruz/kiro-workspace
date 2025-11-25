@@ -14,7 +14,7 @@ use std::process::Command;
 fn test_cargo_build_release_succeeds() {
     // This test verifies that `cargo build --release` returns exit code 0
     let output = Command::new("cargo")
-        .args(&["build", "--release"])
+        .args(["build", "--release"])
         .output()
         .expect("Failed to execute cargo build --release");
 
@@ -58,9 +58,8 @@ fn test_release_binary_is_executable() {
     );
 
     // Check file size (should be > 0)
-    let metadata = fs::metadata(binary_path)
-        .expect("Failed to get binary metadata");
-    
+    let metadata = fs::metadata(binary_path).expect("Failed to get binary metadata");
+
     assert!(
         metadata.len() > 0,
         "Release binary is empty (size: {} bytes)",
@@ -72,7 +71,7 @@ fn test_release_binary_is_executable() {
 fn test_no_build_errors() {
     // This test verifies that there are no build errors
     let output = Command::new("cargo")
-        .args(&["build", "--release"])
+        .args(["build", "--release"])
         .output()
         .expect("Failed to execute cargo build --release");
 
@@ -97,7 +96,7 @@ fn test_no_build_errors() {
 fn test_release_build_with_all_features() {
     // This test verifies that the release build succeeds with all features enabled
     let output = Command::new("cargo")
-        .args(&["build", "--release", "--all-features"])
+        .args(["build", "--release", "--all-features"])
         .output()
         .expect("Failed to execute cargo build --release --all-features");
 
@@ -118,9 +117,8 @@ fn test_release_binary_size_reasonable() {
         Path::new("target/release/wst")
     };
 
-    let metadata = fs::metadata(binary_path)
-        .expect("Failed to get binary metadata");
-    
+    let metadata = fs::metadata(binary_path).expect("Failed to get binary metadata");
+
     let size_mb = metadata.len() as f64 / (1024.0 * 1024.0);
 
     // Release binary should be between 1MB and 50MB for a CLI tool
@@ -130,4 +128,3 @@ fn test_release_binary_size_reasonable() {
         size_mb
     );
 }
-

@@ -1,10 +1,12 @@
 use chrono::Utc;
 use std::collections::HashMap;
-use workspace_tools::standards::{
-    AuditLogEntry, CodeLocation, ComplianceExportFormat, ComplianceReport, ComplianceReporter,
-    DefaultComplianceReporter, EnforcementAction, ProjectCompliance, StandardViolation,
-    TrendDirection, ViolationSeverity,
+use workspace_tools::standards::compliance::{
+    ComplianceReporter, DefaultComplianceReporter, ProjectCompliance, TrendDirection,
 };
+use workspace_tools::standards::{
+    ComplianceExportFormat, ComplianceReport, EnforcementAction, StandardViolation,
+};
+use workspace_tools::standards::{AuditLogEntry, CodeLocation, ViolationSeverity};
 
 fn create_test_audit_log(
     project_id: &str,
@@ -283,7 +285,7 @@ fn test_project_compliance_calculation_all_violations() {
 
 #[test]
 fn test_trend_direction_stable() {
-    use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
+    use workspace_tools::standards::compliance::{ComplianceDataPoint, ComplianceTrends};
     let mut trends = ComplianceTrends::new("project1".to_string());
     trends.data_points.push(ComplianceDataPoint {
         timestamp: Utc::now(),
@@ -304,7 +306,7 @@ fn test_trend_direction_stable() {
 
 #[test]
 fn test_trend_direction_improving() {
-    use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
+    use workspace_tools::standards::compliance::{ComplianceDataPoint, ComplianceTrends};
     let mut trends = ComplianceTrends::new("project1".to_string());
     trends.data_points.push(ComplianceDataPoint {
         timestamp: Utc::now(),
@@ -326,7 +328,7 @@ fn test_trend_direction_improving() {
 
 #[test]
 fn test_trend_direction_declining() {
-    use workspace_tools::standards::{ComplianceDataPoint, ComplianceTrends};
+    use workspace_tools::standards::compliance::{ComplianceDataPoint, ComplianceTrends};
     let mut trends = ComplianceTrends::new("project1".to_string());
     trends.data_points.push(ComplianceDataPoint {
         timestamp: Utc::now(),

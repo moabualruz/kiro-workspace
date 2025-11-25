@@ -16,25 +16,21 @@ use std::path::PathBuf;
 #[test]
 fn test_directory_structure_compliance() {
     let src_dir = PathBuf::from("src");
-    
+
     // Verify src directory exists
     assert!(
         src_dir.exists(),
         "src directory must exist at {:?}",
         src_dir
     );
-    
+
     // Verify src is a directory
-    assert!(
-        src_dir.is_dir(),
-        "src must be a directory at {:?}",
-        src_dir
-    );
-    
+    assert!(src_dir.is_dir(), "src must be a directory at {:?}", src_dir);
+
     // Verify main entry points exist
     let main_rs = src_dir.join("main.rs");
     let lib_rs = src_dir.join("lib.rs");
-    
+
     assert!(
         main_rs.exists(),
         "main.rs entry point must exist at {:?}",
@@ -54,15 +50,9 @@ fn test_directory_structure_compliance() {
 #[test]
 fn test_required_module_directories_exist() {
     let src_dir = PathBuf::from("src");
-    
-    let required_modules = vec![
-        "cli",
-        "commands",
-        "core",
-        "infrastructure",
-        "utils",
-    ];
-    
+
+    let required_modules = vec!["cli", "commands", "core", "infrastructure", "utils"];
+
     for module in required_modules {
         let module_path = src_dir.join(module);
         assert!(
@@ -77,7 +67,7 @@ fn test_required_module_directories_exist() {
             module,
             module_path
         );
-        
+
         // Verify mod.rs exists in each module
         let mod_rs = module_path.join("mod.rs");
         assert!(
@@ -96,26 +86,23 @@ fn test_required_module_directories_exist() {
 #[test]
 fn test_no_orphaned_rust_files_in_src() {
     let src_dir = PathBuf::from("src");
-    
+
     let allowed_root_files = vec!["main.rs", "lib.rs"];
-    
+
     if let Ok(entries) = fs::read_dir(&src_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip directories
             if path.is_dir() {
                 continue;
             }
-            
+
             // Check if it's a .rs file
             if let Some(ext) = path.extension() {
                 if ext == "rs" {
-                    let file_name = path
-                        .file_name()
-                        .and_then(|n| n.to_str())
-                        .unwrap_or("");
-                    
+                    let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+
                     assert!(
                         allowed_root_files.contains(&file_name),
                         "Orphaned .rs file found at {:?}. Only {:?} are allowed in src/",
@@ -135,38 +122,31 @@ fn test_no_orphaned_rust_files_in_src() {
 #[test]
 fn test_module_files_have_proper_structure() {
     let src_dir = PathBuf::from("src");
-    
+
     let modules_to_check = vec!["cli", "commands", "core", "infrastructure", "utils"];
-    
+
     for module_name in modules_to_check {
         let module_path = src_dir.join(module_name);
-        
+
         // Verify mod.rs exists
         let mod_rs = module_path.join("mod.rs");
-        assert!(
-            mod_rs.exists(),
-            "Module '{}' must have mod.rs",
-            module_name
-        );
-        
+        assert!(mod_rs.exists(), "Module '{}' must have mod.rs", module_name);
+
         // Verify all .rs files in module are either mod.rs or valid module files
         if let Ok(entries) = fs::read_dir(&module_path) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories (sub-modules)
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Check .rs files
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
-                        let file_name = path
-                            .file_name()
-                            .and_then(|n| n.to_str())
-                            .unwrap_or("");
-                        
+                        let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+
                         // File should be mod.rs or a valid module file
                         assert!(
                             file_name == "mod.rs" || !file_name.starts_with('.'),
@@ -188,21 +168,17 @@ fn test_module_files_have_proper_structure() {
 #[test]
 fn test_configuration_directory_structure() {
     let config_dir = PathBuf::from("config");
-    
+
     // Verify config directory exists
     assert!(
         config_dir.exists(),
         "config directory must exist at {:?}",
         config_dir
     );
-    
+
     // Verify required configuration files
-    let required_configs = vec![
-        "clippy.toml",
-        "rust-toolchain.toml",
-        "insta.yaml",
-    ];
-    
+    let required_configs = vec!["clippy.toml", "rust-toolchain.toml", "insta.yaml"];
+
     for config_file in required_configs {
         let config_path = config_dir.join(config_file);
         assert!(
@@ -221,21 +197,21 @@ fn test_configuration_directory_structure() {
 #[test]
 fn test_tests_directory_structure() {
     let tests_dir = PathBuf::from("tests");
-    
+
     // Verify tests directory exists
     assert!(
         tests_dir.exists(),
         "tests directory must exist at {:?}",
         tests_dir
     );
-    
+
     // Verify tests is a directory
     assert!(
         tests_dir.is_dir(),
         "tests must be a directory at {:?}",
         tests_dir
     );
-    
+
     // Verify common test utilities exist
     let common_dir = tests_dir.join("common");
     assert!(
@@ -251,17 +227,17 @@ fn test_tests_directory_structure() {
 #[test]
 fn test_no_duplicate_module_declarations() {
     let src_dir = PathBuf::from("src");
-    
+
     // Read lib.rs to check module declarations
     let lib_rs_path = src_dir.join("lib.rs");
     if let Ok(content) = fs::read_to_string(&lib_rs_path) {
         // Count module declarations for each module
         let modules = vec!["cli", "commands", "core", "infrastructure", "utils"];
-        
+
         for module in modules {
             let pattern = format!("pub mod {};", module);
             let count = content.matches(&pattern).count();
-            
+
             assert!(
                 count <= 1,
                 "Module '{}' should be declared at most once in lib.rs, found {} declarations",
@@ -279,27 +255,24 @@ fn test_no_duplicate_module_declarations() {
 #[test]
 fn test_deprecated_code_organization() {
     let deprecated_dir = PathBuf::from("src/deprecated");
-    
+
     // Verify deprecated directory exists
     assert!(
         deprecated_dir.exists(),
         "deprecated directory must exist at {:?}",
         deprecated_dir
     );
-    
+
     // Verify DEPRECATION.md exists
     let deprecation_doc = deprecated_dir.join("DEPRECATION.md");
     assert!(
         deprecation_doc.exists(),
         "DEPRECATION.md must exist in deprecated directory"
     );
-    
+
     // Verify mod.rs exists
     let mod_rs = deprecated_dir.join("mod.rs");
-    assert!(
-        mod_rs.exists(),
-        "mod.rs must exist in deprecated directory"
-    );
+    assert!(mod_rs.exists(), "mod.rs must exist in deprecated directory");
 }
 
 /// Property 9: Cargo Configuration Exists
@@ -315,7 +288,7 @@ fn test_cargo_configuration_exists() {
         "Cargo.toml must exist at {:?}",
         cargo_toml
     );
-    
+
     // Verify .cargo/config.toml exists
     let cargo_config = PathBuf::from(".cargo/config.toml");
     assert!(
@@ -333,7 +306,7 @@ fn test_cargo_configuration_exists() {
 fn test_no_circular_module_dependencies() {
     // This is a structural test - verify that core module doesn't depend on other modules
     let core_dir = PathBuf::from("src/core");
-    
+
     if let Ok(content) = fs::read_to_string(core_dir.join("mod.rs")) {
         // Core should not import from cli, commands, or infrastructure
         let forbidden_imports = vec![
@@ -341,7 +314,7 @@ fn test_no_circular_module_dependencies() {
             "use crate::commands",
             "use crate::infrastructure",
         ];
-        
+
         for forbidden in forbidden_imports {
             assert!(
                 !content.contains(forbidden),
@@ -359,16 +332,16 @@ fn test_no_circular_module_dependencies() {
 #[test]
 fn test_all_module_directories_have_mod_rs() {
     let src_dir = PathBuf::from("src");
-    
+
     if let Ok(entries) = fs::read_dir(&src_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip files, only check directories
             if !path.is_dir() {
                 continue;
             }
-            
+
             // Skip hidden directories
             if let Some(name) = path.file_name() {
                 if let Some(name_str) = name.to_str() {
@@ -377,7 +350,7 @@ fn test_all_module_directories_have_mod_rs() {
                     }
                 }
             }
-            
+
             // Verify mod.rs exists in directory
             let mod_rs = path.join("mod.rs");
             assert!(
@@ -396,13 +369,13 @@ fn test_all_module_directories_have_mod_rs() {
 #[test]
 fn test_infrastructure_submodules_organized() {
     let infrastructure_dir = PathBuf::from("src/infrastructure");
-    
+
     // Verify infrastructure directory exists
     assert!(
         infrastructure_dir.exists(),
         "infrastructure directory must exist"
     );
-    
+
     // Verify key sub-modules exist
     let key_submodules = vec![
         "boilerplate_management",
@@ -414,7 +387,7 @@ fn test_infrastructure_submodules_organized() {
         "storage",
         "workflow",
     ];
-    
+
     for submodule in key_submodules {
         let submodule_path = infrastructure_dir.join(submodule);
         assert!(
@@ -422,7 +395,7 @@ fn test_infrastructure_submodules_organized() {
             "Infrastructure sub-module '{}' must exist",
             submodule
         );
-        
+
         // Verify mod.rs exists
         let mod_rs = submodule_path.join("mod.rs");
         assert!(
@@ -440,7 +413,7 @@ fn test_infrastructure_submodules_organized() {
 #[test]
 fn test_no_rust_files_outside_src_and_tests() {
     let root_dir = PathBuf::from(".");
-    
+
     // Directories to skip
     let skip_dirs = vec![
         "src",
@@ -457,29 +430,23 @@ fn test_no_rust_files_outside_src_and_tests() {
         "resources",
         "benches",
     ];
-    
+
     if let Ok(entries) = fs::read_dir(&root_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip directories
             if path.is_dir() {
                 continue;
             }
-            
+
             // Check for .rs files
             if let Some(ext) = path.extension() {
                 if ext == "rs" {
-                    let file_name = path
-                        .file_name()
-                        .and_then(|n| n.to_str())
-                        .unwrap_or("");
-                    
+                    let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+
                     // Should not find .rs files in root
-                    panic!(
-                        "Rust file found outside src/ and tests/: {:?}",
-                        path
-                    );
+                    panic!("Rust file found outside src/ and tests/: {:?}", path);
                 }
             }
         }
@@ -493,14 +460,14 @@ fn test_no_rust_files_outside_src_and_tests() {
 #[test]
 fn test_logs_directory_exists() {
     let logs_dir = PathBuf::from("logs");
-    
+
     // Verify logs directory exists
     assert!(
         logs_dir.exists(),
         "logs directory must exist at {:?}",
         logs_dir
     );
-    
+
     // Verify it's a directory
     assert!(
         logs_dir.is_dir(),
@@ -514,27 +481,27 @@ fn test_logs_directory_exists() {
 /// For any valid project structure, the scripts directory should exist
 /// with proper sub-directory structure (after restructuring).
 #[test]
-#[ignore]  // This will be verified after scripts directory is created in Task 2
+#[ignore] // This will be verified after scripts directory is created in Task 2
 fn test_scripts_directory_structure_ready() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     // Verify scripts directory exists
     assert!(
         scripts_dir.exists(),
         "scripts directory must exist at {:?}",
         scripts_dir
     );
-    
+
     // Verify it's a directory
     assert!(
         scripts_dir.is_dir(),
         "scripts must be a directory at {:?}",
         scripts_dir
     );
-    
+
     // Verify sub-directories exist
     let subdirs = vec!["build", "legacy"];
-    
+
     for subdir in subdirs {
         let subdir_path = scripts_dir.join(subdir);
         assert!(

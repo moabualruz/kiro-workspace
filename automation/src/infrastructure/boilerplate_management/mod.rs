@@ -34,8 +34,8 @@ pub use feature_config::FeatureConfigurator;
 // Re-export model types
 pub use models::{
     BoilerplateGenerationConfig, BoilerplateMetadata, ComplianceStatus, ConfigurationFile,
-    DocumentationFile, EnterpriseFeature, GeneratedProject, ProjectStructure,
-    TechnologyStack, ValidationResult,
+    DocumentationFile, EnterpriseFeature, GeneratedProject, ProjectStructure, TechnologyStack,
+    ValidationResult,
 };
 
 // Re-export performance types

@@ -551,18 +551,23 @@ impl PhaseHandler for RefinementPhaseHandler {
         let mut transparency = TransparencyInfo::new();
 
         // Add inferences
-        transparency = refinements_made.iter().fold(transparency, |acc, refinement| {
-            acc.add_inference(Inference::new(
-                refinement.clone(),
-                "Based on clarification answers".to_string(),
-                0.85,
-            ))
-        });
+        transparency = refinements_made
+            .iter()
+            .fold(transparency, |acc, refinement| {
+                acc.add_inference(Inference::new(
+                    refinement.clone(),
+                    "Based on clarification answers".to_string(),
+                    0.85,
+                ))
+            });
 
         // Add validated assumptions
-        transparency = validation_results.passed_rules.iter().fold(transparency, |acc, rule| {
-            acc.add_validated_assumption(rule.clone())
-        });
+        transparency = validation_results
+            .passed_rules
+            .iter()
+            .fold(transparency, |acc, rule| {
+                acc.add_validated_assumption(rule.clone())
+            });
 
         // Add recommendations
         if !validation_results.failed_rules.is_empty() {
@@ -697,8 +702,11 @@ impl DomainModelRefiner {
                 for entity_name in entities_to_add {
                     if !domain_logic.entities.iter().any(|e| e.name == entity_name) {
                         domain_logic = domain_logic.add_entity(
-                            DomainEntity::new(entity_name.clone(), format!("{} entity", entity_name))
-                                .as_aggregate_root(),
+                            DomainEntity::new(
+                                entity_name.clone(),
+                                format!("{} entity", entity_name),
+                            )
+                            .as_aggregate_root(),
                         );
                         refinements.push(format!(
                             "Added {} entity based on clarification",

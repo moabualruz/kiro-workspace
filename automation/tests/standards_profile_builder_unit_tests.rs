@@ -1,7 +1,8 @@
-use workspace_tools::standards::{
-    ProfileApplicator, ProfileBuilder, RuleExample, Severity, StandardCategory, StandardDefinition,
-    StandardRuleDefinition,
+use workspace_tools::standards::configuration::{
+    RuleExample, Severity, StandardCategory, StandardRuleDefinition,
 };
+use workspace_tools::standards::profile_builder::{ProfileApplicator, ProfileBuilder};
+use workspace_tools::standards::StandardDefinition;
 
 /// Helper function to create a test standard
 fn create_test_standard(id: &str, name: &str, category: StandardCategory) -> StandardDefinition {

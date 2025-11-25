@@ -13,16 +13,16 @@
 
 use chrono::Utc;
 use uuid::Uuid;
-use workspace_tools::learning::improvement_proposals::{
-    ApprovalDecision, ApprovalWorkflow, AuditEventType, AuditLogger,
-    ImprovementApplicator, ImprovementProposal, PatternAnalyzer, ProposalStatus, ResourceType,
-};
 use workspace_tools::learning::improvement_proposals::approval_workflow::DefaultApprovalWorkflow;
 use workspace_tools::learning::improvement_proposals::audit_logging::DefaultAuditLogger;
 use workspace_tools::learning::improvement_proposals::improvement_applicator::DefaultImprovementApplicator;
 use workspace_tools::learning::improvement_proposals::pattern_analysis::DefaultPatternAnalyzer;
 use workspace_tools::learning::improvement_proposals::status_manager::DefaultStatusManager;
 use workspace_tools::learning::improvement_proposals::status_manager::StatusManager;
+use workspace_tools::learning::improvement_proposals::{
+    ApprovalDecision, ApprovalWorkflow, AuditEventType, AuditLogger, ImprovementApplicator,
+    ImprovementProposal, PatternAnalyzer, ProposalStatus, ResourceType,
+};
 
 // ============================================================================
 // Integration Test 1: Complete Workflow from Pattern Analysis to Application
@@ -115,7 +115,10 @@ fn integration_complete_workflow_pattern_to_application() {
         .apply_improvement(&proposal.id, &resource_with_ext, valid_changes)
         .unwrap();
 
-    assert!(result.is_successful, "Improvement application should succeed");
+    assert!(
+        result.is_successful,
+        "Improvement application should succeed"
+    );
 
     // Update status to Applied
     status_manager
@@ -269,7 +272,10 @@ fn integration_storage_component_interaction() {
             .apply_improvement(proposal_id, &resource_with_ext, changes)
             .unwrap();
 
-        assert!(result.is_successful, "Improvement should be applied successfully");
+        assert!(
+            result.is_successful,
+            "Improvement should be applied successfully"
+        );
 
         // Verify application
         let verified = applicator
@@ -418,7 +424,7 @@ fn integration_audit_trail_consistency() {
 
     // Approve proposal
     workflow.add_proposal(proposal.clone()).unwrap();
-    let approval_record = workflow.approve_proposal(&proposal_id, "admin-1").unwrap();
+    let _approval_record = workflow.approve_proposal(&proposal_id, "admin-1").unwrap();
     logger
         .log_approval(&proposal_id, "admin-1", Utc::now())
         .unwrap();
@@ -568,7 +574,10 @@ fn integration_validation_failure_handling() {
         .unwrap();
 
     // Should fail validation
-    assert!(!result.is_successful, "Invalid changes should not be applied");
+    assert!(
+        !result.is_successful,
+        "Invalid changes should not be applied"
+    );
     assert!(result.error.is_some(), "Should have error message");
 
     // Status should remain Approved (not changed to Failed)
@@ -694,7 +703,10 @@ fn integration_multiple_proposals_different_outcomes() {
                 let result = applicator
                     .apply_improvement(prop_id, &resource_with_ext, invalid_changes)
                     .unwrap();
-                assert!(!result.is_successful, "Invalid Rust code should fail validation");
+                assert!(
+                    !result.is_successful,
+                    "Invalid Rust code should fail validation"
+                );
 
                 status_manager
                     .transition_status(prop_id, ProposalStatus::Failed)
@@ -734,7 +746,7 @@ fn integration_multiple_proposals_different_outcomes() {
 
     let trail3 = logger.get_audit_trail("prop-3").unwrap();
     assert!(
-        trail3.len() >= 1,
+        !trail3.is_empty(),
         "Failed proposal should have audit entries"
     );
 }

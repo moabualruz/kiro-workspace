@@ -1,7 +1,8 @@
 //! Tests for CRUD generator
 
 use workspace_tools::generation::crud_generator::{
-    CrudOperation, GeneratedCrudEndpoint, QualityGateChecks, CrudEndpointValidator, CrudEndpointConfig,
+    CrudEndpointConfig, CrudEndpointValidator, CrudOperation, GeneratedCrudEndpoint,
+    QualityGateChecks,
 };
 
 #[test]
@@ -305,9 +306,11 @@ fn test_generated_crud_endpoint_list() {
 
 #[test]
 fn test_generated_crud_endpoint_with_validation_errors() {
-    let mut checks = QualityGateChecks::default();
-    checks.has_error_handling = false;
-    checks.has_logging = false;
+    let checks = QualityGateChecks {
+        has_error_handling: false,
+        has_logging: false,
+        ..Default::default()
+    };
 
     let endpoint = GeneratedCrudEndpoint {
         operation: CrudOperation::Create,

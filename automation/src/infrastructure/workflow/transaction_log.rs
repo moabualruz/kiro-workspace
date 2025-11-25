@@ -331,10 +331,8 @@ impl TransactionLogManager {
                         // Try to parse as date
                         if let Ok(date) = chrono::NaiveDate::parse_from_str(dir_str, "%Y-%m-%d") {
                             if let Some(datetime) = date.and_hms_opt(0, 0, 0) {
-                                let date_utc = DateTime::<Utc>::from_naive_utc_and_offset(
-                                    datetime,
-                                    Utc,
-                                );
+                                let date_utc =
+                                    DateTime::<Utc>::from_naive_utc_and_offset(datetime, Utc);
 
                                 if date_utc < before_date {
                                     // Archive this directory
@@ -357,9 +355,10 @@ impl TransactionLogManager {
 
     /// Get statistics about the transaction log
     pub fn get_statistics(&self) -> TransactionLogStatistics {
-        self.index.entries.iter().fold(
-            TransactionLogStatistics::new(),
-            |mut stats, entry| {
+        self.index
+            .entries
+            .iter()
+            .fold(TransactionLogStatistics::new(), |mut stats, entry| {
                 stats.total_transactions += 1;
 
                 match entry.status {
@@ -383,8 +382,7 @@ impl TransactionLogManager {
                     .add_assign(1);
 
                 stats
-            },
-        )
+            })
     }
 }
 

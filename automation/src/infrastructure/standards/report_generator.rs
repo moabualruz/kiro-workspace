@@ -140,10 +140,7 @@ impl DefaultReportGenerator {
         let mut groups: HashMap<String, Vec<&StandardViolation>> = HashMap::new();
         for violation in violations {
             let severity_str = violation.severity.to_string();
-            groups
-                .entry(severity_str)
-                .or_default()
-                .push(violation);
+            groups.entry(severity_str).or_default().push(violation);
         }
         groups
     }

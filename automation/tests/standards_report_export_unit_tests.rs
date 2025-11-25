@@ -1,8 +1,6 @@
 use workspace_tools::standards::{
+    compliance::ProjectCompliance, export::DefaultReportExporter, export::ReportExporter,
     ComplianceExportFormat, ComplianceReport,
-    export::DefaultReportExporter,
-    compliance::ProjectCompliance,
-    export::ReportExporter,
 };
 
 fn create_test_report() -> ComplianceReport {

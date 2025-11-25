@@ -7,6 +7,7 @@ This implementation plan establishes clear architectural layers with explicit se
 ## Phase 1: Layer Definition and Module Organization
 
 - [ ] 1. Define layer structure and module organization
+
   - Create `src/domain/` directory for domain layer
   - Create `src/application/` directory for application layer
   - Reorganize existing `src/infrastructure/` for clarity
@@ -49,10 +50,12 @@ This implementation plan establishes clear architectural layers with explicit se
     - Document CLI error handling as presentation concern
     - _Requirements: F9-1, F9-4_
 
+
 - [ ] 2. Checkpoint - Module structure in place
   - Ensure all tests pass, ask the user if questions arise.
 
 ## Phase 2: Refactor Existing Code into Layers
+
 
 - [ ] 3. Refactor core module into domain layer
   - Move `src/core/entity.rs` concepts to `src/domain/entity.rs`
@@ -70,6 +73,7 @@ This implementation plan establishes clear architectural layers with explicit se
     - **Validates: Requirements F9-2, F9-3**
 
 - [ ] 4. Create application layer from existing commands
+
   - Analyze existing `src/commands/` for use case patterns
   - Create use case trait in `src/application/use_case.rs`
   - Create application service trait in `src/application/service.rs`
@@ -81,6 +85,7 @@ This implementation plan establishes clear architectural layers with explicit se
     - **Property 1: Layer Dependency Acyclicity** - Verify application only depends on domain and infrastructure
     - **Property 3: Layer Boundary Enforcement** - Verify application doesn't depend on presentation
     - **Validates: Requirements F9-2, F9-3**
+
 
 - [ ] 5. Refactor infrastructure implementations
   - Review existing infrastructure modules for layer compliance
@@ -96,6 +101,7 @@ This implementation plan establishes clear architectural layers with explicit se
     - **Property 3: Layer Boundary Enforcement** - Verify infrastructure only depends on domain
     - **Validates: Requirements F9-2, F9-3**
 
+
 - [ ] 6. Verify presentation layer (CLI) boundaries
   - Ensure CLI only depends on application layer
   - Verify CLI doesn't directly depend on infrastructure
@@ -107,6 +113,7 @@ This implementation plan establishes clear architectural layers with explicit se
     - **Property 1: Layer Dependency Acyclicity** - Verify no circular dependencies in CLI
     - **Property 3: Layer Boundary Enforcement** - Verify presentation only depends on application
     - **Validates: Requirements F9-2, F9-3**
+
 
 - [ ] 7. Checkpoint - Code refactored into layers
   - Ensure all tests pass, ask the user if questions arise.

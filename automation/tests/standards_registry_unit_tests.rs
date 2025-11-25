@@ -2,9 +2,9 @@ use tempfile::TempDir;
 use workspace_tools::standards::configuration::{
     Severity, StandardCategory, StandardDefinition, StandardRuleDefinition,
 };
-use workspace_tools::standards::{
-    InMemoryStandardsRegistry, StandardsConfigLoader, StandardsHotReloader, StandardsRegistry,
-};
+use workspace_tools::standards::hot_reload::StandardsHotReloader;
+use workspace_tools::standards::registry::{InMemoryStandardsRegistry, StandardsRegistry};
+use workspace_tools::standards::standards_loader::StandardsConfigLoader;
 
 fn create_test_standard(id: &str, name: &str, tags: Vec<String>) -> StandardDefinition {
     StandardDefinition {

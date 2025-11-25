@@ -16,7 +16,12 @@ struct LintResult {
     output: String,
 }
 
-pub fn run(filter: Option<String>, should_fix: bool, is_verbose: bool, should_stop_on_failure: bool) -> Result<()> {
+pub fn run(
+    filter: Option<String>,
+    should_fix: bool,
+    is_verbose: bool,
+    should_stop_on_failure: bool,
+) -> Result<()> {
     header("Linting Tool");
 
     if should_fix {
@@ -159,7 +164,10 @@ pub fn run(filter: Option<String>, should_fix: bool, is_verbose: bool, should_st
     Ok(())
 }
 
-fn get_lint_command(project_type: &ProjectType, should_fix: bool) -> (&'static str, Vec<&'static str>) {
+fn get_lint_command(
+    project_type: &ProjectType,
+    should_fix: bool,
+) -> (&'static str, Vec<&'static str>) {
     match project_type {
         ProjectType::Node => {
             if should_fix {

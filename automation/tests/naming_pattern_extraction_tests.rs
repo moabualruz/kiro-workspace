@@ -9,9 +9,9 @@
 //! **Feature: pattern-extraction, Property 1: Naming Pattern Extraction Completeness**
 //! **Validates: Requirements F3-1-1.1, F3-1-1.2**
 
-use workspace_tools::learning::pattern_extraction::traits::NamingPatternExtractor;
 use workspace_tools::learning::pattern_extraction::extractors::naming_extractor::DefaultNamingPatternExtractor;
 use workspace_tools::learning::pattern_extraction::models::{IdentifierType, NamingConvention};
+use workspace_tools::learning::pattern_extraction::traits::NamingPatternExtractor;
 
 // ============================================================================
 // Naming Convention Detection Tests
@@ -22,7 +22,7 @@ fn test_detect_pascal_case_simple() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("User"),
-        NamingConvention::PascalCase
+        NamingConvention::Pascal
     );
 }
 
@@ -31,11 +31,11 @@ fn test_detect_pascal_case_multiple_words() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("UserService"),
-        NamingConvention::PascalCase
+        NamingConvention::Pascal
     );
     assert_eq!(
         extractor.detect_convention_for_name("HttpClientFactory"),
-        NamingConvention::PascalCase
+        NamingConvention::Pascal
     );
 }
 
@@ -44,7 +44,7 @@ fn test_detect_camel_case_simple() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("userName"),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
 }
 
@@ -53,11 +53,11 @@ fn test_detect_camel_case_multiple_words() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("getUserName"),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
     assert_eq!(
         extractor.detect_convention_for_name("createHttpClient"),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
 }
 
@@ -66,7 +66,7 @@ fn test_detect_snake_case_simple() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("user_name"),
-        NamingConvention::SnakeCase
+        NamingConvention::Snake
     );
 }
 
@@ -75,11 +75,11 @@ fn test_detect_snake_case_multiple_words() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("get_user_name"),
-        NamingConvention::SnakeCase
+        NamingConvention::Snake
     );
     assert_eq!(
         extractor.detect_convention_for_name("create_http_client"),
-        NamingConvention::SnakeCase
+        NamingConvention::Snake
     );
 }
 
@@ -88,7 +88,7 @@ fn test_detect_kebab_case_simple() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("user-name"),
-        NamingConvention::KebabCase
+        NamingConvention::Kebab
     );
 }
 
@@ -97,11 +97,11 @@ fn test_detect_kebab_case_multiple_words() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("get-user-name"),
-        NamingConvention::KebabCase
+        NamingConvention::Kebab
     );
     assert_eq!(
         extractor.detect_convention_for_name("create-http-client"),
-        NamingConvention::KebabCase
+        NamingConvention::Kebab
     );
 }
 
@@ -110,7 +110,7 @@ fn test_detect_upper_case_simple() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("MAX_SIZE"),
-        NamingConvention::UpperCase
+        NamingConvention::Upper
     );
 }
 
@@ -119,11 +119,11 @@ fn test_detect_upper_case_multiple_words() {
     let extractor = DefaultNamingPatternExtractor::new();
     assert_eq!(
         extractor.detect_convention_for_name("API_KEY"),
-        NamingConvention::UpperCase
+        NamingConvention::Upper
     );
     assert_eq!(
         extractor.detect_convention_for_name("HTTP_STATUS_CODE"),
-        NamingConvention::UpperCase
+        NamingConvention::Upper
     );
 }
 
@@ -193,7 +193,7 @@ fn test_detect_convention_camel_case_list() {
     ];
     assert_eq!(
         extractor.detect_convention(&names),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
 }
 
@@ -207,7 +207,7 @@ fn test_detect_convention_pascal_case_list() {
     ];
     assert_eq!(
         extractor.detect_convention(&names),
-        NamingConvention::PascalCase
+        NamingConvention::Pascal
     );
 }
 
@@ -221,7 +221,7 @@ fn test_detect_convention_snake_case_list() {
     ];
     assert_eq!(
         extractor.detect_convention(&names),
-        NamingConvention::SnakeCase
+        NamingConvention::Snake
     );
 }
 
@@ -231,7 +231,7 @@ fn test_detect_convention_empty_list() {
     let names = vec![];
     assert_eq!(
         extractor.detect_convention(&names),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
 }
 
@@ -241,7 +241,7 @@ fn test_detect_convention_single_name() {
     let names = vec!["getUserName".to_string()];
     assert_eq!(
         extractor.detect_convention(&names),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
 }
 
@@ -256,7 +256,7 @@ fn test_detect_convention_mixed_list() {
     // Should return the most common convention (camelCase appears 2 times)
     assert_eq!(
         extractor.detect_convention(&names),
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     );
 }
 
@@ -288,7 +288,7 @@ async fn test_extract_typescript_class_names() {
     assert!(class_pattern.is_some());
     assert_eq!(
         class_pattern.unwrap().naming_convention,
-        NamingConvention::PascalCase
+        NamingConvention::Pascal
     );
 }
 
@@ -319,7 +319,7 @@ async fn test_extract_typescript_function_names() {
     for pattern in function_patterns {
         assert_eq!(
             pattern.naming_convention,
-            NamingConvention::CamelCase,
+            NamingConvention::Camel,
             "Function {} should be camelCase",
             pattern.identifier_name
         );
@@ -594,12 +594,12 @@ async fn test_extraction_accuracy_typescript() {
 
     // All classes should be PascalCase
     for class in classes {
-        assert_eq!(class.naming_convention, NamingConvention::PascalCase);
+        assert_eq!(class.naming_convention, NamingConvention::Pascal);
     }
 
     // All functions should be camelCase
     for func in functions {
-        assert_eq!(func.naming_convention, NamingConvention::CamelCase);
+        assert_eq!(func.naming_convention, NamingConvention::Camel);
     }
 }
 
@@ -645,12 +645,12 @@ async fn test_extraction_accuracy_python() {
 
     // All classes should be PascalCase
     for class in classes {
-        assert_eq!(class.naming_convention, NamingConvention::PascalCase);
+        assert_eq!(class.naming_convention, NamingConvention::Pascal);
     }
 
     // All functions should be snake_case
     for func in functions {
-        assert_eq!(func.naming_convention, NamingConvention::SnakeCase);
+        assert_eq!(func.naming_convention, NamingConvention::Snake);
     }
 }
 

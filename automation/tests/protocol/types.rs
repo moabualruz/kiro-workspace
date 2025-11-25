@@ -65,20 +65,20 @@ mod tests {
 
     #[test]
     fn test_automation_message_type_display() {
-        assert_eq!(AutomationMessageType::AnalysisRequest.to_string(), "AnalysisRequest");
-        assert_eq!(AutomationMessageType::ClarificationRequest.to_string(), "ClarificationRequest");
-        assert_eq!(AutomationMessageType::RefinementRequest.to_string(), "RefinementRequest");
-        assert_eq!(AutomationMessageType::ValidationRequest.to_string(), "ValidationRequest");
-        assert_eq!(AutomationMessageType::ApprovalRequest.to_string(), "ApprovalRequest");
+        assert_eq!(AutomationMessageType::Analysis.to_string(), "Analysis");
+        assert_eq!(AutomationMessageType::Clarification.to_string(), "Clarification");
+        assert_eq!(AutomationMessageType::Refinement.to_string(), "Refinement");
+        assert_eq!(AutomationMessageType::Validation.to_string(), "Validation");
+        assert_eq!(AutomationMessageType::Approval.to_string(), "Approval");
     }
 
     #[test]
     fn test_automation_message_type_from_str() {
-        assert_eq!(AutomationMessageType::from_str("AnalysisRequest"), Some(AutomationMessageType::AnalysisRequest));
-        assert_eq!(AutomationMessageType::from_str("ClarificationRequest"), Some(AutomationMessageType::ClarificationRequest));
-        assert_eq!(AutomationMessageType::from_str("RefinementRequest"), Some(AutomationMessageType::RefinementRequest));
-        assert_eq!(AutomationMessageType::from_str("ValidationRequest"), Some(AutomationMessageType::ValidationRequest));
-        assert_eq!(AutomationMessageType::from_str("ApprovalRequest"), Some(AutomationMessageType::ApprovalRequest));
+        assert_eq!(AutomationMessageType::from_str("Analysis"), Some(AutomationMessageType::Analysis));
+        assert_eq!(AutomationMessageType::from_str("Clarification"), Some(AutomationMessageType::Clarification));
+        assert_eq!(AutomationMessageType::from_str("Refinement"), Some(AutomationMessageType::Refinement));
+        assert_eq!(AutomationMessageType::from_str("Validation"), Some(AutomationMessageType::Validation));
+        assert_eq!(AutomationMessageType::from_str("Approval"), Some(AutomationMessageType::Approval));
         assert_eq!(AutomationMessageType::from_str("Invalid"), None);
     }
 
@@ -86,19 +86,19 @@ mod tests {
     fn test_automation_message_type_valid_for_phase() {
         let analysis_types = AutomationMessageType::valid_for_phase(WorkflowPhase::Analysis);
         assert_eq!(analysis_types.len(), 1);
-        assert!(analysis_types.contains(&AutomationMessageType::AnalysisRequest));
+        assert!(analysis_types.contains(&AutomationMessageType::Analysis));
 
         let generation_types = AutomationMessageType::valid_for_phase(WorkflowPhase::Generation);
         assert_eq!(generation_types.len(), 1);
-        assert!(generation_types.contains(&AutomationMessageType::ApprovalRequest));
+        assert!(generation_types.contains(&AutomationMessageType::Approval));
 
         let refinement_types = AutomationMessageType::valid_for_phase(WorkflowPhase::Refinement);
         assert_eq!(refinement_types.len(), 1);
-        assert!(refinement_types.contains(&AutomationMessageType::RefinementRequest));
+        assert!(refinement_types.contains(&AutomationMessageType::Refinement));
 
         let validation_types = AutomationMessageType::valid_for_phase(WorkflowPhase::Validation);
         assert_eq!(validation_types.len(), 1);
-        assert!(validation_types.contains(&AutomationMessageType::ValidationRequest));
+        assert!(validation_types.contains(&AutomationMessageType::Validation));
     }
 
     #[test]

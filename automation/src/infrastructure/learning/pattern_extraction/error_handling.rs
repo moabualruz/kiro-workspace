@@ -13,37 +13,37 @@ use tokio::sync::RwLock;
 #[derive(Debug, Clone)]
 pub enum PatternExtractionError {
     /// Parsing error
-    ParsingError {
+    Parsing {
         file: String,
         language: String,
         message: String,
     },
     /// Extraction error
-    ExtractionError {
+    Extraction {
         pattern_type: String,
         message: String,
     },
     /// Storage error
-    StorageError { operation: String, message: String },
+    Storage { operation: String, message: String },
     /// Validation error
-    ValidationError { field: String, message: String },
+    Validation { field: String, message: String },
     /// Configuration error
-    ConfigError { setting: String, message: String },
+    Config { setting: String, message: String },
     /// Integration error
-    IntegrationError { component: String, message: String },
+    Integration { component: String, message: String },
 }
 
 impl fmt::Display for PatternExtractionError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            PatternExtractionError::ParsingError {
+            PatternExtractionError::Parsing {
                 file,
                 language,
                 message,
             } => {
                 write!(f, "Parsing error in {} ({}): {}", file, language, message)
             }
-            PatternExtractionError::ExtractionError {
+            PatternExtractionError::Extraction {
                 pattern_type,
                 message,
             } => {
@@ -53,16 +53,16 @@ impl fmt::Display for PatternExtractionError {
                     pattern_type, message
                 )
             }
-            PatternExtractionError::StorageError { operation, message } => {
+            PatternExtractionError::Storage { operation, message } => {
                 write!(f, "Storage error during {}: {}", operation, message)
             }
-            PatternExtractionError::ValidationError { field, message } => {
+            PatternExtractionError::Validation { field, message } => {
                 write!(f, "Validation error in {}: {}", field, message)
             }
-            PatternExtractionError::ConfigError { setting, message } => {
+            PatternExtractionError::Config { setting, message } => {
                 write!(f, "Configuration error for {}: {}", setting, message)
             }
-            PatternExtractionError::IntegrationError { component, message } => {
+            PatternExtractionError::Integration { component, message } => {
                 write!(f, "Integration error with {}: {}", component, message)
             }
         }
@@ -313,20 +313,18 @@ pub struct ErrorRecovery;
 impl ErrorRecovery {
     /// Convert a Result to a recoverable error
     pub fn recover<T>(result: Result<T>, strategy: RecoveryStrategy) -> Result<Option<T>> {
-        result
-            .map(Some)
-            .or_else(|e| match strategy {
-                RecoveryStrategy::LogAndContinue => {
-                    eprintln!("Error (continuing): {}", e);
-                    Ok(None)
-                }
-                RecoveryStrategy::LogAndFail => Err(e),
-                RecoveryStrategy::RetryWithBackoff => Err(e),
-                RecoveryStrategy::SkipAndContinue => {
-                    eprintln!("Error (skipping): {}", e);
-                    Ok(None)
-                }
-            })
+        result.map(Some).or_else(|e| match strategy {
+            RecoveryStrategy::LogAndContinue => {
+                eprintln!("Error (continuing): {}", e);
+                Ok(None)
+            }
+            RecoveryStrategy::LogAndFail => Err(e),
+            RecoveryStrategy::RetryWithBackoff => Err(e),
+            RecoveryStrategy::SkipAndContinue => {
+                eprintln!("Error (skipping): {}", e);
+                Ok(None)
+            }
+        })
     }
 
     /// Retry with exponential backoff
@@ -342,8 +340,7 @@ impl ErrorRecovery {
                 Err(e) => {
                     last_error = Some(e);
                     if attempt < max_retries - 1 {
-                        let delay =
-                            std::time::Duration::from_millis(100 * (2_u64.pow(attempt)));
+                        let delay = std::time::Duration::from_millis(100 * (2_u64.pow(attempt)));
                         tokio::time::sleep(delay).await;
                     }
                 }

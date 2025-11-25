@@ -127,25 +127,25 @@ impl AIMessageType {
 #[serde(rename_all = "PascalCase")]
 pub enum AutomationMessageType {
     /// Request for analysis
-    AnalysisRequest,
+    Analysis,
     /// Request for clarification
-    ClarificationRequest,
+    Clarification,
     /// Request for refinement
-    RefinementRequest,
+    Refinement,
     /// Request for validation
-    ValidationRequest,
+    Validation,
     /// Request for approval
-    ApprovalRequest,
+    Approval,
 }
 
 impl fmt::Display for AutomationMessageType {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            AutomationMessageType::AnalysisRequest => write!(f, "AnalysisRequest"),
-            AutomationMessageType::ClarificationRequest => write!(f, "ClarificationRequest"),
-            AutomationMessageType::RefinementRequest => write!(f, "RefinementRequest"),
-            AutomationMessageType::ValidationRequest => write!(f, "ValidationRequest"),
-            AutomationMessageType::ApprovalRequest => write!(f, "ApprovalRequest"),
+            AutomationMessageType::Analysis => write!(f, "Analysis"),
+            AutomationMessageType::Clarification => write!(f, "Clarification"),
+            AutomationMessageType::Refinement => write!(f, "Refinement"),
+            AutomationMessageType::Validation => write!(f, "Validation"),
+            AutomationMessageType::Approval => write!(f, "Approval"),
         }
     }
 }
@@ -154,28 +154,28 @@ impl AutomationMessageType {
     /// Returns all Automation message types
     pub fn all() -> &'static [AutomationMessageType] {
         &[
-            AutomationMessageType::AnalysisRequest,
-            AutomationMessageType::ClarificationRequest,
-            AutomationMessageType::RefinementRequest,
-            AutomationMessageType::ValidationRequest,
-            AutomationMessageType::ApprovalRequest,
+            AutomationMessageType::Analysis,
+            AutomationMessageType::Clarification,
+            AutomationMessageType::Refinement,
+            AutomationMessageType::Validation,
+            AutomationMessageType::Approval,
         ]
     }
 
     /// Parses a string into an AutomationMessageType (case-insensitive)
     pub fn from_str(s: &str) -> Option<Self> {
         match s {
-            "AnalysisRequest" | "analysisrequest" => Some(AutomationMessageType::AnalysisRequest),
-            "ClarificationRequest" | "clarificationrequest" => {
-                Some(AutomationMessageType::ClarificationRequest)
+            "Analysis" | "analysis" => Some(AutomationMessageType::Analysis),
+            "Clarification" | "clarification" => {
+                Some(AutomationMessageType::Clarification)
             }
-            "RefinementRequest" | "refinementrequest" => {
-                Some(AutomationMessageType::RefinementRequest)
+            "Refinement" | "refinement" => {
+                Some(AutomationMessageType::Refinement)
             }
-            "ValidationRequest" | "validationrequest" => {
-                Some(AutomationMessageType::ValidationRequest)
+            "Validation" | "validation" => {
+                Some(AutomationMessageType::Validation)
             }
-            "ApprovalRequest" | "approvalrequest" => Some(AutomationMessageType::ApprovalRequest),
+            "Approval" | "approval" => Some(AutomationMessageType::Approval),
             _ => None,
         }
     }
@@ -183,10 +183,10 @@ impl AutomationMessageType {
     /// Returns valid message types for a given phase
     pub fn valid_for_phase(phase: WorkflowPhase) -> &'static [AutomationMessageType] {
         match phase {
-            WorkflowPhase::Analysis => &[AutomationMessageType::AnalysisRequest],
-            WorkflowPhase::Generation => &[AutomationMessageType::ApprovalRequest],
-            WorkflowPhase::Refinement => &[AutomationMessageType::RefinementRequest],
-            WorkflowPhase::Validation => &[AutomationMessageType::ValidationRequest],
+            WorkflowPhase::Analysis => &[AutomationMessageType::Analysis],
+            WorkflowPhase::Generation => &[AutomationMessageType::Approval],
+            WorkflowPhase::Refinement => &[AutomationMessageType::Refinement],
+            WorkflowPhase::Validation => &[AutomationMessageType::Validation],
         }
     }
 }

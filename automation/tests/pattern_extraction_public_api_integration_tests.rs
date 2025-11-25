@@ -4,10 +4,12 @@
 //! **Validates: Requirements F3-1-5.3**
 
 use std::sync::Arc;
-use workspace_tools::learning::pattern_extraction::error_handling::{ErrorHandler, RecoveryStrategy, LogLevel};
-use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
+use workspace_tools::learning::pattern_extraction::error_handling::{
+    ErrorHandler, LogLevel, RecoveryStrategy,
+};
 use workspace_tools::learning::pattern_extraction::m2_integration::M2IntegrationConfig;
 use workspace_tools::learning::pattern_extraction::query_interface::PatternQueryInterface;
+use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
 
 // Note: These tests are simplified to focus on the public API integration
 // Full end-to-end testing would require more complex setup with actual extractors

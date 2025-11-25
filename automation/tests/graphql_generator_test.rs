@@ -289,9 +289,11 @@ fn test_generated_graphql_schema_resolvers() {
 
 #[test]
 fn test_generated_graphql_schema_with_validation_errors() {
-    let mut checks = GraphQLQualityGateChecks::default();
-    checks.has_valid_syntax = false;
-    checks.has_error_handling = false;
+    let checks = GraphQLQualityGateChecks {
+        has_valid_syntax: false,
+        has_error_handling: false,
+        ..Default::default()
+    };
 
     let schema = GeneratedGraphQLSchema {
         schema_type: GraphQLSchemaType::Resolvers,

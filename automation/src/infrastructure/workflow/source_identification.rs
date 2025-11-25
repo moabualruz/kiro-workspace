@@ -245,25 +245,21 @@ impl SourceIdentificationEngine {
                         )
                     })
             })
-            .chain(
-                self.boilerplates
-                    .values()
-                    .flat_map(|boilerplate| {
-                        boilerplate
-                            .patterns
-                            .iter()
-                            .filter(|pattern| code_pattern.contains(*pattern))
-                            .map(move |_| {
-                                IdentificationCandidate::new(
-                                    SourceType::Boilerplate,
-                                    boilerplate.path.clone(),
-                                    boilerplate.version.clone(),
-                                    0.85,
-                                    IdentificationMethod::PatternMatching,
-                                )
-                            })
-                    }),
-            )
+            .chain(self.boilerplates.values().flat_map(|boilerplate| {
+                boilerplate
+                    .patterns
+                    .iter()
+                    .filter(|pattern| code_pattern.contains(*pattern))
+                    .map(move |_| {
+                        IdentificationCandidate::new(
+                            SourceType::Boilerplate,
+                            boilerplate.path.clone(),
+                            boilerplate.version.clone(),
+                            0.85,
+                            IdentificationMethod::PatternMatching,
+                        )
+                    })
+            }))
             .collect();
 
         if candidates.is_empty() {
@@ -315,25 +311,21 @@ impl SourceIdentificationEngine {
                         )
                     })
             })
-            .chain(
-                self.boilerplates
-                    .values()
-                    .flat_map(|boilerplate| {
-                        boilerplate
-                            .patterns
-                            .iter()
-                            .filter(|pattern| code_pattern.contains(*pattern))
-                            .map(move |_| {
-                                IdentificationCandidate::new(
-                                    SourceType::Boilerplate,
-                                    boilerplate.path.clone(),
-                                    boilerplate.version.clone(),
-                                    0.85,
-                                    IdentificationMethod::PatternMatching,
-                                )
-                            })
-                    }),
-            )
+            .chain(self.boilerplates.values().flat_map(|boilerplate| {
+                boilerplate
+                    .patterns
+                    .iter()
+                    .filter(|pattern| code_pattern.contains(*pattern))
+                    .map(move |_| {
+                        IdentificationCandidate::new(
+                            SourceType::Boilerplate,
+                            boilerplate.path.clone(),
+                            boilerplate.version.clone(),
+                            0.85,
+                            IdentificationMethod::PatternMatching,
+                        )
+                    })
+            }))
             .collect();
 
         // Sort by confidence (highest first)
@@ -366,20 +358,25 @@ impl SourceIdentificationEngine {
     /// Get statistics
     pub fn statistics(&self) -> SourceIdentificationStatistics {
         let total_identifications = self.identifications.len();
-        let verified_count = self.identifications.iter().filter(|i| i.is_verified).count();
+        let verified_count = self
+            .identifications
+            .iter()
+            .filter(|i| i.is_verified)
+            .count();
         let high_confidence_count = self
             .identifications
             .iter()
             .filter(|i| i.is_high_confidence())
             .count();
 
-        let by_source_type = self.identifications
-            .iter()
-            .fold(HashMap::new(), |mut map, identification| {
-                *map.entry(identification.source_type.to_string())
-                    .or_insert(0) += 1;
-                map
-            });
+        let by_source_type =
+            self.identifications
+                .iter()
+                .fold(HashMap::new(), |mut map, identification| {
+                    *map.entry(identification.source_type.to_string())
+                        .or_insert(0) += 1;
+                    map
+                });
 
         SourceIdentificationStatistics {
             total_identifications,

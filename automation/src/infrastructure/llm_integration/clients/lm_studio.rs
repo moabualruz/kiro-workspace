@@ -253,7 +253,10 @@ impl LLMClient for LMStudioClient {
         // LM Studio uses OpenAI-compatible API, so we check the models endpoint
         let url = format!("{}/v1/models", self.endpoint);
 
-        self.http_client.get(&url).send().await
+        self.http_client
+            .get(&url)
+            .send()
+            .await
             .map(|response| {
                 if response.status().is_success() {
                     HealthStatus::Healthy

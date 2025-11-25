@@ -7,9 +7,9 @@
 //! **Feature: m2-ai-integration**
 
 use workspace_tools::llm_integration::config::LLMConfig;
+use workspace_tools::llm_integration::config::LLMPlatform;
 use workspace_tools::llm_integration::LLMContext;
 use workspace_tools::llm_integration::LLMIntegrationAPI;
-use workspace_tools::llm_integration::config::LLMPlatform;
 
 // ============================================================================
 // Property 1: Optional LLM Refinement

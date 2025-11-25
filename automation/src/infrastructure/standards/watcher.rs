@@ -11,14 +11,17 @@ pub struct StandardsFileWatcher {
 
 #[derive(Debug, Clone)]
 pub enum WatchEvent {
-    FileChanged(PathBuf),
-    FileCreated(PathBuf),
-    FileDeleted(PathBuf),
+    Changed(PathBuf),
+    Created(PathBuf),
+    Deleted(PathBuf),
 }
 
 impl StandardsFileWatcher {
     pub fn new(paths: &[PathBuf]) -> Self {
-        Self { paths: paths.to_vec(), tx: None }
+        Self {
+            paths: paths.to_vec(),
+            tx: None,
+        }
     }
 
     /// Start watching for file changes
@@ -68,10 +71,10 @@ impl StandardsFileWatcher {
 
                             if let Some(last_time) = last {
                                 if modified > last_time {
-                                    let _ = tx.send(WatchEvent::FileChanged(path.clone()));
+                                    let _ = tx.send(WatchEvent::Changed(path.clone()));
                                 }
                             } else {
-                                let _ = tx.send(WatchEvent::FileCreated(path.clone()));
+                                let _ = tx.send(WatchEvent::Created(path.clone()));
                             }
 
                             last_modified.insert(path, modified);
@@ -88,7 +91,7 @@ impl StandardsFileWatcher {
         for (path, _) in last_modified.iter() {
             if !path.exists() {
                 deleted.push(path.clone());
-                let _ = tx.send(WatchEvent::FileDeleted(path.clone()));
+                let _ = tx.send(WatchEvent::Deleted(path.clone()));
             }
         }
 

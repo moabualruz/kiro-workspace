@@ -257,9 +257,9 @@ pub mod utils;
 
 // Re-export infrastructure modules for easier access
 pub use infrastructure::{
-    boilerplate_management, build, document_management, generation, governance, learning,
-    llm_integration, mcp, metadata, migration, protocol, standards, storage, telemetry, testing,
-    workflow,
+    boilerplate_management, build, dependency_updates, document_management, generation, governance,
+    learning, llm_integration, mcp, metadata, migration, protocol, standards, storage, telemetry,
+    testing, workflow,
 };
 
 // Re-export CLI types

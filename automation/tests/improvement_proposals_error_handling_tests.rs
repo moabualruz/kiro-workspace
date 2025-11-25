@@ -8,19 +8,18 @@
 
 use chrono::Utc;
 use uuid::Uuid;
-use workspace_tools::learning::improvement_proposals::{
-    ApprovalWorkflow, AuditEventType, AuditLogger,
-    ImprovementApplicator, ImprovementProposal, ImprovementProposalError,
-    PatternAnalyzer, ProposalStatus, ResourceType,
-};
 use workspace_tools::learning::improvement_proposals::approval_workflow::DefaultApprovalWorkflow;
 use workspace_tools::learning::improvement_proposals::audit_logging::DefaultAuditLogger;
 use workspace_tools::learning::improvement_proposals::improvement_applicator::DefaultImprovementApplicator;
 use workspace_tools::learning::improvement_proposals::pattern_analysis::DefaultPatternAnalyzer;
 use workspace_tools::learning::improvement_proposals::proposal_generator::DefaultProposalGenerator;
-use workspace_tools::learning::improvement_proposals::status_manager::DefaultStatusManager;
 use workspace_tools::learning::improvement_proposals::proposal_generator::ProposalGenerator;
+use workspace_tools::learning::improvement_proposals::status_manager::DefaultStatusManager;
 use workspace_tools::learning::improvement_proposals::status_manager::StatusManager;
+use workspace_tools::learning::improvement_proposals::{
+    ApprovalWorkflow, AuditEventType, AuditLogger, ImprovementApplicator, ImprovementProposal,
+    ImprovementProposalError, PatternAnalyzer, ProposalStatus, ResourceType,
+};
 
 // ============================================================================
 // Error Handling Tests: Pattern Analysis Errors
@@ -449,7 +448,10 @@ fn test_error_recovery_validation_failure_skips_improvement() {
     // Should return Ok with failure status
     assert!(result.is_ok(), "Should return Ok");
     let app_result = result.unwrap();
-    assert!(!app_result.is_successful, "Application should fail validation");
+    assert!(
+        !app_result.is_successful,
+        "Application should fail validation"
+    );
 
     // Log the validation failure
     logger

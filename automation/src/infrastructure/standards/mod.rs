@@ -54,9 +54,7 @@ pub use audit::{AuditLogger, AuditLoggerResult, EnforcementAuditEvent, Validatio
 pub use auditor::StandardsAuditor;
 
 // Re-export compliance types
-pub use compliance::{
-    ComplianceExportFormat, ComplianceReport,
-};
+pub use compliance::{ComplianceExportFormat, ComplianceReport};
 
 // Re-export configuration types
 pub use config_parser::ConfigurationParser;
@@ -66,8 +64,9 @@ pub use configuration::{
 };
 
 // Re-export enforcement types
+#[allow(unused_imports)]
 pub use enforcement_types::{
-    AuditEventType, AuditLogEntry, EnforcementAction, EnforcementResult, StandardViolation,
+    AuditEventType, AuditLogEntry, CodeLocation, EnforcementAction, EnforcementResult, StandardViolation,
     ValidationResult, ViolationSeverity,
 };
 pub use enforcer::StandardsEnforcer;
@@ -90,6 +89,10 @@ pub use loader::WorkspaceStandardsLoader;
 // Re-export profile types
 
 // Re-export formatting types
+// pub use formatter::{DefaultViolationFormatter, ViolationFormatter};
+
+// Re-export multi-violation reporter types
+// pub use multi_violation_reporter::{DefaultMultiViolationReporter, MultiViolationReportConfig, ViolationSummary};
 
 // Re-export validation types
 pub use validator::StandardsValidator;

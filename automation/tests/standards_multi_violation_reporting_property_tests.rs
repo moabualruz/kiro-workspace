@@ -11,12 +11,8 @@ use workspace_tools::standards::enforcement_types::{
 use workspace_tools::standards::multi_violation_reporter::{
     DefaultMultiViolationReporter, MultiViolationReportConfig, MultiViolationReporter,
 };
-use workspace_tools::standards::organization::{
-    DefaultViolationOrganizer, ViolationOrganizer,
-};
-use workspace_tools::standards::summary_generator::{
-    DefaultSummaryGenerator, SummaryGenerator,
-};
+use workspace_tools::standards::organization::{DefaultViolationOrganizer, ViolationOrganizer};
+use workspace_tools::standards::summary_generator::{DefaultSummaryGenerator, SummaryGenerator};
 
 // ============================================================================
 // Property 6: Multi-Violation Reporting

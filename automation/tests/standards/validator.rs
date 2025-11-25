@@ -146,15 +146,15 @@ mod tests {
     fn test_naming_pattern_camel_case() {
         assert!(NamingConventionValidator::matches_pattern(
             "myVariable",
-            &NamingPattern::CamelCase
+            &NamingPattern::Camel
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "MyVariable",
-            &NamingPattern::CamelCase
+            &NamingPattern::Camel
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "my_variable",
-            &NamingPattern::CamelCase
+            &NamingPattern::Camel
         ));
     }
 
@@ -162,15 +162,15 @@ mod tests {
     fn test_naming_pattern_pascal_case() {
         assert!(NamingConventionValidator::matches_pattern(
             "MyVariable",
-            &NamingPattern::PascalCase
+            &NamingPattern::Pascal
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "myVariable",
-            &NamingPattern::PascalCase
+            &NamingPattern::Pascal
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "My_Variable",
-            &NamingPattern::PascalCase
+            &NamingPattern::Pascal
         ));
     }
 
@@ -178,15 +178,15 @@ mod tests {
     fn test_naming_pattern_snake_case() {
         assert!(NamingConventionValidator::matches_pattern(
             "my_variable",
-            &NamingPattern::SnakeCase
+            &NamingPattern::Snake
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "myVariable",
-            &NamingPattern::SnakeCase
+            &NamingPattern::Snake
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "MyVariable",
-            &NamingPattern::SnakeCase
+            &NamingPattern::Snake
         ));
     }
 
@@ -194,15 +194,15 @@ mod tests {
     fn test_naming_pattern_screaming_snake_case() {
         assert!(NamingConventionValidator::matches_pattern(
             "MY_VARIABLE",
-            &NamingPattern::ScreamingSnakeCase
+            &NamingPattern::ScreamingSnake
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "my_variable",
-            &NamingPattern::ScreamingSnakeCase
+            &NamingPattern::ScreamingSnake
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "MyVariable",
-            &NamingPattern::ScreamingSnakeCase
+            &NamingPattern::ScreamingSnake
         ));
     }
 
@@ -210,15 +210,15 @@ mod tests {
     fn test_naming_pattern_kebab_case() {
         assert!(NamingConventionValidator::matches_pattern(
             "my-variable",
-            &NamingPattern::KebabCase
+            &NamingPattern::Kebab
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "myVariable",
-            &NamingPattern::KebabCase
+            &NamingPattern::Kebab
         ));
         assert!(!NamingConventionValidator::matches_pattern(
             "my_variable",
-            &NamingPattern::KebabCase
+            &NamingPattern::Kebab
         ));
     }
 
@@ -234,53 +234,53 @@ mod tests {
 
     #[test]
     fn test_suggest_fix_to_camel_case() {
-        let fixed = NamingConventionValidator::suggest_fix("my_variable", &NamingPattern::CamelCase);
+        let fixed = NamingConventionValidator::suggest_fix("my_variable", &NamingPattern::Camel);
         assert_eq!(fixed, "myVariable");
 
-        let fixed = NamingConventionValidator::suggest_fix("MyVariable", &NamingPattern::CamelCase);
+        let fixed = NamingConventionValidator::suggest_fix("MyVariable", &NamingPattern::Camel);
         assert_eq!(fixed, "myVariable");
     }
 
     #[test]
     fn test_suggest_fix_to_pascal_case() {
-        let fixed = NamingConventionValidator::suggest_fix("my_variable", &NamingPattern::PascalCase);
+        let fixed = NamingConventionValidator::suggest_fix("my_variable", &NamingPattern::Pascal);
         assert_eq!(fixed, "MyVariable");
 
-        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::PascalCase);
+        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::Pascal);
         assert_eq!(fixed, "MyVariable");
     }
 
     #[test]
     fn test_suggest_fix_to_snake_case() {
-        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::SnakeCase);
+        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::Snake);
         assert_eq!(fixed, "my_variable");
 
-        let fixed = NamingConventionValidator::suggest_fix("MyVariable", &NamingPattern::SnakeCase);
+        let fixed = NamingConventionValidator::suggest_fix("MyVariable", &NamingPattern::Snake);
         assert_eq!(fixed, "my_variable");
     }
 
     #[test]
     fn test_suggest_fix_to_screaming_snake_case() {
-        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::ScreamingSnakeCase);
+        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::ScreamingSnake);
         assert_eq!(fixed, "MY_VARIABLE");
     }
 
     #[test]
     fn test_suggest_fix_to_kebab_case() {
-        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::KebabCase);
+        let fixed = NamingConventionValidator::suggest_fix("myVariable", &NamingPattern::Kebab);
         assert_eq!(fixed, "my-variable");
 
-        let fixed = NamingConventionValidator::suggest_fix("my_variable", &NamingPattern::KebabCase);
+        let fixed = NamingConventionValidator::suggest_fix("my_variable", &NamingPattern::Kebab);
         assert_eq!(fixed, "my-variable");
     }
 
     #[test]
     fn test_naming_pattern_description() {
-        assert_eq!(NamingPattern::CamelCase.description(), "camelCase");
-        assert_eq!(NamingPattern::PascalCase.description(), "PascalCase");
-        assert_eq!(NamingPattern::SnakeCase.description(), "snake_case");
-        assert_eq!(NamingPattern::ScreamingSnakeCase.description(), "SCREAMING_SNAKE_CASE");
-        assert_eq!(NamingPattern::KebabCase.description(), "kebab-case");
+        assert_eq!(NamingPattern::Camel.description(), "camelCase");
+        assert_eq!(NamingPattern::Pascal.description(), "PascalCase");
+        assert_eq!(NamingPattern::Snake.description(), "snake_case");
+        assert_eq!(NamingPattern::ScreamingSnake.description(), "SCREAMING_SNAKE_CASE");
+        assert_eq!(NamingPattern::Kebab.description(), "kebab-case");
     }
 
     #[test]

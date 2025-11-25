@@ -7,14 +7,14 @@ mod tests {
         let pattern1 = NamingPattern {
             identifier_name: "UserService".to_string(),
             identifier_type: IdentifierType::Class,
-            naming_convention: NamingConvention::PascalCase,
+            naming_convention: NamingConvention::Pascal,
             context: "class".to_string(),
         };
 
         let pattern2 = NamingPattern {
             identifier_name: "UserService".to_string(),
             identifier_type: IdentifierType::Class,
-            naming_convention: NamingConvention::PascalCase,
+            naming_convention: NamingConvention::Pascal,
             context: "different context".to_string(),
         };
 

@@ -109,28 +109,27 @@ impl SafeRegenerationEngine {
 
         // Step 3: Detect conflicts
         let conflicts = self.check_for_conflicts(&generated_metadata);
-        result = conflicts.into_iter().fold(result, |acc, conflict| {
-            acc.add_conflict(conflict)
-        });
+        result = conflicts
+            .into_iter()
+            .fold(result, |acc, conflict| acc.add_conflict(conflict));
 
         // Step 4: Resolve conflicts
         if !result.conflicts.is_empty() {
             let resolver = ConflictResolver::new(request.resolution_strategy);
             let resolutions = resolver.resolve_all(result.conflicts.clone());
 
-            result = resolutions.into_iter().fold(result, |acc, resolution| {
-                match resolution.decision {
-                    ResolutionDecision::Manual => {
-                        acc.add_unresolved_conflict(resolution.conflict)
-                    }
-                    _ => {
-                        acc.add_resolved_conflict(
+            result =
+                resolutions
+                    .into_iter()
+                    .fold(result, |acc, resolution| match resolution.decision {
+                        ResolutionDecision::Manual => {
+                            acc.add_unresolved_conflict(resolution.conflict)
+                        }
+                        _ => acc.add_resolved_conflict(
                             resolution.conflict,
                             resolution.decision.to_string(),
-                        )
-                    }
-                }
-            });
+                        ),
+                    });
         }
 
         // Step 5: Check if we can proceed

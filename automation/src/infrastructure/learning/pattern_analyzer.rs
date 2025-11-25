@@ -40,25 +40,25 @@ impl std::fmt::Display for PatternType {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum NamingConvention {
     /// camelCase
-    CamelCase,
+    Camel,
     /// snake_case
-    SnakeCase,
+    Snake,
     /// PascalCase
-    PascalCase,
+    Pascal,
     /// SCREAMING_SNAKE_CASE
-    ScreamingSnakeCase,
+    ScreamingSnake,
     /// kebab-case
-    KebabCase,
+    Kebab,
 }
 
 impl std::fmt::Display for NamingConvention {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            NamingConvention::CamelCase => write!(f, "camelCase"),
-            NamingConvention::SnakeCase => write!(f, "snake_case"),
-            NamingConvention::PascalCase => write!(f, "PascalCase"),
-            NamingConvention::ScreamingSnakeCase => write!(f, "SCREAMING_SNAKE_CASE"),
-            NamingConvention::KebabCase => write!(f, "kebab-case"),
+            NamingConvention::Camel => write!(f, "camelCase"),
+            NamingConvention::Snake => write!(f, "snake_case"),
+            NamingConvention::Pascal => write!(f, "PascalCase"),
+            NamingConvention::ScreamingSnake => write!(f, "SCREAMING_SNAKE_CASE"),
+            NamingConvention::Kebab => write!(f, "kebab-case"),
         }
     }
 }
@@ -159,7 +159,7 @@ impl NamingPatternExtractor {
             .all(|c| c.is_ascii_uppercase() || c == '_')
             && identifier.contains('_')
         {
-            return Some(NamingConvention::ScreamingSnakeCase);
+            return Some(NamingConvention::ScreamingSnake);
         }
 
         // Check for snake_case
@@ -168,7 +168,7 @@ impl NamingPatternExtractor {
                 .chars()
                 .all(|c| c.is_ascii_lowercase() || c == '_')
         {
-            return Some(NamingConvention::SnakeCase);
+            return Some(NamingConvention::Snake);
         }
 
         // Check for kebab-case
@@ -177,7 +177,7 @@ impl NamingPatternExtractor {
                 .chars()
                 .all(|c| c.is_ascii_lowercase() || c == '-')
         {
-            return Some(NamingConvention::KebabCase);
+            return Some(NamingConvention::Kebab);
         }
 
         // Check for PascalCase
@@ -188,7 +188,7 @@ impl NamingPatternExtractor {
             && !identifier.contains('_')
             && !identifier.contains('-')
         {
-            return Some(NamingConvention::PascalCase);
+            return Some(NamingConvention::Pascal);
         }
 
         // Check for camelCase
@@ -200,7 +200,7 @@ impl NamingPatternExtractor {
             && !identifier.contains('_')
             && !identifier.contains('-')
         {
-            return Some(NamingConvention::CamelCase);
+            return Some(NamingConvention::Camel);
         }
 
         None

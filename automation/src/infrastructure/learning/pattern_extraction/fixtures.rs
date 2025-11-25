@@ -113,7 +113,7 @@ pub fn create_sample_naming_pattern() -> NamingPattern {
     NamingPattern {
         identifier_name: "UserService".to_string(),
         identifier_type: IdentifierType::Class,
-        naming_convention: NamingConvention::PascalCase,
+        naming_convention: NamingConvention::Pascal,
         context: "class definition".to_string(),
     }
 }

@@ -16,6 +16,7 @@ mod enterprise_document_collection_e2e_tests {
     use std::path::PathBuf;
 
     /// Helper to get workspace root
+    #[allow(dead_code)]
     fn get_workspace_root() -> PathBuf {
         std::env::current_dir()
             .expect("Failed to get current directory")
@@ -41,6 +42,7 @@ mod enterprise_document_collection_e2e_tests {
     #[derive(Clone, Debug)]
     struct ProjectMetadata {
         id: String,
+        #[allow(dead_code)]
         name: String,
         documents: Vec<DocumentMetadata>,
         audit_log: Vec<AuditEvent>,
@@ -149,14 +151,14 @@ mod enterprise_document_collection_e2e_tests {
         let mut project = create_mock_project("proj-2", "Multi-Doc Project");
 
         // Upload multiple documents
-        let doc1 = upload_document(
+        let _doc1 = upload_document(
             &mut project,
             "requirements.md",
             "REQUIREMENT",
             "# Requirements",
         );
-        let doc2 = upload_document(&mut project, "architecture.md", "DIAGRAM", "# Architecture");
-        let doc3 = upload_document(
+        let _doc2 = upload_document(&mut project, "architecture.md", "DIAGRAM", "# Architecture");
+        let _doc3 = upload_document(
             &mut project,
             "api-spec.yaml",
             "SPECIFICATION",
@@ -442,21 +444,21 @@ mod enterprise_document_collection_e2e_tests {
         let mut project = create_mock_project("proj-e2e", "E2E Test Project");
 
         // Step 2: Upload documents
-        let req_doc = upload_document(
+        let _req_doc = upload_document(
             &mut project,
             "requirements.md",
             "REQUIREMENT",
             "# Project Requirements\n\nKey requirements for the project.",
         );
 
-        let arch_doc = upload_document(
+        let _arch_doc = upload_document(
             &mut project,
             "architecture.md",
             "DIAGRAM",
             "# Architecture\n\nSystem architecture overview.",
         );
 
-        let api_doc = upload_document(
+        let _api_doc = upload_document(
             &mut project,
             "api-spec.yaml",
             "SPECIFICATION",

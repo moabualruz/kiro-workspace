@@ -204,9 +204,7 @@ impl ResourceStorageIntegration {
                 .write()
                 .map_err(|e| LearningError::internal(format!("Lock error: {}", e)))?;
 
-            let versions = history
-                .entry(resource_id.to_string())
-                .or_default();
+            let versions = history.entry(resource_id.to_string()).or_default();
 
             versions.push(ResourceVersion {
                 version: resource.metadata.version.clone(),

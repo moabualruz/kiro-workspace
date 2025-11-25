@@ -59,9 +59,10 @@ impl Default for InMemoryExceptionRequestRepository {
 
 impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     fn store(&self, request: &ExceptionRequest) -> ExceptionManagementResult<()> {
-        let mut requests = self.requests.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut requests = self
+            .requests
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         if requests.contains_key(&request.id) {
             return Err(ExceptionManagementError::StorageError(format!(
@@ -75,9 +76,10 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     }
 
     fn get_by_id(&self, id: &str) -> ExceptionManagementResult<Option<ExceptionRequest>> {
-        let requests = self.requests.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let requests = self
+            .requests
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         Ok(requests.get(id).cloned())
     }
@@ -86,9 +88,10 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
         &self,
         developer_id: &str,
     ) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
-        let requests = self.requests.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let requests = self
+            .requests
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = requests
             .values()
@@ -103,9 +106,10 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
         &self,
         workspace_id: &str,
     ) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
-        let requests = self.requests.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let requests = self
+            .requests
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = requests
             .values()
@@ -120,9 +124,10 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
         &self,
         workspace_id: &str,
     ) -> ExceptionManagementResult<Vec<ExceptionRequest>> {
-        let requests = self.requests.read().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let requests = self
+            .requests
+            .read()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         let result = requests
             .values()
@@ -137,9 +142,10 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     }
 
     fn update(&self, request: &ExceptionRequest) -> ExceptionManagementResult<()> {
-        let mut requests = self.requests.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut requests = self
+            .requests
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         if !requests.contains_key(&request.id) {
             return Err(ExceptionManagementError::NotFound(format!(
@@ -153,9 +159,10 @@ impl ExceptionRequestRepository for InMemoryExceptionRequestRepository {
     }
 
     fn delete(&self, id: &str) -> ExceptionManagementResult<()> {
-        let mut requests = self.requests.write().map_err(|e| {
-            ExceptionManagementError::StorageError(e.to_string())
-        })?;
+        let mut requests = self
+            .requests
+            .write()
+            .map_err(|e| ExceptionManagementError::StorageError(e.to_string()))?;
 
         if requests.remove(id).is_none() {
             return Err(ExceptionManagementError::NotFound(format!(

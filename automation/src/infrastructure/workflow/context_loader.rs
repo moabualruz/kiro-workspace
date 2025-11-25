@@ -14,7 +14,9 @@ pub struct FileSystemContextLoader {
 impl FileSystemContextLoader {
     /// Create a new file system context loader
     pub fn new(workspace_root: &Path) -> Self {
-        Self { workspace_root: workspace_root.to_path_buf() }
+        Self {
+            workspace_root: workspace_root.to_path_buf(),
+        }
     }
 
     /// Get context directory for a project

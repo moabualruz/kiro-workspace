@@ -4,8 +4,8 @@
 
 use workspace_tools::core::entity::{Entity, EntityField, FieldType};
 use workspace_tools::generation::migration_generator::{
-    DatabaseDialect, MigrationConfig, MigrationGenerator, MigrationOperation, MigrationQualityGateChecks,
-    MigrationValidator,
+    DatabaseDialect, MigrationConfig, MigrationGenerator, MigrationOperation,
+    MigrationQualityGateChecks, MigrationValidator,
 };
 
 /// Mock entity for testing
@@ -115,7 +115,7 @@ fn test_migration_generator_creation() {
     let _generator = MigrationGenerator::new();
 
     // Generator should be created successfully
-    assert!(true);
+    // Verified by successful instantiation above
 }
 
 #[test]

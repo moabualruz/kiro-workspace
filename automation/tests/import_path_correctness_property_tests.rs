@@ -17,7 +17,7 @@ use walkdir::WalkDir;
 #[test]
 fn test_import_path_correctness() {
     let src_dir = PathBuf::from("src");
-    
+
     // Verify all Rust files have valid imports
     for entry in WalkDir::new(&src_dir)
         .into_iter()
@@ -25,13 +25,13 @@ fn test_import_path_correctness() {
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
-        let content = fs::read_to_string(path)
-            .expect(&format!("Failed to read file: {:?}", path));
-        
+        let content = fs::read_to_string(path).unwrap_or_else(|_| panic!("Failed to read file: {:?}", path));
+
         // Check that all use statements use valid paths
         for line in content.lines() {
             let trimmed = line.trim();
-            if trimmed.starts_with("use ") && !trimmed.starts_with("use std::") 
+            if trimmed.starts_with("use ")
+                && !trimmed.starts_with("use std::")
                 && !trimmed.starts_with("use serde")
                 && !trimmed.starts_with("use clap")
                 && !trimmed.starts_with("use anyhow")
@@ -97,17 +97,17 @@ fn test_import_path_correctness() {
 #[test]
 fn test_module_paths_are_consistent() {
     let src_dir = PathBuf::from("src");
-    
+
     // Collect all module paths
     let mut module_paths = std::collections::HashSet::new();
-    
+
     for entry in WalkDir::new(&src_dir)
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
-        
+
         // Convert file path to module path
         if let Ok(relative_path) = path.strip_prefix(&src_dir) {
             let module_path = relative_path
@@ -115,26 +115,26 @@ fn test_module_paths_are_consistent() {
                 .replace("\\", "::")
                 .replace("/", "::")
                 .replace(".rs", "");
-            
+
             if !module_path.is_empty() && module_path != "main" && module_path != "lib" {
                 module_paths.insert(module_path);
             }
         }
     }
-    
+
     // Verify that module paths are not empty
     assert!(
         !module_paths.is_empty(),
         "No module paths found in src directory"
     );
-    
+
     // Verify that all module paths follow the expected structure
     for module_path in &module_paths {
         // Module paths should contain at least one ::
         if !module_path.contains("::") {
             // Top-level modules are OK
             assert!(
-                module_path.len() > 0,
+                !module_path.is_empty(),
                 "Invalid module path: {}",
                 module_path
             );
@@ -148,20 +148,19 @@ fn test_module_paths_are_consistent() {
 #[test]
 fn test_no_circular_imports() {
     let src_dir = PathBuf::from("src");
-    
+
     // Build a dependency graph
-    let mut dependencies: std::collections::HashMap<String, Vec<String>> = 
+    let mut dependencies: std::collections::HashMap<String, Vec<String>> =
         std::collections::HashMap::new();
-    
+
     for entry in WalkDir::new(&src_dir)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
-        let content = fs::read_to_string(path)
-            .expect(&format!("Failed to read file: {:?}", path));
-        
+        let content = fs::read_to_string(path).unwrap_or_else(|_| panic!("Failed to read file: {:?}", path));
+
         // Get module name
         if let Ok(relative_path) = path.strip_prefix(&src_dir) {
             let module_name = relative_path
@@ -169,32 +168,28 @@ fn test_no_circular_imports() {
                 .replace("\\", "::")
                 .replace("/", "::")
                 .replace(".rs", "");
-            
+
             let mut deps = Vec::new();
-            
+
             // Extract dependencies
             for line in content.lines() {
                 let trimmed = line.trim();
                 if trimmed.starts_with("use crate::") {
                     if let Some(dep) = trimmed.strip_prefix("use crate::") {
-                        let dep_name = dep
-                            .split("::")
-                            .next()
-                            .unwrap_or("")
-                            .to_string();
+                        let dep_name = dep.split("::").next().unwrap_or("").to_string();
                         if !dep_name.is_empty() {
                             deps.push(dep_name);
                         }
                     }
                 }
             }
-            
+
             if !module_name.is_empty() {
                 dependencies.insert(module_name, deps);
             }
         }
     }
-    
+
     // Check for circular dependencies (simplified check)
     // A full circular dependency check would require a more complex algorithm
     for (module, deps) in &dependencies {
@@ -221,30 +216,30 @@ fn test_no_circular_imports() {
 #[test]
 fn test_all_imports_are_resolvable() {
     let src_dir = PathBuf::from("src");
-    
+
     // Collect all available modules
     let mut available_modules = std::collections::HashSet::new();
-    
+
     for entry in WalkDir::new(&src_dir)
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
-        
+
         if let Ok(relative_path) = path.strip_prefix(&src_dir) {
             let module_path = relative_path
                 .to_string_lossy()
                 .replace("\\", "::")
                 .replace("/", "::")
                 .replace(".rs", "");
-            
+
             if !module_path.is_empty() {
                 available_modules.insert(module_path);
             }
         }
     }
-    
+
     // Verify that available modules is not empty
     assert!(
         !available_modules.is_empty(),

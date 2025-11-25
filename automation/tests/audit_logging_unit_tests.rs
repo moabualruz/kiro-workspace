@@ -190,8 +190,10 @@ fn test_audit_filters_default() {
 
 #[test]
 fn test_audit_filters_with_users() {
-    let mut filters = AuditFilters::default();
-    filters.users = Some(vec!["user1".to_string(), "user2".to_string()]);
+    let filters = AuditFilters {
+        users: Some(vec!["user1".to_string(), "user2".to_string()]),
+        ..Default::default()
+    };
 
     assert!(filters.users.is_some());
     assert_eq!(filters.users.as_ref().unwrap().len(), 2);
@@ -203,8 +205,10 @@ fn test_audit_filters_with_date_range() {
     let start = now - Duration::days(7);
     let end = now;
 
-    let mut filters = AuditFilters::default();
-    filters.date_range = Some(DateRange::new(start, end));
+    let filters = AuditFilters {
+        date_range: Some(DateRange::new(start, end)),
+        ..Default::default()
+    };
 
     assert!(filters.date_range.is_some());
     let range = filters.date_range.unwrap();

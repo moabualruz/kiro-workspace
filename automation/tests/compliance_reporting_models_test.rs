@@ -321,7 +321,7 @@ fn test_ranked_project_creation() {
 
 #[test]
 fn test_ranking_criteria_creation() {
-    let criteria = vec![
+    let criteria = [
         RankingCriteria::ViolationCount,
         RankingCriteria::Severity,
         RankingCriteria::CompliancePercentage,
@@ -409,7 +409,7 @@ fn test_export_filters_default() {
 
 #[test]
 fn test_export_format_creation() {
-    let formats = vec![ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf];
+    let formats = [ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf];
     assert_eq!(formats.len(), 3);
 }
 
@@ -429,7 +429,7 @@ fn test_export_metadata_creation() {
 
 #[test]
 fn test_enforcement_action_creation() {
-    let actions = vec![
+    let actions = [
         EnforcementAction::Blocked,
         EnforcementAction::Allowed,
         EnforcementAction::AllowedWithWarning,

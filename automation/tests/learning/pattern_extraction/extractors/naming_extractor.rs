@@ -7,11 +7,11 @@ mod tests {
         let extractor = DefaultNamingPatternExtractor::new();
         assert_eq!(
             extractor.detect_convention_for_name("UserService"),
-            NamingConvention::PascalCase
+            NamingConvention::Pascal
         );
         assert_eq!(
             extractor.detect_convention_for_name("HttpClient"),
-            NamingConvention::PascalCase
+            NamingConvention::Pascal
         );
     }
 
@@ -20,11 +20,11 @@ mod tests {
         let extractor = DefaultNamingPatternExtractor::new();
         assert_eq!(
             extractor.detect_convention_for_name("getUserName"),
-            NamingConvention::CamelCase
+            NamingConvention::Camel
         );
         assert_eq!(
             extractor.detect_convention_for_name("createHttpClient"),
-            NamingConvention::CamelCase
+            NamingConvention::Camel
         );
     }
 
@@ -33,11 +33,11 @@ mod tests {
         let extractor = DefaultNamingPatternExtractor::new();
         assert_eq!(
             extractor.detect_convention_for_name("get_user_name"),
-            NamingConvention::SnakeCase
+            NamingConvention::Snake
         );
         assert_eq!(
             extractor.detect_convention_for_name("create_http_client"),
-            NamingConvention::SnakeCase
+            NamingConvention::Snake
         );
     }
 
@@ -46,11 +46,11 @@ mod tests {
         let extractor = DefaultNamingPatternExtractor::new();
         assert_eq!(
             extractor.detect_convention_for_name("get-user-name"),
-            NamingConvention::KebabCase
+            NamingConvention::Kebab
         );
         assert_eq!(
             extractor.detect_convention_for_name("create-http-client"),
-            NamingConvention::KebabCase
+            NamingConvention::Kebab
         );
     }
 
@@ -59,11 +59,11 @@ mod tests {
         let extractor = DefaultNamingPatternExtractor::new();
         assert_eq!(
             extractor.detect_convention_for_name("MAX_SIZE"),
-            NamingConvention::UpperCase
+            NamingConvention::Upper
         );
         assert_eq!(
             extractor.detect_convention_for_name("API_KEY"),
-            NamingConvention::UpperCase
+            NamingConvention::Upper
         );
     }
 
@@ -94,7 +94,7 @@ mod tests {
         ];
         assert_eq!(
             extractor.detect_convention(&names),
-            NamingConvention::CamelCase
+            NamingConvention::Camel
         );
     }
 
@@ -104,7 +104,7 @@ mod tests {
         let names = vec![];
         assert_eq!(
             extractor.detect_convention(&names),
-            NamingConvention::CamelCase
+            NamingConvention::Camel
         );
     }
 

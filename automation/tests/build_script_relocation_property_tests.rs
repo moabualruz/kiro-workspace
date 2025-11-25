@@ -17,30 +17,30 @@ use std::path::PathBuf;
 #[test]
 fn test_build_scripts_relocated_to_scripts_dir() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     // Verify scripts directory exists
     assert!(
         scripts_dir.exists(),
         "scripts directory must exist at {:?}",
         scripts_dir
     );
-    
+
     assert!(
         scripts_dir.is_dir(),
         "scripts must be a directory at {:?}",
         scripts_dir
     );
-    
+
     // Verify subdirectories exist
     let build_dir = scripts_dir.join("build");
     let legacy_dir = scripts_dir.join("legacy");
-    
+
     assert!(
         build_dir.exists(),
         "scripts/build directory must exist at {:?}",
         build_dir
     );
-    
+
     assert!(
         legacy_dir.exists(),
         "scripts/legacy directory must exist at {:?}",
@@ -55,7 +55,7 @@ fn test_build_scripts_relocated_to_scripts_dir() {
 #[test]
 fn test_no_build_scripts_in_project_root() {
     let root_dir = PathBuf::from(".");
-    
+
     // List of build scripts that should NOT be in root
     let disallowed_scripts = vec![
         "build.ps1",
@@ -68,16 +68,16 @@ fn test_no_build_scripts_in_project_root() {
         "deploy.sh",
         "deploy.bat",
     ];
-    
+
     if let Ok(entries) = fs::read_dir(&root_dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             // Skip directories
             if path.is_dir() {
                 continue;
             }
-            
+
             if let Some(file_name) = path.file_name() {
                 if let Some(name_str) = file_name.to_str() {
                     assert!(
@@ -98,17 +98,17 @@ fn test_no_build_scripts_in_project_root() {
 #[test]
 fn test_build_scripts_organized_in_scripts_build() {
     let build_dir = PathBuf::from("scripts/build");
-    
+
     if build_dir.exists() {
         if let Ok(entries) = fs::read_dir(&build_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify script files have appropriate extensions
                 if let Some(ext) = path.extension() {
                     let ext_str = ext.to_str().unwrap_or("");
@@ -129,17 +129,17 @@ fn test_build_scripts_organized_in_scripts_build() {
 #[test]
 fn test_legacy_scripts_organized_in_scripts_legacy() {
     let legacy_dir = PathBuf::from("scripts/legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify script files have appropriate extensions
                 if let Some(ext) = path.extension() {
                     let ext_str = ext.to_str().unwrap_or("");
@@ -161,13 +161,13 @@ fn test_legacy_scripts_organized_in_scripts_legacy() {
 #[test]
 fn test_cargo_toml_references_correct_build_script_paths() {
     let cargo_toml_path = PathBuf::from("Cargo.toml");
-    
+
     if let Ok(content) = fs::read_to_string(&cargo_toml_path) {
         // Check for build script references
         if content.contains("build") && content.contains("=") {
             // If build script is referenced, it should point to scripts/
             let lines: Vec<&str> = content.lines().collect();
-            
+
             for line in lines {
                 if line.contains("build") && line.contains("=") && !line.contains("dependencies") {
                     // This might be a build script reference
@@ -191,17 +191,17 @@ fn test_cargo_toml_references_correct_build_script_paths() {
 #[test]
 fn test_build_scripts_are_executable() {
     let build_dir = PathBuf::from("scripts/build");
-    
+
     if build_dir.exists() {
         if let Ok(entries) = fs::read_dir(&build_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify script is readable
                 assert!(
                     fs::read_to_string(&path).is_ok(),
@@ -220,7 +220,7 @@ fn test_build_scripts_are_executable() {
 #[test]
 fn test_build_scripts_not_modified() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     if scripts_dir.exists() {
         let _ = walk_dir_for_scripts(&scripts_dir);
     }
@@ -230,7 +230,7 @@ fn walk_dir_for_scripts(dir: &PathBuf) -> std::io::Result<()> {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             if path.is_dir() {
                 let _ = walk_dir_for_scripts(&path);
             } else {
@@ -255,17 +255,17 @@ fn walk_dir_for_scripts(dir: &PathBuf) -> std::io::Result<()> {
 #[test]
 fn test_build_scripts_have_documentation() {
     let build_dir = PathBuf::from("scripts/build");
-    
+
     if build_dir.exists() {
         if let Ok(entries) = fs::read_dir(&build_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 if let Some(ext) = path.extension() {
                     if ext == "rs" {
                         if let Ok(content) = fs::read_to_string(&path) {
@@ -300,7 +300,7 @@ fn test_build_scripts_have_documentation() {
 fn test_no_duplicate_build_scripts() {
     let root_dir = PathBuf::from(".");
     let scripts_dir = PathBuf::from("scripts");
-    
+
     // Common build script names
     let common_scripts = vec![
         "build.ps1",
@@ -310,11 +310,11 @@ fn test_no_duplicate_build_scripts() {
         "test.sh",
         "test.bat",
     ];
-    
+
     for script_name in common_scripts {
         let in_root = root_dir.join(script_name).exists();
         let in_scripts = scripts_dir.join(script_name).exists();
-        
+
         // Script should not exist in both locations
         assert!(
             !(in_root && in_scripts),
@@ -331,12 +331,12 @@ fn test_no_duplicate_build_scripts() {
 #[test]
 fn test_build_scripts_use_correct_paths() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     if scripts_dir.exists() {
         if let Ok(entries) = fs::read_dir(&scripts_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 if path.is_dir() {
                     let _ = walk_scripts_for_paths(&path);
                 }
@@ -349,7 +349,7 @@ fn walk_scripts_for_paths(dir: &PathBuf) -> std::io::Result<()> {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             if path.is_dir() {
                 let _ = walk_scripts_for_paths(&path);
             } else {
@@ -377,18 +377,18 @@ fn walk_scripts_for_paths(dir: &PathBuf) -> std::io::Result<()> {
 #[test]
 fn test_scripts_directory_properly_organized() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     if scripts_dir.exists() {
         if let Ok(entries) = fs::read_dir(&scripts_dir) {
             let mut dir_count = 0;
-            
+
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Count directories
                 if path.is_dir() {
                     dir_count += 1;
-                    
+
                     // Verify directory has a meaningful name
                     if let Some(dir_name) = path.file_name() {
                         if let Some(name_str) = dir_name.to_str() {
@@ -401,7 +401,7 @@ fn test_scripts_directory_properly_organized() {
                     }
                 }
             }
-            
+
             // Should have at least build and legacy directories
             assert!(
                 dir_count >= 2,
@@ -418,14 +418,11 @@ fn test_scripts_directory_properly_organized() {
 #[test]
 fn test_gitignore_includes_scripts_directory() {
     let gitignore_path = PathBuf::from(".gitignore");
-    
+
     if gitignore_path.exists() {
         if let Ok(content) = fs::read_to_string(&gitignore_path) {
             // .gitignore should exist and have rules
-            assert!(
-                !content.is_empty(),
-                ".gitignore should not be empty"
-            );
+            assert!(!content.is_empty(), ".gitignore should not be empty");
         }
     }
 }
@@ -437,22 +434,22 @@ fn test_gitignore_includes_scripts_directory() {
 #[test]
 fn test_build_scripts_are_accessible() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     if scripts_dir.exists() {
         if let Ok(entries) = fs::read_dir(&scripts_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 if path.is_dir() {
                     if let Ok(sub_entries) = fs::read_dir(&path) {
                         for sub_entry in sub_entries.flatten() {
                             let sub_path = sub_entry.path();
-                            
+
                             // Skip directories
                             if sub_path.is_dir() {
                                 continue;
                             }
-                            
+
                             // Verify script is accessible
                             assert!(
                                 sub_path.exists(),
@@ -474,7 +471,7 @@ fn test_build_scripts_are_accessible() {
 #[test]
 fn test_build_scripts_dont_contain_test_code() {
     let scripts_dir = PathBuf::from("scripts");
-    
+
     if scripts_dir.exists() {
         let _ = walk_scripts_for_test_code(&scripts_dir);
     }
@@ -484,7 +481,7 @@ fn walk_scripts_for_test_code(dir: &PathBuf) -> std::io::Result<()> {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             if path.is_dir() {
                 let _ = walk_scripts_for_test_code(&path);
             } else {

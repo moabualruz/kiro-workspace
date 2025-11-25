@@ -49,7 +49,7 @@ pub use audit::AuditLogger;
 // pub use audit_security::AuditSecurity; // Not available
 
 // Re-export cache types
-pub use cache::{CacheConfig, DocumentCache, CacheStats};
+pub use cache::{CacheConfig, CacheStats, DocumentCache};
 
 // Re-export concurrent handler types
 // pub use concurrent_handler::ConcurrentHandler; // Not available

@@ -4,7 +4,6 @@
 /// entity creation wizard, and approval checkpoints.
 /// Implements Requirement 16 (Project Creation), Requirement 17 (Entity Addition),
 /// and Requirement 51 (Approval Pipeline).
-
 #[cfg(test)]
 mod cli_prompts_tests {
     use std::fs;
@@ -460,7 +459,7 @@ mod cli_prompts_tests {
 
         // Verify decision structure
         assert_eq!(approval_decision["decision"], "approved");
-        assert!(approval_decision["rationale"].as_str().unwrap().len() > 0);
+        assert!(!approval_decision["rationale"].as_str().unwrap().is_empty());
     }
 
     #[test]

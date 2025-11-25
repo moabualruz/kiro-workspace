@@ -13,7 +13,6 @@
 #[cfg(test)]
 mod cli_document_boilerplate_integration_tests {
     use std::fs;
-    use std::path::PathBuf;
     use tempfile::TempDir;
 
     /// Test document upload command integration

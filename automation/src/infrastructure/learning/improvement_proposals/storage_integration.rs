@@ -164,7 +164,9 @@ pub struct DefaultStorageIntegration {
 impl DefaultStorageIntegration {
     /// Create a new storage integration instance
     pub fn new(workspace_root: &Path) -> Self {
-        Self { workspace_root: workspace_root.to_path_buf() }
+        Self {
+            workspace_root: workspace_root.to_path_buf(),
+        }
     }
 
     /// Get the base directory for a resource type

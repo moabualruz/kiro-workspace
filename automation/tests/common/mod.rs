@@ -181,7 +181,6 @@ impl E2ETestWorkspace {
         workspace_tools::testing::FileSystemSnapshot::capture(&self.root)
             .expect("Failed to capture workspace snapshot")
     }
-
 }
 
 /// Output from a CLI command execution

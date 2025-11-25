@@ -11,13 +11,18 @@ use serde_json::json;
 use std::fs;
 use tempfile::TempDir;
 use workspace_tools::workflow::{
-    context::{ContextApplier, ContextLoader, ContextType, ContextValidator, WorkflowContext as ContextWorkflowContext},
+    context::{
+        ContextApplier, ContextLoader, ContextType, ContextValidator,
+        WorkflowContext as ContextWorkflowContext,
+    },
     context_applier::DefaultContextApplier,
-    context_validator::DefaultContextValidator,
     context_loader::FileSystemContextLoader,
-    disagreement_resolution::{Authority, Disagreement, DisagreementApprovalRequest, DisagreementDetector,
-        DisagreementLogger, DisagreementResolver, DisagreementType},
-    message_protocol::{MessageConstraints, MessageValidator, ProtocolMessage, MessageType},
+    context_validator::DefaultContextValidator,
+    disagreement_resolution::{
+        Authority, Disagreement, DisagreementApprovalRequest, DisagreementDetector,
+        DisagreementLogger, DisagreementResolver, DisagreementType,
+    },
+    message_protocol::{MessageConstraints, MessageType, MessageValidator, ProtocolMessage},
     WorkflowPhase,
 };
 

@@ -585,7 +585,7 @@ proptest! {
                 violation.severity <= prev_severity,
                 "Violations should be sorted by severity (critical first)"
             );
-            prev_severity = violation.severity.clone();
+            prev_severity = violation.severity;
         }
 
         // Verify violations with same severity are sorted by location
@@ -597,7 +597,7 @@ proptest! {
             if violation.severity != prev_severity_for_location {
                 prev_file = String::new();
                 prev_line = 0;
-                prev_severity_for_location = violation.severity.clone();
+                prev_severity_for_location = violation.severity;
             }
 
             // Within the same severity level, check file and line ordering

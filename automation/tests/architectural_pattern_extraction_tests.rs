@@ -9,10 +9,9 @@
 //! **Feature: pattern-extraction, Property 2: Architectural Pattern Extraction Completeness**
 //! **Validates: Requirements F3-1-2.1, F3-1-2.2**
 
+use workspace_tools::learning::pattern_extraction::extractors::architectural_extractor::DefaultArchitecturalPatternExtractor;
+use workspace_tools::learning::pattern_extraction::models::ArchitecturalPatternType;
 use workspace_tools::learning::pattern_extraction::traits::ArchitecturalPatternExtractor;
-use workspace_tools::learning::pattern_extraction::{
-    ArchitecturalPatternType, DefaultArchitecturalPatternExtractor,
-};
 
 // ============================================================================
 // Repository Pattern Tests
@@ -503,7 +502,7 @@ fn test_detect_pattern_type_none() {
 #[test]
 fn test_map_modules() {
     let extractor = DefaultArchitecturalPatternExtractor::new();
-    let pattern = workspace_tools::learning::pattern_extraction::ArchitecturalPattern {
+    let pattern = workspace_tools::learning::pattern_extraction::models::ArchitecturalPattern {
         pattern_name: "Test".to_string(),
         pattern_type: ArchitecturalPatternType::Repository,
         involved_files: vec!["file1.rs".to_string()],

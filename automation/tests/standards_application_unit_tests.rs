@@ -6,9 +6,12 @@
 //! _Requirements: F7-2-3.1, F7-2-3.2, F7-2-3.3_
 
 use workspace_tools::boilerplate_management::{
-    create_hexagonal_pattern, create_layered_pattern, ArchitecturalPatternDefinition,
-    ArchitecturalPatternEnforcer, ComplianceStatus, DependencyConstraint, GeneratedProject,
-    LayerDefinition, ProjectStructure, SourceFile,
+    architectural_pattern_enforcer::{
+        create_hexagonal_pattern, create_layered_pattern, ArchitecturalPatternDefinition,
+        ArchitecturalPatternEnforcer, DependencyConstraint, LayerDefinition,
+    },
+    models::{GeneratedProject, ProjectStructure, SourceFile},
+    ComplianceStatus,
 };
 
 // Helper function to create a test project

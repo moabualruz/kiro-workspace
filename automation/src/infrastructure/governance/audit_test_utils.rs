@@ -28,9 +28,7 @@ impl AuditLogVerifier {
         events.iter().any(|e| {
             e.event_type == event_type
                 && e.project_id == project_id
-                && e.details
-                    .get(detail_key)
-                    .is_some_and(|v| v == detail_value)
+                && e.details.get(detail_key).is_some_and(|v| v == detail_value)
         })
     }
 

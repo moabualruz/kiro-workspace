@@ -203,10 +203,7 @@ impl DefaultComplianceReporter {
         let mut groups: HashMap<String, Vec<&AuditLogEntry>> = HashMap::new();
         for log in audit_logs {
             if let Some(project_id) = &log.project_id {
-                groups
-                    .entry(project_id.clone())
-                    .or_default()
-                    .push(log);
+                groups.entry(project_id.clone()).or_default().push(log);
             }
         }
         groups
@@ -216,10 +213,7 @@ impl DefaultComplianceReporter {
     fn group_by_standard(audit_logs: &[AuditLogEntry]) -> HashMap<String, Vec<&AuditLogEntry>> {
         let mut groups: HashMap<String, Vec<&AuditLogEntry>> = HashMap::new();
         for log in audit_logs {
-            groups
-                .entry(log.standard_id.clone())
-                .or_default()
-                .push(log);
+            groups.entry(log.standard_id.clone()).or_default().push(log);
         }
         groups
     }
@@ -238,8 +232,9 @@ impl DefaultComplianceReporter {
 
     /// Export report as JSON
     fn export_json(&self, report: &ComplianceReport) -> ComplianceReporterResult<String> {
-        serde_json::to_string_pretty(report)
-            .map_err(|e| ComplianceReporterError::ExportError(format!("JSON serialization error: {}", e)))
+        serde_json::to_string_pretty(report).map_err(|e| {
+            ComplianceReporterError::ExportError(format!("JSON serialization error: {}", e))
+        })
     }
 
     /// Export report as CSV
@@ -384,10 +379,7 @@ impl ComplianceReporter for DefaultComplianceReporter {
         let mut daily_data: HashMap<String, Vec<&AuditLogEntry>> = HashMap::new();
         for log in &project_logs {
             let date_key = log.timestamp.format("%Y-%m-%d").to_string();
-            daily_data
-                .entry(date_key)
-                .or_default()
-                .push(log);
+            daily_data.entry(date_key).or_default().push(log);
         }
 
         // Create data points

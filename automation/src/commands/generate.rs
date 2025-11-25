@@ -39,7 +39,8 @@ pub fn run(
                         .filter_map(|e| e.ok())
                         .filter(|template_dir| template_dir.path().is_dir())
                         .map(move |template_dir| {
-                            let template_name = template_dir.file_name().to_string_lossy().to_string();
+                            let template_name =
+                                template_dir.file_name().to_string_lossy().to_string();
                             (
                                 format!("{}/{}", category_name, template_name),
                                 template_dir.path(),
@@ -64,7 +65,11 @@ pub fn run(
             (found.0.clone(), found.1.clone())
         }
         None => {
-            let items: Vec<String> = all_templates.iter().map(|(name, _)| name).cloned().collect();
+            let items: Vec<String> = all_templates
+                .iter()
+                .map(|(name, _)| name)
+                .cloned()
+                .collect();
             let selection = Select::new()
                 .with_prompt("Select template type")
                 .items(&items)
@@ -194,10 +199,7 @@ pub fn run(
         let relative_path = output_path
             .strip_prefix(&workspace_root)
             .unwrap_or(&output_path);
-        success(&format!(
-            "✓ Generated file: {}",
-            relative_path.display()
-        ));
+        success(&format!("✓ Generated file: {}", relative_path.display()));
     }
 
     header("Template generation complete!");

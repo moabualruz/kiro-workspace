@@ -203,9 +203,7 @@ impl RateLimiter {
         let window_start = now - Duration::seconds(self.config.window_seconds as i64);
 
         let mut counts = self.request_counts.write();
-        let requests = counts
-            .entry(identifier.to_string())
-            .or_default();
+        let requests = counts.entry(identifier.to_string()).or_default();
 
         // Remove old requests outside the window
         requests.retain(|&req_time| req_time > window_start);

@@ -103,19 +103,19 @@ impl ConflictResolver {
     /// Resolve using automatic merge strategy
     fn resolve_automatic_merge(&self, conflict: &RegenerationConflict) -> ResolutionDecision {
         match conflict {
-            RegenerationConflict::MetadataConflict { .. } => {
+            RegenerationConflict::Metadata { .. } => {
                 // For metadata conflicts, prefer generated version
                 ResolutionDecision::UseGenerated
             }
-            RegenerationConflict::CodeConflict { .. } => {
+            RegenerationConflict::Code { .. } => {
                 // For code conflicts, require manual resolution
                 ResolutionDecision::Manual
             }
-            RegenerationConflict::TemplateConflict { .. } => {
+            RegenerationConflict::Template { .. } => {
                 // For template conflicts, require manual resolution
                 ResolutionDecision::Manual
             }
-            RegenerationConflict::RuleConflict { .. } => {
+            RegenerationConflict::Rule { .. } => {
                 // For rule conflicts, require manual resolution
                 ResolutionDecision::Manual
             }
@@ -125,7 +125,7 @@ impl ConflictResolver {
     /// Resolve using precedence-based strategy
     fn resolve_precedence_based(&self, conflict: &RegenerationConflict) -> ResolutionDecision {
         match conflict {
-            RegenerationConflict::RuleConflict {
+            RegenerationConflict::Rule {
                 rule_id,
                 conflicting_rule,
                 ..
@@ -164,18 +164,18 @@ impl ConflictResolver {
     /// Get conflict ID for lookup
     fn get_conflict_id(&self, conflict: &RegenerationConflict) -> String {
         match conflict {
-            RegenerationConflict::MetadataConflict { entity, field, .. } => {
+            RegenerationConflict::Metadata { entity, field, .. } => {
                 format!("metadata:{}:{}", entity, field)
             }
-            RegenerationConflict::CodeConflict {
+            RegenerationConflict::Code {
                 file, line_number, ..
             } => {
                 format!("code:{}:{}", file, line_number)
             }
-            RegenerationConflict::TemplateConflict { file, .. } => {
+            RegenerationConflict::Template { file, .. } => {
                 format!("template:{}", file)
             }
-            RegenerationConflict::RuleConflict { rule_id, .. } => {
+            RegenerationConflict::Rule { rule_id, .. } => {
                 format!("rule:{}", rule_id)
             }
         }

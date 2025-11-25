@@ -318,6 +318,10 @@ pub enum DevCommands {
         #[arg(value_name = "PROJECT")]
         project: String,
     },
+
+    /// Dependency updates commands
+    #[command(subcommand)]
+    DependencyUpdates(crate::cli::dependency_updates_commands::DependencyUpdatesCommands),
 }
 
 /// Specification management subcommands

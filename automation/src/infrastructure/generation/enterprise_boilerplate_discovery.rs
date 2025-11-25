@@ -75,10 +75,7 @@ impl BoilerplateCache {
 
         // Add to tag index
         for tag in &metadata.tags {
-            self.by_tag
-                .entry(tag.clone())
-                .or_default()
-                .push(id.clone());
+            self.by_tag.entry(tag.clone()).or_default().push(id.clone());
         }
     }
 
@@ -174,9 +171,7 @@ impl EnterpriseBoilerplateDiscovery {
                 GenerationError::boilerplate(format!("Failed to parse metadata.yaml: {}", e))
             })?;
 
-            metadata
-                .validate()
-                .map_err(GenerationError::boilerplate)?;
+            metadata.validate().map_err(GenerationError::boilerplate)?;
             return Ok(metadata);
         }
 
@@ -191,9 +186,7 @@ impl EnterpriseBoilerplateDiscovery {
                 GenerationError::boilerplate(format!("Failed to parse metadata.json: {}", e))
             })?;
 
-            metadata
-                .validate()
-                .map_err(GenerationError::boilerplate)?;
+            metadata.validate().map_err(GenerationError::boilerplate)?;
             return Ok(metadata);
         }
 

@@ -330,11 +330,14 @@ impl SnapshotStorageManager {
 
         // Find snapshots that should be archived
         snapshots_to_archive.extend(
-            self.index.entries
+            self.index
+                .entries
                 .iter()
-                .filter(|entry| !entry.is_archived && !entry.retention_policy.should_retain(entry.timestamp))
+                .filter(|entry| {
+                    !entry.is_archived && !entry.retention_policy.should_retain(entry.timestamp)
+                })
                 .map(|entry| &entry.snapshot_id)
-                .cloned()
+                .cloned(),
         );
 
         // Archive snapshots
@@ -409,9 +412,10 @@ impl SnapshotStorageManager {
 
     /// Get statistics about snapshots
     pub fn get_statistics(&self) -> SnapshotStorageStatistics {
-        self.index.entries.iter().fold(
-            SnapshotStorageStatistics::new(),
-            |mut stats, entry| {
+        self.index
+            .entries
+            .iter()
+            .fold(SnapshotStorageStatistics::new(), |mut stats, entry| {
                 stats.total_snapshots += 1;
                 stats.total_size_bytes += entry.size_bytes;
 
@@ -429,8 +433,7 @@ impl SnapshotStorageManager {
                     .add_snapshot(entry.size_bytes, entry.is_archived);
 
                 stats
-            },
-        )
+            })
     }
 }
 

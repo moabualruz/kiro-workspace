@@ -165,6 +165,7 @@
 pub mod completion;
 pub mod completion_command;
 pub mod compliance_commands;
+pub mod dependency_updates_commands;
 pub mod error;
 pub mod error_command;
 pub mod exception_commands;

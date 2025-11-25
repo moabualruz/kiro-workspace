@@ -1,15 +1,15 @@
 use std::fs;
 use tempfile::TempDir;
+use workspace_tools::standards::configuration::RuleExample;
+use workspace_tools::standards::configuration::StandardCategory;
+use workspace_tools::standards::configuration::StandardRuleDefinition;
+use workspace_tools::standards::export_handler::DefaultStandardsExportEngine;
+use workspace_tools::standards::export_handler::StandardExportFormat;
+use workspace_tools::standards::export_handler::StandardsExportEngine;
+use workspace_tools::standards::import_handler::ImportHandler;
 use workspace_tools::standards::{
     ImportSource, Severity, StandardDefinition, StandardProfile, StandardReference,
 };
-use workspace_tools::standards::export_handler::DefaultStandardsExportEngine;
-use workspace_tools::standards::import_handler::ImportHandler;
-use workspace_tools::standards::configuration::RuleExample;
-use workspace_tools::standards::configuration::StandardCategory;
-use workspace_tools::standards::export_handler::StandardExportFormat;
-use workspace_tools::standards::configuration::StandardRuleDefinition;
-use workspace_tools::standards::export_handler::StandardsExportEngine;
 
 /// Helper function to create a test standard
 fn create_test_standard(id: &str, name: &str, category: StandardCategory) -> StandardDefinition {
@@ -719,7 +719,7 @@ async fn test_multiple_standards_import_export() {
     let handler = ImportHandler::new(temp_dir.path());
     let engine = DefaultStandardsExportEngine::new();
 
-    let standards = vec![
+    let standards = [
         create_test_standard("multi-1", "Multi 1", StandardCategory::Naming),
         create_test_standard("multi-2", "Multi 2", StandardCategory::Formatting),
         create_test_standard("multi-3", "Multi 3", StandardCategory::Security),
@@ -737,12 +737,12 @@ async fn test_multiple_standards_import_export() {
     }
 
     // Import all standards back
-    for i in 0..3 {
+    for (i, standard) in standards.iter().enumerate().take(3) {
         let file_path = temp_dir.path().join(format!("standard-{}.yaml", i));
         let imported = handler
             .import_from_local_file(file_path.to_str().unwrap())
             .unwrap();
-        assert_eq!(imported.id, standards[i].id);
+        assert_eq!(imported.id, standard.id);
     }
 }
 

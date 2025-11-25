@@ -51,8 +51,9 @@ impl BasicStandardsValidator {
 
     /// Get or compile a regex pattern
     fn get_pattern(&self, pattern: &str) -> StandardsEnforcementResult<Regex> {
-        let mut cache = self.pattern_cache.lock()
-            .map_err(|e| StandardsEnforcementError::ValidationError(format!("Lock error: {}", e)))?;
+        let mut cache = self.pattern_cache.lock().map_err(|e| {
+            StandardsEnforcementError::ValidationError(format!("Lock error: {}", e))
+        })?;
 
         if let Some(regex) = cache.get(pattern) {
             return Ok(regex.clone());
@@ -117,37 +118,37 @@ impl Default for BasicStandardsValidator {
 #[derive(Debug, Clone)]
 pub enum NamingPattern {
     /// camelCase: starts with lowercase, no separators
-    CamelCase,
+    Camel,
     /// PascalCase: starts with uppercase, no separators
-    PascalCase,
+    Pascal,
     /// snake_case: lowercase with underscores
-    SnakeCase,
+    Snake,
     /// SCREAMING_SNAKE_CASE: uppercase with underscores
-    ScreamingSnakeCase,
+    ScreamingSnake,
     /// kebab-case: lowercase with hyphens
-    KebabCase,
+    Kebab,
 }
 
 impl NamingPattern {
     /// Get the regex pattern for this naming convention
     pub fn pattern(&self) -> &'static str {
         match self {
-            NamingPattern::CamelCase => r"^[a-z][a-zA-Z0-9]*$",
-            NamingPattern::PascalCase => r"^[A-Z][a-zA-Z0-9]*$",
-            NamingPattern::SnakeCase => r"^[a-z_][a-z0-9_]*$",
-            NamingPattern::ScreamingSnakeCase => r"^[A-Z_][A-Z0-9_]*$",
-            NamingPattern::KebabCase => r"^[a-z][a-z0-9-]*$",
+            NamingPattern::Camel => r"^[a-z][a-zA-Z0-9]*$",
+            NamingPattern::Pascal => r"^[A-Z][a-zA-Z0-9]*$",
+            NamingPattern::Snake => r"^[a-z_][a-z0-9_]*$",
+            NamingPattern::ScreamingSnake => r"^[A-Z_][A-Z0-9_]*$",
+            NamingPattern::Kebab => r"^[a-z][a-z0-9-]*$",
         }
     }
 
     /// Get a human-readable description
     pub fn description(&self) -> &'static str {
         match self {
-            NamingPattern::CamelCase => "camelCase",
-            NamingPattern::PascalCase => "PascalCase",
-            NamingPattern::SnakeCase => "snake_case",
-            NamingPattern::ScreamingSnakeCase => "SCREAMING_SNAKE_CASE",
-            NamingPattern::KebabCase => "kebab-case",
+            NamingPattern::Camel => "camelCase",
+            NamingPattern::Pascal => "PascalCase",
+            NamingPattern::Snake => "snake_case",
+            NamingPattern::ScreamingSnake => "SCREAMING_SNAKE_CASE",
+            NamingPattern::Kebab => "kebab-case",
         }
     }
 }
@@ -467,7 +468,7 @@ impl NamingConventionValidator {
     /// Generate a remediation suggestion for a naming violation
     pub fn suggest_fix(name: &str, pattern: &NamingPattern) -> String {
         match pattern {
-            NamingPattern::CamelCase => {
+            NamingPattern::Camel => {
                 let mut result = String::new();
                 let mut capitalize_next = false;
                 for ch in name.chars() {
@@ -484,7 +485,7 @@ impl NamingConventionValidator {
                 }
                 result
             }
-            NamingPattern::PascalCase => {
+            NamingPattern::Pascal => {
                 let mut result = String::new();
                 let mut capitalize_next = true;
                 for ch in name.chars() {
@@ -499,7 +500,7 @@ impl NamingConventionValidator {
                 }
                 result
             }
-            NamingPattern::SnakeCase => {
+            NamingPattern::Snake => {
                 let mut result = String::new();
                 for (i, ch) in name.chars().enumerate() {
                     if i > 0 && ch.is_uppercase() {
@@ -513,7 +514,7 @@ impl NamingConventionValidator {
                 }
                 result
             }
-            NamingPattern::ScreamingSnakeCase => {
+            NamingPattern::ScreamingSnake => {
                 let mut result = String::new();
                 let mut prev_was_upper = false;
                 for (i, ch) in name.chars().enumerate() {
@@ -535,7 +536,7 @@ impl NamingConventionValidator {
                 }
                 result
             }
-            NamingPattern::KebabCase => {
+            NamingPattern::Kebab => {
                 let mut result = String::new();
                 for (i, ch) in name.chars().enumerate() {
                     if i > 0 && ch.is_uppercase() {

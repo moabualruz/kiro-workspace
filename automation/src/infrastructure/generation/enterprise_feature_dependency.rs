@@ -34,9 +34,7 @@ impl FeatureDependencyGraph {
     pub fn add_feature(&mut self, feature_id: impl Into<String>) {
         let feature_id = feature_id.into();
         self.features.insert(feature_id.clone());
-        self.dependencies
-            .entry(feature_id.clone())
-            .or_default();
+        self.dependencies.entry(feature_id.clone()).or_default();
         self.dependents.entry(feature_id).or_default();
     }
 
@@ -54,19 +52,13 @@ impl FeatureDependencyGraph {
         self.add_feature(dependency_id.clone());
 
         // Add dependency
-        let deps = self
-            .dependencies
-            .entry(feature_id.clone())
-            .or_default();
+        let deps = self.dependencies.entry(feature_id.clone()).or_default();
         if !deps.contains(&dependency_id) {
             deps.push(dependency_id.clone());
         }
 
         // Add dependent
-        let dependents = self
-            .dependents
-            .entry(dependency_id)
-            .or_default();
+        let dependents = self.dependents.entry(dependency_id).or_default();
         if !dependents.contains(&feature_id) {
             dependents.push(feature_id);
         }

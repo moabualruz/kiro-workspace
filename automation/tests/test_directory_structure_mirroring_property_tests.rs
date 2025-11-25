@@ -121,9 +121,12 @@ fn test_infrastructure_module_structure_mirroring() {
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .filter(|e| {
             let path_str = e.path().to_string_lossy();
-            path_str.contains("infrastructure") || path_str.contains("boilerplate") || 
-            path_str.contains("governance") || path_str.contains("standards") ||
-            path_str.contains("document_management") || path_str.contains("generation")
+            path_str.contains("infrastructure")
+                || path_str.contains("boilerplate")
+                || path_str.contains("governance")
+                || path_str.contains("standards")
+                || path_str.contains("document_management")
+                || path_str.contains("generation")
         })
         .collect();
 
@@ -172,12 +175,12 @@ fn test_no_orphaned_test_directories() {
     let orphaned: Vec<_> = test_top_dirs
         .iter()
         .filter(|d| {
-            !src_top_dirs.contains(*d) && 
-            !infra_subdirs.contains(*d) &&
-            *d != "common" && 
-            *d != "fixtures" && 
-            *d != "examples" && 
-            *d != "snapshots"
+            !src_top_dirs.contains(*d)
+                && !infra_subdirs.contains(*d)
+                && *d != "common"
+                && *d != "fixtures"
+                && *d != "examples"
+                && *d != "snapshots"
         })
         .collect();
 
@@ -216,7 +219,7 @@ fn test_test_files_organized_by_module() {
         !organized_test_files.is_empty(),
         "No organized test files found in tests/ subdirectories"
     );
-    
+
     // Verify that there are also root-level test files for integration tests
     let root_test_files: Vec<_> = WalkDir::new(tests_path)
         .max_depth(1)

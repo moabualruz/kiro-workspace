@@ -234,8 +234,9 @@ impl EventProposalGenerator {
 
     /// Export events as YAML
     pub fn to_yaml(&self) -> DomainDiscoveryResult<String> {
-        let events_data = serde_yaml::to_string(&self.events)
-            .map_err(|e| DomainDiscoveryError::ParseError(format!("YAML serialization error: {}", e)))?;
+        let events_data = serde_yaml::to_string(&self.events).map_err(|e| {
+            DomainDiscoveryError::ParseError(format!("YAML serialization error: {}", e))
+        })?;
         Ok(events_data)
     }
 

@@ -78,10 +78,7 @@ impl PatternPersistenceManager {
 
     /// Get pattern history
     pub fn get_pattern_history(&self, pattern_id: &str) -> Vec<ExtractedPattern> {
-        self.history
-            .get(pattern_id)
-            .cloned()
-            .unwrap_or_default()
+        self.history.get(pattern_id).cloned().unwrap_or_default()
     }
 
     /// Update pattern frequency

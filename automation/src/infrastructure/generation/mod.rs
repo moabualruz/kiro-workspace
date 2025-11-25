@@ -65,8 +65,8 @@ pub use error::{GenerationError, GenerationResult};
 
 // Re-export key types from orchestrator module
 pub use orchestrator::{
-    GeneratedFile, GenerationConfig, GenerationOutput, GenerationStage,
-    GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
+    GeneratedFile, GenerationConfig, GenerationOutput, GenerationStage, GenerationStatistics,
+    ValidationError, ValidationResults, ValidationWarning,
 };
 // pub use orchestrator::GenerationOrchestrator; // Unused
 
@@ -82,6 +82,8 @@ pub use cicd_generator::{
 };
 
 // Re-export key types from CICD orchestrator module
+#[allow(unused_imports)]
+pub use cicd_orchestrator::CicdOrchestrator;
 
 // Re-export key types from Docker Compose generator module
 pub use docker_compose_generator::{DockerComposeConfig, DockerComposeGenerator};
@@ -99,9 +101,7 @@ pub use observability_generator::{ObservabilityGenerator, ObservabilityGenerator
 pub use cicd_generator::ObservabilityConfig;
 
 // Re-export key types from standards validation pipeline module
-pub use standards_validation_pipeline::{
-    PipelineValidationResult, StandardsValidationPipeline,
-};
+pub use standards_validation_pipeline::{PipelineValidationResult, StandardsValidationPipeline};
 
 /// Prelude module for convenient imports
 ///

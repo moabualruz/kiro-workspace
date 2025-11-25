@@ -11,19 +11,19 @@ pub type AuditResult<T> = Result<T, AuditError>;
 #[derive(Debug, Clone)]
 pub enum AuditError {
     /// Storage error
-    StorageError(String),
+    Storage(String),
     /// Query error
-    QueryError(String),
+    Query(String),
     /// Serialization error
-    SerializationError(String),
+    Serialization(String),
 }
 
 impl std::fmt::Display for AuditError {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            AuditError::StorageError(msg) => write!(f, "Storage error: {}", msg),
-            AuditError::QueryError(msg) => write!(f, "Query error: {}", msg),
-            AuditError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
+            AuditError::Storage(msg) => write!(f, "Storage error: {}", msg),
+            AuditError::Query(msg) => write!(f, "Query error: {}", msg),
+            AuditError::Serialization(msg) => write!(f, "Serialization error: {}", msg),
         }
     }
 }

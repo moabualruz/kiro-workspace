@@ -199,7 +199,10 @@ impl WorkflowState {
 
     /// Get the number of completed phases
     pub fn completed_phases(&self) -> usize {
-        self.phase_history.iter().filter(|t| t.is_successful).count()
+        self.phase_history
+            .iter()
+            .filter(|t| t.is_successful)
+            .count()
     }
 
     /// Check if workflow is active

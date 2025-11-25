@@ -122,17 +122,15 @@ impl MetricsStorage for JsonFileStorage {
         let metrics_list = files
             .iter()
             .take(limit)
-            .filter_map(|file| {
-                match self.load_from_file(file) {
-                    Ok(metrics) => Some(metrics),
-                    Err(e) => {
-                        eprintln!(
-                            "Warning: Failed to load metrics from {}: {}",
-                            file.display(),
-                            e
-                        );
-                        None
-                    }
+            .filter_map(|file| match self.load_from_file(file) {
+                Ok(metrics) => Some(metrics),
+                Err(e) => {
+                    eprintln!(
+                        "Warning: Failed to load metrics from {}: {}",
+                        file.display(),
+                        e
+                    );
+                    None
                 }
             })
             .collect::<Vec<_>>();

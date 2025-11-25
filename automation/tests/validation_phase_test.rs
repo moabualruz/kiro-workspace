@@ -6,11 +6,11 @@
 //! - Validation result formatting
 //! - Error and warning handling
 
+use workspace_tools::workflow::validation_phase::{
+    ValidationIssue, ValidationMetrics, ValidationPhaseHandler, ValidationPhaseResult,
+};
 use workspace_tools::workflow::{
     Location, PhaseHandler, Severity, ValidationCategory, WorkflowPhase,
-};
-use workspace_tools::workflow::validation_phase::{
-    ValidationMetrics, ValidationPhaseHandler, ValidationPhaseResult, ValidationIssue,
 };
 
 #[test]
@@ -262,8 +262,7 @@ fn test_validation_issue_serialization() {
     assert!(json.contains("Security"));
     assert!(json.contains("Error"));
 
-    let deserialized: ValidationIssue =
-        serde_json::from_str(&json).expect("Failed to deserialize");
+    let deserialized: ValidationIssue = serde_json::from_str(&json).expect("Failed to deserialize");
     assert_eq!(deserialized.category, ValidationCategory::Security);
     assert_eq!(deserialized.severity, Severity::Error);
 }

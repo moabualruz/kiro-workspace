@@ -3,6 +3,9 @@ use crate::cli::compliance_commands::ComplianceCommands;
 ///
 /// Routes parsed commands to appropriate handlers.
 /// Implements hierarchical command routing with support for nested subcommands.
+use crate::cli::dependency_updates_commands::{
+    DependencyUpdatesCommandHandler, DependencyUpdatesCommands,
+};
 use crate::cli::parser::{
     BoilerplateCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
     LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
@@ -124,6 +127,7 @@ impl CommandRouter {
             } => self.handle_dev_test(filter, stop_on_failure).await,
             DevCommands::Lint { filter, fix } => self.handle_dev_lint(filter, fix).await,
             DevCommands::Diff { project } => self.handle_dev_diff(&project).await,
+            DevCommands::DependencyUpdates(cmd) => self.route_dependency_updates(cmd).await,
         }
     }
 
@@ -424,6 +428,80 @@ impl CommandRouter {
 
         // TODO: Implement actual diff display
         Ok(())
+    }
+
+    // Dependency updates command routing
+
+    async fn route_dependency_updates(&self, command: DependencyUpdatesCommands) -> Result<()> {
+        let handler = DependencyUpdatesCommandHandler::new();
+
+        match command {
+            DependencyUpdatesCommands::Audit {
+                project,
+                format,
+                output,
+            } => handler.handle_audit(project, format, output).await,
+            DependencyUpdatesCommands::Update {
+                project,
+                dry_run,
+                skip_breaking_changes,
+                format,
+                output,
+            } => {
+                handler
+                    .handle_update(project, dry_run, skip_breaking_changes, format, output)
+                    .await
+            }
+            DependencyUpdatesCommands::Verify {
+                project,
+                build,
+                test,
+                format,
+                output,
+            } => {
+                handler
+                    .handle_verify(project, build, test, format, output)
+                    .await
+            }
+            DependencyUpdatesCommands::Report {
+                project,
+                format,
+                include_breaking_changes,
+                include_tests,
+                output,
+            } => {
+                handler
+                    .handle_report(
+                        project,
+                        format,
+                        include_breaking_changes,
+                        include_tests,
+                        output,
+                    )
+                    .await
+            }
+            DependencyUpdatesCommands::Full {
+                project,
+                dry_run,
+                skip_breaking_changes,
+                skip_build,
+                skip_tests,
+                format,
+                output,
+            } => {
+                handler
+                    .handle_full(
+                        project,
+                        dry_run,
+                        skip_breaking_changes,
+                        skip_build,
+                        skip_tests,
+                        format,
+                        output,
+                    )
+                    .await
+            }
+        }
     }
 
     // Spec command handlers

@@ -3,14 +3,11 @@
 /// Tests for the complete CLI integration including help, error handling,
 /// and completion systems working together.
 /// Implements task 5.5: Write integration tests
-
 #[cfg(test)]
 mod cli_integration_tests {
     use workspace_tools::cli::{
-        CliErrorType, CliIntegration, Shell,
-        completion_command::CompletionCommandHandler,
-        error_command::ErrorCommandHandler,
-        help_command::HelpCommandHandler,
+        completion_command::CompletionCommandHandler, error_command::ErrorCommandHandler,
+        help_command::HelpCommandHandler, CliErrorType, CliIntegration, Shell,
     };
 
     // ============================================================================
@@ -221,7 +218,7 @@ mod cli_integration_tests {
 
         // Verify all commands are present
         let all_commands = integration.registry().list_all();
-        assert!(all_commands.len() > 0);
+        assert!(!all_commands.is_empty());
 
         // Verify each command has required metadata
         for cmd in all_commands {
@@ -266,7 +263,7 @@ mod cli_integration_tests {
             .unwrap();
 
         // Verify options are present
-        assert!(help.options.len() > 0);
+        assert!(!help.options.is_empty());
 
         // Verify distinction between required and optional
         let _required_count = help.options.iter().filter(|o| o.required).count();
@@ -286,7 +283,7 @@ mod cli_integration_tests {
             .generate_command_help("project create")
             .unwrap();
 
-        assert!(help.examples.len() > 0);
+        assert!(!help.examples.is_empty());
     }
 
     // ============================================================================
@@ -355,7 +352,7 @@ mod cli_integration_tests {
 
         // Test that all commands appear in completion
         let all_commands = integration.registry().list_all();
-        assert!(all_commands.len() > 0);
+        assert!(!all_commands.is_empty());
 
         for cmd in all_commands {
             // Verify command can be found in registry
@@ -369,7 +366,7 @@ mod cli_integration_tests {
 
         // Test that options are available for commands
         let cmd = integration.registry().get("project create").unwrap();
-        assert!(cmd.options.len() > 0);
+        assert!(!cmd.options.is_empty());
 
         // Verify each option has required metadata
         for opt in &cmd.options {

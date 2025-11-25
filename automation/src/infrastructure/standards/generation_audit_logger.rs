@@ -268,7 +268,8 @@ impl GenerationAttempt {
         if let Ok(start) = chrono::DateTime::parse_from_rfc3339(&self.start_time) {
             if let Some(end_time) = &self.end_time {
                 if let Ok(end) = chrono::DateTime::parse_from_rfc3339(end_time) {
-                    self.duration_ms = Some((end.timestamp_millis() - start.timestamp_millis()) as u64);
+                    self.duration_ms =
+                        Some((end.timestamp_millis() - start.timestamp_millis()) as u64);
                 }
             }
         }

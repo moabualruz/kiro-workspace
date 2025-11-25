@@ -16,20 +16,20 @@ use std::path::PathBuf;
 #[test]
 fn test_obsolete_code_preserved_in_legacy_dir() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     // Verify legacy directory exists
     assert!(
         legacy_dir.exists(),
         "legacy directory must exist at {:?}",
         legacy_dir
     );
-    
+
     assert!(
         legacy_dir.is_dir(),
         "legacy must be a directory at {:?}",
         legacy_dir
     );
-    
+
     // Verify README.md exists explaining purpose
     let readme = legacy_dir.join("README.md");
     assert!(
@@ -46,17 +46,17 @@ fn test_obsolete_code_preserved_in_legacy_dir() {
 #[test]
 fn test_legacy_code_files_not_modified() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify file is readable
                 if let Ok(content) = fs::read_to_string(&path) {
                     // File should not be empty
@@ -65,10 +65,10 @@ fn test_legacy_code_files_not_modified() {
                         "Legacy file {:?} should not be empty",
                         path
                     );
-                    
+
                     // File should have content (not just whitespace)
                     assert!(
-                        content.trim().len() > 0,
+                        !content.trim().is_empty(),
                         "Legacy file {:?} should have meaningful content",
                         path
                     );
@@ -84,17 +84,17 @@ fn test_legacy_code_files_not_modified() {
 #[test]
 fn test_legacy_directory_contains_only_obsolete_code() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Skip README.md
                 if let Some(file_name) = path.file_name() {
                     if let Some(name_str) = file_name.to_str() {
@@ -103,22 +103,20 @@ fn test_legacy_directory_contains_only_obsolete_code() {
                         }
                     }
                 }
-                
+
                 // Verify file is readable
                 if let Ok(content) = fs::read_to_string(&path) {
                     // File should have some indication it's obsolete
                     // (either in filename or content)
-                    let file_name = path.file_name()
-                        .and_then(|n| n.to_str())
-                        .unwrap_or("");
-                    
-                    let _is_marked_obsolete = file_name.contains("deprecated") 
+                    let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+
+                    let _is_marked_obsolete = file_name.contains("deprecated")
                         || file_name.contains("legacy")
                         || file_name.contains("old")
                         || content.contains("deprecated")
                         || content.contains("obsolete")
                         || content.contains("legacy");
-                    
+
                     // This is a soft check - files should ideally be marked
                     assert!(
                         !content.is_empty(),
@@ -138,7 +136,7 @@ fn test_legacy_directory_contains_only_obsolete_code() {
 #[test]
 fn test_no_obsolete_code_in_src_directory() {
     let src_dir = PathBuf::from("src");
-    
+
     if src_dir.exists() {
         let _ = walk_src_for_obsolete_code(&src_dir);
     }
@@ -148,20 +146,19 @@ fn walk_src_for_obsolete_code(dir: &PathBuf) -> std::io::Result<()> {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             if path.is_dir() {
                 let _ = walk_src_for_obsolete_code(&path);
-            } else {
-                if let Some(ext) = path.extension() {
-                    if ext == "rs" {
-                        if let Ok(content) = fs::read_to_string(&path) {
-                            // Check for markers indicating obsolete code
-                            assert!(
-                                !content.contains("// OBSOLETE:") || content.contains("// OBSOLETE: moved to legacy"),
-                                "Obsolete code should be moved to legacy/, not left in src/: {:?}",
-                                path
-                            );
-                        }
+            } else if let Some(ext) = path.extension() {
+                if ext == "rs" {
+                    if let Ok(content) = fs::read_to_string(&path) {
+                        // Check for markers indicating obsolete code
+                        assert!(
+                            !content.contains("// OBSOLETE:")
+                                || content.contains("// OBSOLETE: moved to legacy"),
+                            "Obsolete code should be moved to legacy/, not left in src/: {:?}",
+                            path
+                        );
                     }
                 }
             }
@@ -177,15 +174,17 @@ fn walk_src_for_obsolete_code(dir: &PathBuf) -> std::io::Result<()> {
 #[test]
 fn test_legacy_readme_explains_purpose() {
     let readme = PathBuf::from("legacy/README.md");
-    
+
     if readme.exists() {
         if let Ok(content) = fs::read_to_string(&readme) {
             // README should explain purpose
             assert!(
-                content.contains("legacy") || content.contains("obsolete") || content.contains("deprecated"),
+                content.contains("legacy")
+                    || content.contains("obsolete")
+                    || content.contains("deprecated"),
                 "legacy/README.md should explain the purpose of the legacy directory"
             );
-            
+
             // README should have meaningful content
             assert!(
                 content.len() > 100,
@@ -201,24 +200,20 @@ fn test_legacy_readme_explains_purpose() {
 #[test]
 fn test_legacy_code_files_are_accessible() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify file is accessible
-                assert!(
-                    path.exists(),
-                    "Legacy file {:?} should be accessible",
-                    path
-                );
-                
+                assert!(path.exists(), "Legacy file {:?} should be accessible", path);
+
                 // Verify file can be read
                 assert!(
                     fs::read_to_string(&path).is_ok(),
@@ -247,7 +242,7 @@ fn test_legacy_code_doesnt_interfere_with_build() {
             );
         }
     }
-    
+
     // Verify legacy directory is not referenced in lib.rs
     let lib_rs = PathBuf::from("src/lib.rs");
     if lib_rs.exists() {
@@ -268,21 +263,21 @@ fn test_legacy_code_doesnt_interfere_with_build() {
 #[test]
 fn test_legacy_code_has_proper_organization() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             let mut file_count = 0;
-            
+
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 file_count += 1;
-                
+
                 // Verify file has a meaningful name
                 if let Some(file_name) = path.file_name() {
                     if let Some(name_str) = file_name.to_str() {
@@ -294,7 +289,7 @@ fn test_legacy_code_has_proper_organization() {
                     }
                 }
             }
-            
+
             // Legacy directory should have at least README.md
             assert!(
                 file_count >= 1,
@@ -312,23 +307,23 @@ fn test_legacy_code_has_proper_organization() {
 fn test_no_duplicate_code_between_src_and_legacy() {
     let legacy_dir = PathBuf::from("legacy");
     let src_dir = PathBuf::from("src");
-    
+
     if legacy_dir.exists() && src_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories and README
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 if let Some(file_name) = path.file_name() {
                     if let Some(name_str) = file_name.to_str() {
                         if name_str == "README.md" {
                             continue;
                         }
-                        
+
                         // Check if same file exists in src/
                         let src_path = src_dir.join(name_str);
                         assert!(
@@ -350,23 +345,23 @@ fn test_no_duplicate_code_between_src_and_legacy() {
 #[test]
 fn test_legacy_code_is_documented() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories and README
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 if let Some(file_name) = path.file_name() {
                     if let Some(name_str) = file_name.to_str() {
                         if name_str == "README.md" {
                             continue;
                         }
-                        
+
                         if let Some(ext) = path.extension() {
                             if ext == "rs" {
                                 if let Ok(content) = fs::read_to_string(&path) {
@@ -393,14 +388,11 @@ fn test_legacy_code_is_documented() {
 #[test]
 fn test_gitignore_includes_legacy_directory() {
     let gitignore_path = PathBuf::from(".gitignore");
-    
+
     if gitignore_path.exists() {
         if let Ok(content) = fs::read_to_string(&gitignore_path) {
             // .gitignore should exist and have rules
-            assert!(
-                !content.is_empty(),
-                ".gitignore should not be empty"
-            );
+            assert!(!content.is_empty(), ".gitignore should not be empty");
         }
     }
 }
@@ -412,7 +404,7 @@ fn test_gitignore_includes_legacy_directory() {
 #[test]
 fn test_legacy_code_doesnt_contain_active_development() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         let _ = walk_legacy_for_active_dev(&legacy_dir);
     }
@@ -422,26 +414,25 @@ fn walk_legacy_for_active_dev(dir: &PathBuf) -> std::io::Result<()> {
     if let Ok(entries) = fs::read_dir(dir) {
         for entry in entries.flatten() {
             let path = entry.path();
-            
+
             if path.is_dir() {
                 let _ = walk_legacy_for_active_dev(&path);
-            } else {
-                if let Some(ext) = path.extension() {
-                    if ext == "rs" {
-                        if let Ok(content) = fs::read_to_string(&path) {
-                            // Legacy code should not have active development markers
-                            // (unless they explain why it was deprecated)
-                            let has_todo = content.contains("TODO");
-                            let has_fixme = content.contains("FIXME");
-                            let has_deprecated_marker = content.contains("deprecated") || content.contains("obsolete");
-                            
-                            if has_todo || has_fixme {
-                                assert!(
-                                    has_deprecated_marker,
-                                    "Legacy file {:?} should not have active development markers (TODO/FIXME)",
-                                    path
-                                );
-                            }
+            } else if let Some(ext) = path.extension() {
+                if ext == "rs" {
+                    if let Ok(content) = fs::read_to_string(&path) {
+                        // Legacy code should not have active development markers
+                        // (unless they explain why it was deprecated)
+                        let has_todo = content.contains("TODO");
+                        let has_fixme = content.contains("FIXME");
+                        let has_deprecated_marker =
+                            content.contains("deprecated") || content.contains("obsolete");
+
+                        if has_todo || has_fixme {
+                            assert!(
+                                has_deprecated_marker,
+                                "Legacy file {:?} should not have active development markers (TODO/FIXME)",
+                                path
+                            );
                         }
                     }
                 }
@@ -458,24 +449,24 @@ fn walk_legacy_for_active_dev(dir: &PathBuf) -> std::io::Result<()> {
 #[test]
 fn test_legacy_code_preserves_history() {
     let legacy_dir = PathBuf::from("legacy");
-    
+
     if legacy_dir.exists() {
         if let Ok(entries) = fs::read_dir(&legacy_dir) {
             for entry in entries.flatten() {
                 let path = entry.path();
-                
+
                 // Skip directories
                 if path.is_dir() {
                     continue;
                 }
-                
+
                 // Verify file exists and is readable
                 assert!(
                     path.exists(),
                     "Legacy file {:?} should exist for historical record",
                     path
                 );
-                
+
                 // Verify file can be read
                 assert!(
                     fs::read_to_string(&path).is_ok(),

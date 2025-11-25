@@ -1,9 +1,9 @@
-use workspace_tools::learning::evolution_state_manager::{
-    EvolutionPhase, EvolutionSessionStatus, EvolutionState, EvolutionStateManager,
-};
 use workspace_tools::learning::evolution_result_documenter::{
     AppliedChangeRecord, ApprovalRecord, DiscoveredPatternRecord, EvolutionResultDocumenter,
     ProposedImprovementRecord,
+};
+use workspace_tools::learning::evolution_state_manager::{
+    EvolutionPhase, EvolutionSessionStatus, EvolutionState, EvolutionStateManager,
 };
 
 #[test]

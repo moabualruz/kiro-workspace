@@ -602,7 +602,8 @@ async fn main() -> Result<()> {
         // Show deprecation warning if using legacy command
         if command_name.is_legacy() {
             show_deprecation_warning(&deprecation_config);
-            check_legacy_flag_requirement(&deprecation_config).map_err(|e: String| anyhow::anyhow!(e))?;
+            check_legacy_flag_requirement(&deprecation_config)
+                .map_err(|e: String| anyhow::anyhow!(e))?;
         }
 
         // Record command usage for migration tracking
@@ -618,7 +619,13 @@ async fn main() -> Result<()> {
             location,
             should_skip_deps,
             should_skip_tests,
-        } => commands::scaffold::run(name, technology, location, should_skip_deps, should_skip_tests),
+        } => commands::scaffold::run(
+            name,
+            technology,
+            location,
+            should_skip_deps,
+            should_skip_tests,
+        ),
 
         Commands::Generate {
             template,
@@ -646,15 +653,21 @@ async fn main() -> Result<()> {
             should_check_breaking,
             should_generate_sdk,
             is_verbose,
-        } => commands::validate_schemas::run(path, should_check_breaking, should_generate_sdk, is_verbose),
+        } => commands::validate_schemas::run(
+            path,
+            should_check_breaking,
+            should_generate_sdk,
+            is_verbose,
+        ),
 
         Commands::Entity { command } => {
             let handler = commands::entity::EntityCommandHandler::new();
             match command {
                 EntityCommands::Add { project, name } => handler.add(&project, name).await,
-                EntityCommands::List { project, is_detailed } => {
-                    handler.list(&project, is_detailed).await
-                }
+                EntityCommands::List {
+                    project,
+                    is_detailed,
+                } => handler.list(&project, is_detailed).await,
                 EntityCommands::Show { project, entity } => handler.show(&project, &entity).await,
                 EntityCommands::Remove {
                     project,
@@ -678,13 +691,22 @@ async fn main() -> Result<()> {
             config,
             should_split_mode,
             is_verbose,
-        } => commands::dataset_builder::run(target_dir, output_dir, config, should_split_mode, is_verbose),
+        } => commands::dataset_builder::run(
+            target_dir,
+            output_dir,
+            config,
+            should_split_mode,
+            is_verbose,
+        ),
 
         Commands::GenerateCode {
             project,
             should_skip_validation,
             should_skip_approval,
-        } => commands::generation::generate(&project, should_skip_validation, should_skip_approval).await,
+        } => {
+            commands::generation::generate(&project, should_skip_validation, should_skip_approval)
+                .await
+        }
 
         Commands::Validate { project } => commands::generation::validate(&project).await,
 
@@ -693,21 +715,26 @@ async fn main() -> Result<()> {
         Commands::Approve { project } => commands::generation::approve(&project).await,
 
         Commands::Spec { command } => match command {
-            SpecCommands::Create { project, should_force } => {
-                commands::spec::create(&project, should_force).await
-            }
-            SpecCommands::Review { project, is_detailed } => {
-                commands::spec::review(&project, is_detailed).await
-            }
-            SpecCommands::Approve { project, should_force } => {
-                commands::spec::approve(&project, should_force).await
-            }
-            SpecCommands::Status { project, is_detailed } => {
-                commands::spec::workflow_status(project, is_detailed).await
-            }
-            SpecCommands::Reset { project, should_force } => {
-                commands::spec::workflow_reset(&project, should_force).await
-            }
+            SpecCommands::Create {
+                project,
+                should_force,
+            } => commands::spec::create(&project, should_force).await,
+            SpecCommands::Review {
+                project,
+                is_detailed,
+            } => commands::spec::review(&project, is_detailed).await,
+            SpecCommands::Approve {
+                project,
+                should_force,
+            } => commands::spec::approve(&project, should_force).await,
+            SpecCommands::Status {
+                project,
+                is_detailed,
+            } => commands::spec::workflow_status(project, is_detailed).await,
+            SpecCommands::Reset {
+                project,
+                should_force,
+            } => commands::spec::workflow_reset(&project, should_force).await,
         },
 
         Commands::Standards {

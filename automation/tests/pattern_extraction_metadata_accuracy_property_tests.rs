@@ -11,14 +11,14 @@
 //! **Validates: Requirements REQ-M3-1.2**
 
 use std::sync::Arc;
-use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
 use workspace_tools::learning::pattern_extraction::extractors::architectural_extractor::DefaultArchitecturalPatternExtractor;
-use workspace_tools::learning::pattern_extraction::extractors::style_extractor::DefaultCodeStylePatternExtractor;
 use workspace_tools::learning::pattern_extraction::extractors::domain_extractor::DefaultDomainPatternExtractor;
 use workspace_tools::learning::pattern_extraction::extractors::naming_extractor::DefaultNamingPatternExtractor;
+use workspace_tools::learning::pattern_extraction::extractors::style_extractor::DefaultCodeStylePatternExtractor;
 use workspace_tools::learning::pattern_extraction::metadata_calculator::DefaultMetadataCalculator;
-use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
+use workspace_tools::learning::pattern_extraction::parsers::GenericCodeParser;
 use workspace_tools::learning::pattern_extraction::pattern_extractor::PatternExtractor;
+use workspace_tools::learning::pattern_extraction::storage::pattern_storage::InMemoryPatternStorage;
 
 /// Helper function to create a test pattern extractor
 async fn create_test_extractor() -> PatternExtractor {
@@ -141,10 +141,10 @@ async fn property_metadata_accuracy_typescript_code() {
         );
         assert_eq!(pattern.language, "typescript", "Language should match");
 
-        // Verify source location is valid (line can be 0 if not tracked)
+        // Verify source location is valid
         assert!(
-            pattern.source_location.line >= 0,
-            "Source location line should be >= 0"
+            pattern.source_location.line > 0 || pattern.source_location.column > 0,
+            "Source location should have valid line or column"
         );
 
         // Verify metadata JSON is present
@@ -211,8 +211,8 @@ async fn property_metadata_accuracy_rust_code() {
         );
         assert_eq!(pattern.language, "rust", "Language should match");
         assert!(
-            pattern.source_location.line >= 0,
-            "Source location line should be >= 0"
+            pattern.source_location.line > 0 || pattern.source_location.column > 0,
+            "Source location should have valid line or column"
         );
     }
 }
@@ -278,8 +278,8 @@ async fn property_metadata_accuracy_python_code() {
         );
         assert_eq!(pattern.language, "python", "Language should match");
         assert!(
-            pattern.source_location.line >= 0,
-            "Source location line should be >= 0"
+            pattern.source_location.line > 0 || pattern.source_location.column > 0,
+            "Source location should have valid line or column"
         );
     }
 }
@@ -357,8 +357,8 @@ async fn property_metadata_accuracy_go_code() {
         );
         assert_eq!(pattern.language, "go", "Language should match");
         assert!(
-            pattern.source_location.line >= 0,
-            "Source location line should be >= 0"
+            pattern.source_location.line > 0 || pattern.source_location.column > 0,
+            "Source location should have valid line or column"
         );
     }
 }
@@ -436,8 +436,8 @@ async fn property_metadata_accuracy_kotlin_code() {
         );
         assert_eq!(pattern.language, "kotlin", "Language should match");
         assert!(
-            pattern.source_location.line >= 0,
-            "Source location line should be >= 0"
+            pattern.source_location.line > 0 || pattern.source_location.column > 0,
+            "Source location should have valid line or column"
         );
     }
 }

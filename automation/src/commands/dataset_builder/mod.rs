@@ -267,22 +267,14 @@ fn execute(
                 .file_name()
                 .map(|n| n.to_string_lossy().to_string())
                 .unwrap_or_else(|| "unknown".to_string());
-            println!(
-                "  {} {}",
-                "Created".green(),
-                file_name
-            );
+            println!("  {} {}", "Created".green(), file_name);
         }
         let report_name = write_result
             .report_path
             .file_name()
             .map(|n| n.to_string_lossy().to_string())
             .unwrap_or_else(|| "report".to_string());
-        println!(
-            "  {} {}",
-            "Created".green(),
-            report_name
-        );
+        println!("  {} {}", "Created".green(), report_name);
         println!();
     }
 

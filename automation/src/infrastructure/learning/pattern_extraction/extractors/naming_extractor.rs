@@ -26,17 +26,17 @@ impl DefaultNamingPatternExtractor {
     pub fn detect_convention_for_name(&self, name: &str) -> NamingConvention {
         // Check for UPPER_CASE (all uppercase with underscores)
         if name.chars().all(|c| c.is_uppercase() || c == '_') && name.contains('_') {
-            return NamingConvention::UpperCase;
+            return NamingConvention::Upper;
         }
 
         // Check for kebab-case (lowercase with hyphens)
         if name.contains('-') && name.chars().all(|c| c.is_lowercase() || c == '-') {
-            return NamingConvention::KebabCase;
+            return NamingConvention::Kebab;
         }
 
         // Check for snake_case (lowercase with underscores)
         if name.contains('_') && name.chars().all(|c| c.is_lowercase() || c == '_') {
-            return NamingConvention::SnakeCase;
+            return NamingConvention::Snake;
         }
 
         // Check for PascalCase (starts with uppercase, no separators)
@@ -47,7 +47,7 @@ impl DefaultNamingPatternExtractor {
         {
             // PascalCase: starts with uppercase
             // This includes both single-word (User) and multi-word (UserService)
-            return NamingConvention::PascalCase;
+            return NamingConvention::Pascal;
         }
 
         // Check for camelCase (starts with lowercase, has internal capitals)
@@ -56,11 +56,11 @@ impl DefaultNamingPatternExtractor {
             && !name.contains('-')
             && name.chars().any(|c| c.is_uppercase())
         {
-            return NamingConvention::CamelCase;
+            return NamingConvention::Camel;
         }
 
         // Default to camelCase for simple lowercase names
-        NamingConvention::CamelCase
+        NamingConvention::Camel
     }
 
     /// Extract all identifiers from code structure
@@ -157,7 +157,7 @@ impl NamingPatternExtractor for DefaultNamingPatternExtractor {
 
     fn detect_convention(&self, names: &[String]) -> NamingConvention {
         if names.is_empty() {
-            return NamingConvention::CamelCase;
+            return NamingConvention::Camel;
         }
 
         // Count conventions using a vector of tuples instead of HashMap
@@ -177,6 +177,6 @@ impl NamingPatternExtractor for DefaultNamingPatternExtractor {
             .into_iter()
             .max_by_key(|(_, count)| *count)
             .map(|(convention, _)| convention)
-            .unwrap_or(NamingConvention::CamelCase)
+            .unwrap_or(NamingConvention::Camel)
     }
 }

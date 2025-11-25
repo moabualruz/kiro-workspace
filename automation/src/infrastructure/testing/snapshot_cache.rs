@@ -158,10 +158,7 @@ impl SnapshotCache {
 
     /// Get the number of cached entries
     pub fn len(&self) -> usize {
-        self.cache
-            .lock()
-            .map(|cache| cache.len())
-            .unwrap_or(0)
+        self.cache.lock().map(|cache| cache.len()).unwrap_or(0)
     }
 
     /// Check if cache is empty

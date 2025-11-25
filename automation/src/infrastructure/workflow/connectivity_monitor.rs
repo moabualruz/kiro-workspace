@@ -239,7 +239,8 @@ impl ConnectivityMonitor {
 
     /// Perform connectivity check
     pub fn check_connectivity(&self) -> ConnectivityStatus {
-        let mut status = self.status
+        let mut status = self
+            .status
             .lock()
             .ok()
             .map(|s| s.clone())

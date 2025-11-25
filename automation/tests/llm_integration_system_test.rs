@@ -8,16 +8,16 @@
 
 use std::path::PathBuf;
 use std::sync::Arc;
-use workspace_tools::generation::{GeneratedFile};
-use workspace_tools::generation::llm_refinement_integration::{LLMRefinementConfig, LLMRefinementIntegration};
+use workspace_tools::generation::llm_refinement_integration::{
+    LLMRefinementConfig, LLMRefinementIntegration,
+};
+use workspace_tools::generation::GeneratedFile;
 use workspace_tools::llm_integration::config::{LLMConfig, LLMPlatform};
 use workspace_tools::llm_integration::config_manager::LLMConfigManager;
 use workspace_tools::llm_integration::LLMIntegrationAPI;
-use workspace_tools::protocol::{
-    Artifact, Message, RefinementRequest, RefinementResponse,
-};
-use workspace_tools::protocol::llm_refinement_handler::LLMRefinementHandler;
 use workspace_tools::protocol::handlers::PhaseHandler;
+use workspace_tools::protocol::llm_refinement_handler::LLMRefinementHandler;
+use workspace_tools::protocol::{Artifact, Message, RefinementRequest, RefinementResponse};
 
 #[tokio::test]
 async fn test_end_to_end_refinement_workflow() {

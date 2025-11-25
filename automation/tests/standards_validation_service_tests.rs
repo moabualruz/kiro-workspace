@@ -1,6 +1,8 @@
 use std::collections::HashMap;
 use workspace_tools::standards::validation_config_manager::{LanguageStandards, StandardsConfig};
-use workspace_tools::standards::{DefaultStandardsValidationService, StandardsValidationService};
+use workspace_tools::standards::validation_service::{
+    DefaultStandardsValidationService, StandardsValidationService,
+};
 
 #[test]
 fn test_validation_service_creation() {

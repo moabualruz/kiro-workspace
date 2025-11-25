@@ -176,7 +176,7 @@ fn find_files(root: &Path, patterns: &[&str]) -> Vec<PathBuf> {
         .filter_map(|entry| {
             let path = entry.path();
             let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
-            
+
             patterns.iter().find_map(|pattern| {
                 if pattern.contains('*') {
                     let suffix = pattern.trim_start_matches('*');

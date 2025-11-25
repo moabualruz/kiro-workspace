@@ -2,12 +2,12 @@
 //!
 //! Tests the complete disagreement detection, resolution, and logging workflow.
 
-use workspace_tools::workflow::{
-    Authority, Disagreement, DisagreementApprovalRequest,
+use workspace_tools::workflow::disagreement_resolution::{
+    Authority, Disagreement, DisagreementApprovalDecision, DisagreementApprovalRequest,
     DisagreementDetector, DisagreementLogger, DisagreementResolver, DisagreementType,
-    MessageConstraints, ProtocolMessage, MessageType, WorkflowPhase,
 };
-use workspace_tools::workflow::disagreement_resolution::DisagreementApprovalDecision;
+use workspace_tools::workflow::message_protocol::{MessageConstraints, MessageType, ProtocolMessage};
+use workspace_tools::workflow::WorkflowPhase;
 
 #[test]
 fn test_disagreement_detection_workspace_rule_violation() {
@@ -384,7 +384,7 @@ fn test_disagreement_logger_approval_request() {
 
 #[test]
 fn test_disagreement_logger_approval_decision() {
-    let decision = workspace_tools::workflow::DisagreementApprovalDecision {
+    let decision = DisagreementApprovalDecision {
         approver: "architect@example.com".to_string(),
         approved: true,
         comment: Some("Looks good".to_string()),

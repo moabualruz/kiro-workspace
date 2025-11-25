@@ -298,15 +298,17 @@ impl DatasetConfig {
         })?;
 
         // Validate instruction templates contain {path} placeholder
-        self.instruction_templates.iter().try_for_each(|(file_type, template)| {
-            if !template.contains("{path}") {
-                return Err(DatasetBuilderError::ConfigError(format!(
-                    "Instruction template for {:?} must contain {{path}} placeholder",
-                    file_type
-                )));
-            }
-            Ok(())
-        })?;
+        self.instruction_templates
+            .iter()
+            .try_for_each(|(file_type, template)| {
+                if !template.contains("{path}") {
+                    return Err(DatasetBuilderError::ConfigError(format!(
+                        "Instruction template for {:?} must contain {{path}} placeholder",
+                        file_type
+                    )));
+                }
+                Ok(())
+            })?;
 
         Ok(())
     }

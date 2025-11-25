@@ -162,25 +162,25 @@ impl Location {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum SuggestionCategory {
     /// Syntax error fix
-    SyntaxFix,
+    Syntax,
     /// Type error fix
-    TypeFix,
+    Type,
     /// Reference/import fix
-    ReferenceFix,
+    Reference,
     /// Pattern/style fix
-    PatternFix,
+    Pattern,
     /// Style/formatting fix
-    StyleFix,
+    Style,
 }
 
 impl std::fmt::Display for SuggestionCategory {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            SuggestionCategory::SyntaxFix => write!(f, "Syntax Fix"),
-            SuggestionCategory::TypeFix => write!(f, "Type Fix"),
-            SuggestionCategory::ReferenceFix => write!(f, "Reference Fix"),
-            SuggestionCategory::PatternFix => write!(f, "Pattern Fix"),
-            SuggestionCategory::StyleFix => write!(f, "Style Fix"),
+            SuggestionCategory::Syntax => write!(f, "Syntax Fix"),
+            SuggestionCategory::Type => write!(f, "Type Fix"),
+            SuggestionCategory::Reference => write!(f, "Reference Fix"),
+            SuggestionCategory::Pattern => write!(f, "Pattern Fix"),
+            SuggestionCategory::Style => write!(f, "Style Fix"),
         }
     }
 }
@@ -490,21 +490,17 @@ impl ValidationResult {
     /// Get all issues (errors + warnings) sorted by severity
     pub fn all_issues(&self) -> Vec<String> {
         // Add errors first (highest severity)
-        let mut issues: Vec<String> = self.errors
+        let mut issues: Vec<String> = self
+            .errors
             .iter()
-            .map(|error| {
-                format!(
-                    "[{}] {}: {}",
-                    error.severity, error.code, error.message
-                )
-            })
+            .map(|error| format!("[{}] {}: {}", error.severity, error.code, error.message))
             .collect();
 
         // Add warnings
         issues.extend(
             self.warnings
                 .iter()
-                .map(|warning| format!("[Warning] {}: {}", warning.code, warning.message))
+                .map(|warning| format!("[Warning] {}: {}", warning.code, warning.message)),
         );
 
         issues

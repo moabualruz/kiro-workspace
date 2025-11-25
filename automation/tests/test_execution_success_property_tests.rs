@@ -12,7 +12,7 @@ use std::process::Command;
 fn test_cargo_test_all_succeeds() {
     // This test verifies that `cargo test --all` returns exit code 0
     // Currently, this test is blocked by import errors in test files that need to be fixed first
-    
+
     let output = Command::new("cargo")
         .args(&["test", "--all", "--", "--test-threads=1"])
         .output()
@@ -70,4 +70,3 @@ fn test_all_tests_pass() {
         output.status.code()
     );
 }
-

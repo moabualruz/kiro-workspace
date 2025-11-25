@@ -21,6 +21,7 @@ pub mod fs_snapshot;
 // Re-export snapshot types
 
 #[cfg(any(test, feature = "testing"))]
+#[allow(unused_imports)]
 pub use fs_snapshot::FileSystemSnapshot;
 
 /// Prelude module for convenient imports

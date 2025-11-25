@@ -1,7 +1,10 @@
-use workspace_tools::standards::{
-    ConflictResolver, ResolutionStrategy, Severity, StandardCategory,
-    StandardConflict, StandardDefinition, StandardRuleDefinition,
+use workspace_tools::standards::configuration::{
+    Severity, StandardCategory, StandardRuleDefinition,
 };
+use workspace_tools::standards::conflict_resolver::{
+    ConflictResolver, ResolutionStrategy, StandardConflict,
+};
+use workspace_tools::standards::StandardDefinition;
 
 fn create_test_standard(
     id: &str,
@@ -211,14 +214,14 @@ fn test_resolution_merge_compatible() {
 /// Test resolution strategy: merge with incompatible categories
 #[test]
 fn test_resolution_merge_incompatible_categories() {
-    let mut existing = create_test_standard(
+    let existing = create_test_standard(
         "existing",
         "1.0.0",
         "rule-1",
         "^[A-Z]",
         StandardCategory::Naming,
     );
-    let mut imported = create_test_standard(
+    let imported = create_test_standard(
         "imported",
         "1.0.0",
         "rule-2",

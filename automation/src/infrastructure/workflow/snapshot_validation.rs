@@ -274,9 +274,10 @@ impl SnapshotValidator {
 
         // Find deleted files
         comparison.deleted_files.extend(
-            files1.keys()
+            files1
+                .keys()
                 .filter(|path| !files2.contains_key(*path))
-                .cloned()
+                .cloned(),
         );
     }
 }

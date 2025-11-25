@@ -16,7 +16,6 @@ async fn test_build_executor_check_successful() {
     let build_result = result.unwrap();
 
     // Verify result structure
-    assert!(build_result.duration.as_secs() >= 0);
     assert!(!build_result.output.is_empty());
 
     // If build is successful, there should be no errors
@@ -73,7 +72,6 @@ async fn test_build_executor_clippy() {
     let build_result = result.unwrap();
 
     // Verify result structure
-    assert!(build_result.duration.as_secs() >= 0);
     assert!(!build_result.output.is_empty());
 }
 
@@ -176,11 +174,7 @@ async fn test_build_time_measurement_accuracy() {
 
     // Build duration should be close to actual elapsed time
     // Allow for some overhead (within 2 seconds)
-    let duration_diff = if elapsed > build_result.duration {
-        elapsed - build_result.duration
-    } else {
-        build_result.duration - elapsed
-    };
+    let duration_diff = elapsed.abs_diff(build_result.duration);
 
     assert!(
         duration_diff.as_secs() <= 2,

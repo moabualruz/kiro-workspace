@@ -57,7 +57,7 @@ impl ConflictDetector {
 
         // Check for name conflicts
         if self.current_metadata.name != self.generated_metadata.name {
-            conflicts.push(RegenerationConflict::MetadataConflict {
+            conflicts.push(RegenerationConflict::Metadata {
                 entity: "metadata".to_string(),
                 field: "name".to_string(),
                 current: self.current_metadata.name.clone(),
@@ -67,7 +67,7 @@ impl ConflictDetector {
 
         // Check for description conflicts
         if self.current_metadata.description != self.generated_metadata.description {
-            conflicts.push(RegenerationConflict::MetadataConflict {
+            conflicts.push(RegenerationConflict::Metadata {
                 entity: "metadata".to_string(),
                 field: "description".to_string(),
                 current: self
@@ -96,7 +96,7 @@ impl ConflictDetector {
 
         // Check for entity count changes
         if current_count != generated_count {
-            conflicts.push(RegenerationConflict::MetadataConflict {
+            conflicts.push(RegenerationConflict::Metadata {
                 entity: "entities".to_string(),
                 field: "count".to_string(),
                 current: current_count.to_string(),
@@ -117,7 +117,7 @@ impl ConflictDetector {
 
         // Check for API count changes
         if current_count != generated_count {
-            conflicts.push(RegenerationConflict::MetadataConflict {
+            conflicts.push(RegenerationConflict::Metadata {
                 entity: "apis".to_string(),
                 field: "count".to_string(),
                 current: current_count.to_string(),
@@ -138,7 +138,7 @@ impl ConflictDetector {
 
         // Check for event count changes
         if current_count != generated_count {
-            conflicts.push(RegenerationConflict::MetadataConflict {
+            conflicts.push(RegenerationConflict::Metadata {
                 entity: "events".to_string(),
                 field: "count".to_string(),
                 current: current_count.to_string(),
@@ -165,7 +165,7 @@ impl ConflictDetector {
             if current_changed && generated_changed {
                 // Check if changes are compatible
                 if self.current_metadata.name != self.generated_metadata.name {
-                    conflicts.push(RegenerationConflict::MetadataConflict {
+                    conflicts.push(RegenerationConflict::Metadata {
                         entity: "metadata".to_string(),
                         field: "three_way_merge".to_string(),
                         current: "modified".to_string(),

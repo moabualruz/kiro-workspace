@@ -33,28 +33,28 @@ pub struct RuleConflict {
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum ConflictType {
     /// Governance rules conflict
-    GovernanceConflict,
+    Governance,
     /// Validation rules conflict
-    ValidationConflict,
+    Validation,
     /// Naming convention conflict
-    NamingConflict,
+    Naming,
     /// Policy conflict
-    PolicyConflict,
+    Policy,
     /// Precedence conflict
-    PrecedenceConflict,
+    Precedence,
     /// Scope conflict
-    ScopeConflict,
+    Scope,
 }
 
 impl std::fmt::Display for ConflictType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            ConflictType::GovernanceConflict => write!(f, "Governance Conflict"),
-            ConflictType::ValidationConflict => write!(f, "Validation Conflict"),
-            ConflictType::NamingConflict => write!(f, "Naming Conflict"),
-            ConflictType::PolicyConflict => write!(f, "Policy Conflict"),
-            ConflictType::PrecedenceConflict => write!(f, "Precedence Conflict"),
-            ConflictType::ScopeConflict => write!(f, "Scope Conflict"),
+            ConflictType::Governance => write!(f, "Governance Conflict"),
+            ConflictType::Validation => write!(f, "Validation Conflict"),
+            ConflictType::Naming => write!(f, "Naming Conflict"),
+            ConflictType::Policy => write!(f, "Policy Conflict"),
+            ConflictType::Precedence => write!(f, "Precedence Conflict"),
+            ConflictType::Scope => write!(f, "Scope Conflict"),
         }
     }
 }
@@ -161,7 +161,6 @@ impl GovernanceRuleConflictDetector {
         // Check for conflicting rules
         for (i, (rule_1_id, rule_1)) in rules.iter().enumerate() {
             for (rule_2_id, rule_2) in rules.iter().skip(i + 1) {
-
                 // Check if rules have conflicting conditions
                 if let (Some(condition_1), Some(condition_2)) = (
                     rule_1.get("condition").and_then(|v| v.as_str()),
@@ -175,7 +174,7 @@ impl GovernanceRuleConflictDetector {
                         ) {
                             if Self::are_actions_conflicting(action_1, action_2) {
                                 conflicts.push(RuleConflict {
-                                    conflict_type: ConflictType::GovernanceConflict,
+                                    conflict_type: ConflictType::Governance,
                                     severity: ConflictSeverity::High,
                                     rule_1: rule_1_id.clone(),
                                     rule_2: rule_2_id.clone(),
@@ -235,7 +234,6 @@ impl ValidationRuleConflictDetector {
         // Check for conflicting validation rules
         for (i, (rule_1_id, rule_1)) in rules.iter().enumerate() {
             for (rule_2_id, rule_2) in rules.iter().skip(i + 1) {
-
                 // Check if rules apply to same field
                 if let (Some(field_1), Some(field_2)) = (
                     rule_1.get("field").and_then(|v| v.as_str()),
@@ -249,7 +247,7 @@ impl ValidationRuleConflictDetector {
                         ) {
                             if Self::are_constraints_conflicting(constraint_1, constraint_2) {
                                 conflicts.push(RuleConflict {
-                                    conflict_type: ConflictType::ValidationConflict,
+                                    conflict_type: ConflictType::Validation,
                                     severity: ConflictSeverity::Medium,
                                     rule_1: rule_1_id.clone(),
                                     rule_2: rule_2_id.clone(),
@@ -302,7 +300,6 @@ impl NamingConventionConflictDetector {
         // Check for conflicting naming rules
         for (i, (rule_1_id, rule_1)) in rules.iter().enumerate() {
             for (rule_2_id, rule_2) in rules.iter().skip(i + 1) {
-
                 // Check if rules apply to same entity type
                 if let (Some(entity_type_1), Some(entity_type_2)) = (
                     rule_1.get("entity_type").and_then(|v| v.as_str()),
@@ -316,7 +313,7 @@ impl NamingConventionConflictDetector {
                         ) {
                             if Self::are_patterns_conflicting(pattern_1, pattern_2) {
                                 conflicts.push(RuleConflict {
-                                    conflict_type: ConflictType::NamingConflict,
+                                    conflict_type: ConflictType::Naming,
                                     severity: ConflictSeverity::Medium,
                                     rule_1: rule_1_id.clone(),
                                     rule_2: rule_2_id.clone(),
@@ -369,7 +366,6 @@ impl PolicyConflictDetector {
         // Check for conflicting policies
         for (i, (policy_1_id, policy_1)) in policy_list.iter().enumerate() {
             for (policy_2_id, policy_2) in policy_list.iter().skip(i + 1) {
-
                 // Check if policies have conflicting requirements
                 if let (Some(requirement_1), Some(requirement_2)) = (
                     policy_1.get("requirement").and_then(|v| v.as_str()),
@@ -377,7 +373,7 @@ impl PolicyConflictDetector {
                 ) {
                     if Self::are_requirements_conflicting(requirement_1, requirement_2) {
                         conflicts.push(RuleConflict {
-                            conflict_type: ConflictType::PolicyConflict,
+                            conflict_type: ConflictType::Policy,
                             severity: ConflictSeverity::High,
                             rule_1: policy_1_id.clone(),
                             rule_2: policy_2_id.clone(),

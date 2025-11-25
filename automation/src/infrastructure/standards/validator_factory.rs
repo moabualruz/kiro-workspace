@@ -320,8 +320,7 @@ impl SyntaxValidator {
         match rule.id.as_str() {
             "ts-missing-semicolon" => {
                 // Find lines that should end with semicolon but don't
-                let pattern =
-                    Regex::new(r"^\s*(?:let|const|var|return|import|export)\s+.*$")?;
+                let pattern = Regex::new(r"^\s*(?:let|const|var|return|import|export)\s+.*$")?;
                 for (line_num, line) in code.lines().enumerate() {
                     if pattern.is_match(line)
                         && !line.trim().ends_with(';')
@@ -496,7 +495,7 @@ impl StyleValidator {
         // Pattern to match variable/function declarations
         let declare_pattern =
             Regex::new(r"(?:let|const|var|function)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")?;
-        
+
         // Pre-compile regex patterns for naming conventions
         let camel_case_regex = Regex::new(r"^[a-z][a-zA-Z0-9]*$")?;
         let pascal_case_regex = Regex::new(r"^[A-Z][a-zA-Z0-9]*$")?;

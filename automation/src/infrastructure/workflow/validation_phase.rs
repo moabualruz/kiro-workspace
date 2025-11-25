@@ -603,7 +603,7 @@ impl ValidationPhaseHandler {
                         Uuid::new_v4().to_string(),
                         format!("Fix: {}", error.message),
                         fix.clone(),
-                        SuggestionCategory::SyntaxFix,
+                        SuggestionCategory::Syntax,
                     )
                     .with_fix(fix)
                     .with_confidence(0.85)
@@ -623,7 +623,7 @@ impl ValidationPhaseHandler {
                         Uuid::new_v4().to_string(),
                         format!("Improve: {}", warning.message),
                         fix.clone(),
-                        SuggestionCategory::PatternFix,
+                        SuggestionCategory::Pattern,
                     )
                     .with_fix(fix)
                     .with_confidence(0.75)
