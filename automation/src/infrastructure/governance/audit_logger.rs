@@ -287,15 +287,19 @@ impl ComplianceAuditLogger for DefaultAuditLogger {
     }
 
     async fn get_user_logs(&self, user: &str) -> AuditLoggingResult<Vec<AuditEvent>> {
-        let mut filters = AuditFilters::default();
-        filters.users = Some(vec![user.to_string()]);
+        let filters = AuditFilters {
+            users: Some(vec![user.to_string()]),
+            ..Default::default()
+        };
 
         self.query_logs(&filters).await
     }
 
     async fn get_standard_logs(&self, standard_id: &str) -> AuditLoggingResult<Vec<AuditEvent>> {
-        let mut filters = AuditFilters::default();
-        filters.standards = Some(vec![standard_id.to_string()]);
+        let filters = AuditFilters {
+            standards: Some(vec![standard_id.to_string()]),
+            ..Default::default()
+        };
 
         self.query_logs(&filters).await
     }
@@ -381,7 +385,7 @@ impl ComplianceAuditLogger for DefaultAuditLogger {
 
         // Create a map of hash -> event for quick lookup
         let hash_map: std::collections::HashMap<String, &AuditEvent> =
-            all_events.iter().map(|e| ((&e.hash).clone(), e)).collect();
+            all_events.iter().map(|e| (e.hash.clone(), e)).collect();
 
         // Follow the chain backwards
         while let Some(hash) = current_hash {

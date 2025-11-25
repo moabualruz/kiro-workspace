@@ -11,12 +11,11 @@ use workspace_tools::governance::{
     ConstraintScope, ScopeTarget, SecurityConstraint, SecurityConstraintType, SecurityContext,
     SecurityEnforcement, SecuritySeverity,
 };
-use workspace_tools::governance::csrf_protection::{CsrfConfig, CsrfProtection};
-use workspace_tools::governance::output_encoding::{EncodingFormat, OutputEncoder};
+use workspace_tools::governance::csrf_protection::CsrfProtection;
+use workspace_tools::governance::output_encoding::OutputEncoder;
 use workspace_tools::governance::input_validation::InputValidator;
 use workspace_tools::governance::rate_limiter::{RateLimitConfig, RateLimiter};
 use workspace_tools::governance::security_enforcer::SecurityEnforcer;
-use workspace_tools::governance::security::{SecurityEventType, OperationResult};
 
 #[test]
 fn test_unauthorized_access_prevention_invalid_role() {

@@ -180,7 +180,7 @@ impl GenericCodeParser {
         };
 
         // Create nodes for each line
-        for (_line_num, line) in code.lines().enumerate() {
+        for line in code.lines() {
             let trimmed = line.trim();
             if !trimmed.is_empty() && !trimmed.starts_with("//") && !trimmed.starts_with("#") {
                 root.children.push(AstNode {

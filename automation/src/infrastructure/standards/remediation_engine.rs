@@ -107,9 +107,9 @@ impl DefaultRemediationEngine {
     /// Extract language from violation context
     fn extract_language(&self, violation: &StandardViolation) -> String {
         // Try to infer language from file extension
-        if violation.location.file.ends_with(".ts") || violation.location.file.ends_with(".tsx") {
-            "typescript".to_string()
-        } else if violation.location.file.ends_with(".js")
+        if violation.location.file.ends_with(".ts")
+            || violation.location.file.ends_with(".tsx")
+            || violation.location.file.ends_with(".js")
             || violation.location.file.ends_with(".jsx")
         {
             "typescript".to_string()

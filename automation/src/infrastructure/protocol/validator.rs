@@ -178,7 +178,7 @@ impl JsonSchemaValidator {
 
     /// Validates confidence score is in valid range
     pub fn validate_confidence_score(&self, confidence: f64) -> ProtocolResult<()> {
-        if confidence < 0.0 || confidence > 1.0 {
+        if !(0.0..=1.0).contains(&confidence) {
             return Err(ProtocolError::ValidationError(format!(
                 "Confidence score must be between 0.0 and 1.0, got {}",
                 confidence

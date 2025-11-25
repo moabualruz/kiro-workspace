@@ -28,7 +28,7 @@ async fn property_export_format_support_csv() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     // Property: CSV export must succeed
@@ -59,7 +59,7 @@ async fn property_export_format_support_json() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     // Property: JSON export must succeed
@@ -99,7 +99,7 @@ async fn property_export_format_support_pdf() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::PDF, filters)
+        .export_report(&report, ExportFormat::Pdf, filters)
         .await;
 
     // Property: PDF export must succeed
@@ -136,7 +136,7 @@ async fn property_export_format_support_all_formats() {
     let filters = ExportFilters::default();
 
     // Property: All formats must be supported
-    for format in &[ExportFormat::CSV, ExportFormat::JSON, ExportFormat::PDF] {
+    for format in &[ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf] {
         let result = engine
             .export_report(&report, *format, filters.clone())
             .await;
@@ -192,7 +192,7 @@ async fn property_export_format_support_with_violations() {
     let filters = ExportFilters::default();
 
     // Property: All formats must handle reports with violations
-    for format in &[ExportFormat::CSV, ExportFormat::JSON, ExportFormat::PDF] {
+    for format in &[ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf] {
         let result = engine
             .export_report(&report, *format, filters.clone())
             .await;
@@ -212,7 +212,7 @@ async fn property_export_format_support_with_violations() {
 
         // Property: Output must contain violation information
         match format {
-            ExportFormat::CSV => {
+            ExportFormat::Csv => {
                 assert!(
                     output.contains("Test Project"),
                     "CSV must contain project name"
@@ -222,7 +222,7 @@ async fn property_export_format_support_with_violations() {
                     "CSV must contain compliance percentage"
                 );
             }
-            ExportFormat::JSON => {
+            ExportFormat::Json => {
                 assert!(
                     output.contains("Test Project"),
                     "JSON must contain project name"
@@ -232,7 +232,7 @@ async fn property_export_format_support_with_violations() {
                     "JSON must contain compliance percentage"
                 );
             }
-            ExportFormat::PDF => {
+            ExportFormat::Pdf => {
                 assert!(
                     output.contains("Test Project"),
                     "PDF must contain project name"
@@ -264,7 +264,7 @@ async fn property_export_metadata_inclusion_csv() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     assert!(result.is_ok());
@@ -296,7 +296,7 @@ async fn property_export_metadata_inclusion_json() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     assert!(result.is_ok());
@@ -337,7 +337,7 @@ async fn property_export_metadata_inclusion_pdf() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::PDF, filters)
+        .export_report(&report, ExportFormat::Pdf, filters)
         .await;
 
     assert!(result.is_ok());
@@ -401,7 +401,7 @@ async fn property_export_filtering_by_project() {
     };
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     assert!(result.is_ok());
@@ -465,7 +465,7 @@ async fn property_export_audit_trail_inclusion_csv() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report_with_audit(&report, ExportFormat::CSV, filters, audit_events)
+        .export_report_with_audit(&report, ExportFormat::Csv, filters, audit_events)
         .await;
 
     assert!(result.is_ok());
@@ -505,7 +505,7 @@ async fn property_export_audit_trail_inclusion_json() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report_with_audit(&report, ExportFormat::JSON, filters, audit_events)
+        .export_report_with_audit(&report, ExportFormat::Json, filters, audit_events)
         .await;
 
     assert!(result.is_ok());
@@ -542,7 +542,7 @@ async fn property_export_audit_trail_inclusion_pdf() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report_with_audit(&report, ExportFormat::PDF, filters, audit_events)
+        .export_report_with_audit(&report, ExportFormat::Pdf, filters, audit_events)
         .await;
 
     assert!(result.is_ok());

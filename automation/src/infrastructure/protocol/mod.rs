@@ -223,35 +223,25 @@ pub use types::{
 };
 
 // Re-export error types
-pub use error::{ProtocolError, ProtocolResult};
 
 // Re-export configuration types
-pub use config::ProtocolConfig;
 
 // Re-export coordinator types
-pub use coordinator::ProtocolCoordinator;
+// pub use coordinator::ProtocolCoordinator; // Unused
 
 // Re-export fallback types
-pub use fallback::FallbackHandler;
 
 // Re-export logger types
-pub use logger::InteractionLogger;
 
 // Re-export metrics types
-pub use metrics::ProtocolMetrics;
 
 // Re-export router types
-pub use router::MessageRouter;
 
 // Re-export timeout types
-pub use timeout::TimeoutManager;
 
 // Re-export validator types
-pub use validator::MessageValidator;
 
 // Re-export LLM integration types
-pub use low_confidence_handler::LowConfidenceHandler;
-pub use validation_error::ValidationErrorHandler;
 
 /// Prelude module for convenient imports
 ///
@@ -261,31 +251,5 @@ pub use validation_error::ValidationErrorHandler;
 /// use workspace_tools::protocol::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Core types
-        Ambiguity, Analysis, AnalysisRequest, AnalysisRequirements, AnalysisResponse, Artifact,
-        Clarification, ClarificationRequest, ClarificationResponse, ConfidenceScore, Message,
-        MessageMetadata, RefinedArtifact, RefinementRequest, RefinementResponse, Validation,
-        ValidationIssue, ValidationRequest, ValidationRequirements, ValidationResponse,
-        // Error types
-        ProtocolError, ProtocolResult,
-        // Configuration types
-        ProtocolConfig,
-        // Coordinator types
-        ProtocolCoordinator,
-        // Fallback types
-        FallbackHandler,
-        // Logger types
-        InteractionLogger,
-        // Metrics types
-        ProtocolMetrics,
-        // Router types
-        MessageRouter,
-        // Timeout types
-        TimeoutManager,
-        // Validator types
-        MessageValidator,
-        // LLM integration types
-        LowConfidenceHandler, ValidationErrorHandler,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

@@ -261,7 +261,7 @@ impl ReportGenerator for DefaultReportGenerator {
         }
 
         let violation_ratio = total_violations as f32 / total_possible as f32;
-        ((1.0 - violation_ratio) * 100.0).max(0.0).min(100.0)
+        ((1.0 - violation_ratio) * 100.0).clamp(0.0, 100.0)
     }
 
     fn group_by_standard(&self, violations: &[Violation]) -> HashMap<String, usize> {

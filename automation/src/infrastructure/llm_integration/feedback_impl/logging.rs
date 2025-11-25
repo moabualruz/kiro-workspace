@@ -129,8 +129,7 @@ impl ProgressFeedback for LogProgressFeedback {
         } else {
             let reason = result
                 .fallback_reason
-                .as_ref()
-                .map(|r| r.as_str())
+                .as_deref()
                 .unwrap_or("Unknown reason");
             let message = format!("Fallback to static generation: {}", reason);
             let log_entry =

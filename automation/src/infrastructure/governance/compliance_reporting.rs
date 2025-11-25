@@ -449,11 +449,11 @@ pub struct ExportFilters {
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ExportFormat {
     /// CSV format
-    CSV,
+    Csv,
     /// JSON format
-    JSON,
+    Json,
     /// PDF format
-    PDF,
+    Pdf,
 }
 
 /// Metadata for an export

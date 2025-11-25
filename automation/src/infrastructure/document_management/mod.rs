@@ -37,7 +37,6 @@ pub mod validator;
 pub mod versioning;
 
 // Re-export access control types
-pub use access_control::AccessControl;
 
 // Re-export archival types
 // pub use archival::Archival; // Not available
@@ -133,34 +132,5 @@ pub use validator::DocumentValidator;
 /// use workspace_tools::document_management::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Access control types
-        AccessControl,
-        // Audit types
-        AuditLogger,
-        // Cache types
-        CacheConfig, DocumentCache, CacheStats,
-        // Encryption types
-        EncryptionService,
-        // Error types
-        DocumentError, DocumentResult,
-        // Fallback context types
-        DefaultFallbackContextHandler, FallbackContext, FallbackContextHandler, FallbackReason,
-        // Generation context types
-        DocumentContext, GenerationContextProvider, GenerationContextSummary,
-        // Generation reporting types
-        DocumentUsage, GenerationReport, GenerationStatus,
-        // Logging types
-        ErrorDetails, LogLevel, StructuredLogEntry, StructuredLogger,
-        // Metadata manager types
-        ProjectMetadataManager,
-        // Model types
-        AuditEvent, AuditEventType, DocumentContent, DocumentMetadata, ProjectDocumentMetadata,
-        // Performance types
-        OperationTimer, PerformanceMetrics, PerformanceTracker,
-        // Service types
-        DocumentManagementService,
-        // Validator types
-        DocumentValidator,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

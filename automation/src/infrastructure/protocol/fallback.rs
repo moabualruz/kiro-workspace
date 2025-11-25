@@ -185,8 +185,8 @@ impl FallbackHandler for DefaultFallbackHandler {
         self.stats
             .lock()
             .ok()
-            .and_then(|stats| Some(stats.clone()))
-            .unwrap_or_else(FallbackStats::new)
+            .map(|stats| stats.clone())
+            .unwrap_or_default()
     }
 
     fn reset_statistics(&self) {

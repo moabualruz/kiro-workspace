@@ -10,7 +10,7 @@ use workspace_tools::standards::{
     BasicStandardsValidator, CodeLocation, DefaultStandardsEnforcer, DefaultViolationFormatter,
     EnforcementConfig, EnforcementPolicy, GenerationAuditEvent, GenerationAuditLogger,
     GenerationBlocker, GenerationBlockerConfig, GenerationEventType, InMemoryAuditor,
-    InMemoryGenerationAuditLogger, InMemoryStandardsRegistry, StandardViolation,
+    InMemoryGenerationAuditLogger, StandardViolation,
     StandardsEnforcementMiddleware, ViolationSeverity,
 };
 

@@ -16,7 +16,7 @@ use std::sync::Arc;
 /// **Feature: complete-cli-commands, Property 5: Missing Required Options Reporting**
 /// **Validates: Requirements REQ-F6-1-3.1, REQ-F6-1-3.2, REQ-F6-1-3.3**
 use workspace_tools::cli::{
-    CliErrorType, CommandMetadata, CommandRegistry, ErrorFormatter, OptionMetadata, OptionValueType,
+    CliErrorType, CommandRegistry, ErrorFormatter,
 };
 
 /// Property 4: Error Message Completeness - Invalid Argument

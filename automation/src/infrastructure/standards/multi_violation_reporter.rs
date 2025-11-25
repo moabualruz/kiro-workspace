@@ -289,7 +289,7 @@ impl MultiViolationReporter for DefaultMultiViolationReporter {
         if violations.is_empty() {
             return 1;
         }
-        (violations.len() + self.config.violations_per_page - 1) / self.config.violations_per_page
+        violations.len().div_ceil(self.config.violations_per_page)
     }
 
     fn group_by_standard(

@@ -295,7 +295,7 @@ impl AuditLogger for InMemoryAuditLogger {
         }
 
         let total = filtered.len();
-        let total_pages = (total + page_size - 1) / page_size;
+        let total_pages = total.div_ceil(page_size);
 
         if page > total_pages && total > 0 {
             return Err(DocumentError::validation_error(format!(

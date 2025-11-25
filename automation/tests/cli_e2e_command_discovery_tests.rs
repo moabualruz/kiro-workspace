@@ -7,7 +7,7 @@
 
 #[cfg(test)]
 mod cli_e2e_command_discovery_tests {
-    use workspace_tools::cli::{CliError, CliIntegration, CommandRegistry, HelpFormatter};
+    use workspace_tools::cli::CliIntegration;
 
     // ============================================================================
     // Test 11.1.1: User discovers command via help

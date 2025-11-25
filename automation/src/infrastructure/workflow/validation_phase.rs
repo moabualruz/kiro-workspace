@@ -80,9 +80,8 @@ impl ValidationPhaseResult {
     /// Add validation warning
     pub fn add_warning(mut self, warning: ValidationIssue) -> Self {
         self.validation_warnings.push(warning);
-        match self.validation_status.as_str() {
-            "Pending" => self.validation_status = "Warning".to_string(),
-            _ => {}
+        if self.validation_status.as_str() == "Pending" {
+            self.validation_status = "Warning".to_string();
         }
         self
     }

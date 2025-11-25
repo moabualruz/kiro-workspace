@@ -65,9 +65,10 @@ pub use error::{GenerationError, GenerationResult};
 
 // Re-export key types from orchestrator module
 pub use orchestrator::{
-    GeneratedFile, GenerationConfig, GenerationOutput, GenerationOrchestrator, GenerationStage,
+    GeneratedFile, GenerationConfig, GenerationOutput, GenerationStage,
     GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
 };
+// pub use orchestrator::GenerationOrchestrator; // Unused
 
 // Re-export key types from renderer module
 pub use renderer::TemplateRenderer;
@@ -81,7 +82,6 @@ pub use cicd_generator::{
 };
 
 // Re-export key types from CICD orchestrator module
-pub use cicd_orchestrator::CicdOrchestrator;
 
 // Re-export key types from Docker Compose generator module
 pub use docker_compose_generator::{DockerComposeConfig, DockerComposeGenerator};
@@ -111,15 +111,5 @@ pub use standards_validation_pipeline::{
 /// use workspace_tools::generation::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        Boilerplate, BoilerplateFile, BoilerplateMetadata, FeatureCategory, FeatureConfig,
-        EnterpriseBoilerplateDiscovery, GenerationError, GenerationResult, GeneratedFile,
-        GenerationConfig, GenerationOutput, GenerationOrchestrator, GenerationStage,
-        GenerationStatistics, ValidationError, ValidationResults, ValidationWarning,
-        TemplateRenderer, Template, TemplateContext, CicdConfig, CicdPlatform,
-        DeploymentManifest, DeploymentTarget, GeneratedCicdConfig, CicdOrchestrator,
-        DockerComposeConfig, DockerComposeGenerator, GitHubActionsConfig, GitHubActionsGenerator,
-        KubernetesConfig, KubernetesGenerator, ObservabilityConfig, ObservabilityGenerator,
-        ObservabilityGeneratorConfig, PipelineValidationResult, StandardsValidationPipeline,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

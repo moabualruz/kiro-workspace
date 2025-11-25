@@ -145,11 +145,11 @@ impl Template {
                         chars.next();
                     }
 
-                    if condition_type == "if" || condition_type == "unless" {
-                        if stack.is_empty() || stack.pop() != Some(condition_type.clone()) {
-                            let msg = "Unmatched closing tag".to_string();
-                            return Err(GenerationError::template(msg));
-                        }
+                    if (condition_type == "if" || condition_type == "unless")
+                        && (stack.is_empty() || stack.pop() != Some(condition_type.clone()))
+                    {
+                        let msg = "Unmatched closing tag".to_string();
+                        return Err(GenerationError::template(msg));
                     }
                 }
             }

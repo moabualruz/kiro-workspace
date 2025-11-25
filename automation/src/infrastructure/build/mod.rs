@@ -143,16 +143,5 @@ pub use storage::{JsonFileStorage, MetricsStorage};
 /// use workspace_tools::build::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Executor types
-        BuildConfig, BuildExecutor, LintConfig,
-        // Metrics types
-        BuildMetrics, MetricsCollector,
-        // Report types
-        ReportGenerator,
-        // Reproducible types
-        ReproducibleBuild,
-        // Storage types
-        JsonFileStorage, MetricsStorage,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

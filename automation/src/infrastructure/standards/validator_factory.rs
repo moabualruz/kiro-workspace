@@ -236,7 +236,7 @@ impl BaseValidator {
             }
 
             // Extract context
-            let context_start = if start > 40 { start - 40 } else { 0 };
+            let context_start = start.saturating_sub(40);
             let context_end = if end + 40 < code.len() {
                 end + 40
             } else {
@@ -496,23 +496,19 @@ impl StyleValidator {
         // Pattern to match variable/function declarations
         let declare_pattern =
             Regex::new(r"(?:let|const|var|function)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")?;
+        
+        // Pre-compile regex patterns for naming conventions
+        let camel_case_regex = Regex::new(r"^[a-z][a-zA-Z0-9]*$")?;
+        let pascal_case_regex = Regex::new(r"^[A-Z][a-zA-Z0-9]*$")?;
+        let snake_case_regex = Regex::new(r"^[a-z_][a-z0-9_]*$")?;
 
         for cap in declare_pattern.captures_iter(code) {
             if let Some(name_match) = cap.get(1) {
                 let name = name_match.as_str();
                 let matches_pattern = match pattern_name {
-                    "camelCase" => {
-                        let regex = Regex::new(r"^[a-z][a-zA-Z0-9]*$")?;
-                        regex.is_match(name)
-                    }
-                    "PascalCase" => {
-                        let regex = Regex::new(r"^[A-Z][a-zA-Z0-9]*$")?;
-                        regex.is_match(name)
-                    }
-                    "snake_case" => {
-                        let regex = Regex::new(r"^[a-z_][a-z0-9_]*$")?;
-                        regex.is_match(name)
-                    }
+                    "camelCase" => camel_case_regex.is_match(name),
+                    "PascalCase" => pascal_case_regex.is_match(name),
+                    "snake_case" => snake_case_regex.is_match(name),
                     _ => true,
                 };
 

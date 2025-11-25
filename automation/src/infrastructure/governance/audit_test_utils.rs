@@ -30,7 +30,7 @@ impl AuditLogVerifier {
                 && e.project_id == project_id
                 && e.details
                     .get(detail_key)
-                    .map_or(false, |v| v == detail_value)
+                    .is_some_and(|v| v == detail_value)
         })
     }
 

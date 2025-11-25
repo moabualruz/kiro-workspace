@@ -95,8 +95,8 @@ fn property_audit_log_completeness_report_generation() {
                 "Projects included must be positive"
             );
             assert!(
-                event.violations_found >= 0,
-                "Violations found must be non-negative"
+                event.violations_found > 0 || event.violations_found == 0,
+                "Violations found must be valid"
             );
         }
     }

@@ -13,9 +13,7 @@
 #[cfg(test)]
 mod enterprise_document_collection_e2e_tests {
     use std::collections::HashMap;
-    use std::fs;
-    use std::path::{Path, PathBuf};
-    use tempfile::TempDir;
+    use std::path::PathBuf;
 
     /// Helper to get workspace root
     fn get_workspace_root() -> PathBuf {

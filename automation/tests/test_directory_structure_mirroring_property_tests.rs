@@ -77,7 +77,7 @@ fn test_core_module_structure_mirroring() {
     let test_files: Vec<_> = WalkDir::new(tests_core)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .collect();
 
     assert!(
@@ -99,7 +99,7 @@ fn test_cli_module_structure_mirroring() {
     let test_files: Vec<_> = WalkDir::new(tests_cli)
         .into_iter()
         .filter_map(|e| e.ok())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .collect();
 
     assert!(
@@ -118,7 +118,7 @@ fn test_infrastructure_module_structure_mirroring() {
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_file())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .filter(|e| {
             let path_str = e.path().to_string_lossy();
             path_str.contains("infrastructure") || path_str.contains("boilerplate") || 
@@ -198,7 +198,7 @@ fn test_test_files_organized_by_module() {
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_file())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .collect();
 
     // Some root-level test files are acceptable (integration tests, etc.)
@@ -207,7 +207,7 @@ fn test_test_files_organized_by_module() {
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_file())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .filter(|e| e.path().parent() != Some(tests_path))
         .collect();
 
@@ -223,7 +223,7 @@ fn test_test_files_organized_by_module() {
         .into_iter()
         .filter_map(|e| e.ok())
         .filter(|e| e.path().is_file())
-        .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+        .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         .collect();
 
     assert!(

@@ -7,6 +7,9 @@ use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::sync::Arc;
 
+/// Type alias for recovery history: (recovery_id, timestamp)
+type RecoveryHistory = Arc<parking_lot::RwLock<Vec<(String, DateTime<Utc>)>>>;
+
 /// Health status
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub enum HealthStatus {
@@ -218,7 +221,7 @@ pub trait HealthAlertHandler: Send + Sync {
 #[derive(Debug, Clone)]
 pub struct InMemoryHealthAlertHandler {
     alerts: Arc<parking_lot::RwLock<Vec<HealthAlert>>>,
-    recoveries: Arc<parking_lot::RwLock<Vec<(String, DateTime<Utc>)>>>,
+    recoveries: RecoveryHistory,
 }
 
 impl InMemoryHealthAlertHandler {

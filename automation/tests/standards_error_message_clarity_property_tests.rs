@@ -3,7 +3,7 @@ use workspace_tools::standards::{
     StandardViolation, ViolationSeverity, DefaultMultiViolationReporter,
 };
 use workspace_tools::standards::enforcement_types::CodeLocation;
-use workspace_tools::standards::multi_violation_reporter::{MultiViolationReportConfig, MultiViolationReporter};
+use workspace_tools::standards::multi_violation_reporter::MultiViolationReporter;
 use workspace_tools::standards::remediation_engine::{DefaultRemediationEngine, RemediationEngine};
 use workspace_tools::standards::formatter::{DefaultViolationFormatter, ViolationFormatter};
 

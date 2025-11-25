@@ -40,7 +40,7 @@ impl DefaultNamingPatternExtractor {
         }
 
         // Check for PascalCase (starts with uppercase, no separators)
-        if name.chars().next().map_or(false, |c| c.is_uppercase())
+        if name.chars().next().is_some_and(|c| c.is_uppercase())
             && !name.contains('_')
             && !name.contains('-')
             && name.chars().all(|c| c.is_alphanumeric())
@@ -51,7 +51,7 @@ impl DefaultNamingPatternExtractor {
         }
 
         // Check for camelCase (starts with lowercase, has internal capitals)
-        if name.chars().next().map_or(false, |c| c.is_lowercase())
+        if name.chars().next().is_some_and(|c| c.is_lowercase())
             && !name.contains('_')
             && !name.contains('-')
             && name.chars().any(|c| c.is_uppercase())

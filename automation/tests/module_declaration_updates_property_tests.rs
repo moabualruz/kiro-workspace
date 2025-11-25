@@ -153,8 +153,8 @@ fn test_submodule_declarations_are_correct() {
                 .into_iter()
                 .filter_map(|e| e.ok())
                 .any(|e| {
-                    e.path().extension().map_or(false, |ext| ext == "rs") 
-                    && e.path().file_name().map_or(false, |name| name != "mod.rs")
+                    e.path().extension().is_some_and(|ext| ext == "rs") 
+                    && e.path().file_name().is_some_and(|name| name != "mod.rs")
                 });
             
             if has_rs_files {

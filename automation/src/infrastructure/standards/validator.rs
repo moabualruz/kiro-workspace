@@ -75,7 +75,7 @@ impl BasicStandardsValidator {
         for (byte_idx, ch) in code.char_indices() {
             if code[byte_idx..].starts_with(match_text) {
                 // Found the match, extract context
-                let start = if byte_idx > 40 { byte_idx - 40 } else { 0 };
+                let start = byte_idx.saturating_sub(40);
                 let end = if byte_idx + match_text.len() + 40 < code.len() {
                     byte_idx + match_text.len() + 40
                 } else {

@@ -10,9 +10,9 @@
 #[cfg(test)]
 mod correction_propagation_integration_tests {
     use workspace_tools::workflow::{
-        BoilerplateInfo, Correction, CorrectionPropagationManager, CorrectionSource,
+        Correction, CorrectionPropagationManager, CorrectionSource,
         CorrectionSourceType, Issue, IssueCategory, IssueSeverity, IssueTracker, PropagationStatus,
-        PropagationTarget, ResolutionStatus, SourceIdentification, SourceIdentificationEngine,
+        PropagationTarget, ResolutionStatus, SourceIdentificationEngine,
         SourceType, TemplateInfo,
     };
 

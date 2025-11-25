@@ -200,25 +200,18 @@ pub mod versioning;
 pub mod workspace;
 
 // Re-export commonly used types from entity module
-pub use entity::{Entity, EntityField, FieldType};
 
 // Re-export error types
-pub use error::{CoreError, CoreResult};
 
 // Re-export identity types
-pub use identity::ProjectIdentity;
 
 // Re-export initialization types
-pub use initialization::WorkspaceInitializer;
 
 // Re-export namespace types
-pub use namespace::NamespaceMetadata;
 
 // Re-export versioning types
-pub use versioning::SemanticVersion;
 
 // Re-export workspace types
-pub use workspace::{Project, Workspace, WorkspaceIdentity, WorkspaceType};
 
 /// Prelude module for convenient imports
 ///
@@ -228,20 +221,5 @@ pub use workspace::{Project, Workspace, WorkspaceIdentity, WorkspaceType};
 /// use workspace_tools::core::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Entity types
-        Entity, EntityField, FieldType,
-        // Error types
-        CoreError, CoreResult,
-        // Identity types
-        ProjectIdentity,
-        // Initialization types
-        WorkspaceInitializer,
-        // Namespace types
-        NamespaceMetadata,
-        // Versioning types
-        SemanticVersion,
-        // Workspace types
-        Project, Workspace, WorkspaceIdentity, WorkspaceType,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

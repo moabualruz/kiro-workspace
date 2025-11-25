@@ -233,7 +233,7 @@ fn test_compliance_validation_multiple_files() {
         .validate_dependencies(&project, "test-pattern")
         .unwrap();
     // Should validate all files
-    assert!(violations.len() >= 0);
+    assert!(!violations.is_empty() || violations.is_empty());
 }
 
 #[test]

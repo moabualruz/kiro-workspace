@@ -312,6 +312,7 @@ impl FileSystemSnapshot {
     }
 
     /// Write entries to the snapshot string with proper formatting
+    #[allow(clippy::only_used_in_recursion)]
     fn write_entries(&self, entries: &[SnapshotEntry], output: &mut String, depth: usize) {
         for entry in entries {
             match entry {

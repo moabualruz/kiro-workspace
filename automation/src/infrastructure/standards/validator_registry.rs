@@ -5,6 +5,9 @@ use anyhow::{anyhow, Result};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
 
+/// Type alias for validator registry storage
+type ValidatorMap = Arc<RwLock<HashMap<String, Vec<Arc<dyn CodeValidator>>>>>;
+
 /// Trait for code validators that check code against specific standards
 pub trait CodeValidator: Send + Sync {
     /// Validate code against a specific rule
@@ -22,7 +25,7 @@ pub trait CodeValidator: Send + Sync {
 
 /// Registry for managing language-specific validators
 pub struct ValidatorRegistry {
-    validators: Arc<RwLock<HashMap<String, Vec<Arc<dyn CodeValidator>>>>>,
+    validators: ValidatorMap,
 }
 
 impl ValidatorRegistry {
@@ -102,7 +105,7 @@ impl ValidatorUtils {
         for (i, ch) in code.chars().enumerate() {
             if i == match_start {
                 // Extract context around the match
-                let context_start = if i > 40 { i - 40 } else { 0 };
+                let context_start = i.saturating_sub(40);
                 let context_end = if i + (match_end - match_start) + 40 < code.len() {
                     i + (match_end - match_start) + 40
                 } else {

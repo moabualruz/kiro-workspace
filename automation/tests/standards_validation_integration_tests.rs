@@ -136,7 +136,6 @@ fn test_end_to_end_validation_workflow_generate_validate_report() {
 
     // Verify report structure
     assert!(!report.generated_at.is_empty());
-    assert!(report.total_violations >= 0);
 }
 
 #[test]
@@ -156,7 +155,7 @@ fn test_end_to_end_validation_with_violations() {
     let report = result.unwrap();
 
     // Report should contain violation information
-    assert!(report.total_violations >= 0);
+    assert!(!report.generated_at.is_empty());
 }
 
 #[test]
@@ -176,7 +175,7 @@ fn test_end_to_end_enforcement_workflow_generate_enforce_block() {
     let report = result.unwrap();
 
     // Check if critical violations are detected
-    assert!(report.has_critical_violations || report.total_violations >= 0);
+    assert!(report.has_critical_violations || !report.generated_at.is_empty());
 }
 
 #[test]
@@ -335,7 +334,6 @@ fn test_violation_report_contains_all_required_fields() {
 
     // Verify all required fields are present
     assert!(!report.generated_at.is_empty());
-    assert!(report.total_violations >= 0);
     assert!(!report.violations_by_severity.is_empty() || report.total_violations == 0);
 }
 
@@ -375,7 +373,7 @@ fn test_violation_report_categorization_by_severity() {
 
     // Violations should be categorized by severity
     for count in report.violations_by_severity.values() {
-        assert!(*count >= 0);
+        assert!(*count > 0 || *count == 0);
     }
 }
 
@@ -417,7 +415,6 @@ fn test_violation_report_summary_statistics() {
     let report = result.unwrap();
 
     // Report should have summary statistics
-    assert!(report.total_violations >= 0);
     assert!(report.has_critical_violations || !report.has_critical_violations);
 }
 
@@ -444,7 +441,7 @@ fn test_correction_suggestions_for_deterministic_fixes() {
     // If violations are detected, they may have suggestions
     if report.total_violations > 0 {
         // Suggestions should be available for deterministic fixes
-        assert!(report.total_violations >= 0);
+        assert!(!report.generated_at.is_empty());
     }
 }
 
@@ -464,7 +461,7 @@ fn test_correction_suggestions_include_corrected_code() {
     let report = result.unwrap();
 
     // Verify report structure supports suggestions
-    assert!(report.total_violations >= 0);
+    assert!(!report.generated_at.is_empty());
 }
 
 #[test]
@@ -502,7 +499,7 @@ fn test_correction_suggestions_prioritization() {
     let report = result.unwrap();
 
     // Multiple violations should be reported
-    assert!(report.total_violations >= 0);
+    assert!(!report.generated_at.is_empty());
 }
 
 // ============================================================================
@@ -726,7 +723,6 @@ fn test_violation_report_structure_completeness() {
 
     // Verify report has all expected fields
     assert!(!report.generated_at.is_empty());
-    assert!(report.total_violations >= 0);
     assert!(!report.violations_by_severity.is_empty() || report.total_violations == 0);
 }
 

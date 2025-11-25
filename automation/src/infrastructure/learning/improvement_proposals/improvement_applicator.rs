@@ -325,12 +325,12 @@ impl DefaultImprovementApplicator {
 
         // Check for unmatched quotes
         let single_quotes = content.matches('\'').count();
-        if single_quotes % 2 != 0 {
+        if !single_quotes.is_multiple_of(2) {
             errors.push("Unmatched single quotes".to_string());
         }
 
         let double_quotes = content.matches('"').count();
-        if double_quotes % 2 != 0 {
+        if !double_quotes.is_multiple_of(2) {
             errors.push("Unmatched double quotes".to_string());
         }
 

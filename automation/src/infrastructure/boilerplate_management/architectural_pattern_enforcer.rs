@@ -186,7 +186,7 @@ impl ArchitecturalPatternEnforcer {
         if line.contains("use ") {
             if let Some(start) = line.find("use ") {
                 let rest = &line[start + 4..];
-                if let Some(end) = rest.find(|c: char| c == ';' || c == '{') {
+                if let Some(end) = rest.find([';', '{']) {
                     return Some(rest[..end].trim().to_string());
                 }
             }
@@ -197,7 +197,7 @@ impl ArchitecturalPatternEnforcer {
             if let Some(start) = line.find("from ") {
                 let rest = &line[start + 5..];
                 // Find the quoted string
-                if let Some(quote_start) = rest.find(|c: char| c == '\'' || c == '"') {
+                if let Some(quote_start) = rest.find(['\'', '"']) {
                     let quote_char = rest.chars().nth(quote_start).unwrap();
                     let after_quote = &rest[quote_start + 1..];
                     if let Some(quote_end) = after_quote.find(quote_char) {
@@ -211,7 +211,7 @@ impl ArchitecturalPatternEnforcer {
         if line.contains("import ") {
             if let Some(start) = line.find("import ") {
                 let rest = &line[start + 7..];
-                if let Some(end) = rest.find(|c: char| c == ';' || c == '\'' || c == '"') {
+                if let Some(end) = rest.find([';', '\'', '"']) {
                     return Some(rest[..end].trim().to_string());
                 }
             }

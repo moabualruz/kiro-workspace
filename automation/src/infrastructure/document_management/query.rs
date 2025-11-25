@@ -52,7 +52,7 @@ pub struct PaginatedResult<T> {
 impl<T> PaginatedResult<T> {
     /// Create new paginated result
     pub fn new(items: Vec<T>, total: usize, page: usize, per_page: usize) -> Self {
-        let total_pages = (total + per_page - 1) / per_page;
+        let total_pages = total.div_ceil(per_page);
         PaginatedResult {
             items,
             total,

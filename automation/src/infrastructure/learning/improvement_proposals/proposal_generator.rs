@@ -157,7 +157,7 @@ impl ProposalGenerator for DefaultProposalGenerator {
             ));
         }
 
-        if pattern_confidence < 0.0 || pattern_confidence > 1.0 {
+        if !(0.0..=1.0).contains(&pattern_confidence) {
             return Err(ImprovementProposalError::generation_failed(
                 "Pattern confidence must be between 0.0 and 1.0",
             ));

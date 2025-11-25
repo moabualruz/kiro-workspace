@@ -35,10 +35,8 @@ pub use detection::{
 // pub use domain_extractor::DomainExtractor; // Not available
 
 // Re-export error types
-pub use error::{MigrationError, MigrationResult};
 
 // Re-export executor types
-pub use executor::MigrationExecutor;
 
 /// Prelude module for convenient imports
 ///
@@ -48,19 +46,7 @@ pub use executor::MigrationExecutor;
 /// use workspace_tools::migration::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Config migration types
-        ConfigMigrator,
-        // Detection types
-        load_migration_status, record_command_usage, save_migration_status, MigrationStatus,
-        // Error types
-        MigrationError, MigrationResult,
-        // Executor types
-        MigrationExecutor,
-        // Data types
-        CodebaseAnalysis, TechnologyStack, ArchitecturePattern, DomainModel, DomainField,
-        DomainRelationship, APIDefinition, APIEndpoint, FileStructureSummary, MigrationOptions,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }
 
 use serde::{Deserialize, Serialize};

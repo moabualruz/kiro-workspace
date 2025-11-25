@@ -71,15 +71,15 @@ pub use analysis_phase::{DomainEntity, DomainLogic, EntityAttribute, EntityRelat
 // Re-export collaboration types
 pub use collaboration::{ApprovalGate, CollaborationMessage};
 pub use disagreement_resolution::{
-    Disagreement, DisagreementApprovalRequest, DisagreementApprovalDecision, DisagreementDetector,
-    DisagreementLogger, DisagreementResolver, Authority, DisagreementType,
+    Disagreement, DisagreementApprovalRequest, DisagreementDetector,
+    DisagreementLogger, DisagreementResolver,
 };
 
 // Re-export error types
 pub use error::{WorkflowError, WorkflowResult};
 
 // Re-export message types
-pub use message_protocol::{AIPayload, ProtocolMessage, AutomationPayload, MessageConstraints, MessageType};
+pub use message_protocol::{AIPayload, ProtocolMessage};
 
 // Re-export persistence types
 pub use persistence::{WorkflowPersistence, WorkflowSnapshot};
@@ -94,42 +94,19 @@ pub use state::{PhaseTransition, WorkflowState, WorkflowStatus};
 pub use validation::{
     CorrectionSuggestion, Location, Severity, SuggestionCategory, ValidationCategory,
 };
-pub use validation_engine::ValidationEngine;
 
 // Re-export correction types
-pub use correction_propagation::{
-    Correction, CorrectionPropagationManager, CorrectionSource, CorrectionSourceType,
-    PropagationTarget,
-};
 
 // Re-export issue tracking types
-pub use issue_tracking::{Issue, IssueCategory, IssueSeverity, IssueTracker, PropagationStatus, ResolutionStatus};
 
 // Re-export source identification types
-pub use source_identification::{
-    SourceIdentification, SourceIdentificationEngine, SourceType, BoilerplateInfo, TemplateInfo,
-};
 
 // Re-export engine types
-pub use engine::WorkflowEngine;
+// pub use engine::WorkflowEngine; // Unused
 
 // Re-export monitoring types
-pub use health_dashboard::HealthDashboard;
-pub use connectivity_monitor::ConnectivityMonitor;
-pub use metadata_consistency_monitor::MetadataConsistencyMonitor;
-pub use template_integrity_monitor::TemplateIntegrityMonitor;
 
 // Re-export utility types
-pub use conflict_detector::ConflictDetector;
-pub use conflict_resolver::ConflictResolver;
-pub use entity_proposal_generator::EntityProposalGenerator;
-pub use event_proposal_generator::EventProposalGenerator;
-pub use glossary_extractor::GlossaryExtractor;
-pub use migration_dashboard::MigrationDashboard;
-pub use migration_orchestrator::MigrationOrchestrator;
-pub use mode_indicator::ModeIndicator;
-pub use operation_queue::OperationQueue;
-pub use rule_conflict_detector::RuleConflictDetector;
 
 /// Prelude module for convenient imports
 ///
@@ -139,45 +116,7 @@ pub use rule_conflict_detector::RuleConflictDetector;
 /// use workspace_tools::workflow::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Phase types
-        DomainEntity, DomainLogic, EntityAttribute, EntityRelationship,
-        // Collaboration types
-        ApprovalGate, CollaborationMessage, Disagreement,
-        DisagreementApprovalRequest, DisagreementApprovalDecision, DisagreementDetector,
-        DisagreementLogger, DisagreementResolver, Authority, DisagreementType,
-        // Error types
-        WorkflowError, WorkflowResult,
-        // Message types
-        AIPayload, ProtocolMessage, AutomationPayload, MessageConstraints, MessageType,
-        // Persistence types
-        WorkflowPersistence, WorkflowSnapshot,
-        // Phase types
-        PhaseContext, PhaseHandler, PhaseOutput, WorkflowPhase,
-        // State types
-        PhaseTransition, WorkflowState, WorkflowStatus,
-        // Validation types
-        CorrectionSuggestion, Location, Severity, SuggestionCategory, ValidationCategory,
-        ValidationEngine,
-        // Correction types
-        Correction, CorrectionPropagationManager, CorrectionSource, CorrectionSourceType,
-        PropagationTarget,
-        // Issue tracking types
-        Issue, IssueCategory, IssueSeverity, IssueTracker, PropagationStatus, ResolutionStatus,
-        // Source identification types
-        SourceIdentification, SourceIdentificationEngine, SourceType, BoilerplateInfo,
-        TemplateInfo,
-        // Engine types
-        WorkflowEngine,
-        // Monitoring types
-        HealthDashboard, ConnectivityMonitor, MetadataConsistencyMonitor,
-        TemplateIntegrityMonitor,
-        // Utility types
-        ConflictDetector, ConflictResolver, EntityProposalGenerator, EventProposalGenerator,
-        GlossaryExtractor, MigrationDashboard, MigrationOrchestrator,
-        ModeIndicator, OperationQueue, RuleConflictDetector, WorkflowId,
-        WorkflowContext,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }
 
 use chrono::{DateTime, Utc};

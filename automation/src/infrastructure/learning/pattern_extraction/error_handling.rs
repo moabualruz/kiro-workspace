@@ -343,7 +343,7 @@ impl ErrorRecovery {
                     last_error = Some(e);
                     if attempt < max_retries - 1 {
                         let delay =
-                            std::time::Duration::from_millis(100 * (2_u64.pow(attempt as u32)));
+                            std::time::Duration::from_millis(100 * (2_u64.pow(attempt)));
                         tokio::time::sleep(delay).await;
                     }
                 }

@@ -262,19 +262,8 @@ pub use infrastructure::{
     workflow,
 };
 
-// Re-export key infrastructure types
-pub use infrastructure::{
-    Boilerplate, BuildConfig, BuildExecutor, DocumentManagementService, GenerationConfig,
-    GenerationOutput, GenerationOrchestrator, GovernanceError, LLMClient, MetadataResult,
-    ProtocolCoordinator, StandardsValidator, StorageError, Template, TemplateRenderer,
-    WorkflowEngine, WorkflowError,
-};
-
-// Re-export core types
-pub use core::{CoreError, CoreResult, Entity, Project, Workspace, WorkspaceType};
-
 // Re-export CLI types
-pub use cli::{CliError, CliParser};
+pub use cli::CliParser;
 
 /// Commonly used types and traits
 ///
@@ -288,15 +277,6 @@ pub use cli::{CliError, CliParser};
 /// ```
 #[allow(ambiguous_glob_reexports)]
 pub mod prelude {
-    // Core types
-    pub use crate::core::prelude::*;
-
-    // CLI types
-    pub use crate::cli::prelude::*;
-
-    // Infrastructure types
-    pub use crate::infrastructure::prelude::*;
-
     // Utils types
     pub use crate::utils::*;
 }

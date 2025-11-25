@@ -2,7 +2,6 @@
 
 #[cfg(test)]
 mod tests {
-    use std::path::PathBuf;
 
     #[test]
     fn test_export_config_defaults() {

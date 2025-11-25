@@ -192,6 +192,7 @@ impl SnapshotSizeReporter {
     }
 
     /// Walk through all snapshot files in a directory
+    #[allow(clippy::only_used_in_recursion)]
     fn walk_snapshots<F>(&self, dir: &Path, callback: &mut F) -> Result<()>
     where
         F: FnMut(&Path),
@@ -206,7 +207,7 @@ impl SnapshotSizeReporter {
 
             if path.is_dir() {
                 self.walk_snapshots(&path, callback)?;
-            } else if path.extension().map_or(false, |ext| ext == "snap") {
+            } else if path.extension().is_some_and(|ext| ext == "snap") {
                 callback(&path);
             }
         }

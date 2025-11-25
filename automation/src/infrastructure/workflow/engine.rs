@@ -314,7 +314,7 @@ impl WorkflowEngine {
             let resolved = DisagreementResolver::resolve(&mut disagreement_copy);
 
             // Log the disagreement
-            let log_entry = DisagreementLogger::log(&disagreement);
+            let log_entry = DisagreementLogger::log(disagreement);
             eprintln!("{}", log_entry);
 
             // Store disagreement

@@ -409,7 +409,7 @@ fn test_export_filters_default() {
 
 #[test]
 fn test_export_format_creation() {
-    let formats = vec![ExportFormat::CSV, ExportFormat::JSON, ExportFormat::PDF];
+    let formats = vec![ExportFormat::Csv, ExportFormat::Json, ExportFormat::Pdf];
     assert_eq!(formats.len(), 3);
 }
 

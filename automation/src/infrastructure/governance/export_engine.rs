@@ -391,9 +391,9 @@ impl ExportEngine for DefaultExportEngine {
         filters: ExportFilters,
     ) -> Result<String, Box<dyn Error>> {
         match format {
-            ExportFormat::CSV => self.export_csv(report, &filters),
-            ExportFormat::JSON => self.export_json(report, &filters),
-            ExportFormat::PDF => self.export_pdf(report, &filters),
+            ExportFormat::Csv => self.export_csv(report, &filters),
+            ExportFormat::Json => self.export_json(report, &filters),
+            ExportFormat::Pdf => self.export_pdf(report, &filters),
         }
     }
 
@@ -405,9 +405,9 @@ impl ExportEngine for DefaultExportEngine {
         audit_events: Vec<AuditEvent>,
     ) -> Result<String, Box<dyn Error>> {
         match format {
-            ExportFormat::CSV => self.export_csv_with_audit(report, &filters, &audit_events),
-            ExportFormat::JSON => self.export_json_with_audit(report, &filters, &audit_events),
-            ExportFormat::PDF => self.export_pdf_with_audit(report, &filters, &audit_events),
+            ExportFormat::Csv => self.export_csv_with_audit(report, &filters, &audit_events),
+            ExportFormat::Json => self.export_json_with_audit(report, &filters, &audit_events),
+            ExportFormat::Pdf => self.export_pdf_with_audit(report, &filters, &audit_events),
         }
     }
 }

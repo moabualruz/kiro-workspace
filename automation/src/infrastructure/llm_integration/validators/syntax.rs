@@ -56,10 +56,10 @@ impl LanguageSyntaxValidator for RustSyntaxValidator {
         // Check for unclosed strings
         let single_quotes = code.matches('\'').count();
         let double_quotes = code.matches('"').count();
-        if single_quotes % 2 != 0 {
+        if !single_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed single quote".to_string()));
         }
-        if double_quotes % 2 != 0 {
+        if !double_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
 
@@ -115,13 +115,13 @@ impl LanguageSyntaxValidator for TypeScriptSyntaxValidator {
         let single_quotes = code.matches('\'').count();
         let double_quotes = code.matches('"').count();
         let backticks = code.matches('`').count();
-        if single_quotes % 2 != 0 {
+        if !single_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed single quote".to_string()));
         }
-        if double_quotes % 2 != 0 {
+        if !double_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
-        if backticks % 2 != 0 {
+        if !backticks.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed backtick".to_string()));
         }
 
@@ -176,10 +176,10 @@ impl LanguageSyntaxValidator for PythonSyntaxValidator {
         // Check for unclosed strings
         let single_quotes = code.matches('\'').count();
         let double_quotes = code.matches('"').count();
-        if single_quotes % 2 != 0 {
+        if !single_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed single quote".to_string()));
         }
-        if double_quotes % 2 != 0 {
+        if !double_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
 
@@ -234,10 +234,10 @@ impl LanguageSyntaxValidator for GoSyntaxValidator {
         // Check for unclosed strings
         let double_quotes = code.matches('"').count();
         let backticks = code.matches('`').count();
-        if double_quotes % 2 != 0 {
+        if !double_quotes.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed double quote".to_string()));
         }
-        if backticks % 2 != 0 {
+        if !backticks.is_multiple_of(2) {
             return Err(LLMError::InvalidOutput("Unclosed backtick".to_string()));
         }
 

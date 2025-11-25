@@ -178,17 +178,17 @@ impl LLMRefinementIntegration {
             })?;
 
         // Check confidence threshold
-        if result.confidence < self.config.confidence_threshold {
-            if self.config.rollback_on_validation_failure {
-                return Ok(GeneratedFile {
-                    path: file.path.clone(),
-                    content: file.content.clone(),
-                    source_template: file.source_template.clone(),
-                    source_boilerplate: file.source_boilerplate.clone(),
-                    generated_at: file.generated_at.clone(),
-                    was_modified: false,
-                });
-            }
+        if result.confidence < self.config.confidence_threshold
+            && self.config.rollback_on_validation_failure
+        {
+            return Ok(GeneratedFile {
+                path: file.path.clone(),
+                content: file.content.clone(),
+                source_template: file.source_template.clone(),
+                source_boilerplate: file.source_boilerplate.clone(),
+                generated_at: file.generated_at.clone(),
+                was_modified: false,
+            });
         }
 
         // Return refined file

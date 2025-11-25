@@ -21,7 +21,7 @@ impl MigrationExecutor {
         // Create project directory
         let project_path = workspace_path.join("projects").join(&options.project_name);
         std::fs::create_dir_all(&project_path)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to create project directory: {}", e)))?;
 
         // Create project metadata
         Self::create_project_metadata(&project_path, analysis, options)?;
@@ -76,7 +76,7 @@ impl MigrationExecutor {
             .join("specs")
             .join(&options.project_name);
         std::fs::create_dir_all(&specs_path)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to create specs directory: {}", e)))?;
 
         // Create project metadata file
         let metadata = serde_json::json!({
@@ -121,10 +121,10 @@ impl MigrationExecutor {
 
         let metadata_path = specs_path.join("metadata.json");
         let metadata_str = serde_json::to_string_pretty(&metadata)
-            .map_err(|e| MigrationError::SerializationError(e.to_string()))?;
+            .map_err(|e| MigrationError::SerializationError(format!("Failed to serialize metadata: {}", e)))?;
 
         std::fs::write(&metadata_path, metadata_str)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to write metadata file: {}", e)))?;
 
         Ok(())
     }
@@ -137,7 +137,7 @@ impl MigrationExecutor {
         // Create src directory
         let src_path = project_path.join("src");
         std::fs::create_dir_all(&src_path)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to create src directory: {}", e)))?;
 
         // Create subdirectories based on architecture
         match options.target_architecture.as_str() {
@@ -160,11 +160,11 @@ impl MigrationExecutor {
 
         // Create tests directory
         std::fs::create_dir_all(project_path.join("tests"))
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to create tests directory: {}", e)))?;
 
         // Create config directory
         std::fs::create_dir_all(project_path.join("config"))
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to create config directory: {}", e)))?;
 
         Ok(())
     }
@@ -234,7 +234,7 @@ This project was migrated from a legacy codebase. The following requirements wer
         );
 
         std::fs::write(specs_path.join("requirements.md"), requirements)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to write requirements.md: {}", e)))?;
 
         // Create design.md
         let design = format!(
@@ -318,7 +318,7 @@ The following APIs were extracted from the legacy codebase:
         );
 
         std::fs::write(specs_path.join("design.md"), design)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to write design.md: {}", e)))?;
 
         // Create tasks.md
         let tasks = format!(
@@ -396,7 +396,7 @@ This is the implementation plan for the migrated project {}.
         );
 
         std::fs::write(specs_path.join("tasks.md"), tasks)
-            .map_err(|e| MigrationError::ProjectCreationFailed(e.to_string()))?;
+            .map_err(|e| MigrationError::ProjectCreationFailed(format!("Failed to write tasks.md: {}", e)))?;
 
         Ok(())
     }

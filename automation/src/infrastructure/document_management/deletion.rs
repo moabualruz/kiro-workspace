@@ -123,12 +123,12 @@ impl DeletedDocument {
         self.original_metadata.validate()?;
 
         // For soft deletes, retention_days and expires_at must be set
-        if self.deletion_type == "soft" {
-            if self.retention_days.is_none() || self.expires_at.is_none() {
-                return Err(DocumentError::validation_error(
-                    "Soft delete must have retention_days and expires_at",
-                ));
-            }
+        if self.deletion_type == "soft"
+            && (self.retention_days.is_none() || self.expires_at.is_none())
+        {
+            return Err(DocumentError::validation_error(
+                "Soft delete must have retention_days and expires_at",
+            ));
         }
 
         Ok(())

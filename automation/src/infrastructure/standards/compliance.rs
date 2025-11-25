@@ -239,7 +239,7 @@ impl DefaultComplianceReporter {
     /// Export report as JSON
     fn export_json(&self, report: &ComplianceReport) -> ComplianceReporterResult<String> {
         serde_json::to_string_pretty(report)
-            .map_err(|e| ComplianceReporterError::ExportError(e.to_string()))
+            .map_err(|e| ComplianceReporterError::ExportError(format!("JSON serialization error: {}", e)))
     }
 
     /// Export report as CSV

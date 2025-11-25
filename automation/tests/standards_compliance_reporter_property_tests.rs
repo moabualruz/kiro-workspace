@@ -2,13 +2,12 @@
 use proptest::prelude::*;
 use std::collections::HashMap;
 use workspace_tools::standards::{
-    AuditEventType, AuditLogEntry, ComplianceExportFormat, EnforcementAction,
+    AuditLogEntry, ComplianceExportFormat, EnforcementAction,
     StandardViolation, ViolationSeverity,
 };
 use workspace_tools::standards::enforcement_types::CodeLocation;
 use workspace_tools::standards::compliance::ComplianceReporter;
 use workspace_tools::standards::compliance::DefaultComplianceReporter;
-use workspace_tools::standards::compliance::ProjectCompliance;
 use workspace_tools::standards::ComplianceReport;
 
 // Strategy for generating valid project IDs

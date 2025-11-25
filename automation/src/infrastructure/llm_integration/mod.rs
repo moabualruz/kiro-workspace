@@ -37,18 +37,15 @@ pub mod validators;
 pub use api::LLMIntegrationAPI;
 
 // Re-export client types
-pub use client::LLMClient;
+// pub use client::LLMClient; // Unused
 // pub use clients::Clients; // Not available
 
 // Re-export configuration types
-pub use config::LLMConfig;
 // pub use config_manager::ConfigManager; // Not available
 
 // Re-export error types
-pub use error::LLMError;
 
 // Re-export executor types
-pub use executor::LLMExecutor;
 
 // Re-export model types
 pub use models::LLMContext;
@@ -61,18 +58,5 @@ pub use models::LLMContext;
 /// use workspace_tools::llm_integration::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // API types
-        LLMIntegrationAPI,
-        // Client types
-        LLMClient,
-        // Configuration types
-        LLMConfig,
-        // Error types
-        LLMError,
-        // Executor types
-        LLMExecutor,
-        // Model types
-        LLMContext,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

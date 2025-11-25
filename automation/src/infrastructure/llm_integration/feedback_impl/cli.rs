@@ -76,8 +76,7 @@ impl ProgressFeedback for CLIProgressFeedback {
             } else {
                 let reason = result
                     .fallback_reason
-                    .as_ref()
-                    .map(|r| r.as_str())
+                    .as_deref()
                     .unwrap_or("Unknown reason");
                 format!("⚠️  Fallback to static generation: {}", reason)
             };

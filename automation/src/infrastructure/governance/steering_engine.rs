@@ -194,14 +194,11 @@ impl SteeringRuleEngine {
             }
 
             // Check deprecation consistency using pattern matching
-            match (rule.deprecated, &rule.deprecation_date) {
-                (true, None) => {
-                    errors.push(format!(
-                        "Deprecated rule '{}' must have deprecation_date",
-                        rule.title
-                    ));
-                }
-                _ => {}
+            if let (true, None) = (rule.deprecated, &rule.deprecation_date) {
+                errors.push(format!(
+                    "Deprecated rule '{}' must have deprecation_date",
+                    rule.title
+                ));
             }
         }
 

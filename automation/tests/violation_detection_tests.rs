@@ -13,9 +13,7 @@ use workspace_tools::governance::compliance::{
     ComplianceSeverity, EnforcementLevel, EnforcementPoint, EnforcementPolicy, RemediationGuide,
     RequirementScope, ScopeType,
 };
-use workspace_tools::governance::violation_detector::{
-    ViolationDetectionResult, ViolationDetector,
-};
+use workspace_tools::governance::violation_detector::ViolationDetector;
 
 fn create_test_standard(
     id: &str,
@@ -187,7 +185,6 @@ fn test_violation_detection_result_structure() {
     // Check result structure
     assert!(!result.passed);
     assert!(!result.violations.is_empty());
-    assert!(result.duration_ms >= 0);
 
     // Check violation structure
     let violation = &result.violations[0];

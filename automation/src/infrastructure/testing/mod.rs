@@ -19,8 +19,6 @@ pub mod snapshot;
 pub mod fs_snapshot;
 
 // Re-export snapshot types
-pub use snapshot_cache::SnapshotCache;
-pub use snapshot_size_reporter::SnapshotSizeReporter;
 
 #[cfg(any(test, feature = "testing"))]
 pub use fs_snapshot::FileSystemSnapshot;
@@ -33,11 +31,5 @@ pub use fs_snapshot::FileSystemSnapshot;
 /// use workspace_tools::testing::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Snapshot types
-        SnapshotCache, SnapshotSizeReporter,
-    };
-
-    #[cfg(any(test, feature = "testing"))]
-    pub use super::FileSystemSnapshot;
+    // Empty prelude - types are accessed directly from submodules
 }

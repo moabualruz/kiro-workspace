@@ -155,7 +155,7 @@ impl GlossaryExtractor {
     /// Get glossary as YAML
     pub fn to_yaml(&self) -> DomainDiscoveryResult<String> {
         let glossary_data = serde_yaml::to_string(&self.terms)
-            .map_err(|e| DomainDiscoveryError::ParseError(e.to_string()))?;
+            .map_err(|e| DomainDiscoveryError::ParseError(format!("YAML serialization error: {}", e)))?;
         Ok(glossary_data)
     }
 

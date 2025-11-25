@@ -181,7 +181,7 @@ impl StandardsAuditor for InMemoryAuditor {
             .iter()
             .filter(|e| {
                 range.contains(e.timestamp)
-                    && e.project_id.as_ref().map_or(false, |p| p == project_id)
+                    && e.project_id.as_ref().is_some_and(|p| p == project_id)
             })
             .cloned()
             .collect();
@@ -335,7 +335,7 @@ impl FileBasedAuditor {
             })?;
             let path = entry.path();
 
-            if path.extension().map_or(false, |ext| ext == "json") {
+            if path.extension().is_some_and(|ext| ext == "json") {
                 let content = fs::read_to_string(&path).map_err(|e| {
                     AuditorError::RetrievalError(format!("Failed to read log file: {}", e))
                 })?;
@@ -385,7 +385,7 @@ impl FileBasedAuditor {
             })?;
             let path = entry.path();
 
-            if path.extension().map_or(false, |ext| ext == "json") {
+            if path.extension().is_some_and(|ext| ext == "json") {
                 let metadata = fs::metadata(&path).map_err(|e| {
                     AuditorError::StorageError(format!("Failed to get file metadata: {}", e))
                 })?;
@@ -472,7 +472,7 @@ impl StandardsAuditor for FileBasedAuditor {
             .iter()
             .filter(|e| {
                 range.contains(e.timestamp)
-                    && e.project_id.as_ref().map_or(false, |p| p == project_id)
+                    && e.project_id.as_ref().is_some_and(|p| p == project_id)
             })
             .cloned()
             .collect();
@@ -549,12 +549,10 @@ impl StandardsAuditor for FileBasedAuditor {
         // Delete all log files
         if self.log_directory.exists() {
             if let Ok(entries) = fs::read_dir(&self.log_directory) {
-                for entry in entries {
-                    if let Ok(entry) = entry {
-                        let path = entry.path();
-                        if path.extension().map_or(false, |ext| ext == "json") {
-                            let _ = fs::remove_file(path);
-                        }
+                for entry in entries.flatten() {
+                    let path = entry.path();
+                    if path.extension().is_some_and(|ext| ext == "json") {
+                        let _ = fs::remove_file(path);
                     }
                 }
             }

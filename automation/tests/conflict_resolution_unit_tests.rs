@@ -1,5 +1,5 @@
 use workspace_tools::standards::{
-    ConflictResolver, ResolutionStrategy, RuleExample, Severity, StandardCategory,
+    ConflictResolver, ResolutionStrategy, Severity, StandardCategory,
     StandardConflict, StandardDefinition, StandardRuleDefinition,
 };
 

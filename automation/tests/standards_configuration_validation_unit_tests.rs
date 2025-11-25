@@ -2,11 +2,10 @@ use workspace_tools::standards::{
     StandardDefinition, StandardProfile, StandardReference, Severity,
 };
 use workspace_tools::standards::configuration::{
-    RuleExample, StandardCategory, StandardRuleDefinition,
+    StandardCategory, StandardRuleDefinition,
 };
 use workspace_tools::standards::pattern_validator::PatternValidator;
 use workspace_tools::standards::schema_validator::StandardSchemaValidator;
-use workspace_tools::standards::config_parser::ConfigurationParser;
 
 /// Test invalid schema detection - empty ID
 #[test]

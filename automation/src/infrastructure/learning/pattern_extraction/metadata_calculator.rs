@@ -69,7 +69,7 @@ impl MetadataCalculator for DefaultMetadataCalculator {
         let adjusted_confidence = frequency_confidence * consistency;
 
         // Ensure confidence is in valid range [0, 1]
-        Ok(adjusted_confidence.max(0.0).min(1.0))
+        Ok(adjusted_confidence.clamp(0.0, 1.0))
     }
 
     /// Calculate consistency of a pattern

@@ -193,19 +193,19 @@ pub use super::deprecated::modules::backward_compat::{
 };
 
 // Re-export commonly used types from completion module
-pub use completion::{CompletionGenerator, CompletionRequest, CompletionResponse, Shell};
+pub use completion::{CompletionGenerator, CompletionRequest, Shell};
 
 // Re-export error types
-pub use error::{CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput};
+pub use error::{CliErrorType, ErrorFormatter};
 
 // Re-export help types
-pub use help::{CommandDoc, HelpFormatter, HelpOutput, OptionHelp};
+pub use help::HelpFormatter;
 
 // Re-export integration types
 pub use integration::CliIntegration;
 
 // Re-export parser types
-pub use parser::{CliParser, Commands, OutputFormat};
+pub use parser::CliParser;
 
 // Re-export registry types
 pub use registry::{CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType};
@@ -214,16 +214,12 @@ pub use registry::{CommandMetadata, CommandRegistry, OptionMetadata, OptionValue
 pub use router::CommandRouter;
 
 // Re-export command types
-pub use compliance_commands::ComplianceCommands;
-pub use exception_commands::{AdminExceptionCommands, ExceptionCommands, ReportExceptionCommands};
-pub use standards_commands::StandardsCommands;
-pub use validation_commands::ValidationCommands;
 
 // Re-export prompt types
-pub use prompts::{
-    ApprovalCheckpoint, ApprovalDecision, EntityCreationInput, EntityCreationWizard,
-    ProjectCreationInput, ProjectCreationWizard,
-};
+
+// Note: The prelude module below re-exports all of the above types for convenience.
+// If you see unused import warnings, check if the type is actually used in the prelude
+// or if it should be removed from the re-exports.
 
 use anyhow::Result;
 
@@ -235,28 +231,7 @@ use anyhow::Result;
 /// use workspace_tools::cli::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Completion types
-        CompletionGenerator, CompletionRequest, CompletionResponse, Shell,
-        // Error types
-        CliError, CliErrorCode, CliErrorType, ErrorFormatter, ErrorOutput,
-        // Help types
-        CommandDoc, HelpFormatter, HelpOutput, OptionHelp,
-        // Integration types
-        CliIntegration,
-        // Parser types
-        CliParser, Commands, OutputFormat,
-        // Registry types
-        CommandMetadata, CommandRegistry, OptionMetadata, OptionValueType,
-        // Router types
-        CommandRouter,
-        // Command types
-        ComplianceCommands, AdminExceptionCommands, ExceptionCommands, ReportExceptionCommands,
-        StandardsCommands, ValidationCommands,
-        // Prompt types
-        ApprovalCheckpoint, ApprovalDecision, EntityCreationInput, EntityCreationWizard,
-        ProjectCreationInput, ProjectCreationWizard,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }
 
 /// Main CLI entry point

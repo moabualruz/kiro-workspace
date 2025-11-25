@@ -9,7 +9,6 @@ pub mod privacy;
 pub mod reporter;
 
 // Re-export error types
-pub use error::{TelemetryError, TelemetryResult};
 
 /// Prelude module for convenient imports
 ///
@@ -19,8 +18,5 @@ pub use error::{TelemetryError, TelemetryResult};
 /// use workspace_tools::telemetry::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Error types
-        TelemetryError, TelemetryResult,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

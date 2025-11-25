@@ -175,10 +175,8 @@ impl LLMHealthCheckManager {
             if let Ok(mut failures) = self.consecutive_failures.lock() {
                 *failures = 0;
             }
-        } else {
-            if let Ok(mut failures) = self.consecutive_failures.lock() {
-                *failures += 1;
-            }
+        } else if let Ok(mut failures) = self.consecutive_failures.lock() {
+            *failures += 1;
         }
 
         // Store the result

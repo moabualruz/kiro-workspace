@@ -374,7 +374,7 @@ impl ViolationDetector {
                     &pattern.id,
                     &pattern.name,
                     ViolationSeverity::Warning,
-                    &format!(
+                    format!(
                         "Project structure does not match pattern: {}",
                         pattern.description
                     ),

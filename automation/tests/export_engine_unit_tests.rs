@@ -19,7 +19,7 @@ async fn test_export_csv_empty_report() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     assert!(result.is_ok());
@@ -53,7 +53,7 @@ async fn test_export_csv_with_projects() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     assert!(result.is_ok());
@@ -84,7 +84,7 @@ async fn test_export_csv_escaping() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     assert!(result.is_ok());
@@ -104,7 +104,7 @@ async fn test_export_json_empty_report() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     assert!(result.is_ok());
@@ -142,7 +142,7 @@ async fn test_export_json_with_projects() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     assert!(result.is_ok());
@@ -164,7 +164,7 @@ async fn test_export_json_metadata() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     assert!(result.is_ok());
@@ -192,7 +192,7 @@ async fn test_export_pdf_empty_report() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::PDF, filters)
+        .export_report(&report, ExportFormat::Pdf, filters)
         .await;
 
     assert!(result.is_ok());
@@ -227,7 +227,7 @@ async fn test_export_pdf_with_projects() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::PDF, filters)
+        .export_report(&report, ExportFormat::Pdf, filters)
         .await;
 
     assert!(result.is_ok());
@@ -244,7 +244,7 @@ async fn test_export_pdf_structure() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::PDF, filters)
+        .export_report(&report, ExportFormat::Pdf, filters)
         .await;
 
     assert!(result.is_ok());
@@ -291,7 +291,7 @@ async fn test_export_filtering_by_project_csv() {
     };
 
     let result = engine
-        .export_report(&report, ExportFormat::CSV, filters)
+        .export_report(&report, ExportFormat::Csv, filters)
         .await;
 
     assert!(result.is_ok());
@@ -333,7 +333,7 @@ async fn test_export_filtering_by_project_json() {
     };
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     assert!(result.is_ok());
@@ -370,7 +370,7 @@ async fn test_export_with_audit_trail_csv() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report_with_audit(&report, ExportFormat::CSV, filters, audit_events)
+        .export_report_with_audit(&report, ExportFormat::Csv, filters, audit_events)
         .await;
 
     assert!(result.is_ok());
@@ -400,7 +400,7 @@ async fn test_export_with_audit_trail_json() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report_with_audit(&report, ExportFormat::JSON, filters, audit_events)
+        .export_report_with_audit(&report, ExportFormat::Json, filters, audit_events)
         .await;
 
     assert!(result.is_ok());
@@ -431,7 +431,7 @@ async fn test_export_with_audit_trail_pdf() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report_with_audit(&report, ExportFormat::PDF, filters, audit_events)
+        .export_report_with_audit(&report, ExportFormat::Pdf, filters, audit_events)
         .await;
 
     assert!(result.is_ok());
@@ -472,7 +472,7 @@ async fn test_export_json_parsing() {
     let filters = ExportFilters::default();
 
     let result = engine
-        .export_report(&report, ExportFormat::JSON, filters)
+        .export_report(&report, ExportFormat::Json, filters)
         .await;
 
     assert!(result.is_ok());

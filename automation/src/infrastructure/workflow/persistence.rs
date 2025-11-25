@@ -148,7 +148,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let mut states = self
             .states
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         states.insert(state.workflow_id.clone(), state.clone());
         Ok(())
     }
@@ -157,7 +157,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let states = self
             .states
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         states
             .get(workflow_id)
             .cloned()
@@ -168,7 +168,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let mut states = self
             .states
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         states.remove(workflow_id);
         Ok(())
     }
@@ -177,7 +177,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let states = self
             .states
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         Ok(states.keys().cloned().collect())
     }
 
@@ -185,7 +185,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let mut events = self
             .events
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         events
             .entry(event.workflow_id.clone())
             .or_default()
@@ -197,7 +197,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let events = self
             .events
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         Ok(events.get(workflow_id).cloned().unwrap_or_default())
     }
 
@@ -205,7 +205,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let mut snapshots = self
             .snapshots
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         snapshots.insert(snapshot.snapshot_id.clone(), snapshot.clone());
         Ok(())
     }
@@ -214,7 +214,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let snapshots = self
             .snapshots
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         snapshots.get(snapshot_id).cloned().ok_or_else(|| {
             WorkflowError::PersistenceError(format!("Snapshot not found: {}", snapshot_id))
         })
@@ -224,7 +224,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let snapshots = self
             .snapshots
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
         let mut result: Vec<_> = snapshots
             .values()
             .filter(|s| s.workflow_id == *workflow_id)
@@ -238,7 +238,7 @@ impl WorkflowPersistence for InMemoryPersistence {
         let mut snapshots = self
             .snapshots
             .lock()
-            .map_err(|e| WorkflowError::PersistenceError(e.to_string()))?;
+            .map_err(|e| WorkflowError::PersistenceError(format!("Lock error: {}", e)))?;
 
         let mut workflow_snapshots: Vec<_> = snapshots
             .iter()

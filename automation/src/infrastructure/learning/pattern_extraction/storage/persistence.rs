@@ -109,7 +109,7 @@ impl PatternPersistenceManager {
 
     /// Update pattern confidence
     pub fn update_confidence(&mut self, pattern_id: &str, new_confidence: f64) -> Result<()> {
-        if new_confidence < 0.0 || new_confidence > 1.0 {
+        if !(0.0..=1.0).contains(&new_confidence) {
             return Err(anyhow::anyhow!(
                 "Confidence must be between 0 and 1, got {}",
                 new_confidence

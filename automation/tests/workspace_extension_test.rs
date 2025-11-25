@@ -7,7 +7,7 @@
 
 mod common;
 
-use common::{CommandOutput, E2ETestWorkspace};
+use common::E2ETestWorkspace;
 
 // ============================================================================
 // COMMAND EXECUTION TESTS
@@ -51,7 +51,8 @@ fn test_run_command_captures_exit_code() {
     let output = workspace.run_command(&["--version"]);
 
     // Exit code should be captured (0 for success, non-zero for failure)
-    assert!(output.exit_code == 0 || output.exit_code != 0);
+    // Just verify the exit code is a valid i32 value
+    let _exit_code: i32 = output.exit_code;
 }
 
 #[test]
@@ -114,8 +115,9 @@ fn test_output_capture_handles_empty_output() {
     let output = workspace.run_command(&["--version"]);
 
     // Empty output should be captured as empty string, not cause errors
-    assert!(output.stdout.len() >= 0);
-    assert!(output.stderr.len() >= 0);
+    // Verify output is captured (length is always >= 0 for strings)
+    let _stdout_len = output.stdout.len();
+    let _stderr_len = output.stderr.len();
 }
 
 #[test]

@@ -188,8 +188,7 @@ impl OperationQueue {
         self.queue
             .iter()
             .position(|op| op.status == OperationStatus::Pending)
-            .map(|pos| self.queue.remove(pos))
-            .flatten()
+            .and_then(|pos| self.queue.remove(pos))
     }
 
     /// Get operation by ID
@@ -291,8 +290,7 @@ impl OperationQueue {
         self.queue
             .iter()
             .position(|op| op.id == id)
-            .map(|pos| self.queue.remove(pos))
-            .flatten()
+            .and_then(|pos| self.queue.remove(pos))
     }
 
     /// Get operations by type

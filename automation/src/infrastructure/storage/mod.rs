@@ -17,7 +17,6 @@ pub use error::{StorageError, StorageResult};
 pub use filesystem::FileSystem;
 
 // Re-export audit types
-pub use audit_log::AuditLog;
 
 /// Prelude module for convenient imports
 ///
@@ -27,12 +26,5 @@ pub use audit_log::AuditLog;
 /// use workspace_tools::storage::prelude::*;
 /// ```
 pub mod prelude {
-    pub use super::{
-        // Error types
-        StorageError, StorageResult,
-        // Filesystem types
-        FileSystem,
-        // Audit types
-        AuditLog,
-    };
+    // Empty prelude - types are accessed directly from submodules
 }

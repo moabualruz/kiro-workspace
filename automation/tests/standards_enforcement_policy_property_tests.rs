@@ -3,7 +3,7 @@ use proptest::strategy::ValueTree;
 use workspace_tools::standards::decision::{DefaultEnforcementDecisionMaker, EnforcementDecisionMaker};
 use workspace_tools::standards::enforcer::{DefaultStandardsEnforcer, StandardsEnforcer};
 use workspace_tools::standards::enforcement_config::{EnforcementConfig, EnforcementPolicy};
-use workspace_tools::standards::formatter::{DefaultViolationFormatter, ViolationFormatter};
+use workspace_tools::standards::formatter::ViolationFormatter;
 use workspace_tools::standards::enforcement_types::{
     CodeLocation, StandardViolation, ValidationResult, ViolationSeverity,
 };

@@ -8,7 +8,7 @@
 
 use chrono::{Duration, Utc};
 use workspace_tools::standards::audit::{
-    AuditFilters, AuditLogger, AuditStatistics, EnforcementAuditEvent,
+    AuditFilters, AuditLogger, EnforcementAuditEvent,
     InMemoryAuditLogger, ValidationAuditEvent,
 };
 use workspace_tools::standards::enforcement_types::{CodeLocation, StandardViolation, ViolationSeverity};
