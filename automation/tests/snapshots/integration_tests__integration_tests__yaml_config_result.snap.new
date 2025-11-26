@@ -1,0 +1,6 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 478
+expression: "\"YAML configuration test passed\""
+---
+YAML configuration test passed

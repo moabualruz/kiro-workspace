@@ -14,6 +14,7 @@ use workspace_tools::testing::normalization::Normalizer;
 /// Provides an isolated temporary workspace for testing CLI commands
 /// and file generation workflows.
 pub struct E2ETestWorkspace {
+    #[allow(dead_code)]
     pub temp_dir: TempDir,
     pub root: PathBuf,
 }

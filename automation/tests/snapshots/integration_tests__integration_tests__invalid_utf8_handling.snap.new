@@ -1,0 +1,6 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 657
+expression: "\"Invalid UTF-8 handled with lossy conversion\""
+---
+Invalid UTF-8 handled with lossy conversion

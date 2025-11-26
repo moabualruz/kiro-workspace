@@ -335,7 +335,7 @@ fn test_parse_test_output_empty() {
 
 #[test]
 fn test_default_test_executor_creation() {
-    let _executor = DefaultTestExecutor::default();
+    let _executor = DefaultTestExecutor;
     let _executor2 = DefaultTestExecutor::new();
     // Just verify they can be created without panicking
 }

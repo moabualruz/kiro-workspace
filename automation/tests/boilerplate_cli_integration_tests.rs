@@ -63,19 +63,19 @@ mod tests {
         let mut metadata_found = false;
         let mut boilerplate_count = 0;
 
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        for entry in fs::read_dir(&boilerplates_dir)
+            .expect("Failed to read boilerplates directory")
+            .flatten()
         {
-            if let Ok(entry) = entry {
-                let path = entry.path();
-                if path.is_dir() {
-                    boilerplate_count += 1;
-                    let yaml_path = path.join("metadata.yaml");
-                    let json_path = path.join("metadata.json");
+            let path = entry.path();
+            if path.is_dir() {
+                boilerplate_count += 1;
+                let yaml_path = path.join("metadata.yaml");
+                let json_path = path.join("metadata.json");
 
-                    if yaml_path.exists() || json_path.exists() {
-                        metadata_found = true;
-                        break;
-                    }
+                if yaml_path.exists() || json_path.exists() {
+                    metadata_found = true;
+                    break;
                 }
             }
         }
@@ -160,27 +160,27 @@ mod tests {
         }
 
         // Check that boilerplate directories contain expected feature configurations
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        for entry in fs::read_dir(&boilerplates_dir)
+            .expect("Failed to read boilerplates directory")
+            .flatten()
         {
-            if let Ok(entry) = entry {
-                let path = entry.path();
-                if path.is_dir() {
-                    // Check for config directory
-                    let config_dir = path.join("config");
-                    if config_dir.exists() {
-                        // Verify that config files exist
-                        let config_files: Vec<_> = fs::read_dir(&config_dir)
-                            .expect("Failed to read config directory")
-                            .filter_map(|e| e.ok())
-                            .filter(|e| e.path().is_file())
-                            .collect();
+            let path = entry.path();
+            if path.is_dir() {
+                // Check for config directory
+                let config_dir = path.join("config");
+                if config_dir.exists() {
+                    // Verify that config files exist
+                    let config_files: Vec<_> = fs::read_dir(&config_dir)
+                        .expect("Failed to read config directory")
+                        .filter_map(|e| e.ok())
+                        .filter(|e| e.path().is_file())
+                        .collect();
 
-                        // Should have at least one config file
-                        assert!(
-                            !config_files.is_empty(),
-                            "Expected to find config files in boilerplate"
-                        );
-                    }
+                    // Should have at least one config file
+                    assert!(
+                        !config_files.is_empty(),
+                        "Expected to find config files in boilerplate"
+                    );
                 }
             }
         }
@@ -197,24 +197,24 @@ mod tests {
         }
 
         // Verify that we can read boilerplate information
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        for entry in fs::read_dir(&boilerplates_dir)
+            .expect("Failed to read boilerplates directory")
+            .flatten()
         {
-            if let Ok(entry) = entry {
-                let path = entry.path();
-                if path.is_dir() {
-                    // Check for metadata
-                    let yaml_path = path.join("metadata.yaml");
-                    let json_path = path.join("metadata.json");
+            let path = entry.path();
+            if path.is_dir() {
+                // Check for metadata
+                let yaml_path = path.join("metadata.yaml");
+                let json_path = path.join("metadata.json");
 
-                    if yaml_path.exists() {
-                        let content =
-                            fs::read_to_string(&yaml_path).expect("Failed to read metadata.yaml");
-                        assert!(!content.is_empty(), "Metadata file should not be empty");
-                    } else if json_path.exists() {
-                        let content =
-                            fs::read_to_string(&json_path).expect("Failed to read metadata.json");
-                        assert!(!content.is_empty(), "Metadata file should not be empty");
-                    }
+                if yaml_path.exists() {
+                    let content =
+                        fs::read_to_string(&yaml_path).expect("Failed to read metadata.yaml");
+                    assert!(!content.is_empty(), "Metadata file should not be empty");
+                } else if json_path.exists() {
+                    let content =
+                        fs::read_to_string(&json_path).expect("Failed to read metadata.json");
+                    assert!(!content.is_empty(), "Metadata file should not be empty");
                 }
             }
         }
@@ -233,23 +233,23 @@ mod tests {
         // Verify that we can identify boilerplates by technology
         let mut tech_stacks = std::collections::HashSet::new();
 
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        for entry in fs::read_dir(&boilerplates_dir)
+            .expect("Failed to read boilerplates directory")
+            .flatten()
         {
-            if let Ok(entry) = entry {
-                let path = entry.path();
-                if path.is_dir() {
-                    // Extract technology from directory name
-                    if let Some(dir_name) = path.file_name() {
-                        if let Some(name_str) = dir_name.to_str() {
-                            // Boilerplate names typically contain technology info
-                            // e.g., "enterprise-spring-boot", "enterprise-nestjs"
-                            if name_str.contains("spring") {
-                                tech_stacks.insert("spring-boot");
-                            } else if name_str.contains("nestjs") {
-                                tech_stacks.insert("nestjs");
-                            } else if name_str.contains("fastapi") {
-                                tech_stacks.insert("fastapi");
-                            }
+            let path = entry.path();
+            if path.is_dir() {
+                // Extract technology from directory name
+                if let Some(dir_name) = path.file_name() {
+                    if let Some(name_str) = dir_name.to_str() {
+                        // Boilerplate names typically contain technology info
+                        // e.g., "enterprise-spring-boot", "enterprise-nestjs"
+                        if name_str.contains("spring") {
+                            tech_stacks.insert("spring-boot");
+                        } else if name_str.contains("nestjs") {
+                            tech_stacks.insert("nestjs");
+                        } else if name_str.contains("fastapi") {
+                            tech_stacks.insert("fastapi");
                         }
                     }
                 }
@@ -273,38 +273,38 @@ mod tests {
 
         // Verify that all boilerplates have consistent structure
         let mut boilerplate_count = 0;
-        for entry in fs::read_dir(&boilerplates_dir).expect("Failed to read boilerplates directory")
+        for entry in fs::read_dir(&boilerplates_dir)
+            .expect("Failed to read boilerplates directory")
+            .flatten()
         {
-            if let Ok(entry) = entry {
-                let path = entry.path();
-                if path.is_dir() {
-                    boilerplate_count += 1;
-                    // Check for expected directories or files
-                    let has_src = path.join("src").exists();
-                    let has_template = path.join("template").exists();
-                    let has_config = path.join("config").exists();
-                    let has_docs = path.join("docs").exists();
-                    let has_readme = path.join("README.md").exists();
-                    let has_package_json = path.join("package.json").exists();
-                    let has_pom_xml = path.join("pom.xml").exists();
-                    let has_cargo_toml = path.join("Cargo.toml").exists();
+            let path = entry.path();
+            if path.is_dir() {
+                boilerplate_count += 1;
+                // Check for expected directories or files
+                let has_src = path.join("src").exists();
+                let has_template = path.join("template").exists();
+                let has_config = path.join("config").exists();
+                let has_docs = path.join("docs").exists();
+                let has_readme = path.join("README.md").exists();
+                let has_package_json = path.join("package.json").exists();
+                let has_pom_xml = path.join("pom.xml").exists();
+                let has_cargo_toml = path.join("Cargo.toml").exists();
 
-                    // At least one of these should exist
-                    let has_content = has_src
-                        || has_template
-                        || has_config
-                        || has_docs
-                        || has_readme
-                        || has_package_json
-                        || has_pom_xml
-                        || has_cargo_toml;
+                // At least one of these should exist
+                let has_content = has_src
+                    || has_template
+                    || has_config
+                    || has_docs
+                    || has_readme
+                    || has_package_json
+                    || has_pom_xml
+                    || has_cargo_toml;
 
-                    assert!(
-                        has_content,
-                        "Boilerplate {} should have some content structure",
-                        path.display()
-                    );
-                }
+                assert!(
+                    has_content,
+                    "Boilerplate {} should have some content structure",
+                    path.display()
+                );
             }
         }
 
@@ -343,6 +343,6 @@ mod tests {
 
         // The actual command registration is tested through the CLI parser
         // This is a placeholder test that verifies the test infrastructure works
-        assert!(true, "Boilerplate CLI commands should be registered");
+        // Commands are registered in the CLI module
     }
 }

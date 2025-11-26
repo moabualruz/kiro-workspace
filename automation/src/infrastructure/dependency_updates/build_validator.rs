@@ -235,7 +235,7 @@ Finished `release` profile [optimized] target(s) in 0.50s
 
     #[test]
     fn test_default_build_validator_creation() {
-        let _validator = DefaultBuildValidator::default();
+        let _validator = DefaultBuildValidator;
         let _validator2 = DefaultBuildValidator::new();
         // Just verify they can be created
     }

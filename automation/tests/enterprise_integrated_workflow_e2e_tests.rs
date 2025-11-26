@@ -17,6 +17,7 @@ mod enterprise_integrated_workflow_e2e_tests {
     /// Mock document
     #[derive(Clone, Debug)]
     struct Document {
+        #[allow(dead_code)]
         id: String,
         name: String,
         doc_type: String,
@@ -35,6 +36,7 @@ mod enterprise_integrated_workflow_e2e_tests {
     /// Mock generated project with documents
     #[derive(Clone, Debug)]
     struct IntegratedProject {
+        #[allow(dead_code)]
         id: String,
         name: String,
         boilerplate_id: String,
@@ -151,7 +153,7 @@ mod enterprise_integrated_workflow_e2e_tests {
     #[test]
     fn test_collect_documents_for_project() {
         // Create documents
-        let docs = vec![
+        let docs = [
             create_document("requirements.md", "REQUIREMENT", "# Requirements"),
             create_document("architecture.md", "DIAGRAM", "# Architecture"),
             create_document("api-spec.yaml", "SPECIFICATION", "openapi: 3.0.0"),
@@ -617,7 +619,7 @@ mod enterprise_integrated_workflow_e2e_tests {
         ];
 
         // Create multiple boilerplates
-        let boilerplates = vec![
+        let boilerplates = [
             create_boilerplate("spring-boot", "Spring Boot Enterprise"),
             create_boilerplate("nestjs", "NestJS Enterprise"),
             create_boilerplate("fastapi", "FastAPI Enterprise"),

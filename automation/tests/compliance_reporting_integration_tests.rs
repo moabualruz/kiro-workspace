@@ -324,7 +324,7 @@ fn test_compliance_metrics_calculation() {
     let total = 100;
     let compliance = ((total - violations) as f32 / total as f32) * 100.0;
     println!("Compliance percentage: {:.2}%", compliance);
-    assert!(compliance >= 0.0 && compliance <= 100.0);
+    assert!((0.0..=100.0).contains(&compliance));
 
     // Test violation count aggregation
     println!("Testing violation count aggregation");

@@ -14,7 +14,7 @@ fn test_cargo_test_all_succeeds() {
     // Currently, this test is blocked by import errors in test files that need to be fixed first
 
     let output = Command::new("cargo")
-        .args(&["test", "--all", "--", "--test-threads=1"])
+        .args(["test", "--all", "--", "--test-threads=1"])
         .output()
         .expect("Failed to execute cargo test");
 
@@ -32,7 +32,7 @@ fn test_cargo_test_all_succeeds() {
 fn test_no_test_compilation_errors() {
     // This test verifies that all test files compile without errors
     let output = Command::new("cargo")
-        .args(&["test", "--all", "--no-run"])
+        .args(["test", "--all", "--no-run"])
         .output()
         .expect("Failed to execute cargo test --no-run");
 
@@ -48,7 +48,7 @@ fn test_no_test_compilation_errors() {
 fn test_all_tests_pass() {
     // This test verifies that all tests pass (not just compile)
     let output = Command::new("cargo")
-        .args(&["test", "--all", "--", "--nocapture"])
+        .args(["test", "--all", "--", "--nocapture"])
         .output()
         .expect("Failed to execute cargo test");
 

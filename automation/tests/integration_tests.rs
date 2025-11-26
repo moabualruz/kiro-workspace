@@ -11,6 +11,12 @@ pub struct TestWorkspace {
     pub root: PathBuf,
 }
 
+impl Default for TestWorkspace {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl TestWorkspace {
     /// Create a new test workspace with standard structure
     pub fn new() -> Self {
@@ -291,7 +297,7 @@ mod integration_tests {
 
         // Should have entries for files in allowlisted directories
         // (excluding ignored extensions and blocklisted directories)
-        assert!(lines.len() > 0, "Dataset should contain entries");
+        assert!(!lines.is_empty(), "Dataset should contain entries");
 
         // Verify each line is valid JSON
         for line in &lines {
@@ -345,7 +351,7 @@ mod integration_tests {
         // Verify unknown directories are reported
         let unknown_folders = report["unknown_folders"].as_array().unwrap();
         assert!(
-            unknown_folders.len() > 0,
+            !unknown_folders.is_empty(),
             "Should report unknown directories"
         );
 
@@ -646,7 +652,7 @@ mod integration_tests {
         let dataset = workspace.read_file("training-data.jsonl");
 
         // The invalid UTF-8 should be replaced with replacement characters
-        assert!(dataset.len() > 0, "Dataset should contain entries");
+        assert!(!dataset.is_empty(), "Dataset should contain entries");
 
         assert_snapshot!(
             "invalid_utf8_handling",
@@ -713,7 +719,7 @@ mod integration_tests {
 
         // Verify shared dataset contains appropriate file types
         let shared_lines: Vec<&str> = shared_content.lines().collect();
-        assert!(shared_lines.len() > 0, "Shared dataset should have entries");
+        assert!(!shared_lines.is_empty(), "Shared dataset should have entries");
 
         for line in &shared_lines {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();
@@ -740,7 +746,7 @@ mod integration_tests {
         // Verify planner dataset contains appropriate file types
         let planner_lines: Vec<&str> = planner_content.lines().collect();
         assert!(
-            planner_lines.len() > 0,
+            !planner_lines.is_empty(),
             "Planner dataset should have entries"
         );
 
@@ -761,7 +767,7 @@ mod integration_tests {
 
         // Verify coder dataset contains appropriate file types
         let coder_lines: Vec<&str> = coder_content.lines().collect();
-        assert!(coder_lines.len() > 0, "Coder dataset should have entries");
+        assert!(!coder_lines.is_empty(), "Coder dataset should have entries");
 
         for line in &coder_lines {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();
@@ -833,7 +839,7 @@ mod integration_tests {
 
         // Shared should have content
         let shared = workspace.read_file("shared.jsonl");
-        assert!(shared.len() > 0, "Shared dataset should have content");
+        assert!(!shared.is_empty(), "Shared dataset should have content");
 
         // Planner and coder should be empty files
         let planner = workspace.read_file("planner.jsonl");
@@ -882,7 +888,7 @@ mod integration_tests {
         let report: serde_json::Value = serde_json::from_str(&report_content).unwrap();
         let unknown_folders = report["unknown_folders"].as_array().unwrap();
         assert!(
-            unknown_folders.len() > 0,
+            !unknown_folders.is_empty(),
             "Unknown directories should be in report"
         );
 

@@ -95,7 +95,7 @@ fn test_no_binaries_in_src_root() {
     let src_dir = PathBuf::from("src");
 
     // List of files that should NOT be in src/ root
-    let disallowed_binaries = vec!["cli.rs", "main_cli.rs", "automation.rs", "tool.rs"];
+    let disallowed_binaries = ["cli.rs", "main_cli.rs", "automation.rs", "tool.rs"];
 
     if let Ok(entries) = fs::read_dir(&src_dir) {
         for entry in entries.flatten() {

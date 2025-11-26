@@ -5,5 +5,5 @@
 #[test]
 fn placeholder_test() {
     // Placeholder test to keep the file valid
-    assert!(true);
+    // This test file needs updating after module reorganization
 }

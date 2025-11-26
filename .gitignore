@@ -16,6 +16,14 @@ Thumbs.db
 # Logs
 *.log
 logs/
+*-output*.txt
+*-scan.txt
+test*.txt
+check*.txt
+**/*-output*.txt
+**/*-scan.txt
+**/test*.txt
+**/check*.txt
 
 #build artifacts
 target

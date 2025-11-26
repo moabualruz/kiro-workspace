@@ -343,7 +343,7 @@ async fn property_historical_data_persistence_date_range_query() {
 
     // Property: Only snapshots within the date range should be included
     assert!(
-        trends.data_points.len() > 0,
+        !trends.data_points.is_empty(),
         "Should have data points in the range"
     );
 
@@ -430,7 +430,7 @@ async fn property_trend_analysis_completeness_includes_all_metrics() {
         .map(|dp| dp.compliance_percentage)
         .collect();
     assert!(
-        compliance_values.len() > 0,
+        !compliance_values.is_empty(),
         "Trends must include compliance percentages"
     );
 

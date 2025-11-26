@@ -322,7 +322,29 @@ impl ErrorFormatter {
     ) -> ErrorOutput {
         let message = format!("Invalid argument '{}': {}", arg, reason);
 
-        let suggestion = if let Some(cmd) = command {
+        // Try to find similar options/commands for the invalid argument
+        let suggestion = if arg.starts_with("--") {
+            // This looks like an option, try to find similar options
+            self.find_similar_options(arg, command)
+                .map(|opts| {
+                    if opts.len() == 1 {
+                        format!("Did you mean '{}'?", opts[0])
+                    } else {
+                        format!("Similar options: {}", opts.join(", "))
+                    }
+                })
+                .unwrap_or_else(|| {
+                    if let Some(cmd) = command {
+                        format!(
+                            "Check the command syntax. Use 'wst {} --help' for correct usage.",
+                            cmd
+                        )
+                    } else {
+                        "Check the command syntax. Use 'wst --help' for more information."
+                            .to_string()
+                    }
+                })
+        } else if let Some(cmd) = command {
             format!(
                 "Check the command syntax. Use 'wst {} --help' for correct usage.",
                 cmd
@@ -469,6 +491,42 @@ impl ErrorFormatter {
             help_reference,
             missing_options: None,
         }
+    }
+
+    /// Find similar options for a given command
+    ///
+    /// Implements REQ-F6-1-3.2: Implement fuzzy matching for option suggestions
+    fn find_similar_options(&self, input: &str, command: Option<&str>) -> Option<Vec<String>> {
+        if let Some(cmd) = command {
+            if let Some(metadata) = self.registry.as_ref().get(cmd) {
+                let mut similar: Vec<_> = metadata
+                    .options
+                    .iter()
+                    .filter_map(|opt| {
+                        let option_name = format!("--{}", opt.long);
+                        let distance = levenshtein_distance(&option_name, input);
+                        // Consider it similar if distance is <= 2 or if it starts with the input
+                        if distance <= 2 || option_name.starts_with(input) {
+                            Some((option_name, distance))
+                        } else {
+                            None
+                        }
+                    })
+                    .collect();
+
+                if similar.is_empty() {
+                    return None;
+                }
+
+                // Sort by distance (ascending) and take top 3
+                similar.sort_by_key(|a| a.1);
+                let result: Vec<String> =
+                    similar.into_iter().take(3).map(|(name, _)| name).collect();
+
+                return Some(result);
+            }
+        }
+        None
     }
 
     /// Find similar commands using simple fuzzy matching

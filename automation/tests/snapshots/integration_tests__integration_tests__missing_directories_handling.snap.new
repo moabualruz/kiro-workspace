@@ -1,0 +1,6 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 622
+expression: "\"Missing directories handled gracefully\""
+---
+Missing directories handled gracefully

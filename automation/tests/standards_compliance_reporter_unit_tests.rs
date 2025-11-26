@@ -17,7 +17,7 @@ fn create_test_audit_log(
     for i in 0..violation_count {
         let location = CodeLocation::new(
             format!("file{}.rs", i),
-            i as usize,
+            i,
             0,
             "test code".to_string(),
         );

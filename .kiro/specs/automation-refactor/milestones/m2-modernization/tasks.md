@@ -6,15 +6,15 @@ Milestone 2 modernizes the codebase to follow idiomatic Rust patterns. This mile
 
 - **F5**: Rust Edition Update (COMPLETED - already on 2021 edition)
 - **F6**: Dependency Updates (COMPLETED - all components implemented and tested)
-- **F7**: Modern Rust Patterns (IN PROGRESS - Compilation errors blocking, ~163 Clippy warnings to address)
+- **F7**: Modern Rust Patterns (IN PROGRESS - Compilation succeeds, ~162 Clippy warnings to address)
 
-Tasks focus on fixing compilation errors, then systematically applying idiomatic Rust patterns to achieve the 50% reduction in Clippy warnings (target: ≤81 warnings from baseline of 163).
+Tasks focus on systematically applying idiomatic Rust patterns to achieve the 50% reduction in Clippy warnings (target: ≤81 warnings from baseline of 163).
 
 ## Exit Criteria
 
 - [ ] `cargo clippy -- -D warnings` returns exit code 0
 - [ ] `cargo fmt --check` returns exit code 0
-- [ ] `cargo test --all` returns exit code 0
+- [ ] `cargo test --all` returns exit code 0 (currently 1 test failure to fix)
 - [ ] All property-based tests pass (100+ iterations each)
 - [ ] Clippy warnings reduced by minimum 50% from baseline (target: ≤81 warnings)
 - [ ] Summary of modernization decisions provided
@@ -27,14 +27,17 @@ Tasks focus on fixing compilation errors, then systematically applying idiomatic
 - ✅ F5: Rust Edition Update - Project already on 2021 edition
 - ✅ F6: Dependency Updates - All components implemented and tested
 - ✅ F7: Modern Patterns (Research & Documentation) - 20+ patterns identified and documented
+- ✅ Compilation - Code compiles successfully with no errors
+- ✅ High-Priority Patterns Applied - Error handling, ownership, iterators, collections, strings, pattern matching
 
 **In Progress**:
 
-- 🔄 F7: Implementation Phase - Fix compilation errors, then apply patterns systematically
+- 🔄 F7: Implementation Phase - Apply remaining patterns to reduce warnings from 129 to ≤81
+- 🔄 Test Failures - Fix 1 failing test in shell completion tests
 
 ## Tasks
 
-- [x] 1. Fix Compilation Errors (BLOCKING)
+- [x] 1. Fix Compilation Errors (COMPLETED)
   - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 1.1 Fix char_indices_as_byte_indices error in validator.rs
@@ -44,50 +47,63 @@ Tasks focus on fixing compilation errors, then systematically applying idiomatic
     - Verify: `cargo check` succeeds
     - _Requirements: M2-1, M2-3_
 
-  - [ ] 1.2 Fix invalid_regex error in validator_factory.rs
+  - [x] 1.2 Fix invalid_regex error in validator_factory.rs
+
     - File: `src/infrastructure/standards/validator_factory.rs:324`
     - Issue: Regex uses unsupported look-ahead assertion `(?!...)`
     - Fix: Rewrite regex without look-ahead or use alternative validation logic
     - Verify: `cargo check` succeeds
     - _Requirements: M2-1, M2-3_
 
-  - [ ] 1.3 Verify compilation succeeds
+  - [x] 1.3 Verify compilation succeeds
+
     - Run `cargo check --all-targets`
     - Ensure no compilation errors remain
     - Document any warnings found
     - _Requirements: M2-1_
 
-- [ ] 2. Apply High-Priority Patterns (Error Handling & Ownership)
+- [x] 2. Fix Test Failure and Apply High-Priority Patterns
   - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
-  - [ ] 2.1 Apply error handling patterns (M2-1)
+  - [x] 2.1 Fix failing test in cli_e2e_error_handling_tests
+    - File: `tests/cli_e2e_error_handling_tests.rs:166`
+    - Test: `test_error_messages_include_suggestions`
+    - Issue: Assertion failure - suggestion should help user correct the error
+    - Fix: Review test expectations and error message generation logic
+    - Verify: `cargo test --all` passes with 100% success rate
+    - _Requirements: M2-1_
+
+  - [x] 2.2 Apply error handling patterns (M2-1)
+
     - Replace `unwrap()` and `expect()` with `?` operator where appropriate
     - Use `.context()` for error propagation in application code
     - Verify error types use `thiserror` derive macro
     - Estimated warnings addressed: ~8
     - _Requirements: M2-1_
 
-  - [ ] 2.2 Apply ownership and cloning patterns (M2-1)
+  - [x] 2.3 Apply ownership and cloning patterns (M2-1)
+
     - Replace `.map(|x| x.clone())` with `.cloned()`
     - Remove `.clone()` on Copy types
     - Use `&Path` instead of `&PathBuf` in function signatures
     - Estimated warnings addressed: ~23
     - _Requirements: M2-1_
 
-  - [x] 2.3 Apply iterator patterns (M2-3)
+  - [x] 2.4 Apply iterator patterns (M2-3)
     - Replace manual range loops with iterator chains
     - Use `.into_values()` instead of `.into_iter().map(|(_, v)| v)`
     - Use `next_back()` instead of `last()` where appropriate
     - Estimated warnings addressed: ~17
     - _Requirements: M2-3_
 
-  - [ ] 2.4 Verify high-priority patterns compile
+  - [x] 2.5 Verify high-priority patterns compile
     - Run `cargo check --all-targets`
     - Run `cargo clippy --all-targets --all-features` and document warning count
     - Ensure no new compilation errors introduced
+    - Result: 129 warnings remaining (down from 163)
     - _Requirements: M2-1, M2-3_
 
-- [ ] 3. Apply Medium-Priority Patterns (Collections & Strings)
+- [x] 3. Apply Medium-Priority Patterns (Collections & Strings)
   - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [x] 3.1 Apply collection operation patterns (M2-3)
@@ -103,22 +119,42 @@ Tasks focus on fixing compilation errors, then systematically applying idiomatic
     - Estimated warnings addressed: ~18
     - _Requirements: M2-3_
 
-  - [ ] 3.3 Apply pattern matching patterns (M2-2)
+  - [x] 3.3 Apply pattern matching patterns (M2-2)
     - Use `is_some_and()` instead of `map_or(false, ...)`
     - Collapse nested if blocks with `&&` operator
     - Estimated warnings addressed: ~11
     - _Requirements: M2-2_
 
-  - [ ] 3.4 Verify medium-priority patterns compile
+  - [x] 3.4 Apply needless_borrows and generic_args patterns
+    - Remove unnecessary borrows in generic arguments (e.g., `&["check"]` → `["check"]`)
+    - Use direct array literals instead of borrowed slices where possible
+    - Estimated warnings addressed: ~5
+    - _Requirements: M2-3_
+
+  - [x] 3.5 Verify medium-priority patterns compile
     - Run `cargo check --all-targets`
     - Run `cargo clippy --all-targets --all-features` and document warning count
     - Ensure no new compilation errors introduced
+    - Result: 129 warnings remaining (down from 163)
     - _Requirements: M2-1, M2-2, M2-3_
 
-- [ ] 4. Apply Low-Priority Patterns (Defaults, Types, Numerics)
+- [-] 3.6 Fix failing shell completion test
+
+  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+
+  - [ ] 3.6.1 Fix test_completion_distinguishes_required_vs_optional_options
+    - File: `tests/cli_e2e_shell_completion_tests.rs:372`
+    - Test: `test_completion_distinguishes_required_vs_optional_options`
+    - Issue: Assertion failure - "Should have required options"
+    - Fix: Review shell completion logic to ensure required options are properly distinguished
+    - Verify: `cargo test --all` passes with 100% success rate
+    - _Requirements: M2-1_
+
+- [ ] 4. Apply Remaining Low-Priority Patterns (Defaults, Types, Numerics)
   - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
   - [ ] 4.1 Apply Default trait patterns (M2-2)
+    - Remove `default()` calls on unit structs (e.g., `DefaultBuildValidator::default()` → `DefaultBuildValidator`)
     - Implement `Default` trait for types with `new()` methods
     - Use `.unwrap_or_default()` where appropriate
     - Estimated warnings addressed: ~13
@@ -137,38 +173,40 @@ Tasks focus on fixing compilation errors, then systematically applying idiomatic
     - Estimated warnings addressed: ~4
     - _Requirements: M2-3_
 
-  - [ ] 4.4 Verify low-priority patterns compile
+  - [ ] 4.4 Apply vec_init_then_push pattern
+    - Replace `let mut v = vec![]; v.push(...)` with `vec![...]` macro
+    - Estimated warnings addressed: ~2
+    - _Requirements: M2-3_
+
+  - [ ] 4.5 Verify low-priority patterns compile
     - Run `cargo check --all-targets`
     - Run `cargo clippy --all-targets --all-features` and document warning count
     - Ensure no new compilation errors introduced
+    - Target: Reduce from 129 to ≤81 warnings
     - _Requirements: M2-1, M2-2, M2-3_
 
-- [ ] 5. Verify Code Quality and Run Final Checks
+- [ ] 5. Final Validation and Reporting
   - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
 
-  - [x] 5.1 Run final Clippy scan and verify 50% reduction achieved
-
+  - [ ] 5.1 Run final Clippy scan and verify 50% reduction achieved
     - Execute `cargo clippy --all-targets --all-features -- -D warnings`
     - Capture final warning count
     - Verify count is ≤81 (50% reduction from baseline of 163)
+    - Current: 129 warnings (target: ≤81)
     - Document results in `automation/docs/f7-final-report.md`
     - _Requirements: M2-1, M2-3_
 
-
-
-  - [ ] 5.2 Apply code formatting
-    - Run `cargo fmt` to ensure consistent formatting
-    - Verify `cargo fmt --check` passes
-
-
-    - _Requirements: M2-1, M2-3_
-
-  - [ ] 5.3 Run full test suite
+  - [ ] 5.2 Run full test suite
     - Execute `cargo test --all` and verify 100% success rate
-
     - Ensure no test failures or regressions from refactoring
+    - Current: 1 test failure in shell completion tests
     - Document test results
     - _Requirements: M2-1, M2-2, M2-3_
+
+  - [ ] 5.3 Verify code formatting
+    - Run `cargo fmt --check` and verify all code is properly formatted
+    - Apply formatting if needed
+    - _Requirements: M2-1, M2-3_
 
   - [ ] 5.4 Verify build succeeds without warnings
     - Run `cargo build --release` and verify no warnings
@@ -204,7 +242,9 @@ Tasks focus on fixing compilation errors, then systematically applying idiomatic
     - Include metrics and validation results
     - _Requirements: M2-1, M2-2, M2-3_
 
-- [ ] 7. Checkpoint - Verify All Tests Pass
+- [ ] 7. Final Checkpoint - Verify All Tests Pass
+  - **Adheres to**: [style-guides/rust.md](../../../../style-guides/rust.md), [.kiro/steering/rust-code-quality.md](../../../../.kiro/steering/rust-code-quality.md)
+
   - [ ] 7.1 Ensure all tests pass, ask the user if questions arise.
 
 ## Validation Commands

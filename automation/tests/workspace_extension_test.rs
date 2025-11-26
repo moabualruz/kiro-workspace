@@ -102,8 +102,8 @@ fn test_output_capture_preserves_formatting() {
     let output = workspace.run_command(&["--version"]);
 
     // Verify output is captured as string
-    assert!(output.stdout.is_empty() || output.stdout.len() > 0);
-    assert!(output.stderr.is_empty() || output.stderr.len() > 0);
+    assert!(output.stdout.is_empty() || !output.stdout.is_empty());
+    assert!(output.stderr.is_empty() || !output.stderr.is_empty());
 }
 
 #[test]
@@ -148,7 +148,6 @@ fn test_assert_command_snapshot_basic() {
 
     // If we reach here, the snapshot assertion completed
     // (either matched or created a new snapshot)
-    assert!(true);
 }
 
 #[test]
@@ -158,8 +157,6 @@ fn test_assert_command_snapshot_with_args() {
 
     // Test with multiple arguments
     workspace.assert_command_snapshot("test_help_output", &["--help"]);
-
-    assert!(true);
 }
 
 // ============================================================================
@@ -266,7 +263,6 @@ fn test_multiple_commands_in_sequence() {
 
     // Outputs should be independent
     // (though they might be the same for these commands)
-    assert!(true);
 }
 
 #[test]

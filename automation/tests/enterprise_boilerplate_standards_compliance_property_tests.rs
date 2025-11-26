@@ -16,7 +16,9 @@ mod tests {
     struct GovernanceRule {
         id: String,
         name: String,
+        #[allow(dead_code)]
         description: String,
+        #[allow(dead_code)]
         category: String,
         enforced: bool,
         severity: RuleSeverity,
@@ -33,43 +35,58 @@ mod tests {
 
     #[derive(Debug, Clone)]
     struct GeneratedProject {
+        #[allow(dead_code)]
         root_path: String,
+        #[allow(dead_code)]
         structure: ProjectStructure,
         configuration_files: Vec<ConfigurationFile>,
+        #[allow(dead_code)]
         source_files: Vec<SourceFile>,
+        #[allow(dead_code)]
         documentation_files: Vec<DocumentationFile>,
+        #[allow(dead_code)]
         cicd_files: Vec<CICDFile>,
         applied_standards: Vec<String>,
+        #[allow(dead_code)]
         compliance_status: ComplianceStatus,
     }
 
     #[derive(Debug, Clone)]
     struct ProjectStructure {
+        #[allow(dead_code)]
         root: String,
+        #[allow(dead_code)]
         directories: Vec<String>,
     }
 
     #[derive(Debug, Clone)]
     struct ConfigurationFile {
         path: String,
+        #[allow(dead_code)]
         content: String,
     }
 
     #[derive(Debug, Clone)]
     struct SourceFile {
+        #[allow(dead_code)]
         path: String,
+        #[allow(dead_code)]
         content: String,
     }
 
     #[derive(Debug, Clone)]
     struct DocumentationFile {
+        #[allow(dead_code)]
         path: String,
+        #[allow(dead_code)]
         content: String,
     }
 
     #[derive(Debug, Clone)]
     struct CICDFile {
+        #[allow(dead_code)]
         path: String,
+        #[allow(dead_code)]
         content: String,
     }
 
@@ -82,21 +99,26 @@ mod tests {
 
     #[derive(Debug, Clone)]
     struct ComplianceReport {
+        #[allow(dead_code)]
         id: String,
         project_id: String,
         timestamp: String,
         status: ComplianceStatus,
         violations: Vec<Violation>,
+        #[allow(dead_code)]
         warnings: Vec<String>,
+        #[allow(dead_code)]
         recommendations: Vec<String>,
     }
 
     #[derive(Debug, Clone)]
     struct Violation {
+        #[allow(dead_code)]
         id: String,
         rule_id: String,
         description: String,
         severity: RuleSeverity,
+        #[allow(dead_code)]
         location: String,
         remediation: String,
     }
@@ -343,17 +365,14 @@ mod tests {
     // **Feature: enterprise-boilerplates, Property 3: Standards Compliance**
     // **Validates: Requirements F7-2-3.1, F7-2-3.2**
     // ========================================================================
-
-    /// Property 3: Standards Compliance
-    ///
-    /// For any generated enterprise project, all generated code SHALL comply with
-    /// the governance rules and standards defined in workspace configuration.
-    ///
-    /// This property ensures that:
-    /// 1. Generated projects have valid compliance status
-    /// 2. Violations are only present when status is non-compliant
-    /// 3. All violations have valid severity levels
-    /// 4. Compliance reports are properly structured
+    // Property 3: Standards Compliance
+    // For any generated enterprise project, all generated code SHALL comply with
+    // the governance rules and standards defined in workspace configuration.
+    // This property ensures that:
+    // 1. Generated projects have valid compliance status
+    // 2. Violations are only present when status is non-compliant
+    // 3. All violations have valid severity levels
+    // 4. Compliance reports are properly structured
     proptest! {
         #[test]
         fn prop_standards_compliance_valid_status(
@@ -408,12 +427,10 @@ mod tests {
         }
     }
 
-    /// Property: Governance Rule Consistency
-    ///
-    /// For any set of governance rules, applying them to the same project multiple
-    /// times should produce identical compliance reports.
-    ///
-    /// This ensures that standards application is deterministic and reproducible.
+    // Property: Governance Rule Consistency
+    // For any set of governance rules, applying them to the same project multiple
+    // times should produce identical compliance reports.
+    // This ensures that standards application is deterministic and reproducible.
     proptest! {
         #[test]
         fn prop_governance_rule_consistency(
@@ -462,12 +479,10 @@ mod tests {
         }
     }
 
-    /// Property: Violation Reporting Consistency
-    ///
-    /// For any set of violations, the violation report should consistently categorize
-    /// them by severity level.
-    ///
-    /// This ensures that violation reporting is consistent and predictable.
+    // Property: Violation Reporting Consistency
+    // For any set of violations, the violation report should consistently categorize
+    // them by severity level.
+    // This ensures that violation reporting is consistent and predictable.
     proptest! {
         #[test]
         fn prop_violation_reporting_consistency(
@@ -512,12 +527,12 @@ mod tests {
         }
     }
 
-    /// Property: Standards Application Idempotence
-    ///
-    /// For any project and governance rules, applying standards multiple times
-    /// should produce the same result.
-    ///
-    /// This ensures that standards application is idempotent and safe to repeat.
+    // Property: Standards Application Idempotence
+    //
+    // For any project and governance rules, applying standards multiple times
+    // should produce the same result.
+    //
+    // This ensures that standards application is idempotent and safe to repeat.
     proptest! {
         #[test]
         fn prop_standards_application_idempotence(
@@ -566,12 +581,12 @@ mod tests {
         }
     }
 
-    /// Property: Required Configuration Enforcement
-    ///
-    /// For any generated project, if required configuration files are missing,
-    /// the compliance status should be non-compliant.
-    ///
-    /// This ensures that required standards are enforced.
+    // Property: Required Configuration Enforcement
+    //
+    // For any generated project, if required configuration files are missing,
+    // the compliance status should be non-compliant.
+    //
+    // This ensures that required standards are enforced.
     proptest! {
         #[test]
         fn prop_required_configuration_enforcement(

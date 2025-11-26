@@ -17,14 +17,17 @@ fn arb_standard_id() -> impl Strategy<Value = String> {
     r"[a-z0-9_-]+"
 }
 
+#[allow(dead_code)]
 fn arb_workspace_id() -> impl Strategy<Value = String> {
     r"ws-[a-z0-9]+"
 }
 
+#[allow(dead_code)]
 fn arb_developer_id() -> impl Strategy<Value = String> {
     r"dev-[a-z0-9]+"
 }
 
+#[allow(dead_code)]
 fn arb_exception_scope(file_path: String) -> impl Strategy<Value = ExceptionScope> {
     prop_oneof![
         Just(ExceptionScope::SingleFile(file_path.clone())),

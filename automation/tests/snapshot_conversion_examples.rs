@@ -12,20 +12,17 @@ use common::E2ETestWorkspace;
 // EXAMPLE 1: Simple CLI Output Test (Task 5.1)
 // ============================================================================
 
-/// Example of a simple CLI output test converted to snapshot testing
-///
-/// BEFORE (Traditional Assertions):
-/// ```rust
-/// #[test]
-/// fn test_version_output_old() {
-///     let output = run_command(&["--version"]);
-///     assert_eq!(output.exit_code, 0);
-///     assert!(output.stdout.contains("wst"));
-///     // Problem: Only checks specific parts, might miss other changes
-/// }
-/// ```
-///
-/// AFTER (Snapshot Testing):
+// Example of a simple CLI output test converted to snapshot testing
+//
+// BEFORE (Traditional Assertions):
+// fn test_version_output_old() {
+//     let output = run_command(&["--version"]);
+//     assert_eq!(output.exit_code, 0);
+//     assert!(output.stdout.contains("wst"));
+//     // Problem: Only checks specific parts, might miss other changes
+// }
+//
+// AFTER (Snapshot Testing):
 #[test]
 fn test_version_output() {
     let workspace = E2ETestWorkspace::new();
@@ -42,20 +39,17 @@ fn test_version_output() {
     // - Less code to maintain
 }
 
-/// Example: Help command output
-///
-/// BEFORE:
-/// ```rust
-/// #[test]
-/// fn test_help_output_old() {
-///     let output = run_command(&["--help"]);
-///     assert_eq!(output.exit_code, 0);
-///     assert!(output.stdout.contains("Usage:"));
-///     assert!(output.stdout.contains("Options:"));
-/// }
-/// ```
-///
-/// AFTER:
+// Example: Help command output
+//
+// BEFORE:
+// fn test_help_output_old() {
+//     let output = run_command(&["--help"]);
+//     assert_eq!(output.exit_code, 0);
+//     assert!(output.stdout.contains("Usage:"));
+//     assert!(output.stdout.contains("Options:"));
+// }
+//
+// AFTER:
 #[test]
 fn test_help_output() {
     let workspace = E2ETestWorkspace::new();
@@ -64,18 +58,15 @@ fn test_help_output() {
     workspace.assert_command_snapshot("help_output", &["--help"]);
 }
 
-/// Example: Command with arguments
-///
-/// BEFORE:
-/// ```rust
-/// #[test]
-/// fn test_list_command_old() {
-///     let output = run_command(&["list", "--format", "json"]);
-///     assert_eq!(output.exit_code, 0);
-///     assert!(output.stdout.starts_with("["));
-///     assert!(output.stdout.ends_with("]"));
-/// }
-/// ```
+// Example: Command with arguments
+//
+// BEFORE:
+// fn test_list_command_old() {
+//     let output = run_command(&["list", "--format", "json"]);
+//     assert_eq!(output.exit_code, 0);
+//     assert!(output.stdout.starts_with("["));
+//     assert!(output.stdout.ends_with("]"));
+// }
 ///
 /// AFTER:
 #[test]
@@ -93,20 +84,17 @@ fn test_list_command() {
 // EXAMPLE 2: Error Output Test
 // ============================================================================
 
-/// Example: Testing error messages
-///
-/// BEFORE:
-/// ```rust
-/// #[test]
-/// fn test_invalid_command_old() {
-///     let output = run_command(&["invalid-command"]);
-///     assert_ne!(output.exit_code, 0);
-///     assert!(output.stderr.contains("error"));
-///     assert!(output.stderr.contains("invalid-command"));
-/// }
-/// ```
-///
-/// AFTER:
+// Example: Testing error messages
+//
+// BEFORE:
+// fn test_invalid_command_old() {
+//     let output = run_command(&["invalid-command"]);
+//     assert_ne!(output.exit_code, 0);
+//     assert!(output.stderr.contains("error"));
+//     assert!(output.stderr.contains("invalid-command"));
+// }
+//
+// AFTER:
 #[test]
 fn test_invalid_command() {
     let workspace = E2ETestWorkspace::new();
@@ -120,22 +108,19 @@ fn test_invalid_command() {
 // EXAMPLE 3: Multiple Assertions Replaced
 // ============================================================================
 
-/// Example: Test with multiple assertions
-///
-/// BEFORE:
-/// ```rust
-/// #[test]
-/// fn test_init_command_old() {
-///     let output = run_command(&["init", "--name", "test-project"]);
-///     assert_eq!(output.exit_code, 0);
-///     assert!(output.stdout.contains("Initialized"));
-///     assert!(output.stdout.contains("test-project"));
-///     assert!(output.stderr.is_empty());
-///     assert!(workspace.file_exists("test-project/README.md"));
-/// }
-/// ```
-///
-/// AFTER:
+// Example: Test with multiple assertions
+//
+// BEFORE:
+// fn test_init_command_old() {
+//     let output = run_command(&["init", "--name", "test-project"]);
+//     assert_eq!(output.exit_code, 0);
+//     assert!(output.stdout.contains("Initialized"));
+//     assert!(output.stdout.contains("test-project"));
+//     assert!(output.stderr.is_empty());
+//     assert!(workspace.file_exists("test-project/README.md"));
+// }
+//
+// AFTER:
 #[test]
 fn test_init_command() {
     let workspace = E2ETestWorkspace::new();
@@ -209,21 +194,18 @@ fn test_comprehensive_output_capture() {
 // EXAMPLE 4: Test with Normalization (Task 5.2)
 // ============================================================================
 
-/// Example of a test that requires normalization for volatile data
-///
-/// BEFORE (Manual Assertions with Hardcoded Values):
-/// ```rust
-/// #[test]
-/// fn test_create_project_old() {
-///     let output = run_command(&["create", "--name", "test-project"]);
-///     assert_eq!(output.exit_code, 0);
-///     // Problem: These assertions will fail if timestamp or ID changes
-///     assert!(output.stdout.contains("Created at"));
-///     assert!(output.stdout.contains("Project ID:"));
-/// }
-/// ```
-///
-/// AFTER (Snapshot Testing with Normalization):
+// Example of a test that requires normalization for volatile data
+//
+// BEFORE (Manual Assertions with Hardcoded Values):
+// fn test_create_project_old() {
+//     let output = run_command(&["create", "--name", "test-project"]);
+//     assert_eq!(output.exit_code, 0);
+//     // Problem: These assertions will fail if timestamp or ID changes
+//     assert!(output.stdout.contains("Created at"));
+//     assert!(output.stdout.contains("Project ID:"));
+// }
+//
+// AFTER (Snapshot Testing with Normalization):
 #[test]
 fn test_create_project_with_timestamps() {
     let workspace = E2ETestWorkspace::new();
@@ -244,19 +226,16 @@ fn test_create_project_with_timestamps() {
     // - Snapshot remains readable and reviewable
 }
 
-/// Example: Test with multiple volatile data types
-///
-/// BEFORE:
-/// ```rust
-/// #[test]
-/// fn test_status_report_old() {
-///     let output = run_command(&["status", "--verbose"]);
-///     // Can't assert on exact output due to timestamps, paths, IDs
-///     assert!(output.stdout.contains("Status:"));
-/// }
-/// ```
-///
-/// AFTER:
+// Example: Test with multiple volatile data types
+//
+// BEFORE:
+// fn test_status_report_old() {
+//     let output = run_command(&["status", "--verbose"]);
+//     // Can't assert on exact output due to timestamps, paths, IDs
+//     assert!(output.stdout.contains("Status:"));
+// }
+//
+// AFTER:
 #[test]
 fn test_status_report_with_normalization() {
     let workspace = E2ETestWorkspace::new();
@@ -327,11 +306,7 @@ fn test_with_custom_normalization() {
 /// - Platform-independent (work on Windows, Linux, macOS)
 /// - Time-independent (don't fail due to timestamps)
 /// - User-independent (don't fail due to usernames in paths)
-
-// ============================================================================
-// VERIFICATION WORKFLOW
-// ============================================================================
-
+///
 /// Workflow for tests with normalization:
 ///
 /// 1. Write test with assert_command_snapshot
@@ -347,26 +322,22 @@ fn test_with_custom_normalization() {
 /// 8. Make a change to the code
 /// 9. Run test again - it should fail showing the diff
 /// 10. Review and approve if change is intentional
-
-// ============================================================================
-// TROUBLESHOOTING NORMALIZATION
-// ============================================================================
-
-/// Common issues and solutions:
 ///
-/// Issue: Timestamp not normalized
-/// - Check format matches ISO 8601: YYYY-MM-DDTHH:MM:SSZ
-/// - Verify regex pattern in Normalizer
+///    Common issues and solutions:
 ///
-/// Issue: UUID not normalized
-/// - Check format: 8-4-4-4-12 hex digits with hyphens
-/// - Verify lowercase (uppercase UUIDs need separate rule)
+///    Issue: Timestamp not normalized
+///    - Check format matches ISO 8601: YYYY-MM-DDTHH:MM:SSZ
+///    - Verify regex pattern in Normalizer
 ///
-/// Issue: Path not normalized
-/// - Check if path starts with /home/ or C:\\Users\\
-/// - Verify path separator (/ vs \\)
+///    Issue: UUID not normalized
+///    - Check format: 8-4-4-4-12 hex digits with hyphens
+///    - Verify lowercase (uppercase UUIDs need separate rule)
 ///
-/// Issue: Custom data not normalized
+///    Issue: Path not normalized
+///    - Check if path starts with /home/ or C:\\Users\\
+///    - Verify path separator (/ vs \\)
+///
+///    Issue: Custom data not normalized
 /// - Add custom normalization rule (Phase 2 feature)
 /// - Document the pattern in test comments
 #[allow(dead_code)]

@@ -1,0 +1,18 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 229
+expression: structure
+---
+Allowlisted files:
+  boilerplates/rust-template/src/main.rs
+  best-practices/rust/error-handling.md
+  examples/rust/hello-world.rs
+  templates/rust/service.rs
+  .kiro/specs/feature-a/requirements.md
+  docs/analysis/architecture.md
+Blocklisted files:
+  .kiro/hooks/pre-commit.sh
+  projects/my-app/src/main.rs
+Unknown files:
+  unknown-dir/file.txt
+  drafts/notes.md

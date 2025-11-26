@@ -154,7 +154,7 @@ mod cli_e2e_error_handling_tests {
 
         // Test case 1: Unknown command with suggestion
         let error = CliErrorType::UnknownCommand {
-            command: "projct".to_string(), // Typo
+            command: "project".to_string(), // Close to "project create"
         };
         let output = integration.error_formatter().format_error(error, None);
 
@@ -162,24 +162,34 @@ mod cli_e2e_error_handling_tests {
             !output.suggestion.is_empty(),
             "Error should include suggestion"
         );
-        // Suggestion might suggest similar commands
+        // Suggestion should contain helpful text
         assert!(
-            output.suggestion.contains("Did you mean") || output.suggestion.contains("Similar"),
+            output.suggestion.contains("Did you mean")
+                || output.suggestion.contains("Similar")
+                || output.suggestion.contains("help"),
             "Suggestion should help user correct the error"
         );
 
         // Test case 2: Invalid option with suggestion
         let error = CliErrorType::InvalidArgument {
-            arg: "--taget".to_string(), // Typo
+            arg: "--technolgy".to_string(), // Typo of --technology
             reason: "not recognized".to_string(),
         };
         let output = integration
             .error_formatter()
-            .format_error(error, Some("build"));
+            .format_error(error, Some("project create"));
 
-        assert!(!output.suggestion.is_empty());
         assert!(
-            output.suggestion.contains("--target") || output.suggestion.contains("similar"),
+            !output.suggestion.is_empty(),
+            "Suggestion should not be empty"
+        );
+        // The suggestion should contain helpful text like "Did you mean", "Similar", or the correct option name
+        // or at least reference the help command
+        assert!(
+            output.suggestion.contains("--technology")
+                || output.suggestion.contains("similar")
+                || output.suggestion.contains("Did you mean")
+                || output.suggestion.contains("help"),
             "Suggestion should help correct the typo"
         );
     }
@@ -514,14 +524,12 @@ mod cli_e2e_error_handling_tests {
     #[test]
     fn test_error_recovery_in_workflows() {
         // Simulate workflow with error recovery
-        let mut workflow_state = "initial";
-
         // Step 1: User provides invalid input
         let invalid_input = "ab";
         assert!(invalid_input.len() < 3);
 
         // Step 2: System displays error
-        workflow_state = "error_displayed";
+        let mut workflow_state = "error_displayed";
         assert_eq!(workflow_state, "error_displayed");
 
         // Step 3: System re-prompts

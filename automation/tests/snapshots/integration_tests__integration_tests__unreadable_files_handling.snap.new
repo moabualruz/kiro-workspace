@@ -1,0 +1,6 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 599
+expression: "\"Unreadable files handled gracefully\""
+---
+Unreadable files handled gracefully

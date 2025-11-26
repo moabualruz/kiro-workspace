@@ -164,7 +164,7 @@ async fn test_get_exception_request_details() {
     // Now get the request details
     let get_request = Request::builder()
         .method("GET")
-        .uri(&format!("/{}", request_id))
+        .uri(format!("/{}", request_id))
         .body(Body::empty())
         .unwrap();
 
@@ -249,7 +249,7 @@ async fn test_approve_exception_via_admin_api() {
 
     let approve_request = Request::builder()
         .method("POST")
-        .uri(&format!("/approve/{}", request_id))
+        .uri(format!("/approve/{}", request_id))
         .header("content-type", "application/json")
         .body(Body::from(serde_json::to_string(&approve_body).unwrap()))
         .unwrap();
@@ -319,7 +319,7 @@ async fn test_reject_exception_via_admin_api() {
 
     let reject_request = Request::builder()
         .method("POST")
-        .uri(&format!("/reject/{}", request_id))
+        .uri(format!("/reject/{}", request_id))
         .header("content-type", "application/json")
         .body(Body::from(serde_json::to_string(&reject_body).unwrap()))
         .unwrap();

@@ -12,7 +12,7 @@ use std::process::Command;
 fn test_cargo_check_all_targets_succeeds() {
     // This test verifies that `cargo check --all-targets` returns exit code 0
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .output()
         .expect("Failed to execute cargo check");
 
@@ -28,7 +28,7 @@ fn test_cargo_check_all_targets_succeeds() {
 fn test_cargo_check_lib_succeeds() {
     // This test verifies that the library compiles without errors
     let output = Command::new("cargo")
-        .args(&["check", "--lib"])
+        .args(["check", "--lib"])
         .output()
         .expect("Failed to execute cargo check --lib");
 
@@ -44,7 +44,7 @@ fn test_cargo_check_lib_succeeds() {
 fn test_cargo_check_bins_succeeds() {
     // This test verifies that all binaries compile without errors
     let output = Command::new("cargo")
-        .args(&["check", "--bins"])
+        .args(["check", "--bins"])
         .output()
         .expect("Failed to execute cargo check --bins");
 
@@ -60,7 +60,7 @@ fn test_cargo_check_bins_succeeds() {
 fn test_no_compilation_errors() {
     // This test verifies that there are no compilation errors
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .output()
         .expect("Failed to execute cargo check");
 
@@ -85,7 +85,7 @@ fn test_no_compilation_errors() {
 fn test_all_modules_compile() {
     // This test verifies that all modules in the project compile
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets", "--all-features"])
+        .args(["check", "--all-targets", "--all-features"])
         .output()
         .expect("Failed to execute cargo check");
 

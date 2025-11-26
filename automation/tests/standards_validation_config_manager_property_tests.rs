@@ -102,9 +102,7 @@ fn test_configuration_validation_completeness_valid_config() {
 
     // Create a valid configuration
     let mut standards = HashMap::new();
-    let mut rules = vec![];
-
-    rules.push(StandardRule {
+    let rules = vec![StandardRule {
         id: "ts-naming".to_string(),
         name: "Naming Convention".to_string(),
         description: "Check naming conventions".to_string(),
@@ -112,7 +110,7 @@ fn test_configuration_validation_completeness_valid_config() {
         severity: SeverityLevel::Warning,
         enabled: true,
         parameters: HashMap::new(),
-    });
+    }];
 
     standards.insert(
         "typescript".to_string(),
@@ -170,9 +168,7 @@ fn test_configuration_validation_completeness_critical_rules() {
 
     // Create a configuration with critical rules
     let mut standards = HashMap::new();
-    let mut rules = vec![];
-
-    rules.push(StandardRule {
+    let rules = vec![StandardRule {
         id: "security-sql-injection".to_string(),
         name: "SQL Injection".to_string(),
         description: "Check for SQL injection".to_string(),
@@ -180,7 +176,7 @@ fn test_configuration_validation_completeness_critical_rules() {
         severity: SeverityLevel::Critical,
         enabled: true,
         parameters: HashMap::new(),
-    });
+    }];
 
     standards.insert(
         "typescript".to_string(),
@@ -297,9 +293,7 @@ fn test_configuration_format_support_round_trip_json() {
 
     // Create a configuration
     let mut standards = HashMap::new();
-    let mut rules = vec![];
-
-    rules.push(StandardRule {
+    let rules = vec![StandardRule {
         id: "ts-naming".to_string(),
         name: "Naming Convention".to_string(),
         description: "Check naming conventions".to_string(),
@@ -307,7 +301,7 @@ fn test_configuration_format_support_round_trip_json() {
         severity: SeverityLevel::Warning,
         enabled: true,
         parameters: HashMap::new(),
-    });
+    }];
 
     standards.insert(
         "typescript".to_string(),
@@ -351,9 +345,7 @@ fn test_configuration_format_support_round_trip_yaml() {
 
     // Create a configuration
     let mut standards = HashMap::new();
-    let mut rules = vec![];
-
-    rules.push(StandardRule {
+    let rules = vec![StandardRule {
         id: "ts-naming".to_string(),
         name: "Naming Convention".to_string(),
         description: "Check naming conventions".to_string(),
@@ -361,7 +353,7 @@ fn test_configuration_format_support_round_trip_yaml() {
         severity: SeverityLevel::Warning,
         enabled: true,
         parameters: HashMap::new(),
-    });
+    }];
 
     standards.insert(
         "typescript".to_string(),

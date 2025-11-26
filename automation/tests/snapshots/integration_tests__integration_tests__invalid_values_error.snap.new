@@ -1,0 +1,6 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 556
+expression: "format!(\"Validation error: {}\", error_msg)"
+---
+Validation error: Configuration validation failed: Invalid configuration: Invalid extension 'log': extensions must start with a dot (e.g., '.log')

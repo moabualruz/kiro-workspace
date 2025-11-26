@@ -346,9 +346,7 @@ fn test_configuration_application_consistency_update_config_method() {
 
     // Create initial configuration
     let mut standards = HashMap::new();
-    let mut rules = vec![];
-
-    rules.push(StandardRule {
+    let rules = vec![StandardRule {
         id: "rule-1".to_string(),
         name: "Rule 1".to_string(),
         description: "Test".to_string(),
@@ -356,7 +354,7 @@ fn test_configuration_application_consistency_update_config_method() {
         severity: SeverityLevel::Warning,
         enabled: true,
         parameters: HashMap::new(),
-    });
+    }];
 
     standards.insert(
         "typescript".to_string(),
@@ -384,9 +382,7 @@ fn test_configuration_application_consistency_update_config_method() {
 
     // Create updated configuration
     let mut standards2 = HashMap::new();
-    let mut rules2 = vec![];
-
-    rules2.push(StandardRule {
+    let rules2 = vec![StandardRule {
         id: "rule-2".to_string(),
         name: "Rule 2".to_string(),
         description: "Test".to_string(),
@@ -394,7 +390,7 @@ fn test_configuration_application_consistency_update_config_method() {
         severity: SeverityLevel::Error,
         enabled: true,
         parameters: HashMap::new(),
-    });
+    }];
 
     standards2.insert(
         "typescript".to_string(),

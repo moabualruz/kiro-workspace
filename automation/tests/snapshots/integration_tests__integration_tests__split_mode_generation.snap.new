@@ -1,0 +1,11 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 814
+expression: split_result
+---
+Split-mode generation completed successfully
+Shared entries: 6
+Planner entries: 3
+Coder entries: 2
+Total unique entries: 11
+No duplication: true

@@ -1,0 +1,9 @@
+---
+source: tests/integration_tests.rs
+assertion_line: 378
+expression: summary
+---
+Dataset generation completed successfully
+Total entries: 9
+Unknown folders: 4
+Dataset files created: training-data.jsonl, unknown_report.json

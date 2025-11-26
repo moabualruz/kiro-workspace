@@ -209,7 +209,7 @@ fn prop_batch_analysis_includes_all_changes() {
         let changes = analyzer.analyze_breaking_changes(&deps).unwrap();
 
         // Should detect breaking changes only for major bumps
-        let expected_changes = (count + 1) / 2; // Count of even indices
+        let expected_changes = count.div_ceil(2); // Count of even indices
         prop_assert_eq!(changes.len(), expected_changes, "Should detect all breaking changes in batch");
     });
 }

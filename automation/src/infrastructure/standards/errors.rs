@@ -1,73 +1,50 @@
-use std::fmt;
-
 /// Error types for standards enforcement operations
-#[derive(Debug, Clone)]
+#[derive(thiserror::Error, Debug)]
 pub enum StandardsEnforcementError {
     /// Configuration file not found or cannot be read
+    #[error("Configuration not found: {0}")]
     ConfigurationNotFound(String),
+
     /// Configuration parsing failed
+    #[error("Configuration parse error: {0}")]
     ConfigurationParseError(String),
+
     /// Invalid standard definition
+    #[error("Invalid standard: {0}")]
     InvalidStandard(String),
+
     /// Invalid rule definition
+    #[error("Invalid rule: {0}")]
     InvalidRule(String),
+
     /// Validation failed
+    #[error("Validation error: {0}")]
     ValidationError(String),
+
     /// Enforcement policy violation
+    #[error("Enforcement failed: {0}")]
     EnforcementFailed(String),
+
     /// Audit logging failed
+    #[error("Audit error: {0}")]
     AuditError(String),
+
     /// IO error during file operations
+    #[error("IO error: {0}")]
     IoError(String),
+
     /// Standard not found
+    #[error("Standard not found: {0}")]
     StandardNotFound(String),
+
     /// Rule not found
+    #[error("Rule not found: {0}")]
     RuleNotFound(String),
+
     /// Serialization/Deserialization error
+    #[error("Serialization error: {0}")]
     SerializationError(String),
 }
-
-impl fmt::Display for StandardsEnforcementError {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
-        match self {
-            StandardsEnforcementError::ConfigurationNotFound(msg) => {
-                write!(f, "Configuration not found: {}", msg)
-            }
-            StandardsEnforcementError::ConfigurationParseError(msg) => {
-                write!(f, "Configuration parse error: {}", msg)
-            }
-            StandardsEnforcementError::InvalidStandard(msg) => {
-                write!(f, "Invalid standard: {}", msg)
-            }
-            StandardsEnforcementError::InvalidRule(msg) => {
-                write!(f, "Invalid rule: {}", msg)
-            }
-            StandardsEnforcementError::ValidationError(msg) => {
-                write!(f, "Validation error: {}", msg)
-            }
-            StandardsEnforcementError::EnforcementFailed(msg) => {
-                write!(f, "Enforcement failed: {}", msg)
-            }
-            StandardsEnforcementError::AuditError(msg) => {
-                write!(f, "Audit error: {}", msg)
-            }
-            StandardsEnforcementError::IoError(msg) => {
-                write!(f, "IO error: {}", msg)
-            }
-            StandardsEnforcementError::StandardNotFound(msg) => {
-                write!(f, "Standard not found: {}", msg)
-            }
-            StandardsEnforcementError::RuleNotFound(msg) => {
-                write!(f, "Rule not found: {}", msg)
-            }
-            StandardsEnforcementError::SerializationError(msg) => {
-                write!(f, "Serialization error: {}", msg)
-            }
-        }
-    }
-}
-
-impl std::error::Error for StandardsEnforcementError {}
 
 /// Result type for standards enforcement operations
 pub type StandardsEnforcementResult<T> = Result<T, StandardsEnforcementError>;

@@ -58,7 +58,7 @@ impl CliIntegration {
                     short: Some('n'),
                     long: "name".to_string(),
                     description: "Project name (kebab-case recommended)".to_string(),
-                    required: false,
+                    required: true,
                     value_type: OptionValueType::String,
                     default_value: None,
                 },

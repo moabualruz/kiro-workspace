@@ -137,21 +137,19 @@ async fn property_pattern_extraction_completeness_typescript_service() {
     let pattern_types: Vec<PatternType> = patterns.iter().map(|p| p.pattern_type).collect();
 
     // Check for naming patterns (class names, method names, variable names)
-    let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    let has_naming = pattern_types.contains(&PatternType::Naming);
     assert!(has_naming, "Should extract naming patterns");
 
     // Check for architectural patterns (Repository, Dependency Injection, Service)
-    let has_architectural = pattern_types
-        .iter()
-        .any(|t| *t == PatternType::Architectural);
+    let has_architectural = pattern_types.contains(&PatternType::Architectural);
     assert!(has_architectural, "Should extract architectural patterns");
 
     // Check for domain patterns (Entity relationships, interfaces)
-    let has_domain = pattern_types.iter().any(|t| *t == PatternType::Domain);
+    let has_domain = pattern_types.contains(&PatternType::Domain);
     assert!(has_domain, "Should extract domain patterns");
 
     // Check for code style patterns (formatting, indentation, comments)
-    let has_style = pattern_types.iter().any(|t| *t == PatternType::CodeStyle);
+    let has_style = pattern_types.contains(&PatternType::CodeStyle);
     assert!(has_style, "Should extract code style patterns");
 
     // Verify metadata completeness
@@ -245,19 +243,16 @@ async fn property_pattern_extraction_completeness_rust_code() {
 
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    if pattern_types.contains(&PatternType::Naming) {
         unique_count += 1;
     }
-    if pattern_types
-        .iter()
-        .any(|t| *t == PatternType::Architectural)
-    {
+    if pattern_types.contains(&PatternType::Architectural) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    if pattern_types.contains(&PatternType::Domain) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    if pattern_types.contains(&PatternType::CodeStyle) {
         unique_count += 1;
     }
 
@@ -267,7 +262,7 @@ async fn property_pattern_extraction_completeness_rust_code() {
     );
 
     // Verify naming patterns are extracted (most reliable)
-    let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    let has_naming = pattern_types.contains(&PatternType::Naming);
     assert!(has_naming, "Should extract naming patterns from Rust code");
 }
 
@@ -333,19 +328,16 @@ async fn property_pattern_extraction_completeness_python_code() {
 
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    if pattern_types.contains(&PatternType::Naming) {
         unique_count += 1;
     }
-    if pattern_types
-        .iter()
-        .any(|t| *t == PatternType::Architectural)
-    {
+    if pattern_types.contains(&PatternType::Architectural) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    if pattern_types.contains(&PatternType::Domain) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    if pattern_types.contains(&PatternType::CodeStyle) {
         unique_count += 1;
     }
 
@@ -355,7 +347,7 @@ async fn property_pattern_extraction_completeness_python_code() {
     );
 
     // Verify naming patterns are extracted (most reliable)
-    let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    let has_naming = pattern_types.contains(&PatternType::Naming);
     assert!(
         has_naming,
         "Should extract naming patterns from Python code"
@@ -453,19 +445,16 @@ async fn property_pattern_extraction_completeness_go_code() {
 
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    if pattern_types.contains(&PatternType::Naming) {
         unique_count += 1;
     }
-    if pattern_types
-        .iter()
-        .any(|t| *t == PatternType::Architectural)
-    {
+    if pattern_types.contains(&PatternType::Architectural) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    if pattern_types.contains(&PatternType::Domain) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    if pattern_types.contains(&PatternType::CodeStyle) {
         unique_count += 1;
     }
 
@@ -475,7 +464,7 @@ async fn property_pattern_extraction_completeness_go_code() {
     );
 
     // Verify naming patterns are extracted (most reliable)
-    let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    let has_naming = pattern_types.contains(&PatternType::Naming);
     assert!(has_naming, "Should extract naming patterns from Go code");
 }
 
@@ -556,19 +545,16 @@ async fn property_pattern_extraction_completeness_kotlin_code() {
 
     // Count unique pattern types
     let mut unique_count = 0;
-    if pattern_types.iter().any(|t| *t == PatternType::Naming) {
+    if pattern_types.contains(&PatternType::Naming) {
         unique_count += 1;
     }
-    if pattern_types
-        .iter()
-        .any(|t| *t == PatternType::Architectural)
-    {
+    if pattern_types.contains(&PatternType::Architectural) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::Domain) {
+    if pattern_types.contains(&PatternType::Domain) {
         unique_count += 1;
     }
-    if pattern_types.iter().any(|t| *t == PatternType::CodeStyle) {
+    if pattern_types.contains(&PatternType::CodeStyle) {
         unique_count += 1;
     }
 
@@ -578,7 +564,7 @@ async fn property_pattern_extraction_completeness_kotlin_code() {
     );
 
     // Verify naming patterns are extracted (most reliable)
-    let has_naming = pattern_types.iter().any(|t| *t == PatternType::Naming);
+    let has_naming = pattern_types.contains(&PatternType::Naming);
     assert!(
         has_naming,
         "Should extract naming patterns from Kotlin code"

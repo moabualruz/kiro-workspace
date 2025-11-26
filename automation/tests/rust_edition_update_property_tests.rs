@@ -153,7 +153,7 @@ fn test_cargo_toml_is_valid_toml() {
 fn test_cargo_build_all_succeeds() {
     // This test verifies that `cargo build --all` returns exit code 0
     let output = Command::new("cargo")
-        .args(&["build", "--all"])
+        .args(["build", "--all"])
         .output()
         .expect("Failed to execute cargo build --all");
 
@@ -175,7 +175,7 @@ fn test_cargo_build_all_succeeds() {
 fn test_no_compilation_errors_after_edition_update() {
     // This test verifies that there are no compilation errors
     let output = Command::new("cargo")
-        .args(&["build", "--all"])
+        .args(["build", "--all"])
         .output()
         .expect("Failed to execute cargo build --all");
 
@@ -206,7 +206,7 @@ fn test_no_compilation_errors_after_edition_update() {
 fn test_cargo_build_all_with_all_features_succeeds() {
     // This test verifies that `cargo build --all --all-features` returns exit code 0
     let output = Command::new("cargo")
-        .args(&["build", "--all", "--all-features"])
+        .args(["build", "--all", "--all-features"])
         .output()
         .expect("Failed to execute cargo build --all --all-features");
 
@@ -305,7 +305,7 @@ fn test_cargo_check_all_succeeds_with_dependencies() {
     // This test verifies that `cargo check --all` returns exit code 0
     // This indicates all dependencies are compatible with the target edition
     let output = Command::new("cargo")
-        .args(&["check", "--all"])
+        .args(["check", "--all"])
         .output()
         .expect("Failed to execute cargo check --all");
 
@@ -328,7 +328,7 @@ fn test_no_dependency_resolution_errors() {
     // This test verifies that `cargo metadata` succeeds, which means
     // the dependency tree can be resolved without conflicts
     let output = Command::new("cargo")
-        .args(&["metadata", "--format-version", "1"])
+        .args(["metadata", "--format-version", "1"])
         .output()
         .expect("Failed to execute cargo metadata");
 
@@ -357,7 +357,7 @@ fn test_all_dependencies_are_resolvable() {
     // This test verifies that `cargo tree` succeeds, which means
     // all dependencies can be resolved
     let output = Command::new("cargo")
-        .args(&["tree", "--depth", "1"])
+        .args(["tree", "--depth", "1"])
         .output()
         .expect("Failed to execute cargo tree");
 
@@ -384,7 +384,7 @@ fn test_cargo_test_all_succeeds_with_dependencies() {
     // This test verifies that `cargo test --all` returns exit code 0
     // This indicates all dependencies are compatible and tests pass
     let output = Command::new("cargo")
-        .args(&["test", "--all", "--", "--test-threads=1"])
+        .args(["test", "--all", "--", "--test-threads=1"])
         .output()
         .expect("Failed to execute cargo test --all");
 
@@ -462,7 +462,7 @@ fn test_no_deprecated_syntax_patterns() {
     // This test verifies that `cargo fix --edition` would not find any issues
     // by checking that the build succeeds without warnings about deprecated syntax
     let output = Command::new("cargo")
-        .args(&["build", "--all"])
+        .args(["build", "--all"])
         .output()
         .expect("Failed to execute cargo build --all");
 
@@ -487,7 +487,7 @@ fn test_no_deprecated_syntax_patterns() {
 fn test_edition_migration_documentation_exists() {
     // Check that the design document exists and contains migration information
     // Try multiple possible paths since tests can run from different directories
-    let possible_paths = vec![
+    let possible_paths = [
         PathBuf::from(".kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
         PathBuf::from("../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
         PathBuf::from("../../.kiro/specs/automation-refactor/milestones/m2-modernization/features/f5-rust-edition-update/design.md"),
@@ -498,7 +498,7 @@ fn test_edition_migration_documentation_exists() {
         .find(|p| p.exists())
         .expect("Design document must exist in one of the expected locations");
 
-    let design_content = fs::read_to_string(&design_path).expect("Failed to read design document");
+    let design_content = fs::read_to_string(design_path).expect("Failed to read design document");
 
     // Verify the design document contains migration-related content
     assert!(
