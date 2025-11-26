@@ -154,12 +154,18 @@ impl StandardsConfigurationManager {
 
         // Store the configuration
         {
-            let mut cfg = self.config.write().unwrap();
+            let mut cfg = self
+                .config
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on config: {}", e))?;
             *cfg = Some(config);
         }
 
         {
-            let mut loaded = self.loaded_from.write().unwrap();
+            let mut loaded = self
+                .loaded_from
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on loaded_from: {}", e))?;
             *loaded = Some(path.to_string_lossy().to_string());
         }
 
@@ -175,7 +181,10 @@ impl StandardsConfigurationManager {
         self.validate_config(&config)?;
 
         {
-            let mut cfg = self.config.write().unwrap();
+            let mut cfg = self
+                .config
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on config: {}", e))?;
             *cfg = Some(config);
         }
 
@@ -191,7 +200,10 @@ impl StandardsConfigurationManager {
         self.validate_config(&config)?;
 
         {
-            let mut cfg = self.config.write().unwrap();
+            let mut cfg = self
+                .config
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on config: {}", e))?;
             *cfg = Some(config);
         }
 
@@ -417,7 +429,7 @@ impl StandardsConfigurationManager {
     pub fn get_config(&self) -> Result<StandardsConfig> {
         self.config
             .read()
-            .unwrap()
+            .map_err(|e| anyhow!("Failed to acquire read lock on config: {}", e))?
             .clone()
             .ok_or_else(|| anyhow!("No configuration loaded"))
     }
@@ -460,7 +472,10 @@ impl StandardsConfigurationManager {
         self.validate_config(&config)?;
 
         {
-            let mut cfg = self.config.write().unwrap();
+            let mut cfg = self
+                .config
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on config: {}", e))?;
             *cfg = Some(config);
         }
 
@@ -472,7 +487,7 @@ impl StandardsConfigurationManager {
 
     /// Get the path the configuration was loaded from
     pub fn get_loaded_from(&self) -> Option<String> {
-        self.loaded_from.read().unwrap().clone()
+        self.loaded_from.read().ok().and_then(|guard| guard.clone())
     }
 
     /// Get the current configuration version

@@ -267,7 +267,7 @@ fn prop_version_information_preserved() {
             let scanned = scanned_deps
                 .iter()
                 .find(|dep| dep.name == package.name)
-                .expect(&format!("Dependency {} not found", package.name));
+                .unwrap_or_else(|| panic!("Dependency {} not found", package.name));
 
             // Version should be exactly as in Cargo.lock
             prop_assert_eq!(

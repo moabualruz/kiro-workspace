@@ -216,7 +216,7 @@ where
         // Create details for each dependency
         let details = dependencies
             .iter()
-            .map(|dep| DependencyUpdateDetail::new(dep.clone()))
+            .map(|dep| DependencyUpdateDetail::new(dep.to_owned()))
             .collect();
 
         Ok((build_status, test_status, details))

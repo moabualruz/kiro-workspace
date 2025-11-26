@@ -140,15 +140,19 @@ mod learning_system_integration_tests {
 
     #[test]
     fn test_learning_system_config_loader_validate_invalid_confidence() {
-        let mut config = LearningSystemConfiguration::default();
-        config.min_confidence = 1.5;
+        let config = LearningSystemConfiguration {
+            min_confidence: 1.5,
+            ..Default::default()
+        };
         assert!(LearningSystemConfigLoader::validate(&config).is_err());
     }
 
     #[test]
     fn test_learning_system_config_loader_validate_invalid_frequency() {
-        let mut config = LearningSystemConfiguration::default();
-        config.min_frequency = 0;
+        let config = LearningSystemConfiguration {
+            min_frequency: 0,
+            ..Default::default()
+        };
         assert!(LearningSystemConfigLoader::validate(&config).is_err());
     }
 

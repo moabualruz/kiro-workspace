@@ -362,7 +362,7 @@ mod cli_e2e_command_discovery_tests {
             let help = integration
                 .help_formatter()
                 .generate_command_help(cmd_name)
-                .expect(&format!("Should generate help for {}", cmd_name));
+                .unwrap_or_else(|_| panic!("Should generate help for {}", cmd_name));
 
             // Step 3: Verify all required sections are present
             assert_eq!(help.command_name, cmd_name, "Command name should match");
@@ -455,7 +455,7 @@ mod cli_e2e_command_discovery_tests {
             let help = integration
                 .help_formatter()
                 .generate_command_help(&cmd.name)
-                .expect(&format!("Should generate help for {}", cmd.name));
+                .unwrap_or_else(|_| panic!("Should generate help for {}", cmd.name));
 
             // Step 4: Verify consistent structure
             assert_eq!(help.command_name, cmd.name, "Command name should match");

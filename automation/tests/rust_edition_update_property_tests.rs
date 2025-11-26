@@ -466,7 +466,7 @@ fn test_no_deprecated_syntax_patterns() {
         .output()
         .expect("Failed to execute cargo build --all");
 
-    let stderr = String::from_utf8_lossy(&output.stderr);
+    let _stderr = String::from_utf8_lossy(&output.stderr);
 
     // Check that no deprecated syntax warnings appear
     // (warnings about deprecated patterns would contain "deprecated" or "warning:")

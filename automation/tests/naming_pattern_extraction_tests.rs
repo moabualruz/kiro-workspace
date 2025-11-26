@@ -191,10 +191,7 @@ fn test_detect_convention_camel_case_list() {
         "createUser".to_string(),
         "deleteUser".to_string(),
     ];
-    assert_eq!(
-        extractor.detect_convention(&names),
-        NamingConvention::Camel
-    );
+    assert_eq!(extractor.detect_convention(&names), NamingConvention::Camel);
 }
 
 #[test]
@@ -219,30 +216,21 @@ fn test_detect_convention_snake_case_list() {
         "create_user".to_string(),
         "delete_user".to_string(),
     ];
-    assert_eq!(
-        extractor.detect_convention(&names),
-        NamingConvention::Snake
-    );
+    assert_eq!(extractor.detect_convention(&names), NamingConvention::Snake);
 }
 
 #[test]
 fn test_detect_convention_empty_list() {
     let extractor = DefaultNamingPatternExtractor::new();
     let names = vec![];
-    assert_eq!(
-        extractor.detect_convention(&names),
-        NamingConvention::Camel
-    );
+    assert_eq!(extractor.detect_convention(&names), NamingConvention::Camel);
 }
 
 #[test]
 fn test_detect_convention_single_name() {
     let extractor = DefaultNamingPatternExtractor::new();
     let names = vec!["getUserName".to_string()];
-    assert_eq!(
-        extractor.detect_convention(&names),
-        NamingConvention::Camel
-    );
+    assert_eq!(extractor.detect_convention(&names), NamingConvention::Camel);
 }
 
 #[test]
@@ -254,10 +242,7 @@ fn test_detect_convention_mixed_list() {
         "UserService".to_string(), // One PascalCase
     ];
     // Should return the most common convention (camelCase appears 2 times)
-    assert_eq!(
-        extractor.detect_convention(&names),
-        NamingConvention::Camel
-    );
+    assert_eq!(extractor.detect_convention(&names), NamingConvention::Camel);
 }
 
 // ============================================================================

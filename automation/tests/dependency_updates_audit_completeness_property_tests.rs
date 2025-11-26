@@ -244,7 +244,7 @@ fn prop_dependency_versions_correct() {
             let scanned = scanned_deps
                 .iter()
                 .find(|dep| dep.name == package.name)
-                .expect(&format!("Dependency {} not found", package.name));
+                .unwrap_or_else(|| panic!("Dependency {} not found", package.name));
 
             prop_assert_eq!(
                 &scanned.current_version, &package.version,

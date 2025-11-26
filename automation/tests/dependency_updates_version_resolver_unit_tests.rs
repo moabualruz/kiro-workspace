@@ -483,7 +483,7 @@ serde = "1.0.0"
 /// Test version constraint generation
 #[test]
 fn test_version_constraint_generation() {
-    let resolver = DefaultVersionResolver::new();
+    let _resolver = DefaultVersionResolver::new();
 
     // Test various versions
     let test_cases = vec![

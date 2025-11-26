@@ -8,7 +8,7 @@ use std::process::Command;
 /// Helper to run CLI command
 fn run_cli_command(args: &[&str]) -> std::process::Output {
     Command::new("cargo")
-        .args(&["run", "--"])
+        .args(["run", "--"])
         .args(args)
         .output()
         .expect("Failed to execute CLI command")

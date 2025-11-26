@@ -6,7 +6,9 @@ use workspace_tools::workflow::disagreement_resolution::{
     Authority, Disagreement, DisagreementApprovalDecision, DisagreementApprovalRequest,
     DisagreementDetector, DisagreementLogger, DisagreementResolver, DisagreementType,
 };
-use workspace_tools::workflow::message_protocol::{MessageConstraints, MessageType, ProtocolMessage};
+use workspace_tools::workflow::message_protocol::{
+    MessageConstraints, MessageType, ProtocolMessage,
+};
 use workspace_tools::workflow::WorkflowPhase;
 
 #[test]

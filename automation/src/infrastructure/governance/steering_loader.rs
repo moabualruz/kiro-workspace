@@ -60,11 +60,11 @@ impl SteeringRuleLoader {
         sorted.sort_by(|a, b| {
             let a_is_project = a.id.contains(&format!(
                 "project-{}",
-                context.project.as_ref().unwrap_or(&String::new())
+                context.project.clone().unwrap_or_default()
             ));
             let b_is_project = b.id.contains(&format!(
                 "project-{}",
-                context.project.as_ref().unwrap_or(&String::new())
+                context.project.clone().unwrap_or_default()
             ));
 
             if a_is_project && !b_is_project {

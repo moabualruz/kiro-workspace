@@ -289,7 +289,8 @@ impl BulkLearningCoordinator {
                 aggregated.push(AggregatedPattern {
                     name,
                     pattern_type: pattern_type.clone(),
-                    frequency: (unique_projects as f64 / total_projects.max(1) as f64).min(1.0),
+                    frequency: (unique_projects as f64 / total_projects.max(1) as f64)
+                        .clamp(0.0, 1.0),
                     projects_found: unique_projects,
                     total_occurrences: group.len(),
                     confidence: avg_confidence,

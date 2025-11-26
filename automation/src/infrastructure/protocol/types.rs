@@ -166,15 +166,9 @@ impl AutomationMessageType {
     pub fn from_str(s: &str) -> Option<Self> {
         match s {
             "Analysis" | "analysis" => Some(AutomationMessageType::Analysis),
-            "Clarification" | "clarification" => {
-                Some(AutomationMessageType::Clarification)
-            }
-            "Refinement" | "refinement" => {
-                Some(AutomationMessageType::Refinement)
-            }
-            "Validation" | "validation" => {
-                Some(AutomationMessageType::Validation)
-            }
+            "Clarification" | "clarification" => Some(AutomationMessageType::Clarification),
+            "Refinement" | "refinement" => Some(AutomationMessageType::Refinement),
+            "Validation" | "validation" => Some(AutomationMessageType::Validation),
             "Approval" | "approval" => Some(AutomationMessageType::Approval),
             _ => None,
         }

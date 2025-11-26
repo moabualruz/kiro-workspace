@@ -418,5 +418,5 @@ async fn property_export_documentation_no_url() {
     // Property: Examples must still be included
     let examples = doc.get("examples").unwrap();
     assert!(examples.is_array());
-    assert!(examples.as_array().unwrap().len() > 0);
+    assert!(!examples.as_array().unwrap().is_empty());
 }

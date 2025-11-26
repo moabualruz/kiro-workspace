@@ -663,50 +663,62 @@ InterfaceError (interface layer)
 
 A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
-### Property 1: Dependency Flow Unidirectionality
+### Property 1: Layer Definition and Classification
 
-*For any* module in the codebase, if it imports from another module, that import SHALL only be from a layer below it (Interface → Application → Infrastructure → Domain). No upward dependencies are permitted.
+*For any* module in the codebase, it SHALL be classified into exactly one of the four layers (presentation, application, domain, infrastructure), and that classification SHALL be verifiable through the module's location in the directory structure and its dependencies.
 
-**Validates: Requirements M3-1**
+**Validates: Requirements F9-1**
 
-### Property 2: Repository Trait Implementation
+### Property 2: Dependency Flow Unidirectionality
+
+*For any* module in the codebase, if it imports from another module, that import SHALL only be from a layer below it (Interface → Application → Infrastructure → Domain). No upward dependencies are permitted, and this SHALL be enforced at compile time.
+
+**Validates: Requirements F9-2**
+
+### Property 3: Separation of Concerns
+
+*For any* module, all exported types and functions SHALL be related to a single, well-defined responsibility that can be described in one sentence. No module SHALL contain logic from multiple layers.
+
+**Validates: Requirements F9-3**
+
+### Property 4: Module Interface Completeness
+
+*For any* public module interface, all exported types and functions SHALL have documentation including parameter types, return types, and usage examples. The interface SHALL be stable and changes SHALL be documented with version numbers and migration guides.
+
+**Validates: Requirements F9-4**
+
+### Property 5: Repository Trait Implementation
 
 *For any* repository interface defined in the domain layer, there SHALL exist at least one concrete implementation in the infrastructure layer that implements all methods of the trait without modification to the domain interface.
 
-**Validates: Requirements M3-2**
+**Validates: Requirements F9-2**
 
-### Property 3: Dependency Injection Completeness
+### Property 6: Dependency Injection Completeness
 
 *For any* handler or service in the application layer, all external dependencies (repositories, services, adapters) SHALL be injected through constructor parameters or trait objects, never accessed through global state or direct instantiation.
 
-**Validates: Requirements M3-2**
+**Validates: Requirements F9-2**
 
-### Property 4: Command Handler Consistency
-
-*For any* command type, there SHALL exist exactly one registered handler in the command bus, and that handler SHALL implement the CommandHandler trait with a single execute method that returns a Result type.
-
-**Validates: Requirements M3-3**
-
-### Property 5: Event Handler Isolation
-
-*For any* domain event published through the event bus, all registered event handlers SHALL be invoked independently, and failure of one handler SHALL not prevent other handlers from being invoked.
-
-**Validates: Requirements M3-4**
-
-### Property 6: No Behavior Changes
+### Property 7: No Behavior Changes
 
 *For any* public API or CLI command, the observable behavior before and after architectural refactoring SHALL remain identical. All tests passing without modification verifies this property.
 
-**Validates: Requirements M3-1, M3-2, M3-3, M3-4**
+**Validates: Requirements F9-1, F9-2, F9-3, F9-4**
 
 ## Exit Criteria
 
+- [ ] Architectural layers defined (presentation, application, domain, infrastructure)
+- [ ] Each layer has documented purpose and non-overlapping responsibilities
+- [ ] All modules classified into exactly one layer
+- [ ] Dependency boundaries implemented and enforced at compile time
+- [ ] Build system rejects cross-layer dependency violations
+- [ ] Separation of concerns applied to all modules
+- [ ] Module interfaces documented with examples
+- [ ] `cargo build` succeeds without warnings
 - [ ] `cargo test --all` returns exit code 0
-- [ ] Architectural changes documented with justifications
-- [ ] Updated directory tree provided
-- [ ] No behavior changes verified (all existing tests pass)
-- [ ] All tests pass without modification
+- [ ] All existing tests pass without modification
 - [ ] Module re-exports implemented for simplified imports
 - [ ] Dependency inversion applied to all external dependencies
 - [ ] Command bus implemented and integrated with CLI
 - [ ] Event bus implemented and integrated with domain operations
+- [ ] Architecture documentation provided

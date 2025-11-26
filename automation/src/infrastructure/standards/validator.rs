@@ -170,11 +170,16 @@ impl DocumentationValidator {
 
         // Pattern to match function declarations
         let function_pattern =
-            Regex::new(r"(?:pub\s+)?(?:async\s+)?fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").unwrap();
+            Regex::new(r"(?:pub\s+)?(?:async\s+)?fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(")
+                .expect("valid regex pattern");
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = function_pattern.captures(line) {
-                let func_name = cap.get(1).unwrap().as_str().to_string();
+                let func_name = cap
+                    .get(1)
+                    .expect("capture group exists")
+                    .as_str()
+                    .to_string();
 
                 // Check if there's a doc comment on the previous line
                 let has_doc = if line_idx > 0 {
@@ -201,11 +206,15 @@ impl DocumentationValidator {
         // Pattern to match class/struct declarations
         let class_pattern =
             Regex::new(r"(?:pub\s+)?(?:struct|class|interface)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*[{<]")
-                .unwrap();
+                .expect("valid regex pattern");
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = class_pattern.captures(line) {
-                let class_name = cap.get(1).unwrap().as_str().to_string();
+                let class_name = cap
+                    .get(1)
+                    .expect("capture group exists")
+                    .as_str()
+                    .to_string();
 
                 // Check if there's a doc comment on the previous line
                 let has_doc = if line_idx > 0 {
@@ -232,11 +241,15 @@ impl DocumentationValidator {
         // Pattern to match functions without JSDoc
         let function_pattern =
             Regex::new(r"(?:export\s+)?(?:async\s+)?function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(")
-                .unwrap();
+                .expect("valid regex pattern");
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = function_pattern.captures(line) {
-                let func_name = cap.get(1).unwrap().as_str().to_string();
+                let func_name = cap
+                    .get(1)
+                    .expect("capture group exists")
+                    .as_str()
+                    .to_string();
 
                 // Check if there's a JSDoc comment on the previous line
                 let has_jsdoc = if line_idx > 0 {
@@ -261,11 +274,16 @@ impl DocumentationValidator {
         let lines: Vec<&str> = code.lines().collect();
 
         // Pattern to match Python function definitions
-        let function_pattern = Regex::new(r"def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").unwrap();
+        let function_pattern =
+            Regex::new(r"def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(").expect("valid regex pattern");
 
         for (line_idx, line) in lines.iter().enumerate() {
             if let Some(cap) = function_pattern.captures(line) {
-                let func_name = cap.get(1).unwrap().as_str().to_string();
+                let func_name = cap
+                    .get(1)
+                    .expect("capture group exists")
+                    .as_str()
+                    .to_string();
 
                 // Check if there's a docstring on the next line
                 let has_docstring = if line_idx + 1 < lines.len() {
@@ -428,7 +446,7 @@ impl FormattingRuleValidator {
 impl NamingConventionValidator {
     /// Check if a name matches a naming pattern
     pub fn matches_pattern(name: &str, pattern: &NamingPattern) -> bool {
-        let regex = Regex::new(pattern.pattern()).unwrap();
+        let regex = Regex::new(pattern.pattern()).expect("valid regex pattern");
         regex.is_match(name)
     }
 
@@ -475,10 +493,14 @@ impl NamingConventionValidator {
                     if ch == '_' || ch == '-' {
                         capitalize_next = true;
                     } else if capitalize_next {
-                        result.push(ch.to_uppercase().next().unwrap());
+                        if let Some(upper_ch) = ch.to_uppercase().next() {
+                            result.push(upper_ch);
+                        }
                         capitalize_next = false;
                     } else if result.is_empty() {
-                        result.push(ch.to_lowercase().next().unwrap());
+                        if let Some(lower_ch) = ch.to_lowercase().next() {
+                            result.push(lower_ch);
+                        }
                     } else {
                         result.push(ch);
                     }
@@ -492,7 +514,9 @@ impl NamingConventionValidator {
                     if ch == '_' || ch == '-' {
                         capitalize_next = true;
                     } else if capitalize_next {
-                        result.push(ch.to_uppercase().next().unwrap());
+                        if let Some(upper_ch) = ch.to_uppercase().next() {
+                            result.push(upper_ch);
+                        }
                         capitalize_next = false;
                     } else {
                         result.push(ch);
@@ -505,11 +529,13 @@ impl NamingConventionValidator {
                 for (i, ch) in name.chars().enumerate() {
                     if i > 0 && ch.is_uppercase() {
                         result.push('_');
-                        result.push(ch.to_lowercase().next().unwrap());
+                        if let Some(lower_ch) = ch.to_lowercase().next() {
+                            result.push(lower_ch);
+                        }
                     } else if ch == '-' {
                         result.push('_');
-                    } else {
-                        result.push(ch.to_lowercase().next().unwrap());
+                    } else if let Some(lower_ch) = ch.to_lowercase().next() {
+                        result.push(lower_ch);
                     }
                 }
                 result
@@ -527,10 +553,14 @@ impl NamingConventionValidator {
                         && !result.ends_with('_')
                     {
                         result.push('_');
-                        result.push(ch.to_uppercase().next().unwrap());
+                        if let Some(upper_ch) = ch.to_uppercase().next() {
+                            result.push(upper_ch);
+                        }
                         prev_was_upper = true;
                     } else {
-                        result.push(ch.to_uppercase().next().unwrap());
+                        if let Some(upper_ch) = ch.to_uppercase().next() {
+                            result.push(upper_ch);
+                        }
                         prev_was_upper = ch.is_uppercase();
                     }
                 }
@@ -541,11 +571,13 @@ impl NamingConventionValidator {
                 for (i, ch) in name.chars().enumerate() {
                     if i > 0 && ch.is_uppercase() {
                         result.push('-');
-                        result.push(ch.to_lowercase().next().unwrap());
+                        if let Some(lower_ch) = ch.to_lowercase().next() {
+                            result.push(lower_ch);
+                        }
                     } else if ch == '_' {
                         result.push('-');
-                    } else {
-                        result.push(ch.to_lowercase().next().unwrap());
+                    } else if let Some(lower_ch) = ch.to_lowercase().next() {
+                        result.push(lower_ch);
                     }
                 }
                 result

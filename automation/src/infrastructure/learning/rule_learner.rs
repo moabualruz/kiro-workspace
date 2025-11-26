@@ -388,7 +388,7 @@ impl RuleImprovementDetector {
 
             // Check if rule already exists
             let rule_name = format!("{}-rule", pattern.name);
-            let _rule_exists = existing_rules.iter().any(|r| r == &rule_name);
+            let _rule_exists = existing_rules.contains(&rule_name);
 
             // Generate improvement opportunity
             let confidence = pattern.confidence;

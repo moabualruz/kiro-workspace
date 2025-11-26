@@ -102,25 +102,24 @@ impl DefaultVersionResolver {
         let cargo_toml_path = project_dir.join("Cargo.toml");
 
         if !cargo_toml_path.exists() {
-            return Err(Error::IoError(format!(
+            return Err(Error::Io(format!(
                 "Cargo.toml not found: {}",
                 cargo_toml_path.to_string_lossy()
             )));
         }
 
-        let content =
-            fs::read_to_string(&cargo_toml_path).map_err(|e| Error::IoError(e.to_string()))?;
+        let content = fs::read_to_string(&cargo_toml_path).map_err(|e| Error::Io(e.to_string()))?;
 
         content
             .parse::<DocumentMut>()
-            .map_err(|e| Error::CargoTomlParseError(e.to_string()))
+            .map_err(|e| Error::CargoTomlParse(e.to_string()))
     }
 
     /// Writes the Cargo.toml file
     fn write_cargo_toml(project_dir: &Path, doc: &DocumentMut) -> Result<()> {
         let cargo_toml_path = project_dir.join("Cargo.toml");
 
-        fs::write(&cargo_toml_path, doc.to_string()).map_err(|e| Error::IoError(e.to_string()))
+        fs::write(&cargo_toml_path, doc.to_string()).map_err(|e| Error::Io(e.to_string()))
     }
 
     /// Updates a dependency in the document

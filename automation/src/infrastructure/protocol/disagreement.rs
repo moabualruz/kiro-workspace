@@ -254,7 +254,7 @@ impl DefaultDisagreementEscalator {
     pub fn get_escalation_log(&self) -> ProtocolResult<Vec<Disagreement>> {
         self.escalation_log
             .lock()
-            .map(|log| log.clone())
+            .map(|log| log.to_vec())
             .map_err(|e| {
                 ProtocolError::DisagreementError(format!("Failed to access escalation log: {}", e))
             })

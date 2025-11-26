@@ -191,7 +191,7 @@ fn test_exception_expiration_timestamp_update() {
         ExceptionDuration::TimeLimited { expires_at: past },
     );
 
-    let original_updated_at = exception.updated_at;
+    let _original_updated_at = exception.updated_at;
     assert!(registry.register_exception(&exception).is_ok());
 
     // Wait a bit to ensure timestamp difference

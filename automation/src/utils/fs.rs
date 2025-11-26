@@ -88,10 +88,12 @@ pub fn replace_placeholders_in_dir(
 
         if path.is_file() {
             if let Some(ext) = path.extension() {
-                if extensions.contains(&ext.to_str().unwrap_or(""))
-                    && replace_placeholders_in_file(path, placeholders).is_ok()
-                {
-                    count += 1;
+                if let Some(ext_str) = ext.to_str() {
+                    if extensions.contains(&ext_str)
+                        && replace_placeholders_in_file(path, placeholders).is_ok()
+                    {
+                        count += 1;
+                    }
                 }
             }
         }
@@ -132,7 +134,8 @@ pub fn generate_name_variations(name: &str) -> HashMap<String, String> {
 }
 
 fn to_kebab_case(s: &str) -> String {
-    let re = Regex::new(r"([A-Z])").unwrap();
+    // This regex is a compile-time constant pattern, safe to unwrap
+    let re = Regex::new(r"([A-Z])").expect("valid regex pattern");
     re.replace_all(s, "-$1")
         .to_lowercase()
         .trim_start_matches('-')
@@ -140,7 +143,8 @@ fn to_kebab_case(s: &str) -> String {
 }
 
 fn to_snake_case(s: &str) -> String {
-    let re = Regex::new(r"([A-Z])").unwrap();
+    // This regex is a compile-time constant pattern, safe to unwrap
+    let re = Regex::new(r"([A-Z])").expect("valid regex pattern");
     re.replace_all(s, "_$1")
         .to_lowercase()
         .trim_start_matches('_')
@@ -153,6 +157,10 @@ fn to_camel_case(s: &str) -> String {
     }
 
     let mut chars = s.chars();
-    let first = chars.next().unwrap().to_lowercase().to_string();
+    let first = chars
+        .next()
+        .expect("string is not empty")
+        .to_lowercase()
+        .to_string();
     first + chars.as_str()
 }

@@ -3,10 +3,10 @@ use std::collections::HashMap;
 use workspace_tools::standards::compliance::{
     ComplianceReporter, DefaultComplianceReporter, ProjectCompliance, TrendDirection,
 };
+use workspace_tools::standards::{AuditLogEntry, CodeLocation, ViolationSeverity};
 use workspace_tools::standards::{
     ComplianceExportFormat, ComplianceReport, EnforcementAction, StandardViolation,
 };
-use workspace_tools::standards::{AuditLogEntry, CodeLocation, ViolationSeverity};
 
 fn create_test_audit_log(
     project_id: &str,

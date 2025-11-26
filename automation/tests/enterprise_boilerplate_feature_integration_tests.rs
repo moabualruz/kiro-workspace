@@ -266,16 +266,12 @@ mod enterprise_boilerplate_feature_integration_tests {
             fs::create_dir_all(&feature_dir).ok();
 
             // Create feature implementation file
-            fs::write(
-                feature_dir.join("mod.rs"),
-                &format!("// {} module", feature),
-            )
-            .ok();
+            fs::write(feature_dir.join("mod.rs"), format!("// {} module", feature)).ok();
 
             // Create feature configuration
             fs::write(
                 project_dir.join("config").join(format!("{}.yaml", feature)),
-                &format!("# {} configuration", feature),
+                format!("# {} configuration", feature),
             )
             .ok();
         }

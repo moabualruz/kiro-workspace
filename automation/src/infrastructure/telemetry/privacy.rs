@@ -118,7 +118,7 @@ impl PrivacyProtector {
 
     /// Check if a field is sensitive
     pub fn is_sensitive(&self, field: &str) -> bool {
-        self.sensitive_fields.iter().any(|f| f == field)
+        self.sensitive_fields.contains(&field.to_string())
     }
 
     /// Get excluded fields for a privacy level

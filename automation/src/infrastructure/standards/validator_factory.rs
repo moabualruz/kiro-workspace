@@ -223,8 +223,8 @@ impl BaseValidator {
             // Calculate line and column
             let mut line = 1;
             let mut column = 1;
-            for (i, ch) in code.chars().enumerate() {
-                if i == start {
+            for (byte_idx, ch) in code.char_indices() {
+                if byte_idx == start {
                     break;
                 }
                 if ch == '\n' {

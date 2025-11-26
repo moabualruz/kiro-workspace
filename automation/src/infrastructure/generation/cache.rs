@@ -286,16 +286,15 @@ fn compare_versions(v1: &str, v2: &str) -> i32 {
     let parts2: Vec<u32> = v2.split('.').filter_map(|p| p.parse().ok()).collect();
 
     // Use iterator-based approach with modern Rust patterns
-    for i in 0..3 {
-        let p1 = parts1.get(i).copied().unwrap_or(0);
-        let p2 = parts2.get(i).copied().unwrap_or(0);
-
-        match p1.cmp(&p2) {
-            std::cmp::Ordering::Greater => return 1,
-            std::cmp::Ordering::Less => return -1,
-            std::cmp::Ordering::Equal => continue,
-        }
-    }
-
-    0
+    (0..3)
+        .find_map(|i| {
+            let p1 = parts1.get(i).copied().unwrap_or(0);
+            let p2 = parts2.get(i).copied().unwrap_or(0);
+            match p1.cmp(&p2) {
+                std::cmp::Ordering::Greater => Some(1),
+                std::cmp::Ordering::Less => Some(-1),
+                std::cmp::Ordering::Equal => None,
+            }
+        })
+        .unwrap_or(0)
 }

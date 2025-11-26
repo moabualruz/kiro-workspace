@@ -15,13 +15,13 @@ pub enum Error {
     InvalidVersion(String),
 
     /// Cargo.toml parsing error
-    CargoTomlParseError(String),
+    CargoTomlParse(String),
 
     /// Cargo.lock parsing error
-    CargoLockParseError(String),
+    CargoLockParse(String),
 
     /// Crates.io API error
-    CratesIoError(String),
+    CratesIo(String),
 
     /// Build failure
     BuildFailure(String),
@@ -36,7 +36,7 @@ pub enum Error {
     YankedVersion(String),
 
     /// IO error
-    IoError(String),
+    Io(String),
 
     /// Report generation error
     ReportGeneration(String),
@@ -50,14 +50,14 @@ impl fmt::Display for Error {
         match self {
             Error::DependencyNotFound(name) => write!(f, "Dependency not found: {}", name),
             Error::InvalidVersion(version) => write!(f, "Invalid version format: {}", version),
-            Error::CargoTomlParseError(msg) => write!(f, "Failed to parse Cargo.toml: {}", msg),
-            Error::CargoLockParseError(msg) => write!(f, "Failed to parse Cargo.lock: {}", msg),
-            Error::CratesIoError(msg) => write!(f, "Crates.io API error: {}", msg),
+            Error::CargoTomlParse(msg) => write!(f, "Failed to parse Cargo.toml: {}", msg),
+            Error::CargoLockParse(msg) => write!(f, "Failed to parse Cargo.lock: {}", msg),
+            Error::CratesIo(msg) => write!(f, "Crates.io API error: {}", msg),
             Error::BuildFailure(msg) => write!(f, "Build failure: {}", msg),
             Error::TestFailure(msg) => write!(f, "Test failure: {}", msg),
             Error::VersionConflict(msg) => write!(f, "Version conflict: {}", msg),
             Error::YankedVersion(version) => write!(f, "Yanked version: {}", version),
-            Error::IoError(msg) => write!(f, "IO error: {}", msg),
+            Error::Io(msg) => write!(f, "IO error: {}", msg),
             Error::ReportGeneration(msg) => write!(f, "Report generation error: {}", msg),
             Error::Other(msg) => write!(f, "Error: {}", msg),
         }
@@ -68,7 +68,7 @@ impl std::error::Error for Error {}
 
 impl From<std::io::Error> for Error {
     fn from(err: std::io::Error) -> Self {
-        Error::IoError(err.to_string())
+        Error::Io(err.to_string())
     }
 }
 

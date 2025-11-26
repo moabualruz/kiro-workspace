@@ -31,7 +31,9 @@ mod enterprise_boilerplate_generation_e2e_tests {
     struct TechnologyStack {
         language: String,
         framework: String,
+        #[allow(dead_code)]
         runtime: String,
+        #[allow(dead_code)]
         package_manager: String,
     }
 
@@ -49,9 +51,11 @@ mod enterprise_boilerplate_generation_e2e_tests {
         root_path: String,
         structure: ProjectStructure,
         configuration_files: Vec<String>,
+        #[allow(dead_code)]
         source_files: Vec<String>,
         documentation_files: Vec<String>,
         applied_standards: Vec<String>,
+        #[allow(dead_code)]
         compliance_status: String,
     }
 
@@ -67,6 +71,7 @@ mod enterprise_boilerplate_generation_e2e_tests {
     struct ComplianceResult {
         is_compliant: bool,
         violations: Vec<String>,
+        #[allow(dead_code)]
         warnings: Vec<String>,
     }
 
@@ -131,7 +136,7 @@ mod enterprise_boilerplate_generation_e2e_tests {
             files.push(format!("config/{}.yaml", feature));
         }
 
-        let mut documentation_files = vec![
+        let documentation_files = vec![
             "README.md".to_string(),
             "docs/ARCHITECTURE.md".to_string(),
             "docs/SECURITY.md".to_string(),

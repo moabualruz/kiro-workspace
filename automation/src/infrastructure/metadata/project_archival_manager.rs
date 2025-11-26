@@ -182,7 +182,7 @@ impl ProjectArchivalManager {
         let metadata = self.archival_metadata.read();
         metadata
             .iter()
-            .map(|(id, meta)| (id.clone(), meta.clone()))
+            .map(|(id, meta)| (id.to_string(), meta.clone()))
             .collect()
     }
 

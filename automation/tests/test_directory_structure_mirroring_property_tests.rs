@@ -65,7 +65,7 @@ fn test_directory_structure_mirroring() {
 
 #[test]
 fn test_core_module_structure_mirroring() {
-    let src_core = Path::new("src/core");
+    let _src_core = Path::new("src/core");
     let tests_core = Path::new("tests/core");
 
     assert!(
@@ -110,7 +110,7 @@ fn test_cli_module_structure_mirroring() {
 
 #[test]
 fn test_infrastructure_module_structure_mirroring() {
-    let tests_infra = Path::new("tests/infrastructure");
+    let _tests_infra = Path::new("tests/infrastructure");
 
     // Infrastructure tests may be organized as a single directory or with subdirectories
     // The important thing is that test files exist for infrastructure modules
@@ -196,7 +196,7 @@ fn test_test_files_organized_by_module() {
     let tests_path = Path::new("tests");
 
     // Verify that test files are organized in subdirectories, not at root
-    let root_test_files: Vec<_> = WalkDir::new(tests_path)
+    let _root_test_files: Vec<_> = WalkDir::new(tests_path)
         .max_depth(1)
         .into_iter()
         .filter_map(|e| e.ok())

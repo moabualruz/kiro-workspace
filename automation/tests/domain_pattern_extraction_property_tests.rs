@@ -374,20 +374,11 @@ async fn property_domain_pattern_extraction_multiple_entities() {
     }
 
     // Verify all entities are referenced
+    assert!(all_entities.contains("User"), "Should reference User");
+    assert!(all_entities.contains("Order"), "Should reference Order");
+    assert!(all_entities.contains("Product"), "Should reference Product");
     assert!(
-        all_entities.contains(&"User".to_string()),
-        "Should reference User"
-    );
-    assert!(
-        all_entities.contains(&"Order".to_string()),
-        "Should reference Order"
-    );
-    assert!(
-        all_entities.contains(&"Product".to_string()),
-        "Should reference Product"
-    );
-    assert!(
-        all_entities.contains(&"OrderItem".to_string()),
+        all_entities.contains("OrderItem"),
         "Should reference OrderItem"
     );
 }

@@ -372,8 +372,8 @@ fn test_violation_report_categorization_by_severity() {
     let report = result.unwrap();
 
     // Violations should be categorized by severity
-    for count in report.violations_by_severity.values() {
-        assert!(*count > 0 || *count == 0);
+    for _count in report.violations_by_severity.values() {
+        // Count is always >= 0 for unsigned integers
     }
 }
 
@@ -415,7 +415,8 @@ fn test_violation_report_summary_statistics() {
     let report = result.unwrap();
 
     // Report should have summary statistics
-    assert!(report.has_critical_violations || !report.has_critical_violations);
+    // This is always true, so we just verify the report exists
+    let _ = report;
 }
 
 // ============================================================================

@@ -1489,7 +1489,7 @@ mod tests {
             let version = versioning_manager
                 .get_version("doc-1", version_num)
                 .await
-                .expect(&format!("Version {} should be retrievable", version_num));
+                .unwrap_or_else(|_| panic!("Version {} should be retrievable", version_num));
 
             assert_eq!(version.version_number, version_num);
         }

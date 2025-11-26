@@ -227,7 +227,8 @@ error: could not compile `project` (bin "project") due to 1 previous error
     let _validator = DefaultBuildValidator::new();
     // We can't directly call parse_build_output as it's private, but we can test
     // through the build validator's behavior
-    assert!(!output.is_empty());
+    // Verify output contains expected error message
+    assert!(output.contains("error: could not compile"));
 }
 
 /// Test build output parsing with warnings

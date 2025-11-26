@@ -201,7 +201,7 @@ mod enterprise_boilerplate_e2e_tests {
         for feature in &features {
             let feature_dir = project_dir.join("src").join(feature);
             fs::create_dir_all(&feature_dir)
-                .expect(&format!("Failed to create {} directory", feature));
+                .unwrap_or_else(|_| panic!("Failed to create {} directory", feature));
         }
 
         // Verify all features are present
@@ -239,7 +239,7 @@ mod enterprise_boilerplate_e2e_tests {
             let path = project_dir.join(config_file);
             fs::create_dir_all(path.parent().unwrap()).ok();
             fs::write(&path, "# Configuration file")
-                .expect(&format!("Failed to create {}", config_file));
+                .unwrap_or_else(|_| panic!("Failed to create {}", config_file));
         }
 
         // Verify configuration files
@@ -284,7 +284,7 @@ mod enterprise_boilerplate_e2e_tests {
         for (file_path, content) in &doc_files {
             let path = project_dir.join(file_path);
             fs::create_dir_all(path.parent().unwrap()).ok();
-            fs::write(&path, content).expect(&format!("Failed to create {}", file_path));
+            fs::write(&path, content).unwrap_or_else(|_| panic!("Failed to create {}", file_path));
         }
 
         // Verify documentation files
@@ -295,8 +295,8 @@ mod enterprise_boilerplate_e2e_tests {
         for (file_path, _) in &doc_files {
             let path = project_dir.join(file_path);
             if path.exists() {
-                let content =
-                    fs::read_to_string(&path).expect(&format!("Failed to read {}", file_path));
+                let content = fs::read_to_string(&path)
+                    .unwrap_or_else(|_| panic!("Failed to read {}", file_path));
                 assert!(
                     !content.is_empty(),
                     "Documentation file {} should not be empty",
@@ -563,8 +563,8 @@ mod enterprise_boilerplate_e2e_tests {
         for (path, _expected_content) in &docs {
             let full_path = project_dir.join(path);
             if full_path.exists() {
-                let content =
-                    fs::read_to_string(&full_path).expect(&format!("Failed to read {}", path));
+                let content = fs::read_to_string(&full_path)
+                    .unwrap_or_else(|_| panic!("Failed to read {}", path));
                 assert!(
                     content.contains("# "),
                     "Documentation {} should have proper markdown headers",

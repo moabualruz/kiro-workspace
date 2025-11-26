@@ -414,7 +414,7 @@ fn test_evolution_result_documenter_finalize() {
     EvolutionResultDocumenter::finalize_documentation(&mut doc, "Completed".to_string());
 
     assert_eq!(doc.summary.status, "Completed");
-    assert!(doc.summary.duration_seconds > 0 || doc.summary.duration_seconds == 0);
+    // duration_seconds is always >= 0 for unsigned integers
 }
 
 #[test]

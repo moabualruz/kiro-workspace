@@ -241,12 +241,12 @@ proptest! {
         for i in 0..5 {
             let result = resolver
                 .update_dependencies(project_dir, &dependencies)
-                .expect(&format!("Update {} should succeed", i + 1));
+                .unwrap_or_else(|_| panic!("Update {} should succeed", i + 1));
 
             prop_assert!(result.success, "Update {} should succeed", i + 1);
 
             let content = fs::read_to_string(project_dir.join("Cargo.toml"))
-                .expect(&format!("Failed to read Cargo.toml after update {}", i + 1));
+                .unwrap_or_else(|_| panic!("Failed to read Cargo.toml after update {}", i + 1));
 
             contents.push(content);
         }

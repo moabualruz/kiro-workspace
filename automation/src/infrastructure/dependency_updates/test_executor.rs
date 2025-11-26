@@ -323,7 +323,7 @@ test result: ok. 2 passed; 0 failed; 1 skipped; 0 measured; 0 filtered out
 
     #[test]
     fn test_default_test_executor_creation() {
-        let _executor = DefaultTestExecutor::default();
+        let _executor = DefaultTestExecutor;
         let _executor2 = DefaultTestExecutor::new();
         // Just verify they can be created
     }

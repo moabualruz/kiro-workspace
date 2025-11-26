@@ -293,7 +293,7 @@ fn test_configuration_error_reporting_missing_fields() {
 /// **Validates: Requirements F4-1-5.1**
 #[test]
 fn test_configuration_format_support_round_trip_json() {
-    let manager = StandardsConfigurationManager::new();
+    let _manager = StandardsConfigurationManager::new();
 
     // Create a configuration
     let mut standards = HashMap::new();
@@ -347,7 +347,7 @@ fn test_configuration_format_support_round_trip_json() {
 /// **Validates: Requirements F4-1-5.1**
 #[test]
 fn test_configuration_format_support_round_trip_yaml() {
-    let manager = StandardsConfigurationManager::new();
+    let _manager = StandardsConfigurationManager::new();
 
     // Create a configuration
     let mut standards = HashMap::new();

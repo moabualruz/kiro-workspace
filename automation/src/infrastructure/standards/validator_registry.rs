@@ -106,12 +106,12 @@ impl ValidatorUtils {
         let mut column = 1;
         let mut context = String::new();
 
-        for (i, ch) in code.chars().enumerate() {
-            if i == match_start {
+        for (byte_idx, ch) in code.char_indices() {
+            if byte_idx == match_start {
                 // Extract context around the match
-                let context_start = i.saturating_sub(40);
-                let context_end = if i + (match_end - match_start) + 40 < code.len() {
-                    i + (match_end - match_start) + 40
+                let context_start = byte_idx.saturating_sub(40);
+                let context_end = if byte_idx + (match_end - match_start) + 40 < code.len() {
+                    byte_idx + (match_end - match_start) + 40
                 } else {
                     code.len()
                 };
@@ -285,8 +285,8 @@ impl AstParser {
     /// Extract function declarations from code
     pub fn extract_functions(code: &str) -> Vec<(String, usize)> {
         let mut functions = Vec::new();
-        let pattern =
-            regex::Regex::new(r"(?:async\s+)?function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)").unwrap();
+        let pattern = regex::Regex::new(r"(?:async\s+)?function\s+([a-zA-Z_$][a-zA-Z0-9_$]*)")
+            .expect("valid regex pattern");
 
         for cap in pattern.captures_iter(code) {
             if let Some(name_match) = cap.get(1) {
@@ -302,7 +302,8 @@ impl AstParser {
     /// Extract class declarations from code
     pub fn extract_classes(code: &str) -> Vec<(String, usize)> {
         let mut classes = Vec::new();
-        let pattern = regex::Regex::new(r"class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)").unwrap();
+        let pattern =
+            regex::Regex::new(r"class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)").expect("valid regex pattern");
 
         for cap in pattern.captures_iter(code) {
             if let Some(name_match) = cap.get(1) {

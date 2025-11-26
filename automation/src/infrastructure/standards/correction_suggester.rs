@@ -48,7 +48,9 @@ impl FormattingSuggestionStrategy {
         for (i, ch) in text.chars().enumerate() {
             if i > 0 && ch.is_uppercase() {
                 result.push('_');
-                result.push(ch.to_lowercase().next().unwrap());
+                if let Some(lower_ch) = ch.to_lowercase().next() {
+                    result.push(lower_ch);
+                }
             } else {
                 result.push(ch);
             }

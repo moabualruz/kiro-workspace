@@ -182,7 +182,7 @@ impl AffectedFilesSummary {
 
         let (most_affected_file, most_affected_file_count) = files_with_violations
             .first()
-            .map(|(file, count)| (Some(file.clone()), *count))
+            .map(|(file, count)| (Some(file.to_string()), *count))
             .unwrap_or((None, 0));
 
         Self {

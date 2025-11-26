@@ -296,15 +296,12 @@ fn compare_versions(v1: &str, v2: &str) -> std::cmp::Ordering {
     let parts1: Vec<u32> = v1.split('.').filter_map(|p| p.parse().ok()).collect();
     let parts2: Vec<u32> = v2.split('.').filter_map(|p| p.parse().ok()).collect();
 
-    for i in 0..3 {
-        let p1 = parts1.get(i).copied().unwrap_or(0);
-        let p2 = parts2.get(i).copied().unwrap_or(0);
-
-        match p1.cmp(&p2) {
-            std::cmp::Ordering::Equal => continue,
-            other => return other,
-        }
-    }
-
-    std::cmp::Ordering::Equal
+    (0..3)
+        .map(|i| {
+            let p1 = parts1.get(i).copied().unwrap_or(0);
+            let p2 = parts2.get(i).copied().unwrap_or(0);
+            p1.cmp(&p2)
+        })
+        .find(|&ord| ord != std::cmp::Ordering::Equal)
+        .unwrap_or(std::cmp::Ordering::Equal)
 }

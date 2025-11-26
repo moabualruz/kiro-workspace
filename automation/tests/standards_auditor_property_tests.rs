@@ -64,10 +64,10 @@ fn property_audit_log_accuracy_records_timestamp() {
 fn property_audit_log_accuracy_records_standard_name() {
     let mut auditor = InMemoryAuditor::new();
     let now = Utc::now();
-    let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+    let _range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
 
     // Generate entries with different standards
-    let standards = vec!["naming", "formatting", "documentation"];
+    let standards = ["naming", "formatting", "documentation"];
 
     for (i, standard) in standards.iter().enumerate() {
         let entry = AuditLogEntry::new(
@@ -96,7 +96,7 @@ fn property_audit_log_accuracy_records_standard_name() {
 fn property_audit_log_accuracy_records_violation_details() {
     let mut auditor = InMemoryAuditor::new();
     let now = Utc::now();
-    let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+    let _range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
 
     // Generate entries with violations
     for i in 0..5 {
@@ -155,10 +155,10 @@ fn property_audit_log_accuracy_records_violation_details() {
 fn property_audit_log_accuracy_records_resolution_status() {
     let mut auditor = InMemoryAuditor::new();
     let now = Utc::now();
-    let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+    let _range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
 
     // Generate entries with different enforcement actions
-    let actions = vec![
+    let actions = [
         EnforcementAction::Blocked,
         EnforcementAction::Warned,
         EnforcementAction::Reported,
@@ -191,7 +191,7 @@ fn property_audit_log_accuracy_records_resolution_status() {
 fn property_audit_log_accuracy_multiple_violations() {
     let mut auditor = InMemoryAuditor::new();
     let now = Utc::now();
-    let range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
+    let _range = DateRange::new(now - Duration::days(1), now + Duration::days(1));
 
     // Generate entries with multiple violations
     for i in 0..3 {
@@ -244,7 +244,7 @@ fn property_audit_log_accuracy_multiple_violations() {
 #[test]
 fn property_audit_log_accuracy_preserves_all_fields() {
     let mut auditor = InMemoryAuditor::new();
-    let now = Utc::now();
+    let _now = Utc::now();
 
     // Create a comprehensive entry with all fields
     let mut entry = AuditLogEntry::new(
@@ -386,7 +386,7 @@ fn property_audit_log_accuracy_compliance_metrics_accuracy() {
                 severity,
                 CodeLocation::new(
                     format!("src/file-{}.rs", i),
-                    10 + j as usize,
+                    10 + j,
                     5,
                     "let x = 5;".to_string(),
                 ),

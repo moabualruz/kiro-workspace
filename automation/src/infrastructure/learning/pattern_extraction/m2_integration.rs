@@ -118,7 +118,13 @@ impl M2PatternExtractionIntegration {
         // Prepare files for extraction
         let files_for_extraction: Vec<(String, String, String)> = generated_files
             .iter()
-            .map(|f| (f.content.clone(), f.language.clone(), f.path.clone()))
+            .map(|f| {
+                (
+                    f.content.to_string(),
+                    f.language.to_string(),
+                    f.path.to_string(),
+                )
+            })
             .collect();
 
         // Extract patterns from all generated files
@@ -197,7 +203,13 @@ impl M2PatternExtractionIntegration {
     ) -> Result<Vec<ExtractedPattern>> {
         let files_for_extraction: Vec<(String, String, String)> = files
             .iter()
-            .map(|f| (f.content.clone(), f.language.clone(), f.path.clone()))
+            .map(|f| {
+                (
+                    f.content.to_string(),
+                    f.language.to_string(),
+                    f.path.to_string(),
+                )
+            })
             .collect();
 
         self.api.extract_from_files(files_for_extraction).await

@@ -66,8 +66,8 @@ pub use configuration::{
 // Re-export enforcement types
 #[allow(unused_imports)]
 pub use enforcement_types::{
-    AuditEventType, AuditLogEntry, CodeLocation, EnforcementAction, EnforcementResult, StandardViolation,
-    ValidationResult, ViolationSeverity,
+    AuditEventType, AuditLogEntry, CodeLocation, EnforcementAction, EnforcementResult,
+    StandardViolation, ValidationResult, ViolationSeverity,
 };
 pub use enforcer::StandardsEnforcer;
 

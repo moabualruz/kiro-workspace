@@ -203,16 +203,16 @@ fn test_migration_quality_gate_checks_default() {
 
 #[test]
 fn test_migration_quality_gate_checks_all_pass() {
-    let mut checks = MigrationQualityGateChecks::default();
-
-    checks.has_valid_syntax = true;
-    checks.is_idempotent = true;
-    checks.has_rollback = true;
-    checks.follows_naming_conventions = true;
-    checks.has_documentation = true;
-    checks.is_atomic = true;
-    checks.includes_constraints = true;
-    checks.includes_indexes = true;
+    let checks = MigrationQualityGateChecks {
+        has_valid_syntax: true,
+        is_idempotent: true,
+        has_rollback: true,
+        follows_naming_conventions: true,
+        has_documentation: true,
+        is_atomic: true,
+        includes_constraints: true,
+        includes_indexes: true,
+    };
 
     assert!(checks.all_pass());
     assert!(checks.failed_checks().is_empty());

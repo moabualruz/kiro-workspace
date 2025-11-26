@@ -415,7 +415,7 @@ fn test_no_rust_files_outside_src_and_tests() {
     let root_dir = PathBuf::from(".");
 
     // Directories to skip
-    let skip_dirs = vec![
+    let _skip_dirs = vec![
         "src",
         "tests",
         "target",
@@ -443,7 +443,7 @@ fn test_no_rust_files_outside_src_and_tests() {
             // Check for .rs files
             if let Some(ext) = path.extension() {
                 if ext == "rs" {
-                    let file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
+                    let _file_name = path.file_name().and_then(|n| n.to_str()).unwrap_or("");
 
                     // Should not find .rs files in root
                     panic!("Rust file found outside src/ and tests/: {:?}", path);

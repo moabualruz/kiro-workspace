@@ -7,7 +7,7 @@ use workspace_tools::standards::exception_management::{
 };
 
 fn create_valid_request(
-    id: &str,
+    _id: &str,
     developer_id: &str,
     workspace_id: &str,
     standard_id: &str,

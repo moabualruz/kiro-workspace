@@ -4,7 +4,6 @@ use std::collections::HashMap;
 use workspace_tools::standards::compliance::ComplianceReporter;
 use workspace_tools::standards::compliance::DefaultComplianceReporter;
 use workspace_tools::standards::enforcement_types::CodeLocation;
-use workspace_tools::standards::ComplianceReport;
 use workspace_tools::standards::{
     AuditLogEntry, ComplianceExportFormat, EnforcementAction, StandardViolation, ViolationSeverity,
 };

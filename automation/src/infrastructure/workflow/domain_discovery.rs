@@ -230,7 +230,7 @@ impl ProposedEntity {
 
     /// Set confidence score
     pub fn set_confidence(&mut self, confidence: f64) {
-        self.confidence = confidence.max(0.0).min(1.0);
+        self.confidence = confidence.clamp(0.0, 1.0);
     }
 }
 
@@ -312,7 +312,7 @@ impl ProposedEvent {
 
     /// Set confidence score
     pub fn set_confidence(&mut self, confidence: f64) {
-        self.confidence = confidence.max(0.0).min(1.0);
+        self.confidence = confidence.clamp(0.0, 1.0);
     }
 }
 

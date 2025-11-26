@@ -159,7 +159,13 @@ impl CodeGenerationIntegration {
         for batch in files.chunks(self.config.batch_size) {
             let batch_files: Vec<(String, String, String)> = batch
                 .iter()
-                .map(|f| (f.code.clone(), f.language.clone(), f.source_file.clone()))
+                .map(|f| {
+                    (
+                        f.code.to_string(),
+                        f.language.to_string(),
+                        f.source_file.to_string(),
+                    )
+                })
                 .collect();
 
             match self

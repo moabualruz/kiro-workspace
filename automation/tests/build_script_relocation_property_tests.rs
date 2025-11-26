@@ -352,17 +352,15 @@ fn walk_scripts_for_paths(dir: &PathBuf) -> std::io::Result<()> {
 
             if path.is_dir() {
                 let _ = walk_scripts_for_paths(&path);
-            } else {
-                if let Ok(content) = fs::read_to_string(&path) {
-                    // If script references src/, it should use correct relative path
-                    if content.contains("src/") {
-                        // From scripts/, src/ should be referenced as ../src/
-                        assert!(
-                            content.contains("../src/") || content.contains("..\\src\\"),
-                            "Build script {:?} should use correct relative path to src/",
-                            path
-                        );
-                    }
+            } else if let Ok(content) = fs::read_to_string(&path) {
+                // If script references src/, it should use correct relative path
+                if content.contains("src/") {
+                    // From scripts/, src/ should be referenced as ../src/
+                    assert!(
+                        content.contains("../src/") || content.contains("..\\src\\"),
+                        "Build script {:?} should use correct relative path to src/",
+                        path
+                    );
                 }
             }
         }
@@ -484,16 +482,14 @@ fn walk_scripts_for_test_code(dir: &PathBuf) -> std::io::Result<()> {
 
             if path.is_dir() {
                 let _ = walk_scripts_for_test_code(&path);
-            } else {
-                if let Some(ext) = path.extension() {
-                    if ext == "rs" {
-                        if let Ok(content) = fs::read_to_string(&path) {
-                            assert!(
-                                !content.contains("#[cfg(test)]"),
-                                "Build script {:?} should not contain #[cfg(test)] modules",
-                                path
-                            );
-                        }
+            } else if let Some(ext) = path.extension() {
+                if ext == "rs" {
+                    if let Ok(content) = fs::read_to_string(&path) {
+                        assert!(
+                            !content.contains("#[cfg(test)]"),
+                            "Build script {:?} should not contain #[cfg(test)] modules",
+                            path
+                        );
                     }
                 }
             }

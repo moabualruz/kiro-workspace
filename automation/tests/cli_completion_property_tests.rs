@@ -100,14 +100,13 @@ fn arb_command_list() -> impl Strategy<Value = Vec<CommandMetadata>> {
 // ============================================================================
 // Property 6: Shell Completion Command Names
 // ============================================================================
-
-/// **Feature: complete-cli-commands, Property 6: Shell Completion Command Names**
-///
-/// *For any* shell (bash, zsh, fish) and any set of registered commands,
-/// when a completion request is made, the completion response SHALL include
-/// all matching command names.
-///
-/// **Validates: Requirements REQ-F6-1-4.1**
+// **Feature: complete-cli-commands, Property 6: Shell Completion Command Names**
+//
+// *For any* shell (bash, zsh, fish) and any set of registered commands,
+// when a completion request is made, the completion response SHALL include
+// all matching command names.
+//
+// **Validates: Requirements REQ-F6-1-4.1**
 proptest! {
     #[test]
     fn prop_shell_completion_command_names(
@@ -144,14 +143,13 @@ proptest! {
 // ============================================================================
 // Property 7: Shell Completion Options
 // ============================================================================
-
-/// **Feature: complete-cli-commands, Property 7: Shell Completion Options**
-///
-/// *For any* shell and any command with options, when a completion request
-/// is made for options, the completion response SHALL include all available
-/// option names and their valid values when applicable.
-///
-/// **Validates: Requirements REQ-F6-1-4.2**
+// **Feature: complete-cli-commands, Property 7: Shell Completion Options**
+//
+// *For any* shell and any command with options, when a completion request
+// is made for options, the completion response SHALL include all available
+// option names and their valid values when applicable.
+//
+// **Validates: Requirements REQ-F6-1-4.2**
 proptest! {
     #[test]
     fn prop_shell_completion_options(
@@ -206,13 +204,12 @@ proptest! {
 // ============================================================================
 // Property 8: Completion Script Validity
 // ============================================================================
-
-/// **Feature: complete-cli-commands, Property 8: Completion Script Validity**
-///
-/// *For any* shell (bash, zsh, fish), the generated completion script SHALL
-/// be syntactically valid and executable in that shell without errors.
-///
-/// **Validates: Requirements REQ-F6-1-4.1, REQ-F6-1-4.2**
+// **Feature: complete-cli-commands, Property 8: Completion Script Validity**
+//
+// *For any* shell (bash, zsh, fish), the generated completion script SHALL
+// be syntactically valid and executable in that shell without errors.
+//
+// **Validates: Requirements REQ-F6-1-4.1, REQ-F6-1-4.2**
 proptest! {
     #[test]
     fn prop_completion_script_validity(
@@ -272,12 +269,12 @@ proptest! {
 // Property 9: Installation Instructions Presence
 // ============================================================================
 
-/// **Feature: complete-cli-commands, Property 9: Installation Instructions Presence**
-///
-/// *For any* shell (bash, zsh, fish), the installation process SHALL provide
-/// clear, shell-specific instructions for enabling command completion.
-///
-/// **Validates: Requirements REQ-F6-1-4.3**
+// **Feature: complete-cli-commands, Property 9: Installation Instructions Presence**
+//
+// *For any* shell (bash, zsh, fish), the installation process SHALL provide
+// clear, shell-specific instructions for enabling command completion.
+//
+// **Validates: Requirements REQ-F6-1-4.3**
 proptest! {
     #[test]
     fn prop_installation_instructions_presence(
@@ -327,7 +324,7 @@ proptest! {
 // Additional Property Tests
 // ============================================================================
 
-/// Test that completion filtering works correctly
+// Test that completion filtering works correctly
 proptest! {
     #[test]
     fn prop_completion_filtering(
@@ -376,7 +373,7 @@ proptest! {
     }
 }
 
-/// Test that completion response is sorted
+// Test that completion response is sorted
 proptest! {
     #[test]
     fn prop_completion_response_sorted(
@@ -408,7 +405,7 @@ proptest! {
     }
 }
 
-/// Test that all shells generate scripts with commands
+// Test that all shells generate scripts with commands
 proptest! {
     #[test]
     fn prop_all_shells_include_commands(

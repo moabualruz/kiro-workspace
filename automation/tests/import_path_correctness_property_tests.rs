@@ -25,7 +25,8 @@ fn test_import_path_correctness() {
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
-        let content = fs::read_to_string(path).unwrap_or_else(|_| panic!("Failed to read file: {:?}", path));
+        let content =
+            fs::read_to_string(path).unwrap_or_else(|_| panic!("Failed to read file: {:?}", path));
 
         // Check that all use statements use valid paths
         for line in content.lines() {
@@ -159,7 +160,8 @@ fn test_no_circular_imports() {
         .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
     {
         let path = entry.path();
-        let content = fs::read_to_string(path).unwrap_or_else(|_| panic!("Failed to read file: {:?}", path));
+        let content =
+            fs::read_to_string(path).unwrap_or_else(|_| panic!("Failed to read file: {:?}", path));
 
         // Get module name
         if let Ok(relative_path) = path.strip_prefix(&src_dir) {

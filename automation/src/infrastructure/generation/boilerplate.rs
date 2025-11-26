@@ -470,16 +470,17 @@ fn compare_versions(v1: &str, v2: &str) -> i32 {
     let parts1: Vec<u32> = v1.split('.').filter_map(|p| p.parse().ok()).collect();
     let parts2: Vec<u32> = v2.split('.').filter_map(|p| p.parse().ok()).collect();
 
-    for i in 0..3 {
-        let p1 = parts1.get(i).copied().unwrap_or(0);
-        let p2 = parts2.get(i).copied().unwrap_or(0);
-
-        if p1 > p2 {
-            return 1;
-        } else if p1 < p2 {
-            return -1;
-        }
-    }
-
-    0
+    (0..3)
+        .find_map(|i| {
+            let p1 = parts1.get(i).copied().unwrap_or(0);
+            let p2 = parts2.get(i).copied().unwrap_or(0);
+            if p1 > p2 {
+                Some(1)
+            } else if p1 < p2 {
+                Some(-1)
+            } else {
+                None
+            }
+        })
+        .unwrap_or(0)
 }

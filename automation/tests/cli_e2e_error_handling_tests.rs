@@ -377,9 +377,9 @@ mod cli_e2e_error_handling_tests {
         }
 
         // Verify retry sequence
-        assert_eq!(attempts[0].2, false); // First attempt invalid
-        assert_eq!(attempts[1].2, false); // Second attempt invalid
-        assert_eq!(attempts[2].2, true); // Third attempt valid
+        assert!(!attempts[0].2); // First attempt invalid
+        assert!(!attempts[1].2); // Second attempt invalid
+        assert!(attempts[2].2); // Third attempt valid
 
         // Verify user succeeded
         let final_success = attempts.iter().any(|(_, _, valid)| *valid);

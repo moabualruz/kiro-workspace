@@ -101,19 +101,19 @@ impl DefaultDependencyScanner {
     /// Parses Cargo.toml file
     fn parse_cargo_toml(&self, path: &Path) -> Result<CargoManifest> {
         let content = fs::read_to_string(path)
-            .map_err(|e| Error::CargoTomlParseError(format!("Failed to read Cargo.toml: {}", e)))?;
+            .map_err(|e| Error::CargoTomlParse(format!("Failed to read Cargo.toml: {}", e)))?;
 
         toml::from_str(&content)
-            .map_err(|e| Error::CargoTomlParseError(format!("Failed to parse Cargo.toml: {}", e)))
+            .map_err(|e| Error::CargoTomlParse(format!("Failed to parse Cargo.toml: {}", e)))
     }
 
     /// Parses Cargo.lock file
     fn parse_cargo_lock(&self, path: &Path) -> Result<CargoLock> {
         let content = fs::read_to_string(path)
-            .map_err(|e| Error::CargoLockParseError(format!("Failed to read Cargo.lock: {}", e)))?;
+            .map_err(|e| Error::CargoLockParse(format!("Failed to read Cargo.lock: {}", e)))?;
 
         toml::from_str(&content)
-            .map_err(|e| Error::CargoLockParseError(format!("Failed to parse Cargo.lock: {}", e)))
+            .map_err(|e| Error::CargoLockParse(format!("Failed to parse Cargo.lock: {}", e)))
     }
 
     /// Extracts direct dependencies from Cargo.toml
@@ -200,7 +200,7 @@ impl DependencyScanner for DefaultDependencyScanner {
             let is_direct = direct_deps.contains_key(&name);
             let features = direct_deps
                 .get(&name)
-                .map(|(_, f)| f.clone())
+                .map(|(_, f)| f.to_vec())
                 .unwrap_or_default();
 
             let dep = Dependency::new(&name, &current_version, &current_version, is_direct)

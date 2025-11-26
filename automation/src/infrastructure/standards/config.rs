@@ -13,6 +13,21 @@ use std::sync::{Arc, RwLock};
 /// Result type for config manager operations
 pub type ConfigManagerResult<T> = Result<T>;
 
+/// Type alias for standards storage
+type StandardsMap = Arc<RwLock<HashMap<String, StandardDefinition>>>;
+
+/// Type alias for profiles storage
+type ProfilesMap = Arc<RwLock<HashMap<String, StandardProfile>>>;
+
+/// Type alias for versions storage
+type VersionsMap = Arc<RwLock<HashMap<String, Vec<StandardVersion>>>>;
+
+/// Type alias for pinned versions storage
+type PinnedVersionsMap = Arc<RwLock<HashMap<String, HashMap<String, String>>>>;
+
+/// Type alias for audit records storage
+type AuditRecordsVec = Arc<RwLock<Vec<ImportAuditRecord>>>;
+
 /// Standards Configuration Manager trait
 pub trait StandardsConfigManager: Send + Sync {
     /// Define a new standard
@@ -78,11 +93,11 @@ pub enum ExportFormat {
 
 /// Default implementation of StandardsConfigManager
 pub struct DefaultStandardsConfigManager {
-    standards: Arc<RwLock<HashMap<String, StandardDefinition>>>,
-    profiles: Arc<RwLock<HashMap<String, StandardProfile>>>,
-    versions: Arc<RwLock<HashMap<String, Vec<StandardVersion>>>>,
-    pinned_versions: Arc<RwLock<HashMap<String, HashMap<String, String>>>>, // project -> (standard_id -> version)
-    import_audit: Arc<RwLock<Vec<ImportAuditRecord>>>,
+    standards: StandardsMap,
+    profiles: ProfilesMap,
+    versions: VersionsMap,
+    pinned_versions: PinnedVersionsMap, // project -> (standard_id -> version)
+    import_audit: AuditRecordsVec,
 }
 
 impl DefaultStandardsConfigManager {
@@ -196,13 +211,19 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
 
         // Store the standard
         {
-            let mut standards = self.standards.write().unwrap();
+            let mut standards = self
+                .standards
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on standards: {}", e))?;
             standards.insert(id.clone(), standard.clone());
         }
 
         // Create initial version
         {
-            let mut versions = self.versions.write().unwrap();
+            let mut versions = self
+                .versions
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on versions: {}", e))?;
             let version_entry = self.create_initial_version(&standard);
             versions.insert(id.clone(), vec![version_entry]);
         }
@@ -211,7 +232,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
     }
 
     fn get_standard(&self, id: &str) -> ConfigManagerResult<StandardDefinition> {
-        let standards = self.standards.read().unwrap();
+        let standards = self
+            .standards
+            .read()
+            .map_err(|e| anyhow!("Failed to acquire read lock on standards: {}", e))?;
         standards
             .get(id)
             .cloned()
@@ -219,7 +243,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
     }
 
     fn list_standards(&self) -> ConfigManagerResult<Vec<StandardDefinition>> {
-        let standards = self.standards.read().unwrap();
+        let standards = self
+            .standards
+            .read()
+            .map_err(|e| anyhow!("Failed to acquire read lock on standards: {}", e))?;
         Ok(standards.values().cloned().collect())
     }
 
@@ -234,7 +261,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
 
         // Update the standard
         {
-            let mut standards = self.standards.write().unwrap();
+            let mut standards = self
+                .standards
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on standards: {}", e))?;
             standards.insert(id.to_string(), updates);
         }
 
@@ -260,7 +290,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
 
         // Store the version
         {
-            let mut versions = self.versions.write().unwrap();
+            let mut versions = self
+                .versions
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on versions: {}", e))?;
             let version_list = versions.entry(id.to_string()).or_default();
             version_list.push(new_version);
         }
@@ -269,7 +302,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
     }
 
     fn get_version_history(&self, id: &str) -> ConfigManagerResult<Vec<StandardVersion>> {
-        let versions = self.versions.read().unwrap();
+        let versions = self
+            .versions
+            .read()
+            .map_err(|e| anyhow!("Failed to acquire read lock on versions: {}", e))?;
         versions
             .get(id)
             .cloned()
@@ -286,7 +322,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
 
         // Store the profile
         {
-            let mut profiles = self.profiles.write().unwrap();
+            let mut profiles = self
+                .profiles
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on profiles: {}", e))?;
             profiles.insert(id.clone(), profile);
         }
 
@@ -294,7 +333,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
     }
 
     fn get_profile(&self, id: &str) -> ConfigManagerResult<StandardProfile> {
-        let profiles = self.profiles.read().unwrap();
+        let profiles = self
+            .profiles
+            .read()
+            .map_err(|e| anyhow!("Failed to acquire read lock on profiles: {}", e))?;
         profiles
             .get(id)
             .cloned()
@@ -302,7 +344,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
     }
 
     fn list_profiles(&self) -> ConfigManagerResult<Vec<StandardProfile>> {
-        let profiles = self.profiles.read().unwrap();
+        let profiles = self
+            .profiles
+            .read()
+            .map_err(|e| anyhow!("Failed to acquire read lock on profiles: {}", e))?;
         Ok(profiles.values().cloned().collect())
     }
 
@@ -334,7 +379,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
 
         // Store the pinned version
         {
-            let mut pinned = self.pinned_versions.write().unwrap();
+            let mut pinned = self
+                .pinned_versions
+                .write()
+                .map_err(|e| anyhow!("Failed to acquire write lock on pinned_versions: {}", e))?;
             let project_pins = pinned.entry(project.to_string()).or_default();
             project_pins.insert(standard_id.to_string(), version.to_string());
         }
@@ -347,7 +395,10 @@ impl StandardsConfigManager for DefaultStandardsConfigManager {
         project: &str,
         standard_id: &str,
     ) -> ConfigManagerResult<Option<String>> {
-        let pinned = self.pinned_versions.read().unwrap();
+        let pinned = self
+            .pinned_versions
+            .read()
+            .map_err(|e| anyhow!("Failed to acquire read lock on pinned_versions: {}", e))?;
         Ok(pinned
             .get(project)
             .and_then(|pins| pins.get(standard_id).cloned()))
