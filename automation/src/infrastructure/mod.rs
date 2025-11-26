@@ -304,6 +304,14 @@
 //! - `testing` - Testing utilities
 //! - `workflow` - Workflow orchestration
 
+// Layered Architecture Subdirectories
+pub mod repositories;
+pub mod persistence;
+pub mod adapters;
+pub mod cache;
+pub mod config;
+
+// Domain-Specific Modules
 pub mod boilerplate_management;
 pub mod build;
 pub mod dependency_updates;
@@ -322,26 +330,6 @@ pub mod telemetry;
 pub mod testing;
 pub mod workflow;
 
-// Re-export key types from build
-
-// Re-export key types from document_management
-
-// Re-export key types from generation
-
-// Re-export key types from governance
-
-// Re-export key types from llm_integration
-
-// Re-export key types from metadata
-
-// Re-export key types from protocol
-
-// Re-export key types from standards
-
-// Re-export key types from storage
-
-// Re-export key types from workflow
-
 /// Prelude module for convenient imports
 ///
 /// # Example
@@ -349,6 +337,12 @@ pub mod workflow;
 /// ```ignore
 /// use workspace_tools::infrastructure::prelude::*;
 /// ```
+#[allow(unused_imports)]
 pub mod prelude {
-    // Empty prelude - types are accessed directly from submodules
+    // Re-export from layered architecture subdirectories
+    pub use super::repositories::prelude::*;
+    pub use super::persistence::prelude::*;
+    pub use super::adapters::prelude::*;
+    pub use super::cache::prelude::*;
+    pub use super::config::prelude::*;
 }

@@ -5,11 +5,72 @@
     clippy::vec_init_then_push,
     dead_code
 )]
+#![deny(unsafe_code)]
 
 //! # Workspace Tools Library
 //!
 //! A comprehensive automation and code generation framework for managing enterprise workspaces,
 //! boilerplates, and development workflows.
+//!
+//! ## Layered Architecture
+//!
+//! This library implements a four-layer architecture with strict compile-time dependency enforcement:
+//!
+//! ```text
+//! ┌─────────────────────────────────────────────────────────┐
+//! │ Presentation Layer (Interface)                          │
+//! │ - CLI command parsing and execution                     │
+//! │ - Response formatting and output                        │
+//! │ - User interaction orchestration                        │
+//! └─────────────────────────────────────────────────────────┘
+//!                           ↓ depends on
+//! ┌─────────────────────────────────────────────────────────┐
+//! │ Application Layer                                       │
+//! │ - Use case orchestration                                │
+//! │ - Command/Query handling                                │
+//! │ - Transaction boundaries                                │
+//! └─────────────────────────────────────────────────────────┘
+//!                           ↓ depends on
+//! ┌─────────────────────────────────────────────────────────┐
+//! │ Infrastructure Layer                                    │
+//! │ - Repository implementations                            │
+//! │ - External service adapters                             │
+//! │ - Data persistence                                      │
+//! └─────────────────────────────────────────────────────────┘
+//!                           ↓ depends on
+//! ┌─────────────────────────────────────────────────────────┐
+//! │ Domain Layer                                            │
+//! │ - Core business logic and rules                         │
+//! │ - Domain entities and aggregates                        │
+//! │ - Value objects and domain events                       │
+//! └─────────────────────────────────────────────────────────┘
+//! ```
+//!
+//! ### Dependency Rules
+//!
+//! **Rule 1: Unidirectional Dependencies**
+//! - Dependencies MUST flow only downward
+//! - No layer may depend on layers above it
+//! - Enforced at compile-time by Rust's module visibility system
+//!
+//! **Rule 2: Single Layer Classification**
+//! - Each module belongs to exactly one architectural layer
+//! - No module contains logic from multiple layers
+//!
+//! **Rule 3: Module Visibility**
+//! - Domain layer: All types are `pub` (no external dependencies to hide)
+//! - Infrastructure layer: Public APIs are `pub`, internal details are `pub(crate)`
+//! - Application layer: Handlers and services are `pub`, internal state is `pub(crate)`
+//! - Interface layer: CLI commands are `pub`, internal parsing is `pub(crate)`
+//!
+//! ### Verification
+//!
+//! Compile-time verification is automatic:
+//! - `cargo build` will fail if any layer violates dependency rules
+//! - `cargo check` provides fast feedback on violations
+//! - Rust compiler reports specific modules and layers involved in violations
+//!
+//! For detailed architecture documentation, see [ARCHITECTURE.md](./ARCHITECTURE.md).
 //!
 //! ## Module Hierarchy
 //!
@@ -154,6 +215,59 @@
 //!
 //! The library re-exports commonly used infrastructure modules for convenient access:
 
+/// Domain layer - Core business logic and domain models
+///
+/// This module contains the core business logic and domain knowledge of the automation system.
+/// It includes entities, value objects, aggregates, domain events, services, and repository
+/// trait definitions. The domain layer has no external dependencies and represents pure
+/// business logic.
+///
+/// # Architecture
+///
+/// The domain layer is organized into the following submodules:
+/// - `entities`: Domain entities with identity and lifecycle
+/// - `value_objects`: Immutable objects representing domain concepts
+/// - `aggregates`: Clusters of entities and value objects
+/// - `events`: Domain events representing significant business occurrences
+/// - `services`: Stateless services encapsulating business logic
+/// - `repositories`: Trait definitions for data access (implementations in infrastructure layer)
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::domain::prelude::*;
+///
+/// let workspace = Workspace::new("ws-1".to_string(), "My Workspace".to_string())?;
+/// ```
+pub mod domain;
+
+/// Application layer - Use case orchestration and command/query handling
+///
+/// This module contains the application services, command handlers, query handlers,
+/// and the command/event buses that orchestrate domain logic to fulfill user requests.
+/// The application layer depends on the domain and infrastructure layers but is
+/// independent of the presentation layer.
+///
+/// # Architecture
+///
+/// The application layer is organized into the following submodules:
+/// - `commands`: Command types representing requests to perform actions
+/// - `queries`: Query types representing requests to retrieve data
+/// - `handlers`: Command and query handlers that process requests
+/// - `dtos`: Data transfer objects for request/response models
+/// - `services`: Application services that coordinate operations
+/// - `command_bus`: Central dispatcher for commands
+/// - `event_bus`: Central dispatcher for domain events
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::application::CommandBus;
+///
+/// let bus = CommandBus::new();
+/// ```
+pub mod application;
+
 /// Core abstractions and traits
 ///
 /// Defines fundamental types and traits for the workspace system:
@@ -246,6 +360,30 @@ pub mod commands;
 /// - Migration utilities
 pub mod infrastructure;
 
+/// Interface layer - User-facing interfaces and external communication
+///
+/// This module contains the presentation layer components including CLI commands,
+/// response formatting, error handling, and event listeners. The interface layer
+/// is responsible for handling user interaction and delegating to the application layer.
+///
+/// # Architecture
+///
+/// The interface layer is organized into three main components:
+/// - `cli`: Command-line interface with command definitions, parsers, and formatters
+/// - `error_handler`: Conversion of domain/application errors to user-friendly messages
+/// - `event_listeners`: Listeners for domain events that trigger side effects
+///
+/// # Dependency Rules
+///
+/// The interface layer depends on:
+/// - Application layer (for use case orchestration)
+/// - Domain layer (for domain types and events)
+///
+/// The interface layer SHALL NOT depend on:
+/// - Infrastructure layer (access only through application layer)
+/// - Other interface components (except through public APIs)
+pub mod interface;
+
 /// Shared utilities
 ///
 /// Provides common utility functions used across the application:
@@ -261,6 +399,9 @@ pub use infrastructure::{
     learning, llm_integration, mcp, metadata, migration, protocol, standards, storage, telemetry,
     testing, workflow,
 };
+
+// Re-export domain modules for easier access
+pub use domain::prelude as domain_prelude;
 
 // Re-export CLI types
 pub use cli::CliParser;

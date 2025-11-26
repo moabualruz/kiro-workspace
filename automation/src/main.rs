@@ -10,6 +10,7 @@ mod cli;
 mod commands;
 mod core;
 mod deprecated;
+mod domain;
 mod infrastructure;
 mod utils;
 
