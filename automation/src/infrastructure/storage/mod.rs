@@ -9,12 +9,16 @@ pub mod backup;
 pub mod error;
 pub mod filesystem;
 pub mod portability;
+pub mod storage_provider_impl;
 
 // Re-export error types
 pub use error::{StorageError, StorageResult};
 
 // Re-export filesystem types
 pub use filesystem::FileSystem;
+
+// Re-export storage provider implementation
+pub use storage_provider_impl::StorageProviderAdapter;
 
 // Re-export audit types
 

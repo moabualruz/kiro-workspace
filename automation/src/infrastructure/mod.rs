@@ -311,6 +311,9 @@ pub mod adapters;
 pub mod cache;
 pub mod config;
 
+// Dependency Injection
+pub mod di;
+
 // Domain-Specific Modules
 pub mod boilerplate_management;
 pub mod build;

@@ -267,6 +267,103 @@ Before proceeding to next milestone:
 - [ ] Tasks are actionable and measurable
 - [ ] Time estimates are realistic
 - [ ] Tasks trace back to requirements
+- [ ] **Hierarchical task structure is correct** (see Task Hierarchy Pattern below)
+
+---
+
+## Task Hierarchy Pattern
+
+All tasks.md files MUST follow a strict hierarchical structure where parent tasks exist for all subtasks. This ensures clear organization and dependency management.
+
+### Hierarchy Rules
+
+1. **Parent tasks have no dots**: Parent tasks are numbered 1, 2, 3, etc. (no decimal points)
+2. **Subtasks have dots**: Subtasks are numbered 1.1, 1.2, 2.1, 2.2, etc. (with decimal points)
+3. **Every fractional task must have a parent**: Task 1.1 requires parent task 1; task 2.3.4 requires parents 2.3 and 2
+4. **Parent tasks are containers**: Parent tasks contain a description and list all subtasks
+5. **Subtasks are actionable**: Subtasks contain specific, actionable work items
+6. **Consistent indentation**: Use markdown list indentation to show hierarchy (parent at level 1, subtasks at level 2)
+7. **Clear descriptions**: Parent tasks describe the overall goal; subtasks describe specific work
+
+### Hierarchy Structure Example
+
+```markdown
+- [ ] 1. Parent Task Title (no dot in number)
+  - Description of what this parent task accomplishes
+  
+  - [ ] 1.1 First subtask (dot in number)
+    - Specific work item 1
+    - Specific work item 2
+    - _Requirements: REQ-1.1_
+  
+  - [ ] 1.2 Second subtask (dot in number)
+    - Specific work item 1
+    - Specific work item 2
+    - _Requirements: REQ-1.2_
+
+- [ ] 2. Another Parent Task (no dot in number)
+  - Description of what this parent task accomplishes
+  
+  - [ ] 2.1 First subtask (dot in number)
+    - Specific work item 1
+    - _Requirements: REQ-2.1_
+  
+  - [ ] 2.2 Second subtask (dot in number)
+    - Specific work item 1
+    - _Requirements: REQ-2.2_
+```
+
+**Numbering Convention**:
+- Parent tasks: `1`, `2`, `3`, etc. (integers only, no dots)
+- Subtasks: `1.1`, `1.2`, `2.1`, `2.2`, etc. (with dots)
+- Nested subtasks: `2.3.1`, `2.3.2`, etc. (multiple dots for deeper nesting)
+
+### When to Create Parent Tasks
+
+**Always create parent tasks** when:
+- You have 2+ subtasks (1.1, 1.2, etc.)
+- Subtasks share a common goal or theme
+- Subtasks should be grouped for clarity
+
+**Parent task content** should include:
+- Clear title describing the overall goal
+- Brief description of what the parent task accomplishes
+- List of all subtasks (indented as children)
+
+### When to Mark Tasks as Optional
+
+**Mark subtasks as optional** (with `*` suffix) when:
+- Task is testing-related (unit tests, property tests, integration tests)
+- Task is documentation-related (guides, examples, tutorials)
+- Task is not required for core functionality
+- Task can be deferred to later phases
+
+**Never mark parent tasks as optional**: Only subtasks can be optional. Parent tasks are always required.
+
+**Example**:
+```markdown
+- [ ] 4. Create Mock Implementations for Testing
+  - Implement mock versions of trait abstractions...
+  
+  - [ ]* 4.1 Create mock implementations module
+    - Create tests/mocks/mod.rs...
+  
+  - [ ]* 4.2 Create test utilities for DI setup
+    - Create tests/test_utils.rs...
+```
+
+### Validation Checklist for Task Hierarchy
+
+- [ ] Parent tasks are numbered without dots (1, 2, 3, etc.)
+- [ ] Subtasks are numbered with dots (1.1, 1.2, 2.1, etc.)
+- [ ] Every subtask (1.1, 1.2, 2.1, etc.) has a parent task (1, 2, etc.)
+- [ ] Parent tasks have descriptions explaining their purpose
+- [ ] Parent tasks are not marked as optional (only subtasks can be)
+- [ ] Subtasks are indented under their parent tasks
+- [ ] All subtasks reference specific requirements
+- [ ] Hierarchy is consistent throughout the document
+- [ ] No orphaned subtasks without parents
+- [ ] Optional subtasks marked with `*` suffix (e.g., `- [ ]* 4.1`)
 
 ---
 

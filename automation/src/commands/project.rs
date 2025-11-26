@@ -47,13 +47,24 @@ impl std::fmt::Display for ProjectState {
     }
 }
 
-/// Project command handler
-pub struct ProjectCommandHandler;
+/// Project command handler with dependency injection
+pub struct ProjectCommandHandler {
+    /// Code generator for project scaffolding
+    code_generator: std::sync::Arc<dyn crate::core::abstractions::CodeGenerator>,
+    /// Storage provider for file operations
+    storage: std::sync::Arc<dyn crate::core::abstractions::StorageProvider>,
+}
 
 impl ProjectCommandHandler {
-    /// Create a new project command handler
-    pub fn new() -> Self {
-        Self
+    /// Create a new project command handler with injected dependencies
+    pub fn new(
+        code_generator: std::sync::Arc<dyn crate::core::abstractions::CodeGenerator>,
+        storage: std::sync::Arc<dyn crate::core::abstractions::StorageProvider>,
+    ) -> Self {
+        Self {
+            code_generator,
+            storage,
+        }
     }
 
     /// Handle project create command
@@ -519,8 +530,6 @@ impl ProjectCommandHandler {
     }
 }
 
-impl Default for ProjectCommandHandler {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+// Note: Default implementation removed - ProjectCommandHandler now requires
+// injected dependencies (CodeGenerator and StorageProvider) and cannot be
+// created without them. Use the DI container to create instances.

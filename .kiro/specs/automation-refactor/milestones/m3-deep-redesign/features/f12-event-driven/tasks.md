@@ -4,24 +4,30 @@
 
 This implementation plan breaks down the event-driven architecture feature into manageable coding tasks. Each task builds incrementally on previous tasks, starting with core event structures and the event bus, then adding handlers, and finally integrating pub/sub patterns throughout the system.
 
+**Current Status**: 
+- ✓ EventBus infrastructure exists in `src/application/event_bus.rs` (basic structure with subscription management)
+- ✓ DomainEvent trait defined in `src/domain/events/domain_event.rs` with event_type, timestamp, aggregate_id
+- ✓ Specific event types created (WorkspaceCreatedEvent, ProjectCreatedEvent, TemplateCreatedEvent, etc.)
+- ✓ Event handlers module exists in `src/application/handlers/event_handlers.rs` with handler trait and implementations
+- ⚠ Event bus needs enhancement: publish() method, handler invocation, error isolation
+- ⚠ Event handlers need integration with event bus for actual event processing
+- ⚠ Pub/sub patterns need implementation for loose coupling
+- ⚠ Event type registry needs implementation
+- ⚠ Property-based tests need implementation
+
 ## Phase 1: Core Event Infrastructure
 
-- [ ] 1. Create Event-Driven Module Structure
-  - Create `src/core/event_driven/` module directory
-  - Create module files: `mod.rs`, `event.rs`, `bus.rs`, `handler.rs`, `error.rs`
-  - Set up module exports and prelude
-  - Add event-driven module to `src/core/mod.rs`
+- [ ] 1 Create Event-Driven Module Structure
+  - ✓ EventBus already exists in `src/application/event_bus.rs`
+  - ✓ Domain events module exists in `src/domain/events/`
+  - ✓ Module exports configured in `src/application/mod.rs`
   - _Requirements: F12-1, F12-2_
   - _Design Sections: Architecture, Components and Interfaces_
 
   - [ ] 1.1 Define Event Structure and Types
-    - Create Event struct with id, event_type, source, timestamp, correlation_id, payload, metadata fields
-    - Implement Debug, Clone, Serialize, Deserialize derives
-    - Add Event::new() constructor with validation
-    - Implement event validation logic
-    - Create EventSchema struct for type registry
-    - Add serialization/deserialization support with serde_json
-    - Write unit tests for Event creation and validation
+    - ✓ DomainEvent trait defined in `src/domain/events/domain_event.rs`
+    - ✓ Specific event types created (WorkspaceCreatedEvent, ProjectCreatedEvent, etc.)
+    - ✓ Event metadata (timestamp, aggregate_id) included
     - _Requirements: F12-2_
     - _Design Sections: Data Models_
 
@@ -35,7 +41,7 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Requirements: F12-1_
     - _Design Sections: Data Models_
 
-  - [ ]* 1.3 Write property test for Event Immutability
+  - [ ] 1.3 Write property test for Event Immutability
     - **Feature: automation-refactor, Property 4: Event Immutability**
     - **Validates: Requirements F12-2**
     - Use proptest to generate random events
@@ -44,17 +50,17 @@ This implementation plan breaks down the event-driven architecture feature into 
 
 ## Phase 2: Event Bus Implementation
 
-- [ ] 2. Implement Core Event Bus
-  - Define EventBusError enum with variants: HandlerNotFound, PublishFailed, SubscriptionFailed, InvalidEventType, HandlerExecutionFailed
-  - Create EventBus trait with publish, subscribe, unsubscribe, subscribers methods
-  - Implement InMemoryEventBus struct with Arc<Mutex<HashMap<String, Vec<HandlerMetadata>>>>
-  - Implement thread-safe access patterns
-  - Add comprehensive error handling
+- [ ] 2 Enhance Event Bus with Full Publishing and Subscription
+  - Extend existing EventBus to support event publishing with handler invocation
+  - Implement EventBusError enum with variants: HandlerNotFound, PublishFailed, SubscriptionFailed, InvalidEventType, HandlerExecutionFailed
+  - Add publish() method that routes events to registered handlers
+  - Implement handler invocation with error isolation
+  - Add comprehensive error handling and logging
   - _Requirements: F12-2_
   - _Design Sections: Components and Interfaces, Event Bus Implementation_
 
   - [ ] 2.1 Implement Event Publishing
-    - Implement EventBus::publish() method
+    - Implement EventBus::publish() method that accepts DomainEvent trait objects
     - Route events to registered handlers by event_type
     - Implement handler invocation logic with error isolation
     - Ensure handler errors don't stop other handlers
@@ -63,8 +69,8 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Requirements: F12-2_
     - _Design Sections: Event Bus Implementation_
 
-  - [ ] 2.2 Implement Subscription Management
-    - Implement EventBus::subscribe() method to register handlers
+  - [ ] 2.2 Enhance Subscription Management
+    - Extend EventBus::subscribe() to support handler metadata tracking
     - Implement EventBus::unsubscribe() method to remove handlers
     - Create HandlerMetadata struct (name, event_type, priority)
     - Implement handler registry with metadata tracking
@@ -74,7 +80,7 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Design Sections: Components and Interfaces_
 
   - [ ] 2.3 Implement Error Handling in Event Bus
-    - Define EventBusError enum with all error variants
+    - Extend EventBusError enum with all error variants
     - Implement error propagation for handler failures
     - Add logging for all errors with context (event type, handler name, error details)
     - Ensure handler errors don't stop other handlers (error isolation)
@@ -83,21 +89,21 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Requirements: F12-3_
     - _Design Sections: Error Handling_
 
-  - [ ]* 2.4 Write property test for Event Delivery Guarantee
+  - [ ] 2.4 Write property test for Event Delivery Guarantee
     - **Feature: automation-refactor, Property 1: Event Delivery Guarantee**
     - **Validates: Requirements F12-2, F12-4**
     - Use proptest to generate random events and handlers
     - Verify all published events reach registered subscribers
     - Test with multiple subscribers for same event type
 
-  - [ ]* 2.5 Write property test for Handler Isolation
+  - [ ] 2.5 Write property test for Handler Isolation
     - **Feature: automation-refactor, Property 2: Handler Isolation**
     - **Validates: Requirements F12-3**
     - Use proptest to generate events and handlers with errors
     - Verify handler errors don't prevent other handlers from executing
     - Test error isolation with multiple handlers
 
-  - [ ]* 2.6 Write unit tests for Event Bus
+  - [ ] 2.6 Write unit tests for Event Bus
     - Test publish to registered handlers
     - Test subscription and unsubscription
     - Test error handling without cascade
@@ -107,12 +113,11 @@ This implementation plan breaks down the event-driven architecture feature into 
 
 ## Phase 3: Event Handlers
 
-- [ ] 3. Create Event Handler System
-  - Define EventHandler trait with handle(&Event) -> Result<(), HandlerError> and metadata methods
-  - Create HandlerRegistry struct for tracking handlers with HashMap<String, Vec<Box<dyn EventHandler>>>
-  - Implement handler metadata storage (name, event_type, priority)
-  - Add handler priority support for execution ordering
-  - Implement handler lookup by event type
+- [x] 3 Create Event Handler System
+  - ✓ EventHandler trait defined in `src/application/handlers/event_handlers.rs`
+  - ✓ Handler implementations created (LoggingEventHandler, ProjectEventHandler, EntityEventHandler, GenerationEventHandler)
+  - ✓ Handler metadata structure planned
+  - ⚠ Need to integrate with event bus publish() method
   - _Requirements: F12-3_
   - _Design Sections: Components and Interfaces, Handler Component_
 
@@ -137,7 +142,7 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Design Sections: Error Handling_
 
   - [ ] 3.3 Create Example Event Handlers
-    - Implement sample domain event handler (e.g., UserCreatedHandler)
+    - Implement sample domain event handler (e.g., WorkspaceCreatedHandler)
     - Implement sample system event handler (e.g., SystemStartedHandler)
     - Implement sample integration event handler (e.g., ExternalServiceCalledHandler)
     - Add documentation and usage examples
@@ -145,7 +150,7 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Requirements: F12-3_
     - _Design Sections: Handler Component_
 
-  - [ ]* 3.4 Write unit tests for Event Handlers
+  - [ ] 3.4 Write unit tests for Event Handlers
     - Test handler invocation with correct event
     - Test handler error handling and isolation
     - Test handler idempotency (safe to call multiple times)
@@ -155,9 +160,9 @@ This implementation plan breaks down the event-driven architecture feature into 
 
 ## Phase 4: Pub/Sub Patterns
 
-- [ ] 4. Implement Pub/Sub Patterns
-  - Create Publisher trait with publish(&self, event: Event) -> Result<(), EventBusError> method
-  - Create Subscriber trait with subscribe(&mut self, event_bus: &mut dyn EventBus) -> Result<(), EventBusError> method
+- [ ] 4 Implement Pub/Sub Patterns
+  - Create Publisher trait with publish(&self, event: Box<dyn DomainEvent>) -> Result<(), EventBusError> method
+  - Create Subscriber trait with subscribe(&mut self, event_bus: &mut EventBus) -> Result<(), EventBusError> method
   - Implement loose coupling between publishers and subscribers (no direct dependencies)
   - Add dynamic registration/unregistration at runtime
   - Implement correlation ID propagation for event chains
@@ -190,21 +195,21 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Requirements: F12-4_
     - _Design Sections: Event Flow Analysis_
 
-  - [ ]* 4.4 Write property test for Publisher Independence
+  - [ ] 4.4 Write property test for Publisher Independence
     - **Feature: automation-refactor, Property 3: Publisher Independence**
     - **Validates: Requirements F12-4**
     - Use proptest to generate publishers and events
     - Verify publishers don't require knowledge of subscribers
     - Test publisher can emit events without subscriber registration
 
-  - [ ]* 4.5 Write property test for Subscription Consistency
+  - [ ] 4.5 Write property test for Subscription Consistency
     - **Feature: automation-refactor, Property 5: Subscription Consistency**
     - **Validates: Requirements F12-4**
     - Use proptest to generate subscriptions and events
     - Verify all future events reach subscribers after subscription
     - Test subscription consistency across multiple subscribers
 
-  - [ ]* 4.6 Write integration tests for Pub/Sub Patterns
+  - [ ] 4.6 Write integration tests for Pub/Sub Patterns
     - Test multiple subscribers receive same event
     - Test event chains (handler publishes new event)
     - Test subscriber registration at runtime
@@ -214,7 +219,7 @@ This implementation plan breaks down the event-driven architecture feature into 
 
 ## Phase 5: System Integration
 
-- [ ] 5. Integrate Event Bus with Existing Components
+- [ ] 5 Integrate Event Bus with Existing Components
   - Identify components that should emit events (domain services, infrastructure components)
   - Identify components that should listen to events (handlers, adapters)
   - Add event bus to system initialization
@@ -224,7 +229,7 @@ This implementation plan breaks down the event-driven architecture feature into 
 
   - [ ] 5.1 Add Event Bus to System Context
     - Create event bus instance in system initialization
-    - Make event bus accessible to all components via Arc<Mutex<>>
+    - Make event bus accessible to all components via Arc<RwLock<>>
     - Implement dependency injection for event bus
     - Add event bus configuration (handler registry, event types)
     - Write unit tests for system initialization
@@ -251,7 +256,7 @@ This implementation plan breaks down the event-driven architecture feature into 
     - Write integration tests for integration event flow
     - _Requirements: F12-1, F12-2_
 
-  - [ ]* 5.5 Write integration tests for System Integration
+  - [ ] 5.5 Write integration tests for System Integration
     - Test event flow through multiple components
     - Test error propagation and recovery
     - Test event ordering and timing
@@ -261,7 +266,7 @@ This implementation plan breaks down the event-driven architecture feature into 
 
 ## Phase 6: Documentation and Testing
 
-- [ ]* 6. Create Event-Driven Documentation
+- [ ] 6 Create Event-Driven Documentation
   - Write architecture overview document in `docs/event-driven-architecture.md`
   - Document event types and schemas
   - Create handler implementation guide
@@ -269,35 +274,35 @@ This implementation plan breaks down the event-driven architecture feature into 
   - _Requirements: F12-1_
   - _Design Sections: All_
 
-  - [ ]* 6.1 Document Event Types
+  - [ ] 6.1 Document Event Types
     - List all event types in system
     - Document event payload structure
     - Provide event schema definitions
     - Add event examples with JSON payloads
     - _Requirements: F12-1_
 
-  - [ ]* 6.2 Document Handler Implementation
+  - [ ] 6.2 Document Handler Implementation
     - Create handler implementation guide with code examples
     - Provide handler examples (domain, system, integration)
     - Document error handling patterns
     - Add best practices for handler design
     - _Requirements: F12-3_
 
-  - [ ]* 6.3 Document Pub/Sub Patterns
+  - [ ] 6.3 Document Pub/Sub Patterns
     - Explain publisher pattern with examples
     - Explain subscriber pattern with examples
     - Provide integration examples
     - Document event chains and correlation IDs
     - _Requirements: F12-4_
 
-  - [ ]* 6.4 Create API Documentation
+  - [ ] 6.4 Create API Documentation
     - Document EventBus trait with examples
-    - Document Event struct with field descriptions
+    - Document DomainEvent trait with field descriptions
     - Document EventHandler trait with implementation guide
     - Generate rustdoc with `cargo doc --no-deps`
     - _Requirements: F12-2, F12-3_
 
-  - [ ]* 6.5 Write comprehensive test suite
+  - [ ] 6.5 Write comprehensive test suite
     - Unit tests for all components (Event, EventBus, Handlers)
     - Integration tests for pub/sub patterns
     - Property-based tests for correctness properties
@@ -306,7 +311,7 @@ This implementation plan breaks down the event-driven architecture feature into 
 
 ## Phase 7: Verification and Cleanup
 
-- [ ] 7. Verify Implementation and Build
+- [ ] 7 Verify Implementation and Build
   - Run `cargo build` to verify compilation
   - Run `cargo clippy --all-targets` to check code quality
   - Run `cargo test --all` to verify all tests pass
@@ -320,14 +325,14 @@ This implementation plan breaks down the event-driven architecture feature into 
     - Check binary size and performance
     - _Requirements: F12-2_
 
-  - [ ]* 7.2 Verify Tests
+  - [ ] 7.2 Verify Tests
     - Run `cargo test --all`
     - Verify all tests pass
     - Check test coverage with `cargo tarpaulin` (target: 80%+)
     - Verify property-based tests pass with sufficient iterations
     - _Requirements: F12-2, F12-3, F12-4_
 
-  - [ ]* 7.3 Verify Documentation
+  - [ ] 7.3 Verify Documentation
     - Generate rustdoc with `cargo doc --no-deps --open`
     - Verify all public items documented
     - Check documentation examples compile
@@ -335,10 +340,7 @@ This implementation plan breaks down the event-driven architecture feature into 
     - _Requirements: F12-1_
 
   - [ ] 7.4 Final Checkpoint - Ensure all tests pass
-    - Run full test suite: `cargo test --all`
-    - Verify all exit criteria met
-    - Verify no warnings or errors
-    - Ask the user if questions arise
+    - Ensure all tests pass, ask the user if questions arise.
 
 ## Exit Criteria Checklist
 
@@ -354,8 +356,8 @@ This implementation plan breaks down the event-driven architecture feature into 
 ## Notes
 
 - All tasks build incrementally on previous tasks
-- Optional tasks (marked with `*`) are testing and documentation tasks
-- Core implementation tasks (unmarked) are required for functionality
+- All tasks are required for comprehensive feature implementation
 - Each task includes specific requirements and design section references
 - Property-based tests validate correctness properties from design
 - Integration tests verify pub/sub patterns work correctly
+- Documentation and testing are integral to feature completeness

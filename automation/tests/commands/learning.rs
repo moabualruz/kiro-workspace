@@ -41,5 +41,6 @@ mod tests {
         session.status = SessionStatus::Applied;
         assert_eq!(session.status, SessionStatus::Applied);
     }
+
 }
 

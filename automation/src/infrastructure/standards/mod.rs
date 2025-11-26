@@ -37,6 +37,7 @@ pub mod remediation_engine;
 pub mod report_generator;
 pub mod schema_validator;
 pub mod standards_loader;
+pub mod standards_validator_impl;
 pub mod summary_generator;
 pub mod types;
 pub mod validation_config_manager;
@@ -48,6 +49,9 @@ pub mod validator_registry;
 pub mod version_manager;
 pub mod versioning;
 pub mod watcher;
+
+// Re-export key types from standards_validator_impl module
+pub use standards_validator_impl::StandardsValidatorAdapter;
 
 // Re-export audit types
 pub use audit::{AuditLogger, AuditLoggerResult, EnforcementAuditEvent, ValidationAuditEvent};

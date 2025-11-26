@@ -166,6 +166,7 @@ pub mod completion;
 pub mod completion_command;
 pub mod compliance_commands;
 pub mod dependency_updates_commands;
+pub mod di_initialization;
 pub mod error;
 pub mod error_command;
 pub mod exception_commands;
@@ -195,6 +196,9 @@ pub use super::deprecated::modules::backward_compat::{
 
 // Re-export commonly used types from completion module
 pub use completion::{CompletionGenerator, CompletionRequest, Shell};
+
+// Re-export DI initialization types
+pub use di_initialization::CliInitializer;
 
 // Re-export error types
 pub use error::{CliErrorType, ErrorFormatter};
@@ -243,9 +247,10 @@ pub mod prelude {
 /// # Flow
 ///
 /// 1. Parse command-line arguments using [`CliParser`]
-/// 2. Create a [`CommandRouter`] instance
-/// 3. Route the parsed command to the appropriate handler
-/// 4. Return the result with proper error handling
+/// 2. Create a dependency injection container with service implementations
+/// 3. Create a [`CommandRouter`] instance with the DI container
+/// 4. Route the parsed command to the appropriate handler
+/// 5. Return the result with proper error handling
 ///
 /// # Example
 ///
@@ -262,11 +267,19 @@ pub mod prelude {
 ///
 /// Returns an error if:
 /// - Command-line parsing fails
+/// - DI container initialization fails
 /// - The specified command is not found
 /// - Command execution fails
 pub async fn run() -> Result<()> {
+    use crate::infrastructure::di::ServiceContainerFactory;
+    use std::sync::Arc;
+
     let cli = CliParser::parse();
 
-    let router = CommandRouter::new();
+    // Create the dependency injection container with concrete implementations
+    let container = Arc::new(ServiceContainerFactory::create_default()?);
+
+    // Create the router with the DI container
+    let router = CommandRouter::new(container);
     router.route(cli.command).await
 }

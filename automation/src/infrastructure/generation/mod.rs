@@ -10,6 +10,7 @@ pub mod boilerplate_registry;
 pub mod cache;
 pub mod cicd_generator;
 pub mod cicd_orchestrator;
+pub mod code_generator_impl;
 pub mod configuration_generator;
 pub mod conflict_resolver;
 pub mod crud_generator;
@@ -50,6 +51,9 @@ pub mod template_validator;
 
 // Re-export key types from boilerplate module
 pub use boilerplate::{Boilerplate, BoilerplateFile};
+
+// Re-export key types from code_generator_impl module
+pub use code_generator_impl::CodeGeneratorAdapter;
 
 // Re-export key types from enterprise boilerplate module
 pub use enterprise_boilerplate::{BoilerplateMetadata, FeatureCategory};

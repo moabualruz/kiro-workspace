@@ -292,7 +292,7 @@ mod tests {
                 .collect();
 
             // Domain layer should have no upward dependencies
-            for violation in domain_violations {
+            if let Some(violation) = domain_violations.first() {
                 panic!(
                     "Domain layer violation: {}",
                     violation.violation_message()
@@ -318,7 +318,7 @@ mod tests {
                 .collect();
 
             // Infrastructure layer should have no upward dependencies
-            for violation in infra_violations {
+            if let Some(violation) = infra_violations.first() {
                 panic!(
                     "Infrastructure layer violation: {}",
                     violation.violation_message()
@@ -344,7 +344,7 @@ mod tests {
                 .collect();
 
             // Application layer should have no upward dependencies
-            for violation in app_violations {
+            if let Some(violation) = app_violations.first() {
                 panic!(
                     "Application layer violation: {}",
                     violation.violation_message()

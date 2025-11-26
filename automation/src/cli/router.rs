@@ -14,18 +14,23 @@ use crate::cli::validation_commands::ValidationCommands;
 use crate::commands::document::DocumentCommandHandler;
 use crate::commands::entity::EntityCommandHandler;
 use crate::commands::project::ProjectCommandHandler;
+use crate::infrastructure::di::ServiceContainer;
 use anyhow::Result;
+use std::sync::Arc;
 
 /// Command router
 ///
 /// Routes parsed commands to appropriate handlers.
 /// Supports hierarchical command structure with nested subcommands.
-pub struct CommandRouter;
+pub struct CommandRouter {
+    /// Dependency injection container for service management
+    container: Arc<ServiceContainer>,
+}
 
 impl CommandRouter {
-    /// Create a new command router
-    pub fn new() -> Self {
-        Self
+    /// Create a new command router with dependency injection container
+    pub fn new(container: Arc<ServiceContainer>) -> Self {
+        Self { container }
     }
 
     /// Route a command to its handler
@@ -192,24 +197,32 @@ impl CommandRouter {
         technology: Option<String>,
         workspace_type: Option<String>,
     ) -> Result<()> {
-        let handler = ProjectCommandHandler::new();
+        let code_generator = self.container.get_code_generator();
+        let storage_provider = self.container.get_storage_provider();
+        let handler = ProjectCommandHandler::new(code_generator, storage_provider);
         handler
             .create(name, architecture, technology, workspace_type)
             .await
     }
 
     async fn handle_project_list(&self, filter: Option<String>, detailed: bool) -> Result<()> {
-        let handler = ProjectCommandHandler::new();
+        let code_generator = self.container.get_code_generator();
+        let storage_provider = self.container.get_storage_provider();
+        let handler = ProjectCommandHandler::new(code_generator, storage_provider);
         handler.list(filter, detailed).await
     }
 
     async fn handle_project_info(&self, project: &str) -> Result<()> {
-        let handler = ProjectCommandHandler::new();
+        let code_generator = self.container.get_code_generator();
+        let storage_provider = self.container.get_storage_provider();
+        let handler = ProjectCommandHandler::new(code_generator, storage_provider);
         handler.info(project).await
     }
 
     async fn handle_project_archive(&self, project: &str, force: bool) -> Result<()> {
-        let handler = ProjectCommandHandler::new();
+        let code_generator = self.container.get_code_generator();
+        let storage_provider = self.container.get_storage_provider();
+        let handler = ProjectCommandHandler::new(code_generator, storage_provider);
         handler.archive(project, force).await
     }
 
@@ -1641,8 +1654,6 @@ impl CommandRouter {
     }
 }
 
-impl Default for CommandRouter {
-    fn default() -> Self {
-        Self::new()
-    }
-}
+// Note: Default implementation removed - CommandRouter now requires
+// a dependency injection container and cannot be created without it.
+// Use the CLI module's run() function which creates the container automatically.

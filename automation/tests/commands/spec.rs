@@ -1,6 +1,7 @@
 #[cfg(test)]
 mod tests {
     use super::*;
+    use tests::test_utils::create_test_container;
 
     #[test]
     fn test_spec_paths() {
@@ -12,5 +13,6 @@ mod tests {
         assert_eq!(spec_dir.join("design.md").file_name().unwrap(), "design.md");
         assert_eq!(spec_dir.join("tasks.md").file_name().unwrap(), "tasks.md");
     }
+
 }
 

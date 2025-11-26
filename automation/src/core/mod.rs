@@ -190,6 +190,7 @@
 //! - `workspace` - Workspace definitions and traits
 //! - `tests` - Core module tests (test-only)
 
+pub mod abstractions;
 pub mod entity;
 pub mod error;
 pub mod identity;

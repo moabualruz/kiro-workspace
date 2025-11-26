@@ -4,9 +4,11 @@ mod tests {
     use std::fs;
     use std::io::Write;
     use tempfile::TempDir;
+    use tests::test_utils::create_test_container;
 
     #[test]
     fn test_validate_document_type() {
+        // Create handler with DI (no dependencies needed for validation tests)
         let handler = DocumentCommandHandler::new();
 
         assert!(handler.validate_document_type("requirement").is_ok());
@@ -253,6 +255,19 @@ mod tests {
             .await;
 
         assert!(result.is_ok());
+    }
+
+    #[tokio::test]
+    async fn test_document_handler_with_injected_storage() {
+        // Create test container with mock storage provider
+        let container = create_test_container().await.expect("Failed to create test container");
+        let storage = container.get_storage_provider();
+
+        // Create handler with injected storage
+        let handler = DocumentCommandHandler::with_storage(storage);
+
+        // Verify handler was created successfully
+        assert!(handler.validate_document_type("requirement").is_ok());
     }
 }
 

@@ -1,8 +1,28 @@
 use anyhow::{Context, Result};
 use dialoguer::{Input, Select};
 use std::fs;
+use std::sync::Arc;
 
 use crate::utils::*;
+use crate::core::abstractions::CodeGenerator;
+
+/// Generate command handler with dependency injection
+pub struct GenerateCommandHandler {
+    /// Code generator service
+    code_generator: Arc<dyn CodeGenerator>,
+}
+
+impl GenerateCommandHandler {
+    /// Create a new generate command handler with injected code generator
+    pub fn new(code_generator: Arc<dyn CodeGenerator>) -> Self {
+        Self { code_generator }
+    }
+
+    /// Get the code generator service
+    pub fn code_generator(&self) -> Arc<dyn CodeGenerator> {
+        Arc::clone(&self.code_generator)
+    }
+}
 
 pub fn run(
     template: Option<String>,
