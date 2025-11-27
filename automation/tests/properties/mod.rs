@@ -4,6 +4,7 @@
 //! of the layered architecture design.
 
 pub mod behavioral_equivalence;
+pub mod cli_benchmarks;
 pub mod command_bus_routing;
 pub mod command_validation;
 pub mod event_bus_publishing;

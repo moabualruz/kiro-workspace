@@ -1,0 +1,29 @@
+# Criterion.rs configuration for workspace-tools benchmarks
+
+[measurement]
+# Measurement time in seconds
+time = 5
+
+# Warm-up time in seconds
+warm_up_time = 3
+
+# Sample size (number of iterations)
+sample_size = 100
+
+# Confidence level for statistical analysis
+confidence_level = 0.95
+
+# Noise threshold (percentage)
+noise_threshold = 2
+
+[output]
+# Generate HTML reports
+verbose = false
+
+[regression]
+# Threshold for regression detection (percentage)
+threshold = 5.0
+
+[save_baseline]
+# Save baseline for comparison
+baseline_name = "default"

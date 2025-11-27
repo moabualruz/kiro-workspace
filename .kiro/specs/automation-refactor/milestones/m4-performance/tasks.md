@@ -93,7 +93,7 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Implement buffer reuse patterns
     - _Requirements: M4-2.4_
   
-  - [ ]* 2.5 Write property tests for memory optimization
+  - [ ] 2.5 Write property tests for memory optimization
     - **Feature: m4-performance, Property 2: Memory Optimization Correctness**
     - **Validates: Requirements M4-2**
     - Test borrowing preserves semantics
@@ -141,7 +141,7 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Integrate LazyModuleLoader into startup sequence
     - _Requirements: M4-3.1, M4-3.2, M4-3.3, M4-3.4_
   
-  - [x]* 3.6 Write property tests for I/O optimization
+  - [x] 3.6 Write property tests for I/O optimization
     - **Feature: m4-performance, Property 3: Startup Time Improvement**
     - **Validates: Requirements M4-3**
     - Test startup time reduction by minimum 20%
@@ -194,7 +194,7 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Ensure benchmarks cover major parsing operations
     - _Requirements: M4-4.4_
   
-  - [ ]* 4.6 Write property test for benchmark regression detection
+  - [ ] 4.6 Write property test for benchmark regression detection
     - **Feature: m4-performance, Property 4: Benchmark Regression Detection**
     - **Validates: Requirements M4-4**
     - Test that regressions >10% are detected
@@ -213,7 +213,7 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
 - [ ] 5. Validate Optimization Non-Regression
   - Ensure all optimizations maintain correctness and functionality
   
-  - [ ]* 5.1 Write property test for optimization non-regression
+  - [ ] 5.1 Write property test for optimization non-regression
     - **Feature: m4-performance, Property 5: Optimization Non-Regression**
     - **Validates: Requirements M4-2, M4-3**
     - Test that all optimizations preserve program behavior

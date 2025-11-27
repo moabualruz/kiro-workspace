@@ -16,6 +16,18 @@ path = "src/lib.rs"
 name = "wst"
 path = "src/main.rs"
 
+[[bench]]
+name = "cli_benchmarks"
+harness = false
+
+[[bench]]
+name = "core_benchmarks"
+harness = false
+
+[[bench]]
+name = "infrastructure_benchmarks"
+harness = false
+
 [dependencies]
 clap = { version = "4.5", features = ["derive", "cargo"] }
 colored = "2.1"
@@ -62,6 +74,7 @@ similar = "2.3"
 insta = { version = "1.34", features = ["yaml", "json", "redactions"] }
 workspace-tools = { path = ".", features = ["testing"] }
 proptest = "1.4"
+criterion = { version = "0.5", features = ["html_reports"] }
 
 [workspace.lints.rust]
 warnings = "deny"

@@ -50,25 +50,35 @@ This implementation plan breaks down the benchmark suite feature into actionable
 
 ## Implementation Tasks
 
-- [ ] 1. Benchmark Infrastructure Setup
+- [x] 1. Benchmark Infrastructure Setup
+
+
+
+
   - Establish the foundation for all benchmarks
   - Set up Criterion.rs framework and configuration
   - Create documentation for benchmark execution and interpretation
   - _Requirements: F16-1.1, F16-1.2, F16-1.3, F16-1.4_
 
-  - [ ] 1.1 Create benchmark directory structure
+  - [x] 1.1 Create benchmark directory structure
+
+
     - Create `benches/` directory at project root
     - Create subdirectories: `benches/cli/`, `benches/core/`, `benches/infrastructure/`
     - Create `benches/lib.rs` as benchmark crate root
     - Create `benches/mod.rs` files for module organization
     - _Requirements: F16-1.1, F16-1.2_
 
-  - [ ] 1.2 Set up Criterion.rs configuration
+
+  - [x] 1.2 Set up Criterion.rs configuration
+
     - Add `criterion` dependency to `Cargo.toml` with `[[bench]]` configuration
     - Configure Criterion.rs settings (sample size, measurement time, etc.)
     - Set up baseline comparison configuration
     - Create `benches/common/mod.rs` for shared benchmark utilities
     - _Requirements: F16-1.4_
+
+
 
   - [ ] 1.3 Create benches/README.md documentation
     - Document setup instructions for running benchmarks
@@ -77,24 +87,31 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Include troubleshooting section
     - _Requirements: F16-1.3_
 
-  - [ ] 1.4 Validate benchmark compilation
+
+
+  - [-] 1.4 Validate benchmark compilation
+
     - Run `cargo bench --no-run` to verify all benchmarks compile
     - Fix any compilation errors
     - Verify benchmark structure is correct
     - _Requirements: F16-1.4_
 
-- [ ] 2. CLI Dispatch Benchmarks
+- [-] 2. CLI Dispatch Benchmarks
+
+
   - Implement benchmarks for command-line interface performance
   - Measure startup, parsing, routing, and execution phases separately
   - Use realistic command invocations with typical argument patterns
   - _Requirements: F16-3.1, F16-3.2, F16-3.3_
 
-  - [ ] 2.1 Implement CLI startup benchmark
+  - [x] 2.1 Implement CLI startup benchmark
+
     - Create `benches/cli/startup.rs`
     - Benchmark time from process start to command execution
     - Use Criterion.rs to measure startup time
     - Ensure minimum 100 iterations
     - _Requirements: F16-3.1, F16-2.2_
+
 
   - [ ] 2.2 Implement argument parsing benchmark
     - Create `benches/cli/parsing.rs`
@@ -103,6 +120,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Ensure minimum 100 iterations
     - _Requirements: F16-3.1, F16-2.2_
 
+
   - [ ] 2.3 Implement command routing benchmark
     - Create `benches/cli/routing.rs`
     - Benchmark time to route command to handler
@@ -110,11 +128,13 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Ensure minimum 100 iterations
     - _Requirements: F16-3.1, F16-2.2_
 
+
   - [ ] 2.4 Implement full CLI dispatch benchmark
     - Create `benches/cli/dispatch.rs`
     - Benchmark end-to-end CLI dispatch time
     - Include startup, parsing, routing, and execution
     - Ensure minimum 100 iterations
+
     - _Requirements: F16-3.1, F16-3.2, F16-2.2_
 
   - [ ] 2.5 Write property tests for CLI benchmarks
@@ -123,6 +143,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Create `tests/properties/cli_benchmarks.rs`
     - Verify all CLI benchmarks include timing for startup, parsing, routing, execution phases
     - Run 100+ iterations to verify property holds
+
 
 - [ ] 3. Core Generation Benchmarks
   - Implement benchmarks for core generation logic
@@ -170,6 +191,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Run 100+ iterations to verify property holds
 
 - [ ] 4. Infrastructure Benchmarks
+
   - Implement benchmarks for standards validation and infrastructure operations
   - Measure configuration loading and metadata processing
   - Ensure at least 5 critical execution paths are covered (with CLI + Core benchmarks)
@@ -207,6 +229,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Run 100+ iterations to verify property holds
 
 - [ ] 5. Baseline Management
+
   - Implement baseline file format and metadata collection
   - Create initial baseline for regression detection
   - Enable reproducibility with system specifications
@@ -244,6 +267,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Verify baseline format is correct
 
 - [ ] 6. Regression Detection and Reporting
+
   - Implement regression detection with 5% threshold
   - Generate human-readable reports with timing units
   - Provide optimization suggestions for slowest operations
@@ -280,6 +304,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Verify changes < 5% are not flagged
     - Verify all regressions are reported with suggestions
     - Run 100+ iterations to verify properties hold
+
 
 - [ ] 7. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
