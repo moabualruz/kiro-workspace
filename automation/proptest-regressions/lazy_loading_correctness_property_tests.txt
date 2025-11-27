@@ -1,0 +1,9 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc 0c970997c968a7b7c03f0c4d90aeab13f9c48fac0bd08daf78dc58332eb9a714 # shrinks to module_names = ["_", "_"]
+cc c6e7c41a2d861cb78c15d4411e57e0b38341566a56aa0fc4af0146d413c13db7 # shrinks to module_names = ["_", "_"]
+cc 20d9055cb638f6b107b13beb46f13733c45d13e8237ba3ddad6be0f46560f4eb # shrinks to module_names = ["__", "__"]

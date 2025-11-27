@@ -89,8 +89,8 @@ impl<T, const N: usize> StackVec<T, N> {
 
     /// Convert to a heap-allocated vector
     pub fn into_vec(self) -> Vec<T> {
-        let mut result = self.heap;
-        for item in self.buffer[..self.len].iter().filter_map(|opt| opt.as_ref()) {
+        let result = self.heap;
+        for _item in self.buffer[..self.len].iter().filter_map(|opt| opt.as_ref()) {
             // This would require T: Clone, so we skip for now
         }
         result
