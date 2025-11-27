@@ -103,7 +103,7 @@ impl MetricsCollector {
         samples: Vec<f64>,
         tags: HashMap<String, String>,
     ) -> TelemetryResult<()> {
-        let metric = Metric::histogram(name, samples).with_tags(tags);
+        let metric = Metric::histogram(name, &samples).with_tags(tags);
         self.record(metric)
     }
 

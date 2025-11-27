@@ -199,22 +199,22 @@ impl EnforcementResult {
         }
     }
 
-    pub fn blocked(message: String, suggestions: Vec<String>) -> Self {
+    pub fn blocked(message: String, suggestions: &[String]) -> Self {
         Self {
             allowed: false,
             action: EnforcementAction::Blocked,
             message,
-            suggestions,
+            suggestions: suggestions.to_vec(),
             exceptions_applied: Vec::new(),
         }
     }
 
-    pub fn warned(message: String, suggestions: Vec<String>) -> Self {
+    pub fn warned(message: String, suggestions: &[String]) -> Self {
         Self {
             allowed: true,
             action: EnforcementAction::Warned,
             message,
-            suggestions,
+            suggestions: suggestions.to_vec(),
             exceptions_applied: Vec::new(),
         }
     }
@@ -275,7 +275,7 @@ impl AuditLogEntry {
         }
     }
 
-    pub fn with_violations(mut self, violations: Vec<StandardViolation>) -> Self {
+    pub fn with_violations(mut self, violations: &[StandardViolation]) -> Self {
         self.violation_count = violations.len();
         self.critical_count = violations
             .iter()
@@ -285,7 +285,7 @@ impl AuditLogEntry {
             .iter()
             .filter(|v| v.severity == ViolationSeverity::Warning)
             .count();
-        self.violations = violations;
+        self.violations = violations.to_vec();
         self
     }
 

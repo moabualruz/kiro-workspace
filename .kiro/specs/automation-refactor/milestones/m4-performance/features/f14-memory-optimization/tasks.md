@@ -71,19 +71,18 @@ F14.5 (Validation & Reporting)
     - Create `ALLOCATION_ANALYSIS.md` documenting all findings
     - _Requirements: F14-1_
 
-- [-] 2. Phase 2: Borrowing Strategy Implementation
+- [x] 2. Phase 2: Borrowing Strategy Implementation
 
   Replace unnecessary cloning with borrowing references. This phase focuses on using `&str` instead of `String`, `&[T]` instead of `Vec<T>`, and applying `Cow<T>` for conditional cloning.
 
-  - [ ] 2.1 Update function signatures in domain layer
-
+  - [x] 2.1 Update function signatures in domain layer
     - Replace `String` parameters with `&str` in all domain functions where ownership not required
     - Replace `Vec<T>` parameters with `&[T]` where ownership not required
     - Update return types to use references where applicable
     - Verify `cargo build --release` succeeds
     - _Requirements: F14-2_
 
-  - [ ] 2.2 Update function signatures in infrastructure layer
+  - [x] 2.2 Update function signatures in infrastructure layer
 
     - Replace `String` parameters with `&str` in repository implementations
     - Replace `Vec<T>` parameters with `&[T]` in data access functions
@@ -91,7 +90,7 @@ F14.5 (Validation & Reporting)
     - Verify `cargo build --release` succeeds
     - _Requirements: F14-2_
 
-  - [ ] 2.3 Update function signatures in application layer
+  - [x] 2.3 Update function signatures in application layer
 
     - Replace `String` parameters with `&str` in use case handlers
     - Replace `Vec<T>` parameters with `&[T]` in command handlers
@@ -99,33 +98,33 @@ F14.5 (Validation & Reporting)
     - Verify `cargo build --release` succeeds
     - _Requirements: F14-2_
 
-  - [ ] 2.4 Update function signatures in interface layer
+- [x] 2.4 Update function signatures in interface layer
 
-    - Replace `String` parameters with `&str` in CLI command handlers
-    - Replace `Vec<T>` parameters with `&[T]` in argument processing
-    - Verify `cargo build --release` succeeds
-    - _Requirements: F14-2_
+  - Replace `String` parameters with `&str` in CLI command handlers
+  - Replace `Vec<T>` parameters with `&[T]` in argument processing
+  - Verify `cargo build --release` succeeds
+  - _Requirements: F14-2_
 
-  - [ ] 2.5 Run full test suite after borrowing changes
+- [x] 2.5 Run full test suite after borrowing changes
 
-    - Execute `cargo test --all` to verify all tests pass
-    - Verify no behavioral changes from borrowing optimizations
-    - Document any test failures and resolutions
-    - _Requirements: F14-2_
+  - Execute `cargo test --all` to verify all tests pass
+  - Verify no behavioral changes from borrowing optimizations
+  - Document any test failures and resolutions
+  - _Requirements: F14-2_
 
-  - [ ] 2.6 Write property tests for borrowing correctness
+- [x] 2.6 Write property tests for borrowing correctness
 
-    - **Property 1: Borrowing Preserves Semantics**
-    - **Validates: Requirements F14-2**
-    - Create property tests verifying that borrowing changes preserve program behavior
-    - Test with various input types and sizes
-    - Verify properties hold across all modified functions
+  - **Property 1: Borrowing Preserves Semantics**
+  - **Validates: Requirements F14-2**
+  - Create property tests verifying that borrowing changes preserve program behavior
+  - Test with various input types and sizes
+  - Verify properties hold across all modified functions
 
-- [ ] 3. Phase 3: Data Structure Optimization
+- [x] 3. Phase 3: Data Structure Optimization
 
   Optimize struct memory layouts by reordering fields to minimize padding and improve cache locality. This phase targets 5%+ memory footprint reduction.
 
-  - [ ] 3.1 Analyze struct layouts in domain layer
+  - [x] 3.1 Analyze struct layouts in domain layer
 
     - Use `cargo expand` to view struct layouts
     - Calculate padding waste in each struct
@@ -133,7 +132,7 @@ F14.5 (Validation & Reporting)
     - Document current and optimized layouts
     - _Requirements: F14-3_
 
-  - [ ] 3.2 Reorder struct fields in domain layer
+  - [x] 3.2 Reorder struct fields in domain layer
 
     - Reorder fields in domain entities to minimize padding
     - Group fields by size (largest to smallest)
@@ -141,7 +140,7 @@ F14.5 (Validation & Reporting)
     - Verify memory layout improvements (5%+ reduction target)
     - _Requirements: F14-3_
 
-  - [ ] 3.3 Analyze struct layouts in infrastructure layer
+  - [x] 3.3 Analyze struct layouts in infrastructure layer
 
     - Use `cargo expand` to view struct layouts
     - Calculate padding waste in repository and adapter structs
@@ -149,14 +148,13 @@ F14.5 (Validation & Reporting)
     - Document current and optimized layouts
     - _Requirements: F14-3_
 
-  - [ ] 3.4 Reorder struct fields in infrastructure layer
-
+  - [x] 3.4 Reorder struct fields in infrastructure layer
     - Reorder fields in infrastructure structs to minimize padding
     - Group fields by size (largest to smallest)
     - Verify memory layout improvements
     - _Requirements: F14-3_
 
-  - [ ] 3.5 Verify structure optimization doesn't break functionality
+  - [x] 3.5 Verify structure optimization doesn't break functionality
 
     - Execute `cargo build --release` to verify compilation
     - Run `cargo test --all` to verify all tests pass
@@ -164,7 +162,7 @@ F14.5 (Validation & Reporting)
     - Document any issues and resolutions
     - _Requirements: F14-3_
 
-  - [ ] 3.6 Write property tests for structure reordering correctness
+  - [x] 3.6 Write property tests for structure reordering correctness
 
     - **Property 2: Structure Reordering Preserves Field Access**
     - **Validates: Requirements F14-3**
@@ -172,32 +170,36 @@ F14.5 (Validation & Reporting)
     - Test with various struct types and field combinations
     - Verify properties hold across all modified structures
 
-- [ ] 4. Phase 4: Heap Allocation Reduction
+- [x] 4. Phase 4: Heap Allocation Reduction
 
   Reduce heap allocations in hot paths by using stack allocation or pre-allocated buffers. This phase targets measurable performance improvements in frequently-executed code.
 
-  - [ ] 4.1 Identify hot paths through code analysis
+  - [x] 4.1 Identify hot paths through code analysis
+
     - Analyze call graphs to identify frequently-executed functions
     - Review functions consuming >5% of CPU time (from profiling data)
     - Document hot paths with estimated execution frequency
     - Create `HOT_PATHS.md` documenting identified hot paths
     - _Requirements: F14-4_
 
-  - [ ] 4.2 Reduce heap allocations in hot paths
+  - [x] 4.2 Reduce heap allocations in hot paths
+
     - Replace `Vec::new()` with fixed-size arrays where size is known
     - Use `SmallVec` for collections that are usually small
     - Implement buffer reuse patterns for frequently allocated types
     - Pre-allocate capacity for growing collections
     - _Requirements: F14-4_
 
-  - [ ] 4.3 Implement stack allocation for temporary buffers
+  - [x] 4.3 Implement stack allocation for temporary buffers
+
     - Replace heap-allocated temporary buffers with stack arrays
     - Use `ArrayVec` or similar for bounded collections
     - Ensure stack allocation doesn't exceed reasonable limits (e.g., 4KB)
     - Document buffer sizes and rationale
     - _Requirements: F14-4_
 
-  - [ ] 4.4 Measure memory usage before and after optimization
+  - [x] 4.4 Measure memory usage before and after optimization
+
     - Use `valgrind` or `heaptrack` to measure heap allocations
     - Record baseline metrics before optimization
     - Record optimized metrics after changes
@@ -205,25 +207,27 @@ F14.5 (Validation & Reporting)
     - Document measurement methodology and results
     - _Requirements: F14-4_
 
-  - [ ] 4.5 Verify heap reduction doesn't break functionality
+  - [x] 4.5 Verify heap reduction doesn't break functionality
+
     - Execute `cargo build --release` to verify compilation
     - Run `cargo test --all` to verify all tests pass
     - Verify no memory safety issues introduced
     - Document any issues and resolutions
     - _Requirements: F14-4_
 
-  - [ ] 4.6 Write property tests for heap reduction correctness
+  - [x] 4.6 Write property tests for heap reduction correctness
+
     - **Property 3: Heap Reduction Maintains Memory Safety**
     - **Validates: Requirements F14-4**
     - Create property tests verifying memory safety after heap reduction
     - Test with various input sizes and types
     - Verify properties hold across all modified functions
 
-- [ ] 5. Phase 5: Validation and Reporting
+- [x] 5. Phase 5: Validation and Reporting
 
   Validate all optimizations, ensure no regressions, and generate comprehensive reporting on improvements achieved.
 
-  - [ ] 5.1 Run full compilation and test suite
+  - [x] 5.1 Run full compilation and test suite
 
     - Execute `cargo build --release` and verify no errors or warnings
     - Execute `cargo test --all` and verify 100% success rate
@@ -231,7 +235,7 @@ F14.5 (Validation & Reporting)
     - Document any issues and resolutions
     - _Requirements: F14-2, F14-3, F14-4_
 
-  - [ ] 5.2 Verify no functionality loss
+  - [x] 5.2 Verify no functionality loss
 
     - Run integration tests to verify end-to-end functionality
     - Test all major code generation paths
@@ -239,7 +243,7 @@ F14.5 (Validation & Reporting)
     - Verify output correctness and consistency
     - _Requirements: F14-2, F14-3, F14-4_
 
-  - [ ] 5.3 Generate memory optimization report
+  - [x] 5.3 Generate memory optimization report
 
     - Compile all optimization metrics and improvements
     - Document allocations reviewed and optimizations applied
@@ -248,7 +252,7 @@ F14.5 (Validation & Reporting)
     - Create `MEMORY_OPTIMIZATION_REPORT.md` with comprehensive findings
     - _Requirements: F14-1, F14-2, F14-3, F14-4_
 
-  - [ ] 5.4 Document optimization patterns and best practices
+  - [x] 5.4 Document optimization patterns and best practices
 
     - Create guide documenting borrowing patterns applied
     - Document struct layout optimization techniques used
@@ -256,7 +260,7 @@ F14.5 (Validation & Reporting)
     - Create `OPTIMIZATION_PATTERNS.md` for future reference
     - _Requirements: F14-2, F14-3, F14-4_
 
-  - [ ] 5.5 Checkpoint - Ensure all tests pass
+  - [x] 5.5 Checkpoint - Ensure all tests pass
 
     - Ensure all tests pass, ask the user if questions arise.
 

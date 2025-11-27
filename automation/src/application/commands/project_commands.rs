@@ -31,6 +31,23 @@ impl CreateProjectCommand {
             compliance_requirements,
         }
     }
+
+    /// Creates a new CreateProjectCommand from borrowed data.
+    pub fn from_borrowed(
+        name: &str,
+        architecture: &str,
+        technology_stack: &str,
+        workspace_type: &str,
+        compliance_requirements: Vec<String>,
+    ) -> Self {
+        Self {
+            name: name.to_string(),
+            architecture: architecture.to_string(),
+            technology_stack: technology_stack.to_string(),
+            workspace_type: workspace_type.to_string(),
+            compliance_requirements,
+        }
+    }
 }
 
 impl Command for CreateProjectCommand {
@@ -54,6 +71,14 @@ impl ListProjectsCommand {
     pub fn new(filter: Option<String>, limit: Option<usize>) -> Self {
         Self { filter, limit }
     }
+
+    /// Creates a new ListProjectsCommand from borrowed data.
+    pub fn from_borrowed(filter: Option<&str>, limit: Option<usize>) -> Self {
+        Self {
+            filter: filter.map(|s| s.to_string()),
+            limit,
+        }
+    }
 }
 
 impl Command for ListProjectsCommand {
@@ -75,6 +100,13 @@ impl GetProjectCommand {
     /// Creates a new GetProjectCommand.
     pub fn new(project_id: String) -> Self {
         Self { project_id }
+    }
+
+    /// Creates a new GetProjectCommand from borrowed data.
+    pub fn from_borrowed(project_id: &str) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+        }
     }
 }
 
@@ -98,6 +130,14 @@ impl ArchiveProjectCommand {
     /// Creates a new ArchiveProjectCommand.
     pub fn new(project_id: String, reason: Option<String>) -> Self {
         Self { project_id, reason }
+    }
+
+    /// Creates a new ArchiveProjectCommand from borrowed data.
+    pub fn from_borrowed(project_id: &str, reason: Option<&str>) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+            reason: reason.map(|s| s.to_string()),
+        }
     }
 }
 

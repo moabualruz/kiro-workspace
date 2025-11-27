@@ -175,8 +175,8 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
         let suggestions = self.generate_remediation_suggestions(&validation_result.violations);
 
         let result = match action {
-            EnforcementAction::Blocked => EnforcementResult::blocked(message, suggestions),
-            EnforcementAction::Warned => EnforcementResult::warned(message, suggestions),
+            EnforcementAction::Blocked => EnforcementResult::blocked(message, &suggestions),
+            EnforcementAction::Warned => EnforcementResult::warned(message, &suggestions),
             _ => EnforcementResult::allowed(message),
         };
 
@@ -248,8 +248,8 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
         let suggestions = self.generate_remediation_suggestions(&filtered_violations);
 
         let mut result = match action {
-            EnforcementAction::Blocked => EnforcementResult::blocked(message, suggestions),
-            EnforcementAction::Warned => EnforcementResult::warned(message, suggestions),
+            EnforcementAction::Blocked => EnforcementResult::blocked(message, &suggestions),
+            EnforcementAction::Warned => EnforcementResult::warned(message, &suggestions),
             _ => EnforcementResult::allowed(message),
         };
 

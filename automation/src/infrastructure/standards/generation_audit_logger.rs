@@ -100,8 +100,8 @@ impl GenerationAuditEvent {
     }
 
     /// Add violations to the event
-    pub fn with_violations(mut self, violations: Vec<StandardViolation>) -> Self {
-        self.violations = violations;
+    pub fn with_violations(mut self, violations: &[StandardViolation]) -> Self {
+        self.violations = violations.to_vec();
         self
     }
 

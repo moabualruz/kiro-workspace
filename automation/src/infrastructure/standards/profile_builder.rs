@@ -237,9 +237,9 @@ impl ProfileApplicator {
     }
 
     /// Register multiple standards
-    pub fn register_standards(&mut self, standards: Vec<StandardDefinition>) {
+    pub fn register_standards(&mut self, standards: &[StandardDefinition]) {
         for standard in standards {
-            self.register_standard(standard);
+            self.register_standard(standard.clone());
         }
     }
 

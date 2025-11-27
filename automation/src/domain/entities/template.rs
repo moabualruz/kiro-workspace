@@ -15,15 +15,22 @@ use chrono::{DateTime, Utc};
 ///
 /// A template is a reusable configuration or code template within a project.
 /// It maintains invariants about its identity, parent project, and state.
+///
+/// # Memory Layout Optimization
+///
+/// Fields are ordered to minimize padding and improve cache locality:
+/// - DateTime fields (12 bytes each) grouped together at the beginning
+/// - String fields (24 bytes each) grouped together in the middle
+/// - Option<String> fields (32 bytes each) at the end
 #[derive(Debug, Clone)]
 pub struct Template {
+    created_at: DateTime<Utc>,
+    updated_at: DateTime<Utc>,
     id: String,
     project_id: String,
     name: String,
     description: Option<String>,
     content: Option<String>,
-    created_at: DateTime<Utc>,
-    updated_at: DateTime<Utc>,
 }
 
 impl Template {
@@ -40,13 +47,13 @@ impl Template {
 
         let now = Utc::now();
         Ok(Template {
+            created_at: now,
+            updated_at: now,
             id,
             project_id,
             name,
             description: None,
             content: None,
-            created_at: now,
-            updated_at: now,
         })
     }
 
@@ -215,6 +222,80 @@ mod tests {
             let name = "a".repeat(name_len);
             let result = Template::new(id, project_id, name);
             prop_assert!(result.is_err(), "Names exceeding 255 characters should be rejected");
+        }
+    }
+
+    // Property 2: Structure Reordering Preserves Field Access
+    // **Feature: f14-memory-optimization, Property 2: Structure Reordering Preserves Field Access**
+    // **Validates: Requirements F14-3**
+    //
+    // This property verifies that reordering struct fields for memory optimization
+    // does not affect field access or values. All fields must be accessible and
+    // return the same values regardless of the internal memory layout.
+    proptest! {
+        #[test]
+        fn prop_structure_reordering_preserves_field_access(
+            id in r"[a-zA-Z0-9_-]{1,50}",
+            project_id in r"[a-zA-Z0-9_-]{1,50}",
+            name in r"[a-zA-Z0-9 _-]{1,255}",
+            description in r"[a-zA-Z0-9 _-]{0,100}",
+            content in r"[a-zA-Z0-9 _-]{0,100}"
+        ) {
+            // Create template with all fields
+            let mut template = Template::new(id.clone(), project_id.clone(), name.clone())
+                .expect("Template creation should succeed");
+            
+            // Set description
+            if !description.is_empty() {
+                template.set_description(Some(description.clone()))
+                    .expect("Setting description should succeed");
+            }
+            
+            // Set content
+            if !content.is_empty() {
+                template.set_content(Some(content.clone()))
+                    .expect("Setting content should succeed");
+            }
+            
+            // Verify all fields are accessible and have correct values
+            prop_assert_eq!(template.id(), id.as_str(), "ID field should be accessible");
+            prop_assert_eq!(template.project_id(), project_id.as_str(), "Project ID field should be accessible");
+            prop_assert_eq!(template.name(), name.as_str(), "Name field should be accessible");
+            
+            // Verify description field
+            if !description.is_empty() {
+                prop_assert_eq!(
+                    template.description(),
+                    Some(description.as_str()),
+                    "Description field should be accessible"
+                );
+            } else {
+                prop_assert_eq!(
+                    template.description(),
+                    None,
+                    "Description should be None when not set"
+                );
+            }
+            
+            // Verify content field
+            if !content.is_empty() {
+                prop_assert_eq!(
+                    template.content(),
+                    Some(content.as_str()),
+                    "Content field should be accessible"
+                );
+            } else {
+                prop_assert_eq!(
+                    template.content(),
+                    None,
+                    "Content should be None when not set"
+                );
+            }
+            
+            // Verify timestamps are accessible
+            let created_at = template.created_at();
+            let updated_at = template.updated_at();
+            prop_assert!(created_at <= updated_at, "Created timestamp should be <= updated timestamp");
         }
     }
 

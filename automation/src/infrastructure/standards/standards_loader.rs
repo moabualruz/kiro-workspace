@@ -144,7 +144,7 @@ impl StandardsConfigLoader {
     /// Load standards into a registry
     pub fn load_into_registry(&self) -> StandardsEnforcementResult<InMemoryStandardsRegistry> {
         let standards = self.load_from_file()?;
-        InMemoryStandardsRegistry::with_standards(standards)
+        InMemoryStandardsRegistry::with_standards(&standards)
     }
 
     /// Validate configuration structure

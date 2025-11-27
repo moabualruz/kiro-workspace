@@ -141,7 +141,7 @@ fn test_enforcement_event_with_violations() {
         "src/main.rs".to_string(),
         "corr-123".to_string(),
     )
-    .with_violations(violations);
+    .with_violations(&violations);
 
     assert_eq!(event.violations.len(), 2);
 }
@@ -504,7 +504,7 @@ fn test_query_enforcement_events_by_min_violations() {
         "src/main.rs".to_string(),
         "corr-1".to_string(),
     )
-    .with_violations(violations1);
+    .with_violations(&violations1);
 
     let event2 = EnforcementAuditEvent::new(
         "project-1".to_string(),
@@ -630,7 +630,7 @@ fn test_get_statistics_with_enforcement_events() {
         "src/main.rs".to_string(),
         "corr-1".to_string(),
     )
-    .with_violations(violations)
+    .with_violations(&violations)
     .with_decision(false, "Blocked".to_string());
 
     logger.log_enforcement(event).unwrap();

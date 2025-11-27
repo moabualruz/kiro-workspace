@@ -86,8 +86,8 @@ impl RollbackOperation {
     }
 
     /// Set files for selective rollback
-    pub fn with_files(mut self, files: Vec<String>) -> Self {
-        self.files = Some(files);
+    pub fn with_files(mut self, files: &[String]) -> Self {
+        self.files = Some(files.to_vec());
         self
     }
 

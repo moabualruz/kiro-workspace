@@ -130,7 +130,7 @@ fn property_audit_log_accuracy_records_violation_details() {
             "let myVar = 5;".to_string(),
         );
 
-        entry = entry.with_violations(vec![violation]);
+        entry = entry.with_violations(&[violation]);
         auditor.log_enforcement(entry).unwrap();
     }
 
@@ -223,7 +223,7 @@ fn property_audit_log_accuracy_multiple_violations() {
             violations.push(violation);
         }
 
-        entry = entry.with_violations(violations);
+        entry = entry.with_violations(&violations);
         auditor.log_enforcement(entry).unwrap();
     }
 
@@ -270,7 +270,7 @@ fn property_audit_log_accuracy_preserves_all_fields() {
     )
     .with_remediation("Rename to myVar".to_string());
 
-    entry = entry.with_violations(vec![violation]);
+    entry = entry.with_violations(&[violation]);
 
     auditor.log_enforcement(entry.clone()).unwrap();
 
@@ -396,7 +396,7 @@ fn property_audit_log_accuracy_compliance_metrics_accuracy() {
             violations.push(violation);
         }
 
-        entry = entry.with_violations(violations);
+        entry = entry.with_violations(&violations);
 
         // Alternate between blocked and approved
         if i % 2 == 0 {

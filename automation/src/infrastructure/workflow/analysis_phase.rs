@@ -91,14 +91,14 @@ impl AnalysisResult {
             .with_intent(self.intent.clone())
             .with_domain_logic(serde_json::to_string(&self.domain_logic).unwrap_or_default())
             .with_assumptions(
-                self.assumptions
+                &self.assumptions
                     .iter()
                     .map(|a| &a.description)
                     .cloned()
-                    .collect(),
+                    .collect::<Vec<String>>(),
             )
             .with_confidence(self.confidence)
-            .with_questions(self.clarification_questions.clone())
+            .with_questions(&self.clarification_questions.clone())
             .with_approval_required(
                 self.approval_reason
                     .clone()

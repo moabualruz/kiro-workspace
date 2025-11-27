@@ -117,8 +117,8 @@ impl Metric {
     }
 
     /// Create a histogram metric
-    pub fn histogram(name: impl Into<String>, samples: Vec<f64>) -> Self {
-        Self::new(name, MetricType::Histogram, MetricValue::Histogram(samples))
+    pub fn histogram(name: impl Into<String>, samples: &[f64]) -> Self {
+        Self::new(name, MetricType::Histogram, MetricValue::Histogram(samples.to_vec()))
     }
 }
 

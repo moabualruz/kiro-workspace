@@ -30,6 +30,21 @@ impl GenerateCodeCommand {
             output_path,
         }
     }
+
+    /// Creates a new GenerateCodeCommand from borrowed data.
+    pub fn from_borrowed(
+        project_id: &str,
+        template_name: &str,
+        context: HashMap<String, String>,
+        output_path: PathBuf,
+    ) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+            template_name: template_name.to_string(),
+            context,
+            output_path,
+        }
+    }
 }
 
 impl Command for GenerateCodeCommand {
@@ -65,6 +80,21 @@ impl ScaffoldProjectCommand {
             customizations,
         }
     }
+
+    /// Creates a new ScaffoldProjectCommand from borrowed data.
+    pub fn from_borrowed(
+        project_name: &str,
+        boilerplate_name: &str,
+        destination: PathBuf,
+        customizations: HashMap<String, String>,
+    ) -> Self {
+        Self {
+            project_name: project_name.to_string(),
+            boilerplate_name: boilerplate_name.to_string(),
+            destination,
+            customizations,
+        }
+    }
 }
 
 impl Command for ScaffoldProjectCommand {
@@ -88,6 +118,14 @@ impl ValidateGeneratedCodeCommand {
     pub fn new(project_id: String, code_path: PathBuf) -> Self {
         Self {
             project_id,
+            code_path,
+        }
+    }
+
+    /// Creates a new ValidateGeneratedCodeCommand from borrowed data.
+    pub fn from_borrowed(project_id: &str, code_path: PathBuf) -> Self {
+        Self {
+            project_id: project_id.to_string(),
             code_path,
         }
     }

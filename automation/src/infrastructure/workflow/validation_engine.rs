@@ -165,9 +165,9 @@ impl ValidationEngine {
 
                 // Merge results
                 result = result
-                    .add_errors(validation_result.errors)
-                    .add_warnings(validation_result.warnings)
-                    .add_suggestions(validation_result.suggestions)
+                    .add_errors(&validation_result.errors)
+                    .add_warnings(&validation_result.warnings)
+                    .add_suggestions(&validation_result.suggestions)
                     .add_category_checked(rule.category);
             }
         }
@@ -198,9 +198,9 @@ impl ValidationEngine {
                     let validation_result = validator.validate(input, context);
 
                     result = result
-                        .add_errors(validation_result.errors)
-                        .add_warnings(validation_result.warnings)
-                        .add_suggestions(validation_result.suggestions)
+                        .add_errors(&validation_result.errors)
+                        .add_warnings(&validation_result.warnings)
+                        .add_suggestions(&validation_result.suggestions)
                         .add_category_checked(*category);
                 }
             }

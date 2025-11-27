@@ -29,6 +29,21 @@ impl CreateEntityCommand {
             relationships,
         }
     }
+
+    /// Creates a new CreateEntityCommand from borrowed data.
+    pub fn from_borrowed(
+        project_id: &str,
+        entity_name: &str,
+        properties: HashMap<String, String>,
+        relationships: Vec<EntityRelationship>,
+    ) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+            entity_name: entity_name.to_string(),
+            properties,
+            relationships,
+        }
+    }
 }
 
 impl Command for CreateEntityCommand {
@@ -60,6 +75,14 @@ impl ListEntitiesCommand {
     pub fn new(project_id: String, filter: Option<String>) -> Self {
         Self { project_id, filter }
     }
+
+    /// Creates a new ListEntitiesCommand from borrowed data.
+    pub fn from_borrowed(project_id: &str, filter: Option<&str>) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+            filter: filter.map(|s| s.to_string()),
+        }
+    }
 }
 
 impl Command for ListEntitiesCommand {
@@ -86,6 +109,14 @@ impl GetEntityCommand {
             entity_id,
         }
     }
+
+    /// Creates a new GetEntityCommand from borrowed data.
+    pub fn from_borrowed(project_id: &str, entity_id: &str) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+            entity_id: entity_id.to_string(),
+        }
+    }
 }
 
 impl Command for GetEntityCommand {
@@ -110,6 +141,14 @@ impl DeleteEntityCommand {
         Self {
             project_id,
             entity_id,
+        }
+    }
+
+    /// Creates a new DeleteEntityCommand from borrowed data.
+    pub fn from_borrowed(project_id: &str, entity_id: &str) -> Self {
+        Self {
+            project_id: project_id.to_string(),
+            entity_id: entity_id.to_string(),
         }
     }
 }

@@ -142,9 +142,9 @@ impl GenerationBlocker {
         suggestions: Vec<String>,
     ) -> EnforcementResult {
         if self.should_block(&validation_result.violations) {
-            EnforcementResult::blocked(error_message, suggestions)
+            EnforcementResult::blocked(error_message, &suggestions)
         } else if validation_result.has_warnings {
-            EnforcementResult::warned(error_message, suggestions)
+            EnforcementResult::warned(error_message, &suggestions)
         } else {
             EnforcementResult::allowed(error_message)
         }

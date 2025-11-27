@@ -55,10 +55,10 @@ impl InMemoryStandardsRegistry {
     }
 
     /// Create a new registry with initial standards
-    pub fn with_standards(standards: Vec<StandardDefinition>) -> StandardsEnforcementResult<Self> {
+    pub fn with_standards(standards: &[StandardDefinition]) -> StandardsEnforcementResult<Self> {
         let registry = Self::new();
         let mut registry_mut = registry.clone();
-        registry_mut.load_standards(standards)?;
+        registry_mut.load_standards(standards.to_vec())?;
         Ok(registry)
     }
 

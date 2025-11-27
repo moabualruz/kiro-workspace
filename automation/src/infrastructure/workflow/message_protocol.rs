@@ -206,32 +206,32 @@ impl AIPayload {
     }
 
     /// Set questions
-    pub fn with_questions(mut self, questions: Vec<String>) -> Self {
-        self.questions = Some(questions);
+    pub fn with_questions(mut self, questions: &[String]) -> Self {
+        self.questions = Some(questions.to_vec());
         self
     }
 
     /// Set assumptions
-    pub fn with_assumptions(mut self, assumptions: Vec<String>) -> Self {
-        self.assumptions = Some(assumptions);
+    pub fn with_assumptions(mut self, assumptions: &[String]) -> Self {
+        self.assumptions = Some(assumptions.to_vec());
         self
     }
 
     /// Set recommendations
-    pub fn with_recommendations(mut self, recommendations: Vec<String>) -> Self {
-        self.recommendations = Some(recommendations);
+    pub fn with_recommendations(mut self, recommendations: &[String]) -> Self {
+        self.recommendations = Some(recommendations.to_vec());
         self
     }
 
     /// Set validation errors
-    pub fn with_validation_errors(mut self, errors: Vec<String>) -> Self {
-        self.validation_errors = Some(errors);
+    pub fn with_validation_errors(mut self, errors: &[String]) -> Self {
+        self.validation_errors = Some(errors.to_vec());
         self
     }
 
     /// Set validation warnings
-    pub fn with_validation_warnings(mut self, warnings: Vec<String>) -> Self {
-        self.validation_warnings = Some(warnings);
+    pub fn with_validation_warnings(mut self, warnings: &[String]) -> Self {
+        self.validation_warnings = Some(warnings.to_vec());
         self
     }
 
@@ -377,20 +377,20 @@ impl MessageConstraints {
     }
 
     /// Set workspace rules
-    pub fn with_workspace_rules(mut self, rules: Vec<String>) -> Self {
-        self.workspace_rules = Some(rules);
+    pub fn with_workspace_rules(mut self, rules: &[String]) -> Self {
+        self.workspace_rules = Some(rules.to_vec());
         self
     }
 
     /// Set steering rules
-    pub fn with_steering_rules(mut self, rules: Vec<String>) -> Self {
-        self.steering_rules = Some(rules);
+    pub fn with_steering_rules(mut self, rules: &[String]) -> Self {
+        self.steering_rules = Some(rules.to_vec());
         self
     }
 
     /// Set compliance requirements
-    pub fn with_compliance_requirements(mut self, requirements: Vec<String>) -> Self {
-        self.compliance_requirements = Some(requirements);
+    pub fn with_compliance_requirements(mut self, requirements: &[String]) -> Self {
+        self.compliance_requirements = Some(requirements.to_vec());
         self
     }
 

@@ -195,7 +195,7 @@ fn test_enforcement_result_allowed() {
 #[test]
 fn test_enforcement_result_blocked() {
     let suggestions = vec!["Fix naming".to_string(), "Fix formatting".to_string()];
-    let result = EnforcementResult::blocked("Generation blocked".to_string(), suggestions);
+    let result = EnforcementResult::blocked("Generation blocked".to_string(), &suggestions);
 
     assert!(!result.allowed);
     assert_eq!(result.action, EnforcementAction::Blocked);
@@ -207,7 +207,7 @@ fn test_enforcement_result_blocked() {
 fn test_enforcement_result_warned() {
     let suggestions = vec!["Consider fixing naming".to_string()];
     let result =
-        EnforcementResult::warned("Generation allowed with warnings".to_string(), suggestions);
+        EnforcementResult::warned("Generation allowed with warnings".to_string(), &suggestions);
 
     assert!(result.allowed);
     assert_eq!(result.action, EnforcementAction::Warned);
@@ -217,7 +217,7 @@ fn test_enforcement_result_warned() {
 
 #[test]
 fn test_enforcement_result_with_suggestion() {
-    let result = EnforcementResult::blocked("Generation blocked".to_string(), vec![])
+    let result = EnforcementResult::blocked("Generation blocked".to_string(), &[])
         .with_suggestion("Fix naming".to_string())
         .with_suggestion("Fix formatting".to_string());
 
@@ -278,7 +278,7 @@ fn test_audit_log_entry_with_violations() {
         "src/main.rs".to_string(),
         "corr-123".to_string(),
     )
-    .with_violations(vec![violation1, violation2]);
+    .with_violations(&[violation1, violation2]);
 
     assert_eq!(entry.violation_count, 2);
     assert_eq!(entry.critical_count, 1);

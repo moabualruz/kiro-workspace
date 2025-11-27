@@ -53,8 +53,8 @@ impl RegenerationRequest {
     }
 
     /// Set components for selective regeneration
-    pub fn with_components(mut self, components: Vec<String>) -> Self {
-        self.components = Some(components);
+    pub fn with_components(mut self, components: &[String]) -> Self {
+        self.components = Some(components.to_vec());
         self
     }
 

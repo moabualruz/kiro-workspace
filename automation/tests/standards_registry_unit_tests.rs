@@ -319,7 +319,7 @@ fn test_registry_with_standards_constructor() {
         ),
     ];
 
-    let registry = InMemoryStandardsRegistry::with_standards(standards).unwrap();
+    let registry = InMemoryStandardsRegistry::with_standards(&standards).unwrap();
     assert_eq!(registry.count().unwrap(), 2);
 }
 

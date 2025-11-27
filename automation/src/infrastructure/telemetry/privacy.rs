@@ -64,10 +64,10 @@ impl PrivacyProtector {
     }
 
     /// Protect multiple metrics
-    pub fn protect_metrics(&self, metrics: Vec<Metric>) -> TelemetryResult<Vec<Metric>> {
+    pub fn protect_metrics(&self, metrics: &[Metric]) -> TelemetryResult<Vec<Metric>> {
         metrics
-            .into_iter()
-            .map(|m| self.protect_metric(m))
+            .iter()
+            .map(|m| self.protect_metric(m.clone()))
             .collect()
     }
 

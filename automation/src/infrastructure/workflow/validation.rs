@@ -423,8 +423,8 @@ impl ValidationResult {
     }
 
     /// Add multiple errors
-    pub fn add_errors(mut self, errors: Vec<ValidationError>) -> Self {
-        self.errors.extend(errors);
+    pub fn add_errors(mut self, errors: &[ValidationError]) -> Self {
+        self.errors.extend_from_slice(errors);
         self.update_status();
         self
     }
@@ -437,8 +437,8 @@ impl ValidationResult {
     }
 
     /// Add multiple warnings
-    pub fn add_warnings(mut self, warnings: Vec<ValidationWarning>) -> Self {
-        self.warnings.extend(warnings);
+    pub fn add_warnings(mut self, warnings: &[ValidationWarning]) -> Self {
+        self.warnings.extend_from_slice(warnings);
         self.update_status();
         self
     }
@@ -450,8 +450,8 @@ impl ValidationResult {
     }
 
     /// Add multiple suggestions
-    pub fn add_suggestions(mut self, suggestions: Vec<CorrectionSuggestion>) -> Self {
-        self.suggestions.extend(suggestions);
+    pub fn add_suggestions(mut self, suggestions: &[CorrectionSuggestion]) -> Self {
+        self.suggestions.extend_from_slice(suggestions);
         self
     }
 

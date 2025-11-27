@@ -274,8 +274,8 @@ impl StandardsValidationConfig {
     }
 
     /// Add standards rules for a language
-    pub fn add_language_standards(mut self, language: String, rules: Vec<StandardRule>) -> Self {
-        self.standards_by_language.insert(language, rules);
+    pub fn add_language_standards(mut self, language: String, rules: &[StandardRule]) -> Self {
+        self.standards_by_language.insert(language, rules.to_vec());
         self
     }
 

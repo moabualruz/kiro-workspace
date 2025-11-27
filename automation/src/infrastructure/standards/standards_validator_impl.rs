@@ -28,9 +28,9 @@ impl StandardsValidatorAdapter {
     }
 
     /// Create a new StandardsValidator adapter with initial standards
-    pub fn with_standards(standards: Vec<StandardDefinition>) -> Self {
+    pub fn with_standards(standards: &[StandardDefinition]) -> Self {
         Self {
-            standards: Mutex::new(standards),
+            standards: Mutex::new(standards.to_vec()),
             loaded: Mutex::new(true),
         }
     }

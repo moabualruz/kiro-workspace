@@ -308,13 +308,12 @@ fn test_full_telemetry_pipeline() {
 
     // 3. Protect privacy
     let protector = PrivacyProtector::with_defaults();
+    let metrics: Vec<_> = aggregated
+        .iter()
+        .map(|a| Metric::duration(&a.name, a.mean as u64))
+        .collect();
     let _protected = protector
-        .protect_metrics(
-            aggregated
-                .iter()
-                .map(|a| Metric::duration(&a.name, a.mean as u64))
-                .collect(),
-        )
+        .protect_metrics(&metrics)
         .unwrap();
 
     // 4. Generate reports

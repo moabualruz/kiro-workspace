@@ -567,7 +567,7 @@ fn test_profile_applicator_multiple_standards() {
         ),
     ];
 
-    applicator.register_standards(standards);
+    applicator.register_standards(&standards);
 
     let profile = ProfileBuilder::new("multi-standard", "Multi Standard")
         .add_technology("TypeScript".to_string())

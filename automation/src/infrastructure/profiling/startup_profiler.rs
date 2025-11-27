@@ -42,11 +42,11 @@ pub struct StartupReport {
 
 impl StartupReport {
     /// Creates a new startup report
-    pub fn new(total_time: Duration, phases: Vec<PhaseMetric>) -> Self {
-        let bottlenecks = Self::identify_bottlenecks(&phases);
+    pub fn new(total_time: Duration, phases: &[PhaseMetric]) -> Self {
+        let bottlenecks = Self::identify_bottlenecks(phases);
         Self {
             total_time,
-            phases,
+            phases: phases.to_vec(),
             bottlenecks,
         }
     }
@@ -137,7 +137,7 @@ impl StartupProfiler {
 
         // Calculate percentages
         let total_ms = total_time.as_secs_f64() * 1000.0;
-        let phases = self
+        let phases: Vec<PhaseMetric> = self
             .phases
             .iter()
             .map(|phase| {
@@ -154,7 +154,7 @@ impl StartupProfiler {
             })
             .collect();
 
-        StartupReport::new(total_time, phases)
+        StartupReport::new(total_time, &phases)
     }
 
     /// Gets the total elapsed time since profiler creation
