@@ -84,7 +84,12 @@ impl WorkspaceRepository for WorkspaceRepositoryImpl {
             .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
 
-        Ok(store.values().cloned().collect())
+        // Pre-allocate Vec with exact capacity to reduce allocations
+        let mut result = Vec::with_capacity(store.len());
+        for workspace in store.values() {
+            result.push(workspace.clone());
+        }
+        Ok(result)
     }
 
     fn exists(&self, id: &str) -> Result<bool, RepositoryError> {

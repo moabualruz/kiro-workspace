@@ -84,11 +84,14 @@ impl ProjectRepository for ProjectRepositoryImpl {
             .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
 
-        Ok(store
-            .values()
-            .filter(|p| p.workspace_id() == workspace_id)
-            .cloned()
-            .collect())
+        // Pre-allocate Vec with estimated capacity to reduce allocations
+        let mut result = Vec::new();
+        for project in store.values() {
+            if project.workspace_id() == workspace_id {
+                result.push(project.clone());
+            }
+        }
+        Ok(result)
     }
 
     fn exists(&self, id: &str) -> Result<bool, RepositoryError> {

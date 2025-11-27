@@ -2,60 +2,235 @@
 
 ## Overview
 
-Milestone 4 tasks for optimizing performance and establishing benchmarks.
+Milestone 4 implements performance profiling, memory optimization, I/O optimization, and comprehensive benchmarking. Tasks are organized hierarchically with property-based tests integrated throughout to validate correctness properties from the design document.
 
 ## Exit Criteria
 
+- [x] Profiling infrastructure implemented and tested (F13 complete)
+- [ ] Memory optimization analysis and implementation (F14 in progress)
+- [ ] I/O and startup optimization implementation (F15 in progress)
 - [ ] `cargo bench` executes successfully
-- [ ] Profiling report provided
-- [ ] List of applied and skipped optimizations documented
+- [ ] Profiling report provided with top 10 bottlenecks identified
+- [ ] List of applied and skipped optimizations documented with rationale
 - [ ] `cargo test --all` returns exit code 0
-- [ ] No functionality lost
+- [ ] No functionality lost (all tests passing)
+- [ ] Performance baselines established and stored
+- [ ] Startup time reduced by at least 20%
+- [ ] Peak memory usage within 5% of baseline
+- [ ] All benchmarks complete without regressions exceeding 10%
 
 ## Tasks
 
-### 4.1: Profile Current Performance (10 hours)
+- [x] 1. Performance Profiling Infrastructure (F13 - Complete)
+  - Profiling tools and baseline measurement framework established
+  
+  - [x] 1.1 Profiling module structure and error types
+    - Created `automation/src/infrastructure/profiling/` module
+    - Implemented ProfilingError enum with all error variants
+    - _Requirements: M4-1.1, M4-1.2_
+  
+  - [x] 1.2 Data models and configuration structures
+    - Implemented ProfilingMetrics, ProfilingSession, FunctionMetrics structures
+    - Added serialization/deserialization support
+    - _Requirements: M4-1.5_
+  
+  - [x] 1.3 Profiler trait and concrete implementation
+    - Defined Profiler trait with validation and profiling methods
+    - Implemented perf tool integration
+    - _Requirements: M4-1.1, M4-1.2_
+  
+  - [x] 1.4 Analyzer component for bottleneck detection
+    - Implemented bottleneck identification with >5% threshold
+    - Created top-10 functions ranking
+    - _Requirements: M4-1.3, M4-1.4_
+  
+  - [x] 1.5 Reporter component for reports and visualizations
+    - Implemented flamegraph generation
+    - Created summary and detailed report generation
+    - _Requirements: M4-1.2, M4-1.3_
+  
+  - [x] 1.6 BaselineManager for baseline tracking
+    - Implemented baseline recording and comparison
+    - Added version control integration
+    - _Requirements: M4-1.5_
+  
+  - [x] 1.7 End-to-end profiling pipeline
+    - Integrated all components into ProfilingPipeline
+    - Exported from infrastructure module
+    - _Requirements: M4-1.1_
+  
+  - [x] 1.8 Profiling documentation and examples
+    - Created setup guide, usage guide, troubleshooting guide
+    - Updated README with profiling information
+    - _Requirements: M4-1.3_
 
-- [ ] Set up profiling with flamegraph and perf
-- [ ] Profile major execution paths
-- [ ] Identify performance bottlenecks
-- [ ] Document baseline performance metrics
-- [ ] Create profiling reports
+- [ ] 2. Memory Optimization (F14 - In Progress)
+  - Reduce unnecessary heap allocations and improve memory efficiency
+  
+  - [ ] 2.1 Allocation review and analysis
+    - Create allocation analysis script to scan codebase
+    - Analyze cloning patterns in all layers (domain, infrastructure, application)
+    - Generate allocation analysis report with top 20 opportunities
+    - _Requirements: M4-2.1_
+  
+  - [ ] 2.2 Borrowing strategy implementation
+    - Replace `String` parameters with `&str` in all layers
+    - Replace `Vec<T>` parameters with `&[T]` in all layers
+    - Apply `Cow<str>` for conditional cloning scenarios
+    - Update all call sites and verify tests pass
+    - _Requirements: M4-2.1, M4-2.2_
+  
+  - [ ] 2.3 Data structure optimization
+    - Analyze struct layouts for padding waste
+    - Reorder fields to minimize padding (target 5%+ improvement)
+    - Verify memory layout improvements
+    - _Requirements: M4-2.3_
+  
+  - [ ] 2.4 Heap allocation reduction in hot paths
+    - Identify functions consuming >5% of CPU time
+    - Replace `Vec::new()` with fixed-size arrays where applicable
+    - Use `SmallVec` for collections usually small
+    - Implement buffer reuse patterns
+    - _Requirements: M4-2.4_
+  
+  - [ ]* 2.5 Write property tests for memory optimization
+    - **Feature: m4-performance, Property 2: Memory Optimization Correctness**
+    - **Validates: Requirements M4-2**
+    - Test borrowing preserves semantics
+    - Test structure reordering preserves field access
+    - Test heap reduction maintains memory safety
+  
+  - [ ] 2.6 Verify memory usage targets
+    - Measure peak memory before optimization
+    - Measure peak memory after optimization
+    - Verify peak memory does not exceed baseline by >5%
+    - Generate memory optimization report
+    - _Requirements: M4-2.5_
 
-### 4.2: Optimize Memory Allocations (10 hours)
+- [ ] 3. I/O and Startup Optimization (F15 - In Progress)
+  - Reduce CLI startup time and improve I/O efficiency
+  
+  - [ ] 3.1 Performance measurement infrastructure
+    - Create StartupProfiler component for phase tracking
+    - Create PerformanceMetrics component for metrics collection
+    - Implement profiling report generation
+    - _Requirements: M4-3.1_
+  
+  - [ ] 3.2 I/O optimization components
+    - Implement IOOptimizer with write buffering
+    - Create batch read operations
+    - Add I/O statistics tracking
+    - _Requirements: M4-3.2_
+  
+  - [ ] 3.3 Configuration optimization
+    - Create ConfigurationManager with caching
+    - Implement configuration parsing optimization
+    - Add cache invalidation logic
+    - _Requirements: M4-3.3_
+  
+  - [ ] 3.4 Lazy loading infrastructure
+    - Create LazyModuleLoader component
+    - Identify non-critical modules for lazy loading
+    - Integrate lazy loading into startup sequence
+    - _Requirements: M4-3.4_
+  
+  - [ ] 3.5 Integrate optimization components into startup
+    - Integrate StartupProfiler into CLI initialization
+    - Integrate IOOptimizer into file operations
+    - Integrate ConfigurationManager into config loading
+    - Integrate LazyModuleLoader into startup sequence
+    - _Requirements: M4-3.1, M4-3.2, M4-3.3, M4-3.4_
+  
+  - [ ]* 3.6 Write property tests for I/O optimization
+    - **Feature: m4-performance, Property 3: Startup Time Improvement**
+    - **Validates: Requirements M4-3**
+    - Test startup time reduction by minimum 20%
+    - Test I/O buffering correctness
+    - Test configuration cache consistency
+    - Test lazy loading correctness
+  
+  - [ ] 3.7 Verify startup time targets
+    - Measure startup time for basic commands
+    - Verify startup time is under 100ms
+    - Verify startup time reduced by at least 20% from baseline
+    - Generate startup optimization report
+    - _Requirements: M4-3.1, M4-3.5_
 
-- [ ] Replace unnecessary cloning with borrowing
-- [ ] Use `&str` instead of `String` where possible
-- [ ] Apply `Cow<str>` for conditional cloning
-- [ ] Optimize data structure layouts
-- [ ] Reduce heap allocations in hot paths
+- [ ] 4. Comprehensive Benchmark Suite
+  - Establish benchmarks for regression detection and performance tracking
+  
+  - [ ] 4.1 Set up benchmark directory structure
+    - Create `benches/` directory structure
+    - Create benchmark modules: code_generation.rs, file_io.rs, cli_dispatch.rs, parsing.rs
+    - Create `benches/common/mod.rs` for shared utilities
+    - Verify `cargo bench` can discover benchmarks
+    - _Requirements: M4-4.1_
+  
+  - [ ] 4.2 Implement code generation benchmarks
+    - Create benchmarks for template rendering
+    - Create benchmarks for code generation for various project types
+    - Create benchmarks for boilerplate application
+    - Ensure benchmarks cover major code generation paths
+    - _Requirements: M4-4.2_
+  
+  - [ ] 4.3 Implement file I/O benchmarks
+    - Create benchmarks for reading configuration files
+    - Create benchmarks for writing generated code
+    - Create benchmarks for directory traversal operations
+    - Ensure benchmarks cover major I/O operations
+    - _Requirements: M4-4.2_
+  
+  - [ ] 4.4 Implement CLI dispatch benchmarks
+    - Create benchmarks for command parsing and routing
+    - Create benchmarks for at least 5 representative commands
+    - Create benchmarks for argument validation
+    - Create benchmarks for help text generation
+    - _Requirements: M4-4.3_
+  
+  - [ ] 4.5 Implement parsing benchmarks
+    - Create benchmarks for configuration file parsing
+    - Create benchmarks for template syntax parsing
+    - Create benchmarks for input data parsing
+    - Ensure benchmarks cover major parsing operations
+    - _Requirements: M4-4.4_
+  
+  - [ ]* 4.6 Write property test for benchmark regression detection
+    - **Feature: m4-performance, Property 4: Benchmark Regression Detection**
+    - **Validates: Requirements M4-4**
+    - Test that regressions >10% are detected
+    - Test baseline comparison accuracy
+  
+  - [ ] 4.7 Execute benchmarks and establish baselines
+    - Run `cargo bench` to execute all benchmarks
+    - Verify all benchmarks complete successfully
+    - Generate performance reports
+    - Store baseline metrics for regression detection
+    - Document benchmark methodology
+    - _Requirements: M4-4.5, M4-4.6_
 
-### 4.3: Optimize I/O and Startup (10 hours)
+- [ ] 5. Validate Optimization Non-Regression
+  - Ensure all optimizations maintain correctness and functionality
+  
+  - [ ]* 5.1 Write property test for optimization non-regression
+    - **Feature: m4-performance, Property 5: Optimization Non-Regression**
+    - **Validates: Requirements M4-2, M4-3**
+    - Test that all optimizations preserve program behavior
+    - Test that no functionality is lost
+  
+  - [ ] 5.2 Run comprehensive test suite
+    - Execute `cargo test --all` to verify all tests pass
+    - Verify no functionality lost
+    - Check for any new warnings or errors
+    - Document test results
+    - _Requirements: M4-2, M4-3_
+  
+  - [ ] 5.3 Verify all exit criteria
+    - Confirm `cargo bench` executes successfully
+    - Confirm profiling report is complete
+    - Confirm optimization list is documented
+    - Confirm all tests pass
+    - Confirm performance targets are met
+    - _Requirements: All M4 requirements_
 
-- [ ] Optimize CLI startup overhead
-- [ ] Improve file I/O patterns
-- [ ] Optimize configuration loading
-- [ ] Reduce initialization time
-- [ ] Apply lazy loading where appropriate
-
-### 4.4: Create Benchmark Suite (10 hours)
-
-- [ ] Create `benches/` directory structure
-- [ ] Implement benchmarks for major execution paths
-- [ ] Benchmark CLI command dispatch
-- [ ] Benchmark parsing routines
-- [ ] Document benchmark results and methodology
-- [ ] Establish performance baselines
-
-## Validation Commands
-
-After milestone completion, run:
-
-```bash
-cargo check --all-targets
-cargo build --release
-cargo test --all
-cargo clippy -- -D warnings
-cargo fmt --check
-cargo bench
-```
+- [ ] 6. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.

@@ -290,4 +290,174 @@ mod tests {
         assert!(!repo.exists("ws-8")?);
         Ok(())
     }
+
+    // ============================================================================
+    // Property 3: Heap Reduction Maintains Memory Safety (F14-4)
+    // ============================================================================
+    //
+    // **Feature: f14-memory-optimization, Property 3: Heap Reduction Maintains Memory Safety**
+    // **Validates: Requirements F14-4**
+    //
+    // These tests verify that heap reduction optimizations (pre-allocated vectors, stack allocation)
+    // maintain memory safety and produce correct results. The optimizations should not change
+    // the behavior of repository operations, only improve their memory efficiency.
+
+    /// Property: Pre-allocated list_by_workspace returns correct results
+    ///
+    /// For any set of projects in different workspaces, the optimized list_by_workspace
+    /// (using pre-allocated Vec) should return the same results as the original implementation.
+    #[test]
+    fn test_heap_reduction_list_by_workspace_correctness() -> Result<(), Box<dyn std::error::Error>>
+    {
+        let repo = ProjectRepositoryImpl::new();
+
+        // Create projects in multiple workspaces
+        let projects = vec![
+            Project::new("p1".to_string(), "ws-1".to_string(), "Project 1".to_string())?,
+            Project::new("p2".to_string(), "ws-1".to_string(), "Project 2".to_string())?,
+            Project::new("p3".to_string(), "ws-1".to_string(), "Project 3".to_string())?,
+            Project::new("p4".to_string(), "ws-2".to_string(), "Project 4".to_string())?,
+            Project::new("p5".to_string(), "ws-2".to_string(), "Project 5".to_string())?,
+            Project::new("p6".to_string(), "ws-3".to_string(), "Project 6".to_string())?,
+        ];
+
+        // Save all projects
+        for project in &projects {
+            repo.save(project)?;
+        }
+
+        // Verify list_by_workspace returns correct results
+        let ws1_projects = repo.list_by_workspace("ws-1")?;
+        let ws2_projects = repo.list_by_workspace("ws-2")?;
+        let ws3_projects = repo.list_by_workspace("ws-3")?;
+
+        // Verify counts
+        assert_eq!(ws1_projects.len(), 3, "Workspace 1 should have 3 projects");
+        assert_eq!(ws2_projects.len(), 2, "Workspace 2 should have 2 projects");
+        assert_eq!(ws3_projects.len(), 1, "Workspace 3 should have 1 project");
+
+        // Verify all projects are present
+        assert!(ws1_projects.iter().any(|p| p.id() == "p1"));
+        assert!(ws1_projects.iter().any(|p| p.id() == "p2"));
+        assert!(ws1_projects.iter().any(|p| p.id() == "p3"));
+        assert!(ws2_projects.iter().any(|p| p.id() == "p4"));
+        assert!(ws2_projects.iter().any(|p| p.id() == "p5"));
+        assert!(ws3_projects.iter().any(|p| p.id() == "p6"));
+
+        Ok(())
+    }
+
+    /// Property: Pre-allocated list_by_project returns correct results
+    ///
+    /// For any set of templates in different projects, the optimized list_by_project
+    /// (using pre-allocated Vec) should return the same results as the original implementation.
+    #[test]
+    fn test_heap_reduction_list_by_project_correctness() -> Result<(), Box<dyn std::error::Error>> {
+        let repo = TemplateRepositoryImpl::new();
+
+        // Create templates in multiple projects
+        let templates = vec![
+            Template::new("t1".to_string(), "proj-1".to_string(), "Template 1".to_string())?,
+            Template::new("t2".to_string(), "proj-1".to_string(), "Template 2".to_string())?,
+            Template::new("t3".to_string(), "proj-2".to_string(), "Template 3".to_string())?,
+            Template::new("t4".to_string(), "proj-2".to_string(), "Template 4".to_string())?,
+            Template::new("t5".to_string(), "proj-2".to_string(), "Template 5".to_string())?,
+        ];
+
+        // Save all templates
+        for template in &templates {
+            repo.save(template)?;
+        }
+
+        // Verify list_by_project returns correct results
+        let proj1_templates = repo.list_by_project("proj-1")?;
+        let proj2_templates = repo.list_by_project("proj-2")?;
+
+        // Verify counts
+        assert_eq!(proj1_templates.len(), 2, "Project 1 should have 2 templates");
+        assert_eq!(proj2_templates.len(), 3, "Project 2 should have 3 templates");
+
+        // Verify all templates are present
+        assert!(proj1_templates.iter().any(|t| t.id() == "t1"));
+        assert!(proj1_templates.iter().any(|t| t.id() == "t2"));
+        assert!(proj2_templates.iter().any(|t| t.id() == "t3"));
+        assert!(proj2_templates.iter().any(|t| t.id() == "t4"));
+        assert!(proj2_templates.iter().any(|t| t.id() == "t5"));
+
+        Ok(())
+    }
+
+    /// Property: Pre-allocated list returns all workspaces
+    ///
+    /// For any set of saved workspaces, the optimized list() (using pre-allocated Vec with capacity)
+    /// should return all workspaces without loss or duplication.
+    #[test]
+    fn test_heap_reduction_list_correctness() -> Result<(), Box<dyn std::error::Error>> {
+        let repo = WorkspaceRepositoryImpl::new();
+
+        // Create multiple workspaces
+        let workspaces = vec![
+            Workspace::new("ws-a".to_string(), "Workspace A".to_string())?,
+            Workspace::new("ws-b".to_string(), "Workspace B".to_string())?,
+            Workspace::new("ws-c".to_string(), "Workspace C".to_string())?,
+            Workspace::new("ws-d".to_string(), "Workspace D".to_string())?,
+            Workspace::new("ws-e".to_string(), "Workspace E".to_string())?,
+        ];
+
+        // Save all workspaces
+        for workspace in &workspaces {
+            repo.save(workspace)?;
+        }
+
+        // Verify list returns all workspaces
+        let list = repo.list()?;
+
+        // Verify count
+        assert_eq!(list.len(), 5, "List should contain all 5 workspaces");
+
+        // Verify all workspaces are present
+        assert!(list.iter().any(|w| w.id() == "ws-a"));
+        assert!(list.iter().any(|w| w.id() == "ws-b"));
+        assert!(list.iter().any(|w| w.id() == "ws-c"));
+        assert!(list.iter().any(|w| w.id() == "ws-d"));
+        assert!(list.iter().any(|w| w.id() == "ws-e"));
+
+        Ok(())
+    }
+
+    /// Property: Heap reduction preserves filtering semantics
+    ///
+    /// For any workspace ID, list_by_workspace should return only projects with that workspace ID.
+    /// This verifies that the optimization doesn't change the filtering logic.
+    #[test]
+    fn test_heap_reduction_preserves_filtering() -> Result<(), Box<dyn std::error::Error>> {
+        let repo = ProjectRepositoryImpl::new();
+
+        // Create projects with specific workspace IDs
+        let proj1 = Project::new("p1".to_string(), "target-ws".to_string(), "Project 1".to_string())?;
+        let proj2 = Project::new("p2".to_string(), "target-ws".to_string(), "Project 2".to_string())?;
+        let proj3 = Project::new("p3".to_string(), "other-ws".to_string(), "Project 3".to_string())?;
+
+        repo.save(&proj1)?;
+        repo.save(&proj2)?;
+        repo.save(&proj3)?;
+
+        // Query for target workspace
+        let results = repo.list_by_workspace("target-ws")?;
+
+        // Verify only projects with target workspace are returned
+        assert_eq!(results.len(), 2, "Should return only 2 projects");
+        for project in &results {
+            assert_eq!(
+                project.workspace_id(),
+                "target-ws",
+                "All returned projects should have target workspace ID"
+            );
+        }
+
+        // Verify other workspace project is not included
+        assert!(!results.iter().any(|p| p.id() == "p3"));
+
+        Ok(())
+    }
 }

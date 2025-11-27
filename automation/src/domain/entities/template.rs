@@ -36,6 +36,25 @@ impl Template {
     /// - Project ID is empty
     /// - Name is empty or exceeds 255 characters
     pub fn new(id: String, project_id: String, name: String) -> Result<Self, String> {
+        Self::validate_fields(id.as_str(), project_id.as_str(), name.as_str())?;
+
+        let now = Utc::now();
+        Ok(Template {
+            id,
+            project_id,
+            name,
+            description: None,
+            content: None,
+            created_at: now,
+            updated_at: now,
+        })
+    }
+
+    /// Validate template fields using borrowed references
+    ///
+    /// This method validates fields without requiring ownership,
+    /// enabling efficient validation before creating owned values.
+    fn validate_fields(id: &str, project_id: &str, name: &str) -> Result<(), String> {
         if id.is_empty() {
             return Err("Template ID cannot be empty".to_string());
         }
@@ -48,17 +67,7 @@ impl Template {
         if name.len() > 255 {
             return Err("Template name cannot exceed 255 characters".to_string());
         }
-
-        let now = Utc::now();
-        Ok(Template {
-            id,
-            project_id,
-            name,
-            description: None,
-            content: None,
-            created_at: now,
-            updated_at: now,
-        })
+        Ok(())
     }
 
     /// Get the template name
@@ -135,5 +144,132 @@ impl AggregateRoot for Template {
             }
         }
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use proptest::prelude::*;
+
+    // Property 1: Borrowing Preserves Semantics
+    // **Feature: f14-memory-optimization, Property 1: Borrowing Preserves Semantics**
+    // **Validates: Requirements F14-2**
+    //
+    // This property verifies that using borrowed references for validation
+    // produces the same results as the original implementation.
+    proptest! {
+        #[test]
+        fn prop_borrowing_preserves_validation_semantics(
+            id in r"[a-zA-Z0-9_-]{1,50}",
+            project_id in r"[a-zA-Z0-9_-]{1,50}",
+            name in r"[a-zA-Z0-9 _-]{1,255}"
+        ) {
+            // Create template using borrowed references for validation
+            let result = Template::new(id.clone(), project_id.clone(), name.clone());
+            
+            // Verify that the template was created successfully
+            prop_assert!(result.is_ok(), "Template creation should succeed with valid inputs");
+            
+            let template = result.unwrap();
+            
+            // Verify that the template maintains its invariants
+            prop_assert_eq!(template.id(), id.as_str());
+            prop_assert_eq!(template.project_id(), project_id.as_str());
+            prop_assert_eq!(template.name(), name.as_str());
+            
+            // Verify that validation passes
+            prop_assert!(template.validate().is_ok(), "Template should pass validation");
+        }
+    }
+
+    // Property: Empty fields are rejected
+    proptest! {
+        #[test]
+        fn prop_empty_fields_rejected(
+            project_id in r"[a-zA-Z0-9_-]{1,50}",
+            name in r"[a-zA-Z0-9 _-]{1,255}"
+        ) {
+            // Empty ID should be rejected
+            let result = Template::new(String::new(), project_id.clone(), name.clone());
+            prop_assert!(result.is_err(), "Empty ID should be rejected");
+            
+            // Empty project ID should be rejected
+            let result = Template::new("tmpl-1".to_string(), String::new(), name.clone());
+            prop_assert!(result.is_err(), "Empty project ID should be rejected");
+            
+            // Empty name should be rejected
+            let result = Template::new("tmpl-1".to_string(), project_id, String::new());
+            prop_assert!(result.is_err(), "Empty name should be rejected");
+        }
+    }
+
+    // Property: Name length constraints are enforced
+    proptest! {
+        #[test]
+        fn prop_name_length_constraints(
+            id in r"[a-zA-Z0-9_-]{1,50}",
+            project_id in r"[a-zA-Z0-9_-]{1,50}",
+            name_len in 256usize..1000usize
+        ) {
+            let name = "a".repeat(name_len);
+            let result = Template::new(id, project_id, name);
+            prop_assert!(result.is_err(), "Names exceeding 255 characters should be rejected");
+        }
+    }
+
+    #[test]
+    fn test_template_creation_success() {
+        let template = Template::new(
+            "tmpl-1".to_string(),
+            "proj-1".to_string(),
+            "Test Template".to_string(),
+        );
+        assert!(template.is_ok());
+        let t = template.unwrap();
+        assert_eq!(t.id(), "tmpl-1");
+        assert_eq!(t.project_id(), "proj-1");
+        assert_eq!(t.name(), "Test Template");
+    }
+
+    #[test]
+    fn test_template_creation_empty_id() {
+        let result = Template::new(
+            String::new(),
+            "proj-1".to_string(),
+            "Test Template".to_string(),
+        );
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_template_creation_empty_project_id() {
+        let result = Template::new(
+            "tmpl-1".to_string(),
+            String::new(),
+            "Test Template".to_string(),
+        );
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_template_creation_empty_name() {
+        let result = Template::new(
+            "tmpl-1".to_string(),
+            "proj-1".to_string(),
+            String::new(),
+        );
+        assert!(result.is_err());
+    }
+
+    #[test]
+    fn test_template_creation_name_too_long() {
+        let long_name = "a".repeat(256);
+        let result = Template::new(
+            "tmpl-1".to_string(),
+            "proj-1".to_string(),
+            long_name,
+        );
+        assert!(result.is_err());
     }
 }

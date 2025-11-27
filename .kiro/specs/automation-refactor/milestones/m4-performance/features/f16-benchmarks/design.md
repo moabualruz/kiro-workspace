@@ -2,204 +2,105 @@
 
 ## Overview
 
-Feature F16 creates a comprehensive benchmark suite for performance regression detection. The benchmark suite measures execution performance across critical paths and CLI dispatch operations, establishes baseline metrics, and enables detection of performance regressions in future releases.
-
-The design leverages Criterion.rs, a powerful Rust benchmarking framework that provides statistical analysis, regression detection, and detailed performance reports.
+The Benchmark Suite provides comprehensive performance measurement and regression detection for the automation system. It establishes baseline metrics for critical execution paths and CLI operations, enabling detection of performance regressions in future releases. The design leverages Criterion.rs for statistical rigor and reproducibility.
 
 ## Architecture
 
 ### High-Level Design
 
 ```
-benches/
-├── README.md                    # Benchmark documentation
-├── baseline.json                # Baseline metrics (version-controlled)
-├── cli/                         # CLI dispatch benchmarks
-│   ├── startup.rs              # Command startup time
-│   ├── parsing.rs              # Argument parsing time
-│   └── routing.rs              # Command routing time
-├── core/                        # Core functionality benchmarks
-│   ├── generation.rs           # Code generation performance
-│   ├── pattern_extraction.rs   # Pattern extraction performance
-│   └── validation.rs           # Validation performance
-└── infrastructure/              # Infrastructure layer benchmarks
-    ├── standards.rs            # Standards validation performance
-    └── storage.rs              # Storage operations performance
+┌─────────────────────────────────────────────────────────────┐
+│                    Benchmark Suite                          │
+├─────────────────────────────────────────────────────────────┤
+│                                                              │
+│  ┌──────────────────┐  ┌──────────────────┐                │
+│  │ Execution Path   │  │ CLI Dispatch     │                │
+│  │ Benchmarks       │  │ Benchmarks       │                │
+│  │                  │  │                  │                │
+│  │ • Generation     │  │ • Startup        │                │
+│  │ • Pattern Ext.   │  │ • Parsing        │                │
+│  │ • Validation     │  │ • Routing        │                │
+│  │ • Transformation │  │ • Execution      │                │
+│  │ • Analysis       │  │                  │                │
+│  └────────┬─────────┘  └────────┬─────────┘                │
+│           │                     │                           │
+│           └──────────┬──────────┘                           │
+│                      │                                      │
+│           ┌──────────▼──────────┐                          │
+│           │  Criterion Runner   │                          │
+│           │  (Statistical)      │                          │
+│           └──────────┬──────────┘                          │
+│                      │                                      │
+│        ┌─────────────┼─────────────┐                       │
+│        │             │             │                       │
+│   ┌────▼────┐  ┌────▼────┐  ┌────▼────┐                  │
+│   │ Baseline │  │ Current │  │ Report  │                  │
+│   │ Storage  │  │ Results │  │ Gen     │                  │
+│   └──────────┘  └──────────┘  └────────┘                  │
+│                                                              │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-### Benchmark Framework
+### Components and Interfaces
 
-**Framework**: Criterion.rs
+#### 1. Benchmark Harness (`benches/lib.rs`)
 
-**Rationale**:
-- Statistical analysis with confidence intervals
-- Automatic regression detection (5% threshold)
-- Detailed performance reports with graphs
-- Comparison against baselines
-- Minimal overhead for accurate measurements
-- Integration with `cargo bench` command
+Provides common utilities and configuration for all benchmarks:
 
-**Configuration**:
-- Minimum 100 iterations per benchmark (as per requirements)
-- Warm-up runs to stabilize measurements
-- Statistical significance testing
-- Automatic baseline comparison
+- **Criterion Configuration**: Sets up Criterion with consistent settings (100+ iterations, statistical analysis)
+- **Test Data Generators**: Creates realistic input data for benchmarks
+- **Measurement Utilities**: Helpers for timing and collecting metrics
+- **Report Formatting**: Standardizes output format across all benchmarks
 
-## Components and Interfaces
+#### 2. Execution Path Benchmarks (`benches/execution_paths/`)
 
-### 1. Benchmark Structure Component
+Measures performance of critical code paths:
 
-**Responsibility**: Organize and structure benchmarks hierarchically
+- **Generation Benchmark**: Measures core generation logic performance
+- **Pattern Extraction Benchmark**: Measures pattern extraction performance
+- **Standards Validation Benchmark**: Measures validation logic performance
+- **Transformation Benchmark**: Measures data transformation performance
+- **Analysis Benchmark**: Measures analysis logic performance
 
-**Structure**:
-- `benches/` directory at project root
-- Subdirectories for major components: `cli/`, `core/`, `infrastructure/`
-- Each subdirectory contains focused benchmark files
-- `benches/README.md` documents setup and execution
-
-**Key Files**:
-- `benches/lib.rs` - Benchmark library root (if using shared utilities)
-- `benches/*/mod.rs` - Module organization
-- Individual benchmark files for specific operations
-
-**Design Decision**: Hierarchical organization by component allows:
-- Easy discovery of related benchmarks
-- Clear separation of concerns
-- Scalability as more benchmarks are added
-- Logical grouping matching codebase structure
-
-### 2. Execution Path Benchmarking Component
-
-**Responsibility**: Measure performance of critical execution paths
-
-**Critical Paths to Benchmark** (minimum 5):
-1. **Core Generation**: Template rendering and code generation
-2. **Pattern Extraction**: Architectural pattern detection and analysis
-3. **Standards Validation**: Standards compliance checking
-4. **CLI Startup**: Command initialization and setup
-5. **Argument Parsing**: CLI argument parsing and validation
-
-**Benchmark Characteristics**:
-- Each benchmark runs minimum 100 iterations
-- Measures mean, median, and standard deviation
-- Uses realistic input data
-- Captures both best-case and worst-case scenarios
+Each benchmark:
+- Runs with realistic input data
+- Collects mean, median, and standard deviation
 - Reports timing in appropriate units (µs, ms, s)
 
-**Metrics Collected**:
-- Mean execution time
-- Median execution time
-- Standard deviation
-- Min/max times
-- Throughput (operations per second)
+#### 3. CLI Dispatch Benchmarks (`benches/cli/`)
 
-**Design Decision**: Focusing on critical paths ensures:
-- High-impact performance monitoring
-- Early detection of regressions in core functionality
-- Manageable benchmark suite size
-- Clear performance optimization priorities
+Measures CLI command performance with phase breakdown:
 
-### 3. CLI Dispatch Benchmarking Component
+- **Startup Benchmark**: Measures application initialization time
+- **Argument Parsing Benchmark**: Measures argument parsing time
+- **Command Routing Benchmark**: Measures command dispatch time
+- **Execution Benchmark**: Measures end-to-end command execution
 
-**Responsibility**: Measure CLI command startup and routing performance
+Each benchmark:
+- Simulates realistic command invocations
+- Breaks down timing by phase
+- Identifies slowest phase
+- Suggests optimization opportunities
 
-**Phases Measured**:
-1. **Startup Phase**: Process initialization and setup
-2. **Parsing Phase**: Argument parsing and validation
-3. **Routing Phase**: Command dispatch and handler selection
-4. **Execution Phase**: Actual command execution (for reference)
+#### 4. Baseline Management (`benches/baseline/`)
 
-**Benchmark Scenarios**:
-- Simple command with no arguments
-- Command with multiple arguments
-- Command with complex nested subcommands
-- Command with various flag combinations
+Manages baseline metrics and regression detection:
 
-**Output Format**:
-- Timing breakdown for each phase
-- Identification of slowest phase
-- Suggestions for optimization opportunities
-- Comparison against baseline
+- **Baseline Storage**: Stores baseline metrics in JSON format
+- **Baseline Metadata**: Records Rust version, system specs, execution date
+- **Regression Detection**: Compares current results against baseline
+- **Threshold Checking**: Flags changes exceeding 5% threshold
+- **Report Generation**: Produces human-readable regression reports
 
-**Design Decision**: Phase-level breakdown enables:
-- Identification of performance bottlenecks
-- Targeted optimization efforts
-- Understanding of CLI overhead
-- Detection of regressions in specific phases
+#### 5. Benchmark Documentation (`benches/README.md`)
 
-### 4. Baseline Establishment Component
+Provides comprehensive guidance:
 
-**Responsibility**: Establish and manage performance baselines
-
-**Baseline File Format** (`benches/baseline.json`):
-```json
-{
-  "version": "1.0.0",
-  "rust_version": "1.75.0",
-  "system": {
-    "os": "Linux",
-    "cpu": "Intel Core i7-9700K",
-    "cores": 8,
-    "memory_gb": 32
-  },
-  "execution_date": "2024-11-21T10:30:00Z",
-  "benchmarks": {
-    "core_generation": {
-      "mean_ms": 45.2,
-      "median_ms": 44.8,
-      "std_dev_ms": 2.1
-    },
-    "pattern_extraction": {
-      "mean_ms": 32.5,
-      "median_ms": 32.1,
-      "std_dev_ms": 1.8
-    }
-  }
-}
-```
-
-**Baseline Documentation**:
-- Rust version used for baseline
-- System specifications (OS, CPU, memory)
-- Execution date and time
-- Methodology notes
-- Known limitations or caveats
-
-**Regression Detection**:
-- Threshold: 5% performance change
-- Automatic flagging of regressions
-- Clear reporting of degraded operations
-- Suggestions for investigation
-
-**Design Decision**: Version-controlled baseline enables:
-- Historical performance tracking
-- Reproducibility across environments
-- Clear regression detection
-- Performance trend analysis
-
-### 5. Reporting Component
-
-**Responsibility**: Generate human-readable benchmark reports
-
-**Report Contents**:
-- Summary statistics (mean, median, std dev)
-- Comparison against baseline
-- Regression indicators (green/yellow/red)
-- Timing breakdowns for CLI phases
-- Optimization suggestions
-- Historical trend data
-
-**Report Formats**:
-- Console output (human-readable)
-- JSON export (machine-readable)
-- HTML report (visual analysis)
-- Criterion.rs default reports
-
-**Design Decision**: Multiple report formats enable:
-- Human review and analysis
-- Automated regression detection
-- CI/CD integration
-- Historical tracking and visualization
+- **Setup Instructions**: How to run benchmarks locally
+- **Execution Commands**: Specific commands for different scenarios
+- **Interpretation Guidelines**: How to read and understand results
+- **Baseline Management**: How to update and maintain baselines
+- **Troubleshooting**: Common issues and solutions
 
 ## Data Models
 
@@ -222,10 +123,18 @@ pub struct BenchmarkResult {
 ```rust
 pub struct BaselineEntry {
     pub operation: String,
-    pub mean_ms: f64,
-    pub median_ms: f64,
-    pub std_dev_ms: f64,
-    pub threshold_percent: f64,
+    pub mean_ns: f64,
+    pub median_ns: f64,
+    pub std_dev_ns: f64,
+    pub timestamp: String,
+    pub rust_version: String,
+    pub system_specs: SystemSpecs,
+}
+
+pub struct SystemSpecs {
+    pub os: String,
+    pub cpu: String,
+    pub memory_gb: u32,
 }
 ```
 
@@ -233,200 +142,267 @@ pub struct BaselineEntry {
 
 ```rust
 pub struct RegressionReport {
+    pub timestamp: String,
+    pub baseline_date: String,
+    pub total_benchmarks: usize,
+    pub regressions: Vec<Regression>,
+    pub improvements: Vec<Improvement>,
+}
+
+pub struct Regression {
     pub operation: String,
-    pub baseline_ms: f64,
-    pub current_ms: f64,
-    pub change_percent: f64,
-    pub is_regression: bool,
+    pub baseline_ns: f64,
+    pub current_ns: f64,
+    pub percent_change: f64,
     pub severity: RegressionSeverity,
 }
 
 pub enum RegressionSeverity {
-    None,
     Minor,      // 5-10% degradation
     Moderate,   // 10-25% degradation
     Severe,     // >25% degradation
 }
 ```
 
-## Error Handling
-
-### Benchmark Execution Errors
-
-**Scenarios**:
-- Benchmark compilation failure
-- Insufficient system resources
-- Unstable measurements (high variance)
-- Baseline file not found or corrupted
-
-**Handling Strategy**:
-- Clear error messages indicating the issue
-- Suggestions for resolution
-- Graceful degradation (run without baseline if unavailable)
-- Detailed logging for debugging
-
-### Regression Detection Errors
-
-**Scenarios**:
-- Baseline file format mismatch
-- Missing baseline data for comparison
-- Statistical significance unclear
-
-**Handling Strategy**:
-- Conservative approach (flag as potential regression)
-- Detailed explanation of uncertainty
-- Recommendation to investigate manually
-- Clear documentation of assumptions
-
-## Testing Strategy
-
-### Unit Tests
-
-**Test Coverage**:
-- Baseline file parsing and serialization
-- Regression detection logic
-- Report generation
-- Metric calculations
-
-**Test Approach**:
-- Mock benchmark data
-- Verify calculations accuracy
-- Test edge cases (zero values, extreme ranges)
-- Validate report formatting
-
-### Integration Tests
-
-**Test Coverage**:
-- End-to-end benchmark execution
-- Baseline establishment workflow
-- Regression detection workflow
-- Report generation with real data
-
-**Test Approach**:
-- Run actual benchmarks on test data
-- Verify baseline file creation
-- Validate regression detection accuracy
-- Check report completeness
-
-### Property-Based Tests
-
-**Properties to Verify**:
-- Baseline comparison consistency (same input → same result)
-- Regression detection threshold accuracy (5% threshold applied correctly)
-- Metric calculations correctness (mean, median, std dev)
-- Report generation completeness (all benchmarks included)
-
-**Test Framework**: `proptest` crate
-
-### Performance Validation
-
-**Validation Approach**:
-- Benchmark the benchmarking framework itself
-- Ensure minimal overhead
-- Verify measurement accuracy
-- Validate statistical significance
-
 ## Correctness Properties
 
 A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
-### Property 1: Baseline Consistency
+### Property 1: Benchmark Directory Structure
 
-*For any* benchmark execution, running the same benchmark twice with identical inputs should produce results within the statistical margin of error (standard deviation).
+*For any* benchmark suite, all benchmark files SHALL be located in the `benches/` directory with appropriate subdirectories (`benches/cli/`, `benches/core/`, `benches/infrastructure/`).
 
-**Validates: Requirements F16-2, F16-4**
+**Validates: Requirements F16-1.1, F16-1.2**
 
-**Rationale**: Ensures benchmark measurements are stable and reproducible, which is essential for reliable regression detection.
+### Property 2: Benchmark Compilation
 
-### Property 2: Regression Detection Accuracy
+*For any* benchmark suite, running `cargo bench --no-run` SHALL succeed without compilation errors or warnings.
 
-*For any* current benchmark result and baseline, if the current result exceeds the baseline by more than 5%, the system SHALL flag it as a regression.
+**Validates: Requirements F16-1.4**
 
-**Validates: Requirements F16-4**
+### Property 3: Execution Path Coverage
 
-**Rationale**: Ensures the 5% threshold is consistently applied and regressions are reliably detected.
+*For any* benchmark suite, at least 5 distinct execution path benchmarks SHALL exist, covering core generation, pattern extraction, and standards validation operations.
 
-### Property 3: Metric Calculation Correctness
+**Validates: Requirements F16-2.1**
 
-*For any* set of benchmark measurements, the calculated mean, median, and standard deviation SHALL match the mathematical definitions of these statistics.
+### Property 4: Statistical Significance
 
-**Validates: Requirements F16-2**
+*For any* benchmark, the Criterion configuration SHALL specify a minimum of 100 iterations to ensure statistical significance of results.
 
-**Rationale**: Ensures reported metrics are mathematically accurate and trustworthy for analysis.
+**Validates: Requirements F16-2.2**
 
-### Property 4: Baseline File Integrity
+### Property 5: Metric Completeness
 
-*For any* baseline file written and read back, the data SHALL be identical (round-trip property).
+*For any* benchmark result, the output SHALL include mean, median, and standard deviation metrics for the measured operation.
 
-**Validates: Requirements F16-4**
+**Validates: Requirements F16-2.3**
 
-**Rationale**: Ensures baseline data is preserved correctly across serialization/deserialization cycles.
+### Property 6: Human-Readable Output
 
-### Property 5: CLI Phase Breakdown Completeness
+*For any* benchmark report, timing values SHALL be displayed with appropriate units (microseconds, milliseconds, or seconds) based on magnitude, and the format SHALL be human-readable.
 
-*For any* CLI dispatch benchmark, the sum of individual phase timings (startup + parsing + routing + execution) SHALL equal the total execution time within measurement error.
+**Validates: Requirements F16-2.4**
 
-**Validates: Requirements F16-3**
+### Property 7: CLI Phase Breakdown
 
-**Rationale**: Ensures phase-level breakdown is accurate and accounts for all execution time.
+*For any* CLI dispatch benchmark, timing measurements SHALL be collected separately for startup, argument parsing, command routing, and execution phases.
 
-## Implementation Approach
+**Validates: Requirements F16-3.1, F16-3.3**
 
-### Phase 1: Benchmark Structure Setup
+### Property 8: Realistic CLI Simulation
 
-1. Create `benches/` directory structure
-2. Set up Criterion.rs configuration
-3. Create benchmark module organization
-4. Document benchmark setup and execution
+*For any* CLI benchmark, the simulated command invocations SHALL use realistic argument patterns (not empty or trivial inputs) representative of actual usage.
 
-### Phase 2: Execution Path Benchmarking
+**Validates: Requirements F16-3.2**
 
-1. Implement core generation benchmarks
-2. Implement pattern extraction benchmarks
-3. Implement standards validation benchmarks
-4. Implement CLI startup benchmarks
-5. Implement argument parsing benchmarks
+### Property 9: Slowest Phase Identification
 
-### Phase 3: CLI Dispatch Benchmarking
+*For any* CLI dispatch benchmark report, the slowest phase SHALL be clearly identified with timing breakdown and optimization suggestions provided.
 
-1. Implement CLI startup phase measurement
-2. Implement argument parsing phase measurement
-3. Implement command routing phase measurement
-4. Implement phase breakdown reporting
+**Validates: Requirements F16-3.4**
 
-### Phase 4: Baseline and Regression Detection
+### Property 10: Baseline Persistence
 
-1. Implement baseline file format and I/O
-2. Implement baseline establishment workflow
-3. Implement regression detection logic
-4. Implement regression reporting
+*For any* benchmark execution, baseline metrics SHALL be recorded in a version-controlled baseline file (JSON format) with complete metadata.
 
-### Phase 5: Documentation and Validation
+**Validates: Requirements F16-4.1, F16-4.2**
 
-1. Create `benches/README.md` with setup instructions
-2. Document baseline file format and metadata
-3. Create execution and interpretation guidelines
-4. Validate `cargo bench` succeeds
+### Property 11: Baseline Metadata Completeness
 
-## Design Decisions and Rationales
+*For any* baseline entry, the recorded metadata SHALL include Rust version, system specifications (OS, CPU, memory), and execution timestamp for reproducibility.
 
-| Decision | Rationale |
-|----------|-----------|
-| Use Criterion.rs | Provides statistical analysis, regression detection, and detailed reports out-of-the-box |
-| Hierarchical benchmark organization | Mirrors codebase structure, improves discoverability, enables scalability |
-| 100 iteration minimum | Ensures statistical significance and stable measurements |
-| 5% regression threshold | Balances sensitivity (catches real regressions) with specificity (avoids false positives) |
-| Version-controlled baseline | Enables historical tracking, reproducibility, and trend analysis |
-| Phase-level CLI breakdown | Identifies specific performance bottlenecks for targeted optimization |
-| JSON baseline format | Human-readable, machine-parseable, version-control friendly |
-| Multiple report formats | Supports both human analysis and automated CI/CD integration |
+**Validates: Requirements F16-4.2**
 
-## Exit Criteria
+### Property 12: Regression Detection Threshold
 
-- [x] Benchmark structure created with hierarchical organization
-- [x] Execution paths benchmarked (minimum 5 critical paths)
-- [x] CLI dispatch benchmarking with phase breakdown
-- [x] Baselines established with version control support
-- [x] `cargo bench` succeeds without errors
-- [x] Benchmark reports provided in multiple formats
-- [x] Baseline documentation with system specifications
+*For any* benchmark comparison against baseline, performance changes exceeding 5% SHALL be flagged as regressions in the report.
+
+**Validates: Requirements F16-4.3**
+
+### Property 13: Regression Report Clarity
+
+*For any* regression report, degraded operations SHALL be clearly identified with baseline values, current values, and percent change indicated.
+
+**Validates: Requirements F16-4.4**
+
+## Error Handling
+
+### Benchmark Execution Errors
+
+- **Missing Input Data**: Provide sensible defaults or skip benchmark with warning
+- **Criterion Configuration Errors**: Fail fast with clear error message
+- **Baseline File Errors**: Handle missing or corrupted baseline gracefully; regenerate if needed
+- **System Specification Errors**: Log available system info; continue with partial data
+
+### Regression Detection Errors
+
+- **Baseline Comparison Failures**: Log error; skip regression check; continue with current results
+- **Threshold Calculation Errors**: Use conservative threshold (flag as regression if uncertain)
+- **Report Generation Errors**: Provide fallback text-based report
+
+### Recovery Strategies
+
+- Provide `--force-baseline` flag to regenerate baseline
+- Provide `--skip-regression-check` flag to skip comparison
+- Log all errors with context for debugging
+- Never fail silently; always report issues to user
+
+## Testing Strategy
+
+### Unit Testing
+
+Unit tests verify specific benchmark components and utilities:
+
+- **Baseline Storage**: Test baseline file creation, reading, and updating
+- **Regression Detection**: Test threshold calculation and comparison logic
+- **Report Generation**: Test report formatting and content
+- **Metric Calculation**: Test mean, median, std dev calculations
+- **System Specs Collection**: Test OS/CPU/memory detection
+
+### Property-Based Testing
+
+Property-based tests verify universal properties across all benchmarks:
+
+- **Property 1**: Verify benchmark directory structure exists
+- **Property 2**: Verify `cargo bench --no-run` succeeds
+- **Property 3**: Verify at least 5 execution path benchmarks exist
+- **Property 4**: Verify Criterion configured with 100+ iterations
+- **Property 5**: Verify benchmark output includes all required metrics
+- **Property 6**: Verify output uses appropriate timing units
+- **Property 7**: Verify CLI benchmarks measure all phases separately
+- **Property 8**: Verify CLI benchmarks use realistic inputs
+- **Property 9**: Verify slowest phase is identified in reports
+- **Property 10**: Verify baseline file is created and persisted
+- **Property 11**: Verify baseline metadata is complete
+- **Property 12**: Verify 5% threshold is applied correctly
+- **Property 13**: Verify regression reports are clear and complete
+
+### Integration Testing
+
+Integration tests verify end-to-end benchmark workflows:
+
+- **Full Benchmark Run**: Execute all benchmarks; verify results collected
+- **Baseline Establishment**: Create baseline; verify file created with correct format
+- **Regression Detection**: Run benchmarks against baseline; verify regressions detected
+- **Report Generation**: Generate report; verify all sections present and accurate
+
+### Test Configuration
+
+- **Criterion Settings**: Configure for fast iteration during testing (fewer samples)
+- **Test Data**: Use small, deterministic datasets for reproducibility
+- **Baseline Files**: Use temporary baseline files for testing; clean up after
+- **Timeout**: Set reasonable timeouts for benchmark execution (prevent hanging)
+
+## Milestones and Exit Criteria
+
+### Milestone 1: Benchmark Infrastructure
+
+**Duration**: 2-3 days
+
+**Activities**:
+- Set up `benches/` directory structure
+- Create Criterion configuration and harness
+- Implement test data generators
+- Create benchmark documentation
+
+**Exit Criteria**:
+- [ ] `benches/` directory structure created
+- [ ] Criterion configured with 100+ iterations
+- [ ] Test data generators implemented
+- [ ] `benches/README.md` complete with setup instructions
+- [ ] `cargo bench --no-run` succeeds
+
+### Milestone 2: Execution Path Benchmarks
+
+**Duration**: 3-4 days
+
+**Activities**:
+- Implement generation benchmark
+- Implement pattern extraction benchmark
+- Implement standards validation benchmark
+- Implement transformation benchmark
+- Implement analysis benchmark
+
+**Exit Criteria**:
+- [ ] 5 execution path benchmarks implemented
+- [ ] All benchmarks run successfully
+- [ ] Results include mean, median, std dev
+- [ ] Output uses appropriate timing units
+- [ ] All benchmarks pass property tests
+
+### Milestone 3: CLI Dispatch Benchmarks
+
+**Duration**: 2-3 days
+
+**Activities**:
+- Implement startup benchmark
+- Implement argument parsing benchmark
+- Implement command routing benchmark
+- Implement execution benchmark
+- Add phase breakdown analysis
+
+**Exit Criteria**:
+- [ ] 4 CLI dispatch benchmarks implemented
+- [ ] Phase breakdown timing collected
+- [ ] Slowest phase identified in reports
+- [ ] Optimization suggestions provided
+- [ ] All benchmarks pass property tests
+
+### Milestone 4: Baseline Management and Regression Detection
+
+**Duration**: 2-3 days
+
+**Activities**:
+- Implement baseline storage (JSON format)
+- Implement baseline metadata collection
+- Implement regression detection logic
+- Implement regression report generation
+- Add 5% threshold checking
+
+**Exit Criteria**:
+- [ ] Baseline file created and persisted
+- [ ] Baseline metadata complete (Rust version, system specs, timestamp)
+- [ ] Regression detection working (5% threshold)
+- [ ] Regression reports clear and actionable
+- [ ] All property tests passing
+
+### Milestone 5: Documentation and Validation
+
+**Duration**: 1-2 days
+
+**Activities**:
+- Complete benchmark documentation
+- Add troubleshooting guide
+- Validate all benchmarks run successfully
+- Create baseline for current release
+- Final testing and validation
+
+**Exit Criteria**:
+- [ ] `benches/README.md` complete
+- [ ] All benchmarks documented
+- [ ] Troubleshooting guide provided
+- [ ] Baseline established for current release
+- [ ] All tests passing
+- [ ] `cargo bench` succeeds
+- [ ] Benchmark reports generated successfully

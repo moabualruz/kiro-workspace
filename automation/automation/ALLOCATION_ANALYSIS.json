@@ -1,0 +1,12 @@
+{
+  "total_allocations": 0,
+  "allocations_by_type": {},
+  "allocations": [],
+  "summary": {
+    "clone_calls": 0,
+    "string_allocations": 0,
+    "vec_allocations": 0,
+    "struct_clones": 0,
+    "other_allocations": 0
+  }
+}

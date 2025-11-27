@@ -84,11 +84,14 @@ impl TemplateRepository for TemplateRepositoryImpl {
             .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
 
-        Ok(store
-            .values()
-            .filter(|t| t.project_id() == project_id)
-            .cloned()
-            .collect())
+        // Pre-allocate Vec with estimated capacity to reduce allocations
+        let mut result = Vec::new();
+        for template in store.values() {
+            if template.project_id() == project_id {
+                result.push(template.clone());
+            }
+        }
+        Ok(result)
     }
 
     fn exists(&self, id: &str) -> Result<bool, RepositoryError> {

@@ -27,31 +27,34 @@ impl ValidationService {
         template.validate()
     }
 
-    /// Validate that a project belongs to a workspace
+    /// Validate that a project belongs to a workspace using borrowed references
     pub fn validate_project_workspace_relationship(
         project: &Project,
         workspace_id: &str,
     ) -> Result<(), String> {
-        if project.workspace_id() != workspace_id {
-            return Err(format!(
-                "Project {} does not belong to workspace {}",
-                project.id(),
-                workspace_id
-            ));
-        }
-        Ok(())
+        Self::validate_relationship(project.workspace_id(), workspace_id, "Project", project.id(), "workspace")
     }
 
-    /// Validate that a template belongs to a project
+    /// Validate that a template belongs to a project using borrowed references
     pub fn validate_template_project_relationship(
         template: &Template,
         project_id: &str,
     ) -> Result<(), String> {
-        if template.project_id() != project_id {
+        Self::validate_relationship(template.project_id(), project_id, "Template", template.id(), "project")
+    }
+
+    /// Helper method to validate relationships using borrowed references
+    fn validate_relationship(
+        actual_id: &str,
+        expected_id: &str,
+        entity_type: &str,
+        entity_id: &str,
+        parent_type: &str,
+    ) -> Result<(), String> {
+        if actual_id != expected_id {
             return Err(format!(
-                "Template {} does not belong to project {}",
-                template.id(),
-                project_id
+                "{} {} does not belong to {} {}",
+                entity_type, entity_id, parent_type, expected_id
             ));
         }
         Ok(())

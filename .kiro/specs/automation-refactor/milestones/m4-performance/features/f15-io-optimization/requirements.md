@@ -33,6 +33,8 @@ Feature F15 focuses on optimizing I/O operations and CLI startup performance. Th
 3. WHEN lazy loading is applicable to modules THEN it SHALL be implemented for deferred initialization
 4. WHEN startup optimization is complete THEN startup time SHALL be reduced by at least 20% from baseline
 
+**Competitive Context**: Industry standard CLI tools (cargo, rustc, npm) achieve sub-100ms startup times. Current baseline should be documented and compared against these benchmarks.
+
 **Priority**: MUST
 
 ### Requirement F15-2: I/O Pattern Optimization
@@ -45,6 +47,8 @@ Feature F15 focuses on optimizing I/O operations and CLI startup performance. Th
 2. WHEN buffering is applicable to I/O operations THEN it SHALL be implemented to reduce system calls
 3. WHEN multiple I/O operations can be batched THEN they SHALL be combined into single operations
 4. WHEN I/O optimization is complete THEN system call count SHALL be reduced by at least 30% for typical operations
+
+**Competitive Context**: Efficient I/O patterns are critical for CLI performance. Rust's `BufReader` and `BufWriter` provide standard buffering; batching operations reduces kernel context switches.
 
 **Priority**: MUST
 
@@ -59,6 +63,8 @@ Feature F15 focuses on optimizing I/O operations and CLI startup performance. Th
 3. WHEN configuration caching is applicable THEN it SHALL be implemented to avoid redundant parsing
 4. WHEN configuration optimization is complete THEN all tests SHALL pass and no compilation errors SHALL exist
 
+**Competitive Context**: Configuration parsing is often a startup bottleneck. Lazy loading and caching are standard optimization techniques used by tools like Cargo and Rustc.
+
 **Priority**: MUST
 
 ### Requirement F15-4: Lazy Loading Implementation
@@ -71,6 +77,8 @@ Feature F15 focuses on optimizing I/O operations and CLI startup performance. Th
 2. WHEN lazy loading is implemented THEN resources SHALL be initialized only upon first access
 3. WHEN lazy loading is complete THEN startup time SHALL be further reduced by at least 15% from F15-1 baseline
 4. WHEN lazy loading is implemented THEN all existing tests SHALL pass and no new test failures SHALL be introduced
+
+**Competitive Context**: Lazy loading is a proven optimization technique used by major CLI tools. Rust's `once_cell` and `lazy_static` crates provide standard patterns for deferred initialization.
 
 **Priority**: SHOULD
 
@@ -88,3 +96,5 @@ Feature F15 focuses on optimizing I/O operations and CLI startup performance. Th
 ## Related Context Files
 
 - [best-practices/rust/performance-optimization.md](../../../../../../best-practices/rust/performance-optimization.md)
+- [best-practices/code-quality/](../../../../../../best-practices/code-quality/) - Code quality and testing standards
+- [knowledge-base/rust/](../../../../../../knowledge-base/rust/) - Rust-specific patterns and best practices
