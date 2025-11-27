@@ -34,9 +34,12 @@ impl Layer {
 
         if path_str.contains("/src/domain/") || path_str.starts_with("src/domain/") {
             Layer::Domain
-        } else if path_str.contains("/src/infrastructure/") || path_str.starts_with("src/infrastructure/") {
+        } else if path_str.contains("/src/infrastructure/")
+            || path_str.starts_with("src/infrastructure/")
+        {
             Layer::Infrastructure
-        } else if path_str.contains("/src/application/") || path_str.starts_with("src/application/") {
+        } else if path_str.contains("/src/application/") || path_str.starts_with("src/application/")
+        {
             Layer::Application
         } else if path_str.contains("/src/interface/") || path_str.starts_with("src/interface/") {
             Layer::Interface
@@ -59,12 +62,20 @@ fn module_path_strategy() -> impl Strategy<Value = PathBuf> {
     prop_oneof![
         Just(PathBuf::from("src/domain/entities/user.rs")),
         Just(PathBuf::from("src/domain/value_objects/email.rs")),
-        Just(PathBuf::from("src/infrastructure/repositories/user_repository_impl.rs")),
+        Just(PathBuf::from(
+            "src/infrastructure/repositories/user_repository_impl.rs"
+        )),
         Just(PathBuf::from("src/infrastructure/persistence/database.rs")),
-        Just(PathBuf::from("src/application/commands/create_user_command.rs")),
-        Just(PathBuf::from("src/application/handlers/create_user_handler.rs")),
+        Just(PathBuf::from(
+            "src/application/commands/create_user_command.rs"
+        )),
+        Just(PathBuf::from(
+            "src/application/handlers/create_user_handler.rs"
+        )),
         Just(PathBuf::from("src/interface/cli/commands/user_command.rs")),
-        Just(PathBuf::from("src/interface/error_handler/error_handler.rs")),
+        Just(PathBuf::from(
+            "src/interface/error_handler/error_handler.rs"
+        )),
     ]
 }
 
@@ -105,19 +116,19 @@ proptest! {
     #[test]
     fn prop_each_module_belongs_to_exactly_one_layer(path in module_path_strategy()) {
         let layer = Layer::from_path(&path);
-        
+
         // Count how many layers this path could belong to
         let path_str = path.to_string_lossy();
         let domain_match = path_str.contains("/src/domain/") || path_str.starts_with("src/domain/");
         let infra_match = path_str.contains("/src/infrastructure/") || path_str.starts_with("src/infrastructure/");
         let app_match = path_str.contains("/src/application/") || path_str.starts_with("src/application/");
         let interface_match = path_str.contains("/src/interface/") || path_str.starts_with("src/interface/");
-        
+
         let layer_count = [domain_match, infra_match, app_match, interface_match]
             .iter()
             .filter(|&&m| m)
             .count();
-        
+
         // Should match exactly one layer
         prop_assert_eq!(layer_count, 1, "Path {} should belong to exactly one layer", path.display());
         prop_assert!(layer.is_architectural_layer(), "Path {} should be classified as an architectural layer", path.display());
@@ -127,22 +138,22 @@ proptest! {
     #[test]
     fn prop_layer_classification_consistent_with_structure(path in module_path_strategy()) {
         let layer = Layer::from_path(&path);
-        
+
         // Verify consistency: if path contains domain/, layer must be Domain
         if path.to_string_lossy().contains("/src/domain/") {
             prop_assert_eq!(layer, Layer::Domain);
         }
-        
+
         // Verify consistency: if path contains infrastructure/, layer must be Infrastructure
         if path.to_string_lossy().contains("/src/infrastructure/") {
             prop_assert_eq!(layer, Layer::Infrastructure);
         }
-        
+
         // Verify consistency: if path contains application/, layer must be Application
         if path.to_string_lossy().contains("/src/application/") {
             prop_assert_eq!(layer, Layer::Application);
         }
-        
+
         // Verify consistency: if path contains interface/, layer must be Interface
         if path.to_string_lossy().contains("/src/interface/") {
             prop_assert_eq!(layer, Layer::Interface);

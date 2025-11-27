@@ -1,0 +1,86 @@
+{
+  "id": "baseline-577b4032",
+  "timestamp": "2025-11-27T09:41:09.866839800Z",
+  "system_config": {
+    "cpu_model": "Imvbvwmyqpquup Gandwadwfbmepfnbltzyjfyxzny",
+    "cpu_cores": 5,
+    "memory_gb": 62,
+    "os": "Windows",
+    "rust_version": "1.22.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 1924,
+    "iterations": 32,
+    "concurrency_level": 2
+  },
+  "function_metrics": [
+    {
+      "function_name": "_n_6_yv4s_3t63_q_7",
+      "cpu_time_ms": 363.52159767931033,
+      "call_count": 3079,
+      "memory_bytes": 741440,
+      "percentage_of_total": 7.753361871248314
+    },
+    {
+      "function_name": "h61_t",
+      "cpu_time_ms": 783.8816051164132,
+      "call_count": 3496,
+      "memory_bytes": 831869,
+      "percentage_of_total": 16.71900043211225
+    },
+    {
+      "function_name": "_q26",
+      "cpu_time_ms": 300.0257597597015,
+      "call_count": 5069,
+      "memory_bytes": 271374,
+      "percentage_of_total": 6.399092381205089
+    },
+    {
+      "function_name": "_a675aday80k9",
+      "cpu_time_ms": 281.14360492631596,
+      "call_count": 3347,
+      "memory_bytes": 522310,
+      "percentage_of_total": 5.9963647846419565
+    },
+    {
+      "function_name": "___2yj103_0s__1",
+      "cpu_time_ms": 96.2906934089711,
+      "call_count": 3561,
+      "memory_bytes": 760216,
+      "percentage_of_total": 2.053733796284063
+    },
+    {
+      "function_name": "_t",
+      "cpu_time_ms": 868.8800968368101,
+      "call_count": 7741,
+      "memory_bytes": 229065,
+      "percentage_of_total": 18.53188876949218
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 424.6333992933982,
+      "call_count": 7728,
+      "memory_bytes": 562576,
+      "percentage_of_total": 9.05678349885668
+    },
+    {
+      "function_name": "____",
+      "cpu_time_ms": 795.1216112751615,
+      "call_count": 2894,
+      "memory_bytes": 309545,
+      "percentage_of_total": 16.958732639882516
+    },
+    {
+      "function_name": "iep60fm__v2k_9_4",
+      "cpu_time_ms": 775.0690391836663,
+      "call_count": 4361,
+      "memory_bytes": 403363,
+      "percentage_of_total": 16.531041826276958
+    }
+  ],
+  "total_execution_time": {
+    "secs": 36,
+    "nanos": 0
+  }
+}

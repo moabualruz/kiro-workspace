@@ -28,8 +28,10 @@ impl DomainEvent for ProjectCreatedEvent {
     }
 
     fn description(&self) -> String {
-        format!("Project '{}' created in workspace '{}' at {}", 
-                self.name, self.workspace_id, self.timestamp)
+        format!(
+            "Project '{}' created in workspace '{}' at {}",
+            self.name, self.workspace_id, self.timestamp
+        )
     }
 }
 
@@ -82,7 +84,9 @@ impl DomainEvent for ProjectDeletedEvent {
     }
 
     fn description(&self) -> String {
-        format!("Project deleted from workspace '{}' at {}", 
-                self.workspace_id, self.timestamp)
+        format!(
+            "Project deleted from workspace '{}' at {}",
+            self.workspace_id, self.timestamp
+        )
     }
 }

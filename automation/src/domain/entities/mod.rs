@@ -12,11 +12,11 @@
 //! - Entities are mutable and can change state
 
 pub mod entity;
-pub mod workspace;
 pub mod project;
 pub mod template;
+pub mod workspace;
 
 pub use entity::AggregateRoot;
-pub use workspace::Workspace;
 pub use project::Project;
 pub use template::Template;
+pub use workspace::Workspace;

@@ -12,10 +12,10 @@ use std::sync::Arc;
 pub struct ApplicationContext {
     /// Error handler for converting errors to user-friendly messages
     pub error_handler: Arc<dyn ErrorHandler>,
-    
+
     /// Output formatter for formatting responses
     pub formatter: Arc<dyn OutputFormatter>,
-    
+
     /// Event listeners for handling domain events
     pub event_listeners: Vec<Arc<dyn EventListener>>,
 }

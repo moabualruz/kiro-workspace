@@ -41,9 +41,12 @@ impl Layer {
 
         if path_str.contains("/src/domain/") || path_str.starts_with("src/domain/") {
             Layer::Domain
-        } else if path_str.contains("/src/infrastructure/") || path_str.starts_with("src/infrastructure/") {
+        } else if path_str.contains("/src/infrastructure/")
+            || path_str.starts_with("src/infrastructure/")
+        {
             Layer::Infrastructure
-        } else if path_str.contains("/src/application/") || path_str.starts_with("src/application/") {
+        } else if path_str.contains("/src/application/") || path_str.starts_with("src/application/")
+        {
             Layer::Application
         } else if path_str.contains("/src/interface/") || path_str.starts_with("src/interface/") {
             Layer::Interface
@@ -111,7 +114,7 @@ proptest! {
         let path = PathBuf::from(&path);
         let layer = Layer::from_path(&path);
         prop_assert_eq!(layer, Layer::Domain);
-        
+
         // Domain layer should only depend on other domain modules
         // This is verified at compile time by Rust's module system
     }
@@ -122,10 +125,10 @@ proptest! {
         let path = PathBuf::from(&path);
         let layer = Layer::from_path(&path);
         prop_assert_eq!(layer, Layer::Infrastructure);
-        
+
         // Infrastructure can depend on domain (layer 0)
         prop_assert!(layer.can_depend_on(Layer::Domain));
-        
+
         // Infrastructure cannot depend on application or interface
         prop_assert!(!layer.can_depend_on(Layer::Application));
         prop_assert!(!layer.can_depend_on(Layer::Interface));
@@ -137,11 +140,11 @@ proptest! {
         let path = PathBuf::from(&path);
         let layer = Layer::from_path(&path);
         prop_assert_eq!(layer, Layer::Application);
-        
+
         // Application can depend on domain and infrastructure
         prop_assert!(layer.can_depend_on(Layer::Domain));
         prop_assert!(layer.can_depend_on(Layer::Infrastructure));
-        
+
         // Application cannot depend on interface
         prop_assert!(!layer.can_depend_on(Layer::Interface));
     }
@@ -152,7 +155,7 @@ proptest! {
         let path = PathBuf::from(&path);
         let layer = Layer::from_path(&path);
         prop_assert_eq!(layer, Layer::Interface);
-        
+
         // Interface can depend on all layers
         prop_assert!(layer.can_depend_on(Layer::Domain));
         prop_assert!(layer.can_depend_on(Layer::Infrastructure));
@@ -165,7 +168,7 @@ proptest! {
     fn prop_dependency_direction_is_unidirectional((source, target) in module_path_strategy()) {
         let source_layer = Layer::from_path(&source);
         let target_layer = Layer::from_path(&target);
-        
+
         // Source layer should be able to depend on target layer
         // (target layer is at same level or below)
         prop_assert!(

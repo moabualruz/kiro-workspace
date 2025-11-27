@@ -4,8 +4,8 @@
 
 use crate::infrastructure::profiling::error::Result;
 use crate::infrastructure::profiling::models::{
-    ProfilingData, AnalysisResult, Bottleneck, OptimizationRecommendation,
-    FunctionMetrics, BaselineMetrics, ComparisonResult,
+    AnalysisResult, BaselineMetrics, Bottleneck, ComparisonResult, FunctionMetrics,
+    OptimizationRecommendation, ProfilingData,
 };
 
 /// Analyzer trait for processing profiling data

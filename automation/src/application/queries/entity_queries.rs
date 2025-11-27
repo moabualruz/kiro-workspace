@@ -14,7 +14,10 @@ pub struct GetEntityQuery {
 impl GetEntityQuery {
     /// Creates a new GetEntityQuery.
     pub fn new(project_id: String, entity_id: String) -> Self {
-        Self { project_id, entity_id }
+        Self {
+            project_id,
+            entity_id,
+        }
     }
 }
 
@@ -65,7 +68,10 @@ pub struct GetEntityRelationshipsQuery {
 impl GetEntityRelationshipsQuery {
     /// Creates a new GetEntityRelationshipsQuery.
     pub fn new(project_id: String, entity_id: String) -> Self {
-        Self { project_id, entity_id }
+        Self {
+            project_id,
+            entity_id,
+        }
     }
 }
 

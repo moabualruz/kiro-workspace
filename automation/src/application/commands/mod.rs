@@ -38,19 +38,19 @@
 //! // type Error = CommandError (error handling)
 //! ```
 
-pub mod project_commands;
 pub mod entity_commands;
 pub mod generation_commands;
+pub mod project_commands;
 
-pub use project_commands::{
-    CreateProjectCommand, ListProjectsCommand, GetProjectCommand, ArchiveProjectCommand,
-};
 pub use entity_commands::{
-    CreateEntityCommand, ListEntitiesCommand, GetEntityCommand, DeleteEntityCommand,
-    EntityRelationship,
+    CreateEntityCommand, DeleteEntityCommand, EntityRelationship, GetEntityCommand,
+    ListEntitiesCommand,
 };
 pub use generation_commands::{
     GenerateCodeCommand, ScaffoldProjectCommand, ValidateGeneratedCodeCommand,
+};
+pub use project_commands::{
+    ArchiveProjectCommand, CreateProjectCommand, GetProjectCommand, ListProjectsCommand,
 };
 
 /// Base trait for all commands.

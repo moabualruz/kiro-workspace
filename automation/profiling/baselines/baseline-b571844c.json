@@ -1,0 +1,93 @@
+{
+  "id": "baseline-b571844c",
+  "timestamp": "2025-11-27T09:40:11.016009300Z",
+  "system_config": {
+    "cpu_model": "Zhruuz Arrcrkpuqqkjgcgpkplkf",
+    "cpu_cores": 13,
+    "memory_gb": 31,
+    "os": "macOS",
+    "rust_version": "1.64.8"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 6688,
+    "iterations": 41,
+    "concurrency_level": 4
+  },
+  "function_metrics": [
+    {
+      "function_name": "e___8fk949dey80__c__",
+      "cpu_time_ms": 827.4145639180163,
+      "call_count": 9220,
+      "memory_bytes": 121290,
+      "percentage_of_total": 16.025518437402027
+    },
+    {
+      "function_name": "_d27gm__qqv7tn4a688u",
+      "cpu_time_ms": 48.18500248551075,
+      "call_count": 9696,
+      "memory_bytes": 257101,
+      "percentage_of_total": 0.9332560477075758
+    },
+    {
+      "function_name": "yq451m_6240b",
+      "cpu_time_ms": 391.556155027892,
+      "call_count": 2137,
+      "memory_bytes": 48921,
+      "percentage_of_total": 7.5837320918845625
+    },
+    {
+      "function_name": "o_1x_6_",
+      "cpu_time_ms": 466.68999638203985,
+      "call_count": 7024,
+      "memory_bytes": 851922,
+      "percentage_of_total": 9.038938239323175
+    },
+    {
+      "function_name": "_7",
+      "cpu_time_ms": 822.8780250789255,
+      "call_count": 8616,
+      "memory_bytes": 745912,
+      "percentage_of_total": 15.937653913403823
+    },
+    {
+      "function_name": "ev7_7_dw5q_wf7",
+      "cpu_time_ms": 238.38924742734787,
+      "call_count": 4983,
+      "memory_bytes": 64360,
+      "percentage_of_total": 4.617167072616201
+    },
+    {
+      "function_name": "dj22_bag7r__d__2s",
+      "cpu_time_ms": 754.7480302445737,
+      "call_count": 5242,
+      "memory_bytes": 347562,
+      "percentage_of_total": 14.618099561848814
+    },
+    {
+      "function_name": "__01_ri8l_p",
+      "cpu_time_ms": 916.0116763194146,
+      "call_count": 5027,
+      "memory_bytes": 876449,
+      "percentage_of_total": 17.741483710681738
+    },
+    {
+      "function_name": "_3c1_b9ts_0__cz_qf_",
+      "cpu_time_ms": 146.16916670496076,
+      "call_count": 7949,
+      "memory_bytes": 550097,
+      "percentage_of_total": 2.831031478244729
+    },
+    {
+      "function_name": "i7_6__341qw8x__jr_3",
+      "cpu_time_ms": 551.0645104735123,
+      "call_count": 3967,
+      "memory_bytes": 442013,
+      "percentage_of_total": 10.67311944688735
+    }
+  ],
+  "total_execution_time": {
+    "secs": 7,
+    "nanos": 0
+  }
+}

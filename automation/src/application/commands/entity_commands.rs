@@ -81,7 +81,10 @@ pub struct GetEntityCommand {
 impl GetEntityCommand {
     /// Creates a new GetEntityCommand.
     pub fn new(project_id: String, entity_id: String) -> Self {
-        Self { project_id, entity_id }
+        Self {
+            project_id,
+            entity_id,
+        }
     }
 }
 
@@ -104,7 +107,10 @@ pub struct DeleteEntityCommand {
 impl DeleteEntityCommand {
     /// Creates a new DeleteEntityCommand.
     pub fn new(project_id: String, entity_id: String) -> Self {
-        Self { project_id, entity_id }
+        Self {
+            project_id,
+            entity_id,
+        }
     }
 }
 

@@ -388,11 +388,11 @@
 //! - `workflow` - Workflow orchestration
 
 // Layered Architecture Subdirectories
-pub mod repositories;
-pub mod persistence;
 pub mod adapters;
 pub mod cache;
 pub mod config;
+pub mod persistence;
+pub mod repositories;
 
 // Dependency Injection
 pub mod di;
@@ -427,12 +427,12 @@ pub mod workflow;
 #[allow(unused_imports)]
 pub mod prelude {
     // Re-export from layered architecture subdirectories
-    pub use super::repositories::prelude::*;
-    pub use super::persistence::prelude::*;
     pub use super::adapters::prelude::*;
     pub use super::cache::prelude::*;
     pub use super::config::prelude::*;
-    
+    pub use super::persistence::prelude::*;
+    pub use super::repositories::prelude::*;
+
     // Re-export from domain-specific modules
     pub use super::profiling::prelude::*;
 }

@@ -127,7 +127,9 @@ impl CodeGenerator for CodeGeneratorAdapter {
 
     async fn validate_config(&self, config: &GenerationConfig) -> CodeGeneratorResult<()> {
         if config.project_id.is_empty() {
-            return Err(CodeGeneratorError::validation_failed("Project ID is required"));
+            return Err(CodeGeneratorError::validation_failed(
+                "Project ID is required",
+            ));
         }
 
         if config.max_retries == 0 {

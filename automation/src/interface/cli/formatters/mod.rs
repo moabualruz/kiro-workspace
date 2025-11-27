@@ -19,12 +19,12 @@
 //! - Formatters are stateless and reusable
 //! - Formatters support multiple output formats
 
-pub mod text_formatter;
 pub mod json_formatter;
+pub mod text_formatter;
 
 // Re-export formatter types
-pub use text_formatter::TextFormatter;
 pub use json_formatter::JsonFormatter;
+pub use text_formatter::TextFormatter;
 
 /// Output format types
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -39,15 +39,15 @@ pub enum OutputFormat {
 pub trait OutputFormatter: Send + Sync {
     /// Format a success response
     fn format_success(&self, message: &str) -> String;
-    
+
     /// Format an error response
     fn format_error(&self, error: &str) -> String;
-    
+
     /// Get the output format
     fn format(&self) -> OutputFormat;
 }
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{OutputFormat, OutputFormatter, TextFormatter, JsonFormatter};
+    pub use super::{JsonFormatter, OutputFormat, OutputFormatter, TextFormatter};
 }

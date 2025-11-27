@@ -18,16 +18,16 @@ pub mod database;
 pub mod migrations;
 
 pub use database::{
-    DatabaseConnection, ConnectionPool, DatabaseError, DatabaseResult,
-    InMemoryConnection, InMemoryConnectionPool, PoolStats,
+    ConnectionPool, DatabaseConnection, DatabaseError, DatabaseResult, InMemoryConnection,
+    InMemoryConnectionPool, PoolStats,
 };
-pub use migrations::{Migration, MigrationTracker, MigrationError, MigrationResult};
+pub use migrations::{Migration, MigrationError, MigrationResult, MigrationTracker};
 
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::database::{
-        DatabaseConnection, ConnectionPool, DatabaseError, DatabaseResult,
-        InMemoryConnection, InMemoryConnectionPool, PoolStats,
+        ConnectionPool, DatabaseConnection, DatabaseError, DatabaseResult, InMemoryConnection,
+        InMemoryConnectionPool, PoolStats,
     };
-    pub use super::migrations::{Migration, MigrationTracker, MigrationError, MigrationResult};
+    pub use super::migrations::{Migration, MigrationError, MigrationResult, MigrationTracker};
 }

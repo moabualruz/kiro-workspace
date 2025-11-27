@@ -6,7 +6,7 @@
 
 use crate::application::event_bus::EventHandler;
 use crate::domain::events::{
-    ExternalApiCalledEvent, WebhookReceivedEvent, IntegrationFailedEvent, IntegrationSucceededEvent,
+    ExternalApiCalledEvent, IntegrationFailedEvent, IntegrationSucceededEvent, WebhookReceivedEvent,
 };
 use std::any::Any;
 

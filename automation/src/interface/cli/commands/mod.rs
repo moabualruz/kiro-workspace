@@ -17,31 +17,31 @@
 //! - Commands are thin wrappers; business logic is in handlers
 //! - Commands include help text and usage examples
 
-pub mod project_commands;
 pub mod entity_commands;
 pub mod generation_commands;
+pub mod project_commands;
 
 // Re-export command types
-pub use project_commands::prelude::*;
 pub use entity_commands::prelude::*;
 pub use generation_commands::prelude::*;
+pub use project_commands::prelude::*;
 
 /// Base trait for all CLI commands
 pub trait CliCommand: Send + Sync {
     /// Get the command name
     fn name(&self) -> &str;
-    
+
     /// Get the command description
     fn description(&self) -> &str;
-    
+
     /// Get help text for the command
     fn help(&self) -> &str;
 }
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::CliCommand;
-    pub use super::project_commands::prelude::*;
     pub use super::entity_commands::prelude::*;
     pub use super::generation_commands::prelude::*;
+    pub use super::project_commands::prelude::*;
+    pub use super::CliCommand;
 }

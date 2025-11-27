@@ -1,0 +1,93 @@
+{
+  "id": "baseline-4b281811",
+  "timestamp": "2025-11-27T09:38:21.344558700Z",
+  "system_config": {
+    "cpu_model": "Baxj Muqmzkyyvytsnkcywrsaokopfs",
+    "cpu_cores": 11,
+    "memory_gb": 10,
+    "os": "Windows",
+    "rust_version": "1.84.0"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 621,
+    "iterations": 67,
+    "concurrency_level": 11
+  },
+  "function_metrics": [
+    {
+      "function_name": "cq57sz47_",
+      "cpu_time_ms": 435.30874364152544,
+      "call_count": 7887,
+      "memory_bytes": 586795,
+      "percentage_of_total": 9.808675935385642
+    },
+    {
+      "function_name": "qr1h_9",
+      "cpu_time_ms": 189.12406046464582,
+      "call_count": 3580,
+      "memory_bytes": 353371,
+      "percentage_of_total": 4.261473374423235
+    },
+    {
+      "function_name": "_0a88__g8g25ib_2_7",
+      "cpu_time_ms": 10.258562293727046,
+      "call_count": 6613,
+      "memory_bytes": 889422,
+      "percentage_of_total": 0.2311529795160684
+    },
+    {
+      "function_name": "cmto1_q1f88",
+      "cpu_time_ms": 223.74432885637336,
+      "call_count": 1015,
+      "memory_bytes": 973519,
+      "percentage_of_total": 5.04156106714868
+    },
+    {
+      "function_name": "u4n3k_2__f6",
+      "cpu_time_ms": 581.1204334177439,
+      "call_count": 5,
+      "memory_bytes": 66387,
+      "percentage_of_total": 13.094205191337572
+    },
+    {
+      "function_name": "s_",
+      "cpu_time_ms": 990.6705617190657,
+      "call_count": 1505,
+      "memory_bytes": 657761,
+      "percentage_of_total": 22.32247029393651
+    },
+    {
+      "function_name": "vz22_ag",
+      "cpu_time_ms": 949.3760904124257,
+      "call_count": 401,
+      "memory_bytes": 293326,
+      "percentage_of_total": 21.39199487186811
+    },
+    {
+      "function_name": "c_b",
+      "cpu_time_ms": 572.8840517652764,
+      "call_count": 6201,
+      "memory_bytes": 604706,
+      "percentage_of_total": 12.908617376506681
+    },
+    {
+      "function_name": "_1i70gd0s_69__vk0",
+      "cpu_time_ms": 244.67983179399738,
+      "call_count": 3155,
+      "memory_bytes": 114542,
+      "percentage_of_total": 5.513294214848954
+    },
+    {
+      "function_name": "ag7p__erh_gh7_7v",
+      "cpu_time_ms": 240.83033450753177,
+      "call_count": 7839,
+      "memory_bytes": 370483,
+      "percentage_of_total": 5.426554695028553
+    }
+  ],
+  "total_execution_time": {
+    "secs": 11,
+    "nanos": 0
+  }
+}

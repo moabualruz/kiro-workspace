@@ -5,15 +5,15 @@
 
 use crate::infrastructure::profiling::error::{ProfilingError, Result};
 use crate::infrastructure::profiling::models::{
-    ProfilingSession, ProfilingData, ToolValidation, OperationMetrics,
+    OperationMetrics, ProfilingData, ProfilingSession, ToolValidation,
 };
 use crate::infrastructure::profiling::profiler::Profiler;
-use std::process::{Command, Stdio};
-use std::time::{Instant, Duration};
+use chrono::Utc;
 use std::fs;
 use std::path::PathBuf;
+use std::process::{Command, Stdio};
+use std::time::{Duration, Instant};
 use uuid::Uuid;
-use chrono::Utc;
 
 /// Concrete Profiler implementation using perf tool
 pub struct PerfProfiler {
@@ -47,8 +47,7 @@ impl PerfProfiler {
             .stdout(Stdio::null())
             .stderr(Stdio::null())
             .status()
-            .map(|status| status.success())
-            .unwrap_or(false)
+            .is_ok_and(|status| status.success())
     }
 
     /// Get the perf data file path for a session
@@ -71,7 +70,7 @@ impl Profiler for PerfProfiler {
         let sample_profile_successful = if perf_available {
             // Try to run perf stat on a simple command
             Command::new("perf")
-                .args(&["stat", "-e", "cycles", "true"])
+                .args(["stat", "-e", "cycles", "true"])
                 .stdout(Stdio::null())
                 .stderr(Stdio::null())
                 .status()
@@ -120,10 +119,9 @@ impl Profiler for PerfProfiler {
 
     fn stop_profiling(&mut self, session_id: &str) -> Result<ProfilingData> {
         // Verify session exists
-        let session = self
-            .current_session
-            .as_ref()
-            .ok_or_else(|| ProfilingError::CollectionFailed("No active profiling session".to_string()))?;
+        let session = self.current_session.as_ref().ok_or_else(|| {
+            ProfilingError::CollectionFailed("No active profiling session".to_string())
+        })?;
 
         if session.id != session_id {
             return Err(ProfilingError::CollectionFailed(
@@ -213,20 +211,20 @@ mod tests {
     fn test_validate_tools() {
         let profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
         let validation = profiler.validate_tools().expect("validation failed");
-        
+
         // Just verify the structure is correct
-        assert!(validation.flamegraph_available || !validation.flamegraph_available);
-        assert!(validation.perf_available || !validation.perf_available);
+        let _ = validation.flamegraph_available;
+        let _ = validation.perf_available;
     }
 
     #[test]
     fn test_start_profiling() {
         let mut profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         // This may fail if perf is not available, which is OK for testing
-        if let Ok(session) = profiler.start_profiling("test-workflow") {
-            assert_eq!(session.workflow_id, "test-workflow");
-            assert!(!session.id.is_empty());
+        if let Ok(_session) = profiler.start_profiling("test-workflow") {
+            assert_eq!(_session.workflow_id, "test-workflow");
+            assert!(!_session.id.is_empty());
             assert!(profiler.current_session.is_some());
         }
     }
@@ -234,7 +232,7 @@ mod tests {
     #[test]
     fn test_profile_operation() {
         let profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         let metrics = profiler
             .profile_operation(|| {
                 // Simple operation
@@ -247,14 +245,15 @@ mod tests {
             .expect("profiling failed");
 
         assert_eq!(metrics.operation_name, "profiled_operation");
-        assert!(metrics.duration.as_secs() >= 0);
+        // Duration is always non-negative, so just verify it exists
+        let _ = metrics.duration;
     }
 
     #[test]
     fn test_get_perf_data_path() {
         let profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
         let path = profiler.get_perf_data_path("session-123");
-        
+
         assert!(path.to_string_lossy().contains("perf-session-123.data"));
     }
 
@@ -262,7 +261,7 @@ mod tests {
     fn test_get_perf_output_path() {
         let profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
         let path = profiler.get_perf_output_path("session-123");
-        
+
         assert!(path.to_string_lossy().contains("perf-session-123.txt"));
     }
 
@@ -283,7 +282,7 @@ mod tests {
     #[test]
     fn test_stop_profiling_no_session() {
         let mut profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         // Should fail if no session is active
         let result = profiler.stop_profiling("session-123");
         assert!(result.is_err());
@@ -292,9 +291,9 @@ mod tests {
     #[test]
     fn test_stop_profiling_session_mismatch() {
         let mut profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         // Start a session
-        if let Ok(session) = profiler.start_profiling("test-workflow") {
+        if let Ok(_session) = profiler.start_profiling("test-workflow") {
             // Try to stop with wrong session ID
             let result = profiler.stop_profiling("wrong-session-id");
             assert!(result.is_err());
@@ -304,15 +303,15 @@ mod tests {
     #[test]
     fn test_profiler_workflow() {
         let mut profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         // Validate tools
         let validation = profiler.validate_tools().expect("validation failed");
-        assert!(validation.flamegraph_available || !validation.flamegraph_available);
-        
+        let _ = validation.flamegraph_available;
+
         // Start profiling
         if let Ok(_session) = profiler.start_profiling("test-workflow") {
             assert!(profiler.current_session.is_some());
-            
+
             // Stop profiling
             if let Some(session) = profiler.current_session.take() {
                 if let Ok(data) = profiler.stop_profiling(&session.id) {
@@ -326,7 +325,7 @@ mod tests {
     #[test]
     fn test_profile_operation_with_result() {
         let profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         let metrics = profiler
             .profile_operation(|| {
                 // Operation that returns a value
@@ -335,26 +334,27 @@ mod tests {
             .expect("profiling failed");
 
         assert_eq!(metrics.operation_name, "profiled_operation");
-        assert!(metrics.duration.as_secs() >= 0);
+        // Duration is always non-negative for Duration type
+        let _ = metrics.duration;
     }
 
     #[test]
     fn test_multiple_profiling_sessions() {
         let mut profiler = PerfProfiler::new(PathBuf::from("/tmp/profiling"));
-        
+
         // Start first session
         if let Ok(session1) = profiler.start_profiling("workflow-1") {
             assert_eq!(session1.workflow_id, "workflow-1");
-            
+
             // Stop first session
             if let Ok(data1) = profiler.stop_profiling(&session1.id) {
                 assert_eq!(data1.session_id, session1.id);
-                
+
                 // Start second session
                 if let Ok(session2) = profiler.start_profiling("workflow-2") {
                     assert_eq!(session2.workflow_id, "workflow-2");
                     assert_ne!(session1.id, session2.id);
-                    
+
                     // Stop second session
                     if let Ok(data2) = profiler.stop_profiling(&session2.id) {
                         assert_eq!(data2.session_id, session2.id);

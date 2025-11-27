@@ -1,0 +1,86 @@
+{
+  "id": "baseline-8a1a27e6",
+  "timestamp": "2025-11-27T09:38:21.211412600Z",
+  "system_config": {
+    "cpu_model": "Zdtiwqiwhzylkaivtzyucumtdcvf Gfeynp",
+    "cpu_cores": 13,
+    "memory_gb": 22,
+    "os": "macOS",
+    "rust_version": "1.34.0"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 1300,
+    "iterations": 69,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "t_93dnx__tr8_d5",
+      "cpu_time_ms": 414.23741130283815,
+      "call_count": 8307,
+      "memory_bytes": 82894,
+      "percentage_of_total": 11.35096043514668
+    },
+    {
+      "function_name": "_6_7i4rv1hgk8c__2w_6",
+      "cpu_time_ms": 182.60046642643726,
+      "call_count": 3051,
+      "memory_bytes": 610319,
+      "percentage_of_total": 5.003629834704932
+    },
+    {
+      "function_name": "_6gs",
+      "cpu_time_ms": 717.6407219964016,
+      "call_count": 2076,
+      "memory_bytes": 317730,
+      "percentage_of_total": 19.66483765049408
+    },
+    {
+      "function_name": "g_wjt_1r_8rn4_rj_x1",
+      "cpu_time_ms": 18.561004262844907,
+      "call_count": 3918,
+      "memory_bytes": 388109,
+      "percentage_of_total": 0.508609843716204
+    },
+    {
+      "function_name": "awgrv__3__i7n4____",
+      "cpu_time_ms": 133.54614464537354,
+      "call_count": 60,
+      "memory_bytes": 908536,
+      "percentage_of_total": 3.659440124850995
+    },
+    {
+      "function_name": "elt26c_y48h",
+      "cpu_time_ms": 913.2805354515899,
+      "call_count": 6310,
+      "memory_bytes": 493170,
+      "percentage_of_total": 25.0257725189428
+    },
+    {
+      "function_name": "_0k00__v17___11_",
+      "cpu_time_ms": 225.2830764379971,
+      "call_count": 4893,
+      "memory_bytes": 716435,
+      "percentage_of_total": 6.17322148502503
+    },
+    {
+      "function_name": "c",
+      "cpu_time_ms": 155.92474899265375,
+      "call_count": 7764,
+      "memory_bytes": 936241,
+      "percentage_of_total": 4.272660093904134
+    },
+    {
+      "function_name": "g_3_d____q174l25kw",
+      "cpu_time_ms": 888.2859042868305,
+      "call_count": 8114,
+      "memory_bytes": 806567,
+      "percentage_of_total": 24.340868013215157
+    }
+  ],
+  "total_execution_time": {
+    "secs": 16,
+    "nanos": 0
+  }
+}

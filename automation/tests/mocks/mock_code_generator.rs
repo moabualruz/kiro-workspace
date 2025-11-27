@@ -3,15 +3,15 @@
 //! Provides a configurable mock for testing code generation behavior
 //! without requiring actual generation infrastructure.
 
+use async_trait::async_trait;
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::{Arc, Mutex};
 use workspace_tools::core::abstractions::code_generator::{
     CodeGenerator, CodeGeneratorError, CodeGeneratorResult, GeneratedFile, GenerationConfig,
     GenerationOutput, GenerationStatistics, TemplateContext, ValidationError, ValidationResults,
     ValidationWarning,
 };
-use async_trait::async_trait;
-use std::collections::HashMap;
-use std::path::PathBuf;
-use std::sync::{Arc, Mutex};
 
 /// Mock implementation of CodeGenerator trait
 ///

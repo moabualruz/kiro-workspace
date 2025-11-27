@@ -94,7 +94,8 @@ impl MigrationTracker {
 
     /// Remove a migration from the applied list
     pub fn remove_applied(&mut self, version: &str) -> MigrationResult<()> {
-        self.applied_migrations.remove(version)
+        self.applied_migrations
+            .remove(version)
             .ok_or_else(|| MigrationError::NotFound(version.to_string()))?;
         Ok(())
     }
@@ -135,7 +136,9 @@ mod tests {
     #[test]
     fn test_migration_already_applied() {
         let mut tracker = MigrationTracker::new();
-        tracker.record_applied("001".to_string(), "create_users_table".to_string()).unwrap();
+        tracker
+            .record_applied("001".to_string(), "create_users_table".to_string())
+            .unwrap();
 
         let result = tracker.record_applied("001".to_string(), "create_users_table".to_string());
         assert!(result.is_err());

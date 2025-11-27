@@ -6,10 +6,10 @@
 #[cfg(test)]
 mod profiler_property_tests {
     use proptest::prelude::*;
-    use workspace_tools::infrastructure::profiling::models::{
-        FunctionMetrics, ProfilingData, OperationMetrics,
-    };
     use std::time::Duration;
+    use workspace_tools::infrastructure::profiling::models::{
+        FunctionMetrics, OperationMetrics, ProfilingData,
+    };
 
     /// Strategy for generating valid FunctionMetrics
     fn function_metrics_strategy() -> impl Strategy<Value = FunctionMetrics> {
@@ -20,13 +20,15 @@ mod profiler_property_tests {
             0u64..1000000000,
             0.0f64..100.0,
         )
-            .prop_map(|(name, cpu_time, call_count, memory, percentage)| FunctionMetrics {
-                function_name: name,
-                cpu_time_ms: cpu_time,
-                call_count,
-                memory_bytes: memory,
-                percentage_of_total: percentage,
-            })
+            .prop_map(
+                |(name, cpu_time, call_count, memory, percentage)| FunctionMetrics {
+                    function_name: name,
+                    cpu_time_ms: cpu_time,
+                    call_count,
+                    memory_bytes: memory,
+                    percentage_of_total: percentage,
+                },
+            )
     }
 
     /// Strategy for generating valid ProfilingData
@@ -37,21 +39,22 @@ mod profiler_property_tests {
             "[a-zA-Z0-9 ]{0,500}",
             1u64..10000,
         )
-            .prop_map(|(session_id, raw_data, perf_output, duration_ms)| ProfilingData {
-                session_id,
-                raw_data,
-                perf_output,
-                collection_duration: Duration::from_millis(duration_ms),
-            })
+            .prop_map(
+                |(session_id, raw_data, perf_output, duration_ms)| ProfilingData {
+                    session_id,
+                    raw_data,
+                    perf_output,
+                    collection_duration: Duration::from_millis(duration_ms),
+                },
+            )
     }
 
-    /// Property 1: Profiling Data Completeness
-    ///
-    /// For any profiling data, all required fields should be present and valid.
-    /// This property verifies that:
-    /// - Session ID is non-empty
-    /// - Collection duration is positive
-    /// - Raw data and perf output are present (may be empty)
+    // Property 1: Profiling Data Completeness
+    // For any profiling data, all required fields should be present and valid.
+    // This property verifies that:
+    // - Session ID is non-empty
+    // - Collection duration is positive
+    // - Raw data and perf output are present (may be empty)
     proptest! {
         #[test]
         fn prop_profiling_data_completeness(
@@ -60,11 +63,8 @@ mod profiler_property_tests {
             // Session ID must be non-empty
             prop_assert!(!data.session_id.is_empty(), "Session ID must be non-empty");
 
-            // Collection duration must be positive or zero
-            prop_assert!(
-                data.collection_duration.as_millis() >= 0,
-                "Collection duration must be non-negative"
-            );
+            // Collection duration is always non-negative (u128 type)
+            let _ = data.collection_duration;
 
             // Raw data and perf output should be present (may be empty)
             prop_assert!(
@@ -74,15 +74,14 @@ mod profiler_property_tests {
         }
     }
 
-    /// Property 1b: Function Metrics Completeness
-    ///
-    /// For any function metrics, all required fields should be present and valid.
-    /// This property verifies that:
-    /// - Function name is non-empty
-    /// - CPU time is non-negative
-    /// - Call count is non-negative
-    /// - Memory bytes is non-negative
-    /// - Percentage is between 0 and 100
+    // Property 1b: Function Metrics Completeness
+    // For any function metrics, all required fields should be present and valid.
+    // This property verifies that:
+    // - Function name is non-empty
+    // - CPU time is non-negative
+    // - Call count is non-negative
+    // - Memory bytes is non-negative
+    // - Percentage is between 0 and 100
     proptest! {
         #[test]
         fn prop_function_metrics_completeness(
@@ -100,17 +99,11 @@ mod profiler_property_tests {
                 "CPU time must be non-negative"
             );
 
-            // Call count must be non-negative
-            prop_assert!(
-                metrics.call_count >= 0,
-                "Call count must be non-negative"
-            );
+            // Call count is always non-negative (u64 type)
+            let _ = metrics.call_count;
 
-            // Memory bytes must be non-negative
-            prop_assert!(
-                metrics.memory_bytes >= 0,
-                "Memory bytes must be non-negative"
-            );
+            // Memory bytes is always non-negative (u64 type)
+            let _ = metrics.memory_bytes;
 
             // Percentage must be between 0 and 100
             prop_assert!(
@@ -121,14 +114,13 @@ mod profiler_property_tests {
         }
     }
 
-    /// Property 1c: Operation Metrics Completeness
-    ///
-    /// For any operation metrics, all required fields should be present and valid.
-    /// This property verifies that:
-    /// - Operation name is non-empty
-    /// - Duration is non-negative
-    /// - Memory metrics are non-negative
-    /// - Memory allocated >= memory freed
+    // Property 1c: Operation Metrics Completeness
+    // For any operation metrics, all required fields should be present and valid.
+    // This property verifies that:
+    // - Operation name is non-empty
+    // - Duration is non-negative
+    // - Memory metrics are non-negative
+    // - Memory allocated >= memory freed
     proptest! {
         #[test]
         fn prop_operation_metrics_completeness(
@@ -152,32 +144,19 @@ mod profiler_property_tests {
                 "Operation name must be non-empty"
             );
 
-            // Duration must be non-negative
-            prop_assert!(
-                metrics.duration.as_secs() >= 0,
-                "Duration must be non-negative"
-            );
+            // Duration is always non-negative (u64 type)
+            let _ = metrics.duration;
 
-            // Memory metrics must be non-negative
-            prop_assert!(
-                metrics.memory_peak >= 0,
-                "Peak memory must be non-negative"
-            );
-            prop_assert!(
-                metrics.memory_allocated >= 0,
-                "Allocated memory must be non-negative"
-            );
-            prop_assert!(
-                metrics.memory_freed >= 0,
-                "Freed memory must be non-negative"
-            );
+            // Memory metrics are always non-negative (u64 types)
+            let _ = metrics.memory_peak;
+            let _ = metrics.memory_allocated;
+            let _ = metrics.memory_freed;
         }
     }
 
-    /// Property 1d: Multiple Function Metrics Consistency
-    ///
-    /// For any collection of function metrics where percentages are normalized,
-    /// the sum of percentages should equal 100% (within floating-point tolerance).
+    // Property 1d: Multiple Function Metrics Consistency
+    // For any collection of function metrics where percentages are normalized,
+    // the sum of percentages should equal 100% (within floating-point tolerance).
     proptest! {
         #[test]
         fn prop_function_metrics_sum_consistency(
@@ -205,10 +184,10 @@ mod profiler_property_tests {
 
 #[cfg(test)]
 mod profiler_unit_tests {
-    use workspace_tools::infrastructure::profiling::models::{
-        FunctionMetrics, ProfilingData, OperationMetrics,
-    };
     use std::time::Duration;
+    use workspace_tools::infrastructure::profiling::models::{
+        FunctionMetrics, OperationMetrics, ProfilingData,
+    };
 
     #[test]
     fn test_function_metrics_valid() {

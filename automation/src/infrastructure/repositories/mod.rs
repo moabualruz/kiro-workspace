@@ -15,20 +15,20 @@
 //! let found = repo.find_by_id("ws-1")?;
 //! ```
 
-pub mod workspace_repository_impl;
 pub mod project_repository_impl;
 pub mod template_repository_impl;
+pub mod workspace_repository_impl;
 
 #[cfg(test)]
 mod property_tests;
 
-pub use workspace_repository_impl::WorkspaceRepositoryImpl;
 pub use project_repository_impl::ProjectRepositoryImpl;
 pub use template_repository_impl::TemplateRepositoryImpl;
+pub use workspace_repository_impl::WorkspaceRepositoryImpl;
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::workspace_repository_impl::WorkspaceRepositoryImpl;
     pub use super::project_repository_impl::ProjectRepositoryImpl;
     pub use super::template_repository_impl::TemplateRepositoryImpl;
+    pub use super::workspace_repository_impl::WorkspaceRepositoryImpl;
 }

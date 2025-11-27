@@ -1,0 +1,93 @@
+{
+  "id": "baseline-f7e9e3e6",
+  "timestamp": "2025-11-27T09:41:11.887754200Z",
+  "system_config": {
+    "cpu_model": "Mvvdsnbiiwbmsvfslqanvc Lqmbh",
+    "cpu_cores": 8,
+    "memory_gb": 56,
+    "os": "Linux",
+    "rust_version": "1.39.8"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 7355,
+    "iterations": 62,
+    "concurrency_level": 1
+  },
+  "function_metrics": [
+    {
+      "function_name": "o846mt_z",
+      "cpu_time_ms": 438.2483202806313,
+      "call_count": 9989,
+      "memory_bytes": 727901,
+      "percentage_of_total": 9.410080703138805
+    },
+    {
+      "function_name": "__3__kskz4es76",
+      "cpu_time_ms": 463.95025591278085,
+      "call_count": 583,
+      "memory_bytes": 374056,
+      "percentage_of_total": 9.961953413958401
+    },
+    {
+      "function_name": "b_",
+      "cpu_time_ms": 785.7327800764082,
+      "call_count": 4939,
+      "memory_bytes": 682129,
+      "percentage_of_total": 16.871277149187947
+    },
+    {
+      "function_name": "v_9mo3__7iqz3",
+      "cpu_time_ms": 92.60573038813526,
+      "call_count": 7266,
+      "memory_bytes": 789291,
+      "percentage_of_total": 1.9884329413229695
+    },
+    {
+      "function_name": "e43__b0_",
+      "cpu_time_ms": 113.49878990725998,
+      "call_count": 599,
+      "memory_bytes": 239187,
+      "percentage_of_total": 2.437049324118345
+    },
+    {
+      "function_name": "q9__",
+      "cpu_time_ms": 893.9452128333522,
+      "call_count": 2425,
+      "memory_bytes": 358525,
+      "percentage_of_total": 19.19481765853609
+    },
+    {
+      "function_name": "_t1syiyv_hxk",
+      "cpu_time_ms": 827.0789581281953,
+      "call_count": 8773,
+      "memory_bytes": 917106,
+      "percentage_of_total": 17.759063489097983
+    },
+    {
+      "function_name": "i3_7",
+      "cpu_time_ms": 93.69709160674661,
+      "call_count": 1898,
+      "memory_bytes": 619668,
+      "percentage_of_total": 2.011866681210056
+    },
+    {
+      "function_name": "vbe_4izwn29tln",
+      "cpu_time_ms": 919.5361894022229,
+      "call_count": 2473,
+      "memory_bytes": 359382,
+      "percentage_of_total": 19.744307853115735
+    },
+    {
+      "function_name": "t2_p",
+      "cpu_time_ms": 28.92836919583062,
+      "call_count": 4575,
+      "memory_bytes": 626740,
+      "percentage_of_total": 0.6211507863136736
+    }
+  ],
+  "total_execution_time": {
+    "secs": 30,
+    "nanos": 0
+  }
+}

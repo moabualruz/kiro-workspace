@@ -20,8 +20,6 @@ fn valid_name_strategy() -> impl Strategy<Value = String> {
     r"[a-zA-Z0-9 _-]{1,100}".prop_map(|s| s.to_string())
 }
 
-
-
 proptest! {
     /// Property 2.1: Workspace entities maintain identity invariant
     ///
@@ -32,10 +30,10 @@ proptest! {
         name in valid_name_strategy()
     ) {
         let workspace = Workspace::new(id.clone(), name).expect("Valid workspace creation");
-        
+
         // Identity should be preserved
         prop_assert_eq!(workspace.id(), id);
-        
+
         // Identity should never be empty
         prop_assert!(!workspace.id().is_empty());
     }
@@ -49,7 +47,7 @@ proptest! {
         name in valid_name_strategy()
     ) {
         let workspace = Workspace::new(id, name).expect("Valid workspace creation");
-        
+
         // Validation should succeed for valid entities
         prop_assert!(workspace.validate().is_ok());
     }
@@ -60,7 +58,7 @@ proptest! {
     #[test]
     fn prop_workspace_rejects_empty_id(name in valid_name_strategy()) {
         let result = Workspace::new(String::new(), name);
-        
+
         // Empty ID should be rejected
         prop_assert!(result.is_err());
     }
@@ -71,7 +69,7 @@ proptest! {
     #[test]
     fn prop_workspace_rejects_empty_name(id in valid_id_strategy()) {
         let result = Workspace::new(id, String::new());
-        
+
         // Empty name should be rejected
         prop_assert!(result.is_err());
     }
@@ -83,7 +81,7 @@ proptest! {
     fn prop_workspace_rejects_long_names(id in valid_id_strategy()) {
         let long_name = "a".repeat(256);
         let result = Workspace::new(id, long_name);
-        
+
         // Long names should be rejected
         prop_assert!(result.is_err());
     }
@@ -99,11 +97,11 @@ proptest! {
     ) {
         let project = Project::new(id.clone(), workspace_id.clone(), name)
             .expect("Valid project creation");
-        
+
         // Identity should be preserved
         prop_assert_eq!(project.id(), id);
         prop_assert_eq!(project.workspace_id(), workspace_id);
-        
+
         // Identities should never be empty
         prop_assert!(!project.id().is_empty());
         prop_assert!(!project.workspace_id().is_empty());
@@ -120,7 +118,7 @@ proptest! {
     ) {
         let project = Project::new(id, workspace_id, name)
             .expect("Valid project creation");
-        
+
         // Validation should succeed for valid entities
         prop_assert!(project.validate().is_ok());
     }
@@ -134,7 +132,7 @@ proptest! {
         name in valid_name_strategy()
     ) {
         let result = Project::new(id, String::new(), name);
-        
+
         // Empty workspace ID should be rejected
         prop_assert!(result.is_err());
     }
@@ -150,11 +148,11 @@ proptest! {
     ) {
         let template = Template::new(id.clone(), project_id.clone(), name)
             .expect("Valid template creation");
-        
+
         // Identity should be preserved
         prop_assert_eq!(template.id(), id);
         prop_assert_eq!(template.project_id(), project_id);
-        
+
         // Identities should never be empty
         prop_assert!(!template.id().is_empty());
         prop_assert!(!template.project_id().is_empty());
@@ -171,7 +169,7 @@ proptest! {
     ) {
         let template = Template::new(id, project_id, name)
             .expect("Valid template creation");
-        
+
         // Validation should succeed for valid entities
         prop_assert!(template.validate().is_ok());
     }
@@ -183,16 +181,16 @@ proptest! {
     fn prop_identity_value_object_immutability(value in valid_id_strategy()) {
         let id1 = Identity::new(value.clone()).expect("Valid identity");
         let id2 = Identity::new(value.clone()).expect("Valid identity");
-        
+
         // Value objects should be equal if values are equal
         prop_assert_eq!(&id1, &id2);
-        
+
         // Value objects should be hashable
         use std::collections::HashSet;
         let mut set = HashSet::new();
         set.insert(id1);
         set.insert(id2);
-        
+
         // Both should hash to the same value
         prop_assert_eq!(set.len(), 1);
     }
@@ -203,10 +201,10 @@ proptest! {
     #[test]
     fn prop_namespace_format_validation(value in r"[a-zA-Z0-9_-]{1,50}") {
         let namespace = Namespace::new(value.clone()).expect("Valid namespace");
-        
+
         // Namespace should be retrievable
         prop_assert_eq!(namespace.as_str(), &value);
-        
+
         // All characters should be valid
         for c in value.chars() {
             prop_assert!(c.is_alphanumeric() || c == '-' || c == '_');
@@ -219,12 +217,12 @@ proptest! {
     #[test]
     fn prop_version_semantic_versioning(major in 0u32..100, minor in 0u32..100, patch in 0u32..100) {
         let version = Version::new(major, minor, patch);
-        
+
         // Version should be retrievable
         prop_assert_eq!(version.major(), major);
         prop_assert_eq!(version.minor(), minor);
         prop_assert_eq!(version.patch(), patch);
-        
+
         // Version should be comparable
         let version2 = Version::new(major, minor, patch);
         prop_assert_eq!(version, version2);
@@ -238,7 +236,7 @@ proptest! {
         let version = Version::new(major, minor, patch);
         let version_str = version.to_string();
         let parsed = Version::parse(&version_str).expect("Valid version string");
-        
+
         // Round-trip should preserve version
         prop_assert_eq!(version, parsed);
     }
@@ -252,7 +250,7 @@ mod tests {
     fn test_workspace_creation_success() {
         let workspace = Workspace::new("ws-1".to_string(), "My Workspace".to_string())
             .expect("Valid workspace");
-        
+
         assert_eq!(workspace.id(), "ws-1");
         assert_eq!(workspace.name(), "My Workspace");
         assert!(workspace.validate().is_ok());
@@ -278,7 +276,7 @@ mod tests {
             "My Project".to_string(),
         )
         .expect("Valid project");
-        
+
         assert_eq!(project.id(), "proj-1");
         assert_eq!(project.workspace_id(), "ws-1");
         assert_eq!(project.name(), "My Project");
@@ -293,7 +291,7 @@ mod tests {
             "My Template".to_string(),
         )
         .expect("Valid template");
-        
+
         assert_eq!(template.id(), "tmpl-1");
         assert_eq!(template.project_id(), "proj-1");
         assert_eq!(template.name(), "My Template");

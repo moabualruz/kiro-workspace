@@ -5,7 +5,9 @@
 
 use proptest::prelude::*;
 use std::sync::Arc;
-use workspace_tools::application::{EventBus, Publisher, SimplePublisher, SimpleSubscriber, Subscriber};
+use workspace_tools::application::{
+    EventBus, Publisher, SimplePublisher, SimpleSubscriber, Subscriber,
+};
 
 /// Property 3: Publisher Independence
 ///

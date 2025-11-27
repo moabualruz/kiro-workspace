@@ -19,7 +19,11 @@ pub struct Version {
 impl Version {
     /// Create a new version
     pub fn new(major: u32, minor: u32, patch: u32) -> Self {
-        Version { major, minor, patch }
+        Version {
+            major,
+            minor,
+            patch,
+        }
     }
 
     /// Parse a version from a string
@@ -43,7 +47,11 @@ impl Version {
             .parse::<u32>()
             .map_err(|_| "Invalid patch version".to_string())?;
 
-        Ok(Version { major, minor, patch })
+        Ok(Version {
+            major,
+            minor,
+            patch,
+        })
     }
 
     /// Get the major version

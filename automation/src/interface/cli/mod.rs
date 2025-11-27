@@ -20,20 +20,20 @@
 //! - Error handling converts domain errors to user-friendly messages
 
 pub mod commands;
-pub mod handlers;
 pub mod formatters;
+pub mod handlers;
 pub mod parsers;
 
 // Re-export public types
 pub use commands::CliCommand;
-pub use handlers::CommandHandler;
 pub use formatters::OutputFormatter;
+pub use handlers::CommandHandler;
 pub use parsers::ArgumentParser;
 
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::commands::prelude::*;
-    pub use super::handlers::prelude::*;
     pub use super::formatters::prelude::*;
+    pub use super::handlers::prelude::*;
     pub use super::parsers::prelude::*;
 }

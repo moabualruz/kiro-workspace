@@ -1,0 +1,86 @@
+{
+  "id": "baseline-c30aaf95",
+  "timestamp": "2025-11-27T09:40:12.396369400Z",
+  "system_config": {
+    "cpu_model": "Bocm Tvddqtaumbqfwmaccjougevxhqfwis",
+    "cpu_cores": 15,
+    "memory_gb": 57,
+    "os": "Linux",
+    "rust_version": "1.36.6"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 7015,
+    "iterations": 85,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "i1_v402x",
+      "cpu_time_ms": 206.51292260804956,
+      "call_count": 7206,
+      "memory_bytes": 463209,
+      "percentage_of_total": 4.718788575319063
+    },
+    {
+      "function_name": "_d_3d7v8___3p2mb",
+      "cpu_time_ms": 764.820187291996,
+      "call_count": 3387,
+      "memory_bytes": 558287,
+      "percentage_of_total": 17.476023855497854
+    },
+    {
+      "function_name": "kh_xm_o_n_sf__",
+      "cpu_time_ms": 910.1595426624096,
+      "call_count": 8421,
+      "memory_bytes": 482030,
+      "percentage_of_total": 20.797005811517167
+    },
+    {
+      "function_name": "p6_",
+      "cpu_time_ms": 161.06984607835315,
+      "call_count": 6121,
+      "memory_bytes": 357340,
+      "percentage_of_total": 3.6804212535671463
+    },
+    {
+      "function_name": "o9ntqo95u",
+      "cpu_time_ms": 652.4026718180772,
+      "call_count": 6042,
+      "memory_bytes": 36907,
+      "percentage_of_total": 14.907300886568237
+    },
+    {
+      "function_name": "___2q8__t8get___7h",
+      "cpu_time_ms": 719.3481956327126,
+      "call_count": 3810,
+      "memory_bytes": 969254,
+      "percentage_of_total": 16.436995827474266
+    },
+    {
+      "function_name": "cn___5k98uk_76",
+      "cpu_time_ms": 509.3071667817823,
+      "call_count": 5885,
+      "memory_bytes": 31348,
+      "percentage_of_total": 11.637590566181437
+    },
+    {
+      "function_name": "_e0kymf2",
+      "cpu_time_ms": 242.64567656095684,
+      "call_count": 2069,
+      "memory_bytes": 735043,
+      "percentage_of_total": 5.544416455620765
+    },
+    {
+      "function_name": "s_l45__dr34u",
+      "cpu_time_ms": 210.13081094045575,
+      "call_count": 6062,
+      "memory_bytes": 930420,
+      "percentage_of_total": 4.80145676825409
+    }
+  ],
+  "total_execution_time": {
+    "secs": 13,
+    "nanos": 0
+  }
+}

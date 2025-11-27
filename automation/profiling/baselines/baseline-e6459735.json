@@ -1,0 +1,86 @@
+{
+  "id": "baseline-e6459735",
+  "timestamp": "2025-11-27T09:41:09.900971800Z",
+  "system_config": {
+    "cpu_model": "Oygvmsqjqqk Tsxntgrjufoqtwitjdvt",
+    "cpu_cores": 15,
+    "memory_gb": 60,
+    "os": "Linux",
+    "rust_version": "1.47.8"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 2900,
+    "iterations": 76,
+    "concurrency_level": 8
+  },
+  "function_metrics": [
+    {
+      "function_name": "_uv49hsi_5rv0_",
+      "cpu_time_ms": 38.44257886194896,
+      "call_count": 8966,
+      "memory_bytes": 922343,
+      "percentage_of_total": 1.381540947817971
+    },
+    {
+      "function_name": "_q_8c16",
+      "cpu_time_ms": 538.0408621494538,
+      "call_count": 7970,
+      "memory_bytes": 141410,
+      "percentage_of_total": 19.335994219537373
+    },
+    {
+      "function_name": "___gig_",
+      "cpu_time_ms": 23.633876987068778,
+      "call_count": 6519,
+      "memory_bytes": 753144,
+      "percentage_of_total": 0.8493490754244625
+    },
+    {
+      "function_name": "l33iwf_3k3",
+      "cpu_time_ms": 420.46016614561887,
+      "call_count": 4108,
+      "memory_bytes": 817674,
+      "percentage_of_total": 15.110405015816628
+    },
+    {
+      "function_name": "_2",
+      "cpu_time_ms": 665.3126651879164,
+      "call_count": 4912,
+      "memory_bytes": 971367,
+      "percentage_of_total": 23.90986029734882
+    },
+    {
+      "function_name": "z",
+      "cpu_time_ms": 524.1480156698653,
+      "call_count": 5001,
+      "memory_bytes": 479943,
+      "percentage_of_total": 18.836716156995678
+    },
+    {
+      "function_name": "__5k44_86ho_i9",
+      "cpu_time_ms": 30.273528854137783,
+      "call_count": 9513,
+      "memory_bytes": 185998,
+      "percentage_of_total": 1.0879634245437773
+    },
+    {
+      "function_name": "e7i_",
+      "cpu_time_ms": 114.82949655266329,
+      "call_count": 6238,
+      "memory_bytes": 277209,
+      "percentage_of_total": 4.1267172026758265
+    },
+    {
+      "function_name": "__fvp_b47bq_5___f2v__",
+      "cpu_time_ms": 427.4458130866497,
+      "call_count": 8431,
+      "memory_bytes": 367854,
+      "percentage_of_total": 15.36145365983947
+    }
+  ],
+  "total_execution_time": {
+    "secs": 4,
+    "nanos": 0
+  }
+}

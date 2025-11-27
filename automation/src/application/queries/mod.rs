@@ -33,15 +33,15 @@
 //! // type Error = QueryError (error handling)
 //! ```
 
-pub mod project_queries;
 pub mod entity_queries;
 pub mod generation_queries;
+pub mod project_queries;
 
-pub use project_queries::{GetProjectQuery, ListProjectsQuery, GetProjectStatsQuery};
-pub use entity_queries::{GetEntityQuery, ListEntitiesQuery, GetEntityRelationshipsQuery};
+pub use entity_queries::{GetEntityQuery, GetEntityRelationshipsQuery, ListEntitiesQuery};
 pub use generation_queries::{
-    ListTemplatesQuery, GetTemplateQuery, ListBoilerplatesQuery, ValidateGenerationContextQuery,
+    GetTemplateQuery, ListBoilerplatesQuery, ListTemplatesQuery, ValidateGenerationContextQuery,
 };
+pub use project_queries::{GetProjectQuery, GetProjectStatsQuery, ListProjectsQuery};
 
 /// Base trait for all queries.
 ///

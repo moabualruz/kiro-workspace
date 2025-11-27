@@ -2,11 +2,11 @@
 //!
 //! This module defines all data structures used in profiling operations.
 
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::fmt;
 use std::path::PathBuf;
 use std::time::Duration;
-use chrono::{DateTime, Utc};
 
 /// System configuration information
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -506,7 +506,6 @@ impl fmt::Display for ProfilingConfig {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -648,7 +647,11 @@ mod tests {
         let bottleneck = Bottleneck {
             function_name: "slow_function".to_string(),
             cpu_percentage: 35.0,
-            call_chain: vec!["main".to_string(), "process".to_string(), "slow_function".to_string()],
+            call_chain: vec![
+                "main".to_string(),
+                "process".to_string(),
+                "slow_function".to_string(),
+            ],
             optimization_suggestions: vec!["Add caching".to_string()],
         };
 
@@ -667,8 +670,7 @@ mod tests {
         };
 
         let json = serde_json::to_string(&bottleneck).expect("serialization failed");
-        let deserialized: Bottleneck =
-            serde_json::from_str(&json).expect("deserialization failed");
+        let deserialized: Bottleneck = serde_json::from_str(&json).expect("deserialization failed");
 
         assert_eq!(deserialized.function_name, bottleneck.function_name);
         assert_eq!(deserialized.cpu_percentage, bottleneck.cpu_percentage);
@@ -764,7 +766,10 @@ mod tests {
         let deserialized: AnalysisResult =
             serde_json::from_str(&json).expect("deserialization failed");
 
-        assert_eq!(deserialized.total_execution_time, result.total_execution_time);
+        assert_eq!(
+            deserialized.total_execution_time,
+            result.total_execution_time
+        );
     }
 
     #[test]
@@ -789,7 +794,10 @@ mod tests {
             serde_json::from_str(&json).expect("deserialization failed");
 
         assert_eq!(deserialized.enable_flamegraph, config.enable_flamegraph);
-        assert_eq!(deserialized.enable_memory_profiling, config.enable_memory_profiling);
+        assert_eq!(
+            deserialized.enable_memory_profiling,
+            config.enable_memory_profiling
+        );
         assert_eq!(deserialized.sample_rate, config.sample_rate);
     }
 
@@ -817,7 +825,10 @@ mod tests {
         let deserialized: ToolValidation =
             serde_json::from_str(&json).expect("deserialization failed");
 
-        assert_eq!(deserialized.flamegraph_available, validation.flamegraph_available);
+        assert_eq!(
+            deserialized.flamegraph_available,
+            validation.flamegraph_available
+        );
         assert_eq!(deserialized.perf_available, validation.perf_available);
     }
 

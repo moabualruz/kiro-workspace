@@ -76,5 +76,5 @@ impl CommandHandler for GenerateBoilerplateHandler {
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{GenerateCodeHandler, GenerateBoilerplateHandler};
+    pub use super::{GenerateBoilerplateHandler, GenerateCodeHandler};
 }

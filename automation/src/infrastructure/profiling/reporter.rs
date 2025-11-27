@@ -4,8 +4,8 @@
 
 use crate::infrastructure::profiling::error::Result;
 use crate::infrastructure::profiling::models::{
-    ProfilingData, AnalysisResult, ProfilingReport, ProfilingDocumentation,
-    ProfilingConfig, BaselineMetrics,
+    AnalysisResult, BaselineMetrics, ProfilingConfig, ProfilingData, ProfilingDocumentation,
+    ProfilingReport,
 };
 use std::path::Path;
 

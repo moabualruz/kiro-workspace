@@ -59,28 +59,30 @@
 //! let result = query_bus.dispatch(query)?;
 //! ```
 
-pub mod commands;
-pub mod queries;
-pub mod handlers;
-pub mod dtos;
-pub mod services;
 pub mod command_bus;
-pub mod query_bus;
-pub mod event_bus;
-pub mod pub_sub;
-pub mod event_chain;
+pub mod commands;
+pub mod dtos;
 pub mod errors;
+pub mod event_bus;
+pub mod event_chain;
+pub mod handlers;
+pub mod pub_sub;
+pub mod queries;
+pub mod query_bus;
+pub mod services;
 pub mod validation;
 
 pub use command_bus::CommandBus;
-pub use query_bus::QueryBus;
-pub use event_bus::EventBus;
-pub use pub_sub::{Publisher, Subscriber, SimplePublisher, SimpleSubscriber};
-pub use event_chain::{EventChain, EventChainContext};
 pub use errors::{CommandError, QueryError};
+pub use event_bus::EventBus;
+pub use event_chain::{EventChain, EventChainContext};
+pub use pub_sub::{Publisher, SimplePublisher, SimpleSubscriber, Subscriber};
+pub use query_bus::QueryBus;
 
 pub mod prelude {
-    pub use super::{CommandBus, QueryBus, EventBus, CommandError, QueryError, Publisher, Subscriber};
+    pub use super::{
+        CommandBus, CommandError, EventBus, Publisher, QueryBus, QueryError, Subscriber,
+    };
 }
 
 #[cfg(test)]

@@ -4,9 +4,9 @@
 //! for standards validation operations, enabling dependency injection.
 
 use crate::core::abstractions::standards_validator::{
-    StandardDefinition, StandardRuleDefinition, StandardViolation, StandardsValidator,
-    StandardsValidatorError, StandardsValidatorResult, ValidationResult, ViolationSeverity,
-    CodeLocation,
+    CodeLocation, StandardDefinition, StandardRuleDefinition, StandardViolation,
+    StandardsValidator, StandardsValidatorError, StandardsValidatorResult, ValidationResult,
+    ViolationSeverity,
 };
 use async_trait::async_trait;
 use std::collections::HashMap;
@@ -74,12 +74,16 @@ impl StandardsValidator for StandardsValidatorAdapter {
                     ViolationSeverity::Info => "info",
                 };
 
-                *violations_by_severity.entry(severity_key.to_string()).or_insert(0) += 1;
+                *violations_by_severity
+                    .entry(severity_key.to_string())
+                    .or_insert(0) += 1;
                 all_violations.push(violation);
             }
         }
 
-        let passed = all_violations.iter().all(|v| v.severity != ViolationSeverity::Error);
+        let passed = all_violations
+            .iter()
+            .all(|v| v.severity != ViolationSeverity::Error);
         let total_violations = all_violations.len();
 
         Ok(ValidationResult {
@@ -125,20 +129,14 @@ impl StandardsValidator for StandardsValidatorAdapter {
                 // Find all matches in the code
                 for (line_num, line) in code.lines().enumerate() {
                     if regex.is_match(line) {
-                        let column = regex
-                            .find(line)
-                            .map(|m| m.start())
-                            .unwrap_or(0);
+                        let column = regex.find(line).map(|m| m.start()).unwrap_or(0);
 
                         violations.push(StandardViolation {
                             standard_id: standard_id.to_string(),
                             standard_name: standard_name.to_string(),
                             rule_id: rule.id.clone(),
                             rule_name: rule.name.clone(),
-                            message: format!(
-                                "Rule '{}' violated: {}",
-                                rule.name, rule.description
-                            ),
+                            message: format!("Rule '{}' violated: {}", rule.name, rule.description),
                             severity: rule.severity,
                             location: CodeLocation::new(
                                 file_path,
@@ -187,4 +185,3 @@ impl StandardsValidator for StandardsValidatorAdapter {
         Ok(())
     }
 }
-

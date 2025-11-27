@@ -1,0 +1,93 @@
+{
+  "id": "baseline-a9677c25",
+  "timestamp": "2025-11-27T09:38:21.467014400Z",
+  "system_config": {
+    "cpu_model": "Qxsybnaxqkxtruolmmvv Rxsewtwnvdnhxmjormsfnwcf",
+    "cpu_cores": 7,
+    "memory_gb": 59,
+    "os": "macOS",
+    "rust_version": "1.31.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7414,
+    "iterations": 82,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "c5y47_gy7_",
+      "cpu_time_ms": 777.3999497975208,
+      "call_count": 6812,
+      "memory_bytes": 591427,
+      "percentage_of_total": 15.393256252221427
+    },
+    {
+      "function_name": "_w_",
+      "cpu_time_ms": 482.76534514099257,
+      "call_count": 7059,
+      "memory_bytes": 110337,
+      "percentage_of_total": 9.559211663678342
+    },
+    {
+      "function_name": "h_rped_117a1co",
+      "cpu_time_ms": 167.46860092256887,
+      "call_count": 8187,
+      "memory_bytes": 330185,
+      "percentage_of_total": 3.316037116896569
+    },
+    {
+      "function_name": "zi0_5l4__xdq_awf_ln_",
+      "cpu_time_ms": 725.4896069965707,
+      "call_count": 7597,
+      "memory_bytes": 699645,
+      "percentage_of_total": 14.365382235656588
+    },
+    {
+      "function_name": "_v_9v",
+      "cpu_time_ms": 294.5636624322639,
+      "call_count": 6550,
+      "memory_bytes": 976270,
+      "percentage_of_total": 5.832639865224685
+    },
+    {
+      "function_name": "___7fz8z_305n0g4",
+      "cpu_time_ms": 6.648585767987992,
+      "call_count": 9713,
+      "memory_bytes": 349628,
+      "percentage_of_total": 0.1316483033838214
+    },
+    {
+      "function_name": "_fy57w4_2fp5__fm69_",
+      "cpu_time_ms": 594.7241622785298,
+      "call_count": 8405,
+      "memory_bytes": 97646,
+      "percentage_of_total": 11.776102419000084
+    },
+    {
+      "function_name": "_5j",
+      "cpu_time_ms": 224.43180614568502,
+      "call_count": 6492,
+      "memory_bytes": 828616,
+      "percentage_of_total": 4.443962601295798
+    },
+    {
+      "function_name": "tdsc6v_6x__l27_",
+      "cpu_time_ms": 982.6788946773307,
+      "call_count": 1026,
+      "memory_bytes": 218428,
+      "percentage_of_total": 19.457974036861845
+    },
+    {
+      "function_name": "r",
+      "cpu_time_ms": 794.0925469266454,
+      "call_count": 802,
+      "memory_bytes": 784243,
+      "percentage_of_total": 15.723785505780851
+    }
+  ],
+  "total_execution_time": {
+    "secs": 32,
+    "nanos": 0
+  }
+}

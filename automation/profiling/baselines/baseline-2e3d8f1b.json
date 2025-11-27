@@ -1,0 +1,86 @@
+{
+  "id": "baseline-2e3d8f1b",
+  "timestamp": "2025-11-27T09:41:11.959539400Z",
+  "system_config": {
+    "cpu_model": "Cimyive Bxoajgsbdjmhcwriwkpaagisgjkfd",
+    "cpu_cores": 10,
+    "memory_gb": 43,
+    "os": "Windows",
+    "rust_version": "1.69.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 9446,
+    "iterations": 79,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "h3g9qsb0t",
+      "cpu_time_ms": 984.4084705479438,
+      "call_count": 4412,
+      "memory_bytes": 874416,
+      "percentage_of_total": 16.418504717830437
+    },
+    {
+      "function_name": "a0k2",
+      "cpu_time_ms": 859.4496049379458,
+      "call_count": 5533,
+      "memory_bytes": 210102,
+      "percentage_of_total": 14.334372179423383
+    },
+    {
+      "function_name": "e7",
+      "cpu_time_ms": 263.34867410794317,
+      "call_count": 8774,
+      "memory_bytes": 933018,
+      "percentage_of_total": 4.392273713237083
+    },
+    {
+      "function_name": "_89d___2riq",
+      "cpu_time_ms": 966.4938287558061,
+      "call_count": 2426,
+      "memory_bytes": 310797,
+      "percentage_of_total": 16.119714490417284
+    },
+    {
+      "function_name": "_tu",
+      "cpu_time_ms": 64.85343569389445,
+      "call_count": 8753,
+      "memory_bytes": 857664,
+      "percentage_of_total": 1.0816611922437334
+    },
+    {
+      "function_name": "xu_s5l__5k____eyn",
+      "cpu_time_ms": 490.33673286039783,
+      "call_count": 6106,
+      "memory_bytes": 740583,
+      "percentage_of_total": 8.178105128771254
+    },
+    {
+      "function_name": "xj____p935f",
+      "cpu_time_ms": 939.4592111004338,
+      "call_count": 4243,
+      "memory_bytes": 704636,
+      "percentage_of_total": 15.668816300489674
+    },
+    {
+      "function_name": "r3___mo1_e",
+      "cpu_time_ms": 950.3204744041218,
+      "call_count": 2719,
+      "memory_bytes": 806124,
+      "percentage_of_total": 15.849966410559269
+    },
+    {
+      "function_name": "_qh_p__t817l",
+      "cpu_time_ms": 477.05504604437135,
+      "call_count": 6816,
+      "memory_bytes": 212348,
+      "percentage_of_total": 7.956585867027907
+    }
+  ],
+  "total_execution_time": {
+    "secs": 15,
+    "nanos": 0
+  }
+}

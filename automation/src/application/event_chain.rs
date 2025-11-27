@@ -168,7 +168,9 @@ impl EventChain {
             &self.correlation_id
         } else {
             // For child chains, the parent correlation ID is the root
-            self.parent_correlation_id.as_deref().unwrap_or(&self.correlation_id)
+            self.parent_correlation_id
+                .as_deref()
+                .unwrap_or(&self.correlation_id)
         }
     }
 }
@@ -357,7 +359,10 @@ mod tests {
 
         let child_context = parent_context.create_child();
         assert_ne!(child_context.correlation_id(), parent_id);
-        assert_eq!(child_context.chain().parent_correlation_id(), Some(parent_id.as_str()));
+        assert_eq!(
+            child_context.chain().parent_correlation_id(),
+            Some(parent_id.as_str())
+        );
     }
 
     #[test]

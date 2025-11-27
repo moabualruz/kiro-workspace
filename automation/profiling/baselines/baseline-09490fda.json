@@ -1,0 +1,149 @@
+{
+  "id": "baseline-09490fda",
+  "timestamp": "2025-11-27T09:40:08.567311600Z",
+  "system_config": {
+    "cpu_model": "Pbflvmzjskkwm Yyogurlo",
+    "cpu_cores": 10,
+    "memory_gb": 53,
+    "os": "macOS",
+    "rust_version": "1.30.5"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 983,
+    "iterations": 97,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "r3578x",
+      "cpu_time_ms": 575.9936527811507,
+      "call_count": 7253,
+      "memory_bytes": 3716,
+      "percentage_of_total": 6.265566588499495
+    },
+    {
+      "function_name": "b_o6___f_e3w_7__76",
+      "cpu_time_ms": 401.67109997912087,
+      "call_count": 8398,
+      "memory_bytes": 815167,
+      "percentage_of_total": 4.3693138135173895
+    },
+    {
+      "function_name": "k_4c",
+      "cpu_time_ms": 721.1260168410082,
+      "call_count": 3171,
+      "memory_bytes": 919194,
+      "percentage_of_total": 7.84429317128858
+    },
+    {
+      "function_name": "i9r5s",
+      "cpu_time_ms": 571.5076456662689,
+      "call_count": 487,
+      "memory_bytes": 22226,
+      "percentage_of_total": 6.216768522480782
+    },
+    {
+      "function_name": "_k_lukpbx2w23348_",
+      "cpu_time_ms": 433.6710499783475,
+      "call_count": 9106,
+      "memory_bytes": 640107,
+      "percentage_of_total": 4.717404138090789
+    },
+    {
+      "function_name": "r0l__z3_g31",
+      "cpu_time_ms": 846.2115048982082,
+      "call_count": 544,
+      "memory_bytes": 351046,
+      "percentage_of_total": 9.204953051641679
+    },
+    {
+      "function_name": "trekp1_6",
+      "cpu_time_ms": 246.68983974385054,
+      "call_count": 2924,
+      "memory_bytes": 117598,
+      "percentage_of_total": 2.683452517503065
+    },
+    {
+      "function_name": "k",
+      "cpu_time_ms": 730.5684745487379,
+      "call_count": 229,
+      "memory_bytes": 910550,
+      "percentage_of_total": 7.947006712038915
+    },
+    {
+      "function_name": "_7_s_4_",
+      "cpu_time_ms": 145.9324157412043,
+      "call_count": 9776,
+      "memory_bytes": 552841,
+      "percentage_of_total": 1.5874294166823315
+    },
+    {
+      "function_name": "r6050fyq2__60__tlf_9",
+      "cpu_time_ms": 214.32768462651168,
+      "call_count": 1842,
+      "memory_bytes": 837113,
+      "percentage_of_total": 2.3314221837381233
+    },
+    {
+      "function_name": "l4ob0_h05y_2p_0bu2h",
+      "cpu_time_ms": 964.9867099037921,
+      "call_count": 4796,
+      "memory_bytes": 833901,
+      "percentage_of_total": 10.496970684877512
+    },
+    {
+      "function_name": "yhx_69nuiq_0",
+      "cpu_time_ms": 816.4149686474094,
+      "call_count": 500,
+      "memory_bytes": 8943,
+      "percentage_of_total": 8.880831108483822
+    },
+    {
+      "function_name": "m",
+      "cpu_time_ms": 355.7451134401028,
+      "call_count": 1415,
+      "memory_bytes": 763671,
+      "percentage_of_total": 3.869738296646058
+    },
+    {
+      "function_name": "q_6fcer_2dd_iv_",
+      "cpu_time_ms": 689.3624057308274,
+      "call_count": 9199,
+      "memory_bytes": 876639,
+      "percentage_of_total": 7.49877370325087
+    },
+    {
+      "function_name": "u3c__",
+      "cpu_time_ms": 23.087921251877134,
+      "call_count": 6842,
+      "memory_bytes": 588077,
+      "percentage_of_total": 0.2511467049943901
+    },
+    {
+      "function_name": "_00_80w8rv_856_qg",
+      "cpu_time_ms": 778.2648628776792,
+      "call_count": 5764,
+      "memory_bytes": 417537,
+      "percentage_of_total": 8.465840375679056
+    },
+    {
+      "function_name": "_ct",
+      "cpu_time_ms": 155.70164884569107,
+      "call_count": 6073,
+      "memory_bytes": 458968,
+      "percentage_of_total": 1.6936975677968238
+    },
+    {
+      "function_name": "____8__6x",
+      "cpu_time_ms": 521.7388406813747,
+      "call_count": 940,
+      "memory_bytes": 6984,
+      "percentage_of_total": 5.675391442790322
+    }
+  ],
+  "total_execution_time": {
+    "secs": 41,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "baseline-d2004628",
+  "timestamp": "2025-11-27T09:41:12.282750100Z",
+  "system_config": {
+    "cpu_model": "Gejr Bchy",
+    "cpu_cores": 5,
+    "memory_gb": 36,
+    "os": "Linux",
+    "rust_version": "1.99.5"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 1348,
+    "iterations": 58,
+    "concurrency_level": 4
+  },
+  "function_metrics": [
+    {
+      "function_name": "yavf5_a9_c9_q",
+      "cpu_time_ms": 147.868049677407,
+      "call_count": 3064,
+      "memory_bytes": 471162,
+      "percentage_of_total": 2.8991732366307144
+    },
+    {
+      "function_name": "_d9_8r1q42",
+      "cpu_time_ms": 138.86156375935184,
+      "call_count": 3320,
+      "memory_bytes": 915401,
+      "percentage_of_total": 2.7225876727669713
+    },
+    {
+      "function_name": "fa05_h_2_eisy_1_hvr",
+      "cpu_time_ms": 506.4325250267908,
+      "call_count": 2473,
+      "memory_bytes": 622296,
+      "percentage_of_total": 9.929363550274246
+    },
+    {
+      "function_name": "___us_d4g5x2e_y_l8",
+      "cpu_time_ms": 980.0842266829252,
+      "call_count": 7327,
+      "memory_bytes": 216210,
+      "percentage_of_total": 19.216010259430604
+    },
+    {
+      "function_name": "_y07_4_3y_asn7",
+      "cpu_time_ms": 478.71749985208857,
+      "call_count": 1412,
+      "memory_bytes": 639928,
+      "percentage_of_total": 9.385969223951971
+    },
+    {
+      "function_name": "f_7",
+      "cpu_time_ms": 960.02158270915,
+      "call_count": 8112,
+      "memory_bytes": 873260,
+      "percentage_of_total": 18.82265225821456
+    },
+    {
+      "function_name": "ya5_z__9e_4kq6",
+      "cpu_time_ms": 26.29106597375461,
+      "call_count": 6697,
+      "memory_bytes": 456244,
+      "percentage_of_total": 0.5154754864211071
+    },
+    {
+      "function_name": "__4h",
+      "cpu_time_ms": 424.75253377499394,
+      "call_count": 7244,
+      "memory_bytes": 227970,
+      "percentage_of_total": 8.327905729453185
+    },
+    {
+      "function_name": "fnb",
+      "cpu_time_ms": 926.860569640857,
+      "call_count": 4095,
+      "memory_bytes": 418338,
+      "percentage_of_total": 18.17248123210786
+    },
+    {
+      "function_name": "darof_5a__xhv_r1i_d_",
+      "cpu_time_ms": 510.46271125310545,
+      "call_count": 768,
+      "memory_bytes": 47516,
+      "percentage_of_total": 10.00838135074879
+    }
+  ],
+  "total_execution_time": {
+    "secs": 11,
+    "nanos": 0
+  }
+}

@@ -8,17 +8,17 @@
 
 #[cfg(test)]
 mod tests {
-    use crate::infrastructure::profiling::{
-        ProfilingPipeline, ProfilingConfig, Profiler, Analyzer, Reporter, BaselineManager,
-        ProfilingSession, ProfilingData, AnalysisResult, BaselineMetadata, SystemConfig,
-        WorkloadParams, FunctionMetrics, Bottleneck, OptimizationStrategy,
-        OptimizationRecommendation, ToolValidation, BaselineMetrics, ComparisonResult,
-        FunctionImprovement, FunctionRegression, ProfilingDocumentation,
-    };
     use crate::infrastructure::profiling::error::Result;
+    use crate::infrastructure::profiling::{
+        AnalysisResult, Analyzer, BaselineManager, BaselineMetadata, BaselineMetrics, Bottleneck,
+        ComparisonResult, FunctionImprovement, FunctionMetrics, FunctionRegression,
+        OptimizationRecommendation, OptimizationStrategy, Profiler, ProfilingConfig, ProfilingData,
+        ProfilingDocumentation, ProfilingPipeline, ProfilingSession, Reporter, SystemConfig,
+        ToolValidation, WorkloadParams,
+    };
+    use chrono::Utc;
     use std::path::{Path, PathBuf};
     use std::time::Duration;
-    use chrono::Utc;
 
     /// Mock Profiler for testing
     struct MockProfiler {
@@ -58,7 +58,10 @@ mod tests {
             })
         }
 
-        fn profile_operation<F, R>(&self, operation: F) -> Result<crate::infrastructure::profiling::OperationMetrics>
+        fn profile_operation<F, R>(
+            &self,
+            operation: F,
+        ) -> Result<crate::infrastructure::profiling::OperationMetrics>
         where
             F: FnOnce() -> R,
         {
@@ -130,24 +133,30 @@ mod tests {
                     Bottleneck {
                         function_name: "function1".to_string(),
                         cpu_percentage: 50.0,
-                        call_chain: vec!["main".to_string(), "process".to_string(), "function1".to_string()],
+                        call_chain: vec![
+                            "main".to_string(),
+                            "process".to_string(),
+                            "function1".to_string(),
+                        ],
                         optimization_suggestions: vec!["Add caching".to_string()],
                     },
                     Bottleneck {
                         function_name: "function2".to_string(),
                         cpu_percentage: 25.0,
-                        call_chain: vec!["main".to_string(), "analyze".to_string(), "function2".to_string()],
+                        call_chain: vec![
+                            "main".to_string(),
+                            "analyze".to_string(),
+                            "function2".to_string(),
+                        ],
                         optimization_suggestions: vec!["Optimize algorithm".to_string()],
                     },
                 ],
-                recommendations: vec![
-                    OptimizationRecommendation {
-                        strategy: OptimizationStrategy::Caching,
-                        description: "Cache results of function1".to_string(),
-                        estimated_impact: "20% improvement".to_string(),
-                        implementation_effort: "Low".to_string(),
-                    },
-                ],
+                recommendations: vec![OptimizationRecommendation {
+                    strategy: OptimizationStrategy::Caching,
+                    description: "Cache results of function1".to_string(),
+                    estimated_impact: "20% improvement".to_string(),
+                    implementation_effort: "Low".to_string(),
+                }],
             })
         }
 
@@ -164,7 +173,10 @@ mod tests {
                 .collect()
         }
 
-        fn generate_recommendations(&self, _bottleneck: &Bottleneck) -> Vec<OptimizationRecommendation> {
+        fn generate_recommendations(
+            &self,
+            _bottleneck: &Bottleneck,
+        ) -> Vec<OptimizationRecommendation> {
             vec![OptimizationRecommendation {
                 strategy: OptimizationStrategy::Caching,
                 description: "Add caching".to_string(),
@@ -187,10 +199,10 @@ mod tests {
                     .iter()
                     .find(|m| m.function_name == current_metric.function_name)
                 {
-                    let improvement_pct =
-                        ((baseline_metric.cpu_time_ms - current_metric.cpu_time_ms)
-                            / baseline_metric.cpu_time_ms)
-                            * 100.0;
+                    let improvement_pct = ((baseline_metric.cpu_time_ms
+                        - current_metric.cpu_time_ms)
+                        / baseline_metric.cpu_time_ms)
+                        * 100.0;
 
                     if improvement_pct > 0.1 {
                         improvements.push(FunctionImprovement {
@@ -211,8 +223,13 @@ mod tests {
             }
 
             let overall_improvement = if !baseline.function_metrics.is_empty() {
-                let baseline_total: f64 = baseline.function_metrics.iter().map(|m| m.cpu_time_ms).sum();
-                let current_total: f64 = current.function_metrics.iter().map(|m| m.cpu_time_ms).sum();
+                let baseline_total: f64 = baseline
+                    .function_metrics
+                    .iter()
+                    .map(|m| m.cpu_time_ms)
+                    .sum();
+                let current_total: f64 =
+                    current.function_metrics.iter().map(|m| m.cpu_time_ms).sum();
                 ((baseline_total - current_total) / baseline_total) * 100.0
             } else {
                 0.0
@@ -247,7 +264,10 @@ mod tests {
             Ok("# Detailed Profiling Report\n\nTest detailed report".to_string())
         }
 
-        fn generate_documentation(&self, _config: &ProfilingConfig) -> Result<ProfilingDocumentation> {
+        fn generate_documentation(
+            &self,
+            _config: &ProfilingConfig,
+        ) -> Result<ProfilingDocumentation> {
             Ok(ProfilingDocumentation {
                 setup_guide: "Setup guide".to_string(),
                 usage_examples: vec!["Example 1".to_string()],
@@ -263,7 +283,7 @@ mod tests {
     impl BaselineManager for MockBaselineManager {
         fn record_baseline(
             &self,
-            analysis: &AnalysisResult,
+            _analysis: &AnalysisResult,
             metadata: &BaselineMetadata,
         ) -> Result<crate::infrastructure::profiling::BaselineInfo> {
             Ok(crate::infrastructure::profiling::BaselineInfo {
@@ -320,7 +340,11 @@ mod tests {
             }])
         }
 
-        fn store_in_version_control(&self, _baseline: &BaselineMetrics, _vcs_path: &Path) -> Result<()> {
+        fn store_in_version_control(
+            &self,
+            _baseline: &BaselineMetrics,
+            _vcs_path: &Path,
+        ) -> Result<()> {
             Ok(())
         }
 
@@ -338,10 +362,10 @@ mod tests {
                     .iter()
                     .find(|m| m.function_name == current_metric.function_name)
                 {
-                    let improvement_pct =
-                        ((baseline_metric.cpu_time_ms - current_metric.cpu_time_ms)
-                            / baseline_metric.cpu_time_ms)
-                            * 100.0;
+                    let improvement_pct = ((baseline_metric.cpu_time_ms
+                        - current_metric.cpu_time_ms)
+                        / baseline_metric.cpu_time_ms)
+                        * 100.0;
 
                     if improvement_pct > 0.1 {
                         improvements.push(FunctionImprovement {
@@ -362,8 +386,13 @@ mod tests {
             }
 
             let overall_improvement = if !baseline.function_metrics.is_empty() {
-                let baseline_total: f64 = baseline.function_metrics.iter().map(|m| m.cpu_time_ms).sum();
-                let current_total: f64 = current.function_metrics.iter().map(|m| m.cpu_time_ms).sum();
+                let baseline_total: f64 = baseline
+                    .function_metrics
+                    .iter()
+                    .map(|m| m.cpu_time_ms)
+                    .sum();
+                let current_total: f64 =
+                    current.function_metrics.iter().map(|m| m.cpu_time_ms).sum();
                 ((baseline_total - current_total) / baseline_total) * 100.0
             } else {
                 0.0
@@ -388,7 +417,7 @@ mod tests {
     #[test]
     fn test_pipeline_with_custom_components() {
         use crate::infrastructure::profiling::profiler_impl::PerfProfiler;
-        
+
         let config = ProfilingConfig::default();
         let profiler = PerfProfiler::new(config.output_directory.clone());
         let analyzer = Box::new(MockAnalyzer);
@@ -409,7 +438,9 @@ mod tests {
     #[test]
     fn test_pipeline_analyze() {
         let config = ProfilingConfig::default();
-        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(config.output_directory.clone());
+        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(
+            config.output_directory.clone(),
+        );
         let analyzer = Box::new(MockAnalyzer);
         let reporter = Box::new(MockReporter);
         let baseline_manager = Box::new(MockBaselineManager);
@@ -437,7 +468,9 @@ mod tests {
     #[test]
     fn test_pipeline_generate_reports() {
         let config = ProfilingConfig::default();
-        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(config.output_directory.clone());
+        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(
+            config.output_directory.clone(),
+        );
         let analyzer = Box::new(MockAnalyzer);
         let reporter = Box::new(MockReporter);
         let baseline_manager = Box::new(MockBaselineManager);
@@ -468,7 +501,9 @@ mod tests {
     #[test]
     fn test_pipeline_record_baseline() {
         let config = ProfilingConfig::default();
-        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(config.output_directory.clone());
+        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(
+            config.output_directory.clone(),
+        );
         let analyzer = Box::new(MockAnalyzer);
         let reporter = Box::new(MockReporter);
         let baseline_manager = Box::new(MockBaselineManager);
@@ -517,7 +552,9 @@ mod tests {
     #[test]
     fn test_pipeline_compare_baseline() {
         let config = ProfilingConfig::default();
-        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(config.output_directory.clone());
+        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(
+            config.output_directory.clone(),
+        );
         let analyzer = Box::new(MockAnalyzer);
         let reporter = Box::new(MockReporter);
         let baseline_manager = Box::new(MockBaselineManager);
@@ -557,13 +594,15 @@ mod tests {
             .compare_baseline(&analysis, "baseline-1")
             .expect("baseline comparison failed");
         assert_eq!(comparison.baseline_id, "baseline-1");
-        assert!(comparison.improvements.len() > 0);
+        assert!(!comparison.improvements.is_empty());
     }
 
     #[test]
     fn test_pipeline_list_baselines() {
         let config = ProfilingConfig::default();
-        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(config.output_directory.clone());
+        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(
+            config.output_directory.clone(),
+        );
         let analyzer = Box::new(MockAnalyzer);
         let reporter = Box::new(MockReporter);
         let baseline_manager = Box::new(MockBaselineManager);
@@ -584,7 +623,9 @@ mod tests {
     #[test]
     fn test_pipeline_regression_detection() {
         let config = ProfilingConfig::default();
-        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(config.output_directory.clone());
+        let profiler = crate::infrastructure::profiling::profiler_impl::PerfProfiler::new(
+            config.output_directory.clone(),
+        );
         let analyzer = Box::new(MockAnalyzer);
         let reporter = Box::new(MockReporter);
         let baseline_manager = Box::new(MockBaselineManager);
@@ -624,6 +665,6 @@ mod tests {
         let comparison = pipeline
             .compare_baseline(&analysis, "baseline-1")
             .expect("baseline comparison failed");
-        assert!(comparison.regressions.len() > 0);
+        assert!(!comparison.regressions.is_empty());
     }
 }

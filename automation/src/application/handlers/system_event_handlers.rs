@@ -6,7 +6,7 @@
 
 use crate::application::event_bus::EventHandler;
 use crate::domain::events::{
-    SystemStartedEvent, SystemShutdownEvent, ConfigurationChangedEvent, HealthCheckEvent,
+    ConfigurationChangedEvent, HealthCheckEvent, SystemShutdownEvent, SystemStartedEvent,
 };
 use std::any::Any;
 

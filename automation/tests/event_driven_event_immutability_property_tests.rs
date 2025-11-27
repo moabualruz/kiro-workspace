@@ -9,7 +9,7 @@
 use chrono::Utc;
 use proptest::prelude::*;
 use workspace_tools::domain::events::{
-    DomainEvent, WorkspaceCreatedEvent, ProjectCreatedEvent, TemplateCreatedEvent,
+    DomainEvent, ProjectCreatedEvent, TemplateCreatedEvent, WorkspaceCreatedEvent,
 };
 
 /// Strategy for generating valid workspace IDs

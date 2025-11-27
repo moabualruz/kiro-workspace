@@ -1,0 +1,79 @@
+{
+  "id": "baseline-4c6a243a",
+  "timestamp": "2025-11-27T09:38:23.569372100Z",
+  "system_config": {
+    "cpu_model": "Ypcfhenlogdgumshibscfcttkiwyi Wfsuqsqbhdb",
+    "cpu_cores": 13,
+    "memory_gb": 12,
+    "os": "Linux",
+    "rust_version": "1.26.1"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 8288,
+    "iterations": 47,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "_ue0_pm32r_9t_",
+      "cpu_time_ms": 60.056640456800196,
+      "call_count": 5625,
+      "memory_bytes": 824941,
+      "percentage_of_total": 1.7842933450600902
+    },
+    {
+      "function_name": "_71aefz6w7os9",
+      "cpu_time_ms": 45.10279229859364,
+      "call_count": 9560,
+      "memory_bytes": 991004,
+      "percentage_of_total": 1.3400118876096039
+    },
+    {
+      "function_name": "u3_40h__kb8_",
+      "cpu_time_ms": 662.6486750632117,
+      "call_count": 6570,
+      "memory_bytes": 500328,
+      "percentage_of_total": 19.687408620178598
+    },
+    {
+      "function_name": "fkfyhp7__no2q1_rsnzv",
+      "cpu_time_ms": 435.44858056881037,
+      "call_count": 2897,
+      "memory_bytes": 377149,
+      "percentage_of_total": 12.937253874260213
+    },
+    {
+      "function_name": "uf__hb7w3849y28y25c4",
+      "cpu_time_ms": 839.0493928158999,
+      "call_count": 3775,
+      "memory_bytes": 976368,
+      "percentage_of_total": 24.928304953305165
+    },
+    {
+      "function_name": "_d55__4___4__v771_k0c",
+      "cpu_time_ms": 381.7938166575895,
+      "call_count": 7250,
+      "memory_bytes": 499037,
+      "percentage_of_total": 11.343161406726566
+    },
+    {
+      "function_name": "_h_",
+      "cpu_time_ms": 527.1763530896658,
+      "call_count": 1524,
+      "memory_bytes": 660820,
+      "percentage_of_total": 15.662502120270217
+    },
+    {
+      "function_name": "u_5_t_ua5t2_5zj1",
+      "cpu_time_ms": 414.5739116961794,
+      "call_count": 8439,
+      "memory_bytes": 408889,
+      "percentage_of_total": 12.31706379258955
+    }
+  ],
+  "total_execution_time": {
+    "secs": 22,
+    "nanos": 0
+  }
+}

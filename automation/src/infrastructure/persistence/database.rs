@@ -143,7 +143,8 @@ impl InMemoryConnectionPool {
 
 impl ConnectionPool for InMemoryConnectionPool {
     fn get_connection(&self) -> DatabaseResult<Arc<dyn DatabaseConnection>> {
-        self.connections.first()
+        self.connections
+            .first()
             .cloned()
             .ok_or_else(|| DatabaseError::ConnectionFailed("No connections available".to_string()))
     }
@@ -172,24 +173,24 @@ mod tests {
     #[test]
     fn test_in_memory_connection() -> DatabaseResult<()> {
         let conn = InMemoryConnection::new("test-conn".to_string());
-        
+
         conn.execute("SELECT * FROM users")?;
         conn.begin_transaction()?;
         conn.commit()?;
-        
+
         Ok(())
     }
 
     #[test]
     fn test_in_memory_connection_pool() -> DatabaseResult<()> {
         let pool = InMemoryConnectionPool::new(5);
-        
+
         let conn = pool.get_connection()?;
         pool.return_connection(conn)?;
-        
+
         let stats = pool.get_stats();
         assert_eq!(stats.total_connections, 5);
-        
+
         Ok(())
     }
 }

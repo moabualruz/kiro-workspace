@@ -269,15 +269,18 @@ fn walk_dir_for_config_refs(dir: &PathBuf) -> std::io::Result<()> {
                             }
 
                             // Check for actual code references to clippy.toml
-                            if line.contains("clippy.toml") && !line.trim().starts_with("//")
-                                && !line.contains("config/") && !line.contains("config\\") {
-                                    assert!(
+                            if line.contains("clippy.toml")
+                                && !line.trim().starts_with("//")
+                                && !line.contains("config/")
+                                && !line.contains("config\\")
+                            {
+                                assert!(
                                         line.contains("config/clippy.toml") || line.contains("config\\clippy.toml"),
                                         "Source file {:?} should reference config/clippy.toml in code: {}",
                                         path,
                                         line
                                     );
-                                }
+                            }
                         }
                     }
                 }

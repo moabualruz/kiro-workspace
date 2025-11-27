@@ -72,12 +72,19 @@ impl ConcreteAnalyzer {
     /// Get top 10 functions by CPU time
     pub fn get_top_10(&self, metrics: &[FunctionMetrics]) -> Vec<FunctionMetrics> {
         let mut sorted = metrics.to_vec();
-        sorted.sort_by(|a, b| b.cpu_time_ms.partial_cmp(&a.cpu_time_ms).unwrap_or(std::cmp::Ordering::Equal));
+        sorted.sort_by(|a, b| {
+            b.cpu_time_ms
+                .partial_cmp(&a.cpu_time_ms)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
         sorted.into_iter().take(10).collect()
     }
 
     /// Generate optimization recommendations for a bottleneck
-    fn generate_bottleneck_recommendations(&self, bottleneck: &Bottleneck) -> Vec<OptimizationRecommendation> {
+    fn generate_bottleneck_recommendations(
+        &self,
+        bottleneck: &Bottleneck,
+    ) -> Vec<OptimizationRecommendation> {
         let mut recommendations = Vec::new();
 
         // Determine recommendations based on CPU percentage
@@ -118,10 +125,7 @@ impl ConcreteAnalyzer {
             // Lower CPU usage - suggest memory optimization
             recommendations.push(OptimizationRecommendation {
                 strategy: OptimizationStrategy::MemoryOptimization,
-                description: format!(
-                    "Optimize memory usage in {}",
-                    bottleneck.function_name
-                ),
+                description: format!("Optimize memory usage in {}", bottleneck.function_name),
                 estimated_impact: "5-10% improvement".to_string(),
                 implementation_effort: "Low".to_string(),
             });
@@ -185,7 +189,11 @@ impl Analyzer for ConcreteAnalyzer {
         }
 
         // Sort by CPU percentage descending
-        bottlenecks.sort_by(|a, b| b.cpu_percentage.partial_cmp(&a.cpu_percentage).unwrap_or(std::cmp::Ordering::Equal));
+        bottlenecks.sort_by(|a, b| {
+            b.cpu_percentage
+                .partial_cmp(&a.cpu_percentage)
+                .unwrap_or(std::cmp::Ordering::Equal)
+        });
 
         bottlenecks
     }
@@ -418,8 +426,12 @@ mod tests {
         let recommendations = analyzer.generate_recommendations(&bottleneck);
 
         assert!(!recommendations.is_empty());
-        assert!(recommendations.iter().any(|r| r.strategy == OptimizationStrategy::AlgorithmImprovement));
-        assert!(recommendations.iter().any(|r| r.strategy == OptimizationStrategy::Parallelization));
+        assert!(recommendations
+            .iter()
+            .any(|r| r.strategy == OptimizationStrategy::AlgorithmImprovement));
+        assert!(recommendations
+            .iter()
+            .any(|r| r.strategy == OptimizationStrategy::Parallelization));
     }
 
     #[test]
@@ -435,7 +447,9 @@ mod tests {
         let recommendations = analyzer.generate_recommendations(&bottleneck);
 
         assert!(!recommendations.is_empty());
-        assert!(recommendations.iter().any(|r| r.strategy == OptimizationStrategy::Caching));
+        assert!(recommendations
+            .iter()
+            .any(|r| r.strategy == OptimizationStrategy::Caching));
     }
 
     #[test]
@@ -451,7 +465,9 @@ mod tests {
         let recommendations = analyzer.generate_recommendations(&bottleneck);
 
         assert!(!recommendations.is_empty());
-        assert!(recommendations.iter().any(|r| r.strategy == OptimizationStrategy::MemoryOptimization));
+        assert!(recommendations
+            .iter()
+            .any(|r| r.strategy == OptimizationStrategy::MemoryOptimization));
     }
 
     #[test]
@@ -520,7 +536,9 @@ mod tests {
             total_execution_time: Duration::from_millis(200),
         };
 
-        let result = analyzer.compare_baseline(&current, &baseline).expect("comparison failed");
+        let result = analyzer
+            .compare_baseline(&current, &baseline)
+            .expect("comparison failed");
 
         assert_eq!(result.baseline_id, "baseline-1");
         assert!(result.improvements.is_empty());
@@ -593,7 +611,9 @@ mod tests {
             total_execution_time: Duration::from_millis(200),
         };
 
-        let result = analyzer.compare_baseline(&current, &baseline).expect("comparison failed");
+        let result = analyzer
+            .compare_baseline(&current, &baseline)
+            .expect("comparison failed");
 
         assert_eq!(result.baseline_id, "baseline-1");
         assert_eq!(result.improvements.len(), 2);
@@ -666,7 +686,9 @@ mod tests {
             total_execution_time: Duration::from_millis(200),
         };
 
-        let result = analyzer.compare_baseline(&current, &baseline).expect("comparison failed");
+        let result = analyzer
+            .compare_baseline(&current, &baseline)
+            .expect("comparison failed");
 
         assert_eq!(result.baseline_id, "baseline-1");
         assert!(result.improvements.is_empty());

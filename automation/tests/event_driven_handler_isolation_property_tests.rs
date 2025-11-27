@@ -8,8 +8,8 @@
 
 use proptest::prelude::*;
 use std::sync::{Arc, Mutex};
-use workspace_tools::application::EventBus;
 use workspace_tools::application::event_bus::{EventHandler, HandlerMetadata};
+use workspace_tools::application::EventBus;
 
 /// Test event type for property testing
 #[derive(Debug, Clone)]
@@ -57,7 +57,10 @@ impl EventHandler for ConfigurableEventHandler {
             if self.should_fail {
                 Err(self.failure_message.clone())
             } else {
-                self.received_events.lock().unwrap().push(test_event.clone());
+                self.received_events
+                    .lock()
+                    .unwrap()
+                    .push(test_event.clone());
                 Ok(())
             }
         } else {

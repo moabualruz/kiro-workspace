@@ -39,7 +39,10 @@ mod f9_behavior_verification_tests {
             .output();
 
         // We expect the command to complete
-        assert!(output.is_ok() || output.is_err(), "CLI version should be callable");
+        assert!(
+            output.is_ok() || output.is_err(),
+            "CLI version should be callable"
+        );
     }
 
     // ============================================================================
@@ -104,8 +107,8 @@ mod f9_behavior_verification_tests {
     fn test_all_expected_modules_exist() {
         // After refactoring, all four layers should exist
         // We verify by importing from each layer
-        use workspace_tools::domain as _;
         use workspace_tools::application as _;
+        use workspace_tools::domain as _;
         use workspace_tools::infrastructure as _;
         use workspace_tools::interface as _;
 
@@ -181,9 +184,9 @@ mod f9_behavior_verification_tests {
         // - Interface: User interaction
 
         // If the module structure is correct, separation of concerns is maintained
+        use workspace_tools::application::prelude as _;
         use workspace_tools::domain::prelude as _;
         use workspace_tools::infrastructure::prelude as _;
-        use workspace_tools::application::prelude as _;
         use workspace_tools::interface::prelude as _;
 
         // Verify each layer is accessible
@@ -239,7 +242,7 @@ mod f9_behavior_verification_tests {
     #[test]
     fn test_public_api_types_are_exported() {
         // All public types should still be accessible
-        use workspace_tools::cli::{CliIntegration, CliErrorType, Shell};
+        use workspace_tools::cli::{CliErrorType, CliIntegration, Shell};
 
         // If these imports succeed, the public API is stable
         // We verify by creating instances of these types

@@ -1,0 +1,79 @@
+{
+  "id": "baseline-7332004c",
+  "timestamp": "2025-11-27T09:38:23.677543800Z",
+  "system_config": {
+    "cpu_model": "Tscgnwvmjxdp Xkudkvfeixfejdr",
+    "cpu_cores": 10,
+    "memory_gb": 41,
+    "os": "Windows",
+    "rust_version": "1.17.8"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 5861,
+    "iterations": 33,
+    "concurrency_level": 11
+  },
+  "function_metrics": [
+    {
+      "function_name": "z2___1r7rr__y5_9",
+      "cpu_time_ms": 269.5539120471006,
+      "call_count": 6895,
+      "memory_bytes": 357398,
+      "percentage_of_total": 5.855556234035698
+    },
+    {
+      "function_name": "x_n_t",
+      "cpu_time_ms": 538.8280895303038,
+      "call_count": 4250,
+      "memory_bytes": 388630,
+      "percentage_of_total": 11.70503575615479
+    },
+    {
+      "function_name": "_u",
+      "cpu_time_ms": 955.5414108392533,
+      "call_count": 9224,
+      "memory_bytes": 551092,
+      "percentage_of_total": 20.75735582031313
+    },
+    {
+      "function_name": "h__v",
+      "cpu_time_ms": 896.7921320441193,
+      "call_count": 1762,
+      "memory_bytes": 740331,
+      "percentage_of_total": 19.481137259501303
+    },
+    {
+      "function_name": "___pe",
+      "cpu_time_ms": 863.1724741158177,
+      "call_count": 8824,
+      "memory_bytes": 15411,
+      "percentage_of_total": 18.750812865122583
+    },
+    {
+      "function_name": "y2o",
+      "cpu_time_ms": 291.44039415924743,
+      "call_count": 1524,
+      "memory_bytes": 581196,
+      "percentage_of_total": 6.33099925691603
+    },
+    {
+      "function_name": "d_",
+      "cpu_time_ms": 274.5184359873543,
+      "call_count": 7937,
+      "memory_bytes": 469258,
+      "percentage_of_total": 5.963401261720893
+    },
+    {
+      "function_name": "__6lwn_efga_r_f75",
+      "cpu_time_ms": 513.5401101502526,
+      "call_count": 8470,
+      "memory_bytes": 743327,
+      "percentage_of_total": 11.155701546235585
+    }
+  ],
+  "total_execution_time": {
+    "secs": 18,
+    "nanos": 0
+  }
+}

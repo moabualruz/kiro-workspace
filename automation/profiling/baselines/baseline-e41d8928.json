@@ -1,0 +1,100 @@
+{
+  "id": "baseline-e41d8928",
+  "timestamp": "2025-11-27T09:38:26.022443400Z",
+  "system_config": {
+    "cpu_model": "Esssxip Ddbqvmvsuq",
+    "cpu_cores": 13,
+    "memory_gb": 53,
+    "os": "Windows",
+    "rust_version": "1.86.1"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 2757,
+    "iterations": 74,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "_ur411_y",
+      "cpu_time_ms": 941.1824824607272,
+      "call_count": 5842,
+      "memory_bytes": 321787,
+      "percentage_of_total": 15.46770103757589
+    },
+    {
+      "function_name": "e2wmr3_2702w",
+      "cpu_time_ms": 894.1905135477994,
+      "call_count": 9238,
+      "memory_bytes": 572765,
+      "percentage_of_total": 14.695419636405042
+    },
+    {
+      "function_name": "l",
+      "cpu_time_ms": 466.01724679925127,
+      "call_count": 4195,
+      "memory_bytes": 549430,
+      "percentage_of_total": 7.658679996889781
+    },
+    {
+      "function_name": "ycjgev",
+      "cpu_time_ms": 342.73712215373973,
+      "call_count": 6531,
+      "memory_bytes": 788845,
+      "percentage_of_total": 5.632654069477312
+    },
+    {
+      "function_name": "w_0d9_dzlvr9_pz",
+      "cpu_time_ms": 382.7045598947057,
+      "call_count": 8649,
+      "memory_bytes": 805500,
+      "percentage_of_total": 6.289492025703283
+    },
+    {
+      "function_name": "mnmu1",
+      "cpu_time_ms": 487.08004442379143,
+      "call_count": 1048,
+      "memory_bytes": 240035,
+      "percentage_of_total": 8.004832908511725
+    },
+    {
+      "function_name": "_q9_47300c4b5z",
+      "cpu_time_ms": 718.1496863685427,
+      "call_count": 913,
+      "memory_bytes": 549545,
+      "percentage_of_total": 11.802307050950683
+    },
+    {
+      "function_name": "_uoi5_h1",
+      "cpu_time_ms": 328.843253119264,
+      "call_count": 652,
+      "memory_bytes": 216527,
+      "percentage_of_total": 5.4043176772416315
+    },
+    {
+      "function_name": "__53_37",
+      "cpu_time_ms": 590.6277837961748,
+      "call_count": 4112,
+      "memory_bytes": 882653,
+      "percentage_of_total": 9.706570356430793
+    },
+    {
+      "function_name": "fcia44ak_p_",
+      "cpu_time_ms": 768.4072757461371,
+      "call_count": 2468,
+      "memory_bytes": 405008,
+      "percentage_of_total": 12.628256727924528
+    },
+    {
+      "function_name": "_x__bt_u",
+      "cpu_time_ms": 164.88466189380014,
+      "call_count": 7391,
+      "memory_bytes": 382955,
+      "percentage_of_total": 2.709768512889319
+    }
+  ],
+  "total_execution_time": {
+    "secs": 4,
+    "nanos": 0
+  }
+}

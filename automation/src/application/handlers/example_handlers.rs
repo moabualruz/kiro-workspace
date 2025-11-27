@@ -33,7 +33,11 @@ impl WorkspaceCreatedHandler {
     }
 
     /// Handles a workspace created event
-    pub fn handle(&self, workspace_id: &str, name: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle(
+        &self,
+        workspace_id: &str,
+        name: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         self.invocation_count.fetch_add(1, Ordering::SeqCst);
 
         // In a real implementation, this would:
@@ -124,7 +128,11 @@ impl ExternalServiceCalledHandler {
     }
 
     /// Handles an external service called event
-    pub fn handle(&self, service_name: &str, endpoint: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle(
+        &self,
+        service_name: &str,
+        endpoint: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         self.invocation_count.fetch_add(1, Ordering::SeqCst);
 
         // In a real implementation, this would:
@@ -138,7 +146,11 @@ impl ExternalServiceCalledHandler {
     }
 
     /// Handles an external service call failure
-    pub fn handle_failure(&self, service_name: &str, error: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_failure(
+        &self,
+        service_name: &str,
+        error: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         self.failure_count.fetch_add(1, Ordering::SeqCst);
 
         // In a real implementation, this would:
@@ -206,7 +218,10 @@ impl IdempotentEventHandler {
     }
 
     /// Checks if an event has been processed
-    pub fn is_processed(&self, event_id: &str) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
+    pub fn is_processed(
+        &self,
+        event_id: &str,
+    ) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
         let processed = self.processed_events.lock().map_err(|e| e.to_string())?;
         Ok(processed.contains(event_id))
     }
@@ -326,15 +341,15 @@ mod tests {
     #[test]
     fn test_idempotent_handler_idempotency() {
         let handler = IdempotentEventHandler::new();
-        
+
         // First call
         handler.handle("event-1").unwrap();
         assert_eq!(handler.processed_count().unwrap(), 1);
-        
+
         // Second call with same event ID
         handler.handle("event-1").unwrap();
         assert_eq!(handler.processed_count().unwrap(), 1); // Still 1, not 2
-        
+
         // Third call with different event ID
         handler.handle("event-2").unwrap();
         assert_eq!(handler.processed_count().unwrap(), 2);
@@ -343,11 +358,11 @@ mod tests {
     #[test]
     fn test_idempotent_handler_is_processed() {
         let handler = IdempotentEventHandler::new();
-        
+
         assert!(!handler.is_processed("event-1").unwrap());
-        
+
         handler.handle("event-1").unwrap();
-        
+
         assert!(handler.is_processed("event-1").unwrap());
         assert!(!handler.is_processed("event-2").unwrap());
     }
@@ -380,9 +395,9 @@ mod tests {
     fn test_handlers_are_cloneable() {
         let handler1 = WorkspaceCreatedHandler::new();
         let handler2 = handler1.clone();
-        
+
         handler1.handle("workspace-1", "Workspace 1").unwrap();
-        
+
         // Both clones share the same counter
         assert_eq!(handler1.get_invocation_count(), 1);
         assert_eq!(handler2.get_invocation_count(), 1);
@@ -391,22 +406,24 @@ mod tests {
     #[test]
     fn test_handlers_are_thread_safe() {
         use std::thread;
-        
+
         let handler = Arc::new(WorkspaceCreatedHandler::new());
         let mut handles = vec![];
-        
+
         for i in 0..5 {
             let handler_clone = handler.clone();
             let handle = thread::spawn(move || {
-                handler_clone.handle(&format!("workspace-{}", i), &format!("Workspace {}", i)).unwrap();
+                handler_clone
+                    .handle(&format!("workspace-{}", i), &format!("Workspace {}", i))
+                    .unwrap();
             });
             handles.push(handle);
         }
-        
+
         for handle in handles {
             handle.join().unwrap();
         }
-        
+
         assert_eq!(handler.get_invocation_count(), 5);
     }
 }

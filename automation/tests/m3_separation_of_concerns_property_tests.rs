@@ -61,7 +61,10 @@ impl ResponsibilityDomain {
         }
 
         // Check for domain models
-        if path_str.contains("entities") || path_str.contains("value_objects") || path_str.contains("aggregates") {
+        if path_str.contains("entities")
+            || path_str.contains("value_objects")
+            || path_str.contains("aggregates")
+        {
             return ResponsibilityDomain::DomainModels;
         }
 
@@ -85,12 +88,17 @@ impl ResponsibilityDomain {
         }
 
         // Check for CLI/User interface (must check before commands)
-        if path_str.contains("cli") || (path_str.contains("interface") && path_str.contains("commands")) {
+        if path_str.contains("cli")
+            || (path_str.contains("interface") && path_str.contains("commands"))
+        {
             return ResponsibilityDomain::UserInterface;
         }
 
         // Check for command/query handling (application layer)
-        if path_str.contains("commands") || path_str.contains("queries") || path_str.contains("handlers") {
+        if path_str.contains("commands")
+            || path_str.contains("queries")
+            || path_str.contains("handlers")
+        {
             return ResponsibilityDomain::CommandHandling;
         }
 
@@ -126,14 +134,26 @@ fn module_path_strategy() -> impl Strategy<Value = PathBuf> {
         Just(PathBuf::from("src/domain/value_objects/email.rs")),
         Just(PathBuf::from("src/domain/aggregates/user_aggregate.rs")),
         Just(PathBuf::from("src/domain/services/validation_service.rs")),
-        Just(PathBuf::from("src/infrastructure/repositories/user_repository_impl.rs")),
-        Just(PathBuf::from("src/infrastructure/adapters/external_api_adapter.rs")),
+        Just(PathBuf::from(
+            "src/infrastructure/repositories/user_repository_impl.rs"
+        )),
+        Just(PathBuf::from(
+            "src/infrastructure/adapters/external_api_adapter.rs"
+        )),
         Just(PathBuf::from("src/infrastructure/config/configuration.rs")),
-        Just(PathBuf::from("src/application/commands/create_user_command.rs")),
-        Just(PathBuf::from("src/application/handlers/create_user_handler.rs")),
-        Just(PathBuf::from("src/application/services/application_service.rs")),
+        Just(PathBuf::from(
+            "src/application/commands/create_user_command.rs"
+        )),
+        Just(PathBuf::from(
+            "src/application/handlers/create_user_handler.rs"
+        )),
+        Just(PathBuf::from(
+            "src/application/services/application_service.rs"
+        )),
         Just(PathBuf::from("src/interface/cli/commands/user_command.rs")),
-        Just(PathBuf::from("src/interface/error_handler/error_handler.rs")),
+        Just(PathBuf::from(
+            "src/interface/error_handler/error_handler.rs"
+        )),
     ]
 }
 
@@ -206,7 +226,7 @@ proptest! {
     #[test]
     fn prop_no_module_mixes_responsibilities(path in module_path_strategy()) {
         let responsibility = ResponsibilityDomain::from_path(&path);
-        
+
         // The responsibility should be well-defined (not Unknown)
         prop_assert!(
             responsibility.is_well_defined(),
@@ -219,37 +239,55 @@ proptest! {
 #[test]
 fn test_domain_models_responsibility() {
     let path = PathBuf::from("src/domain/entities/user.rs");
-    assert_eq!(ResponsibilityDomain::from_path(&path), ResponsibilityDomain::DomainModels);
+    assert_eq!(
+        ResponsibilityDomain::from_path(&path),
+        ResponsibilityDomain::DomainModels
+    );
 }
 
 #[test]
 fn test_data_access_responsibility() {
     let path = PathBuf::from("src/infrastructure/repositories/user_repository_impl.rs");
-    assert_eq!(ResponsibilityDomain::from_path(&path), ResponsibilityDomain::DataAccess);
+    assert_eq!(
+        ResponsibilityDomain::from_path(&path),
+        ResponsibilityDomain::DataAccess
+    );
 }
 
 #[test]
 fn test_external_services_responsibility() {
     let path = PathBuf::from("src/infrastructure/adapters/external_api_adapter.rs");
-    assert_eq!(ResponsibilityDomain::from_path(&path), ResponsibilityDomain::ExternalServices);
+    assert_eq!(
+        ResponsibilityDomain::from_path(&path),
+        ResponsibilityDomain::ExternalServices
+    );
 }
 
 #[test]
 fn test_command_handling_responsibility() {
     let path = PathBuf::from("src/application/commands/create_user_command.rs");
-    assert_eq!(ResponsibilityDomain::from_path(&path), ResponsibilityDomain::CommandHandling);
+    assert_eq!(
+        ResponsibilityDomain::from_path(&path),
+        ResponsibilityDomain::CommandHandling
+    );
 }
 
 #[test]
 fn test_user_interface_responsibility() {
     let path = PathBuf::from("src/interface/cli/commands/user_command.rs");
-    assert_eq!(ResponsibilityDomain::from_path(&path), ResponsibilityDomain::UserInterface);
+    assert_eq!(
+        ResponsibilityDomain::from_path(&path),
+        ResponsibilityDomain::UserInterface
+    );
 }
 
 #[test]
 fn test_error_handling_responsibility() {
     let path = PathBuf::from("src/interface/error_handler/error_handler.rs");
-    assert_eq!(ResponsibilityDomain::from_path(&path), ResponsibilityDomain::ErrorHandling);
+    assert_eq!(
+        ResponsibilityDomain::from_path(&path),
+        ResponsibilityDomain::ErrorHandling
+    );
 }
 
 #[test]

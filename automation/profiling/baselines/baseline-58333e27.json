@@ -1,0 +1,86 @@
+{
+  "id": "baseline-58333e27",
+  "timestamp": "2025-11-27T09:38:21.387919800Z",
+  "system_config": {
+    "cpu_model": "Cqrnvsjplcte Mthusblkedtxunhwldnhv",
+    "cpu_cores": 11,
+    "memory_gb": 53,
+    "os": "macOS",
+    "rust_version": "1.52.4"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 6854,
+    "iterations": 23,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "t",
+      "cpu_time_ms": 838.7080423082463,
+      "call_count": 5958,
+      "memory_bytes": 473462,
+      "percentage_of_total": 15.80815527835649
+    },
+    {
+      "function_name": "__gvo46_t_b_k4558_w_1",
+      "cpu_time_ms": 919.4409096120879,
+      "call_count": 4942,
+      "memory_bytes": 358984,
+      "percentage_of_total": 17.329826274730493
+    },
+    {
+      "function_name": "vuz6_0ynf___3",
+      "cpu_time_ms": 98.14294533652557,
+      "call_count": 5494,
+      "memory_bytes": 560501,
+      "percentage_of_total": 1.8498200101732767
+    },
+    {
+      "function_name": "i7_",
+      "cpu_time_ms": 115.25647855712496,
+      "call_count": 3433,
+      "memory_bytes": 355583,
+      "percentage_of_total": 2.172379681555466
+    },
+    {
+      "function_name": "_jb_n454i4k",
+      "cpu_time_ms": 588.7475985978571,
+      "call_count": 232,
+      "memory_bytes": 664255,
+      "percentage_of_total": 11.0968453727714
+    },
+    {
+      "function_name": "___",
+      "cpu_time_ms": 125.84613230548821,
+      "call_count": 6493,
+      "memory_bytes": 553224,
+      "percentage_of_total": 2.3719758250924223
+    },
+    {
+      "function_name": "_wvoudq_6st__7q",
+      "cpu_time_ms": 882.1063389649597,
+      "call_count": 2380,
+      "memory_bytes": 187431,
+      "percentage_of_total": 16.626136003183454
+    },
+    {
+      "function_name": "__j_0_5_ard_0",
+      "cpu_time_ms": 927.0931555857916,
+      "call_count": 6987,
+      "memory_bytes": 577815,
+      "percentage_of_total": 17.474057504763252
+    },
+    {
+      "function_name": "fl_d657_p7_my",
+      "cpu_time_ms": 810.1986565288006,
+      "call_count": 2420,
+      "memory_bytes": 915648,
+      "percentage_of_total": 15.270804049373748
+    }
+  ],
+  "total_execution_time": {
+    "secs": 17,
+    "nanos": 0
+  }
+}

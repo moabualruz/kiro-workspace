@@ -76,12 +76,19 @@ impl ModuleInterface {
             return 1.0;
         }
 
-        let documented = self.public_items.iter().filter(|item| item.is_documented).count();
+        let documented = self
+            .public_items
+            .iter()
+            .filter(|item| item.is_documented)
+            .count();
         documented as f32 / self.public_items.len() as f32
     }
 
     fn undocumented_items(&self) -> Vec<&PublicItem> {
-        self.public_items.iter().filter(|item| !item.is_documented).collect()
+        self.public_items
+            .iter()
+            .filter(|item| !item.is_documented)
+            .collect()
     }
 }
 
@@ -146,11 +153,7 @@ impl ApiContract {
                 issues.push("missing re-exports".to_string());
             }
 
-            format!(
-                "Module '{}' has issues: {}",
-                self.module,
-                issues.join(", ")
-            )
+            format!("Module '{}' has issues: {}", self.module, issues.join(", "))
         }
     }
 }
@@ -530,18 +533,66 @@ mod tests {
         // This test verifies that module interfaces are stable and well-defined.
 
         let contracts = vec![
-            ApiContract::new("domain/entities".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("domain/value_objects".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("domain/events".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("domain/repositories".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("infrastructure/repositories".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("application/commands".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("application/handlers".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("application/command_bus".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("application/event_bus".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("interface/cli".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("interface/error_handler".to_string(), Stability::Stable, "1.0.0".to_string()),
-            ApiContract::new("interface/event_listeners".to_string(), Stability::Stable, "1.0.0".to_string()),
+            ApiContract::new(
+                "domain/entities".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "domain/value_objects".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "domain/events".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "domain/repositories".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "infrastructure/repositories".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "application/commands".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "application/handlers".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "application/command_bus".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "application/event_bus".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "interface/cli".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "interface/error_handler".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
+            ApiContract::new(
+                "interface/event_listeners".to_string(),
+                Stability::Stable,
+                "1.0.0".to_string(),
+            ),
         ];
 
         // All modules should have stable APIs

@@ -1,0 +1,93 @@
+{
+  "id": "baseline-bcc6764f",
+  "timestamp": "2025-11-27T09:41:10.567894400Z",
+  "system_config": {
+    "cpu_model": "Vkuogodrki Yiscibqgsqfkc",
+    "cpu_cores": 15,
+    "memory_gb": 37,
+    "os": "macOS",
+    "rust_version": "1.07.8"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 5826,
+    "iterations": 43,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "e1fq428r",
+      "cpu_time_ms": 971.612469727532,
+      "call_count": 6798,
+      "memory_bytes": 812906,
+      "percentage_of_total": 16.512795571975385
+    },
+    {
+      "function_name": "i69qgfb_qto_",
+      "cpu_time_ms": 241.39927577493935,
+      "call_count": 6631,
+      "memory_bytes": 794042,
+      "percentage_of_total": 4.102640730014839
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 415.91346168032004,
+      "call_count": 7396,
+      "memory_bytes": 308613,
+      "percentage_of_total": 7.068552722759616
+    },
+    {
+      "function_name": "vjd_vb_",
+      "cpu_time_ms": 107.64293119081225,
+      "call_count": 8596,
+      "memory_bytes": 157786,
+      "percentage_of_total": 1.8294183873747043
+    },
+    {
+      "function_name": "k7_ko",
+      "cpu_time_ms": 90.9985774164989,
+      "call_count": 9486,
+      "memory_bytes": 3445,
+      "percentage_of_total": 1.546543455376407
+    },
+    {
+      "function_name": "mi8_v___s",
+      "cpu_time_ms": 685.7164507887672,
+      "call_count": 9010,
+      "memory_bytes": 433522,
+      "percentage_of_total": 11.653921625142123
+    },
+    {
+      "function_name": "s_sx_c0__o___a85",
+      "cpu_time_ms": 983.4315289027267,
+      "call_count": 8842,
+      "memory_bytes": 153815,
+      "percentage_of_total": 16.71366342216652
+    },
+    {
+      "function_name": "b81_v763",
+      "cpu_time_ms": 807.6765367555809,
+      "call_count": 2943,
+      "memory_bytes": 82088,
+      "percentage_of_total": 13.726663618743022
+    },
+    {
+      "function_name": "y17_",
+      "cpu_time_ms": 956.8719674972857,
+      "call_count": 6197,
+      "memory_bytes": 331941,
+      "percentage_of_total": 16.26227707047389
+    },
+    {
+      "function_name": "ixp_opqbf_ed_0z",
+      "cpu_time_ms": 622.7342463218529,
+      "call_count": 501,
+      "memory_bytes": 560902,
+      "percentage_of_total": 10.58352339597349
+    }
+  ],
+  "total_execution_time": {
+    "secs": 7,
+    "nanos": 0
+  }
+}

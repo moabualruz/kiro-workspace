@@ -2,8 +2,8 @@
 //!
 //! Defines the contract for template data access operations.
 
-use crate::domain::entities::Template;
 use super::error::RepositoryError;
+use crate::domain::entities::Template;
 
 /// Repository trait for Template entities
 ///

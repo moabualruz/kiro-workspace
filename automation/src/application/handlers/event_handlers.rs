@@ -30,7 +30,10 @@ impl LoggingEventHandler {
     }
 
     /// Handles any event by logging it.
-    pub fn handle<E: std::fmt::Debug>(&self, event: E) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle<E: std::fmt::Debug>(
+        &self,
+        event: E,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would use structured logging
         println!("Event occurred: {:?}", event);
         Ok(())
@@ -53,7 +56,10 @@ impl ProjectEventHandler {
     }
 
     /// Handles project created events.
-    pub fn handle_project_created(&self, project_id: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_project_created(
+        &self,
+        project_id: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would perform side effects like:
         // - Send notification to project owner
         // - Create default project structure
@@ -63,7 +69,10 @@ impl ProjectEventHandler {
     }
 
     /// Handles project archived events.
-    pub fn handle_project_archived(&self, project_id: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_project_archived(
+        &self,
+        project_id: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would perform side effects like:
         // - Archive project data
         // - Send notification to project owner
@@ -89,7 +98,11 @@ impl EntityEventHandler {
     }
 
     /// Handles entity created events.
-    pub fn handle_entity_created(&self, entity_id: &str, entity_name: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_entity_created(
+        &self,
+        entity_id: &str,
+        entity_name: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would perform side effects like:
         // - Generate entity code
         // - Create entity documentation
@@ -99,7 +112,10 @@ impl EntityEventHandler {
     }
 
     /// Handles entity deleted events.
-    pub fn handle_entity_deleted(&self, entity_id: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_entity_deleted(
+        &self,
+        entity_id: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would perform side effects like:
         // - Remove entity code
         // - Update project metadata
@@ -125,7 +141,10 @@ impl GenerationEventHandler {
     }
 
     /// Handles code generated events.
-    pub fn handle_code_generated(&self, output_path: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_code_generated(
+        &self,
+        output_path: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would perform side effects like:
         // - Format generated code
         // - Run linters
@@ -135,7 +154,10 @@ impl GenerationEventHandler {
     }
 
     /// Handles project scaffolded events.
-    pub fn handle_project_scaffolded(&self, project_path: &str) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    pub fn handle_project_scaffolded(
+        &self,
+        project_path: &str,
+    ) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
         // In real implementation, would perform side effects like:
         // - Initialize git repository
         // - Install dependencies

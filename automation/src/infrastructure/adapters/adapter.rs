@@ -24,7 +24,9 @@ impl std::fmt::Display for AdapterError {
         match self {
             AdapterError::ConnectionFailed(msg) => write!(f, "Connection failed: {}", msg),
             AdapterError::RequestFailed(msg) => write!(f, "Request failed: {}", msg),
-            AdapterError::ResponseParsingFailed(msg) => write!(f, "Response parsing failed: {}", msg),
+            AdapterError::ResponseParsingFailed(msg) => {
+                write!(f, "Response parsing failed: {}", msg)
+            }
             AdapterError::Timeout(msg) => write!(f, "Timeout: {}", msg),
             AdapterError::RateLimited(msg) => write!(f, "Rate limited: {}", msg),
             AdapterError::Other(msg) => write!(f, "Error: {}", msg),
@@ -106,7 +108,9 @@ impl ExternalServiceAdapter for InMemoryAdapter {
 
     fn call(&self, _endpoint: &str, payload: &str) -> AdapterResult<String> {
         if !self.available {
-            return Err(AdapterError::ConnectionFailed("Adapter not available".to_string()));
+            return Err(AdapterError::ConnectionFailed(
+                "Adapter not available".to_string(),
+            ));
         }
         Ok(format!("Response to: {}", payload))
     }

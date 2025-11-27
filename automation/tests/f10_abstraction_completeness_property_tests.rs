@@ -17,14 +17,12 @@
 
 use proptest::prelude::*;
 use std::sync::Arc;
-use workspace_tools::core::abstractions::{
-    CodeGenerator, StandardsValidator, StorageProvider,
-};
 use workspace_tools::core::abstractions::code_generator::{
     CodeGeneratorResult, GenerationConfig, GenerationOutput,
 };
 use workspace_tools::core::abstractions::standards_validator::StandardsValidatorResult;
 use workspace_tools::core::abstractions::storage_provider::StorageProviderResult;
+use workspace_tools::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 
 /// Represents a trait method signature
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -63,14 +61,7 @@ impl TraitAbstraction {
 fn arb_trait_abstraction() -> impl Strategy<Value = TraitAbstraction> {
     (
         "[a-zA-Z][a-zA-Z0-9]*",
-        prop::collection::vec(
-            (
-                "[a-z][a-z0-9_]*",
-                any::<bool>(),
-                any::<bool>(),
-            ),
-            1..5,
-        ),
+        prop::collection::vec(("[a-z][a-z0-9_]*", any::<bool>(), any::<bool>()), 1..5),
     )
         .prop_map(|(name, methods)| {
             let methods = methods
@@ -141,7 +132,7 @@ proptest! {
         let original_len = names.len();
         names.sort();
         names.dedup();
-        
+
         // If we have duplicates, the deduped length will be less than original
         prop_assert_eq!(
             names.len(),
@@ -156,14 +147,14 @@ proptest! {
 fn test_code_generator_trait_completeness() {
     // This test verifies that the CodeGenerator trait has all required methods
     // by checking that we can call all expected methods on a trait object.
-    
+
     // The trait should have these methods:
     // - generate (async)
     // - validate_config (async)
     // - validate_context (async)
     // - get_last_statistics (sync)
     // - reset (async)
-    
+
     // We verify this by creating a mock implementation and calling all methods
     struct MockCodeGenerator;
 
@@ -177,29 +168,28 @@ fn test_code_generator_trait_completeness() {
             Ok(GenerationOutput {
                 files: vec![],
                 metadata_updates: Default::default(),
-                validation_results: workspace_tools::core::abstractions::code_generator::ValidationResults {
-                    passed: true,
-                    errors: vec![],
-                    warnings: vec![],
-                    total_files: 0,
-                    files_with_errors: 0,
-                    files_with_warnings: 0,
-                },
-                statistics: workspace_tools::core::abstractions::code_generator::GenerationStatistics {
-                    total_files: 0,
-                    total_lines: 0,
-                    templates_applied: 0,
-                    boilerplates_applied: 0,
-                    duration_ms: 0,
-                    conflicts_resolved: 0,
-                },
+                validation_results:
+                    workspace_tools::core::abstractions::code_generator::ValidationResults {
+                        passed: true,
+                        errors: vec![],
+                        warnings: vec![],
+                        total_files: 0,
+                        files_with_errors: 0,
+                        files_with_warnings: 0,
+                    },
+                statistics:
+                    workspace_tools::core::abstractions::code_generator::GenerationStatistics {
+                        total_files: 0,
+                        total_lines: 0,
+                        templates_applied: 0,
+                        boilerplates_applied: 0,
+                        duration_ms: 0,
+                        conflicts_resolved: 0,
+                    },
             })
         }
 
-        async fn validate_config(
-            &self,
-            _config: &GenerationConfig,
-        ) -> CodeGeneratorResult<()> {
+        async fn validate_config(&self, _config: &GenerationConfig) -> CodeGeneratorResult<()> {
             Ok(())
         }
 
@@ -210,7 +200,10 @@ fn test_code_generator_trait_completeness() {
             Ok(())
         }
 
-        fn get_last_statistics(&self) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics> {
+        fn get_last_statistics(
+            &self,
+        ) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics>
+        {
             None
         }
 
@@ -221,7 +214,7 @@ fn test_code_generator_trait_completeness() {
 
     // Create a trait object and verify all methods are callable
     let generator: Arc<dyn CodeGenerator> = Arc::new(MockCodeGenerator);
-    
+
     // If this compiles, all required methods are present
     let _gen = generator.clone();
     assert!(true, "CodeGenerator trait has all required methods");
@@ -231,7 +224,7 @@ fn test_code_generator_trait_completeness() {
 #[test]
 fn test_standards_validator_trait_completeness() {
     // This test verifies that the StandardsValidator trait has all required methods
-    
+
     struct MockValidator;
 
     #[async_trait::async_trait]
@@ -241,13 +234,17 @@ fn test_standards_validator_trait_completeness() {
             _code: &str,
             _language: &str,
             _file_path: &str,
-        ) -> StandardsValidatorResult<workspace_tools::core::abstractions::standards_validator::ValidationResult> {
-            Ok(workspace_tools::core::abstractions::standards_validator::ValidationResult {
-                passed: true,
-                violations: vec![],
-                total_violations: 0,
-                violations_by_severity: Default::default(),
-            })
+        ) -> StandardsValidatorResult<
+            workspace_tools::core::abstractions::standards_validator::ValidationResult,
+        > {
+            Ok(
+                workspace_tools::core::abstractions::standards_validator::ValidationResult {
+                    passed: true,
+                    violations: vec![],
+                    total_violations: 0,
+                    violations_by_severity: Default::default(),
+                },
+            )
         }
 
         async fn validate_against_standard(
@@ -255,7 +252,9 @@ fn test_standards_validator_trait_completeness() {
             _code: &str,
             _standard: &workspace_tools::core::abstractions::standards_validator::StandardDefinition,
             _file_path: &str,
-        ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+        ) -> StandardsValidatorResult<
+            Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
@@ -266,18 +265,20 @@ fn test_standards_validator_trait_completeness() {
             _standard_name: &str,
             _rule: &workspace_tools::core::abstractions::standards_validator::StandardRuleDefinition,
             _file_path: &str,
-        ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+        ) -> StandardsValidatorResult<
+            Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
-        async fn load_standards(
-            &self,
-            _config_path: &str,
-        ) -> StandardsValidatorResult<()> {
+        async fn load_standards(&self, _config_path: &str) -> StandardsValidatorResult<()> {
             Ok(())
         }
 
-        fn get_standards(&self) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition> {
+        fn get_standards(
+            &self,
+        ) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition>
+        {
             vec![]
         }
 
@@ -295,15 +296,12 @@ fn test_standards_validator_trait_completeness() {
 #[test]
 fn test_storage_provider_trait_completeness() {
     // This test verifies that the StorageProvider trait has all required methods
-    
+
     struct MockStorage;
 
     #[async_trait::async_trait]
     impl StorageProvider for MockStorage {
-        async fn read(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<Vec<u8>> {
+        async fn read(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<u8>> {
             Ok(vec![])
         }
 
@@ -315,38 +313,23 @@ fn test_storage_provider_trait_completeness() {
             Ok(())
         }
 
-        async fn exists(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<bool> {
+        async fn exists(&self, _path: &std::path::Path) -> StorageProviderResult<bool> {
             Ok(false)
         }
 
-        async fn delete(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn delete(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
-        async fn list_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<Vec<String>> {
+        async fn list_dir(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<String>> {
             Ok(vec![])
         }
 
-        async fn create_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn create_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
-        async fn delete_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn delete_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
@@ -361,13 +344,17 @@ fn test_storage_provider_trait_completeness() {
         async fn metadata(
             &self,
             _path: &std::path::Path,
-        ) -> StorageProviderResult<workspace_tools::core::abstractions::storage_provider::FileMetadata> {
-            Ok(workspace_tools::core::abstractions::storage_provider::FileMetadata {
-                size: 0,
-                is_dir: false,
-                modified: 0,
-                permissions: 0,
-            })
+        ) -> StorageProviderResult<
+            workspace_tools::core::abstractions::storage_provider::FileMetadata,
+        > {
+            Ok(
+                workspace_tools::core::abstractions::storage_provider::FileMetadata {
+                    size: 0,
+                    is_dir: false,
+                    modified: 0,
+                    permissions: 0,
+                },
+            )
         }
 
         async fn atomic_write(

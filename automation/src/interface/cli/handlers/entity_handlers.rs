@@ -93,5 +93,5 @@ impl CommandHandler for DeleteEntityHandler {
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{CreateEntityHandler, ListEntitiesHandler, DeleteEntityHandler};
+    pub use super::{CreateEntityHandler, DeleteEntityHandler, ListEntitiesHandler};
 }

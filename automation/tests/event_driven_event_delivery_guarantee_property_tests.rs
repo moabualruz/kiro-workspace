@@ -8,8 +8,8 @@
 
 use proptest::prelude::*;
 use std::sync::{Arc, Mutex};
-use workspace_tools::application::EventBus;
 use workspace_tools::application::event_bus::{EventHandler, HandlerMetadata};
+use workspace_tools::application::EventBus;
 
 /// Test event type for property testing
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -45,7 +45,10 @@ impl TrackingEventHandler {
 impl EventHandler for TrackingEventHandler {
     fn handle(&self, event: &dyn std::any::Any) -> Result<(), String> {
         if let Some(test_event) = event.downcast_ref::<TestEvent>() {
-            self.received_events.lock().unwrap().push(test_event.clone());
+            self.received_events
+                .lock()
+                .unwrap()
+                .push(test_event.clone());
             Ok(())
         } else {
             Err("Invalid event type".to_string())

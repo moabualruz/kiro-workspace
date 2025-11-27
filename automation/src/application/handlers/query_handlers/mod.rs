@@ -58,19 +58,19 @@
 //! }
 //! ```
 
-pub mod project_queries;
 pub mod entity_queries;
 pub mod generation_queries;
+pub mod project_queries;
 
-pub use project_queries::{
-    GetProjectQueryHandler, ListProjectsQueryHandler, GetProjectStatsQueryHandler,
-};
 pub use entity_queries::{
-    GetEntityQueryHandler, ListEntitiesQueryHandler, GetEntityRelationshipsQueryHandler,
+    GetEntityQueryHandler, GetEntityRelationshipsQueryHandler, ListEntitiesQueryHandler,
 };
 pub use generation_queries::{
-    ListTemplatesQueryHandler, GetTemplateQueryHandler, ListBoilerplatesQueryHandler,
+    GetTemplateQueryHandler, ListBoilerplatesQueryHandler, ListTemplatesQueryHandler,
     ValidateGenerationContextQueryHandler,
+};
+pub use project_queries::{
+    GetProjectQueryHandler, GetProjectStatsQueryHandler, ListProjectsQueryHandler,
 };
 
 use async_trait::async_trait;

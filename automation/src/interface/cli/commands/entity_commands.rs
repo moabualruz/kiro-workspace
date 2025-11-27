@@ -67,5 +67,5 @@ impl CliCommand for DeleteEntityCommand {
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{CreateEntityCommand, ListEntitiesCommand, DeleteEntityCommand};
+    pub use super::{CreateEntityCommand, DeleteEntityCommand, ListEntitiesCommand};
 }

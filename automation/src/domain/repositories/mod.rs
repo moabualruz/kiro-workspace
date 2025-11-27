@@ -22,11 +22,11 @@
 //! ```
 
 pub mod error;
-pub mod workspace_repository;
 pub mod project_repository;
 pub mod template_repository;
+pub mod workspace_repository;
 
 pub use error::RepositoryError;
-pub use workspace_repository::WorkspaceRepository;
 pub use project_repository::ProjectRepository;
 pub use template_repository::TemplateRepository;
+pub use workspace_repository::WorkspaceRepository;

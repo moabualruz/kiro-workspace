@@ -9,17 +9,17 @@
 #[cfg(test)]
 mod tests {
     use crate::application::commands::{
-        CreateProjectCommand, ListProjectsCommand, GetProjectCommand, ArchiveProjectCommand,
-        CreateEntityCommand, ListEntitiesCommand, GetEntityCommand, DeleteEntityCommand,
-    };
-    use crate::application::handlers::command_handlers::{
-        CreateProjectHandler, ListProjectsHandler, GetProjectHandler, ArchiveProjectHandler,
-        CreateEntityHandler, ListEntitiesHandler, GetEntityHandler, DeleteEntityHandler,
-        CommandHandler,
+        ArchiveProjectCommand, CreateEntityCommand, CreateProjectCommand, DeleteEntityCommand,
+        GetEntityCommand, GetProjectCommand, ListEntitiesCommand, ListProjectsCommand,
     };
     use crate::application::event_bus::EventBus;
-    use std::sync::Arc;
+    use crate::application::handlers::command_handlers::{
+        ArchiveProjectHandler, CommandHandler, CreateEntityHandler, CreateProjectHandler,
+        DeleteEntityHandler, GetEntityHandler, GetProjectHandler, ListEntitiesHandler,
+        ListProjectsHandler,
+    };
     use std::collections::HashMap;
+    use std::sync::Arc;
 
     // Property 4: Dependency Injection Completeness
     // For any handler in the application layer, all external dependencies
@@ -188,10 +188,7 @@ mod tests {
         let event_bus = Arc::new(EventBus::new());
         let handler = DeleteEntityHandler::new(event_bus);
 
-        let command = DeleteEntityCommand::new(
-            "project-123".to_string(),
-            "entity-456".to_string(),
-        );
+        let command = DeleteEntityCommand::new("project-123".to_string(), "entity-456".to_string());
 
         let result = handler.handle(command).await;
         assert!(result.is_ok());

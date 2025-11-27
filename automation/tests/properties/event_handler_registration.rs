@@ -82,12 +82,12 @@ proptest! {
     ) {
         let bus = EventBus::new();
         let initial_count = bus.total_subscriber_count();
-        
+
         let handler = Arc::new(TrackingHandler::new(handler_id));
         let metadata = HandlerMetadata::new(handler_name, "TestEvent".to_string(), priority);
-        
+
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
-        
+
         let final_count = bus.total_subscriber_count();
         prop_assert_eq!(final_count, initial_count + 1, "Subscriber count should increase by 1");
     }
@@ -96,7 +96,7 @@ proptest! {
     #[test]
     fn prop_multiple_handlers_same_event_type(count in 1usize..5) {
         let bus = EventBus::new();
-        
+
         for i in 0..count {
             let handler = Arc::new(TrackingHandler::new(i as u32));
             let metadata = HandlerMetadata::new(
@@ -106,7 +106,7 @@ proptest! {
             );
             bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
         }
-        
+
         prop_assert_eq!(
             bus.subscriber_count::<TestEvent>(),
             count,
@@ -127,9 +127,9 @@ proptest! {
             "TestEvent".to_string(),
             priority,
         );
-        
+
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
-        
+
         let subscribers = bus.subscribers::<TestEvent>();
         prop_assert_eq!(subscribers.len(), 1, "Should have one subscriber");
         prop_assert_eq!(&subscribers[0].name, &handler_name, "Handler name should be preserved");
@@ -142,13 +142,13 @@ proptest! {
         let bus = EventBus::new();
         let handler = Arc::new(TrackingHandler::new(handler_id));
         let metadata = HandlerMetadata::new("Handler".to_string(), "TestEvent".to_string(), 0);
-        
+
         bus.subscribe::<TestEvent>(handler.clone() as Arc<dyn EventHandler>, metadata.clone());
         let count_after_first = bus.subscriber_count::<TestEvent>();
-        
+
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
         let count_after_second = bus.subscriber_count::<TestEvent>();
-        
+
         prop_assert_eq!(count_after_first, 1, "First registration should add one handler");
         prop_assert_eq!(count_after_second, 2, "Second registration should add another handler");
     }
@@ -158,19 +158,19 @@ proptest! {
     fn prop_subscriber_names_retrievable(count in 1usize..5) {
         let bus = EventBus::new();
         let mut expected_names = Vec::new();
-        
+
         for i in 0..count {
             let name = format!("Handler{}", i);
             expected_names.push(name.clone());
-            
+
             let handler = Arc::new(TrackingHandler::new(i as u32));
             let metadata = HandlerMetadata::new(name, "TestEvent".to_string(), 0);
             bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
         }
-        
+
         let subscriber_names = bus.subscriber_names::<TestEvent>();
         prop_assert_eq!(subscriber_names.len(), count, "Should have all handler names");
-        
+
         for name in expected_names {
             prop_assert!(
                 subscriber_names.contains(&name),
@@ -192,13 +192,13 @@ proptest! {
             "TestEvent".to_string(),
             priority,
         );
-        
+
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
-        
+
         // Query metadata multiple times
         let subscribers1 = bus.subscribers::<TestEvent>();
         let subscribers2 = bus.subscribers::<TestEvent>();
-        
+
         prop_assert_eq!(subscribers1.len(), subscribers2.len(), "Subscriber count should be consistent");
         prop_assert_eq!(&subscribers1[0].name, &subscribers2[0].name, "Handler name should be consistent");
         prop_assert_eq!(subscribers1[0].priority, subscribers2[0].priority, "Priority should be consistent");
@@ -227,11 +227,7 @@ fn test_multiple_handlers_same_event_type() {
 
     for i in 0..3 {
         let handler = Arc::new(TrackingHandler::new(i));
-        let metadata = HandlerMetadata::new(
-            format!("Handler{}", i),
-            "TestEvent".to_string(),
-            0,
-        );
+        let metadata = HandlerMetadata::new(format!("Handler{}", i), "TestEvent".to_string(), 0);
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
     }
 
@@ -243,11 +239,7 @@ fn test_multiple_handlers_same_event_type() {
 fn test_handler_metadata_preserved() {
     let bus = EventBus::new();
     let handler = Arc::new(TrackingHandler::new(1));
-    let metadata = HandlerMetadata::new(
-        "TestHandler".to_string(),
-        "TestEvent".to_string(),
-        5,
-    );
+    let metadata = HandlerMetadata::new("TestHandler".to_string(), "TestEvent".to_string(), 5);
 
     bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
 
@@ -281,11 +273,7 @@ fn test_subscriber_names_retrievable() {
 
     for i in 0..3 {
         let handler = Arc::new(TrackingHandler::new(i));
-        let metadata = HandlerMetadata::new(
-            format!("Handler{}", i),
-            "TestEvent".to_string(),
-            0,
-        );
+        let metadata = HandlerMetadata::new(format!("Handler{}", i), "TestEvent".to_string(), 0);
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
     }
 
@@ -301,11 +289,7 @@ fn test_subscriber_names_retrievable() {
 fn test_handler_metadata_consistent() {
     let bus = EventBus::new();
     let handler = Arc::new(TrackingHandler::new(1));
-    let metadata = HandlerMetadata::new(
-        "TestHandler".to_string(),
-        "TestEvent".to_string(),
-        5,
-    );
+    let metadata = HandlerMetadata::new("TestHandler".to_string(), "TestEvent".to_string(), 5);
 
     bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
 
@@ -337,11 +321,8 @@ fn test_multiple_handlers_different_priorities() {
 
     for i in 0..3 {
         let handler = Arc::new(TrackingHandler::new(i));
-        let metadata = HandlerMetadata::new(
-            format!("Handler{}", i),
-            "TestEvent".to_string(),
-            i as u32,
-        );
+        let metadata =
+            HandlerMetadata::new(format!("Handler{}", i), "TestEvent".to_string(), i as u32);
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
     }
 
@@ -359,11 +340,7 @@ fn test_multiple_handlers_different_priorities() {
 fn test_handler_metadata_event_type() {
     let bus = EventBus::new();
     let handler = Arc::new(TrackingHandler::new(1));
-    let metadata = HandlerMetadata::new(
-        "TestHandler".to_string(),
-        "TestEvent".to_string(),
-        0,
-    );
+    let metadata = HandlerMetadata::new("TestHandler".to_string(), "TestEvent".to_string(), 0);
 
     bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
 

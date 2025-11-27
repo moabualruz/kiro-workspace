@@ -49,5 +49,5 @@ impl CliCommand for GenerateBoilerplateCommand {
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{GenerateCommand, GenerateBoilerplateCommand};
+    pub use super::{GenerateBoilerplateCommand, GenerateCommand};
 }

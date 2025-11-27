@@ -2,8 +2,8 @@
 //!
 //! Defines the contract for workspace data access operations.
 
-use crate::domain::entities::Workspace;
 use super::error::RepositoryError;
+use crate::domain::entities::Workspace;
 
 /// Repository trait for Workspace entities
 ///

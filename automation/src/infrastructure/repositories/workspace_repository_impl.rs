@@ -3,10 +3,10 @@
 //! This is a reference implementation demonstrating the repository pattern.
 //! In production, this would be replaced with a database-backed implementation.
 
+use crate::domain::entities::{entity::AggregateRoot, Workspace};
+use crate::domain::repositories::{RepositoryError, WorkspaceRepository};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use crate::domain::entities::{Workspace, entity::AggregateRoot};
-use crate::domain::repositories::{WorkspaceRepository, RepositoryError};
 
 /// In-memory implementation of WorkspaceRepository
 ///
@@ -45,42 +45,54 @@ impl Default for WorkspaceRepositoryImpl {
 
 impl WorkspaceRepository for WorkspaceRepositoryImpl {
     fn find_by_id(&self, id: &str) -> Result<Workspace, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        store.get(id)
+
+        store
+            .get(id)
             .cloned()
             .ok_or_else(|| RepositoryError::NotFound(format!("Workspace not found: {}", id)))
     }
 
     fn save(&self, workspace: &Workspace) -> Result<(), RepositoryError> {
-        let mut store = self.store.write()
+        let mut store = self
+            .store
+            .write()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         store.insert(workspace.id().to_string(), workspace.clone());
         Ok(())
     }
 
     fn delete(&self, id: &str) -> Result<(), RepositoryError> {
-        let mut store = self.store.write()
+        let mut store = self
+            .store
+            .write()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        store.remove(id)
+
+        store
+            .remove(id)
             .ok_or_else(|| RepositoryError::NotFound(format!("Workspace not found: {}", id)))?;
         Ok(())
     }
 
     fn list(&self) -> Result<Vec<Workspace>, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         Ok(store.values().cloned().collect())
     }
 
     fn exists(&self, id: &str) -> Result<bool, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         Ok(store.contains_key(id))
     }
 }
@@ -93,10 +105,10 @@ mod tests {
     fn test_save_and_find() -> Result<(), Box<dyn std::error::Error>> {
         let repo = WorkspaceRepositoryImpl::new();
         let workspace = Workspace::new("ws-1".to_string(), "Test Workspace".to_string())?;
-        
+
         repo.save(&workspace)?;
         let found = repo.find_by_id("ws-1")?;
-        
+
         assert_eq!(found.id(), workspace.id());
         Ok(())
     }
@@ -105,7 +117,7 @@ mod tests {
     fn test_find_not_found() {
         let repo = WorkspaceRepositoryImpl::new();
         let result = repo.find_by_id("nonexistent");
-        
+
         assert!(result.is_err());
     }
 
@@ -113,10 +125,10 @@ mod tests {
     fn test_delete() -> Result<(), Box<dyn std::error::Error>> {
         let repo = WorkspaceRepositoryImpl::new();
         let workspace = Workspace::new("ws-1".to_string(), "Test Workspace".to_string())?;
-        
+
         repo.save(&workspace)?;
         repo.delete("ws-1")?;
-        
+
         let result = repo.find_by_id("ws-1");
         assert!(result.is_err());
         Ok(())
@@ -127,10 +139,10 @@ mod tests {
         let repo = WorkspaceRepositoryImpl::new();
         let ws1 = Workspace::new("ws-1".to_string(), "Workspace 1".to_string())?;
         let ws2 = Workspace::new("ws-2".to_string(), "Workspace 2".to_string())?;
-        
+
         repo.save(&ws1)?;
         repo.save(&ws2)?;
-        
+
         let list = repo.list()?;
         assert_eq!(list.len(), 2);
         Ok(())
@@ -140,9 +152,9 @@ mod tests {
     fn test_exists() -> Result<(), Box<dyn std::error::Error>> {
         let repo = WorkspaceRepositoryImpl::new();
         let workspace = Workspace::new("ws-1".to_string(), "Test Workspace".to_string())?;
-        
+
         repo.save(&workspace)?;
-        
+
         assert!(repo.exists("ws-1")?);
         assert!(!repo.exists("nonexistent")?);
         Ok(())

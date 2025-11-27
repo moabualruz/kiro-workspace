@@ -27,7 +27,10 @@ enum DocumentationStatus {
 impl DocumentationStatus {
     /// Check if documentation is adequate
     fn is_adequate(&self) -> bool {
-        matches!(self, DocumentationStatus::Comprehensive | DocumentationStatus::Basic)
+        matches!(
+            self,
+            DocumentationStatus::Comprehensive | DocumentationStatus::Basic
+        )
     }
 
     /// Get a human-readable name
@@ -196,7 +199,10 @@ fn test_struct_with_doc_and_examples() {
         has_doc_comment: true,
         has_examples: true,
     };
-    assert_eq!(item.documentation_status(), DocumentationStatus::Comprehensive);
+    assert_eq!(
+        item.documentation_status(),
+        DocumentationStatus::Comprehensive
+    );
     assert!(item.documentation_status().is_adequate());
 }
 
@@ -232,7 +238,10 @@ fn test_function_with_doc_and_examples() {
         has_doc_comment: true,
         has_examples: true,
     };
-    assert_eq!(item.documentation_status(), DocumentationStatus::Comprehensive);
+    assert_eq!(
+        item.documentation_status(),
+        DocumentationStatus::Comprehensive
+    );
 }
 
 #[test]

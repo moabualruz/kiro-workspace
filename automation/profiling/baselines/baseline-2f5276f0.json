@@ -1,0 +1,149 @@
+{
+  "id": "baseline-2f5276f0",
+  "timestamp": "2025-11-27T09:40:08.845603200Z",
+  "system_config": {
+    "cpu_model": "Xmihza Vchjglpfzhfeaqjltjuaeejbjxh",
+    "cpu_cores": 9,
+    "memory_gb": 51,
+    "os": "Windows",
+    "rust_version": "1.94.7"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 1433,
+    "iterations": 85,
+    "concurrency_level": 5
+  },
+  "function_metrics": [
+    {
+      "function_name": "l77__21",
+      "cpu_time_ms": 530.9838116515355,
+      "call_count": 3347,
+      "memory_bytes": 757705,
+      "percentage_of_total": 6.961392010463456
+    },
+    {
+      "function_name": "_rv__q4__kg4l87s_0",
+      "cpu_time_ms": 445.71660109070484,
+      "call_count": 5244,
+      "memory_bytes": 341724,
+      "percentage_of_total": 5.843507688328575
+    },
+    {
+      "function_name": "_h__cl44ag1g7_",
+      "cpu_time_ms": 336.68605136393694,
+      "call_count": 7770,
+      "memory_bytes": 792602,
+      "percentage_of_total": 4.41407729683772
+    },
+    {
+      "function_name": "d53i__dpe3c_92",
+      "cpu_time_ms": 389.1273551332192,
+      "call_count": 5496,
+      "memory_bytes": 354931,
+      "percentage_of_total": 5.101601972858064
+    },
+    {
+      "function_name": "i2_bx25j52__68a",
+      "cpu_time_ms": 300.29114975531263,
+      "call_count": 6092,
+      "memory_bytes": 853930,
+      "percentage_of_total": 3.936926823093804
+    },
+    {
+      "function_name": "rh__",
+      "cpu_time_ms": 142.46170050833715,
+      "call_count": 8570,
+      "memory_bytes": 818695,
+      "percentage_of_total": 1.8677250077194663
+    },
+    {
+      "function_name": "rl3",
+      "cpu_time_ms": 222.44962272042218,
+      "call_count": 1907,
+      "memory_bytes": 649369,
+      "percentage_of_total": 2.9163959283806142
+    },
+    {
+      "function_name": "dsvzq73m93__b_q48tu",
+      "cpu_time_ms": 186.9682112893029,
+      "call_count": 5768,
+      "memory_bytes": 185414,
+      "percentage_of_total": 2.451221645028531
+    },
+    {
+      "function_name": "n",
+      "cpu_time_ms": 863.2072855463324,
+      "call_count": 4160,
+      "memory_bytes": 389294,
+      "percentage_of_total": 11.316963284220886
+    },
+    {
+      "function_name": "a_",
+      "cpu_time_ms": 925.9598729203266,
+      "call_count": 3825,
+      "memory_bytes": 73064,
+      "percentage_of_total": 12.139672660279826
+    },
+    {
+      "function_name": "___0",
+      "cpu_time_ms": 743.0453735201347,
+      "call_count": 4095,
+      "memory_bytes": 584205,
+      "percentage_of_total": 9.741596661009885
+    },
+    {
+      "function_name": "_4_8ar_",
+      "cpu_time_ms": 275.1351740586611,
+      "call_count": 5976,
+      "memory_bytes": 633023,
+      "percentage_of_total": 3.607122779378423
+    },
+    {
+      "function_name": "_lv0k006249w__47",
+      "cpu_time_ms": 382.53829545641753,
+      "call_count": 2026,
+      "memory_bytes": 979713,
+      "percentage_of_total": 5.015216990144775
+    },
+    {
+      "function_name": "_x_2a_8_3",
+      "cpu_time_ms": 616.8426485952012,
+      "call_count": 118,
+      "memory_bytes": 651127,
+      "percentage_of_total": 8.087032770900734
+    },
+    {
+      "function_name": "h_q2f65l73fdr__17695",
+      "cpu_time_ms": 108.85660879395932,
+      "call_count": 5823,
+      "memory_bytes": 644804,
+      "percentage_of_total": 1.42714996223223
+    },
+    {
+      "function_name": "y6j",
+      "cpu_time_ms": 216.5196884228802,
+      "call_count": 9916,
+      "memory_bytes": 853004,
+      "percentage_of_total": 2.838652320504725
+    },
+    {
+      "function_name": "_a_",
+      "cpu_time_ms": 421.4931492221202,
+      "call_count": 9311,
+      "memory_bytes": 79435,
+      "percentage_of_total": 5.525929373126613
+    },
+    {
+      "function_name": "m7__g_4",
+      "cpu_time_ms": 519.2696316518369,
+      "call_count": 2506,
+      "memory_bytes": 841487,
+      "percentage_of_total": 6.807814825491669
+    }
+  ],
+  "total_execution_time": {
+    "secs": 5,
+    "nanos": 0
+  }
+}

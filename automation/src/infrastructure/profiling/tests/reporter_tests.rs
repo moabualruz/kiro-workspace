@@ -6,15 +6,13 @@
 
 #[cfg(test)]
 mod tests {
+    use crate::infrastructure::profiling::{
+        models::{AnalysisResult, FunctionMetrics, ProfilingConfig, ProfilingData},
+        reporter::Reporter,
+        reporter_impl::ConcreteReporter,
+    };
     use proptest::prelude::*;
     use std::time::Duration;
-    use crate::infrastructure::profiling::{
-        reporter_impl::ConcreteReporter,
-        reporter::Reporter,
-        models::{
-            AnalysisResult, FunctionMetrics, ProfilingData, ProfilingConfig,
-        },
-    };
 
     /// Generate arbitrary FunctionMetrics for property testing
     fn arb_function_metrics() -> impl Strategy<Value = FunctionMetrics> {
@@ -46,7 +44,11 @@ mod tests {
 
             // Get top 10
             let mut top_10 = metrics.clone();
-            top_10.sort_by(|a, b| b.cpu_time_ms.partial_cmp(&a.cpu_time_ms).unwrap_or(std::cmp::Ordering::Equal));
+            top_10.sort_by(|a, b| {
+                b.cpu_time_ms
+                    .partial_cmp(&a.cpu_time_ms)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
             top_10.truncate(10);
 
             AnalysisResult {
@@ -102,7 +104,7 @@ mod tests {
                 .collect();
 
             prop_assert!(
-                functions_above_threshold.len() > 0 || analysis.function_metrics.is_empty(),
+                !functions_above_threshold.is_empty() || analysis.function_metrics.is_empty(),
                 "Should have functions above 1% threshold or be empty"
             );
 
@@ -149,7 +151,9 @@ mod tests {
             recommendations: vec![],
         };
 
-        let report = reporter.generate_summary_report(&analysis).expect("Report generation failed");
+        let report = reporter
+            .generate_summary_report(&analysis)
+            .expect("Report generation failed");
 
         // Verify report contains expected sections
         assert!(report.contains("Profiling Summary Report"));
@@ -228,7 +232,7 @@ mod tests {
         assert!(docs.setup_guide.contains("perf"));
 
         // Verify usage examples are present
-        assert!(docs.usage_examples.len() > 0);
+        assert!(!docs.usage_examples.is_empty());
         for example in &docs.usage_examples {
             assert!(!example.is_empty());
         }

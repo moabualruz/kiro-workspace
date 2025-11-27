@@ -1,12 +1,12 @@
 //! Code generation query handler implementations.
 
-use async_trait::async_trait;
-use crate::application::queries::{
-    ListTemplatesQuery, GetTemplateQuery, ListBoilerplatesQuery, ValidateGenerationContextQuery,
-};
-use crate::application::handlers::QueryHandler;
 use crate::application::errors::QueryError;
+use crate::application::handlers::QueryHandler;
+use crate::application::queries::{
+    GetTemplateQuery, ListBoilerplatesQuery, ListTemplatesQuery, ValidateGenerationContextQuery,
+};
 use crate::application::validation::QueryValidator;
+use async_trait::async_trait;
 
 /// Handler for ListTemplatesQuery.
 pub struct ListTemplatesQueryHandler;

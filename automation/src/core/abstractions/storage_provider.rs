@@ -33,7 +33,10 @@ impl StorageProviderError {
 
     /// Create a directory not found error
     pub fn directory_not_found(path: impl Into<String>) -> Self {
-        Self::new("DIRECTORY_NOT_FOUND", format!("Directory not found: {}", path.into()))
+        Self::new(
+            "DIRECTORY_NOT_FOUND",
+            format!("Directory not found: {}", path.into()),
+        )
     }
 
     /// Create an IO error
@@ -43,7 +46,10 @@ impl StorageProviderError {
 
     /// Create a permission error
     pub fn permission_denied(path: impl Into<String>) -> Self {
-        Self::new("PERMISSION_DENIED", format!("Permission denied: {}", path.into()))
+        Self::new(
+            "PERMISSION_DENIED",
+            format!("Permission denied: {}", path.into()),
+        )
     }
 
     /// Create an invalid path error

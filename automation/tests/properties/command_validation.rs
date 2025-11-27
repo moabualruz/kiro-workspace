@@ -14,13 +14,13 @@
 //! 3. Format execution errors consistently
 //! 4. Prevent invalid commands from modifying state
 
+use async_trait::async_trait;
 use proptest::prelude::*;
 use std::sync::Arc;
-use workspace_tools::application::CommandBus;
 use workspace_tools::application::commands::Command;
-use workspace_tools::application::handlers::CommandHandler;
 use workspace_tools::application::errors::CommandError;
-use async_trait::async_trait;
+use workspace_tools::application::handlers::CommandHandler;
+use workspace_tools::application::CommandBus;
 
 /// Valid test command
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -94,17 +94,15 @@ impl CommandHandler<InvalidCommand> for FailingHandler {
 
 /// Strategy for generating valid commands
 fn arb_valid_command() -> impl Strategy<Value = ValidCommand> {
-    (1u32..1000, "[a-zA-Z0-9_]{1,20}")
-        .prop_map(|(id, name)| ValidCommand { id, name })
+    (1u32..1000, "[a-zA-Z0-9_]{1,20}").prop_map(|(id, name)| ValidCommand { id, name })
 }
 
 /// Strategy for generating invalid commands (with empty names)
 fn arb_invalid_command() -> impl Strategy<Value = ValidCommand> {
-    (0u32..1000, "")
-        .prop_map(|(id, _)| ValidCommand {
-            id,
-            name: String::new(),
-        })
+    (0u32..1000, "").prop_map(|(id, _)| ValidCommand {
+        id,
+        name: String::new(),
+    })
 }
 
 proptest! {
@@ -118,7 +116,7 @@ proptest! {
             bus.register::<ValidCommand, _>(handler);
 
             let result = bus.dispatch(command.clone()).await;
-            
+
             prop_assert!(result.is_ok(), "Valid command should pass validation");
             let output = result.unwrap();
             prop_assert_eq!(
@@ -140,7 +138,7 @@ proptest! {
             bus.register::<ValidCommand, _>(handler);
 
             let result = bus.dispatch(command).await;
-            
+
             prop_assert!(result.is_err(), "Invalid command should fail validation");
             match result {
                 Err(CommandError::ValidationError { command_type, reason }) => {
@@ -168,7 +166,7 @@ proptest! {
             };
 
             let result = bus.dispatch(command).await;
-            
+
             prop_assert!(result.is_err(), "Dispatch should fail");
             match result {
                 Err(CommandError::ExecutionError { command_type, reason }) => {
@@ -195,10 +193,10 @@ proptest! {
             bus.register::<ValidCommand, _>(handler);
 
             let result = bus.dispatch(command).await;
-            
+
             // Validation error should be returned
             prop_assert!(result.is_err(), "Invalid command should fail");
-            
+
             // Error should be a validation error, not an execution error
             match result {
                 Err(CommandError::ValidationError { .. }) => {
@@ -246,7 +244,10 @@ async fn test_empty_name_validation_fails() {
 
     assert!(result.is_err(), "Empty name should fail validation");
     match result {
-        Err(CommandError::ValidationError { command_type, reason }) => {
+        Err(CommandError::ValidationError {
+            command_type,
+            reason,
+        }) => {
             assert_eq!(command_type, "ValidCommand");
             assert_eq!(reason, "Name cannot be empty");
         }
@@ -270,7 +271,10 @@ async fn test_zero_id_validation_fails() {
 
     assert!(result.is_err(), "Zero ID should fail validation");
     match result {
-        Err(CommandError::ValidationError { command_type, reason }) => {
+        Err(CommandError::ValidationError {
+            command_type,
+            reason,
+        }) => {
             assert_eq!(command_type, "ValidCommand");
             assert_eq!(reason, "ID must be greater than 0");
         }
@@ -294,7 +298,10 @@ async fn test_execution_error_formatting() {
 
     assert!(result.is_err(), "Dispatch should fail");
     match result {
-        Err(CommandError::ExecutionError { command_type, reason }) => {
+        Err(CommandError::ExecutionError {
+            command_type,
+            reason,
+        }) => {
             assert_eq!(command_type, "InvalidCommand");
             assert_eq!(reason, "Execution failed");
         }

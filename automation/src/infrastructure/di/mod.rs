@@ -31,8 +31,8 @@
 
 pub mod initialization;
 
-use crate::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 use crate::application::EventBus;
+use crate::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 use std::sync::Arc;
 
 // Re-export factory for convenient access
@@ -296,28 +296,32 @@ mod tests {
             &self,
             _config: crate::core::abstractions::code_generator::GenerationConfig,
             _context: crate::core::abstractions::code_generator::TemplateContext,
-        ) -> crate::core::abstractions::code_generator::CodeGeneratorResult<crate::core::abstractions::code_generator::GenerationOutput>
-        {
-            Ok(crate::core::abstractions::code_generator::GenerationOutput {
-                files: vec![],
-                metadata_updates: Default::default(),
-                validation_results: crate::core::abstractions::code_generator::ValidationResults {
-                    passed: true,
-                    errors: vec![],
-                    warnings: vec![],
-                    total_files: 0,
-                    files_with_errors: 0,
-                    files_with_warnings: 0,
+        ) -> crate::core::abstractions::code_generator::CodeGeneratorResult<
+            crate::core::abstractions::code_generator::GenerationOutput,
+        > {
+            Ok(
+                crate::core::abstractions::code_generator::GenerationOutput {
+                    files: vec![],
+                    metadata_updates: Default::default(),
+                    validation_results:
+                        crate::core::abstractions::code_generator::ValidationResults {
+                            passed: true,
+                            errors: vec![],
+                            warnings: vec![],
+                            total_files: 0,
+                            files_with_errors: 0,
+                            files_with_warnings: 0,
+                        },
+                    statistics: crate::core::abstractions::code_generator::GenerationStatistics {
+                        total_files: 0,
+                        total_lines: 0,
+                        templates_applied: 0,
+                        boilerplates_applied: 0,
+                        duration_ms: 0,
+                        conflicts_resolved: 0,
+                    },
                 },
-                statistics: crate::core::abstractions::code_generator::GenerationStatistics {
-                    total_files: 0,
-                    total_lines: 0,
-                    templates_applied: 0,
-                    boilerplates_applied: 0,
-                    duration_ms: 0,
-                    conflicts_resolved: 0,
-                },
-            })
+            )
         }
 
         async fn validate_config(
@@ -334,11 +338,15 @@ mod tests {
             Ok(())
         }
 
-        fn get_last_statistics(&self) -> Option<crate::core::abstractions::code_generator::GenerationStatistics> {
+        fn get_last_statistics(
+            &self,
+        ) -> Option<crate::core::abstractions::code_generator::GenerationStatistics> {
             None
         }
 
-        async fn reset(&self) -> crate::core::abstractions::code_generator::CodeGeneratorResult<()> {
+        async fn reset(
+            &self,
+        ) -> crate::core::abstractions::code_generator::CodeGeneratorResult<()> {
             Ok(())
         }
     }
@@ -353,14 +361,17 @@ mod tests {
             _code: &str,
             _language: &str,
             _file_path: &str,
-        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<crate::core::abstractions::standards_validator::ValidationResult>
-        {
-            Ok(crate::core::abstractions::standards_validator::ValidationResult {
-                passed: true,
-                violations: vec![],
-                total_violations: 0,
-                violations_by_severity: Default::default(),
-            })
+        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<
+            crate::core::abstractions::standards_validator::ValidationResult,
+        > {
+            Ok(
+                crate::core::abstractions::standards_validator::ValidationResult {
+                    passed: true,
+                    violations: vec![],
+                    total_violations: 0,
+                    violations_by_severity: Default::default(),
+                },
+            )
         }
 
         async fn validate_against_standard(
@@ -368,8 +379,9 @@ mod tests {
             _code: &str,
             _standard: &crate::core::abstractions::standards_validator::StandardDefinition,
             _file_path: &str,
-        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<Vec<crate::core::abstractions::standards_validator::StandardViolation>>
-        {
+        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<
+            Vec<crate::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
@@ -380,8 +392,9 @@ mod tests {
             _standard_name: &str,
             _rule: &crate::core::abstractions::standards_validator::StandardRuleDefinition,
             _file_path: &str,
-        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<Vec<crate::core::abstractions::standards_validator::StandardViolation>>
-        {
+        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<
+            Vec<crate::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
@@ -392,11 +405,15 @@ mod tests {
             Ok(())
         }
 
-        fn get_standards(&self) -> Vec<crate::core::abstractions::standards_validator::StandardDefinition> {
+        fn get_standards(
+            &self,
+        ) -> Vec<crate::core::abstractions::standards_validator::StandardDefinition> {
             vec![]
         }
 
-        async fn reset(&self) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<()> {
+        async fn reset(
+            &self,
+        ) -> crate::core::abstractions::standards_validator::StandardsValidatorResult<()> {
             Ok(())
         }
     }
@@ -438,7 +455,8 @@ mod tests {
         async fn list_dir(
             &self,
             _path: &std::path::Path,
-        ) -> crate::core::abstractions::storage_provider::StorageProviderResult<Vec<String>> {
+        ) -> crate::core::abstractions::storage_provider::StorageProviderResult<Vec<String>>
+        {
             Ok(vec![])
         }
 
@@ -467,8 +485,9 @@ mod tests {
         async fn metadata(
             &self,
             _path: &std::path::Path,
-        ) -> crate::core::abstractions::storage_provider::StorageProviderResult<crate::core::abstractions::storage_provider::FileMetadata>
-        {
+        ) -> crate::core::abstractions::storage_provider::StorageProviderResult<
+            crate::core::abstractions::storage_provider::FileMetadata,
+        > {
             Ok(crate::core::abstractions::storage_provider::FileMetadata {
                 size: 0,
                 is_dir: false,

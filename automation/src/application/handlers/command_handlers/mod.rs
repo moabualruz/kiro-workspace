@@ -51,18 +51,18 @@
 //! }
 //! ```
 
-pub mod project_handlers;
 pub mod entity_handlers;
 pub mod generation_handlers;
+pub mod project_handlers;
 
-pub use project_handlers::{
-    CreateProjectHandler, ListProjectsHandler, GetProjectHandler, ArchiveProjectHandler,
-};
 pub use entity_handlers::{
-    CreateEntityHandler, ListEntitiesHandler, GetEntityHandler, DeleteEntityHandler,
+    CreateEntityHandler, DeleteEntityHandler, GetEntityHandler, ListEntitiesHandler,
 };
 pub use generation_handlers::{
     GenerateCodeHandler, ScaffoldProjectHandler, ValidateGeneratedCodeHandler,
+};
+pub use project_handlers::{
+    ArchiveProjectHandler, CreateProjectHandler, GetProjectHandler, ListProjectsHandler,
 };
 
 use async_trait::async_trait;

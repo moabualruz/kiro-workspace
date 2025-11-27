@@ -1,0 +1,93 @@
+{
+  "id": "baseline-bcb2202a",
+  "timestamp": "2025-11-27T09:40:12.186822900Z",
+  "system_config": {
+    "cpu_model": "Cccosn Silqzg",
+    "cpu_cores": 6,
+    "memory_gb": 31,
+    "os": "Windows",
+    "rust_version": "1.79.9"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 1501,
+    "iterations": 82,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "ap",
+      "cpu_time_ms": 476.02117326049466,
+      "call_count": 9364,
+      "memory_bytes": 728533,
+      "percentage_of_total": 9.842177514877989
+    },
+    {
+      "function_name": "_a4_",
+      "cpu_time_ms": 752.5437356153263,
+      "call_count": 2131,
+      "memory_bytes": 16210,
+      "percentage_of_total": 15.55953694854299
+    },
+    {
+      "function_name": "_pp2mcmv_p",
+      "cpu_time_ms": 141.74262108950774,
+      "call_count": 8656,
+      "memory_bytes": 123403,
+      "percentage_of_total": 2.9306596356452457
+    },
+    {
+      "function_name": "_4g0_9d",
+      "cpu_time_ms": 933.0157828371152,
+      "call_count": 87,
+      "memory_bytes": 212322,
+      "percentage_of_total": 19.290963248478334
+    },
+    {
+      "function_name": "nv9_93v__06nf1",
+      "cpu_time_ms": 811.0601825271519,
+      "call_count": 2604,
+      "memory_bytes": 769604,
+      "percentage_of_total": 16.76941854708893
+    },
+    {
+      "function_name": "__7_m__ftg_",
+      "cpu_time_ms": 292.9519094826306,
+      "call_count": 4313,
+      "memory_bytes": 989933,
+      "percentage_of_total": 6.057051363286081
+    },
+    {
+      "function_name": "_d",
+      "cpu_time_ms": 301.706354722195,
+      "call_count": 7423,
+      "memory_bytes": 798481,
+      "percentage_of_total": 6.238057606142677
+    },
+    {
+      "function_name": "f6",
+      "cpu_time_ms": 522.8609576885989,
+      "call_count": 7191,
+      "memory_bytes": 508263,
+      "percentage_of_total": 10.810633329442654
+    },
+    {
+      "function_name": "u_v6v652o",
+      "cpu_time_ms": 245.8198383898196,
+      "call_count": 1424,
+      "memory_bytes": 878238,
+      "percentage_of_total": 5.082552251908438
+    },
+    {
+      "function_name": "mueyn__96_518_q_q_h_i",
+      "cpu_time_ms": 358.82070466583525,
+      "call_count": 7044,
+      "memory_bytes": 505961,
+      "percentage_of_total": 7.4189495545866455
+    }
+  ],
+  "total_execution_time": {
+    "secs": 37,
+    "nanos": 0
+  }
+}

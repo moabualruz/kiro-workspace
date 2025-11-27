@@ -5,10 +5,10 @@
 
 use crate::infrastructure::profiling::error::{ProfilingError, Result};
 use crate::infrastructure::profiling::models::FunctionMetrics;
-use std::process::{Command, Stdio};
-use std::path::Path;
-use std::fs;
 use regex::Regex;
+use std::fs;
+use std::path::Path;
+use std::process::{Command, Stdio};
 
 /// Perf command execution wrapper
 pub struct PerfCommand {
@@ -42,7 +42,7 @@ impl PerfCommand {
     /// Returns Ok if successful, Err otherwise
     pub fn record(&self, pid: u32, duration_secs: u64) -> Result<()> {
         let output = Command::new("perf")
-            .args(&[
+            .args([
                 "record",
                 "-p",
                 &pid.to_string(),
@@ -57,7 +57,9 @@ impl PerfCommand {
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
             .output()
-            .map_err(|e| ProfilingError::CollectionFailed(format!("Failed to run perf record: {}", e)))?;
+            .map_err(|e| {
+                ProfilingError::CollectionFailed(format!("Failed to run perf record: {}", e))
+            })?;
 
         if !output.status.success() {
             let stderr = String::from_utf8_lossy(&output.stderr);
@@ -77,11 +79,13 @@ impl PerfCommand {
     /// Returns the perf report output as a string
     pub fn report(&self) -> Result<String> {
         let output = Command::new("perf")
-            .args(&["report", "-i", &self.data_file, "--stdio"])
+            .args(["report", "-i", &self.data_file, "--stdio"])
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .output()
-            .map_err(|e| ProfilingError::CollectionFailed(format!("Failed to run perf report: {}", e)))?;
+            .map_err(|e| {
+                ProfilingError::CollectionFailed(format!("Failed to run perf report: {}", e))
+            })?;
 
         if !output.status.success() {
             let stderr = String::from_utf8_lossy(&output.stderr);
@@ -105,11 +109,13 @@ impl PerfCommand {
     /// Returns the perf stat output as a string
     pub fn stat(&self, pid: u32) -> Result<String> {
         let output = Command::new("perf")
-            .args(&["stat", "-p", &pid.to_string()])
+            .args(["stat", "-p", &pid.to_string()])
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .output()
-            .map_err(|e| ProfilingError::CollectionFailed(format!("Failed to run perf stat: {}", e)))?;
+            .map_err(|e| {
+                ProfilingError::CollectionFailed(format!("Failed to run perf stat: {}", e))
+            })?;
 
         let stderr = String::from_utf8_lossy(&output.stderr);
 
@@ -166,8 +172,8 @@ impl PerfParser {
                     metrics.push(FunctionMetrics {
                         function_name: function_name.to_string(),
                         cpu_time_ms: percentage * 10.0, // Simplified: would need actual timing
-                        call_count: 1, // Simplified: would need actual call count
-                        memory_bytes: 0, // Simplified: would need actual memory
+                        call_count: 1,                  // Simplified: would need actual call count
+                        memory_bytes: 0,                // Simplified: would need actual memory
                         percentage_of_total: percentage,
                     });
                 }
@@ -209,7 +215,9 @@ impl PerfParser {
     /// # Returns
     ///
     /// Returns a map of function names to call counts
-    pub fn extract_call_counts(perf_output: &str) -> Result<std::collections::HashMap<String, u64>> {
+    pub fn extract_call_counts(
+        perf_output: &str,
+    ) -> Result<std::collections::HashMap<String, u64>> {
         let mut call_counts = std::collections::HashMap::new();
 
         // Parse lines with call count information

@@ -124,24 +124,32 @@ impl Default for InMemoryCache {
 
 impl Cache for InMemoryCache {
     fn get(&self, key: &str) -> CacheResult<String> {
-        let mut entries = self.entries.write()
+        let mut entries = self
+            .entries
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
 
         if let Some(entry) = entries.get(key) {
             if entry.is_expired() {
                 entries.remove(key);
-                let mut stats = self.stats.write()
+                let mut stats = self
+                    .stats
+                    .write()
                     .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
                 stats.misses += 1;
                 return Err(CacheError::NotFound(key.to_string()));
             }
 
-            let mut stats = self.stats.write()
+            let mut stats = self
+                .stats
+                .write()
                 .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
             stats.hits += 1;
             Ok(entry.value.clone())
         } else {
-            let mut stats = self.stats.write()
+            let mut stats = self
+                .stats
+                .write()
                 .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
             stats.misses += 1;
             Err(CacheError::NotFound(key.to_string()))
@@ -149,15 +157,22 @@ impl Cache for InMemoryCache {
     }
 
     fn set(&self, key: &str, value: String) -> CacheResult<()> {
-        let mut entries = self.entries.write()
+        let mut entries = self
+            .entries
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
 
-        entries.insert(key.to_string(), CacheEntry {
-            value,
-            expires_at: None,
-        });
+        entries.insert(
+            key.to_string(),
+            CacheEntry {
+                value,
+                expires_at: None,
+            },
+        );
 
-        let mut stats = self.stats.write()
+        let mut stats = self
+            .stats
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
         stats.total_entries = entries.len();
 
@@ -165,15 +180,22 @@ impl Cache for InMemoryCache {
     }
 
     fn set_with_expiration(&self, key: &str, value: String, ttl: Duration) -> CacheResult<()> {
-        let mut entries = self.entries.write()
+        let mut entries = self
+            .entries
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
 
-        entries.insert(key.to_string(), CacheEntry {
-            value,
-            expires_at: Some(Instant::now() + ttl),
-        });
+        entries.insert(
+            key.to_string(),
+            CacheEntry {
+                value,
+                expires_at: Some(Instant::now() + ttl),
+            },
+        );
 
-        let mut stats = self.stats.write()
+        let mut stats = self
+            .stats
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
         stats.total_entries = entries.len();
 
@@ -181,13 +203,18 @@ impl Cache for InMemoryCache {
     }
 
     fn delete(&self, key: &str) -> CacheResult<()> {
-        let mut entries = self.entries.write()
+        let mut entries = self
+            .entries
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
 
-        entries.remove(key)
+        entries
+            .remove(key)
             .ok_or_else(|| CacheError::NotFound(key.to_string()))?;
 
-        let mut stats = self.stats.write()
+        let mut stats = self
+            .stats
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
         stats.total_entries = entries.len();
 
@@ -195,7 +222,9 @@ impl Cache for InMemoryCache {
     }
 
     fn exists(&self, key: &str) -> CacheResult<bool> {
-        let entries = self.entries.read()
+        let entries = self
+            .entries
+            .read()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
 
         if let Some(entry) = entries.get(key) {
@@ -206,12 +235,16 @@ impl Cache for InMemoryCache {
     }
 
     fn clear(&self) -> CacheResult<()> {
-        let mut entries = self.entries.write()
+        let mut entries = self
+            .entries
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
 
         entries.clear();
 
-        let mut stats = self.stats.write()
+        let mut stats = self
+            .stats
+            .write()
             .map_err(|e| CacheError::Other(format!("Lock error: {}", e)))?;
         stats.total_entries = 0;
 
@@ -219,7 +252,8 @@ impl Cache for InMemoryCache {
     }
 
     fn get_stats(&self) -> CacheStats {
-        self.stats.read()
+        self.stats
+            .read()
             .map(|s| s.clone())
             .unwrap_or_else(|_| CacheStats {
                 total_entries: 0,

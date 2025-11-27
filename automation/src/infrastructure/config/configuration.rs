@@ -94,16 +94,21 @@ impl Default for InMemoryConfiguration {
 
 impl Configuration for InMemoryConfiguration {
     fn get(&self, key: &str) -> ConfigResult<String> {
-        let values = self.values.read()
+        let values = self
+            .values
+            .read()
             .map_err(|e| ConfigError::ValidationFailed(format!("Lock error: {}", e)))?;
 
-        values.get(key)
+        values
+            .get(key)
             .cloned()
             .ok_or_else(|| ConfigError::NotFound(key.to_string()))
     }
 
     fn set(&self, key: &str, value: String) -> ConfigResult<()> {
-        let mut values = self.values.write()
+        let mut values = self
+            .values
+            .write()
             .map_err(|e| ConfigError::ValidationFailed(format!("Lock error: {}", e)))?;
 
         values.insert(key.to_string(), value);
@@ -111,13 +116,15 @@ impl Configuration for InMemoryConfiguration {
     }
 
     fn exists(&self, key: &str) -> bool {
-        self.values.read()
+        self.values
+            .read()
             .map(|v| v.contains_key(key))
             .unwrap_or(false)
     }
 
     fn keys(&self) -> Vec<String> {
-        self.values.read()
+        self.values
+            .read()
             .map(|v| v.keys().cloned().collect())
             .unwrap_or_default()
     }

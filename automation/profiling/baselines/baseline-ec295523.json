@@ -1,0 +1,79 @@
+{
+  "id": "baseline-ec295523",
+  "timestamp": "2025-11-27T09:38:22.674560200Z",
+  "system_config": {
+    "cpu_model": "Rembpg Uuivmnsygfuutsl",
+    "cpu_cores": 8,
+    "memory_gb": 16,
+    "os": "macOS",
+    "rust_version": "1.33.4"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 604,
+    "iterations": 46,
+    "concurrency_level": 4
+  },
+  "function_metrics": [
+    {
+      "function_name": "e0opmm3_ca8_5",
+      "cpu_time_ms": 696.0524082896393,
+      "call_count": 7982,
+      "memory_bytes": 463094,
+      "percentage_of_total": 14.711912911378336
+    },
+    {
+      "function_name": "_5",
+      "cpu_time_ms": 871.6176488477882,
+      "call_count": 766,
+      "memory_bytes": 791457,
+      "percentage_of_total": 18.42269747098277
+    },
+    {
+      "function_name": "_z5",
+      "cpu_time_ms": 486.22810916274494,
+      "call_count": 1576,
+      "memory_bytes": 347996,
+      "percentage_of_total": 10.277021545897492
+    },
+    {
+      "function_name": "_c1k__zvl5",
+      "cpu_time_ms": 178.98118903423133,
+      "call_count": 1695,
+      "memory_bytes": 182141,
+      "percentage_of_total": 3.7829847788571307
+    },
+    {
+      "function_name": "d0s2pw40_kh3",
+      "cpu_time_ms": 403.529236614698,
+      "call_count": 8663,
+      "memory_bytes": 562455,
+      "percentage_of_total": 8.529080447919464
+    },
+    {
+      "function_name": "isg_gu5w_",
+      "cpu_time_ms": 934.9071073651172,
+      "call_count": 540,
+      "memory_bytes": 733354,
+      "percentage_of_total": 19.760397033294726
+    },
+    {
+      "function_name": "klq1",
+      "cpu_time_ms": 723.8002840623103,
+      "call_count": 8809,
+      "memory_bytes": 610811,
+      "percentage_of_total": 15.298397961902593
+    },
+    {
+      "function_name": "nk3__c1___1_s",
+      "cpu_time_ms": 436.1002254368452,
+      "call_count": 8172,
+      "memory_bytes": 505557,
+      "percentage_of_total": 9.217507849767504
+    }
+  ],
+  "total_execution_time": {
+    "secs": 51,
+    "nanos": 0
+  }
+}

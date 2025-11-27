@@ -1,0 +1,72 @@
+{
+  "id": "baseline-b880a79a",
+  "timestamp": "2025-11-27T09:41:09.617092700Z",
+  "system_config": {
+    "cpu_model": "Iwehye Patqigo",
+    "cpu_cores": 10,
+    "memory_gb": 12,
+    "os": "Windows",
+    "rust_version": "1.61.7"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 2467,
+    "iterations": 8,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "_k8__v4_5_9r",
+      "cpu_time_ms": 18.834569063384414,
+      "call_count": 9072,
+      "memory_bytes": 32492,
+      "percentage_of_total": 0.44186359709220024
+    },
+    {
+      "function_name": "m5_",
+      "cpu_time_ms": 962.3007837482296,
+      "call_count": 5813,
+      "memory_bytes": 224673,
+      "percentage_of_total": 22.57581176190873
+    },
+    {
+      "function_name": "ze9372_l4",
+      "cpu_time_ms": 500.2067819539454,
+      "call_count": 9748,
+      "memory_bytes": 451052,
+      "percentage_of_total": 11.734973453348985
+    },
+    {
+      "function_name": "a7e",
+      "cpu_time_ms": 826.4955018573082,
+      "call_count": 5356,
+      "memory_bytes": 697162,
+      "percentage_of_total": 19.389786631283318
+    },
+    {
+      "function_name": "h5_i9_p9l2dx_92",
+      "cpu_time_ms": 651.0029026875781,
+      "call_count": 1888,
+      "memory_bytes": 247767,
+      "percentage_of_total": 15.272687329927564
+    },
+    {
+      "function_name": "_1",
+      "cpu_time_ms": 678.7296192339489,
+      "call_count": 8199,
+      "memory_bytes": 236354,
+      "percentage_of_total": 15.923162881956667
+    },
+    {
+      "function_name": "_h",
+      "cpu_time_ms": 624.9599949532582,
+      "call_count": 2568,
+      "memory_bytes": 873658,
+      "percentage_of_total": 14.661714344482519
+    }
+  ],
+  "total_execution_time": {
+    "secs": 12,
+    "nanos": 0
+  }
+}

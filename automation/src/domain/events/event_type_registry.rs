@@ -62,7 +62,11 @@ impl EventTypeRegistry {
     ///
     /// Returns `Ok(())` if the type was registered successfully.
     /// Returns `Err` if the type is already registered with a different schema.
-    pub fn register_type(&self, name: impl Into<String>, schema: EventSchema) -> Result<(), String> {
+    pub fn register_type(
+        &self,
+        name: impl Into<String>,
+        schema: EventSchema,
+    ) -> Result<(), String> {
         let name = name.into();
         let mut types = self.types.write().map_err(|e| e.to_string())?;
 
@@ -125,10 +129,7 @@ impl EventTypeRegistry {
     ///
     /// Returns the number of registered event types.
     pub fn type_count(&self) -> usize {
-        self.types
-            .read()
-            .map(|types| types.len())
-            .unwrap_or(0)
+        self.types.read().map(|types| types.len()).unwrap_or(0)
     }
 
     /// Clears all registered event types
@@ -165,7 +166,7 @@ mod tests {
     fn test_register_type() {
         let registry = EventTypeRegistry::new();
         let schema = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
-        
+
         assert!(registry.register_type("WorkspaceCreated", schema).is_ok());
         assert_eq!(registry.type_count(), 1);
     }
@@ -174,9 +175,11 @@ mod tests {
     fn test_get_type() {
         let registry = EventTypeRegistry::new();
         let schema = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
-        
-        registry.register_type("WorkspaceCreated", schema.clone()).unwrap();
-        
+
+        registry
+            .register_type("WorkspaceCreated", schema.clone())
+            .unwrap();
+
         let retrieved = registry.get_type("WorkspaceCreated");
         assert!(retrieved.is_some());
         assert_eq!(retrieved.unwrap().name, "WorkspaceCreated");
@@ -192,9 +195,9 @@ mod tests {
     fn test_has_type() {
         let registry = EventTypeRegistry::new();
         let schema = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
-        
+
         registry.register_type("WorkspaceCreated", schema).unwrap();
-        
+
         assert!(registry.has_type("WorkspaceCreated"));
         assert!(!registry.has_type("NonExistent"));
     }
@@ -202,13 +205,13 @@ mod tests {
     #[test]
     fn test_list_types() {
         let registry = EventTypeRegistry::new();
-        
+
         let schema1 = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
         let schema2 = EventSchema::new("ProjectCreated", "Project was created", 1);
-        
+
         registry.register_type("WorkspaceCreated", schema1).unwrap();
         registry.register_type("ProjectCreated", schema2).unwrap();
-        
+
         let types = registry.list_types().unwrap();
         assert_eq!(types.len(), 2);
         assert!(types.contains(&"WorkspaceCreated".to_string()));
@@ -219,8 +222,10 @@ mod tests {
     fn test_register_duplicate_type_same_version() {
         let registry = EventTypeRegistry::new();
         let schema = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
-        
-        assert!(registry.register_type("WorkspaceCreated", schema.clone()).is_ok());
+
+        assert!(registry
+            .register_type("WorkspaceCreated", schema.clone())
+            .is_ok());
         // Registering again with same version should succeed
         assert!(registry.register_type("WorkspaceCreated", schema).is_ok());
     }
@@ -230,7 +235,7 @@ mod tests {
         let registry = EventTypeRegistry::new();
         let schema1 = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
         let schema2 = EventSchema::new("WorkspaceCreated", "Workspace was created", 2);
-        
+
         assert!(registry.register_type("WorkspaceCreated", schema1).is_ok());
         // Registering with different version should fail
         assert!(registry.register_type("WorkspaceCreated", schema2).is_err());
@@ -240,10 +245,10 @@ mod tests {
     fn test_clear_registry() {
         let registry = EventTypeRegistry::new();
         let schema = EventSchema::new("WorkspaceCreated", "Workspace was created", 1);
-        
+
         registry.register_type("WorkspaceCreated", schema).unwrap();
         assert_eq!(registry.type_count(), 1);
-        
+
         registry.clear();
         assert_eq!(registry.type_count(), 0);
     }

@@ -1,0 +1,100 @@
+{
+  "id": "baseline-dcb47ce7",
+  "timestamp": "2025-11-27T09:38:27.924389500Z",
+  "system_config": {
+    "cpu_model": "Nwcjjpekmtwgdhhuuxrztfzqhdbps Ljnnadmlplgiazgmgh",
+    "cpu_cores": 15,
+    "memory_gb": 9,
+    "os": "macOS",
+    "rust_version": "1.07.8"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 7454,
+    "iterations": 29,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "c1k",
+      "cpu_time_ms": 37.13578736529761,
+      "call_count": 8026,
+      "memory_bytes": 896453,
+      "percentage_of_total": 0.6257780931606799
+    },
+    {
+      "function_name": "i1jq_xp0p61_0__ae_0b",
+      "cpu_time_ms": 949.1657076605874,
+      "call_count": 9553,
+      "memory_bytes": 768842,
+      "percentage_of_total": 15.99446649105913
+    },
+    {
+      "function_name": "_234dc_g9sj8__",
+      "cpu_time_ms": 471.31361285016055,
+      "call_count": 9071,
+      "memory_bytes": 645110,
+      "percentage_of_total": 7.942143006927482
+    },
+    {
+      "function_name": "lv_06867hn_0_9i3r_46",
+      "cpu_time_ms": 986.7030601092742,
+      "call_count": 1583,
+      "memory_bytes": 760875,
+      "percentage_of_total": 16.627011389234372
+    },
+    {
+      "function_name": "z392ex09__3",
+      "cpu_time_ms": 531.6235483841232,
+      "call_count": 6851,
+      "memory_bytes": 870917,
+      "percentage_of_total": 8.95843050571778
+    },
+    {
+      "function_name": "hd",
+      "cpu_time_ms": 138.8437437153616,
+      "call_count": 3722,
+      "memory_bytes": 898829,
+      "percentage_of_total": 2.3396669184583154
+    },
+    {
+      "function_name": "_7",
+      "cpu_time_ms": 116.17093766710401,
+      "call_count": 9806,
+      "memory_bytes": 832937,
+      "percentage_of_total": 1.9576056685940135
+    },
+    {
+      "function_name": "_940_",
+      "cpu_time_ms": 898.3428987143917,
+      "call_count": 4275,
+      "memory_bytes": 678958,
+      "percentage_of_total": 15.138047313553294
+    },
+    {
+      "function_name": "tr854_9wr0",
+      "cpu_time_ms": 660.9805402084529,
+      "call_count": 3884,
+      "memory_bytes": 397646,
+      "percentage_of_total": 11.138235416935986
+    },
+    {
+      "function_name": "o_q__o2v__4bxx",
+      "cpu_time_ms": 723.7576971074109,
+      "call_count": 5756,
+      "memory_bytes": 383890,
+      "percentage_of_total": 12.196098258292867
+    },
+    {
+      "function_name": "__9___3zg22_so",
+      "cpu_time_ms": 420.30049613067337,
+      "call_count": 500,
+      "memory_bytes": 435364,
+      "percentage_of_total": 7.082516938066076
+    }
+  ],
+  "total_execution_time": {
+    "secs": 29,
+    "nanos": 0
+  }
+}

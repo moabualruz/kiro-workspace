@@ -80,8 +80,7 @@ impl EventHandler for FailingHandler {
 
 /// Strategy for generating test events
 fn arb_test_event() -> impl Strategy<Value = TestEvent> {
-    (0u32..1000, "[a-zA-Z0-9_]{1,20}")
-        .prop_map(|(id, message)| TestEvent { id, message })
+    (0u32..1000, "[a-zA-Z0-9_]{1,20}").prop_map(|(id, message)| TestEvent { id, message })
 }
 
 /// Strategy for generating failure reasons
@@ -104,7 +103,7 @@ proptest! {
         bus.subscribe::<TestEvent>(success_handler.clone() as Arc<dyn EventHandler>, metadata2);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed despite handler failure");
         prop_assert_eq!(success_handler.get_call_count(), 1, "Success handler should still be called");
     }
@@ -126,7 +125,7 @@ proptest! {
         bus.subscribe::<TestEvent>(success_handler2.clone() as Arc<dyn EventHandler>, metadata3);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed");
         prop_assert_eq!(success_handler1.get_call_count(), 1, "First success handler should be called");
         prop_assert_eq!(success_handler2.get_call_count(), 1, "Second success handler should be called");
@@ -145,10 +144,10 @@ proptest! {
         bus.subscribe::<TestEvent>(failing_handler as Arc<dyn EventHandler>, metadata);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed");
         prop_assert_eq!(bus.handler_error_count(), 1, "Error should be tracked");
-        
+
         let errors = bus.get_handler_errors();
         prop_assert_eq!(errors.len(), 1, "One error should be recorded");
         prop_assert_eq!(&errors[0].0, "FailingHandler", "Error should be from FailingHandler");
@@ -172,7 +171,7 @@ proptest! {
         bus.subscribe::<TestEvent>(success_handler.clone() as Arc<dyn EventHandler>, metadata3);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed");
         prop_assert_eq!(bus.handler_error_count(), 2, "Both errors should be tracked");
         prop_assert_eq!(success_handler.get_call_count(), 1, "Success handler should still be called");
@@ -198,7 +197,7 @@ proptest! {
             let result = bus.publish(event);
             prop_assert!(result.is_ok(), "Each publish should succeed");
         }
-        
+
         prop_assert_eq!(
             success_handler.get_call_count(),
             event_count,
@@ -232,7 +231,10 @@ fn test_event_bus_continues_on_failure() {
 
     let result = bus.publish(event);
 
-    assert!(result.is_ok(), "Publishing should succeed despite handler failure");
+    assert!(
+        result.is_ok(),
+        "Publishing should succeed despite handler failure"
+    );
     assert_eq!(success_handler.get_call_count(), 1);
 }
 

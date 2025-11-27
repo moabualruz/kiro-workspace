@@ -25,8 +25,8 @@
 use anyhow::Result;
 use std::fmt;
 
-use crate::application::CommandBus;
 use crate::application::errors::CommandError;
+use crate::application::CommandBus;
 
 /// CLI Command Bus Integration
 ///

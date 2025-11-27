@@ -1,0 +1,86 @@
+{
+  "id": "baseline-b4be38e0",
+  "timestamp": "2025-11-27T09:41:08.868290300Z",
+  "system_config": {
+    "cpu_model": "Btexxkdxzmzhlvvrbgym Spdndoxlcfeaewiggqrwzyidvn",
+    "cpu_cores": 15,
+    "memory_gb": 17,
+    "os": "macOS",
+    "rust_version": "1.50.1"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4773,
+    "iterations": 61,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "hn1400opt",
+      "cpu_time_ms": 499.3658327531782,
+      "call_count": 6628,
+      "memory_bytes": 712601,
+      "percentage_of_total": 12.332039977960921
+    },
+    {
+      "function_name": "v_6o_2",
+      "cpu_time_ms": 735.34848422352,
+      "call_count": 4120,
+      "memory_bytes": 854902,
+      "percentage_of_total": 18.15972641776561
+    },
+    {
+      "function_name": "_2__q2cmx_3",
+      "cpu_time_ms": 542.749605886374,
+      "call_count": 7409,
+      "memory_bytes": 969067,
+      "percentage_of_total": 13.403419695158746
+    },
+    {
+      "function_name": "u1xf3_o4y1u__d_e_1v",
+      "cpu_time_ms": 371.31196854016787,
+      "call_count": 9769,
+      "memory_bytes": 922166,
+      "percentage_of_total": 9.169698325347781
+    },
+    {
+      "function_name": "_6_hp_4rp_ufl",
+      "cpu_time_ms": 262.592825970664,
+      "call_count": 6495,
+      "memory_bytes": 454895,
+      "percentage_of_total": 6.484835396010288
+    },
+    {
+      "function_name": "n4p9_4_nj",
+      "cpu_time_ms": 740.4304071207241,
+      "call_count": 134,
+      "memory_bytes": 957067,
+      "percentage_of_total": 18.28522654657441
+    },
+    {
+      "function_name": "_87aje4qg2f1x_1v_",
+      "cpu_time_ms": 224.45747665631316,
+      "call_count": 7421,
+      "memory_bytes": 341317,
+      "percentage_of_total": 5.543067614812233
+    },
+    {
+      "function_name": "x_nga8od66_we18_7n",
+      "cpu_time_ms": 669.6482980406502,
+      "call_count": 1001,
+      "memory_bytes": 542122,
+      "percentage_of_total": 16.537233909418344
+    },
+    {
+      "function_name": "u3025_7h1x_52",
+      "cpu_time_ms": 3.431898658681074,
+      "call_count": 1397,
+      "memory_bytes": 696761,
+      "percentage_of_total": 0.08475211695167005
+    }
+  ],
+  "total_execution_time": {
+    "secs": 9,
+    "nanos": 0
+  }
+}

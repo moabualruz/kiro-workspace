@@ -50,8 +50,8 @@
 //! println!("Error: {}", error);
 //! ```
 
-use std::fmt;
 use serde::{Deserialize, Serialize};
+use std::fmt;
 
 /// Error type for command execution failures.
 ///
@@ -143,21 +143,13 @@ impl fmt::Display for CommandError {
                 command_type,
                 reason,
             } => {
-                write!(
-                    f,
-                    "Validation error for {}: {}",
-                    command_type, reason
-                )
+                write!(f, "Validation error for {}: {}", command_type, reason)
             }
             CommandError::ExecutionError {
                 command_type,
                 reason,
             } => {
-                write!(
-                    f,
-                    "Execution error for {}: {}",
-                    command_type, reason
-                )
+                write!(f, "Execution error for {}: {}", command_type, reason)
             }
             CommandError::NotFound {
                 command_type,
@@ -174,11 +166,7 @@ impl fmt::Display for CommandError {
                 command_type,
                 reason,
             } => {
-                write!(
-                    f,
-                    "Conflict error for {}: {}",
-                    command_type, reason
-                )
+                write!(f, "Conflict error for {}: {}", command_type, reason)
             }
             CommandError::HandlerNotFound { command_type } => {
                 write!(f, "No handler registered for command: {}", command_type)
@@ -263,25 +251,11 @@ pub enum QueryError {
 impl fmt::Display for QueryError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            QueryError::ValidationError {
-                query_type,
-                reason,
-            } => {
-                write!(
-                    f,
-                    "Validation error for {}: {}",
-                    query_type, reason
-                )
+            QueryError::ValidationError { query_type, reason } => {
+                write!(f, "Validation error for {}: {}", query_type, reason)
             }
-            QueryError::ExecutionError {
-                query_type,
-                reason,
-            } => {
-                write!(
-                    f,
-                    "Execution error for {}: {}",
-                    query_type, reason
-                )
+            QueryError::ExecutionError { query_type, reason } => {
+                write!(f, "Execution error for {}: {}", query_type, reason)
             }
             QueryError::NotFound { query_type, reason } => {
                 write!(f, "{} not found for {}", reason, query_type)
@@ -346,10 +320,7 @@ mod tests {
             query_type: "GetUserQuery".to_string(),
             reason: "User".to_string(),
         };
-        assert_eq!(
-            error.to_string(),
-            "User not found for GetUserQuery"
-        );
+        assert_eq!(error.to_string(), "User not found for GetUserQuery");
     }
 
     #[test]
@@ -358,12 +329,12 @@ mod tests {
             query_type: "GetUserQuery".to_string(),
             reason: "User ID is required".to_string(),
         };
-        
+
         // Test JSON serialization
         let json = serde_json::to_string(&error).expect("Failed to serialize");
         assert!(json.contains("GetUserQuery"));
         assert!(json.contains("User ID is required"));
-        
+
         // Test JSON deserialization
         let deserialized: QueryError = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(error.to_string(), deserialized.to_string());
@@ -374,10 +345,10 @@ mod tests {
         let error = QueryError::HandlerNotFound {
             query_type: "GetProjectQuery".to_string(),
         };
-        
+
         let json = serde_json::to_string(&error).expect("Failed to serialize");
         assert!(json.contains("GetProjectQuery"));
-        
+
         let deserialized: QueryError = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(error.to_string(), deserialized.to_string());
     }
@@ -388,14 +359,15 @@ mod tests {
             command_type: "CreateUserCommand".to_string(),
             reason: "Email is invalid".to_string(),
         };
-        
+
         // Test JSON serialization
         let json = serde_json::to_string(&error).expect("Failed to serialize");
         assert!(json.contains("CreateUserCommand"));
         assert!(json.contains("Email is invalid"));
-        
+
         // Test JSON deserialization
-        let deserialized: CommandError = serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: CommandError =
+            serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(error.to_string(), deserialized.to_string());
     }
 }

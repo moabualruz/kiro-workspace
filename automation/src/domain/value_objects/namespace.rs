@@ -24,9 +24,14 @@ impl Namespace {
         }
 
         // Validate namespace format (alphanumeric and hyphens only)
-        if !value.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_') {
-            return Err("Namespace can only contain alphanumeric characters, hyphens, and underscores"
-                .to_string());
+        if !value
+            .chars()
+            .all(|c| c.is_alphanumeric() || c == '-' || c == '_')
+        {
+            return Err(
+                "Namespace can only contain alphanumeric characters, hyphens, and underscores"
+                    .to_string(),
+            );
         }
 
         Ok(Namespace(value))

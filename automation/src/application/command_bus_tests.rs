@@ -16,14 +16,14 @@
 
 #[cfg(test)]
 mod command_bus_properties {
-    use crate::application::CommandBus;
     use crate::application::commands::Command;
-    use crate::application::handlers::CommandHandler;
     use crate::application::errors::CommandError;
+    use crate::application::handlers::CommandHandler;
+    use crate::application::CommandBus;
     use async_trait::async_trait;
     use proptest::prelude::*;
-    use std::sync::Arc;
     use std::sync::atomic::{AtomicUsize, Ordering};
+    use std::sync::Arc;
 
     // ============================================================================
     // Test Fixtures and Helpers

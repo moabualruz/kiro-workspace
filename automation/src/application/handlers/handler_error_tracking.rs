@@ -6,9 +6,9 @@
 //! - Error recovery strategies
 //! - Metrics for handler failures
 
+use chrono::{DateTime, Utc};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use chrono::{DateTime, Utc};
 
 /// Information about a handler error
 #[derive(Debug, Clone)]
@@ -212,7 +212,10 @@ impl HandlerErrorTracker {
     }
 
     /// Gets metrics for a specific handler
-    pub fn get_handler_metrics(&self, handler_name: &str) -> Result<Option<HandlerMetrics>, String> {
+    pub fn get_handler_metrics(
+        &self,
+        handler_name: &str,
+    ) -> Result<Option<HandlerMetrics>, String> {
         let metrics = self.metrics.read().map_err(|e| e.to_string())?;
         Ok(metrics.get(handler_name).cloned())
     }
@@ -294,7 +297,10 @@ mod tests {
 
         assert_eq!(error.context.len(), 2);
         assert_eq!(error.context.get("user_id"), Some(&"123".to_string()));
-        assert_eq!(error.context.get("email"), Some(&"test@example.com".to_string()));
+        assert_eq!(
+            error.context.get("email"),
+            Some(&"test@example.com".to_string())
+        );
     }
 
     #[test]

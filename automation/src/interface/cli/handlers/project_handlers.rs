@@ -91,5 +91,5 @@ impl CommandHandler for DeleteProjectHandler {
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{CreateProjectHandler, ListProjectsHandler, DeleteProjectHandler};
+    pub use super::{CreateProjectHandler, DeleteProjectHandler, ListProjectsHandler};
 }

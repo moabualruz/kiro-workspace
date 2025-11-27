@@ -6,8 +6,8 @@
 use proptest::prelude::*;
 use std::time::Duration;
 
-use crate::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
 use crate::infrastructure::profiling::analyzer::Analyzer;
+use crate::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
 use crate::infrastructure::profiling::models::{FunctionMetrics, ProfilingData};
 
 /// Strategy for generating valid function metrics
@@ -36,7 +36,10 @@ fn profiling_data_strategy() -> impl Strategy<Value = ProfilingData> {
         .prop_map(|(session_id, metrics)| {
             let mut perf_output = String::new();
             for metric in metrics {
-                perf_output.push_str(&format!("{} {}\n", metric.cpu_time_ms, metric.function_name));
+                perf_output.push_str(&format!(
+                    "{} {}\n",
+                    metric.cpu_time_ms, metric.function_name
+                ));
             }
 
             ProfilingData {
@@ -75,7 +78,7 @@ proptest! {
 
         // Verify all bottlenecks are above threshold
         for bottleneck in &bottlenecks {
-            prop_assert!(bottleneck.cpu_percentage > 5.0 - 0.01, 
+            prop_assert!(bottleneck.cpu_percentage > 5.0 - 0.01,
                 "Bottleneck {} has percentage {:.2}% which is not > 5%",
                 bottleneck.function_name, bottleneck.cpu_percentage);
         }
@@ -165,8 +168,8 @@ proptest! {
 #[cfg(test)]
 mod unit_tests {
     use super::*;
-    use crate::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
     use crate::infrastructure::profiling::analyzer::Analyzer;
+    use crate::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
     use crate::infrastructure::profiling::models::{FunctionMetrics, ProfilingData};
     use std::time::Duration;
 
@@ -281,7 +284,8 @@ mod unit_tests {
 
         let recommendations = analyzer.generate_recommendations(&medium_cpu_bottleneck);
         assert!(!recommendations.is_empty());
-        assert!(recommendations.iter().any(|r| r.strategy == crate::infrastructure::profiling::models::OptimizationStrategy::Caching));
+        assert!(recommendations.iter().any(|r| r.strategy
+            == crate::infrastructure::profiling::models::OptimizationStrategy::Caching));
 
         // Low CPU bottleneck
         let low_cpu_bottleneck = crate::infrastructure::profiling::models::Bottleneck {
@@ -293,13 +297,15 @@ mod unit_tests {
 
         let recommendations = analyzer.generate_recommendations(&low_cpu_bottleneck);
         assert!(!recommendations.is_empty());
-        assert!(recommendations.iter().any(|r| r.strategy == crate::infrastructure::profiling::models::OptimizationStrategy::MemoryOptimization));
+        assert!(recommendations.iter().any(|r| r.strategy
+            == crate::infrastructure::profiling::models::OptimizationStrategy::MemoryOptimization));
     }
 
     #[test]
     fn test_analyze_with_sample_profiling_data() {
         let analyzer = ConcreteAnalyzer::new();
-        let perf_output = "100.0 function_a\n80.0 function_b\n60.0 function_c\n40.0 function_d\n20.0 function_e";
+        let perf_output =
+            "100.0 function_a\n80.0 function_b\n60.0 function_c\n40.0 function_d\n20.0 function_e";
         let data = ProfilingData {
             session_id: "session-1".to_string(),
             raw_data: vec![],

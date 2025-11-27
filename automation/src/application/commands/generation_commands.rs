@@ -86,7 +86,10 @@ pub struct ValidateGeneratedCodeCommand {
 impl ValidateGeneratedCodeCommand {
     /// Creates a new ValidateGeneratedCodeCommand.
     pub fn new(project_id: String, code_path: PathBuf) -> Self {
-        Self { project_id, code_path }
+        Self {
+            project_id,
+            code_path,
+        }
     }
 }
 

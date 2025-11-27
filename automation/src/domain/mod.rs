@@ -62,23 +62,23 @@
 //! // They are published by aggregates and handled by the application layer
 //! ```
 
-pub mod entities;
-pub mod value_objects;
 pub mod aggregates;
+pub mod entities;
 pub mod events;
-pub mod services;
 pub mod repositories;
+pub mod services;
+pub mod value_objects;
 
 // Re-export commonly used types for convenience
-pub use entities::*;
-pub use value_objects::*;
 #[allow(unused_imports)]
 pub use aggregates::*;
+pub use entities::*;
 pub use events::*;
 #[allow(unused_imports)]
-pub use services::*;
-#[allow(unused_imports)]
 pub use repositories::*;
+#[allow(unused_imports)]
+pub use services::*;
+pub use value_objects::*;
 
 /// Prelude module for convenient imports of commonly-used domain types.
 ///
@@ -90,6 +90,6 @@ pub use repositories::*;
 pub mod prelude {
     #[allow(unused_imports)]
     pub use super::{
-        entities::*, value_objects::*, aggregates::*, events::*, services::*, repositories::*,
+        aggregates::*, entities::*, events::*, repositories::*, services::*, value_objects::*,
     };
 }

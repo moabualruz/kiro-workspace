@@ -37,7 +37,11 @@ pub struct ListProjectsQuery {
 impl ListProjectsQuery {
     /// Creates a new ListProjectsQuery.
     pub fn new(filter: Option<String>, limit: Option<usize>, offset: Option<usize>) -> Self {
-        Self { filter, limit, offset }
+        Self {
+            filter,
+            limit,
+            offset,
+        }
     }
 }
 

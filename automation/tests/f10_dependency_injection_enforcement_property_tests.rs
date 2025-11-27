@@ -17,14 +17,12 @@
 
 use proptest::prelude::*;
 use std::sync::Arc;
-use workspace_tools::core::abstractions::{
-    CodeGenerator, StandardsValidator, StorageProvider,
-};
 use workspace_tools::core::abstractions::code_generator::{
     CodeGeneratorResult, GenerationConfig, GenerationOutput,
 };
 use workspace_tools::core::abstractions::standards_validator::StandardsValidatorResult;
 use workspace_tools::core::abstractions::storage_provider::StorageProviderResult;
+use workspace_tools::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 use workspace_tools::infrastructure::di::ServiceContainer;
 
 /// Represents a module that uses injected dependencies
@@ -117,7 +115,7 @@ proptest! {
         let original_len = deps.len();
         deps.sort();
         deps.dedup();
-        
+
         prop_assert_eq!(
             deps.len(),
             original_len,
@@ -131,7 +129,7 @@ proptest! {
 fn test_service_container_enforces_injection() {
     // This test verifies that the ServiceContainer requires all dependencies
     // to be provided before building, enforcing dependency injection.
-    
+
     struct MockCodeGenerator;
 
     #[async_trait::async_trait]
@@ -144,29 +142,28 @@ fn test_service_container_enforces_injection() {
             Ok(GenerationOutput {
                 files: vec![],
                 metadata_updates: Default::default(),
-                validation_results: workspace_tools::core::abstractions::code_generator::ValidationResults {
-                    passed: true,
-                    errors: vec![],
-                    warnings: vec![],
-                    total_files: 0,
-                    files_with_errors: 0,
-                    files_with_warnings: 0,
-                },
-                statistics: workspace_tools::core::abstractions::code_generator::GenerationStatistics {
-                    total_files: 0,
-                    total_lines: 0,
-                    templates_applied: 0,
-                    boilerplates_applied: 0,
-                    duration_ms: 0,
-                    conflicts_resolved: 0,
-                },
+                validation_results:
+                    workspace_tools::core::abstractions::code_generator::ValidationResults {
+                        passed: true,
+                        errors: vec![],
+                        warnings: vec![],
+                        total_files: 0,
+                        files_with_errors: 0,
+                        files_with_warnings: 0,
+                    },
+                statistics:
+                    workspace_tools::core::abstractions::code_generator::GenerationStatistics {
+                        total_files: 0,
+                        total_lines: 0,
+                        templates_applied: 0,
+                        boilerplates_applied: 0,
+                        duration_ms: 0,
+                        conflicts_resolved: 0,
+                    },
             })
         }
 
-        async fn validate_config(
-            &self,
-            _config: &GenerationConfig,
-        ) -> CodeGeneratorResult<()> {
+        async fn validate_config(&self, _config: &GenerationConfig) -> CodeGeneratorResult<()> {
             Ok(())
         }
 
@@ -177,7 +174,10 @@ fn test_service_container_enforces_injection() {
             Ok(())
         }
 
-        fn get_last_statistics(&self) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics> {
+        fn get_last_statistics(
+            &self,
+        ) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics>
+        {
             None
         }
 
@@ -195,13 +195,17 @@ fn test_service_container_enforces_injection() {
             _code: &str,
             _language: &str,
             _file_path: &str,
-        ) -> StandardsValidatorResult<workspace_tools::core::abstractions::standards_validator::ValidationResult> {
-            Ok(workspace_tools::core::abstractions::standards_validator::ValidationResult {
-                passed: true,
-                violations: vec![],
-                total_violations: 0,
-                violations_by_severity: Default::default(),
-            })
+        ) -> StandardsValidatorResult<
+            workspace_tools::core::abstractions::standards_validator::ValidationResult,
+        > {
+            Ok(
+                workspace_tools::core::abstractions::standards_validator::ValidationResult {
+                    passed: true,
+                    violations: vec![],
+                    total_violations: 0,
+                    violations_by_severity: Default::default(),
+                },
+            )
         }
 
         async fn validate_against_standard(
@@ -209,7 +213,9 @@ fn test_service_container_enforces_injection() {
             _code: &str,
             _standard: &workspace_tools::core::abstractions::standards_validator::StandardDefinition,
             _file_path: &str,
-        ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+        ) -> StandardsValidatorResult<
+            Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
@@ -220,18 +226,20 @@ fn test_service_container_enforces_injection() {
             _standard_name: &str,
             _rule: &workspace_tools::core::abstractions::standards_validator::StandardRuleDefinition,
             _file_path: &str,
-        ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+        ) -> StandardsValidatorResult<
+            Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
-        async fn load_standards(
-            &self,
-            _config_path: &str,
-        ) -> StandardsValidatorResult<()> {
+        async fn load_standards(&self, _config_path: &str) -> StandardsValidatorResult<()> {
             Ok(())
         }
 
-        fn get_standards(&self) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition> {
+        fn get_standards(
+            &self,
+        ) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition>
+        {
             vec![]
         }
 
@@ -244,10 +252,7 @@ fn test_service_container_enforces_injection() {
 
     #[async_trait::async_trait]
     impl StorageProvider for MockStorage {
-        async fn read(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<Vec<u8>> {
+        async fn read(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<u8>> {
             Ok(vec![])
         }
 
@@ -259,38 +264,23 @@ fn test_service_container_enforces_injection() {
             Ok(())
         }
 
-        async fn exists(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<bool> {
+        async fn exists(&self, _path: &std::path::Path) -> StorageProviderResult<bool> {
             Ok(false)
         }
 
-        async fn delete(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn delete(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
-        async fn list_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<Vec<String>> {
+        async fn list_dir(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<String>> {
             Ok(vec![])
         }
 
-        async fn create_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn create_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
-        async fn delete_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn delete_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
@@ -305,13 +295,17 @@ fn test_service_container_enforces_injection() {
         async fn metadata(
             &self,
             _path: &std::path::Path,
-        ) -> StorageProviderResult<workspace_tools::core::abstractions::storage_provider::FileMetadata> {
-            Ok(workspace_tools::core::abstractions::storage_provider::FileMetadata {
-                size: 0,
-                is_dir: false,
-                modified: 0,
-                permissions: 0,
-            })
+        ) -> StorageProviderResult<
+            workspace_tools::core::abstractions::storage_provider::FileMetadata,
+        > {
+            Ok(
+                workspace_tools::core::abstractions::storage_provider::FileMetadata {
+                    size: 0,
+                    is_dir: false,
+                    modified: 0,
+                    permissions: 0,
+                },
+            )
         }
 
         async fn atomic_write(
@@ -353,7 +347,7 @@ fn test_service_container_enforces_injection() {
 fn test_service_container_trait_objects_are_shared() {
     // This test verifies that trait objects in the container are shared via Arc,
     // enabling dependency injection across multiple consumers.
-    
+
     struct MockCodeGenerator;
 
     #[async_trait::async_trait]
@@ -366,29 +360,28 @@ fn test_service_container_trait_objects_are_shared() {
             Ok(GenerationOutput {
                 files: vec![],
                 metadata_updates: Default::default(),
-                validation_results: workspace_tools::core::abstractions::code_generator::ValidationResults {
-                    passed: true,
-                    errors: vec![],
-                    warnings: vec![],
-                    total_files: 0,
-                    files_with_errors: 0,
-                    files_with_warnings: 0,
-                },
-                statistics: workspace_tools::core::abstractions::code_generator::GenerationStatistics {
-                    total_files: 0,
-                    total_lines: 0,
-                    templates_applied: 0,
-                    boilerplates_applied: 0,
-                    duration_ms: 0,
-                    conflicts_resolved: 0,
-                },
+                validation_results:
+                    workspace_tools::core::abstractions::code_generator::ValidationResults {
+                        passed: true,
+                        errors: vec![],
+                        warnings: vec![],
+                        total_files: 0,
+                        files_with_errors: 0,
+                        files_with_warnings: 0,
+                    },
+                statistics:
+                    workspace_tools::core::abstractions::code_generator::GenerationStatistics {
+                        total_files: 0,
+                        total_lines: 0,
+                        templates_applied: 0,
+                        boilerplates_applied: 0,
+                        duration_ms: 0,
+                        conflicts_resolved: 0,
+                    },
             })
         }
 
-        async fn validate_config(
-            &self,
-            _config: &GenerationConfig,
-        ) -> CodeGeneratorResult<()> {
+        async fn validate_config(&self, _config: &GenerationConfig) -> CodeGeneratorResult<()> {
             Ok(())
         }
 
@@ -399,7 +392,10 @@ fn test_service_container_trait_objects_are_shared() {
             Ok(())
         }
 
-        fn get_last_statistics(&self) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics> {
+        fn get_last_statistics(
+            &self,
+        ) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics>
+        {
             None
         }
 
@@ -417,13 +413,17 @@ fn test_service_container_trait_objects_are_shared() {
             _code: &str,
             _language: &str,
             _file_path: &str,
-        ) -> StandardsValidatorResult<workspace_tools::core::abstractions::standards_validator::ValidationResult> {
-            Ok(workspace_tools::core::abstractions::standards_validator::ValidationResult {
-                passed: true,
-                violations: vec![],
-                total_violations: 0,
-                violations_by_severity: Default::default(),
-            })
+        ) -> StandardsValidatorResult<
+            workspace_tools::core::abstractions::standards_validator::ValidationResult,
+        > {
+            Ok(
+                workspace_tools::core::abstractions::standards_validator::ValidationResult {
+                    passed: true,
+                    violations: vec![],
+                    total_violations: 0,
+                    violations_by_severity: Default::default(),
+                },
+            )
         }
 
         async fn validate_against_standard(
@@ -431,7 +431,9 @@ fn test_service_container_trait_objects_are_shared() {
             _code: &str,
             _standard: &workspace_tools::core::abstractions::standards_validator::StandardDefinition,
             _file_path: &str,
-        ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+        ) -> StandardsValidatorResult<
+            Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
@@ -442,18 +444,20 @@ fn test_service_container_trait_objects_are_shared() {
             _standard_name: &str,
             _rule: &workspace_tools::core::abstractions::standards_validator::StandardRuleDefinition,
             _file_path: &str,
-        ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+        ) -> StandardsValidatorResult<
+            Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+        > {
             Ok(vec![])
         }
 
-        async fn load_standards(
-            &self,
-            _config_path: &str,
-        ) -> StandardsValidatorResult<()> {
+        async fn load_standards(&self, _config_path: &str) -> StandardsValidatorResult<()> {
             Ok(())
         }
 
-        fn get_standards(&self) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition> {
+        fn get_standards(
+            &self,
+        ) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition>
+        {
             vec![]
         }
 
@@ -466,10 +470,7 @@ fn test_service_container_trait_objects_are_shared() {
 
     #[async_trait::async_trait]
     impl StorageProvider for MockStorage {
-        async fn read(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<Vec<u8>> {
+        async fn read(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<u8>> {
             Ok(vec![])
         }
 
@@ -481,38 +482,23 @@ fn test_service_container_trait_objects_are_shared() {
             Ok(())
         }
 
-        async fn exists(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<bool> {
+        async fn exists(&self, _path: &std::path::Path) -> StorageProviderResult<bool> {
             Ok(false)
         }
 
-        async fn delete(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn delete(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
-        async fn list_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<Vec<String>> {
+        async fn list_dir(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<String>> {
             Ok(vec![])
         }
 
-        async fn create_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn create_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
-        async fn delete_dir(
-            &self,
-            _path: &std::path::Path,
-        ) -> StorageProviderResult<()> {
+        async fn delete_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
             Ok(())
         }
 
@@ -527,13 +513,17 @@ fn test_service_container_trait_objects_are_shared() {
         async fn metadata(
             &self,
             _path: &std::path::Path,
-        ) -> StorageProviderResult<workspace_tools::core::abstractions::storage_provider::FileMetadata> {
-            Ok(workspace_tools::core::abstractions::storage_provider::FileMetadata {
-                size: 0,
-                is_dir: false,
-                modified: 0,
-                permissions: 0,
-            })
+        ) -> StorageProviderResult<
+            workspace_tools::core::abstractions::storage_provider::FileMetadata,
+        > {
+            Ok(
+                workspace_tools::core::abstractions::storage_provider::FileMetadata {
+                    size: 0,
+                    is_dir: false,
+                    modified: 0,
+                    permissions: 0,
+                },
+            )
         }
 
         async fn atomic_write(
@@ -556,7 +546,7 @@ fn test_service_container_trait_objects_are_shared() {
     let cloned = container.clone();
     let _gen1 = container.get_code_generator();
     let _gen2 = cloned.get_code_generator();
-    
+
     // Both should be able to access the same services
     assert!(true, "Container trait objects are properly shared");
 }

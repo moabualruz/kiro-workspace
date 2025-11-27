@@ -1,0 +1,86 @@
+{
+  "id": "baseline-bbb84229",
+  "timestamp": "2025-11-27T09:41:10.273153500Z",
+  "system_config": {
+    "cpu_model": "Znh Kfoempqullfandrqsq",
+    "cpu_cores": 5,
+    "memory_gb": 52,
+    "os": "Windows",
+    "rust_version": "1.41.6"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 5562,
+    "iterations": 23,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "y97nw_y_c6er_p8",
+      "cpu_time_ms": 270.2335218540575,
+      "call_count": 2616,
+      "memory_bytes": 674985,
+      "percentage_of_total": 7.006304492865535
+    },
+    {
+      "function_name": "_4gq8____49_18p5_6_6c",
+      "cpu_time_ms": 224.77309574264734,
+      "call_count": 6307,
+      "memory_bytes": 645241,
+      "percentage_of_total": 5.827658758884503
+    },
+    {
+      "function_name": "me_fqv20_3st_6",
+      "cpu_time_ms": 694.2008905915957,
+      "call_count": 4189,
+      "memory_bytes": 289462,
+      "percentage_of_total": 17.99844366210751
+    },
+    {
+      "function_name": "n_y8riq3",
+      "cpu_time_ms": 812.1921290482683,
+      "call_count": 9689,
+      "memory_bytes": 526030,
+      "percentage_of_total": 21.057585024163295
+    },
+    {
+      "function_name": "fo9",
+      "cpu_time_ms": 307.45959350333567,
+      "call_count": 6567,
+      "memory_bytes": 573933,
+      "percentage_of_total": 7.971459338417705
+    },
+    {
+      "function_name": "o_",
+      "cpu_time_ms": 703.6945860460995,
+      "call_count": 244,
+      "memory_bytes": 292667,
+      "percentage_of_total": 18.244585297906156
+    },
+    {
+      "function_name": "k_n9_7_h_ll2k__",
+      "cpu_time_ms": 454.44855711539066,
+      "call_count": 4876,
+      "memory_bytes": 908697,
+      "percentage_of_total": 11.782420425299334
+    },
+    {
+      "function_name": "__7_g6_",
+      "cpu_time_ms": 116.59138566197434,
+      "call_count": 868,
+      "memory_bytes": 668641,
+      "percentage_of_total": 3.0228475860003448
+    },
+    {
+      "function_name": "m8c__na80fml67_qs_2f_",
+      "cpu_time_ms": 273.4113439007212,
+      "call_count": 1420,
+      "memory_bytes": 540020,
+      "percentage_of_total": 7.08869541435562
+    }
+  ],
+  "total_execution_time": {
+    "secs": 12,
+    "nanos": 0
+  }
+}

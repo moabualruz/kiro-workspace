@@ -38,17 +38,15 @@ impl ConcreteBaselineManager {
     /// Ensure baseline directory exists
     fn ensure_baseline_dir(&self) -> Result<()> {
         fs::create_dir_all(&self.baseline_dir).map_err(|e| {
-            ProfilingError::CollectionFailed(format!(
-                "Failed to create baseline directory: {}",
-                e
-            ))
+            ProfilingError::CollectionFailed(format!("Failed to create baseline directory: {}", e))
         })?;
         Ok(())
     }
 
     /// Generate a unique baseline ID
     pub fn generate_baseline_id() -> String {
-        format!("baseline-{}", Uuid::new_v4().to_string()[..8].to_string())
+        let uuid_str = Uuid::new_v4().to_string();
+        format!("baseline-{}", &uuid_str[..8])
     }
 
     /// Get the file path for a baseline
@@ -77,10 +75,10 @@ impl ConcreteBaselineManager {
 
         // Parse markdown index format
         for line in content.lines() {
-            if line.starts_with("- ") {
+            if let Some(stripped) = line.strip_prefix("- ") {
                 // Parse baseline info from markdown line
                 // Format: "- baseline-xxx | workflow-type | timestamp | path"
-                let parts: Vec<&str> = line[2..].split(" | ").collect();
+                let parts: Vec<&str> = stripped.split(" | ").collect();
                 if parts.len() >= 4 {
                     if let Ok(timestamp) = parts[2].parse::<DateTime<Utc>>() {
                         baselines.push(BaselineInfo {
@@ -108,7 +106,10 @@ impl ConcreteBaselineManager {
         for baseline in baselines {
             content.push_str(&format!(
                 "| {} | {} | {} | {} |\n",
-                baseline.id, baseline.workflow_type, baseline.timestamp, baseline.file_path.display()
+                baseline.id,
+                baseline.workflow_type,
+                baseline.timestamp,
+                baseline.file_path.display()
             ));
         }
 
@@ -198,10 +199,7 @@ impl BaselineManager for ConcreteBaselineManager {
     fn store_in_version_control(&self, baseline: &BaselineMetrics, vcs_path: &Path) -> Result<()> {
         // Create version control directory structure
         fs::create_dir_all(vcs_path).map_err(|e| {
-            ProfilingError::CollectionFailed(format!(
-                "Failed to create VCS directory: {}",
-                e
-            ))
+            ProfilingError::CollectionFailed(format!("Failed to create VCS directory: {}", e))
         })?;
 
         // Store baseline JSON
@@ -269,7 +267,8 @@ impl BaselineManager for ConcreteBaselineManager {
                 let current_time = current_metrics.cpu_time_ms;
 
                 if baseline_time > 0.0 {
-                    let percentage_change = ((current_time - baseline_time) / baseline_time) * 100.0;
+                    let percentage_change =
+                        ((current_time - baseline_time) / baseline_time) * 100.0;
 
                     if percentage_change < -0.1 {
                         // Improvement (negative change)
@@ -314,8 +313,8 @@ impl BaselineManager for ConcreteBaselineManager {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::time::Duration;
     use chrono::Utc;
+    use std::time::Duration;
 
     fn create_test_baseline() -> BaselineMetrics {
         BaselineMetrics {
@@ -433,7 +432,10 @@ mod tests {
     fn test_get_baseline_path() {
         let manager = ConcreteBaselineManager::new();
         let path = manager.get_baseline_path("test-baseline");
-        assert_eq!(path, PathBuf::from("profiling/baselines/test-baseline.json"));
+        assert_eq!(
+            path,
+            PathBuf::from("profiling/baselines/test-baseline.json")
+        );
     }
 
     #[test]
@@ -449,7 +451,8 @@ mod tests {
         let baseline = create_test_baseline();
         let analysis = create_test_analysis();
 
-        let result = manager.compare_baseline(&analysis, &baseline)
+        let result = manager
+            .compare_baseline(&analysis, &baseline)
             .expect("comparison failed");
 
         // Identical profiles should have ~0% difference
@@ -470,7 +473,8 @@ mod tests {
         }
         improved_analysis.total_execution_time = Duration::from_millis(100);
 
-        let result = manager.compare_baseline(&improved_analysis, &baseline)
+        let result = manager
+            .compare_baseline(&improved_analysis, &baseline)
             .expect("comparison failed");
 
         // Should detect improvements
@@ -491,7 +495,8 @@ mod tests {
         }
         degraded_analysis.total_execution_time = Duration::from_millis(300);
 
-        let result = manager.compare_baseline(&degraded_analysis, &baseline)
+        let result = manager
+            .compare_baseline(&degraded_analysis, &baseline)
             .expect("comparison failed");
 
         // Should detect regressions
@@ -514,7 +519,8 @@ mod tests {
         // Total stays the same
         mixed_analysis.total_execution_time = Duration::from_millis(200);
 
-        let result = manager.compare_baseline(&mixed_analysis, &baseline)
+        let result = manager
+            .compare_baseline(&mixed_analysis, &baseline)
             .expect("comparison failed");
 
         // Should detect both improvements and regressions
@@ -528,7 +534,8 @@ mod tests {
         let baseline = create_test_baseline();
         let analysis = create_test_analysis();
 
-        let result = manager.compare_baseline(&analysis, &baseline)
+        let result = manager
+            .compare_baseline(&analysis, &baseline)
             .expect("comparison failed");
 
         // Verify result structure

@@ -41,36 +41,36 @@
 //! let data = profiler.stop_profiling(&session.id)?;
 //! ```
 
-pub mod error;
-pub mod models;
-pub mod profiler;
-pub mod profiler_impl;
-pub mod perf_integration;
 pub mod analyzer;
 pub mod analyzer_impl;
-pub mod reporter;
-pub mod reporter_impl;
 pub mod baseline;
 pub mod baseline_impl;
+pub mod error;
+pub mod models;
+pub mod perf_integration;
 pub mod pipeline;
+pub mod profiler;
+pub mod profiler_impl;
+pub mod reporter;
+pub mod reporter_impl;
 
 #[cfg(test)]
 pub mod tests;
 
 // Re-export commonly used types
+pub use analyzer::Analyzer;
+pub use baseline::BaselineManager;
 pub use error::{ProfilingError, Result};
 pub use models::{
-    ProfilingConfig, ProfilingSession, ProfilingData, SystemConfig, WorkloadParams,
-    OperationMetrics, FunctionMetrics, Bottleneck, OptimizationRecommendation,
-    OptimizationStrategy, AnalysisResult, BaselineMetrics, BaselineMetadata, BaselineInfo,
-    ComparisonResult, FunctionImprovement, FunctionRegression, ProfilingReport,
-    ProfilingDocumentation, ToolValidation,
+    AnalysisResult, BaselineInfo, BaselineMetadata, BaselineMetrics, Bottleneck, ComparisonResult,
+    FunctionImprovement, FunctionMetrics, FunctionRegression, OperationMetrics,
+    OptimizationRecommendation, OptimizationStrategy, ProfilingConfig, ProfilingData,
+    ProfilingDocumentation, ProfilingReport, ProfilingSession, SystemConfig, ToolValidation,
+    WorkloadParams,
 };
-pub use profiler::Profiler;
-pub use analyzer::Analyzer;
-pub use reporter::Reporter;
-pub use baseline::BaselineManager;
 pub use pipeline::ProfilingPipeline;
+pub use profiler::Profiler;
+pub use reporter::Reporter;
 
 /// Prelude module for convenient imports
 ///
@@ -80,11 +80,11 @@ pub use pipeline::ProfilingPipeline;
 /// use workspace_tools::infrastructure::profiling::prelude::*;
 /// ```
 pub mod prelude {
+    pub use super::analyzer::Analyzer;
+    pub use super::baseline::BaselineManager;
     pub use super::error::{ProfilingError, Result};
     pub use super::models::*;
-    pub use super::profiler::Profiler;
-    pub use super::analyzer::Analyzer;
-    pub use super::reporter::Reporter;
-    pub use super::baseline::BaselineManager;
     pub use super::pipeline::ProfilingPipeline;
+    pub use super::profiler::Profiler;
+    pub use super::reporter::Reporter;
 }

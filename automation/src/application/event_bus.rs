@@ -31,7 +31,7 @@ use std::sync::{Arc, RwLock};
 pub trait EventHandler: Send + Sync {
     /// Handle an event. Returns Ok(()) on success, Err with reason on failure.
     fn handle(&self, event: &dyn Any) -> Result<(), String>;
-    
+
     /// Get the name of this handler for logging purposes.
     fn name(&self) -> &str;
 }
@@ -345,14 +345,14 @@ impl EventBus {
         let event_type_name = std::any::type_name::<E>();
 
         let subscribers = self.subscribers.read().unwrap();
-        
+
         if let Some(handlers) = subscribers.get(&event_type_id) {
             // Sort handlers by priority (highest first)
             let mut sorted_handlers: Vec<_> = handlers.iter().collect();
             sorted_handlers.sort_by(|a, b| b.1.priority.cmp(&a.1.priority));
-            
+
             let mut handler_errors = Vec::new();
-            
+
             for (handler, metadata) in sorted_handlers {
                 match handler.handle(&*event_box) {
                     Ok(()) => {
@@ -365,19 +365,19 @@ impl EventBus {
                             metadata.name, event_type_name, reason
                         );
                         eprintln!("{}", error_msg);
-                        
+
                         // Track error for potential recovery strategies
                         handler_errors.push((metadata.name.clone(), reason));
                     }
                 }
             }
-            
+
             // Store errors for monitoring
             if !handler_errors.is_empty() {
                 let mut errors = self.handler_errors.write().unwrap();
                 errors.extend(handler_errors);
             }
-            
+
             // Error isolation: even if handlers failed, publishing is considered successful
             // The errors are logged but don't prevent other handlers from executing
             Ok(())
@@ -433,7 +433,7 @@ impl EventBus {
         E: 'static,
     {
         let subscribers = self.subscribers.read().unwrap();
-        
+
         if let Some(handlers) = subscribers.get(&TypeId::of::<E>()) {
             handlers
                 .iter()
@@ -467,7 +467,7 @@ impl EventBus {
         E: 'static,
     {
         let subscribers = self.subscribers.read().unwrap();
-        
+
         if let Some(handlers) = subscribers.get(&TypeId::of::<E>()) {
             handlers
                 .iter()
@@ -518,19 +518,13 @@ mod tests {
     #[test]
     fn test_event_bus_error_display() {
         let error = EventBusError::PublishError("TestEvent".to_string());
-        assert_eq!(
-            error.to_string(),
-            "Publish error: TestEvent"
-        );
+        assert_eq!(error.to_string(), "Publish error: TestEvent");
     }
 
     #[test]
     fn test_event_bus_error_handler_not_found() {
         let error = EventBusError::HandlerNotFound("TestHandler".to_string());
-        assert_eq!(
-            error.to_string(),
-            "Handler not found: TestHandler"
-        );
+        assert_eq!(error.to_string(), "Handler not found: TestHandler");
     }
 
     #[test]
@@ -578,9 +572,9 @@ mod tests {
         let bus = EventBus::new();
         let handler = Arc::new(TestEventHandler::new());
         let metadata = HandlerMetadata::new("TestHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(handler.clone() as Arc<dyn EventHandler>, metadata);
-        
+
         let result = bus.publish("test event".to_string());
         assert!(result.is_ok());
         assert_eq!(handler.get_call_count(), 1);
@@ -600,10 +594,10 @@ mod tests {
         let handler2 = Arc::new(TestEventHandler::new());
         let metadata1 = HandlerMetadata::new("Handler1".to_string(), "String".to_string(), 0);
         let metadata2 = HandlerMetadata::new("Handler2".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(handler1.clone() as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(handler2.clone() as Arc<dyn EventHandler>, metadata2);
-        
+
         let result = bus.publish("test event".to_string());
         assert!(result.is_ok());
         assert_eq!(handler1.get_call_count(), 1);
@@ -630,10 +624,10 @@ mod tests {
         let success_handler = Arc::new(TestEventHandler::new());
         let metadata1 = HandlerMetadata::new("FailingHandler".to_string(), "String".to_string(), 0);
         let metadata2 = HandlerMetadata::new("SuccessHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(failing_handler as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(success_handler.clone() as Arc<dyn EventHandler>, metadata2);
-        
+
         let result = bus.publish("test event".to_string());
         // Publishing should still succeed even though one handler failed
         assert!(result.is_ok());
@@ -646,10 +640,10 @@ mod tests {
         let bus = EventBus::new();
         let handler = Arc::new(TestEventHandler::new());
         let metadata = HandlerMetadata::new("TestHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(handler.clone() as Arc<dyn EventHandler>, metadata);
         assert_eq!(bus.subscriber_count::<String>(), 1);
-        
+
         let result = bus.unsubscribe::<String>();
         assert!(result.is_ok());
         assert_eq!(bus.subscriber_count::<String>(), 0);
@@ -662,10 +656,10 @@ mod tests {
         let handler2 = Arc::new(FailingEventHandler);
         let metadata1 = HandlerMetadata::new("Handler1".to_string(), "String".to_string(), 1);
         let metadata2 = HandlerMetadata::new("Handler2".to_string(), "String".to_string(), 2);
-        
+
         bus.subscribe::<String>(handler1 as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(handler2 as Arc<dyn EventHandler>, metadata2);
-        
+
         let subscribers = bus.subscribers::<String>();
         assert_eq!(subscribers.len(), 2);
         assert!(subscribers.iter().any(|m| m.name == "Handler1"));
@@ -679,10 +673,10 @@ mod tests {
         let handler2 = Arc::new(FailingEventHandler);
         let metadata1 = HandlerMetadata::new("Handler1".to_string(), "String".to_string(), 0);
         let metadata2 = HandlerMetadata::new("Handler2".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(handler1 as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(handler2 as Arc<dyn EventHandler>, metadata2);
-        
+
         let subscriber_names = bus.subscriber_names::<String>();
         assert_eq!(subscriber_names.len(), 2);
         assert!(subscriber_names.contains(&"Handler1".to_string()));
@@ -701,24 +695,24 @@ mod tests {
         let bus = EventBus::new();
         let handler = Arc::new(TestEventHandler::new());
         let metadata = HandlerMetadata::new("TestHandler".to_string(), "String".to_string(), 0);
-        
+
         // Initially no subscribers
         assert_eq!(bus.subscriber_count::<String>(), 0);
-        
+
         // Subscribe
         bus.subscribe::<String>(handler.clone() as Arc<dyn EventHandler>, metadata);
         assert_eq!(bus.subscriber_count::<String>(), 1);
-        
+
         // Publish should call handler
         let result = bus.publish("test".to_string());
         assert!(result.is_ok());
         assert_eq!(handler.get_call_count(), 1);
-        
+
         // Unsubscribe
         let result = bus.unsubscribe::<String>();
         assert!(result.is_ok());
         assert_eq!(bus.subscriber_count::<String>(), 0);
-        
+
         // Publish should not call handler
         let result = bus.publish("test".to_string());
         assert!(result.is_ok());
@@ -731,29 +725,29 @@ mod tests {
         let handler1 = Arc::new(TestEventHandler::new());
         let handler2 = Arc::new(TestEventHandler::new());
         let handler3 = Arc::new(TestEventHandler::new());
-        
+
         // Subscribe with different priorities
         let metadata1 = HandlerMetadata::new("Handler1".to_string(), "String".to_string(), 1);
         let metadata2 = HandlerMetadata::new("Handler2".to_string(), "String".to_string(), 3);
         let metadata3 = HandlerMetadata::new("Handler3".to_string(), "String".to_string(), 2);
-        
+
         bus.subscribe::<String>(handler1.clone() as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(handler2.clone() as Arc<dyn EventHandler>, metadata2);
         bus.subscribe::<String>(handler3.clone() as Arc<dyn EventHandler>, metadata3);
-        
+
         // Publish event
         let result = bus.publish("test".to_string());
         assert!(result.is_ok());
-        
+
         // All handlers should be called
         assert_eq!(handler1.get_call_count(), 1);
         assert_eq!(handler2.get_call_count(), 1);
         assert_eq!(handler3.get_call_count(), 1);
-        
+
         // Verify that all handlers are registered with correct priorities
         let subscribers = bus.subscribers::<String>();
         assert_eq!(subscribers.len(), 3);
-        
+
         // Check that all priorities are present (order in subscribers list is insertion order)
         let priorities: Vec<u32> = subscribers.iter().map(|m| m.priority).collect();
         assert!(priorities.contains(&1));
@@ -765,9 +759,9 @@ mod tests {
     fn test_subscribe_simple_creates_default_metadata() {
         let bus = EventBus::new();
         let handler = Arc::new(TestEventHandler::new());
-        
+
         bus.subscribe_simple::<String>(handler.clone() as Arc<dyn EventHandler>);
-        
+
         assert_eq!(bus.subscriber_count::<String>(), 1);
         let subscribers = bus.subscribers::<String>();
         assert_eq!(subscribers.len(), 1);
@@ -784,7 +778,10 @@ mod tests {
 
     #[test]
     fn test_handler_metadata_with_default_priority() {
-        let metadata = HandlerMetadata::with_default_priority("TestHandler".to_string(), "TestEvent".to_string());
+        let metadata = HandlerMetadata::with_default_priority(
+            "TestHandler".to_string(),
+            "TestEvent".to_string(),
+        );
         assert_eq!(metadata.name, "TestHandler");
         assert_eq!(metadata.event_type, "TestEvent");
         assert_eq!(metadata.priority, 0);
@@ -795,16 +792,16 @@ mod tests {
         let bus = EventBus::new();
         let failing_handler = Arc::new(FailingEventHandler);
         let metadata = HandlerMetadata::new("FailingHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(failing_handler as Arc<dyn EventHandler>, metadata);
-        
+
         // Initially no errors
         assert_eq!(bus.handler_error_count(), 0);
-        
+
         // Publish event - handler will fail
         let result = bus.publish("test".to_string());
         assert!(result.is_ok()); // Publishing succeeds despite handler failure
-        
+
         // Error should be tracked
         assert_eq!(bus.handler_error_count(), 1);
         let errors = bus.get_handler_errors();
@@ -820,17 +817,17 @@ mod tests {
         let success_handler = Arc::new(TestEventHandler::new());
         let metadata1 = HandlerMetadata::new("FailingHandler".to_string(), "String".to_string(), 0);
         let metadata2 = HandlerMetadata::new("SuccessHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(failing_handler as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(success_handler.clone() as Arc<dyn EventHandler>, metadata2);
-        
+
         // Publish event
         let result = bus.publish("test".to_string());
         assert!(result.is_ok());
-        
+
         // Success handler should still be called
         assert_eq!(success_handler.get_call_count(), 1);
-        
+
         // Error should be tracked
         assert_eq!(bus.handler_error_count(), 1);
     }
@@ -840,14 +837,14 @@ mod tests {
         let bus = EventBus::new();
         let failing_handler = Arc::new(FailingEventHandler);
         let metadata = HandlerMetadata::new("FailingHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(failing_handler as Arc<dyn EventHandler>, metadata);
-        
+
         // Publish event - handler will fail
         let result = bus.publish("test".to_string());
         assert!(result.is_ok());
         assert_eq!(bus.handler_error_count(), 1);
-        
+
         // Clear errors
         bus.clear_handler_errors();
         assert_eq!(bus.handler_error_count(), 0);
@@ -859,16 +856,18 @@ mod tests {
         let bus = EventBus::new();
         let failing_handler1 = Arc::new(FailingEventHandler);
         let failing_handler2 = Arc::new(FailingEventHandler);
-        let metadata1 = HandlerMetadata::new("FailingHandler1".to_string(), "String".to_string(), 0);
-        let metadata2 = HandlerMetadata::new("FailingHandler2".to_string(), "String".to_string(), 0);
-        
+        let metadata1 =
+            HandlerMetadata::new("FailingHandler1".to_string(), "String".to_string(), 0);
+        let metadata2 =
+            HandlerMetadata::new("FailingHandler2".to_string(), "String".to_string(), 0);
+
         bus.subscribe::<String>(failing_handler1 as Arc<dyn EventHandler>, metadata1);
         bus.subscribe::<String>(failing_handler2 as Arc<dyn EventHandler>, metadata2);
-        
+
         // Publish event - both handlers will fail
         let result = bus.publish("test".to_string());
         assert!(result.is_ok());
-        
+
         // Both errors should be tracked
         assert_eq!(bus.handler_error_count(), 2);
         let errors = bus.get_handler_errors();
@@ -880,16 +879,16 @@ mod tests {
         let bus = EventBus::new();
         let failing_handler = Arc::new(FailingEventHandler);
         let metadata = HandlerMetadata::new("FailingHandler".to_string(), "String".to_string(), 0);
-        
+
         bus.subscribe::<String>(failing_handler as Arc<dyn EventHandler>, metadata);
-        
+
         // Publishing should always return Ok, even with handler errors
         let result1 = bus.publish("test1".to_string());
         assert!(result1.is_ok());
-        
+
         let result2 = bus.publish("test2".to_string());
         assert!(result2.is_ok());
-        
+
         // Both errors should be tracked
         assert_eq!(bus.handler_error_count(), 2);
     }

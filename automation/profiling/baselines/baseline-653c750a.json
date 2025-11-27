@@ -1,0 +1,93 @@
+{
+  "id": "baseline-653c750a",
+  "timestamp": "2025-11-27T09:38:24.353151200Z",
+  "system_config": {
+    "cpu_model": "Rkzkgruljrys Mectrjibakwa",
+    "cpu_cores": 5,
+    "memory_gb": 61,
+    "os": "macOS",
+    "rust_version": "1.69.8"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7762,
+    "iterations": 91,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "q_3f__i_k_0f_b6b_4119",
+      "cpu_time_ms": 687.3009500098477,
+      "call_count": 8533,
+      "memory_bytes": 984846,
+      "percentage_of_total": 13.670422605180452
+    },
+    {
+      "function_name": "_57",
+      "cpu_time_ms": 918.4117058096436,
+      "call_count": 3360,
+      "memory_bytes": 993519,
+      "percentage_of_total": 18.26721779415931
+    },
+    {
+      "function_name": "__k4_lk_h__",
+      "cpu_time_ms": 665.3278958932167,
+      "call_count": 8901,
+      "memory_bytes": 627359,
+      "percentage_of_total": 13.233378344298021
+    },
+    {
+      "function_name": "__272",
+      "cpu_time_ms": 410.51344389397127,
+      "call_count": 1173,
+      "memory_bytes": 249471,
+      "percentage_of_total": 8.165116406514809
+    },
+    {
+      "function_name": "____e2m0_208xb6u",
+      "cpu_time_ms": 446.3553397473359,
+      "call_count": 8839,
+      "memory_bytes": 870266,
+      "percentage_of_total": 8.878012064929566
+    },
+    {
+      "function_name": "i_r3",
+      "cpu_time_ms": 750.9529205149431,
+      "call_count": 2799,
+      "memory_bytes": 896157,
+      "percentage_of_total": 14.936460919902217
+    },
+    {
+      "function_name": "jf",
+      "cpu_time_ms": 405.4032225848949,
+      "call_count": 1196,
+      "memory_bytes": 955162,
+      "percentage_of_total": 8.063474054790905
+    },
+    {
+      "function_name": "_lq_5_1x06",
+      "cpu_time_ms": 468.77533224875623,
+      "call_count": 6806,
+      "memory_bytes": 211287,
+      "percentage_of_total": 9.323945934648503
+    },
+    {
+      "function_name": "sw_3p1_8n2u",
+      "cpu_time_ms": 259.5311511574912,
+      "call_count": 3221,
+      "memory_bytes": 537808,
+      "percentage_of_total": 5.1620771300855
+    },
+    {
+      "function_name": "_q",
+      "cpu_time_ms": 15.07765702873192,
+      "call_count": 5425,
+      "memory_bytes": 437096,
+      "percentage_of_total": 0.29989474549072204
+    }
+  ],
+  "total_execution_time": {
+    "secs": 42,
+    "nanos": 0
+  }
+}

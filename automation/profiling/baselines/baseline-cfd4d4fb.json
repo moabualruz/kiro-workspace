@@ -1,0 +1,79 @@
+{
+  "id": "baseline-cfd4d4fb",
+  "timestamp": "2025-11-27T09:38:27.002606400Z",
+  "system_config": {
+    "cpu_model": "Rbztexhboelygnzlov Wsdxplshozilqpwkbjkumegvckz",
+    "cpu_cores": 14,
+    "memory_gb": 39,
+    "os": "Windows",
+    "rust_version": "1.32.6"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 1887,
+    "iterations": 15,
+    "concurrency_level": 2
+  },
+  "function_metrics": [
+    {
+      "function_name": "_k1n",
+      "cpu_time_ms": 572.2400363102616,
+      "call_count": 1442,
+      "memory_bytes": 552348,
+      "percentage_of_total": 11.050504426160735
+    },
+    {
+      "function_name": "__aeb_2wg__42_y5u",
+      "cpu_time_ms": 617.5725813433544,
+      "call_count": 5615,
+      "memory_bytes": 290897,
+      "percentage_of_total": 11.925919387978812
+    },
+    {
+      "function_name": "_8",
+      "cpu_time_ms": 928.5713925512922,
+      "call_count": 5778,
+      "memory_bytes": 196621,
+      "percentage_of_total": 17.93160497744482
+    },
+    {
+      "function_name": "tt87_jqqpn__sgr",
+      "cpu_time_ms": 574.6277802053103,
+      "call_count": 7574,
+      "memory_bytes": 371041,
+      "percentage_of_total": 11.096614052902174
+    },
+    {
+      "function_name": "w_8bc__t__f",
+      "cpu_time_ms": 635.9636767548428,
+      "call_count": 1146,
+      "memory_bytes": 720194,
+      "percentage_of_total": 12.28106909500911
+    },
+    {
+      "function_name": "_4fldlno0_y_7g2s_",
+      "cpu_time_ms": 232.84941024515211,
+      "call_count": 5143,
+      "memory_bytes": 427846,
+      "percentage_of_total": 4.496545636921959
+    },
+    {
+      "function_name": "_vpv_g_9l____4__",
+      "cpu_time_ms": 693.2479993040812,
+      "call_count": 3350,
+      "memory_bytes": 39633,
+      "percentage_of_total": 13.387284353839343
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 923.333594537392,
+      "call_count": 3684,
+      "memory_bytes": 242914,
+      "percentage_of_total": 17.83045806974303
+    }
+  ],
+  "total_execution_time": {
+    "secs": 33,
+    "nanos": 0
+  }
+}

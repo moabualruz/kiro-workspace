@@ -14,15 +14,9 @@
 
 pub mod cache_manager;
 
-pub use cache_manager::{
-    Cache, CacheError, CacheResult, CacheStats,
-    InMemoryCache,
-};
+pub use cache_manager::{Cache, CacheError, CacheResult, CacheStats, InMemoryCache};
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::cache_manager::{
-        Cache, CacheError, CacheResult, CacheStats,
-        InMemoryCache,
-    };
+    pub use super::cache_manager::{Cache, CacheError, CacheResult, CacheStats, InMemoryCache};
 }

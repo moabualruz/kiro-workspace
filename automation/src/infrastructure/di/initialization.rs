@@ -4,8 +4,8 @@
 //! with concrete implementations of trait abstractions.
 
 use super::{DIContainerResult, ServiceContainer};
-use crate::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 use crate::application::EventBus;
+use crate::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 use std::sync::Arc;
 
 // Re-export DIContainerError for use in this module
@@ -57,9 +57,9 @@ impl ServiceContainerFactory {
     /// Returns `DIContainerError` if initialization fails.
     fn create_code_generator() -> DIContainerResult<Arc<dyn CodeGenerator>> {
         use crate::infrastructure::generation::code_generator_impl::CodeGeneratorAdapter;
+        use crate::infrastructure::generation::conflict_resolver::ConflictResolver;
         use crate::infrastructure::generation::orchestrator::GenerationOrchestrator;
         use crate::infrastructure::generation::precedence::TemplatePrecedenceEngine;
-        use crate::infrastructure::generation::conflict_resolver::ConflictResolver;
         use crate::infrastructure::metadata::file_store::FileMetadataStore;
         use std::env;
 
@@ -69,20 +69,16 @@ impl ServiceContainerFactory {
 
         // Create metadata store with a temporary directory
         let metadata_dir = env::temp_dir().join("workspace-tools-metadata");
-        let metadata_store = Box::new(
-            FileMetadataStore::new(&metadata_dir)
-                .map_err(|e| DIContainerError::configuration_error(format!(
-                    "Failed to initialize metadata store: {:?}",
-                    e
-                )))?
-        );
+        let metadata_store = Box::new(FileMetadataStore::new(&metadata_dir).map_err(|e| {
+            DIContainerError::configuration_error(format!(
+                "Failed to initialize metadata store: {:?}",
+                e
+            ))
+        })?);
 
         // Create the orchestrator
-        let orchestrator = GenerationOrchestrator::new(
-            precedence_engine,
-            conflict_resolver,
-            metadata_store,
-        );
+        let orchestrator =
+            GenerationOrchestrator::new(precedence_engine, conflict_resolver, metadata_store);
 
         // Wrap it in the adapter
         let adapter = CodeGeneratorAdapter::new(orchestrator);
@@ -159,7 +155,7 @@ impl ServiceContainerFactory {
         storage_provider: Arc<dyn StorageProvider>,
     ) -> DIContainerResult<ServiceContainer> {
         let event_bus = Self::create_event_bus()?;
-        
+
         ServiceContainer::builder()
             .with_code_generator(code_generator)
             .with_standards_validator(standards_validator)
@@ -209,9 +205,9 @@ mod tests {
     #[test]
     fn test_factory_with_custom_implementations() {
         use crate::infrastructure::generation::code_generator_impl::CodeGeneratorAdapter;
+        use crate::infrastructure::generation::conflict_resolver::ConflictResolver;
         use crate::infrastructure::generation::orchestrator::GenerationOrchestrator;
         use crate::infrastructure::generation::precedence::TemplatePrecedenceEngine;
-        use crate::infrastructure::generation::conflict_resolver::ConflictResolver;
         use crate::infrastructure::metadata::file_store::FileMetadataStore;
         use crate::infrastructure::standards::standards_validator_impl::StandardsValidatorAdapter;
         use crate::infrastructure::storage::storage_provider_impl::StorageProviderAdapter;
@@ -222,16 +218,21 @@ mod tests {
         let conflict_resolver = ConflictResolver::default();
         let metadata_dir = env::temp_dir().join("test-metadata");
         let metadata_store = Box::new(FileMetadataStore::new(&metadata_dir).unwrap());
-        let orchestrator = GenerationOrchestrator::new(precedence_engine, conflict_resolver, metadata_store);
-        
+        let orchestrator =
+            GenerationOrchestrator::new(precedence_engine, conflict_resolver, metadata_store);
+
         let code_gen = Arc::new(CodeGeneratorAdapter::new(orchestrator));
         let validator = Arc::new(StandardsValidatorAdapter::new());
         let storage = Arc::new(StorageProviderAdapter::new());
 
         // Create container with custom implementations
-        let result = ServiceContainerFactory::create_with_implementations(code_gen, validator, storage);
+        let result =
+            ServiceContainerFactory::create_with_implementations(code_gen, validator, storage);
 
-        assert!(result.is_ok(), "Factory should create container with custom implementations");
+        assert!(
+            result.is_ok(),
+            "Factory should create container with custom implementations"
+        );
 
         let container = result.unwrap();
         let _gen = container.get_code_generator();
@@ -247,7 +248,7 @@ mod tests {
 
         let container = result.unwrap();
         let event_bus = container.get_event_bus();
-        
+
         // Event bus should be initialized with no subscribers
         assert_eq!(event_bus.total_subscriber_count(), 0);
     }

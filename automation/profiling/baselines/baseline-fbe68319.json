@@ -1,0 +1,86 @@
+{
+  "id": "baseline-fbe68319",
+  "timestamp": "2025-11-27T09:40:12.240162500Z",
+  "system_config": {
+    "cpu_model": "Bxoehzegojtladkxf Wppo",
+    "cpu_cores": 15,
+    "memory_gb": 17,
+    "os": "Windows",
+    "rust_version": "1.09.6"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 5049,
+    "iterations": 23,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "x5ew_pd93_sk_p2_i_",
+      "cpu_time_ms": 242.74658698946044,
+      "call_count": 8647,
+      "memory_bytes": 334422,
+      "percentage_of_total": 6.385598463642607
+    },
+    {
+      "function_name": "x5_0m41t_ayre",
+      "cpu_time_ms": 803.4034275562838,
+      "call_count": 8447,
+      "memory_bytes": 255285,
+      "percentage_of_total": 21.134021929261372
+    },
+    {
+      "function_name": "_9t7cur_xr__",
+      "cpu_time_ms": 810.6208279440978,
+      "call_count": 1356,
+      "memory_bytes": 367222,
+      "percentage_of_total": 21.32388009122152
+    },
+    {
+      "function_name": "cy__xgqu_6v4r_f1__ap",
+      "cpu_time_ms": 498.99629828722976,
+      "call_count": 6506,
+      "memory_bytes": 467606,
+      "percentage_of_total": 13.126404927969714
+    },
+    {
+      "function_name": "__72p__2b2xw35ckk1io5",
+      "cpu_time_ms": 63.752197927778695,
+      "call_count": 5534,
+      "memory_bytes": 487227,
+      "percentage_of_total": 1.6770408275982818
+    },
+    {
+      "function_name": "_5",
+      "cpu_time_ms": 669.4917095062465,
+      "call_count": 1109,
+      "memory_bytes": 260292,
+      "percentage_of_total": 17.61139171785829
+    },
+    {
+      "function_name": "w892e_e81_1j",
+      "cpu_time_ms": 123.42992882182541,
+      "call_count": 2812,
+      "memory_bytes": 583077,
+      "percentage_of_total": 3.2469002906573743
+    },
+    {
+      "function_name": "___d5v_19e_9__0cu",
+      "cpu_time_ms": 532.754840413357,
+      "call_count": 7479,
+      "memory_bytes": 265382,
+      "percentage_of_total": 14.014444168433975
+    },
+    {
+      "function_name": "___d1p92g_fm_4_surxo",
+      "cpu_time_ms": 56.27382352121542,
+      "call_count": 3820,
+      "memory_bytes": 408759,
+      "percentage_of_total": 1.4803175833568785
+    }
+  ],
+  "total_execution_time": {
+    "secs": 33,
+    "nanos": 0
+  }
+}

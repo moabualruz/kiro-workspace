@@ -82,13 +82,13 @@
 //! It uses `DashMap` for lock-free concurrent access to handlers, enabling efficient
 //! concurrent query dispatch.
 
+use dashmap::DashMap;
 use std::any::{Any, TypeId};
 use std::sync::Arc;
-use dashmap::DashMap;
 
-use crate::application::queries::Query;
-use crate::application::handlers::QueryHandler;
 use crate::application::errors::QueryError;
+use crate::application::handlers::QueryHandler;
+use crate::application::queries::Query;
 
 /// Central dispatcher for queries.
 ///
@@ -272,28 +272,27 @@ impl QueryBus {
         Q::Error: From<QueryError>,
     {
         let type_id = TypeId::of::<Q>();
-        
+
         // Look up handler by TypeId
         let handler_entry = self.handlers.get(&type_id);
-        
+
         if handler_entry.is_none() {
             return Err(QueryError::HandlerNotFound {
                 query_type: std::any::type_name::<Q>().to_string(),
-            }.into());
+            }
+            .into());
         }
 
         let handler_arc = handler_entry.unwrap();
-        
+
         // Downcast to the specific handler type
         let handler = handler_arc
             .value()
             .clone()
             .downcast::<Arc<dyn QueryHandler<Q>>>()
-            .map_err(|_| {
-                QueryError::ExecutionError {
-                    query_type: std::any::type_name::<Q>().to_string(),
-                    reason: "Failed to downcast handler".to_string(),
-                }
+            .map_err(|_| QueryError::ExecutionError {
+                query_type: std::any::type_name::<Q>().to_string(),
+                reason: "Failed to downcast handler".to_string(),
             })?;
 
         // Dispatch to handler

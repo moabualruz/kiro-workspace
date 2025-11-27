@@ -66,5 +66,5 @@ impl CliCommand for DeleteProjectCommand {
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::{CreateProjectCommand, ListProjectsCommand, DeleteProjectCommand};
+    pub use super::{CreateProjectCommand, DeleteProjectCommand, ListProjectsCommand};
 }

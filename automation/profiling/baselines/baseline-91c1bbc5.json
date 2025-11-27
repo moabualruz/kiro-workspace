@@ -1,0 +1,86 @@
+{
+  "id": "baseline-91c1bbc5",
+  "timestamp": "2025-11-27T09:41:10.282008700Z",
+  "system_config": {
+    "cpu_model": "Nyfjiobveqfwybagjgiytdpu Rtrjj",
+    "cpu_cores": 9,
+    "memory_gb": 40,
+    "os": "Linux",
+    "rust_version": "1.16.3"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 948,
+    "iterations": 78,
+    "concurrency_level": 8
+  },
+  "function_metrics": [
+    {
+      "function_name": "bmbw93___e75_ne23",
+      "cpu_time_ms": 774.063016508766,
+      "call_count": 5754,
+      "memory_bytes": 310169,
+      "percentage_of_total": 15.836966436990775
+    },
+    {
+      "function_name": "_e0",
+      "cpu_time_ms": 260.6968000418402,
+      "call_count": 1749,
+      "memory_bytes": 948229,
+      "percentage_of_total": 5.333734314183918
+    },
+    {
+      "function_name": "u2d___sw_",
+      "cpu_time_ms": 220.1647423270348,
+      "call_count": 8120,
+      "memory_bytes": 783060,
+      "percentage_of_total": 4.5044674147695645
+    },
+    {
+      "function_name": "_qk",
+      "cpu_time_ms": 364.7774917984009,
+      "call_count": 1124,
+      "memory_bytes": 415670,
+      "percentage_of_total": 7.463176474489955
+    },
+    {
+      "function_name": "ekx6_a___1y0___ca",
+      "cpu_time_ms": 378.58677874753675,
+      "call_count": 2634,
+      "memory_bytes": 583401,
+      "percentage_of_total": 7.745708011674902
+    },
+    {
+      "function_name": "q7a79t2",
+      "cpu_time_ms": 261.73372159628747,
+      "call_count": 4513,
+      "memory_bytes": 370691,
+      "percentage_of_total": 5.3549492430790355
+    },
+    {
+      "function_name": "_c3n3bb_",
+      "cpu_time_ms": 883.6990541139313,
+      "call_count": 5057,
+      "memory_bytes": 879585,
+      "percentage_of_total": 18.080068369012864
+    },
+    {
+      "function_name": "h_",
+      "cpu_time_ms": 876.790523212522,
+      "call_count": 8980,
+      "memory_bytes": 408799,
+      "percentage_of_total": 17.93872306548964
+    },
+    {
+      "function_name": "pp",
+      "cpu_time_ms": 867.1853962299087,
+      "call_count": 1678,
+      "memory_bytes": 767574,
+      "percentage_of_total": 17.742206670309354
+    }
+  ],
+  "total_execution_time": {
+    "secs": 36,
+    "nanos": 0
+  }
+}

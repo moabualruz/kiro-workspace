@@ -138,7 +138,7 @@ fn analyze_module_cohesion(
         m if m.contains("cache") => vec![TypeCategory::Cache],
         m if m.contains("config") => vec![TypeCategory::Configuration],
         m if m.contains("cli") => vec![TypeCategory::Handler], // CLI commands are handlers
-        m if m == "mixed" => vec![TypeCategory::Entity], // For test purposes
+        m if m == "mixed" => vec![TypeCategory::Entity],       // For test purposes
         _ => vec![TypeCategory::Other],
     };
 
@@ -269,11 +269,7 @@ mod tests {
             },
         ];
 
-        let result = analyze_module_cohesion(
-            "entities",
-            "Define domain entities",
-            &exported_types,
-        );
+        let result = analyze_module_cohesion("entities", "Define domain entities", &exported_types);
 
         assert_eq!(result.cohesion_score, 1.0);
         assert!(result.is_cohesive());
@@ -304,11 +300,7 @@ mod tests {
             },
         ];
 
-        let result = analyze_module_cohesion(
-            "mixed",
-            "Mixed concerns",
-            &exported_types,
-        );
+        let result = analyze_module_cohesion("mixed", "Mixed concerns", &exported_types);
 
         // Only 1 out of 4 types match the primary category (Entity)
         assert_eq!(result.cohesion_score, 0.25);
@@ -319,11 +311,7 @@ mod tests {
     fn test_analyze_module_cohesion_empty() {
         let exported_types = vec![];
 
-        let result = analyze_module_cohesion(
-            "empty",
-            "Empty module",
-            &exported_types,
-        );
+        let result = analyze_module_cohesion("empty", "Empty module", &exported_types);
 
         // Empty modules are perfectly cohesive
         assert_eq!(result.cohesion_score, 1.0);
@@ -517,30 +505,101 @@ mod tests {
         // by checking that all exported types are related to that responsibility.
 
         let modules = vec![
-            ("domain/entities", "Define domain entities", vec![TypeCategory::Entity]),
-            ("domain/value_objects", "Define value objects", vec![TypeCategory::ValueObject]),
-            ("domain/events", "Define domain events", vec![TypeCategory::Event]),
-            ("domain/services", "Define domain services", vec![TypeCategory::Service]),
-            ("domain/repositories", "Define repository interfaces", vec![TypeCategory::Repository]),
-            ("infrastructure/repositories", "Implement repositories", vec![TypeCategory::Repository]),
-            ("infrastructure/persistence", "Manage persistence", vec![TypeCategory::Configuration]),
-            ("infrastructure/adapters", "Wrap external services", vec![TypeCategory::Adapter]),
-            ("infrastructure/cache", "Provide caching", vec![TypeCategory::Cache]),
-            ("infrastructure/config", "Manage configuration", vec![TypeCategory::Configuration]),
-            ("application/commands", "Define commands", vec![TypeCategory::Command]),
-            ("application/queries", "Define queries", vec![TypeCategory::Query]),
-            ("application/handlers", "Implement handlers", vec![TypeCategory::Handler]),
+            (
+                "domain/entities",
+                "Define domain entities",
+                vec![TypeCategory::Entity],
+            ),
+            (
+                "domain/value_objects",
+                "Define value objects",
+                vec![TypeCategory::ValueObject],
+            ),
+            (
+                "domain/events",
+                "Define domain events",
+                vec![TypeCategory::Event],
+            ),
+            (
+                "domain/services",
+                "Define domain services",
+                vec![TypeCategory::Service],
+            ),
+            (
+                "domain/repositories",
+                "Define repository interfaces",
+                vec![TypeCategory::Repository],
+            ),
+            (
+                "infrastructure/repositories",
+                "Implement repositories",
+                vec![TypeCategory::Repository],
+            ),
+            (
+                "infrastructure/persistence",
+                "Manage persistence",
+                vec![TypeCategory::Configuration],
+            ),
+            (
+                "infrastructure/adapters",
+                "Wrap external services",
+                vec![TypeCategory::Adapter],
+            ),
+            (
+                "infrastructure/cache",
+                "Provide caching",
+                vec![TypeCategory::Cache],
+            ),
+            (
+                "infrastructure/config",
+                "Manage configuration",
+                vec![TypeCategory::Configuration],
+            ),
+            (
+                "application/commands",
+                "Define commands",
+                vec![TypeCategory::Command],
+            ),
+            (
+                "application/queries",
+                "Define queries",
+                vec![TypeCategory::Query],
+            ),
+            (
+                "application/handlers",
+                "Implement handlers",
+                vec![TypeCategory::Handler],
+            ),
             ("application/dtos", "Define DTOs", vec![TypeCategory::DTO]),
-            ("application/services", "Implement services", vec![TypeCategory::Service]),
-            ("interface/cli", "Implement CLI", vec![TypeCategory::Handler]),
-            ("interface/error_handler", "Handle errors", vec![TypeCategory::Service]),
-            ("interface/event_listeners", "Listen to events", vec![TypeCategory::Handler]),
+            (
+                "application/services",
+                "Implement services",
+                vec![TypeCategory::Service],
+            ),
+            (
+                "interface/cli",
+                "Implement CLI",
+                vec![TypeCategory::Handler],
+            ),
+            (
+                "interface/error_handler",
+                "Handle errors",
+                vec![TypeCategory::Service],
+            ),
+            (
+                "interface/event_listeners",
+                "Listen to events",
+                vec![TypeCategory::Handler],
+            ),
         ];
 
         // Verify each module has a clear responsibility
         for (module, responsibility, _categories) in modules {
             assert!(!module.is_empty(), "Module name should not be empty");
-            assert!(!responsibility.is_empty(), "Responsibility should not be empty");
+            assert!(
+                !responsibility.is_empty(),
+                "Responsibility should not be empty"
+            );
         }
     }
 
@@ -575,7 +634,8 @@ mod tests {
         // Group by module
         let mut modules: HashMap<String, Vec<_>> = HashMap::new();
         for export in &exported_types {
-            modules.entry(export.module.clone())
+            modules
+                .entry(export.module.clone())
                 .or_insert_with(Vec::new)
                 .push(export);
         }
@@ -583,12 +643,16 @@ mod tests {
         // Verify each module's exports are cohesive
         for (module, exports) in modules {
             let categories: Vec<_> = exports.iter().map(|e| e.category).collect();
-            let unique_categories: std::collections::HashSet<_> = categories.iter().cloned().collect();
+            let unique_categories: std::collections::HashSet<_> =
+                categories.iter().cloned().collect();
 
             // Each module should have only one or two related categories
-            assert!(unique_categories.len() <= 2, 
+            assert!(
+                unique_categories.len() <= 2,
                 "Module {} has too many different type categories: {:?}",
-                module, unique_categories);
+                module,
+                unique_categories
+            );
         }
     }
 }

@@ -3,10 +3,10 @@
 //! This is a reference implementation demonstrating the repository pattern.
 //! In production, this would be replaced with a database-backed implementation.
 
+use crate::domain::entities::{entity::AggregateRoot, Project};
+use crate::domain::repositories::{ProjectRepository, RepositoryError};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use crate::domain::entities::{Project, entity::AggregateRoot};
-use crate::domain::repositories::{ProjectRepository, RepositoryError};
 
 /// In-memory implementation of ProjectRepository
 ///
@@ -45,45 +45,58 @@ impl Default for ProjectRepositoryImpl {
 
 impl ProjectRepository for ProjectRepositoryImpl {
     fn find_by_id(&self, id: &str) -> Result<Project, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        store.get(id)
+
+        store
+            .get(id)
             .cloned()
             .ok_or_else(|| RepositoryError::NotFound(format!("Project not found: {}", id)))
     }
 
     fn save(&self, project: &Project) -> Result<(), RepositoryError> {
-        let mut store = self.store.write()
+        let mut store = self
+            .store
+            .write()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         store.insert(project.id().to_string(), project.clone());
         Ok(())
     }
 
     fn delete(&self, id: &str) -> Result<(), RepositoryError> {
-        let mut store = self.store.write()
+        let mut store = self
+            .store
+            .write()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        store.remove(id)
+
+        store
+            .remove(id)
             .ok_or_else(|| RepositoryError::NotFound(format!("Project not found: {}", id)))?;
         Ok(())
     }
 
     fn list_by_workspace(&self, workspace_id: &str) -> Result<Vec<Project>, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        Ok(store.values()
+
+        Ok(store
+            .values()
             .filter(|p| p.workspace_id() == workspace_id)
             .cloned()
             .collect())
     }
 
     fn exists(&self, id: &str) -> Result<bool, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         Ok(store.contains_key(id))
     }
 }
@@ -100,10 +113,10 @@ mod tests {
             "ws-1".to_string(),
             "Test Project".to_string(),
         )?;
-        
+
         repo.save(&project)?;
         let found = repo.find_by_id("proj-1")?;
-        
+
         assert_eq!(found.id(), project.id());
         Ok(())
     }
@@ -112,7 +125,7 @@ mod tests {
     fn test_find_not_found() {
         let repo = ProjectRepositoryImpl::new();
         let result = repo.find_by_id("nonexistent");
-        
+
         assert!(result.is_err());
     }
 
@@ -124,10 +137,10 @@ mod tests {
             "ws-1".to_string(),
             "Test Project".to_string(),
         )?;
-        
+
         repo.save(&project)?;
         repo.delete("proj-1")?;
-        
+
         let result = repo.find_by_id("proj-1");
         assert!(result.is_err());
         Ok(())
@@ -151,11 +164,11 @@ mod tests {
             "ws-2".to_string(),
             "Project 3".to_string(),
         )?;
-        
+
         repo.save(&proj1)?;
         repo.save(&proj2)?;
         repo.save(&proj3)?;
-        
+
         let list = repo.list_by_workspace("ws-1")?;
         assert_eq!(list.len(), 2);
         Ok(())
@@ -169,9 +182,9 @@ mod tests {
             "ws-1".to_string(),
             "Test Project".to_string(),
         )?;
-        
+
         repo.save(&project)?;
-        
+
         assert!(repo.exists("proj-1")?);
         assert!(!repo.exists("nonexistent")?);
         Ok(())

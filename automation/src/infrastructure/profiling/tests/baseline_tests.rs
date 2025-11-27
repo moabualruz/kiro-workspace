@@ -3,15 +3,15 @@
 //! This module contains property-based tests for baseline recording, comparison,
 //! and regression detection using proptest.
 
+use chrono::Utc;
 use proptest::prelude::*;
 use std::time::Duration;
-use chrono::Utc;
 
-use crate::infrastructure::profiling::baseline_impl::ConcreteBaselineManager;
 use crate::infrastructure::profiling::baseline::BaselineManager;
+use crate::infrastructure::profiling::baseline_impl::ConcreteBaselineManager;
 use crate::infrastructure::profiling::models::{
-    AnalysisResult, BaselineMetadata, FunctionMetrics, SystemConfig, WorkloadParams,
-    OptimizationRecommendation, OptimizationStrategy, Bottleneck,
+    AnalysisResult, BaselineMetadata, Bottleneck, FunctionMetrics, OptimizationRecommendation,
+    OptimizationStrategy, SystemConfig, WorkloadParams,
 };
 
 /// Strategy for generating valid function metrics
@@ -40,13 +40,15 @@ fn system_config_strategy() -> impl Strategy<Value = SystemConfig> {
         "Linux|Windows|macOS",
         "1\\.[0-9]{2}\\.[0-9]",
     )
-        .prop_map(|(cpu_model, cores, memory, os, rust_version)| SystemConfig {
-            cpu_model,
-            cpu_cores: cores,
-            memory_gb: memory,
-            os: os.to_string(),
-            rust_version,
-        })
+        .prop_map(
+            |(cpu_model, cores, memory, os, rust_version)| SystemConfig {
+                cpu_model,
+                cpu_cores: cores,
+                memory_gb: memory,
+                os: os.to_string(),
+                rust_version,
+            },
+        )
 }
 
 /// Strategy for generating workload parameters
@@ -57,12 +59,14 @@ fn workload_params_strategy() -> impl Strategy<Value = WorkloadParams> {
         1u32..100,
         1u32..16,
     )
-        .prop_map(|(workflow_type, input_size, iterations, concurrency)| WorkloadParams {
-            workflow_type: workflow_type.to_string(),
-            input_size,
-            iterations,
-            concurrency_level: concurrency,
-        })
+        .prop_map(
+            |(workflow_type, input_size, iterations, concurrency)| WorkloadParams {
+                workflow_type: workflow_type.to_string(),
+                input_size,
+                iterations,
+                concurrency_level: concurrency,
+            },
+        )
 }
 
 /// Strategy for generating analysis results
@@ -81,7 +85,11 @@ fn analysis_result_strategy() -> impl Strategy<Value = AnalysisResult> {
 
             // Get top 10
             let mut top_10 = metrics.clone();
-            top_10.sort_by(|a, b| b.cpu_time_ms.partial_cmp(&a.cpu_time_ms).unwrap_or(std::cmp::Ordering::Equal));
+            top_10.sort_by(|a, b| {
+                b.cpu_time_ms
+                    .partial_cmp(&a.cpu_time_ms)
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
             top_10.truncate(10);
 
             AnalysisResult {
@@ -102,13 +110,15 @@ fn baseline_metadata_strategy() -> impl Strategy<Value = BaselineMetadata> {
         "perf record -F 99 -g",
         "Test baseline",
     )
-        .prop_map(|(system_config, workload_params, profiling_command, notes)| BaselineMetadata {
-            profiling_date: Utc::now(),
-            system_config,
-            workload_params,
-            profiling_command: profiling_command.to_string(),
-            notes: notes.to_string(),
-        })
+        .prop_map(
+            |(system_config, workload_params, profiling_command, notes)| BaselineMetadata {
+                profiling_date: Utc::now(),
+                system_config,
+                workload_params,
+                profiling_command: profiling_command.to_string(),
+                notes: notes.to_string(),
+            },
+        )
 }
 
 proptest! {
@@ -195,7 +205,7 @@ proptest! {
         // Verify baseline info completeness
         prop_assert!(!baseline_info.id.is_empty(), "Baseline ID should not be empty");
         prop_assert!(!baseline_info.workflow_type.is_empty(), "Workflow type should not be empty");
-        prop_assert!(baseline_info.file_path.as_os_str().len() > 0, "File path should not be empty");
+        prop_assert!(!baseline_info.file_path.as_os_str().is_empty(), "File path should not be empty");
 
         // Load baseline and verify completeness
         let baseline = manager.load_baseline(&baseline_info.id)

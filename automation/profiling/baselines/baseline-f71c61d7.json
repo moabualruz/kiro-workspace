@@ -1,0 +1,79 @@
+{
+  "id": "baseline-f71c61d7",
+  "timestamp": "2025-11-27T09:40:10.626625Z",
+  "system_config": {
+    "cpu_model": "Cxrlxj Ddolq",
+    "cpu_cores": 15,
+    "memory_gb": 37,
+    "os": "Linux",
+    "rust_version": "1.41.6"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 6541,
+    "iterations": 71,
+    "concurrency_level": 2
+  },
+  "function_metrics": [
+    {
+      "function_name": "r_lp89",
+      "cpu_time_ms": 892.3594477239428,
+      "call_count": 8189,
+      "memory_bytes": 389770,
+      "percentage_of_total": 18.40434403086285
+    },
+    {
+      "function_name": "l4d__3",
+      "cpu_time_ms": 598.0961255197926,
+      "call_count": 2889,
+      "memory_bytes": 726967,
+      "percentage_of_total": 12.33535083386897
+    },
+    {
+      "function_name": "ue_9o7nn825pg__mt",
+      "cpu_time_ms": 545.239955442144,
+      "call_count": 5430,
+      "memory_bytes": 569349,
+      "percentage_of_total": 11.245226063246516
+    },
+    {
+      "function_name": "_xk_o9n",
+      "cpu_time_ms": 659.3700799426184,
+      "call_count": 2461,
+      "memory_bytes": 922946,
+      "percentage_of_total": 13.599087033676604
+    },
+    {
+      "function_name": "_3r__dx",
+      "cpu_time_ms": 90.42352892645584,
+      "call_count": 3147,
+      "memory_bytes": 371684,
+      "percentage_of_total": 1.8649275682482584
+    },
+    {
+      "function_name": "qah6_7_i6",
+      "cpu_time_ms": 870.3681438556079,
+      "call_count": 7914,
+      "memory_bytes": 739650,
+      "percentage_of_total": 17.950787425268093
+    },
+    {
+      "function_name": "_7_z_rg96_",
+      "cpu_time_ms": 866.3025162865919,
+      "call_count": 1079,
+      "memory_bytes": 856829,
+      "percentage_of_total": 17.866936451680733
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 326.47510190870076,
+      "call_count": 5494,
+      "memory_bytes": 928423,
+      "percentage_of_total": 6.73334059314798
+    }
+  ],
+  "total_execution_time": {
+    "secs": 26,
+    "nanos": 0
+  }
+}

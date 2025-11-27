@@ -1,0 +1,93 @@
+{
+  "id": "baseline-563932ae",
+  "timestamp": "2025-11-27T09:38:21.879355600Z",
+  "system_config": {
+    "cpu_model": "Ow Edcjecxgjykljc",
+    "cpu_cores": 8,
+    "memory_gb": 17,
+    "os": "macOS",
+    "rust_version": "1.98.1"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 8741,
+    "iterations": 10,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "_ss_6d037l_o",
+      "cpu_time_ms": 476.93230456721375,
+      "call_count": 5615,
+      "memory_bytes": 554451,
+      "percentage_of_total": 10.948386216166016
+    },
+    {
+      "function_name": "_26___6__5lmg9__",
+      "cpu_time_ms": 952.1576337785003,
+      "call_count": 7599,
+      "memory_bytes": 644563,
+      "percentage_of_total": 21.857587362922388
+    },
+    {
+      "function_name": "q334__k6_y_",
+      "cpu_time_ms": 304.9969338233438,
+      "call_count": 2364,
+      "memory_bytes": 686342,
+      "percentage_of_total": 7.001463717737747
+    },
+    {
+      "function_name": "sm6n",
+      "cpu_time_ms": 318.2311603788697,
+      "call_count": 8826,
+      "memory_bytes": 475809,
+      "percentage_of_total": 7.3052666310959
+    },
+    {
+      "function_name": "w_q",
+      "cpu_time_ms": 673.6084115436194,
+      "call_count": 3593,
+      "memory_bytes": 36283,
+      "percentage_of_total": 15.463253332629524
+    },
+    {
+      "function_name": "___1ca___cf_",
+      "cpu_time_ms": 390.4689384073197,
+      "call_count": 3376,
+      "memory_bytes": 859180,
+      "percentage_of_total": 8.963546193372192
+    },
+    {
+      "function_name": "bo__5",
+      "cpu_time_ms": 396.4258856575491,
+      "call_count": 5497,
+      "memory_bytes": 750663,
+      "percentage_of_total": 9.100292978063202
+    },
+    {
+      "function_name": "_79__ywa3y5y",
+      "cpu_time_ms": 14.479549149044086,
+      "call_count": 1492,
+      "memory_bytes": 96392,
+      "percentage_of_total": 0.33239035142219314
+    },
+    {
+      "function_name": "hokcodoee__4a1_",
+      "cpu_time_ms": 558.6688199744285,
+      "call_count": 6512,
+      "memory_bytes": 921043,
+      "percentage_of_total": 12.824717364365007
+    },
+    {
+      "function_name": "gi7_5_6_5",
+      "cpu_time_ms": 270.21852735566017,
+      "call_count": 7190,
+      "memory_bytes": 115484,
+      "percentage_of_total": 6.203095852225829
+    }
+  ],
+  "total_execution_time": {
+    "secs": 29,
+    "nanos": 0
+  }
+}

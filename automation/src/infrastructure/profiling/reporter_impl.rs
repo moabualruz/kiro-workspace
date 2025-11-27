@@ -3,14 +3,14 @@
 //! This module provides the concrete implementation of the Reporter trait
 //! for generating profiling reports, visualizations, and documentation.
 
-use crate::infrastructure::profiling::reporter::Reporter;
 use crate::infrastructure::profiling::error::Result;
 use crate::infrastructure::profiling::models::{
-    AnalysisResult, BaselineMetrics, FunctionMetrics, OptimizationRecommendation,
-    ProfilingConfig, ProfilingData, ProfilingDocumentation,
+    AnalysisResult, BaselineMetrics, FunctionMetrics, OptimizationRecommendation, ProfilingConfig,
+    ProfilingData, ProfilingDocumentation,
 };
-use std::path::Path;
+use crate::infrastructure::profiling::reporter::Reporter;
 use chrono::Utc;
+use std::path::Path;
 
 /// Concrete Reporter implementation
 #[derive(Debug, Clone)]
@@ -49,18 +49,26 @@ impl ConcreteReporter {
         svg.push_str("  </defs>\n");
         svg.push_str("  <rect x=\"0\" y=\"0\" width=\"1200\" height=\"600\" fill=\"white\"/>\n");
         svg.push_str(&format!("  <text x=\"10\" y=\"20\" font-size=\"16\" font-weight=\"bold\">Flamegraph - {}</text>\n", timestamp));
-        svg.push_str(&format!("  <text x=\"10\" y=\"40\" font-size=\"12\">Session: {}</text>\n", data.session_id));
-        svg.push_str(&format!("  <text x=\"10\" y=\"60\" font-size=\"12\">Duration: {:?}</text>\n", data.collection_duration));
+        svg.push_str(&format!(
+            "  <text x=\"10\" y=\"40\" font-size=\"12\">Session: {}</text>\n",
+            data.session_id
+        ));
+        svg.push_str(&format!(
+            "  <text x=\"10\" y=\"60\" font-size=\"12\">Duration: {:?}</text>\n",
+            data.collection_duration
+        ));
         svg.push_str("  <!-- Flamegraph frames would be rendered here -->\n");
         svg.push_str("  <rect x=\"10\" y=\"100\" width=\"1180\" height=\"50\" fill=\"#ff7f0e\" class=\"frame\"/>\n");
         svg.push_str("  <text x=\"20\" y=\"130\">Root execution</text>\n");
+        svg.push('\n');
         svg.push_str("</svg>\n");
         svg
     }
 
     /// Format function metrics as a markdown table
     fn format_metrics_table(&self, metrics: &[FunctionMetrics]) -> String {
-        let mut table = String::from("| Function | CPU Time (ms) | Calls | Memory (KB) | % of Total |\n");
+        let mut table =
+            String::from("| Function | CPU Time (ms) | Calls | Memory (KB) | % of Total |\n");
         table.push_str("|----------|---------------|-------|-------------|------------|\n");
 
         for metric in metrics {
@@ -97,7 +105,10 @@ impl ConcreteReporter {
 
             if !bottleneck.call_chain.is_empty() {
                 content.push_str("**Call Chain:**\n");
-                content.push_str(&format!("```\n{}\n```\n\n", bottleneck.call_chain.join(" → ")));
+                content.push_str(&format!(
+                    "```\n{}\n```\n\n",
+                    bottleneck.call_chain.join(" → ")
+                ));
             }
 
             if !bottleneck.optimization_suggestions.is_empty() {
@@ -105,7 +116,7 @@ impl ConcreteReporter {
                 for suggestion in &bottleneck.optimization_suggestions {
                     content.push_str(&format!("- {}\n", suggestion));
                 }
-                content.push_str("\n");
+                content.push('\n');
             }
         }
 
@@ -128,8 +139,14 @@ impl ConcreteReporter {
                 rec.strategy
             ));
             content.push_str(&format!("**Description:** {}\n\n", rec.description));
-            content.push_str(&format!("**Estimated Impact:** {}\n\n", rec.estimated_impact));
-            content.push_str(&format!("**Implementation Effort:** {}\n\n", rec.implementation_effort));
+            content.push_str(&format!(
+                "**Estimated Impact:** {}\n\n",
+                rec.estimated_impact
+            ));
+            content.push_str(&format!(
+                "**Implementation Effort:** {}\n\n",
+                rec.implementation_effort
+            ));
         }
 
         content
@@ -160,10 +177,11 @@ impl Reporter for ConcreteReporter {
         let svg_content = self.generate_flamegraph_svg(data);
 
         // Write to file
-        std::fs::write(output_path, svg_content)
-            .map_err(|e| crate::infrastructure::profiling::error::ProfilingError::ReportGenerationFailed(
-                format!("Failed to write flamegraph: {}", e)
-            ))?;
+        std::fs::write(output_path, svg_content).map_err(|e| {
+            crate::infrastructure::profiling::error::ProfilingError::ReportGenerationFailed(
+                format!("Failed to write flamegraph: {}", e),
+            )
+        })?;
 
         Ok(())
     }
@@ -173,10 +191,7 @@ impl Reporter for ConcreteReporter {
 
         // Header
         report.push_str("# Profiling Summary Report\n\n");
-        report.push_str(&format!(
-            "**Generated:** {}\n\n",
-            Utc::now().to_rfc3339()
-        ));
+        report.push_str(&format!("**Generated:** {}\n\n", Utc::now().to_rfc3339()));
 
         // Overall metrics
         report.push_str("## Overall Metrics\n\n");
@@ -200,7 +215,7 @@ impl Reporter for ConcreteReporter {
         // Top 10 functions
         report.push_str("## Top 10 Most Time-Consuming Functions\n\n");
         report.push_str(&self.format_metrics_table(&analysis.top_10_functions));
-        report.push_str("\n");
+        report.push('\n');
 
         // Bottlenecks
         report.push_str(&self.format_bottlenecks(analysis));
@@ -220,10 +235,7 @@ impl Reporter for ConcreteReporter {
 
         // Header
         report.push_str("# Detailed Profiling Report\n\n");
-        report.push_str(&format!(
-            "**Generated:** {}\n\n",
-            Utc::now().to_rfc3339()
-        ));
+        report.push_str(&format!("**Generated:** {}\n\n", Utc::now().to_rfc3339()));
 
         // Overall metrics
         report.push_str("## Overall Metrics\n\n");
@@ -247,7 +259,7 @@ impl Reporter for ConcreteReporter {
         // All function metrics
         report.push_str("## All Function Metrics\n\n");
         report.push_str(&self.format_metrics_table(&analysis.function_metrics));
-        report.push_str("\n");
+        report.push('\n');
 
         // Bottlenecks with call chains
         report.push_str(&self.format_bottlenecks(analysis));
@@ -313,10 +325,10 @@ Run the profiling validation to ensure tools are properly configured:
 ```bash
 cargo test profiling::tests::test_profiler_validation
 ```
-"#.to_string();
+"#
+        .to_string();
 
-        let usage_examples = vec![
-            r#"# Profiling a Workflow
+        let usage_examples = vec![r#"# Profiling a Workflow
 
 ## Example 1: Profile Generation Workflow
 
@@ -350,8 +362,8 @@ cargo run --release -- profile \
   --iterations 20 \
   --concurrency 4
 ```
-"#.to_string(),
-        ];
+"#
+        .to_string()];
 
         let troubleshooting_guide = r#"# Troubleshooting Guide
 
@@ -416,7 +428,8 @@ If overhead is excessive:
 1. Reduce sample rate
 2. Profile shorter workloads
 3. Use sampling-based profiling instead of instrumentation
-"#.to_string();
+"#
+        .to_string();
 
         let best_practices = r#"# Profiling Best Practices
 
@@ -473,7 +486,8 @@ If overhead is excessive:
 - Use asynchronous I/O
 - Optimize file access patterns
 - Expected improvement: 10-50%
-"#.to_string();
+"#
+        .to_string();
 
         Ok(ProfilingDocumentation {
             setup_guide,
@@ -492,8 +506,8 @@ mod tests {
     #[test]
     fn test_reporter_creation() {
         let reporter = ConcreteReporter::new();
-        assert_eq!(reporter.config.enable_flamegraph, true);
-        assert_eq!(reporter.config.enable_memory_profiling, true);
+        assert!(reporter.config.enable_flamegraph);
+        assert!(reporter.config.enable_memory_profiling);
     }
 
     #[test]
@@ -505,7 +519,7 @@ mod tests {
             output_directory: std::path::PathBuf::from("test"),
         };
         let reporter = ConcreteReporter::with_config(config.clone());
-        assert_eq!(reporter.config.enable_flamegraph, false);
+        assert!(!reporter.config.enable_flamegraph);
         assert_eq!(reporter.config.sample_rate, 50);
     }
 
@@ -625,6 +639,6 @@ mod tests {
     #[test]
     fn test_reporter_default() {
         let reporter = ConcreteReporter::default();
-        assert_eq!(reporter.config.enable_flamegraph, true);
+        assert!(reporter.config.enable_flamegraph);
     }
 }

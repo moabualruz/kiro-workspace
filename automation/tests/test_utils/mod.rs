@@ -24,16 +24,20 @@
 //! }
 //! ```
 
-use workspace_tools::core::abstractions::code_generator::{GenerationConfig, TemplateContext};
-use workspace_tools::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
-use workspace_tools::infrastructure::di::{ServiceContainer, DIContainerResult};
 use std::collections::HashMap;
 use std::sync::Arc;
+use workspace_tools::core::abstractions::code_generator::{GenerationConfig, TemplateContext};
+use workspace_tools::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
+use workspace_tools::infrastructure::di::{DIContainerResult, ServiceContainer};
 
 use crate::mocks::{MockCodeGenerator, MockStandardsValidator, MockStorageProvider};
 
 // Re-export mocks for convenience
-pub use crate::mocks::{MockCodeGenerator as ReexportedMockCodeGenerator, MockStandardsValidator as ReexportedMockStandardsValidator, MockStorageProvider as ReexportedMockStorageProvider};
+pub use crate::mocks::{
+    MockCodeGenerator as ReexportedMockCodeGenerator,
+    MockStandardsValidator as ReexportedMockStandardsValidator,
+    MockStorageProvider as ReexportedMockStorageProvider,
+};
 
 /// Create a basic test container with default mock implementations
 ///
@@ -357,14 +361,8 @@ mod tests {
     fn test_create_mock_context() {
         let context = create_mock_context("my-project");
 
-        assert_eq!(
-            context.variables.get("project_id").unwrap(),
-            "my-project"
-        );
-        assert_eq!(
-            context.variables.get("project_name").unwrap(),
-            "my_project"
-        );
+        assert_eq!(context.variables.get("project_id").unwrap(), "my-project");
+        assert_eq!(context.variables.get("project_name").unwrap(), "my_project");
         assert_eq!(context.variables.get("language").unwrap(), "rust");
     }
 

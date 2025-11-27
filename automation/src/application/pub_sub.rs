@@ -176,11 +176,13 @@ impl Subscriber for SimpleSubscriber {
     fn subscribe(&self, event_bus: &EventBus) -> Result<(), EventBusError> {
         // Create a simple handler that logs events
         let handler = Arc::new(SimpleEventHandler::new(self.name.clone()));
-        
+
         // Subscribe to String events (for testing purposes)
         // In a real implementation, this would subscribe to specific domain events
-        event_bus.subscribe_simple::<String>(handler as Arc<dyn crate::application::event_bus::EventHandler>);
-        
+        event_bus.subscribe_simple::<String>(
+            handler as Arc<dyn crate::application::event_bus::EventHandler>,
+        );
+
         eprintln!("Subscriber '{}' registered", self.name);
         Ok(())
     }
@@ -246,7 +248,7 @@ mod tests {
         // Test that publisher doesn't require knowledge of subscribers
         let event_bus = Arc::new(EventBus::new());
         let publisher = SimplePublisher::new(event_bus);
-        
+
         // Publisher should work even with no subscribers
         assert_eq!(publisher.event_bus().total_subscriber_count(), 0);
     }
@@ -256,7 +258,7 @@ mod tests {
         // Test that subscriber doesn't require knowledge of publishers
         let event_bus = EventBus::new();
         let subscriber = SimpleSubscriber::new("TestSubscriber".to_string());
-        
+
         // Subscriber should be able to subscribe without any publishers
         let result = subscriber.subscribe(&event_bus);
         assert!(result.is_ok());
@@ -267,7 +269,7 @@ mod tests {
         let event_bus = Arc::new(EventBus::new());
         let publisher1 = SimplePublisher::new(event_bus.clone());
         let publisher2 = SimplePublisher::new(event_bus.clone());
-        
+
         // Both publishers should reference the same event bus
         assert!(Arc::ptr_eq(publisher1.event_bus(), publisher2.event_bus()));
     }
@@ -277,7 +279,7 @@ mod tests {
         let event_bus = EventBus::new();
         let subscriber1 = SimpleSubscriber::new("Subscriber1".to_string());
         let subscriber2 = SimpleSubscriber::new("Subscriber2".to_string());
-        
+
         // Both subscribers should be able to subscribe
         assert!(subscriber1.subscribe(&event_bus).is_ok());
         assert!(subscriber2.subscribe(&event_bus).is_ok());

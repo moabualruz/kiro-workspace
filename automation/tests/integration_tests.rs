@@ -719,7 +719,10 @@ mod integration_tests {
 
         // Verify shared dataset contains appropriate file types
         let shared_lines: Vec<&str> = shared_content.lines().collect();
-        assert!(!shared_lines.is_empty(), "Shared dataset should have entries");
+        assert!(
+            !shared_lines.is_empty(),
+            "Shared dataset should have entries"
+        );
 
         for line in &shared_lines {
             let entry: serde_json::Value = serde_json::from_str(line).unwrap();

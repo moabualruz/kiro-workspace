@@ -3,13 +3,14 @@
 //! Provides a configurable mock for testing standards validation behavior
 //! without requiring actual validation infrastructure.
 
-use workspace_tools::core::abstractions::standards_validator::{
-    StandardsValidator, StandardsValidatorError, StandardsValidatorResult, StandardDefinition,
-    StandardRuleDefinition, StandardViolation, ValidationResult, ViolationSeverity, CodeLocation,
-};
 use async_trait::async_trait;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
+use workspace_tools::core::abstractions::standards_validator::{
+    CodeLocation, StandardDefinition, StandardRuleDefinition, StandardViolation,
+    StandardsValidator, StandardsValidatorError, StandardsValidatorResult, ValidationResult,
+    ViolationSeverity,
+};
 
 /// Mock implementation of StandardsValidator trait
 ///
@@ -135,7 +136,9 @@ impl StandardsValidator for MockStandardsValidator {
                 ViolationSeverity::Warning => "warning",
                 ViolationSeverity::Info => "info",
             };
-            *violations_by_severity.entry(severity_str.to_string()).or_insert(0) += 1;
+            *violations_by_severity
+                .entry(severity_str.to_string())
+                .or_insert(0) += 1;
         }
 
         Ok(ValidationResult {
@@ -236,7 +239,10 @@ mod tests {
             ViolationSeverity::Error,
         );
 
-        let result = mock.validate_code("let MyVar = 5;", "rust", "main.rs").await.unwrap();
+        let result = mock
+            .validate_code("let MyVar = 5;", "rust", "main.rs")
+            .await
+            .unwrap();
         assert_eq!(result.violations.len(), 1);
         assert_eq!(result.total_violations, 1);
     }

@@ -16,14 +16,12 @@
 pub mod adapter;
 
 pub use adapter::{
-    ExternalServiceAdapter, AdapterError, AdapterResult, RetryPolicy,
-    InMemoryAdapter,
+    AdapterError, AdapterResult, ExternalServiceAdapter, InMemoryAdapter, RetryPolicy,
 };
 
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::adapter::{
-        ExternalServiceAdapter, AdapterError, AdapterResult, RetryPolicy,
-        InMemoryAdapter,
+        AdapterError, AdapterResult, ExternalServiceAdapter, InMemoryAdapter, RetryPolicy,
     };
 }

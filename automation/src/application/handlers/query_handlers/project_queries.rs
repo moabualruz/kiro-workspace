@@ -1,10 +1,10 @@
 //! Project query handler implementations.
 
-use async_trait::async_trait;
-use crate::application::queries::{GetProjectQuery, ListProjectsQuery, GetProjectStatsQuery};
-use crate::application::handlers::QueryHandler;
 use crate::application::errors::QueryError;
+use crate::application::handlers::QueryHandler;
+use crate::application::queries::{GetProjectQuery, GetProjectStatsQuery, ListProjectsQuery};
 use crate::application::validation::QueryValidator;
+use async_trait::async_trait;
 
 /// Handler for GetProjectQuery.
 pub struct GetProjectQueryHandler;

@@ -22,7 +22,7 @@
 //! // Use container with commands
 //! ```
 
-use crate::infrastructure::di::{ServiceContainer, ServiceContainerFactory, DIContainerResult};
+use crate::infrastructure::di::{DIContainerResult, ServiceContainer, ServiceContainerFactory};
 
 /// CLI Initializer for dependency injection
 ///
@@ -118,7 +118,10 @@ mod tests {
     fn test_initializer_creates_container() {
         let initializer = CliInitializer::new();
         let result = initializer.initialize_container();
-        assert!(result.is_ok(), "Initializer should create a valid container");
+        assert!(
+            result.is_ok(),
+            "Initializer should create a valid container"
+        );
     }
 
     #[test]

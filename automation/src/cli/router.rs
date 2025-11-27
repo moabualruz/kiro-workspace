@@ -1,4 +1,3 @@
-use crate::cli::compliance_commands::ComplianceCommands;
 /// Command Router Module
 ///
 /// Routes parsed commands to appropriate handlers.
@@ -13,11 +12,12 @@ use super::parser::{
     LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
 };
 use super::validation_commands::ValidationCommands;
+use crate::application::CommandBus;
+use crate::cli::compliance_commands::ComplianceCommands;
 use crate::commands::document::DocumentCommandHandler;
 use crate::commands::entity::EntityCommandHandler;
 use crate::commands::project::ProjectCommandHandler;
 use crate::infrastructure::di::ServiceContainer;
-use crate::application::CommandBus;
 use anyhow::Result;
 use std::sync::Arc;
 
@@ -40,7 +40,7 @@ impl CommandRouter {
     pub fn new(container: Arc<ServiceContainer>) -> Self {
         let command_bus = CommandBus::new();
         let cli_integration = CliCommandBusIntegration::new(command_bus.clone());
-        
+
         Self {
             container,
             command_bus,
@@ -63,7 +63,7 @@ impl CommandRouter {
     /// ```
     pub fn with_command_bus(container: Arc<ServiceContainer>, command_bus: CommandBus) -> Self {
         let cli_integration = CliCommandBusIntegration::new(command_bus.clone());
-        
+
         Self {
             container,
             command_bus,

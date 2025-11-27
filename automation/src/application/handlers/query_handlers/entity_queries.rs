@@ -1,10 +1,10 @@
 //! Entity query handler implementations.
 
-use async_trait::async_trait;
-use crate::application::queries::{GetEntityQuery, ListEntitiesQuery, GetEntityRelationshipsQuery};
-use crate::application::handlers::QueryHandler;
 use crate::application::errors::QueryError;
+use crate::application::handlers::QueryHandler;
+use crate::application::queries::{GetEntityQuery, GetEntityRelationshipsQuery, ListEntitiesQuery};
 use crate::application::validation::QueryValidator;
+use async_trait::async_trait;
 
 /// Handler for GetEntityQuery.
 pub struct GetEntityQueryHandler;

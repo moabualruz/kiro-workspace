@@ -29,13 +29,13 @@ pub use error_handler_impl::DefaultErrorHandler;
 pub trait ErrorHandler: Send + Sync {
     /// Convert an error to a user-friendly message
     fn handle_error(&self, error: &str) -> String;
-    
+
     /// Log an error with context
     fn log_error(&self, error: &str, context: &str);
 }
 
 /// Prelude module for convenient imports
 pub mod prelude {
-    pub use super::ErrorHandler;
     pub use super::DefaultErrorHandler;
+    pub use super::ErrorHandler;
 }

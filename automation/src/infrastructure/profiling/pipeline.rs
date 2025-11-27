@@ -19,19 +19,19 @@
 //! assert!(validation.perf_available);
 //! ```
 
+use crate::infrastructure::profiling::analyzer::Analyzer;
+use crate::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
+use crate::infrastructure::profiling::baseline::BaselineManager;
+use crate::infrastructure::profiling::baseline_impl::ConcreteBaselineManager;
 use crate::infrastructure::profiling::error::{ProfilingError, Result};
 use crate::infrastructure::profiling::models::{
-    ProfilingConfig, ToolValidation, ProfilingSession, ProfilingData, AnalysisResult,
-    BaselineMetadata, BaselineMetrics, ComparisonResult,
+    AnalysisResult, BaselineMetadata, BaselineMetrics, ComparisonResult, ProfilingConfig,
+    ProfilingData, ProfilingSession, ToolValidation,
 };
 use crate::infrastructure::profiling::profiler::Profiler;
-use crate::infrastructure::profiling::analyzer::Analyzer;
-use crate::infrastructure::profiling::reporter::Reporter;
-use crate::infrastructure::profiling::baseline::BaselineManager;
 use crate::infrastructure::profiling::profiler_impl::PerfProfiler;
-use crate::infrastructure::profiling::analyzer_impl::ConcreteAnalyzer;
+use crate::infrastructure::profiling::reporter::Reporter;
 use crate::infrastructure::profiling::reporter_impl::ConcreteReporter;
-use crate::infrastructure::profiling::baseline_impl::ConcreteBaselineManager;
 use std::path::Path;
 
 /// ProfilingPipeline orchestrates end-to-end profiling workflows

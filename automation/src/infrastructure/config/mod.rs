@@ -15,15 +15,11 @@
 
 pub mod configuration;
 
-pub use configuration::{
-    Configuration, ConfigError, ConfigResult,
-    InMemoryConfiguration,
-};
+pub use configuration::{ConfigError, ConfigResult, Configuration, InMemoryConfiguration};
 
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::configuration::{
-        Configuration, ConfigError, ConfigResult,
-        InMemoryConfiguration,
+        ConfigError, ConfigResult, Configuration, InMemoryConfiguration,
     };
 }

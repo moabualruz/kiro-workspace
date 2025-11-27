@@ -70,8 +70,7 @@ impl EventHandler for FailingHandler {
 
 /// Strategy for generating test events
 fn arb_test_event() -> impl Strategy<Value = TestEvent> {
-    (0u32..1000, "[a-zA-Z0-9_]{1,20}")
-        .prop_map(|(id, message)| TestEvent { id, message })
+    (0u32..1000, "[a-zA-Z0-9_]{1,20}").prop_map(|(id, message)| TestEvent { id, message })
 }
 
 proptest! {
@@ -92,7 +91,7 @@ proptest! {
         bus.subscribe::<TestEvent>(handler3.clone() as Arc<dyn EventHandler>, metadata3);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed");
         prop_assert_eq!(handler1.get_call_count(), 1, "Handler1 should be called");
         prop_assert_eq!(handler2.get_call_count(), 1, "Handler2 should be called");
@@ -113,7 +112,7 @@ proptest! {
         bus.subscribe::<TestEvent>(success_handler.clone() as Arc<dyn EventHandler>, metadata2);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed despite handler failure");
         prop_assert_eq!(success_handler.get_call_count(), 1, "Success handler should still be called");
     }
@@ -150,10 +149,10 @@ proptest! {
         bus.subscribe::<TestEvent>(failing_handler as Arc<dyn EventHandler>, metadata);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed");
         prop_assert_eq!(bus.handler_error_count(), 1, "Error should be tracked");
-        
+
         let errors = bus.get_handler_errors();
         prop_assert_eq!(errors.len(), 1, "One error should be recorded");
         prop_assert_eq!(&errors[0].0, "FailingHandler", "Error should be from FailingHandler");
@@ -163,9 +162,9 @@ proptest! {
     #[test]
     fn prop_subscriber_count_reflects_registrations(count in 1usize..5) {
         let bus = EventBus::new();
-        
+
         prop_assert_eq!(bus.subscriber_count::<TestEvent>(), 0, "Initial count should be 0");
-        
+
         for i in 0..count {
             let handler = Arc::new(SuccessHandler::new());
             let metadata = HandlerMetadata::new(
@@ -175,7 +174,7 @@ proptest! {
             );
             bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
         }
-        
+
         prop_assert_eq!(
             bus.subscriber_count::<TestEvent>(),
             count,
@@ -197,7 +196,7 @@ proptest! {
         bus.subscribe::<TestEvent>(failing_handler2 as Arc<dyn EventHandler>, metadata2);
 
         let result = bus.publish(event);
-        
+
         prop_assert!(result.is_ok(), "Publishing should succeed");
         prop_assert_eq!(bus.handler_error_count(), 2, "Both errors should be tracked");
     }
@@ -252,8 +251,15 @@ fn test_event_bus_continues_on_handler_failure() {
 
     let result = bus.publish(event);
 
-    assert!(result.is_ok(), "Publishing should succeed despite handler failure");
-    assert_eq!(success_handler.get_call_count(), 1, "Success handler should still be called");
+    assert!(
+        result.is_ok(),
+        "Publishing should succeed despite handler failure"
+    );
+    assert_eq!(
+        success_handler.get_call_count(),
+        1,
+        "Success handler should still be called"
+    );
 }
 
 /// Unit test: Event bus publishes in order
@@ -274,7 +280,11 @@ fn test_event_bus_publishes_in_order() {
         assert!(result.is_ok(), "Each publish should succeed");
     }
 
-    assert_eq!(handler.get_call_count(), 5, "Handler should be called for each event");
+    assert_eq!(
+        handler.get_call_count(),
+        5,
+        "Handler should be called for each event"
+    );
 }
 
 /// Unit test: Event bus tracks handler errors
@@ -311,11 +321,7 @@ fn test_subscriber_count_reflects_registrations() {
 
     for i in 0..3 {
         let handler = Arc::new(SuccessHandler::new());
-        let metadata = HandlerMetadata::new(
-            format!("Handler{}", i),
-            "TestEvent".to_string(),
-            0,
-        );
+        let metadata = HandlerMetadata::new(format!("Handler{}", i), "TestEvent".to_string(), 0);
         bus.subscribe::<TestEvent>(handler as Arc<dyn EventHandler>, metadata);
     }
 
@@ -343,7 +349,11 @@ fn test_multiple_handler_failures_tracked() {
     let result = bus.publish(event);
 
     assert!(result.is_ok(), "Publishing should succeed");
-    assert_eq!(bus.handler_error_count(), 2, "Both errors should be tracked");
+    assert_eq!(
+        bus.handler_error_count(),
+        2,
+        "Both errors should be tracked"
+    );
 }
 
 /// Unit test: Event bus publishes to no handlers without error
@@ -358,7 +368,10 @@ fn test_event_bus_publishes_with_no_handlers() {
 
     let result = bus.publish(event);
 
-    assert!(result.is_ok(), "Publishing should succeed even with no handlers");
+    assert!(
+        result.is_ok(),
+        "Publishing should succeed even with no handlers"
+    );
 }
 
 /// Unit test: Clear handler errors works correctly

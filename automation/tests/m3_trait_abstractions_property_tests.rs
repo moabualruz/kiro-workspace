@@ -63,7 +63,11 @@ fn trait_definition_strategy() -> impl Strategy<Value = TraitDefinition> {
     prop_oneof![
         Just(TraitDefinition {
             name: "UserRepository".to_string(),
-            methods: vec!["find_by_id".to_string(), "save".to_string(), "delete".to_string()],
+            methods: vec![
+                "find_by_id".to_string(),
+                "save".to_string(),
+                "delete".to_string()
+            ],
             is_in_domain_or_app: true,
         }),
         Just(TraitDefinition {
@@ -85,7 +89,11 @@ fn trait_implementation_strategy() -> impl Strategy<Value = TraitImplementation>
         Just(TraitImplementation {
             name: "UserRepositoryImpl".to_string(),
             trait_name: "UserRepository".to_string(),
-            implemented_methods: vec!["find_by_id".to_string(), "save".to_string(), "delete".to_string()],
+            implemented_methods: vec![
+                "find_by_id".to_string(),
+                "save".to_string(),
+                "delete".to_string()
+            ],
             is_in_infrastructure: true,
         }),
         Just(TraitImplementation {

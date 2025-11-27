@@ -15,15 +15,15 @@
 //! 3. Preserve public API contracts
 //! 4. Produce identical results for all domain operations
 
+use async_trait::async_trait;
 use proptest::prelude::*;
+use std::any::Any;
 use std::sync::Arc;
-use workspace_tools::application::CommandBus;
 use workspace_tools::application::commands::Command;
-use workspace_tools::application::handlers::CommandHandler;
 use workspace_tools::application::errors::CommandError;
 use workspace_tools::application::event_bus::{EventBus, EventHandler, HandlerMetadata};
-use std::any::Any;
-use async_trait::async_trait;
+use workspace_tools::application::handlers::CommandHandler;
+use workspace_tools::application::CommandBus;
 
 /// Test command for behavioral equivalence testing
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -73,8 +73,7 @@ impl EventHandler for EquivalenceEventHandler {
 
 /// Strategy for generating test commands
 fn arb_equivalence_command() -> impl Strategy<Value = EquivalenceTestCommand> {
-    (0u32..1000, "[a-zA-Z0-9_]{1,20}")
-        .prop_map(|(id, value)| EquivalenceTestCommand { id, value })
+    (0u32..1000, "[a-zA-Z0-9_]{1,20}").prop_map(|(id, value)| EquivalenceTestCommand { id, value })
 }
 
 proptest! {
@@ -93,17 +92,17 @@ proptest! {
 
             prop_assert!(result1.is_ok(), "First dispatch should succeed");
             prop_assert!(result2.is_ok(), "Second dispatch should succeed");
-            
+
             let output1 = result1.unwrap();
             let output2 = result2.unwrap();
-            
+
             let expected = format!("Processed: {} ({})", command.value, command.id);
-            
+
             prop_assert_eq!(
                 &output1, &output2,
                 "Same command should produce same output"
             );
-            
+
             prop_assert_eq!(&output1, &expected, "Output should match expected format");
             Ok(())
         }).unwrap()
@@ -135,7 +134,7 @@ proptest! {
     #[test]
     fn prop_handler_registration_stable(count in 1usize..5) {
         let bus = CommandBus::new();
-        
+
         // Register handlers
         for _ in 0..count {
             let handler = Arc::new(EquivalenceHandler);
@@ -154,7 +153,7 @@ proptest! {
     #[test]
     fn prop_event_subscriber_registration_stable(count in 1usize..5) {
         let bus = EventBus::new();
-        
+
         // Register subscribers
         for i in 0..count {
             let handler = Arc::new(EquivalenceEventHandler);
@@ -296,14 +295,14 @@ async fn test_domain_operations_identical_results() {
 fn test_backward_compatibility_maintained() {
     // Test that the refactored architecture maintains the same public interfaces
     let bus = EventBus::new();
-    
+
     // These operations should work exactly as before
     assert_eq!(bus.total_subscriber_count(), 0);
     assert_eq!(bus.handler_error_count(), 0);
-    
+
     let errors = bus.get_handler_errors();
     assert_eq!(errors.len(), 0);
-    
+
     bus.clear_handler_errors();
     assert_eq!(bus.handler_error_count(), 0);
 }
@@ -313,19 +312,19 @@ fn test_backward_compatibility_maintained() {
 fn test_existing_patterns_still_work() {
     // Test that existing patterns for using the event bus still work
     let bus = EventBus::new();
-    
+
     // Pattern 1: Subscribe with metadata
     let handler = Arc::new(EquivalenceEventHandler);
     let metadata = HandlerMetadata::new("Handler".to_string(), "Event".to_string(), 0);
     bus.subscribe::<EquivalenceTestEvent>(handler.clone() as Arc<dyn EventHandler>, metadata);
-    
+
     // Pattern 2: Subscribe simple
     bus.subscribe_simple::<EquivalenceTestEvent>(handler as Arc<dyn EventHandler>);
-    
+
     // Pattern 3: Query subscribers
     let subscribers = bus.subscribers::<EquivalenceTestEvent>();
     assert_eq!(subscribers.len(), 2);
-    
+
     // Pattern 4: Get subscriber names
     let names = bus.subscriber_names::<EquivalenceTestEvent>();
     assert_eq!(names.len(), 2);

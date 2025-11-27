@@ -1,0 +1,65 @@
+{
+  "id": "baseline-025d15cd",
+  "timestamp": "2025-11-27T09:41:10.810970100Z",
+  "system_config": {
+    "cpu_model": "Htcuwcaxlmxpffmvsv Xxi",
+    "cpu_cores": 7,
+    "memory_gb": 63,
+    "os": "macOS",
+    "rust_version": "1.16.9"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 4136,
+    "iterations": 88,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "i811u",
+      "cpu_time_ms": 963.8267568274323,
+      "call_count": 2123,
+      "memory_bytes": 213078,
+      "percentage_of_total": 31.92861860903652
+    },
+    {
+      "function_name": "_fpiu__",
+      "cpu_time_ms": 246.9466681865847,
+      "call_count": 3961,
+      "memory_bytes": 963588,
+      "percentage_of_total": 8.180584248620793
+    },
+    {
+      "function_name": "nyn3_q_1",
+      "cpu_time_ms": 64.58110705326902,
+      "call_count": 632,
+      "memory_bytes": 429488,
+      "percentage_of_total": 2.1393736185956205
+    },
+    {
+      "function_name": "__1__d9z1z_ov_",
+      "cpu_time_ms": 272.6062862200652,
+      "call_count": 1563,
+      "memory_bytes": 532309,
+      "percentage_of_total": 9.030608541929803
+    },
+    {
+      "function_name": "gl96",
+      "cpu_time_ms": 893.1620452189205,
+      "call_count": 7537,
+      "memory_bytes": 207474,
+      "percentage_of_total": 29.587713866474267
+    },
+    {
+      "function_name": "_dp_bif2gb_",
+      "cpu_time_ms": 577.569453344065,
+      "call_count": 4291,
+      "memory_bytes": 149244,
+      "percentage_of_total": 19.133101115342992
+    }
+  ],
+  "total_execution_time": {
+    "secs": 22,
+    "nanos": 0
+  }
+}

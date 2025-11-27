@@ -28,8 +28,10 @@ impl DomainEvent for TemplateCreatedEvent {
     }
 
     fn description(&self) -> String {
-        format!("Template '{}' created in project '{}' at {}", 
-                self.name, self.project_id, self.timestamp)
+        format!(
+            "Template '{}' created in project '{}' at {}",
+            self.name, self.project_id, self.timestamp
+        )
     }
 }
 
@@ -82,7 +84,9 @@ impl DomainEvent for TemplateDeletedEvent {
     }
 
     fn description(&self) -> String {
-        format!("Template deleted from project '{}' at {}", 
-                self.project_id, self.timestamp)
+        format!(
+            "Template deleted from project '{}' at {}",
+            self.project_id, self.timestamp
+        )
     }
 }

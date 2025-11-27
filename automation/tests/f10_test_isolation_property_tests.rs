@@ -17,14 +17,12 @@
 
 use proptest::prelude::*;
 use std::sync::Arc;
-use workspace_tools::core::abstractions::{
-    CodeGenerator, StandardsValidator, StorageProvider,
-};
 use workspace_tools::core::abstractions::code_generator::{
     CodeGeneratorResult, GenerationConfig, GenerationOutput,
 };
 use workspace_tools::core::abstractions::standards_validator::StandardsValidatorResult;
 use workspace_tools::core::abstractions::storage_provider::StorageProviderResult;
+use workspace_tools::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
 
 /// Represents a test scenario with mocked dependencies
 #[derive(Debug, Clone)]
@@ -45,12 +43,8 @@ impl TestScenario {
 
 /// Strategy for generating test scenarios
 fn arb_test_scenario() -> impl Strategy<Value = TestScenario> {
-    (
-        "[a-zA-Z][a-zA-Z0-9_]*",
-        any::<bool>(),
-        any::<bool>(),
-    )
-        .prop_map(|(name, uses_mocks, has_external_deps)| {
+    ("[a-zA-Z][a-zA-Z0-9_]*", any::<bool>(), any::<bool>()).prop_map(
+        |(name, uses_mocks, has_external_deps)| {
             let is_isolated = uses_mocks && !has_external_deps;
             TestScenario {
                 name,
@@ -58,7 +52,8 @@ fn arb_test_scenario() -> impl Strategy<Value = TestScenario> {
                 has_external_dependencies: has_external_deps,
                 is_isolated,
             }
-        })
+        },
+    )
 }
 
 proptest! {
@@ -140,18 +135,20 @@ impl CodeGenerator for MockCodeGeneratorForTesting {
         _config: GenerationConfig,
         _context: workspace_tools::core::abstractions::code_generator::TemplateContext,
     ) -> CodeGeneratorResult<GenerationOutput> {
-        self.call_count.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        self.call_count
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         Ok(GenerationOutput {
             files: vec![],
             metadata_updates: Default::default(),
-            validation_results: workspace_tools::core::abstractions::code_generator::ValidationResults {
-                passed: true,
-                errors: vec![],
-                warnings: vec![],
-                total_files: 0,
-                files_with_errors: 0,
-                files_with_warnings: 0,
-            },
+            validation_results:
+                workspace_tools::core::abstractions::code_generator::ValidationResults {
+                    passed: true,
+                    errors: vec![],
+                    warnings: vec![],
+                    total_files: 0,
+                    files_with_errors: 0,
+                    files_with_warnings: 0,
+                },
             statistics: workspace_tools::core::abstractions::code_generator::GenerationStatistics {
                 total_files: 0,
                 total_lines: 0,
@@ -163,10 +160,7 @@ impl CodeGenerator for MockCodeGeneratorForTesting {
         })
     }
 
-    async fn validate_config(
-        &self,
-        _config: &GenerationConfig,
-    ) -> CodeGeneratorResult<()> {
+    async fn validate_config(&self, _config: &GenerationConfig) -> CodeGeneratorResult<()> {
         Ok(())
     }
 
@@ -177,7 +171,9 @@ impl CodeGenerator for MockCodeGeneratorForTesting {
         Ok(())
     }
 
-    fn get_last_statistics(&self) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics> {
+    fn get_last_statistics(
+        &self,
+    ) -> Option<workspace_tools::core::abstractions::code_generator::GenerationStatistics> {
         None
     }
 
@@ -210,14 +206,19 @@ impl StandardsValidator for MockValidatorForTesting {
         _code: &str,
         _language: &str,
         _file_path: &str,
-    ) -> StandardsValidatorResult<workspace_tools::core::abstractions::standards_validator::ValidationResult> {
-        self.call_count.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
-        Ok(workspace_tools::core::abstractions::standards_validator::ValidationResult {
-            passed: true,
-            violations: vec![],
-            total_violations: 0,
-            violations_by_severity: Default::default(),
-        })
+    ) -> StandardsValidatorResult<
+        workspace_tools::core::abstractions::standards_validator::ValidationResult,
+    > {
+        self.call_count
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+        Ok(
+            workspace_tools::core::abstractions::standards_validator::ValidationResult {
+                passed: true,
+                violations: vec![],
+                total_violations: 0,
+                violations_by_severity: Default::default(),
+            },
+        )
     }
 
     async fn validate_against_standard(
@@ -225,7 +226,9 @@ impl StandardsValidator for MockValidatorForTesting {
         _code: &str,
         _standard: &workspace_tools::core::abstractions::standards_validator::StandardDefinition,
         _file_path: &str,
-    ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+    ) -> StandardsValidatorResult<
+        Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+    > {
         Ok(vec![])
     }
 
@@ -236,18 +239,19 @@ impl StandardsValidator for MockValidatorForTesting {
         _standard_name: &str,
         _rule: &workspace_tools::core::abstractions::standards_validator::StandardRuleDefinition,
         _file_path: &str,
-    ) -> StandardsValidatorResult<Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>> {
+    ) -> StandardsValidatorResult<
+        Vec<workspace_tools::core::abstractions::standards_validator::StandardViolation>,
+    > {
         Ok(vec![])
     }
 
-    async fn load_standards(
-        &self,
-        _config_path: &str,
-    ) -> StandardsValidatorResult<()> {
+    async fn load_standards(&self, _config_path: &str) -> StandardsValidatorResult<()> {
         Ok(())
     }
 
-    fn get_standards(&self) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition> {
+    fn get_standards(
+        &self,
+    ) -> Vec<workspace_tools::core::abstractions::standards_validator::StandardDefinition> {
         vec![]
     }
 
@@ -275,55 +279,35 @@ impl MockStorageForTesting {
 
 #[async_trait::async_trait]
 impl StorageProvider for MockStorageForTesting {
-    async fn read(
-        &self,
-        _path: &std::path::Path,
-    ) -> StorageProviderResult<Vec<u8>> {
-        self.call_count.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    async fn read(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<u8>> {
+        self.call_count
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         Ok(vec![])
     }
 
-    async fn write(
-        &self,
-        _path: &std::path::Path,
-        _content: &[u8],
-    ) -> StorageProviderResult<()> {
-        self.call_count.fetch_add(1, std::sync::atomic::Ordering::SeqCst);
+    async fn write(&self, _path: &std::path::Path, _content: &[u8]) -> StorageProviderResult<()> {
+        self.call_count
+            .fetch_add(1, std::sync::atomic::Ordering::SeqCst);
         Ok(())
     }
 
-    async fn exists(
-        &self,
-        _path: &std::path::Path,
-    ) -> StorageProviderResult<bool> {
+    async fn exists(&self, _path: &std::path::Path) -> StorageProviderResult<bool> {
         Ok(false)
     }
 
-    async fn delete(
-        &self,
-        _path: &std::path::Path,
-    ) -> StorageProviderResult<()> {
+    async fn delete(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
         Ok(())
     }
 
-    async fn list_dir(
-        &self,
-        _path: &std::path::Path,
-    ) -> StorageProviderResult<Vec<String>> {
+    async fn list_dir(&self, _path: &std::path::Path) -> StorageProviderResult<Vec<String>> {
         Ok(vec![])
     }
 
-    async fn create_dir(
-        &self,
-        _path: &std::path::Path,
-    ) -> StorageProviderResult<()> {
+    async fn create_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
         Ok(())
     }
 
-    async fn delete_dir(
-        &self,
-        _path: &std::path::Path,
-    ) -> StorageProviderResult<()> {
+    async fn delete_dir(&self, _path: &std::path::Path) -> StorageProviderResult<()> {
         Ok(())
     }
 
@@ -338,13 +322,16 @@ impl StorageProvider for MockStorageForTesting {
     async fn metadata(
         &self,
         _path: &std::path::Path,
-    ) -> StorageProviderResult<workspace_tools::core::abstractions::storage_provider::FileMetadata> {
-        Ok(workspace_tools::core::abstractions::storage_provider::FileMetadata {
-            size: 0,
-            is_dir: false,
-            modified: 0,
-            permissions: 0,
-        })
+    ) -> StorageProviderResult<workspace_tools::core::abstractions::storage_provider::FileMetadata>
+    {
+        Ok(
+            workspace_tools::core::abstractions::storage_provider::FileMetadata {
+                size: 0,
+                is_dir: false,
+                modified: 0,
+                permissions: 0,
+            },
+        )
     }
 
     async fn atomic_write(
@@ -361,7 +348,7 @@ impl StorageProvider for MockStorageForTesting {
 async fn test_mocks_enable_isolated_testing() {
     // This test demonstrates that mocks enable isolated testing without
     // requiring external dependencies like databases or file systems.
-    
+
     let mock_generator = Arc::new(MockCodeGeneratorForTesting::new());
     let mock_validator = Arc::new(MockValidatorForTesting::new());
     let mock_storage = Arc::new(MockStorageForTesting::new());
@@ -387,17 +374,29 @@ async fn test_mocks_enable_isolated_testing() {
     };
 
     let _result = generator.generate(config, context).await;
-    
+
     // Verify that mocks were called
-    assert_eq!(mock_generator.get_call_count(), 1, "Mock generator should be called");
+    assert_eq!(
+        mock_generator.get_call_count(),
+        1,
+        "Mock generator should be called"
+    );
 
     // Verify we can call validator
     let _validation = validator.validate_code("test", "rust", "test.rs").await;
-    assert_eq!(mock_validator.get_call_count(), 1, "Mock validator should be called");
+    assert_eq!(
+        mock_validator.get_call_count(),
+        1,
+        "Mock validator should be called"
+    );
 
     // Verify we can call storage
     let _read = storage.read(std::path::Path::new("test.txt")).await;
-    assert_eq!(mock_storage.get_call_count(), 1, "Mock storage should be called");
+    assert_eq!(
+        mock_storage.get_call_count(),
+        1,
+        "Mock storage should be called"
+    );
 }
 
 /// Test that multiple tests can use the same mocks independently
@@ -405,7 +404,7 @@ async fn test_mocks_enable_isolated_testing() {
 async fn test_multiple_isolated_tests_with_mocks() {
     // This test verifies that multiple tests can use mocks independently,
     // demonstrating true test isolation.
-    
+
     let mock_generator = Arc::new(MockCodeGeneratorForTesting::new());
     let mock_validator = Arc::new(MockValidatorForTesting::new());
     let mock_storage = Arc::new(MockStorageForTesting::new());
@@ -433,12 +432,18 @@ async fn test_multiple_isolated_tests_with_mocks() {
     // Test 3: Use storage
     let storage = container.get_storage_provider();
     let _read = storage.read(std::path::Path::new("test.txt")).await;
-    let _write = storage.write(std::path::Path::new("test.txt"), b"content").await;
+    let _write = storage
+        .write(std::path::Path::new("test.txt"), b"content")
+        .await;
 
     // Verify all mocks were called the expected number of times
     assert_eq!(mock_generator.get_call_count(), 1, "Generator called once");
     assert_eq!(mock_validator.get_call_count(), 1, "Validator called once");
-    assert_eq!(mock_storage.get_call_count(), 2, "Storage called twice (read + write)");
+    assert_eq!(
+        mock_storage.get_call_count(),
+        2,
+        "Storage called twice (read + write)"
+    );
 }
 
 /// Test that mocks can be configured to return specific values
@@ -446,16 +451,18 @@ async fn test_multiple_isolated_tests_with_mocks() {
 async fn test_mocks_can_be_configured() {
     // This test demonstrates that mocks can be configured to return specific values,
     // enabling testing of different scenarios without external dependencies.
-    
+
     let mock_storage = Arc::new(MockStorageForTesting::new());
-    
+
     // Use the mock to verify behavior
     let result = mock_storage.read(std::path::Path::new("test.txt")).await;
     assert!(result.is_ok(), "Mock should return Ok");
-    
-    let result = mock_storage.write(std::path::Path::new("test.txt"), b"content").await;
+
+    let result = mock_storage
+        .write(std::path::Path::new("test.txt"), b"content")
+        .await;
     assert!(result.is_ok(), "Mock should return Ok");
-    
+
     // Verify call count
     assert_eq!(mock_storage.get_call_count(), 2, "Mock should track calls");
 }

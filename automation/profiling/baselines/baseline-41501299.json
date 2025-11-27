@@ -1,0 +1,86 @@
+{
+  "id": "baseline-41501299",
+  "timestamp": "2025-11-27T09:38:27.097176Z",
+  "system_config": {
+    "cpu_model": "Tchqofs Kd",
+    "cpu_cores": 4,
+    "memory_gb": 25,
+    "os": "macOS",
+    "rust_version": "1.64.9"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 3177,
+    "iterations": 91,
+    "concurrency_level": 3
+  },
+  "function_metrics": [
+    {
+      "function_name": "l5vcwdq5o_f4ap",
+      "cpu_time_ms": 654.8946893232991,
+      "call_count": 9992,
+      "memory_bytes": 793814,
+      "percentage_of_total": 14.978585299464028
+    },
+    {
+      "function_name": "___k_384_um",
+      "cpu_time_ms": 71.26127607173669,
+      "call_count": 3899,
+      "memory_bytes": 641746,
+      "percentage_of_total": 1.6298698395189266
+    },
+    {
+      "function_name": "b5t2____ja1",
+      "cpu_time_ms": 844.2621279188214,
+      "call_count": 4773,
+      "memory_bytes": 333071,
+      "percentage_of_total": 19.30974934490002
+    },
+    {
+      "function_name": "_sr__2mmb16r___06",
+      "cpu_time_ms": 329.1072363315222,
+      "call_count": 9773,
+      "memory_bytes": 270974,
+      "percentage_of_total": 7.527257271174811
+    },
+    {
+      "function_name": "_a3c84iu6__im",
+      "cpu_time_ms": 785.9072176017163,
+      "call_count": 285,
+      "memory_bytes": 537883,
+      "percentage_of_total": 17.975070630784153
+    },
+    {
+      "function_name": "ji",
+      "cpu_time_ms": 417.3017753815645,
+      "call_count": 1294,
+      "memory_bytes": 751882,
+      "percentage_of_total": 9.544420408461795
+    },
+    {
+      "function_name": "s2p__u858",
+      "cpu_time_ms": 6.89558658653887,
+      "call_count": 2402,
+      "memory_bytes": 240493,
+      "percentage_of_total": 0.15771410817674783
+    },
+    {
+      "function_name": "_l_9i_a_lcxb9_r___7",
+      "cpu_time_ms": 727.5506901215131,
+      "call_count": 5322,
+      "memory_bytes": 508395,
+      "percentage_of_total": 16.6403549293239
+    },
+    {
+      "function_name": "_3nzr900b_frgiq_",
+      "cpu_time_ms": 535.0259624320611,
+      "call_count": 2962,
+      "memory_bytes": 992911,
+      "percentage_of_total": 12.23697816819562
+    }
+  ],
+  "total_execution_time": {
+    "secs": 55,
+    "nanos": 0
+  }
+}

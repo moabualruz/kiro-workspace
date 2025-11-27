@@ -174,7 +174,10 @@ mod tests {
 
     #[test]
     fn test_layer_from_path() {
-        assert_eq!(Layer::from_path("src/domain/entities/user.rs"), Some(Layer::Domain));
+        assert_eq!(
+            Layer::from_path("src/domain/entities/user.rs"),
+            Some(Layer::Domain)
+        );
         assert_eq!(
             Layer::from_path("src/infrastructure/repositories/user_repo.rs"),
             Some(Layer::Infrastructure)
@@ -293,10 +296,7 @@ mod tests {
 
             // Domain layer should have no upward dependencies
             if let Some(violation) = domain_violations.first() {
-                panic!(
-                    "Domain layer violation: {}",
-                    violation.violation_message()
-                );
+                panic!("Domain layer violation: {}", violation.violation_message());
             }
         }
     }

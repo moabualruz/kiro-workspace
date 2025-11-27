@@ -25,7 +25,7 @@
 
 use crate::infrastructure::profiling::error::Result;
 use crate::infrastructure::profiling::models::{
-    ProfilingSession, ProfilingData, ToolValidation, OperationMetrics,
+    OperationMetrics, ProfilingData, ProfilingSession, ToolValidation,
 };
 
 /// Profiler trait for collecting profiling data

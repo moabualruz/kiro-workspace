@@ -1,0 +1,86 @@
+{
+  "id": "baseline-42ef298e",
+  "timestamp": "2025-11-27T09:40:11.163953Z",
+  "system_config": {
+    "cpu_model": "Tuvkuhco Xqalxxlsnxzxniwmzxrlymy",
+    "cpu_cores": 6,
+    "memory_gb": 40,
+    "os": "Linux",
+    "rust_version": "1.33.0"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 788,
+    "iterations": 9,
+    "concurrency_level": 8
+  },
+  "function_metrics": [
+    {
+      "function_name": "g_7_w3f_q_xi__q",
+      "cpu_time_ms": 590.4344081088759,
+      "call_count": 7312,
+      "memory_bytes": 451366,
+      "percentage_of_total": 12.271437921083608
+    },
+    {
+      "function_name": "yzjv",
+      "cpu_time_ms": 636.6073740332556,
+      "call_count": 3957,
+      "memory_bytes": 32907,
+      "percentage_of_total": 13.231085050708296
+    },
+    {
+      "function_name": "hi7n1o__o4_h",
+      "cpu_time_ms": 875.7958998225437,
+      "call_count": 9434,
+      "memory_bytes": 142040,
+      "percentage_of_total": 18.202318273819348
+    },
+    {
+      "function_name": "_x37f_s7xym836",
+      "cpu_time_ms": 502.0941742101488,
+      "call_count": 1566,
+      "memory_bytes": 825186,
+      "percentage_of_total": 10.435397064836058
+    },
+    {
+      "function_name": "faf7u02j_o",
+      "cpu_time_ms": 152.73289112800805,
+      "call_count": 6268,
+      "memory_bytes": 852625,
+      "percentage_of_total": 3.1743613960237913
+    },
+    {
+      "function_name": "__0",
+      "cpu_time_ms": 753.0598415449097,
+      "call_count": 3119,
+      "memory_bytes": 888844,
+      "percentage_of_total": 15.651403389545274
+    },
+    {
+      "function_name": "ox_6",
+      "cpu_time_ms": 535.749116601775,
+      "call_count": 4318,
+      "memory_bytes": 108961,
+      "percentage_of_total": 11.134872790885428
+    },
+    {
+      "function_name": "b_f",
+      "cpu_time_ms": 527.9619749901988,
+      "call_count": 763,
+      "memory_bytes": 516685,
+      "percentage_of_total": 10.973026828731538
+    },
+    {
+      "function_name": "ikekt8",
+      "cpu_time_ms": 237.01683153076928,
+      "call_count": 6393,
+      "memory_bytes": 30369,
+      "percentage_of_total": 4.926097284366655
+    }
+  ],
+  "total_execution_time": {
+    "secs": 24,
+    "nanos": 0
+  }
+}

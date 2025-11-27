@@ -2,7 +2,7 @@
 //!
 //! Provides validation logic for domain entities and value objects.
 
-use crate::domain::entities::{Workspace, Project, Template, AggregateRoot};
+use crate::domain::entities::{AggregateRoot, Project, Template, Workspace};
 
 /// Domain validation service
 ///
@@ -70,12 +70,8 @@ mod tests {
 
     #[test]
     fn test_validate_project_workspace_relationship() {
-        let project = Project::new(
-            "proj-1".to_string(),
-            "ws-1".to_string(),
-            "Test".to_string(),
-        )
-        .unwrap();
+        let project =
+            Project::new("proj-1".to_string(), "ws-1".to_string(), "Test".to_string()).unwrap();
         assert!(
             ValidationService::validate_project_workspace_relationship(&project, "ws-1").is_ok()
         );
@@ -83,12 +79,8 @@ mod tests {
 
     #[test]
     fn test_validate_project_workspace_relationship_fails() {
-        let project = Project::new(
-            "proj-1".to_string(),
-            "ws-1".to_string(),
-            "Test".to_string(),
-        )
-        .unwrap();
+        let project =
+            Project::new("proj-1".to_string(), "ws-1".to_string(), "Test".to_string()).unwrap();
         assert!(
             ValidationService::validate_project_workspace_relationship(&project, "ws-2").is_err()
         );

@@ -8,10 +8,10 @@
 
 #[cfg(test)]
 mod tests {
-    use crate::domain::entities::{Workspace, Project, Template, entity::AggregateRoot};
-    use crate::domain::repositories::{WorkspaceRepository, ProjectRepository, TemplateRepository};
+    use crate::domain::entities::{entity::AggregateRoot, Project, Template, Workspace};
+    use crate::domain::repositories::{ProjectRepository, TemplateRepository, WorkspaceRepository};
     use crate::infrastructure::repositories::{
-        WorkspaceRepositoryImpl, ProjectRepositoryImpl, TemplateRepositoryImpl,
+        ProjectRepositoryImpl, TemplateRepositoryImpl, WorkspaceRepositoryImpl,
     };
 
     // ============================================================================
@@ -101,7 +101,11 @@ mod tests {
     #[test]
     fn test_project_round_trip_persistence() -> Result<(), Box<dyn std::error::Error>> {
         let repo = ProjectRepositoryImpl::new();
-        let project = Project::new("proj-1".to_string(), "ws-1".to_string(), "Test Project".to_string())?;
+        let project = Project::new(
+            "proj-1".to_string(),
+            "ws-1".to_string(),
+            "Test Project".to_string(),
+        )?;
 
         repo.save(&project)?;
         let retrieved = repo.find_by_id("proj-1")?;
@@ -115,11 +119,24 @@ mod tests {
     /// For any set of projects in different workspaces, list_by_workspace should return
     /// only projects belonging to that workspace.
     #[test]
-    fn test_project_list_by_workspace_filters_correctly() -> Result<(), Box<dyn std::error::Error>> {
+    fn test_project_list_by_workspace_filters_correctly() -> Result<(), Box<dyn std::error::Error>>
+    {
         let repo = ProjectRepositoryImpl::new();
-        let proj1 = Project::new("proj-2".to_string(), "ws-1".to_string(), "Project 1".to_string())?;
-        let proj2 = Project::new("proj-3".to_string(), "ws-1".to_string(), "Project 2".to_string())?;
-        let proj3 = Project::new("proj-4".to_string(), "ws-2".to_string(), "Project 3".to_string())?;
+        let proj1 = Project::new(
+            "proj-2".to_string(),
+            "ws-1".to_string(),
+            "Project 1".to_string(),
+        )?;
+        let proj2 = Project::new(
+            "proj-3".to_string(),
+            "ws-1".to_string(),
+            "Project 2".to_string(),
+        )?;
+        let proj3 = Project::new(
+            "proj-4".to_string(),
+            "ws-2".to_string(),
+            "Project 3".to_string(),
+        )?;
 
         repo.save(&proj1)?;
         repo.save(&proj2)?;
@@ -139,7 +156,11 @@ mod tests {
     #[test]
     fn test_project_delete_removes_entity() -> Result<(), Box<dyn std::error::Error>> {
         let repo = ProjectRepositoryImpl::new();
-        let project = Project::new("proj-5".to_string(), "ws-1".to_string(), "Project to Delete".to_string())?;
+        let project = Project::new(
+            "proj-5".to_string(),
+            "ws-1".to_string(),
+            "Project to Delete".to_string(),
+        )?;
 
         repo.save(&project)?;
         repo.delete("proj-5")?;

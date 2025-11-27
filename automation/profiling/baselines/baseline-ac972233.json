@@ -1,0 +1,93 @@
+{
+  "id": "baseline-ac972233",
+  "timestamp": "2025-11-27T09:40:10.674470Z",
+  "system_config": {
+    "cpu_model": "Nmogdccuxmmxqgjuswkv Roemvt",
+    "cpu_cores": 13,
+    "memory_gb": 22,
+    "os": "Windows",
+    "rust_version": "1.59.2"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 477,
+    "iterations": 36,
+    "concurrency_level": 8
+  },
+  "function_metrics": [
+    {
+      "function_name": "u__96_7jp60kh1bq8",
+      "cpu_time_ms": 732.6348771848678,
+      "call_count": 3728,
+      "memory_bytes": 430071,
+      "percentage_of_total": 15.744794739178605
+    },
+    {
+      "function_name": "__989_l2u7q",
+      "cpu_time_ms": 569.3142114792951,
+      "call_count": 7736,
+      "memory_bytes": 328771,
+      "percentage_of_total": 12.234928585821306
+    },
+    {
+      "function_name": "n03__301_7_o_ax",
+      "cpu_time_ms": 845.5146971434157,
+      "call_count": 5236,
+      "memory_bytes": 710263,
+      "percentage_of_total": 18.170654674037138
+    },
+    {
+      "function_name": "__ozb_7_eb",
+      "cpu_time_ms": 349.53371358695404,
+      "call_count": 3245,
+      "memory_bytes": 948167,
+      "percentage_of_total": 7.5117043239817844
+    },
+    {
+      "function_name": "fgrz_osnxi_bi_0_",
+      "cpu_time_ms": 3.2659533516823105,
+      "call_count": 5806,
+      "memory_bytes": 355482,
+      "percentage_of_total": 0.07018743817869726
+    },
+    {
+      "function_name": "a1_z_i_y3g27___",
+      "cpu_time_ms": 423.01014489506343,
+      "call_count": 222,
+      "memory_bytes": 689295,
+      "percentage_of_total": 9.09076009260529
+    },
+    {
+      "function_name": "___6oir_",
+      "cpu_time_ms": 639.2893294046584,
+      "call_count": 9041,
+      "memory_bytes": 936016,
+      "percentage_of_total": 13.738738877815711
+    },
+    {
+      "function_name": "w5_qi4_ec_",
+      "cpu_time_ms": 370.63365010127416,
+      "call_count": 7873,
+      "memory_bytes": 37020,
+      "percentage_of_total": 7.965155531088105
+    },
+    {
+      "function_name": "__ad3pclxorf84_c_m_g",
+      "cpu_time_ms": 323.4150347764981,
+      "call_count": 3384,
+      "memory_bytes": 698371,
+      "percentage_of_total": 6.950397116892058
+    },
+    {
+      "function_name": "___550b__3nan0_",
+      "cpu_time_ms": 396.5762468027924,
+      "call_count": 2401,
+      "memory_bytes": 77631,
+      "percentage_of_total": 8.522678620401296
+    }
+  ],
+  "total_execution_time": {
+    "secs": 55,
+    "nanos": 0
+  }
+}

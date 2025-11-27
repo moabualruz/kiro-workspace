@@ -1,0 +1,93 @@
+{
+  "id": "baseline-384f515b",
+  "timestamp": "2025-11-27T09:40:12.258275200Z",
+  "system_config": {
+    "cpu_model": "Ejdecjboxassunwwyujatlyarvcpnauj Bgvlhgghjyhjfbfbprnmucyoabwkwvyi",
+    "cpu_cores": 5,
+    "memory_gb": 59,
+    "os": "macOS",
+    "rust_version": "1.88.5"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 5694,
+    "iterations": 77,
+    "concurrency_level": 3
+  },
+  "function_metrics": [
+    {
+      "function_name": "__a58_i56vl___41_sh9",
+      "cpu_time_ms": 966.0648540889365,
+      "call_count": 6226,
+      "memory_bytes": 208411,
+      "percentage_of_total": 17.680346780344685
+    },
+    {
+      "function_name": "wo__13_c_s1t_ussp_",
+      "cpu_time_ms": 172.2746555961749,
+      "call_count": 6382,
+      "memory_bytes": 848775,
+      "percentage_of_total": 3.1528687121914647
+    },
+    {
+      "function_name": "__5_x___6_e1_if_",
+      "cpu_time_ms": 940.8615913077907,
+      "call_count": 8376,
+      "memory_bytes": 59238,
+      "percentage_of_total": 17.219091592268263
+    },
+    {
+      "function_name": "rm98f_owpy4dv30r32_",
+      "cpu_time_ms": 800.7741673127169,
+      "call_count": 3695,
+      "memory_bytes": 850763,
+      "percentage_of_total": 14.655294529043287
+    },
+    {
+      "function_name": "_s6t",
+      "cpu_time_ms": 972.189531121525,
+      "call_count": 4827,
+      "memory_bytes": 556566,
+      "percentage_of_total": 17.792436991882187
+    },
+    {
+      "function_name": "_uv_h_",
+      "cpu_time_ms": 873.0391013009607,
+      "call_count": 7491,
+      "memory_bytes": 372822,
+      "percentage_of_total": 15.977844549948243
+    },
+    {
+      "function_name": "__92b__oj4h___9___f_3",
+      "cpu_time_ms": 32.78752370642911,
+      "call_count": 1764,
+      "memory_bytes": 573080,
+      "percentage_of_total": 0.600057839538247
+    },
+    {
+      "function_name": "_3_7688_00__31z4",
+      "cpu_time_ms": 155.52224280795176,
+      "call_count": 9088,
+      "memory_bytes": 388705,
+      "percentage_of_total": 2.8462759754309586
+    },
+    {
+      "function_name": "_6",
+      "cpu_time_ms": 353.5499339274025,
+      "call_count": 5193,
+      "memory_bytes": 636393,
+      "percentage_of_total": 6.470461490806875
+    },
+    {
+      "function_name": "t9515_a___gx5_c",
+      "cpu_time_ms": 196.996952002716,
+      "call_count": 5962,
+      "memory_bytes": 634289,
+      "percentage_of_total": 3.6053215385457875
+    }
+  ],
+  "total_execution_time": {
+    "secs": 18,
+    "nanos": 0
+  }
+}

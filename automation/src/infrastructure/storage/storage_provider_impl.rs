@@ -121,4 +121,3 @@ impl StorageProvider for StorageProviderAdapter {
             .map_err(|e| StorageProviderError::io_error(format!("{}", e)))
     }
 }
-

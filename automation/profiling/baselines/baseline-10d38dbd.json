@@ -1,0 +1,93 @@
+{
+  "id": "baseline-10d38dbd",
+  "timestamp": "2025-11-27T09:40:09.295661100Z",
+  "system_config": {
+    "cpu_model": "Skyzimwnpcbdrthdnxlqryguodmoqgkws Thnlqnecdxbrarrawoobdttvmqoy",
+    "cpu_cores": 11,
+    "memory_gb": 32,
+    "os": "Linux",
+    "rust_version": "1.97.1"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 4216,
+    "iterations": 44,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "nh_ug_j__",
+      "cpu_time_ms": 727.8390172205709,
+      "call_count": 1608,
+      "memory_bytes": 990810,
+      "percentage_of_total": 13.918931021525818
+    },
+    {
+      "function_name": "___q0alw8",
+      "cpu_time_ms": 428.17550939583555,
+      "call_count": 9006,
+      "memory_bytes": 426607,
+      "percentage_of_total": 8.188274109219979
+    },
+    {
+      "function_name": "sp1o7_9",
+      "cpu_time_ms": 812.1762369539587,
+      "call_count": 8486,
+      "memory_bytes": 895848,
+      "percentage_of_total": 15.531765613025254
+    },
+    {
+      "function_name": "g_ur88p4_i1944_bv2g",
+      "cpu_time_ms": 642.6043132522797,
+      "call_count": 6737,
+      "memory_bytes": 434095,
+      "percentage_of_total": 12.288933265009163
+    },
+    {
+      "function_name": "_r0snbl_hc",
+      "cpu_time_ms": 362.2671902124201,
+      "call_count": 455,
+      "memory_bytes": 430733,
+      "percentage_of_total": 6.927867169287191
+    },
+    {
+      "function_name": "ck93__8_z116q74_",
+      "cpu_time_ms": 78.0850140284104,
+      "call_count": 8177,
+      "memory_bytes": 772810,
+      "percentage_of_total": 1.4932696631554012
+    },
+    {
+      "function_name": "_gjt0___c11_x7_4",
+      "cpu_time_ms": 377.50974360559377,
+      "call_count": 7276,
+      "memory_bytes": 994920,
+      "percentage_of_total": 7.219360266320781
+    },
+    {
+      "function_name": "__",
+      "cpu_time_ms": 759.3263843261537,
+      "call_count": 409,
+      "memory_bytes": 756601,
+      "percentage_of_total": 14.521084080681277
+    },
+    {
+      "function_name": "_hw84e3_",
+      "cpu_time_ms": 192.4510507651496,
+      "call_count": 8847,
+      "memory_bytes": 268423,
+      "percentage_of_total": 3.6803645273780363
+    },
+    {
+      "function_name": "g_55xpu8_5u18",
+      "cpu_time_ms": 848.6956802982132,
+      "call_count": 481,
+      "memory_bytes": 518338,
+      "percentage_of_total": 16.230150284397105
+    }
+  ],
+  "total_execution_time": {
+    "secs": 5,
+    "nanos": 0
+  }
+}

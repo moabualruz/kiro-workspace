@@ -1,13 +1,13 @@
 //! Code generation command handler implementations.
 
-use async_trait::async_trait;
 use crate::application::commands::{
     GenerateCodeCommand, ScaffoldProjectCommand, ValidateGeneratedCodeCommand,
 };
-use crate::application::handlers::CommandHandler;
-use crate::application::event_bus::EventBus;
 use crate::application::errors::CommandError;
+use crate::application::event_bus::EventBus;
+use crate::application::handlers::CommandHandler;
 use crate::application::validation::CommandValidator;
+use async_trait::async_trait;
 use std::sync::Arc;
 
 /// Handler for GenerateCodeCommand.

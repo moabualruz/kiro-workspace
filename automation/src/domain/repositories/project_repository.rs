@@ -2,8 +2,8 @@
 //!
 //! Defines the contract for project data access operations.
 
-use crate::domain::entities::Project;
 use super::error::RepositoryError;
+use crate::domain::entities::Project;
 
 /// Repository trait for Project entities
 ///

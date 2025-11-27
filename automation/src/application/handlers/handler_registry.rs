@@ -126,7 +126,10 @@ impl HandlerRegistry {
             handlers
                 .entry(event_type)
                 .or_insert_with(Vec::new)
-                .push(HandlerRegistration::new(metadata.clone(), handler_id.clone()));
+                .push(HandlerRegistration::new(
+                    metadata.clone(),
+                    handler_id.clone(),
+                ));
         }
 
         // Store metadata for quick lookup
@@ -187,9 +190,12 @@ impl HandlerRegistry {
     /// # Returns
     ///
     /// Returns a vector of handler registrations sorted by priority (highest first).
-    pub fn get_handlers_for_event(&self, event_type: &str) -> Result<Vec<HandlerRegistration>, String> {
+    pub fn get_handlers_for_event(
+        &self,
+        event_type: &str,
+    ) -> Result<Vec<HandlerRegistration>, String> {
         let handlers = self.handlers.read().map_err(|e| e.to_string())?;
-        
+
         if let Some(handler_list) = handlers.get(event_type) {
             let mut sorted = handler_list.clone();
             // Sort by priority (highest first)
@@ -209,7 +215,10 @@ impl HandlerRegistry {
     /// # Returns
     ///
     /// Returns `Some(metadata)` if the handler is registered, `None` otherwise.
-    pub fn get_handler_metadata(&self, handler_id: &str) -> Result<Option<HandlerMetadata>, String> {
+    pub fn get_handler_metadata(
+        &self,
+        handler_id: &str,
+    ) -> Result<Option<HandlerMetadata>, String> {
         let handler_meta = self.handler_metadata.read().map_err(|e| e.to_string())?;
         Ok(handler_meta.get(handler_id).cloned())
     }
@@ -289,7 +298,10 @@ impl HandlerRegistry {
     /// Clears all registered handlers
     pub fn clear(&self) -> Result<(), String> {
         self.handlers.write().map_err(|e| e.to_string())?.clear();
-        self.handler_metadata.write().map_err(|e| e.to_string())?.clear();
+        self.handler_metadata
+            .write()
+            .map_err(|e| e.to_string())?
+            .clear();
         Ok(())
     }
 }
@@ -320,7 +332,7 @@ mod tests {
     fn test_register_handler() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 0);
-        
+
         assert!(registry.register_handler(metadata, "handler-1").is_ok());
         assert_eq!(registry.total_handler_count().unwrap(), 1);
     }
@@ -329,8 +341,10 @@ mod tests {
     fn test_register_duplicate_handler() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 0);
-        
-        assert!(registry.register_handler(metadata.clone(), "handler-1").is_ok());
+
+        assert!(registry
+            .register_handler(metadata.clone(), "handler-1")
+            .is_ok());
         assert!(registry.register_handler(metadata, "handler-1").is_err());
     }
 
@@ -338,7 +352,7 @@ mod tests {
     fn test_register_handler_empty_event_type() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "", 0);
-        
+
         assert!(registry.register_handler(metadata, "handler-1").is_err());
     }
 
@@ -346,10 +360,10 @@ mod tests {
     fn test_unregister_handler() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 0);
-        
+
         registry.register_handler(metadata, "handler-1").unwrap();
         assert_eq!(registry.total_handler_count().unwrap(), 1);
-        
+
         assert!(registry.unregister_handler("handler-1").is_ok());
         assert_eq!(registry.total_handler_count().unwrap(), 0);
     }
@@ -366,14 +380,14 @@ mod tests {
         let metadata1 = HandlerMetadata::new("Handler1", "UserCreated", 1);
         let metadata2 = HandlerMetadata::new("Handler2", "UserCreated", 3);
         let metadata3 = HandlerMetadata::new("Handler3", "UserCreated", 2);
-        
+
         registry.register_handler(metadata1, "handler-1").unwrap();
         registry.register_handler(metadata2, "handler-2").unwrap();
         registry.register_handler(metadata3, "handler-3").unwrap();
-        
+
         let handlers = registry.get_handlers_for_event("UserCreated").unwrap();
         assert_eq!(handlers.len(), 3);
-        
+
         // Verify sorted by priority (highest first)
         assert_eq!(handlers[0].metadata.priority, 3);
         assert_eq!(handlers[1].metadata.priority, 2);
@@ -391,9 +405,11 @@ mod tests {
     fn test_get_handler_metadata() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 5);
-        
-        registry.register_handler(metadata.clone(), "handler-1").unwrap();
-        
+
+        registry
+            .register_handler(metadata.clone(), "handler-1")
+            .unwrap();
+
         let retrieved = registry.get_handler_metadata("handler-1").unwrap();
         assert!(retrieved.is_some());
         let retrieved_meta = retrieved.unwrap();
@@ -412,9 +428,9 @@ mod tests {
     fn test_has_handler() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 0);
-        
+
         registry.register_handler(metadata, "handler-1").unwrap();
-        
+
         assert!(registry.has_handler("handler-1").unwrap());
         assert!(!registry.has_handler("handler-2").unwrap());
     }
@@ -423,9 +439,9 @@ mod tests {
     fn test_has_event_type() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 0);
-        
+
         registry.register_handler(metadata, "handler-1").unwrap();
-        
+
         assert!(registry.has_event_type("UserCreated").unwrap());
         assert!(!registry.has_event_type("ProjectCreated").unwrap());
     }
@@ -435,12 +451,15 @@ mod tests {
         let registry = HandlerRegistry::new();
         let metadata1 = HandlerMetadata::new("Handler1", "UserCreated", 0);
         let metadata2 = HandlerMetadata::new("Handler2", "UserCreated", 0);
-        
+
         registry.register_handler(metadata1, "handler-1").unwrap();
         registry.register_handler(metadata2, "handler-2").unwrap();
-        
+
         assert_eq!(registry.handler_count_for_event("UserCreated").unwrap(), 2);
-        assert_eq!(registry.handler_count_for_event("ProjectCreated").unwrap(), 0);
+        assert_eq!(
+            registry.handler_count_for_event("ProjectCreated").unwrap(),
+            0
+        );
     }
 
     #[test]
@@ -448,10 +467,10 @@ mod tests {
         let registry = HandlerRegistry::new();
         let metadata1 = HandlerMetadata::new("Handler1", "UserCreated", 0);
         let metadata2 = HandlerMetadata::new("Handler2", "ProjectCreated", 0);
-        
+
         registry.register_handler(metadata1, "handler-1").unwrap();
         registry.register_handler(metadata2, "handler-2").unwrap();
-        
+
         assert_eq!(registry.total_handler_count().unwrap(), 2);
     }
 
@@ -460,10 +479,10 @@ mod tests {
         let registry = HandlerRegistry::new();
         let metadata1 = HandlerMetadata::new("Handler1", "UserCreated", 0);
         let metadata2 = HandlerMetadata::new("Handler2", "ProjectCreated", 0);
-        
+
         registry.register_handler(metadata1, "handler-1").unwrap();
         registry.register_handler(metadata2, "handler-2").unwrap();
-        
+
         let event_types = registry.list_event_types().unwrap();
         assert_eq!(event_types.len(), 2);
         assert!(event_types.contains(&"UserCreated".to_string()));
@@ -475,10 +494,10 @@ mod tests {
         let registry = HandlerRegistry::new();
         let metadata1 = HandlerMetadata::new("Handler1", "UserCreated", 0);
         let metadata2 = HandlerMetadata::new("Handler2", "ProjectCreated", 0);
-        
+
         registry.register_handler(metadata1, "handler-1").unwrap();
         registry.register_handler(metadata2, "handler-2").unwrap();
-        
+
         let handlers = registry.list_all_handlers().unwrap();
         assert_eq!(handlers.len(), 2);
     }
@@ -487,10 +506,10 @@ mod tests {
     fn test_clear_registry() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("TestHandler", "UserCreated", 0);
-        
+
         registry.register_handler(metadata, "handler-1").unwrap();
         assert_eq!(registry.total_handler_count().unwrap(), 1);
-        
+
         registry.clear().unwrap();
         assert_eq!(registry.total_handler_count().unwrap(), 0);
     }
@@ -517,13 +536,16 @@ mod tests {
         let metadata1 = HandlerMetadata::new("Handler1", "UserCreated", 0);
         let metadata2 = HandlerMetadata::new("Handler2", "UserCreated", 0);
         let metadata3 = HandlerMetadata::new("Handler3", "ProjectCreated", 0);
-        
+
         registry.register_handler(metadata1, "handler-1").unwrap();
         registry.register_handler(metadata2, "handler-2").unwrap();
         registry.register_handler(metadata3, "handler-3").unwrap();
-        
+
         assert_eq!(registry.handler_count_for_event("UserCreated").unwrap(), 2);
-        assert_eq!(registry.handler_count_for_event("ProjectCreated").unwrap(), 1);
+        assert_eq!(
+            registry.handler_count_for_event("ProjectCreated").unwrap(),
+            1
+        );
         assert_eq!(registry.total_handler_count().unwrap(), 3);
     }
 
@@ -531,10 +553,10 @@ mod tests {
     fn test_unregister_removes_event_type_when_empty() {
         let registry = HandlerRegistry::new();
         let metadata = HandlerMetadata::new("Handler1", "UserCreated", 0);
-        
+
         registry.register_handler(metadata, "handler-1").unwrap();
         assert!(registry.has_event_type("UserCreated").unwrap());
-        
+
         registry.unregister_handler("handler-1").unwrap();
         assert!(!registry.has_event_type("UserCreated").unwrap());
     }

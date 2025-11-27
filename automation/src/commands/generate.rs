@@ -3,8 +3,8 @@ use dialoguer::{Input, Select};
 use std::fs;
 use std::sync::Arc;
 
-use crate::utils::*;
 use crate::core::abstractions::CodeGenerator;
+use crate::utils::*;
 
 /// Generate command handler with dependency injection
 pub struct GenerateCommandHandler {

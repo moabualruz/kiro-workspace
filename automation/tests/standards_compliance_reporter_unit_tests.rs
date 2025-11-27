@@ -15,12 +15,7 @@ fn create_test_audit_log(
 ) -> AuditLogEntry {
     let mut violations = Vec::new();
     for i in 0..violation_count {
-        let location = CodeLocation::new(
-            format!("file{}.rs", i),
-            i,
-            0,
-            "test code".to_string(),
-        );
+        let location = CodeLocation::new(format!("file{}.rs", i), i, 0, "test code".to_string());
         violations.push(StandardViolation::new(
             standard_id.to_string(),
             "Test Standard".to_string(),

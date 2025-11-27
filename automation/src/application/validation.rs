@@ -108,10 +108,7 @@ pub mod validators {
     ///
     /// * `Ok(())` if the string is not empty
     /// * `Err(CommandError::ValidationError)` if the string is empty
-    pub fn validate_non_empty_string(
-        value: &str,
-        field_name: &str,
-    ) -> Result<(), CommandError> {
+    pub fn validate_non_empty_string(value: &str, field_name: &str) -> Result<(), CommandError> {
         if value.is_empty() {
             return Err(CommandError::ValidationError {
                 command_type: "Unknown".to_string(),

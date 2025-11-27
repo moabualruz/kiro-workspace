@@ -1,0 +1,93 @@
+{
+  "id": "baseline-ff7c63b1",
+  "timestamp": "2025-11-27T09:40:11.032018900Z",
+  "system_config": {
+    "cpu_model": "Nt Zxwgiwf",
+    "cpu_cores": 6,
+    "memory_gb": 29,
+    "os": "Linux",
+    "rust_version": "1.47.8"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 5282,
+    "iterations": 71,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "i",
+      "cpu_time_ms": 266.28988696682103,
+      "call_count": 9321,
+      "memory_bytes": 129329,
+      "percentage_of_total": 8.812052510278207
+    },
+    {
+      "function_name": "c3__q31h8eqv54",
+      "cpu_time_ms": 463.7216347317181,
+      "call_count": 5058,
+      "memory_bytes": 785778,
+      "percentage_of_total": 15.345454692078098
+    },
+    {
+      "function_name": "oo9p42w__2l2ea_5q___",
+      "cpu_time_ms": 286.9653326406181,
+      "call_count": 745,
+      "memory_bytes": 73785,
+      "percentage_of_total": 9.49624339347763
+    },
+    {
+      "function_name": "__rj3o_9_j6_1y6",
+      "cpu_time_ms": 78.60286880720952,
+      "call_count": 3518,
+      "memory_bytes": 333672,
+      "percentage_of_total": 2.601122465735778
+    },
+    {
+      "function_name": "_yq6cc2xr_eubj8_3g_5",
+      "cpu_time_ms": 716.8400995029258,
+      "call_count": 9217,
+      "memory_bytes": 10959,
+      "percentage_of_total": 23.72163911384249
+    },
+    {
+      "function_name": "b2oj69dmq__y20o_h0fe9",
+      "cpu_time_ms": 86.28964067369655,
+      "call_count": 5785,
+      "memory_bytes": 410117,
+      "percentage_of_total": 2.8554927615572363
+    },
+    {
+      "function_name": "_6_j__j",
+      "cpu_time_ms": 181.46021361753196,
+      "call_count": 2886,
+      "memory_bytes": 313268,
+      "percentage_of_total": 6.00487291927548
+    },
+    {
+      "function_name": "g8m8__47___m",
+      "cpu_time_ms": 445.6374401252113,
+      "call_count": 5420,
+      "memory_bytes": 290819,
+      "percentage_of_total": 14.747013368249364
+    },
+    {
+      "function_name": "kw70_6_gocom",
+      "cpu_time_ms": 188.94766230202396,
+      "call_count": 6713,
+      "memory_bytes": 113821,
+      "percentage_of_total": 6.252647221661878
+    },
+    {
+      "function_name": "_xb__",
+      "cpu_time_ms": 307.12788254586354,
+      "call_count": 7589,
+      "memory_bytes": 683196,
+      "percentage_of_total": 10.163461553843838
+    }
+  ],
+  "total_execution_time": {
+    "secs": 52,
+    "nanos": 0
+  }
+}

@@ -3,10 +3,10 @@
 //! This is a reference implementation demonstrating the repository pattern.
 //! In production, this would be replaced with a database-backed implementation.
 
+use crate::domain::entities::{entity::AggregateRoot, Template};
+use crate::domain::repositories::{RepositoryError, TemplateRepository};
 use std::collections::HashMap;
 use std::sync::{Arc, RwLock};
-use crate::domain::entities::{Template, entity::AggregateRoot};
-use crate::domain::repositories::{TemplateRepository, RepositoryError};
 
 /// In-memory implementation of TemplateRepository
 ///
@@ -45,45 +45,58 @@ impl Default for TemplateRepositoryImpl {
 
 impl TemplateRepository for TemplateRepositoryImpl {
     fn find_by_id(&self, id: &str) -> Result<Template, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        store.get(id)
+
+        store
+            .get(id)
             .cloned()
             .ok_or_else(|| RepositoryError::NotFound(format!("Template not found: {}", id)))
     }
 
     fn save(&self, template: &Template) -> Result<(), RepositoryError> {
-        let mut store = self.store.write()
+        let mut store = self
+            .store
+            .write()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         store.insert(template.id().to_string(), template.clone());
         Ok(())
     }
 
     fn delete(&self, id: &str) -> Result<(), RepositoryError> {
-        let mut store = self.store.write()
+        let mut store = self
+            .store
+            .write()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        store.remove(id)
+
+        store
+            .remove(id)
             .ok_or_else(|| RepositoryError::NotFound(format!("Template not found: {}", id)))?;
         Ok(())
     }
 
     fn list_by_project(&self, project_id: &str) -> Result<Vec<Template>, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
-        Ok(store.values()
+
+        Ok(store
+            .values()
             .filter(|t| t.project_id() == project_id)
             .cloned()
             .collect())
     }
 
     fn exists(&self, id: &str) -> Result<bool, RepositoryError> {
-        let store = self.store.read()
+        let store = self
+            .store
+            .read()
             .map_err(|e| RepositoryError::DatabaseError(format!("Lock error: {}", e)))?;
-        
+
         Ok(store.contains_key(id))
     }
 }
@@ -100,10 +113,10 @@ mod tests {
             "proj-1".to_string(),
             "Test Template".to_string(),
         )?;
-        
+
         repo.save(&template)?;
         let found = repo.find_by_id("tmpl-1")?;
-        
+
         assert_eq!(found.id(), template.id());
         Ok(())
     }
@@ -112,7 +125,7 @@ mod tests {
     fn test_find_not_found() {
         let repo = TemplateRepositoryImpl::new();
         let result = repo.find_by_id("nonexistent");
-        
+
         assert!(result.is_err());
     }
 
@@ -124,10 +137,10 @@ mod tests {
             "proj-1".to_string(),
             "Test Template".to_string(),
         )?;
-        
+
         repo.save(&template)?;
         repo.delete("tmpl-1")?;
-        
+
         let result = repo.find_by_id("tmpl-1");
         assert!(result.is_err());
         Ok(())
@@ -151,11 +164,11 @@ mod tests {
             "proj-2".to_string(),
             "Template 3".to_string(),
         )?;
-        
+
         repo.save(&tmpl1)?;
         repo.save(&tmpl2)?;
         repo.save(&tmpl3)?;
-        
+
         let list = repo.list_by_project("proj-1")?;
         assert_eq!(list.len(), 2);
         Ok(())
@@ -169,9 +182,9 @@ mod tests {
             "proj-1".to_string(),
             "Test Template".to_string(),
         )?;
-        
+
         repo.save(&template)?;
-        
+
         assert!(repo.exists("tmpl-1")?);
         assert!(!repo.exists("nonexistent")?);
         Ok(())

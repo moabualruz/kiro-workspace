@@ -85,16 +85,18 @@
 //! It uses `DashMap` for lock-free concurrent access to handlers, enabling efficient
 //! concurrent command dispatch.
 
+use dashmap::DashMap;
 use std::any::{Any, TypeId};
 use std::sync::Arc;
-use dashmap::DashMap;
 
 use crate::application::commands::Command;
-use crate::application::handlers::CommandHandler;
 use crate::application::errors::CommandError;
+use crate::application::handlers::CommandHandler;
 
 /// Type alias for the complex handler dispatch return type
-type HandlerDispatchFuture = std::pin::Pin<Box<dyn std::future::Future<Output = Result<Box<dyn Any + Send + Sync>, CommandError>> + Send>>;
+type HandlerDispatchFuture = std::pin::Pin<
+    Box<dyn std::future::Future<Output = Result<Box<dyn Any + Send + Sync>, CommandError>> + Send>,
+>;
 
 /// Wrapper trait for storing handlers in the command bus.
 /// This allows us to store handlers of different types in a single map.
@@ -133,10 +135,18 @@ where
     H: CommandHandler<C> + 'static,
     C::Error: Into<CommandError>,
 {
-    fn dispatch_any(&self, command: &dyn Any) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<Box<dyn Any + Send + Sync>, CommandError>> + Send>> {
+    fn dispatch_any(
+        &self,
+        command: &dyn Any,
+    ) -> std::pin::Pin<
+        Box<
+            dyn std::future::Future<Output = Result<Box<dyn Any + Send + Sync>, CommandError>>
+                + Send,
+        >,
+    > {
         let command = command.downcast_ref::<C>().unwrap().clone();
         let handler = self.handler.clone();
-        
+
         Box::pin(async move {
             match handler.handle(command).await {
                 Ok(output) => Ok(Box::new(output) as Box<dyn Any + Send + Sync>),
@@ -322,21 +332,22 @@ impl CommandBus {
         C::Error: From<CommandError>,
     {
         let type_id = TypeId::of::<C>();
-        
+
         // Look up handler by TypeId
         let handler_entry = self.handlers.get(&type_id);
-        
+
         if handler_entry.is_none() {
             return Err(CommandError::HandlerNotFound {
                 command_type: std::any::type_name::<C>().to_string(),
-            }.into());
+            }
+            .into());
         }
 
         let handler = handler_entry.unwrap().clone();
-        
+
         // Dispatch to handler wrapper
         let result = handler.dispatch_any(&command as &dyn Any).await?;
-        
+
         // Downcast the result back to the expected output type
         result
             .downcast::<C::Output>()
@@ -345,7 +356,8 @@ impl CommandBus {
                 CommandError::ExecutionError {
                     command_type: std::any::type_name::<C>().to_string(),
                     reason: "Failed to downcast result".to_string(),
-                }.into()
+                }
+                .into()
             })
     }
 

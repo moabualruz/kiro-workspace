@@ -1,0 +1,93 @@
+{
+  "id": "baseline-cb40c807",
+  "timestamp": "2025-11-27T09:38:23.542968300Z",
+  "system_config": {
+    "cpu_model": "Hrxuwyhsvrenel Ssoywmzhqgfccpmgfvmmqkeiqubltwep",
+    "cpu_cores": 6,
+    "memory_gb": 55,
+    "os": "Windows",
+    "rust_version": "1.30.6"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 666,
+    "iterations": 56,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "z_f_d_68h_x_t4_p7a3y",
+      "cpu_time_ms": 152.32788432902677,
+      "call_count": 6713,
+      "memory_bytes": 793631,
+      "percentage_of_total": 2.5708024925751536
+    },
+    {
+      "function_name": "___",
+      "cpu_time_ms": 452.4794925078903,
+      "call_count": 3407,
+      "memory_bytes": 611743,
+      "percentage_of_total": 7.636391802474243
+    },
+    {
+      "function_name": "cl6_",
+      "cpu_time_ms": 391.64636524963913,
+      "call_count": 2457,
+      "memory_bytes": 559425,
+      "percentage_of_total": 6.6097251755758295
+    },
+    {
+      "function_name": "eso",
+      "cpu_time_ms": 890.8356387735445,
+      "call_count": 3559,
+      "memory_bytes": 548178,
+      "percentage_of_total": 15.034427155090516
+    },
+    {
+      "function_name": "wxctq_sx9023b_3",
+      "cpu_time_ms": 971.3694967723451,
+      "call_count": 6916,
+      "memory_bytes": 996709,
+      "percentage_of_total": 16.393578460788515
+    },
+    {
+      "function_name": "br",
+      "cpu_time_ms": 966.587478156621,
+      "call_count": 9117,
+      "memory_bytes": 148440,
+      "percentage_of_total": 16.312873437995115
+    },
+    {
+      "function_name": "c6_",
+      "cpu_time_ms": 460.3000759011279,
+      "call_count": 7931,
+      "memory_bytes": 188284,
+      "percentage_of_total": 7.768377980640416
+    },
+    {
+      "function_name": "__15__1_4m_6xhm",
+      "cpu_time_ms": 845.7741700122565,
+      "call_count": 4446,
+      "memory_bytes": 124187,
+      "percentage_of_total": 14.273935162958635
+    },
+    {
+      "function_name": "__6dg1x",
+      "cpu_time_ms": 594.0562036430462,
+      "call_count": 4669,
+      "memory_bytes": 418028,
+      "percentage_of_total": 10.025749230236377
+    },
+    {
+      "function_name": "m5bvfp_",
+      "cpu_time_ms": 199.92802724944326,
+      "call_count": 9674,
+      "memory_bytes": 499541,
+      "percentage_of_total": 3.374139101665194
+    }
+  ],
+  "total_execution_time": {
+    "secs": 29,
+    "nanos": 0
+  }
+}

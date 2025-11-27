@@ -1,0 +1,100 @@
+{
+  "id": "baseline-7855704b",
+  "timestamp": "2025-11-27T09:40:08.888722100Z",
+  "system_config": {
+    "cpu_model": "Ypofuvrxldkoff Hijqqtbsdaomhqddamtwcrlzqjbioem",
+    "cpu_cores": 4,
+    "memory_gb": 10,
+    "os": "Linux",
+    "rust_version": "1.54.0"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 2909,
+    "iterations": 10,
+    "concurrency_level": 4
+  },
+  "function_metrics": [
+    {
+      "function_name": "_w59__4hg__u_w_99v65_",
+      "cpu_time_ms": 377.3316165042582,
+      "call_count": 8141,
+      "memory_bytes": 263801,
+      "percentage_of_total": 7.3082338204310755
+    },
+    {
+      "function_name": "__3_mb",
+      "cpu_time_ms": 471.36995074209625,
+      "call_count": 229,
+      "memory_bytes": 411604,
+      "percentage_of_total": 9.129586987337548
+    },
+    {
+      "function_name": "_000r8d0_0h57wf",
+      "cpu_time_ms": 431.2575041158514,
+      "call_count": 6729,
+      "memory_bytes": 651899,
+      "percentage_of_total": 8.352681140512358
+    },
+    {
+      "function_name": "ng__af93_w56",
+      "cpu_time_ms": 809.8800553405697,
+      "call_count": 8703,
+      "memory_bytes": 349590,
+      "percentage_of_total": 15.685918041447103
+    },
+    {
+      "function_name": "__nnwq9bjsgh__xk732__",
+      "cpu_time_ms": 497.9382871030895,
+      "call_count": 982,
+      "memory_bytes": 852497,
+      "percentage_of_total": 9.644167811878152
+    },
+    {
+      "function_name": "__nnv_k_5a__b_",
+      "cpu_time_ms": 142.47142825331807,
+      "call_count": 6901,
+      "memory_bytes": 862858,
+      "percentage_of_total": 2.7594149677999975
+    },
+    {
+      "function_name": "_l_xz",
+      "cpu_time_ms": 856.5789937946166,
+      "call_count": 85,
+      "memory_bytes": 383610,
+      "percentage_of_total": 16.59039237240803
+    },
+    {
+      "function_name": "___q",
+      "cpu_time_ms": 331.9186065411284,
+      "call_count": 8949,
+      "memory_bytes": 53293,
+      "percentage_of_total": 6.428665608324012
+    },
+    {
+      "function_name": "__a",
+      "cpu_time_ms": 52.35800143338621,
+      "call_count": 3691,
+      "memory_bytes": 214627,
+      "percentage_of_total": 1.0140801886431206
+    },
+    {
+      "function_name": "_9o_x__z1z____a1",
+      "cpu_time_ms": 229.5480559455075,
+      "call_count": 6687,
+      "memory_bytes": 980850,
+      "percentage_of_total": 4.445932417264672
+    },
+    {
+      "function_name": "__yi6v00_50_vpn",
+      "cpu_time_ms": 962.4501837963293,
+      "call_count": 5352,
+      "memory_bytes": 32034,
+      "percentage_of_total": 18.640926643953946
+    }
+  ],
+  "total_execution_time": {
+    "secs": 8,
+    "nanos": 0
+  }
+}

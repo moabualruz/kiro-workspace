@@ -14,14 +14,14 @@
 //! 3. Return an error if no handler is registered
 //! 4. Maintain handler registration across multiple dispatches
 
+use async_trait::async_trait;
 use proptest::prelude::*;
 use proptest::test_runner::TestCaseError;
 use std::sync::Arc;
-use workspace_tools::application::CommandBus;
 use workspace_tools::application::commands::Command;
-use workspace_tools::application::handlers::CommandHandler;
 use workspace_tools::application::errors::CommandError;
-use async_trait::async_trait;
+use workspace_tools::application::handlers::CommandHandler;
+use workspace_tools::application::CommandBus;
 
 /// Test command for property testing
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -64,8 +64,7 @@ impl CommandHandler<TestCommand> for ErrorHandler {
 
 /// Strategy for generating test commands
 fn arb_test_command() -> impl Strategy<Value = TestCommand> {
-    (0u32..1000, "[a-zA-Z0-9_]{1,20}")
-        .prop_map(|(id, name)| TestCommand { id, name })
+    (0u32..1000, "[a-zA-Z0-9_]{1,20}").prop_map(|(id, name)| TestCommand { id, name })
 }
 
 /// Property test: Command bus routes to registered handler
@@ -79,7 +78,7 @@ fn prop_command_bus_routes_to_handler() {
             bus.register::<TestCommand, _>(handler);
 
             let result = bus.dispatch(command.clone()).await;
-            
+
             prop_assert!(result.is_ok(), "Command dispatch should succeed");
             let output = result.unwrap();
             prop_assert_eq!(
@@ -99,9 +98,9 @@ fn prop_command_bus_error_for_unregistered_handler() {
         let rt = tokio::runtime::Runtime::new().unwrap();
         rt.block_on(async {
             let bus = CommandBus::new();
-            
+
             let result = bus.dispatch(command).await;
-            
+
             prop_assert!(result.is_err(), "Dispatch should fail for unregistered handler");
             match result {
                 Err(CommandError::HandlerNotFound { command_type }) => {
@@ -123,12 +122,12 @@ fn prop_handler_registration_idempotent() {
             let bus = CommandBus::new();
             let handler1 = Arc::new(EchoHandler);
             let handler2 = Arc::new(EchoHandler);
-            
+
             bus.register::<TestCommand, _>(handler1);
             bus.register::<TestCommand, _>(handler2);
 
             let result = bus.dispatch(command.clone()).await;
-            
+
             prop_assert!(result.is_ok(), "Command dispatch should succeed");
             let output = result.unwrap();
             prop_assert_eq!(
@@ -146,15 +145,15 @@ fn prop_handler_registration_idempotent() {
 fn prop_handler_count_reflects_registrations() {
     proptest!(|(count in 0usize..10)| {
         let bus = CommandBus::new();
-        
+
         prop_assert_eq!(bus.handler_count(), 0, "Initial count should be 0");
-        
+
         // Register the same handler multiple times (should replace, not add)
         let handler = Arc::new(EchoHandler);
         for _ in 0..count {
             bus.register::<TestCommand, _>(handler.clone());
         }
-        
+
         // Since we're registering the same command type, count should be 0 or 1
         prop_assert!(
             bus.handler_count() <= 1,
@@ -199,7 +198,7 @@ fn prop_handler_error_propagated() {
             bus.register::<TestCommand, _>(handler);
 
             let result = bus.dispatch(command).await;
-            
+
             prop_assert!(result.is_err(), "Dispatch should fail when handler returns error");
             match result {
                 Err(CommandError::ExecutionError { reason, .. }) => {
@@ -217,14 +216,14 @@ fn prop_handler_error_propagated() {
 fn prop_handler_validation() {
     proptest!(|(should_register in any::<bool>())| {
         let bus = CommandBus::new();
-        
+
         if should_register {
             let handler = Arc::new(EchoHandler);
             bus.register::<TestCommand, _>(handler);
         }
 
         let validation_result = bus.validate_handler::<TestCommand>();
-        
+
         if should_register {
             prop_assert!(validation_result.is_ok(), "Validation should succeed for registered handler");
         } else {
@@ -238,19 +237,23 @@ fn prop_handler_validation() {
 async fn test_command_bus_one_to_one_mapping() {
     let bus = CommandBus::new();
     let handler = Arc::new(EchoHandler);
-    
+
     // Register handler
     bus.register::<TestCommand, _>(handler);
-    
+
     // Verify handler count is 1
     assert_eq!(bus.handler_count(), 1, "Should have exactly one handler");
-    
+
     // Register again (should replace, not add)
     let handler2 = Arc::new(EchoHandler);
     bus.register::<TestCommand, _>(handler2);
-    
+
     // Verify handler count is still 1
-    assert_eq!(bus.handler_count(), 1, "Should still have exactly one handler");
+    assert_eq!(
+        bus.handler_count(),
+        1,
+        "Should still have exactly one handler"
+    );
 }
 
 /// Unit test: Command dispatch returns correct output type
@@ -259,35 +262,41 @@ async fn test_command_dispatch_output_type() {
     let bus = CommandBus::new();
     let handler = Arc::new(EchoHandler);
     bus.register::<TestCommand, _>(handler);
-    
+
     let command = TestCommand {
         id: 42,
         name: "test".to_string(),
     };
-    
+
     let result = bus.dispatch(command).await;
-    
+
     assert!(result.is_ok(), "Dispatch should succeed");
     let output = result.unwrap();
-    assert_eq!(output, "Handled: test (42)", "Output should be correct type and value");
+    assert_eq!(
+        output, "Handled: test (42)",
+        "Output should be correct type and value"
+    );
 }
 
 /// Unit test: Missing handler returns appropriate error
 #[tokio::test]
 async fn test_missing_handler_error() {
     let bus = CommandBus::new();
-    
+
     let command = TestCommand {
         id: 1,
         name: "test".to_string(),
     };
-    
+
     let result = bus.dispatch(command).await;
-    
+
     assert!(result.is_err(), "Dispatch should fail");
     match result {
         Err(CommandError::HandlerNotFound { command_type }) => {
-            assert!(command_type.contains("TestCommand"), "Should contain TestCommand in type name");
+            assert!(
+                command_type.contains("TestCommand"),
+                "Should contain TestCommand in type name"
+            );
         }
         _ => panic!("Should return HandlerNotFound error"),
     }
@@ -297,44 +306,58 @@ async fn test_missing_handler_error() {
 #[test]
 fn test_handler_registration() {
     let bus = CommandBus::new();
-    
+
     assert_eq!(bus.handler_count(), 0, "Initial count should be 0");
-    
+
     let handler = Arc::new(EchoHandler);
     bus.register::<TestCommand, _>(handler);
-    
-    assert_eq!(bus.handler_count(), 1, "Count should be 1 after registration");
+
+    assert_eq!(
+        bus.handler_count(),
+        1,
+        "Count should be 1 after registration"
+    );
 }
 
 /// Unit test: Handler validation works correctly
 #[test]
 fn test_handler_validation() {
     let bus = CommandBus::new();
-    
+
     // Validation should fail before registration
     let result = bus.validate_handler::<TestCommand>();
-    assert!(result.is_err(), "Validation should fail before registration");
-    
+    assert!(
+        result.is_err(),
+        "Validation should fail before registration"
+    );
+
     // Register handler
     let handler = Arc::new(EchoHandler);
     bus.register::<TestCommand, _>(handler);
-    
+
     // Validation should succeed after registration
     let result = bus.validate_handler::<TestCommand>();
-    assert!(result.is_ok(), "Validation should succeed after registration");
+    assert!(
+        result.is_ok(),
+        "Validation should succeed after registration"
+    );
 }
 
 /// Unit test: Clear removes all handlers
 #[test]
 fn test_clear_handlers() {
     let bus = CommandBus::new();
-    
+
     let handler = Arc::new(EchoHandler);
     bus.register::<TestCommand, _>(handler);
-    
+
     assert_eq!(bus.handler_count(), 1, "Should have one handler");
-    
+
     bus.clear();
-    
-    assert_eq!(bus.handler_count(), 0, "Should have no handlers after clear");
+
+    assert_eq!(
+        bus.handler_count(),
+        0,
+        "Should have no handlers after clear"
+    );
 }

@@ -28,7 +28,10 @@ impl DomainEvent for SystemStartedEvent {
     }
 
     fn description(&self) -> String {
-        format!("System started (version {}) at {}", self.version, self.timestamp)
+        format!(
+            "System started (version {}) at {}",
+            self.version, self.timestamp
+        )
     }
 }
 

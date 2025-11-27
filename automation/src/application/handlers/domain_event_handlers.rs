@@ -15,9 +15,9 @@
 
 use crate::application::event_bus::EventHandler;
 use crate::domain::events::{
-    DomainEvent, WorkspaceCreatedEvent, WorkspaceUpdatedEvent, WorkspaceDeletedEvent,
-    ProjectCreatedEvent, ProjectUpdatedEvent, ProjectDeletedEvent,
-    TemplateCreatedEvent, TemplateUpdatedEvent, TemplateDeletedEvent,
+    DomainEvent, ProjectCreatedEvent, ProjectDeletedEvent, ProjectUpdatedEvent,
+    TemplateCreatedEvent, TemplateDeletedEvent, TemplateUpdatedEvent, WorkspaceCreatedEvent,
+    WorkspaceDeletedEvent, WorkspaceUpdatedEvent,
 };
 use std::any::Any;
 

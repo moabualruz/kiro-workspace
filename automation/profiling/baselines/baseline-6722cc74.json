@@ -1,0 +1,100 @@
+{
+  "id": "baseline-6722cc74",
+  "timestamp": "2025-11-27T09:38:24.696177700Z",
+  "system_config": {
+    "cpu_model": "Eujhhecsccknyqsirlqirslzsjcfb Cvbygxy",
+    "cpu_cores": 13,
+    "memory_gb": 19,
+    "os": "macOS",
+    "rust_version": "1.15.8"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 952,
+    "iterations": 55,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "_2__",
+      "cpu_time_ms": 33.23387634589636,
+      "call_count": 3992,
+      "memory_bytes": 885795,
+      "percentage_of_total": 0.7676843847117443
+    },
+    {
+      "function_name": "a4ven_f0",
+      "cpu_time_ms": 764.0042374347931,
+      "call_count": 1234,
+      "memory_bytes": 838270,
+      "percentage_of_total": 17.648080435393325
+    },
+    {
+      "function_name": "____",
+      "cpu_time_ms": 904.6938242692936,
+      "call_count": 4155,
+      "memory_bytes": 149280,
+      "percentage_of_total": 20.897933018952365
+    },
+    {
+      "function_name": "jn4bnke_zna__6",
+      "cpu_time_ms": 571.6785140160529,
+      "call_count": 2199,
+      "memory_bytes": 780917,
+      "percentage_of_total": 13.205461310550017
+    },
+    {
+      "function_name": "j___42eth_l_pkc",
+      "cpu_time_ms": 90.6215551853214,
+      "call_count": 6833,
+      "memory_bytes": 293682,
+      "percentage_of_total": 2.0933084094674084
+    },
+    {
+      "function_name": "_lgj__tf33__z",
+      "cpu_time_ms": 304.3016833211601,
+      "call_count": 7776,
+      "memory_bytes": 975930,
+      "percentage_of_total": 7.029202615300642
+    },
+    {
+      "function_name": "g575dz_y7458r1_9",
+      "cpu_time_ms": 410.82485688993546,
+      "call_count": 1138,
+      "memory_bytes": 216861,
+      "percentage_of_total": 9.489829720834937
+    },
+    {
+      "function_name": "___x_l",
+      "cpu_time_ms": 86.10855470156889,
+      "call_count": 9426,
+      "memory_bytes": 227672,
+      "percentage_of_total": 1.9890605641810384
+    },
+    {
+      "function_name": "vw__2_c3g3q_iat_",
+      "cpu_time_ms": 390.2088565741753,
+      "call_count": 1828,
+      "memory_bytes": 929256,
+      "percentage_of_total": 9.013611378054238
+    },
+    {
+      "function_name": "kb4",
+      "cpu_time_ms": 24.945774487196672,
+      "call_count": 5101,
+      "memory_bytes": 78242,
+      "percentage_of_total": 0.576233760366812
+    },
+    {
+      "function_name": "w76p_n_r13wb1mcr",
+      "cpu_time_ms": 748.4849944534908,
+      "call_count": 6871,
+      "memory_bytes": 487539,
+      "percentage_of_total": 17.289594402187504
+    }
+  ],
+  "total_execution_time": {
+    "secs": 19,
+    "nanos": 0
+  }
+}

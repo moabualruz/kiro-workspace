@@ -1,0 +1,93 @@
+{
+  "id": "baseline-fd46ff6e",
+  "timestamp": "2025-11-27T09:40:08.873208500Z",
+  "system_config": {
+    "cpu_model": "Djgignhqbfredzpmtepppvdpfzcph Xa",
+    "cpu_cores": 8,
+    "memory_gb": 50,
+    "os": "Windows",
+    "rust_version": "1.76.4"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 8337,
+    "iterations": 62,
+    "concurrency_level": 6
+  },
+  "function_metrics": [
+    {
+      "function_name": "_u2_8127e5ryo",
+      "cpu_time_ms": 316.2173447113073,
+      "call_count": 8829,
+      "memory_bytes": 630272,
+      "percentage_of_total": 6.979612412621017
+    },
+    {
+      "function_name": "c0__7q_",
+      "cpu_time_ms": 512.0651938574632,
+      "call_count": 1977,
+      "memory_bytes": 398531,
+      "percentage_of_total": 11.30240526933037
+    },
+    {
+      "function_name": "_gos5_fvr_md",
+      "cpu_time_ms": 15.372368004602981,
+      "call_count": 3863,
+      "memory_bytes": 421179,
+      "percentage_of_total": 0.3393019779932032
+    },
+    {
+      "function_name": "u7292_ss_d_2_",
+      "cpu_time_ms": 290.7352745483203,
+      "call_count": 6836,
+      "memory_bytes": 129895,
+      "percentage_of_total": 6.4171670686717865
+    },
+    {
+      "function_name": "yc5j5",
+      "cpu_time_ms": 238.6192045317886,
+      "call_count": 4402,
+      "memory_bytes": 418766,
+      "percentage_of_total": 5.266850758488046
+    },
+    {
+      "function_name": "s__4h4hmxmr__x",
+      "cpu_time_ms": 409.6594285329548,
+      "call_count": 7002,
+      "memory_bytes": 763475,
+      "percentage_of_total": 9.042084756439365
+    },
+    {
+      "function_name": "y7ut0__4y7u",
+      "cpu_time_ms": 721.5169499272125,
+      "call_count": 7292,
+      "memory_bytes": 42518,
+      "percentage_of_total": 15.925466277714765
+    },
+    {
+      "function_name": "___9_ou_l_c__t_e5_a",
+      "cpu_time_ms": 720.5674472737561,
+      "call_count": 2850,
+      "memory_bytes": 921703,
+      "percentage_of_total": 15.90450866543726
+    },
+    {
+      "function_name": "xa11r9",
+      "cpu_time_ms": 831.084850098882,
+      "call_count": 4385,
+      "memory_bytes": 892244,
+      "percentage_of_total": 18.34387086194521
+    },
+    {
+      "function_name": "wa_j_u17g678_5",
+      "cpu_time_ms": 474.74796560457486,
+      "call_count": 2354,
+      "memory_bytes": 695464,
+      "percentage_of_total": 10.478731951358961
+    }
+  ],
+  "total_execution_time": {
+    "secs": 56,
+    "nanos": 0
+  }
+}

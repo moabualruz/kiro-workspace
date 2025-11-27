@@ -4,7 +4,7 @@
 
 use crate::infrastructure::profiling::error::Result;
 use crate::infrastructure::profiling::models::{
-    AnalysisResult, BaselineMetrics, BaselineMetadata, BaselineInfo, ComparisonResult,
+    AnalysisResult, BaselineInfo, BaselineMetadata, BaselineMetrics, ComparisonResult,
 };
 use std::path::Path;
 

@@ -17,14 +17,14 @@
 //! ```
 
 pub mod command_handlers;
-pub mod query_handlers;
-pub mod event_handlers;
 pub mod domain_event_handlers;
-pub mod system_event_handlers;
-pub mod integration_event_handlers;
-pub mod handler_registry;
-pub mod handler_error_tracking;
+pub mod event_handlers;
 pub mod example_handlers;
+pub mod handler_error_tracking;
+pub mod handler_registry;
+pub mod integration_event_handlers;
+pub mod query_handlers;
+pub mod system_event_handlers;
 
 #[cfg(test)]
 mod event_handler_tests;
@@ -33,26 +33,27 @@ mod event_handler_tests;
 mod system_integration_tests;
 
 pub use command_handlers::*;
-pub use query_handlers::*;
-pub use event_handlers::{
-    EventHandler, LoggingEventHandler, ProjectEventHandler, EntityEventHandler,
-    GenerationEventHandler,
-};
 pub use domain_event_handlers::{
-    WorkspaceCreatedHandler as DomainWorkspaceCreatedHandler,
-    WorkspaceUpdatedHandler, WorkspaceDeletedHandler,
-    ProjectCreatedHandler, ProjectUpdatedHandler, ProjectDeletedHandler,
+    ProjectCreatedHandler, ProjectDeletedHandler, ProjectUpdatedHandler,
+    WorkspaceCreatedHandler as DomainWorkspaceCreatedHandler, WorkspaceDeletedHandler,
+    WorkspaceUpdatedHandler,
 };
-pub use system_event_handlers::{
-    SystemStartedHandler as SystemStartedEventHandler,
-    SystemShutdownHandler, ConfigurationChangedHandler, HealthCheckHandler,
+pub use event_handlers::{
+    EntityEventHandler, EventHandler, GenerationEventHandler, LoggingEventHandler,
+    ProjectEventHandler,
 };
-pub use integration_event_handlers::{
-    ExternalApiCalledHandler, WebhookReceivedHandler, IntegrationFailedHandler, IntegrationSucceededHandler,
-};
-pub use handler_registry::{HandlerRegistry, HandlerMetadata, HandlerRegistration};
-pub use handler_error_tracking::{HandlerError, HandlerErrorTracker, HandlerMetrics};
 pub use example_handlers::{
-    WorkspaceCreatedHandler, SystemStartedHandler, ExternalServiceCalledHandler,
-    IdempotentEventHandler,
+    ExternalServiceCalledHandler, IdempotentEventHandler, SystemStartedHandler,
+    WorkspaceCreatedHandler,
+};
+pub use handler_error_tracking::{HandlerError, HandlerErrorTracker, HandlerMetrics};
+pub use handler_registry::{HandlerMetadata, HandlerRegistration, HandlerRegistry};
+pub use integration_event_handlers::{
+    ExternalApiCalledHandler, IntegrationFailedHandler, IntegrationSucceededHandler,
+    WebhookReceivedHandler,
+};
+pub use query_handlers::*;
+pub use system_event_handlers::{
+    ConfigurationChangedHandler, HealthCheckHandler, SystemShutdownHandler,
+    SystemStartedHandler as SystemStartedEventHandler,
 };
