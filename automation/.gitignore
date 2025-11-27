@@ -13,6 +13,9 @@ Cargo.lock
 #logs
 /logs/
 
+# Profiling
+/profiling/baselines/*.json
+
 # OS
 .DS_Store
 Thumbs.db
