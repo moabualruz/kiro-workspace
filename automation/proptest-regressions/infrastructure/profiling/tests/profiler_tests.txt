@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc ea7ea52167be1991ddca017d1857a3b841ec2a0393f346a02cd17453f9b40581 # shrinks to metrics_vec = [FunctionMetrics { function_name: "A", cpu_time_ms: 0.0, call_count: 0, memory_bytes: 0, percentage_of_total: 40.4574667405193 }, FunctionMetrics { function_name: "0", cpu_time_ms: 0.0, call_count: 0, memory_bytes: 0, percentage_of_total: 98.55981575633145 }]

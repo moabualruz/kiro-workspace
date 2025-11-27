@@ -1,0 +1,86 @@
+{
+  "id": "baseline-9bf7c8d2",
+  "timestamp": "2025-11-27T09:10:16.085898100Z",
+  "system_config": {
+    "cpu_model": "Hwoqinxywpypclwvggjwvoilub Tmhkbodtgoi",
+    "cpu_cores": 9,
+    "memory_gb": 32,
+    "os": "macOS",
+    "rust_version": "1.84.7"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 3022,
+    "iterations": 92,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "_o_24qd_4",
+      "cpu_time_ms": 961.4537533053455,
+      "call_count": 8514,
+      "memory_bytes": 284707,
+      "percentage_of_total": 16.04963201555366
+    },
+    {
+      "function_name": "j3sc4v_6x_f058",
+      "cpu_time_ms": 690.7770322502791,
+      "call_count": 5791,
+      "memory_bytes": 531732,
+      "percentage_of_total": 11.531201718541965
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 326.52138032791294,
+      "call_count": 5467,
+      "memory_bytes": 439244,
+      "percentage_of_total": 5.450650102989731
+    },
+    {
+      "function_name": "l36h8i_9d_z6_0_3y",
+      "cpu_time_ms": 640.2834046364374,
+      "call_count": 8504,
+      "memory_bytes": 873615,
+      "percentage_of_total": 10.688307154402503
+    },
+    {
+      "function_name": "hyq8___y",
+      "cpu_time_ms": 634.6591897039295,
+      "call_count": 6584,
+      "memory_bytes": 947962,
+      "percentage_of_total": 10.594421640166578
+    },
+    {
+      "function_name": "_17_538gje___f_",
+      "cpu_time_ms": 510.39875086000325,
+      "call_count": 1853,
+      "memory_bytes": 304186,
+      "percentage_of_total": 8.520131212072684
+    },
+    {
+      "function_name": "_c_n__h_y__os8j",
+      "cpu_time_ms": 551.8803965354278,
+      "call_count": 1614,
+      "memory_bytes": 18320,
+      "percentage_of_total": 9.21258796956241
+    },
+    {
+      "function_name": "b_k_0",
+      "cpu_time_ms": 787.9455790116627,
+      "call_count": 369,
+      "memory_bytes": 410605,
+      "percentage_of_total": 13.153244810729095
+    },
+    {
+      "function_name": "bysulp58d99lb_q",
+      "cpu_time_ms": 886.5839241238592,
+      "call_count": 2073,
+      "memory_bytes": 647097,
+      "percentage_of_total": 14.79982337598138
+    }
+  ],
+  "total_execution_time": {
+    "secs": 40,
+    "nanos": 0
+  }
+}

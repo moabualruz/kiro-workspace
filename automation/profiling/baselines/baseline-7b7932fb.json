@@ -1,0 +1,93 @@
+{
+  "id": "baseline-7b7932fb",
+  "timestamp": "2025-11-27T09:21:27.856045200Z",
+  "system_config": {
+    "cpu_model": "Wiixyksssdiybpvsdwvv Wcaptvtdqsumvqwbdsizkdzycrzh",
+    "cpu_cores": 12,
+    "memory_gb": 15,
+    "os": "macOS",
+    "rust_version": "1.11.9"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7622,
+    "iterations": 50,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "xs_",
+      "cpu_time_ms": 465.7286718855644,
+      "call_count": 5062,
+      "memory_bytes": 462384,
+      "percentage_of_total": 7.068346430821372
+    },
+    {
+      "function_name": "o_5_24d5z9",
+      "cpu_time_ms": 507.4066008334467,
+      "call_count": 9725,
+      "memory_bytes": 230048,
+      "percentage_of_total": 7.700890781440988
+    },
+    {
+      "function_name": "lr_snj1l2_",
+      "cpu_time_ms": 792.8068000180011,
+      "call_count": 7453,
+      "memory_bytes": 324318,
+      "percentage_of_total": 12.032398805403774
+    },
+    {
+      "function_name": "_mua4_dul76jh74___0",
+      "cpu_time_ms": 856.3599213741031,
+      "call_count": 3994,
+      "memory_bytes": 712418,
+      "percentage_of_total": 12.99694212348263
+    },
+    {
+      "function_name": "_9b_0751d6__88__l_f_",
+      "cpu_time_ms": 879.6742582039055,
+      "call_count": 348,
+      "memory_bytes": 773269,
+      "percentage_of_total": 13.350782931373436
+    },
+    {
+      "function_name": "_lfb_q_89qbl_3___r0p",
+      "cpu_time_ms": 229.06543339704248,
+      "call_count": 4229,
+      "memory_bytes": 685166,
+      "percentage_of_total": 3.476517415218046
+    },
+    {
+      "function_name": "axh53t___",
+      "cpu_time_ms": 395.0791172436399,
+      "call_count": 3174,
+      "memory_bytes": 325350,
+      "percentage_of_total": 5.996100813280631
+    },
+    {
+      "function_name": "p1m_akgc4ba___qr_3",
+      "cpu_time_ms": 873.8423549690973,
+      "call_count": 1720,
+      "memory_bytes": 602869,
+      "percentage_of_total": 13.262272356648113
+    },
+    {
+      "function_name": "_y72_7eh__v6c",
+      "cpu_time_ms": 988.2822857272431,
+      "call_count": 165,
+      "memory_bytes": 612716,
+      "percentage_of_total": 14.999122855550922
+    },
+    {
+      "function_name": "j",
+      "cpu_time_ms": 600.6884243140858,
+      "call_count": 8872,
+      "memory_bytes": 681534,
+      "percentage_of_total": 9.116625486780098
+    }
+  ],
+  "total_execution_time": {
+    "secs": 21,
+    "nanos": 0
+  }
+}

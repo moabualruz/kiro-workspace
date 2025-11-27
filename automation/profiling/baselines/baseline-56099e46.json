@@ -1,0 +1,93 @@
+{
+  "id": "baseline-56099e46",
+  "timestamp": "2025-11-27T09:10:17.741974500Z",
+  "system_config": {
+    "cpu_model": "Jlrvff Dwacohdifpnluftjbygoidtgsvpyr",
+    "cpu_cores": 8,
+    "memory_gb": 53,
+    "os": "macOS",
+    "rust_version": "1.86.1"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 6678,
+    "iterations": 46,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "l___ojtgmre__pm_q",
+      "cpu_time_ms": 500.39503803960474,
+      "call_count": 2454,
+      "memory_bytes": 873527,
+      "percentage_of_total": 9.725878828138184
+    },
+    {
+      "function_name": "_9__q2",
+      "cpu_time_ms": 729.9466065630886,
+      "call_count": 6600,
+      "memory_bytes": 337285,
+      "percentage_of_total": 14.187535260654126
+    },
+    {
+      "function_name": "y_54_4__4xf22_0_",
+      "cpu_time_ms": 519.2859997546875,
+      "call_count": 9453,
+      "memory_bytes": 177286,
+      "percentage_of_total": 10.09305114325085
+    },
+    {
+      "function_name": "_b101_xs_52b6_yx",
+      "cpu_time_ms": 105.40146976243227,
+      "call_count": 8194,
+      "memory_bytes": 561338,
+      "percentage_of_total": 2.048625276607862
+    },
+    {
+      "function_name": "rv_8_587_bv3q__fjne9w",
+      "cpu_time_ms": 405.8438332592686,
+      "call_count": 1609,
+      "memory_bytes": 754760,
+      "percentage_of_total": 7.888143657240573
+    },
+    {
+      "function_name": "nl4g",
+      "cpu_time_ms": 396.8547723690142,
+      "call_count": 6335,
+      "memory_bytes": 569590,
+      "percentage_of_total": 7.713428661384738
+    },
+    {
+      "function_name": "n_yzl6__6h_6_dib8__1_",
+      "cpu_time_ms": 44.06112101121071,
+      "call_count": 8585,
+      "memory_bytes": 774435,
+      "percentage_of_total": 0.856389635008834
+    },
+    {
+      "function_name": "_c___3wx",
+      "cpu_time_ms": 864.9737060438919,
+      "call_count": 9562,
+      "memory_bytes": 396244,
+      "percentage_of_total": 16.811976168801806
+    },
+    {
+      "function_name": "_ussxv50fl",
+      "cpu_time_ms": 881.2190291837585,
+      "call_count": 75,
+      "memory_bytes": 500578,
+      "percentage_of_total": 17.12772679055315
+    },
+    {
+      "function_name": "____ce_77_l7__",
+      "cpu_time_ms": 697.0037449477365,
+      "call_count": 8074,
+      "memory_bytes": 753305,
+      "percentage_of_total": 13.547244578359871
+    }
+  ],
+  "total_execution_time": {
+    "secs": 39,
+    "nanos": 0
+  }
+}

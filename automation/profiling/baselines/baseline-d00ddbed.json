@@ -1,0 +1,93 @@
+{
+  "id": "baseline-d00ddbed",
+  "timestamp": "2025-11-27T09:10:16.679231Z",
+  "system_config": {
+    "cpu_model": "Gacpqzdjspmgwhfspgjd Bgxnxhfnodzogsdkr",
+    "cpu_cores": 7,
+    "memory_gb": 46,
+    "os": "Linux",
+    "rust_version": "1.13.6"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 6461,
+    "iterations": 83,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "_",
+      "cpu_time_ms": 12.187753694549265,
+      "call_count": 7950,
+      "memory_bytes": 802784,
+      "percentage_of_total": 0.2014883865819268
+    },
+    {
+      "function_name": "_gh___w_2_3",
+      "cpu_time_ms": 531.590046332022,
+      "call_count": 3751,
+      "memory_bytes": 593208,
+      "percentage_of_total": 8.78826594652576
+    },
+    {
+      "function_name": "_hv7__1x074__5_r3ix",
+      "cpu_time_ms": 280.96990218391977,
+      "call_count": 1967,
+      "memory_bytes": 671277,
+      "percentage_of_total": 4.645004624144847
+    },
+    {
+      "function_name": "yi9a_2l",
+      "cpu_time_ms": 546.990917009007,
+      "call_count": 6092,
+      "memory_bytes": 734203,
+      "percentage_of_total": 9.042873699720708
+    },
+    {
+      "function_name": "___2_",
+      "cpu_time_ms": 425.2967472463712,
+      "call_count": 7776,
+      "memory_bytes": 179916,
+      "percentage_of_total": 7.031021266825984
+    },
+    {
+      "function_name": "lvsa_",
+      "cpu_time_ms": 967.9226354711319,
+      "call_count": 5854,
+      "memory_bytes": 4602,
+      "percentage_of_total": 16.001732152203406
+    },
+    {
+      "function_name": "s2g__3_pk_8i_3_6",
+      "cpu_time_ms": 941.1818620022195,
+      "call_count": 7900,
+      "memory_bytes": 282650,
+      "percentage_of_total": 15.5596527143318
+    },
+    {
+      "function_name": "__nv_",
+      "cpu_time_ms": 948.2084696440952,
+      "call_count": 6604,
+      "memory_bytes": 224118,
+      "percentage_of_total": 15.675816846983984
+    },
+    {
+      "function_name": "ew8_st_37_6_uj",
+      "cpu_time_ms": 805.7419128260522,
+      "call_count": 1687,
+      "memory_bytes": 943584,
+      "percentage_of_total": 13.320554557101328
+    },
+    {
+      "function_name": "_sj",
+      "cpu_time_ms": 588.7713784732294,
+      "call_count": 139,
+      "memory_bytes": 62534,
+      "percentage_of_total": 9.73358980558027
+    }
+  ],
+  "total_execution_time": {
+    "secs": 9,
+    "nanos": 0
+  }
+}

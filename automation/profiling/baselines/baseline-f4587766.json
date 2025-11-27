@@ -1,0 +1,86 @@
+{
+  "id": "baseline-f4587766",
+  "timestamp": "2025-11-27T09:13:40.688564500Z",
+  "system_config": {
+    "cpu_model": "Ziufiw Wkdof",
+    "cpu_cores": 4,
+    "memory_gb": 59,
+    "os": "Windows",
+    "rust_version": "1.82.1"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4458,
+    "iterations": 11,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "_qlykuu_",
+      "cpu_time_ms": 669.5343537971225,
+      "call_count": 7176,
+      "memory_bytes": 758158,
+      "percentage_of_total": 13.076785805575804
+    },
+    {
+      "function_name": "mcj8_h__vc6n__01_v8",
+      "cpu_time_ms": 56.475656274636606,
+      "call_count": 1089,
+      "memory_bytes": 19009,
+      "percentage_of_total": 1.1030353500823158
+    },
+    {
+      "function_name": "n_3y5923kh0_",
+      "cpu_time_ms": 381.95742773763203,
+      "call_count": 6249,
+      "memory_bytes": 211006,
+      "percentage_of_total": 7.460073469041431
+    },
+    {
+      "function_name": "_443",
+      "cpu_time_ms": 744.7720313441242,
+      "call_count": 7027,
+      "memory_bytes": 220352,
+      "percentage_of_total": 14.546265285174318
+    },
+    {
+      "function_name": "on51iz",
+      "cpu_time_ms": 72.68634578282314,
+      "call_count": 7492,
+      "memory_bytes": 575500,
+      "percentage_of_total": 1.4196489984440905
+    },
+    {
+      "function_name": "_blt_f5_c__0_",
+      "cpu_time_ms": 920.6590966566081,
+      "call_count": 5435,
+      "memory_bytes": 746760,
+      "percentage_of_total": 17.981544544585724
+    },
+    {
+      "function_name": "a1_60_erq",
+      "cpu_time_ms": 724.1818646296576,
+      "call_count": 6382,
+      "memory_bytes": 136869,
+      "percentage_of_total": 14.14411534574378
+    },
+    {
+      "function_name": "oi_xg5830_p31__l",
+      "cpu_time_ms": 972.8804263949712,
+      "call_count": 777,
+      "memory_bytes": 456656,
+      "percentage_of_total": 19.001487941960434
+    },
+    {
+      "function_name": "iwi6",
+      "cpu_time_ms": 576.8751312470657,
+      "call_count": 1344,
+      "memory_bytes": 458768,
+      "percentage_of_total": 11.26704325939209
+    }
+  ],
+  "total_execution_time": {
+    "secs": 3,
+    "nanos": 0
+  }
+}

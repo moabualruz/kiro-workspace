@@ -1,0 +1,86 @@
+{
+  "id": "baseline-c68efb4e",
+  "timestamp": "2025-11-27T09:13:40.342758100Z",
+  "system_config": {
+    "cpu_model": "Pkkwmuajrlawvvtkxuqshidszxnejlyrc Lwwswmebgzemypond",
+    "cpu_cores": 4,
+    "memory_gb": 18,
+    "os": "macOS",
+    "rust_version": "1.80.6"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4053,
+    "iterations": 6,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "_w3_y7_07__p3_vrpd5",
+      "cpu_time_ms": 266.6647575403094,
+      "call_count": 7243,
+      "memory_bytes": 441367,
+      "percentage_of_total": 6.455661037670871
+    },
+    {
+      "function_name": "lmwr",
+      "cpu_time_ms": 601.2033929053382,
+      "call_count": 40,
+      "memory_bytes": 719350,
+      "percentage_of_total": 14.554474146092744
+    },
+    {
+      "function_name": "_dcb",
+      "cpu_time_ms": 164.6387944096611,
+      "call_count": 5636,
+      "memory_bytes": 481752,
+      "percentage_of_total": 3.985724473541997
+    },
+    {
+      "function_name": "d",
+      "cpu_time_ms": 779.1840356280663,
+      "call_count": 1100,
+      "memory_bytes": 939584,
+      "percentage_of_total": 18.863190120722628
+    },
+    {
+      "function_name": "m",
+      "cpu_time_ms": 652.6167279368942,
+      "call_count": 1407,
+      "memory_bytes": 616555,
+      "percentage_of_total": 15.79913454606991
+    },
+    {
+      "function_name": "zza5gbb",
+      "cpu_time_ms": 168.66657218740383,
+      "call_count": 8469,
+      "memory_bytes": 20640,
+      "percentage_of_total": 4.083232551879794
+    },
+    {
+      "function_name": "_ekk_0__01",
+      "cpu_time_ms": 649.0123473783594,
+      "call_count": 8602,
+      "memory_bytes": 649126,
+      "percentage_of_total": 15.711876449607148
+    },
+    {
+      "function_name": "r944___11ykp____ey_",
+      "cpu_time_ms": 309.6537491594805,
+      "call_count": 997,
+      "memory_bytes": 461114,
+      "percentage_of_total": 7.496377331809184
+    },
+    {
+      "function_name": "r____uk40___w_0m_06l",
+      "cpu_time_ms": 539.071504786241,
+      "call_count": 6028,
+      "memory_bytes": 47658,
+      "percentage_of_total": 13.05032934260573
+    }
+  ],
+  "total_execution_time": {
+    "secs": 25,
+    "nanos": 0
+  }
+}

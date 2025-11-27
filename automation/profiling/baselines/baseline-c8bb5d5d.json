@@ -1,0 +1,79 @@
+{
+  "id": "baseline-c8bb5d5d",
+  "timestamp": "2025-11-27T09:13:40.580998500Z",
+  "system_config": {
+    "cpu_model": "Kbevladnkoaehsep Ptdxnohimpkitmmvyjdwodglzugkhh",
+    "cpu_cores": 9,
+    "memory_gb": 27,
+    "os": "Windows",
+    "rust_version": "1.53.5"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 1670,
+    "iterations": 14,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "__b__26641d_4o___",
+      "cpu_time_ms": 528.2846784757211,
+      "call_count": 3543,
+      "memory_bytes": 963251,
+      "percentage_of_total": 16.114948050594176
+    },
+    {
+      "function_name": "_0h_8bxj1_k_kix7",
+      "cpu_time_ms": 380.9778705031142,
+      "call_count": 4792,
+      "memory_bytes": 752148,
+      "percentage_of_total": 11.62145873565371
+    },
+    {
+      "function_name": "i_lqv1vl6_a4w47_y3",
+      "cpu_time_ms": 462.406784432119,
+      "call_count": 5248,
+      "memory_bytes": 849390,
+      "percentage_of_total": 14.105389788828337
+    },
+    {
+      "function_name": "gs_8jqu_9pu_d9i0_",
+      "cpu_time_ms": 513.343564706037,
+      "call_count": 4101,
+      "memory_bytes": 481373,
+      "percentage_of_total": 15.659180011075795
+    },
+    {
+      "function_name": "_q_1j9i8rv_7",
+      "cpu_time_ms": 339.57136314217155,
+      "call_count": 9087,
+      "memory_bytes": 639104,
+      "percentage_of_total": 10.358382704368047
+    },
+    {
+      "function_name": "y_kk",
+      "cpu_time_ms": 269.68718552639154,
+      "call_count": 8923,
+      "memory_bytes": 593280,
+      "percentage_of_total": 8.2266156141579
+    },
+    {
+      "function_name": "r8__6v6__",
+      "cpu_time_ms": 307.09383759950896,
+      "call_count": 8203,
+      "memory_bytes": 383346,
+      "percentage_of_total": 9.367678907237377
+    },
+    {
+      "function_name": "w6",
+      "cpu_time_ms": 476.86233891926776,
+      "call_count": 2262,
+      "memory_bytes": 869788,
+      "percentage_of_total": 14.546346188084655
+    }
+  ],
+  "total_execution_time": {
+    "secs": 31,
+    "nanos": 0
+  }
+}

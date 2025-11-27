@@ -1,0 +1,72 @@
+{
+  "id": "baseline-310ea236",
+  "timestamp": "2025-11-27T09:21:28.556159700Z",
+  "system_config": {
+    "cpu_model": "Hebbtqxnezhmnlgcnapsh Hzdctbi",
+    "cpu_cores": 6,
+    "memory_gb": 21,
+    "os": "macOS",
+    "rust_version": "1.69.0"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 1224,
+    "iterations": 16,
+    "concurrency_level": 6
+  },
+  "function_metrics": [
+    {
+      "function_name": "e5___",
+      "cpu_time_ms": 215.56754062140263,
+      "call_count": 8449,
+      "memory_bytes": 756252,
+      "percentage_of_total": 7.27969365890517
+    },
+    {
+      "function_name": "__48__2_",
+      "cpu_time_ms": 421.4499625203946,
+      "call_count": 5087,
+      "memory_bytes": 694193,
+      "percentage_of_total": 14.232321855421906
+    },
+    {
+      "function_name": "_l__j9ug71iz_3_",
+      "cpu_time_ms": 519.5951453877793,
+      "call_count": 1456,
+      "memory_bytes": 867058,
+      "percentage_of_total": 17.546674578991702
+    },
+    {
+      "function_name": "j1",
+      "cpu_time_ms": 966.037620482081,
+      "call_count": 8569,
+      "memory_bytes": 595991,
+      "percentage_of_total": 32.62299101161163
+    },
+    {
+      "function_name": "sa7__",
+      "cpu_time_ms": 565.5285142856126,
+      "call_count": 1669,
+      "memory_bytes": 288444,
+      "percentage_of_total": 19.097839718853717
+    },
+    {
+      "function_name": "_6f_____o",
+      "cpu_time_ms": 17.665973076334424,
+      "call_count": 9513,
+      "memory_bytes": 110831,
+      "percentage_of_total": 0.5965780924691444
+    },
+    {
+      "function_name": "_px_s_6b",
+      "cpu_time_ms": 255.3724420685467,
+      "call_count": 1785,
+      "memory_bytes": 307386,
+      "percentage_of_total": 8.62390108374671
+    }
+  ],
+  "total_execution_time": {
+    "secs": 19,
+    "nanos": 0
+  }
+}

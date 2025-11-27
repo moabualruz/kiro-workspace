@@ -1,0 +1,65 @@
+{
+  "id": "baseline-1a9b902c",
+  "timestamp": "2025-11-27T09:11:43.245207300Z",
+  "system_config": {
+    "cpu_model": "Voklwbury Odyjxpay",
+    "cpu_cores": 7,
+    "memory_gb": 29,
+    "os": "macOS",
+    "rust_version": "1.73.7"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 7830,
+    "iterations": 92,
+    "concurrency_level": 11
+  },
+  "function_metrics": [
+    {
+      "function_name": "f4uz",
+      "cpu_time_ms": 681.967104578112,
+      "call_count": 1502,
+      "memory_bytes": 663215,
+      "percentage_of_total": 21.915846924728257
+    },
+    {
+      "function_name": "_e_699zi_n",
+      "cpu_time_ms": 567.3065944788497,
+      "call_count": 95,
+      "memory_bytes": 453229,
+      "percentage_of_total": 18.231091207366717
+    },
+    {
+      "function_name": "_q696g__m22_zy_3_nu",
+      "cpu_time_ms": 348.5082565929612,
+      "call_count": 1399,
+      "memory_bytes": 347626,
+      "percentage_of_total": 11.199739037589342
+    },
+    {
+      "function_name": "_lq_y7__qik",
+      "cpu_time_ms": 564.0710564428216,
+      "call_count": 3921,
+      "memory_bytes": 92144,
+      "percentage_of_total": 18.127113235642415
+    },
+    {
+      "function_name": "u",
+      "cpu_time_ms": 263.8260437779561,
+      "call_count": 7504,
+      "memory_bytes": 638533,
+      "percentage_of_total": 8.47837256574313
+    },
+    {
+      "function_name": "hs5_31fci",
+      "cpu_time_ms": 686.0743110896683,
+      "call_count": 168,
+      "memory_bytes": 265105,
+      "percentage_of_total": 22.04783702893013
+    }
+  ],
+  "total_execution_time": {
+    "secs": 28,
+    "nanos": 0
+  }
+}

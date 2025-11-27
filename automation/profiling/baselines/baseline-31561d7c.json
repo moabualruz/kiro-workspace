@@ -1,0 +1,86 @@
+{
+  "id": "baseline-31561d7c",
+  "timestamp": "2025-11-27T09:13:41.506669900Z",
+  "system_config": {
+    "cpu_model": "Vtbyczxnbau Nacxlkxsaptgyqrssvqptjfvmcutqsvit",
+    "cpu_cores": 15,
+    "memory_gb": 49,
+    "os": "macOS",
+    "rust_version": "1.03.6"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 8037,
+    "iterations": 24,
+    "concurrency_level": 4
+  },
+  "function_metrics": [
+    {
+      "function_name": "l__9__s_",
+      "cpu_time_ms": 986.1150436094332,
+      "call_count": 8645,
+      "memory_bytes": 116333,
+      "percentage_of_total": 17.032014038198845
+    },
+    {
+      "function_name": "vj_o",
+      "cpu_time_ms": 821.3200565321638,
+      "call_count": 4404,
+      "memory_bytes": 109586,
+      "percentage_of_total": 14.185702594605734
+    },
+    {
+      "function_name": "a_9y8_f_98d",
+      "cpu_time_ms": 741.7385931843442,
+      "call_count": 5044,
+      "memory_bytes": 792139,
+      "percentage_of_total": 12.81118487509175
+    },
+    {
+      "function_name": "f9f_1p4hw_ky_kg6_a7",
+      "cpu_time_ms": 371.0985181162437,
+      "call_count": 270,
+      "memory_bytes": 392383,
+      "percentage_of_total": 6.409551513356701
+    },
+    {
+      "function_name": "lg7__g4o_tar0g_ts_9",
+      "cpu_time_ms": 781.3267849269936,
+      "call_count": 1195,
+      "memory_bytes": 537174,
+      "percentage_of_total": 13.494945499044636
+    },
+    {
+      "function_name": "z__n3_1j_5y_1t_y4_o",
+      "cpu_time_ms": 999.9697077023645,
+      "call_count": 425,
+      "memory_bytes": 118081,
+      "percentage_of_total": 17.271309478274087
+    },
+    {
+      "function_name": "_b4aiq",
+      "cpu_time_ms": 574.8284198707094,
+      "call_count": 1136,
+      "memory_bytes": 539469,
+      "percentage_of_total": 9.928340288733352
+    },
+    {
+      "function_name": "_b_8ga",
+      "cpu_time_ms": 406.64554603627846,
+      "call_count": 6622,
+      "memory_bytes": 949360,
+      "percentage_of_total": 7.023513831925761
+    },
+    {
+      "function_name": "i2t269h9_v58",
+      "cpu_time_ms": 106.73087880910234,
+      "call_count": 6231,
+      "memory_bytes": 100793,
+      "percentage_of_total": 1.843437880769129
+    }
+  ],
+  "total_execution_time": {
+    "secs": 48,
+    "nanos": 0
+  }
+}

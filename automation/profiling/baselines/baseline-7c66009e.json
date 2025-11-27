@@ -1,0 +1,79 @@
+{
+  "id": "baseline-7c66009e",
+  "timestamp": "2025-11-27T09:13:39.585230100Z",
+  "system_config": {
+    "cpu_model": "Mzdpkzsaorljkzltbp Zymurkmkqluocvfkjbae",
+    "cpu_cores": 4,
+    "memory_gb": 58,
+    "os": "macOS",
+    "rust_version": "1.66.4"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 2253,
+    "iterations": 78,
+    "concurrency_level": 11
+  },
+  "function_metrics": [
+    {
+      "function_name": "_9_0_1",
+      "cpu_time_ms": 889.5689274050754,
+      "call_count": 9142,
+      "memory_bytes": 982674,
+      "percentage_of_total": 15.22306348318935
+    },
+    {
+      "function_name": "_tl787a1m_t_q8_v5c__i",
+      "cpu_time_ms": 904.7886355331684,
+      "call_count": 7726,
+      "memory_bytes": 79729,
+      "percentage_of_total": 15.483516131536035
+    },
+    {
+      "function_name": "__c040_9s02_289_",
+      "cpu_time_ms": 906.6376978105978,
+      "call_count": 40,
+      "memory_bytes": 963338,
+      "percentage_of_total": 15.51515886496175
+    },
+    {
+      "function_name": "_7_6obr2_d",
+      "cpu_time_ms": 185.2252022529304,
+      "call_count": 4966,
+      "memory_bytes": 900055,
+      "percentage_of_total": 3.169731906900302
+    },
+    {
+      "function_name": "__c",
+      "cpu_time_ms": 946.4540559285233,
+      "call_count": 1690,
+      "memory_bytes": 160936,
+      "percentage_of_total": 16.19653040192257
+    },
+    {
+      "function_name": "w3z006_3_9_81_",
+      "cpu_time_ms": 580.3408124294823,
+      "call_count": 168,
+      "memory_bytes": 154330,
+      "percentage_of_total": 9.93128779269599
+    },
+    {
+      "function_name": "_nq_25p_1_",
+      "cpu_time_ms": 621.8051635490189,
+      "call_count": 3711,
+      "memory_bytes": 352007,
+      "percentage_of_total": 10.640861193852489
+    },
+    {
+      "function_name": "n12l__am0fg_z_th2",
+      "cpu_time_ms": 808.7400235598807,
+      "call_count": 7556,
+      "memory_bytes": 342196,
+      "percentage_of_total": 13.839850224941513
+    }
+  ],
+  "total_execution_time": {
+    "secs": 50,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "baseline-a6f071a7",
+  "timestamp": "2025-11-27T09:11:43.727160200Z",
+  "system_config": {
+    "cpu_model": "Niivghtqnuqke Npqaatvwwyhner",
+    "cpu_cores": 14,
+    "memory_gb": 41,
+    "os": "Windows",
+    "rust_version": "1.34.1"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 9062,
+    "iterations": 19,
+    "concurrency_level": 5
+  },
+  "function_metrics": [
+    {
+      "function_name": "z___o_8h_16059qp",
+      "cpu_time_ms": 841.5479945510506,
+      "call_count": 4017,
+      "memory_bytes": 789013,
+      "percentage_of_total": 20.294755238767966
+    },
+    {
+      "function_name": "__9_",
+      "cpu_time_ms": 144.72454772840243,
+      "call_count": 5747,
+      "memory_bytes": 325054,
+      "percentage_of_total": 3.4901744074100383
+    },
+    {
+      "function_name": "_0_8hi_n6__t5l6__p_",
+      "cpu_time_ms": 387.75064209625134,
+      "call_count": 7902,
+      "memory_bytes": 187169,
+      "percentage_of_total": 9.350987021502748
+    },
+    {
+      "function_name": "z42wff5_8371d9_fla__5",
+      "cpu_time_ms": 736.579287938952,
+      "call_count": 3128,
+      "memory_bytes": 854890,
+      "percentage_of_total": 17.76333193051201
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 914.9933775578061,
+      "call_count": 8900,
+      "memory_bytes": 969183,
+      "percentage_of_total": 22.065962681707514
+    },
+    {
+      "function_name": "z_q1_8_j_yf_3bg3t6",
+      "cpu_time_ms": 5.849573691623011,
+      "call_count": 9814,
+      "memory_bytes": 701462,
+      "percentage_of_total": 0.14106820655660623
+    },
+    {
+      "function_name": "__5",
+      "cpu_time_ms": 192.18065572740747,
+      "call_count": 3723,
+      "memory_bytes": 704490,
+      "percentage_of_total": 4.634624994495266
+    },
+    {
+      "function_name": "im0_k102m_",
+      "cpu_time_ms": 223.33987884912992,
+      "call_count": 2083,
+      "memory_bytes": 153024,
+      "percentage_of_total": 5.386060219556759
+    },
+    {
+      "function_name": "r__",
+      "cpu_time_ms": 655.1215525296932,
+      "call_count": 9112,
+      "memory_bytes": 934571,
+      "percentage_of_total": 15.798898751252683
+    },
+    {
+      "function_name": "t85j07cj_r1___",
+      "cpu_time_ms": 44.54044640643331,
+      "call_count": 9566,
+      "memory_bytes": 678232,
+      "percentage_of_total": 1.0741365482384153
+    }
+  ],
+  "total_execution_time": {
+    "secs": 3,
+    "nanos": 0
+  }
+}

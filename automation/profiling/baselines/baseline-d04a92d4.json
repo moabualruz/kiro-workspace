@@ -1,0 +1,86 @@
+{
+  "id": "baseline-d04a92d4",
+  "timestamp": "2025-11-27T09:10:15.517264100Z",
+  "system_config": {
+    "cpu_model": "Nyzvzsxhoadewvhwxdmwtzhjdwimc Dtydqqaerxsbxfnpndjq",
+    "cpu_cores": 10,
+    "memory_gb": 22,
+    "os": "macOS",
+    "rust_version": "1.54.5"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 3175,
+    "iterations": 65,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "_o1_xc___i93ux_y__9",
+      "cpu_time_ms": 579.7947221080567,
+      "call_count": 4110,
+      "memory_bytes": 872398,
+      "percentage_of_total": 10.244924413304698
+    },
+    {
+      "function_name": "ap_7y28_1i",
+      "cpu_time_ms": 402.4921459060793,
+      "call_count": 1307,
+      "memory_bytes": 552597,
+      "percentage_of_total": 7.112002670124495
+    },
+    {
+      "function_name": "stkm_q2___v_8",
+      "cpu_time_ms": 711.8368333603103,
+      "call_count": 9099,
+      "memory_bytes": 884047,
+      "percentage_of_total": 12.578097513318523
+    },
+    {
+      "function_name": "__r_v8__4_yt_h150w_m",
+      "cpu_time_ms": 663.881308353474,
+      "call_count": 5546,
+      "memory_bytes": 754676,
+      "percentage_of_total": 11.730727383578332
+    },
+    {
+      "function_name": "h35q_d",
+      "cpu_time_ms": 756.9679155710245,
+      "call_count": 1771,
+      "memory_bytes": 166786,
+      "percentage_of_total": 13.375559974270757
+    },
+    {
+      "function_name": "d2",
+      "cpu_time_ms": 514.6096351742045,
+      "call_count": 9126,
+      "memory_bytes": 319969,
+      "percentage_of_total": 9.093109360411635
+    },
+    {
+      "function_name": "tab3hbtj",
+      "cpu_time_ms": 739.1999479646491,
+      "call_count": 1840,
+      "memory_bytes": 695382,
+      "percentage_of_total": 13.061601467640136
+    },
+    {
+      "function_name": "zv6ah_42w__",
+      "cpu_time_ms": 719.3401611933059,
+      "call_count": 8546,
+      "memory_bytes": 707395,
+      "percentage_of_total": 12.710680690719297
+    },
+    {
+      "function_name": "qwku_8r__4",
+      "cpu_time_ms": 571.2135901376746,
+      "call_count": 4981,
+      "memory_bytes": 717176,
+      "percentage_of_total": 10.093296526632125
+    }
+  ],
+  "total_execution_time": {
+    "secs": 49,
+    "nanos": 0
+  }
+}

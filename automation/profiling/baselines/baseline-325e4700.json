@@ -1,0 +1,93 @@
+{
+  "id": "baseline-325e4700",
+  "timestamp": "2025-11-27T09:10:18.309941600Z",
+  "system_config": {
+    "cpu_model": "Lhqbirzqvx Qnmigpgelacnadqhpt",
+    "cpu_cores": 6,
+    "memory_gb": 12,
+    "os": "Windows",
+    "rust_version": "1.27.0"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 9487,
+    "iterations": 98,
+    "concurrency_level": 5
+  },
+  "function_metrics": [
+    {
+      "function_name": "_2__8z__t_h__",
+      "cpu_time_ms": 861.5319822235106,
+      "call_count": 7403,
+      "memory_bytes": 50655,
+      "percentage_of_total": 13.587495640685557
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 576.601079574588,
+      "call_count": 9315,
+      "memory_bytes": 591686,
+      "percentage_of_total": 9.093759508398318
+    },
+    {
+      "function_name": "wc__m04__02hf_89",
+      "cpu_time_ms": 777.3826977935411,
+      "call_count": 5823,
+      "memory_bytes": 805226,
+      "percentage_of_total": 12.260350440099852
+    },
+    {
+      "function_name": "_1bye_94",
+      "cpu_time_ms": 231.37981857613372,
+      "call_count": 1131,
+      "memory_bytes": 883710,
+      "percentage_of_total": 3.6491649075312043
+    },
+    {
+      "function_name": "u___5_u1u",
+      "cpu_time_ms": 597.6682007616887,
+      "call_count": 713,
+      "memory_bytes": 431798,
+      "percentage_of_total": 9.426015795103716
+    },
+    {
+      "function_name": "i_5t4_l2e",
+      "cpu_time_ms": 456.45522394411023,
+      "call_count": 1062,
+      "memory_bytes": 135111,
+      "percentage_of_total": 7.198900903831701
+    },
+    {
+      "function_name": "__6vd_8_i6__a_cp_",
+      "cpu_time_ms": 801.9955384725644,
+      "call_count": 8768,
+      "memory_bytes": 99185,
+      "percentage_of_total": 12.648527399669016
+    },
+    {
+      "function_name": "i2q",
+      "cpu_time_ms": 860.7674833272588,
+      "call_count": 8293,
+      "memory_bytes": 108593,
+      "percentage_of_total": 13.575438484788313
+    },
+    {
+      "function_name": "__g_x059_kmem",
+      "cpu_time_ms": 359.0264311167862,
+      "call_count": 2658,
+      "memory_bytes": 142777,
+      "percentage_of_total": 5.6623203413760645
+    },
+    {
+      "function_name": "_tqgvr",
+      "cpu_time_ms": 817.8153427837989,
+      "call_count": 7581,
+      "memory_bytes": 785278,
+      "percentage_of_total": 12.898026578516253
+    }
+  ],
+  "total_execution_time": {
+    "secs": 59,
+    "nanos": 0
+  }
+}

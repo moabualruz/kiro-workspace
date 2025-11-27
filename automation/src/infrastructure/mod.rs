@@ -409,6 +409,7 @@ pub mod llm_integration;
 pub mod mcp;
 pub mod metadata;
 pub mod migration;
+pub mod profiling;
 pub mod protocol;
 pub mod standards;
 pub mod storage;
@@ -431,4 +432,7 @@ pub mod prelude {
     pub use super::adapters::prelude::*;
     pub use super::cache::prelude::*;
     pub use super::config::prelude::*;
+    
+    // Re-export from domain-specific modules
+    pub use super::profiling::prelude::*;
 }

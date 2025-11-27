@@ -1,0 +1,79 @@
+{
+  "id": "baseline-b8a6b22b",
+  "timestamp": "2025-11-27T09:10:19.148730700Z",
+  "system_config": {
+    "cpu_model": "Wllkjntffqikd Ukogglt",
+    "cpu_cores": 9,
+    "memory_gb": 18,
+    "os": "macOS",
+    "rust_version": "1.05.3"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 6224,
+    "iterations": 16,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "_",
+      "cpu_time_ms": 46.11306998793668,
+      "call_count": 3449,
+      "memory_bytes": 100780,
+      "percentage_of_total": 2.471309092787657
+    },
+    {
+      "function_name": "_9_jr127_vd4rk_",
+      "cpu_time_ms": 447.5741455679289,
+      "call_count": 6394,
+      "memory_bytes": 394605,
+      "percentage_of_total": 23.986562940356098
+    },
+    {
+      "function_name": "ynwcnt1_il4_7_",
+      "cpu_time_ms": 305.33548629447625,
+      "call_count": 4173,
+      "memory_bytes": 66375,
+      "percentage_of_total": 16.363654899309026
+    },
+    {
+      "function_name": "_ot14a9__511_4jv",
+      "cpu_time_ms": 491.5512186616396,
+      "call_count": 5642,
+      "memory_bytes": 635218,
+      "percentage_of_total": 26.343398879475004
+    },
+    {
+      "function_name": "m_p",
+      "cpu_time_ms": 3.179112571208033,
+      "call_count": 36,
+      "memory_bytes": 859923,
+      "percentage_of_total": 0.17037620367234846
+    },
+    {
+      "function_name": "j8",
+      "cpu_time_ms": 12.184166789861461,
+      "call_count": 7303,
+      "memory_bytes": 226959,
+      "percentage_of_total": 0.652978476247691
+    },
+    {
+      "function_name": "__3_w25v6f4_y03y27r",
+      "cpu_time_ms": 548.6998441064895,
+      "call_count": 5349,
+      "memory_bytes": 403534,
+      "percentage_of_total": 29.406129635399964
+    },
+    {
+      "function_name": "cq9ers4x68y9x_",
+      "cpu_time_ms": 11.299925318005542,
+      "call_count": 4846,
+      "memory_bytes": 388111,
+      "percentage_of_total": 0.6055898727522148
+    }
+  ],
+  "total_execution_time": {
+    "secs": 25,
+    "nanos": 0
+  }
+}

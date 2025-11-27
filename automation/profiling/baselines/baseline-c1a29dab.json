@@ -1,0 +1,93 @@
+{
+  "id": "baseline-c1a29dab",
+  "timestamp": "2025-11-27T09:10:16.241511700Z",
+  "system_config": {
+    "cpu_model": "Vdvnotalszpkwmbpurugfzor Jpbdwclcuhzchtfluxxjprr",
+    "cpu_cores": 6,
+    "memory_gb": 23,
+    "os": "Windows",
+    "rust_version": "1.33.1"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 4961,
+    "iterations": 62,
+    "concurrency_level": 2
+  },
+  "function_metrics": [
+    {
+      "function_name": "__sxl",
+      "cpu_time_ms": 329.36071514266075,
+      "call_count": 7536,
+      "memory_bytes": 950475,
+      "percentage_of_total": 10.195962532425495
+    },
+    {
+      "function_name": "__k__mb___33_fesh",
+      "cpu_time_ms": 586.9718010221349,
+      "call_count": 4608,
+      "memory_bytes": 393426,
+      "percentage_of_total": 18.17078423642523
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 63.94258128695013,
+      "call_count": 7892,
+      "memory_bytes": 943018,
+      "percentage_of_total": 1.9794593983254016
+    },
+    {
+      "function_name": "h_882zs34gm79_n_gx75_",
+      "cpu_time_ms": 70.54317109365732,
+      "call_count": 8866,
+      "memory_bytes": 325395,
+      "percentage_of_total": 2.1837927121267935
+    },
+    {
+      "function_name": "j_c9mswm_xf",
+      "cpu_time_ms": 73.19305689627824,
+      "call_count": 4805,
+      "memory_bytes": 350621,
+      "percentage_of_total": 2.2658247673068606
+    },
+    {
+      "function_name": "f93",
+      "cpu_time_ms": 144.13124455064624,
+      "call_count": 4380,
+      "memory_bytes": 132474,
+      "percentage_of_total": 4.461845938589596
+    },
+    {
+      "function_name": "_n8589u1",
+      "cpu_time_ms": 991.1716900118539,
+      "call_count": 1973,
+      "memory_bytes": 630270,
+      "percentage_of_total": 30.68353009309075
+    },
+    {
+      "function_name": "u8g78j3079o8v91_pd",
+      "cpu_time_ms": 367.9080084075719,
+      "call_count": 3551,
+      "memory_bytes": 709013,
+      "percentage_of_total": 11.389264404159697
+    },
+    {
+      "function_name": "_xjit_t70j86r__yd1_5",
+      "cpu_time_ms": 266.7856249381156,
+      "call_count": 8378,
+      "memory_bytes": 369139,
+      "percentage_of_total": 8.258836318352465
+    },
+    {
+      "function_name": "gh77i_786_",
+      "cpu_time_ms": 336.29737792999526,
+      "call_count": 8942,
+      "memory_bytes": 32170,
+      "percentage_of_total": 10.410699599197708
+    }
+  ],
+  "total_execution_time": {
+    "secs": 8,
+    "nanos": 0
+  }
+}

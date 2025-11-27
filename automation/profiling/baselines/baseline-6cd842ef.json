@@ -1,0 +1,93 @@
+{
+  "id": "baseline-6cd842ef",
+  "timestamp": "2025-11-27T09:13:39.647618100Z",
+  "system_config": {
+    "cpu_model": "Akobatdxt Gu",
+    "cpu_cores": 15,
+    "memory_gb": 27,
+    "os": "Linux",
+    "rust_version": "1.23.0"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4386,
+    "iterations": 35,
+    "concurrency_level": 4
+  },
+  "function_metrics": [
+    {
+      "function_name": "i0___2_5s_",
+      "cpu_time_ms": 756.9716194364107,
+      "call_count": 5634,
+      "memory_bytes": 760909,
+      "percentage_of_total": 17.061611393969343
+    },
+    {
+      "function_name": "_7_l_t7_d1___o3",
+      "cpu_time_ms": 441.82208334787487,
+      "call_count": 4382,
+      "memory_bytes": 821299,
+      "percentage_of_total": 9.958361050534235
+    },
+    {
+      "function_name": "s5wqe912j_bnv_lqn8jk",
+      "cpu_time_ms": 889.9720594100506,
+      "call_count": 5396,
+      "memory_bytes": 801371,
+      "percentage_of_total": 20.05934838144938
+    },
+    {
+      "function_name": "src4_f68___h_6bk4_t7",
+      "cpu_time_ms": 244.7313216857604,
+      "call_count": 9651,
+      "memory_bytes": 298270,
+      "percentage_of_total": 5.516072993124559
+    },
+    {
+      "function_name": "_s6vr",
+      "cpu_time_ms": 238.72519902517848,
+      "call_count": 2865,
+      "memory_bytes": 100599,
+      "percentage_of_total": 5.380699184928609
+    },
+    {
+      "function_name": "_n9__q_8b",
+      "cpu_time_ms": 173.3734776215127,
+      "call_count": 6660,
+      "memory_bytes": 629963,
+      "percentage_of_total": 3.9077170467786333
+    },
+    {
+      "function_name": "ir61_qi_",
+      "cpu_time_ms": 423.92913261948337,
+      "call_count": 5940,
+      "memory_bytes": 76396,
+      "percentage_of_total": 9.555066443205957
+    },
+    {
+      "function_name": "o",
+      "cpu_time_ms": 287.58910998388274,
+      "call_count": 5729,
+      "memory_bytes": 567367,
+      "percentage_of_total": 6.482057595944925
+    },
+    {
+      "function_name": "c_8uu_5_",
+      "cpu_time_ms": 550.5626175178812,
+      "call_count": 4748,
+      "memory_bytes": 308478,
+      "percentage_of_total": 12.409296711982961
+    },
+    {
+      "function_name": "v86b___",
+      "cpu_time_ms": 429.01814373965016,
+      "call_count": 8613,
+      "memory_bytes": 707436,
+      "percentage_of_total": 9.66976919808139
+    }
+  ],
+  "total_execution_time": {
+    "secs": 8,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "baseline-a04b060f",
+  "timestamp": "2025-11-27T09:21:28.229255300Z",
+  "system_config": {
+    "cpu_model": "Fkjpnypofgrhpckfwfyyozsofyqsfrn Hwldacylofgojssakrktsakwgishkrdln",
+    "cpu_cores": 10,
+    "memory_gb": 34,
+    "os": "macOS",
+    "rust_version": "1.92.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 5356,
+    "iterations": 42,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "_5b_y4__y4",
+      "cpu_time_ms": 315.3865771356923,
+      "call_count": 8871,
+      "memory_bytes": 734064,
+      "percentage_of_total": 7.539746657860292
+    },
+    {
+      "function_name": "r",
+      "cpu_time_ms": 78.75632056215196,
+      "call_count": 371,
+      "memory_bytes": 101894,
+      "percentage_of_total": 1.8827773525960194
+    },
+    {
+      "function_name": "_b7_b__qw",
+      "cpu_time_ms": 519.3256765052007,
+      "call_count": 8458,
+      "memory_bytes": 106347,
+      "percentage_of_total": 12.415189223752146
+    },
+    {
+      "function_name": "ea__8ije1kajc_x__q_c",
+      "cpu_time_ms": 100.81242164526446,
+      "call_count": 7868,
+      "memory_bytes": 870453,
+      "percentage_of_total": 2.410058557576656
+    },
+    {
+      "function_name": "st3umvke_4pd9y",
+      "cpu_time_ms": 744.1975769358586,
+      "call_count": 3361,
+      "memory_bytes": 869244,
+      "percentage_of_total": 17.79105897419267
+    },
+    {
+      "function_name": "_0",
+      "cpu_time_ms": 16.588238298689895,
+      "call_count": 1678,
+      "memory_bytes": 380180,
+      "percentage_of_total": 0.39656448098780844
+    },
+    {
+      "function_name": "i91_to_9l",
+      "cpu_time_ms": 900.8745051937381,
+      "call_count": 3840,
+      "memory_bytes": 40918,
+      "percentage_of_total": 21.53663482248858
+    },
+    {
+      "function_name": "_6o7r_dd_r7_6j",
+      "cpu_time_ms": 849.9706970888175,
+      "call_count": 3081,
+      "memory_bytes": 824273,
+      "percentage_of_total": 20.31970980140149
+    },
+    {
+      "function_name": "n__c__8vsa4_x0avkai",
+      "cpu_time_ms": 640.1530513301637,
+      "call_count": 1957,
+      "memory_bytes": 835142,
+      "percentage_of_total": 15.30373255932535
+    },
+    {
+      "function_name": "f_",
+      "cpu_time_ms": 16.92133322135248,
+      "call_count": 1664,
+      "memory_bytes": 208270,
+      "percentage_of_total": 0.40452756981899524
+    }
+  ],
+  "total_execution_time": {
+    "secs": 51,
+    "nanos": 0
+  }
+}

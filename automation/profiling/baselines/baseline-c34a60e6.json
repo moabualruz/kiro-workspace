@@ -1,0 +1,100 @@
+{
+  "id": "baseline-c34a60e6",
+  "timestamp": "2025-11-27T09:21:28.075814800Z",
+  "system_config": {
+    "cpu_model": "Cqzozg Hwfx",
+    "cpu_cores": 9,
+    "memory_gb": 42,
+    "os": "macOS",
+    "rust_version": "1.52.5"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 3556,
+    "iterations": 37,
+    "concurrency_level": 3
+  },
+  "function_metrics": [
+    {
+      "function_name": "yn3n_p_51__7f_",
+      "cpu_time_ms": 570.3460124959394,
+      "call_count": 1879,
+      "memory_bytes": 613591,
+      "percentage_of_total": 10.154424871138328
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 332.5330824189144,
+      "call_count": 8212,
+      "memory_bytes": 661498,
+      "percentage_of_total": 5.92040994170176
+    },
+    {
+      "function_name": "re_8940__0o3_rhr",
+      "cpu_time_ms": 501.17524241619674,
+      "call_count": 6574,
+      "memory_bytes": 152395,
+      "percentage_of_total": 8.922910364742915
+    },
+    {
+      "function_name": "wp500_73618ihfhq8v",
+      "cpu_time_ms": 295.8830831292731,
+      "call_count": 7110,
+      "memory_bytes": 135569,
+      "percentage_of_total": 5.2678943526380335
+    },
+    {
+      "function_name": "f2h7_rt41_eo",
+      "cpu_time_ms": 845.9581497873619,
+      "call_count": 1041,
+      "memory_bytes": 83659,
+      "percentage_of_total": 15.061415856228347
+    },
+    {
+      "function_name": "vj",
+      "cpu_time_ms": 863.037581115355,
+      "call_count": 2789,
+      "memory_bytes": 818522,
+      "percentage_of_total": 15.365497586374758
+    },
+    {
+      "function_name": "jd_6qbzp48__o2_tz",
+      "cpu_time_ms": 216.90277663765076,
+      "call_count": 4186,
+      "memory_bytes": 272928,
+      "percentage_of_total": 3.8617311271620465
+    },
+    {
+      "function_name": "___0",
+      "cpu_time_ms": 576.5491443041193,
+      "call_count": 2967,
+      "memory_bytes": 470543,
+      "percentage_of_total": 10.26486526088749
+    },
+    {
+      "function_name": "_01_68_a4__iazfox45",
+      "cpu_time_ms": 569.5078332406789,
+      "call_count": 7043,
+      "memory_bytes": 438914,
+      "percentage_of_total": 10.139501950508373
+    },
+    {
+      "function_name": "lr_k6z76g__wi4",
+      "cpu_time_ms": 376.0468051897631,
+      "call_count": 1521,
+      "memory_bytes": 873938,
+      "percentage_of_total": 6.69512707666774
+    },
+    {
+      "function_name": "_185",
+      "cpu_time_ms": 468.78422719076076,
+      "call_count": 3271,
+      "memory_bytes": 352344,
+      "percentage_of_total": 8.346221611950188
+    }
+  ],
+  "total_execution_time": {
+    "secs": 19,
+    "nanos": 0
+  }
+}

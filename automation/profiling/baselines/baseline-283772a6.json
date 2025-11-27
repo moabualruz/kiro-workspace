@@ -1,0 +1,100 @@
+{
+  "id": "baseline-283772a6",
+  "timestamp": "2025-11-27T09:13:39.825849900Z",
+  "system_config": {
+    "cpu_model": "Gcgrcqbhbls Zffnpilxuktvxy",
+    "cpu_cores": 7,
+    "memory_gb": 49,
+    "os": "Linux",
+    "rust_version": "1.18.1"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 3539,
+    "iterations": 58,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "zy_q_k",
+      "cpu_time_ms": 759.2612077769235,
+      "call_count": 4835,
+      "memory_bytes": 896117,
+      "percentage_of_total": 19.139080103737953
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 660.2909645099543,
+      "call_count": 2404,
+      "memory_bytes": 628374,
+      "percentage_of_total": 16.64428727832933
+    },
+    {
+      "function_name": "c_nl_o60_ty3_482u__2",
+      "cpu_time_ms": 3.8261939950325923,
+      "call_count": 1099,
+      "memory_bytes": 351793,
+      "percentage_of_total": 0.09644880129959885
+    },
+    {
+      "function_name": "_4__g_e",
+      "cpu_time_ms": 929.9890473384975,
+      "call_count": 4597,
+      "memory_bytes": 146600,
+      "percentage_of_total": 23.442702840996414
+    },
+    {
+      "function_name": "_28l7m__2",
+      "cpu_time_ms": 188.40955993209312,
+      "call_count": 9990,
+      "memory_bytes": 260378,
+      "percentage_of_total": 4.749334778222743
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 165.33030836947037,
+      "call_count": 8332,
+      "memory_bytes": 755951,
+      "percentage_of_total": 4.167564446923089
+    },
+    {
+      "function_name": "_w0343rozr_0_r_",
+      "cpu_time_ms": 381.14644429373834,
+      "call_count": 9586,
+      "memory_bytes": 921831,
+      "percentage_of_total": 9.607750605291054
+    },
+    {
+      "function_name": "b___fuh7_gfgt___",
+      "cpu_time_ms": 580.8055765047865,
+      "call_count": 980,
+      "memory_bytes": 50850,
+      "percentage_of_total": 14.640659024277186
+    },
+    {
+      "function_name": "d_60_4j_78x9_",
+      "cpu_time_ms": 27.843217459844563,
+      "call_count": 191,
+      "memory_bytes": 986135,
+      "percentage_of_total": 0.7018580217867898
+    },
+    {
+      "function_name": "e_mtjux___48___51",
+      "cpu_time_ms": 140.41829022921027,
+      "call_count": 5123,
+      "memory_bytes": 75531,
+      "percentage_of_total": 3.5395946443722175
+    },
+    {
+      "function_name": "m",
+      "cpu_time_ms": 129.75181618254993,
+      "call_count": 6202,
+      "memory_bytes": 710605,
+      "percentage_of_total": 3.270719454763618
+    }
+  ],
+  "total_execution_time": {
+    "secs": 23,
+    "nanos": 0
+  }
+}

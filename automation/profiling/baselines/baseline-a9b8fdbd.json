@@ -1,0 +1,86 @@
+{
+  "id": "baseline-a9b8fdbd",
+  "timestamp": "2025-11-27T09:11:43.874334Z",
+  "system_config": {
+    "cpu_model": "Fdjujflcamiqjy Grupmvddasqqupkpevwraoazrlaqavbt",
+    "cpu_cores": 15,
+    "memory_gb": 9,
+    "os": "macOS",
+    "rust_version": "1.75.9"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4026,
+    "iterations": 21,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "_",
+      "cpu_time_ms": 402.7482210265996,
+      "call_count": 4005,
+      "memory_bytes": 788983,
+      "percentage_of_total": 13.115432534434335
+    },
+    {
+      "function_name": "y8w2d15",
+      "cpu_time_ms": 212.6719380951059,
+      "call_count": 7615,
+      "memory_bytes": 320206,
+      "percentage_of_total": 6.925628247205934
+    },
+    {
+      "function_name": "mjm0f13_6__5k_h",
+      "cpu_time_ms": 526.0593060087481,
+      "call_count": 3931,
+      "memory_bytes": 858908,
+      "percentage_of_total": 17.131038641169823
+    },
+    {
+      "function_name": "rw_r6zonqyt7g",
+      "cpu_time_ms": 191.72034755341215,
+      "call_count": 6615,
+      "memory_bytes": 9301,
+      "percentage_of_total": 6.243342993311471
+    },
+    {
+      "function_name": "___",
+      "cpu_time_ms": 213.9627463555698,
+      "call_count": 7256,
+      "memory_bytes": 440984,
+      "percentage_of_total": 6.967663215384941
+    },
+    {
+      "function_name": "u_8n_85_s0__",
+      "cpu_time_ms": 564.7476219121886,
+      "call_count": 8601,
+      "memory_bytes": 282895,
+      "percentage_of_total": 18.390917569521303
+    },
+    {
+      "function_name": "i",
+      "cpu_time_ms": 5.970244483040135,
+      "call_count": 2933,
+      "memory_bytes": 778096,
+      "percentage_of_total": 0.1944200734935591
+    },
+    {
+      "function_name": "gu",
+      "cpu_time_ms": 487.40672426029016,
+      "call_count": 5509,
+      "memory_bytes": 235548,
+      "percentage_of_total": 15.87232338996049
+    },
+    {
+      "function_name": "_5e21sql",
+      "cpu_time_ms": 465.50918103368394,
+      "call_count": 6583,
+      "memory_bytes": 532451,
+      "percentage_of_total": 15.159233335518152
+    }
+  ],
+  "total_execution_time": {
+    "secs": 31,
+    "nanos": 0
+  }
+}

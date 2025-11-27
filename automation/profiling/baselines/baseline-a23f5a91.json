@@ -1,0 +1,107 @@
+{
+  "id": "baseline-a23f5a91",
+  "timestamp": "2025-11-27T09:13:40.190745900Z",
+  "system_config": {
+    "cpu_model": "Nzwumjnbvgvaot Tuaeixvhszvmdansyp",
+    "cpu_cores": 8,
+    "memory_gb": 44,
+    "os": "Windows",
+    "rust_version": "1.18.4"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 5150,
+    "iterations": 74,
+    "concurrency_level": 2
+  },
+  "function_metrics": [
+    {
+      "function_name": "__",
+      "cpu_time_ms": 641.95920645985,
+      "call_count": 9026,
+      "memory_bytes": 888598,
+      "percentage_of_total": 10.051165999413172
+    },
+    {
+      "function_name": "q5r43",
+      "cpu_time_ms": 753.0698529731758,
+      "call_count": 6718,
+      "memory_bytes": 770880,
+      "percentage_of_total": 11.790827244504145
+    },
+    {
+      "function_name": "p_b9g8___j",
+      "cpu_time_ms": 208.1530553776326,
+      "call_count": 2964,
+      "memory_bytes": 954855,
+      "percentage_of_total": 3.2590558587408918
+    },
+    {
+      "function_name": "_kkq0ypk",
+      "cpu_time_ms": 426.4623038180573,
+      "call_count": 494,
+      "memory_bytes": 502393,
+      "percentage_of_total": 6.677127401607806
+    },
+    {
+      "function_name": "_ey_2",
+      "cpu_time_ms": 693.0072552442014,
+      "call_count": 894,
+      "memory_bytes": 975562,
+      "percentage_of_total": 10.850426150392481
+    },
+    {
+      "function_name": "dw_7lod",
+      "cpu_time_ms": 455.6308717629181,
+      "call_count": 3321,
+      "memory_bytes": 484140,
+      "percentage_of_total": 7.133820156270082
+    },
+    {
+      "function_name": "o__",
+      "cpu_time_ms": 560.0583410687727,
+      "call_count": 1978,
+      "memory_bytes": 979002,
+      "percentage_of_total": 8.768842784390014
+    },
+    {
+      "function_name": "j74_g",
+      "cpu_time_ms": 107.79798747983733,
+      "call_count": 6587,
+      "memory_bytes": 819454,
+      "percentage_of_total": 1.6877948873691755
+    },
+    {
+      "function_name": "k_u27w_7i05w4wiymd",
+      "cpu_time_ms": 392.93700162574476,
+      "call_count": 2185,
+      "memory_bytes": 737927,
+      "percentage_of_total": 6.1522211861900535
+    },
+    {
+      "function_name": "p02",
+      "cpu_time_ms": 905.4051774838853,
+      "call_count": 6066,
+      "memory_bytes": 289471,
+      "percentage_of_total": 14.175943960370386
+    },
+    {
+      "function_name": "cjr92a_tugc47",
+      "cpu_time_ms": 771.7143532955497,
+      "call_count": 1636,
+      "memory_bytes": 842752,
+      "percentage_of_total": 12.082744496925406
+    },
+    {
+      "function_name": "gun_9_3d_w_",
+      "cpu_time_ms": 470.71738041767594,
+      "call_count": 1737,
+      "memory_bytes": 821950,
+      "percentage_of_total": 7.370029873826393
+    }
+  ],
+  "total_execution_time": {
+    "secs": 17,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "baseline-530a3433",
+  "timestamp": "2025-11-27T09:10:18.402301300Z",
+  "system_config": {
+    "cpu_model": "Svrdplrdmlpmksywtowmiim Cuvkjmlrdaslngdkkjtuttszd",
+    "cpu_cores": 15,
+    "memory_gb": 40,
+    "os": "Windows",
+    "rust_version": "1.47.5"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 505,
+    "iterations": 83,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "j_",
+      "cpu_time_ms": 987.5409466773709,
+      "call_count": 9884,
+      "memory_bytes": 316419,
+      "percentage_of_total": 20.54900097531981
+    },
+    {
+      "function_name": "r_fo__pp_ao7lp_",
+      "cpu_time_ms": 99.75591065760041,
+      "call_count": 5084,
+      "memory_bytes": 527417,
+      "percentage_of_total": 2.0757461372046206
+    },
+    {
+      "function_name": "d_0q0__mo8bxgn_av8m",
+      "cpu_time_ms": 52.62122625974496,
+      "call_count": 5355,
+      "memory_bytes": 562830,
+      "percentage_of_total": 1.0949557417058557
+    },
+    {
+      "function_name": "yyesb",
+      "cpu_time_ms": 670.2201994507417,
+      "call_count": 8462,
+      "memory_bytes": 742155,
+      "percentage_of_total": 13.946110871179654
+    },
+    {
+      "function_name": "y53i_53_fdn__di_9__",
+      "cpu_time_ms": 937.0031325616375,
+      "call_count": 2809,
+      "memory_bytes": 439424,
+      "percentage_of_total": 19.497397398730076
+    },
+    {
+      "function_name": "cc_jk0_j12___k___iu",
+      "cpu_time_ms": 574.3456871386846,
+      "call_count": 5377,
+      "memory_bytes": 430954,
+      "percentage_of_total": 11.951129849240916
+    },
+    {
+      "function_name": "unj55ufurt_",
+      "cpu_time_ms": 368.7031459817575,
+      "call_count": 152,
+      "memory_bytes": 521013,
+      "percentage_of_total": 7.672068010824315
+    },
+    {
+      "function_name": "_6__8_d_5_pc1_i_",
+      "cpu_time_ms": 225.35096749970734,
+      "call_count": 8921,
+      "memory_bytes": 69583,
+      "percentage_of_total": 4.689159742207235
+    },
+    {
+      "function_name": "lqh_j85x1rhlsm4",
+      "cpu_time_ms": 890.2444658282853,
+      "call_count": 84,
+      "memory_bytes": 768524,
+      "percentage_of_total": 18.524431273587506
+    }
+  ],
+  "total_execution_time": {
+    "secs": 20,
+    "nanos": 0
+  }
+}

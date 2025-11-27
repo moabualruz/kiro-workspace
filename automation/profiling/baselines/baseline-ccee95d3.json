@@ -1,0 +1,93 @@
+{
+  "id": "baseline-ccee95d3",
+  "timestamp": "2025-11-27T09:10:15.857380200Z",
+  "system_config": {
+    "cpu_model": "Crktznsavbn Whg",
+    "cpu_cores": 5,
+    "memory_gb": 24,
+    "os": "macOS",
+    "rust_version": "1.29.7"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 5962,
+    "iterations": 82,
+    "concurrency_level": 1
+  },
+  "function_metrics": [
+    {
+      "function_name": "q_k5v_1__",
+      "cpu_time_ms": 612.7521575623678,
+      "call_count": 5068,
+      "memory_bytes": 246058,
+      "percentage_of_total": 9.443756324567731
+    },
+    {
+      "function_name": "j_m_y__o1_wx2tlp86",
+      "cpu_time_ms": 427.98567611482684,
+      "call_count": 5555,
+      "memory_bytes": 230330,
+      "percentage_of_total": 6.596129260013918
+    },
+    {
+      "function_name": "__",
+      "cpu_time_ms": 900.7589907485959,
+      "call_count": 240,
+      "memory_bytes": 880456,
+      "percentage_of_total": 13.882527072011944
+    },
+    {
+      "function_name": "axc0gl",
+      "cpu_time_ms": 720.8024605283987,
+      "call_count": 3105,
+      "memory_bytes": 91265,
+      "percentage_of_total": 11.109031133335833
+    },
+    {
+      "function_name": "khg0_4xn_1yt",
+      "cpu_time_ms": 608.8421779732922,
+      "call_count": 8553,
+      "memory_bytes": 738349,
+      "percentage_of_total": 9.38349559105982
+    },
+    {
+      "function_name": "_i00l_9f7p_g_2_",
+      "cpu_time_ms": 939.9785307652021,
+      "call_count": 1551,
+      "memory_bytes": 284516,
+      "percentage_of_total": 14.486979907481176
+    },
+    {
+      "function_name": "rqvgc4_7_h5r_fo__1",
+      "cpu_time_ms": 695.6672654339075,
+      "call_count": 8987,
+      "memory_bytes": 486579,
+      "percentage_of_total": 10.721646683173885
+    },
+    {
+      "function_name": "uhw25t_g__",
+      "cpu_time_ms": 367.05064246455635,
+      "call_count": 4969,
+      "memory_bytes": 302925,
+      "percentage_of_total": 5.656996525317806
+    },
+    {
+      "function_name": "an_40_e81",
+      "cpu_time_ms": 670.8606657940776,
+      "call_count": 3619,
+      "memory_bytes": 955152,
+      "percentage_of_total": 10.339326556923137
+    },
+    {
+      "function_name": "v__ox8_6a3jp",
+      "cpu_time_ms": 543.7381997548395,
+      "call_count": 9915,
+      "memory_bytes": 971971,
+      "percentage_of_total": 8.380110946114765
+    }
+  ],
+  "total_execution_time": {
+    "secs": 57,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "baseline-4074f8ea",
+  "timestamp": "2025-11-27T09:10:15.796808500Z",
+  "system_config": {
+    "cpu_model": "Kkfnopcptfrdfjjrsuvbkuktnimwaz Crjozw",
+    "cpu_cores": 12,
+    "memory_gb": 30,
+    "os": "macOS",
+    "rust_version": "1.27.9"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 4301,
+    "iterations": 46,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "____9k_40p0x",
+      "cpu_time_ms": 195.1216505325274,
+      "call_count": 5939,
+      "memory_bytes": 888602,
+      "percentage_of_total": 4.6746200696933595
+    },
+    {
+      "function_name": "i",
+      "cpu_time_ms": 198.82904250869922,
+      "call_count": 2261,
+      "memory_bytes": 22941,
+      "percentage_of_total": 4.763439782373802
+    },
+    {
+      "function_name": "___g_1__d",
+      "cpu_time_ms": 357.06345984245075,
+      "call_count": 6014,
+      "memory_bytes": 967771,
+      "percentage_of_total": 8.554335262018599
+    },
+    {
+      "function_name": "dcn71_",
+      "cpu_time_ms": 717.8919569945417,
+      "call_count": 3866,
+      "memory_bytes": 363687,
+      "percentage_of_total": 17.198871272763718
+    },
+    {
+      "function_name": "c__78xwksk708",
+      "cpu_time_ms": 452.4928833702038,
+      "call_count": 9735,
+      "memory_bytes": 282874,
+      "percentage_of_total": 10.840582314791126
+    },
+    {
+      "function_name": "_m__r3_si351__a5y",
+      "cpu_time_ms": 426.40711803804163,
+      "call_count": 7131,
+      "memory_bytes": 413094,
+      "percentage_of_total": 10.21563351068746
+    },
+    {
+      "function_name": "o",
+      "cpu_time_ms": 313.2275003308407,
+      "call_count": 6361,
+      "memory_bytes": 936161,
+      "percentage_of_total": 7.504136806091342
+    },
+    {
+      "function_name": "__3x8_e99t",
+      "cpu_time_ms": 607.2777055542101,
+      "call_count": 8117,
+      "memory_bytes": 853324,
+      "percentage_of_total": 14.548834240143993
+    },
+    {
+      "function_name": "j721_uo5u4s",
+      "cpu_time_ms": 701.673443459854,
+      "call_count": 6991,
+      "memory_bytes": 386774,
+      "percentage_of_total": 16.810316806035246
+    },
+    {
+      "function_name": "xk___yg_",
+      "cpu_time_ms": 204.07960446101822,
+      "call_count": 243,
+      "memory_bytes": 566957,
+      "percentage_of_total": 4.889229935401373
+    }
+  ],
+  "total_execution_time": {
+    "secs": 11,
+    "nanos": 0
+  }
+}

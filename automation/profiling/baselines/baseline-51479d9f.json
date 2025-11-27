@@ -1,0 +1,86 @@
+{
+  "id": "baseline-51479d9f",
+  "timestamp": "2025-11-27T09:21:28.057498300Z",
+  "system_config": {
+    "cpu_model": "Hylssmyr Hjixc",
+    "cpu_cores": 15,
+    "memory_gb": 62,
+    "os": "Windows",
+    "rust_version": "1.32.6"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 9408,
+    "iterations": 46,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "gv55_6_",
+      "cpu_time_ms": 734.8709710204406,
+      "call_count": 6204,
+      "memory_bytes": 328989,
+      "percentage_of_total": 15.218655424810814
+    },
+    {
+      "function_name": "x9x3ywr_0_03j01",
+      "cpu_time_ms": 702.366746890953,
+      "call_count": 6645,
+      "memory_bytes": 794677,
+      "percentage_of_total": 14.545516048804991
+    },
+    {
+      "function_name": "g7u4",
+      "cpu_time_ms": 261.12619730597936,
+      "call_count": 6956,
+      "memory_bytes": 500609,
+      "percentage_of_total": 5.4077379239413785
+    },
+    {
+      "function_name": "h",
+      "cpu_time_ms": 306.90647399359324,
+      "call_count": 4732,
+      "memory_bytes": 971946,
+      "percentage_of_total": 6.355814911108035
+    },
+    {
+      "function_name": "_f_o1fq__lakkp",
+      "cpu_time_ms": 639.2493849485804,
+      "call_count": 6882,
+      "memory_bytes": 707398,
+      "percentage_of_total": 13.238400350126348
+    },
+    {
+      "function_name": "__g0_sr9",
+      "cpu_time_ms": 794.759601707377,
+      "call_count": 932,
+      "memory_bytes": 92538,
+      "percentage_of_total": 16.458906394341742
+    },
+    {
+      "function_name": "_d",
+      "cpu_time_ms": 263.9564238871647,
+      "call_count": 2781,
+      "memory_bytes": 633703,
+      "percentage_of_total": 5.4663499045634865
+    },
+    {
+      "function_name": "__3d_ngm_3ey_83",
+      "cpu_time_ms": 354.9583791158057,
+      "call_count": 7424,
+      "memory_bytes": 898617,
+      "percentage_of_total": 7.350935708361997
+    },
+    {
+      "function_name": "d_qxo44d2",
+      "cpu_time_ms": 770.5567883304543,
+      "call_count": 7534,
+      "memory_bytes": 1773,
+      "percentage_of_total": 15.957683333941194
+    }
+  ],
+  "total_execution_time": {
+    "secs": 50,
+    "nanos": 0
+  }
+}

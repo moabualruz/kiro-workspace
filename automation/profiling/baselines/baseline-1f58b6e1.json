@@ -1,0 +1,93 @@
+{
+  "id": "baseline-1f58b6e1",
+  "timestamp": "2025-11-27T09:10:18.369594600Z",
+  "system_config": {
+    "cpu_model": "Pfcyicdskzdceladorbkyqckjpd Ibcidbxasnfpzbayauhwakskditqrfz",
+    "cpu_cores": 11,
+    "memory_gb": 41,
+    "os": "Windows",
+    "rust_version": "1.80.5"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 1379,
+    "iterations": 22,
+    "concurrency_level": 8
+  },
+  "function_metrics": [
+    {
+      "function_name": "x700x__b_i6_p__sfid_",
+      "cpu_time_ms": 223.46376378914232,
+      "call_count": 8253,
+      "memory_bytes": 345675,
+      "percentage_of_total": 4.335053376176736
+    },
+    {
+      "function_name": "_to6l_p65i_y_",
+      "cpu_time_ms": 929.6911551482842,
+      "call_count": 7861,
+      "memory_bytes": 672307,
+      "percentage_of_total": 18.03541080928953
+    },
+    {
+      "function_name": "x",
+      "cpu_time_ms": 407.6657448389142,
+      "call_count": 6299,
+      "memory_bytes": 94250,
+      "percentage_of_total": 7.908453404477232
+    },
+    {
+      "function_name": "i2___pl_37ek",
+      "cpu_time_ms": 747.608991299311,
+      "call_count": 4886,
+      "memory_bytes": 977113,
+      "percentage_of_total": 14.503133872077173
+    },
+    {
+      "function_name": "_4x",
+      "cpu_time_ms": 713.2386264882563,
+      "call_count": 2793,
+      "memory_bytes": 944826,
+      "percentage_of_total": 13.836370887832528
+    },
+    {
+      "function_name": "poh",
+      "cpu_time_ms": 151.2825566743715,
+      "call_count": 5608,
+      "memory_bytes": 601941,
+      "percentage_of_total": 2.9347843558506623
+    },
+    {
+      "function_name": "_d",
+      "cpu_time_ms": 880.0184101438024,
+      "call_count": 1708,
+      "memory_bytes": 710332,
+      "percentage_of_total": 17.07179148558194
+    },
+    {
+      "function_name": "xzx7g_2900__6_r_",
+      "cpu_time_ms": 156.2039954290071,
+      "call_count": 906,
+      "memory_bytes": 554195,
+      "percentage_of_total": 3.030257104215633
+    },
+    {
+      "function_name": "q8_f86_q49d",
+      "cpu_time_ms": 670.9553777135878,
+      "call_count": 281,
+      "memory_bytes": 253358,
+      "percentage_of_total": 13.016103041053992
+    },
+    {
+      "function_name": "d418b075gjr_12zf_4_4",
+      "cpu_time_ms": 274.68135191616545,
+      "call_count": 9217,
+      "memory_bytes": 782325,
+      "percentage_of_total": 5.328641663444586
+    }
+  ],
+  "total_execution_time": {
+    "secs": 1,
+    "nanos": 0
+  }
+}

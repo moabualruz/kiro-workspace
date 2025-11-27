@@ -1,0 +1,100 @@
+{
+  "id": "baseline-2c7e0464",
+  "timestamp": "2025-11-27T09:13:41.424745400Z",
+  "system_config": {
+    "cpu_model": "Vgstwduvuerqwvlgcqcvywracv Lmexgmvcbdcqoqoeqaijvjvqqgwcrw",
+    "cpu_cores": 9,
+    "memory_gb": 53,
+    "os": "Linux",
+    "rust_version": "1.33.8"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 2776,
+    "iterations": 14,
+    "concurrency_level": 5
+  },
+  "function_metrics": [
+    {
+      "function_name": "_nbk",
+      "cpu_time_ms": 628.3841264604847,
+      "call_count": 6257,
+      "memory_bytes": 556548,
+      "percentage_of_total": 11.350953707228513
+    },
+    {
+      "function_name": "_n2bf8_0in552s",
+      "cpu_time_ms": 853.0407045759856,
+      "call_count": 715,
+      "memory_bytes": 396882,
+      "percentage_of_total": 15.409086799445914
+    },
+    {
+      "function_name": "__0z_v_46oe_p9",
+      "cpu_time_ms": 190.02606547218463,
+      "call_count": 4761,
+      "memory_bytes": 529934,
+      "percentage_of_total": 3.432577274813102
+    },
+    {
+      "function_name": "h_694u7v_pa9",
+      "cpu_time_ms": 308.4707219178435,
+      "call_count": 7389,
+      "memory_bytes": 349400,
+      "percentage_of_total": 5.5721281570994385
+    },
+    {
+      "function_name": "r_8_064oiptk__xlq3_",
+      "cpu_time_ms": 270.9468903101952,
+      "call_count": 3800,
+      "memory_bytes": 475031,
+      "percentage_of_total": 4.894308241603789
+    },
+    {
+      "function_name": "mh_h413_18___uv_",
+      "cpu_time_ms": 709.4567710106596,
+      "call_count": 9120,
+      "memory_bytes": 969778,
+      "percentage_of_total": 12.81542710249894
+    },
+    {
+      "function_name": "n__",
+      "cpu_time_ms": 913.582176364209,
+      "call_count": 7627,
+      "memory_bytes": 915623,
+      "percentage_of_total": 16.50269087806329
+    },
+    {
+      "function_name": "e__tstv9m",
+      "cpu_time_ms": 819.220770398636,
+      "call_count": 8952,
+      "memory_bytes": 910879,
+      "percentage_of_total": 14.798173042933715
+    },
+    {
+      "function_name": "sp4o_1l_l__ew5",
+      "cpu_time_ms": 206.6203441045048,
+      "call_count": 8609,
+      "memory_bytes": 676082,
+      "percentage_of_total": 3.732331645792049
+    },
+    {
+      "function_name": "nu_",
+      "cpu_time_ms": 417.4346355902864,
+      "call_count": 9747,
+      "memory_bytes": 730039,
+      "percentage_of_total": 7.540421574727837
+    },
+    {
+      "function_name": "g_34_e9298x3l1ijw7_p",
+      "cpu_time_ms": 218.77564507917438,
+      "call_count": 1366,
+      "memory_bytes": 258418,
+      "percentage_of_total": 3.951901575793424
+    }
+  ],
+  "total_execution_time": {
+    "secs": 53,
+    "nanos": 0
+  }
+}

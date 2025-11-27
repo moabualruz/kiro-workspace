@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc e4e5ef33d4471954a6dbd78794b9f4c709bc148a2abd6c2efc1e3334eda85757 # shrinks to analysis = AnalysisResult { total_execution_time: 1ms, function_metrics: [FunctionMetrics { function_name: "_", cpu_time_ms: 1.0, call_count: 1, memory_bytes: 0, percentage_of_total: 100.0 }], top_10_functions: [FunctionMetrics { function_name: "_", cpu_time_ms: 1.0, call_count: 1, memory_bytes: 0, percentage_of_total: 100.0 }], bottlenecks: [], recommendations: [] }

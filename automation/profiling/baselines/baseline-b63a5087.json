@@ -1,0 +1,86 @@
+{
+  "id": "baseline-b63a5087",
+  "timestamp": "2025-11-27T09:10:15.104247100Z",
+  "system_config": {
+    "cpu_model": "Ayjjlmatzgsmely Eviqmxtqmswwznlgpwsqfzxg",
+    "cpu_cores": 6,
+    "memory_gb": 9,
+    "os": "Linux",
+    "rust_version": "1.22.0"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 5156,
+    "iterations": 50,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "w4xq1_l__08o_",
+      "cpu_time_ms": 894.7942886699193,
+      "call_count": 8879,
+      "memory_bytes": 997516,
+      "percentage_of_total": 18.91753918517816
+    },
+    {
+      "function_name": "rg_l1h_yxc__7v_5q_6",
+      "cpu_time_ms": 596.6326541274103,
+      "call_count": 3687,
+      "memory_bytes": 970461,
+      "percentage_of_total": 12.61387310639812
+    },
+    {
+      "function_name": "pt58t",
+      "cpu_time_ms": 831.5032913989558,
+      "call_count": 2077,
+      "memory_bytes": 190101,
+      "percentage_of_total": 17.579455185198437
+    },
+    {
+      "function_name": "nz_w__6d_p4_9_a_7zq2",
+      "cpu_time_ms": 422.8852589741342,
+      "call_count": 6773,
+      "memory_bytes": 504507,
+      "percentage_of_total": 8.940544836701008
+    },
+    {
+      "function_name": "m_487i04385qxdx87_ia",
+      "cpu_time_ms": 254.56310038894117,
+      "call_count": 8689,
+      "memory_bytes": 890693,
+      "percentage_of_total": 5.3819156958038015
+    },
+    {
+      "function_name": "wp4t",
+      "cpu_time_ms": 108.31412320006949,
+      "call_count": 3881,
+      "memory_bytes": 342962,
+      "percentage_of_total": 2.2899527812044393
+    },
+    {
+      "function_name": "_lr_",
+      "cpu_time_ms": 992.6641648656832,
+      "call_count": 26,
+      "memory_bytes": 846800,
+      "percentage_of_total": 20.986682050108634
+    },
+    {
+      "function_name": "_52pf9fn5mv0vc2____0",
+      "cpu_time_ms": 616.4514319808798,
+      "call_count": 2383,
+      "memory_bytes": 503038,
+      "percentage_of_total": 13.032877241083268
+    },
+    {
+      "function_name": "k254rxh_t_t5d_93",
+      "cpu_time_ms": 12.163591888925094,
+      "call_count": 6777,
+      "memory_bytes": 739737,
+      "percentage_of_total": 0.2571599183241314
+    }
+  ],
+  "total_execution_time": {
+    "secs": 38,
+    "nanos": 0
+  }
+}

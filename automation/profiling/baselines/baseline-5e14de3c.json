@@ -1,0 +1,93 @@
+{
+  "id": "baseline-5e14de3c",
+  "timestamp": "2025-11-27T09:21:27.234381400Z",
+  "system_config": {
+    "cpu_model": "Cnajuksdlnapxwmcvq Qlcb",
+    "cpu_cores": 12,
+    "memory_gb": 17,
+    "os": "Windows",
+    "rust_version": "1.38.9"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 360,
+    "iterations": 2,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "_",
+      "cpu_time_ms": 185.99327774445564,
+      "call_count": 1544,
+      "memory_bytes": 535344,
+      "percentage_of_total": 2.9077613068985646
+    },
+    {
+      "function_name": "wkg2et43j_2",
+      "cpu_time_ms": 530.0657729518701,
+      "call_count": 8315,
+      "memory_bytes": 736838,
+      "percentage_of_total": 8.286884146524876
+    },
+    {
+      "function_name": "f_tc_",
+      "cpu_time_ms": 2.349674558902185,
+      "call_count": 2688,
+      "memory_bytes": 822066,
+      "percentage_of_total": 0.03673408441979776
+    },
+    {
+      "function_name": "nugle2sv9o_bu705p",
+      "cpu_time_ms": 925.3830171360339,
+      "call_count": 5085,
+      "memory_bytes": 128450,
+      "percentage_of_total": 14.467151522466365
+    },
+    {
+      "function_name": "c4fn",
+      "cpu_time_ms": 808.9417274489759,
+      "call_count": 5570,
+      "memory_bytes": 411324,
+      "percentage_of_total": 12.646744458386399
+    },
+    {
+      "function_name": "k__u",
+      "cpu_time_ms": 794.357797233096,
+      "call_count": 7150,
+      "memory_bytes": 555080,
+      "percentage_of_total": 12.418743809661294
+    },
+    {
+      "function_name": "_q2z46_c_1_2",
+      "cpu_time_ms": 691.1367128186746,
+      "call_count": 8834,
+      "memory_bytes": 126601,
+      "percentage_of_total": 10.805017340854482
+    },
+    {
+      "function_name": "k4066",
+      "cpu_time_ms": 993.4712712636692,
+      "call_count": 1408,
+      "memory_bytes": 442792,
+      "percentage_of_total": 15.531622202307997
+    },
+    {
+      "function_name": "_kl9r_fvd_____35n_h4",
+      "cpu_time_ms": 582.2238546559752,
+      "call_count": 8030,
+      "memory_bytes": 506839,
+      "percentage_of_total": 9.10230744386376
+    },
+    {
+      "function_name": "i",
+      "cpu_time_ms": 882.51931548314,
+      "call_count": 2390,
+      "memory_bytes": 249582,
+      "percentage_of_total": 13.797033684616473
+    }
+  ],
+  "total_execution_time": {
+    "secs": 1,
+    "nanos": 0
+  }
+}

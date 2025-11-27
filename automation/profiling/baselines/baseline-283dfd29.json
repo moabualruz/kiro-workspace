@@ -1,0 +1,86 @@
+{
+  "id": "baseline-283dfd29",
+  "timestamp": "2025-11-27T09:10:18.706039500Z",
+  "system_config": {
+    "cpu_model": "Owcinecjpcsdercnkubdpzkgvnffek Liyeaelctvduhdratxfztlzvsfnmext",
+    "cpu_cores": 6,
+    "memory_gb": 21,
+    "os": "Windows",
+    "rust_version": "1.76.9"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7459,
+    "iterations": 93,
+    "concurrency_level": 13
+  },
+  "function_metrics": [
+    {
+      "function_name": "w2u3",
+      "cpu_time_ms": 964.2896787085285,
+      "call_count": 9326,
+      "memory_bytes": 686454,
+      "percentage_of_total": 15.825733340106963
+    },
+    {
+      "function_name": "d___3_w",
+      "cpu_time_ms": 622.5264277069368,
+      "call_count": 780,
+      "memory_bytes": 43425,
+      "percentage_of_total": 10.216781802802286
+    },
+    {
+      "function_name": "r",
+      "cpu_time_ms": 657.976529058671,
+      "call_count": 6772,
+      "memory_bytes": 594025,
+      "percentage_of_total": 10.798581922890357
+    },
+    {
+      "function_name": "g_e_",
+      "cpu_time_ms": 538.2613511252354,
+      "call_count": 7065,
+      "memory_bytes": 186992,
+      "percentage_of_total": 8.833839870195758
+    },
+    {
+      "function_name": "gg_",
+      "cpu_time_ms": 525.8963478636708,
+      "call_count": 6159,
+      "memory_bytes": 789457,
+      "percentage_of_total": 8.63090785849036
+    },
+    {
+      "function_name": "b____",
+      "cpu_time_ms": 523.5679614119822,
+      "call_count": 2940,
+      "memory_bytes": 7520,
+      "percentage_of_total": 8.592694836085627
+    },
+    {
+      "function_name": "kd__u8ojaz_h",
+      "cpu_time_ms": 462.7335068008094,
+      "call_count": 4953,
+      "memory_bytes": 404955,
+      "percentage_of_total": 7.594291682111533
+    },
+    {
+      "function_name": "yh_3h_",
+      "cpu_time_ms": 859.1365950005738,
+      "call_count": 8312,
+      "memory_bytes": 351936,
+      "percentage_of_total": 14.09998152569286
+    },
+    {
+      "function_name": "ey_yot54_f081e62fd9i",
+      "cpu_time_ms": 938.786926242017,
+      "call_count": 3949,
+      "memory_bytes": 716978,
+      "percentage_of_total": 15.407187161624261
+    }
+  ],
+  "total_execution_time": {
+    "secs": 54,
+    "nanos": 0
+  }
+}

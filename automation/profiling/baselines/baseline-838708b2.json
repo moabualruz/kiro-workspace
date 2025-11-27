@@ -1,0 +1,86 @@
+{
+  "id": "baseline-838708b2",
+  "timestamp": "2025-11-27T09:13:40.171876300Z",
+  "system_config": {
+    "cpu_model": "Zzwtbqeagqagvizwmycqoupwpeusxy Uuyyvfsbxycmtfhlzkhkbocbojvynm",
+    "cpu_cores": 12,
+    "memory_gb": 39,
+    "os": "macOS",
+    "rust_version": "1.96.3"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 361,
+    "iterations": 7,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "l6tvn__1i_io2_70",
+      "cpu_time_ms": 315.8361921212574,
+      "call_count": 6504,
+      "memory_bytes": 49873,
+      "percentage_of_total": 5.613529301685606
+    },
+    {
+      "function_name": "_2qho4",
+      "cpu_time_ms": 790.376180108575,
+      "call_count": 6223,
+      "memory_bytes": 559262,
+      "percentage_of_total": 14.04778792637681
+    },
+    {
+      "function_name": "htj6r__",
+      "cpu_time_ms": 281.0028320384213,
+      "call_count": 822,
+      "memory_bytes": 659311,
+      "percentage_of_total": 4.994416950476362
+    },
+    {
+      "function_name": "w3icghxng_s027_9v",
+      "cpu_time_ms": 596.5822912298853,
+      "call_count": 5796,
+      "memory_bytes": 749484,
+      "percentage_of_total": 10.603383197451793
+    },
+    {
+      "function_name": "g_d2z3c12",
+      "cpu_time_ms": 848.8193798825333,
+      "call_count": 6372,
+      "memory_bytes": 581657,
+      "percentage_of_total": 15.08653086527795
+    },
+    {
+      "function_name": "w__5e153_5f__le5gaq1z",
+      "cpu_time_ms": 865.1885327090564,
+      "call_count": 110,
+      "memory_bytes": 706090,
+      "percentage_of_total": 15.377468767037413
+    },
+    {
+      "function_name": "_b",
+      "cpu_time_ms": 460.16765180306993,
+      "call_count": 5580,
+      "memory_bytes": 175970,
+      "percentage_of_total": 8.17881123672062
+    },
+    {
+      "function_name": "t_a_uh8cx4_169kzo2",
+      "cpu_time_ms": 483.07762058345816,
+      "call_count": 2781,
+      "memory_bytes": 899416,
+      "percentage_of_total": 8.586002636115522
+    },
+    {
+      "function_name": "g__msy_t_d42gaz18521",
+      "cpu_time_ms": 985.2883862214,
+      "call_count": 9733,
+      "memory_bytes": 62726,
+      "percentage_of_total": 17.512069118857934
+    }
+  ],
+  "total_execution_time": {
+    "secs": 27,
+    "nanos": 0
+  }
+}
