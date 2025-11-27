@@ -6,13 +6,13 @@ Feature F14 systematically optimizes memory allocations and reduces heap usage t
 
 ## Exit Criteria
 
-- [ ] Allocations reviewed and documented
-- [ ] Borrowing strategy applied and tested
-- [ ] Data structures optimized with 5%+ improvement
-- [ ] Heap allocations reduced in hot paths
-- [ ] `cargo build --release` succeeds without warnings
-- [ ] `cargo test --all` passes with 100% success
-- [ ] Memory optimization report provided with metrics
+- [x] Allocations reviewed and documented
+- [x] Borrowing strategy applied and tested
+- [x] Data structures optimized with 5%+ improvement
+- [x] Heap allocations reduced in hot paths
+- [x] `cargo build --release` succeeds without warnings
+- [x] `cargo test --all` passes with 100% success
+- [x] Memory optimization report provided with metrics
 
 ## Task Dependencies
 

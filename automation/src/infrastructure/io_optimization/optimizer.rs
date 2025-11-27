@@ -306,13 +306,13 @@ mod property_tests {
     use proptest::prelude::*;
     use tempfile::TempDir;
 
-    /// Property 7: Buffered Write Durability
-    /// *For any* buffered write operation, after flushing the buffer, the data
-    /// SHALL be persisted to disk and readable by subsequent operations.
-    ///
-    /// **Feature: f15-io-optimization, Property 7: Buffered Write Durability**
-    /// **Validates: Requirements F15-2 (Acceptance Criteria 2)**
     proptest! {
+        /// Property 7: Buffered Write Durability
+        /// *For any* buffered write operation, after flushing the buffer, the data
+        /// SHALL be persisted to disk and readable by subsequent operations.
+        ///
+        /// **Feature: f15-io-optimization, Property 7: Buffered Write Durability**
+        /// **Validates: Requirements F15-2 (Acceptance Criteria 2)**
         #[test]
         fn prop_buffered_write_durability(data in prop::collection::vec(0u8..=255, 1..1000)) {
             let temp_dir = TempDir::new().unwrap();
@@ -330,13 +330,13 @@ mod property_tests {
         }
     }
 
-    /// Property 6: I/O Batching Correctness
-    /// *For any* batch of I/O operations, the result of executing them as a batch
-    /// SHALL be identical to executing them sequentially.
-    ///
-    /// **Feature: f15-io-optimization, Property 6: I/O Batching Correctness**
-    /// **Validates: Requirements F15-2 (Acceptance Criteria 3)**
     proptest! {
+        /// Property 6: I/O Batching Correctness
+        /// *For any* batch of I/O operations, the result of executing them as a batch
+        /// SHALL be identical to executing them sequentially.
+        ///
+        /// **Feature: f15-io-optimization, Property 6: I/O Batching Correctness**
+        /// **Validates: Requirements F15-2 (Acceptance Criteria 3)**
         #[test]
         fn prop_io_batching_correctness(
             file_contents in prop::collection::vec(

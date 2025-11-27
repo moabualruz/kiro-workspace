@@ -7,15 +7,15 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
 ## Exit Criteria
 
 - [x] Profiling infrastructure implemented and tested (F13 complete)
-- [ ] Memory optimization analysis and implementation (F14 in progress)
-- [ ] I/O and startup optimization implementation (F15 in progress)
+- [ ] Memory optimization analysis and implementation (F14 not started)
+- [x] I/O and startup optimization implementation (F15 complete)
 - [ ] `cargo bench` executes successfully
 - [ ] Profiling report provided with top 10 bottlenecks identified
 - [ ] List of applied and skipped optimizations documented with rationale
 - [ ] `cargo test --all` returns exit code 0
 - [ ] No functionality lost (all tests passing)
 - [ ] Performance baselines established and stored
-- [ ] Startup time reduced by at least 20%
+- [x] Startup time reduced by at least 20% (F15 complete)
 - [ ] Peak memory usage within 5% of baseline
 - [ ] All benchmarks complete without regressions exceeding 10%
 
@@ -64,7 +64,7 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Updated README with profiling information
     - _Requirements: M4-1.3_
 
-- [ ] 2. Memory Optimization (F14 - In Progress)
+- [ ] 2. Memory Optimization (F14 - Not Started)
   - Reduce unnecessary heap allocations and improve memory efficiency
   
   - [ ] 2.1 Allocation review and analysis
@@ -107,41 +107,41 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Generate memory optimization report
     - _Requirements: M4-2.5_
 
-- [ ] 3. I/O and Startup Optimization (F15 - In Progress)
+- [x] 3. I/O and Startup Optimization (F15 - Complete)
   - Reduce CLI startup time and improve I/O efficiency
   
-  - [ ] 3.1 Performance measurement infrastructure
+  - [x] 3.1 Performance measurement infrastructure
     - Create StartupProfiler component for phase tracking
     - Create PerformanceMetrics component for metrics collection
     - Implement profiling report generation
     - _Requirements: M4-3.1_
   
-  - [ ] 3.2 I/O optimization components
+  - [x] 3.2 I/O optimization components
     - Implement IOOptimizer with write buffering
     - Create batch read operations
     - Add I/O statistics tracking
     - _Requirements: M4-3.2_
   
-  - [ ] 3.3 Configuration optimization
+  - [x] 3.3 Configuration optimization
     - Create ConfigurationManager with caching
     - Implement configuration parsing optimization
     - Add cache invalidation logic
     - _Requirements: M4-3.3_
   
-  - [ ] 3.4 Lazy loading infrastructure
+  - [x] 3.4 Lazy loading infrastructure
     - Create LazyModuleLoader component
     - Identify non-critical modules for lazy loading
     - Integrate lazy loading into startup sequence
     - _Requirements: M4-3.4_
   
-  - [ ] 3.5 Integrate optimization components into startup
+  - [x] 3.5 Integrate optimization components into startup
     - Integrate StartupProfiler into CLI initialization
     - Integrate IOOptimizer into file operations
     - Integrate ConfigurationManager into config loading
     - Integrate LazyModuleLoader into startup sequence
     - _Requirements: M4-3.1, M4-3.2, M4-3.3, M4-3.4_
   
-  - [ ]* 3.6 Write property tests for I/O optimization
+  - [x]* 3.6 Write property tests for I/O optimization
     - **Feature: m4-performance, Property 3: Startup Time Improvement**
     - **Validates: Requirements M4-3**
     - Test startup time reduction by minimum 20%
@@ -149,7 +149,7 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Test configuration cache consistency
     - Test lazy loading correctness
   
-  - [ ] 3.7 Verify startup time targets
+  - [x] 3.7 Verify startup time targets
     - Measure startup time for basic commands
     - Verify startup time is under 100ms
     - Verify startup time reduced by at least 20% from baseline
@@ -160,35 +160,35 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
   - Establish benchmarks for regression detection and performance tracking
   
   - [ ] 4.1 Set up benchmark directory structure
-    - Create `benches/` directory structure
     - Create benchmark modules: code_generation.rs, file_io.rs, cli_dispatch.rs, parsing.rs
-    - Create `benches/common/mod.rs` for shared utilities
-    - Verify `cargo bench` can discover benchmarks
+    - Create `benches/common/mod.rs` for shared utilities and fixtures
+    - Create `benches/lib.rs` to organize benchmark modules
+    - Verify `cargo bench --list` discovers all benchmarks
     - _Requirements: M4-4.1_
   
   - [ ] 4.2 Implement code generation benchmarks
-    - Create benchmarks for template rendering
-    - Create benchmarks for code generation for various project types
-    - Create benchmarks for boilerplate application
+    - Create benchmarks for template rendering with various template sizes
+    - Create benchmarks for code generation for different project types (rust-cli, typescript-nestjs, python-fastapi)
+    - Create benchmarks for boilerplate application performance
     - Ensure benchmarks cover major code generation paths
     - _Requirements: M4-4.2_
   
   - [ ] 4.3 Implement file I/O benchmarks
-    - Create benchmarks for reading configuration files
-    - Create benchmarks for writing generated code
+    - Create benchmarks for reading configuration files (small, medium, large)
+    - Create benchmarks for writing generated code (various file sizes)
     - Create benchmarks for directory traversal operations
     - Ensure benchmarks cover major I/O operations
     - _Requirements: M4-4.2_
   
   - [ ] 4.4 Implement CLI dispatch benchmarks
     - Create benchmarks for command parsing and routing
-    - Create benchmarks for at least 5 representative commands
+    - Create benchmarks for at least 5 representative commands (generate, validate, list, help, version)
     - Create benchmarks for argument validation
     - Create benchmarks for help text generation
     - _Requirements: M4-4.3_
   
   - [ ] 4.5 Implement parsing benchmarks
-    - Create benchmarks for configuration file parsing
+    - Create benchmarks for configuration file parsing (YAML, JSON, TOML)
     - Create benchmarks for template syntax parsing
     - Create benchmarks for input data parsing
     - Ensure benchmarks cover major parsing operations
@@ -201,11 +201,13 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
     - Test baseline comparison accuracy
   
   - [ ] 4.7 Execute benchmarks and establish baselines
+    - Run `cargo bench --bench code_generation` to verify code generation benchmarks
+    - Run `cargo bench --bench file_io` to verify file I/O benchmarks
+    - Run `cargo bench --bench cli_dispatch` to verify CLI dispatch benchmarks
+    - Run `cargo bench --bench parsing` to verify parsing benchmarks
     - Run `cargo bench` to execute all benchmarks
-    - Verify all benchmarks complete successfully
-    - Generate performance reports
-    - Store baseline metrics for regression detection
-    - Document benchmark methodology
+    - Generate performance reports and store baseline metrics
+    - Document benchmark methodology and results
     - _Requirements: M4-4.5, M4-4.6_
 
 - [ ] 5. Validate Optimization Non-Regression
@@ -226,11 +228,11 @@ Milestone 4 implements performance profiling, memory optimization, I/O optimizat
   
   - [ ] 5.3 Verify all exit criteria
     - Confirm `cargo bench` executes successfully
-    - Confirm profiling report is complete
-    - Confirm optimization list is documented
-    - Confirm all tests pass
-    - Confirm performance targets are met
+    - Confirm profiling report is complete with top 10 bottlenecks
+    - Confirm optimization list is documented with rationale
+    - Confirm all tests pass (unit, integration, property-based)
+    - Confirm performance targets are met (startup time, memory usage, benchmark regressions)
     - _Requirements: All M4 requirements_
 
-- [ ] 6. Checkpoint - Ensure all tests pass
+- [ ] 6. Final Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.

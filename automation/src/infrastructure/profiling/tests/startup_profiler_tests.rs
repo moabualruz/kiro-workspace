@@ -9,12 +9,12 @@ mod startup_profiler_property_tests {
     use std::time::Duration;
     use workspace_tools::infrastructure::profiling::StartupProfiler;
 
-    /// Property 1: Startup Time Improvement
-    /// *For any* baseline startup measurement and optimized startup measurement,
-    /// the optimized time SHALL be at least 20% less than the baseline time.
-    ///
-    /// **Validates: Requirements F15-1 (Acceptance Criteria 4)**
     proptest! {
+        /// Property 1: Startup Time Improvement
+        /// *For any* baseline startup measurement and optimized startup measurement,
+        /// the optimized time SHALL be at least 20% less than the baseline time.
+        ///
+        /// **Validates: Requirements F15-1 (Acceptance Criteria 4)**
         #[test]
         fn prop_startup_time_improvement(
             baseline_ms in 100u64..10000u64,
@@ -45,10 +45,10 @@ mod startup_profiler_property_tests {
         }
     }
 
-    /// Property: Startup profiler correctly measures phase durations
-    /// *For any* sequence of phases, the sum of phase durations should be
-    /// approximately equal to the total elapsed time.
     proptest! {
+        /// Property: Startup profiler correctly measures phase durations
+        /// *For any* sequence of phases, the sum of phase durations should be
+        /// approximately equal to the total elapsed time.
         #[test]
         fn prop_phase_durations_sum_to_total(
             phase_durations in prop::collection::vec(100u64..1000u64, 1..10),
@@ -95,10 +95,10 @@ mod startup_profiler_property_tests {
         }
     }
 
-    /// Property: Bottleneck identification is consistent
-    /// *For any* set of phases, phases taking >20% of total time should be
-    /// identified as bottlenecks.
     proptest! {
+        /// Property: Bottleneck identification is consistent
+        /// *For any* set of phases, phases taking >20% of total time should be
+        /// identified as bottlenecks.
         #[test]
         fn prop_bottleneck_identification(
             slow_phase_percent in 21u64..100u64,
@@ -143,9 +143,9 @@ mod startup_profiler_property_tests {
         }
     }
 
-    /// Property: Phase metrics are non-negative
-    /// *For any* phase, its duration and percentage should be non-negative.
     proptest! {
+        /// Property: Phase metrics are non-negative
+        /// *For any* phase, its duration and percentage should be non-negative.
         #[test]
         fn prop_phase_metrics_non_negative(num_phases in 1usize..5usize) {
             let mut profiler = StartupProfiler::new();
@@ -162,10 +162,6 @@ mod startup_profiler_property_tests {
             // Verify all phases have non-negative metrics
             for phase in &report.phases {
                 prop_assert!(
-                    phase.duration.as_millis() >= 0,
-                    "Phase duration should be non-negative"
-                );
-                prop_assert!(
                     phase.percentage >= 0.0,
                     "Phase percentage should be non-negative"
                 );
@@ -174,19 +170,13 @@ mod startup_profiler_property_tests {
                     "Phase percentage should not exceed 100%"
                 );
             }
-
-            // Verify total time is non-negative
-            prop_assert!(
-                report.total_time.as_millis() >= 0,
-                "Total time should be non-negative"
-            );
         }
     }
 
-    /// Property: Profiler reset clears all phases
-    /// *For any* profiler with recorded phases, after reset, the profiler
-    /// should have no phases.
     proptest! {
+        /// Property: Profiler reset clears all phases
+        /// *For any* profiler with recorded phases, after reset, the profiler
+        /// should have no phases.
         #[test]
         fn prop_reset_clears_phases(num_phases in 1usize..5usize) {
             let mut profiler = StartupProfiler::new();

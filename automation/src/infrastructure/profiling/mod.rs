@@ -48,7 +48,9 @@ pub mod baseline_impl;
 pub mod error;
 pub mod models;
 pub mod perf_integration;
+pub mod performance_measurement;
 pub mod performance_metrics;
+pub mod performance_validator;
 pub mod pipeline;
 pub mod profiler;
 pub mod profiler_impl;
@@ -70,10 +72,15 @@ pub use models::{
     ProfilingDocumentation, ProfilingReport, ProfilingSession, SystemConfig, ToolValidation,
     WorkloadParams,
 };
+pub use performance_measurement::{
+    BaselineMetrics as PerfBaselineMetrics, PerformanceMeasurement, PerformanceReport as PerfReport,
+    ValidationSummary,
+};
 pub use performance_metrics::{
     ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics, PerformanceReport,
     ValidationResult,
 };
+pub use performance_validator::{PerformanceValidator, ValidationReport};
 pub use pipeline::ProfilingPipeline;
 pub use profiler::Profiler;
 pub use reporter::Reporter;
@@ -91,10 +98,15 @@ pub mod prelude {
     pub use super::baseline::BaselineManager;
     pub use super::error::{ProfilingError, Result};
     pub use super::models::*;
+    pub use super::performance_measurement::{
+        BaselineMetrics as PerfBaselineMetrics, PerformanceMeasurement, PerformanceReport as PerfReport,
+        ValidationSummary,
+    };
     pub use super::performance_metrics::{
         ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics, PerformanceReport,
         ValidationResult,
     };
+    pub use super::performance_validator::{PerformanceValidator, ValidationReport};
     pub use super::pipeline::ProfilingPipeline;
     pub use super::profiler::Profiler;
     pub use super::reporter::Reporter;

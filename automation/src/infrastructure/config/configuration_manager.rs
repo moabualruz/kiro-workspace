@@ -385,13 +385,13 @@ mod property_tests {
         file
     }
 
-    /// Property 5: Configuration Cache Consistency
-    /// *For any* configuration cache, if the underlying configuration file has not changed,
-    /// the cached configuration SHALL be returned without re-parsing.
-    ///
-    /// **Feature: f15-io-optimization, Property 5: Configuration Cache Consistency**
-    /// **Validates: Requirements F15-3 (Acceptance Criteria 3)**
     proptest! {
+        /// Property 5: Configuration Cache Consistency
+        /// *For any* configuration cache, if the underlying configuration file has not changed,
+        /// the cached configuration SHALL be returned without re-parsing.
+        ///
+        /// **Feature: f15-io-optimization, Property 5: Configuration Cache Consistency**
+        /// **Validates: Requirements F15-3 (Acceptance Criteria 3)**
         #[test]
         fn prop_configuration_cache_consistency(
             config_content in prop::string::string_regex("[a-z0-9_]+=\\w+(\n[a-z0-9_]+=\\w+)*").unwrap()
@@ -413,13 +413,13 @@ mod property_tests {
         }
     }
 
-    /// Property 3: Configuration Parsing Improvement
-    /// *For any* configuration file, the parsing time after optimization SHALL be at least 25%
-    /// less than the baseline parsing time.
-    ///
-    /// **Feature: f15-io-optimization, Property 3: Configuration Parsing Improvement**
-    /// **Validates: Requirements F15-3 (Acceptance Criteria 2)**
     proptest! {
+        /// Property 3: Configuration Parsing Improvement
+        /// *For any* configuration file, the parsing time after optimization SHALL be at least 25%
+        /// less than the baseline parsing time.
+        ///
+        /// **Feature: f15-io-optimization, Property 3: Configuration Parsing Improvement**
+        /// **Validates: Requirements F15-3 (Acceptance Criteria 2)**
         #[test]
         fn prop_configuration_parsing_improvement(
             config_lines in prop::collection::vec(
