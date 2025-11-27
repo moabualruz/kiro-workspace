@@ -1,0 +1,93 @@
+{
+  "id": "baseline-2a12ed75",
+  "timestamp": "2025-11-27T09:27:31.460048700Z",
+  "system_config": {
+    "cpu_model": "Qmtqvikluwfvtandsuzmjasfyvkngxfhk Eznmsenpejdbcwlkftmfdmjani",
+    "cpu_cores": 11,
+    "memory_gb": 41,
+    "os": "Windows",
+    "rust_version": "1.87.7"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 3210,
+    "iterations": 71,
+    "concurrency_level": 5
+  },
+  "function_metrics": [
+    {
+      "function_name": "j__l9_fo21___e97",
+      "cpu_time_ms": 23.117383388023516,
+      "call_count": 791,
+      "memory_bytes": 967818,
+      "percentage_of_total": 0.5091889220805758
+    },
+    {
+      "function_name": "_0_6wk6_1_w_2g",
+      "cpu_time_ms": 37.783552861473694,
+      "call_count": 400,
+      "memory_bytes": 869915,
+      "percentage_of_total": 0.8322294193500909
+    },
+    {
+      "function_name": "_a10i6s9b_vc5_j5",
+      "cpu_time_ms": 310.90568694476815,
+      "call_count": 7786,
+      "memory_bytes": 641140,
+      "percentage_of_total": 6.848081763706154
+    },
+    {
+      "function_name": "_7g_eto31_cq_9c8v278",
+      "cpu_time_ms": 278.13272957196637,
+      "call_count": 3416,
+      "memory_bytes": 120633,
+      "percentage_of_total": 6.126216898727751
+    },
+    {
+      "function_name": "_ao2x78g_p100j",
+      "cpu_time_ms": 540.229085364217,
+      "call_count": 9908,
+      "memory_bytes": 25164,
+      "percentage_of_total": 11.899212857960894
+    },
+    {
+      "function_name": "_i__kne0l_",
+      "cpu_time_ms": 327.13169842960747,
+      "call_count": 1875,
+      "memory_bytes": 308683,
+      "percentage_of_total": 7.2054797078832085
+    },
+    {
+      "function_name": "ty89ljuf5ar_",
+      "cpu_time_ms": 719.6114709943597,
+      "call_count": 819,
+      "memory_bytes": 405895,
+      "percentage_of_total": 15.85033146191912
+    },
+    {
+      "function_name": "__7_llr_olm4",
+      "cpu_time_ms": 662.2564337759405,
+      "call_count": 4586,
+      "memory_bytes": 76768,
+      "percentage_of_total": 14.58701592629201
+    },
+    {
+      "function_name": "rky",
+      "cpu_time_ms": 858.1796376730006,
+      "call_count": 424,
+      "memory_bytes": 831712,
+      "percentage_of_total": 18.902466482629663
+    },
+    {
+      "function_name": "_auj81_85_6h",
+      "cpu_time_ms": 782.6928414314814,
+      "call_count": 6985,
+      "memory_bytes": 247278,
+      "percentage_of_total": 17.239776559450537
+    }
+  ],
+  "total_execution_time": {
+    "secs": 50,
+    "nanos": 0
+  }
+}

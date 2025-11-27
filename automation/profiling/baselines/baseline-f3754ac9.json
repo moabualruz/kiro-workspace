@@ -1,0 +1,93 @@
+{
+  "id": "baseline-f3754ac9",
+  "timestamp": "2025-11-27T09:27:31.586066600Z",
+  "system_config": {
+    "cpu_model": "Nfrnkyxh Fuw",
+    "cpu_cores": 6,
+    "memory_gb": 42,
+    "os": "Windows",
+    "rust_version": "1.38.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 8149,
+    "iterations": 32,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "___z80_ra31wb___",
+      "cpu_time_ms": 444.6653266136013,
+      "call_count": 5489,
+      "memory_bytes": 676135,
+      "percentage_of_total": 7.426487400870779
+    },
+    {
+      "function_name": "__ao108",
+      "cpu_time_ms": 975.4015080334322,
+      "call_count": 1314,
+      "memory_bytes": 714279,
+      "percentage_of_total": 16.290469655834574
+    },
+    {
+      "function_name": "qxr_3mla_w0i___",
+      "cpu_time_ms": 789.283456093678,
+      "call_count": 6387,
+      "memory_bytes": 107800,
+      "percentage_of_total": 13.182056912409035
+    },
+    {
+      "function_name": "y47__r3084___e1_",
+      "cpu_time_ms": 769.6394079046144,
+      "call_count": 163,
+      "memory_bytes": 622137,
+      "percentage_of_total": 12.853975841889792
+    },
+    {
+      "function_name": "_xg60w__00",
+      "cpu_time_ms": 512.7689674086101,
+      "call_count": 2742,
+      "memory_bytes": 980513,
+      "percentage_of_total": 8.563906488995588
+    },
+    {
+      "function_name": "m5vt_xnt_",
+      "cpu_time_ms": 394.2445485386378,
+      "call_count": 7568,
+      "memory_bytes": 696921,
+      "percentage_of_total": 6.584395043529859
+    },
+    {
+      "function_name": "v040a",
+      "cpu_time_ms": 745.5237498265395,
+      "call_count": 6785,
+      "memory_bytes": 66211,
+      "percentage_of_total": 12.451213089407053
+    },
+    {
+      "function_name": "f5_t",
+      "cpu_time_ms": 9.048794286876403,
+      "call_count": 2514,
+      "memory_bytes": 519670,
+      "percentage_of_total": 0.1511265950874425
+    },
+    {
+      "function_name": "t__xyv",
+      "cpu_time_ms": 798.8934131810934,
+      "call_count": 2780,
+      "memory_bytes": 316942,
+      "percentage_of_total": 13.342555653734589
+    },
+    {
+      "function_name": "_6h_w_p8j160_at",
+      "cpu_time_ms": 548.0899877967103,
+      "call_count": 9090,
+      "memory_bytes": 122022,
+      "percentage_of_total": 9.153813318241271
+    }
+  ],
+  "total_execution_time": {
+    "secs": 50,
+    "nanos": 0
+  }
+}

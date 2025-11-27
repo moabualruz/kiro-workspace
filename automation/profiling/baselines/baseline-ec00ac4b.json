@@ -1,0 +1,79 @@
+{
+  "id": "baseline-ec00ac4b",
+  "timestamp": "2025-11-27T09:27:33.421349800Z",
+  "system_config": {
+    "cpu_model": "Tbxmdaivj Gxfieadhkupxnyaipondet",
+    "cpu_cores": 9,
+    "memory_gb": 33,
+    "os": "Linux",
+    "rust_version": "1.45.1"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 1785,
+    "iterations": 34,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "_54",
+      "cpu_time_ms": 376.67660841660165,
+      "call_count": 2113,
+      "memory_bytes": 377657,
+      "percentage_of_total": 9.306721546478895
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 452.6569823883275,
+      "call_count": 6770,
+      "memory_bytes": 44729,
+      "percentage_of_total": 11.184003458208617
+    },
+    {
+      "function_name": "w6ol__r16__8k",
+      "cpu_time_ms": 314.99025335086503,
+      "call_count": 1818,
+      "memory_bytes": 672730,
+      "percentage_of_total": 7.782608508965586
+    },
+    {
+      "function_name": "n22_",
+      "cpu_time_ms": 897.7380393820641,
+      "call_count": 8344,
+      "memory_bytes": 998589,
+      "percentage_of_total": 22.180825056623128
+    },
+    {
+      "function_name": "_t_b_j65t",
+      "cpu_time_ms": 850.7604381556397,
+      "call_count": 2783,
+      "memory_bytes": 476548,
+      "percentage_of_total": 21.02012793934339
+    },
+    {
+      "function_name": "_7_c5_4_8_9",
+      "cpu_time_ms": 352.12962109299434,
+      "call_count": 6617,
+      "memory_bytes": 850921,
+      "percentage_of_total": 8.700227883954744
+    },
+    {
+      "function_name": "o__ksr88i04",
+      "cpu_time_ms": 22.17262754530116,
+      "call_count": 9199,
+      "memory_bytes": 6245,
+      "percentage_of_total": 0.5478292676185488
+    },
+    {
+      "function_name": "_80_",
+      "cpu_time_ms": 780.2363240006842,
+      "call_count": 2905,
+      "memory_bytes": 428562,
+      "percentage_of_total": 19.277656338807088
+    }
+  ],
+  "total_execution_time": {
+    "secs": 21,
+    "nanos": 0
+  }
+}

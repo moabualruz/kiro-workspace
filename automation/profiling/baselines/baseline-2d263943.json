@@ -1,0 +1,93 @@
+{
+  "id": "baseline-2d263943",
+  "timestamp": "2025-11-27T09:27:31.737199800Z",
+  "system_config": {
+    "cpu_model": "Yzr Flyo",
+    "cpu_cores": 4,
+    "memory_gb": 50,
+    "os": "macOS",
+    "rust_version": "1.39.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 512,
+    "iterations": 81,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "_ff9o8_5cczd09___",
+      "cpu_time_ms": 696.4901478844266,
+      "call_count": 787,
+      "memory_bytes": 294196,
+      "percentage_of_total": 12.720293966738181
+    },
+    {
+      "function_name": "__t_cd_8__510",
+      "cpu_time_ms": 968.2823595210472,
+      "call_count": 2365,
+      "memory_bytes": 614216,
+      "percentage_of_total": 17.684150010343583
+    },
+    {
+      "function_name": "zs_55s84y4_z2_ylx",
+      "cpu_time_ms": 317.1736954364953,
+      "call_count": 2009,
+      "memory_bytes": 954777,
+      "percentage_of_total": 5.79267726431413
+    },
+    {
+      "function_name": "z_r_qd4i",
+      "cpu_time_ms": 297.119255355682,
+      "call_count": 5656,
+      "memory_bytes": 68439,
+      "percentage_of_total": 5.426414548407613
+    },
+    {
+      "function_name": "_w3a858__ne148jyz5_x",
+      "cpu_time_ms": 167.1801848109164,
+      "call_count": 1732,
+      "memory_bytes": 24704,
+      "percentage_of_total": 3.0532823797549997
+    },
+    {
+      "function_name": "i9__5es523a",
+      "cpu_time_ms": 754.236283150789,
+      "call_count": 7169,
+      "memory_bytes": 459541,
+      "percentage_of_total": 13.774936043531842
+    },
+    {
+      "function_name": "_lz_j_xjbm5___h_o",
+      "cpu_time_ms": 412.15828151129665,
+      "call_count": 1627,
+      "memory_bytes": 690462,
+      "percentage_of_total": 7.527420908356183
+    },
+    {
+      "function_name": "_bzj_",
+      "cpu_time_ms": 497.2487148442053,
+      "call_count": 8169,
+      "memory_bytes": 846756,
+      "percentage_of_total": 9.081463458763288
+    },
+    {
+      "function_name": "_10__n_b_04_",
+      "cpu_time_ms": 425.0359029414087,
+      "call_count": 2317,
+      "memory_bytes": 1256,
+      "percentage_of_total": 7.76261035171149
+    },
+    {
+      "function_name": "j7n43r",
+      "cpu_time_ms": 940.5001113074014,
+      "call_count": 1360,
+      "memory_bytes": 206717,
+      "percentage_of_total": 17.176751068078712
+    }
+  ],
+  "total_execution_time": {
+    "secs": 20,
+    "nanos": 0
+  }
+}

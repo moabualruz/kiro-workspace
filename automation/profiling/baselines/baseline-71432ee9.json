@@ -1,0 +1,93 @@
+{
+  "id": "baseline-71432ee9",
+  "timestamp": "2025-11-27T09:27:32.565010500Z",
+  "system_config": {
+    "cpu_model": "If Cpyevuqfys",
+    "cpu_cores": 13,
+    "memory_gb": 17,
+    "os": "Linux",
+    "rust_version": "1.74.8"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 5489,
+    "iterations": 10,
+    "concurrency_level": 1
+  },
+  "function_metrics": [
+    {
+      "function_name": "d",
+      "cpu_time_ms": 898.7290954489077,
+      "call_count": 2346,
+      "memory_bytes": 45143,
+      "percentage_of_total": 20.734591174706647
+    },
+    {
+      "function_name": "c_7u4mf6o_50__o",
+      "cpu_time_ms": 402.68101605985737,
+      "call_count": 3497,
+      "memory_bytes": 91558,
+      "percentage_of_total": 9.290259193896638
+    },
+    {
+      "function_name": "i_q",
+      "cpu_time_ms": 124.1323576573312,
+      "call_count": 9165,
+      "memory_bytes": 589636,
+      "percentage_of_total": 2.8638593104539694
+    },
+    {
+      "function_name": "_j_7_3m69_aty24g618p",
+      "cpu_time_ms": 813.6385591201785,
+      "call_count": 2091,
+      "memory_bytes": 436791,
+      "percentage_of_total": 18.771466254697838
+    },
+    {
+      "function_name": "dx0ft4a137u_l7sz__4",
+      "cpu_time_ms": 424.24802323311803,
+      "call_count": 5425,
+      "memory_bytes": 788912,
+      "percentage_of_total": 9.787831909483598
+    },
+    {
+      "function_name": "_p__0yjixi_x9__pp5j",
+      "cpu_time_ms": 234.81958992534553,
+      "call_count": 2088,
+      "memory_bytes": 29130,
+      "percentage_of_total": 5.417525950333603
+    },
+    {
+      "function_name": "__4",
+      "cpu_time_ms": 474.37713538586974,
+      "call_count": 2668,
+      "memory_bytes": 670919,
+      "percentage_of_total": 10.944361337207479
+    },
+    {
+      "function_name": "_wq",
+      "cpu_time_ms": 319.4679446639471,
+      "call_count": 8917,
+      "memory_bytes": 663912,
+      "percentage_of_total": 7.370449292867389
+    },
+    {
+      "function_name": "__5s1n_",
+      "cpu_time_ms": 85.71650759198982,
+      "call_count": 9884,
+      "memory_bytes": 639087,
+      "percentage_of_total": 1.9775667115303555
+    },
+    {
+      "function_name": "_d56lf131",
+      "cpu_time_ms": 556.6330588295139,
+      "call_count": 1605,
+      "memory_bytes": 643869,
+      "percentage_of_total": 12.842088864822488
+    }
+  ],
+  "total_execution_time": {
+    "secs": 18,
+    "nanos": 0
+  }
+}

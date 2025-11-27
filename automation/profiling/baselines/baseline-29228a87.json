@@ -1,0 +1,58 @@
+{
+  "id": "baseline-29228a87",
+  "timestamp": "2025-11-27T09:27:31.956857600Z",
+  "system_config": {
+    "cpu_model": "Ucvbnmzxcrtfqbqremuknsmg Jonfxfqtd",
+    "cpu_cores": 13,
+    "memory_gb": 49,
+    "os": "Windows",
+    "rust_version": "1.37.7"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 6145,
+    "iterations": 73,
+    "concurrency_level": 6
+  },
+  "function_metrics": [
+    {
+      "function_name": "s__1_3xrx7h0hi_1yv0",
+      "cpu_time_ms": 77.51611725685878,
+      "call_count": 5071,
+      "memory_bytes": 9486,
+      "percentage_of_total": 3.800610117333659
+    },
+    {
+      "function_name": "_v266j6l7f_jz323_lw5",
+      "cpu_time_ms": 159.66350309739616,
+      "call_count": 2596,
+      "memory_bytes": 470206,
+      "percentage_of_total": 7.828291027917879
+    },
+    {
+      "function_name": "ret_zq0920bwr___qxy27",
+      "cpu_time_ms": 845.7392422076931,
+      "call_count": 9871,
+      "memory_bytes": 945092,
+      "percentage_of_total": 41.46653927349864
+    },
+    {
+      "function_name": "vyli_",
+      "cpu_time_ms": 864.4786386569248,
+      "call_count": 9050,
+      "memory_bytes": 422286,
+      "percentage_of_total": 42.385330645642284
+    },
+    {
+      "function_name": "_6g_0_6in49a__x_5_t5f",
+      "cpu_time_ms": 92.17285363880124,
+      "call_count": 7796,
+      "memory_bytes": 218682,
+      "percentage_of_total": 4.519228935607533
+    }
+  ],
+  "total_execution_time": {
+    "secs": 36,
+    "nanos": 0
+  }
+}

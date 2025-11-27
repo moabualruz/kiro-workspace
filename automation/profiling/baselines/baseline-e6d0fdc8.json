@@ -1,0 +1,86 @@
+{
+  "id": "baseline-e6d0fdc8",
+  "timestamp": "2025-11-27T09:27:32.762750500Z",
+  "system_config": {
+    "cpu_model": "Sqfpvvjujebz Vredlbt",
+    "cpu_cores": 10,
+    "memory_gb": 14,
+    "os": "macOS",
+    "rust_version": "1.80.1"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7491,
+    "iterations": 40,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "h_39wv_y23zjnf_qg",
+      "cpu_time_ms": 849.4862553850378,
+      "call_count": 8837,
+      "memory_bytes": 755134,
+      "percentage_of_total": 17.100222796736922
+    },
+    {
+      "function_name": "_2x6_1d_y_22_11u",
+      "cpu_time_ms": 569.2425855250419,
+      "call_count": 4160,
+      "memory_bytes": 186882,
+      "percentage_of_total": 11.458896452016967
+    },
+    {
+      "function_name": "j_73op17_2tb_72_f9__5",
+      "cpu_time_ms": 335.0504851882094,
+      "call_count": 6005,
+      "memory_bytes": 392593,
+      "percentage_of_total": 6.744591697103165
+    },
+    {
+      "function_name": "yw3s_01p69_1uw07",
+      "cpu_time_ms": 418.58472327391576,
+      "call_count": 8442,
+      "memory_bytes": 620297,
+      "percentage_of_total": 8.426142250000321
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 471.62119475865217,
+      "call_count": 7781,
+      "memory_bytes": 98489,
+      "percentage_of_total": 9.493770446445597
+    },
+    {
+      "function_name": "__",
+      "cpu_time_ms": 440.3453843642841,
+      "call_count": 8383,
+      "memory_bytes": 461767,
+      "percentage_of_total": 8.86418600937924
+    },
+    {
+      "function_name": "f_",
+      "cpu_time_ms": 352.0513256117062,
+      "call_count": 1910,
+      "memory_bytes": 901113,
+      "percentage_of_total": 7.086819905188528
+    },
+    {
+      "function_name": "_ai9",
+      "cpu_time_ms": 600.3916196624735,
+      "call_count": 4375,
+      "memory_bytes": 706353,
+      "percentage_of_total": 12.085928873408898
+    },
+    {
+      "function_name": "q6m_6_",
+      "cpu_time_ms": 930.9175813841509,
+      "call_count": 3722,
+      "memory_bytes": 570820,
+      "percentage_of_total": 18.739441569720352
+    }
+  ],
+  "total_execution_time": {
+    "secs": 22,
+    "nanos": 0
+  }
+}

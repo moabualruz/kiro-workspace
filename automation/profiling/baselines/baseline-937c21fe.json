@@ -1,0 +1,93 @@
+{
+  "id": "baseline-937c21fe",
+  "timestamp": "2025-11-27T09:27:31.352886900Z",
+  "system_config": {
+    "cpu_model": "Ozfruuqcunkfgonpnecjs Vwdpywikidhymvqyvmphuoc",
+    "cpu_cores": 13,
+    "memory_gb": 21,
+    "os": "Windows",
+    "rust_version": "1.05.9"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4577,
+    "iterations": 62,
+    "concurrency_level": 11
+  },
+  "function_metrics": [
+    {
+      "function_name": "__3_u__cy20tnn_5",
+      "cpu_time_ms": 474.65004481361774,
+      "call_count": 633,
+      "memory_bytes": 29804,
+      "percentage_of_total": 8.921405785345748
+    },
+    {
+      "function_name": "_5_qfs1_goo_s98xlx_",
+      "cpu_time_ms": 575.6436476722107,
+      "call_count": 965,
+      "memory_bytes": 108458,
+      "percentage_of_total": 10.819656765558678
+    },
+    {
+      "function_name": "__2a_5d_g_4eof_0s",
+      "cpu_time_ms": 387.1888574628191,
+      "call_count": 7712,
+      "memory_bytes": 358777,
+      "percentage_of_total": 7.277506766794054
+    },
+    {
+      "function_name": "s_9z_b_i3g_o",
+      "cpu_time_ms": 52.75251284692952,
+      "call_count": 4719,
+      "memory_bytes": 57372,
+      "percentage_of_total": 0.9915232884659796
+    },
+    {
+      "function_name": "__1_",
+      "cpu_time_ms": 766.3055138304032,
+      "call_count": 7806,
+      "memory_bytes": 497409,
+      "percentage_of_total": 14.403290422343524
+    },
+    {
+      "function_name": "_k4hm_g1_0l",
+      "cpu_time_ms": 719.8060678488657,
+      "call_count": 8081,
+      "memory_bytes": 834754,
+      "percentage_of_total": 13.529298244468649
+    },
+    {
+      "function_name": "w_2g_99",
+      "cpu_time_ms": 246.5190546624981,
+      "call_count": 3455,
+      "memory_bytes": 495034,
+      "percentage_of_total": 4.63351166716434
+    },
+    {
+      "function_name": "wa2cdg1r3_r__2ca_893",
+      "cpu_time_ms": 863.4229592197997,
+      "call_count": 1859,
+      "memory_bytes": 671949,
+      "percentage_of_total": 16.228686097793595
+    },
+    {
+      "function_name": "bt_hjp380g_5_1__6_g3",
+      "cpu_time_ms": 954.1325096474733,
+      "call_count": 7740,
+      "memory_bytes": 556891,
+      "percentage_of_total": 17.93364055174152
+    },
+    {
+      "function_name": "_3_9__",
+      "cpu_time_ms": 279.92919194958864,
+      "call_count": 6850,
+      "memory_bytes": 549668,
+      "percentage_of_total": 5.2614804103239186
+    }
+  ],
+  "total_execution_time": {
+    "secs": 16,
+    "nanos": 0
+  }
+}
