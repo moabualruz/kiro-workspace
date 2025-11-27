@@ -3,18 +3,21 @@ use crate::cli::compliance_commands::ComplianceCommands;
 ///
 /// Routes parsed commands to appropriate handlers.
 /// Implements hierarchical command routing with support for nested subcommands.
-use crate::cli::dependency_updates_commands::{
+/// Integrates with the command bus for centralized command dispatch.
+use super::command_bus_integration::CliCommandBusIntegration;
+use super::dependency_updates_commands::{
     DependencyUpdatesCommandHandler, DependencyUpdatesCommands,
 };
-use crate::cli::parser::{
+use super::parser::{
     BoilerplateCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
     LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
 };
-use crate::cli::validation_commands::ValidationCommands;
+use super::validation_commands::ValidationCommands;
 use crate::commands::document::DocumentCommandHandler;
 use crate::commands::entity::EntityCommandHandler;
 use crate::commands::project::ProjectCommandHandler;
 use crate::infrastructure::di::ServiceContainer;
+use crate::application::CommandBus;
 use anyhow::Result;
 use std::sync::Arc;
 
@@ -22,15 +25,60 @@ use std::sync::Arc;
 ///
 /// Routes parsed commands to appropriate handlers.
 /// Supports hierarchical command structure with nested subcommands.
+/// Integrates with the command bus for centralized command dispatch.
 pub struct CommandRouter {
     /// Dependency injection container for service management
     container: Arc<ServiceContainer>,
+    /// Command bus for centralized command dispatch
+    command_bus: CommandBus,
+    /// CLI command bus integration for error handling and output formatting
+    cli_integration: CliCommandBusIntegration,
 }
 
 impl CommandRouter {
     /// Create a new command router with dependency injection container
     pub fn new(container: Arc<ServiceContainer>) -> Self {
-        Self { container }
+        let command_bus = CommandBus::new();
+        let cli_integration = CliCommandBusIntegration::new(command_bus.clone());
+        
+        Self {
+            container,
+            command_bus,
+            cli_integration,
+        }
+    }
+
+    /// Create a new command router with a pre-configured command bus
+    ///
+    /// # Arguments
+    ///
+    /// * `container` - The dependency injection container
+    /// * `command_bus` - The command bus to use for dispatch
+    ///
+    /// # Examples
+    ///
+    /// ```ignore
+    /// let bus = CommandBus::new();
+    /// let router = CommandRouter::with_command_bus(container, bus);
+    /// ```
+    pub fn with_command_bus(container: Arc<ServiceContainer>, command_bus: CommandBus) -> Self {
+        let cli_integration = CliCommandBusIntegration::new(command_bus.clone());
+        
+        Self {
+            container,
+            command_bus,
+            cli_integration,
+        }
+    }
+
+    /// Gets a reference to the command bus
+    pub fn command_bus(&self) -> &CommandBus {
+        &self.command_bus
+    }
+
+    /// Gets a reference to the CLI integration
+    pub fn cli_integration(&self) -> &CliCommandBusIntegration {
+        &self.cli_integration
     }
 
     /// Route a command to its handler

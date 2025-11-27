@@ -3,15 +3,18 @@
     clippy::wrong_self_convention,
     clippy::too_many_arguments,
     clippy::vec_init_then_push,
-    dead_code
+    dead_code,
+    unused_imports
 )]
 
+mod application;
 mod cli;
 mod commands;
 mod core;
 mod deprecated;
 mod domain;
 mod infrastructure;
+mod interface;
 mod utils;
 
 use anyhow::Result;

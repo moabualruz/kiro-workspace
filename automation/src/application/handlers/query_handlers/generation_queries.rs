@@ -1,8 +1,12 @@
 //! Code generation query handler implementations.
 
+use async_trait::async_trait;
 use crate::application::queries::{
     ListTemplatesQuery, GetTemplateQuery, ListBoilerplatesQuery, ValidateGenerationContextQuery,
 };
+use crate::application::handlers::QueryHandler;
+use crate::application::errors::QueryError;
+use crate::application::validation::QueryValidator;
 
 /// Handler for ListTemplatesQuery.
 pub struct ListTemplatesQueryHandler;
@@ -12,20 +16,25 @@ impl ListTemplatesQueryHandler {
     pub fn new() -> Self {
         Self
     }
-
-    /// Handles the ListTemplatesQuery.
-    pub fn handle(&self, query: ListTemplatesQuery) -> Result<Vec<String>, Box<dyn std::error::Error + Send + Sync>> {
-        // In real implementation, would query template registry with filter and language
-        let _filter = query.filter;
-        let _language = query.language;
-
-        Ok(vec![])
-    }
 }
 
 impl Default for ListTemplatesQueryHandler {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[async_trait]
+impl QueryHandler<ListTemplatesQuery> for ListTemplatesQueryHandler {
+    async fn handle(&self, query: ListTemplatesQuery) -> Result<Vec<String>, QueryError> {
+        // Validate query
+        query.validate()?;
+
+        // In real implementation, would query template registry with filter and language
+        let _filter = query.filter;
+        let _language = query.language;
+
+        Ok(vec![])
     }
 }
 
@@ -37,22 +46,22 @@ impl GetTemplateQueryHandler {
     pub fn new() -> Self {
         Self
     }
-
-    /// Handles the GetTemplateQuery.
-    pub fn handle(&self, query: GetTemplateQuery) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
-        // Validate query
-        if query.template_name.is_empty() {
-            return Err("Template name cannot be empty".into());
-        }
-
-        // In real implementation, would query template registry by name
-        Ok(query.template_name)
-    }
 }
 
 impl Default for GetTemplateQueryHandler {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[async_trait]
+impl QueryHandler<GetTemplateQuery> for GetTemplateQueryHandler {
+    async fn handle(&self, query: GetTemplateQuery) -> Result<String, QueryError> {
+        // Validate query
+        query.validate()?;
+
+        // In real implementation, would query template registry by name
+        Ok(query.template_name)
     }
 }
 
@@ -64,20 +73,25 @@ impl ListBoilerplatesQueryHandler {
     pub fn new() -> Self {
         Self
     }
-
-    /// Handles the ListBoilerplatesQuery.
-    pub fn handle(&self, query: ListBoilerplatesQuery) -> Result<Vec<String>, Box<dyn std::error::Error + Send + Sync>> {
-        // In real implementation, would query boilerplate registry with filter and language
-        let _filter = query.filter;
-        let _language = query.language;
-
-        Ok(vec![])
-    }
 }
 
 impl Default for ListBoilerplatesQueryHandler {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[async_trait]
+impl QueryHandler<ListBoilerplatesQuery> for ListBoilerplatesQueryHandler {
+    async fn handle(&self, query: ListBoilerplatesQuery) -> Result<Vec<String>, QueryError> {
+        // Validate query
+        query.validate()?;
+
+        // In real implementation, would query boilerplate registry with filter and language
+        let _filter = query.filter;
+        let _language = query.language;
+
+        Ok(vec![])
     }
 }
 
@@ -89,23 +103,23 @@ impl ValidateGenerationContextQueryHandler {
     pub fn new() -> Self {
         Self
     }
-
-    /// Handles the ValidateGenerationContextQuery.
-    pub fn handle(&self, query: ValidateGenerationContextQuery) -> Result<bool, Box<dyn std::error::Error + Send + Sync>> {
-        // Validate query
-        if query.template_name.is_empty() {
-            return Err("Template name cannot be empty".into());
-        }
-
-        // In real implementation, would validate context against template schema
-        let _context_path = query.context_path;
-
-        Ok(true)
-    }
 }
 
 impl Default for ValidateGenerationContextQueryHandler {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[async_trait]
+impl QueryHandler<ValidateGenerationContextQuery> for ValidateGenerationContextQueryHandler {
+    async fn handle(&self, query: ValidateGenerationContextQuery) -> Result<(), QueryError> {
+        // Validate query
+        query.validate()?;
+
+        // In real implementation, would validate context against template schema
+        let _context_path = query.context_path;
+
+        Ok(())
     }
 }

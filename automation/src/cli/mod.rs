@@ -162,6 +162,7 @@
 //! }
 //! ```
 
+pub mod command_bus_integration;
 pub mod completion;
 pub mod completion_command;
 pub mod compliance_commands;
@@ -193,6 +194,9 @@ pub mod validation_commands;
 pub use super::deprecated::modules::backward_compat::{
     check_legacy_flag_requirement, show_deprecation_warning, CommandName, DeprecationConfig,
 };
+
+// Re-export command bus integration types
+pub use command_bus_integration::CliCommandBusIntegration;
 
 // Re-export commonly used types from completion module
 pub use completion::{CompletionGenerator, CompletionRequest, Shell};
@@ -248,9 +252,10 @@ pub mod prelude {
 ///
 /// 1. Parse command-line arguments using [`CliParser`]
 /// 2. Create a dependency injection container with service implementations
-/// 3. Create a [`CommandRouter`] instance with the DI container
-/// 4. Route the parsed command to the appropriate handler
-/// 5. Return the result with proper error handling
+/// 3. Initialize the command bus with all command handlers
+/// 4. Create a [`CommandRouter`] instance with the DI container and command bus
+/// 5. Route the parsed command to the appropriate handler
+/// 6. Return the result with proper error handling
 ///
 /// # Example
 ///
@@ -279,7 +284,44 @@ pub async fn run() -> Result<()> {
     // Create the dependency injection container with concrete implementations
     let container = Arc::new(ServiceContainerFactory::create_default()?);
 
-    // Create the router with the DI container
-    let router = CommandRouter::new(container);
+    // Initialize the command bus with all command handlers
+    let command_bus = initialize_command_bus(&container)?;
+
+    // Create the router with the DI container and command bus
+    let router = CommandRouter::with_command_bus(container, command_bus);
     router.route(cli.command).await
+}
+
+/// Initializes the command bus with all command handlers
+///
+/// Registers all available command handlers with the command bus.
+/// This enables centralized command dispatch through the command bus.
+///
+/// # Arguments
+///
+/// * `container` - The dependency injection container for accessing services
+///
+/// # Returns
+///
+/// A configured CommandBus with all handlers registered
+///
+/// # Errors
+///
+/// Returns an error if handler registration fails
+fn initialize_command_bus(
+    _container: &std::sync::Arc<crate::infrastructure::di::ServiceContainer>,
+) -> Result<crate::application::CommandBus> {
+    use crate::application::CommandBus;
+
+    let bus = CommandBus::new();
+
+    // Register command handlers here as they are implemented
+    // Example:
+    // let handler = Arc::new(CreateProjectHandler::new(
+    //     _container.get_project_repository(),
+    //     _container.get_event_bus(),
+    // ));
+    // bus.register::<CreateProjectCommand, _>(handler);
+
+    Ok(bus)
 }

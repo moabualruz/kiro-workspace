@@ -22,6 +22,40 @@
 //! The interface layer SHALL NOT depend on:
 //! - Infrastructure layer (access only through application layer)
 //! - Other interface components (except through public APIs)
+//!
+//! # Examples
+//!
+//! Parsing and executing CLI commands:
+//!
+//! ```ignore
+//! use crate::interface::cli::CliCommand;
+//! use crate::interface::ApplicationContext;
+//!
+//! let context = ApplicationContext::new()?;
+//! let command = CliCommand::parse_args(&["create-project", "my-project"])?;
+//! let result = command.execute(&context)?;
+//! ```
+//!
+//! Handling errors:
+//!
+//! ```ignore
+//! use crate::interface::error_handler::ErrorHandler;
+//! use crate::interface::error_handler::DefaultErrorHandler;
+//!
+//! let handler = DefaultErrorHandler::new();
+//! let user_message = handler.handle_error("Database connection failed");
+//! println!("{}", user_message);
+//! ```
+//!
+//! Listening to domain events:
+//!
+//! ```ignore
+//! use crate::interface::event_listeners::EventListener;
+//! use crate::interface::event_listeners::LoggingEventListener;
+//!
+//! let listener = LoggingEventListener::new();
+//! listener.on_event("ProjectCreated", r#"{"project_id": "p-123"}"#)?;
+//! ```
 
 pub mod cli;
 pub mod error_handler;

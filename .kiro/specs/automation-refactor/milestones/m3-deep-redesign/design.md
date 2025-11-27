@@ -665,45 +665,81 @@ A property is a characteristic or behavior that should hold true across all vali
 
 ### Property 1: Layer Definition and Classification
 
-*For any* module in the codebase, it SHALL be classified into exactly one of the four layers (presentation, application, domain, infrastructure), and that classification SHALL be verifiable through the module's location in the directory structure and its dependencies.
+*For any* module in the codebase, it SHALL be classified into exactly one of the four layers (interface, application, infrastructure, domain), and that classification SHALL be verifiable through the module's location in the directory structure.
 
-**Validates: Requirements F9-1**
+**Validates: Requirements M3-1.1**
 
 ### Property 2: Dependency Flow Unidirectionality
 
 *For any* module in the codebase, if it imports from another module, that import SHALL only be from a layer below it (Interface → Application → Infrastructure → Domain). No upward dependencies are permitted, and this SHALL be enforced at compile time.
 
-**Validates: Requirements F9-2**
+**Validates: Requirements M3-1.2, M3-2.1**
 
 ### Property 3: Separation of Concerns
 
-*For any* module, all exported types and functions SHALL be related to a single, well-defined responsibility that can be described in one sentence. No module SHALL contain logic from multiple layers.
+*For any* module, all exported types and functions SHALL be related to a single, well-defined responsibility. No module SHALL contain logic from multiple layers or multiple domains.
 
-**Validates: Requirements F9-3**
+**Validates: Requirements M3-1.3**
 
-### Property 4: Module Interface Completeness
+### Property 4: Module Interface Documentation
 
-*For any* public module interface, all exported types and functions SHALL have documentation including parameter types, return types, and usage examples. The interface SHALL be stable and changes SHALL be documented with version numbers and migration guides.
+*For any* public module interface, all exported types and functions SHALL have documentation including purpose, parameter types, return types, and usage examples.
 
-**Validates: Requirements F9-4**
+**Validates: Requirements M3-1.4**
 
-### Property 5: Repository Trait Implementation
+### Property 5: Trait-Based Abstractions
 
-*For any* repository interface defined in the domain layer, there SHALL exist at least one concrete implementation in the infrastructure layer that implements all methods of the trait without modification to the domain interface.
+*For any* external dependency (repository, service, adapter), there SHALL exist a trait definition in the domain or application layer that defines the contract, and all implementations SHALL implement this trait without modification to the trait definition.
 
-**Validates: Requirements F9-2**
+**Validates: Requirements M3-2.2, M3-2.5**
 
 ### Property 6: Dependency Injection Completeness
 
-*For any* handler or service in the application layer, all external dependencies (repositories, services, adapters) SHALL be injected through constructor parameters or trait objects, never accessed through global state or direct instantiation.
+*For any* handler or service in the application layer, all external dependencies SHALL be injected through constructor parameters or trait objects, never accessed through global state or direct instantiation.
 
-**Validates: Requirements F9-2**
+**Validates: Requirements M3-2.3**
 
-### Property 7: No Behavior Changes
+### Property 7: Test Isolation
 
-*For any* public API or CLI command, the observable behavior before and after architectural refactoring SHALL remain identical. All tests passing without modification verifies this property.
+*For any* test, all trait dependencies SHALL be replaced with mock implementations, and no production code SHALL be modified to support testing.
 
-**Validates: Requirements F9-1, F9-2, F9-3, F9-4**
+**Validates: Requirements M3-2.4**
+
+### Property 8: Command Bus Routing
+
+*For any* CLI command, the command dispatch SHALL route through the central command bus, and the command bus SHALL map the command type to exactly one handler that implements the command handler trait.
+
+**Validates: Requirements M3-3.2, M3-3.3**
+
+### Property 9: Command Validation and Error Handling
+
+*For any* command processed through the command bus, validation SHALL occur before handler dispatch, and all errors SHALL be caught and formatted consistently.
+
+**Validates: Requirements M3-3.4**
+
+### Property 10: Event Bus Publishing
+
+*For any* domain operation that produces a significant state change, a domain event SHALL be published through the central event bus, and the event bus SHALL deliver the event to all registered subscribers.
+
+**Validates: Requirements M3-4.1, M3-4.2**
+
+### Property 11: Event Handler Registration
+
+*For any* event handler, it SHALL implement the event handler trait and be registered with the event bus without requiring modifications to the event publisher.
+
+**Validates: Requirements M3-4.3**
+
+### Property 12: Event Handler Resilience
+
+*For any* event type, the event bus SHALL support multiple subscribers, and failures in one subscriber SHALL not prevent other subscribers from receiving the event.
+
+**Validates: Requirements M3-4.4**
+
+### Property 13: Behavioral Equivalence
+
+*For any* public API or CLI command, the observable behavior before and after architectural refactoring SHALL remain identical. All existing tests passing without modification verifies this property.
+
+**Validates: Requirements M3-1.1, M3-1.2, M3-1.3, M3-1.4**
 
 ## Exit Criteria
 

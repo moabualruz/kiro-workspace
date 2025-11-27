@@ -1,6 +1,12 @@
-//! Property-based tests for dependency inversion features
+//! Property-based tests for architectural correctness
 //!
-//! This module contains property-based tests that verify correctness properties
-//! of the dependency inversion implementation.
+//! This module contains property-based tests that verify the 13 correctness properties
+//! of the layered architecture design.
 
 pub mod injection_properties;
+pub mod command_bus_routing;
+pub mod command_validation;
+pub mod event_bus_publishing;
+pub mod event_handler_registration;
+pub mod event_handler_resilience;
+pub mod behavioral_equivalence;

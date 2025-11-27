@@ -22,6 +22,45 @@
 //! - Pure business logic with no framework coupling
 //! - Comprehensive validation of domain invariants
 //! - Clear, expressive types that make invalid states unrepresentable
+//!
+//! # Examples
+//!
+//! Creating a workspace entity:
+//!
+//! ```ignore
+//! use crate::domain::entities::Workspace;
+//!
+//! // Create a new workspace
+//! let workspace = Workspace::new(
+//!     "ws-001".to_string(),
+//!     "My Workspace".to_string(),
+//! )?;
+//!
+//! // Access workspace properties
+//! assert_eq!(workspace.name(), "My Workspace");
+//! ```
+//!
+//! Working with value objects:
+//!
+//! ```ignore
+//! use crate::domain::value_objects::Identity;
+//!
+//! // Create an identity value object
+//! let id = Identity::new("entity-123".to_string())?;
+//!
+//! // Value objects are compared by value
+//! let id2 = Identity::new("entity-123".to_string())?;
+//! assert_eq!(id, id2);
+//! ```
+//!
+//! Publishing domain events:
+//!
+//! ```ignore
+//! use crate::domain::events::DomainEvent;
+//!
+//! // Domain events represent significant business occurrences
+//! // They are published by aggregates and handled by the application layer
+//! ```
 
 pub mod entities;
 pub mod value_objects;

@@ -15,6 +15,7 @@ mod tests {
     use crate::application::handlers::command_handlers::{
         CreateProjectHandler, ListProjectsHandler, GetProjectHandler, ArchiveProjectHandler,
         CreateEntityHandler, ListEntitiesHandler, GetEntityHandler, DeleteEntityHandler,
+        CommandHandler,
     };
     use crate::application::event_bus::EventBus;
     use std::sync::Arc;
@@ -25,8 +26,8 @@ mod tests {
     // (repositories, services, adapters) SHALL be injected through constructor
     // parameters or trait objects, never accessed through global state or direct instantiation.
 
-    #[test]
-    fn test_create_project_handler_requires_event_bus_injection() {
+    #[tokio::test]
+    async fn test_create_project_handler_requires_event_bus_injection() {
         // Verify that CreateProjectHandler requires EventBus injection
         let event_bus = Arc::new(EventBus::new());
         let handler = CreateProjectHandler::new(event_bus.clone());
@@ -40,12 +41,12 @@ mod tests {
             vec![],
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_ok());
     }
 
-    #[test]
-    fn test_create_project_handler_validates_empty_name() {
+    #[tokio::test]
+    async fn test_create_project_handler_validates_empty_name() {
         // Property: Handlers validate command parameters before processing
         let event_bus = Arc::new(EventBus::new());
         let handler = CreateProjectHandler::new(event_bus);
@@ -58,32 +59,32 @@ mod tests {
             vec![],
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_list_projects_handler_requires_no_special_injection() {
+    #[tokio::test]
+    async fn test_list_projects_handler_requires_no_special_injection() {
         // Verify that ListProjectsHandler can be created without special dependencies
         let handler = ListProjectsHandler::new();
 
         let command = ListProjectsCommand::new(None, Some(10));
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_ok());
     }
 
-    #[test]
-    fn test_get_project_handler_validates_empty_id() {
+    #[tokio::test]
+    async fn test_get_project_handler_validates_empty_id() {
         // Property: Handlers validate command parameters before processing
         let handler = GetProjectHandler::new();
 
         let command = GetProjectCommand::new("".to_string());
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_archive_project_handler_requires_event_bus_injection() {
+    #[tokio::test]
+    async fn test_archive_project_handler_requires_event_bus_injection() {
         // Verify that ArchiveProjectHandler requires EventBus injection
         let event_bus = Arc::new(EventBus::new());
         let handler = ArchiveProjectHandler::new(event_bus);
@@ -93,12 +94,12 @@ mod tests {
             Some("Archiving for cleanup".to_string()),
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_ok());
     }
 
-    #[test]
-    fn test_create_entity_handler_requires_event_bus_injection() {
+    #[tokio::test]
+    async fn test_create_entity_handler_requires_event_bus_injection() {
         // Verify that CreateEntityHandler requires EventBus injection
         let event_bus = Arc::new(EventBus::new());
         let handler = CreateEntityHandler::new(event_bus);
@@ -113,12 +114,12 @@ mod tests {
             vec![],
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_ok());
     }
 
-    #[test]
-    fn test_create_entity_handler_validates_empty_project_id() {
+    #[tokio::test]
+    async fn test_create_entity_handler_validates_empty_project_id() {
         // Property: Handlers validate command parameters before processing
         let event_bus = Arc::new(EventBus::new());
         let handler = CreateEntityHandler::new(event_bus);
@@ -130,12 +131,12 @@ mod tests {
             vec![],
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_create_entity_handler_validates_empty_entity_name() {
+    #[tokio::test]
+    async fn test_create_entity_handler_validates_empty_entity_name() {
         // Property: Handlers validate command parameters before processing
         let event_bus = Arc::new(EventBus::new());
         let handler = CreateEntityHandler::new(event_bus);
@@ -147,12 +148,12 @@ mod tests {
             vec![],
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_list_entities_handler_validates_empty_project_id() {
+    #[tokio::test]
+    async fn test_list_entities_handler_validates_empty_project_id() {
         // Property: Handlers validate command parameters before processing
         let handler = ListEntitiesHandler::new();
 
@@ -161,28 +162,28 @@ mod tests {
             None,
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_get_entity_handler_validates_empty_ids() {
+    #[tokio::test]
+    async fn test_get_entity_handler_validates_empty_ids() {
         // Property: Handlers validate command parameters before processing
         let handler = GetEntityHandler::new();
 
         // Test empty project ID
         let command = GetEntityCommand::new("".to_string(), "entity-123".to_string());
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
 
         // Test empty entity ID
         let command = GetEntityCommand::new("project-123".to_string(), "".to_string());
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_delete_entity_handler_requires_event_bus_injection() {
+    #[tokio::test]
+    async fn test_delete_entity_handler_requires_event_bus_injection() {
         // Verify that DeleteEntityHandler requires EventBus injection
         let event_bus = Arc::new(EventBus::new());
         let handler = DeleteEntityHandler::new(event_bus);
@@ -192,29 +193,29 @@ mod tests {
             "entity-456".to_string(),
         );
 
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_ok());
     }
 
-    #[test]
-    fn test_delete_entity_handler_validates_empty_ids() {
+    #[tokio::test]
+    async fn test_delete_entity_handler_validates_empty_ids() {
         // Property: Handlers validate command parameters before processing
         let event_bus = Arc::new(EventBus::new());
         let handler = DeleteEntityHandler::new(event_bus);
 
         // Test empty project ID
         let command = DeleteEntityCommand::new("".to_string(), "entity-456".to_string());
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
 
         // Test empty entity ID
         let command = DeleteEntityCommand::new("project-123".to_string(), "".to_string());
-        let result = handler.handle(command);
+        let result = handler.handle(command).await;
         assert!(result.is_err());
     }
 
-    #[test]
-    fn test_handlers_are_thread_safe() {
+    #[tokio::test]
+    async fn test_handlers_are_thread_safe() {
         // Property: All handlers are Send + Sync for thread safety
         let event_bus = Arc::new(EventBus::new());
         let handler = Arc::new(CreateProjectHandler::new(event_bus));
@@ -229,12 +230,12 @@ mod tests {
             vec![],
         );
 
-        let result = handler_clone.handle(command);
+        let result = handler_clone.handle(command).await;
         assert!(result.is_ok());
     }
 
-    #[test]
-    fn test_command_execution_with_various_inputs() {
+    #[tokio::test]
+    async fn test_command_execution_with_various_inputs() {
         // Property: Handlers correctly process commands with various valid inputs
         let event_bus = Arc::new(EventBus::new());
         let handler = CreateProjectHandler::new(event_bus);
@@ -247,7 +248,7 @@ mod tests {
             "b".to_string(),
             vec![],
         );
-        assert!(handler.handle(command).is_ok());
+        assert!(handler.handle(command).await.is_ok());
 
         // Test with complex valid input
         let command = CreateProjectCommand::new(
@@ -257,6 +258,6 @@ mod tests {
             "microservice".to_string(),
             vec!["HIPAA".to_string(), "SOC2".to_string()],
         );
-        assert!(handler.handle(command).is_ok());
+        assert!(handler.handle(command).await.is_ok());
     }
 }

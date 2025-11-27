@@ -1,6 +1,8 @@
 //! Code generation command types.
 
 use super::Command;
+use crate::application::errors::CommandError;
+use crate::application::validation::CommandValidator;
 use std::collections::HashMap;
 use std::path::PathBuf;
 
@@ -31,6 +33,9 @@ impl GenerateCodeCommand {
 }
 
 impl Command for GenerateCodeCommand {
+    type Output = String;
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "GenerateCode"
     }
@@ -63,6 +68,9 @@ impl ScaffoldProjectCommand {
 }
 
 impl Command for ScaffoldProjectCommand {
+    type Output = String;
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "ScaffoldProject"
     }
@@ -83,7 +91,93 @@ impl ValidateGeneratedCodeCommand {
 }
 
 impl Command for ValidateGeneratedCodeCommand {
+    type Output = ();
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "ValidateGeneratedCode"
+    }
+}
+
+// Validation implementations
+
+impl CommandValidator for GenerateCodeCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project ID cannot be empty".to_string(),
+            });
+        }
+
+        if self.template_name.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Template name cannot be empty".to_string(),
+            });
+        }
+
+        if self.output_path.as_os_str().is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Output path cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
+    }
+}
+
+impl CommandValidator for ScaffoldProjectCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_name.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project name cannot be empty".to_string(),
+            });
+        }
+
+        if self.project_name.len() > 255 {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project name must be at most 255 characters".to_string(),
+            });
+        }
+
+        if self.boilerplate_name.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Boilerplate name cannot be empty".to_string(),
+            });
+        }
+
+        if self.destination.as_os_str().is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Destination path cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
+    }
+}
+
+impl CommandValidator for ValidateGeneratedCodeCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project ID cannot be empty".to_string(),
+            });
+        }
+
+        if self.code_path.as_os_str().is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Code path cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
     }
 }

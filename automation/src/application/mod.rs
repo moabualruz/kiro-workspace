@@ -15,15 +15,48 @@
 //! - **Services**: Application services that coordinate operations
 //! - **Buses**: Command bus and event bus for dispatching and publishing
 //!
-//! # Examples
+//! # Command Bus Pattern
+//!
+//! The command bus provides centralized command dispatch:
 //!
 //! ```ignore
-//! use crate::application::commands::CreateUserCommand;
-//! use crate::application::handlers::CreateUserHandler;
+//! use crate::application::CommandBus;
+//! use crate::application::commands::CreateProjectCommand;
+//! use std::sync::Arc;
 //!
-//! let handler = CreateUserHandler::new(user_repository, event_bus);
-//! let command = CreateUserCommand::new(user_id, email);
-//! let user = handler.handle(command)?;
+//! let command_bus = Arc::new(CommandBus::new());
+//! let command = CreateProjectCommand::new("my-project".to_string(), ...);
+//! let result = command_bus.dispatch(command)?;
+//! ```
+//!
+//! # Event Bus Pattern
+//!
+//! The event bus enables event-driven communication:
+//!
+//! ```ignore
+//! use crate::application::EventBus;
+//! use crate::domain::events::DomainEvent;
+//! use std::sync::Arc;
+//!
+//! let event_bus = Arc::new(EventBus::new());
+//! // Subscribe to events
+//! event_bus.subscribe::<MyEvent, MyEventHandler>(handler);
+//! // Publish events
+//! event_bus.publish(&event)?;
+//! ```
+//!
+//! # Query Bus Pattern
+//!
+//! The query bus handles read operations:
+//!
+//! ```ignore
+//! use crate::application::QueryBus;
+//! use crate::application::queries::GetProjectQuery;
+//! use std::sync::Arc;
+//!
+//! let query_bus = Arc::new(QueryBus::new());
+//! let query = GetProjectQuery::new("project-123".to_string());
+//! let result = query_bus.dispatch(query)?;
 //! ```
 
 pub mod commands;
@@ -32,11 +65,23 @@ pub mod handlers;
 pub mod dtos;
 pub mod services;
 pub mod command_bus;
+pub mod query_bus;
 pub mod event_bus;
+pub mod pub_sub;
+pub mod event_chain;
+pub mod errors;
+pub mod validation;
 
 pub use command_bus::CommandBus;
+pub use query_bus::QueryBus;
 pub use event_bus::EventBus;
+pub use pub_sub::{Publisher, Subscriber, SimplePublisher, SimpleSubscriber};
+pub use event_chain::{EventChain, EventChainContext};
+pub use errors::{CommandError, QueryError};
 
 pub mod prelude {
-    pub use super::{CommandBus, EventBus};
+    pub use super::{CommandBus, QueryBus, EventBus, CommandError, QueryError, Publisher, Subscriber};
 }
+
+#[cfg(test)]
+mod command_bus_tests;

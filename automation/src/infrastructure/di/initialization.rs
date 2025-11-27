@@ -5,6 +5,7 @@
 
 use super::{DIContainerResult, ServiceContainer};
 use crate::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
+use crate::application::EventBus;
 use std::sync::Arc;
 
 // Re-export DIContainerError for use in this module
@@ -20,6 +21,7 @@ impl ServiceContainerFactory {
     /// - Default code generator implementation
     /// - Default standards validator implementation
     /// - Local file system storage provider
+    /// - Event bus for event-driven architecture
     ///
     /// # Returns
     ///
@@ -33,12 +35,14 @@ impl ServiceContainerFactory {
         let code_generator = Self::create_code_generator()?;
         let standards_validator = Self::create_standards_validator()?;
         let storage_provider = Self::create_storage_provider()?;
+        let event_bus = Self::create_event_bus()?;
 
         // Build and return container
         ServiceContainer::builder()
             .with_code_generator(code_generator)
             .with_standards_validator(standards_validator)
             .with_storage_provider(storage_provider)
+            .with_event_bus(event_bus)
             .build()
     }
 
@@ -122,6 +126,22 @@ impl ServiceContainerFactory {
         Ok(Arc::new(adapter))
     }
 
+    /// Create an event bus implementation
+    ///
+    /// # Returns
+    ///
+    /// Returns an Arc-wrapped event bus implementation.
+    ///
+    /// # Errors
+    ///
+    /// Returns `DIContainerError` if initialization fails.
+    fn create_event_bus() -> DIContainerResult<Arc<EventBus>> {
+        // Create a new event bus instance
+        let event_bus = EventBus::new();
+
+        Ok(Arc::new(event_bus))
+    }
+
     /// Create a service container with custom implementations
     ///
     /// # Arguments
@@ -138,10 +158,13 @@ impl ServiceContainerFactory {
         standards_validator: Arc<dyn StandardsValidator>,
         storage_provider: Arc<dyn StorageProvider>,
     ) -> DIContainerResult<ServiceContainer> {
+        let event_bus = Self::create_event_bus()?;
+        
         ServiceContainer::builder()
             .with_code_generator(code_generator)
             .with_standards_validator(standards_validator)
             .with_storage_provider(storage_provider)
+            .with_event_bus(event_bus)
             .build()
     }
 }
@@ -161,6 +184,7 @@ mod tests {
         let _code_gen = container.get_code_generator();
         let _validator = container.get_standards_validator();
         let _storage = container.get_storage_provider();
+        let _event_bus = container.get_event_bus();
     }
 
     #[test]
@@ -178,6 +202,8 @@ mod tests {
         // Both containers should have all services
         let _gen1 = container1.get_code_generator();
         let _gen2 = container2.get_code_generator();
+        let _bus1 = container1.get_event_bus();
+        let _bus2 = container2.get_event_bus();
     }
 
     #[test]
@@ -211,5 +237,18 @@ mod tests {
         let _gen = container.get_code_generator();
         let _val = container.get_standards_validator();
         let _stor = container.get_storage_provider();
+        let _bus = container.get_event_bus();
+    }
+
+    #[test]
+    fn test_factory_event_bus_is_initialized() {
+        let result = ServiceContainerFactory::create_default();
+        assert!(result.is_ok());
+
+        let container = result.unwrap();
+        let event_bus = container.get_event_bus();
+        
+        // Event bus should be initialized with no subscribers
+        assert_eq!(event_bus.total_subscriber_count(), 0);
     }
 }

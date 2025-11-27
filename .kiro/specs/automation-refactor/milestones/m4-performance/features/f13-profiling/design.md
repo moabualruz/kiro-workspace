@@ -8,12 +8,13 @@ Feature F13 establishes a comprehensive performance profiling system for the aut
 
 ### Profiling Infrastructure
 
-The profiling system consists of four integrated layers:
+The profiling system consists of five integrated layers:
 
-1. **Profiling Setup Layer**: Installs and configures profiling tools (flamegraph, perf)
+1. **Profiling Setup Layer**: Installs, configures, and validates profiling tools (flamegraph, perf)
 2. **Data Collection Layer**: Captures execution metrics during workflow execution
 3. **Analysis Layer**: Processes profiling data to identify bottlenecks and patterns
 4. **Reporting Layer**: Generates visualizations, reports, and baseline documentation
+5. **Documentation Layer**: Provides setup instructions, usage examples, troubleshooting guides, and optimization recommendations
 
 ### Profiling Workflow
 
@@ -32,20 +33,28 @@ Bottleneck Identification (>5% threshold)
     ↓
 Flamegraph Visualization + Tabular Summary
     ↓
+[Optimization Recommendations]
+    ↓
+Caching, Algorithm, Parallelization Suggestions
+    ↓
 [Baseline Comparison]
     ↓
-Baseline Documentation + Recommendations
+Baseline Documentation + Version Control Storage
 ```
 
 ## Components and Interfaces
 
 ### 1. Profiler Component
 
-**Responsibility**: Orchestrates profiling data collection
+**Responsibility**: Orchestrates profiling data collection and tool validation
 
 **Interface**:
+
 ```rust
 pub trait Profiler {
+    /// Validate profiling tools are installed and functional
+    fn validate_tools(&self) -> Result<ToolValidation>;
+    
     /// Start profiling a workflow execution
     fn start_profiling(&mut self, workflow_id: &str) -> Result<ProfilingSession>;
     
@@ -71,15 +80,22 @@ pub struct ProfilingData {
     pub perf_output: String,
     pub collection_duration: Duration,
 }
+
+pub struct ToolValidation {
+    pub flamegraph_available: bool,
+    pub perf_available: bool,
+    pub sample_profile_successful: bool,
+}
 ```
 
-**Rationale**: Abstracts profiling tool interaction, allowing different profiling backends (perf, criterion, etc.)
+**Rationale**: Abstracts profiling tool interaction, allowing different profiling backends (perf, criterion, etc.). Includes validation to ensure tools are properly configured before profiling begins.
 
 ### 2. Analyzer Component
 
-**Responsibility**: Processes profiling data and identifies bottlenecks
+**Responsibility**: Processes profiling data, identifies bottlenecks, and generates optimization recommendations
 
 **Interface**:
+
 ```rust
 pub trait Analyzer {
     /// Analyze profiling data and extract metrics
@@ -87,6 +103,9 @@ pub trait Analyzer {
     
     /// Identify bottlenecks (>5% threshold)
     fn identify_bottlenecks(&self, metrics: &FunctionMetrics) -> Vec<Bottleneck>;
+    
+    /// Generate optimization recommendations for bottlenecks
+    fn generate_recommendations(&self, bottleneck: &Bottleneck) -> Vec<OptimizationRecommendation>;
     
     /// Compare against baseline
     fn compare_baseline(&self, current: &AnalysisResult, baseline: &BaselineMetrics) -> ComparisonResult;
@@ -107,21 +126,38 @@ pub struct Bottleneck {
     pub optimization_suggestions: Vec<String>,
 }
 
+pub struct OptimizationRecommendation {
+    pub strategy: OptimizationStrategy,
+    pub description: String,
+    pub estimated_impact: String,
+    pub implementation_effort: String,
+}
+
+pub enum OptimizationStrategy {
+    Caching,
+    AlgorithmImprovement,
+    Parallelization,
+    MemoryOptimization,
+    IOOptimization,
+}
+
 pub struct AnalysisResult {
     pub total_execution_time: Duration,
     pub function_metrics: Vec<FunctionMetrics>,
     pub top_10_functions: Vec<FunctionMetrics>,
     pub bottlenecks: Vec<Bottleneck>,
+    pub recommendations: Vec<OptimizationRecommendation>,
 }
 ```
 
-**Rationale**: Separates data analysis from collection, enabling different analysis strategies
+**Rationale**: Separates data analysis from collection, enabling different analysis strategies. Includes recommendation generation to provide actionable optimization guidance based on bottleneck patterns.
 
 ### 3. Reporter Component
 
-**Responsibility**: Generates profiling reports and visualizations
+**Responsibility**: Generates profiling reports, visualizations, and documentation
 
 **Interface**:
+
 ```rust
 pub trait Reporter {
     /// Generate flamegraph visualization
@@ -130,8 +166,11 @@ pub trait Reporter {
     /// Generate tabular summary report
     fn generate_summary_report(&self, analysis: &AnalysisResult) -> String;
     
-    /// Generate detailed profiling report
+    /// Generate detailed profiling report with recommendations
     fn generate_detailed_report(&self, analysis: &AnalysisResult, baseline: Option<&BaselineMetrics>) -> String;
+    
+    /// Generate profiling documentation (setup, usage, troubleshooting)
+    fn generate_documentation(&self, config: &ProfilingConfig) -> Result<ProfilingDocumentation>;
 }
 
 pub struct ProfilingReport {
@@ -142,26 +181,38 @@ pub struct ProfilingReport {
     pub summary: String,
     pub flamegraph_path: PathBuf,
     pub detailed_metrics: Vec<FunctionMetrics>,
+    pub recommendations: Vec<OptimizationRecommendation>,
+}
+
+pub struct ProfilingDocumentation {
+    pub setup_guide: String,
+    pub usage_examples: Vec<String>,
+    pub troubleshooting_guide: String,
+    pub best_practices: String,
 }
 ```
 
-**Rationale**: Abstracts report generation, supporting multiple output formats
+**Rationale**: Abstracts report generation, supporting multiple output formats. Includes documentation generation to provide comprehensive setup instructions, usage examples, and troubleshooting guidance.
 
 ### 4. Baseline Manager Component
 
-**Responsibility**: Manages baseline metrics and comparisons
+**Responsibility**: Manages baseline metrics, comparisons, and version control storage
 
 **Interface**:
+
 ```rust
 pub trait BaselineManager {
-    /// Record baseline metrics
-    fn record_baseline(&self, analysis: &AnalysisResult, metadata: &BaselineMetadata) -> Result<()>;
+    /// Record baseline metrics to version control
+    fn record_baseline(&self, analysis: &AnalysisResult, metadata: &BaselineMetadata) -> Result<BaselineInfo>;
     
     /// Load baseline for comparison
     fn load_baseline(&self, baseline_id: &str) -> Result<BaselineMetrics>;
     
     /// List all recorded baselines
     fn list_baselines(&self) -> Result<Vec<BaselineInfo>>;
+    
+    /// Store baseline in version control with reproducible profiling command
+    fn store_in_version_control(&self, baseline: &BaselineMetrics, vcs_path: &Path) -> Result<()>;
 }
 
 pub struct BaselineMetrics {
@@ -189,7 +240,7 @@ pub struct ComparisonResult {
 }
 ```
 
-**Rationale**: Centralizes baseline management for reproducible comparisons
+**Rationale**: Centralizes baseline management for reproducible comparisons. Includes version control storage to enable reproducible profiling commands and historical tracking of performance metrics.
 
 ## Data Models
 
@@ -232,11 +283,18 @@ pub struct FunctionRegression {
     pub current_time_ms: f64,
     pub regression_percentage: f64,
 }
+
+pub struct ProfilingConfig {
+    pub enable_flamegraph: bool,
+    pub enable_memory_profiling: bool,
+    pub sample_rate: u32,
+    pub output_directory: PathBuf,
+}
 ```
 
 ### Profiling Report Format
 
-Reports are stored in version control with the following structure:
+Reports and baselines are stored in version control with the following structure:
 
 ```
 profiling/
@@ -249,8 +307,29 @@ profiling/
 │   ├── 20241121-workflow-generation.html
 │   ├── 20241121-workflow-generation-flamegraph.svg
 │   └── 20241128-workflow-generation.md
+├── documentation/
+│   ├── setup-guide.md
+│   ├── usage-examples.md
+│   ├── troubleshooting.md
+│   └── best-practices.md
 └── README.md
 ```
+
+**Reproducibility**: Each baseline includes the exact profiling command used, enabling reproducible profiling runs for regression detection and performance tracking.
+
+### 5. Documentation Layer
+
+**Responsibility**: Generates and maintains profiling documentation
+
+**Key Deliverables**:
+
+- **Setup Guide**: Installation and configuration instructions for profiling tools
+- **Usage Examples**: Practical examples of profiling different workflow types
+- **Troubleshooting Guide**: Common issues and solutions for profiling problems
+- **Best Practices**: Recommendations for effective profiling and optimization
+- **Optimization Strategies**: Detailed guidance on caching, algorithm improvements, and parallelization
+
+**Rationale**: Comprehensive documentation ensures users can effectively set up, use, and interpret profiling results. Includes specific optimization strategies to guide implementation decisions.
 
 ## Error Handling
 
@@ -275,14 +354,19 @@ pub enum ProfilingError {
     
     /// Baseline not found
     BaselineNotFound(String),
+    
+    /// Tool validation failed
+    ValidationFailed(String),
 }
 ```
 
 **Recovery Strategies**:
+
 - Graceful degradation: Continue without profiling if tools unavailable
 - Retry collection on transient failures
 - Provide detailed error messages with troubleshooting steps
 - Log all profiling errors for debugging
+- Validate tools before profiling begins to catch configuration issues early
 
 ## Testing Strategy
 
@@ -309,23 +393,47 @@ pub enum ProfilingError {
 
 A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
-### Property 1: Bottleneck Threshold Consistency
+### Property 1: Profiling Data Completeness
 
-*For any* profiling data, all identified bottlenecks (functions consuming >5% of total time) should collectively account for at least 50% of total execution time.
+*For any* workflow execution with profiling enabled, the collected profiling data SHALL include CPU time, call counts, and memory allocations for every function executed.
+
+**Validates: Requirements F13-2.1, F13-2.2**
+
+**Rationale**: Ensures profiling captures complete execution information needed for analysis.
+
+### Property 2: Bottleneck Threshold Consistency
+
+*For any* profiling data, all identified bottlenecks (functions consuming >5% of total time) should be correctly flagged, and the sum of bottleneck percentages should be ≥50% of total execution time.
 
 **Validates: Requirements F13-3.1, F13-3.2**
 
 **Rationale**: Ensures bottleneck identification is meaningful and captures the most impactful functions.
 
-### Property 2: Flamegraph Generation Completeness
+### Property 3: Top-10 Functions Ordering
+
+*For any* profiling analysis, the top 10 most time-consuming functions should be ordered by CPU time in descending order, with each function consuming ≥ the time of the next function.
+
+**Validates: Requirements F13-2.3**
+
+**Rationale**: Ensures top-10 identification correctly prioritizes functions by execution time.
+
+### Property 4: Flamegraph Generation Completeness
 
 *For any* profiling data, the generated flamegraph should include all functions with >1% of total execution time, and the sum of all function times in the flamegraph should equal the total execution time (±1% tolerance for rounding).
 
-**Validates: Requirements F13-2.4**
+**Validates: Requirements F13-2.4, F13-1.2**
 
 **Rationale**: Ensures flamegraph visualizations are complete and accurate representations of profiling data.
 
-### Property 3: Baseline Comparison Accuracy
+### Property 5: Bottleneck Call Chain Validity
+
+*For any* identified bottleneck, the documented call chain should represent a valid execution path from the workflow entry point to the bottleneck function, with each function in the chain calling the next.
+
+**Validates: Requirements F13-3.3**
+
+**Rationale**: Ensures call chains accurately represent how bottlenecks are reached.
+
+### Property 6: Baseline Comparison Accuracy
 
 *For any* profiling data compared against an identical baseline, the comparison should report 0% difference (±0.1% tolerance for floating-point precision).
 
@@ -333,21 +441,13 @@ A property is a characteristic or behavior that should hold true across all vali
 
 **Rationale**: Ensures baseline comparison logic correctly identifies when performance is unchanged.
 
-### Property 4: Top-10 Functions Ordering
+### Property 7: Baseline Data Completeness
 
-*For any* profiling analysis, the top 10 most time-consuming functions should be ordered by CPU time in descending order, and each function should consume more time than the 11th function.
+*For any* recorded baseline, the stored metrics SHALL include execution time, memory usage, function timing, profiling date, system configuration, and workload parameters.
 
-**Validates: Requirements F13-2.3**
+**Validates: Requirements F13-4.1, F13-4.2**
 
-**Rationale**: Ensures top-10 identification correctly prioritizes functions by execution time.
-
-### Property 5: Bottleneck Call Chain Validity
-
-*For any* identified bottleneck, the call chain should represent a valid execution path from the workflow entry point to the bottleneck function, with each function in the chain calling the next.
-
-**Validates: Requirements F13-3.3**
-
-**Rationale**: Ensures call chains accurately represent how bottlenecks are reached.
+**Rationale**: Ensures baselines contain all necessary information for reproducible comparisons and analysis.
 
 ## Performance Considerations
 

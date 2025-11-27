@@ -1,6 +1,8 @@
 //! Code generation query types.
 
 use super::Query;
+use crate::application::errors::QueryError;
+use crate::application::validation::QueryValidator;
 use std::path::PathBuf;
 
 /// Query to list available templates.
@@ -18,6 +20,9 @@ impl ListTemplatesQuery {
 }
 
 impl Query for ListTemplatesQuery {
+    type Output = Vec<String>;
+    type Error = QueryError;
+
     fn query_type(&self) -> &'static str {
         "ListTemplates"
     }
@@ -37,6 +42,9 @@ impl GetTemplateQuery {
 }
 
 impl Query for GetTemplateQuery {
+    type Output = String;
+    type Error = QueryError;
+
     fn query_type(&self) -> &'static str {
         "GetTemplate"
     }
@@ -57,6 +65,9 @@ impl ListBoilerplatesQuery {
 }
 
 impl Query for ListBoilerplatesQuery {
+    type Output = Vec<String>;
+    type Error = QueryError;
+
     fn query_type(&self) -> &'static str {
         "ListBoilerplates"
     }
@@ -80,7 +91,59 @@ impl ValidateGenerationContextQuery {
 }
 
 impl Query for ValidateGenerationContextQuery {
+    type Output = ();
+    type Error = QueryError;
+
     fn query_type(&self) -> &'static str {
         "ValidateGenerationContext"
+    }
+}
+
+// Validation implementations
+
+impl QueryValidator for ListTemplatesQuery {
+    fn validate(&self) -> Result<(), QueryError> {
+        // Both filter and language are optional, so no validation needed
+        Ok(())
+    }
+}
+
+impl QueryValidator for GetTemplateQuery {
+    fn validate(&self) -> Result<(), QueryError> {
+        if self.template_name.is_empty() {
+            return Err(QueryError::ValidationError {
+                query_type: self.query_type().to_string(),
+                reason: "Template name cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
+    }
+}
+
+impl QueryValidator for ListBoilerplatesQuery {
+    fn validate(&self) -> Result<(), QueryError> {
+        // Both filter and language are optional, so no validation needed
+        Ok(())
+    }
+}
+
+impl QueryValidator for ValidateGenerationContextQuery {
+    fn validate(&self) -> Result<(), QueryError> {
+        if self.template_name.is_empty() {
+            return Err(QueryError::ValidationError {
+                query_type: self.query_type().to_string(),
+                reason: "Template name cannot be empty".to_string(),
+            });
+        }
+
+        if self.context_path.as_os_str().is_empty() {
+            return Err(QueryError::ValidationError {
+                query_type: self.query_type().to_string(),
+                reason: "Context path cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
     }
 }

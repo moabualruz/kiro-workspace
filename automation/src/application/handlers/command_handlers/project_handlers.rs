@@ -1,9 +1,13 @@
 //! Project command handler implementations.
 
+use async_trait::async_trait;
 use crate::application::commands::{
     CreateProjectCommand, ListProjectsCommand, GetProjectCommand, ArchiveProjectCommand,
 };
+use crate::application::handlers::CommandHandler;
 use crate::application::event_bus::EventBus;
+use crate::application::errors::CommandError;
+use crate::application::validation::CommandValidator;
 use std::sync::Arc;
 
 /// Handler for CreateProjectCommand.
@@ -22,19 +26,23 @@ impl CreateProjectHandler {
     pub fn new(event_bus: Arc<EventBus>) -> Self {
         Self { event_bus }
     }
+}
 
-    /// Handles the CreateProjectCommand.
-    pub fn handle(&self, command: CreateProjectCommand) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
+#[async_trait]
+impl CommandHandler<CreateProjectCommand> for CreateProjectHandler {
+    async fn handle(&self, command: CreateProjectCommand) -> Result<String, CommandError> {
         // Validate command
-        if command.name.is_empty() {
-            return Err("Project name cannot be empty".into());
-        }
+        command.validate()?;
 
         // Create project (in real implementation, would use domain layer)
         let project_id = format!("project-{}", uuid::Uuid::new_v4());
 
         // Publish domain events (in real implementation)
-        // self.event_bus.publish(&ProjectCreatedEvent { ... })?;
+        // self.event_bus.publish(&ProjectCreatedEvent { ... })
+        //     .map_err(|e| CommandError::ExecutionError {
+        //         command_type: command.command_type().to_string(),
+        //         reason: format!("Failed to publish event: {}", e),
+        //     })?;
 
         Ok(project_id)
     }
@@ -48,20 +56,25 @@ impl ListProjectsHandler {
     pub fn new() -> Self {
         Self
     }
-
-    /// Handles the ListProjectsCommand.
-    pub fn handle(&self, command: ListProjectsCommand) -> Result<Vec<String>, Box<dyn std::error::Error + Send + Sync>> {
-        // In real implementation, would query repository with filter and limit
-        let _filter = command.filter;
-        let _limit = command.limit;
-
-        Ok(vec![])
-    }
 }
 
 impl Default for ListProjectsHandler {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[async_trait]
+impl CommandHandler<ListProjectsCommand> for ListProjectsHandler {
+    async fn handle(&self, command: ListProjectsCommand) -> Result<Vec<String>, CommandError> {
+        // Validate command
+        command.validate()?;
+
+        // In real implementation, would query repository with filter and limit
+        let _filter = command.filter;
+        let _limit = command.limit;
+
+        Ok(vec![])
     }
 }
 
@@ -73,21 +86,22 @@ impl GetProjectHandler {
     pub fn new() -> Self {
         Self
     }
-
-    /// Handles the GetProjectCommand.
-    pub fn handle(&self, command: GetProjectCommand) -> Result<String, Box<dyn std::error::Error + Send + Sync>> {
-        // In real implementation, would query repository by project_id
-        if command.project_id.is_empty() {
-            return Err("Project ID cannot be empty".into());
-        }
-
-        Ok(command.project_id)
-    }
 }
 
 impl Default for GetProjectHandler {
     fn default() -> Self {
         Self::new()
+    }
+}
+
+#[async_trait]
+impl CommandHandler<GetProjectCommand> for GetProjectHandler {
+    async fn handle(&self, command: GetProjectCommand) -> Result<String, CommandError> {
+        // Validate command
+        command.validate()?;
+
+        // In real implementation, would query repository by project_id
+        Ok(command.project_id)
     }
 }
 
@@ -101,16 +115,20 @@ impl ArchiveProjectHandler {
     pub fn new(event_bus: Arc<EventBus>) -> Self {
         Self { event_bus }
     }
+}
 
-    /// Handles the ArchiveProjectCommand.
-    pub fn handle(&self, command: ArchiveProjectCommand) -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+#[async_trait]
+impl CommandHandler<ArchiveProjectCommand> for ArchiveProjectHandler {
+    async fn handle(&self, command: ArchiveProjectCommand) -> Result<(), CommandError> {
         // Validate command
-        if command.project_id.is_empty() {
-            return Err("Project ID cannot be empty".into());
-        }
+        command.validate()?;
 
         // Archive project (in real implementation, would use domain layer)
-        // self.event_bus.publish(&ProjectArchivedEvent { ... })?;
+        // self.event_bus.publish(&ProjectArchivedEvent { ... })
+        //     .map_err(|e| CommandError::ExecutionError {
+        //         command_type: command.command_type().to_string(),
+        //         reason: format!("Failed to publish event: {}", e),
+        //     })?;
 
         Ok(())
     }

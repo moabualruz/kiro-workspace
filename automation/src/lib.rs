@@ -3,7 +3,8 @@
     clippy::wrong_self_convention,
     clippy::too_many_arguments,
     clippy::vec_init_then_push,
-    dead_code
+    dead_code,
+    unused_imports
 )]
 #![deny(unsafe_code)]
 

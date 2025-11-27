@@ -82,6 +82,11 @@ Feature F13 focuses on profiling execution paths to identify performance bottlen
 - [ ] Profiling reports provided
 - [ ] Recommendations documented
 
+## Competitive Context
+
+Performance profiling is a standard practice in production systems. Industry tools like Flamegraph, perf, and Criterion provide proven approaches for identifying bottlenecks. This feature brings similar capabilities to the automation system, enabling data-driven optimization decisions.
+
 ## Related Context Files
 
-- [logging-and-observability/rust/profiling.md](../../../../../../logging-and-observability/rust/profiling.md)
+- Rust profiling best practices: [knowledge-base/rust/profiling.md](../../../../../../knowledge-base/rust/profiling.md)
+- Observability patterns: [knowledge-base/observability/](../../../../../../knowledge-base/observability/)

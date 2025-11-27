@@ -1,6 +1,8 @@
 //! Entity-related command types.
 
 use super::Command;
+use crate::application::errors::CommandError;
+use crate::application::validation::CommandValidator;
 use std::collections::HashMap;
 
 /// Command to create a new entity.
@@ -30,6 +32,9 @@ impl CreateEntityCommand {
 }
 
 impl Command for CreateEntityCommand {
+    type Output = String;
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "CreateEntity"
     }
@@ -58,6 +63,9 @@ impl ListEntitiesCommand {
 }
 
 impl Command for ListEntitiesCommand {
+    type Output = Vec<String>;
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "ListEntities"
     }
@@ -78,6 +86,9 @@ impl GetEntityCommand {
 }
 
 impl Command for GetEntityCommand {
+    type Output = String;
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "GetEntity"
     }
@@ -98,7 +109,130 @@ impl DeleteEntityCommand {
 }
 
 impl Command for DeleteEntityCommand {
+    type Output = ();
+    type Error = CommandError;
+
     fn command_type(&self) -> &'static str {
         "DeleteEntity"
+    }
+}
+
+// Validation implementations
+
+impl CommandValidator for CreateEntityCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project ID cannot be empty".to_string(),
+            });
+        }
+
+        if self.entity_name.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Entity name cannot be empty".to_string(),
+            });
+        }
+
+        if self.entity_name.len() > 255 {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Entity name must be at most 255 characters".to_string(),
+            });
+        }
+
+        // Validate properties
+        for (key, value) in &self.properties {
+            if key.is_empty() {
+                return Err(CommandError::ValidationError {
+                    command_type: self.command_type().to_string(),
+                    reason: "Property names cannot be empty".to_string(),
+                });
+            }
+            if value.is_empty() {
+                return Err(CommandError::ValidationError {
+                    command_type: self.command_type().to_string(),
+                    reason: format!("Property '{}' cannot have empty value", key),
+                });
+            }
+        }
+
+        // Validate relationships
+        for rel in &self.relationships {
+            if rel.target_entity.is_empty() {
+                return Err(CommandError::ValidationError {
+                    command_type: self.command_type().to_string(),
+                    reason: "Relationship target entity cannot be empty".to_string(),
+                });
+            }
+            if rel.relationship_type.is_empty() {
+                return Err(CommandError::ValidationError {
+                    command_type: self.command_type().to_string(),
+                    reason: "Relationship type cannot be empty".to_string(),
+                });
+            }
+            if rel.cardinality.is_empty() {
+                return Err(CommandError::ValidationError {
+                    command_type: self.command_type().to_string(),
+                    reason: "Relationship cardinality cannot be empty".to_string(),
+                });
+            }
+        }
+
+        Ok(())
+    }
+}
+
+impl CommandValidator for ListEntitiesCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project ID cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
+    }
+}
+
+impl CommandValidator for GetEntityCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project ID cannot be empty".to_string(),
+            });
+        }
+
+        if self.entity_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Entity ID cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
+    }
+}
+
+impl CommandValidator for DeleteEntityCommand {
+    fn validate(&self) -> Result<(), CommandError> {
+        if self.project_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Project ID cannot be empty".to_string(),
+            });
+        }
+
+        if self.entity_id.is_empty() {
+            return Err(CommandError::ValidationError {
+                command_type: self.command_type().to_string(),
+                reason: "Entity ID cannot be empty".to_string(),
+            });
+        }
+
+        Ok(())
     }
 }

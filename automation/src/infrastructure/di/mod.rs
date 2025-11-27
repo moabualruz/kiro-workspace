@@ -32,6 +32,7 @@
 pub mod initialization;
 
 use crate::core::abstractions::{CodeGenerator, StandardsValidator, StorageProvider};
+use crate::application::EventBus;
 use std::sync::Arc;
 
 // Re-export factory for convenient access
@@ -91,6 +92,8 @@ pub struct ServiceContainer {
     standards_validator: Arc<dyn StandardsValidator>,
     /// Storage provider service
     storage_provider: Arc<dyn StorageProvider>,
+    /// Event bus service for event-driven architecture
+    event_bus: Arc<EventBus>,
 }
 
 impl ServiceContainer {
@@ -133,6 +136,15 @@ impl ServiceContainer {
     pub fn get_storage_provider(&self) -> Arc<dyn StorageProvider> {
         Arc::clone(&self.storage_provider)
     }
+
+    /// Get the event bus service
+    ///
+    /// # Returns
+    ///
+    /// Returns a reference to the event bus service.
+    pub fn get_event_bus(&self) -> Arc<EventBus> {
+        Arc::clone(&self.event_bus)
+    }
 }
 
 /// Builder for ServiceContainer
@@ -147,12 +159,14 @@ impl ServiceContainer {
 ///     .with_code_generator(Arc::new(MyCodeGenerator::new()))
 ///     .with_standards_validator(Arc::new(MyValidator::new()))
 ///     .with_storage_provider(Arc::new(MyStorage::new()))
+///     .with_event_bus(Arc::new(EventBus::new()))
 ///     .build()?;
 /// ```
 pub struct ServiceContainerBuilder {
     code_generator: Option<Arc<dyn CodeGenerator>>,
     standards_validator: Option<Arc<dyn StandardsValidator>>,
     storage_provider: Option<Arc<dyn StorageProvider>>,
+    event_bus: Option<Arc<EventBus>>,
 }
 
 impl ServiceContainerBuilder {
@@ -162,6 +176,7 @@ impl ServiceContainerBuilder {
             code_generator: None,
             standards_validator: None,
             storage_provider: None,
+            event_bus: None,
         }
     }
 
@@ -207,6 +222,20 @@ impl ServiceContainerBuilder {
         self
     }
 
+    /// Set the event bus service
+    ///
+    /// # Arguments
+    ///
+    /// * `service` - Event bus implementation
+    ///
+    /// # Returns
+    ///
+    /// Returns self for method chaining
+    pub fn with_event_bus(mut self, service: Arc<EventBus>) -> Self {
+        self.event_bus = Some(service);
+        self
+    }
+
     /// Build the service container
     ///
     /// Validates that all required services are configured and creates the container.
@@ -221,6 +250,7 @@ impl ServiceContainerBuilder {
     /// - Code generator is not configured
     /// - Standards validator is not configured
     /// - Storage provider is not configured
+    /// - Event bus is not configured
     pub fn build(self) -> DIContainerResult<ServiceContainer> {
         let code_generator = self
             .code_generator
@@ -234,10 +264,15 @@ impl ServiceContainerBuilder {
             .storage_provider
             .ok_or_else(|| DIContainerError::service_not_registered("StorageProvider"))?;
 
+        let event_bus = self
+            .event_bus
+            .ok_or_else(|| DIContainerError::service_not_registered("EventBus"))?;
+
         Ok(ServiceContainer {
             code_generator,
             standards_validator,
             storage_provider,
+            event_bus,
         })
     }
 }
@@ -463,7 +498,8 @@ mod tests {
         let builder = ServiceContainer::builder()
             .with_code_generator(Arc::new(MockCodeGenerator))
             .with_standards_validator(Arc::new(MockStandardsValidator))
-            .with_storage_provider(Arc::new(MockStorageProvider));
+            .with_storage_provider(Arc::new(MockStorageProvider))
+            .with_event_bus(Arc::new(EventBus::new()));
 
         let result = builder.build();
         assert!(result.is_ok());
@@ -475,12 +511,14 @@ mod tests {
             .with_code_generator(Arc::new(MockCodeGenerator))
             .with_standards_validator(Arc::new(MockStandardsValidator))
             .with_storage_provider(Arc::new(MockStorageProvider))
+            .with_event_bus(Arc::new(EventBus::new()))
             .build()
             .unwrap();
 
         let _generator = container.get_code_generator();
         let _validator = container.get_standards_validator();
         let _storage = container.get_storage_provider();
+        let _event_bus = container.get_event_bus();
     }
 
     #[test]
@@ -489,9 +527,25 @@ mod tests {
             .with_code_generator(Arc::new(MockCodeGenerator))
             .with_standards_validator(Arc::new(MockStandardsValidator))
             .with_storage_provider(Arc::new(MockStorageProvider))
+            .with_event_bus(Arc::new(EventBus::new()))
             .build()
             .unwrap();
 
         let _cloned = container.clone();
+    }
+
+    #[test]
+    fn test_container_event_bus_is_accessible() {
+        let event_bus = Arc::new(EventBus::new());
+        let container = ServiceContainer::builder()
+            .with_code_generator(Arc::new(MockCodeGenerator))
+            .with_standards_validator(Arc::new(MockStandardsValidator))
+            .with_storage_provider(Arc::new(MockStorageProvider))
+            .with_event_bus(event_bus.clone())
+            .build()
+            .unwrap();
+
+        let retrieved_bus = container.get_event_bus();
+        assert_eq!(retrieved_bus.total_subscriber_count(), 0);
     }
 }

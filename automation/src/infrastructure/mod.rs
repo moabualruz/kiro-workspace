@@ -285,7 +285,90 @@
 //! └── MCP Server
 //! ```
 //!
+//! ## Layered Architecture Components
+//!
+//! The infrastructure layer implements the layered architecture pattern with these core components:
+//!
+//! ### Repositories
+//!
+//! Concrete implementations of domain repository interfaces:
+//!
+//! ```ignore
+//! use workspace_tools::infrastructure::repositories::WorkspaceRepositoryImpl;
+//! use workspace_tools::domain::repositories::WorkspaceRepository;
+//! use workspace_tools::domain::entities::Workspace;
+//!
+//! let repo = WorkspaceRepositoryImpl::new();
+//! let workspace = Workspace::new("ws-1".to_string(), "My Workspace".to_string())?;
+//! repo.save(&workspace)?;
+//! let found = repo.find_by_id(&"ws-1".to_string())?;
+//! ```
+//!
+//! ### Persistence
+//!
+//! Database connections and migration management:
+//!
+//! ```ignore
+//! use workspace_tools::infrastructure::persistence::{
+//!     InMemoryConnectionPool, ConnectionPool,
+//! };
+//!
+//! let pool = InMemoryConnectionPool::new(5);
+//! let conn = pool.get_connection()?;
+//! // Use connection for database operations
+//! ```
+//!
+//! ### Adapters
+//!
+//! External service integrations:
+//!
+//! ```ignore
+//! use workspace_tools::infrastructure::adapters::{
+//!     ExternalServiceAdapter, InMemoryAdapter,
+//! };
+//!
+//! let adapter = InMemoryAdapter::new("api".to_string(), true);
+//! let response = adapter.call("endpoint", "payload")?;
+//! ```
+//!
+//! ### Cache
+//!
+//! Performance optimization through caching:
+//!
+//! ```ignore
+//! use workspace_tools::infrastructure::cache::{Cache, InMemoryCache};
+//!
+//! let cache = InMemoryCache::new();
+//! cache.set("key", "value".to_string())?;
+//! let value = cache.get("key")?;
+//! ```
+//!
+//! ### Configuration
+//!
+//! Application configuration management:
+//!
+//! ```ignore
+//! use workspace_tools::infrastructure::config::{
+//!     Configuration, InMemoryConfiguration,
+//! };
+//!
+//! let config = InMemoryConfiguration::new();
+//! config.set("database_url", "sqlite://data.db".to_string())?;
+//! let db_url = config.get("database_url")?;
+//! ```
+//!
 //! ## Submodules
+//!
+//! ### Layered Architecture
+//!
+//! - `repositories` - Domain repository implementations
+//! - `persistence` - Database connections and migrations
+//! - `adapters` - External service integrations
+//! - `cache` - Caching layer
+//! - `config` - Configuration management
+//! - `di` - Dependency injection container
+//!
+//! ### Domain-Specific Services
 //!
 //! - `boilerplate_management` - Boilerplate template management
 //! - `build` - Build system and metrics
