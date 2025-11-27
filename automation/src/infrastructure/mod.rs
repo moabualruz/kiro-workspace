@@ -398,6 +398,7 @@ pub mod repositories;
 pub mod di;
 
 // Domain-Specific Modules
+pub mod benchmarking;
 pub mod boilerplate_management;
 pub mod build;
 pub mod dependency_updates;

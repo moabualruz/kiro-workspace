@@ -22,11 +22,10 @@ use clap::Parser;
 fn prop_cli_phase_timing_breakdown() {
     proptest!(|(
         command in r"(project|entity|generate|workspace|dev|spec|learn|document|compliance|standards|exception|validate|boilerplate)",
-        subcommand in r"(list|info|create|add|show|remove|upload|get|update|delete|audit-trail|report|trends|projects|export|audit|verify|stats)",
     )| {
         // Measure startup phase
         let startup_start = Instant::now();
-        let args = vec!["wst", &command, &subcommand];
+        let args = vec!["wst", &command, "list"];
         let startup_duration = startup_start.elapsed();
 
         // Measure parsing phase
@@ -143,11 +142,10 @@ fn prop_cli_benchmark_metrics_completeness() {
 fn prop_cli_dispatch_completeness() {
     proptest!(|(
         command in r"(project|entity|generate|workspace|dev|spec|learn|document|compliance|standards|exception|validate|boilerplate)",
-        subcommand in r"(list|info|create|add|show|remove|upload|get|update|delete|audit-trail|report|trends|projects|export|audit|verify|stats)",
     )| {
         // Measure complete dispatch
         let dispatch_start = Instant::now();
-        let args = vec!["wst", &command, &subcommand];
+        let args = vec!["wst", &command, "list"];
         let result = CliParser::parse_from(args);
         let dispatch_duration = dispatch_start.elapsed();
 

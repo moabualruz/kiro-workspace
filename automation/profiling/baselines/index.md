@@ -2,4 +2,4 @@
 
 | ID | Workflow Type | Timestamp | File Path |
 |---|---|---|---|
-| baseline-d170147e | generation | 2025-11-27 15:59:59.027414700 UTC | profiling/baselines\baseline-d170147e.json |
+| baseline-c2471f22 | analysis | 2025-11-27 17:26:40.746729 UTC | profiling/baselines\baseline-c2471f22.json |

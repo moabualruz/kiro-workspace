@@ -1,0 +1,107 @@
+{
+  "metadata": {
+    "rust_version": "1.75.0",
+    "system": "Windows x86_64",
+    "cpu": "Intel Core i7-9700K",
+    "timestamp": "2025-01-15T10:30:00Z",
+    "created_by": "maintainer"
+  },
+  "benchmarks": {
+    "cli/startup_help": {
+      "name": "cli/startup_help",
+      "mean_us": 1250.0,
+      "median_us": 1200.0,
+      "stddev_us": 50.0,
+      "min_us": 1100.0,
+      "max_us": 1400.0
+    },
+    "cli/startup_version": {
+      "name": "cli/startup_version",
+      "mean_us": 1300.0,
+      "median_us": 1250.0,
+      "stddev_us": 60.0,
+      "min_us": 1150.0,
+      "max_us": 1500.0
+    },
+    "parse_simple_command": {
+      "name": "parse_simple_command",
+      "mean_us": 850.0,
+      "median_us": 800.0,
+      "stddev_us": 40.0,
+      "min_us": 750.0,
+      "max_us": 950.0
+    },
+    "parse_complex_command": {
+      "name": "parse_complex_command",
+      "mean_us": 1100.0,
+      "median_us": 1050.0,
+      "stddev_us": 50.0,
+      "min_us": 1000.0,
+      "max_us": 1250.0
+    },
+    "route_command": {
+      "name": "route_command",
+      "mean_us": 500.0,
+      "median_us": 480.0,
+      "stddev_us": 30.0,
+      "min_us": 450.0,
+      "max_us": 600.0
+    },
+    "template_generation": {
+      "name": "template_generation",
+      "mean_us": 5000.0,
+      "median_us": 4950.0,
+      "stddev_us": 200.0,
+      "min_us": 4500.0,
+      "max_us": 5500.0
+    },
+    "pattern_extraction": {
+      "name": "pattern_extraction",
+      "mean_us": 3500.0,
+      "median_us": 3450.0,
+      "stddev_us": 150.0,
+      "min_us": 3200.0,
+      "max_us": 3800.0
+    },
+    "code_generation": {
+      "name": "code_generation",
+      "mean_us": 4200.0,
+      "median_us": 4150.0,
+      "stddev_us": 180.0,
+      "min_us": 3900.0,
+      "max_us": 4600.0
+    },
+    "full_generation_pipeline": {
+      "name": "full_generation_pipeline",
+      "mean_us": 12700.0,
+      "median_us": 12600.0,
+      "stddev_us": 400.0,
+      "min_us": 12000.0,
+      "max_us": 13500.0
+    },
+    "standards_validation": {
+      "name": "standards_validation",
+      "mean_us": 2500.0,
+      "median_us": 2450.0,
+      "stddev_us": 100.0,
+      "min_us": 2300.0,
+      "max_us": 2800.0
+    },
+    "configuration_loading": {
+      "name": "configuration_loading",
+      "mean_us": 1800.0,
+      "median_us": 1750.0,
+      "stddev_us": 80.0,
+      "min_us": 1650.0,
+      "max_us": 2000.0
+    },
+    "metadata_processing": {
+      "name": "metadata_processing",
+      "mean_us": 2200.0,
+      "median_us": 2150.0,
+      "stddev_us": 90.0,
+      "min_us": 2000.0,
+      "max_us": 2450.0
+    }
+  }
+}
