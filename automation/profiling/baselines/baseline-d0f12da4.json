@@ -1,0 +1,86 @@
+{
+  "id": "baseline-d0f12da4",
+  "timestamp": "2025-11-27T09:26:35.702401900Z",
+  "system_config": {
+    "cpu_model": "Grimlgqldixoeyqxqlunu Frmumutyriynoexlk",
+    "cpu_cores": 11,
+    "memory_gb": 12,
+    "os": "macOS",
+    "rust_version": "1.07.7"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 1228,
+    "iterations": 37,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "_3__8l2ksx6f_",
+      "cpu_time_ms": 632.3933826349671,
+      "call_count": 3641,
+      "memory_bytes": 475350,
+      "percentage_of_total": 13.906909337817336
+    },
+    {
+      "function_name": "_i_u0nfph",
+      "cpu_time_ms": 244.27425526116076,
+      "call_count": 5527,
+      "memory_bytes": 705185,
+      "percentage_of_total": 5.371814466693591
+    },
+    {
+      "function_name": "sc_th",
+      "cpu_time_ms": 884.9173636847432,
+      "call_count": 9749,
+      "memory_bytes": 891389,
+      "percentage_of_total": 19.460142825889825
+    },
+    {
+      "function_name": "gp4",
+      "cpu_time_ms": 893.8541764633186,
+      "call_count": 164,
+      "memory_bytes": 105507,
+      "percentage_of_total": 19.656671519094758
+    },
+    {
+      "function_name": "ef509q8h_4__y",
+      "cpu_time_ms": 339.9251252164832,
+      "call_count": 8604,
+      "memory_bytes": 80470,
+      "percentage_of_total": 7.47526464988416
+    },
+    {
+      "function_name": "x0",
+      "cpu_time_ms": 13.423903515132706,
+      "call_count": 7748,
+      "memory_bytes": 872757,
+      "percentage_of_total": 0.29520392570634646
+    },
+    {
+      "function_name": "_f__5",
+      "cpu_time_ms": 673.5753878050868,
+      "call_count": 5447,
+      "memory_bytes": 25630,
+      "percentage_of_total": 14.812539326961236
+    },
+    {
+      "function_name": "_0y_9_p3m__w3w",
+      "cpu_time_ms": 641.2381172039866,
+      "call_count": 3302,
+      "memory_bytes": 476797,
+      "percentage_of_total": 14.10141314691145
+    },
+    {
+      "function_name": "_z",
+      "cpu_time_ms": 223.7306053625928,
+      "call_count": 5341,
+      "memory_bytes": 266775,
+      "percentage_of_total": 4.92004080104131
+    }
+  ],
+  "total_execution_time": {
+    "secs": 58,
+    "nanos": 0
+  }
+}

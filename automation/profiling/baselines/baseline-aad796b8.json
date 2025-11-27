@@ -1,0 +1,86 @@
+{
+  "id": "baseline-aad796b8",
+  "timestamp": "2025-11-27T09:26:34.107962300Z",
+  "system_config": {
+    "cpu_model": "Ytffclnpcmzbuybbcfseisxrx Wpvmbdijjfhioosqwsyev",
+    "cpu_cores": 9,
+    "memory_gb": 45,
+    "os": "Windows",
+    "rust_version": "1.18.6"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 3407,
+    "iterations": 8,
+    "concurrency_level": 5
+  },
+  "function_metrics": [
+    {
+      "function_name": "__gu",
+      "cpu_time_ms": 625.4756715196145,
+      "call_count": 2440,
+      "memory_bytes": 994925,
+      "percentage_of_total": 24.01984938338313
+    },
+    {
+      "function_name": "s7l7ywc",
+      "cpu_time_ms": 70.94233767834575,
+      "call_count": 9267,
+      "memory_bytes": 560029,
+      "percentage_of_total": 2.7243653806693806
+    },
+    {
+      "function_name": "zg__eqbk0yid48ubm",
+      "cpu_time_ms": 24.560519003916323,
+      "call_count": 7937,
+      "memory_bytes": 422225,
+      "percentage_of_total": 0.943186112768399
+    },
+    {
+      "function_name": "_8z_9_d_hx_p",
+      "cpu_time_ms": 85.91689281691622,
+      "call_count": 4823,
+      "memory_bytes": 545736,
+      "percentage_of_total": 3.2994262109935364
+    },
+    {
+      "function_name": "___a_hi2t__4wyzic20_",
+      "cpu_time_ms": 276.3098678653379,
+      "call_count": 9601,
+      "memory_bytes": 67203,
+      "percentage_of_total": 10.610998495182528
+    },
+    {
+      "function_name": "e__yb_il",
+      "cpu_time_ms": 251.95435805379373,
+      "call_count": 9890,
+      "memory_bytes": 302033,
+      "percentage_of_total": 9.675685254449302
+    },
+    {
+      "function_name": "_71402_76",
+      "cpu_time_ms": 17.900299732011913,
+      "call_count": 1057,
+      "memory_bytes": 741305,
+      "percentage_of_total": 0.6874168301953791
+    },
+    {
+      "function_name": "__0_b_q2ot_u6e6ev",
+      "cpu_time_ms": 846.3074728131337,
+      "call_count": 3577,
+      "memory_bytes": 877298,
+      "percentage_of_total": 32.50034966126673
+    },
+    {
+      "function_name": "tpw86_2",
+      "cpu_time_ms": 404.62755790557645,
+      "call_count": 8678,
+      "memory_bytes": 756210,
+      "percentage_of_total": 15.538722671091609
+    }
+  ],
+  "total_execution_time": {
+    "secs": 13,
+    "nanos": 0
+  }
+}

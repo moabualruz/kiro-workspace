@@ -1,0 +1,65 @@
+{
+  "id": "baseline-eb2aecc7",
+  "timestamp": "2025-11-27T09:26:33.811322900Z",
+  "system_config": {
+    "cpu_model": "Evcrnrhccioabcm Mwdarqsfzuttdgbr",
+    "cpu_cores": 13,
+    "memory_gb": 60,
+    "os": "Linux",
+    "rust_version": "1.41.2"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 620,
+    "iterations": 49,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "z__",
+      "cpu_time_ms": 284.18069685285803,
+      "call_count": 6320,
+      "memory_bytes": 55023,
+      "percentage_of_total": 11.278447503035416
+    },
+    {
+      "function_name": "u6_",
+      "cpu_time_ms": 806.7780248048872,
+      "call_count": 2981,
+      "memory_bytes": 418358,
+      "percentage_of_total": 32.01907694693238
+    },
+    {
+      "function_name": "wm4h0b___",
+      "cpu_time_ms": 438.7226138116826,
+      "call_count": 3539,
+      "memory_bytes": 911736,
+      "percentage_of_total": 17.41184402412651
+    },
+    {
+      "function_name": "sl89s_g3__v",
+      "cpu_time_ms": 39.30092330331762,
+      "call_count": 3067,
+      "memory_bytes": 592864,
+      "percentage_of_total": 1.559759002655958
+    },
+    {
+      "function_name": "f_r_a20m_e15__jl",
+      "cpu_time_ms": 467.89153473026096,
+      "call_count": 6580,
+      "memory_bytes": 500953,
+      "percentage_of_total": 18.569488251703007
+    },
+    {
+      "function_name": "v",
+      "cpu_time_ms": 482.80541568225846,
+      "call_count": 2173,
+      "memory_bytes": 156368,
+      "percentage_of_total": 19.161384271546734
+    }
+  ],
+  "total_execution_time": {
+    "secs": 55,
+    "nanos": 0
+  }
+}

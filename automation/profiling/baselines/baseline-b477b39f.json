@@ -1,0 +1,86 @@
+{
+  "id": "baseline-b477b39f",
+  "timestamp": "2025-11-27T09:26:34.693261Z",
+  "system_config": {
+    "cpu_model": "Xvqobawoxcfsgsa Grncjrg",
+    "cpu_cores": 14,
+    "memory_gb": 18,
+    "os": "macOS",
+    "rust_version": "1.24.6"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 3128,
+    "iterations": 92,
+    "concurrency_level": 9
+  },
+  "function_metrics": [
+    {
+      "function_name": "x58x7o2wo66e761uer_",
+      "cpu_time_ms": 773.8693670803742,
+      "call_count": 3441,
+      "memory_bytes": 649580,
+      "percentage_of_total": 15.308204376856988
+    },
+    {
+      "function_name": "__q2x_0c7fm3_n58qo",
+      "cpu_time_ms": 248.26138387559064,
+      "call_count": 1125,
+      "memory_bytes": 79288,
+      "percentage_of_total": 4.910952888065635
+    },
+    {
+      "function_name": "sr_1_7wi6",
+      "cpu_time_ms": 331.6515707832691,
+      "call_count": 7054,
+      "memory_bytes": 250745,
+      "percentage_of_total": 6.560525901949338
+    },
+    {
+      "function_name": "z__t_cg___6_899",
+      "cpu_time_ms": 622.8786214089045,
+      "call_count": 8062,
+      "memory_bytes": 882980,
+      "percentage_of_total": 12.321398990731874
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 908.0858434741542,
+      "call_count": 4419,
+      "memory_bytes": 567007,
+      "percentage_of_total": 17.963191560455112
+    },
+    {
+      "function_name": "ldwq5",
+      "cpu_time_ms": 716.4279147578818,
+      "call_count": 6545,
+      "memory_bytes": 925196,
+      "percentage_of_total": 14.171933154268492
+    },
+    {
+      "function_name": "_9__d6s_",
+      "cpu_time_ms": 735.5175213424382,
+      "call_count": 7731,
+      "memory_bytes": 345643,
+      "percentage_of_total": 14.549551924956742
+    },
+    {
+      "function_name": "_9y",
+      "cpu_time_ms": 591.3629603592731,
+      "call_count": 6957,
+      "memory_bytes": 613071,
+      "percentage_of_total": 11.697975709048466
+    },
+    {
+      "function_name": "__wr_b_25w0__2u_4",
+      "cpu_time_ms": 127.20373579114298,
+      "call_count": 2045,
+      "memory_bytes": 555023,
+      "percentage_of_total": 2.5162654936673463
+    }
+  ],
+  "total_execution_time": {
+    "secs": 31,
+    "nanos": 0
+  }
+}

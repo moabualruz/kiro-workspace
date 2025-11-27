@@ -1,0 +1,86 @@
+{
+  "id": "baseline-155c4929",
+  "timestamp": "2025-11-27T09:26:35.352512800Z",
+  "system_config": {
+    "cpu_model": "Uqubulivwfqgvjaarmvmlfg Jdalyickrytqpx",
+    "cpu_cores": 10,
+    "memory_gb": 21,
+    "os": "macOS",
+    "rust_version": "1.98.9"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 2486,
+    "iterations": 95,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "_486jt_x__o_r_b99_0_",
+      "cpu_time_ms": 755.1930214898589,
+      "call_count": 1003,
+      "memory_bytes": 768932,
+      "percentage_of_total": 14.036554865748824
+    },
+    {
+      "function_name": "_6s7vs__5_k_",
+      "cpu_time_ms": 811.0928772098125,
+      "call_count": 9442,
+      "memory_bytes": 493792,
+      "percentage_of_total": 15.075549360497487
+    },
+    {
+      "function_name": "_le1_8gb",
+      "cpu_time_ms": 646.2253811638321,
+      "call_count": 6011,
+      "memory_bytes": 107220,
+      "percentage_of_total": 12.011204765174572
+    },
+    {
+      "function_name": "u81gk",
+      "cpu_time_ms": 283.06477010150246,
+      "call_count": 491,
+      "memory_bytes": 363764,
+      "percentage_of_total": 5.261243235870753
+    },
+    {
+      "function_name": "g75ylu",
+      "cpu_time_ms": 661.840567872353,
+      "call_count": 5619,
+      "memory_bytes": 181364,
+      "percentage_of_total": 12.301439736547394
+    },
+    {
+      "function_name": "ui40lhia7h_",
+      "cpu_time_ms": 552.1593061876029,
+      "call_count": 1381,
+      "memory_bytes": 695303,
+      "percentage_of_total": 10.262825761612481
+    },
+    {
+      "function_name": "d79gw2oa8o82_2ykfcu",
+      "cpu_time_ms": 246.1997773472192,
+      "call_count": 6017,
+      "memory_bytes": 46868,
+      "percentage_of_total": 4.576044248729585
+    },
+    {
+      "function_name": "_7_k_",
+      "cpu_time_ms": 426.5301720904725,
+      "call_count": 3135,
+      "memory_bytes": 102213,
+      "percentage_of_total": 7.927793282085567
+    },
+    {
+      "function_name": "imrh__zt__2jn",
+      "cpu_time_ms": 997.8819911011547,
+      "call_count": 6153,
+      "memory_bytes": 584530,
+      "percentage_of_total": 18.547344743733344
+    }
+  ],
+  "total_execution_time": {
+    "secs": 6,
+    "nanos": 0
+  }
+}

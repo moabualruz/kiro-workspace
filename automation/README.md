@@ -533,6 +533,95 @@ Unknown files are excluded from all datasets.
 - Large file warnings (> 10 MB)
 - All content treated as plain text
 
+### 7. profile
+
+Profile execution paths to identify performance bottlenecks and track performance improvements.
+
+**Usage:**
+
+```bash
+# Profile a workflow
+wst profile --workflow generation
+
+# Profile with custom output name
+wst profile --workflow generation --output profiling/reports/generation-v1
+
+# Profile with specific duration
+wst profile --workflow generation --duration 30s
+
+# Profile with higher sample rate
+wst profile --workflow generation --sample-rate 199
+
+# Record baseline for comparison
+wst profile --baseline --workflow generation --version v1.0.0
+
+# Compare against baseline
+wst profile --workflow generation --compare-baseline v1.0.0
+```
+
+**Options:**
+
+- `-w, --workflow <WORKFLOW>`: Workflow to profile (generation, validation, transformation, analysis, all)
+- `-o, --output <PATH>`: Output directory for profiling reports
+- `-d, --duration <DURATION>`: Profiling duration (default: 10s)
+- `-s, --sample-rate <RATE>`: Sample rate in samples/second (default: 99)
+- `--memory`: Enable memory profiling
+- `--baseline`: Record baseline metrics
+- `--version <VERSION>`: Version tag for baseline
+- `--compare-baseline [VERSION]`: Compare against baseline
+- `--list-baselines`: List all recorded baselines
+- `--show-baseline <VERSION>`: Show baseline details
+
+**Features:**
+
+- Automatic flamegraph visualization generation
+- Bottleneck identification (functions consuming >5% of total time)
+- Top-10 functions ranking by CPU time
+- Baseline recording and comparison for regression detection
+- Detailed profiling reports with optimization recommendations
+- Memory profiling support
+- Multiple workflow profiling
+
+**Output Files:**
+
+- `<workflow>-profile.md`: Markdown summary report
+- `<workflow>-profile.html`: Interactive HTML report
+- `<workflow>-profile-flamegraph.svg`: Flamegraph visualization
+- `<workflow>-profile-detailed.md`: Detailed metrics and recommendations
+
+**Quick Start:**
+
+```bash
+# 1. Profile a workflow
+cargo run --release -- profile --workflow generation
+
+# 2. View the report
+open profiling/reports/generation-profile.html
+
+# 3. View the flamegraph
+open profiling/reports/generation-profile-flamegraph.svg
+
+# 4. Record baseline
+cargo run --release -- profile --baseline --workflow generation --version v1.0.0
+
+# 5. Make optimizations and compare
+cargo run --release -- profile --workflow generation --compare-baseline v1.0.0
+```
+
+**Documentation:**
+
+- [Profiling Setup Guide](docs/profiling-setup-guide.md) - Installation and configuration
+- [Profiling Usage Guide](docs/profiling-usage-guide.md) - How to profile workflows and interpret reports
+- [Profiling Troubleshooting](docs/profiling-troubleshooting.md) - Common issues and solutions
+- [Profiling Best Practices](docs/profiling-best-practices.md) - Optimization strategies and recommendations
+
+**Requirements:**
+
+- Linux, macOS, or WSL2 (Windows native support limited)
+- `perf` tool installed
+- `flamegraph` tool installed
+- See [Profiling Setup Guide](docs/profiling-setup-guide.md) for installation instructions
+
 ## Common Workflows
 
 ### Creating a New Project
@@ -559,6 +648,38 @@ wst test
 wst lint
 wst validate-schemas
 ```
+
+### Profiling Workflows for Performance Optimization
+
+```bash
+# 1. Profile a workflow to identify bottlenecks
+wst profile --workflow generation --duration 30s
+
+# 2. Review the generated report
+cat profiling/reports/generation-profile.md
+
+# 3. Record baseline for future comparisons
+wst profile --baseline --workflow generation --version v1.0.0
+
+# 4. Implement optimizations based on recommendations
+
+# 5. Compare performance after optimization
+wst profile --workflow generation --compare-baseline v1.0.0
+
+# 6. Track performance over time
+wst profile --baseline --workflow generation --version v1.1.0
+```
+
+**Profiling Workflow:**
+
+1. **Profile** - Collect execution metrics
+2. **Analyze** - Identify bottlenecks (>5% of total time)
+3. **Visualize** - Generate flamegraph and reports
+4. **Optimize** - Implement recommended improvements
+5. **Verify** - Compare against baseline to measure impact
+6. **Track** - Record baseline for regression detection
+
+See [Profiling Usage Guide](docs/profiling-usage-guide.md) for detailed examples.
 
 ### Generating Training Datasets
 
