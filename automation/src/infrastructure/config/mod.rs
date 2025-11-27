@@ -14,12 +14,15 @@
 //! ```
 
 pub mod configuration;
+pub mod configuration_manager;
 
 pub use configuration::{ConfigError, ConfigResult, Configuration, InMemoryConfiguration};
+pub use configuration_manager::{CachedConfig, ConfigurationManager};
 
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::configuration::{
         ConfigError, ConfigResult, Configuration, InMemoryConfiguration,
     };
+    pub use super::configuration_manager::{CachedConfig, ConfigurationManager};
 }

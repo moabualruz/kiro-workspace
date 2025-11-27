@@ -404,6 +404,7 @@ pub mod dependency_updates;
 pub mod document_management;
 pub mod generation;
 pub mod governance;
+pub mod io_optimization;
 pub mod learning;
 pub mod llm_integration;
 pub mod mcp;

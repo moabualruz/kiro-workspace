@@ -48,11 +48,13 @@ pub mod baseline_impl;
 pub mod error;
 pub mod models;
 pub mod perf_integration;
+pub mod performance_metrics;
 pub mod pipeline;
 pub mod profiler;
 pub mod profiler_impl;
 pub mod reporter;
 pub mod reporter_impl;
+pub mod startup_profiler;
 
 #[cfg(test)]
 pub mod tests;
@@ -68,9 +70,14 @@ pub use models::{
     ProfilingDocumentation, ProfilingReport, ProfilingSession, SystemConfig, ToolValidation,
     WorkloadParams,
 };
+pub use performance_metrics::{
+    ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics, PerformanceReport,
+    ValidationResult,
+};
 pub use pipeline::ProfilingPipeline;
 pub use profiler::Profiler;
 pub use reporter::Reporter;
+pub use startup_profiler::{Bottleneck as StartupBottleneck, PhaseMetric, StartupProfiler, StartupReport};
 
 /// Prelude module for convenient imports
 ///
@@ -84,7 +91,12 @@ pub mod prelude {
     pub use super::baseline::BaselineManager;
     pub use super::error::{ProfilingError, Result};
     pub use super::models::*;
+    pub use super::performance_metrics::{
+        ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics, PerformanceReport,
+        ValidationResult,
+    };
     pub use super::pipeline::ProfilingPipeline;
     pub use super::profiler::Profiler;
     pub use super::reporter::Reporter;
+    pub use super::startup_profiler::{PhaseMetric, StartupProfiler, StartupReport};
 }
