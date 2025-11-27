@@ -1,0 +1,86 @@
+{
+  "id": "baseline-fcc05690",
+  "timestamp": "2025-11-27T09:49:56.485362100Z",
+  "system_config": {
+    "cpu_model": "Tliuzucqwdhpncvmxdkxchld Vvdzhrbsjnt",
+    "cpu_cores": 11,
+    "memory_gb": 24,
+    "os": "Windows",
+    "rust_version": "1.16.0"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7400,
+    "iterations": 39,
+    "concurrency_level": 6
+  },
+  "function_metrics": [
+    {
+      "function_name": "____4_ej_crjm57_h3h_k",
+      "cpu_time_ms": 988.8941452053217,
+      "call_count": 2824,
+      "memory_bytes": 976419,
+      "percentage_of_total": 24.136382586040952
+    },
+    {
+      "function_name": "fwm6e0qp3313m56_6fb61",
+      "cpu_time_ms": 521.480962406307,
+      "call_count": 9684,
+      "memory_bytes": 385252,
+      "percentage_of_total": 12.728019556999323
+    },
+    {
+      "function_name": "mk99tx_586u0b_",
+      "cpu_time_ms": 683.197819190134,
+      "call_count": 8886,
+      "memory_bytes": 902169,
+      "percentage_of_total": 16.675115355747348
+    },
+    {
+      "function_name": "v8_",
+      "cpu_time_ms": 476.1352328312916,
+      "call_count": 2364,
+      "memory_bytes": 791370,
+      "percentage_of_total": 11.621246013064065
+    },
+    {
+      "function_name": "th4ibv",
+      "cpu_time_ms": 136.4042300130598,
+      "call_count": 4408,
+      "memory_bytes": 933938,
+      "percentage_of_total": 3.329279173016003
+    },
+    {
+      "function_name": "wpwp___8_vr_ox2_9_",
+      "cpu_time_ms": 846.7084757607877,
+      "call_count": 4025,
+      "memory_bytes": 29398,
+      "percentage_of_total": 20.665993229803963
+    },
+    {
+      "function_name": "m3t74ezx1q_4gene4z6g_",
+      "cpu_time_ms": 7.592478623701988,
+      "call_count": 6902,
+      "memory_bytes": 956656,
+      "percentage_of_total": 0.18531302842323943
+    },
+    {
+      "function_name": "s3do__7_0m_8jj__da",
+      "cpu_time_ms": 136.0130884392916,
+      "call_count": 6177,
+      "memory_bytes": 93922,
+      "percentage_of_total": 3.3197324053305555
+    },
+    {
+      "function_name": "y73_e_w_k_2c_tf9_40d",
+      "cpu_time_ms": 300.68357015841593,
+      "call_count": 6562,
+      "memory_bytes": 189323,
+      "percentage_of_total": 7.338918651574557
+    }
+  ],
+  "total_execution_time": {
+    "secs": 28,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "baseline-90e9eac8",
+  "timestamp": "2025-11-27T09:49:53.924502600Z",
+  "system_config": {
+    "cpu_model": "Nujspmpcb Znrxymugwpjnhiujiwzikexgkadh",
+    "cpu_cores": 6,
+    "memory_gb": 38,
+    "os": "Windows",
+    "rust_version": "1.53.0"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 5272,
+    "iterations": 76,
+    "concurrency_level": 1
+  },
+  "function_metrics": [
+    {
+      "function_name": "o8731__av",
+      "cpu_time_ms": 182.9922680939133,
+      "call_count": 9649,
+      "memory_bytes": 627127,
+      "percentage_of_total": 3.769756706230107
+    },
+    {
+      "function_name": "_m_qg__1tgd_im",
+      "cpu_time_ms": 492.4649529666372,
+      "call_count": 5301,
+      "memory_bytes": 610919,
+      "percentage_of_total": 10.145090163462623
+    },
+    {
+      "function_name": "_cougl75_i65_cj",
+      "cpu_time_ms": 78.59885475432529,
+      "call_count": 8339,
+      "memory_bytes": 87288,
+      "percentage_of_total": 1.6191862251800755
+    },
+    {
+      "function_name": "b3r77j79_vi33",
+      "cpu_time_ms": 830.9105376243236,
+      "call_count": 8202,
+      "memory_bytes": 611738,
+      "percentage_of_total": 17.117283719763595
+    },
+    {
+      "function_name": "_71juir0_u2",
+      "cpu_time_ms": 845.3754673116417,
+      "call_count": 9705,
+      "memory_bytes": 763212,
+      "percentage_of_total": 17.41527043943161
+    },
+    {
+      "function_name": "je2r2ss2x",
+      "cpu_time_ms": 397.0094657787853,
+      "call_count": 6040,
+      "memory_bytes": 902811,
+      "percentage_of_total": 8.178646626142282
+    },
+    {
+      "function_name": "r8029te1gnj0p",
+      "cpu_time_ms": 873.2823244261285,
+      "call_count": 5651,
+      "memory_bytes": 565087,
+      "percentage_of_total": 17.99016938381297
+    },
+    {
+      "function_name": "_u004f_s7tyg",
+      "cpu_time_ms": 375.37913898282176,
+      "call_count": 9938,
+      "memory_bytes": 472788,
+      "percentage_of_total": 7.733048184490175
+    },
+    {
+      "function_name": "rwnv",
+      "cpu_time_ms": 778.2065685156565,
+      "call_count": 9827,
+      "memory_bytes": 662783,
+      "percentage_of_total": 16.031548551486555
+    }
+  ],
+  "total_execution_time": {
+    "secs": 44,
+    "nanos": 0
+  }
+}

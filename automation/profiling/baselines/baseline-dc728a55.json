@@ -1,0 +1,93 @@
+{
+  "id": "baseline-dc728a55",
+  "timestamp": "2025-11-27T09:51:42.761078600Z",
+  "system_config": {
+    "cpu_model": "Hppfphjwoiktjyfcwbmz Gknwzav",
+    "cpu_cores": 11,
+    "memory_gb": 33,
+    "os": "Windows",
+    "rust_version": "1.62.8"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7261,
+    "iterations": 6,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "_k1x84w5_9",
+      "cpu_time_ms": 339.36404366099134,
+      "call_count": 7273,
+      "memory_bytes": 146946,
+      "percentage_of_total": 7.584484649578373
+    },
+    {
+      "function_name": "_w",
+      "cpu_time_ms": 977.8195040262806,
+      "call_count": 5915,
+      "memory_bytes": 879359,
+      "percentage_of_total": 21.853396542369566
+    },
+    {
+      "function_name": "q0v",
+      "cpu_time_ms": 801.1597260946621,
+      "call_count": 6313,
+      "memory_bytes": 302027,
+      "percentage_of_total": 17.9052075725954
+    },
+    {
+      "function_name": "_6mq6_d66r_ef13",
+      "cpu_time_ms": 81.4190572691252,
+      "call_count": 5747,
+      "memory_bytes": 618408,
+      "percentage_of_total": 1.8196435408392806
+    },
+    {
+      "function_name": "_pc_2i",
+      "cpu_time_ms": 255.08520739865918,
+      "call_count": 1513,
+      "memory_bytes": 71041,
+      "percentage_of_total": 5.700927590850815
+    },
+    {
+      "function_name": "c6_m_u9___b_5uw2__l0t",
+      "cpu_time_ms": 339.28603452782056,
+      "call_count": 2074,
+      "memory_bytes": 799462,
+      "percentage_of_total": 7.582741214809391
+    },
+    {
+      "function_name": "__c4h__wsd_44___0",
+      "cpu_time_ms": 397.4014936323946,
+      "call_count": 7180,
+      "memory_bytes": 724228,
+      "percentage_of_total": 8.88157005574033
+    },
+    {
+      "function_name": "_z2peh1_z_9t9",
+      "cpu_time_ms": 506.25596824200335,
+      "call_count": 7382,
+      "memory_bytes": 250626,
+      "percentage_of_total": 11.314370781497935
+    },
+    {
+      "function_name": "s",
+      "cpu_time_ms": 627.0673194929216,
+      "call_count": 9110,
+      "memory_bytes": 501335,
+      "percentage_of_total": 14.014397069411757
+    },
+    {
+      "function_name": "z89g",
+      "cpu_time_ms": 149.592571992725,
+      "call_count": 6564,
+      "memory_bytes": 849112,
+      "percentage_of_total": 3.343260982307144
+    }
+  ],
+  "total_execution_time": {
+    "secs": 43,
+    "nanos": 0
+  }
+}

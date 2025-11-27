@@ -1,0 +1,86 @@
+{
+  "id": "baseline-3b18d724",
+  "timestamp": "2025-11-27T09:49:54.167312500Z",
+  "system_config": {
+    "cpu_model": "Scgnhnkkude Lhvgak",
+    "cpu_cores": 12,
+    "memory_gb": 49,
+    "os": "Windows",
+    "rust_version": "1.91.3"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 9744,
+    "iterations": 72,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "_8g_tieuqe_w",
+      "cpu_time_ms": 125.61647604964814,
+      "call_count": 8314,
+      "memory_bytes": 937941,
+      "percentage_of_total": 2.9439331940721103
+    },
+    {
+      "function_name": "_7f_xf",
+      "cpu_time_ms": 303.1725608953518,
+      "call_count": 9710,
+      "memory_bytes": 890085,
+      "percentage_of_total": 7.1051170484906665
+    },
+    {
+      "function_name": "___k",
+      "cpu_time_ms": 767.2514001074127,
+      "call_count": 2036,
+      "memory_bytes": 327037,
+      "percentage_of_total": 17.981215012605357
+    },
+    {
+      "function_name": "__153j1",
+      "cpu_time_ms": 915.6651940087222,
+      "call_count": 6790,
+      "memory_bytes": 561983,
+      "percentage_of_total": 21.459423509327998
+    },
+    {
+      "function_name": "i_8",
+      "cpu_time_ms": 660.0780258953757,
+      "call_count": 1541,
+      "memory_bytes": 415389,
+      "percentage_of_total": 15.469512218627706
+    },
+    {
+      "function_name": "d_s4_3__4c6x___",
+      "cpu_time_ms": 281.6600372296416,
+      "call_count": 9155,
+      "memory_bytes": 138884,
+      "percentage_of_total": 6.600952033682296
+    },
+    {
+      "function_name": "_n",
+      "cpu_time_ms": 638.4487263888708,
+      "call_count": 9504,
+      "memory_bytes": 41523,
+      "percentage_of_total": 14.9626104587299
+    },
+    {
+      "function_name": "h3frnf0k",
+      "cpu_time_ms": 348.77691789940485,
+      "call_count": 2981,
+      "memory_bytes": 588130,
+      "percentage_of_total": 8.173895481070511
+    },
+    {
+      "function_name": "__vo_3i30",
+      "cpu_time_ms": 226.29148463762,
+      "call_count": 3874,
+      "memory_bytes": 886397,
+      "percentage_of_total": 5.303341043393444
+    }
+  ],
+  "total_execution_time": {
+    "secs": 15,
+    "nanos": 0
+  }
+}

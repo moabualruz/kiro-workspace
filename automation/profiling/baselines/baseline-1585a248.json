@@ -1,0 +1,86 @@
+{
+  "id": "baseline-1585a248",
+  "timestamp": "2025-11-27T09:49:53.047611100Z",
+  "system_config": {
+    "cpu_model": "Phgz Shooagofhlmgfqlvarymnjflxyica",
+    "cpu_cores": 10,
+    "memory_gb": 30,
+    "os": "Linux",
+    "rust_version": "1.82.1"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4910,
+    "iterations": 20,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "_1te__",
+      "cpu_time_ms": 942.6120902818647,
+      "call_count": 8924,
+      "memory_bytes": 205868,
+      "percentage_of_total": 16.35991257121802
+    },
+    {
+      "function_name": "pcm12sa8_c_9y83w28z",
+      "cpu_time_ms": 726.8525624427652,
+      "call_count": 9884,
+      "memory_bytes": 355519,
+      "percentage_of_total": 12.615204596170251
+    },
+    {
+      "function_name": "_9__5haqe6",
+      "cpu_time_ms": 689.406125221915,
+      "call_count": 282,
+      "memory_bytes": 223246,
+      "percentage_of_total": 11.965286729263275
+    },
+    {
+      "function_name": "b",
+      "cpu_time_ms": 234.6816742252593,
+      "call_count": 6441,
+      "memory_bytes": 644436,
+      "percentage_of_total": 4.073119485709379
+    },
+    {
+      "function_name": "spgs_8_eip",
+      "cpu_time_ms": 853.9961658814158,
+      "call_count": 420,
+      "memory_bytes": 318585,
+      "percentage_of_total": 14.821900497581773
+    },
+    {
+      "function_name": "__",
+      "cpu_time_ms": 456.0720235496859,
+      "call_count": 6123,
+      "memory_bytes": 431347,
+      "percentage_of_total": 7.915555622907651
+    },
+    {
+      "function_name": "i",
+      "cpu_time_ms": 501.2194899658288,
+      "call_count": 5772,
+      "memory_bytes": 127656,
+      "percentage_of_total": 8.699132038906344
+    },
+    {
+      "function_name": "c659a",
+      "cpu_time_ms": 715.6991547343662,
+      "call_count": 5173,
+      "memory_bytes": 769028,
+      "percentage_of_total": 12.421626795862178
+    },
+    {
+      "function_name": "bp9",
+      "cpu_time_ms": 641.1790980616253,
+      "call_count": 2452,
+      "memory_bytes": 353519,
+      "percentage_of_total": 11.12826166238113
+    }
+  ],
+  "total_execution_time": {
+    "secs": 47,
+    "nanos": 0
+  }
+}

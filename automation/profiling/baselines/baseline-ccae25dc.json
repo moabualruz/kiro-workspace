@@ -1,0 +1,86 @@
+{
+  "id": "baseline-ccae25dc",
+  "timestamp": "2025-11-27T09:49:56.078935800Z",
+  "system_config": {
+    "cpu_model": "Jntckmfuczlornt Bhaqnphyjuklogadjnogixq",
+    "cpu_cores": 11,
+    "memory_gb": 63,
+    "os": "Linux",
+    "rust_version": "1.09.2"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 9876,
+    "iterations": 86,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "naldj_2_7_8l34",
+      "cpu_time_ms": 992.2205530261426,
+      "call_count": 7710,
+      "memory_bytes": 812935,
+      "percentage_of_total": 32.52853848886982
+    },
+    {
+      "function_name": "j8j_tf__d7pr_b95i1_",
+      "cpu_time_ms": 212.24355101788555,
+      "call_count": 5588,
+      "memory_bytes": 764363,
+      "percentage_of_total": 6.95810270936586
+    },
+    {
+      "function_name": "______qtva1_k",
+      "cpu_time_ms": 61.95659788950665,
+      "call_count": 8808,
+      "memory_bytes": 169530,
+      "percentage_of_total": 2.0311588718271065
+    },
+    {
+      "function_name": "dm_i4b09trdmfg_",
+      "cpu_time_ms": 86.69334951218909,
+      "call_count": 6013,
+      "memory_bytes": 323444,
+      "percentage_of_total": 2.8421180631016276
+    },
+    {
+      "function_name": "ww_xz9xizb_x61x_a_",
+      "cpu_time_ms": 498.0395021536953,
+      "call_count": 1407,
+      "memory_bytes": 867379,
+      "percentage_of_total": 16.327516160973133
+    },
+    {
+      "function_name": "s_49_",
+      "cpu_time_ms": 134.64065875883438,
+      "call_count": 1956,
+      "memory_bytes": 60485,
+      "percentage_of_total": 4.414002347810808
+    },
+    {
+      "function_name": "r_9yq1_",
+      "cpu_time_ms": 71.4600056913623,
+      "call_count": 109,
+      "memory_bytes": 760985,
+      "percentage_of_total": 2.34271456931319
+    },
+    {
+      "function_name": "_85n_q4i3fsjfh",
+      "cpu_time_ms": 508.80982949701405,
+      "call_count": 9201,
+      "memory_bytes": 692869,
+      "percentage_of_total": 16.6806060122732
+    },
+    {
+      "function_name": "h306qpo",
+      "cpu_time_ms": 484.24377174149294,
+      "call_count": 6505,
+      "memory_bytes": 474844,
+      "percentage_of_total": 15.875242776465267
+    }
+  ],
+  "total_execution_time": {
+    "secs": 28,
+    "nanos": 0
+  }
+}

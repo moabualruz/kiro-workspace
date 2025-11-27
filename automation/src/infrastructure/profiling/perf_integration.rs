@@ -41,18 +41,20 @@ impl PerfCommand {
     ///
     /// Returns Ok if successful, Err otherwise
     pub fn record(&self, pid: u32, duration_secs: u64) -> Result<()> {
+        let pid_str = pid.to_string();
+        let duration_str = duration_secs.to_string();
         let output = Command::new("perf")
             .args([
                 "record",
                 "-p",
-                &pid.to_string(),
+                &pid_str,
                 "-o",
                 &self.data_file,
                 "-F",
                 "99",
                 "--",
                 "sleep",
-                &duration_secs.to_string(),
+                &duration_str,
             ])
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
@@ -79,7 +81,7 @@ impl PerfCommand {
     /// Returns the perf report output as a string
     pub fn report(&self) -> Result<String> {
         let output = Command::new("perf")
-            .args(["report", "-i", &self.data_file, "--stdio"])
+            .args(["report", "-i", self.data_file.as_str(), "--stdio"])
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .output()
@@ -108,8 +110,9 @@ impl PerfCommand {
     ///
     /// Returns the perf stat output as a string
     pub fn stat(&self, pid: u32) -> Result<String> {
+        let pid_str = pid.to_string();
         let output = Command::new("perf")
-            .args(["stat", "-p", &pid.to_string()])
+            .args(["stat", "-p", &pid_str])
             .stdout(Stdio::piped())
             .stderr(Stdio::piped())
             .output()

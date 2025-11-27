@@ -1,0 +1,93 @@
+{
+  "id": "baseline-7e489570",
+  "timestamp": "2025-11-27T09:49:54.124667300Z",
+  "system_config": {
+    "cpu_model": "Qygzhvjkplre Wzyppusvtmqoenbphuksvcwog",
+    "cpu_cores": 10,
+    "memory_gb": 47,
+    "os": "Windows",
+    "rust_version": "1.68.0"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 7536,
+    "iterations": 51,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "__",
+      "cpu_time_ms": 804.8036122756312,
+      "call_count": 2505,
+      "memory_bytes": 729947,
+      "percentage_of_total": 14.357940433778834
+    },
+    {
+      "function_name": "_90z",
+      "cpu_time_ms": 703.0943127063157,
+      "call_count": 4891,
+      "memory_bytes": 838734,
+      "percentage_of_total": 12.5434156944472
+    },
+    {
+      "function_name": "_2_8051_a__9f_9",
+      "cpu_time_ms": 344.44992339376086,
+      "call_count": 5953,
+      "memory_bytes": 536641,
+      "percentage_of_total": 6.145091059573329
+    },
+    {
+      "function_name": "bw_9u0x_5v1__n",
+      "cpu_time_ms": 196.4596162163847,
+      "call_count": 560,
+      "memory_bytes": 56913,
+      "percentage_of_total": 3.5048991135887726
+    },
+    {
+      "function_name": "_v_dr___7_62h",
+      "cpu_time_ms": 907.7892250918702,
+      "call_count": 5417,
+      "memory_bytes": 552072,
+      "percentage_of_total": 16.19523498837305
+    },
+    {
+      "function_name": "o8w_2ri7g8lat_h2",
+      "cpu_time_ms": 974.4655639573409,
+      "call_count": 3755,
+      "memory_bytes": 894625,
+      "percentage_of_total": 17.38476108787198
+    },
+    {
+      "function_name": "__l58h6__rtj8_",
+      "cpu_time_ms": 815.1418268946356,
+      "call_count": 7506,
+      "memory_bytes": 873767,
+      "percentage_of_total": 14.542377316798753
+    },
+    {
+      "function_name": "_8i3oy_r_e_wgn3ldj",
+      "cpu_time_ms": 187.5116222463189,
+      "call_count": 1995,
+      "memory_bytes": 653295,
+      "percentage_of_total": 3.3452641884164724
+    },
+    {
+      "function_name": "m467w__1k_",
+      "cpu_time_ms": 466.91677284553174,
+      "call_count": 8094,
+      "memory_bytes": 356061,
+      "percentage_of_total": 8.329936781834917
+    },
+    {
+      "function_name": "btu8v41jn9",
+      "cpu_time_ms": 204.65343558988752,
+      "call_count": 5889,
+      "memory_bytes": 539361,
+      "percentage_of_total": 3.65107933531671
+    }
+  ],
+  "total_execution_time": {
+    "secs": 4,
+    "nanos": 0
+  }
+}

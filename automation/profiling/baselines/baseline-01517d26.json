@@ -1,0 +1,93 @@
+{
+  "id": "baseline-01517d26",
+  "timestamp": "2025-11-27T09:51:44.173603600Z",
+  "system_config": {
+    "cpu_model": "Xzxifawigeulydqmydbzydjjvs Rqxjcpgc",
+    "cpu_cores": 6,
+    "memory_gb": 28,
+    "os": "macOS",
+    "rust_version": "1.93.0"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7292,
+    "iterations": 14,
+    "concurrency_level": 3
+  },
+  "function_metrics": [
+    {
+      "function_name": "_2_cnmf02_0",
+      "cpu_time_ms": 134.8158663333269,
+      "call_count": 8818,
+      "memory_bytes": 463131,
+      "percentage_of_total": 3.089989021854978
+    },
+    {
+      "function_name": "w7__",
+      "cpu_time_ms": 259.6246489083978,
+      "call_count": 9857,
+      "memory_bytes": 765061,
+      "percentage_of_total": 5.9506149887907265
+    },
+    {
+      "function_name": "_53_n_e_w6",
+      "cpu_time_ms": 428.95296736023636,
+      "call_count": 3744,
+      "memory_bytes": 800527,
+      "percentage_of_total": 9.831631810740285
+    },
+    {
+      "function_name": "wf",
+      "cpu_time_ms": 0.4869546686698067,
+      "call_count": 9536,
+      "memory_bytes": 267772,
+      "percentage_of_total": 0.011161034834063652
+    },
+    {
+      "function_name": "su__234_1x_l__5",
+      "cpu_time_ms": 937.9435046858508,
+      "call_count": 6217,
+      "memory_bytes": 734668,
+      "percentage_of_total": 21.497730285200188
+    },
+    {
+      "function_name": "jul",
+      "cpu_time_ms": 391.90644482195836,
+      "call_count": 1361,
+      "memory_bytes": 241630,
+      "percentage_of_total": 8.982522940585854
+    },
+    {
+      "function_name": "l",
+      "cpu_time_ms": 594.6415146444684,
+      "call_count": 3559,
+      "memory_bytes": 837403,
+      "percentage_of_total": 13.629224824677802
+    },
+    {
+      "function_name": "__6r_art_",
+      "cpu_time_ms": 854.9942617577468,
+      "call_count": 9229,
+      "memory_bytes": 522638,
+      "percentage_of_total": 19.596527874904492
+    },
+    {
+      "function_name": "a16h__l16___d__4c668",
+      "cpu_time_ms": 618.4236787244075,
+      "call_count": 7994,
+      "memory_bytes": 629712,
+      "percentage_of_total": 14.174313677508172
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 141.19867940671995,
+      "call_count": 9660,
+      "memory_bytes": 966781,
+      "percentage_of_total": 3.236283540903448
+    }
+  ],
+  "total_execution_time": {
+    "secs": 43,
+    "nanos": 0
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "baseline-308a4d99",
+  "timestamp": "2025-11-27T09:51:42.799948800Z",
+  "system_config": {
+    "cpu_model": "Whqem Urlnslpctyeoygorrplgyswjafvk",
+    "cpu_cores": 4,
+    "memory_gb": 45,
+    "os": "Linux",
+    "rust_version": "1.49.4"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 1770,
+    "iterations": 57,
+    "concurrency_level": 15
+  },
+  "function_metrics": [
+    {
+      "function_name": "h__1__o",
+      "cpu_time_ms": 276.3205560762697,
+      "call_count": 6554,
+      "memory_bytes": 171924,
+      "percentage_of_total": 5.493654621798429
+    },
+    {
+      "function_name": "_3s_",
+      "cpu_time_ms": 800.981571003724,
+      "call_count": 2712,
+      "memory_bytes": 870798,
+      "percentage_of_total": 15.924678829559838
+    },
+    {
+      "function_name": "j358651wqu1_039q",
+      "cpu_time_ms": 528.0518644013457,
+      "call_count": 2236,
+      "memory_bytes": 428673,
+      "percentage_of_total": 10.49843922801392
+    },
+    {
+      "function_name": "z_33_7z",
+      "cpu_time_ms": 485.5877144417787,
+      "call_count": 1745,
+      "memory_bytes": 681652,
+      "percentage_of_total": 9.654190153682563
+    },
+    {
+      "function_name": "v693___143_86___g0356",
+      "cpu_time_ms": 821.5491660214741,
+      "call_count": 8865,
+      "memory_bytes": 972482,
+      "percentage_of_total": 16.333592538452905
+    },
+    {
+      "function_name": "_v_8_l_ist1u____89_5",
+      "cpu_time_ms": 40.10776006612902,
+      "call_count": 7743,
+      "memory_bytes": 171126,
+      "percentage_of_total": 0.7974006153796774
+    },
+    {
+      "function_name": "__i_yb9_99_2or_rav",
+      "cpu_time_ms": 358.7400776477503,
+      "call_count": 2692,
+      "memory_bytes": 541817,
+      "percentage_of_total": 7.132274607358253
+    },
+    {
+      "function_name": "s101d00xab1_x33ki",
+      "cpu_time_ms": 528.3037710225302,
+      "call_count": 5276,
+      "memory_bytes": 254561,
+      "percentage_of_total": 10.503447498094811
+    },
+    {
+      "function_name": "nlx__c0887g6vt__2_0__",
+      "cpu_time_ms": 266.6480748087701,
+      "call_count": 2106,
+      "memory_bytes": 548052,
+      "percentage_of_total": 5.3013516235198965
+    },
+    {
+      "function_name": "b58b1",
+      "cpu_time_ms": 923.5224760730333,
+      "call_count": 6840,
+      "memory_bytes": 55543,
+      "percentage_of_total": 18.36097028413971
+    }
+  ],
+  "total_execution_time": {
+    "secs": 47,
+    "nanos": 0
+  }
+}

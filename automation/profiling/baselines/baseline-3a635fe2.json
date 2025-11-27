@@ -1,0 +1,86 @@
+{
+  "id": "baseline-3a635fe2",
+  "timestamp": "2025-11-27T09:49:55.943440200Z",
+  "system_config": {
+    "cpu_model": "Cgqzwunnaavdirbnguufosupnuvdvt Xgcjg",
+    "cpu_cores": 6,
+    "memory_gb": 27,
+    "os": "Windows",
+    "rust_version": "1.81.6"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 2717,
+    "iterations": 51,
+    "concurrency_level": 6
+  },
+  "function_metrics": [
+    {
+      "function_name": "sjj_l89y_m8_",
+      "cpu_time_ms": 738.9073733085226,
+      "call_count": 5230,
+      "memory_bytes": 199030,
+      "percentage_of_total": 15.536551257249107
+    },
+    {
+      "function_name": "j__",
+      "cpu_time_ms": 544.641579284059,
+      "call_count": 4505,
+      "memory_bytes": 45805,
+      "percentage_of_total": 11.451843788602627
+    },
+    {
+      "function_name": "iau1_u8ip7",
+      "cpu_time_ms": 821.8074569643029,
+      "call_count": 1315,
+      "memory_bytes": 13369,
+      "percentage_of_total": 17.279640371627842
+    },
+    {
+      "function_name": "x_",
+      "cpu_time_ms": 55.1777123798094,
+      "call_count": 7628,
+      "memory_bytes": 226832,
+      "percentage_of_total": 1.160187849808765
+    },
+    {
+      "function_name": "d",
+      "cpu_time_ms": 267.5306142283055,
+      "call_count": 5056,
+      "memory_bytes": 470413,
+      "percentage_of_total": 5.625201819587073
+    },
+    {
+      "function_name": "_k244rq_v_nbn_6_g__",
+      "cpu_time_ms": 595.7783671175652,
+      "call_count": 6877,
+      "memory_bytes": 207285,
+      "percentage_of_total": 12.527065601248703
+    },
+    {
+      "function_name": "_eo31m20na222_21e_c35",
+      "cpu_time_ms": 817.3921643133906,
+      "call_count": 3526,
+      "memory_bytes": 178359,
+      "percentage_of_total": 17.186802726390255
+    },
+    {
+      "function_name": "x0l5_",
+      "cpu_time_ms": 354.49114345894026,
+      "call_count": 3383,
+      "memory_bytes": 405530,
+      "percentage_of_total": 7.453667427799569
+    },
+    {
+      "function_name": "gm812t",
+      "cpu_time_ms": 560.2027592863031,
+      "call_count": 7820,
+      "memory_bytes": 386864,
+      "percentage_of_total": 11.779039157686052
+    }
+  ],
+  "total_execution_time": {
+    "secs": 16,
+    "nanos": 0
+  }
+}

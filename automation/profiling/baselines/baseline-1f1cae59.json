@@ -1,0 +1,86 @@
+{
+  "id": "baseline-1f1cae59",
+  "timestamp": "2025-11-27T09:51:43.847293400Z",
+  "system_config": {
+    "cpu_model": "Hmsaurenbkmzo Idzlswjczlzlrkvzte",
+    "cpu_cores": 12,
+    "memory_gb": 22,
+    "os": "Windows",
+    "rust_version": "1.54.3"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 7646,
+    "iterations": 86,
+    "concurrency_level": 10
+  },
+  "function_metrics": [
+    {
+      "function_name": "_xck",
+      "cpu_time_ms": 681.6204668180243,
+      "call_count": 246,
+      "memory_bytes": 528325,
+      "percentage_of_total": 18.16791579000468
+    },
+    {
+      "function_name": "skz__3___5",
+      "cpu_time_ms": 391.16777653108613,
+      "call_count": 598,
+      "memory_bytes": 660283,
+      "percentage_of_total": 10.426188135101079
+    },
+    {
+      "function_name": "j6_m2_n_1",
+      "cpu_time_ms": 713.8613284032625,
+      "call_count": 8910,
+      "memory_bytes": 169899,
+      "percentage_of_total": 19.027263897628607
+    },
+    {
+      "function_name": "_649_vl4",
+      "cpu_time_ms": 316.52652631715745,
+      "call_count": 2902,
+      "memory_bytes": 39086,
+      "percentage_of_total": 8.436699828393051
+    },
+    {
+      "function_name": "si7qvc3s_9___",
+      "cpu_time_ms": 342.08982675034923,
+      "call_count": 7715,
+      "memory_bytes": 189886,
+      "percentage_of_total": 9.118064183182607
+    },
+    {
+      "function_name": "_62__c1",
+      "cpu_time_ms": 595.485745437466,
+      "call_count": 9831,
+      "memory_bytes": 885692,
+      "percentage_of_total": 15.872080437608663
+    },
+    {
+      "function_name": "_40_9_e_8e80lp_7_",
+      "cpu_time_ms": 17.557791094270463,
+      "call_count": 1882,
+      "memory_bytes": 620483,
+      "percentage_of_total": 0.4679854634475962
+    },
+    {
+      "function_name": "ia7__9ad9",
+      "cpu_time_ms": 169.08272278633825,
+      "call_count": 576,
+      "memory_bytes": 383811,
+      "percentage_of_total": 4.506731852503213
+    },
+    {
+      "function_name": "_f_____v_gpv2i_2",
+      "cpu_time_ms": 524.3891137092467,
+      "call_count": 6122,
+      "memory_bytes": 158398,
+      "percentage_of_total": 13.977070412130496
+    }
+  ],
+  "total_execution_time": {
+    "secs": 36,
+    "nanos": 0
+  }
+}

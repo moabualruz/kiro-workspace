@@ -1,0 +1,93 @@
+{
+  "id": "baseline-a2a9b22a",
+  "timestamp": "2025-11-27T09:49:54.031087600Z",
+  "system_config": {
+    "cpu_model": "Ppqubztqv Mghnefnmnzyxfgyj",
+    "cpu_cores": 14,
+    "memory_gb": 42,
+    "os": "Linux",
+    "rust_version": "1.80.0"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 8521,
+    "iterations": 50,
+    "concurrency_level": 12
+  },
+  "function_metrics": [
+    {
+      "function_name": "g2_1p__5a",
+      "cpu_time_ms": 586.5075516601052,
+      "call_count": 5834,
+      "memory_bytes": 950230,
+      "percentage_of_total": 9.62956215370981
+    },
+    {
+      "function_name": "go99q",
+      "cpu_time_ms": 835.4809234629415,
+      "call_count": 112,
+      "memory_bytes": 492527,
+      "percentage_of_total": 13.717326329308221
+    },
+    {
+      "function_name": "nvmt_f_9zso_pjso_c_a",
+      "cpu_time_ms": 883.5007576370283,
+      "call_count": 9202,
+      "memory_bytes": 940917,
+      "percentage_of_total": 14.505738987391412
+    },
+    {
+      "function_name": "__e_ra7___l_",
+      "cpu_time_ms": 990.2795260569336,
+      "call_count": 7738,
+      "memory_bytes": 472070,
+      "percentage_of_total": 16.258883996838705
+    },
+    {
+      "function_name": "jgx77ea6f_8k",
+      "cpu_time_ms": 325.93385404689036,
+      "call_count": 9939,
+      "memory_bytes": 386549,
+      "percentage_of_total": 5.351338267783471
+    },
+    {
+      "function_name": "w467_z0_n",
+      "cpu_time_ms": 654.0104159590389,
+      "call_count": 6521,
+      "memory_bytes": 552151,
+      "percentage_of_total": 10.737856540508643
+    },
+    {
+      "function_name": "_d__",
+      "cpu_time_ms": 458.4420293991218,
+      "call_count": 6232,
+      "memory_bytes": 797462,
+      "percentage_of_total": 7.526921014872225
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 694.1254815574734,
+      "call_count": 4346,
+      "memory_bytes": 178997,
+      "percentage_of_total": 11.396484918586433
+    },
+    {
+      "function_name": "__7gih86816___",
+      "cpu_time_ms": 381.82223808402125,
+      "call_count": 4004,
+      "memory_bytes": 371039,
+      "percentage_of_total": 6.26894054968528
+    },
+    {
+      "function_name": "o_72d_599yog_9p9_s",
+      "cpu_time_ms": 280.59524451903036,
+      "call_count": 7653,
+      "memory_bytes": 918930,
+      "percentage_of_total": 4.606947241315798
+    }
+  ],
+  "total_execution_time": {
+    "secs": 49,
+    "nanos": 0
+  }
+}

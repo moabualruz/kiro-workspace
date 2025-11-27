@@ -1,0 +1,86 @@
+{
+  "id": "baseline-5378e4c9",
+  "timestamp": "2025-11-27T09:51:43.727040600Z",
+  "system_config": {
+    "cpu_model": "Stwpmkfltgpoyqgvxgdtg Uzkjyqiyovogrfiqdsdnw",
+    "cpu_cores": 7,
+    "memory_gb": 29,
+    "os": "Linux",
+    "rust_version": "1.91.6"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 5450,
+    "iterations": 48,
+    "concurrency_level": 6
+  },
+  "function_metrics": [
+    {
+      "function_name": "_q",
+      "cpu_time_ms": 308.1120118694381,
+      "call_count": 3553,
+      "memory_bytes": 377012,
+      "percentage_of_total": 5.796898322055047
+    },
+    {
+      "function_name": "n22dab_49f_8p",
+      "cpu_time_ms": 915.8610997448422,
+      "call_count": 2453,
+      "memory_bytes": 634119,
+      "percentage_of_total": 17.23124535175899
+    },
+    {
+      "function_name": "__g24q__zo",
+      "cpu_time_ms": 485.2549698381403,
+      "call_count": 6052,
+      "memory_bytes": 569055,
+      "percentage_of_total": 9.129711312961017
+    },
+    {
+      "function_name": "fdj2o",
+      "cpu_time_ms": 648.9071151115851,
+      "call_count": 1425,
+      "memory_bytes": 422202,
+      "percentage_of_total": 12.208704697802956
+    },
+    {
+      "function_name": "i_27kzp__5",
+      "cpu_time_ms": 66.94153863085323,
+      "call_count": 9960,
+      "memory_bytes": 843697,
+      "percentage_of_total": 1.25945525658186
+    },
+    {
+      "function_name": "__9w07zx6xh3___e",
+      "cpu_time_ms": 734.9894735582565,
+      "call_count": 813,
+      "memory_bytes": 388391,
+      "percentage_of_total": 13.828280241808377
+    },
+    {
+      "function_name": "f0v_hjp92z___8n_7t2_",
+      "cpu_time_ms": 651.6268319740001,
+      "call_count": 8695,
+      "memory_bytes": 795774,
+      "percentage_of_total": 12.25987414757721
+    },
+    {
+      "function_name": "__",
+      "cpu_time_ms": 830.3381666889205,
+      "call_count": 7222,
+      "memory_bytes": 388825,
+      "percentage_of_total": 15.622194980366203
+    },
+    {
+      "function_name": "sv7n1c_",
+      "cpu_time_ms": 673.0872361348225,
+      "call_count": 7770,
+      "memory_bytes": 474656,
+      "percentage_of_total": 12.663635689088327
+    }
+  ],
+  "total_execution_time": {
+    "secs": 23,
+    "nanos": 0
+  }
+}

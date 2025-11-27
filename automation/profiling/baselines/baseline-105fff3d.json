@@ -1,0 +1,93 @@
+{
+  "id": "baseline-105fff3d",
+  "timestamp": "2025-11-27T09:49:52.909591900Z",
+  "system_config": {
+    "cpu_model": "Ezlcpyhtsfvjcbvwvcqcwiixzq Ryikzaddovrvdzagaptuhsohksmrceg",
+    "cpu_cores": 15,
+    "memory_gb": 29,
+    "os": "macOS",
+    "rust_version": "1.55.0"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 7975,
+    "iterations": 59,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "_hbwli_7m",
+      "cpu_time_ms": 451.88389942515363,
+      "call_count": 289,
+      "memory_bytes": 52459,
+      "percentage_of_total": 7.6839648893035015
+    },
+    {
+      "function_name": "p5a",
+      "cpu_time_ms": 654.1098546895491,
+      "call_count": 9193,
+      "memory_bytes": 280150,
+      "percentage_of_total": 11.122673685820054
+    },
+    {
+      "function_name": "c_v5sg_0n9_k347f1",
+      "cpu_time_ms": 803.7248099127403,
+      "call_count": 1513,
+      "memory_bytes": 688546,
+      "percentage_of_total": 13.666769778449556
+    },
+    {
+      "function_name": "u_7eh8__iw5m_2h_lqdhx",
+      "cpu_time_ms": 984.9776187362957,
+      "call_count": 8313,
+      "memory_bytes": 672149,
+      "percentage_of_total": 16.748845109877735
+    },
+    {
+      "function_name": "p387_o___gpu3t_32f_f_",
+      "cpu_time_ms": 918.9429873497024,
+      "call_count": 6296,
+      "memory_bytes": 869117,
+      "percentage_of_total": 15.625973085231228
+    },
+    {
+      "function_name": "v6r96v6f__l5",
+      "cpu_time_ms": 553.0316313469485,
+      "call_count": 4137,
+      "memory_bytes": 100465,
+      "percentage_of_total": 9.403910259582151
+    },
+    {
+      "function_name": "n_1_5_j_5__nvs4_",
+      "cpu_time_ms": 577.5656568286417,
+      "call_count": 3210,
+      "memory_bytes": 411170,
+      "percentage_of_total": 9.82109394467123
+    },
+    {
+      "function_name": "anh_ba_7x",
+      "cpu_time_ms": 598.6481364606223,
+      "call_count": 2582,
+      "memory_bytes": 751233,
+      "percentage_of_total": 10.179586543052523
+    },
+    {
+      "function_name": "_",
+      "cpu_time_ms": 179.09397245731932,
+      "call_count": 4561,
+      "memory_bytes": 41707,
+      "percentage_of_total": 3.045365851712238
+    },
+    {
+      "function_name": "joh8im_zs_",
+      "cpu_time_ms": 158.89030628567667,
+      "call_count": 1968,
+      "memory_bytes": 98366,
+      "percentage_of_total": 2.7018168522997805
+    }
+  ],
+  "total_execution_time": {
+    "secs": 47,
+    "nanos": 0
+  }
+}

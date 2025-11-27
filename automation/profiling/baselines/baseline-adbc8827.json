@@ -1,0 +1,86 @@
+{
+  "id": "baseline-adbc8827",
+  "timestamp": "2025-11-27T09:49:54.238795300Z",
+  "system_config": {
+    "cpu_model": "Eldbh Eznephbwyrbofjzpahkhqpvi",
+    "cpu_cores": 5,
+    "memory_gb": 18,
+    "os": "macOS",
+    "rust_version": "1.85.5"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 537,
+    "iterations": 47,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "n4clwh3__f__",
+      "cpu_time_ms": 860.9805100775349,
+      "call_count": 4770,
+      "memory_bytes": 135039,
+      "percentage_of_total": 14.192368654496299
+    },
+    {
+      "function_name": "f__ir2t25_b70s_k",
+      "cpu_time_ms": 790.2450647608872,
+      "call_count": 7790,
+      "memory_bytes": 574191,
+      "percentage_of_total": 13.02636837327806
+    },
+    {
+      "function_name": "ina3__ex__u4_a4671",
+      "cpu_time_ms": 813.2538021100391,
+      "call_count": 3306,
+      "memory_bytes": 612802,
+      "percentage_of_total": 13.4056434891622
+    },
+    {
+      "function_name": "y4_z9e__d2e9_j_",
+      "cpu_time_ms": 277.3329381533337,
+      "call_count": 8100,
+      "memory_bytes": 645605,
+      "percentage_of_total": 4.571545176966061
+    },
+    {
+      "function_name": "_8a1_x",
+      "cpu_time_ms": 629.5257049496198,
+      "call_count": 4294,
+      "memory_bytes": 824594,
+      "percentage_of_total": 10.377076806677172
+    },
+    {
+      "function_name": "h_h0s_c",
+      "cpu_time_ms": 327.97821049573446,
+      "call_count": 949,
+      "memory_bytes": 399227,
+      "percentage_of_total": 5.40637984195283
+    },
+    {
+      "function_name": "s6o__0ka_7_nnfwn6___",
+      "cpu_time_ms": 908.7326610992466,
+      "call_count": 1821,
+      "memory_bytes": 274611,
+      "percentage_of_total": 14.979513222129173
+    },
+    {
+      "function_name": "__5",
+      "cpu_time_ms": 483.88218585515887,
+      "call_count": 4192,
+      "memory_bytes": 966638,
+      "percentage_of_total": 7.976294801820156
+    },
+    {
+      "function_name": "ry_58pau",
+      "cpu_time_ms": 974.5722035047963,
+      "call_count": 7654,
+      "memory_bytes": 644927,
+      "percentage_of_total": 16.06480963351804
+    }
+  ],
+  "total_execution_time": {
+    "secs": 50,
+    "nanos": 0
+  }
+}

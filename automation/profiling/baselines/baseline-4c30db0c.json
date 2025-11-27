@@ -1,0 +1,156 @@
+{
+  "id": "baseline-4c30db0c",
+  "timestamp": "2025-11-27T09:49:54.229559100Z",
+  "system_config": {
+    "cpu_model": "Hvjyldwsfkdcnvrgcrpaejfdusmv Ggiobzntwu",
+    "cpu_cores": 14,
+    "memory_gb": 30,
+    "os": "Linux",
+    "rust_version": "1.95.4"
+  },
+  "workload_params": {
+    "workflow_type": "optimization",
+    "input_size": 867,
+    "iterations": 87,
+    "concurrency_level": 7
+  },
+  "function_metrics": [
+    {
+      "function_name": "zn_q_",
+      "cpu_time_ms": 475.5146360838387,
+      "call_count": 5230,
+      "memory_bytes": 601051,
+      "percentage_of_total": 4.818337202315172
+    },
+    {
+      "function_name": "b_p396_14_e_",
+      "cpu_time_ms": 489.3549403627303,
+      "call_count": 796,
+      "memory_bytes": 542955,
+      "percentage_of_total": 4.9585794744512235
+    },
+    {
+      "function_name": "_x32",
+      "cpu_time_ms": 492.5897996553052,
+      "call_count": 528,
+      "memory_bytes": 15744,
+      "percentage_of_total": 4.991357945797626
+    },
+    {
+      "function_name": "_82l6u6__11_z_0j",
+      "cpu_time_ms": 795.6017731745043,
+      "call_count": 8077,
+      "memory_bytes": 947403,
+      "percentage_of_total": 8.061744751929664
+    },
+    {
+      "function_name": "tu9_c_",
+      "cpu_time_ms": 583.12531027001,
+      "call_count": 9693,
+      "memory_bytes": 865930,
+      "percentage_of_total": 5.908744259115055
+    },
+    {
+      "function_name": "__0w_5_35798_1h17_",
+      "cpu_time_ms": 26.48553400043669,
+      "call_count": 9517,
+      "memory_bytes": 518224,
+      "percentage_of_total": 0.26837498599094073
+    },
+    {
+      "function_name": "owh2_2_q5_8_wv25",
+      "cpu_time_ms": 602.5717005589706,
+      "call_count": 2777,
+      "memory_bytes": 566105,
+      "percentage_of_total": 6.1057923806023595
+    },
+    {
+      "function_name": "_90p170",
+      "cpu_time_ms": 158.12051805677027,
+      "call_count": 9557,
+      "memory_bytes": 373699,
+      "percentage_of_total": 1.6022177169494236
+    },
+    {
+      "function_name": "u_c6n",
+      "cpu_time_ms": 893.985729852157,
+      "call_count": 452,
+      "memory_bytes": 708525,
+      "percentage_of_total": 9.058658500946883
+    },
+    {
+      "function_name": "w",
+      "cpu_time_ms": 825.9878268660364,
+      "call_count": 4044,
+      "memory_bytes": 981027,
+      "percentage_of_total": 8.369643272444693
+    },
+    {
+      "function_name": "__x_19n3_",
+      "cpu_time_ms": 863.4879330494942,
+      "call_count": 6175,
+      "memory_bytes": 460562,
+      "percentage_of_total": 8.749627699848661
+    },
+    {
+      "function_name": "_0zw__uy7",
+      "cpu_time_ms": 657.6608802918471,
+      "call_count": 9663,
+      "memory_bytes": 492648,
+      "percentage_of_total": 6.664004944442657
+    },
+    {
+      "function_name": "_5_71_yvi_sw",
+      "cpu_time_ms": 976.4013817729992,
+      "call_count": 1872,
+      "memory_bytes": 350216,
+      "percentage_of_total": 9.893767184401241
+    },
+    {
+      "function_name": "__v0",
+      "cpu_time_ms": 512.3556477061821,
+      "call_count": 537,
+      "memory_bytes": 174814,
+      "percentage_of_total": 5.191643097445528
+    },
+    {
+      "function_name": "touv2i",
+      "cpu_time_ms": 361.6823659579741,
+      "call_count": 1803,
+      "memory_bytes": 891364,
+      "percentage_of_total": 3.664887402139643
+    },
+    {
+      "function_name": "tn__xq_0_ep6",
+      "cpu_time_ms": 279.3566023526918,
+      "call_count": 355,
+      "memory_bytes": 227039,
+      "percentage_of_total": 2.830689547042711
+    },
+    {
+      "function_name": "__82io_qto2_8b__02",
+      "cpu_time_ms": 217.557978745554,
+      "call_count": 4680,
+      "memory_bytes": 413520,
+      "percentage_of_total": 2.204490930675317
+    },
+    {
+      "function_name": "tb",
+      "cpu_time_ms": 613.9357636125949,
+      "call_count": 6817,
+      "memory_bytes": 319320,
+      "percentage_of_total": 6.220943174343815
+    },
+    {
+      "function_name": "yp5l_te7d__2_b7gft",
+      "cpu_time_ms": 43.077103981170964,
+      "call_count": 876,
+      "memory_bytes": 310444,
+      "percentage_of_total": 0.4364955291173832
+    }
+  ],
+  "total_execution_time": {
+    "secs": 40,
+    "nanos": 0
+  }
+}

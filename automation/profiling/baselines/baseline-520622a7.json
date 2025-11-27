@@ -1,0 +1,86 @@
+{
+  "id": "baseline-520622a7",
+  "timestamp": "2025-11-27T09:49:52.815776500Z",
+  "system_config": {
+    "cpu_model": "Tydsmndyaacuf Vzwynzepfkqiqfe",
+    "cpu_cores": 12,
+    "memory_gb": 46,
+    "os": "Windows",
+    "rust_version": "1.18.9"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 4852,
+    "iterations": 9,
+    "concurrency_level": 14
+  },
+  "function_metrics": [
+    {
+      "function_name": "_s3l7",
+      "cpu_time_ms": 98.88897178473282,
+      "call_count": 302,
+      "memory_bytes": 756589,
+      "percentage_of_total": 3.0788956626245914
+    },
+    {
+      "function_name": "y10x_9i_j_",
+      "cpu_time_ms": 223.3403822762016,
+      "call_count": 1706,
+      "memory_bytes": 588457,
+      "percentage_of_total": 6.953674629927524
+    },
+    {
+      "function_name": "zu6_r_",
+      "cpu_time_ms": 36.71212253898413,
+      "call_count": 7885,
+      "memory_bytes": 630375,
+      "percentage_of_total": 1.1430273043699657
+    },
+    {
+      "function_name": "th3n8k74_t7_vg9",
+      "cpu_time_ms": 539.068727303212,
+      "call_count": 5418,
+      "memory_bytes": 420141,
+      "percentage_of_total": 16.783836826248198
+    },
+    {
+      "function_name": "mayn_a5bz___g68",
+      "cpu_time_ms": 381.99005999683715,
+      "call_count": 6780,
+      "memory_bytes": 408958,
+      "percentage_of_total": 11.893212333627936
+    },
+    {
+      "function_name": "_dq2",
+      "cpu_time_ms": 790.1804392526424,
+      "call_count": 9504,
+      "memory_bytes": 723720,
+      "percentage_of_total": 24.60216830246546
+    },
+    {
+      "function_name": "g",
+      "cpu_time_ms": 394.5664672985282,
+      "call_count": 4223,
+      "memory_bytes": 411929,
+      "percentage_of_total": 12.284777188573216
+    },
+    {
+      "function_name": "___1__wig28i_u9_k_l6",
+      "cpu_time_ms": 293.87647044775537,
+      "call_count": 921,
+      "memory_bytes": 844723,
+      "percentage_of_total": 9.149806837699465
+    },
+    {
+      "function_name": "iw1_3nl92__17",
+      "cpu_time_ms": 453.2088672685102,
+      "call_count": 2593,
+      "memory_bytes": 454086,
+      "percentage_of_total": 14.110600914463642
+    }
+  ],
+  "total_execution_time": {
+    "secs": 20,
+    "nanos": 0
+  }
+}

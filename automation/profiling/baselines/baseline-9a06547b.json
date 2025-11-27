@@ -1,0 +1,86 @@
+{
+  "id": "baseline-9a06547b",
+  "timestamp": "2025-11-27T09:49:56.579009200Z",
+  "system_config": {
+    "cpu_model": "Rtbqn Kpdzvpltjq",
+    "cpu_cores": 14,
+    "memory_gb": 9,
+    "os": "macOS",
+    "rust_version": "1.41.7"
+  },
+  "workload_params": {
+    "workflow_type": "generation",
+    "input_size": 2350,
+    "iterations": 74,
+    "concurrency_level": 11
+  },
+  "function_metrics": [
+    {
+      "function_name": "vxt_xu813p80_880y",
+      "cpu_time_ms": 25.668124171895876,
+      "call_count": 4835,
+      "memory_bytes": 361023,
+      "percentage_of_total": 0.6387945489376088
+    },
+    {
+      "function_name": "_pq1i5__cz",
+      "cpu_time_ms": 365.15999017080134,
+      "call_count": 6754,
+      "memory_bytes": 344795,
+      "percentage_of_total": 9.087622050177641
+    },
+    {
+      "function_name": "__i_ap10_ysw__w19ih_j",
+      "cpu_time_ms": 483.13966966952074,
+      "call_count": 6848,
+      "memory_bytes": 27002,
+      "percentage_of_total": 12.023745299562
+    },
+    {
+      "function_name": "__g08h",
+      "cpu_time_ms": 175.54677143531694,
+      "call_count": 5702,
+      "memory_bytes": 198314,
+      "percentage_of_total": 4.368777395866639
+    },
+    {
+      "function_name": "dke_858yy5g9d___",
+      "cpu_time_ms": 932.779233158319,
+      "call_count": 5849,
+      "memory_bytes": 987585,
+      "percentage_of_total": 23.213783972423666
+    },
+    {
+      "function_name": "d",
+      "cpu_time_ms": 219.39777322743882,
+      "call_count": 9376,
+      "memory_bytes": 520905,
+      "percentage_of_total": 5.460083512459723
+    },
+    {
+      "function_name": "_5__",
+      "cpu_time_ms": 934.8563855550332,
+      "call_count": 5246,
+      "memory_bytes": 315380,
+      "percentage_of_total": 23.265477412094125
+    },
+    {
+      "function_name": "b_eq_0_kg____u_",
+      "cpu_time_ms": 284.8712759184892,
+      "call_count": 8423,
+      "memory_bytes": 849127,
+      "percentage_of_total": 7.089502021533643
+    },
+    {
+      "function_name": "_d2_ur6161_i1",
+      "cpu_time_ms": 596.793551768523,
+      "call_count": 3827,
+      "memory_bytes": 730278,
+      "percentage_of_total": 14.85221378694496
+    }
+  ],
+  "total_execution_time": {
+    "secs": 20,
+    "nanos": 0
+  }
+}

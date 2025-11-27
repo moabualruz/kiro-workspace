@@ -1,0 +1,93 @@
+{
+  "id": "baseline-f51957da",
+  "timestamp": "2025-11-27T09:49:53.708749300Z",
+  "system_config": {
+    "cpu_model": "Mmfgktriex Hkukggkkkfqxdvyhwlaekyikqhy",
+    "cpu_cores": 8,
+    "memory_gb": 41,
+    "os": "macOS",
+    "rust_version": "1.66.8"
+  },
+  "workload_params": {
+    "workflow_type": "analysis",
+    "input_size": 8977,
+    "iterations": 4,
+    "concurrency_level": 1
+  },
+  "function_metrics": [
+    {
+      "function_name": "n7",
+      "cpu_time_ms": 58.319562085344785,
+      "call_count": 1186,
+      "memory_bytes": 842168,
+      "percentage_of_total": 1.0170544168341566
+    },
+    {
+      "function_name": "hhxh6sb2",
+      "cpu_time_ms": 329.83615186624706,
+      "call_count": 1945,
+      "memory_bytes": 413145,
+      "percentage_of_total": 5.752123354359803
+    },
+    {
+      "function_name": "_f",
+      "cpu_time_ms": 776.6822645973699,
+      "call_count": 5545,
+      "memory_bytes": 63136,
+      "percentage_of_total": 13.544822687960693
+    },
+    {
+      "function_name": "h_26bb_x2_",
+      "cpu_time_ms": 702.8755639331838,
+      "call_count": 7492,
+      "memory_bytes": 56585,
+      "percentage_of_total": 12.257682863546094
+    },
+    {
+      "function_name": "y66_164_4_z41u",
+      "cpu_time_ms": 852.8118517656942,
+      "call_count": 9869,
+      "memory_bytes": 151536,
+      "percentage_of_total": 14.872472109744708
+    },
+    {
+      "function_name": "s__m8_57a9__3_",
+      "cpu_time_ms": 430.48084571834534,
+      "call_count": 2630,
+      "memory_bytes": 291045,
+      "percentage_of_total": 7.507299949537298
+    },
+    {
+      "function_name": "ya_usb331",
+      "cpu_time_ms": 799.8808108715783,
+      "call_count": 4360,
+      "memory_bytes": 692998,
+      "percentage_of_total": 13.949389922498352
+    },
+    {
+      "function_name": "y7",
+      "cpu_time_ms": 854.4384541207191,
+      "call_count": 6991,
+      "memory_bytes": 466747,
+      "percentage_of_total": 14.900838974145886
+    },
+    {
+      "function_name": "_3rnk_a_2ia64",
+      "cpu_time_ms": 640.6019841184275,
+      "call_count": 5384,
+      "memory_bytes": 307733,
+      "percentage_of_total": 11.171673004453066
+    },
+    {
+      "function_name": "a32____k_q_l6_hn",
+      "cpu_time_ms": 288.23590671064403,
+      "call_count": 8600,
+      "memory_bytes": 736745,
+      "percentage_of_total": 5.026642716919937
+    }
+  ],
+  "total_execution_time": {
+    "secs": 1,
+    "nanos": 0
+  }
+}
