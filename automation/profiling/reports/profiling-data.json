@@ -1,0 +1,154 @@
+{
+  "workflow": "generation",
+  "iterations": 10,
+  "total_time_ms": 200.12,
+  "timestamp": "2025-11-28T04:30:00Z",
+  "functions": [
+    {
+      "name": "template_rendering",
+      "cpu_time": 45.20,
+      "calls": 100,
+      "memory": 2048,
+      "percentage": 22.58
+    },
+    {
+      "name": "code_generation",
+      "cpu_time": 38.50,
+      "calls": 50,
+      "memory": 1536,
+      "percentage": 19.23
+    },
+    {
+      "name": "file_writing",
+      "cpu_time": 28.30,
+      "calls": 75,
+      "memory": 512,
+      "percentage": 14.14
+    },
+    {
+      "name": "validation",
+      "cpu_time": 22.10,
+      "calls": 200,
+      "memory": 256,
+      "percentage": 11.04
+    },
+    {
+      "name": "parsing",
+      "cpu_time": 18.90,
+      "calls": 150,
+      "memory": 768,
+      "percentage": 9.44
+    },
+    {
+      "name": "formatting",
+      "cpu_time": 15.40,
+      "calls": 100,
+      "memory": 384,
+      "percentage": 7.69
+    },
+    {
+      "name": "caching",
+      "cpu_time": 12.70,
+      "calls": 300,
+      "memory": 1024,
+      "percentage": 6.34
+    },
+    {
+      "name": "dependency_resolution",
+      "cpu_time": 10.20,
+      "calls": 50,
+      "memory": 512,
+      "percentage": 5.09
+    },
+    {
+      "name": "error_handling",
+      "cpu_time": 5.80,
+      "calls": 100,
+      "memory": 128,
+      "percentage": 2.90
+    },
+    {
+      "name": "logging",
+      "cpu_time": 2.90,
+      "calls": 500,
+      "memory": 64,
+      "percentage": 1.45
+    }
+  ],
+  "bottlenecks": [
+    {
+      "name": "template_rendering",
+      "cpu_time": 45.20,
+      "calls": 100,
+      "memory": 2048,
+      "percentage": 22.58,
+      "optimization_suggestions": [
+        "Consider caching rendered templates",
+        "Profile with actual workload data",
+        "Analyze algorithm complexity"
+      ]
+    },
+    {
+      "name": "code_generation",
+      "cpu_time": 38.50,
+      "calls": 50,
+      "memory": 1536,
+      "percentage": 19.23,
+      "optimization_suggestions": [
+        "Implement incremental code generation",
+        "Cache intermediate results",
+        "Consider parallel generation for independent modules"
+      ]
+    },
+    {
+      "name": "file_writing",
+      "cpu_time": 28.30,
+      "calls": 75,
+      "memory": 512,
+      "percentage": 14.14,
+      "optimization_suggestions": [
+        "Batch file write operations",
+        "Use buffered I/O",
+        "Consider asynchronous file operations"
+      ]
+    },
+    {
+      "name": "validation",
+      "cpu_time": 22.10,
+      "calls": 200,
+      "memory": 256,
+      "percentage": 11.04,
+      "optimization_suggestions": [
+        "Cache validation results",
+        "Implement lazy validation",
+        "Consider parallel validation for independent items"
+      ]
+    }
+  ],
+  "recommendations": [
+    {
+      "strategy": "Caching",
+      "description": "Implement memoization for expensive operations",
+      "estimated_impact": "10-50%",
+      "implementation_effort": "Medium"
+    },
+    {
+      "strategy": "Algorithm Improvement",
+      "description": "Review algorithmic complexity and consider alternative algorithms",
+      "estimated_impact": "20-100%",
+      "implementation_effort": "High"
+    },
+    {
+      "strategy": "Memory Optimization",
+      "description": "Reduce unnecessary allocations and use stack allocation where possible",
+      "estimated_impact": "5-20%",
+      "implementation_effort": "Medium"
+    },
+    {
+      "strategy": "I/O Optimization",
+      "description": "Batch I/O operations and use asynchronous I/O",
+      "estimated_impact": "10-50%",
+      "implementation_effort": "Medium"
+    }
+  ]
+}

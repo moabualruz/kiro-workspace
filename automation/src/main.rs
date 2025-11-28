@@ -244,6 +244,46 @@ enum Commands {
         should_stop_on_failure: bool,
     },
 
+    /// Profile performance of major execution paths
+    ///
+    /// Executes profiling on specified workflows to identify bottlenecks,
+    /// generate flamegraph visualizations, and establish performance baselines.
+    ///
+    /// EXAMPLES:
+    ///
+    ///   # Profile generation workflow
+    ///   wst profile --workflow generation
+    ///
+    ///   # Generate detailed reports
+    ///   wst profile --workflow generation --report
+    ///
+    ///   # Record baseline for comparison
+    ///   wst profile --workflow generation --baseline record
+    ///
+    ///   # Compare against baseline
+    ///   wst profile --workflow generation --baseline compare
+    Profile {
+        /// Workflow to profile (e.g., "generation", "validation")
+        #[arg(short, long)]
+        workflow: Option<String>,
+
+        /// Generate detailed profiling reports
+        #[arg(short, long)]
+        should_report: bool,
+
+        /// Baseline mode: "record" to save baseline, "compare" to compare against baseline
+        #[arg(short, long)]
+        baseline: Option<String>,
+
+        /// Output directory for reports (default: profiling/reports)
+        #[arg(short, long)]
+        output_dir: Option<String>,
+
+        /// Number of iterations to profile (default: 10)
+        #[arg(short, long)]
+        iterations: Option<u32>,
+    },
+
     /// Validate shared schemas
     ValidateSchemas {
         /// Path to schemas (default: shared/)
@@ -651,6 +691,14 @@ async fn main() -> Result<()> {
             is_verbose,
             should_stop_on_failure,
         } => commands::lint::run(filter, should_fix, is_verbose, should_stop_on_failure),
+
+        Commands::Profile {
+            workflow,
+            should_report,
+            baseline,
+            output_dir,
+            iterations,
+        } => commands::profiling::run(workflow, should_report, baseline, output_dir, iterations).await,
 
         Commands::ValidateSchemas {
             path,

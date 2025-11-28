@@ -14,18 +14,20 @@ use clap::Parser;
 ///
 /// Measures the time from process start to command execution.
 /// This includes process initialization and basic CLI setup.
+/// Note: We benchmark actual commands instead of --help/--version to avoid
+/// clap's output handling which interferes with criterion measurements.
 fn cli_startup_benchmark(c: &mut Criterion) {
-    c.bench_function("cli_startup_help", |b| {
+    c.bench_function("cli_startup_project_list", |b| {
         b.iter(|| {
-            let args = vec!["wst", "--help"];
+            let args = vec!["wst", "project", "list"];
             let result = CliParser::parse_from(black_box(args));
             black_box(result)
         });
     });
 
-    c.bench_function("cli_startup_version", |b| {
+    c.bench_function("cli_startup_project_info", |b| {
         b.iter(|| {
-            let args = vec!["wst", "--version"];
+            let args = vec!["wst", "project", "info", "test"];
             let result = CliParser::parse_from(black_box(args));
             black_box(result)
         });

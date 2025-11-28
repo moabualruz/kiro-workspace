@@ -70,14 +70,14 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Create `benches/common/mod.rs` for shared benchmark utilities
     - _Requirements: F16-1.4_
 
-  - [ ] 1.3 Create benches/README.md documentation
+  - [x] 1.3 Create benches/README.md documentation
     - Document setup instructions for running benchmarks
     - Include execution commands (`cargo bench`, `cargo bench --no-run`)
     - Provide interpretation guidelines for benchmark results
     - Include troubleshooting section
     - _Requirements: F16-1.3_
 
-  - [-] 1.4 Validate benchmark compilation
+  - [x] 1.4 Validate benchmark compilation
     - Run `cargo bench --no-run` to verify all benchmarks compile
     - Fix any compilation errors
     - Verify benchmark structure is correct
@@ -113,7 +113,7 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Ensure minimum 100 iterations
     - _Requirements: F16-3.1, F16-2.2_
 
-  - [ ] 2.4 Implement full CLI dispatch benchmark
+  - [x] 2.4 Implement full CLI dispatch benchmark
     - Create `benches/cli/dispatch.rs`
     - Benchmark end-to-end CLI dispatch time
     - Include startup, parsing, routing, and execution
@@ -215,10 +215,8 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Create `tests/properties/infrastructure_benchmarks.rs`
     - Verify all infrastructure benchmarks run ≥100 iterations
     - Run 100+ iterations to verify property holds
--
 
 - [x] 5. Baseline Management
-
 
   - Implement baseline file format and metadata collection
   - Create initial baseline for regression detection
@@ -227,14 +225,12 @@ This implementation plan breaks down the benchmark suite feature into actionable
 
   - [x] 5.1 Implement baseline file format and serialization
 
-
     - Create `src/benchmarking/baseline.rs` module
     - Define `BaselineMetadata` struct with Rust version, system, CPU, timestamp, creator
     - Define `BenchmarkResult` struct with name, mean, median, stddev, min, max
     - Implement JSON serialization/deserialization using `serde_json`
     - Implement baseline file I/O operations
     - _Requirements: F16-4.1, F16-4.2_
-
 
   - [x] 5.2 Implement baseline metadata collection
 
@@ -245,7 +241,6 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Create function to record creator information
     - _Requirements: F16-4.2_
 
-
   - [x] 5.3 Create initial baseline file
 
     - Run all benchmarks to completion
@@ -255,7 +250,6 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Commit baseline file to version control
     - _Requirements: F16-4.1, F16-4.2_
 
-
   - [x] 5.4 Write unit tests for baseline operations
 
     - Create `tests/baseline_operations.rs`
@@ -263,10 +257,8 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Test metadata collection functions
     - Test baseline file I/O operations
     - Verify baseline format is correct
--
 
 - [x] 6. Regression Detection and Reporting
-
 
   - Implement regression detection with 5% threshold
   - Generate human-readable reports with timing units
@@ -275,13 +267,11 @@ This implementation plan breaks down the benchmark suite feature into actionable
 
   - [x] 6.1 Implement regression detection (5% threshold)
 
-
     - Create `src/benchmarking/regression.rs` module
     - Implement function to compare current vs baseline results
     - Implement 5% threshold detection logic
     - Create `RegressionReport` struct with benchmark name, baseline, current, change %, is_regression flag
     - _Requirements: F16-4.3, F16-4.4_
-
 
   - [x] 6.2 Implement regression report generation
 
@@ -291,8 +281,6 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Include stable benchmarks (changes within ±5%)
     - _Requirements: F16-4.4_
 
-
-
   - [x] 6.3 Implement human-readable report formatting
 
     - Create function to format timing values with appropriate units (µs, ms, s)
@@ -300,7 +288,6 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Include comparison against baseline
     - Include optimization suggestions for slowest operations
     - _Requirements: F16-2.4, F16-3.4_
-
 
   - [x] 6.4 Write property tests for regression detection
 
@@ -315,7 +302,6 @@ This implementation plan breaks down the benchmark suite feature into actionable
     - Run 100+ iterations to verify properties hold
 
 - [x] 7. Checkpoint - Ensure all tests pass
-
 
 
 

@@ -271,6 +271,7 @@ pub mod generate;
 pub mod generation;
 pub mod learning;
 pub mod lint;
+pub mod profiling;
 pub mod project;
 pub mod scaffold;
 pub mod snapshot;
