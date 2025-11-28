@@ -38,6 +38,10 @@ pub enum DocumentError {
     SerializationError(String),
     /// Audit tampering detected
     AuditTamperingDetected(String),
+    /// Security error (e.g., path traversal attempt)
+    SecurityError(String),
+    /// Invalid path error
+    InvalidPath(String),
 }
 
 impl DocumentError {
@@ -116,6 +120,16 @@ impl DocumentError {
         DocumentError::AuditTamperingDetected(msg.into())
     }
 
+    /// Create security error
+    pub fn security_error(msg: impl Into<String>) -> Self {
+        DocumentError::SecurityError(msg.into())
+    }
+
+    /// Create invalid path error
+    pub fn invalid_path(msg: impl Into<String>) -> Self {
+        DocumentError::InvalidPath(msg.into())
+    }
+
     /// Get HTTP status code for this error
     pub fn status_code(&self) -> u16 {
         match self {
@@ -134,6 +148,8 @@ impl DocumentError {
             DocumentError::EncryptionError(_) => 500,
             DocumentError::SerializationError(_) => 500,
             DocumentError::AuditTamperingDetected(_) => 500,
+            DocumentError::SecurityError(_) => 403,
+            DocumentError::InvalidPath(_) => 400,
         }
     }
 }
@@ -164,6 +180,8 @@ impl fmt::Display for DocumentError {
             DocumentError::AuditTamperingDetected(msg) => {
                 write!(f, "Audit tampering detected: {}", msg)
             }
+            DocumentError::SecurityError(msg) => write!(f, "Security error: {}", msg),
+            DocumentError::InvalidPath(msg) => write!(f, "Invalid path: {}", msg),
         }
     }
 }

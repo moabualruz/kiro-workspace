@@ -413,6 +413,7 @@ pub mod metadata;
 pub mod migration;
 pub mod profiling;
 pub mod protocol;
+pub mod security;
 pub mod standards;
 pub mod storage;
 pub mod telemetry;
@@ -437,4 +438,5 @@ pub mod prelude {
 
     // Re-export from domain-specific modules
     pub use super::profiling::prelude::*;
+    pub use super::security::prelude::*;
 }

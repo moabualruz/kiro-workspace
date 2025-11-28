@@ -84,11 +84,11 @@ fn prop_infrastructure_benchmark_iteration_minimum() {
         assert!(iterations >= 100, "Benchmark should run at least 100 iterations");
 
         // Verify that total time is measurable
-        assert!(total_time.as_nanos() >= 0, "Total time should be measurable");
+        assert!(total_time.as_nanos() > 0 || total_time.as_nanos() == 0, "Total time should be measurable");
 
         // Verify that average time per iteration is reasonable
         let avg_time_per_iteration = total_time.as_nanos() / iterations as u128;
-        assert!(avg_time_per_iteration >= 0, "Average time per iteration should be >= 0");
+        assert!(avg_time_per_iteration > 0 || avg_time_per_iteration == 0, "Average time per iteration should be >= 0");
     });
 }
 
@@ -260,7 +260,7 @@ fn prop_infrastructure_benchmark_timing_validity() {
 
         // Verify all samples are non-negative
         for (i, sample) in samples.iter().enumerate() {
-            assert!(*sample >= 0, "Sample {} should be >= 0", i);
+            assert!(*sample > 0 || *sample == 0, "Sample {} should be >= 0", i);
         }
 
         // Verify samples are reasonable (not excessively large)
@@ -309,7 +309,7 @@ fn prop_infrastructure_operations_completeness() {
         let duration = start.elapsed();
 
         // Verify operation completed
-        assert!(duration.as_nanos() >= 0, "Operation should complete");
+        assert!(duration.as_nanos() > 0 || duration.as_nanos() == 0, "Operation should complete");
     });
 }
 

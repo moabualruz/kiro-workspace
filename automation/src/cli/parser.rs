@@ -3,7 +3,112 @@
 /// Provides declarative command parsing using Clap framework.
 /// Implements Requirement 44 (Developer Prompt Format Standard) and
 /// Requirement 64 (CLI Command Specification).
-use clap::{Parser, Subcommand};
+use clap::{Parser, Subcommand, builder::TypedValueParser};
+use crate::infrastructure::security::{InputSanitizer, ValidationRules, SanitizationContext};
+use regex::Regex;
+
+/// Validator for project names (alphanumeric, hyphens, underscores)
+fn validate_project_name(s: &str) -> Result<String, String> {
+    let sanitizer = InputSanitizer::new();
+    let rules = ValidationRules {
+        allowed_pattern: Some(Regex::new(r"^[a-zA-Z0-9_-]+$").map_err(|e| e.to_string())?),
+        min_length: Some(1),
+        max_length: Some(255),
+        allowed_characters: None,
+        context: SanitizationContext::Filesystem,
+    };
+    
+    sanitizer.validate_string(s, &rules)
+        .map_err(|e| format!("Invalid project name: {}", e))
+}
+
+/// Validator for file paths (no traversal sequences)
+fn validate_file_path(s: &str) -> Result<String, String> {
+    // Check for traversal sequences
+    if s.contains("..") || s.contains("~") {
+        return Err("File path contains traversal sequences".to_string());
+    }
+    
+    // Check for absolute paths (should be relative)
+    if s.starts_with('/') || (cfg!(windows) && s.contains(':')) {
+        return Err("File path must be relative, not absolute".to_string());
+    }
+    
+    // Validate length
+    if s.is_empty() {
+        return Err("File path cannot be empty".to_string());
+    }
+    
+    if s.len() > 4096 {
+        return Err("File path is too long (max 4096 characters)".to_string());
+    }
+    
+    Ok(s.to_string())
+}
+
+/// Validator for filter and pattern arguments
+fn validate_filter_pattern(s: &str) -> Result<String, String> {
+    // Validate length
+    if s.is_empty() {
+        return Err("Filter pattern cannot be empty".to_string());
+    }
+    
+    if s.len() > 1024 {
+        return Err("Filter pattern is too long (max 1024 characters)".to_string());
+    }
+    
+    // Try to compile as regex to ensure it's valid
+    if let Err(e) = Regex::new(s) {
+        return Err(format!("Invalid regex pattern: {}", e));
+    }
+    
+    Ok(s.to_string())
+}
+
+/// Validator for architecture arguments (microservices, monolith, serverless)
+fn validate_architecture(s: &str) -> Result<String, String> {
+    let allowed_architectures = ["microservices", "monolith", "serverless"];
+    
+    if allowed_architectures.contains(&s.to_lowercase().as_str()) {
+        Ok(s.to_string())
+    } else {
+        Err(format!(
+            "Invalid architecture: {}. Allowed values: {}",
+            s,
+            allowed_architectures.join(", ")
+        ))
+    }
+}
+
+/// Validator for technology stack arguments (rust, typescript, python, go, java, kotlin, php, dart)
+fn validate_technology(s: &str) -> Result<String, String> {
+    let allowed_technologies = ["rust", "typescript", "python", "go", "java", "kotlin", "php", "dart"];
+    
+    if allowed_technologies.contains(&s.to_lowercase().as_str()) {
+        Ok(s.to_string())
+    } else {
+        Err(format!(
+            "Invalid technology: {}. Allowed values: {}",
+            s,
+            allowed_technologies.join(", ")
+        ))
+    }
+}
+
+/// Validator for workspace type arguments (personal, commercial, open-source)
+fn validate_workspace_type(s: &str) -> Result<String, String> {
+    let allowed_types = ["personal", "commercial", "open-source"];
+    
+    if allowed_types.contains(&s.to_lowercase().as_str()) {
+        Ok(s.to_string())
+    } else {
+        Err(format!(
+            "Invalid workspace type: {}. Allowed values: {}",
+            s,
+            allowed_types.join(", ")
+        ))
+    }
+}
 
 /// Main CLI parser
 ///
@@ -122,26 +227,26 @@ pub enum ProjectCommands {
     /// Create a new project
     Create {
         /// Project name (kebab-case recommended)
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_project_name)]
         name: Option<String>,
 
         /// Architecture type (microservices, monolith, serverless)
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_architecture)]
         architecture: Option<String>,
 
-        /// Technology stack (rust, typescript, python, go)
-        #[arg(short, long)]
+        /// Technology stack (rust, typescript, python, go, java, kotlin, php, dart)
+        #[arg(short, long, value_parser = validate_technology)]
         technology: Option<String>,
 
         /// Workspace type (personal, commercial, open-source)
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_workspace_type)]
         workspace_type: Option<String>,
     },
 
     /// List all projects
     List {
         /// Filter by name pattern
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_filter_pattern)]
         filter: Option<String>,
 
         /// Show detailed information
@@ -152,14 +257,14 @@ pub enum ProjectCommands {
     /// Show project information
     Info {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
     /// Archive a project
     Archive {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Skip confirmation
@@ -174,29 +279,29 @@ pub enum EntityCommands {
     /// Add a new entity to a project
     Add {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Entity name
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_project_name)]
         name: Option<String>,
     },
 
     /// List entities in a project
     List {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
     /// Show entity information
     Info {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Entity name
-        #[arg(value_name = "ENTITY")]
+        #[arg(value_name = "ENTITY", value_parser = validate_project_name)]
         entity: String,
     },
 }
@@ -207,7 +312,7 @@ pub enum GenerateCommands {
     /// Generate code for a project
     Code {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Skip validation
@@ -222,35 +327,35 @@ pub enum GenerateCommands {
     /// Generate specifications
     Spec {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
     /// Generate CI/CD configuration
     Cicd {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
     /// Validate generated code
     Validate {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
     /// Show differences between current and generated code
     Diff {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
     /// Approve pending generation changes
     Approve {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 }
@@ -261,11 +366,11 @@ pub enum WorkspaceCommands {
     /// Initialize a new workspace
     Init {
         /// Workspace name
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_project_name)]
         name: Option<String>,
 
         /// Workspace type (personal, commercial, open-source)
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_workspace_type)]
         workspace_type: Option<String>,
     },
 
@@ -293,7 +398,7 @@ pub enum DevCommands {
     /// Run tests across projects
     Test {
         /// Filter projects by name
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_filter_pattern)]
         filter: Option<String>,
 
         /// Stop on first failure
@@ -304,7 +409,7 @@ pub enum DevCommands {
     /// Run linters across projects
     Lint {
         /// Filter projects by name
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_filter_pattern)]
         filter: Option<String>,
 
         /// Auto-fix issues
@@ -315,7 +420,7 @@ pub enum DevCommands {
     /// Show differences
     Diff {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
     },
 
@@ -330,7 +435,7 @@ pub enum SpecCommands {
     /// Create specifications for a project
     Create {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Skip confirmation
@@ -341,7 +446,7 @@ pub enum SpecCommands {
     /// Review specifications
     Review {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Show detailed information
@@ -352,7 +457,7 @@ pub enum SpecCommands {
     /// Approve specifications
     Approve {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Skip confirmation
@@ -363,7 +468,7 @@ pub enum SpecCommands {
     /// Show workflow status
     Status {
         /// Project name (optional, shows all if not specified)
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: Option<String>,
 
         /// Show detailed information
@@ -374,7 +479,7 @@ pub enum SpecCommands {
     /// Reset workflow to initial state
     Reset {
         /// Project name
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Skip confirmation
@@ -400,7 +505,7 @@ pub enum LearnCommands {
     /// Review learning proposals
     Review {
         /// Learning session ID
-        #[arg(value_name = "SESSION")]
+        #[arg(value_name = "SESSION", value_parser = validate_project_name)]
         session_id: String,
 
         /// Show detailed information
@@ -411,7 +516,7 @@ pub enum LearnCommands {
     /// Approve learning improvements
     Approve {
         /// Learning session ID
-        #[arg(value_name = "SESSION")]
+        #[arg(value_name = "SESSION", value_parser = validate_project_name)]
         session_id: String,
 
         /// Specific improvements to approve (comma-separated)
@@ -426,7 +531,7 @@ pub enum LearnCommands {
     /// Apply learning improvements
     Apply {
         /// Learning session ID
-        #[arg(value_name = "SESSION")]
+        #[arg(value_name = "SESSION", value_parser = validate_project_name)]
         session_id: String,
 
         /// Skip confirmation
@@ -437,7 +542,7 @@ pub enum LearnCommands {
     /// Show learning history
     History {
         /// Filter by status or date
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_filter_pattern)]
         filter: Option<String>,
 
         /// Show detailed information
@@ -452,11 +557,11 @@ pub enum DocumentCommands {
     /// Upload a document to a project
     Upload {
         /// Project ID
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Path to the document file
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_file_path)]
         file: String,
 
         /// Document type (requirement, diagram, specification, sample, pattern)
@@ -471,7 +576,7 @@ pub enum DocumentCommands {
     /// List documents for a project
     List {
         /// Project ID
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Filter by document type
@@ -486,29 +591,29 @@ pub enum DocumentCommands {
     /// Retrieve a document
     Get {
         /// Document ID
-        #[arg(value_name = "DOCUMENT")]
+        #[arg(value_name = "DOCUMENT", value_parser = validate_project_name)]
         document_id: String,
 
         /// Output file path
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_file_path)]
         output: Option<String>,
     },
 
     /// Update a document
     Update {
         /// Document ID
-        #[arg(value_name = "DOCUMENT")]
+        #[arg(value_name = "DOCUMENT", value_parser = validate_project_name)]
         document_id: String,
 
         /// Path to the new document file
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_file_path)]
         file: String,
     },
 
     /// Delete a document
     Delete {
         /// Document ID
-        #[arg(value_name = "DOCUMENT")]
+        #[arg(value_name = "DOCUMENT", value_parser = validate_project_name)]
         document_id: String,
 
         /// Skip confirmation
@@ -519,7 +624,7 @@ pub enum DocumentCommands {
     /// Show audit trail for a project
     AuditTrail {
         /// Project ID
-        #[arg(value_name = "PROJECT")]
+        #[arg(value_name = "PROJECT", value_parser = validate_project_name)]
         project: String,
 
         /// Start date filter (YYYY-MM-DD)
@@ -575,15 +680,15 @@ pub enum BoilerplateCommands {
     /// Generate a new project from an enterprise boilerplate
     Generate {
         /// Boilerplate ID or name
-        #[arg(value_name = "BOILERPLATE")]
+        #[arg(value_name = "BOILERPLATE", value_parser = validate_project_name)]
         boilerplate: Option<String>,
 
         /// Project name
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_project_name)]
         name: Option<String>,
 
         /// Output directory
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_file_path)]
         output: Option<String>,
 
         /// Enable specific features (comma-separated)
@@ -602,7 +707,7 @@ pub enum BoilerplateCommands {
     /// Show boilerplate information
     Info {
         /// Boilerplate ID or name
-        #[arg(value_name = "BOILERPLATE")]
+        #[arg(value_name = "BOILERPLATE", value_parser = validate_project_name)]
         boilerplate: String,
 
         /// Show detailed information
@@ -613,7 +718,7 @@ pub enum BoilerplateCommands {
     /// Configure boilerplate features
     Configure {
         /// Boilerplate ID or name
-        #[arg(value_name = "BOILERPLATE")]
+        #[arg(value_name = "BOILERPLATE", value_parser = validate_project_name)]
         boilerplate: String,
 
         /// Feature to configure
@@ -621,7 +726,7 @@ pub enum BoilerplateCommands {
         feature: Option<String>,
 
         /// Configuration file path
-        #[arg(short, long)]
+        #[arg(short, long, value_parser = validate_file_path)]
         config: Option<String>,
 
         /// Interactive configuration

@@ -37,12 +37,14 @@ The input validation system is organized into four primary layers:
 **Purpose**: Identifies and catalogs all user input entry points in the codebase.
 
 **Responsibilities**:
+
 - Scan codebase for input sources (CLI arguments, file paths, API parameters, configuration)
 - Document each entry point with location, data type, and current validation approach
 - Identify validation gaps and classify by vulnerability type
 - Generate audit report with remediation recommendations
 
 **Key Methods**:
+
 ```rust
 pub struct InputAuditor;
 
@@ -80,12 +82,14 @@ pub struct ValidationGap {
 **Purpose**: Applies context-appropriate sanitization to user inputs.
 
 **Responsibilities**:
+
 - Implement allowlist-based validation (not blocklist)
 - Apply context-specific sanitization (HTML escaping, SQL parameterization, shell escaping)
 - Handle edge cases (empty strings, null values, maximum length, special characters)
 - Provide clear error messages for validation failures
 
 **Key Methods**:
+
 ```rust
 pub struct InputSanitizer;
 
@@ -128,12 +132,14 @@ pub enum SanitizationContext {
 **Purpose**: Validates file paths and prevents directory traversal attacks.
 
 **Responsibilities**:
+
 - Canonicalize paths to absolute form
 - Verify paths remain within allowed base directory
 - Detect and reject traversal sequences (`../`, `..\\`, symlinks)
 - Log security events with full context
 
 **Key Methods**:
+
 ```rust
 pub struct PathValidator {
     base_directory: PathBuf,
@@ -176,6 +182,7 @@ pub enum PathErrorType {
 **Purpose**: Secures CLI argument parsing and prevents command injection.
 
 **Responsibilities**:
+
 - Use `clap` crate with value validators for all arguments
 - Enforce type and format constraints
 - Never construct commands through string concatenation
@@ -183,6 +190,7 @@ pub enum PathErrorType {
 - Detect and handle shell metacharacters
 
 **Key Methods**:
+
 ```rust
 pub struct CliArgumentSecurer;
 
@@ -446,6 +454,22 @@ A property is a characteristic or behavior that should hold true across all vali
 **Validates: Requirements F17-2.1**
 
 **Implementation**: Generate random inputs, validate them multiple times, and verify results are consistent.
+
+### Property 7: Traversal Attempts Are Detected and Rejected
+
+*For any* path containing traversal sequences (`../`, `..\\`) or symbolic links, the path validator must detect the traversal attempt and reject the path.
+
+**Validates: Requirements F17-3.2**
+
+**Implementation**: Generate paths with various traversal techniques and verify they are all detected and rejected.
+
+### Property 8: Context-Appropriate Sanitization Is Applied
+
+*For any* input string and any sanitization context (HTML, SQL, Shell, Filesystem, JSON), the appropriate sanitization for that context must be applied without losing legitimate data.
+
+**Validates: Requirements F17-2.1**
+
+**Implementation**: Generate random inputs for each context and verify the correct sanitization is applied for each context type.
 
 ## Security Considerations
 

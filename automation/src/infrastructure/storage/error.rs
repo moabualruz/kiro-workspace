@@ -30,6 +30,12 @@ pub enum StorageError {
 
     #[error("Internal error: {0}")]
     Internal(String),
+
+    #[error("Security error: {0}")]
+    SecurityError(String),
+
+    #[error("Invalid path: {0}")]
+    InvalidPath(String),
 }
 
 impl StorageError {
@@ -61,5 +67,15 @@ impl StorageError {
     /// Create an internal error
     pub fn internal(msg: impl Into<String>) -> Self {
         StorageError::Internal(msg.into())
+    }
+
+    /// Create a security error
+    pub fn security_error(msg: impl Into<String>) -> Self {
+        StorageError::SecurityError(msg.into())
+    }
+
+    /// Create an invalid path error
+    pub fn invalid_path(msg: impl Into<String>) -> Self {
+        StorageError::InvalidPath(msg.into())
     }
 }

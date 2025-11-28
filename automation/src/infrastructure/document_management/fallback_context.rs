@@ -259,6 +259,8 @@ impl DocumentErrorRecovery {
             DocumentError::EncryptionError(_) => true,
             DocumentError::SerializationError(_) => true,
             DocumentError::AuditTamperingDetected(_) => true,
+            DocumentError::SecurityError(_) => false,
+            DocumentError::InvalidPath(_) => false,
         }
     }
 

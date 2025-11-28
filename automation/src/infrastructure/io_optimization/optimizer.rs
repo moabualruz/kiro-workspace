@@ -117,7 +117,7 @@ impl IOOptimizer {
         for operation in self.write_buffer.drain(..) {
             operations_by_path
                 .entry(operation.path)
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(operation.data);
         }
 

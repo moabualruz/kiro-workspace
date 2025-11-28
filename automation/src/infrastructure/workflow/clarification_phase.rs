@@ -267,7 +267,7 @@ impl QuestionGenerator {
                                 "What database system would you like to use?".to_string(),
                                 QuestionType::MultipleChoice,
                             )
-                            .with_options(&vec![
+                            .with_options(&[
                                 "PostgreSQL".to_string(),
                                 "MySQL".to_string(),
                                 "MongoDB".to_string(),
@@ -284,7 +284,7 @@ impl QuestionGenerator {
                                 "What authentication mechanism do you need?".to_string(),
                                 QuestionType::MultipleChoice,
                             )
-                            .with_options(&vec![
+                            .with_options(&[
                                 "JWT".to_string(),
                                 "OAuth2".to_string(),
                                 "Session-based".to_string(),
@@ -301,7 +301,7 @@ impl QuestionGenerator {
                                     "What error handling strategy do you prefer?".to_string(),
                                     QuestionType::MultipleChoice,
                                 )
-                                .with_options(&vec![
+                                .with_options(&[
                                     "Exceptions".to_string(),
                                     "Result types".to_string(),
                                     "Error codes".to_string(),
@@ -344,7 +344,7 @@ impl QuestionGenerator {
                 "What is your preferred architecture pattern?".to_string(),
                 QuestionType::MultipleChoice,
             )
-            .with_options(&vec![
+            .with_options(&[
                 "Monolithic".to_string(),
                 "Microservices".to_string(),
                 "Serverless".to_string(),
@@ -360,7 +360,7 @@ impl QuestionGenerator {
                 "What is your target deployment environment?".to_string(),
                 QuestionType::MultipleChoice,
             )
-            .with_options(&vec![
+            .with_options(&[
                 "Docker/Kubernetes".to_string(),
                 "AWS Lambda".to_string(),
                 "Traditional VPS".to_string(),

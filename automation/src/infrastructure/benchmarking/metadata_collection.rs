@@ -85,7 +85,7 @@ pub fn collect_cpu_info() -> String {
     #[cfg(target_os = "windows")]
     {
         if let Ok(output) = Command::new("wmic")
-            .args(&["cpu", "get", "name"])
+            .args(["cpu", "get", "name"])
             .output()
         {
             if output.status.success() {

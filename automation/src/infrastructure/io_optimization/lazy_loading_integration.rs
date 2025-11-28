@@ -6,6 +6,9 @@
 use super::lazy_loader::{LazyLoadError, LazyLoadResult, LazyModuleLoader};
 use std::sync::Arc;
 
+/// Type alias for module initializer function
+pub type ModuleInitializer = (String, Box<dyn Fn() -> LazyLoadResult<()> + Send + Sync>);
+
 /// Lazy loading integration helper
 pub struct LazyLoadingIntegration {
     loader: Arc<LazyModuleLoader>,
@@ -76,7 +79,7 @@ impl LazyLoadingIntegration {
     /// Returns an error if any module registration fails.
     pub fn register_modules(
         &self,
-        modules: Vec<(String, Box<dyn Fn() -> LazyLoadResult<()> + Send + Sync>)>,
+        modules: Vec<ModuleInitializer>,
     ) -> LazyLoadResult<()> {
         for (name, initializer) in modules {
             self.loader.register(name, initializer)?;

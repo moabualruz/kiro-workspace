@@ -225,7 +225,7 @@ pub fn format_console_report(report_output: &RegressionReportOutput) -> String {
                 report.baseline_formatted, report.current_formatted, report.change_formatted
             ));
         }
-        output.push_str("\n");
+        output.push('\n');
     }
 
     output

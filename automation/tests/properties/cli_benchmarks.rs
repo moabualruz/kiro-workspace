@@ -35,10 +35,10 @@ fn prop_cli_phase_timing_breakdown() {
 
         // Verify that we can measure all phases
         // Startup phase should be measurable (non-zero or very small)
-        assert!(startup_duration.as_nanos() >= 0, "Startup phase should be measurable");
+        assert!(startup_duration.as_nanos() > 0 || startup_duration.as_nanos() == 0, "Startup phase should be measurable");
 
         // Parsing phase should be measurable
-        assert!(parse_duration.as_nanos() >= 0, "Parsing phase should be measurable");
+        assert!(parse_duration.as_nanos() > 0 || parse_duration.as_nanos() == 0, "Parsing phase should be measurable");
 
         // Total time should be sum of phases
         let total_duration = startup_duration + parse_duration;

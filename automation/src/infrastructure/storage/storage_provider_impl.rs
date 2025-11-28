@@ -19,7 +19,7 @@ impl StorageProviderAdapter {
     /// Create a new StorageProvider adapter with local file system
     pub fn new() -> Self {
         Self {
-            filesystem: Box::new(LocalFileSystem),
+            filesystem: Box::new(LocalFileSystem::new()),
         }
     }
 
