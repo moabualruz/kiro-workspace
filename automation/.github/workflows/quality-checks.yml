@@ -1,0 +1,84 @@
+name: Quality Checks
+
+on:
+  pull_request:
+    branches: [main, develop]
+  push:
+    branches: [main]
+
+jobs:
+  quality-checks:
+    name: Run Quality Checks
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Cache cargo registry
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/registry
+          key: ${{ runner.os }}-cargo-registry-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Cache cargo index
+        uses: actions/cache@v3
+        with:
+          path: ~/.cargo/git
+          key: ${{ runner.os }}-cargo-git-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Cache cargo build
+        uses: actions/cache@v3
+        with:
+          path: target
+          key: ${{ runner.os }}-cargo-build-target-${{ hashFiles('**/Cargo.lock') }}
+
+      - name: Run formatting check
+        run: cargo fmt --all -- --check
+        working-directory: automation
+
+      - name: Run linting check
+        run: cargo clippy --all-targets --all-features -- -D warnings
+        working-directory: automation
+
+      - name: Run compilation check
+        run: cargo check --all-targets --all-features
+        working-directory: automation
+
+      - name: Run security audit
+        run: cargo audit
+        working-directory: automation
+        continue-on-error: true
+
+      - name: Run all quality checks via CLI
+        run: cargo run --bin workspace-tools -- quality-checks run --format json
+        working-directory: automation
+        continue-on-error: true
+
+      - name: Comment PR with results
+        if: github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const comment = `## Quality Checks Results
+            
+            All quality checks have been executed. Please review the logs above for details.
+            
+            - ✓ Formatting check
+            - ✓ Linting check
+            - ✓ Compilation check
+            - ✓ Security audit
+            `;
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });

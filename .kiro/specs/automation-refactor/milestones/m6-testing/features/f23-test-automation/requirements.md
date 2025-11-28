@@ -26,7 +26,7 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 
 **User Story**: As a test engineer, I want unit tests automated, so that correctness is verified.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN unit tests run THEN all discovered unit tests SHALL execute without skipping
 2. WHEN all unit tests pass THEN the build SHALL succeed with exit code 0
@@ -35,11 +35,13 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 
 **Priority**: MUST
 
+**Competitive Context**: Standard practice in CI/CD pipelines; all major frameworks (Rust cargo test, Node.js Jest, Python pytest) support automated unit test execution with coverage reporting.
+
 ### Requirement F23-2: Integration Test Execution
 
 **User Story**: As a test engineer, I want integration tests automated, so that components work together.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN integration tests run THEN all discovered integration tests SHALL execute without skipping
 2. WHEN all integration tests pass THEN the build SHALL succeed with exit code 0
@@ -48,11 +50,13 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 
 **Priority**: MUST
 
+**Competitive Context**: Integration testing is critical for multi-component systems; frameworks like Testcontainers, Docker Compose, and embedded databases enable reliable integration test automation.
+
 ### Requirement F23-3: Property-Based Test Execution
 
 **User Story**: As a test engineer, I want property-based tests automated, so that properties hold.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN property-based tests run THEN all discovered properties SHALL be verified across configured iterations
 2. WHEN all properties pass THEN the build SHALL succeed with exit code 0
@@ -61,11 +65,13 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 
 **Priority**: MUST
 
+**Competitive Context**: Property-based testing frameworks (QuickCheck, Hypothesis, proptest) are increasingly adopted for finding edge cases; minimum 100 iterations is industry standard for reliable property verification.
+
 ### Requirement F23-4: Benchmark Execution
 
 **User Story**: As a test engineer, I want benchmarks automated, so that performance is measured.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN benchmarks run THEN execution time and resource usage SHALL be measured for each benchmark
 2. WHEN benchmarks complete THEN results SHALL be reported with timing statistics (mean, median, min, max)
@@ -73,6 +79,8 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 4. WHEN baselines are established THEN subsequent benchmark runs SHALL compare results against the baseline
 
 **Priority**: SHOULD
+
+**Competitive Context**: Benchmark automation tools (Criterion, JMH, pytest-benchmark) enable performance regression detection; baseline comparison is essential for catching performance degradation early.
 
 ## Exit Criteria
 
@@ -86,4 +94,6 @@ Feature F23 focuses on automating test execution including unit tests, integrati
 
 ## Related Context Files
 
-- [.kiro/steering/testing-strategies.md](.kiro/steering/testing-strategies.md)
+- [best-practices/testing/](../../../../../best-practices/testing/) - Comprehensive testing strategies and patterns
+- [best-practices/code-quality/](../../../../../best-practices/code-quality/) - Code quality standards and metrics
+- [.kiro/steering/quality-standards.md](../../../../../.kiro/steering/quality-standards.md) - Workspace quality enforcement standards

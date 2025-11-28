@@ -413,6 +413,7 @@ pub mod metadata;
 pub mod migration;
 pub mod profiling;
 pub mod protocol;
+pub mod quality_checks;
 pub mod security;
 pub mod standards;
 pub mod storage;

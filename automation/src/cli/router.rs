@@ -11,6 +11,7 @@ use super::parser::{
     BoilerplateCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
     LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
 };
+use super::quality_checks_commands::{QualityChecksCommandHandler, QualityChecksCommands};
 use super::validation_commands::ValidationCommands;
 use crate::application::CommandBus;
 use crate::cli::compliance_commands::ComplianceCommands;
@@ -96,6 +97,7 @@ impl CommandRouter {
             Commands::Standards(cmd) => self.route_standards(cmd).await,
             Commands::Exception(cmd) => self.route_exception(cmd).await,
             Commands::Validate(cmd) => self.route_validate(cmd).await,
+            Commands::QualityChecks(cmd) => self.route_quality_checks(cmd).await,
             Commands::Boilerplate(cmd) => self.route_boilerplate(cmd).await,
         }
     }
@@ -1632,6 +1634,12 @@ impl CommandRouter {
                     .await
             }
         }
+    }
+
+    /// Route quality checks commands
+    async fn route_quality_checks(&self, command: QualityChecksCommands) -> Result<()> {
+        let handler = QualityChecksCommandHandler::new();
+        handler.handle(command).await
     }
 
     /// Route boilerplate commands

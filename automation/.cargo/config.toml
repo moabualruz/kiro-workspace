@@ -44,3 +44,48 @@ panic = "abort"
 [profile.test]
 opt-level = 1
 debug = true
+
+# Quality Checks Configuration
+# This section configures the behavior of quality checks (formatting, linting, compilation, security)
+# See: .kiro/specs/automation-refactor/milestones/m6-testing/features/f22-quality-checks/
+
+[quality-checks]
+# Formatting check configuration (rustfmt)
+[quality-checks.formatting]
+# Edition to use for formatting
+edition = "2021"
+# Maximum line length
+max_width = 100
+# Use small heuristics for formatting
+use_small_heuristics = "Default"
+# Reorder imports
+reorder_imports = true
+# Reorder modules
+reorder_modules = true
+
+# Linting check configuration (clippy)
+[quality-checks.linting]
+# Treat all clippy warnings as errors
+deny_warnings = true
+# Enable all clippy lints
+all_lints = true
+# Pedantic lints are warnings (not errors)
+pedantic_as_warning = true
+
+# Compilation check configuration (cargo check)
+[quality-checks.compilation]
+# Check all targets (lib, bin, tests, examples, benches)
+all_targets = true
+# Check with all features enabled
+all_features = true
+# Timeout for compilation check (in seconds)
+timeout = 300
+
+# Security audit configuration (cargo audit)
+[quality-checks.security]
+# Use official RUSTSEC database
+database = "https://github.com/rustsec/advisory-db/raw/main/db.json.gz"
+# Deny vulnerabilities (fail on any vulnerability)
+deny = true
+# Timeout for security audit (in seconds)
+timeout = 60

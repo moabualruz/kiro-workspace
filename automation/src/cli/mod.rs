@@ -177,6 +177,7 @@ pub mod integration;
 pub mod interactive;
 pub mod parser;
 pub mod prompts;
+pub mod quality_checks_commands;
 pub mod registry;
 pub mod router;
 pub mod standards_commands;
