@@ -2,4 +2,4 @@
 
 | ID | Workflow Type | Timestamp | File Path |
 |---|---|---|---|
-| baseline-237ac719 | generation | 2025-11-28 14:08:58.888128800 UTC | profiling/baselines\baseline-237ac719.json |
+| baseline-2520d7d1 | generation | 2025-11-28 16:05:03.378089100 UTC | profiling/baselines\baseline-2520d7d1.json |

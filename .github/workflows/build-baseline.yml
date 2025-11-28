@@ -60,6 +60,19 @@ jobs:
         env:
           CARGO_TERM_COLOR: always
 
+      - name: Run security audit
+        run: |
+          cd automation
+          cargo audit
+        env:
+          CARGO_TERM_COLOR: always
+
+      - name: Validate project structure
+        run: |
+          bash automation/scripts/validate-structure.sh
+        env:
+          CARGO_TERM_COLOR: always
+
       - name: Generate build report
         run: |
           cd automation

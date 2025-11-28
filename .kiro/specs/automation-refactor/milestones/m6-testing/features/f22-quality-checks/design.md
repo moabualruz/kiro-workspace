@@ -2,7 +2,13 @@
 
 ## Overview
 
-The Quality Checks Automation system provides integrated CI/CD quality verification through four complementary checks: formatting (rustfmt), linting (clippy), compilation (cargo check), and security auditing (cargo audit). The system executes these checks in a fail-fast pipeline, providing clear error reporting and preventing low-quality code from reaching code review.
+The Quality Checks Automation system provides integrated CI/CD quality verification through four complementary checks: formatting (rustfmt), linting (clippy), compilation (cargo check), and security auditing (cargo audit). The system executes these checks in a fail-fast pipeline, providing clear, actionable error reporting and preventing low-quality code from reaching code review.
+
+**Key Design Principles:**
+- **Non-negotiable Failures**: Build failures cannot be bypassed; all checks must pass before code review
+- **Fail-Fast Strategy**: Any check failure immediately terminates the pipeline
+- **Actionable Reporting**: Every error includes file location, description, and remediation guidance
+- **CI/CD Integration**: Runs automatically on every pull request and commit to main branch
 
 ## Architecture
 
@@ -49,9 +55,11 @@ The Quality Checks Automation system provides integrated CI/CD quality verificat
 
 1. **Orchestrator Initialization**: CI/CD pipeline triggers quality check orchestrator
 2. **Parallel Execution**: All four checks execute in parallel for efficiency
-3. **Fail-Fast Strategy**: Any check failure immediately signals build failure
+3. **Fail-Fast Strategy**: Any check failure immediately signals build failure and stops pipeline
 4. **Error Aggregation**: All errors collected and formatted for reporting
-5. **Build Decision**: Build succeeds only if all checks pass
+5. **Build Decision**: Build succeeds only if all checks pass; failures are non-negotiable and prevent code review
+
+**Failure Semantics**: When any check fails, the build is immediately terminated. No bypass mechanisms exist. Developers must fix violations and re-run checks.
 
 ## Components and Interfaces
 
@@ -94,9 +102,10 @@ pub enum BuildStatus {
 **Implementation**:
 - Execute `rustfmt --check` on all Rust source files
 - Report files with formatting violations
-- Provide file paths and line numbers
+- Provide file paths and remediation (run `rustfmt` to fix)
 
 **Output Format**:
+
 ```json
 {
   "check_type": "formatting",
@@ -104,7 +113,8 @@ pub enum BuildStatus {
   "violations": [
     {
       "file": "src/main.rs",
-      "message": "File not formatted"
+      "message": "File not formatted",
+      "suggestion": "Run 'rustfmt src/main.rs' to fix formatting"
     }
   ]
 }
@@ -116,10 +126,11 @@ pub enum BuildStatus {
 
 **Implementation**:
 - Execute `cargo clippy --all-targets --all-features -- -D warnings`
-- Capture all warnings and violations
-- Report with severity levels and suggestions
+- Capture all warnings and violations (warnings treated as errors)
+- Report with severity levels and actionable suggestions
 
 **Output Format**:
+
 ```json
 {
   "check_type": "linting",
@@ -130,7 +141,7 @@ pub enum BuildStatus {
       "line": 42,
       "severity": "warning",
       "message": "unnecessary clone",
-      "suggestion": "Remove unnecessary clone"
+      "suggestion": "Remove unnecessary clone to improve performance"
     }
   ]
 }
@@ -142,10 +153,11 @@ pub enum BuildStatus {
 
 **Implementation**:
 - Execute `cargo check --all-targets --all-features`
-- Capture compilation errors
-- Report with error messages and line numbers
+- Capture compilation errors with full context
+- Report with error messages, line numbers, and type information
 
 **Output Format**:
+
 ```json
 {
   "check_type": "compilation",
@@ -155,7 +167,8 @@ pub enum BuildStatus {
       "file": "src/handler.rs",
       "line": 15,
       "column": 8,
-      "message": "cannot find function `process_data` in this scope"
+      "message": "cannot find function `process_data` in this scope",
+      "suggestion": "Check function name spelling or ensure function is imported"
     }
   ]
 }
@@ -166,11 +179,12 @@ pub enum BuildStatus {
 **Responsibility**: Scan dependencies for known vulnerabilities
 
 **Implementation**:
-- Execute `cargo audit`
-- Check against official vulnerability database
-- Report vulnerabilities with severity and remediation
+- Execute `cargo audit` against official RUSTSEC database
+- Detect all known vulnerabilities in dependencies
+- Report with severity, advisory ID, and clear remediation steps
 
 **Output Format**:
+
 ```json
 {
   "check_type": "security",
@@ -190,9 +204,10 @@ pub enum BuildStatus {
 
 ### 6. Error Aggregator & Reporter
 
-**Responsibility**: Collect and format all check results
+**Responsibility**: Collect and format all check results with actionable messaging
 
 **Interface**:
+
 ```rust
 pub trait ErrorReporter {
     fn aggregate_results(&self, results: Vec<CheckResult>) -> AggregatedReport;
@@ -208,6 +223,12 @@ pub struct AggregatedReport {
     pub execution_time_ms: u64,
 }
 ```
+
+**Reporting Requirements**:
+- All error messages must include file location and line number
+- All error messages must include actionable remediation steps
+- Report must clearly indicate which checks failed
+- Report must be suitable for both CI/CD logs and PR comments
 
 ## Data Models
 
@@ -357,23 +378,24 @@ All errors must include:
 ### CI/CD Integration
 
 - Configure in GitHub Actions, GitLab CI, or equivalent
-- Run on every pull request and commit to main
-- Fail builds on any quality check failure
-- Report results in PR comments
+- Run on every pull request and commit to main branch
+- Fail builds immediately on any quality check failure (non-negotiable)
+- Report results in PR comments with actionable guidance
+- Prevent code review progression until all checks pass
 
 ### Configuration
 
 - Store check configurations in `.cargo/config.toml`
-- Allow per-project customization
+- Allow per-project customization of check strictness
 - Document all configuration options
-- Provide sensible defaults
+- Provide sensible defaults (all checks enabled, warnings as errors)
 
 ### Monitoring
 
-- Track check execution times
+- Track check execution times and trends
 - Monitor failure rates by check type
-- Alert on unusual patterns
-- Generate quality metrics reports
+- Alert on unusual patterns or performance degradation
+- Generate quality metrics reports for team visibility
 
 ## Correctness Properties
 

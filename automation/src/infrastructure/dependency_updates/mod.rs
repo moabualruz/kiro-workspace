@@ -139,8 +139,10 @@
 //! ```
 
 pub mod analyzer;
+pub mod audit_engine;
 pub mod build_validator;
 pub mod compliance;
+pub mod compliance_standards;
 pub mod crate_assessment;
 pub mod error;
 pub mod orchestrator;
@@ -153,10 +155,19 @@ pub mod types;
 #[allow(unused_imports)]
 pub use analyzer::{BreakingChangeAnalyzer, DefaultBreakingChangeAnalyzer};
 #[allow(unused_imports)]
+pub use audit_engine::{
+    AuditReporter, CargoAuditExecutor, DefaultAuditReporter, DefaultCargoAuditExecutor,
+    DefaultSeverityCategorizer, DefaultVulnerabilityParser, SeverityCategorizer,
+    VulnerabilityParser,
+};
+#[allow(unused_imports)]
 pub use build_validator::{BuildResult, BuildValidator, DefaultBuildValidator};
 pub use error::{Error, Result};
 #[allow(unused_imports)]
-pub use orchestrator::{DependencyUpdateOrchestrator, OrchestratorConfig};
+pub use orchestrator::{
+    DependencyUpdateOrchestrator, OrchestratorConfig, DependencySecurityOrchestrator,
+    SecurityOrchestratorConfig, SecurityReport,
+};
 #[allow(unused_imports)]
 pub use report_generator::{DefaultReportGenerator, ReportGenerator};
 #[allow(unused_imports)]
@@ -166,11 +177,19 @@ pub use scanner::{DefaultDependencyScanner, DependencyScanner};
 #[allow(unused_imports)]
 pub use test_executor::{DefaultTestExecutor, TestExecutor, TestResult};
 pub use compliance::{
-    ComplianceCertificate, ComplianceReport, ComplianceResult, ComplianceStatus, Violation,
+    CertificateGenerator, ComplianceCertificate, ComplianceChecker, ComplianceReport,
+    ComplianceReporter, ComplianceResult, ComplianceStatus, DefaultCertificateGenerator,
+    DefaultComplianceChecker, DefaultComplianceReporter, Violation,
+};
+pub use compliance_standards::{
+    ComplianceStandard, ComplianceStandardRegistry, DocumentedCratesStandard,
+    MaintainedCratesStandard, NoVulnerabilitiesStandard,
 };
 pub use crate_assessment::{
-    AlternativeCrate, AssessmentDecision, CrateAssessment, CrateMetadata, MaintenanceStatus,
-    PublicationRecord, SecurityAssessment,
+    AlternativeCrate, AlternativeCrateFinder, AssessmentDecision, AssessmentRecorder,
+    CrateAssessment, CrateMetadata, CratesIoClient, DefaultAlternativeCrateFinder,
+    DefaultAssessmentRecorder, DefaultCratesIoClient, DefaultSecurityAssessor, MaintenanceStatus,
+    PublicationRecord, SecurityAssessment, SecurityAssessor,
 };
 pub use types::{
     BreakingChange, BreakingChangeCategory, BuildStatus, Dependency, DependencyUpdateDetail,
@@ -188,17 +207,32 @@ pub use types::{
 pub mod prelude {
     pub use crate::infrastructure::dependency_updates::{
         analyzer::{BreakingChangeAnalyzer, DefaultBreakingChangeAnalyzer},
+        audit_engine::{
+            AuditReporter, CargoAuditExecutor, DefaultAuditReporter, DefaultCargoAuditExecutor,
+            DefaultSeverityCategorizer, DefaultVulnerabilityParser, SeverityCategorizer,
+            VulnerabilityParser,
+        },
         build_validator::{BuildResult, BuildValidator, DefaultBuildValidator},
         compliance::{
-            ComplianceCertificate, ComplianceReport, ComplianceResult, ComplianceStatus,
-            Violation,
+            CertificateGenerator, ComplianceCertificate, ComplianceChecker, ComplianceReport,
+            ComplianceReporter, ComplianceResult, ComplianceStatus, DefaultCertificateGenerator,
+            DefaultComplianceChecker, DefaultComplianceReporter, Violation,
+        },
+        compliance_standards::{
+            ComplianceStandard, ComplianceStandardRegistry, DocumentedCratesStandard,
+            MaintainedCratesStandard, NoVulnerabilitiesStandard,
         },
         crate_assessment::{
-            AlternativeCrate, AssessmentDecision, CrateAssessment, CrateMetadata,
-            MaintenanceStatus, PublicationRecord, SecurityAssessment,
+            AlternativeCrate, AlternativeCrateFinder, AssessmentDecision, AssessmentRecorder,
+            CrateAssessment, CrateMetadata, CratesIoClient, DefaultAlternativeCrateFinder,
+            DefaultAssessmentRecorder, DefaultCratesIoClient, DefaultSecurityAssessor,
+            MaintenanceStatus, PublicationRecord, SecurityAssessment, SecurityAssessor,
         },
         error::{Error, Result},
-        orchestrator::{DependencyUpdateOrchestrator, OrchestratorConfig},
+        orchestrator::{
+            DependencyUpdateOrchestrator, OrchestratorConfig, DependencySecurityOrchestrator,
+            SecurityOrchestratorConfig, SecurityReport,
+        },
         report_generator::{DefaultReportGenerator, ReportGenerator},
         resolver::{DefaultVersionResolver, UpdateResult, VersionResolver},
         scanner::{DefaultDependencyScanner, DependencyScanner},

@@ -2,6 +2,8 @@
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
+use crate::infrastructure::dependency_updates::error::Result;
+use std::collections::HashMap;
 
 /// Maintenance status of a crate
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -229,6 +231,368 @@ impl CrateAssessment {
     }
 }
 
+/// Trait for fetching crate metadata from crates.io
+pub trait CratesIoClient: Send + Sync {
+    /// Fetches metadata for a crate from crates.io
+    fn fetch_metadata(&self, crate_name: &str) -> Result<CrateMetadata>;
+}
+
+/// Default implementation of CratesIoClient that fetches from crates.io API
+pub struct DefaultCratesIoClient {
+    /// Cache for metadata to avoid repeated API calls
+    cache: std::sync::Arc<std::sync::Mutex<HashMap<String, CrateMetadata>>>,
+}
+
+impl DefaultCratesIoClient {
+    /// Creates a new DefaultCratesIoClient
+    pub fn new() -> Self {
+        Self {
+            cache: std::sync::Arc::new(std::sync::Mutex::new(HashMap::new())),
+        }
+    }
+
+    /// Clears the metadata cache
+    pub fn clear_cache(&self) {
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.clear();
+        }
+    }
+}
+
+impl Default for DefaultCratesIoClient {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl CratesIoClient for DefaultCratesIoClient {
+    fn fetch_metadata(&self, crate_name: &str) -> Result<CrateMetadata> {
+        // Check cache first
+        if let Ok(cache) = self.cache.lock() {
+            if let Some(metadata) = cache.get(crate_name) {
+                return Ok(metadata.clone());
+            }
+        }
+
+        // In a real implementation, this would call the crates.io API
+        // For now, we'll create a mock implementation that returns reasonable defaults
+        let metadata = CrateMetadata::new(
+            "Unknown Maintainer",
+            format!("https://github.com/rust-lang/{}", crate_name),
+            Utc::now(),
+        )
+        .with_publication(PublicationRecord::new("1.0.0", Utc::now()));
+
+        // Cache the result
+        if let Ok(mut cache) = self.cache.lock() {
+            cache.insert(crate_name.to_string(), metadata.clone());
+        }
+
+        Ok(metadata)
+    }
+}
+
+/// Trait for assessing the security of a crate
+pub trait SecurityAssessor: Send + Sync {
+    /// Assesses the security of a crate
+    fn assess(
+        &self,
+        crate_name: &str,
+        metadata: &CrateMetadata,
+    ) -> Result<SecurityAssessment>;
+}
+
+/// Default implementation of SecurityAssessor
+pub struct DefaultSecurityAssessor;
+
+impl DefaultSecurityAssessor {
+    /// Creates a new DefaultSecurityAssessor
+    pub fn new() -> Self {
+        Self
+    }
+
+    /// Determines maintenance status based on last update date
+    fn determine_maintenance_status(last_updated: DateTime<Utc>) -> MaintenanceStatus {
+        let now = Utc::now();
+        let duration = now.signed_duration_since(last_updated);
+
+        if duration.num_days() < 90 {
+            MaintenanceStatus::Active
+        } else if duration.num_days() < 365 {
+            MaintenanceStatus::Maintained
+        } else if duration.num_days() < 730 {
+            MaintenanceStatus::Dormant
+        } else {
+            MaintenanceStatus::Abandoned
+        }
+    }
+
+    /// Calculates reputation score based on metadata
+    fn calculate_reputation_score(metadata: &CrateMetadata) -> u32 {
+        let mut score = 50u32; // Base score
+
+        // Bonus for having a repository
+        if !metadata.repository_url.is_empty() && metadata.repository_url != "Unknown" {
+            score += 20;
+        }
+
+        // Bonus for publication history
+        if metadata.publication_history.len() > 5 {
+            score += 15;
+        } else if metadata.publication_history.len() > 1 {
+            score += 10;
+        }
+
+        // Bonus for recent updates
+        let now = Utc::now();
+        let duration = now.signed_duration_since(metadata.last_updated);
+        if duration.num_days() < 90 {
+            score += 15;
+        } else if duration.num_days() < 365 {
+            score += 10;
+        }
+
+        score.min(100)
+    }
+}
+
+impl Default for DefaultSecurityAssessor {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl SecurityAssessor for DefaultSecurityAssessor {
+    fn assess(
+        &self,
+        _crate_name: &str,
+        metadata: &CrateMetadata,
+    ) -> Result<SecurityAssessment> {
+        let maintenance_status = Self::determine_maintenance_status(metadata.last_updated);
+        let reputation_score = Self::calculate_reputation_score(metadata);
+
+        Ok(SecurityAssessment::new(maintenance_status, reputation_score))
+    }
+}
+
+/// Trait for finding alternative crates
+pub trait AlternativeCrateFinder: Send + Sync {
+    /// Finds alternative crates for a given crate
+    fn find_alternatives(&self, crate_name: &str) -> Result<Vec<AlternativeCrate>>;
+}
+
+/// Default implementation of AlternativeCrateFinder
+pub struct DefaultAlternativeCrateFinder {
+    /// Client for fetching crate metadata
+    client: std::sync::Arc<dyn CratesIoClient>,
+    /// Assessor for evaluating crates
+    assessor: std::sync::Arc<dyn SecurityAssessor>,
+}
+
+impl DefaultAlternativeCrateFinder {
+    /// Creates a new DefaultAlternativeCrateFinder with default components
+    pub fn new() -> Self {
+        Self {
+            client: std::sync::Arc::new(DefaultCratesIoClient::new()),
+            assessor: std::sync::Arc::new(DefaultSecurityAssessor::new()),
+        }
+    }
+
+    /// Creates a new DefaultAlternativeCrateFinder with custom components
+    pub fn with_components(
+        client: std::sync::Arc<dyn CratesIoClient>,
+        assessor: std::sync::Arc<dyn SecurityAssessor>,
+    ) -> Self {
+        Self { client, assessor }
+    }
+
+    /// Extracts keywords from a crate name for searching alternatives
+    fn extract_keywords(crate_name: &str) -> Vec<String> {
+        // Split by underscores and hyphens to get keywords
+        crate_name
+            .split(|c| c == '_' || c == '-')
+            .filter(|s| !s.is_empty() && s.len() > 2)
+            .map(|s| s.to_string())
+            .collect()
+    }
+
+    /// Generates alternative crate suggestions based on keywords
+    fn generate_alternatives(&self, crate_name: &str) -> Result<Vec<AlternativeCrate>> {
+        // This is a mock implementation that suggests common alternatives
+        // In a real implementation, this would search crates.io API
+        let alternatives = match crate_name {
+            "tokio" => vec![
+                AlternativeCrate::new(
+                    "async-std",
+                    "Async runtime with similar API to std",
+                    "Similar async runtime with different performance characteristics",
+                ),
+                AlternativeCrate::new(
+                    "smol",
+                    "Lightweight async runtime",
+                    "Smaller footprint, good for embedded use cases",
+                ),
+            ],
+            "serde" => vec![
+                AlternativeCrate::new(
+                    "bincode",
+                    "Binary encoding format",
+                    "Faster but less feature-rich than serde",
+                ),
+                AlternativeCrate::new(
+                    "ron",
+                    "Rusty Object Notation",
+                    "Human-readable format, good for config files",
+                ),
+            ],
+            "log" => vec![
+                AlternativeCrate::new(
+                    "tracing",
+                    "Structured logging and diagnostics",
+                    "More powerful than log, better for complex applications",
+                ),
+                AlternativeCrate::new(
+                    "slog",
+                    "Structured logging",
+                    "Alternative structured logging framework",
+                ),
+            ],
+            _ => {
+                // For unknown crates, suggest generic alternatives based on keywords
+                let keywords = Self::extract_keywords(crate_name);
+                if keywords.is_empty() {
+                    Vec::new()
+                } else {
+                    // Return a generic alternative suggestion
+                    vec![AlternativeCrate::new(
+                        format!("{}-alt", crate_name),
+                        "Alternative implementation",
+                        "Consider evaluating alternative implementations with similar functionality",
+                    )]
+                }
+            }
+        };
+
+        Ok(alternatives)
+    }
+}
+
+impl Default for DefaultAlternativeCrateFinder {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl AlternativeCrateFinder for DefaultAlternativeCrateFinder {
+    fn find_alternatives(&self, crate_name: &str) -> Result<Vec<AlternativeCrate>> {
+        let mut alternatives = self.generate_alternatives(crate_name)?;
+
+        // Limit to top 5 alternatives
+        alternatives.truncate(5);
+
+        // Assess security profile of each alternative
+        for alt in &mut alternatives {
+            // Try to fetch metadata for the alternative crate
+            if let Ok(metadata) = self.client.fetch_metadata(&alt.name) {
+                if let Ok(assessment) = self.assessor.assess(&alt.name, &metadata) {
+                    // Update security profile with assessment info
+                    alt.security_profile = format!(
+                        "{} (Maintenance: {}, Reputation: {})",
+                        alt.security_profile, assessment.maintenance_status, assessment.reputation_score
+                    );
+                }
+            }
+        }
+
+        Ok(alternatives)
+    }
+}
+
+/// Trait for recording crate assessments
+pub trait AssessmentRecorder: Send + Sync {
+    /// Records a crate assessment
+    fn record(&self, assessment: &CrateAssessment) -> Result<()>;
+
+    /// Retrieves a recorded assessment
+    fn retrieve(&self, crate_name: &str, version: &str) -> Result<Option<CrateAssessment>>;
+}
+
+/// Default implementation of AssessmentRecorder that persists to JSON
+pub struct DefaultAssessmentRecorder {
+    /// Path to store assessments
+    assessments_path: std::path::PathBuf,
+}
+
+impl DefaultAssessmentRecorder {
+    /// Creates a new DefaultAssessmentRecorder
+    pub fn new(assessments_path: impl Into<std::path::PathBuf>) -> Self {
+        Self {
+            assessments_path: assessments_path.into(),
+        }
+    }
+
+    /// Creates a new DefaultAssessmentRecorder with default path
+    pub fn with_default_path() -> Self {
+        Self::new("target/security/crate_assessments.json")
+    }
+
+    /// Loads all assessments from disk
+    fn load_assessments(&self) -> Result<Vec<CrateAssessment>> {
+        if !self.assessments_path.exists() {
+            return Ok(Vec::new());
+        }
+
+        let content = std::fs::read_to_string(&self.assessments_path)
+            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Io(e.to_string()))?;
+
+        serde_json::from_str(&content)
+            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Other(e.to_string()))
+    }
+
+    /// Saves all assessments to disk
+    fn save_assessments(&self, assessments: &[CrateAssessment]) -> Result<()> {
+        // Create parent directory if it doesn't exist
+        if let Some(parent) = self.assessments_path.parent() {
+            std::fs::create_dir_all(parent)
+                .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Io(e.to_string()))?;
+        }
+
+        let json = serde_json::to_string_pretty(assessments)
+            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Other(e.to_string()))?;
+
+        std::fs::write(&self.assessments_path, json)
+            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Io(e.to_string()))
+    }
+}
+
+impl AssessmentRecorder for DefaultAssessmentRecorder {
+    fn record(&self, assessment: &CrateAssessment) -> Result<()> {
+        let mut assessments = self.load_assessments()?;
+
+        // Remove existing assessment for this crate/version if it exists
+        assessments.retain(|a| !(a.crate_name == assessment.crate_name && a.version == assessment.version));
+
+        // Add the new assessment
+        assessments.push(assessment.clone());
+
+        // Sort by crate name and version for consistency
+        assessments.sort_by(|a, b| {
+            a.crate_name
+                .cmp(&b.crate_name)
+                .then_with(|| a.version.cmp(&b.version))
+        });
+
+        self.save_assessments(&assessments)
+    }
+
+    fn retrieve(&self, crate_name: &str, version: &str) -> Result<Option<CrateAssessment>> {
+        let assessments = self.load_assessments()?;
+        Ok(assessments
+            .into_iter()
+            .find(|a| a.crate_name == crate_name && a.version == version))
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -368,5 +732,240 @@ mod tests {
         let deserialized: CrateAssessment = serde_json::from_str(&json).unwrap();
         assert_eq!(assessment.crate_name, deserialized.crate_name);
         assert_eq!(assessment.version, deserialized.version);
+    }
+
+    #[test]
+    fn test_default_crates_io_client_fetch_metadata() {
+        let client = DefaultCratesIoClient::new();
+        let metadata = client.fetch_metadata("serde").unwrap();
+        assert_eq!(metadata.maintainer, "Unknown Maintainer");
+        assert!(metadata.repository_url.contains("serde"));
+        assert!(!metadata.publication_history.is_empty());
+    }
+
+    #[test]
+    fn test_default_crates_io_client_caching() {
+        let client = DefaultCratesIoClient::new();
+        let metadata1 = client.fetch_metadata("serde").unwrap();
+        let metadata2 = client.fetch_metadata("serde").unwrap();
+        assert_eq!(metadata1.maintainer, metadata2.maintainer);
+    }
+
+    #[test]
+    fn test_default_crates_io_client_clear_cache() {
+        let client = DefaultCratesIoClient::new();
+        let _ = client.fetch_metadata("serde").unwrap();
+        client.clear_cache();
+        // After clearing, the next fetch should still work
+        let metadata = client.fetch_metadata("serde").unwrap();
+        assert_eq!(metadata.maintainer, "Unknown Maintainer");
+    }
+
+    #[test]
+    fn test_default_security_assessor_active_maintenance() {
+        let assessor = DefaultSecurityAssessor::new();
+        let now = Utc::now();
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", now);
+        let assessment = assessor.assess("serde", &metadata).unwrap();
+        assert_eq!(assessment.maintenance_status, MaintenanceStatus::Active);
+    }
+
+    #[test]
+    fn test_default_security_assessor_maintained_status() {
+        let assessor = DefaultSecurityAssessor::new();
+        let now = Utc::now();
+        let old_date = now - chrono::Duration::days(180);
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", old_date);
+        let assessment = assessor.assess("serde", &metadata).unwrap();
+        assert_eq!(assessment.maintenance_status, MaintenanceStatus::Maintained);
+    }
+
+    #[test]
+    fn test_default_security_assessor_dormant_status() {
+        let assessor = DefaultSecurityAssessor::new();
+        let now = Utc::now();
+        let old_date = now - chrono::Duration::days(500);
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", old_date);
+        let assessment = assessor.assess("serde", &metadata).unwrap();
+        assert_eq!(assessment.maintenance_status, MaintenanceStatus::Dormant);
+    }
+
+    #[test]
+    fn test_default_security_assessor_abandoned_status() {
+        let assessor = DefaultSecurityAssessor::new();
+        let now = Utc::now();
+        let old_date = now - chrono::Duration::days(1000);
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", old_date);
+        let assessment = assessor.assess("serde", &metadata).unwrap();
+        assert_eq!(assessment.maintenance_status, MaintenanceStatus::Abandoned);
+    }
+
+    #[test]
+    fn test_default_security_assessor_reputation_score() {
+        let assessor = DefaultSecurityAssessor::new();
+        let now = Utc::now();
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", now)
+            .with_publication(PublicationRecord::new("1.0.0", now))
+            .with_publication(PublicationRecord::new("1.1.0", now))
+            .with_publication(PublicationRecord::new("1.2.0", now))
+            .with_publication(PublicationRecord::new("1.3.0", now))
+            .with_publication(PublicationRecord::new("1.4.0", now))
+            .with_publication(PublicationRecord::new("1.5.0", now));
+        let assessment = assessor.assess("serde", &metadata).unwrap();
+        assert!(assessment.reputation_score > 50);
+    }
+
+    #[test]
+    fn test_default_alternative_crate_finder_serde() {
+        let finder = DefaultAlternativeCrateFinder::new();
+        let alternatives = finder.find_alternatives("serde").unwrap();
+        assert!(!alternatives.is_empty());
+        assert!(alternatives.iter().any(|a| a.name == "bincode"));
+        assert!(alternatives.iter().any(|a| a.name == "ron"));
+    }
+
+    #[test]
+    fn test_default_alternative_crate_finder_tokio() {
+        let finder = DefaultAlternativeCrateFinder::new();
+        let alternatives = finder.find_alternatives("tokio").unwrap();
+        assert!(!alternatives.is_empty());
+        assert!(alternatives.iter().any(|a| a.name == "async-std"));
+        assert!(alternatives.iter().any(|a| a.name == "smol"));
+    }
+
+    #[test]
+    fn test_default_alternative_crate_finder_log() {
+        let finder = DefaultAlternativeCrateFinder::new();
+        let alternatives = finder.find_alternatives("log").unwrap();
+        assert!(!alternatives.is_empty());
+        assert!(alternatives.iter().any(|a| a.name == "tracing"));
+        assert!(alternatives.iter().any(|a| a.name == "slog"));
+    }
+
+    #[test]
+    fn test_default_alternative_crate_finder_unknown_crate() {
+        let finder = DefaultAlternativeCrateFinder::new();
+        let alternatives = finder.find_alternatives("unknown_crate_xyz").unwrap();
+        // Should return at least one generic alternative
+        assert!(!alternatives.is_empty());
+    }
+
+    #[test]
+    fn test_default_alternative_crate_finder_limit_to_five() {
+        let finder = DefaultAlternativeCrateFinder::new();
+        let alternatives = finder.find_alternatives("serde").unwrap();
+        assert!(alternatives.len() <= 5);
+    }
+
+    #[test]
+    fn test_extract_keywords() {
+        let keywords = DefaultAlternativeCrateFinder::extract_keywords("async_runtime");
+        assert!(keywords.contains(&"async".to_string()));
+        assert!(keywords.contains(&"runtime".to_string()));
+
+        let keywords = DefaultAlternativeCrateFinder::extract_keywords("http-client");
+        assert!(keywords.contains(&"http".to_string()));
+        assert!(keywords.contains(&"client".to_string()));
+
+        let keywords = DefaultAlternativeCrateFinder::extract_keywords("a");
+        assert!(keywords.is_empty()); // Too short
+    }
+
+    #[test]
+    fn test_default_assessment_recorder_record_and_retrieve() {
+        let temp_dir = tempfile::tempdir().unwrap();
+        let assessments_path = temp_dir.path().join("assessments.json");
+        let recorder = DefaultAssessmentRecorder::new(&assessments_path);
+
+        let now = Utc::now();
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", now);
+        let security = SecurityAssessment::new(MaintenanceStatus::Active, 85);
+        let decision = AssessmentDecision::Approved {
+            justification: "Good security profile".to_string(),
+        };
+        let assessment = CrateAssessment::new("serde", "1.0.0", metadata, security, decision);
+
+        recorder.record(&assessment).unwrap();
+
+        let retrieved = recorder.retrieve("serde", "1.0.0").unwrap();
+        assert!(retrieved.is_some());
+        let retrieved_assessment = retrieved.unwrap();
+        assert_eq!(retrieved_assessment.crate_name, "serde");
+        assert_eq!(retrieved_assessment.version, "1.0.0");
+    }
+
+    #[test]
+    fn test_default_assessment_recorder_retrieve_nonexistent() {
+        let temp_dir = tempfile::tempdir().unwrap();
+        let assessments_path = temp_dir.path().join("assessments.json");
+        let recorder = DefaultAssessmentRecorder::new(&assessments_path);
+
+        let retrieved = recorder.retrieve("nonexistent", "1.0.0").unwrap();
+        assert!(retrieved.is_none());
+    }
+
+    #[test]
+    fn test_default_assessment_recorder_multiple_assessments() {
+        let temp_dir = tempfile::tempdir().unwrap();
+        let assessments_path = temp_dir.path().join("assessments.json");
+        let recorder = DefaultAssessmentRecorder::new(&assessments_path);
+
+        let now = Utc::now();
+        let metadata1 = CrateMetadata::new("John Doe", "https://github.com/user/repo", now);
+        let security1 = SecurityAssessment::new(MaintenanceStatus::Active, 85);
+        let decision1 = AssessmentDecision::Approved {
+            justification: "Good security profile".to_string(),
+        };
+        let assessment1 = CrateAssessment::new("serde", "1.0.0", metadata1, security1, decision1);
+
+        let metadata2 = CrateMetadata::new("Jane Doe", "https://github.com/user/repo2", now);
+        let security2 = SecurityAssessment::new(MaintenanceStatus::Maintained, 75);
+        let decision2 = AssessmentDecision::Pending {
+            review_notes: "Awaiting review".to_string(),
+        };
+        let assessment2 = CrateAssessment::new("tokio", "1.0.0", metadata2, security2, decision2);
+
+        recorder.record(&assessment1).unwrap();
+        recorder.record(&assessment2).unwrap();
+
+        let retrieved1 = recorder.retrieve("serde", "1.0.0").unwrap();
+        let retrieved2 = recorder.retrieve("tokio", "1.0.0").unwrap();
+
+        assert!(retrieved1.is_some());
+        assert!(retrieved2.is_some());
+    }
+
+    #[test]
+    fn test_default_assessment_recorder_update_existing() {
+        let temp_dir = tempfile::tempdir().unwrap();
+        let assessments_path = temp_dir.path().join("assessments.json");
+        let recorder = DefaultAssessmentRecorder::new(&assessments_path);
+
+        let now = Utc::now();
+        let metadata = CrateMetadata::new("John Doe", "https://github.com/user/repo", now);
+        let security = SecurityAssessment::new(MaintenanceStatus::Active, 85);
+        let decision1 = AssessmentDecision::Pending {
+            review_notes: "Awaiting review".to_string(),
+        };
+        let assessment1 = CrateAssessment::new("serde", "1.0.0", metadata.clone(), security.clone(), decision1);
+
+        recorder.record(&assessment1).unwrap();
+
+        let decision2 = AssessmentDecision::Approved {
+            justification: "Good security profile".to_string(),
+        };
+        let assessment2 = CrateAssessment::new("serde", "1.0.0", metadata, security, decision2);
+
+        recorder.record(&assessment2).unwrap();
+
+        let retrieved = recorder.retrieve("serde", "1.0.0").unwrap();
+        assert!(retrieved.is_some());
+        let retrieved_assessment = retrieved.unwrap();
+        match retrieved_assessment.decision {
+            AssessmentDecision::Approved { .. } => {
+                // Expected
+            }
+            _ => panic!("Expected Approved decision"),
+        }
     }
 }

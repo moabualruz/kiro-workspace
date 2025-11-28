@@ -501,7 +501,8 @@ impl CommandRouter {
                 project,
                 format,
                 output,
-            } => handler.handle_audit(project, format, output).await,
+                detailed,
+            } => handler.handle_audit(project, format, output, detailed).await,
             DependencyUpdatesCommands::Update {
                 project,
                 dry_run,
@@ -560,6 +561,28 @@ impl CommandRouter {
                         format,
                         output,
                     )
+                    .await
+            }
+            DependencyUpdatesCommands::Assess {
+                crate_name,
+                project,
+                format,
+                alternatives,
+                output,
+            } => {
+                handler
+                    .handle_assess(crate_name, project, format, alternatives, output)
+                    .await
+            }
+            DependencyUpdatesCommands::Compliance {
+                project,
+                standards,
+                format,
+                certificate,
+                output,
+            } => {
+                handler
+                    .handle_compliance(project, standards, format, certificate, output)
                     .await
             }
         }

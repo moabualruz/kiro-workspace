@@ -420,6 +420,15 @@ pub mod telemetry;
 pub mod testing;
 pub mod workflow;
 
+// Re-export key dependency security types and orchestrator for convenient access
+#[allow(unused_imports)]
+pub use dependency_updates::{
+    DependencySecurityOrchestrator, SecurityOrchestratorConfig, SecurityReport,
+    Vulnerability, CrateAssessment, ComplianceReport, ComplianceStatus,
+    CargoAuditExecutor, VulnerabilityParser, SecurityAssessor, ComplianceChecker,
+    CertificateGenerator,
+};
+
 /// Prelude module for convenient imports
 ///
 /// # Example
@@ -439,4 +448,12 @@ pub mod prelude {
     // Re-export from domain-specific modules
     pub use super::profiling::prelude::*;
     pub use super::security::prelude::*;
+
+    // Selective re-exports from dependency_updates to avoid ambiguous glob re-exports
+    pub use super::dependency_updates::{
+        DependencySecurityOrchestrator, SecurityOrchestratorConfig, SecurityReport,
+        Vulnerability, CrateAssessment, ComplianceReport, ComplianceStatus,
+        CargoAuditExecutor, VulnerabilityParser, SecurityAssessor, ComplianceChecker,
+        CertificateGenerator, DependencyUpdateOrchestrator, OrchestratorConfig,
+    };
 }

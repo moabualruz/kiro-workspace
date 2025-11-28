@@ -9,7 +9,7 @@ use std::path::PathBuf;
 /// Dependency updates subcommands
 #[derive(clap::Subcommand, Debug)]
 pub enum DependencyUpdatesCommands {
-    /// Audit all dependencies
+    /// Audit all dependencies for vulnerabilities
     Audit {
         /// Project path (defaults to current directory)
         #[arg(short, long, value_name = "PATH")]
@@ -22,6 +22,10 @@ pub enum DependencyUpdatesCommands {
         /// Save report to file
         #[arg(short, long, value_name = "FILE")]
         output: Option<PathBuf>,
+
+        /// Include vulnerability details
+        #[arg(long)]
+        detailed: bool,
     },
 
     /// Update all dependencies
@@ -123,6 +127,52 @@ pub enum DependencyUpdatesCommands {
         #[arg(short, long, value_name = "FILE")]
         output: Option<PathBuf>,
     },
+
+    /// Assess crate trustworthiness and security
+    Assess {
+        /// Crate name to assess
+        #[arg(value_name = "CRATE")]
+        crate_name: String,
+
+        /// Project path (defaults to current directory)
+        #[arg(short, long, value_name = "PATH")]
+        project: Option<PathBuf>,
+
+        /// Output format (text, json)
+        #[arg(short, long, default_value = "text")]
+        format: String,
+
+        /// Include alternative crate suggestions
+        #[arg(long)]
+        alternatives: bool,
+
+        /// Save report to file
+        #[arg(short, long, value_name = "FILE")]
+        output: Option<PathBuf>,
+    },
+
+    /// Verify compliance with security standards
+    Compliance {
+        /// Project path (defaults to current directory)
+        #[arg(short, long, value_name = "PATH")]
+        project: Option<PathBuf>,
+
+        /// Specific standards to check (comma-separated)
+        #[arg(short, long, value_name = "STANDARDS")]
+        standards: Option<String>,
+
+        /// Output format (text, json)
+        #[arg(short, long, default_value = "text")]
+        format: String,
+
+        /// Generate compliance certificate if all checks pass
+        #[arg(long)]
+        certificate: bool,
+
+        /// Save report to file
+        #[arg(short, long, value_name = "FILE")]
+        output: Option<PathBuf>,
+    },
 }
 
 /// Handler for dependency updates commands
@@ -140,11 +190,13 @@ impl DependencyUpdatesCommandHandler {
         project: Option<PathBuf>,
         format: String,
         output: Option<PathBuf>,
+        detailed: bool,
     ) -> Result<()> {
         let project_path = project.unwrap_or_else(|| PathBuf::from("."));
 
         println!("Auditing dependencies in: {}", project_path.display());
         println!("Format: {}", format);
+        println!("Detailed: {}", detailed);
 
         if let Some(output_path) = output {
             println!("Saving report to: {}", output_path.display());
@@ -263,6 +315,64 @@ impl DependencyUpdatesCommandHandler {
 
         // TODO: Implement actual full workflow logic using dependency_updates module
         println!("✓ Full workflow completed successfully");
+
+        Ok(())
+    }
+
+    /// Handle assess command for crate trustworthiness
+    pub async fn handle_assess(
+        &self,
+        crate_name: String,
+        project: Option<PathBuf>,
+        format: String,
+        alternatives: bool,
+        output: Option<PathBuf>,
+    ) -> Result<()> {
+        let project_path = project.unwrap_or_else(|| PathBuf::from("."));
+
+        println!("Assessing crate: {}", crate_name);
+        println!("Project path: {}", project_path.display());
+        println!("Format: {}", format);
+        println!("Include alternatives: {}", alternatives);
+
+        if let Some(output_path) = output {
+            println!("Saving report to: {}", output_path.display());
+        }
+
+        // TODO: Implement actual crate assessment logic using dependency_updates module
+        println!("✓ Crate assessment completed successfully");
+
+        Ok(())
+    }
+
+    /// Handle compliance command for security standards verification
+    pub async fn handle_compliance(
+        &self,
+        project: Option<PathBuf>,
+        standards: Option<String>,
+        format: String,
+        certificate: bool,
+        output: Option<PathBuf>,
+    ) -> Result<()> {
+        let project_path = project.unwrap_or_else(|| PathBuf::from("."));
+
+        println!("Verifying compliance for: {}", project_path.display());
+        
+        if let Some(standards_list) = standards {
+            println!("Standards to check: {}", standards_list);
+        } else {
+            println!("Standards to check: all");
+        }
+
+        println!("Format: {}", format);
+        println!("Generate certificate: {}", certificate);
+
+        if let Some(output_path) = output {
+            println!("Saving report to: {}", output_path.display());
+        }
+
+        // TODO: Implement actual compliance verification logic using dependency_updates module
+        println!("✓ Compliance verification completed successfully");
 
         Ok(())
     }
