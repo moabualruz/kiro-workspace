@@ -1,0 +1,37 @@
+stages:
+  - validate
+  - test
+
+structure-validation:
+  stage: validate
+  image: rust:latest
+  script:
+    - cd automation
+    - cargo test --lib infrastructure::structure_validation -- --nocapture
+  cache:
+    paths:
+      - automation/target/
+      - automation/.cargo/
+  artifacts:
+    reports:
+      junit: automation/test-results.xml
+    when: always
+  allow_failure: false
+  tags:
+    - docker
+
+structure-validation-report:
+  stage: test
+  image: rust:latest
+  script:
+    - cd automation
+    - cargo test --lib infrastructure::structure_validation -- --nocapture --test-threads=1
+  dependencies:
+    - structure-validation
+  artifacts:
+    reports:
+      junit: automation/test-results.xml
+    when: always
+  allow_failure: false
+  tags:
+    - docker

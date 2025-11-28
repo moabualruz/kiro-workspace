@@ -98,6 +98,7 @@ impl CommandRouter {
             Commands::Exception(cmd) => self.route_exception(cmd).await,
             Commands::Validate(cmd) => self.route_validate(cmd).await,
             Commands::QualityChecks(cmd) => self.route_quality_checks(cmd).await,
+            Commands::StructureValidate(cmd) => self.route_structure_validate(cmd).await,
             Commands::Boilerplate(cmd) => self.route_boilerplate(cmd).await,
         }
     }
@@ -1640,6 +1641,121 @@ impl CommandRouter {
     async fn route_quality_checks(&self, command: QualityChecksCommands) -> Result<()> {
         let handler = QualityChecksCommandHandler::new();
         handler.handle(command).await
+    }
+
+    /// Route structure validation commands
+    async fn route_structure_validate(
+        &self,
+        command: crate::cli::structure_validation_commands::StructureValidationCommands,
+    ) -> Result<()> {
+        use crate::cli::structure_validation_commands::StructureValidationCommands;
+
+        match command {
+            StructureValidationCommands::Validate {
+                project_root,
+                validator,
+                format,
+                config,
+                help_examples,
+            } => {
+                if help_examples {
+                    self.show_structure_validation_help().await?;
+                    return Ok(());
+                }
+
+                crate::commands::structure_validation::run(project_root, validator, Some(format), config)
+                    .await
+            }
+        }
+    }
+
+    /// Show help with usage examples for structure validation
+    async fn show_structure_validation_help(&self) -> Result<()> {
+        println!("\n╔════════════════════════════════════════════════════════════╗");
+        println!("║         Structure Validation - Usage Examples              ║");
+        println!("╚════════════════════════════════════════════════════════════╝\n");
+
+        println!("DESCRIPTION:");
+        println!("  Validates workspace structure, test file locations, documentation,");
+        println!("  and import dependencies.\n");
+
+        println!("USAGE:");
+        println!("  structure-validate validate [OPTIONS] [PROJECT_ROOT]\n");
+
+        println!("OPTIONS:");
+        println!("  -v, --validator <VALIDATOR>    Specific validator to run");
+        println!("                                 (workspace, test_files, documentation, imports)");
+        println!("  -f, --format <FORMAT>          Output format (console, json, github)");
+        println!("                                 [default: console]");
+        println!("  -c, --config <CONFIG>          Configuration file path (YAML or JSON)");
+        println!("  --help-examples                Show this help message\n");
+
+        println!("EXAMPLES:\n");
+
+        println!("  1. Validate current project with all validators:");
+        println!("     $ structure-validate validate\n");
+
+        println!("  2. Validate specific project directory:");
+        println!("     $ structure-validate validate /path/to/project\n");
+
+        println!("  3. Run only workspace structure validator:");
+        println!("     $ structure-validate validate --validator workspace\n");
+
+        println!("  4. Run only test file location validator:");
+        println!("     $ structure-validate validate --validator test_files\n");
+
+        println!("  5. Run only documentation validator:");
+        println!("     $ structure-validate validate --validator documentation\n");
+
+        println!("  6. Run only import validator:");
+        println!("     $ structure-validate validate --validator imports\n");
+
+        println!("  7. Output results as JSON:");
+        println!("     $ structure-validate validate --format json\n");
+
+        println!("  8. Output results for GitHub Actions:");
+        println!("     $ structure-validate validate --format github\n");
+
+        println!("  9. Use custom configuration file:");
+        println!("     $ structure-validate validate --config .kiro/structure-validation.yaml\n");
+
+        println!("  10. Combine multiple options:");
+        println!("      $ structure-validate validate /path/to/project \\");
+        println!("        --validator imports \\");
+        println!("        --format json \\");
+        println!("        --config config.yaml\n");
+
+        println!("EXIT CODES:");
+        println!("  0 - All validations passed");
+        println!("  1 - Validation failed (violations found)");
+        println!("  2 - Configuration error");
+        println!("  3 - File system error");
+        println!("  4 - Parse error\n");
+
+        println!("CONFIGURATION FILE FORMAT:\n");
+
+        println!("  YAML Example:");
+        println!("  ```yaml");
+        println!("  workspace:");
+        println!("    required_directories:");
+        println!("      - src");
+        println!("      - tests");
+        println!("      - docs");
+        println!("    language: rust");
+        println!("  tests:");
+        println!("    patterns:");
+        println!("      - '*_test.rs'");
+        println!("    expected_directory: tests");
+        println!("  documentation:");
+        println!("    required_files:");
+        println!("      - README.md");
+        println!("      - CONTRIBUTING.md");
+        println!("      - CHANGELOG.md");
+        println!("  imports:");
+        println!("    enabled: true");
+        println!("  ```\n");
+
+        Ok(())
     }
 
     /// Route boilerplate commands

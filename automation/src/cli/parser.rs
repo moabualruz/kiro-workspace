@@ -220,6 +220,10 @@ pub enum Commands {
     #[command(subcommand)]
     QualityChecks(crate::cli::quality_checks_commands::QualityChecksCommands),
 
+    /// Structure validation commands
+    #[command(subcommand)]
+    StructureValidate(crate::cli::structure_validation_commands::StructureValidationCommands),
+
     /// Enterprise boilerplate commands
     #[command(subcommand)]
     Boilerplate(BoilerplateCommands),

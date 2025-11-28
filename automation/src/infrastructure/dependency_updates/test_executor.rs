@@ -5,6 +5,7 @@
 //! and performance metrics.
 
 use crate::infrastructure::dependency_updates::{Error, Result};
+use crate::infrastructure::testing::coverage::CoverageReport;
 use std::path::Path;
 use std::process::Command;
 use std::time::Instant;
@@ -29,6 +30,9 @@ pub struct TestResult {
 
     /// Full test output
     pub output: String,
+
+    /// Coverage report (optional)
+    pub coverage: Option<CoverageReport>,
 }
 
 impl TestResult {
@@ -41,6 +45,7 @@ impl TestResult {
             duration_ms,
             failures: Vec::new(),
             output,
+            coverage: None,
         }
     }
 
@@ -60,7 +65,39 @@ impl TestResult {
             duration_ms,
             failures,
             output,
+            coverage: None,
         }
+    }
+
+    /// Creates a new test result with coverage data
+    pub fn with_coverage(
+        passed: usize,
+        failed: usize,
+        skipped: usize,
+        failures: Vec<String>,
+        duration_ms: u64,
+        output: String,
+        coverage: CoverageReport,
+    ) -> Self {
+        Self {
+            passed,
+            failed,
+            skipped,
+            duration_ms,
+            failures,
+            output,
+            coverage: Some(coverage),
+        }
+    }
+
+    /// Sets coverage data on the result
+    pub fn set_coverage(&mut self, coverage: CoverageReport) {
+        self.coverage = Some(coverage);
+    }
+
+    /// Gets coverage data if available
+    pub fn get_coverage(&self) -> Option<&CoverageReport> {
+        self.coverage.as_ref()
     }
 
     /// Checks if all tests passed

@@ -417,6 +417,7 @@ pub mod quality_checks;
 pub mod security;
 pub mod standards;
 pub mod storage;
+pub mod structure_validation;
 pub mod telemetry;
 pub mod testing;
 pub mod workflow;

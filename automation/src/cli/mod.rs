@@ -181,6 +181,7 @@ pub mod quality_checks_commands;
 pub mod registry;
 pub mod router;
 pub mod standards_commands;
+pub mod structure_validation_commands;
 pub mod validation_commands;
 
 // DEPRECATED: Re-export backward_compat module
