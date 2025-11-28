@@ -2,4 +2,4 @@
 
 | ID | Workflow Type | Timestamp | File Path |
 |---|---|---|---|
-| baseline-03cbf7ab | optimization | 2025-11-28 10:05:35.022104400 UTC | profiling/baselines\baseline-03cbf7ab.json |
+| baseline-2fb4156f | generation | 2025-11-28 10:40:46.482230100 UTC | profiling/baselines\baseline-2fb4156f.json |
