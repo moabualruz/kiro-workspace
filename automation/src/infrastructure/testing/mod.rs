@@ -2,9 +2,10 @@
 //!
 //! This module provides snapshot testing capabilities for the workspace automation tool.
 //! It extends the `insta` crate with custom functionality for file system snapshots
-//! and normalization of volatile data.
+//! and normalization of volatile data. It also provides coverage measurement and analysis.
 
 pub mod approval_history;
+pub mod coverage;
 pub mod error;
 pub mod fs_snapshot_optimized;
 pub mod normalization;
@@ -32,5 +33,7 @@ pub use fs_snapshot::FileSystemSnapshot;
 /// use workspace_tools::testing::prelude::*;
 /// ```
 pub mod prelude {
-    // Empty prelude - types are accessed directly from submodules
+    pub use super::coverage::{
+        CoverageMeasurer, CoverageReport, CoverageResult, DefaultCoverageMeasurer, FileCoverage,
+    };
 }
