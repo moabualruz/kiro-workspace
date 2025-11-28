@@ -65,9 +65,10 @@ lru = "0.12"
 base64 = "0.22"
 semver = "1.0"
 dashmap = "5.5"
+zeroize = { version = "1.7", features = ["derive"] }
+tempfile = "3.10"
 
 [dev-dependencies]
-tempfile = "3.10"
 assert_cmd = "2.0"
 predicates = "3.1"
 similar = "2.3"
@@ -88,6 +89,7 @@ all = "deny"
 pedantic = "warn"
 
 [profile.release]
+debug = false
 opt-level = 3
 lto = true
 codegen-units = 1

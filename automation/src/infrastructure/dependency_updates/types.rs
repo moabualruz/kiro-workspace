@@ -3,6 +3,97 @@
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 
+/// Information about how to remediate a vulnerability
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct RemediationInfo {
+    /// Minimum secure version if a patch is available
+    pub patched_version: Option<String>,
+
+    /// Workaround if no patch is available
+    pub workaround: Option<String>,
+
+    /// Recommended action to take
+    pub recommendation: String,
+}
+
+impl RemediationInfo {
+    /// Creates a new remediation info with a patched version
+    pub fn with_patch(version: impl Into<String>, recommendation: impl Into<String>) -> Self {
+        Self {
+            patched_version: Some(version.into()),
+            workaround: None,
+            recommendation: recommendation.into(),
+        }
+    }
+
+    /// Creates a new remediation info with a workaround
+    pub fn with_workaround(workaround: impl Into<String>, recommendation: impl Into<String>) -> Self {
+        Self {
+            patched_version: None,
+            workaround: Some(workaround.into()),
+            recommendation: recommendation.into(),
+        }
+    }
+}
+
+/// Represents a known vulnerability in a dependency
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct Vulnerability {
+    /// CVE identifier (e.g., "CVE-2021-12345")
+    pub cve_id: String,
+
+    /// Name of the affected crate
+    pub crate_name: String,
+
+    /// Affected version ranges
+    pub affected_versions: Vec<String>,
+
+    /// Severity level of the vulnerability
+    pub severity: Severity,
+
+    /// Description of the vulnerability
+    pub description: String,
+
+    /// Remediation information
+    pub remediation: RemediationInfo,
+
+    /// When the vulnerability was discovered
+    pub discovered_date: DateTime<Utc>,
+}
+
+impl Vulnerability {
+    /// Creates a new vulnerability
+    pub fn new(
+        cve_id: impl Into<String>,
+        crate_name: impl Into<String>,
+        severity: Severity,
+        description: impl Into<String>,
+        remediation: RemediationInfo,
+    ) -> Self {
+        Self {
+            cve_id: cve_id.into(),
+            crate_name: crate_name.into(),
+            affected_versions: Vec::new(),
+            severity,
+            description: description.into(),
+            remediation,
+            discovered_date: Utc::now(),
+        }
+    }
+
+    /// Adds an affected version range
+    pub fn with_affected_version(mut self, version: impl Into<String>) -> Self {
+        self.affected_versions.push(version.into());
+        self
+    }
+
+    /// Sets the discovered date
+    pub fn with_discovered_date(mut self, date: DateTime<Utc>) -> Self {
+        self.discovered_date = date;
+        self
+    }
+}
+
 /// Represents a project dependency with version information
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Dependency {
@@ -419,5 +510,79 @@ mod tests {
             report.dependencies_updated,
             deserialized.dependencies_updated
         );
+    }
+
+    #[test]
+    fn test_remediation_info_with_patch() {
+        let remediation = RemediationInfo::with_patch("1.2.0", "Update to patched version");
+        assert_eq!(remediation.patched_version, Some("1.2.0".to_string()));
+        assert!(remediation.workaround.is_none());
+        assert_eq!(remediation.recommendation, "Update to patched version");
+    }
+
+    #[test]
+    fn test_remediation_info_with_workaround() {
+        let remediation = RemediationInfo::with_workaround(
+            "Disable feature X",
+            "Apply workaround until patch available",
+        );
+        assert!(remediation.patched_version.is_none());
+        assert_eq!(remediation.workaround, Some("Disable feature X".to_string()));
+        assert_eq!(
+            remediation.recommendation,
+            "Apply workaround until patch available"
+        );
+    }
+
+    #[test]
+    fn test_vulnerability_creation() {
+        let remediation = RemediationInfo::with_patch("1.2.0", "Update to patched version");
+        let vuln = Vulnerability::new(
+            "CVE-2021-12345",
+            "serde",
+            Severity::High,
+            "Deserialization vulnerability",
+            remediation,
+        );
+        assert_eq!(vuln.cve_id, "CVE-2021-12345");
+        assert_eq!(vuln.crate_name, "serde");
+        assert_eq!(vuln.severity, Severity::High);
+        assert_eq!(vuln.description, "Deserialization vulnerability");
+        assert!(vuln.affected_versions.is_empty());
+    }
+
+    #[test]
+    fn test_vulnerability_with_affected_versions() {
+        let remediation = RemediationInfo::with_patch("1.2.0", "Update to patched version");
+        let vuln = Vulnerability::new(
+            "CVE-2021-12345",
+            "serde",
+            Severity::High,
+            "Deserialization vulnerability",
+            remediation,
+        )
+        .with_affected_version("1.0.0")
+        .with_affected_version("1.1.0");
+        assert_eq!(vuln.affected_versions.len(), 2);
+        assert!(vuln.affected_versions.contains(&"1.0.0".to_string()));
+        assert!(vuln.affected_versions.contains(&"1.1.0".to_string()));
+    }
+
+    #[test]
+    fn test_vulnerability_serialization() {
+        let remediation = RemediationInfo::with_patch("1.2.0", "Update to patched version");
+        let vuln = Vulnerability::new(
+            "CVE-2021-12345",
+            "serde",
+            Severity::High,
+            "Deserialization vulnerability",
+            remediation,
+        )
+        .with_affected_version("1.0.0");
+        let json = serde_json::to_string(&vuln).unwrap();
+        let deserialized: Vulnerability = serde_json::from_str(&json).unwrap();
+        assert_eq!(vuln.cve_id, deserialized.cve_id);
+        assert_eq!(vuln.crate_name, deserialized.crate_name);
+        assert_eq!(vuln.severity, deserialized.severity);
     }
 }

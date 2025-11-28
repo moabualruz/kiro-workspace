@@ -140,6 +140,7 @@
 
 pub mod analyzer;
 pub mod build_validator;
+pub mod crate_assessment;
 pub mod error;
 pub mod orchestrator;
 pub mod report_generator;
@@ -163,9 +164,13 @@ pub use resolver::{DefaultVersionResolver, UpdateResult, VersionResolver};
 pub use scanner::{DefaultDependencyScanner, DependencyScanner};
 #[allow(unused_imports)]
 pub use test_executor::{DefaultTestExecutor, TestExecutor, TestResult};
+pub use crate_assessment::{
+    AlternativeCrate, AssessmentDecision, CrateAssessment, CrateMetadata, MaintenanceStatus,
+    PublicationRecord, SecurityAssessment,
+};
 pub use types::{
     BreakingChange, BreakingChangeCategory, BuildStatus, Dependency, DependencyUpdateDetail,
-    Severity, TestStatus, UpdateReport,
+    RemediationInfo, Severity, TestStatus, UpdateReport, Vulnerability,
 };
 
 /// Prelude module for convenient imports
@@ -180,6 +185,10 @@ pub mod prelude {
     pub use crate::infrastructure::dependency_updates::{
         analyzer::{BreakingChangeAnalyzer, DefaultBreakingChangeAnalyzer},
         build_validator::{BuildResult, BuildValidator, DefaultBuildValidator},
+        crate_assessment::{
+            AlternativeCrate, AssessmentDecision, CrateAssessment, CrateMetadata,
+            MaintenanceStatus, PublicationRecord, SecurityAssessment,
+        },
         error::{Error, Result},
         orchestrator::{DependencyUpdateOrchestrator, OrchestratorConfig},
         report_generator::{DefaultReportGenerator, ReportGenerator},
@@ -188,7 +197,8 @@ pub mod prelude {
         test_executor::{DefaultTestExecutor, TestExecutor, TestResult},
         types::{
             BreakingChange, BreakingChangeCategory, BuildStatus, Dependency,
-            DependencyUpdateDetail, Severity, TestStatus, UpdateReport,
+            DependencyUpdateDetail, RemediationInfo, Severity, TestStatus, UpdateReport,
+            Vulnerability,
         },
     };
 }

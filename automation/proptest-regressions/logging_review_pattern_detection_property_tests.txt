@@ -1,0 +1,12 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc bfc1e9ef992f4c2f24a55e8db05757562cbf2689e909dc81a3cc2989757f5112 # shrinks to code = "tracing::debug!(\"C:\\\\Users\\\\admin\\\\file\")"
+cc 3746431527b994eee6e901589e18e65a30fb2b2aa45eb1788bd66901b2fb6878 # shrinks to code = "tracing::debug!(\"jwt: {}\", token)"
+cc de47f0dab1ba52ba965a98fda9f355c91d1c6abf071213f18ec788b0be2eaf07 # shrinks to code = "log::info!(\"apikey = {}\", secret)"
+cc 57b1125651a846fe5ec9f405569ab2b9aaef70d715b2b42ba23e04d156a14be0 # shrinks to code = "tracing::debug!(\"secret: {}\", value)"
+cc e417da2032f40cc6d293ef8f6beaffc705d4e16de63cf2cf8bf4ed1b721e1a5c # shrinks to code = "fn process() {\n    log::info!(\"password = {}\", secret)\n    println!(\"api_key: {}\", key)\n    println!(\"token: {}\", token)\n    println!(\"file: /home/user/config\")\n}"
+cc f10c9add0ca62f579543dcdbb16e3e3423d9edc985e7b1648ccaabd7ea982c53 # shrinks to code = "fn process() {\n    println!(\"password: {}\", pwd)\n    println!(\"api_key: {}\", key)\n    println!(\"token: {}\", token)\n    tracing::debug!(\"C:\\\\Users\\\\admin\\\\file\")\n}"
