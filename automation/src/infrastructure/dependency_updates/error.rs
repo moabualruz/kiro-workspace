@@ -41,6 +41,15 @@ pub enum Error {
     /// Report generation error
     ReportGeneration(String),
 
+    /// Audit error
+    AuditError(String),
+
+    /// Assessment error
+    AssessmentError(String),
+
+    /// Compliance error
+    ComplianceError(String),
+
     /// Generic error
     Other(String),
 }
@@ -59,6 +68,9 @@ impl fmt::Display for Error {
             Error::YankedVersion(version) => write!(f, "Yanked version: {}", version),
             Error::Io(msg) => write!(f, "IO error: {}", msg),
             Error::ReportGeneration(msg) => write!(f, "Report generation error: {}", msg),
+            Error::AuditError(msg) => write!(f, "Audit error: {}", msg),
+            Error::AssessmentError(msg) => write!(f, "Assessment error: {}", msg),
+            Error::ComplianceError(msg) => write!(f, "Compliance error: {}", msg),
             Error::Other(msg) => write!(f, "Error: {}", msg),
         }
     }
@@ -105,5 +117,26 @@ mod tests {
         let io_err = std::io::Error::new(std::io::ErrorKind::NotFound, "file not found");
         let err: Error = io_err.into();
         assert!(err.to_string().contains("IO error"));
+    }
+
+    #[test]
+    fn test_audit_error_display() {
+        let err = Error::AuditError("cargo audit failed".to_string());
+        assert_eq!(err.to_string(), "Audit error: cargo audit failed");
+    }
+
+    #[test]
+    fn test_assessment_error_display() {
+        let err = Error::AssessmentError("metadata collection failed".to_string());
+        assert_eq!(
+            err.to_string(),
+            "Assessment error: metadata collection failed"
+        );
+    }
+
+    #[test]
+    fn test_compliance_error_display() {
+        let err = Error::ComplianceError("compliance check failed".to_string());
+        assert_eq!(err.to_string(), "Compliance error: compliance check failed");
     }
 }

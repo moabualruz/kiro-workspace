@@ -57,7 +57,8 @@ This plan focuses on adding:
 
 **Note**: Tasks marked with `*` are optional and focus on testing/documentation. Core functionality tasks are required.
 
-- [-] 1. Core Models and Infrastructure
+- [x] 1. Core Models and Infrastructure
+
 
 
 
@@ -76,7 +77,8 @@ This plan focuses on adding:
     - _Requirements: F20-1.2, F20-2.3_
 
 
-  - [ ] 1.2 Create crate assessment models
+  - [x] 1.2 Create crate assessment models
+
     - Create new file `infrastructure/dependency_updates/crate_assessment.rs`
     - Create `CrateAssessment` struct with metadata and security assessment
     - Create `CrateMetadata` struct with maintainer, repository, and publication history
@@ -87,7 +89,9 @@ This plan focuses on adding:
     - Include serialization/deserialization support (serde)
     - _Requirements: F20-3.1, F20-3.2, F20-3.4_
 
-  - [ ] 1.3 Create compliance models
+
+  - [x] 1.3 Create compliance models
+
     - Create new file `infrastructure/dependency_updates/compliance.rs`
     - Create `ComplianceReport` struct with results and certificate
     - Create `ComplianceResult` struct with standard, status, violations, and remediation steps
@@ -97,7 +101,9 @@ This plan focuses on adding:
     - Include serialization/deserialization support (serde)
     - _Requirements: F20-4.1, F20-4.2, F20-4.3, F20-4.4_
 
-  - [ ] 1.4 Extend error types for audit operations
+
+  - [x] 1.4 Extend error types for audit operations
+
     - Extend `infrastructure/dependency_updates/error.rs` with audit-specific error variants
     - Add `AuditError(String)`, `AssessmentError(String)`, `ComplianceError(String)` variants
     - Implement Display and Error traits for new variants

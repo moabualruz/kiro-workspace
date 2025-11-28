@@ -140,6 +140,7 @@
 
 pub mod analyzer;
 pub mod build_validator;
+pub mod compliance;
 pub mod crate_assessment;
 pub mod error;
 pub mod orchestrator;
@@ -164,6 +165,9 @@ pub use resolver::{DefaultVersionResolver, UpdateResult, VersionResolver};
 pub use scanner::{DefaultDependencyScanner, DependencyScanner};
 #[allow(unused_imports)]
 pub use test_executor::{DefaultTestExecutor, TestExecutor, TestResult};
+pub use compliance::{
+    ComplianceCertificate, ComplianceReport, ComplianceResult, ComplianceStatus, Violation,
+};
 pub use crate_assessment::{
     AlternativeCrate, AssessmentDecision, CrateAssessment, CrateMetadata, MaintenanceStatus,
     PublicationRecord, SecurityAssessment,
@@ -185,6 +189,10 @@ pub mod prelude {
     pub use crate::infrastructure::dependency_updates::{
         analyzer::{BreakingChangeAnalyzer, DefaultBreakingChangeAnalyzer},
         build_validator::{BuildResult, BuildValidator, DefaultBuildValidator},
+        compliance::{
+            ComplianceCertificate, ComplianceReport, ComplianceResult, ComplianceStatus,
+            Violation,
+        },
         crate_assessment::{
             AlternativeCrate, AssessmentDecision, CrateAssessment, CrateMetadata,
             MaintenanceStatus, PublicationRecord, SecurityAssessment,
