@@ -517,6 +517,243 @@ Reviewers provide constructive feedback:
 - Acknowledge good work
 - Ask questions if unclear
 
+## End-to-End Contribution Workflow Example
+
+This section walks through a complete contribution from start to finish. We'll use a real example: adding a new TypeScript template.
+
+### Example: Adding a New TypeScript Template
+
+#### Step 1: Fork and Clone
+
+```bash
+# Fork the repository on GitHub (click "Fork" button)
+
+# Clone your fork
+git clone https://github.com/YOUR-USERNAME/automation.git
+cd automation
+
+# Add upstream remote
+git remote add upstream https://github.com/workspace/automation.git
+```
+
+#### Step 2: Create a Feature Branch
+
+```bash
+# Update main branch
+git checkout main
+git pull upstream main
+
+# Create feature branch with descriptive name
+git checkout -b feature/add-typescript-react-template
+```
+
+#### Step 3: Make Your Changes
+
+Create the new template file:
+
+```bash
+# Create template directory
+mkdir -p templates/ui-compositions/react-typescript
+
+# Create template files
+cat > templates/ui-compositions/react-typescript/component-template.tsx << 'EOF'
+import React from 'react';
+
+/**
+ * {{ComponentName}} Component
+ * 
+ * Description: {{description}}
+ * 
+ * @example
+ * ```tsx
+ * <{{ComponentName}} prop1="value" />
+ * ```
+ */
+export interface {{ComponentName}}Props {
+  /** Prop description */
+  prop1: string;
+  /** Optional prop */
+  prop2?: number;
+}
+
+export const {{ComponentName}}: React.FC<{{ComponentName}}Props> = ({
+  prop1,
+  prop2 = 0,
+}) => {
+  return (
+    <div className="{{component-name}}">
+      {prop1}
+    </div>
+  );
+};
+
+export default {{ComponentName}};
+EOF
+
+# Create example file
+cat > templates/ui-compositions/react-typescript/component-example.tsx << 'EOF'
+import React from 'react';
+import { Button } from './component-template';
+
+/**
+ * Example usage of Button component
+ */
+export const ButtonExample: React.FC = () => {
+  const handleClick = () => {
+    console.log('Button clicked');
+  };
+
+  return (
+    <div>
+      <Button label="Click me" onClick={handleClick} />
+      <Button label="Disabled" disabled />
+    </div>
+  );
+};
+EOF
+
+# Create README
+cat > templates/ui-compositions/react-typescript/README.md << 'EOF'
+# React TypeScript Component Template
+
+Template for creating React components with TypeScript.
+
+## Usage
+
+Replace placeholders:
+- `{{ComponentName}}`: Component name (PascalCase)
+- `{{description}}`: Component description
+- `{{component-name}}`: Component name (kebab-case)
+
+## Example
+
+See `component-example.tsx` for usage example.
+EOF
+```
+
+#### Step 4: Test Your Changes
+
+```bash
+# Verify files are created
+ls -la templates/ui-compositions/react-typescript/
+
+# Check TypeScript syntax (if you have TypeScript installed)
+npx tsc --noEmit templates/ui-compositions/react-typescript/component-template.tsx
+
+# Run any existing tests
+cargo test
+
+# Verify documentation builds
+# (if applicable to your contribution)
+```
+
+#### Step 5: Commit Your Changes
+
+```bash
+# Stage your changes
+git add templates/ui-compositions/react-typescript/
+
+# Commit with clear message
+git commit -m "feat: add React TypeScript component template
+
+- Add component template with TypeScript support
+- Include example usage and documentation
+- Support for props interface and default exports
+
+Closes #123"
+```
+
+**Commit Message Format**:
+- Type: `feat`, `fix`, `docs`, `style`, `refactor`, `test`, `chore`
+- Scope: `templates`, `boilerplates`, `docs`, etc.
+- Subject: Clear, concise description
+- Body: Detailed explanation (optional)
+- Footer: Issue references (optional)
+
+#### Step 6: Push and Create Pull Request
+
+```bash
+# Push to your fork
+git push origin feature/add-typescript-react-template
+
+# Go to GitHub and create a pull request
+# - Title: "Add React TypeScript component template"
+# - Description: Fill out the PR template completely
+# - Link related issues
+# - Request reviewers
+```
+
+**PR Template Example**:
+
+```markdown
+## Description
+Adds a new React TypeScript component template for creating type-safe React components.
+
+## Type of Change
+- [x] New template
+- [ ] Bug fix
+- [ ] Enhancement
+- [ ] Documentation
+
+## Related Issues
+Closes #123
+
+## Testing
+- [x] Verified TypeScript syntax
+- [x] Tested with sample project
+- [x] Documentation reviewed
+
+## Checklist
+- [x] Follows coding standards
+- [x] Includes documentation
+- [x] Tested thoroughly
+- [x] No breaking changes
+```
+
+#### Step 7: Address Feedback
+
+```bash
+# Make requested changes
+# Edit files as needed
+
+# Stage and commit changes
+git add templates/ui-compositions/react-typescript/
+git commit -m "refactor: improve component template based on feedback
+
+- Add JSDoc comments
+- Improve prop documentation
+- Add error handling example"
+
+# Push updates
+git push origin feature/add-typescript-react-template
+```
+
+#### Step 8: Merge
+
+Once approved:
+
+```bash
+# Maintainer merges your PR on GitHub
+# Your branch is deleted
+# Your contribution is published!
+
+# Update your local main branch
+git checkout main
+git pull upstream main
+
+# Delete local feature branch
+git branch -d feature/add-typescript-react-template
+```
+
+### Key Takeaways
+
+1. **Branch naming**: Use descriptive names (`feature/`, `fix/`, `docs/`)
+2. **Commit messages**: Clear, concise, with context
+3. **Testing**: Always test before submitting
+4. **Documentation**: Include README and examples
+5. **Communication**: Respond to feedback promptly
+6. **Patience**: Review takes time, be patient
+
 ## Feedback and Support
 
 ### Getting Help
@@ -564,8 +801,8 @@ If you have questions about contributing:
 
 ---
 
-**Last Updated**: 2024-01-01
-**Version**: 1.0.0
+**Last Updated**: 2024-11-29
+**Version**: 1.1.0
 **Maintained By**: Workspace Maintainers
 
 Thank you for contributing to the workspace!

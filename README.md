@@ -112,3 +112,49 @@ The `/shared/` directory is opt-in:
 4. Keep context focused on the current project
 
 For more details, see the steering files in `.kiro/steering/`.
+
+## Documentation
+
+### Community Guidelines
+
+- **[CONTRIBUTING.md](./CONTRIBUTING.md)** - How to contribute to this workspace
+  - Development workflow and setup instructions
+  - Testing requirements and code standards
+  - Pull request process and review guidelines
+  - End-to-end contribution workflow example
+
+- **[CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)** - Community standards and expectations
+  - Expected behavior and unacceptable behavior
+  - Enforcement process and reporting procedures
+  - Appeals process for moderation decisions
+
+### Release Information
+
+- **[CHANGELOG.md](./CHANGELOG.md)** - Release history and version information
+  - All releases documented in reverse chronological order
+  - Breaking changes and migration guidance
+  - Semantic versioning and support matrix
+
+### Documentation Templates
+
+Reusable templates for consistent documentation across projects:
+
+- **[API Documentation Template](./templates/documentation/api-documentation-template.md)** - Template for API documentation
+  - [Example: User Management API](./templates/documentation/api-documentation-example.md)
+
+- **[Feature Guide Template](./templates/documentation/feature-guide-template.md)** - Template for feature guides
+  - [Example: White-Labeling Guide](./templates/documentation/feature-guide-example.md)
+
+- **[Troubleshooting Guide Template](./templates/documentation/troubleshooting-guide-template.md)** - Template for troubleshooting guides
+  - [Example: Database Connection Troubleshooting](./templates/documentation/troubleshooting-guide-example.md)
+
+- **[FAQ Template](./templates/documentation/faq-template.md)** - Template for frequently asked questions
+  - [Example: White-Labeling FAQ](./templates/documentation/faq-example.md)
+
+### Additional Resources
+
+- **[GOVERNANCE.md](./GOVERNANCE.md)** - Workspace governance model
+- **[STANDARDS.md](./STANDARDS.md)** - Coding and quality standards
+- **[VERSIONING.md](./VERSIONING.md)** - Versioning strategy
+- **[UPGRADE-GUIDE.md](./UPGRADE-GUIDE.md)** - Upgrade instructions
+- **[BREAKING-CHANGES.md](./BREAKING-CHANGES.md)** - Breaking changes documentation
