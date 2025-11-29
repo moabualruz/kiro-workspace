@@ -266,6 +266,7 @@ pub mod boilerplate;
 pub mod build;
 pub mod dataset_builder;
 pub mod document;
+pub mod documentation;
 pub mod entity;
 pub mod generate;
 pub mod generation;

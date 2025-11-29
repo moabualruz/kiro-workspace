@@ -242,6 +242,27 @@
 /// ```
 pub mod domain;
 
+/// Documentation generation module
+///
+/// Provides automated documentation generation for Rust projects including:
+/// - README files with project overview and examples
+/// - CLI command references
+/// - Architecture documentation
+/// - API documentation
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::documentation::prelude::*;
+///
+/// let config = DocumentationConfig::new(
+///     "my-project".to_string(),
+///     "Project description".to_string(),
+///     "./docs".into(),
+/// );
+/// ```
+pub mod documentation;
+
 /// Application layer - Use case orchestration and command/query handling
 ///
 /// This module contains the application services, command handlers, query handlers,

@@ -7,59 +7,67 @@
 
 ## Introduction
 
-Feature F28 focuses on creating installation guides and usage documentation for end users.
+Feature F28 focuses on creating platform-specific installation guides and comprehensive usage documentation for end users. The goal is to enable users to quickly install the application on their operating system and understand how to use it effectively.
+
+## Glossary
+
+- **Installation Guide**: Step-by-step documentation for installing the application on a specific platform
+- **Platform**: Operating system (Linux, macOS, Windows)
+- **Getting Started Guide**: Quick-start documentation covering initial setup and first use
+- **Usage Example**: Concrete, runnable code or command examples demonstrating feature usage
+- **Configuration Documentation**: Reference documentation listing all configurable options with descriptions and examples
 
 ## Requirements
 
-### Requirement F28-1: Platform Guides
+### Requirement F28-1: Platform-Specific Installation Guides
 
-**User Story**: As a documentation engineer, I want platform guides created, so that users can install on their OS.
+**User Story**: As an end user, I want platform-specific installation guides, so that I can install the application on my operating system.
 
 #### Acceptance Criteria
 
-1. WHEN Linux guide is created THEN installation SHALL be clear
-2. WHEN macOS guide is created THEN installation SHALL be clear
-3. WHEN Windows guide is created THEN installation SHALL be clear
-4. WHEN verification runs THEN all guides are complete
+1. WHEN a user reads the Linux installation guide THEN the guide SHALL include download instructions, system requirements, and step-by-step installation steps
+2. WHEN a user reads the macOS installation guide THEN the guide SHALL include download instructions, system requirements, and step-by-step installation steps
+3. WHEN a user reads the Windows installation guide THEN the guide SHALL include download instructions, system requirements, and step-by-step installation steps
+4. WHEN a user completes the installation steps THEN the application SHALL be executable from the command line
 
 **Priority**: MUST
 
 ### Requirement F28-2: Getting Started Guide
 
-**User Story**: As a documentation engineer, I want getting started guide created, so that onboarding is easy.
+**User Story**: As an end user, I want a getting started guide, so that I can quickly understand how to use the application after installation.
 
 #### Acceptance Criteria
 
-1. WHEN guide is created THEN setup SHALL be simple
-2. WHEN steps are documented THEN they SHALL be clear
-3. WHEN examples are added THEN usage SHALL be obvious
-4. WHEN verification runs THEN guide is complete
+1. WHEN a user reads the getting started guide THEN it SHALL include a quick-start section with the most common use case
+2. WHEN a user follows the quick-start steps THEN they SHALL complete a basic task within 5 minutes
+3. WHEN a user reads the guide THEN it SHALL include links to detailed documentation for advanced features
+4. WHEN a user completes the getting started guide THEN they SHALL understand the application's core functionality
 
 **Priority**: MUST
 
 ### Requirement F28-3: Usage Examples
 
-**User Story**: As a documentation engineer, I want usage examples created, so that users understand features.
+**User Story**: As an end user, I want usage examples, so that I can understand how to use the application's features.
 
 #### Acceptance Criteria
 
-1. WHEN examples are created THEN they SHALL be realistic
-2. WHEN documentation is written THEN usage SHALL be clear
-3. WHEN examples are tested THEN they SHALL work
-4. WHEN verification runs THEN examples are complete
+1. WHEN a user reads the usage examples THEN each example SHALL be a complete, runnable command or code snippet
+2. WHEN a user runs an example THEN it SHALL execute successfully without errors
+3. WHEN a user reads an example THEN it SHALL include a description of what the example demonstrates
+4. WHEN a user reads the examples THEN they SHALL cover at least the top 5 most common use cases
 
 **Priority**: SHOULD
 
 ### Requirement F28-4: Configuration Documentation
 
-**User Story**: As a documentation engineer, I want configuration documented, so that users can customize.
+**User Story**: As an end user, I want configuration documentation, so that I can customize the application to my needs.
 
 #### Acceptance Criteria
 
-1. WHEN documentation is created THEN options SHALL be listed
-2. WHEN descriptions are written THEN they SHALL be clear
-3. WHEN examples are added THEN usage SHALL be obvious
-4. WHEN verification runs THEN documentation is complete
+1. WHEN a user reads the configuration documentation THEN it SHALL list all available configuration options
+2. WHEN a user reads each option THEN it SHALL include the option name, type, default value, and description
+3. WHEN a user reads the documentation THEN it SHALL include at least one example for each configuration option
+4. WHEN a user applies a configuration option THEN the application SHALL respect the configured value
 
 **Priority**: SHOULD
 
