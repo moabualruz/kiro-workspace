@@ -208,7 +208,12 @@ impl CompletenessVerifier {
 
         // Verify architecture documentation
         let arch_path = output_dir.join("ARCHITECTURE.md");
-        let arch_issues = self.verify_architecture(&arch_path, metadata.architecture_info.components.len())?;
+        let arch_component_count = metadata
+            .architecture_info
+            .as_ref()
+            .map(|info| info.components.len())
+            .unwrap_or(0);
+        let arch_issues = self.verify_architecture(&arch_path, arch_component_count)?;
         all_issues.extend(arch_issues);
 
         // Verify API documentation

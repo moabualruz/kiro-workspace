@@ -188,7 +188,7 @@ impl CliCommandExtractor {
     /// Extract options from file content
     fn extract_options_from_content(&self, content: &str) -> Vec<CommandOption> {
         let mut options = Vec::new();
-        let re = Regex::new(r"#\[arg\(.*?long\s*=\s*[\"']([^\"']+)[\"']").ok();
+        let re = Regex::new(r#"#\[arg\(.*?long\s*=\s*["']([^"']+)["']"#).ok();
 
         if let Some(re) = re {
             for caps in re.captures_iter(content) {

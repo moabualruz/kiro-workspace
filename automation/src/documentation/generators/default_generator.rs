@@ -41,7 +41,7 @@ impl DefaultDocumentationGenerator {
     fn ensure_output_dir(&self, output_dir: &Path) -> Result<()> {
         if !output_dir.exists() {
             fs::create_dir_all(output_dir)
-                .map_err(|e| DocumentationError::IoError(format!("Failed to create output directory: {}", e)))?;
+                .map_err(|e| DocumentationError::IoError(e))?;
         }
         Ok(())
     }
@@ -55,7 +55,7 @@ impl DefaultDocumentationGenerator {
     ) -> Result<String> {
         let file_path = output_dir.join(filename);
         fs::write(&file_path, content)
-            .map_err(|e| DocumentationError::IoError(format!("Failed to write {}: {}", filename, e)))?;
+            .map_err(|e| DocumentationError::IoError(e))?;
         Ok(file_path.display().to_string())
     }
 }
@@ -113,7 +113,7 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
 
         // Extract README information
         let readme_info = self.extractor.extract_readme_info(source_dir)?;
-        metadata.readme_info = readme_info;
+        metadata.readme_info = Some(readme_info);
 
         // Extract CLI commands
         let cli_commands = self.extractor.extract_cli_commands(source_dir)?;
@@ -121,7 +121,7 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
 
         // Extract architecture information
         let architecture_info = self.extractor.extract_architecture_info(source_dir)?;
-        metadata.architecture_info = architecture_info;
+        metadata.architecture_info = Some(architecture_info);
 
         // Extract API items
         let api_items = self.extractor.extract_api_items(source_dir)?;
@@ -137,8 +137,10 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
     ) -> Result<()> {
         // Render README
         if config.include_readme {
-            let readme_content = self.renderer.render_readme(&metadata.readme_info, config)?;
-            self.write_documentation(&config.output_dir, "README.md", &readme_content)?;
+            if let Some(readme_info) = &metadata.readme_info {
+                let readme_content = self.renderer.render_readme(readme_info, config)?;
+                self.write_documentation(&config.output_dir, "README.md", &readme_content)?;
+            }
         }
 
         // Render CLI reference
@@ -149,8 +151,10 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
 
         // Render architecture documentation
         if config.include_architecture {
-            let arch_content = self.renderer.render_architecture(&metadata.architecture_info, config)?;
-            self.write_documentation(&config.output_dir, "ARCHITECTURE.md", &arch_content)?;
+            if let Some(architecture_info) = &metadata.architecture_info {
+                let arch_content = self.renderer.render_architecture(architecture_info, config)?;
+                self.write_documentation(&config.output_dir, "ARCHITECTURE.md", &arch_content)?;
+            }
         }
 
         // Render API documentation

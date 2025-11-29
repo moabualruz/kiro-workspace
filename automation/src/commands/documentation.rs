@@ -6,9 +6,8 @@
 use anyhow::{Context, Result};
 use std::path::PathBuf;
 
-use crate::documentation::{
-    DocumentationGenerator, DocumentationConfig, DefaultDocumentationGenerator,
-};
+use crate::documentation::prelude::*;
+use crate::documentation::{DefaultDocumentationGenerator, GenerationReport};
 use crate::utils::*;
 
 /// Documentation generation command handler
@@ -114,7 +113,7 @@ impl GenerateDocsCommandHandler {
         }
 
         // Validate configuration
-        config.validate().context("Invalid configuration")?;
+        config.validate().map_err(|e| anyhow::anyhow!("Invalid configuration: {}", e))?;
 
         // Generate documentation
         info(&format!("Generating documentation for '{}'...", project_name));
@@ -139,7 +138,7 @@ impl GenerateDocsCommandHandler {
         if !report.warnings.is_empty() {
             println!("\nWarnings:");
             for warning in &report.warnings {
-                warning_msg(&format!("  ⚠ {}", warning));
+                println!("  ⚠ {}", warning);
             }
         }
 

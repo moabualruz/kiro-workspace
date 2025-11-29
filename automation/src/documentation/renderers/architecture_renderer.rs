@@ -32,7 +32,7 @@ impl ArchitectureRenderer {
 
         // Add system design description
         content.push_str("## System Design\n\n");
-        content.push_str(&format!("{}\n\n", info.system_design));
+        content.push_str(&format!("{}\n\n", info.design_description));
 
         // Add component diagram
         content.push_str("## Component Diagram\n\n");

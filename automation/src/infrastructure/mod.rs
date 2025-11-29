@@ -402,6 +402,7 @@ pub mod benchmarking;
 pub mod boilerplate_management;
 pub mod build;
 pub mod dependency_updates;
+pub mod distribution;
 pub mod document_management;
 pub mod generation;
 pub mod governance;

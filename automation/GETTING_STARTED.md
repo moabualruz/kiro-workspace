@@ -4,13 +4,81 @@ Welcome to the Workspace Automation Tools project! This guide will help you set 
 
 ## Table of Contents
 
-1. [Prerequisites](#prerequisites)
-2. [Project Structure Overview](#project-structure-overview)
-3. [Step-by-Step Setup](#step-by-step-setup)
-4. [Verification Steps](#verification-steps)
-5. [Common Development Tasks](#common-development-tasks)
-6. [Navigating the Codebase](#navigating-the-codebase)
-7. [Troubleshooting](#troubleshooting)
+1. [Quick Start (5 minutes)](#quick-start-5-minutes)
+2. [Prerequisites](#prerequisites)
+3. [Project Structure Overview](#project-structure-overview)
+4. [Step-by-Step Setup](#step-by-step-setup)
+5. [Verification Steps](#verification-steps)
+6. [Common Development Tasks](#common-development-tasks)
+7. [Navigating the Codebase](#navigating-the-codebase)
+8. [Troubleshooting](#troubleshooting)
+
+## Quick Start (5 minutes)
+
+Want to get up and running quickly? Follow these steps to build and test the project in about 5 minutes:
+
+### 1. Clone and Enter the Directory
+
+```bash
+git clone https://github.com/workspace/automation.git
+cd automation
+```
+
+**Expected Output**: You're now in the automation directory.
+
+### 2. Build the Project
+
+```bash
+cargo build --release
+```
+
+**Expected Output**:
+```
+   Compiling automation v0.1.0
+    Finished release [optimized] target(s) in XX.XXs
+```
+
+### 3. Run Tests
+
+```bash
+cargo test
+```
+
+**Expected Output**:
+```
+running X tests
+
+test result: ok. X passed; 0 failed; 0 ignored
+```
+
+### 4. Verify the Binary Works
+
+```bash
+# Run the binary with help flag
+./target/release/wst --help
+```
+
+**Expected Output**: Help text showing available commands.
+
+### 5. Check Code Quality
+
+```bash
+cargo clippy
+cargo fmt -- --check
+```
+
+**Expected Output**: No warnings or errors.
+
+**Congratulations!** You've successfully built and verified the Workspace Automation Tools. The binary is ready at `./target/release/wst`.
+
+### Next Steps
+
+- **For Development**: Continue with [Step-by-Step Setup](#step-by-step-setup) for detailed environment setup
+- **For Usage**: See [Usage Examples](docs/usage-examples.md) for common use cases
+- **For Configuration**: See [Configuration](docs/configuration.md) for available options
+- **For Installation**: See [Installation Guides](docs/installation/) for platform-specific instructions
+
+---
 
 ## Prerequisites
 
@@ -539,9 +607,108 @@ cargo check
 - Check for glibc compatibility
 - Verify architecture: `uname -m`
 
+## Basic Concepts and Terminology
+
+Understanding these core concepts will help you navigate the codebase and contribute effectively:
+
+### Core Concepts
+
+**Workspace Automation Tools (WST)**
+- A cross-platform CLI tool written in Rust for automating common workspace tasks
+- Provides commands for scaffolding, code generation, testing, linting, and validation
+- Designed for high performance and reliability across Windows, macOS, and Linux
+
+**Layered Architecture**
+- The project follows a clean architecture with distinct layers:
+  - **CLI Layer**: Command-line interface and argument parsing
+  - **Commands Layer**: Implementation of specific commands
+  - **Core Layer**: Domain models and business logic
+  - **Infrastructure Layer**: Services for generation, metadata, governance, etc.
+  - **Utils Layer**: Shared utilities and helpers
+- This separation ensures maintainability, testability, and extensibility
+
+**Command Pattern**
+- Each CLI command is implemented as a separate module in `src/commands/`
+- Commands are registered in the CLI router and can be invoked from the command line
+- Example: `wst scaffold --help` invokes the scaffold command
+
+**Code Generation**
+- The tool can generate code from templates and specifications
+- Supports multiple languages and frameworks
+- Uses metadata-driven approach for consistency
+
+**Standards and Governance**
+- The tool enforces coding standards and best practices
+- Validates code against configurable standards
+- Provides compliance reporting and exception management
+
+### Key Terminology
+
+| Term | Definition |
+|------|-----------|
+| **CLI** | Command-Line Interface - how users interact with the tool |
+| **Command** | A specific action the tool can perform (e.g., scaffold, generate, test) |
+| **Module** | A logical grouping of related code in the Rust project |
+| **Trait** | A Rust language feature for defining shared behavior across types |
+| **Service** | A component that provides specific functionality (e.g., generation service) |
+| **Repository** | A pattern for abstracting data access and storage |
+| **Middleware** | Code that processes requests/responses in the CLI pipeline |
+| **Metadata** | Information about code structure, patterns, and standards |
+| **Governance** | Rules and policies enforced by the tool |
+| **Property-Based Testing** | Testing approach that validates properties across many inputs |
+
+### How the Tool Works
+
+1. **User Input**: User runs a command like `wst scaffold --template rust-cli`
+2. **CLI Parsing**: The CLI parser extracts the command and arguments
+3. **Command Routing**: The router finds the appropriate command handler
+4. **Execution**: The command executes its logic using services and utilities
+5. **Output**: Results are formatted and displayed to the user
+
+### Common Workflows
+
+**Scaffolding a New Project**
+```bash
+wst scaffold --template rust-cli --name my-project
+```
+Creates a new project with the specified template.
+
+**Generating Code**
+```bash
+wst generate --from spec.yaml --output src/
+```
+Generates code based on a specification file.
+
+**Running Quality Checks**
+```bash
+wst quality-checks --path src/
+```
+Validates code against standards and best practices.
+
+**Validating Structure**
+```bash
+wst validate-structure --project-root .
+```
+Ensures project structure complies with standards.
+
+---
+
 ## Next Steps
 
 After completing setup:
+
+### Installation and Usage
+
+- **[Installation Guides](docs/installation/)** - Platform-specific installation instructions
+  - [Linux Installation](docs/installation/linux-installation.md)
+  - [macOS Installation](docs/installation/macos-installation.md)
+  - [Windows Installation](docs/installation/windows-installation.md)
+
+- **[Usage Examples](docs/usage-examples.md)** - Common use cases and examples
+
+- **[Configuration Guide](docs/configuration.md)** - Available configuration options
+
+### Development and Architecture
 
 1. **Read the Documentation**:
    - [MODULES.md](MODULES.md) - Understand module organization
