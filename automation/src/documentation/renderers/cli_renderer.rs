@@ -132,6 +132,7 @@ mod tests {
         let config = DocumentationConfig::new(
             "test".to_string(),
             "test".to_string(),
+            "./src".into(),
             "./docs".into(),
         );
 

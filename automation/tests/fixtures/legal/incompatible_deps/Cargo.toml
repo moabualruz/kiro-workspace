@@ -1,0 +1,8 @@
+[package]
+name = "incompatible_deps"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# This would be a GPL dependency that's incompatible with MIT
+# In a real scenario, this would be an actual GPL-licensed crate

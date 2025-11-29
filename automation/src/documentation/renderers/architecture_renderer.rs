@@ -120,15 +120,16 @@ mod tests {
         component.dependencies = vec!["core".to_string()];
         info.components.push(component);
 
-        let decision = DesignDecision::new(
-            "Layered Architecture".to_string(),
-            "Separation of concerns".to_string(),
-        );
+        let decision = DesignDecision {
+            title: "Layered Architecture".to_string(),
+            rationale: "Separation of concerns".to_string(),
+        };
         info.design_decisions.push(decision);
 
         let config = DocumentationConfig::new(
             "test".to_string(),
             "test".to_string(),
+            "./src".into(),
             "./docs".into(),
         );
 

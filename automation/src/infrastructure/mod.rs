@@ -408,6 +408,7 @@ pub mod generation;
 pub mod governance;
 pub mod io_optimization;
 pub mod learning;
+pub mod legal;
 pub mod llm_integration;
 pub mod mcp;
 pub mod metadata;

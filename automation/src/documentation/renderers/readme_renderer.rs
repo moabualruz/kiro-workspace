@@ -105,6 +105,7 @@ mod tests {
         let config = DocumentationConfig::new(
             "test-project".to_string(),
             "A test project".to_string(),
+            "./src".into(),
             "./docs".into(),
         );
 

@@ -202,7 +202,7 @@ fn function1() {}
             "Description".to_string(),
             "category".to_string(),
         ));
-        metadata.architecture_info = ArchitectureInfo::new("System design".to_string());
+        metadata.architecture_info = Some(ArchitectureInfo::new("System design".to_string()));
         metadata.api_items.push(ApiItem::new(
             "function1".to_string(),
             ApiItemType::Function,

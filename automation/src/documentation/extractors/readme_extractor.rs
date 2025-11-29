@@ -228,7 +228,7 @@ mod tests {
     #[test]
     fn test_code_examples_extraction() {
         let extractor = ReadmeMetadataExtractor::new();
-        let examples = extractor.extract_code_examples("./src").expect("Failed to extract examples");
+        let examples = extractor.extract_code_examples(std::path::Path::new("./src")).expect("Failed to extract examples");
         assert_eq!(examples.len(), 3);
         assert_eq!(examples[0].title, "Basic Usage");
         assert_eq!(examples[1].title, "Generate Documentation");
@@ -239,7 +239,7 @@ mod tests {
     #[test]
     fn test_features_extraction_defaults() {
         let extractor = ReadmeMetadataExtractor::new();
-        let features = extractor.extract_features("./nonexistent").expect("Failed to extract features");
+        let features = extractor.extract_features(std::path::Path::new("./nonexistent")).expect("Failed to extract features");
         assert_eq!(features.len(), 3);
         assert!(features[0].contains("Automated"));
     }
