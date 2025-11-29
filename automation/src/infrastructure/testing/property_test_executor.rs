@@ -206,9 +206,9 @@ pub struct PropertyTestConfig {
 impl PropertyTestConfig {
     /// Creates a new property test configuration
     pub fn new(min_iterations: usize, max_iterations: usize, timeout_ms: u64) -> Result<Self, PropertyTestError> {
-        if min_iterations == 0 {
+        if min_iterations < 100 {
             return Err(PropertyTestError::InvalidConfiguration(
-                "Minimum iterations must be greater than 0".to_string(),
+                "Minimum iterations must be at least 100".to_string(),
             ));
         }
         if min_iterations > max_iterations {

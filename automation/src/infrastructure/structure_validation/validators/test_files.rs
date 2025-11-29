@@ -243,4 +243,346 @@ mod tests {
         assert!(!result2.passed());
         assert!(result2.violations.len() > 0);
     }
+
+    // Additional comprehensive unit tests for test file validator
+
+    #[tokio::test]
+    async fn test_error_condition_nonexistent_project_root() {
+        // Test error handling when project root doesn't exist
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let nonexistent_path = std::path::Path::new("/nonexistent/project/path");
+        let result = validator.validate(nonexistent_path).await;
+
+        // Should return an error
+        assert!(result.is_err());
+    }
+
+    #[tokio::test]
+    async fn test_test_files_with_no_test_files() {
+        // Test with no test files (should pass)
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create src directory without test files
+        std::fs::create_dir(project_root.join("src")).unwrap();
+        std::fs::write(project_root.join("src/main.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+        // Should pass when no test files are found (no violations)
+        assert!(result.passed());
+    }
+
+    #[tokio::test]
+    async fn test_test_files_with_different_languages() {
+        // Test TypeScript
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+        std::fs::write(project_root.join("tests/example.test.ts"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::TypeScript);
+        let validator = TestFileValidator::new(config);
+        let result = validator.validate(project_root).await.unwrap();
+        assert!(result.passed());
+
+        // Test Python
+        let temp_dir2 = TempDir::new().unwrap();
+        let project_root2 = temp_dir2.path();
+        std::fs::create_dir(project_root2.join("tests")).unwrap();
+        std::fs::write(project_root2.join("tests/test_example.py"), "").unwrap();
+
+        let config2 = StructureValidationConfig::new(Language::Python);
+        let validator2 = TestFileValidator::new(config2);
+        let result2 = validator2.validate(project_root2).await.unwrap();
+        assert!(result2.passed());
+    }
+
+    #[tokio::test]
+    async fn test_correctly_placed_and_named_test_files() {
+        // Test that correctly placed and named test files pass validation
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create test directory with correctly named test files
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+        std::fs::write(project_root.join("tests/example_test.rs"), "").unwrap();
+        std::fs::write(project_root.join("tests/utils_test.rs"), "").unwrap();
+        std::fs::write(project_root.join("tests/helpers_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation
+        assert!(result.passed());
+        assert_eq!(result.violations.len(), 0);
+    }
+
+    #[tokio::test]
+    async fn test_mixed_valid_and_invalid_test_files() {
+        // Test with a mix of valid and invalid test files
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create test directory with valid test files
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+        std::fs::write(project_root.join("tests/valid_test.rs"), "").unwrap();
+
+        // Create src directory with invalid test file
+        std::fs::create_dir(project_root.join("src")).unwrap();
+        std::fs::write(project_root.join("src/invalid_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should fail validation
+        assert!(!result.passed());
+
+        // Should report exactly one violation for the misplaced file
+        assert_eq!(result.violations.len(), 1);
+        assert_eq!(result.violations[0].violation_type, "misplaced_test_file");
+    }
+
+    #[tokio::test]
+    async fn test_deeply_nested_test_files() {
+        // Test discovery of test files in deeply nested directories
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create deeply nested test directory structure
+        std::fs::create_dir_all(project_root.join("tests/unit/core/domain")).unwrap();
+        std::fs::write(
+            project_root.join("tests/unit/core/domain/entity_test.rs"),
+            "",
+        )
+        .unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation
+        assert!(result.passed());
+    }
+
+    #[tokio::test]
+    async fn test_typescript_multiple_test_patterns() {
+        // Test TypeScript with multiple test patterns (.test.ts and .spec.ts)
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+
+        // Create test files with different patterns
+        std::fs::write(project_root.join("tests/example.test.ts"), "").unwrap();
+        std::fs::write(project_root.join("tests/utils.spec.ts"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::TypeScript);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation
+        assert!(result.passed());
+    }
+
+    #[tokio::test]
+    async fn test_python_multiple_test_patterns() {
+        // Test Python with multiple test patterns (test_*.py and *_test.py)
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+
+        // Create test files with different patterns
+        std::fs::write(project_root.join("tests/test_example.py"), "").unwrap();
+        std::fs::write(project_root.join("tests/utils_test.py"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Python);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation
+        assert!(result.passed());
+    }
+
+    #[tokio::test]
+    async fn test_empty_tests_directory() {
+        // Test with empty tests directory (no test files)
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create empty tests directory
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation (no test files means no violations)
+        assert!(result.passed());
+    }
+
+    #[tokio::test]
+    async fn test_test_files_in_src_directory_for_rust() {
+        // Test that Rust test files in src/ directory are reported as violations
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("src")).unwrap();
+        std::fs::write(project_root.join("src/lib_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should fail validation
+        assert!(!result.passed());
+        assert!(result.violations.iter().any(|v| v.violation_type == "misplaced_test_file"));
+    }
+
+    #[tokio::test]
+    async fn test_validation_result_contains_location_info() {
+        // Test that violations contain location information
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("src")).unwrap();
+        std::fs::write(project_root.join("src/example_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should have violations with location information
+        assert!(!result.passed());
+        assert!(result.violations.len() > 0);
+        assert!(result.violations[0].location.is_some());
+    }
+
+    #[tokio::test]
+    async fn test_validation_result_contains_suggestions() {
+        // Test that violations contain remediation suggestions
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("src")).unwrap();
+        std::fs::write(project_root.join("src/example_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should have violations with suggestions
+        assert!(!result.passed());
+        assert!(result.violations.len() > 0);
+        assert!(result.violations[0].suggestion.is_some());
+    }
+
+    #[tokio::test]
+    async fn test_validation_result_timing() {
+        // Test that validation result includes timing information
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+        std::fs::write(project_root.join("tests/example_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should have duration information recorded
+        let _ = result.duration_ms;
+    }
+
+    #[tokio::test]
+    async fn test_large_project_with_many_test_files() {
+        // Test performance with a large number of test files
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+
+        // Create many test files
+        for i in 1..=50 {
+            std::fs::write(
+                project_root.join(format!("tests/test_module_{}.rs", i)),
+                "",
+            )
+            .unwrap();
+        }
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation
+        assert!(result.passed());
+        assert_eq!(result.violations.len(), 0);
+    }
+
+    #[tokio::test]
+    async fn test_test_file_discovery_excludes_non_test_files() {
+        // Test that discovery correctly excludes non-test files
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        std::fs::create_dir(project_root.join("tests")).unwrap();
+
+        // Create test files
+        std::fs::write(project_root.join("tests/example_test.rs"), "").unwrap();
+
+        // Create non-test files in tests directory
+        std::fs::write(project_root.join("tests/helpers.rs"), "").unwrap();
+        std::fs::write(project_root.join("tests/utils.rs"), "").unwrap();
+        std::fs::write(project_root.join("tests/README.md"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        // Validate the project
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should pass validation (only test files are checked)
+        assert!(result.passed());
+    }
+
+    #[tokio::test]
+    async fn test_misplaced_test_file_with_correct_naming() {
+        // Test that a file with correct naming but wrong location is reported
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create src directory with correctly named test file (wrong location)
+        std::fs::create_dir(project_root.join("src")).unwrap();
+        std::fs::write(project_root.join("src/example_test.rs"), "").unwrap();
+
+        let config = StructureValidationConfig::new(Language::Rust);
+        let validator = TestFileValidator::new(config);
+
+        let result = validator.validate(project_root).await.unwrap();
+
+        // Should fail validation
+        assert!(!result.passed());
+
+        // Should report location violation
+        assert!(result.violations.iter().any(|v| v.violation_type == "misplaced_test_file"));
+    }
 }

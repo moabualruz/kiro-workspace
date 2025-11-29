@@ -71,13 +71,28 @@ impl super::Validator for DocumentationValidator {
                         }
                     }
                     Err(e) => {
+                        let (error_type, suggestion) = match e.kind() {
+                            std::io::ErrorKind::PermissionDenied => (
+                                "permission_denied",
+                                format!(
+                                    "Check file permissions: chmod +r {}",
+                                    file_path.display()
+                                ),
+                            ),
+                            _ => (
+                                "documentation_read_error",
+                                format!("Verify file exists and is readable: {}", file),
+                            ),
+                        };
+
                         violations.push(
                             Violation::new(
-                                "documentation_read_error",
+                                error_type,
                                 ViolationSeverity::Error,
                                 format!("Failed to read documentation file '{}': {}", file, e),
                             )
-                            .with_location(file_path.display().to_string()),
+                            .with_location(file_path.display().to_string())
+                            .with_suggestion(suggestion),
                         );
                     }
                 }
@@ -190,5 +205,40 @@ mod tests {
 
         assert!(!result2.passed());
         assert!(result2.violations.len() >= 3);
+    }
+
+    #[tokio::test]
+    async fn test_documentation_validator_handles_permission_denied() {
+        // Test that permission denied errors are properly handled with suggestions
+        let temp_dir = TempDir::new().unwrap();
+        let project_root = temp_dir.path();
+
+        // Create a file and then remove read permissions (Unix-like systems)
+        let readme_path = project_root.join("README.md");
+        std::fs::write(&readme_path, "# Project").unwrap();
+
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::PermissionsExt;
+            let perms = std::fs::Permissions::from_mode(0o000);
+            std::fs::set_permissions(&readme_path, perms).unwrap();
+
+            let config = StructureValidationConfig::new(Language::Rust);
+            let validator = DocumentationValidator::new(config);
+
+            let result = validator.validate(project_root).await.unwrap();
+            assert!(!result.passed());
+
+            // Check that we have violations related to permission denied
+            let has_permission_error = result
+                .violations
+                .iter()
+                .any(|v| v.violation_type == "permission_denied");
+            assert!(has_permission_error);
+
+            // Restore permissions for cleanup
+            let perms = std::fs::Permissions::from_mode(0o644);
+            std::fs::set_permissions(&readme_path, perms).unwrap();
+        }
     }
 }

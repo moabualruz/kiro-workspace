@@ -83,10 +83,13 @@ strategy:
 ```
 
 **Caching Strategy**:
+
 - Cache `~/.cargo/registry` - Dependency registry
 - Cache `~/.cargo/git` - Git dependencies
 - Cache `target/` - Build artifacts
 - Cache key includes: OS, Rust version, Cargo.lock hash
+
+**Performance Target**: Subsequent runs SHALL complete at least 30% faster than initial runs (measured by total workflow duration).
 
 **Design Rationale**: Aggressive caching reduces build times by 30%+ on subsequent runs while maintaining correctness through hash-based invalidation.
 
@@ -153,19 +156,30 @@ strategy:
 
 ### 5. Performance Benchmarking
 
-**Responsibility**: Track performance metrics
+**Responsibility**: Track performance metrics and detect regressions
 
 **Benchmark Execution**:
-- Command: `cargo bench --no-run` (compile only, don't run in CI)
-- Baseline comparison: Compare against main branch
-- Metrics tracked: Compilation time, binary size
-- Output: Performance report
 
-**Design Rationale**: Benchmarks in CI detect performance regressions. Compile-only mode keeps CI time reasonable.
+- Command: `cargo bench --no-run` (compile only, don't run in CI)
+- Baseline comparison: Compare against main branch baseline
+- Metrics tracked: Compilation time, binary size
+- Output: Performance report with comparison to baseline
+- Failure criteria: If metrics exceed baseline by >10%, workflow reports warning (non-blocking)
+
+**Baseline Management**:
+
+- Baseline established from successful main branch build
+- Updated after each successful merge to main
+- Stored in workflow artifacts for historical tracking
+- Enables detection of performance regressions across commits
+
+**Design Rationale**: Benchmarks in CI detect performance regressions. Compile-only mode keeps CI time reasonable. Baseline comparison enables tracking performance trends over time.
 
 ### 6. Structure Validator
 
 **Responsibility**: Validate workspace structure and consistency
+
+**Priority**: SHOULD (non-blocking; warnings only)
 
 **Validations**:
 
@@ -191,7 +205,9 @@ strategy:
 
 **Implementation**: Custom validation script in `scripts/validate-structure.sh`
 
-**Design Rationale**: Structure validation ensures consistency and catches architectural violations early.
+**Failure Handling**: Structure validation failures are reported as warnings and do not block the build. Developers are encouraged to address warnings but are not required to do so for merge.
+
+**Design Rationale**: Structure validation ensures consistency and catches architectural violations early. Non-blocking status allows for gradual adoption and fixes without blocking development velocity.
 
 ## Data Models
 
@@ -269,31 +285,46 @@ pub enum TestType {
 
 ## Error Handling
 
-### Build Failures
+### Build Failures (Blocking)
 
-**Quality Check Failures**:
+**Quality Check Failures** (MUST - blocks merge):
+
 - Immediate failure with clear error message
 - Suggestion to run `cargo fmt` or `cargo clippy --fix`
 - Exit code: 1
 
-**Test Failures**:
+**Test Failures** (MUST - blocks merge):
+
 - Report failed test names and output
 - Suggest running locally with `cargo test`
 - Exit code: 1
 
-**Security Audit Failures**:
+**Security Audit Failures** (MUST - blocks merge):
+
 - List vulnerable dependencies
 - Suggest updating or removing dependencies
 - Exit code: 1
 
-**Structure Validation Failures**:
+### Warnings (Non-Blocking)
+
+**Structure Validation Warnings** (SHOULD - non-blocking):
+
 - Report specific validation failures
 - Suggest fixes (e.g., add doc comments)
-- Exit code: 1
+- Exit code: 0 (does not block merge)
+- Reported as workflow warnings in GitHub UI
+
+**Performance Regression Warnings** (SHOULD - non-blocking):
+
+- Report metrics that exceed baseline by >10%
+- Suggest performance optimization areas
+- Exit code: 0 (does not block merge)
+- Reported as workflow warnings in GitHub UI
 
 ### Error Reporting
 
-All errors reported to:
+All errors and warnings reported to:
+
 1. GitHub Actions UI (visible in PR checks)
 2. Workflow logs (detailed output)
 3. PR comment (summary for developers)
@@ -520,10 +551,12 @@ A property is a characteristic or behavior that should hold true across all vali
 
 ## Exit Criteria
 
-- [x] GitHub Actions workflow created and functional
-- [x] Multi-platform builds configured for Linux, macOS, Windows
-- [x] Quality checks automated (format, lint, compile, audit)
-- [x] Test execution automated (unit, integration, property-based, doc)
-- [x] Structure validation implemented
-- [x] All CI/CD checks pass on main branch
-- [x] CI/CD documentation provided
+- [ ] GitHub Actions workflow created and functional
+- [ ] Multi-platform builds configured for Linux, macOS, Windows
+- [ ] Quality checks automated (format, lint, compile, audit)
+- [ ] Test execution automated (unit, integration, property-based, doc)
+- [ ] Performance benchmarking with baseline comparison implemented
+- [ ] Structure validation implemented (non-blocking)
+- [ ] All CI/CD checks pass on main branch
+- [ ] Caching performance target met (30%+ faster on subsequent runs)
+- [ ] CI/CD documentation provided

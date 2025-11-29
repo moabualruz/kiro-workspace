@@ -2,4 +2,4 @@
 
 | ID | Workflow Type | Timestamp | File Path |
 |---|---|---|---|
-| baseline-daab943f | generation | 2025-11-28 19:16:38.604688100 UTC | profiling/baselines\baseline-daab943f.json |
+| baseline-41c56af2 | analysis | 2025-11-28 22:36:31.745598400 UTC | profiling/baselines\baseline-41c56af2.json |

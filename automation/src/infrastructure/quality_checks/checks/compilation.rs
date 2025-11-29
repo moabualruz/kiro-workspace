@@ -131,7 +131,7 @@ mod tests {
     #[test]
     fn test_parse_cargo_output() {
         let check = CompilationCheck::new();
-        let output = "error[E0425]: cannot find function `foo` in this scope\n";
+        let output = "src/main.rs:42:10: error[E0425]: cannot find function `foo` in this scope\n";
 
         let violations = check.parse_cargo_output(output).unwrap();
         assert!(!violations.is_empty());

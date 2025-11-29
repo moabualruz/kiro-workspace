@@ -141,7 +141,7 @@ mod tests {
     #[test]
     fn test_parse_clippy_output() {
         let check = LintingCheck::new();
-        let output = "warning: unnecessary clone at src/main.rs:42:10\nerror: unused variable at src/lib.rs:15:5\n";
+        let output = "src/main.rs:42:10: warning: unnecessary clone\nsrc/lib.rs:15:5: error: unused variable\n";
 
         let violations = check.parse_clippy_output(output).unwrap();
         assert!(!violations.is_empty());
