@@ -227,6 +227,10 @@ pub enum Commands {
     /// Enterprise boilerplate commands
     #[command(subcommand)]
     Boilerplate(BoilerplateCommands),
+
+    /// Distribution packaging commands
+    #[command(subcommand)]
+    Package(crate::cli::packaging_commands::PackageCommands),
 }
 
 /// Project management subcommands

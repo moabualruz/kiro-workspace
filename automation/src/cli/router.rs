@@ -8,6 +8,7 @@ use super::command_bus_integration::CliCommandBusIntegration;
 use super::dependency_updates_commands::{
     DependencyUpdatesCommandHandler, DependencyUpdatesCommands,
 };
+use super::packaging_commands::{PackageCommandHandler, PackageCommands};
 use super::parser::{
     BoilerplateCommands, BuildCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
     LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
@@ -101,6 +102,7 @@ impl CommandRouter {
             Commands::QualityChecks(cmd) => self.route_quality_checks(cmd).await,
             Commands::StructureValidate(cmd) => self.route_structure_validate(cmd).await,
             Commands::Boilerplate(cmd) => self.route_boilerplate(cmd).await,
+            Commands::Package(cmd) => self.route_package(cmd).await,
         }
     }
 
@@ -1869,6 +1871,50 @@ impl CommandRouter {
         interactive: bool,
     ) -> Result<()> {
         crate::commands::boilerplate::configure(boilerplate, feature, config, interactive).await
+    }
+
+    /// Route package commands
+    async fn route_package(&self, command: PackageCommands) -> Result<()> {
+        match command {
+            PackageCommands::Init { dist_dir, force } => {
+                PackageCommandHandler::handle_init(dist_dir, force).await
+            }
+            PackageCommands::Create {
+                dist_dir,
+                artifacts_dir,
+                platforms,
+                skip_metadata,
+            } => {
+                PackageCommandHandler::handle_create(dist_dir, artifacts_dir, platforms, skip_metadata).await
+            }
+            PackageCommands::Checksum {
+                dist_dir,
+                packages,
+                format,
+            } => {
+                PackageCommandHandler::handle_checksum(dist_dir, packages, format).await
+            }
+            PackageCommands::Verify {
+                dist_dir,
+                checksums,
+                integrity,
+                format,
+            } => {
+                PackageCommandHandler::handle_verify(dist_dir, checksums, integrity, format).await
+            }
+            PackageCommands::Reproducibility {
+                build1_dir,
+                build2_dir,
+                build1_id,
+                build2_id,
+                format,
+            } => {
+                PackageCommandHandler::handle_reproducibility(
+                    build1_dir, build2_dir, build1_id, build2_id, format,
+                )
+                .await
+            }
+        }
     }
 }
 

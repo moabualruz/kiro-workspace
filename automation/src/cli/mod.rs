@@ -176,6 +176,7 @@ pub mod help;
 pub mod help_command;
 pub mod integration;
 pub mod interactive;
+pub mod packaging_commands;
 pub mod parser;
 pub mod prompts;
 pub mod quality_checks_commands;

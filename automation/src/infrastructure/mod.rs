@@ -411,6 +411,7 @@ pub mod llm_integration;
 pub mod mcp;
 pub mod metadata;
 pub mod migration;
+pub mod packaging;
 pub mod profiling;
 pub mod protocol;
 pub mod quality_checks;
