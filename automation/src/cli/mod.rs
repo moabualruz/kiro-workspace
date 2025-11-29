@@ -162,6 +162,7 @@
 //! }
 //! ```
 
+pub mod build_commands;
 pub mod command_bus_integration;
 pub mod completion;
 pub mod completion_command;

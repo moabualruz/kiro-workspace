@@ -114,11 +114,69 @@
 //! Errors include context about what operation failed and why.
 
 // Build system modules
+pub mod artifact_manager;
+pub mod binary_verifier;
+pub mod config_loader;
+pub mod config_verification;
+pub mod coordinator;
+pub mod cross_platform;
+pub mod environment_config;
 pub mod executor;
 pub mod metrics;
 pub mod report;
 pub mod reproducible;
 pub mod storage;
+pub mod toolchain;
+pub mod toolchain_status;
+pub mod verification_report;
+
+// Re-export artifact manager types
+pub use artifact_manager::{
+    ArtifactError, ArtifactManager, ArtifactMetadata, DefaultArtifactManager,
+};
+
+// Re-export binary verifier types
+pub use binary_verifier::{
+    BinaryVerificationError, BinaryVerificationResult, BinaryVerifier, DefaultBinaryVerifier,
+};
+
+// Re-export config loader types
+pub use config_loader::{
+    BuildConfigFile, BuildConfigLoader, ConfigError, FileConfigLoader, MemoryConfigLoader,
+    ValidationError,
+};
+
+// Re-export coordinator types
+pub use coordinator::{
+    BuildError, BuildResult, BuildStatus, BuildToolchainStatus, CrossCompilationCoordinator,
+    DefaultCrossCompilationCoordinator,
+};
+
+// Re-export cross-platform types
+pub use cross_platform::{Architecture, BuildTarget, OperatingSystem};
+
+// Re-export environment configuration types
+pub use environment_config::{
+    BuildEnvironment, BuildEnvironmentConfigurator, DefaultBuildEnvironmentConfigurator,
+    EnvironmentConfigError, LinkerSettings,
+};
+
+// Re-export configuration verification types
+pub use config_verification::{
+    CargoConfigurationVerifier, ConfigurationVerifier, VerificationError, VerificationResult,
+};
+
+// Re-export toolchain types
+pub use toolchain::{RustupToolchainChecker, ToolchainChecker, ToolchainError, ToolchainInfo, ToolchainStatus};
+
+// Re-export toolchain status types
+pub use toolchain_status::{DefaultToolchainStatusReporter, ToolchainStatusReport, ToolchainStatusReporter};
+
+// Re-export verification report types
+pub use verification_report::{
+    DefaultVerificationReportGenerator, VerificationReport, VerificationReportError,
+    VerificationReportGenerator, VerificationSummary,
+};
 
 // Re-export executor types
 pub use executor::{BuildConfig, BuildExecutor, LintConfig};

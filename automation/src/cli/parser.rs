@@ -432,9 +432,38 @@ pub enum DevCommands {
         project: String,
     },
 
+    /// Build commands for cross-platform compilation
+    #[command(subcommand)]
+    Build(BuildCommands),
+
     /// Dependency updates commands
     #[command(subcommand)]
     DependencyUpdates(crate::cli::dependency_updates_commands::DependencyUpdatesCommands),
+}
+
+/// Build subcommands for cross-platform compilation
+#[derive(Subcommand, Debug)]
+pub enum BuildCommands {
+    /// Execute cross-platform builds for all configured targets
+    CrossPlatform {
+        /// Path to build configuration file
+        #[arg(short, long, value_parser = validate_file_path)]
+        config: Option<String>,
+
+        /// Output directory for binaries
+        #[arg(short, long, value_parser = validate_file_path)]
+        output: Option<String>,
+    },
+
+    /// Verify build artifacts are correct and functional
+    Verify {
+        /// Output directory containing binaries to verify
+        #[arg(short, long, value_parser = validate_file_path)]
+        output: Option<String>,
+    },
+
+    /// Check status of required toolchains
+    ToolchainStatus,
 }
 
 /// Specification management subcommands

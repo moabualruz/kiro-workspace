@@ -11,7 +11,8 @@ This document provides a comprehensive reference for all AutoHelper CLI commands
 5. [Specification Commands](#specification-commands)
 6. [Workspace Commands](#workspace-commands)
 7. [Development Commands](#development-commands)
-8. [Exit Codes](#exit-codes)
+8. [Build Commands](#build-commands)
+9. [Exit Codes](#exit-codes)
 
 ---
 
@@ -1264,6 +1265,212 @@ Dataset generation complete!
 - `0`: Dataset generated successfully
 - `1`: General error (directory not found, write error, etc.)
 - `2`: Invalid arguments
+
+---
+
+## Build Commands
+
+Build commands for cross-platform compilation and verification.
+
+### Cross-Platform Build
+
+Execute builds for all configured target platforms (Linux, macOS, Windows).
+
+**Usage:**
+
+```bash
+automation dev build cross-platform [OPTIONS]
+```
+
+**Options:**
+
+| Option | Short | Type | Description |
+|--------|-------|------|-------------|
+| `--config` | `-c` | PATH | Path to build configuration file (default: build-config.toml) |
+| `--output` | `-o` | PATH | Output directory for compiled binaries (default: target/release) |
+
+**Examples:**
+
+```bash
+# Build for all configured targets
+automation dev build cross-platform
+
+# Build with custom configuration file
+automation dev build cross-platform --config custom-build.toml
+
+# Build with custom output directory
+automation dev build cross-platform --output ./binaries
+
+# Build with both custom configuration and output
+automation dev build cross-platform --config build-config.toml --output ./dist
+```
+
+**Output:**
+
+```
+Starting cross-platform build...
+Loaded 4 build targets
+  - linux-x86_64: x86_64-unknown-linux-gnu
+  - macos-x86_64: x86_64-apple-darwin
+  - macos-arm64: aarch64-apple-darwin
+  - windows-x86_64: x86_64-pc-windows-msvc
+Build targets validated successfully
+Toolchain status:
+  - linux-x86_64: ✓ Available
+  - macos-x86_64: ✓ Available
+  - macos-arm64: ✓ Available
+  - windows-x86_64: ✓ Available
+Build results:
+  - linux-x86_64: ✓ Success (5234 ms)
+  - macos-x86_64: ✓ Success (4891 ms)
+  - macos-arm64: ✓ Success (5123 ms)
+  - windows-x86_64: ✓ Success (5456 ms)
+Artifacts organized successfully
+✓ Cross-platform build completed successfully
+```
+
+**Exit Codes:**
+
+- `0`: Build completed successfully
+- `1`: Build failed (compilation error, missing toolchain, etc.)
+- `2`: Invalid arguments or configuration
+
+**Related Documentation:**
+
+- [Cross-Platform Builds Guide](./cross-platform-builds-guide.md)
+- [Build Configuration](./cross-platform-configuration.md)
+- [Troubleshooting](./cross-platform-troubleshooting.md)
+
+---
+
+### Verify Builds
+
+Verify that all produced binaries are correct and functional.
+
+**Usage:**
+
+```bash
+automation dev build verify [OPTIONS]
+```
+
+**Options:**
+
+| Option | Short | Type | Description |
+|--------|-------|------|-------------|
+| `--output` | `-o` | PATH | Output directory containing binaries to verify (default: target/release) |
+
+**Examples:**
+
+```bash
+# Verify binaries in default output directory
+automation dev build verify
+
+# Verify binaries in custom output directory
+automation dev build verify --output ./binaries
+
+# Verify binaries in custom location
+automation dev build verify --output ./dist
+```
+
+**Verification Checks:**
+
+- Binary file integrity (size > 0, readable)
+- Binary functionality (--version, --help commands)
+- Platform-specific binary naming
+
+**Output:**
+
+```
+Starting binary verification...
+Verifying: target/release/automation-linux-x86_64
+  ✓ Verification passed
+Verifying: target/release/automation-macos-x86_64
+  ✓ Verification passed
+Verifying: target/release/automation-macos-arm64
+  ✓ Verification passed
+Verifying: target/release/automation-windows-x86_64.exe
+  ✓ Verification passed
+
+=== Verification Report ===
+Timestamp: 2025-01-15T10:30:45Z
+Total targets: 4
+Successful: 4
+Failed: 0
+
+✓ All binaries verified successfully
+```
+
+**Exit Codes:**
+
+- `0`: All binaries verified successfully
+- `1`: Verification failed (binary missing, test failed, etc.)
+- `2`: Invalid arguments
+
+**Related Documentation:**
+
+- [Cross-Platform Builds Guide](./cross-platform-builds-guide.md)
+- [Binary Verification](./cross-platform-builds-guide.md#verify-builds)
+
+---
+
+### Toolchain Status
+
+Check the status of required toolchains for cross-platform compilation.
+
+**Usage:**
+
+```bash
+automation dev build toolchain-status
+```
+
+**Examples:**
+
+```bash
+# Check toolchain status
+automation dev build toolchain-status
+```
+
+**Output:**
+
+```
+Checking toolchain status...
+
+=== Toolchain Status ===
+linux-x86_64 (x86_64-unknown-linux-gnu): ✓ Available
+macos-x86_64 (x86_64-apple-darwin): ✓ Available
+macos-arm64 (aarch64-apple-darwin): ✓ Available
+windows-x86_64 (x86_64-pc-windows-msvc): ✓ Available
+
+✓ All required toolchains are available
+```
+
+**When Toolchains Are Missing:**
+
+```
+Checking toolchain status...
+
+=== Toolchain Status ===
+linux-x86_64 (x86_64-unknown-linux-gnu): ✓ Available
+macos-x86_64 (x86_64-apple-darwin): ✗ Missing
+macos-arm64 (aarch64-apple-darwin): ✓ Available
+windows-x86_64 (x86_64-pc-windows-msvc): ✗ Missing
+
+To install missing toolchains, run:
+  rustup target add x86_64-apple-darwin
+  rustup target add x86_64-pc-windows-msvc
+```
+
+**Exit Codes:**
+
+- `0`: All required toolchains are available
+- `1`: Some required toolchains are missing
+- `2`: Invalid arguments
+
+**Related Documentation:**
+
+- [Cross-Platform Builds Guide](./cross-platform-builds-guide.md)
+- [Toolchain Setup](./cross-platform-builds-guide.md#toolchain-setup)
+- [Troubleshooting](./cross-platform-troubleshooting.md)
 
 ---
 

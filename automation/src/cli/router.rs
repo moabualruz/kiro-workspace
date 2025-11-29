@@ -3,12 +3,13 @@
 /// Routes parsed commands to appropriate handlers.
 /// Implements hierarchical command routing with support for nested subcommands.
 /// Integrates with the command bus for centralized command dispatch.
+use super::build_commands::BuildCommandHandler;
 use super::command_bus_integration::CliCommandBusIntegration;
 use super::dependency_updates_commands::{
     DependencyUpdatesCommandHandler, DependencyUpdatesCommands,
 };
 use super::parser::{
-    BoilerplateCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
+    BoilerplateCommands, BuildCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
     LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
 };
 use super::quality_checks_commands::{QualityChecksCommandHandler, QualityChecksCommands};
@@ -183,6 +184,7 @@ impl CommandRouter {
             } => self.handle_dev_test(filter, stop_on_failure).await,
             DevCommands::Lint { filter, fix } => self.handle_dev_lint(filter, fix).await,
             DevCommands::Diff { project } => self.handle_dev_diff(&project).await,
+            DevCommands::Build(cmd) => self.route_build(cmd).await,
             DevCommands::DependencyUpdates(cmd) => self.route_dependency_updates(cmd).await,
         }
     }
@@ -492,6 +494,27 @@ impl CommandRouter {
 
         // TODO: Implement actual diff display
         Ok(())
+    }
+
+    // Build command routing
+
+    async fn route_build(&self, command: BuildCommands) -> Result<()> {
+        let handler = BuildCommandHandler::new(self.container.clone());
+
+        match command {
+            BuildCommands::CrossPlatform { config, output } => {
+                let config_path = config.map(std::path::PathBuf::from);
+                let output_path = output.map(std::path::PathBuf::from);
+                handler.handle_cross_platform_build(config_path, output_path, true).await
+            }
+            BuildCommands::Verify { output } => {
+                let output_path = output.map(std::path::PathBuf::from);
+                handler.handle_verify_builds(output_path, true).await
+            }
+            BuildCommands::ToolchainStatus => {
+                handler.handle_toolchain_status(true).await
+            }
+        }
     }
 
     // Dependency updates command routing
