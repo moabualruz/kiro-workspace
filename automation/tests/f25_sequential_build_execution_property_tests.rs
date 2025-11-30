@@ -99,7 +99,7 @@ proptest! {
         let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
 
         // Verify coordinator can be created
-        assert_eq!(coordinator.binary_name, "automation");
+        assert_eq!(coordinator.binary_name(), "automation");
 
         // Verify all targets are valid
         for target in &targets {
@@ -146,7 +146,7 @@ proptest! {
     /// (or zero for very fast operations).
     #[test]
     fn prop_build_duration_recorded(target in build_target_strategy()) {
-        let result = BuildResult::success(target, "/tmp/binary".into(), 1000);
+        let result = BuildResult::success(target.clone(), "/tmp/binary".into(), 1000);
         assert_eq!(result.duration_ms, 1000);
 
         let result = BuildResult::failed(target.clone(), "error".to_string(), 500);
@@ -207,11 +207,13 @@ fn test_build_result_failure_creation() {
 
 #[test]
 fn test_coordinator_release_mode() {
-    let debug_coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-    let release_coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), true);
+    let debug_coordinator =
+        DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+    let release_coordinator =
+        DefaultCrossCompilationCoordinator::new("automation".to_string(), true);
 
-    assert!(!debug_coordinator.release);
-    assert!(release_coordinator.release);
+    assert!(!debug_coordinator.is_release());
+    assert!(release_coordinator.is_release());
 }
 
 #[test]

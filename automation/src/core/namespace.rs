@@ -34,15 +34,15 @@ impl NamespaceGenerator {
         let namespace = match self.workspace_type {
             WorkspaceType::Personal => {
                 format!("personal.{}", project_name)
-            }
+            },
             WorkspaceType::Commercial => {
                 let org = self.org_or_community.as_deref().unwrap_or("organization");
                 format!("com.{}.{}", org, project_name)
-            }
+            },
             WorkspaceType::OpenSource => {
                 let community = self.org_or_community.as_deref().unwrap_or("community");
                 format!("org.{}.{}", community, project_name)
-            }
+            },
         };
 
         Ok(namespace)
@@ -355,14 +355,10 @@ impl EnhancedNamespaceRegistry {
 
     /// Suggest alternative namespaces
     pub fn suggest_alternatives(&self, base_namespace: &str, count: usize) -> Vec<String> {
-        let mut suggestions = Vec::new();
-        for i in 1..=count {
-            let candidate = format!("{}-{}", base_namespace, i);
-            if self.is_available(&candidate) {
-                suggestions.push(candidate);
-            }
-        }
-        suggestions
+        (1..=count)
+            .map(|i| format!("{}-{}", base_namespace, i))
+            .filter(|candidate| self.is_available(candidate))
+            .collect()
     }
 
     /// Unregister a namespace

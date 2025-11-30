@@ -7,8 +7,8 @@ use proptest::prelude::*;
 use std::fs;
 use tempfile::TempDir;
 use workspace_tools::build::{
-    BinaryVerificationResult, BuildResult, BuildStatus, BuildTarget, DefaultVerificationReportGenerator,
-    OperatingSystem, Architecture, VerificationReportGenerator,
+    Architecture, BinaryVerificationResult, BuildResult, BuildTarget,
+    DefaultVerificationReportGenerator, OperatingSystem, VerificationReportGenerator,
 };
 
 /// Helper function to create a test build target

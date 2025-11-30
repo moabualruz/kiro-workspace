@@ -26,9 +26,9 @@ pub mod documentation;
 pub mod imports;
 
 pub mod prelude {
-    pub use super::Validator;
-    pub use super::test_files::TestFileValidator;
-    pub use super::workspace::WorkspaceValidator;
     pub use super::documentation::DocumentationValidator;
     pub use super::imports::ImportValidator;
+    pub use super::test_files::TestFileValidator;
+    pub use super::workspace::WorkspaceValidator;
+    pub use super::Validator;
 }

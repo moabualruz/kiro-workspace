@@ -144,7 +144,7 @@ impl FileSystemSnapshot {
                 None => {
                     // Skip entries we can't read (permission errors, etc.)
                     continue;
-                }
+                },
             };
 
             let path = entry.path();
@@ -162,11 +162,11 @@ impl FileSystemSnapshot {
                             path: relative,
                             children,
                         });
-                    }
+                    },
                     Err(_) => {
                         // Skip directories we can't read
                         continue;
-                    }
+                    },
                 }
             } else {
                 match entry.metadata() {
@@ -181,7 +181,7 @@ impl FileSystemSnapshot {
                                         Ok(bytes) => FileContent::Binary(bytes),
                                         Err(_) => continue, // Skip unreadable files
                                     }
-                                }
+                                },
                             },
                             false => {
                                 if file_size < 1024 * 1024 {
@@ -197,7 +197,7 @@ impl FileSystemSnapshot {
                                         Err(_) => continue, // Skip unhashable files
                                     }
                                 }
-                            }
+                            },
                         };
 
                         // Validate file format if enabled and content is text
@@ -223,11 +223,11 @@ impl FileSystemSnapshot {
                                 validation_result,
                             },
                         });
-                    }
+                    },
                     Err(_) => {
                         // Skip files we can't get metadata for
                         continue;
-                    }
+                    },
                 }
             }
         }
@@ -317,7 +317,7 @@ impl FileSystemSnapshot {
                     let _indent = "  ".repeat(depth);
                     output.push_str(&format!("📁 {}/\n", path.display()));
                     self.write_entries(children, output, depth + 1);
-                }
+                },
                 SnapshotEntry::File {
                     path,
                     content,
@@ -336,13 +336,13 @@ impl FileSystemSnapshot {
                         match validation_result {
                             Ok(_) => {
                                 output.push_str(&format!("{}  ✓ Valid\n", indent));
-                            }
+                            },
                             Err(error) => {
                                 output.push_str(&format!(
                                     "{}  ✗ Validation Error: {}\n",
                                     indent, error
                                 ));
-                            }
+                            },
                         }
                     }
 
@@ -358,15 +358,15 @@ impl FileSystemSnapshot {
                                     text.lines().count() - 20
                                 ));
                             }
-                        }
+                        },
                         FileContent::Binary(_) => {
                             output.push_str(&format!("{}  [binary content]\n", indent));
-                        }
+                        },
                         FileContent::Hash(hash) => {
                             output.push_str(&format!("{}  [hash: {}]\n", indent, hash));
-                        }
+                        },
                     }
-                }
+                },
             }
         }
     }

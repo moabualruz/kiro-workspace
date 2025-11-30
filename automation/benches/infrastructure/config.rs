@@ -62,7 +62,8 @@ security:
   encryption_enabled: true
   secret_rotation_days: 90
   audit_retention_days: 365
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Create a representative configuration file in JSON format
@@ -121,7 +122,8 @@ fn create_sample_config_json() -> String {
     "audit_retention_days": 365
   }
 }
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Benchmark configuration loading from YAML

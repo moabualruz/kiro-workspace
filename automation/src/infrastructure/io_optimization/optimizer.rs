@@ -82,7 +82,8 @@ impl IOOptimizer {
         let data_size = data.len();
 
         // If adding this data would exceed buffer capacity, flush first
-        if self.current_buffer_usage + data_size >= self.buffer_size && !self.write_buffer.is_empty()
+        if self.current_buffer_usage + data_size >= self.buffer_size
+            && !self.write_buffer.is_empty()
         {
             self.flush()?;
         }
@@ -262,7 +263,7 @@ mod tests {
         optimizer
             .queue_write(file1.clone(), b"12345".to_vec())
             .unwrap();
-        
+
         // Buffer now has 5 bytes, adding 5 more should trigger flush
         optimizer
             .queue_write(file2.clone(), b"67890".to_vec())
@@ -270,7 +271,7 @@ mod tests {
 
         // After the second write, buffer should have been flushed and file1 written
         assert!(fs::read_to_string(&file1).is_ok());
-        
+
         // Flush remaining operations
         optimizer.flush().unwrap();
         assert!(fs::read_to_string(&file2).is_ok());

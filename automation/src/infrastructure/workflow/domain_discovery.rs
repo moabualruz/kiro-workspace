@@ -40,7 +40,7 @@ impl std::fmt::Display for DomainDiscoveryError {
             DomainDiscoveryError::EventNotFound(name) => write!(f, "Event not found: {}", name),
             DomainDiscoveryError::InvalidRelationship(msg) => {
                 write!(f, "Invalid relationship: {}", msg)
-            }
+            },
             DomainDiscoveryError::InvalidAttribute(msg) => write!(f, "Invalid attribute: {}", msg),
             DomainDiscoveryError::SessionError(msg) => write!(f, "Session error: {}", msg),
             DomainDiscoveryError::ParseError(msg) => write!(f, "Parse error: {}", msg),

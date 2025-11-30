@@ -100,7 +100,7 @@ pub fn run(
                 // Provide clear error message for configuration errors
                 eprintln!("{} {}", "Error:".red().bold(), e);
                 return Err(anyhow::anyhow!("Configuration error: {}", e));
-            }
+            },
         }
     } else {
         if is_verbose {
@@ -258,7 +258,7 @@ fn execute(
         Err(e) => {
             eprintln!("{} {}", "Error:".red().bold(), e);
             return Err(anyhow::anyhow!("Failed to write output files: {}", e));
-        }
+        },
     };
 
     if is_verbose {

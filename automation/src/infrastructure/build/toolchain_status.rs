@@ -53,10 +53,7 @@ impl ToolchainStatusReport {
     /// Gets a human-readable summary of the status.
     pub fn summary(&self) -> String {
         if self.all_available() {
-            format!(
-                "All {} toolchains are available",
-                self.total_targets
-            )
+            format!("All {} toolchains are available", self.total_targets)
         } else {
             format!(
                 "{} of {} toolchains available, {} missing",
@@ -70,7 +67,7 @@ impl ToolchainStatusReport {
         let mut report = String::new();
         report.push_str("=== Toolchain Status Report ===\n");
         report.push_str(&format!("Summary: {}\n", self.summary()));
-        report.push_str("\n");
+        report.push('\n');
 
         report.push_str("Target Status:\n");
         for (name, info) in &self.target_status {
@@ -211,26 +208,14 @@ mod tests {
 
     #[test]
     fn test_summary_all_available() {
-        let report = ToolchainStatusReport::new(
-            4,
-            4,
-            0,
-            HashMap::new(),
-            vec![],
-        );
+        let report = ToolchainStatusReport::new(4, 4, 0, HashMap::new(), vec![]);
 
         assert_eq!(report.summary(), "All 4 toolchains are available");
     }
 
     #[test]
     fn test_summary_mixed() {
-        let report = ToolchainStatusReport::new(
-            4,
-            2,
-            2,
-            HashMap::new(),
-            vec![],
-        );
+        let report = ToolchainStatusReport::new(4, 2, 2, HashMap::new(), vec![]);
 
         assert_eq!(report.summary(), "2 of 4 toolchains available, 2 missing");
     }

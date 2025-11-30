@@ -91,7 +91,8 @@ impl AnalysisResult {
             .with_intent(self.intent.clone())
             .with_domain_logic(serde_json::to_string(&self.domain_logic).unwrap_or_default())
             .with_assumptions(
-                &self.assumptions
+                &self
+                    .assumptions
                     .iter()
                     .map(|a| &a.description)
                     .cloned()

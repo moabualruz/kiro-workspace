@@ -11,6 +11,8 @@
 //! - Domain services operate on domain objects
 //! - Domain services don't access infrastructure
 
+pub mod tag_creator;
 pub mod validation_service;
 
+pub use tag_creator::TagCreator;
 pub use validation_service::ValidationService;

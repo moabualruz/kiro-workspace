@@ -264,26 +264,32 @@
 
 pub mod boilerplate;
 pub mod build;
+pub mod compliance_m9;
 pub mod dataset_builder;
 pub mod document;
+pub mod documentation_m9;
 // pub mod documentation;  // Temporarily disabled for website_generator development
 pub mod entity;
 pub mod generate;
 pub mod generation;
 pub mod learning;
 pub mod lint;
+pub mod m9_release;
 pub mod profiling;
 pub mod project;
+pub mod release;
+pub mod release_m9;
 pub mod scaffold;
 pub mod snapshot;
 pub mod spec;
 pub mod standards;
-pub mod website_generator;
 pub mod standards_cli;
 pub mod standards_validation_cli;
 pub mod structure_validation;
 pub mod test;
 pub mod validate_schemas;
+pub mod website_generator;
+pub mod website_m9;
 // pub mod archival;  // Disabled: requires metadata modules not yet implemented
 // pub mod portability;  // Disabled: requires storage modules not yet implemented
 pub mod migrate;

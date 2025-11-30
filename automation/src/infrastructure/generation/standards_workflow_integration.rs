@@ -319,10 +319,10 @@ impl StandardsWorkflowIntegration {
                 Ok(Some(_exception)) => {
                     // Exception applies, increment count
                     excepted_count += 1;
-                }
+                },
                 Ok(None) => {
                     // No exception applies
-                }
+                },
                 Err(e) => {
                     // Log error but continue
                     eprintln!(
@@ -330,7 +330,7 @@ impl StandardsWorkflowIntegration {
                         file.path.display(),
                         e
                     );
-                }
+                },
             }
         }
 

@@ -155,15 +155,16 @@ impl DefaultFailureReporter {
     }
 
     /// Format failures by type
-    fn format_failures_by_type(
-        failures: &[&TestFailure],
-        test_type: &str,
-    ) -> String {
+    fn format_failures_by_type(failures: &[&TestFailure], test_type: &str) -> String {
         if failures.is_empty() {
             return String::new();
         }
 
-        let mut output = format!("\n{} Test Failures ({}):\n", test_type.to_uppercase(), failures.len());
+        let mut output = format!(
+            "\n{} Test Failures ({}):\n",
+            test_type.to_uppercase(),
+            failures.len()
+        );
         for failure in failures {
             output.push_str(&Self::format_failure_console(failure));
             output.push('\n');
@@ -194,15 +195,24 @@ impl FailureReporter for DefaultFailureReporter {
         }
 
         if !integration_failures.is_empty() {
-            output.push_str(&Self::format_failures_by_type(&integration_failures, "integration"));
+            output.push_str(&Self::format_failures_by_type(
+                &integration_failures,
+                "integration",
+            ));
         }
 
         if !property_failures.is_empty() {
-            output.push_str(&Self::format_failures_by_type(&property_failures, "property"));
+            output.push_str(&Self::format_failures_by_type(
+                &property_failures,
+                "property",
+            ));
         }
 
         if !benchmark_failures.is_empty() {
-            output.push_str(&Self::format_failures_by_type(&benchmark_failures, "benchmark"));
+            output.push_str(&Self::format_failures_by_type(
+                &benchmark_failures,
+                "benchmark",
+            ));
         }
 
         output.push_str(&format!("\nExit Code: {}\n", result.exit_code));

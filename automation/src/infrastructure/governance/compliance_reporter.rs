@@ -304,7 +304,7 @@ impl ComplianceViolationReporter {
                 ComplianceSeverity::High => high += 1,
                 ComplianceSeverity::Medium => medium += 1,
                 ComplianceSeverity::Low => low += 1,
-                ComplianceSeverity::Info => {}
+                ComplianceSeverity::Info => {},
             }
         }
 

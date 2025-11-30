@@ -14,13 +14,15 @@ fn artifact_content_strategy() -> impl Strategy<Value = Vec<u8>> {
 
 /// Strategy for generating artifact filenames
 fn artifact_filename_strategy() -> impl Strategy<Value = String> {
-    r"[a-z0-9_]{1,10}"
-        .prop_map(|s| format!("{}.bin", s))
+    r"[a-z0-9_]{1,10}".prop_map(|s| format!("{}.bin", s))
 }
 
 /// Strategy for generating multiple artifacts
 fn artifacts_strategy() -> impl Strategy<Value = Vec<(String, Vec<u8>)>> {
-    prop::collection::vec((artifact_filename_strategy(), artifact_content_strategy()), 1..2)
+    prop::collection::vec(
+        (artifact_filename_strategy(), artifact_content_strategy()),
+        1..2,
+    )
 }
 
 /// Strategy for generating platforms

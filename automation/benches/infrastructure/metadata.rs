@@ -14,10 +14,19 @@ fn create_sample_metadata() -> HashMap<String, String> {
     metadata.insert("description".to_string(), "A test project".to_string());
     metadata.insert("author".to_string(), "Test Author".to_string());
     metadata.insert("license".to_string(), "MIT".to_string());
-    metadata.insert("repository".to_string(), "https://github.com/test/repo".to_string());
+    metadata.insert(
+        "repository".to_string(),
+        "https://github.com/test/repo".to_string(),
+    );
     metadata.insert("homepage".to_string(), "https://example.com".to_string());
-    metadata.insert("documentation".to_string(), "https://docs.example.com".to_string());
-    metadata.insert("keywords".to_string(), "test,benchmark,performance".to_string());
+    metadata.insert(
+        "documentation".to_string(),
+        "https://docs.example.com".to_string(),
+    );
+    metadata.insert(
+        "keywords".to_string(),
+        "test,benchmark,performance".to_string(),
+    );
     metadata.insert("categories".to_string(), "development-tools".to_string());
     metadata
 }
@@ -132,7 +141,8 @@ mod tests {
         assert_eq!(user.email(), "jane@example.com");
     }
 }
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Benchmark metadata processing
@@ -142,7 +152,8 @@ fn metadata_processing_benchmark(c: &mut Criterion) {
     c.bench_function("infrastructure_metadata_processing_simple", |b| {
         b.iter(|| {
             // Simulate metadata processing by iterating and collecting
-            metadata.iter()
+            metadata
+                .iter()
                 .map(|(k, v)| (k.len(), v.len()))
                 .collect::<Vec<_>>()
         });
@@ -151,10 +162,7 @@ fn metadata_processing_benchmark(c: &mut Criterion) {
     // Benchmark with larger metadata (more fields)
     let mut large_metadata = HashMap::new();
     for i in 0..50 {
-        large_metadata.insert(
-            format!("field_{}", i),
-            format!("value_{}", i),
-        );
+        large_metadata.insert(format!("field_{}", i), format!("value_{}", i));
     }
 
     let large_metadata = black_box(large_metadata);
@@ -162,7 +170,8 @@ fn metadata_processing_benchmark(c: &mut Criterion) {
     c.bench_function("infrastructure_metadata_processing_large", |b| {
         b.iter(|| {
             // Simulate metadata processing on larger dataset
-            large_metadata.iter()
+            large_metadata
+                .iter()
                 .map(|(k, v)| (k.len(), v.len()))
                 .collect::<Vec<_>>()
         });

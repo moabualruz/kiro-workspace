@@ -26,7 +26,7 @@ impl std::fmt::Display for AdapterError {
             AdapterError::RequestFailed(msg) => write!(f, "Request failed: {}", msg),
             AdapterError::ResponseParsingFailed(msg) => {
                 write!(f, "Response parsing failed: {}", msg)
-            }
+            },
             AdapterError::Timeout(msg) => write!(f, "Timeout: {}", msg),
             AdapterError::RateLimited(msg) => write!(f, "Rate limited: {}", msg),
             AdapterError::Other(msg) => write!(f, "Error: {}", msg),

@@ -53,7 +53,9 @@ pub mod types;
 pub use error::{Error, Result};
 pub use orchestrator::{DefaultQualityCheckOrchestrator, QualityCheckOrchestrator};
 pub use reporter::{DefaultErrorReporter, ErrorReporter};
-pub use types::{BuildStatus, CheckResult, CheckStatus, CheckType, QualityCheckResult, Severity, Violation};
+pub use types::{
+    BuildStatus, CheckResult, CheckStatus, CheckType, QualityCheckResult, Severity, Violation,
+};
 
 /// Prelude module for convenient imports
 ///
@@ -64,7 +66,7 @@ pub use types::{BuildStatus, CheckResult, CheckStatus, CheckType, QualityCheckRe
 /// ```
 pub mod prelude {
     pub use super::{
-        BuildStatus, CheckResult, CheckType, DefaultQualityCheckOrchestrator, Error,
-        ErrorReporter, QualityCheckOrchestrator, Result, Severity, Violation,
+        BuildStatus, CheckResult, CheckType, DefaultQualityCheckOrchestrator, Error, ErrorReporter,
+        QualityCheckOrchestrator, Result, Severity, Violation,
     };
 }

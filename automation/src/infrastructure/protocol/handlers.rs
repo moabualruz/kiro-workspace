@@ -125,7 +125,7 @@ impl PhaseHandler for AnalysisHandler {
                 );
 
                 Ok(response_message)
-            }
+            },
             _ => Err(ProtocolError::UnknownMessageType(format!(
                 "AnalysisHandler does not support: {}",
                 message.message_type()
@@ -241,7 +241,7 @@ impl PhaseHandler for ClarificationHandler {
                 );
 
                 Ok(response_message)
-            }
+            },
             _ => Err(ProtocolError::UnknownMessageType(format!(
                 "ClarificationHandler does not support: {}",
                 message.message_type()
@@ -355,7 +355,7 @@ impl PhaseHandler for RefinementHandler {
                 );
 
                 Ok(response_message)
-            }
+            },
             _ => Err(ProtocolError::UnknownMessageType(format!(
                 "RefinementHandler does not support: {}",
                 message.message_type()
@@ -476,7 +476,7 @@ impl PhaseHandler for ValidationHandler {
                 );
 
                 Ok(response_message)
-            }
+            },
             _ => Err(ProtocolError::UnknownMessageType(format!(
                 "ValidationHandler does not support: {}",
                 message.message_type()

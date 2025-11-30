@@ -164,7 +164,7 @@ impl fmt::Display for DocumentError {
                     "File size exceeded: limit {} bytes, actual {} bytes",
                     limit, actual
                 )
-            }
+            },
             DocumentError::EmptyFile => write!(f, "Document is empty"),
             DocumentError::NotFound(id) => write!(f, "Document not found: {}", id),
             DocumentError::ProjectNotFound(id) => write!(f, "Project not found: {}", id),
@@ -179,7 +179,7 @@ impl fmt::Display for DocumentError {
             DocumentError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
             DocumentError::AuditTamperingDetected(msg) => {
                 write!(f, "Audit tampering detected: {}", msg)
-            }
+            },
             DocumentError::SecurityError(msg) => write!(f, "Security error: {}", msg),
             DocumentError::InvalidPath(msg) => write!(f, "Invalid path: {}", msg),
         }

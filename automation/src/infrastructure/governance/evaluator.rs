@@ -112,7 +112,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num > cond_num)
-            }
+            },
             ConditionOperator::LessThan => {
                 let val_num = value.as_i64().ok_or_else(|| {
                     GovernanceError::EvaluationError("Value is not a number".to_string())
@@ -121,7 +121,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num < cond_num)
-            }
+            },
             ConditionOperator::GreaterThanOrEqual => {
                 let val_num = value.as_i64().ok_or_else(|| {
                     GovernanceError::EvaluationError("Value is not a number".to_string())
@@ -130,7 +130,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num >= cond_num)
-            }
+            },
             ConditionOperator::LessThanOrEqual => {
                 let val_num = value.as_i64().ok_or_else(|| {
                     GovernanceError::EvaluationError("Value is not a number".to_string())
@@ -139,19 +139,19 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a number".to_string())
                 })?;
                 Ok(val_num <= cond_num)
-            }
+            },
             ConditionOperator::In => {
                 let arr = condition.value.as_array().ok_or_else(|| {
                     GovernanceError::EvaluationError("Condition value is not an array".to_string())
                 })?;
                 Ok(arr.contains(&value))
-            }
+            },
             ConditionOperator::NotIn => {
                 let arr = condition.value.as_array().ok_or_else(|| {
                     GovernanceError::EvaluationError("Condition value is not an array".to_string())
                 })?;
                 Ok(!arr.contains(&value))
-            }
+            },
             ConditionOperator::Matches => {
                 let pattern = condition.value.as_str().ok_or_else(|| {
                     GovernanceError::EvaluationError("Condition value is not a string".to_string())
@@ -163,7 +163,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError(format!("Invalid regex: {}", e))
                 })?;
                 Ok(regex.is_match(val_str))
-            }
+            },
             ConditionOperator::Contains => {
                 let val_str = value.as_str().ok_or_else(|| {
                     GovernanceError::EvaluationError("Value is not a string".to_string())
@@ -172,7 +172,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 Ok(val_str.contains(cond_str))
-            }
+            },
             ConditionOperator::StartsWith => {
                 let val_str = value.as_str().ok_or_else(|| {
                     GovernanceError::EvaluationError("Value is not a string".to_string())
@@ -181,7 +181,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 Ok(val_str.starts_with(cond_str))
-            }
+            },
             ConditionOperator::EndsWith => {
                 let val_str = value.as_str().ok_or_else(|| {
                     GovernanceError::EvaluationError("Value is not a string".to_string())
@@ -190,7 +190,7 @@ impl RuleEvaluator {
                     GovernanceError::EvaluationError("Condition value is not a string".to_string())
                 })?;
                 Ok(val_str.ends_with(cond_str))
-            }
+            },
         }
     }
 
@@ -210,7 +210,7 @@ impl RuleEvaluator {
                 context.metadata.get(field).cloned().ok_or_else(|| {
                     GovernanceError::EvaluationError(format!("Unknown field: {}", field))
                 })
-            }
+            },
         }
     }
 

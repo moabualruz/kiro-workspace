@@ -1,7 +1,9 @@
 use crate::infrastructure::legal::error::{LegalError, LegalResult};
 use crate::infrastructure::legal::file_scanner::FileScanner;
 use crate::infrastructure::legal::traits::PrivateRefScanner;
-use crate::infrastructure::legal::types::{PrivateReference, SKIP_DIRECTORIES, SUPPORTED_SOURCE_EXTENSIONS};
+use crate::infrastructure::legal::types::{
+    PrivateReference, SKIP_DIRECTORIES, SUPPORTED_SOURCE_EXTENSIONS,
+};
 use regex::Regex;
 use std::collections::HashMap;
 use std::fs;
@@ -26,38 +28,57 @@ impl PrivateRefScannerImpl {
             // Internal URLs and domains
             PrivatePattern {
                 name: "internal_domain".to_string(),
-                pattern: Regex::new(r"(?i)internal\.[a-z0-9\-\.]+\.com")
-                    .map_err(|e| LegalError::PatternError { reason: e.to_string() })?,
+                pattern: Regex::new(r"(?i)internal\.[a-z0-9\-\.]+\.com").map_err(|e| {
+                    LegalError::PatternError {
+                        reason: e.to_string(),
+                    }
+                })?,
             },
             // Private IP addresses (10.x.x.x, 172.16-31.x.x, 192.168.x.x)
             PrivatePattern {
                 name: "private_ip".to_string(),
-                pattern: Regex::new(r"192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2[0-9]|3[01])\.\d+\.\d+")
-                    .map_err(|e| LegalError::PatternError { reason: e.to_string() })?,
+                pattern: Regex::new(
+                    r"192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(?:1[6-9]|2[0-9]|3[01])\.\d+\.\d+",
+                )
+                .map_err(|e| LegalError::PatternError {
+                    reason: e.to_string(),
+                })?,
             },
             // Internal API endpoints
             PrivatePattern {
                 name: "internal_endpoint".to_string(),
-                pattern: Regex::new(r"/(?:internal|admin|private|secret)/")
-                    .map_err(|e| LegalError::PatternError { reason: e.to_string() })?,
+                pattern: Regex::new(r"/(?:internal|admin|private|secret)/").map_err(|e| {
+                    LegalError::PatternError {
+                        reason: e.to_string(),
+                    }
+                })?,
             },
             // Internal service names
             PrivatePattern {
                 name: "internal_service".to_string(),
                 pattern: Regex::new(r"(?:internal|private)-(?:api|service|backend|gateway)")
-                    .map_err(|e| LegalError::PatternError { reason: e.to_string() })?,
+                    .map_err(|e| LegalError::PatternError {
+                        reason: e.to_string(),
+                    })?,
             },
             // Localhost references with non-standard ports
             PrivatePattern {
                 name: "localhost_reference".to_string(),
-                pattern: Regex::new(r"localhost:\d{4,5}")
-                    .map_err(|e| LegalError::PatternError { reason: e.to_string() })?,
+                pattern: Regex::new(r"localhost:\d{4,5}").map_err(|e| {
+                    LegalError::PatternError {
+                        reason: e.to_string(),
+                    }
+                })?,
             },
             // AWS internal endpoints
             PrivatePattern {
                 name: "aws_internal".to_string(),
-                pattern: Regex::new(r"(?:internal|private)[a-z0-9\-]*\.(?:ec2|rds|elasticache)\.amazonaws\.com")
-                    .map_err(|e| LegalError::PatternError { reason: e.to_string() })?,
+                pattern: Regex::new(
+                    r"(?:internal|private)[a-z0-9\-]*\.(?:ec2|rds|elasticache)\.amazonaws\.com",
+                )
+                .map_err(|e| LegalError::PatternError {
+                    reason: e.to_string(),
+                })?,
             },
         ];
 
@@ -69,8 +90,9 @@ impl PrivateRefScannerImpl {
         let mut compiled_patterns = Vec::new();
 
         for (name, pattern_str) in patterns {
-            let regex = Regex::new(&pattern_str)
-                .map_err(|e| LegalError::PatternError { reason: format!("Invalid pattern '{}': {}", name, e) })?;
+            let regex = Regex::new(&pattern_str).map_err(|e| LegalError::PatternError {
+                reason: format!("Invalid pattern '{}': {}", name, e),
+            })?;
             compiled_patterns.push(PrivatePattern {
                 name,
                 pattern: regex,
@@ -206,11 +228,7 @@ impl PrivateRefScanner for PrivateRefScannerImpl {
         }
 
         // Sort by file path and line number for consistent output
-        all_references.sort_by(|a, b| {
-            a.file
-                .cmp(&b.file)
-                .then_with(|| a.line.cmp(&b.line))
-        });
+        all_references.sort_by(|a, b| a.file.cmp(&b.file).then_with(|| a.line.cmp(&b.line)));
 
         Ok(all_references)
     }
@@ -228,7 +246,7 @@ impl PrivateRefScanner for PrivateRefScannerImpl {
         for reference in &references {
             refs_by_file
                 .entry(reference.file.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(reference);
         }
 
@@ -305,13 +323,14 @@ mod tests {
 
     #[test]
     fn test_detect_internal_domain() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new()
+            .map_err(|e| LegalError::FileReadError(PathBuf::from("temp"), e.to_string()))?;
         let test_file = temp_dir.path().join("test.rs");
-        fs::write(&test_file, "let url = \"https://internal.company.com/api\";")
-            .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
+        fs::write(
+            &test_file,
+            "let url = \"https://internal.company.com/api\";",
+        )
+        .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
 
         let scanner = PrivateRefScannerImpl::new()?;
         let references = scanner.scan_private_refs(temp_dir.path())?;
@@ -323,10 +342,8 @@ mod tests {
 
     #[test]
     fn test_detect_private_ip() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new()
+            .map_err(|e| LegalError::FileReadError(PathBuf::from("temp"), e.to_string()))?;
         let test_file = temp_dir.path().join("config.json");
         fs::write(&test_file, r#"{"host": "192.168.1.100", "port": 8080}"#)
             .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
@@ -341,10 +358,8 @@ mod tests {
 
     #[test]
     fn test_detect_internal_endpoint() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new()
+            .map_err(|e| LegalError::FileReadError(PathBuf::from("temp"), e.to_string()))?;
         let test_file = temp_dir.path().join("api.ts");
         fs::write(&test_file, "const endpoint = '/internal/admin/users';")
             .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
@@ -359,13 +374,14 @@ mod tests {
 
     #[test]
     fn test_no_false_positives() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new()
+            .map_err(|e| LegalError::FileReadError(PathBuf::from("temp"), e.to_string()))?;
         let test_file = temp_dir.path().join("example.rs");
-        fs::write(&test_file, "// Example code\nlet url = \"https://example.com\"; // Public domain")
-            .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
+        fs::write(
+            &test_file,
+            "// Example code\nlet url = \"https://example.com\"; // Public domain",
+        )
+        .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
 
         let scanner = PrivateRefScannerImpl::new()?;
         let references = scanner.scan_private_refs(temp_dir.path())?;
@@ -377,13 +393,14 @@ mod tests {
 
     #[test]
     fn test_remove_private_refs() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new()
+            .map_err(|e| LegalError::FileReadError(PathBuf::from("temp"), e.to_string()))?;
         let test_file = temp_dir.path().join("config.py");
-        fs::write(&test_file, "DATABASE_HOST = '192.168.1.50'\nAPI_URL = 'https://internal.company.com'")
-            .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
+        fs::write(
+            &test_file,
+            "DATABASE_HOST = '192.168.1.50'\nAPI_URL = 'https://internal.company.com'",
+        )
+        .map_err(|e| LegalError::FileWriteError(test_file.clone(), e.to_string()))?;
 
         let scanner = PrivateRefScannerImpl::new()?;
         let removed = scanner.remove_private_refs(temp_dir.path())?;
@@ -402,9 +419,10 @@ mod tests {
 
     #[test]
     fn test_custom_patterns() -> LegalResult<()> {
-        let custom_patterns = vec![
-            ("api_key".to_string(), r#"api_key\s*=\s*['"].*['"]"#.to_string()),
-        ];
+        let custom_patterns = vec![(
+            "api_key".to_string(),
+            r#"api_key\s*=\s*['"].*['"]"#.to_string(),
+        )];
 
         let scanner = PrivateRefScannerImpl::with_patterns(custom_patterns)?;
         assert_eq!(scanner.patterns.len(), 1);

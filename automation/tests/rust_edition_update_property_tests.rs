@@ -276,7 +276,7 @@ fn test_all_dependencies_support_target_edition() {
                     "Dependency '{}' must have a non-empty version string",
                     name
                 );
-            }
+            },
             toml::Value::Table(table) => {
                 // Complex dependency specification with features, etc.
                 assert!(
@@ -286,10 +286,10 @@ fn test_all_dependencies_support_target_edition() {
                     "Dependency '{}' must specify version, path, or git source",
                     name
                 );
-            }
+            },
             _ => {
                 panic!("Dependency '{}' has invalid specification format", name);
-            }
+            },
         }
     }
 }

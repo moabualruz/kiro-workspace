@@ -4,7 +4,7 @@
 
 #[cfg(test)]
 mod approval_workflow_examples {
-    use automation::testing::CommandOutput;
+    use workspace_tools::testing::CommandOutput;
 
     /// Example 1: Understanding the approval workflow
     ///

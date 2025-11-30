@@ -3,9 +3,9 @@
 //! **Feature: f22-quality-checks, Property 5: Execution Completes Within Time Limits**
 //! **Validates: Constraints (performance requirement)**
 
+use std::time::Duration;
 use workspace_tools::infrastructure::quality_checks::DefaultQualityCheckOrchestrator;
 use workspace_tools::infrastructure::quality_checks::QualityCheckOrchestrator;
-use std::time::Duration;
 
 #[tokio::test]
 async fn test_all_checks_complete_within_time_limit() {
@@ -64,7 +64,7 @@ async fn test_individual_checks_complete_quickly() {
 
         assert!(result.is_ok(), "Check {:?} should succeed", check_type);
 
-        let check_result = result.unwrap();
+        let _check_result = result.unwrap();
 
         // Individual checks should complete within reasonable time
         // Formatting: < 30 seconds
@@ -74,16 +74,16 @@ async fn test_individual_checks_complete_quickly() {
         let max_time = match check_type {
             workspace_tools::infrastructure::quality_checks::CheckType::Formatting => {
                 Duration::from_secs(30)
-            }
+            },
             workspace_tools::infrastructure::quality_checks::CheckType::Linting => {
                 Duration::from_secs(120)
-            }
+            },
             workspace_tools::infrastructure::quality_checks::CheckType::Compilation => {
                 Duration::from_secs(120)
-            }
+            },
             workspace_tools::infrastructure::quality_checks::CheckType::Security => {
                 Duration::from_secs(60)
-            }
+            },
         };
 
         assert!(

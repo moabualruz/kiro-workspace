@@ -30,34 +30,34 @@ impl fmt::Display for ExceptionManagementError {
         match self {
             ExceptionManagementError::ValidationError(msg) => {
                 write!(f, "Validation error: {}", msg)
-            }
+            },
             ExceptionManagementError::NotFound(msg) => {
                 write!(f, "Not found: {}", msg)
-            }
+            },
             ExceptionManagementError::InvalidScope(msg) => {
                 write!(f, "Invalid scope: {}", msg)
-            }
+            },
             ExceptionManagementError::InvalidDuration(msg) => {
                 write!(f, "Invalid duration: {}", msg)
-            }
+            },
             ExceptionManagementError::InvalidStatusTransition(msg) => {
                 write!(f, "Invalid status transition: {}", msg)
-            }
+            },
             ExceptionManagementError::SerializationError(msg) => {
                 write!(f, "Serialization error: {}", msg)
-            }
+            },
             ExceptionManagementError::StorageError(msg) => {
                 write!(f, "Storage error: {}", msg)
-            }
+            },
             ExceptionManagementError::NotificationError(msg) => {
                 write!(f, "Notification error: {}", msg)
-            }
+            },
             ExceptionManagementError::AuditError(msg) => {
                 write!(f, "Audit error: {}", msg)
-            }
+            },
             ExceptionManagementError::Unauthorized(msg) => {
                 write!(f, "Unauthorized: {}", msg)
-            }
+            },
         }
     }
 }

@@ -317,17 +317,15 @@ mod tests {
     #[test]
     fn test_get_top_10() {
         let analyzer = ConcreteAnalyzer::new();
-        let mut metrics = Vec::new();
-
-        for i in 0..15 {
-            metrics.push(FunctionMetrics {
+        let metrics: Vec<FunctionMetrics> = (0..15)
+            .map(|i| FunctionMetrics {
                 function_name: format!("func_{}", i),
                 cpu_time_ms: (15 - i) as f64 * 10.0,
                 call_count: 1,
                 memory_bytes: 0,
                 percentage_of_total: 0.0,
-            });
-        }
+            })
+            .collect();
 
         let top_10 = analyzer.get_top_10(&metrics);
         assert_eq!(top_10.len(), 10);

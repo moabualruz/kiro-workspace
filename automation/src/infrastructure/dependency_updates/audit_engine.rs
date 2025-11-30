@@ -3,8 +3,8 @@
 //! This module provides functionality to audit project dependencies for known vulnerabilities
 //! using `cargo audit`, parse vulnerability data, categorize by severity, and generate reports.
 
-use crate::infrastructure::dependency_updates::types::{RemediationInfo, Severity, Vulnerability};
 use crate::infrastructure::dependency_updates::error::{Error, Result};
+use crate::infrastructure::dependency_updates::types::{RemediationInfo, Severity, Vulnerability};
 use chrono::Utc;
 use serde::{Deserialize, Serialize};
 use std::process::Command;
@@ -35,7 +35,7 @@ impl Default for DefaultCargoAuditExecutor {
 impl CargoAuditExecutor for DefaultCargoAuditExecutor {
     fn execute(&self) -> Result<String> {
         let output = Command::new("cargo")
-            .args(&["audit", "--json"])
+            .args(["audit", "--json"])
             .output()
             .map_err(|e| Error::AuditError(format!("Failed to execute cargo audit: {}", e)))?;
 
@@ -326,7 +326,7 @@ impl AuditReporter for DefaultAuditReporter {
                 for version in &vuln.affected_versions {
                     report.push_str(&format!("- {}\n", version));
                 }
-                report.push_str("\n");
+                report.push('\n');
             }
 
             report.push_str("**Remediation**:\n\n");

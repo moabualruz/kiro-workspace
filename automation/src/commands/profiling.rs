@@ -71,7 +71,10 @@ pub async fn run(
     println!("\n📋 Validating profiling tools...");
     match pipeline.validate_tools() {
         Ok(validation) => {
-            println!("   ✓ Flamegraph available: {}", validation.flamegraph_available);
+            println!(
+                "   ✓ Flamegraph available: {}",
+                validation.flamegraph_available
+            );
             println!("   ✓ Perf available: {}", validation.perf_available);
 
             if !validation.flamegraph_available || !validation.perf_available {
@@ -79,12 +82,12 @@ pub async fn run(
                 println!("   Install with: cargo install flamegraph");
                 println!("   On Linux: sudo apt-get install linux-tools-generic");
             }
-        }
+        },
         Err(e) => {
             println!("   ✗ Tool validation failed: {}", e);
             println!("\n⚠️  Profiling tools may not be properly configured");
             println!("   Continuing without profiling...");
-        }
+        },
     }
 
     // Execute profiling workflow
@@ -107,7 +110,10 @@ pub async fn run(
 
             // Display summary
             println!("\n📊 Profiling Summary");
-            println!("   Total execution time: {:.2}ms", analysis.total_execution_time.as_secs_f64() * 1000.0);
+            println!(
+                "   Total execution time: {:.2}ms",
+                analysis.total_execution_time.as_secs_f64() * 1000.0
+            );
             println!("   Functions analyzed: {}", analysis.function_metrics.len());
             println!("   Bottlenecks identified: {}", analysis.bottlenecks.len());
             println!("   Recommendations: {}", analysis.recommendations.len());
@@ -163,20 +169,22 @@ pub async fn run(
                 match mode.as_str() {
                     "record" => {
                         println!("\n💾 Recording baseline...");
-                        let system_config = crate::infrastructure::profiling::models::SystemConfig {
-                            cpu_model: "Unknown".to_string(),
-                            cpu_cores: 4, // Default to 4 cores
-                            memory_gb: 0,
-                            os: std::env::consts::OS.to_string(),
-                            rust_version: env!("CARGO_PKG_VERSION").to_string(),
-                        };
+                        let system_config =
+                            crate::infrastructure::profiling::models::SystemConfig {
+                                cpu_model: "Unknown".to_string(),
+                                cpu_cores: 4, // Default to 4 cores
+                                memory_gb: 0,
+                                os: std::env::consts::OS.to_string(),
+                                rust_version: env!("CARGO_PKG_VERSION").to_string(),
+                            };
 
-                        let workload_params = crate::infrastructure::profiling::models::WorkloadParams {
-                            workflow_type: workflow_name.clone(),
-                            input_size: 0,
-                            iterations,
-                            concurrency_level: 1,
-                        };
+                        let workload_params =
+                            crate::infrastructure::profiling::models::WorkloadParams {
+                                workflow_type: workflow_name.clone(),
+                                input_size: 0,
+                                iterations,
+                                concurrency_level: 1,
+                            };
 
                         let metadata = crate::infrastructure::profiling::models::BaselineMetadata {
                             profiling_date: chrono::Utc::now(),
@@ -190,18 +198,20 @@ pub async fn run(
                             Ok(baseline_info) => {
                                 println!("   ✓ Baseline recorded: {}", baseline_info.id);
                                 println!("   Location: {}", baseline_info.file_path.display());
-                            }
+                            },
                             Err(e) => {
                                 println!("   ✗ Failed to record baseline: {}", e);
-                            }
+                            },
                         }
-                    }
+                    },
                     "compare" => {
                         println!("\n📊 Comparing against baseline...");
                         match pipeline.list_baselines() {
                             Ok(baselines) => {
                                 if baselines.is_empty() {
-                                    println!("   No baselines found. Record one with --baseline record");
+                                    println!(
+                                        "   No baselines found. Record one with --baseline record"
+                                    );
                                 } else {
                                     // Compare against the most recent baseline
                                     if let Some(latest) = baselines.last() {
@@ -210,44 +220,64 @@ pub async fn run(
                                                 println!("   Baseline ID: {}", latest.id);
                                                 println!("   Baseline date: {}", latest.timestamp);
                                                 println!("\n   Comparison Results:");
-                                                println!("   Improvements: {}", comparison.improvements.len());
-                                                println!("   Regressions: {}", comparison.regressions.len());
-                                                println!("   Overall improvement: {:.2}%", comparison.overall_improvement_percentage);
+                                                println!(
+                                                    "   Improvements: {}",
+                                                    comparison.improvements.len()
+                                                );
+                                                println!(
+                                                    "   Regressions: {}",
+                                                    comparison.regressions.len()
+                                                );
+                                                println!(
+                                                    "   Overall improvement: {:.2}%",
+                                                    comparison.overall_improvement_percentage
+                                                );
 
                                                 if !comparison.regressions.is_empty() {
                                                     println!("\n   ⚠️  Performance Regressions:");
                                                     for regression in &comparison.regressions {
-                                                        println!("   - {}: {:.2}% slower", regression.function_name, regression.regression_percentage);
+                                                        println!(
+                                                            "   - {}: {:.2}% slower",
+                                                            regression.function_name,
+                                                            regression.regression_percentage
+                                                        );
                                                     }
                                                 }
 
                                                 if !comparison.improvements.is_empty() {
                                                     println!("\n   ✓ Performance Improvements:");
                                                     for improvement in &comparison.improvements {
-                                                        println!("   - {}: {:.2}% faster", improvement.function_name, improvement.improvement_percentage);
+                                                        println!(
+                                                            "   - {}: {:.2}% faster",
+                                                            improvement.function_name,
+                                                            improvement.improvement_percentage
+                                                        );
                                                     }
                                                 }
-                                            }
+                                            },
                                             Err(e) => {
                                                 println!("   ✗ Comparison failed: {}", e);
-                                            }
+                                            },
                                         }
                                     }
                                 }
-                            }
+                            },
                             Err(e) => {
                                 println!("   ✗ Failed to list baselines: {}", e);
-                            }
+                            },
                         }
-                    }
+                    },
                     _ => {
-                        println!("   Unknown baseline mode: {}. Use 'record' or 'compare'", mode);
-                    }
+                        println!(
+                            "   Unknown baseline mode: {}. Use 'record' or 'compare'",
+                            mode
+                        );
+                    },
                 }
             }
 
             Ok(())
-        }
+        },
         Err(e) => {
             println!("\n✗ Profiling failed: {}", e);
             println!("\nTroubleshooting:");
@@ -257,7 +287,7 @@ pub async fn run(
             println!("2. Check that the workflow name is valid");
             println!("3. Ensure sufficient permissions for perf profiling");
             Err(e.into())
-        }
+        },
     }
 }
 

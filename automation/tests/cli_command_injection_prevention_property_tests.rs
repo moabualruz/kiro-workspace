@@ -64,8 +64,7 @@ fn strings_with_metacharacters_strategy() -> impl Strategy<Value = String> {
 /// Strategy for generating random strings that may contain metacharacters
 /// Note: Excludes [] on Windows as echo command fails with these characters
 fn arbitrary_strings_strategy() -> impl Strategy<Value = String> {
-    prop::string::string_regex("[a-zA-Z0-9$;|&><`(){}*?\\-_./ ]*")
-        .expect("valid regex")
+    prop::string::string_regex("[a-zA-Z0-9$;|&><`(){}*?\\-_./ ]*").expect("valid regex")
 }
 
 proptest! {
@@ -115,7 +114,7 @@ proptest! {
     ) {
         let input = format!("test{}command", metachar);
         let escaped = CliArgumentSecurer::escape_shell_metacharacters(&input);
-        
+
         // The escaped version should contain the backslash-escaped metacharacter
         let expected_escaped = format!("test\\{}command", metachar);
         prop_assert_eq!(escaped, expected_escaped);
@@ -132,9 +131,9 @@ proptest! {
     ) {
         // Execute echo with the injection string as an argument
         let result = CliArgumentSecurer::execute_command_safe("echo", &[&injection]);
-        
+
         prop_assert!(result.is_ok(), "Command execution should succeed");
-        
+
         let output = result.unwrap();
         // The key property is that the command succeeds - if the metacharacters
         // were interpreted as shell commands, the command would likely fail
@@ -150,10 +149,10 @@ proptest! {
         non_integer in "[a-zA-Z_$;|&><`(){}*?\\[\\]\\-]+"
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         let validator = ArgumentValidator::integer();
         let result = CliArgumentSecurer::validate_argument(&non_integer, &validator);
-        
+
         prop_assert!(result.is_err(), "Should reject non-integer: {}", non_integer);
     }
 
@@ -165,11 +164,11 @@ proptest! {
         num in -1000000i64..1000000i64
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         let validator = ArgumentValidator::integer();
         let input = num.to_string();
         let result = CliArgumentSecurer::validate_argument(&input, &validator);
-        
+
         prop_assert!(result.is_ok(), "Should accept valid integer: {}", input);
     }
 
@@ -182,15 +181,15 @@ proptest! {
         disallowed in "[A-Z0-9_$;|&><`(){}*?\\[\\]]+"
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         // Skip if the disallowed value happens to be in the allowed list
         if allowed.contains(&disallowed) {
             return Ok(());
         }
-        
+
         let validator = ArgumentValidator::enumeration(allowed);
         let result = CliArgumentSecurer::validate_argument(&disallowed, &validator);
-        
+
         prop_assert!(result.is_err(), "Should reject disallowed value: {}", disallowed);
     }
 
@@ -203,17 +202,17 @@ proptest! {
         index in 0usize..5
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         if allowed.is_empty() {
             return Ok(());
         }
-        
+
         let idx = index % allowed.len();
         let value = allowed[idx].clone();
-        
+
         let validator = ArgumentValidator::enumeration(allowed);
         let result = CliArgumentSecurer::validate_argument(&value, &validator);
-        
+
         prop_assert!(result.is_ok(), "Should accept allowed value: {}", value);
     }
 
@@ -226,14 +225,14 @@ proptest! {
         short_string in "[a-z]{0,4}"
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         if short_string.len() >= min_length {
             return Ok(());
         }
-        
+
         let validator = ArgumentValidator::string().with_min_length(min_length);
         let result = CliArgumentSecurer::validate_argument(&short_string, &validator);
-        
+
         prop_assert!(result.is_err(), "Should reject string shorter than minimum");
     }
 
@@ -246,14 +245,14 @@ proptest! {
         long_string in "[a-z]{20,50}"
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         if long_string.len() <= max_length {
             return Ok(());
         }
-        
+
         let validator = ArgumentValidator::string().with_max_length(max_length);
         let result = CliArgumentSecurer::validate_argument(&long_string, &validator);
-        
+
         prop_assert!(result.is_err(), "Should reject string longer than maximum");
     }
 
@@ -266,15 +265,15 @@ proptest! {
         input in "[a-zA-Z0-9._-]{1,50}"
     ) {
         use workspace_tools::infrastructure::security::ArgumentValidator;
-        
+
         let validator = ArgumentValidator::string()
             .with_min_length(1)
             .with_max_length(100);
-        
+
         let result1 = CliArgumentSecurer::validate_argument(&input, &validator);
         let result2 = CliArgumentSecurer::validate_argument(&input, &validator);
         let result3 = CliArgumentSecurer::validate_argument(&input, &validator);
-        
+
         prop_assert_eq!(result1.clone(), result2.clone(), "First and second validation should match");
         prop_assert_eq!(result2, result3, "Second and third validation should match");
     }
@@ -291,11 +290,11 @@ proptest! {
         if arbitrary.is_empty() {
             return Ok(());
         }
-        
+
         let result = CliArgumentSecurer::execute_command_safe("echo", &[&arbitrary]);
-        
+
         prop_assert!(result.is_ok(), "Echo should succeed");
-        
+
         let output = result.unwrap();
         // The key property is that the command succeeds - if special characters
         // were interpreted as shell commands, the command would likely fail
@@ -309,7 +308,9 @@ mod tests {
 
     #[test]
     fn test_shell_metacharacters_detection_semicolon() {
-        assert!(CliArgumentSecurer::has_shell_metacharacters("test; rm -rf /"));
+        assert!(CliArgumentSecurer::has_shell_metacharacters(
+            "test; rm -rf /"
+        ));
     }
 
     #[test]
@@ -329,7 +330,9 @@ mod tests {
 
     #[test]
     fn test_safe_string_not_detected() {
-        assert!(!CliArgumentSecurer::has_shell_metacharacters("test_file.txt"));
+        assert!(!CliArgumentSecurer::has_shell_metacharacters(
+            "test_file.txt"
+        ));
     }
 
     #[test]
@@ -358,20 +361,16 @@ mod tests {
 
     #[test]
     fn test_enumeration_validation_accepts_allowed() {
-        let validator = ArgumentValidator::enumeration(vec![
-            "option1".to_string(),
-            "option2".to_string(),
-        ]);
+        let validator =
+            ArgumentValidator::enumeration(vec!["option1".to_string(), "option2".to_string()]);
         let result = CliArgumentSecurer::validate_argument("option1", &validator);
         assert!(result.is_ok());
     }
 
     #[test]
     fn test_enumeration_validation_rejects_disallowed() {
-        let validator = ArgumentValidator::enumeration(vec![
-            "option1".to_string(),
-            "option2".to_string(),
-        ]);
+        let validator =
+            ArgumentValidator::enumeration(vec!["option1".to_string(), "option2".to_string()]);
         let result = CliArgumentSecurer::validate_argument("option3", &validator);
         assert!(result.is_err());
     }

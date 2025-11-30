@@ -102,21 +102,13 @@ fn prop_test_files_in_correct_locations() {
     );
 
     // Check that src/ directory exists
-    assert!(
-        Path::new(src_dir).exists(),
-        "src/ directory does not exist"
-    );
+    assert!(Path::new(src_dir).exists(), "src/ directory does not exist");
 
     // Verify that tests/ directory contains test files
     if let Ok(entries) = fs::read_dir(tests_dir) {
         let test_files: Vec<_> = entries
             .filter_map(|e| e.ok())
-            .filter(|e| {
-                e.path()
-                    .extension()
-                    .map(|ext| ext == "rs")
-                    .unwrap_or(false)
-            })
+            .filter(|e| e.path().extension().map(|ext| ext == "rs").unwrap_or(false))
             .collect();
 
         assert!(

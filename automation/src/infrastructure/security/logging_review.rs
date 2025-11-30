@@ -23,10 +23,10 @@
 //! println!("{}", report);
 //! ```
 
+use regex::Regex;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
-use regex::Regex;
 
 /// Represents a sensitive data pattern that could be exposed in logs.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
@@ -62,7 +62,9 @@ impl std::fmt::Display for SensitivePattern {
 }
 
 /// Risk level classification for logging findings.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
+#[derive(
+    Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize,
+)]
 pub enum RiskLevel {
     /// Low risk - suspicious pattern that may be false positive
     Low,
@@ -132,7 +134,10 @@ impl LoggingReview {
     }
 
     /// Recursively scan a directory for Rust source files.
-    fn scan_directory(path: &Path, review: &mut LoggingReview) -> Result<(), Box<dyn std::error::Error>> {
+    fn scan_directory(
+        path: &Path,
+        review: &mut LoggingReview,
+    ) -> Result<(), Box<dyn std::error::Error>> {
         if !path.is_dir() {
             return Ok(());
         }
@@ -160,7 +165,10 @@ impl LoggingReview {
     }
 
     /// Scan a single Rust source file for logging issues.
-    fn scan_file(path: &Path, review: &mut LoggingReview) -> Result<(), Box<dyn std::error::Error>> {
+    fn scan_file(
+        path: &Path,
+        review: &mut LoggingReview,
+    ) -> Result<(), Box<dyn std::error::Error>> {
         let content = fs::read_to_string(path)?;
         let findings = Self::analyze_log_statements(&content);
 
@@ -188,37 +196,52 @@ impl LoggingReview {
 
         // Sensitive data patterns
         let sensitive_patterns = [
-            (SensitivePattern::Password, vec![
-                r"(?i)password\s*[:=]",
-                r"(?i)passwd\s*[:=]",
-                r"(?i)pwd\s*[:=]",
-                r"(?i)secret\s*[:=]",
-                r"(?i)secret\s*:",
-            ]),
-            (SensitivePattern::ApiKey, vec![
-                r"(?i)api_key\s*[:=]",
-                r"(?i)apikey\s*[:=]",
-                r"(?i)api-key\s*[:=]",
-                r"(?i)sk_(live|test)_",
-            ]),
-            (SensitivePattern::Token, vec![
-                r"(?i)token\s*[:=]",
-                r"(?i)auth_token\s*[:=]",
-                r"(?i)access_token\s*[:=]",
-                r"(?i)jwt\s*[:=]",
-                r"(?i)bearer\s+",
-                r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+",
-            ]),
-            (SensitivePattern::Credential, vec![
-                r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+:[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};:',.<>?/]+",
-                r"(?i)(username|user)\s*[:=].*(?i)(password|passwd|pwd)\s*[:=]",
-            ]),
-            (SensitivePattern::FilePath, vec![
-                r"/home/[a-zA-Z0-9_\-/]+",
-                r"/etc/[a-zA-Z0-9_.\-/]+",
-                r"/var/[a-zA-Z0-9_.\-/]+",
-                r"C:\\Users\\[a-zA-Z0-9_\-\\]+",
-            ]),
+            (
+                SensitivePattern::Password,
+                vec![
+                    r"(?i)password\s*[:=]",
+                    r"(?i)passwd\s*[:=]",
+                    r"(?i)pwd\s*[:=]",
+                    r"(?i)secret\s*[:=]",
+                    r"(?i)secret\s*:",
+                ],
+            ),
+            (
+                SensitivePattern::ApiKey,
+                vec![
+                    r"(?i)api_key\s*[:=]",
+                    r"(?i)apikey\s*[:=]",
+                    r"(?i)api-key\s*[:=]",
+                    r"(?i)sk_(live|test)_",
+                ],
+            ),
+            (
+                SensitivePattern::Token,
+                vec![
+                    r"(?i)token\s*[:=]",
+                    r"(?i)auth_token\s*[:=]",
+                    r"(?i)access_token\s*[:=]",
+                    r"(?i)jwt\s*[:=]",
+                    r"(?i)bearer\s+",
+                    r"eyJ[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+",
+                ],
+            ),
+            (
+                SensitivePattern::Credential,
+                vec![
+                    r"[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+:[a-zA-Z0-9!@#$%^&*()_+\-=\[\]{};:',.<>?/]+",
+                    r"(?i)(username|user)\s*[:=].*(?i)(password|passwd|pwd)\s*[:=]",
+                ],
+            ),
+            (
+                SensitivePattern::FilePath,
+                vec![
+                    r"/home/[a-zA-Z0-9_\-/]+",
+                    r"/etc/[a-zA-Z0-9_.\-/]+",
+                    r"/var/[a-zA-Z0-9_.\-/]+",
+                    r"C:\\Users\\[a-zA-Z0-9_\-\\]+",
+                ],
+            ),
         ];
 
         for (line_num, line) in content.lines().enumerate() {
@@ -292,7 +315,7 @@ impl LoggingReview {
         match pattern {
             SensitivePattern::Password | SensitivePattern::ApiKey | SensitivePattern::Token => {
                 RiskLevel::High
-            }
+            },
             SensitivePattern::Credential | SensitivePattern::FilePath => RiskLevel::Medium,
             SensitivePattern::InternalPath => RiskLevel::Low,
             SensitivePattern::Custom(_) => RiskLevel::Medium,
@@ -307,46 +330,46 @@ impl LoggingReview {
                  1. Log only that authentication was attempted\n\
                  2. Use a correlation ID to track the request\n\
                  3. Log authentication success/failure without credentials\n\
-                 4. Store detailed audit logs in a secure, separate system".to_string()
-            }
-            SensitivePattern::ApiKey => {
-                "Never log API keys or tokens. Instead:\n\
+                 4. Store detailed audit logs in a secure, separate system"
+                    .to_string()
+            },
+            SensitivePattern::ApiKey => "Never log API keys or tokens. Instead:\n\
                  1. Log only the operation being performed\n\
                  2. Use a correlation ID to track the request\n\
                  3. Log success/failure without the key\n\
-                 4. Store API keys in environment variables or secrets manager".to_string()
-            }
-            SensitivePattern::Token => {
-                "Never log authentication tokens. Instead:\n\
+                 4. Store API keys in environment variables or secrets manager"
+                .to_string(),
+            SensitivePattern::Token => "Never log authentication tokens. Instead:\n\
                  1. Log only that a token was used\n\
                  2. Use a correlation ID to track the request\n\
                  3. Log token validation success/failure without the token\n\
-                 4. Store tokens securely in memory using SecretString".to_string()
-            }
-            SensitivePattern::Credential => {
-                "Never log credentials in any form. Instead:\n\
+                 4. Store tokens securely in memory using SecretString"
+                .to_string(),
+            SensitivePattern::Credential => "Never log credentials in any form. Instead:\n\
                  1. Log only the authentication attempt\n\
                  2. Use a correlation ID to track the request\n\
                  3. Log success/failure without credentials\n\
-                 4. Implement secure credential storage".to_string()
-            }
+                 4. Implement secure credential storage"
+                .to_string(),
             SensitivePattern::FilePath => {
                 "Be cautious logging file paths as they may reveal system structure. Instead:\n\
                  1. Log only the operation (e.g., 'file processed')\n\
                  2. Use a correlation ID to track the request\n\
                  3. Log file type or size instead of full path\n\
-                 4. Store full paths in audit logs only".to_string()
-            }
+                 4. Store full paths in audit logs only"
+                    .to_string()
+            },
             SensitivePattern::InternalPath => {
                 "Avoid logging internal paths that reveal system structure. Instead:\n\
                  1. Log only the operation being performed\n\
                  2. Use a correlation ID to track the request\n\
                  3. Log relative paths or symbolic names\n\
-                 4. Store full paths in secure audit logs only".to_string()
-            }
+                 4. Store full paths in secure audit logs only"
+                    .to_string()
+            },
             SensitivePattern::Custom(s) => {
                 format!("Review logging of custom pattern: {}", s)
-            }
+            },
         }
     }
 
@@ -413,14 +436,8 @@ impl LoggingReview {
     pub fn generate_report(&self) -> String {
         let mut report = String::new();
         report.push_str("# Logging Security Review Report\n\n");
-        report.push_str(&format!(
-            "Scanned: {}\n",
-            self.codebase_path.display()
-        ));
-        report.push_str(&format!(
-            "Findings: {}\n\n",
-            self.findings.len()
-        ));
+        report.push_str(&format!("Scanned: {}\n", self.codebase_path.display()));
+        report.push_str(&format!("Findings: {}\n\n", self.findings.len()));
 
         if self.findings.is_empty() {
             report.push_str("No logging security issues found.\n");
@@ -498,9 +515,21 @@ impl LoggingReview {
     /// Get summary statistics.
     pub fn summary(&self) -> (usize, usize, usize, usize) {
         let total = self.findings.len();
-        let high = self.findings.iter().filter(|f| f.risk_level == RiskLevel::High).count();
-        let medium = self.findings.iter().filter(|f| f.risk_level == RiskLevel::Medium).count();
-        let low = self.findings.iter().filter(|f| f.risk_level == RiskLevel::Low).count();
+        let high = self
+            .findings
+            .iter()
+            .filter(|f| f.risk_level == RiskLevel::High)
+            .count();
+        let medium = self
+            .findings
+            .iter()
+            .filter(|f| f.risk_level == RiskLevel::Medium)
+            .count();
+        let low = self
+            .findings
+            .iter()
+            .filter(|f| f.risk_level == RiskLevel::Low)
+            .count();
         (total, high, medium, low)
     }
 }
@@ -536,7 +565,7 @@ mod tests {
     #[test]
     fn test_findings_by_risk() {
         let mut review = LoggingReview::new(PathBuf::from("src"));
-        
+
         let low = LoggingFinding {
             file_path: PathBuf::from("src/main.rs"),
             line_number: 1,
@@ -547,7 +576,7 @@ mod tests {
             remediation: "test".to_string(),
             code_example: "test".to_string(),
         };
-        
+
         let high = LoggingFinding {
             file_path: PathBuf::from("src/main.rs"),
             line_number: 2,
@@ -558,10 +587,10 @@ mod tests {
             remediation: "test".to_string(),
             code_example: "test".to_string(),
         };
-        
+
         review.add_finding(low);
         review.add_finding(high);
-        
+
         let sorted = review.findings_by_risk();
         assert_eq!(sorted[0].risk_level, RiskLevel::High);
         assert_eq!(sorted[1].risk_level, RiskLevel::Low);
@@ -570,21 +599,25 @@ mod tests {
     #[test]
     fn test_summary() {
         let mut review = LoggingReview::new(PathBuf::from("src"));
-        
+
         for i in 0..3 {
             let finding = LoggingFinding {
                 file_path: PathBuf::from("src/main.rs"),
                 line_number: i,
                 column: 1,
                 pattern: SensitivePattern::Password,
-                risk_level: if i == 0 { RiskLevel::High } else { RiskLevel::Medium },
+                risk_level: if i == 0 {
+                    RiskLevel::High
+                } else {
+                    RiskLevel::Medium
+                },
                 context: "test".to_string(),
                 remediation: "test".to_string(),
                 code_example: "test".to_string(),
             };
             review.add_finding(finding);
         }
-        
+
         let (total, high, medium, low) = review.summary();
         assert_eq!(total, 3);
         assert_eq!(high, 1);
@@ -599,7 +632,9 @@ mod tests {
             log::info!("password = {}", secret);
         "#;
         let findings = LoggingReview::analyze_log_statements(code);
-        assert!(findings.iter().any(|f| f.pattern == SensitivePattern::Password));
+        assert!(findings
+            .iter()
+            .any(|f| f.pattern == SensitivePattern::Password));
     }
 
     #[test]
@@ -609,7 +644,9 @@ mod tests {
             println!("sk_live_abc123xyz");
         "#;
         let findings = LoggingReview::analyze_log_statements(code);
-        assert!(findings.iter().any(|f| f.pattern == SensitivePattern::ApiKey));
+        assert!(findings
+            .iter()
+            .any(|f| f.pattern == SensitivePattern::ApiKey));
     }
 
     #[test]
@@ -619,7 +656,9 @@ mod tests {
             println!("bearer {}", auth_token);
         "#;
         let findings = LoggingReview::analyze_log_statements(code);
-        assert!(findings.iter().any(|f| f.pattern == SensitivePattern::Token));
+        assert!(findings
+            .iter()
+            .any(|f| f.pattern == SensitivePattern::Token));
     }
 
     #[test]
@@ -629,7 +668,9 @@ mod tests {
             println!("user@example.com:password123");
         "#;
         let findings = LoggingReview::analyze_log_statements(code);
-        assert!(findings.iter().any(|f| f.pattern == SensitivePattern::Credential));
+        assert!(findings
+            .iter()
+            .any(|f| f.pattern == SensitivePattern::Credential));
     }
 
     #[test]
@@ -639,7 +680,9 @@ mod tests {
             println!("path: /etc/passwd");
         "#;
         let findings = LoggingReview::analyze_log_statements(code);
-        assert!(findings.iter().any(|f| f.pattern == SensitivePattern::FilePath));
+        assert!(findings
+            .iter()
+            .any(|f| f.pattern == SensitivePattern::FilePath));
     }
 
     #[test]
@@ -649,7 +692,7 @@ mod tests {
         "#;
         let findings = LoggingReview::analyze_log_statements(code);
         assert!(!findings.is_empty());
-        
+
         let finding = &findings[0];
         assert!(finding.line_number > 0);
         assert!(finding.column > 0);
@@ -666,7 +709,7 @@ mod tests {
         let context = LoggingReview::extract_context(code, 3);
         assert!(context.contains("line1"));
         assert!(context.contains("line2"));
-        assert!(context.contains(">>>"));  // Marker for the target line
+        assert!(context.contains(">>>")); // Marker for the target line
         assert!(context.contains("line4"));
         assert!(context.contains("line5"));
     }
@@ -713,7 +756,7 @@ mod tests {
             code_example: "log::info!(\"authentication attempt\");".to_string(),
         };
         review.add_finding(finding);
-        
+
         let report = review.generate_report();
         assert!(report.contains("HIGH RISK"));
         assert!(report.contains("Password"));
@@ -734,27 +777,45 @@ mod tests {
             code_example: "test".to_string(),
         };
         review.add_finding(finding);
-        
+
         let json = review.export_json().expect("JSON export failed");
         assert!(json.contains("Password"));
         assert!(json.contains("src/main.rs"));
-        assert!(json.contains("High"));  // Serialized as "High" not "HIGH"
+        assert!(json.contains("High")); // Serialized as "High" not "HIGH"
     }
 
     #[test]
     fn test_risk_classification() {
-        assert_eq!(LoggingReview::classify_risk(&SensitivePattern::Password), RiskLevel::High);
-        assert_eq!(LoggingReview::classify_risk(&SensitivePattern::ApiKey), RiskLevel::High);
-        assert_eq!(LoggingReview::classify_risk(&SensitivePattern::Token), RiskLevel::High);
-        assert_eq!(LoggingReview::classify_risk(&SensitivePattern::Credential), RiskLevel::Medium);
-        assert_eq!(LoggingReview::classify_risk(&SensitivePattern::FilePath), RiskLevel::Medium);
-        assert_eq!(LoggingReview::classify_risk(&SensitivePattern::InternalPath), RiskLevel::Low);
+        assert_eq!(
+            LoggingReview::classify_risk(&SensitivePattern::Password),
+            RiskLevel::High
+        );
+        assert_eq!(
+            LoggingReview::classify_risk(&SensitivePattern::ApiKey),
+            RiskLevel::High
+        );
+        assert_eq!(
+            LoggingReview::classify_risk(&SensitivePattern::Token),
+            RiskLevel::High
+        );
+        assert_eq!(
+            LoggingReview::classify_risk(&SensitivePattern::Credential),
+            RiskLevel::Medium
+        );
+        assert_eq!(
+            LoggingReview::classify_risk(&SensitivePattern::FilePath),
+            RiskLevel::Medium
+        );
+        assert_eq!(
+            LoggingReview::classify_risk(&SensitivePattern::InternalPath),
+            RiskLevel::Low
+        );
     }
 
     #[test]
     fn test_findings_for_file() {
         let mut review = LoggingReview::new(PathBuf::from("src"));
-        
+
         let finding1 = LoggingFinding {
             file_path: PathBuf::from("src/main.rs"),
             line_number: 1,
@@ -765,7 +826,7 @@ mod tests {
             remediation: "test".to_string(),
             code_example: "test".to_string(),
         };
-        
+
         let finding2 = LoggingFinding {
             file_path: PathBuf::from("src/lib.rs"),
             line_number: 2,
@@ -776,10 +837,10 @@ mod tests {
             remediation: "test".to_string(),
             code_example: "test".to_string(),
         };
-        
+
         review.add_finding(finding1);
         review.add_finding(finding2);
-        
+
         let main_findings = review.findings_for_file(Path::new("src/main.rs"));
         assert_eq!(main_findings.len(), 1);
         assert_eq!(main_findings[0].pattern, SensitivePattern::Password);

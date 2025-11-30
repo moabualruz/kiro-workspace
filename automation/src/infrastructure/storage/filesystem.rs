@@ -82,11 +82,9 @@ impl LocalFileSystem {
     /// Validate a path if validator is configured
     fn validate_path(&self, path: &Path) -> StorageResult<PathBuf> {
         if let Some(validator) = &self.validator {
-            let path_str = path
-                .to_str()
-                .ok_or_else(|| StorageError::InvalidPath(
-                    "Path contains invalid UTF-8".to_string(),
-                ))?;
+            let path_str = path.to_str().ok_or_else(|| {
+                StorageError::InvalidPath("Path contains invalid UTF-8".to_string())
+            })?;
             validator
                 .validate_path(path_str)
                 .map_err(|e| StorageError::SecurityError(e.to_string()))
@@ -106,12 +104,14 @@ impl Default for LocalFileSystem {
 impl FileSystem for LocalFileSystem {
     async fn read(&self, path: &Path) -> StorageResult<Vec<u8>> {
         let validated_path = self.validate_path(path)?;
-        tokio::fs::read(&validated_path).await.map_err(StorageError::Io)
+        tokio::fs::read(&validated_path)
+            .await
+            .map_err(StorageError::Io)
     }
 
     async fn write(&self, path: &Path, content: &[u8]) -> StorageResult<()> {
         let validated_path = self.validate_path(path)?;
-        
+
         // Ensure parent directory exists
         if let Some(parent) = validated_path.parent() {
             if !parent.as_os_str().is_empty() {
@@ -131,17 +131,21 @@ impl FileSystem for LocalFileSystem {
 
     async fn delete(&self, path: &Path) -> StorageResult<()> {
         let validated_path = self.validate_path(path)?;
-        
+
         if !self.exists(path).await? {
-            return Err(StorageError::file_not_found(validated_path.display().to_string()));
+            return Err(StorageError::file_not_found(
+                validated_path.display().to_string(),
+            ));
         }
 
-        tokio::fs::remove_file(&validated_path).await.map_err(StorageError::Io)
+        tokio::fs::remove_file(&validated_path)
+            .await
+            .map_err(StorageError::Io)
     }
 
     async fn list_dir(&self, path: &Path) -> StorageResult<Vec<PathBuf>> {
         let validated_path = self.validate_path(path)?;
-        
+
         if !self.exists(path).await? {
             return Err(StorageError::directory_not_found(
                 validated_path.display().to_string(),
@@ -149,7 +153,9 @@ impl FileSystem for LocalFileSystem {
         }
 
         let mut entries = Vec::new();
-        let mut dir = tokio::fs::read_dir(&validated_path).await.map_err(StorageError::Io)?;
+        let mut dir = tokio::fs::read_dir(&validated_path)
+            .await
+            .map_err(StorageError::Io)?;
 
         while let Some(entry) = dir.next_entry().await.map_err(StorageError::Io)? {
             entries.push(entry.path());
@@ -167,7 +173,7 @@ impl FileSystem for LocalFileSystem {
 
     async fn delete_dir(&self, path: &Path) -> StorageResult<()> {
         let validated_path = self.validate_path(path)?;
-        
+
         if !self.exists(path).await? {
             return Err(StorageError::directory_not_found(
                 validated_path.display().to_string(),
@@ -182,9 +188,11 @@ impl FileSystem for LocalFileSystem {
     async fn copy(&self, from: &Path, to: &Path) -> StorageResult<()> {
         let validated_from = self.validate_path(from)?;
         let validated_to = self.validate_path(to)?;
-        
+
         if !self.exists(from).await? {
-            return Err(StorageError::file_not_found(validated_from.display().to_string()));
+            return Err(StorageError::file_not_found(
+                validated_from.display().to_string(),
+            ));
         }
 
         // Ensure parent directory exists
@@ -194,14 +202,18 @@ impl FileSystem for LocalFileSystem {
             }
         }
 
-        tokio::fs::copy(&validated_from, &validated_to).await.map_err(StorageError::Io)?;
+        tokio::fs::copy(&validated_from, &validated_to)
+            .await
+            .map_err(StorageError::Io)?;
 
         Ok(())
     }
 
     async fn metadata(&self, path: &Path) -> StorageResult<FileMetadata> {
         let validated_path = self.validate_path(path)?;
-        let meta = tokio::fs::metadata(&validated_path).await.map_err(StorageError::Io)?;
+        let meta = tokio::fs::metadata(&validated_path)
+            .await
+            .map_err(StorageError::Io)?;
 
         let modified = meta
             .modified()
@@ -220,7 +232,7 @@ impl FileSystem for LocalFileSystem {
 
     async fn atomic_write(&self, path: &Path, content: &[u8]) -> StorageResult<()> {
         let validated_path = self.validate_path(path)?;
-        
+
         // Create temp file in same directory for atomic rename
         let temp_path = if let Some(parent) = validated_path.parent() {
             parent.join(format!(".tmp-{}", uuid::Uuid::new_v4()))
@@ -232,11 +244,13 @@ impl FileSystem for LocalFileSystem {
         self.write(&temp_path, content).await?;
 
         // Atomic rename
-        tokio::fs::rename(&temp_path, &validated_path).await.map_err(|e| {
-            // Clean up temp file on error
-            let _ = std::fs::remove_file(&temp_path);
-            StorageError::Io(e)
-        })?;
+        tokio::fs::rename(&temp_path, &validated_path)
+            .await
+            .map_err(|e| {
+                // Clean up temp file on error
+                let _ = std::fs::remove_file(&temp_path);
+                StorageError::Io(e)
+            })?;
 
         Ok(())
     }

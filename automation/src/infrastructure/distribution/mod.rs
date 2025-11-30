@@ -5,20 +5,20 @@
 //!
 //! Implements Requirements M8-1, M8-2, M8-3, M8-4
 
-pub mod orchestrator;
 pub mod error;
 pub mod integration;
+pub mod orchestrator;
 pub mod validation;
 
-pub use orchestrator::{DistributionPipeline, DistributionConfig, DistributionReport};
 pub use error::{DistributionError, Result};
 pub use integration::DistributionWorkflow;
-pub use validation::{ValidationReport, ExitCriteriaValidator};
+pub use orchestrator::{DistributionConfig, DistributionPipeline, DistributionReport};
+pub use validation::{ExitCriteriaValidator, ValidationReport};
 
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::{
-        DistributionPipeline, DistributionConfig, DistributionReport, DistributionError,
-        DistributionWorkflow, ValidationReport, ExitCriteriaValidator, Result,
+        DistributionConfig, DistributionError, DistributionPipeline, DistributionReport,
+        DistributionWorkflow, ExitCriteriaValidator, Result, ValidationReport,
     };
 }

@@ -62,7 +62,7 @@ impl std::fmt::Display for CollaborationEventType {
             CollaborationEventType::ConflictsAutoResolved => write!(f, "ConflictsAutoResolved"),
             CollaborationEventType::ConflictsManuallyResolved => {
                 write!(f, "ConflictsManuallyResolved")
-            }
+            },
             CollaborationEventType::UpdateCommitted => write!(f, "UpdateCommitted"),
             CollaborationEventType::UpdateRolledBack => write!(f, "UpdateRolledBack"),
             CollaborationEventType::FeatureReserved => write!(f, "FeatureReserved"),
@@ -363,7 +363,7 @@ impl CollaborationAuditTrail {
                 CollaborationEventType::FeatureReserved => reservations += 1,
                 CollaborationEventType::ApprovalGranted
                 | CollaborationEventType::ApprovalRejected => approvals += 1,
-                _ => {}
+                _ => {},
             }
         }
 

@@ -3,10 +3,10 @@
 //! Extracts CLI command definitions from source code for CLI reference generation.
 //! Implements Requirements F27-2.1, F27-2.2, F27-2.3
 
-use crate::documentation::{CliCommand, CodeExample, CommandOption, Result, DocumentationError};
-use std::path::Path;
-use std::fs;
+use crate::documentation::{CliCommand, CodeExample, CommandOption, DocumentationError, Result};
 use regex::Regex;
+use std::fs;
+use std::path::Path;
 
 /// Extracts CLI command metadata from source code
 pub struct CliCommandExtractor;
@@ -31,8 +31,7 @@ impl CliCommandExtractor {
             return Ok(Vec::new());
         }
 
-        let content = fs::read_to_string(parser_path)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(parser_path).map_err(DocumentationError::IoError)?;
 
         let mut commands = Vec::new();
 
@@ -96,7 +95,7 @@ impl CliCommandExtractor {
     fn extract_option_from_line(&self, line: &str) -> Option<CommandOption> {
         // Look for patterns like: pub verbose: bool,
         let re = Regex::new(r"pub\s+(\w+)\s*:\s*(\w+)").ok()?;
-        
+
         if let Some(caps) = re.captures(line) {
             let name = caps.get(1)?.as_str().to_string();
             let value_type = caps.get(2)?.as_str().to_string();
@@ -131,15 +130,12 @@ impl CliCommandExtractor {
         let mut commands = Vec::new();
 
         // Read all .rs files in commands directory
-        for entry in fs::read_dir(commands_dir)
-            .map_err(|e| DocumentationError::IoError(e))?
-        {
-            let entry = entry.map_err(|e| DocumentationError::IoError(e))?;
+        for entry in fs::read_dir(commands_dir).map_err(DocumentationError::IoError)? {
+            let entry = entry.map_err(DocumentationError::IoError)?;
             let path = entry.path();
 
-            if path.extension().map_or(false, |ext| ext == "rs") {
-                let content = fs::read_to_string(&path)
-                    .map_err(|e| DocumentationError::IoError(e))?;
+            if path.extension().is_some_and(|ext| ext == "rs") {
+                let content = fs::read_to_string(&path).map_err(DocumentationError::IoError)?;
 
                 // Extract command name from file name
                 if let Some(file_name) = path.file_stem() {
@@ -176,10 +172,7 @@ impl CliCommandExtractor {
         // Look for doc comments at the start
         for line in content.lines() {
             if line.trim().starts_with("///") {
-                return line
-                    .trim_start_matches("///")
-                    .trim()
-                    .to_string();
+                return line.trim_start_matches("///").trim().to_string();
             }
         }
         "Command".to_string()

@@ -264,14 +264,14 @@ impl ReportGenerator for DefaultReportGenerator {
         match &report.build_status {
             BuildStatus::Success => {
                 markdown.push_str("✅ Build succeeded\n\n");
-            }
+            },
             BuildStatus::Failed(errors) => {
                 markdown.push_str("❌ Build failed with the following errors:\n\n");
                 for error in errors {
                     markdown.push_str(&format!("- {}\n", error));
                 }
                 markdown.push('\n');
-            }
+            },
         }
 
         // Test Status Section
@@ -279,14 +279,14 @@ impl ReportGenerator for DefaultReportGenerator {
         match &report.test_status {
             TestStatus::AllPassed => {
                 markdown.push_str("✅ All tests passed\n\n");
-            }
+            },
             TestStatus::SomeFailed(failures) => {
                 markdown.push_str("❌ Some tests failed:\n\n");
                 for failure in failures {
                     markdown.push_str(&format!("- {}\n", failure));
                 }
                 markdown.push('\n');
-            }
+            },
         }
 
         // Migration Steps Section
@@ -368,11 +368,11 @@ impl BreakingChangeDisplay for BreakingChange {
             crate::infrastructure::dependency_updates::types::Severity::Low => "Low".to_string(),
             crate::infrastructure::dependency_updates::types::Severity::Medium => {
                 "Medium".to_string()
-            }
+            },
             crate::infrastructure::dependency_updates::types::Severity::High => "High".to_string(),
             crate::infrastructure::dependency_updates::types::Severity::Critical => {
                 "Critical".to_string()
-            }
+            },
         }
     }
 }

@@ -225,7 +225,7 @@ impl CommandRegistry {
                     "Option '--{}' not found for command '{}'",
                     option, command
                 ))
-            }
+            },
         };
 
         match &opt.value_type {
@@ -242,7 +242,7 @@ impl CommandRegistry {
                 } else {
                     Ok(())
                 }
-            }
+            },
             OptionValueType::Choice(choices) => {
                 if choices.contains(&value.to_string()) {
                     Ok(())
@@ -253,7 +253,7 @@ impl CommandRegistry {
                         choices.join(", ")
                     ))
                 }
-            }
+            },
         }
     }
 

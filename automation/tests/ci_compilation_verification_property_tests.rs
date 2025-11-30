@@ -15,7 +15,7 @@ use std::process::Command;
 fn prop_check_predicts_build_success() {
     // First, verify that cargo check passes
     let check_output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo check");
@@ -23,7 +23,7 @@ fn prop_check_predicts_build_success() {
     // If check passes, build should also pass
     if check_output.status.code() == Some(0) {
         let build_output = Command::new("cargo")
-            .args(&["build", "--all-targets"])
+            .args(["build", "--all-targets"])
             .current_dir("automation")
             .output()
             .expect("Failed to run cargo build");
@@ -52,7 +52,7 @@ fn prop_check_is_faster_than_build() {
 
     let check_start = Instant::now();
     let _check_output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo check");
@@ -60,7 +60,7 @@ fn prop_check_is_faster_than_build() {
 
     let build_start = Instant::now();
     let _build_output = Command::new("cargo")
-        .args(&["build", "--all-targets"])
+        .args(["build", "--all-targets"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo build");
@@ -68,14 +68,8 @@ fn prop_check_is_faster_than_build() {
 
     // Check should generally be faster than build (though not always guaranteed)
     // This is a soft property - we just verify both complete
-    assert!(
-        check_duration.as_secs() >= 0,
-        "cargo check did not complete"
-    );
-    assert!(
-        build_duration.as_secs() >= 0,
-        "cargo build did not complete"
-    );
+    assert!(!check_duration.is_zero(), "cargo check did not complete");
+    assert!(!build_duration.is_zero(), "cargo build did not complete");
 }
 
 /// Property: All targets compile successfully
@@ -88,7 +82,7 @@ fn prop_check_is_faster_than_build() {
 fn prop_all_targets_compile() {
     // This test verifies that all targets compile successfully
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets"])
+        .args(["check", "--all-targets"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo check");
@@ -114,7 +108,7 @@ fn prop_compilation_is_deterministic() {
 
     for _ in 0..3 {
         let output = Command::new("cargo")
-            .args(&["check", "--all-targets"])
+            .args(["check", "--all-targets"])
             .current_dir("automation")
             .output()
             .expect("Failed to run cargo check");
@@ -126,7 +120,7 @@ fn prop_compilation_is_deterministic() {
     let first_result = results[0];
     for result in &results[1..] {
         assert_eq!(
-            first_result, result,
+            first_result, *result,
             "Compilation check produced different results across runs"
         );
     }
@@ -148,7 +142,7 @@ proptest! {
 
         for _ in 0..2 {
             let output = Command::new("cargo")
-                .args(&["check", "--all-targets"])
+                .args(["check", "--all-targets"])
                 .current_dir("automation")
                 .output()
                 .expect("Failed to run cargo check");
@@ -174,7 +168,7 @@ proptest! {
 fn prop_compilation_checks_all_features() {
     // This test verifies that compilation checks all features
     let output = Command::new("cargo")
-        .args(&["check", "--all-targets", "--all-features"])
+        .args(["check", "--all-targets", "--all-features"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo check");

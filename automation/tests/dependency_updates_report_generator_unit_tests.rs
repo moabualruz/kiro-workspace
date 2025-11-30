@@ -447,7 +447,7 @@ fn test_generate_json_with_build_failure() {
         BuildStatus::Failed(errors) => {
             assert_eq!(errors.len(), 1);
             assert_eq!(errors[0], "error: test");
-        }
+        },
         _ => panic!("Expected build failure"),
     }
 }
@@ -469,7 +469,7 @@ fn test_generate_json_with_test_failure() {
         TestStatus::SomeFailed(failures) => {
             assert_eq!(failures.len(), 1);
             assert_eq!(failures[0], "test failed");
-        }
+        },
         _ => panic!("Expected test failure"),
     }
 }

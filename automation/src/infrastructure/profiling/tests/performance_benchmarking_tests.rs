@@ -19,11 +19,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_startup_time() {
         // Establish baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -38,8 +35,7 @@ mod performance_benchmarking {
         assert!(
             validation.startup_ok,
             "Startup improvement {:.2}% does not meet target {:.2}%",
-            validation.startup_improvement,
-            validation.startup_target
+            validation.startup_improvement, validation.startup_target
         );
     }
 
@@ -50,11 +46,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_io_operations() {
         // Establish baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -69,8 +62,7 @@ mod performance_benchmarking {
         assert!(
             validation.io_ok,
             "I/O improvement {:.2}% does not meet target {:.2}%",
-            validation.io_improvement,
-            validation.io_target
+            validation.io_improvement, validation.io_target
         );
     }
 
@@ -81,11 +73,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_config_parsing() {
         // Establish baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -101,8 +90,7 @@ mod performance_benchmarking {
         assert!(
             validation.config_ok,
             "Config improvement {:.2}% does not meet target {:.2}%",
-            validation.config_improvement,
-            validation.config_target
+            validation.config_improvement, validation.config_target
         );
     }
 
@@ -113,11 +101,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_lazy_loading_overhead() {
         // Establish baseline (without lazy loading)
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -133,9 +118,7 @@ mod performance_benchmarking {
         assert!(
             validation.all_ok,
             "Not all targets met with lazy loading: startup={}, io={}, config={}",
-            validation.startup_ok,
-            validation.io_ok,
-            validation.config_ok
+            validation.startup_ok, validation.io_ok, validation.config_ok
         );
 
         // Verify startup improvement exceeds 35% (20% base + 15% lazy loading)
@@ -152,11 +135,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_combined_optimizations() {
         // Establish baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -169,7 +149,10 @@ mod performance_benchmarking {
         let validation = measurement.validate_targets();
 
         // Verify all targets are met
-        assert!(validation.all_ok, "Combined optimizations do not meet all targets");
+        assert!(
+            validation.all_ok,
+            "Combined optimizations do not meet all targets"
+        );
         assert!(validation.startup_ok, "Startup target not met");
         assert!(validation.io_ok, "I/O target not met");
         assert!(validation.config_ok, "Config target not met");
@@ -181,11 +164,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_report_generation() {
         // Establish baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -219,11 +199,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_measurement_accuracy() {
         // Create multiple measurements with same baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement1 = PerformanceMeasurement::new(baseline.clone());
         let mut measurement2 = PerformanceMeasurement::new(baseline);
@@ -252,11 +229,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_zero_baseline() {
         // Create baseline with zero values
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(0),
-            0,
-            Duration::from_millis(0),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(0), 0, Duration::from_millis(0));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -279,11 +253,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_no_improvement() {
         // Create baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -309,11 +280,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_regression() {
         // Create baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 
@@ -339,11 +307,8 @@ mod performance_benchmarking {
     #[test]
     fn benchmark_partial_improvement() {
         // Create baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         let mut measurement = PerformanceMeasurement::new(baseline);
 

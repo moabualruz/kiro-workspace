@@ -193,13 +193,13 @@ impl BulkLearningCoordinator {
 
                         result.total_patterns += 1;
                     }
-                }
+                },
                 Err(e) => {
                     result.projects_skipped.push(project.name.clone());
                     result
                         .errors
                         .push(format!("Failed to analyze project {}: {}", project.name, e));
-                }
+                },
             }
         }
 

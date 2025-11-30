@@ -3,9 +3,9 @@
 //! Extracts project information from Cargo.toml and source code for README generation.
 //! Implements Requirements F27-1.1, F27-1.2, F27-1.3
 
-use crate::documentation::{CodeExample, ReadmeInfo, Result, DocumentationError};
-use std::path::Path;
+use crate::documentation::{CodeExample, DocumentationError, ReadmeInfo, Result};
 use std::fs;
+use std::path::Path;
 use toml::Table;
 
 /// Extracts README metadata from source code
@@ -28,18 +28,17 @@ impl ReadmeMetadataExtractor {
     /// Tuple of (project_name, description)
     fn extract_from_cargo_toml(&self, source_dir: &Path) -> Result<(String, String)> {
         let cargo_path = source_dir.join("Cargo.toml");
-        
+
         if !cargo_path.exists() {
             return Err(DocumentationError::ExtractionError(
                 "Cargo.toml not found".to_string(),
             ));
         }
 
-        let content = fs::read_to_string(&cargo_path)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(&cargo_path).map_err(DocumentationError::IoError)?;
 
-        let table: Table = toml::from_str(&content)
-            .map_err(|e| DocumentationError::ParseError(e.to_string()))?;
+        let table: Table =
+            toml::from_str(&content).map_err(|e| DocumentationError::ParseError(e.to_string()))?;
 
         let package = table
             .get("package")
@@ -76,7 +75,7 @@ impl ReadmeMetadataExtractor {
     /// Vector of feature descriptions
     fn extract_features(&self, source_dir: &Path) -> Result<Vec<String>> {
         let lib_path = source_dir.join("lib.rs");
-        
+
         if !lib_path.exists() {
             return Ok(vec![
                 "Automated code generation".to_string(),
@@ -85,25 +84,15 @@ impl ReadmeMetadataExtractor {
             ]);
         }
 
-        let content = fs::read_to_string(&lib_path)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(&lib_path).map_err(DocumentationError::IoError)?;
 
         // Extract doc comments that describe features
-        let mut features = Vec::new();
-        let lines: Vec<&str> = content.lines().collect();
-        
-        for i in 0..lines.len() {
-            let line = lines[i];
-            if line.trim().starts_with("//!") {
-                let feature = line
-                    .trim_start_matches("//!")
-                    .trim()
-                    .to_string();
-                if !feature.is_empty() && !feature.starts_with("This module") {
-                    features.push(feature);
-                }
-            }
-        }
+        let mut features: Vec<String> = content
+            .lines()
+            .filter(|line| line.trim().starts_with("//!"))
+            .map(|line| line.trim_start_matches("//!").trim().to_string())
+            .filter(|feature| !feature.is_empty() && !feature.starts_with("This module"))
+            .collect();
 
         // If no features found, provide defaults
         if features.is_empty() {
@@ -151,7 +140,8 @@ let config = DocumentationConfig::new(
     "My project description".to_string(),
     "./docs".into(),
 );
-"#.to_string(),
+"#
+                .to_string(),
                 "rust".to_string(),
             ),
             CodeExample::new(
@@ -159,7 +149,8 @@ let config = DocumentationConfig::new(
                 r#"let generator = MyDocumentationGenerator::new();
 let report = generator.generate(config)?;
 println!("Generated {} files", report.generated_files.len());
-"#.to_string(),
+"#
+                .to_string(),
                 "rust".to_string(),
             ),
             CodeExample::new(
@@ -167,7 +158,8 @@ println!("Generated {} files", report.generated_files.len());
                 r#"let metadata = generator.extract_metadata("./src")?;
 println!("Found {} CLI commands", metadata.cli_commands.len());
 println!("Found {} API items", metadata.api_items.len());
-"#.to_string(),
+"#
+                .to_string(),
                 "rust".to_string(),
             ),
         ];
@@ -228,7 +220,9 @@ mod tests {
     #[test]
     fn test_code_examples_extraction() {
         let extractor = ReadmeMetadataExtractor::new();
-        let examples = extractor.extract_code_examples(std::path::Path::new("./src")).expect("Failed to extract examples");
+        let examples = extractor
+            .extract_code_examples(std::path::Path::new("./src"))
+            .expect("Failed to extract examples");
         assert_eq!(examples.len(), 3);
         assert_eq!(examples[0].title, "Basic Usage");
         assert_eq!(examples[1].title, "Generate Documentation");
@@ -239,7 +233,9 @@ mod tests {
     #[test]
     fn test_features_extraction_defaults() {
         let extractor = ReadmeMetadataExtractor::new();
-        let features = extractor.extract_features(std::path::Path::new("./nonexistent")).expect("Failed to extract features");
+        let features = extractor
+            .extract_features(std::path::Path::new("./nonexistent"))
+            .expect("Failed to extract features");
         assert_eq!(features.len(), 3);
         assert!(features[0].contains("Automated"));
     }

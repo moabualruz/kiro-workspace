@@ -132,7 +132,7 @@ impl CodeGenerationIntegration {
                 } else {
                     Err(LearningError::pattern_extraction_failed(e.to_string()))
                 }
-            }
+            },
         }
     }
 
@@ -175,14 +175,14 @@ impl CodeGenerationIntegration {
             {
                 Ok(patterns) => {
                     total_patterns += patterns.len();
-                }
+                },
                 Err(e) => {
                     if !self.config.enable_error_recovery {
                         return Err(LearningError::pattern_extraction_failed(e.to_string()));
                     }
                     // Log error but continue with next batch
                     eprintln!("Batch pattern extraction failed (continuing): {}", e);
-                }
+                },
             }
         }
 

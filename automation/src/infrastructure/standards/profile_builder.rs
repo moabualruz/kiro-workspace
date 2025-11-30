@@ -19,19 +19,19 @@ impl std::fmt::Display for ProfileBuilderError {
         match self {
             ProfileBuilderError::InvalidTechnologyStack(msg) => {
                 write!(f, "Invalid technology stack: {}", msg)
-            }
+            },
             ProfileBuilderError::DuplicateStandard(id) => {
                 write!(f, "Standard '{}' already added to profile", id)
-            }
+            },
             ProfileBuilderError::EmptyProfile => {
                 write!(f, "Profile must contain at least one standard")
-            }
+            },
             ProfileBuilderError::InvalidSeverityOverride(msg) => {
                 write!(f, "Invalid severity override: {}", msg)
-            }
+            },
             ProfileBuilderError::StandardNotFound(id) => {
                 write!(f, "Standard '{}' not found", id)
-            }
+            },
         }
     }
 }

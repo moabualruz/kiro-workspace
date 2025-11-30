@@ -18,14 +18,14 @@ impl APIExtractor {
             match api_style.as_str() {
                 "rest" => {
                     Self::extract_rest_apis(codebase_path, analysis)?;
-                }
+                },
                 "graphql" => {
                     Self::extract_graphql_apis(codebase_path, analysis)?;
-                }
+                },
                 "grpc" => {
                     Self::extract_grpc_apis(codebase_path, analysis)?;
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

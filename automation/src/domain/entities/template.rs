@@ -174,17 +174,17 @@ mod tests {
         ) {
             // Create template using borrowed references for validation
             let result = Template::new(id.clone(), project_id.clone(), name.clone());
-            
+
             // Verify that the template was created successfully
             prop_assert!(result.is_ok(), "Template creation should succeed with valid inputs");
-            
+
             let template = result.unwrap();
-            
+
             // Verify that the template maintains its invariants
             prop_assert_eq!(template.id(), id.as_str());
             prop_assert_eq!(template.project_id(), project_id.as_str());
             prop_assert_eq!(template.name(), name.as_str());
-            
+
             // Verify that validation passes
             prop_assert!(template.validate().is_ok(), "Template should pass validation");
         }
@@ -200,11 +200,11 @@ mod tests {
             // Empty ID should be rejected
             let result = Template::new(String::new(), project_id.clone(), name.clone());
             prop_assert!(result.is_err(), "Empty ID should be rejected");
-            
+
             // Empty project ID should be rejected
             let result = Template::new("tmpl-1".to_string(), String::new(), name.clone());
             prop_assert!(result.is_err(), "Empty project ID should be rejected");
-            
+
             // Empty name should be rejected
             let result = Template::new("tmpl-1".to_string(), project_id, String::new());
             prop_assert!(result.is_err(), "Empty name should be rejected");
@@ -244,24 +244,24 @@ mod tests {
             // Create template with all fields
             let mut template = Template::new(id.clone(), project_id.clone(), name.clone())
                 .expect("Template creation should succeed");
-            
+
             // Set description
             if !description.is_empty() {
                 template.set_description(Some(description.clone()))
                     .expect("Setting description should succeed");
             }
-            
+
             // Set content
             if !content.is_empty() {
                 template.set_content(Some(content.clone()))
                     .expect("Setting content should succeed");
             }
-            
+
             // Verify all fields are accessible and have correct values
             prop_assert_eq!(template.id(), id.as_str(), "ID field should be accessible");
             prop_assert_eq!(template.project_id(), project_id.as_str(), "Project ID field should be accessible");
             prop_assert_eq!(template.name(), name.as_str(), "Name field should be accessible");
-            
+
             // Verify description field
             if !description.is_empty() {
                 prop_assert_eq!(
@@ -276,7 +276,7 @@ mod tests {
                     "Description should be None when not set"
                 );
             }
-            
+
             // Verify content field
             if !content.is_empty() {
                 prop_assert_eq!(
@@ -291,7 +291,7 @@ mod tests {
                     "Content should be None when not set"
                 );
             }
-            
+
             // Verify timestamps are accessible
             let created_at = template.created_at();
             let updated_at = template.updated_at();
@@ -335,22 +335,14 @@ mod tests {
 
     #[test]
     fn test_template_creation_empty_name() {
-        let result = Template::new(
-            "tmpl-1".to_string(),
-            "proj-1".to_string(),
-            String::new(),
-        );
+        let result = Template::new("tmpl-1".to_string(), "proj-1".to_string(), String::new());
         assert!(result.is_err());
     }
 
     #[test]
     fn test_template_creation_name_too_long() {
         let long_name = "a".repeat(256);
-        let result = Template::new(
-            "tmpl-1".to_string(),
-            "proj-1".to_string(),
-            long_name,
-        );
+        let result = Template::new("tmpl-1".to_string(), "proj-1".to_string(), long_name);
         assert!(result.is_err());
     }
 }

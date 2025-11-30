@@ -3,11 +3,13 @@
 //! This module provides utilities for establishing baseline metrics and measuring
 //! optimized performance for startup time, I/O operations, and configuration parsing.
 
+use crate::infrastructure::profiling::{
+    ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics,
+};
+use serde::{Deserialize, Serialize};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
-use serde::{Deserialize, Serialize};
-use crate::infrastructure::profiling::{PerformanceMetrics, OperationMetric, IOStats, ConfigMetrics};
 
 /// Baseline metrics for performance comparison
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -24,11 +26,7 @@ pub struct BaselineMetrics {
 
 impl BaselineMetrics {
     /// Creates new baseline metrics
-    pub fn new(
-        startup_time: Duration,
-        io_system_calls: u64,
-        config_parse_time: Duration,
-    ) -> Self {
+    pub fn new(startup_time: Duration, io_system_calls: u64, config_parse_time: Duration) -> Self {
         Self {
             startup_time,
             io_system_calls,
@@ -311,11 +309,8 @@ mod tests {
 
     #[test]
     fn test_baseline_metrics_creation() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
 
         assert_eq!(baseline.startup_time, Duration::from_millis(100));
         assert_eq!(baseline.io_system_calls, 1000);
@@ -324,11 +319,8 @@ mod tests {
 
     #[test]
     fn test_performance_measurement_creation() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
         let measurement = PerformanceMeasurement::new(baseline);
 
         assert_eq!(measurement.optimized_startup, Duration::ZERO);
@@ -337,11 +329,8 @@ mod tests {
 
     #[test]
     fn test_performance_measurement_setters() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
         let mut measurement = PerformanceMeasurement::new(baseline);
 
         measurement.set_optimized_startup(Duration::from_millis(80));
@@ -351,17 +340,17 @@ mod tests {
 
         assert_eq!(measurement.optimized_startup, Duration::from_millis(80));
         assert_eq!(measurement.optimized_io_calls, 700);
-        assert_eq!(measurement.optimized_config_parse, Duration::from_millis(37));
+        assert_eq!(
+            measurement.optimized_config_parse,
+            Duration::from_millis(37)
+        );
         assert_eq!(measurement.cache_hit_rate, 0.8);
     }
 
     #[test]
     fn test_validation_summary_all_targets_met() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         let mut measurement = PerformanceMeasurement::new(baseline);
 
         // Set optimized values that meet all targets
@@ -380,11 +369,8 @@ mod tests {
 
     #[test]
     fn test_validation_summary_partial_targets() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         let mut measurement = PerformanceMeasurement::new(baseline);
 
         // Set optimized values that only partially meet targets
@@ -402,11 +388,8 @@ mod tests {
 
     #[test]
     fn test_performance_report_generation() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         let mut measurement = PerformanceMeasurement::new(baseline);
 
         measurement.set_optimized_startup(Duration::from_millis(80));
@@ -426,11 +409,8 @@ mod tests {
 
     #[test]
     fn test_performance_report_formatting() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         let mut measurement = PerformanceMeasurement::new(baseline);
 
         measurement.set_optimized_startup(Duration::from_millis(80));
@@ -450,11 +430,8 @@ mod tests {
 
     #[test]
     fn test_cache_hit_rate_clamping() {
-        let baseline = BaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(50),
-        );
+        let baseline =
+            BaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(50));
         let mut measurement = PerformanceMeasurement::new(baseline);
 
         measurement.set_cache_hit_rate(1.5); // Should be clamped to 1.0

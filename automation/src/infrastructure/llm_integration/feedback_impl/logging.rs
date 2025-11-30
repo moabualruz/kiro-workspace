@@ -31,7 +31,7 @@ impl LogProgressFeedback {
                 let secs = duration.as_secs();
                 let millis = duration.subsec_millis();
                 format!("{}.{:03}", secs, millis)
-            }
+            },
             Err(_) => "unknown".to_string(),
         }
     }

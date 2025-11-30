@@ -62,10 +62,10 @@ impl CompletionCommandHandler {
                 match shell {
                     Shell::Zsh | Shell::Fish => {
                         println!("{}\t{}", completion, description);
-                    }
+                    },
                     Shell::Bash => {
                         println!("{}", completion);
-                    }
+                    },
                 }
             } else {
                 println!("{}", completion);

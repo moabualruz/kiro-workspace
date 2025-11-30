@@ -262,7 +262,7 @@ impl ComplianceValidator {
                 ComplianceSeverity::High => high += 1,
                 ComplianceSeverity::Medium => medium += 1,
                 ComplianceSeverity::Low => low += 1,
-                ComplianceSeverity::Info => {}
+                ComplianceSeverity::Info => {},
             }
         }
 
@@ -303,14 +303,14 @@ impl ComplianceValidator {
                 } else {
                     false
                 }
-            }
+            },
             ScopeType::SpecificEntities(entities) => {
                 if let Some(ref entity) = context.entity {
                     entities.contains(entity)
                 } else {
                     false
                 }
-            }
+            },
         }
     }
 

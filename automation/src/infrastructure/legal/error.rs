@@ -1,5 +1,5 @@
-use thiserror::Error;
 use std::path::PathBuf;
+use thiserror::Error;
 
 /// Errors that can occur during legal compliance checks
 #[derive(Error, Debug)]

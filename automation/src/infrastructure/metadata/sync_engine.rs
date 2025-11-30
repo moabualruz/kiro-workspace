@@ -88,7 +88,7 @@ impl MetadataSyncEngine {
                 audit_trail.record(entry)?;
 
                 return Ok(());
-            }
+            },
         };
         drop(store);
 

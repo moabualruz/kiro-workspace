@@ -1,10 +1,10 @@
+use crate::infrastructure::security::{InputSanitizer, SanitizationContext, ValidationRules};
 /// Command Parser Module
 ///
 /// Provides declarative command parsing using Clap framework.
 /// Implements Requirement 44 (Developer Prompt Format Standard) and
 /// Requirement 64 (CLI Command Specification).
-use clap::{Parser, Subcommand, builder::TypedValueParser};
-use crate::infrastructure::security::{InputSanitizer, ValidationRules, SanitizationContext};
+use clap::{builder::TypedValueParser, Parser, Subcommand};
 use regex::Regex;
 
 /// Validator for project names (alphanumeric, hyphens, underscores)
@@ -17,8 +17,9 @@ fn validate_project_name(s: &str) -> Result<String, String> {
         allowed_characters: None,
         context: SanitizationContext::Filesystem,
     };
-    
-    sanitizer.validate_string(s, &rules)
+
+    sanitizer
+        .validate_string(s, &rules)
         .map_err(|e| format!("Invalid project name: {}", e))
 }
 
@@ -28,21 +29,21 @@ fn validate_file_path(s: &str) -> Result<String, String> {
     if s.contains("..") || s.contains("~") {
         return Err("File path contains traversal sequences".to_string());
     }
-    
+
     // Check for absolute paths (should be relative)
     if s.starts_with('/') || (cfg!(windows) && s.contains(':')) {
         return Err("File path must be relative, not absolute".to_string());
     }
-    
+
     // Validate length
     if s.is_empty() {
         return Err("File path cannot be empty".to_string());
     }
-    
+
     if s.len() > 4096 {
         return Err("File path is too long (max 4096 characters)".to_string());
     }
-    
+
     Ok(s.to_string())
 }
 
@@ -52,23 +53,23 @@ fn validate_filter_pattern(s: &str) -> Result<String, String> {
     if s.is_empty() {
         return Err("Filter pattern cannot be empty".to_string());
     }
-    
+
     if s.len() > 1024 {
         return Err("Filter pattern is too long (max 1024 characters)".to_string());
     }
-    
+
     // Try to compile as regex to ensure it's valid
     if let Err(e) = Regex::new(s) {
         return Err(format!("Invalid regex pattern: {}", e));
     }
-    
+
     Ok(s.to_string())
 }
 
 /// Validator for architecture arguments (microservices, monolith, serverless)
 fn validate_architecture(s: &str) -> Result<String, String> {
     let allowed_architectures = ["microservices", "monolith", "serverless"];
-    
+
     if allowed_architectures.contains(&s.to_lowercase().as_str()) {
         Ok(s.to_string())
     } else {
@@ -82,8 +83,17 @@ fn validate_architecture(s: &str) -> Result<String, String> {
 
 /// Validator for technology stack arguments (rust, typescript, python, go, java, kotlin, php, dart)
 fn validate_technology(s: &str) -> Result<String, String> {
-    let allowed_technologies = ["rust", "typescript", "python", "go", "java", "kotlin", "php", "dart"];
-    
+    let allowed_technologies = [
+        "rust",
+        "typescript",
+        "python",
+        "go",
+        "java",
+        "kotlin",
+        "php",
+        "dart",
+    ];
+
     if allowed_technologies.contains(&s.to_lowercase().as_str()) {
         Ok(s.to_string())
     } else {
@@ -98,7 +108,7 @@ fn validate_technology(s: &str) -> Result<String, String> {
 /// Validator for workspace type arguments (personal, commercial, open-source)
 fn validate_workspace_type(s: &str) -> Result<String, String> {
     let allowed_types = ["personal", "commercial", "open-source"];
-    
+
     if allowed_types.contains(&s.to_lowercase().as_str()) {
         Ok(s.to_string())
     } else {
@@ -203,6 +213,26 @@ pub enum Commands {
     /// Compliance reporting commands
     #[command(subcommand)]
     Compliance(crate::cli::compliance_commands::ComplianceCommands),
+
+    /// Legal compliance verification commands (M9 Release)
+    #[command(subcommand)]
+    ComplianceM9(ComplianceM9Commands),
+
+    /// Documentation generation commands (M9 Release)
+    #[command(subcommand)]
+    DocumentationM9(DocumentationM9Commands),
+
+    /// Website generation commands (M9 Release)
+    #[command(subcommand)]
+    WebsiteM9(WebsiteM9Commands),
+
+    /// Release preparation commands (M9 Release)
+    #[command(subcommand)]
+    ReleaseM9(ReleaseM9Commands),
+
+    /// M9 Release orchestration commands (M9 Release)
+    #[command(subcommand)]
+    M9Release(M9ReleaseCommands),
 
     /// Standards management commands
     #[command(subcommand)]
@@ -698,6 +728,105 @@ impl Default for CliParser {
     fn default() -> Self {
         Self::new()
     }
+}
+
+/// Legal compliance verification subcommands (M9 Release)
+#[derive(Subcommand, Debug)]
+pub enum ComplianceM9Commands {
+    /// Verify legal compliance for a project
+    Verify {
+        /// Project root directory
+        #[arg(short, long, value_parser = validate_file_path)]
+        project: Option<String>,
+
+        /// License type (MIT, Apache-2.0, GPL-3.0, etc.)
+        #[arg(short, long, default_value = "MIT")]
+        license: String,
+    },
+}
+
+/// Documentation generation subcommands (M9 Release)
+#[derive(Subcommand, Debug)]
+pub enum DocumentationM9Commands {
+    /// Generate public documentation for a project
+    Generate {
+        /// Project root directory
+        #[arg(short, long, value_parser = validate_file_path)]
+        project: Option<String>,
+
+        /// Project name
+        #[arg(short, long)]
+        name: Option<String>,
+
+        /// Project version
+        #[arg(short, long)]
+        version: Option<String>,
+
+        /// Project description
+        #[arg(short, long)]
+        description: Option<String>,
+
+        /// License type (MIT, Apache-2.0, GPL-3.0, etc.)
+        #[arg(short, long)]
+        license: Option<String>,
+
+        /// Repository URL
+        #[arg(short, long)]
+        repository: Option<String>,
+
+        /// Documentation URL
+        #[arg(short, long)]
+        docs_url: Option<String>,
+
+        /// Copyright holder
+        #[arg(short, long)]
+        copyright: Option<String>,
+
+        /// Copyright year
+        #[arg(short, long)]
+        year: Option<u32>,
+    },
+}
+
+/// Website generation subcommands (M9 Release)
+#[derive(Subcommand, Debug)]
+pub enum WebsiteM9Commands {
+    /// Generate a project website
+    Generate {
+        /// Project root directory
+        #[arg(short, long, value_parser = validate_file_path)]
+        project: Option<String>,
+
+        /// Output directory for website
+        #[arg(short, long, value_parser = validate_file_path)]
+        output: Option<String>,
+    },
+}
+
+/// Release preparation subcommands (M9 Release)
+#[derive(Subcommand, Debug)]
+pub enum ReleaseM9Commands {
+    /// Prepare a release with all artifacts
+    Prepare {
+        /// Project root directory
+        #[arg(short, long, value_parser = validate_file_path)]
+        project: Option<String>,
+
+        /// Target version for release
+        #[arg(short, long)]
+        version: Option<String>,
+    },
+}
+
+/// M9 Release orchestration subcommands (M9 Release)
+#[derive(Subcommand, Debug)]
+pub enum M9ReleaseCommands {
+    /// Execute the complete M9 release orchestration pipeline
+    Execute {
+        /// Project root directory
+        #[arg(short, long, value_parser = validate_file_path)]
+        project: Option<String>,
+    },
 }
 
 /// Enterprise boilerplate subcommands

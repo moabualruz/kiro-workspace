@@ -37,7 +37,7 @@ impl CliReferenceRenderer {
         for cmd in commands {
             categories
                 .entry(cmd.category.clone())
-                .or_insert_with(Vec::new)
+                .or_default()
                 .push(cmd);
         }
 
@@ -75,7 +75,7 @@ impl CliReferenceRenderer {
                             content.push_str(&format!("  - Default: `{}`\n", default));
                         }
                     }
-                    content.push_str("\n");
+                    content.push('\n');
                 }
 
                 // Examples
@@ -118,16 +118,16 @@ mod tests {
             "build".to_string(),
         );
         cmd.purpose = "Compile the project in release mode".to_string();
-        cmd.options = vec![
-            CommandOption::new(
-                "verbose".to_string(),
-                "-v, --verbose".to_string(),
-                "Enable verbose output".to_string(),
-            ),
-        ];
-        cmd.examples = vec![
-            CodeExample::new("Build".to_string(), "wst build".to_string(), "bash".to_string()),
-        ];
+        cmd.options = vec![CommandOption::new(
+            "verbose".to_string(),
+            "-v, --verbose".to_string(),
+            "Enable verbose output".to_string(),
+        )];
+        cmd.examples = vec![CodeExample::new(
+            "Build".to_string(),
+            "wst build".to_string(),
+            "bash".to_string(),
+        )];
 
         let config = DocumentationConfig::new(
             "test".to_string(),
@@ -137,7 +137,7 @@ mod tests {
         );
 
         let content = renderer.render(&[cmd], &config).expect("Failed to render");
-        
+
         assert!(content.contains("# CLI Reference"));
         assert!(content.contains("### `build`"));
         assert!(content.contains("Build the project"));

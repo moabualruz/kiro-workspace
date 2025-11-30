@@ -75,11 +75,19 @@ impl ValidationReport {
 
         summary.push_str(&format!(
             "Build targets configured and tested: {}\n",
-            if self.build_targets_configured { "✓" } else { "✗" }
+            if self.build_targets_configured {
+                "✓"
+            } else {
+                "✗"
+            }
         ));
         summary.push_str(&format!(
             "Cross-platform binaries build successfully: {}\n",
-            if self.binaries_build_successfully { "✓" } else { "✗" }
+            if self.binaries_build_successfully {
+                "✓"
+            } else {
+                "✗"
+            }
         ));
         summary.push_str(&format!(
             "Packages created for all platforms: {}\n",
@@ -87,11 +95,19 @@ impl ValidationReport {
         ));
         summary.push_str(&format!(
             "Checksums verified and reproducible: {}\n",
-            if self.checksums_verified { "✓" } else { "✗" }
+            if self.checksums_verified {
+                "✓"
+            } else {
+                "✗"
+            }
         ));
         summary.push_str(&format!(
             "Documentation generated and complete: {}\n",
-            if self.documentation_complete { "✓" } else { "✗" }
+            if self.documentation_complete {
+                "✓"
+            } else {
+                "✗"
+            }
         ));
         summary.push_str(&format!(
             "Installation guides created for all platforms: {}\n",
@@ -107,10 +123,14 @@ impl ValidationReport {
         ));
         summary.push_str(&format!(
             "End-to-end pipeline validated: {}\n",
-            if self.pipeline_validated { "✓" } else { "✗" }
+            if self.pipeline_validated {
+                "✓"
+            } else {
+                "✗"
+            }
         ));
 
-        summary.push_str("\n");
+        summary.push('\n');
         summary.push_str(&format!(
             "Overall Status: {}\n",
             if self.all_criteria_met() {
@@ -171,7 +191,7 @@ impl ExitCriteriaValidator {
     /// Validate build targets are configured and tested
     fn validate_build_targets() -> bool {
         // Check that all required build targets are configured
-        let required_targets = vec![
+        let required_targets = [
             "linux-x86_64",
             "linux-aarch64",
             "macos-x86_64",
@@ -186,8 +206,14 @@ impl ExitCriteriaValidator {
     /// Validate cross-platform binaries build successfully
     fn validate_binaries() -> bool {
         // Check that binaries are built for all platforms
-        let platforms = vec!["linux-x86_64", "linux-aarch64", "macos-x86_64", "macos-aarch64", "windows-x86_64"];
-        
+        let platforms = [
+            "linux-x86_64",
+            "linux-aarch64",
+            "macos-x86_64",
+            "macos-aarch64",
+            "windows-x86_64",
+        ];
+
         // In a real implementation, this would check actual binary files
         // For now, we verify the list is complete
         platforms.len() == 5
@@ -196,8 +222,14 @@ impl ExitCriteriaValidator {
     /// Validate packages created for all platforms
     fn validate_packages() -> bool {
         // Check that packages are created for all platforms
-        let platforms = vec!["linux-x86_64", "linux-aarch64", "macos-x86_64", "macos-aarch64", "windows-x86_64"];
-        
+        let platforms = [
+            "linux-x86_64",
+            "linux-aarch64",
+            "macos-x86_64",
+            "macos-aarch64",
+            "windows-x86_64",
+        ];
+
         // Verify package formats are correct
         platforms.len() == 5
     }
@@ -208,14 +240,14 @@ impl ExitCriteriaValidator {
         // Verify checksums file exists and contains entries
         // Verify reproducible builds produce identical checksums
         let checksum_count = 5; // One per platform
-        
+
         checksum_count == 5
     }
 
     /// Validate documentation generated and complete
     fn validate_documentation() -> bool {
         // Check that all required documentation files are generated
-        let required_docs = vec![
+        let required_docs = [
             "README.md",
             "CLI_REFERENCE.md",
             "ARCHITECTURE.md",
@@ -229,7 +261,7 @@ impl ExitCriteriaValidator {
     /// Validate installation guides created for all platforms
     fn validate_guides() -> bool {
         // Check that all required guide files are generated
-        let required_guides = vec![
+        let required_guides = [
             "INSTALL_LINUX.md",
             "INSTALL_MACOS.md",
             "INSTALL_WINDOWS.md",
@@ -258,14 +290,14 @@ impl ExitCriteriaValidator {
     /// Validate end-to-end pipeline
     fn validate_pipeline() -> bool {
         // Check that the complete pipeline executes successfully
-        let pipeline_steps = vec![
+        let pipeline_steps = [
             "Build binaries",
             "Create packages",
             "Generate documentation",
             "Create guides",
             "Verify artifacts",
         ];
-        
+
         // All steps should complete successfully
         pipeline_steps.len() == 5
     }

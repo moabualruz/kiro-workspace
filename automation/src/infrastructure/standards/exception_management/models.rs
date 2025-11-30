@@ -24,14 +24,14 @@ impl ExceptionScope {
                 } else {
                     Ok(())
                 }
-            }
+            },
             ExceptionScope::Project(project) => {
                 if project.is_empty() {
                     Err("Project ID cannot be empty".to_string())
                 } else {
                     Ok(())
                 }
-            }
+            },
             ExceptionScope::Workspace => Ok(()),
         }
     }
@@ -43,7 +43,7 @@ impl ExceptionScope {
             ExceptionScope::Project(project_id) => {
                 // Check if the file path contains the project ID
                 file_path.contains(project_id)
-            }
+            },
             ExceptionScope::Workspace => true,
         }
     }
@@ -79,7 +79,7 @@ impl ExceptionDuration {
                 } else {
                     Ok(())
                 }
-            }
+            },
         }
     }
 
@@ -98,7 +98,7 @@ impl fmt::Display for ExceptionDuration {
             ExceptionDuration::Permanent => write!(f, "Permanent"),
             ExceptionDuration::TimeLimited { expires_at } => {
                 write!(f, "TimeLimited(expires: {})", expires_at)
-            }
+            },
         }
     }
 }
@@ -124,7 +124,7 @@ impl fmt::Display for RequestStatus {
             RequestStatus::Rejected(reason) => write!(f, "Rejected({})", reason),
             RequestStatus::ModificationRequested(feedback) => {
                 write!(f, "ModificationRequested({})", feedback)
-            }
+            },
         }
     }
 }

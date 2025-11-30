@@ -39,17 +39,17 @@ impl std::fmt::Display for ComplianceCoordinationError {
         match self {
             ComplianceCoordinationError::ReportGenerationError(msg) => {
                 write!(f, "Report generation error: {}", msg)
-            }
+            },
             ComplianceCoordinationError::TrendAnalysisError(msg) => {
                 write!(f, "Trend analysis error: {}", msg)
-            }
+            },
             ComplianceCoordinationError::ProjectRankingError(msg) => {
                 write!(f, "Project ranking error: {}", msg)
-            }
+            },
             ComplianceCoordinationError::ExportError(msg) => write!(f, "Export error: {}", msg),
             ComplianceCoordinationError::AuditLoggingError(msg) => {
                 write!(f, "Audit logging error: {}", msg)
-            }
+            },
             ComplianceCoordinationError::StorageError(msg) => write!(f, "Storage error: {}", msg),
             ComplianceCoordinationError::InvalidState(msg) => write!(f, "Invalid state: {}", msg),
             ComplianceCoordinationError::Internal(msg) => write!(f, "Internal error: {}", msg),

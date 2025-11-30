@@ -81,7 +81,14 @@ fn prop_formatting_consistent_across_platforms() {
 fn prop_linting_consistent_across_platforms() {
     // This test verifies that linting is consistent
     let output = Command::new("cargo")
-        .args(&["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
+        .args(&[
+            "clippy",
+            "--all-targets",
+            "--all-features",
+            "--",
+            "-D",
+            "warnings",
+        ])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo clippy");

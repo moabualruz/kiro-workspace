@@ -147,7 +147,7 @@ impl FeatureReservation {
             ReservationType::Exclusive => self.reserved_by == developer,
             ReservationType::Shared => {
                 self.reserved_by == developer || self.collaborators.contains(&developer.to_string())
-            }
+            },
             ReservationType::Optimistic => true,
         }
     }

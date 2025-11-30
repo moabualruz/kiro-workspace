@@ -551,15 +551,15 @@ impl UnifiedAuditLogger for InMemoryUnifiedAuditLogger {
                 None => min_date = Some(event.timestamp),
                 Some(current_min) if event.timestamp < current_min => {
                     min_date = Some(event.timestamp)
-                }
-                _ => {}
+                },
+                _ => {},
             }
             match max_date {
                 None => max_date = Some(event.timestamp),
                 Some(current_max) if event.timestamp > current_max => {
                     max_date = Some(event.timestamp)
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

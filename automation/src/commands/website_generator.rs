@@ -3,10 +3,10 @@
 //! Provides CLI command for generating static project websites.
 //! Implements Requirements F31-1, F31-2, F31-3, F31-4
 
+use crate::website_generator::{DefaultWebsiteGenerator, WebsiteGenerator};
 use anyhow::{Context, Result};
 use clap::Parser;
 use std::path::PathBuf;
-use crate::website_generator::{DefaultWebsiteGenerator, WebsiteGenerator};
 
 /// Website generation command
 #[derive(Parser, Debug)]
@@ -28,7 +28,10 @@ impl WebsiteGeneratorCommand {
     /// Execute the website generator command
     pub fn execute(&self) -> Result<()> {
         if self.verbose {
-            println!("Generating website for project at: {}", self.project_root.display());
+            println!(
+                "Generating website for project at: {}",
+                self.project_root.display()
+            );
             println!("Output directory: {}", self.output_dir.display());
         }
 
@@ -42,8 +45,14 @@ impl WebsiteGeneratorCommand {
             println!("Website generated successfully!");
             println!("Generated files:");
             println!("  - {}/index.md (Overview)", self.output_dir.display());
-            println!("  - {}/guides/installation.md (Installation Guide)", self.output_dir.display());
-            println!("  - {}/api/cli-reference.md (CLI Reference)", self.output_dir.display());
+            println!(
+                "  - {}/guides/installation.md (Installation Guide)",
+                self.output_dir.display()
+            );
+            println!(
+                "  - {}/api/cli-reference.md (CLI Reference)",
+                self.output_dir.display()
+            );
         } else {
             println!("Website generated successfully!");
         }

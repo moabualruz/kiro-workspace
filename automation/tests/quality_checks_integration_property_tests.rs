@@ -4,12 +4,12 @@
 //! **Feature: f22-quality-checks, Property 3: Build Succeeds Only When All Checks Pass**
 //! **Validates: Requirements F22-1.3, F22-2.3, F22-3.3, F22-4.3, F22-1.4, F22-2.4, F22-3.4, F22-4.4**
 
+use std::path::PathBuf;
+use std::time::Duration;
 use workspace_tools::infrastructure::quality_checks::{
     CheckResult, CheckType, DefaultQualityCheckOrchestrator, QualityCheckOrchestrator, Severity,
     Violation,
 };
-use std::path::PathBuf;
-use std::time::Duration;
 
 #[tokio::test]
 async fn test_build_fails_on_any_check_failure() {
@@ -25,10 +25,7 @@ async fn test_build_fails_on_any_check_failure() {
     let quality_result = result.unwrap();
 
     // If any check failed, overall status should be Failed
-    let any_failed = quality_result
-        .all_checks()
-        .iter()
-        .any(|c| !c.is_success());
+    let any_failed = quality_result.all_checks().iter().any(|c| !c.is_success());
 
     if any_failed {
         assert!(
@@ -112,10 +109,8 @@ async fn test_all_violations_aggregated() {
     let compilation_violations = quality_result.compilation.violation_count();
     let security_violations = quality_result.security.violation_count();
 
-    let total_expected = formatting_violations
-        + linting_violations
-        + compilation_violations
-        + security_violations;
+    let total_expected =
+        formatting_violations + linting_violations + compilation_violations + security_violations;
 
     assert_eq!(
         all_violations.len(),

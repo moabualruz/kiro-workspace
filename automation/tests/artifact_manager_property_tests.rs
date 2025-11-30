@@ -4,10 +4,10 @@
 //! **Validates: Requirements F25-3.2**
 
 use proptest::prelude::*;
-use workspace_tools::infrastructure::build::{
-    ArtifactManager, BuildTarget, DefaultArtifactManager, OperatingSystem, Architecture,
-};
 use std::path::Path;
+use workspace_tools::infrastructure::build::{
+    ArtifactManager, BuildTarget, DefaultArtifactManager,
+};
 
 /// Strategy for generating valid base names for binaries
 fn base_name_strategy() -> impl Strategy<Value = String> {
@@ -44,7 +44,7 @@ proptest! {
         let binary_name = manager.get_artifact_path(&target, Path::new("/tmp")).file_name().unwrap().to_string_lossy().to_string();
 
         // Verify format: {base_name}-{platform}-{arch}{suffix}
-        prop_assert!(binary_name.starts_with(&format!("{}-", base_name)), 
+        prop_assert!(binary_name.starts_with(&format!("{}-", base_name)),
             "Binary name should start with base name: {}", binary_name);
 
         // Verify platform is included
@@ -83,8 +83,8 @@ proptest! {
         let path2 = manager.get_artifact_path(&target, output_dir);
         let path3 = manager.get_artifact_path(&target, output_dir);
 
-        prop_assert_eq!(path1, path2, "Binary paths should be identical on repeated calls");
-        prop_assert_eq!(path2, path3, "Binary paths should be identical on repeated calls");
+        prop_assert_eq!(&path1, &path2, "Binary paths should be identical on repeated calls");
+        prop_assert_eq!(&path2, &path3, "Binary paths should be identical on repeated calls");
     }
 
     /// Property: Windows binaries have .exe suffix
@@ -149,7 +149,7 @@ proptest! {
         // Verify all names are unique
         for i in 0..names.len() {
             for j in (i + 1)..names.len() {
-                prop_assert_ne!(names[i], names[j],
+                prop_assert_ne!(&names[i], &names[j],
                     "Different targets should produce different binary names");
             }
         }
@@ -201,8 +201,8 @@ proptest! {
 /// **Validates: Requirements F25-3.4**
 mod binary_existence_tests {
     use super::*;
-    use workspace_tools::infrastructure::build::{BuildResult, BuildStatus};
     use std::path::PathBuf;
+    use workspace_tools::infrastructure::build::BuildResult;
 
     proptest! {
         /// Property 11: Binary Existence After Success
@@ -236,7 +236,7 @@ mod binary_existence_tests {
 
             // The binary should be reported as missing since the output directory doesn't exist
             prop_assert_eq!(missing.len(), 1, "Should report one missing binary");
-            prop_assert_eq!(missing[0], manager.get_artifact_path(&target, output_dir)
+            prop_assert_eq!(&missing[0], &manager.get_artifact_path(&target, output_dir)
                 .file_name().unwrap().to_string_lossy().to_string(),
                 "Missing binary name should match expected name");
         }

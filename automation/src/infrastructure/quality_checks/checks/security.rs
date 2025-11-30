@@ -95,10 +95,7 @@ impl SecurityAudit {
             .and_then(|t| t.as_str())
             .unwrap_or("Vulnerability detected");
 
-        let message = format!(
-            "{} {} ({}): {}",
-            crate_name, version, advisory_id, title
-        );
+        let message = format!("{} {} ({}): {}", crate_name, version, advisory_id, title);
 
         Some(
             Violation::new(PathBuf::from("Cargo.lock"), Severity::Error, message)

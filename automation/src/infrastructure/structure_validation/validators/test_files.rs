@@ -112,10 +112,7 @@ impl super::Validator for TestFileValidator {
             .filter(|e| e.path().is_file())
         {
             let file_path = entry.path();
-            let file_name = file_path
-                .file_name()
-                .and_then(|n| n.to_str())
-                .unwrap_or("");
+            let file_name = file_path.file_name().and_then(|n| n.to_str()).unwrap_or("");
 
             // Check if this is a test file
             if self.matches_test_pattern(file_name) {
@@ -450,7 +447,10 @@ mod tests {
 
         // Should fail validation
         assert!(!result.passed());
-        assert!(result.violations.iter().any(|v| v.violation_type == "misplaced_test_file"));
+        assert!(result
+            .violations
+            .iter()
+            .any(|v| v.violation_type == "misplaced_test_file"));
     }
 
     #[tokio::test]
@@ -521,11 +521,7 @@ mod tests {
 
         // Create many test files
         for i in 1..=50 {
-            std::fs::write(
-                project_root.join(format!("tests/test_module_{}.rs", i)),
-                "",
-            )
-            .unwrap();
+            std::fs::write(project_root.join(format!("tests/test_module_{}.rs", i)), "").unwrap();
         }
 
         let config = StructureValidationConfig::new(Language::Rust);
@@ -583,6 +579,9 @@ mod tests {
         assert!(!result.passed());
 
         // Should report location violation
-        assert!(result.violations.iter().any(|v| v.violation_type == "misplaced_test_file"));
+        assert!(result
+            .violations
+            .iter()
+            .any(|v| v.violation_type == "misplaced_test_file"));
     }
 }

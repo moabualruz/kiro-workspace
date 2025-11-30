@@ -81,7 +81,7 @@ impl ErrorCommandHandler {
             Err(missing) => {
                 self.handle_missing_required(missing, Some(command));
                 false
-            }
+            },
         }
     }
 
@@ -95,7 +95,7 @@ impl ErrorCommandHandler {
             Err(reason) => {
                 self.handle_invalid_option_value(option, value, &reason, Some(command));
                 false
-            }
+            },
         }
     }
 }

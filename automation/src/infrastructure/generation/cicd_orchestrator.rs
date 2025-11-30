@@ -47,7 +47,7 @@ impl CicdOrchestrator {
 
                 let build_workflow = GitHubActionsGenerator::generate_build_workflow(&gh_config)?;
                 Ok(build_workflow.content)
-            }
+            },
             CicdPlatform::GitLabCi => Ok(Self::generate_gitlab_ci(config)?),
             CicdPlatform::Jenkins => Ok(Self::generate_jenkinsfile(config)?),
             CicdPlatform::AzurePipelines => Ok(Self::generate_azure_pipelines(config)?),
@@ -104,7 +104,7 @@ impl CicdOrchestrator {
                 });
 
                 Ok(manifests)
-            }
+            },
             DeploymentTarget::DockerCompose => {
                 let dc_config = DockerComposeConfig {
                     project_name: config.project_name.clone(),
@@ -123,7 +123,7 @@ impl CicdOrchestrator {
                     content: DockerComposeGenerator::generate(&dc_config)?,
                     manifest_type: "DockerCompose".to_string(),
                 }])
-            }
+            },
             DeploymentTarget::Terraform => Ok(vec![DeploymentManifest {
                 filename: "terraform/main.tf".to_string(),
                 content: Self::generate_terraform_config(config)?,

@@ -1,5 +1,5 @@
-use automation::infrastructure::legal::*;
 use std::path::Path;
+use workspace_tools::infrastructure::legal::*;
 
 /// Helper function to get fixture path
 fn fixture_path(name: &str) -> &'static str {
@@ -15,7 +15,7 @@ fn fixture_path(name: &str) -> &'static str {
 
 #[test]
 fn test_license_checker_finds_valid_license() {
-    let checker = LicenseCheckerImpl::new();
+    let checker = LicenseCheckerImpl;
     let result = checker.check_license_file(Path::new(fixture_path("valid_project")));
 
     assert!(result.is_ok());
@@ -27,7 +27,7 @@ fn test_license_checker_finds_valid_license() {
 
 #[test]
 fn test_license_checker_detects_missing_license() {
-    let checker = LicenseCheckerImpl::new();
+    let checker = LicenseCheckerImpl;
     let result = checker.check_license_file(Path::new(fixture_path("missing_license")));
 
     assert!(result.is_ok());
@@ -37,7 +37,7 @@ fn test_license_checker_detects_missing_license() {
 
 #[test]
 fn test_header_validator_scans_headers() {
-    let validator = HeaderValidatorImpl::new();
+    let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
     let result = validator.scan_headers(Path::new(fixture_path("valid_project")));
 
     assert!(result.is_ok());
@@ -48,7 +48,7 @@ fn test_header_validator_scans_headers() {
 
 #[test]
 fn test_header_validator_detects_missing_headers() {
-    let validator = HeaderValidatorImpl::new();
+    let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
     let result = validator.scan_headers(Path::new(fixture_path("missing_headers")));
 
     assert!(result.is_ok());
@@ -59,7 +59,7 @@ fn test_header_validator_detects_missing_headers() {
 
 #[test]
 fn test_private_ref_scanner_detects_private_refs() {
-    let scanner = PrivateRefScannerImpl::new();
+    let scanner = PrivateRefScannerImpl::new().expect("Failed to create scanner");
     let result = scanner.scan_private_refs(Path::new(fixture_path("private_refs")));
 
     assert!(result.is_ok());
@@ -69,7 +69,7 @@ fn test_private_ref_scanner_detects_private_refs() {
 
 #[test]
 fn test_private_ref_scanner_no_refs_in_valid_project() {
-    let scanner = PrivateRefScannerImpl::new();
+    let scanner = PrivateRefScannerImpl::new().expect("Failed to create scanner");
     let result = scanner.scan_private_refs(Path::new(fixture_path("valid_project")));
 
     assert!(result.is_ok());

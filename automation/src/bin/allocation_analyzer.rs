@@ -1,13 +1,12 @@
+use serde::{Deserialize, Serialize};
 /// Allocation Analyzer
-/// 
+///
 /// Scans the Rust codebase to identify memory allocations and categorize them by type and frequency.
 /// Uses the `syn` crate to parse Rust code and identify allocation sites.
 /// Outputs results to JSON format for further analysis.
-
 use std::collections::HashMap;
 use std::fs;
 use std::path::Path;
-use serde::{Deserialize, Serialize};
 use walkdir::WalkDir;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -37,6 +36,7 @@ pub struct AllocationSummary {
     pub other_allocations: usize,
 }
 
+#[derive(Default)]
 pub struct AllocationAnalyzer {
     allocations: Vec<AllocationRecord>,
     allocation_counts: HashMap<String, usize>,
@@ -44,10 +44,7 @@ pub struct AllocationAnalyzer {
 
 impl AllocationAnalyzer {
     pub fn new() -> Self {
-        Self {
-            allocations: Vec::new(),
-            allocation_counts: HashMap::new(),
-        }
+        Self::default()
     }
 
     /// Scan a directory for Rust files and analyze allocations
@@ -55,7 +52,7 @@ impl AllocationAnalyzer {
         for entry in WalkDir::new(path)
             .into_iter()
             .filter_map(|e| e.ok())
-            .filter(|e| e.path().extension().map_or(false, |ext| ext == "rs"))
+            .filter(|e| e.path().extension().is_some_and(|ext| ext == "rs"))
         {
             self.analyze_file(entry.path())?;
         }
@@ -69,7 +66,7 @@ impl AllocationAnalyzer {
 
         for (line_num, line) in content.lines().enumerate() {
             let line_number = line_num + 1;
-            
+
             // Skip comments and empty lines
             let trimmed = line.trim();
             if trimmed.starts_with("//") || trimmed.is_empty() {
@@ -190,7 +187,10 @@ impl AllocationAnalyzer {
             code_snippet,
         });
 
-        *self.allocation_counts.entry(allocation_type.to_string()).or_insert(0) += 1;
+        *self
+            .allocation_counts
+            .entry(allocation_type.to_string())
+            .or_insert(0) += 1;
     }
 
     /// Extract context from a line (function name, etc.)
@@ -210,16 +210,24 @@ impl AllocationAnalyzer {
     /// Generate a report
     pub fn generate_report(&self) -> AllocationAnalysisReport {
         let total_allocations = self.allocations.len();
-        
+
         let summary = AllocationSummary {
             clone_calls: self.allocation_counts.get("clone").copied().unwrap_or(0),
-            string_allocations: self.allocation_counts.get("String::new").copied().unwrap_or(0),
+            string_allocations: self
+                .allocation_counts
+                .get("String::new")
+                .copied()
+                .unwrap_or(0),
             vec_allocations: self.allocation_counts.get("Vec::new").copied().unwrap_or(0)
                 + self.allocation_counts.get("vec!").copied().unwrap_or(0),
             struct_clones: self.allocation_counts.get("clone").copied().unwrap_or(0),
             other_allocations: total_allocations
                 - self.allocation_counts.get("clone").copied().unwrap_or(0)
-                - self.allocation_counts.get("String::new").copied().unwrap_or(0)
+                - self
+                    .allocation_counts
+                    .get("String::new")
+                    .copied()
+                    .unwrap_or(0)
                 - self.allocation_counts.get("Vec::new").copied().unwrap_or(0)
                 - self.allocation_counts.get("vec!").copied().unwrap_or(0),
         };
@@ -235,14 +243,14 @@ impl AllocationAnalyzer {
 
 fn main() -> std::io::Result<()> {
     let mut analyzer = AllocationAnalyzer::new();
-    
+
     // Scan the src directory
     eprintln!("Scanning src for allocation patterns...");
     analyzer.scan_directory(Path::new("src"))?;
 
     // Generate report
     let report = analyzer.generate_report();
-    
+
     // Print summary
     eprintln!("\n=== Allocation Analysis Summary ===");
     eprintln!("Total allocations found: {}", report.total_allocations);
@@ -252,9 +260,8 @@ fn main() -> std::io::Result<()> {
     eprintln!("  Other allocations: {}", report.summary.other_allocations);
 
     // Write JSON report
-    let json_output = serde_json::to_string_pretty(&report)
-        .expect("Failed to serialize report");
-    
+    let json_output = serde_json::to_string_pretty(&report).expect("Failed to serialize report");
+
     fs::write("ALLOCATION_ANALYSIS.json", json_output)?;
     eprintln!("\nDetailed report written to: ALLOCATION_ANALYSIS.json");
 

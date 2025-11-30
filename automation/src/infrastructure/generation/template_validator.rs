@@ -54,11 +54,11 @@ impl TemplateValidator {
                         .push("Invalid placeholder syntax detected".to_string());
                     check.passed = false;
                 }
-            }
+            },
             Err(e) => {
                 check.passed = false;
                 check.errors.push(format!("Failed to read template: {}", e));
-            }
+            },
         }
 
         check
@@ -104,11 +104,11 @@ impl TemplateValidator {
                             .push(format!("Duplicate placeholder: {}", placeholder));
                     }
                 }
-            }
+            },
             Err(e) => {
                 check.passed = false;
                 check.errors.push(format!("Failed to read template: {}", e));
-            }
+            },
         }
 
         check
@@ -152,11 +152,11 @@ impl TemplateValidator {
                         .errors
                         .push("Template rendered to empty output".to_string());
                 }
-            }
+            },
             Err(e) => {
                 check.passed = false;
                 check.errors.push(format!("Failed to read template: {}", e));
-            }
+            },
         }
 
         check
@@ -183,22 +183,22 @@ impl TemplateValidator {
         match language {
             "typescript" | "javascript" => {
                 Self::check_typescript_quality(generated_code_path, &mut check);
-            }
+            },
             "python" => {
                 Self::check_python_quality(generated_code_path, &mut check);
-            }
+            },
             "rust" => {
                 Self::check_rust_quality(generated_code_path, &mut check);
-            }
+            },
             "go" => {
                 Self::check_go_quality(generated_code_path, &mut check);
-            }
+            },
             _ => {
                 check.warnings.push(format!(
                     "No quality checks available for language: {}",
                     language
                 ));
-            }
+            },
         }
 
         check

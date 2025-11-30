@@ -142,11 +142,11 @@ pub fn collect_dir_entries(path: &Path) -> io::Result<Vec<PathBuf>> {
                 if !path.is_symlink() {
                     entries.push(path);
                 }
-            }
+            },
             Err(_) => {
                 // Skip entries we can't read
                 continue;
-            }
+            },
         }
     }
 

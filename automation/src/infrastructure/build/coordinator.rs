@@ -114,7 +114,8 @@ pub trait CrossCompilationCoordinator {
     /// # Returns
     ///
     /// A map of target names to their availability status, or an error if checking fails.
-    fn check_toolchains(&self, targets: &[BuildTarget]) -> Result<BuildToolchainStatus, BuildError>;
+    fn check_toolchains(&self, targets: &[BuildTarget])
+        -> Result<BuildToolchainStatus, BuildError>;
 
     /// Builds the project for all given targets sequentially.
     ///
@@ -144,7 +145,11 @@ pub trait CrossCompilationCoordinator {
     /// # Returns
     ///
     /// A build result for the target, or an error if building fails.
-    fn build_target(&self, target: &BuildTarget, output_dir: &Path) -> Result<BuildResult, BuildError>;
+    fn build_target(
+        &self,
+        target: &BuildTarget,
+        output_dir: &Path,
+    ) -> Result<BuildResult, BuildError>;
 }
 
 /// Toolchain availability status for targets during build coordination.
@@ -173,6 +178,16 @@ impl DefaultCrossCompilationCoordinator {
             binary_name,
             release,
         }
+    }
+
+    /// Gets the binary name.
+    pub fn binary_name(&self) -> &str {
+        &self.binary_name
+    }
+
+    /// Gets the release mode flag.
+    pub fn is_release(&self) -> bool {
+        self.release
     }
 
     /// Executes cargo build for a specific target.
@@ -216,18 +231,21 @@ impl DefaultCrossCompilationCoordinator {
         // Determine the binary path
         let profile = if self.release { "release" } else { "debug" };
         let binary_name = target.binary_name(&self.binary_name);
-        let binary_path = if cfg!(windows) {
-            output_dir.join("target").join(&target.rustup_target).join(profile).join(&binary_name)
-        } else {
-            output_dir.join("target").join(&target.rustup_target).join(profile).join(&binary_name)
-        };
+        let binary_path = output_dir
+            .join("target")
+            .join(&target.rustup_target)
+            .join(profile)
+            .join(&binary_name);
 
         Ok((binary_path, duration_ms))
     }
 }
 
 impl CrossCompilationCoordinator for DefaultCrossCompilationCoordinator {
-    fn check_toolchains(&self, targets: &[BuildTarget]) -> Result<BuildToolchainStatus, BuildError> {
+    fn check_toolchains(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<BuildToolchainStatus, BuildError> {
         // For now, return a placeholder implementation
         // This will be properly implemented when integrated with ToolchainChecker
         let mut availability = std::collections::HashMap::new();
@@ -271,17 +289,27 @@ impl CrossCompilationCoordinator for DefaultCrossCompilationCoordinator {
         Ok(results)
     }
 
-    fn build_target(&self, target: &BuildTarget, output_dir: &Path) -> Result<BuildResult, BuildError> {
+    fn build_target(
+        &self,
+        target: &BuildTarget,
+        output_dir: &Path,
+    ) -> Result<BuildResult, BuildError> {
         let start = Instant::now();
 
         match self.execute_cargo_build(target, output_dir) {
-            Ok((binary_path, duration_ms)) => {
-                Ok(BuildResult::success(target.clone(), binary_path, duration_ms))
-            }
+            Ok((binary_path, duration_ms)) => Ok(BuildResult::success(
+                target.clone(),
+                binary_path,
+                duration_ms,
+            )),
             Err(error_message) => {
                 let duration_ms = start.elapsed().as_millis() as u64;
-                Ok(BuildResult::failed(target.clone(), error_message, duration_ms))
-            }
+                Ok(BuildResult::failed(
+                    target.clone(),
+                    error_message,
+                    duration_ms,
+                ))
+            },
         }
     }
 }
@@ -293,8 +321,14 @@ mod tests {
     #[test]
     fn test_build_status_display() {
         assert_eq!(BuildStatus::Success.to_string(), "success");
-        assert_eq!(BuildStatus::CompilationFailed.to_string(), "compilation_failed");
-        assert_eq!(BuildStatus::VerificationFailed.to_string(), "verification_failed");
+        assert_eq!(
+            BuildStatus::CompilationFailed.to_string(),
+            "compilation_failed"
+        );
+        assert_eq!(
+            BuildStatus::VerificationFailed.to_string(),
+            "verification_failed"
+        );
     }
 
     #[test]
@@ -365,10 +399,7 @@ mod tests {
     #[test]
     fn test_sequential_build_execution() {
         let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-        let targets = vec![
-            BuildTarget::linux_x86_64(),
-            BuildTarget::windows_x86_64(),
-        ];
+        let targets = vec![BuildTarget::linux_x86_64(), BuildTarget::windows_x86_64()];
 
         // This test verifies the coordinator can be created and accepts targets
         // Actual cargo execution would require a real project
@@ -389,7 +420,7 @@ mod tests {
         match result {
             Err(BuildError::InvalidConfiguration(msg)) => {
                 assert!(msg.contains("No build targets"));
-            }
+            },
             _ => panic!("Expected InvalidConfiguration error"),
         }
     }
@@ -438,8 +469,10 @@ mod tests {
 
     #[test]
     fn test_coordinator_release_vs_debug() {
-        let debug_coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-        let release_coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), true);
+        let debug_coordinator =
+            DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
+        let release_coordinator =
+            DefaultCrossCompilationCoordinator::new("automation".to_string(), true);
 
         assert!(!debug_coordinator.release);
         assert!(release_coordinator.release);

@@ -176,7 +176,7 @@ impl ConflictDetector {
                         }
                     }
                 }
-            }
+            },
             // Arrays
             (Value::Array(base_arr), Value::Array(local_arr), Value::Array(remote_arr)) => {
                 let max_len = base_arr.len().max(local_arr.len()).max(remote_arr.len());
@@ -203,7 +203,7 @@ impl ConflictDetector {
                         }
                     }
                 }
-            }
+            },
             // Scalar values
             _ => {
                 if base != local && base != remote && local != remote {
@@ -214,7 +214,7 @@ impl ConflictDetector {
                         Some(remote.clone()),
                     ));
                 }
-            }
+            },
         }
     }
 
@@ -273,7 +273,7 @@ impl ConflictResolver {
                     if let Some(remote_val) = conflict.remote {
                         Self::set_nested_value(&mut result.content, &conflict.path, remote_val)?;
                     }
-                }
+                },
                 ConflictType::DependencyConflict | ConflictType::ReferenceConflict => {
                     // Cannot auto-resolve dependency conflicts
                     return Err(MetadataError::internal(format!(
@@ -285,14 +285,14 @@ impl ConflictResolver {
                         },
                         conflict.description
                     )));
-                }
+                },
                 ConflictType::SchemaViolation => {
                     // Cannot auto-resolve schema violations
                     return Err(MetadataError::internal(format!(
                         "Schema violation: {}",
                         conflict.description
                     )));
-                }
+                },
             }
         }
 
@@ -317,7 +317,7 @@ impl ConflictResolver {
                     Resolution::Merge => {
                         // Try to merge non-conflicting changes
                         Self::merge_values(&conflict.base, &conflict.local, &conflict.remote)?
-                    }
+                    },
                 };
 
                 if let Some(v) = value {

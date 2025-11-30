@@ -24,11 +24,11 @@
 //! let output = CliArgumentSecurer::execute_command_safe("echo", &["hello", "world"])?;
 //! ```
 
-use std::process::{Command, Output};
-use regex::Regex;
-use clap;
 use crate::infrastructure::document_management::logging::{LogLevel, StructuredLogEntry};
 use chrono::Utc;
+use clap;
+use regex::Regex;
+use std::process::{Command, Output};
 
 /// Shell metacharacters that can be used for command injection.
 const SHELL_METACHARACTERS: &str = "$;|&><`(){}*?[]";
@@ -45,9 +45,16 @@ pub enum CliArgumentSecurerError {
     /// Invalid argument type
     InvalidArgumentType { expected: String, received: String },
     /// Argument out of range
-    ArgumentOutOfRange { min: Option<usize>, max: Option<usize>, received: usize },
+    ArgumentOutOfRange {
+        min: Option<usize>,
+        max: Option<usize>,
+        received: usize,
+    },
     /// Argument not in allowlist
-    ArgumentNotInAllowlist { allowed: Vec<String>, received: String },
+    ArgumentNotInAllowlist {
+        allowed: Vec<String>,
+        received: String,
+    },
 }
 
 impl std::fmt::Display for CliArgumentSecurerError {
@@ -55,25 +62,38 @@ impl std::fmt::Display for CliArgumentSecurerError {
         match self {
             CliArgumentSecurerError::ValidationFailed { reason } => {
                 write!(f, "Argument validation failed: {}", reason)
-            }
+            },
             CliArgumentSecurerError::ShellMetacharactersDetected { input } => {
                 write!(f, "Shell metacharacters detected in input: {}", input)
-            }
+            },
             CliArgumentSecurerError::CommandExecutionFailed { reason } => {
                 write!(f, "Command execution failed: {}", reason)
-            }
+            },
             CliArgumentSecurerError::InvalidArgumentType { expected, received } => {
-                write!(f, "Invalid argument type: expected {}, received {}", expected, received)
-            }
+                write!(
+                    f,
+                    "Invalid argument type: expected {}, received {}",
+                    expected, received
+                )
+            },
             CliArgumentSecurerError::ArgumentOutOfRange { min, max, received } => {
-                write!(f, "Argument out of range: expected {}-{}, received {}", 
-                    min.map(|m| m.to_string()).unwrap_or_else(|| "unbounded".to_string()),
-                    max.map(|m| m.to_string()).unwrap_or_else(|| "unbounded".to_string()),
-                    received)
-            }
+                write!(
+                    f,
+                    "Argument out of range: expected {}-{}, received {}",
+                    min.map(|m| m.to_string())
+                        .unwrap_or_else(|| "unbounded".to_string()),
+                    max.map(|m| m.to_string())
+                        .unwrap_or_else(|| "unbounded".to_string()),
+                    received
+                )
+            },
             CliArgumentSecurerError::ArgumentNotInAllowlist { allowed, received } => {
-                write!(f, "Argument not in allowlist: allowed {:?}, received {}", allowed, received)
-            }
+                write!(
+                    f,
+                    "Argument not in allowlist: allowed {:?}, received {}",
+                    allowed, received
+                )
+            },
         }
     }
 }
@@ -251,16 +271,22 @@ impl CliArgumentSecurer {
     /// ```
     pub fn has_shell_metacharacters(input: &str) -> bool {
         let has_metacharacters = input.chars().any(|c| SHELL_METACHARACTERS.contains(c));
-        
+
         if has_metacharacters {
             // Log shell metacharacter detection
-            let metachar_log = StructuredLogEntry::new("cli_argument_securer_shell_metacharacter_detected", "Shell metacharacter detected in CLI argument")
-                .with_level(LogLevel::Warn)
-                .with_context("input_length".to_string(), serde_json::json!(input.len()))
-                .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+            let metachar_log = StructuredLogEntry::new(
+                "cli_argument_securer_shell_metacharacter_detected",
+                "Shell metacharacter detected in CLI argument",
+            )
+            .with_level(LogLevel::Warn)
+            .with_context("input_length".to_string(), serde_json::json!(input.len()))
+            .with_context(
+                "timestamp".to_string(),
+                serde_json::json!(Utc::now().to_rfc3339()),
+            );
             println!("{}", metachar_log.to_json_pretty().unwrap_or_default());
         }
-        
+
         has_metacharacters
     }
 
@@ -329,14 +355,23 @@ impl CliArgumentSecurer {
         if let Some(min) = validator.min_length {
             if value.len() < min {
                 // Log validation failure
-                let failure_log = StructuredLogEntry::new("cli_argument_securer_validation_failure", "CLI argument validation failed: too short")
-                    .with_level(LogLevel::Warn)
-                    .with_context("argument_type".to_string(), serde_json::json!(validator.value_type.to_string()))
-                    .with_context("min_length".to_string(), serde_json::json!(min))
-                    .with_context("actual_length".to_string(), serde_json::json!(value.len()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let failure_log = StructuredLogEntry::new(
+                    "cli_argument_securer_validation_failure",
+                    "CLI argument validation failed: too short",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "argument_type".to_string(),
+                    serde_json::json!(validator.value_type.to_string()),
+                )
+                .with_context("min_length".to_string(), serde_json::json!(min))
+                .with_context("actual_length".to_string(), serde_json::json!(value.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", failure_log.to_json_pretty().unwrap_or_default());
-                
+
                 return Err(CliArgumentSecurerError::ArgumentOutOfRange {
                     min: validator.min_length,
                     max: validator.max_length,
@@ -348,14 +383,23 @@ impl CliArgumentSecurer {
         if let Some(max) = validator.max_length {
             if value.len() > max {
                 // Log validation failure
-                let failure_log = StructuredLogEntry::new("cli_argument_securer_validation_failure", "CLI argument validation failed: too long")
-                    .with_level(LogLevel::Warn)
-                    .with_context("argument_type".to_string(), serde_json::json!(validator.value_type.to_string()))
-                    .with_context("max_length".to_string(), serde_json::json!(max))
-                    .with_context("actual_length".to_string(), serde_json::json!(value.len()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let failure_log = StructuredLogEntry::new(
+                    "cli_argument_securer_validation_failure",
+                    "CLI argument validation failed: too long",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "argument_type".to_string(),
+                    serde_json::json!(validator.value_type.to_string()),
+                )
+                .with_context("max_length".to_string(), serde_json::json!(max))
+                .with_context("actual_length".to_string(), serde_json::json!(value.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", failure_log.to_json_pretty().unwrap_or_default());
-                
+
                 return Err(CliArgumentSecurerError::ArgumentOutOfRange {
                     min: validator.min_length,
                     max: validator.max_length,
@@ -369,80 +413,126 @@ impl CliArgumentSecurer {
             ArgumentType::Integer => {
                 if value.parse::<i64>().is_err() {
                     // Log validation failure
-                    let failure_log = StructuredLogEntry::new("cli_argument_securer_validation_failure", "CLI argument validation failed: invalid integer")
-                        .with_level(LogLevel::Warn)
-                        .with_context("argument_type".to_string(), serde_json::json!("Integer"))
-                        .with_context("received_value".to_string(), serde_json::json!(value))
-                        .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                    let failure_log = StructuredLogEntry::new(
+                        "cli_argument_securer_validation_failure",
+                        "CLI argument validation failed: invalid integer",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context("argument_type".to_string(), serde_json::json!("Integer"))
+                    .with_context("received_value".to_string(), serde_json::json!(value))
+                    .with_context(
+                        "timestamp".to_string(),
+                        serde_json::json!(Utc::now().to_rfc3339()),
+                    );
                     println!("{}", failure_log.to_json_pretty().unwrap_or_default());
-                    
+
                     return Err(CliArgumentSecurerError::InvalidArgumentType {
                         expected: "Integer".to_string(),
                         received: value.to_string(),
                     });
                 }
-            }
+            },
             ArgumentType::Path => {
                 // Basic path validation - ensure it's not empty and doesn't contain null bytes
                 if value.is_empty() || value.contains('\0') {
                     // Log validation failure
-                    let failure_log = StructuredLogEntry::new("cli_argument_securer_validation_failure", "CLI argument validation failed: invalid path")
-                        .with_level(LogLevel::Warn)
-                        .with_context("argument_type".to_string(), serde_json::json!("Path"))
-                        .with_context("reason".to_string(), serde_json::json!(if value.is_empty() { "empty" } else { "contains null bytes" }))
-                        .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                    let failure_log = StructuredLogEntry::new(
+                        "cli_argument_securer_validation_failure",
+                        "CLI argument validation failed: invalid path",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context("argument_type".to_string(), serde_json::json!("Path"))
+                    .with_context(
+                        "reason".to_string(),
+                        serde_json::json!(if value.is_empty() {
+                            "empty"
+                        } else {
+                            "contains null bytes"
+                        }),
+                    )
+                    .with_context(
+                        "timestamp".to_string(),
+                        serde_json::json!(Utc::now().to_rfc3339()),
+                    );
                     println!("{}", failure_log.to_json_pretty().unwrap_or_default());
-                    
+
                     return Err(CliArgumentSecurerError::ValidationFailed {
                         reason: "Invalid path: empty or contains null bytes".to_string(),
                     });
                 }
-            }
+            },
             ArgumentType::Enum => {
                 if let Some(ref allowed) = validator.allowed_values {
                     if !allowed.contains(&value.to_string()) {
                         // Log validation failure
-                        let failure_log = StructuredLogEntry::new("cli_argument_securer_validation_failure", "CLI argument validation failed: not in allowlist")
-                            .with_level(LogLevel::Warn)
-                            .with_context("argument_type".to_string(), serde_json::json!("Enum"))
-                            .with_context("received_value".to_string(), serde_json::json!(value))
-                            .with_context("allowed_count".to_string(), serde_json::json!(allowed.len()))
-                            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                        let failure_log = StructuredLogEntry::new(
+                            "cli_argument_securer_validation_failure",
+                            "CLI argument validation failed: not in allowlist",
+                        )
+                        .with_level(LogLevel::Warn)
+                        .with_context("argument_type".to_string(), serde_json::json!("Enum"))
+                        .with_context("received_value".to_string(), serde_json::json!(value))
+                        .with_context(
+                            "allowed_count".to_string(),
+                            serde_json::json!(allowed.len()),
+                        )
+                        .with_context(
+                            "timestamp".to_string(),
+                            serde_json::json!(Utc::now().to_rfc3339()),
+                        );
                         println!("{}", failure_log.to_json_pretty().unwrap_or_default());
-                        
+
                         return Err(CliArgumentSecurerError::ArgumentNotInAllowlist {
                             allowed: allowed.clone(),
                             received: value.to_string(),
                         });
                     }
                 }
-            }
+            },
             ArgumentType::String | ArgumentType::Custom => {
                 // String validation - check pattern if provided
                 if let Some(ref pattern) = validator.allowed_pattern {
                     if !pattern.is_match(value) {
                         // Log validation failure
-                        let failure_log = StructuredLogEntry::new("cli_argument_securer_validation_failure", "CLI argument validation failed: pattern mismatch")
-                            .with_level(LogLevel::Warn)
-                            .with_context("argument_type".to_string(), serde_json::json!(validator.value_type.to_string()))
-                            .with_context("pattern".to_string(), serde_json::json!(pattern.as_str()))
-                            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                        let failure_log = StructuredLogEntry::new(
+                            "cli_argument_securer_validation_failure",
+                            "CLI argument validation failed: pattern mismatch",
+                        )
+                        .with_level(LogLevel::Warn)
+                        .with_context(
+                            "argument_type".to_string(),
+                            serde_json::json!(validator.value_type.to_string()),
+                        )
+                        .with_context("pattern".to_string(), serde_json::json!(pattern.as_str()))
+                        .with_context(
+                            "timestamp".to_string(),
+                            serde_json::json!(Utc::now().to_rfc3339()),
+                        );
                         println!("{}", failure_log.to_json_pretty().unwrap_or_default());
-                        
+
                         return Err(CliArgumentSecurerError::ValidationFailed {
                             reason: "Value does not match required pattern".to_string(),
                         });
                     }
                 }
-            }
+            },
         }
 
         // Log successful validation
-        let success_log = StructuredLogEntry::new("cli_argument_securer_validation_success", "CLI argument validation passed")
-            .with_level(LogLevel::Debug)
-            .with_context("argument_type".to_string(), serde_json::json!(validator.value_type.to_string()))
-            .with_context("value_length".to_string(), serde_json::json!(value.len()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let success_log = StructuredLogEntry::new(
+            "cli_argument_securer_validation_success",
+            "CLI argument validation passed",
+        )
+        .with_level(LogLevel::Debug)
+        .with_context(
+            "argument_type".to_string(),
+            serde_json::json!(validator.value_type.to_string()),
+        )
+        .with_context("value_length".to_string(), serde_json::json!(value.len()))
+        .with_context(
+            "timestamp".to_string(),
+            serde_json::json!(Utc::now().to_rfc3339()),
+        );
         println!("{}", success_log.to_json_pretty().unwrap_or_default());
 
         Ok(value.to_string())
@@ -471,17 +561,26 @@ impl CliArgumentSecurer {
     /// let output = CliArgumentSecurer::execute_command_safe("echo", &["hello", "world"])?;
     /// assert!(output.status.success());
     /// ```
-    pub fn execute_command_safe(program: &str, args: &[&str]) -> Result<Output, CliArgumentSecurerError> {
+    pub fn execute_command_safe(
+        program: &str,
+        args: &[&str],
+    ) -> Result<Output, CliArgumentSecurerError> {
         // Log command execution start
-        let exec_start_log = StructuredLogEntry::new("cli_argument_securer_command_execution", "Starting safe command execution")
-            .with_level(LogLevel::Debug)
-            .with_context("program".to_string(), serde_json::json!(program))
-            .with_context("args_count".to_string(), serde_json::json!(args.len()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let exec_start_log = StructuredLogEntry::new(
+            "cli_argument_securer_command_execution",
+            "Starting safe command execution",
+        )
+        .with_level(LogLevel::Debug)
+        .with_context("program".to_string(), serde_json::json!(program))
+        .with_context("args_count".to_string(), serde_json::json!(args.len()))
+        .with_context(
+            "timestamp".to_string(),
+            serde_json::json!(Utc::now().to_rfc3339()),
+        );
         println!("{}", exec_start_log.to_json_pretty().unwrap_or_default());
 
         let mut cmd = Command::new(program);
-        
+
         for arg in args {
             cmd.arg(arg);
         }
@@ -489,29 +588,47 @@ impl CliArgumentSecurer {
         match cmd.output() {
             Ok(output) => {
                 // Log successful command execution
-                let exec_success_log = StructuredLogEntry::new("cli_argument_securer_command_execution", "Command execution completed")
-                    .with_level(LogLevel::Debug)
-                    .with_context("program".to_string(), serde_json::json!(program))
-                    .with_context("status_code".to_string(), serde_json::json!(output.status.code().unwrap_or(-1)))
-                    .with_context("success".to_string(), serde_json::json!(output.status.success()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let exec_success_log = StructuredLogEntry::new(
+                    "cli_argument_securer_command_execution",
+                    "Command execution completed",
+                )
+                .with_level(LogLevel::Debug)
+                .with_context("program".to_string(), serde_json::json!(program))
+                .with_context(
+                    "status_code".to_string(),
+                    serde_json::json!(output.status.code().unwrap_or(-1)),
+                )
+                .with_context(
+                    "success".to_string(),
+                    serde_json::json!(output.status.success()),
+                )
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", exec_success_log.to_json_pretty().unwrap_or_default());
-                
+
                 Ok(output)
-            }
+            },
             Err(e) => {
                 // Log command execution failure
-                let exec_failure_log = StructuredLogEntry::new("cli_argument_securer_command_execution_failure", "Command execution failed")
-                    .with_level(LogLevel::Warn)
-                    .with_context("program".to_string(), serde_json::json!(program))
-                    .with_context("error".to_string(), serde_json::json!(e.to_string()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let exec_failure_log = StructuredLogEntry::new(
+                    "cli_argument_securer_command_execution_failure",
+                    "Command execution failed",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context("program".to_string(), serde_json::json!(program))
+                .with_context("error".to_string(), serde_json::json!(e.to_string()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", exec_failure_log.to_json_pretty().unwrap_or_default());
-                
+
                 Err(CliArgumentSecurerError::CommandExecutionFailed {
                     reason: e.to_string(),
                 })
-            }
+            },
         }
     }
 }
@@ -522,7 +639,9 @@ mod tests {
 
     #[test]
     fn test_has_shell_metacharacters_with_semicolon() {
-        assert!(CliArgumentSecurer::has_shell_metacharacters("test; rm -rf /"));
+        assert!(CliArgumentSecurer::has_shell_metacharacters(
+            "test; rm -rf /"
+        ));
     }
 
     #[test]
@@ -542,13 +661,19 @@ mod tests {
 
     #[test]
     fn test_has_shell_metacharacters_with_ampersand() {
-        assert!(CliArgumentSecurer::has_shell_metacharacters("test & background"));
+        assert!(CliArgumentSecurer::has_shell_metacharacters(
+            "test & background"
+        ));
     }
 
     #[test]
     fn test_has_shell_metacharacters_with_redirect() {
-        assert!(CliArgumentSecurer::has_shell_metacharacters("test > output.txt"));
-        assert!(CliArgumentSecurer::has_shell_metacharacters("test < input.txt"));
+        assert!(CliArgumentSecurer::has_shell_metacharacters(
+            "test > output.txt"
+        ));
+        assert!(CliArgumentSecurer::has_shell_metacharacters(
+            "test < input.txt"
+        ));
     }
 
     #[test]
@@ -565,14 +690,22 @@ mod tests {
     fn test_has_shell_metacharacters_with_glob() {
         assert!(CliArgumentSecurer::has_shell_metacharacters("test*.txt"));
         assert!(CliArgumentSecurer::has_shell_metacharacters("test?.txt"));
-        assert!(CliArgumentSecurer::has_shell_metacharacters("test[abc].txt"));
+        assert!(CliArgumentSecurer::has_shell_metacharacters(
+            "test[abc].txt"
+        ));
     }
 
     #[test]
     fn test_has_shell_metacharacters_safe_input() {
-        assert!(!CliArgumentSecurer::has_shell_metacharacters("test_file.txt"));
-        assert!(!CliArgumentSecurer::has_shell_metacharacters("test-file.txt"));
-        assert!(!CliArgumentSecurer::has_shell_metacharacters("test file.txt"));
+        assert!(!CliArgumentSecurer::has_shell_metacharacters(
+            "test_file.txt"
+        ));
+        assert!(!CliArgumentSecurer::has_shell_metacharacters(
+            "test-file.txt"
+        ));
+        assert!(!CliArgumentSecurer::has_shell_metacharacters(
+            "test file.txt"
+        ));
         assert!(!CliArgumentSecurer::has_shell_metacharacters("test123"));
     }
 

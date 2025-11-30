@@ -42,22 +42,22 @@ impl fmt::Display for ParsingError {
                     "Syntax error in {} at line {}, column {}: {}",
                     language, line, column, message
                 )
-            }
+            },
             ParsingError::UnsupportedLanguage { language } => {
                 write!(f, "Unsupported language: {}", language)
-            }
+            },
             ParsingError::InvalidStructure { message } => {
                 write!(f, "Invalid code structure: {}", message)
-            }
+            },
             ParsingError::IoError { message } => {
                 write!(f, "IO error during parsing: {}", message)
-            }
+            },
             ParsingError::RegexError { message } => {
                 write!(f, "Regex compilation error: {}", message)
-            }
+            },
             ParsingError::Unknown { message } => {
                 write!(f, "Unknown parsing error: {}", message)
-            }
+            },
         }
     }
 }
@@ -105,19 +105,19 @@ impl ParsingErrorHandler {
                     eprintln!("Skipping file due to parsing error");
                 }
                 Ok(())
-            }
+            },
             RecoveryStrategy::LogAndContinue => {
                 if self.log_errors {
                     eprintln!("Continuing with partial results");
                 }
                 Ok(())
-            }
+            },
             RecoveryStrategy::Retry => {
                 if self.log_errors {
                     eprintln!("Retrying with fallback parser");
                 }
                 Ok(())
-            }
+            },
             RecoveryStrategy::Fail => Err(anyhow!("{}", error)),
         }
     }
@@ -138,20 +138,20 @@ impl ParsingErrorHandler {
                 '\n' => {
                     line += 1;
                     column = 1;
-                }
+                },
                 '"' | '\'' if !in_string => {
                     in_string = true;
                     string_char = ch;
                     column += 1;
-                }
+                },
                 c if in_string && c == string_char => {
                     in_string = false;
                     column += 1;
-                }
+                },
                 '{' if !in_string => {
                     brace_count += 1;
                     column += 1;
-                }
+                },
                 '}' if !in_string => {
                     brace_count -= 1;
                     if brace_count < 0 {
@@ -163,11 +163,11 @@ impl ParsingErrorHandler {
                         });
                     }
                     column += 1;
-                }
+                },
                 '[' if !in_string => {
                     bracket_count += 1;
                     column += 1;
-                }
+                },
                 ']' if !in_string => {
                     bracket_count -= 1;
                     if bracket_count < 0 {
@@ -179,11 +179,11 @@ impl ParsingErrorHandler {
                         });
                     }
                     column += 1;
-                }
+                },
                 '(' if !in_string => {
                     paren_count += 1;
                     column += 1;
-                }
+                },
                 ')' if !in_string => {
                     paren_count -= 1;
                     if paren_count < 0 {
@@ -195,7 +195,7 @@ impl ParsingErrorHandler {
                         });
                     }
                     column += 1;
-                }
+                },
                 _ => column += 1,
             }
         }

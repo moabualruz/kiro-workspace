@@ -287,7 +287,7 @@ impl ConnectivityMonitor {
                 "metadata" => conn_status.metadata_service = status,
                 "llm" => conn_status.llm_service = status,
                 "template" => conn_status.template_service = status,
-                _ => {}
+                _ => {},
             }
             conn_status.determine_mode();
         }

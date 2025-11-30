@@ -298,12 +298,12 @@ impl BackupScheduler {
             BackupExecutionStatus::Completed => {
                 job.successful_executions += 1;
                 job.last_error = None;
-            }
+            },
             BackupExecutionStatus::Failed => {
                 job.failed_executions += 1;
                 job.last_error = error_message.clone();
-            }
-            _ => {}
+            },
+            _ => {},
         }
 
         let record = BackupExecutionRecord {

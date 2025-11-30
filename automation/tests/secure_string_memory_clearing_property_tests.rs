@@ -20,24 +20,24 @@ fn prop_secret_string_memory_clearing() {
     proptest!(|(secret_data in "[a-zA-Z0-9]{10,100}")| {
         // Create a SecretString with arbitrary data
         let secret = SecretString::new(secret_data.clone());
-        
+
         // Verify the secret is accessible
         assert_eq!(secret.expose_secret(), secret_data);
-        
+
         // Verify Debug doesn't expose the secret
         let debug_output = format!("{:?}", secret);
         assert_eq!(debug_output, "SecretString(***)");
         // The debug output should be the redacted form, not the secret
         assert_ne!(debug_output, format!("{:?}", secret_data));
-        
+
         // Verify the secret length matches
         assert_eq!(secret.len(), secret_data.len());
         assert!(!secret.is_empty());
-        
+
         // When secret is dropped (at end of scope), memory is zeroed
         // This is verified by the Drop implementation calling zeroize()
         drop(secret);
-        
+
         // If we got here without panicking, the Drop impl was called successfully
     });
 }
@@ -54,20 +54,20 @@ fn prop_secret_string_clone_independence() {
     proptest!(|(secret_data in ".*")| {
         let secret1 = SecretString::new(secret_data.clone());
         let secret2 = secret1.clone();
-        
+
         // Both should have the same value
         assert_eq!(secret1.expose_secret(), secret2.expose_secret());
         assert_eq!(secret1.expose_secret(), secret_data);
-        
+
         // Both should have the same length
         assert_eq!(secret1.len(), secret2.len());
-        
+
         // Both should have the same debug output
         assert_eq!(format!("{:?}", secret1), format!("{:?}", secret2));
-        
+
         // Both should be equal
         assert_eq!(secret1, secret2);
-        
+
         // Drop both - each should zero its own memory
         drop(secret1);
         drop(secret2);
@@ -86,13 +86,13 @@ fn prop_secret_string_into_inner() {
     proptest!(|(secret_data in ".*")| {
         let secret = SecretString::new(secret_data.clone());
         let inner = secret.into_inner();
-        
+
         // The inner string should contain the original data
         assert_eq!(inner, secret_data);
-        
+
         // The inner string should be usable as a normal string
         assert_eq!(inner.len(), secret_data.len());
-        
+
         // The inner string should be droppable without issues
         drop(inner);
     });
@@ -110,10 +110,10 @@ fn prop_secret_string_debug_redaction() {
     proptest!(|(secret_data in "[a-zA-Z0-9]{10,100}")| {
         let secret = SecretString::new(secret_data.clone());
         let debug_output = format!("{:?}", secret);
-        
+
         // Debug output should always be the redacted form
         assert_eq!(debug_output, "SecretString(***)");
-        
+
         // The debug output should be exactly the redacted form, not containing the secret
         // We use a longer secret to avoid substring matches with "SecretString(***)"
         assert_ne!(debug_output, format!("{:?}", secret_data));
@@ -132,11 +132,11 @@ fn prop_secret_string_equality() {
     proptest!(|(secret_data1 in ".*", secret_data2 in ".*")| {
         let secret1 = SecretString::new(secret_data1.clone());
         let secret2 = SecretString::new(secret_data2.clone());
-        
+
         // Reflexivity: a == a
         assert_eq!(secret1, secret1);
         assert_eq!(secret2, secret2);
-        
+
         // Equality based on value
         if secret_data1 == secret_data2 {
             assert_eq!(secret1, secret2);

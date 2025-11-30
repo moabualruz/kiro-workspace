@@ -9,7 +9,6 @@
 //!
 //! Implements Requirements M8-1, M8-2, M8-3, M8-4
 
-use std::path::PathBuf;
 use tempfile::TempDir;
 
 #[test]
@@ -233,21 +232,52 @@ fn test_distribution_end_to_end_workflow() {
     assert_eq!(report.version, "1.0.0");
 
     // Verify all workflow steps are present
-    assert!(report.steps.len() >= 5, "Should have at least 5 workflow steps");
-    assert!(report.steps.iter().any(|s| s.contains("Building binaries")), "Should have build step");
-    assert!(report.steps.iter().any(|s| s.contains("Creating distribution packages")), "Should have packaging step");
-    assert!(report.steps.iter().any(|s| s.contains("Generating documentation")), "Should have documentation step");
-    assert!(report.steps.iter().any(|s| s.contains("Creating installation guides")), "Should have guide step");
-    assert!(report.steps.iter().any(|s| s.contains("Verifying all artifacts")), "Should have verification step");
+    assert!(
+        report.steps.len() >= 5,
+        "Should have at least 5 workflow steps"
+    );
+    assert!(
+        report.steps.iter().any(|s| s.contains("Building binaries")),
+        "Should have build step"
+    );
+    assert!(
+        report
+            .steps
+            .iter()
+            .any(|s| s.contains("Creating distribution packages")),
+        "Should have packaging step"
+    );
+    assert!(
+        report
+            .steps
+            .iter()
+            .any(|s| s.contains("Generating documentation")),
+        "Should have documentation step"
+    );
+    assert!(
+        report
+            .steps
+            .iter()
+            .any(|s| s.contains("Creating installation guides")),
+        "Should have guide step"
+    );
+    assert!(
+        report
+            .steps
+            .iter()
+            .any(|s| s.contains("Verifying all artifacts")),
+        "Should have verification step"
+    );
 
     // Verify artifacts are generated
-    assert!(!report.artifacts.is_empty(), "Should have generated artifacts");
+    assert!(
+        !report.artifacts.is_empty(),
+        "Should have generated artifacts"
+    );
 }
 
 #[test]
 fn test_distribution_exit_criteria_verification() {
-    use workspace_tools::infrastructure::distribution::prelude::*;
-
     // Define exit criteria
     let exit_criteria = vec![
         ("All build targets configured and tested", true),
@@ -257,7 +287,10 @@ fn test_distribution_exit_criteria_verification() {
         ("Documentation generated and complete", true),
         ("Installation guides created for all platforms", true),
         ("Release directory ready for distribution", true),
-        ("All tests passing (unit, integration, property-based)", true),
+        (
+            "All tests passing (unit, integration, property-based)",
+            true,
+        ),
         ("End-to-end pipeline validated", true),
     ];
 

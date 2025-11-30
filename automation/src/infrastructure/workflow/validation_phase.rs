@@ -474,7 +474,7 @@ impl ValidationPhaseHandler {
                         .with_suggested_fix("Rename to functionName".to_string());
                         validation = validation.add_warning(issue);
                     }
-                }
+                },
                 "error_handling" => {
                     // Check error handling
                     if code.contains("unwrap()") {
@@ -488,8 +488,8 @@ impl ValidationPhaseHandler {
                         .with_suggested_fix("Use ? operator or match statement".to_string());
                         validation = validation.add_warning(issue);
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 
@@ -518,7 +518,7 @@ impl ValidationPhaseHandler {
                         .with_suggested_fix("Add /// documentation comments".to_string());
                         validation = validation.add_warning(issue);
                     }
-                }
+                },
                 "logging" => {
                     // Check if code includes logging
                     if !code.contains("log::") && !code.contains("println!") {
@@ -531,8 +531,8 @@ impl ValidationPhaseHandler {
                         );
                         validation = validation.add_warning(issue);
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 
@@ -566,7 +566,7 @@ impl ValidationPhaseHandler {
                         );
                         validation = validation.add_error(issue);
                     }
-                }
+                },
                 "input_validation" => {
                     // Check for input validation
                     if code.contains("fn handle_request") && !code.contains("validate") {
@@ -580,8 +580,8 @@ impl ValidationPhaseHandler {
                         .with_suggested_fix("Add input validation before processing".to_string());
                         validation = validation.add_warning(issue);
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

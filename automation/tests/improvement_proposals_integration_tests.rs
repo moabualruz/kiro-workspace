@@ -676,7 +676,7 @@ fn integration_multiple_proposals_different_outcomes() {
                 logger
                     .log_application(prop_id, &resource_with_ext, Utc::now())
                     .unwrap();
-            }
+            },
             "rejected" => {
                 // Reject
                 workflow
@@ -688,7 +688,7 @@ fn integration_multiple_proposals_different_outcomes() {
                 logger
                     .log_rejection(prop_id, "admin-2", "Not ready", Utc::now())
                     .unwrap();
-            }
+            },
             "approved_but_failed" => {
                 // Approve but fail application
                 workflow.approve_proposal(prop_id, "admin-1").unwrap();
@@ -711,7 +711,7 @@ fn integration_multiple_proposals_different_outcomes() {
                 status_manager
                     .transition_status(prop_id, ProposalStatus::Failed)
                     .unwrap();
-            }
+            },
             _ => panic!("Unknown outcome"),
         }
     }

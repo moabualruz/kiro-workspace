@@ -118,14 +118,14 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
                     );
 
                     proposals.push(proposal);
-                }
+                },
                 Err(e) => {
                     // Log error and continue with next pattern
                     errors.push(format!(
                         "Failed to process pattern '{}': {}",
                         pattern.name, e
                     ));
-                }
+                },
             }
         }
 
@@ -171,7 +171,7 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
                     "standards/naming-conventions.md".to_string(),
                     ResourceType::Standard,
                 )
-            }
+            },
             PatternType::Architectural => {
                 // Architectural patterns affect boilerplates
                 let language = pattern.language.as_deref().unwrap_or("general");
@@ -179,14 +179,14 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
                     format!("boilerplates/{}-architecture", language),
                     ResourceType::Boilerplate,
                 )
-            }
+            },
             PatternType::Domain => {
                 // Domain patterns affect templates
                 (
                     "templates/domain-model.rs".to_string(),
                     ResourceType::Template,
                 )
-            }
+            },
             PatternType::Code => {
                 // Code patterns affect templates
                 let language = pattern.language.as_deref().unwrap_or("general");
@@ -194,7 +194,7 @@ impl PatternAnalyzer for DefaultPatternAnalyzer {
                     format!("templates/{}-code-patterns", language),
                     ResourceType::Template,
                 )
-            }
+            },
         };
 
         Ok((resource_type, base_path))

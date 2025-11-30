@@ -7,7 +7,6 @@
 ///
 /// Feature: f28-guides
 /// Validates: Requirements F28-3.1, F28-3.2, F28-3.3, F28-3.4
-
 use std::fs;
 use std::path::Path;
 
@@ -32,8 +31,7 @@ fn test_usage_examples_contains_multiple_examples() {
     // Validates: Requirements F28-3.4
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Count examples by looking for "Example" headings
     let example_count = content.matches("## Example").count();
@@ -51,8 +49,7 @@ fn test_each_example_has_description() {
     // Validates: Requirements F28-3.1, F28-3.3
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for description sections
     assert!(
@@ -76,8 +73,7 @@ fn test_each_example_has_command() {
     // Validates: Requirements F28-3.1, F28-3.3
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for command sections
     assert!(
@@ -107,8 +103,7 @@ fn test_each_example_has_expected_output() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for expected output sections
     assert!(
@@ -132,8 +127,7 @@ fn test_each_example_has_explanation() {
     // Validates: Requirements F28-3.1, F28-3.3
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for explanation sections
     assert!(
@@ -157,8 +151,7 @@ fn test_usage_examples_contains_help_command() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("--help") || content.contains("wst --help"),
@@ -173,8 +166,7 @@ fn test_usage_examples_contains_build_command() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("cargo build"),
@@ -189,8 +181,7 @@ fn test_usage_examples_contains_test_command() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("cargo test"),
@@ -205,8 +196,7 @@ fn test_usage_examples_contains_quality_checks() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("cargo clippy") || content.contains("cargo fmt"),
@@ -221,8 +211,7 @@ fn test_usage_examples_contains_documentation_command() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("cargo doc"),
@@ -237,8 +226,7 @@ fn test_usage_examples_is_valid_markdown() {
     // Validates: Requirements F28-3.1
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for markdown heading
     assert!(
@@ -263,8 +251,7 @@ fn test_usage_examples_contains_table_of_contents() {
     // Validates: Requirements F28-3.1
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("Table of Contents") || content.contains("table of contents"),
@@ -279,8 +266,7 @@ fn test_usage_examples_contains_next_steps() {
     // Validates: Requirements F28-3.1
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("Next Steps") || content.contains("next steps"),
@@ -295,8 +281,7 @@ fn test_usage_examples_contains_troubleshooting() {
     // Validates: Requirements F28-3.1
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("Troubleshooting") || content.contains("troubleshooting"),
@@ -311,8 +296,7 @@ fn test_usage_examples_contains_common_workflows() {
     // Validates: Requirements F28-3.1
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     assert!(
         content.contains("Workflow") || content.contains("workflow"),
@@ -327,8 +311,7 @@ fn test_usage_examples_has_related_commands() {
     // Validates: Requirements F28-3.1
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for related commands sections
     assert!(
@@ -344,8 +327,7 @@ fn test_usage_examples_has_verification_sections() {
     // Validates: Requirements F28-3.2
 
     let examples_path = "automation/docs/usage-examples.md";
-    let content = fs::read_to_string(examples_path)
-        .expect("Failed to read usage examples file");
+    let content = fs::read_to_string(examples_path).expect("Failed to read usage examples file");
 
     // Check for verification sections
     assert!(

@@ -122,7 +122,7 @@ impl DefaultResourceUpdater {
                         resource_type,
                         format!("Failed to create backup: {}", e),
                     ))
-                }
+                },
             }
         } else {
             None

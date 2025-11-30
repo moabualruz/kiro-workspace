@@ -138,10 +138,10 @@ impl EnterpriseBoilerplateDiscovery {
                             cache.add(metadata.clone());
                         }
                         boilerplates.push(metadata);
-                    }
+                    },
                     Err(e) => {
                         eprintln!("Failed to load boilerplate from {}: {}", path.display(), e);
-                    }
+                    },
                 }
             }
         }

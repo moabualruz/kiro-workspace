@@ -165,7 +165,7 @@ impl HealthSummary {
                 HealthSeverity::Critical => self.critical_count += 1,
                 HealthSeverity::Major => self.major_count += 1,
                 HealthSeverity::Minor => self.minor_count += 1,
-                HealthSeverity::Info => {}
+                HealthSeverity::Info => {},
             }
         }
     }
@@ -611,7 +611,7 @@ impl HealthCheckEngine {
                         MetadataCompletenessValidator::validate_field_types(metadata);
                     summary.update(&field_types_check);
                     checks.push(field_types_check);
-                }
+                },
                 "structure" => {
                     let dir_structure_check =
                         FileStructureValidator::validate_directory_structure(workspace_root);
@@ -627,7 +627,7 @@ impl HealthCheckEngine {
                         FileStructureValidator::validate_no_orphaned_files(workspace_root);
                     summary.update(&orphaned_files_check);
                     checks.push(orphaned_files_check);
-                }
+                },
                 "consistency" => {
                     let naming_check =
                         ConsistencyValidator::validate_naming_conventions(workspace_root);
@@ -638,8 +638,8 @@ impl HealthCheckEngine {
                         ConsistencyValidator::validate_version_consistency(metadata);
                     summary.update(&version_check);
                     checks.push(version_check);
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

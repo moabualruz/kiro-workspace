@@ -76,6 +76,11 @@ impl ToolchainInfo {
             installation_instruction: Some(instruction),
         }
     }
+
+    /// Checks if the toolchain is available.
+    pub fn is_available(&self) -> bool {
+        self.status == ToolchainStatus::Available
+    }
 }
 
 /// Trait for checking toolchain availability.
@@ -101,7 +106,10 @@ pub trait ToolchainChecker {
     /// # Returns
     ///
     /// A map of target names to their toolchain info, or an error if checking fails.
-    fn check_targets(&self, targets: &[BuildTarget]) -> Result<HashMap<String, ToolchainInfo>, ToolchainError>;
+    fn check_targets(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<HashMap<String, ToolchainInfo>, ToolchainError>;
 
     /// Gets installation instructions for missing toolchains.
     ///
@@ -112,7 +120,10 @@ pub trait ToolchainChecker {
     /// # Returns
     ///
     /// A vector of installation instructions for missing toolchains.
-    fn get_installation_instructions(&self, targets: &[BuildTarget]) -> Result<Vec<String>, ToolchainError>;
+    fn get_installation_instructions(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<Vec<String>, ToolchainError>;
 }
 
 /// Default implementation of ToolchainChecker using rustup.
@@ -127,7 +138,7 @@ impl RustupToolchainChecker {
     /// Executes `rustup target list` and parses the output.
     fn get_installed_targets() -> Result<Vec<String>, ToolchainError> {
         let output = Command::new("rustup")
-            .args(&["target", "list"])
+            .args(["target", "list"])
             .output()
             .map_err(|e| {
                 if e.kind() == std::io::ErrorKind::NotFound {
@@ -177,7 +188,10 @@ impl ToolchainChecker for RustupToolchainChecker {
         }
     }
 
-    fn check_targets(&self, targets: &[BuildTarget]) -> Result<HashMap<String, ToolchainInfo>, ToolchainError> {
+    fn check_targets(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<HashMap<String, ToolchainInfo>, ToolchainError> {
         let installed = Self::get_installed_targets()?;
 
         let mut result = HashMap::new();
@@ -193,7 +207,10 @@ impl ToolchainChecker for RustupToolchainChecker {
         Ok(result)
     }
 
-    fn get_installation_instructions(&self, targets: &[BuildTarget]) -> Result<Vec<String>, ToolchainError> {
+    fn get_installation_instructions(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<Vec<String>, ToolchainError> {
         let status = self.check_targets(targets)?;
 
         let instructions: Vec<String> = status
@@ -248,7 +265,10 @@ impl ToolchainChecker for MockToolchainChecker {
         }
     }
 
-    fn check_targets(&self, targets: &[BuildTarget]) -> Result<HashMap<String, ToolchainInfo>, ToolchainError> {
+    fn check_targets(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<HashMap<String, ToolchainInfo>, ToolchainError> {
         let mut result = HashMap::new();
         for target in targets {
             let info = if self.installed_targets.contains(&target.rustup_target) {
@@ -262,7 +282,10 @@ impl ToolchainChecker for MockToolchainChecker {
         Ok(result)
     }
 
-    fn get_installation_instructions(&self, targets: &[BuildTarget]) -> Result<Vec<String>, ToolchainError> {
+    fn get_installation_instructions(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<Vec<String>, ToolchainError> {
         let status = self.check_targets(targets)?;
 
         let instructions: Vec<String> = status
@@ -303,7 +326,9 @@ mod tests {
         let checker = MockToolchainChecker::with_all_installed();
         let targets = BuildTarget::all_defaults();
 
-        let status = checker.check_targets(&targets).expect("Failed to check targets");
+        let status = checker
+            .check_targets(&targets)
+            .expect("Failed to check targets");
 
         assert_eq!(status.len(), 4);
         for (_, info) in status {
@@ -316,7 +341,9 @@ mod tests {
         let checker = MockToolchainChecker::with_none_installed();
         let targets = BuildTarget::all_defaults();
 
-        let status = checker.check_targets(&targets).expect("Failed to check targets");
+        let status = checker
+            .check_targets(&targets)
+            .expect("Failed to check targets");
 
         assert_eq!(status.len(), 4);
         for (_, info) in status {
@@ -330,14 +357,18 @@ mod tests {
         let checker = MockToolchainChecker::new(vec!["x86_64-unknown-linux-gnu".to_string()]);
         let targets = BuildTarget::all_defaults();
 
-        let status = checker.check_targets(&targets).expect("Failed to check targets");
+        let status = checker
+            .check_targets(&targets)
+            .expect("Failed to check targets");
 
         assert_eq!(status.len(), 4);
 
         let linux = status.get("linux-x86_64").expect("linux-x86_64 not found");
         assert_eq!(linux.status, ToolchainStatus::Available);
 
-        let windows = status.get("windows-x86_64").expect("windows-x86_64 not found");
+        let windows = status
+            .get("windows-x86_64")
+            .expect("windows-x86_64 not found");
         assert_eq!(windows.status, ToolchainStatus::Missing);
     }
 

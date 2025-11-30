@@ -106,19 +106,19 @@ impl ConflictResolver {
             RegenerationConflict::Metadata { .. } => {
                 // For metadata conflicts, prefer generated version
                 ResolutionDecision::UseGenerated
-            }
+            },
             RegenerationConflict::Code { .. } => {
                 // For code conflicts, require manual resolution
                 ResolutionDecision::Manual
-            }
+            },
             RegenerationConflict::Template { .. } => {
                 // For template conflicts, require manual resolution
                 ResolutionDecision::Manual
-            }
+            },
             RegenerationConflict::Rule { .. } => {
                 // For rule conflicts, require manual resolution
                 ResolutionDecision::Manual
-            }
+            },
         }
     }
 
@@ -144,11 +144,11 @@ impl ConflictResolver {
                 } else {
                     ResolutionDecision::Manual
                 }
-            }
+            },
             _ => {
                 // For non-rule conflicts, prefer generated version
                 ResolutionDecision::UseGenerated
-            }
+            },
         }
     }
 
@@ -166,18 +166,18 @@ impl ConflictResolver {
         match conflict {
             RegenerationConflict::Metadata { entity, field, .. } => {
                 format!("metadata:{}:{}", entity, field)
-            }
+            },
             RegenerationConflict::Code {
                 file, line_number, ..
             } => {
                 format!("code:{}:{}", file, line_number)
-            }
+            },
             RegenerationConflict::Template { file, .. } => {
                 format!("template:{}", file)
-            }
+            },
             RegenerationConflict::Rule { rule_id, .. } => {
                 format!("rule:{}", rule_id)
-            }
+            },
         }
     }
 
@@ -190,19 +190,19 @@ impl ConflictResolver {
         match (conflict, decision) {
             (_, ResolutionDecision::UseCurrent) => {
                 "Keeping current version based on resolution strategy".to_string()
-            }
+            },
             (_, ResolutionDecision::UseGenerated) => {
                 "Using generated version based on resolution strategy".to_string()
-            }
+            },
             (_, ResolutionDecision::Merge) => {
                 "Merging both versions based on resolution strategy".to_string()
-            }
+            },
             (_, ResolutionDecision::Manual) => {
                 "Manual resolution required for this conflict".to_string()
-            }
+            },
             (_, ResolutionDecision::Rollback) => {
                 "Rolling back to previous state due to unresolvable conflict".to_string()
-            }
+            },
         }
     }
 

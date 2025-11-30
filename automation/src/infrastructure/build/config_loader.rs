@@ -162,7 +162,7 @@ impl BuildConfigLoader for FileConfigLoader {
         }
 
         for target in targets {
-            target.validate().map_err(|e| ValidationError::InvalidTarget(e))?;
+            target.validate().map_err(ValidationError::InvalidTarget)?;
         }
 
         Ok(())
@@ -222,7 +222,7 @@ impl BuildConfigLoader for MemoryConfigLoader {
         }
 
         for target in targets {
-            target.validate().map_err(|e| ValidationError::InvalidTarget(e))?;
+            target.validate().map_err(ValidationError::InvalidTarget)?;
         }
 
         Ok(())
@@ -307,12 +307,12 @@ mod tests {
 
     #[test]
     fn test_file_loader_toml() {
-        use tempfile::NamedTempFile;
         use std::io::Write;
-        
+        use tempfile::NamedTempFile;
+
         let temp_dir = tempfile::TempDir::new().expect("Failed to create temp dir");
         let config_path = temp_dir.path().join("config.toml");
-        
+
         let mut file = std::fs::File::create(&config_path).expect("Failed to create file");
         let config_content = r#"
 [[targets]]
@@ -335,12 +335,12 @@ compiler_flags = []
 
     #[test]
     fn test_file_loader_json() {
-        use tempfile::NamedTempFile;
         use std::io::Write;
-        
+        use tempfile::NamedTempFile;
+
         let temp_dir = tempfile::TempDir::new().expect("Failed to create temp dir");
         let config_path = temp_dir.path().join("config.json");
-        
+
         let mut file = std::fs::File::create(&config_path).expect("Failed to create file");
         let config_content = r#"
 {
@@ -381,7 +381,8 @@ compiler_flags = []
     #[test]
     fn test_file_loader_unsupported_extension() {
         let mut file = NamedTempFile::new().expect("Failed to create temp file");
-        file.write_all(b"content").expect("Failed to write to temp file");
+        file.write_all(b"content")
+            .expect("Failed to write to temp file");
 
         let path = file.path().to_path_buf();
         let yaml_path = path.with_extension("yaml");
@@ -390,9 +391,6 @@ compiler_flags = []
         let result = loader.load_targets();
 
         assert!(result.is_err());
-        assert!(result
-            .unwrap_err()
-            .to_string()
-            .contains("TOML or JSON"));
+        assert!(result.unwrap_err().to_string().contains("TOML or JSON"));
     }
 }

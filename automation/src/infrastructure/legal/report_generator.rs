@@ -42,41 +42,33 @@ impl ReportGeneratorImpl {
 
         // Header validation recommendations
         if !results.header_scan.files_without_headers.is_empty() {
-            recommendations.push(
-                format!(
-                    "2. Add copyright headers to {} source file(s) that are missing them.",
-                    results.header_scan.files_without_headers.len()
-                )
-            );
+            recommendations.push(format!(
+                "2. Add copyright headers to {} source file(s) that are missing them.",
+                results.header_scan.files_without_headers.len()
+            ));
         }
 
         if !results.header_scan.malformed_headers.is_empty() {
-            recommendations.push(
-                format!(
-                    "3. Fix {} malformed copyright header(s) to match the standard format.",
-                    results.header_scan.malformed_headers.len()
-                )
-            );
+            recommendations.push(format!(
+                "3. Fix {} malformed copyright header(s) to match the standard format.",
+                results.header_scan.malformed_headers.len()
+            ));
         }
 
         // Dependency compatibility recommendations
         if results.dependency_check.incompatible_count > 0 {
-            recommendations.push(
-                format!(
-                    "4. Resolve {} license incompatibility/incompatibilities with dependencies.",
-                    results.dependency_check.incompatible_count
-                )
-            );
+            recommendations.push(format!(
+                "4. Resolve {} license incompatibility/incompatibilities with dependencies.",
+                results.dependency_check.incompatible_count
+            ));
         }
 
         // Private reference recommendations
         if !results.private_refs.is_empty() {
-            recommendations.push(
-                format!(
-                    "5. Remove or replace {} private reference(s) found in the codebase.",
-                    results.private_refs.len()
-                )
-            );
+            recommendations.push(format!(
+                "5. Remove or replace {} private reference(s) found in the codebase.",
+                results.private_refs.len()
+            ));
         }
 
         recommendations
@@ -98,7 +90,10 @@ impl ReportGenerator for ReportGeneratorImpl {
         report.push_str("=======================\n");
 
         // Timestamp
-        report.push_str(&format!("Generated: {}\n", results.timestamp.format("%Y-%m-%d %H:%M:%S UTC")));
+        report.push_str(&format!(
+            "Generated: {}\n",
+            results.timestamp.format("%Y-%m-%d %H:%M:%S UTC")
+        ));
 
         // Overall Status
         report.push_str(&Self::format_header("OVERALL STATUS"));
@@ -112,7 +107,11 @@ impl ReportGenerator for ReportGeneratorImpl {
         report.push_str(&Self::format_header("SUMMARY"));
         report.push_str(&format!(
             "License File: {}\n",
-            if results.license_check.exists { "✓ Present" } else { "✗ Missing" }
+            if results.license_check.exists {
+                "✓ Present"
+            } else {
+                "✗ Missing"
+            }
         ));
         report.push_str(&format!(
             "Copyright Headers: {:.1}% coverage ({}/{})\n",
@@ -139,7 +138,10 @@ impl ReportGenerator for ReportGeneratorImpl {
                 report.push_str("✗ File format is invalid (must be plain text or markdown)\n");
             }
             if let Some(license_type) = results.license_check.license_type {
-                report.push_str(&format!("✓ Identified license: {}\n", license_type.display_name()));
+                report.push_str(&format!(
+                    "✓ Identified license: {}\n",
+                    license_type.display_name()
+                ));
             } else {
                 report.push_str("✗ Could not identify a recognized open-source license\n");
             }
@@ -201,7 +203,10 @@ impl ReportGenerator for ReportGeneratorImpl {
         if results.private_refs.is_empty() {
             report.push_str("✓ No private references detected\n");
         } else {
-            report.push_str(&format!("✗ {} private reference(s) detected:\n", results.private_refs.len()));
+            report.push_str(&format!(
+                "✗ {} private reference(s) detected:\n",
+                results.private_refs.len()
+            ));
             for private_ref in &results.private_refs {
                 report.push_str(&format!(
                     "  - {} (line {}): [{}]\n",
@@ -223,7 +228,7 @@ impl ReportGenerator for ReportGeneratorImpl {
         }
 
         // Footer
-        report.push_str("\n");
+        report.push('\n');
         report.push_str("For more information on legal compliance, see the documentation.\n");
 
         Ok(report)
@@ -647,7 +652,10 @@ mod property_tests {
             header_scan: HeaderScanResult {
                 total_files: 20,
                 files_with_headers: 18,
-                files_without_headers: vec![PathBuf::from("src/test.rs"), PathBuf::from("src/util.rs")],
+                files_without_headers: vec![
+                    PathBuf::from("src/test.rs"),
+                    PathBuf::from("src/util.rs"),
+                ],
                 malformed_headers: vec![],
             },
             dependency_check: CompatibilityReport {

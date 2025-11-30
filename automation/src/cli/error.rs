@@ -299,10 +299,10 @@ impl ErrorFormatter {
         match error {
             CliErrorType::InvalidArgument { arg, reason } => {
                 self.format_invalid_argument(&arg, &reason, command)
-            }
+            },
             CliErrorType::MissingRequired { options } => {
                 self.format_missing_required(&options, command)
-            }
+            },
             CliErrorType::UnknownCommand { command: cmd } => self.format_unknown_command(&cmd),
             CliErrorType::InvalidOptionValue {
                 option,

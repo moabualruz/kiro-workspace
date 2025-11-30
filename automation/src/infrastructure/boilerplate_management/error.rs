@@ -34,20 +34,20 @@ impl fmt::Display for BoilerplateError {
             BoilerplateError::NotFound(msg) => write!(f, "Boilerplate not found: {}", msg),
             BoilerplateError::InvalidConfiguration(msg) => {
                 write!(f, "Invalid configuration: {}", msg)
-            }
+            },
             BoilerplateError::FeatureCompatibility(msg) => {
                 write!(f, "Feature compatibility error: {}", msg)
-            }
+            },
             BoilerplateError::GenerationFailed(msg) => write!(f, "Generation failed: {}", msg),
             BoilerplateError::StandardsViolation(msg) => write!(f, "Standards violation: {}", msg),
             BoilerplateError::StorageError(msg) => write!(f, "Storage error: {}", msg),
             BoilerplateError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
             BoilerplateError::DocumentIntegration(msg) => {
                 write!(f, "Document integration error: {}", msg)
-            }
+            },
             BoilerplateError::PatternNotFound(msg) => {
                 write!(f, "Architectural pattern not found: {}", msg)
-            }
+            },
         }
     }
 }

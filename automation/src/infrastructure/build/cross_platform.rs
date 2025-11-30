@@ -52,7 +52,7 @@ impl fmt::Display for Architecture {
 ///
 /// Each build target corresponds to a Rust toolchain target triple that can be
 /// installed via rustup (e.g., x86_64-unknown-linux-gnu).
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct BuildTarget {
     /// Human-readable name for the target (e.g., "linux-x86_64")
     pub name: String,
@@ -172,25 +172,25 @@ impl BuildTarget {
         // Validate architecture part
         let arch_str = parts[0];
         match arch_str {
-            "x86_64" | "aarch64" | "i686" | "arm" => {}
+            "x86_64" | "aarch64" | "i686" | "arm" => {},
             _ => {
                 return Err(format!(
                     "Invalid architecture '{}' in rustup target '{}': expected x86_64, aarch64, i686, or arm",
                     arch_str, self.rustup_target
                 ));
-            }
+            },
         }
 
         // Validate OS part (third component)
         let os_str = parts[2];
         match os_str {
-            "linux" | "darwin" | "windows" | "apple" => {}
+            "linux" | "darwin" | "windows" | "apple" => {},
             _ => {
                 return Err(format!(
                     "Invalid OS '{}' in rustup target '{}': expected linux, darwin, windows, or apple",
                     os_str, self.rustup_target
                 ));
-            }
+            },
         }
 
         Ok(())
@@ -306,7 +306,10 @@ mod tests {
         assert_eq!(target.binary_name("automation"), "automation-linux-x86_64");
 
         let target = BuildTarget::windows_x86_64();
-        assert_eq!(target.binary_name("automation"), "automation-windows-x86_64.exe");
+        assert_eq!(
+            target.binary_name("automation"),
+            "automation-windows-x86_64.exe"
+        );
 
         let target = BuildTarget::macos_arm64();
         assert_eq!(target.binary_name("automation"), "automation-macos-arm64");

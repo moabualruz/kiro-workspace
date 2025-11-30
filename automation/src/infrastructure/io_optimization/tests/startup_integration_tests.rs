@@ -308,9 +308,7 @@ mod startup_integration_tests {
             // Register multiple modules
             for i in 0..5 {
                 let module_name = format!("module_{}", i);
-                integration
-                    .register_module(module_name, || Ok(()))
-                    .unwrap();
+                integration.register_module(module_name, || Ok(())).unwrap();
             }
 
             // Load all modules

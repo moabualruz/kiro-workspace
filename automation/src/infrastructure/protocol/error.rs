@@ -49,7 +49,7 @@ impl fmt::Display for ProtocolError {
             ProtocolError::UnknownMessageType(msg) => write!(f, "Unknown message type: {}", msg),
             ProtocolError::InvalidMessageFormat(msg) => {
                 write!(f, "Invalid message format: {}", msg)
-            }
+            },
             ProtocolError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
         }
     }

@@ -42,7 +42,7 @@ impl fmt::Display for PatternExtractionError {
                 message,
             } => {
                 write!(f, "Parsing error in {} ({}): {}", file, language, message)
-            }
+            },
             PatternExtractionError::Extraction {
                 pattern_type,
                 message,
@@ -52,19 +52,19 @@ impl fmt::Display for PatternExtractionError {
                     "Extraction error for {} patterns: {}",
                     pattern_type, message
                 )
-            }
+            },
             PatternExtractionError::Storage { operation, message } => {
                 write!(f, "Storage error during {}: {}", operation, message)
-            }
+            },
             PatternExtractionError::Validation { field, message } => {
                 write!(f, "Validation error in {}: {}", field, message)
-            }
+            },
             PatternExtractionError::Config { setting, message } => {
                 write!(f, "Configuration error for {}: {}", setting, message)
-            }
+            },
             PatternExtractionError::Integration { component, message } => {
                 write!(f, "Integration error with {}: {}", component, message)
-            }
+            },
         }
     }
 }
@@ -317,13 +317,13 @@ impl ErrorRecovery {
             RecoveryStrategy::LogAndContinue => {
                 eprintln!("Error (continuing): {}", e);
                 Ok(None)
-            }
+            },
             RecoveryStrategy::LogAndFail => Err(e),
             RecoveryStrategy::RetryWithBackoff => Err(e),
             RecoveryStrategy::SkipAndContinue => {
                 eprintln!("Error (skipping): {}", e);
                 Ok(None)
-            }
+            },
         })
     }
 
@@ -343,7 +343,7 @@ impl ErrorRecovery {
                         let delay = std::time::Duration::from_millis(100 * (2_u64.pow(attempt)));
                         tokio::time::sleep(delay).await;
                     }
-                }
+                },
             }
         }
 

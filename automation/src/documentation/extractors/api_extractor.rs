@@ -3,10 +3,12 @@
 //! Extracts public API definitions from source code using AST parsing.
 //! Implements Requirements F27-4.1, F27-4.2, F27-4.3, F27-4.4
 
-use crate::documentation::{ApiItem, ApiItemType, CodeExample, Parameter, Result, DocumentationError};
-use std::path::Path;
-use std::fs;
+use crate::documentation::{
+    ApiItem, ApiItemType, CodeExample, DocumentationError, Parameter, Result,
+};
 use regex::Regex;
+use std::fs;
+use std::path::Path;
 
 /// Extracts API metadata from source code
 pub struct ApiMetadataExtractor;
@@ -41,10 +43,8 @@ impl ApiMetadataExtractor {
             return Ok(());
         }
 
-        for entry in fs::read_dir(dir)
-            .map_err(|e| DocumentationError::IoError(e))?
-        {
-            let entry = entry.map_err(|e| DocumentationError::IoError(e))?;
+        for entry in fs::read_dir(dir).map_err(DocumentationError::IoError)? {
+            let entry = entry.map_err(DocumentationError::IoError)?;
             let path = entry.path();
 
             if path.is_dir() {
@@ -56,7 +56,7 @@ impl ApiMetadataExtractor {
                         }
                     }
                 }
-            } else if path.extension().map_or(false, |ext| ext == "rs") {
+            } else if path.extension().is_some_and(|ext| ext == "rs") {
                 self.extract_from_file(&path, items)?;
             }
         }
@@ -66,8 +66,7 @@ impl ApiMetadataExtractor {
 
     /// Extract public items from a single Rust file
     fn extract_from_file(&self, file_path: &Path, items: &mut Vec<ApiItem>) -> Result<()> {
-        let content = fs::read_to_string(file_path)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(file_path).map_err(DocumentationError::IoError)?;
 
         let lines: Vec<&str> = content.lines().collect();
         let mut i = 0;
@@ -103,8 +102,8 @@ impl ApiMetadataExtractor {
     /// Extract function item from line
     fn extract_function_item(&self, line: &str, _lines: &[&str], _index: usize) -> Option<ApiItem> {
         // Extract function name and signature
-        let re = Regex::new(r"pub fn (\w+)\s*\((.*?)\)\s*(?:->|{)").ok()?;
-        
+        let re = Regex::new(r"pub fn (\w+)\s*\((.*?)\)\s*(?:->|\{)").ok()?;
+
         if let Some(caps) = re.captures(line) {
             let name = caps.get(1)?.as_str().to_string();
             let params_str = caps.get(2)?.as_str();
@@ -145,7 +144,7 @@ impl ApiMetadataExtractor {
     /// Extract struct item from line
     fn extract_struct_item(&self, line: &str) -> Option<ApiItem> {
         let re = Regex::new(r"pub struct (\w+)").ok()?;
-        
+
         if let Some(caps) = re.captures(line) {
             let name = caps.get(1)?.as_str().to_string();
 
@@ -164,15 +163,11 @@ impl ApiMetadataExtractor {
     /// Extract trait item from line
     fn extract_trait_item(&self, line: &str) -> Option<ApiItem> {
         let re = Regex::new(r"pub trait (\w+)").ok()?;
-        
+
         if let Some(caps) = re.captures(line) {
             let name = caps.get(1)?.as_str().to_string();
 
-            let item = ApiItem::new(
-                name.clone(),
-                ApiItemType::Trait,
-                format!("Trait: {}", name),
-            );
+            let item = ApiItem::new(name.clone(), ApiItemType::Trait, format!("Trait: {}", name));
 
             Some(item)
         } else {

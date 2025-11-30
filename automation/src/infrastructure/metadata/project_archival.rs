@@ -50,14 +50,14 @@ impl std::fmt::Display for ArchivalReason {
                     write!(f, " (replaced by {})", id)?;
                 }
                 Ok(())
-            }
+            },
             ArchivalReason::NoLongerNeeded => write!(f, "No longer needed"),
             ArchivalReason::Migrated { target_workspace } => {
                 write!(f, "Migrated to {}", target_workspace)
-            }
+            },
             ArchivalReason::Consolidated { consolidated_into } => {
                 write!(f, "Consolidated into {}", consolidated_into)
-            }
+            },
             ArchivalReason::EndOfLife => write!(f, "End of life"),
             ArchivalReason::Custom(reason) => write!(f, "{}", reason),
         }
@@ -231,7 +231,7 @@ impl ArchivalValidator {
                     ));
                 }
                 Ok(())
-            }
+            },
             ArchivalReason::Migrated { target_workspace } => {
                 if target_workspace.is_empty() {
                     return Err(MetadataError::invalid(
@@ -239,7 +239,7 @@ impl ArchivalValidator {
                     ));
                 }
                 Ok(())
-            }
+            },
             ArchivalReason::Consolidated { consolidated_into } => {
                 if consolidated_into.is_empty() {
                     return Err(MetadataError::invalid(
@@ -247,7 +247,7 @@ impl ArchivalValidator {
                     ));
                 }
                 Ok(())
-            }
+            },
             _ => Ok(()),
         }
     }

@@ -11,11 +11,8 @@ use super::reproducibility::ReproducibilityReport;
 /// Trait for managing package creation and verification
 pub trait PackageManager: Send + Sync {
     /// Create a package for the given platform
-    fn create_package(
-        &self,
-        platform: Platform,
-        artifacts: &[PathBuf],
-    ) -> PackagingResult<Package>;
+    fn create_package(&self, platform: Platform, artifacts: &[PathBuf])
+        -> PackagingResult<Package>;
 
     /// Verify a package is valid
     fn verify_package(&self, package: &Package) -> PackagingResult<()>;

@@ -258,7 +258,9 @@ mod tests {
     #[test]
     fn test_register_duplicate_module() {
         let loader = LazyModuleLoader::new();
-        loader.register("test_module".to_string(), || Ok(())).unwrap();
+        loader
+            .register("test_module".to_string(), || Ok(()))
+            .unwrap();
         let result = loader.register("test_module".to_string(), || Ok(()));
         assert!(result.is_err());
     }
@@ -266,7 +268,9 @@ mod tests {
     #[test]
     fn test_ensure_loaded() {
         let loader = LazyModuleLoader::new();
-        loader.register("test_module".to_string(), || Ok(())).unwrap();
+        loader
+            .register("test_module".to_string(), || Ok(()))
+            .unwrap();
         assert!(!loader.is_loaded("test_module"));
         loader.ensure_loaded("test_module").unwrap();
         assert!(loader.is_loaded("test_module"));

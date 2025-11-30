@@ -97,16 +97,10 @@ impl WorkspaceConfig {
                 "benches".to_string(),
                 "docs".to_string(),
             ],
-            Language::TypeScript => vec![
-                "src".to_string(),
-                "tests".to_string(),
-                "docs".to_string(),
-            ],
-            Language::Python => vec![
-                "src".to_string(),
-                "tests".to_string(),
-                "docs".to_string(),
-            ],
+            Language::TypeScript => {
+                vec!["src".to_string(), "tests".to_string(), "docs".to_string()]
+            },
+            Language::Python => vec!["src".to_string(), "tests".to_string(), "docs".to_string()],
             Language::Go => vec![
                 "cmd".to_string(),
                 "pkg".to_string(),
@@ -118,16 +112,8 @@ impl WorkspaceConfig {
                 "src/test".to_string(),
                 "docs".to_string(),
             ],
-            Language::Php => vec![
-                "src".to_string(),
-                "tests".to_string(),
-                "docs".to_string(),
-            ],
-            Language::Dart => vec![
-                "lib".to_string(),
-                "test".to_string(),
-                "docs".to_string(),
-            ],
+            Language::Php => vec!["src".to_string(), "tests".to_string(), "docs".to_string()],
+            Language::Dart => vec!["lib".to_string(), "test".to_string(), "docs".to_string()],
         }
     }
 }
@@ -172,30 +158,18 @@ impl TestConfig {
             vec!["*_test.rs".to_string(), "tests/**/*.rs".to_string()],
         );
 
-        patterns.insert(
-            "go".to_string(),
-            vec!["*_test.go".to_string()],
-        );
+        patterns.insert("go".to_string(), vec!["*_test.go".to_string()]);
 
-        patterns.insert(
-            "java".to_string(),
-            vec!["*Test.java".to_string()],
-        );
+        patterns.insert("java".to_string(), vec!["*Test.java".to_string()]);
 
-        patterns.insert(
-            "kotlin".to_string(),
-            vec!["*Test.kt".to_string()],
-        );
+        patterns.insert("kotlin".to_string(), vec!["*Test.kt".to_string()]);
 
         patterns.insert(
             "php".to_string(),
             vec!["*Test.php".to_string(), "test_*.php".to_string()],
         );
 
-        patterns.insert(
-            "dart".to_string(),
-            vec!["*_test.dart".to_string()],
-        );
+        patterns.insert("dart".to_string(), vec!["*_test.dart".to_string()]);
 
         Self {
             patterns,
@@ -357,7 +331,10 @@ mod tests {
     #[test]
     fn test_language_parsing() {
         assert_eq!("rust".parse::<Language>().unwrap(), Language::Rust);
-        assert_eq!("typescript".parse::<Language>().unwrap(), Language::TypeScript);
+        assert_eq!(
+            "typescript".parse::<Language>().unwrap(),
+            Language::TypeScript
+        );
         assert_eq!("python".parse::<Language>().unwrap(), Language::Python);
     }
 

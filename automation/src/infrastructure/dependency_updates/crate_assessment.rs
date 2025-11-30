@@ -1,8 +1,8 @@
 //! Crate assessment and trustworthiness evaluation
 
+use crate::infrastructure::dependency_updates::error::Result;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use crate::infrastructure::dependency_updates::error::Result;
 use std::collections::HashMap;
 
 /// Maintenance status of a crate
@@ -295,11 +295,7 @@ impl CratesIoClient for DefaultCratesIoClient {
 /// Trait for assessing the security of a crate
 pub trait SecurityAssessor: Send + Sync {
     /// Assesses the security of a crate
-    fn assess(
-        &self,
-        crate_name: &str,
-        metadata: &CrateMetadata,
-    ) -> Result<SecurityAssessment>;
+    fn assess(&self, crate_name: &str, metadata: &CrateMetadata) -> Result<SecurityAssessment>;
 }
 
 /// Default implementation of SecurityAssessor
@@ -363,15 +359,14 @@ impl Default for DefaultSecurityAssessor {
 }
 
 impl SecurityAssessor for DefaultSecurityAssessor {
-    fn assess(
-        &self,
-        _crate_name: &str,
-        metadata: &CrateMetadata,
-    ) -> Result<SecurityAssessment> {
+    fn assess(&self, _crate_name: &str, metadata: &CrateMetadata) -> Result<SecurityAssessment> {
         let maintenance_status = Self::determine_maintenance_status(metadata.last_updated);
         let reputation_score = Self::calculate_reputation_score(metadata);
 
-        Ok(SecurityAssessment::new(maintenance_status, reputation_score))
+        Ok(SecurityAssessment::new(
+            maintenance_status,
+            reputation_score,
+        ))
     }
 }
 
@@ -410,7 +405,7 @@ impl DefaultAlternativeCrateFinder {
     fn extract_keywords(crate_name: &str) -> Vec<String> {
         // Split by underscores and hyphens to get keywords
         crate_name
-            .split(|c| c == '_' || c == '-')
+            .split(['_', '-'])
             .filter(|s| !s.is_empty() && s.len() > 2)
             .map(|s| s.to_string())
             .collect()
@@ -470,7 +465,7 @@ impl DefaultAlternativeCrateFinder {
                         "Consider evaluating alternative implementations with similar functionality",
                     )]
                 }
-            }
+            },
         };
 
         Ok(alternatives)
@@ -498,7 +493,9 @@ impl AlternativeCrateFinder for DefaultAlternativeCrateFinder {
                     // Update security profile with assessment info
                     alt.security_profile = format!(
                         "{} (Maintenance: {}, Reputation: {})",
-                        alt.security_profile, assessment.maintenance_status, assessment.reputation_score
+                        alt.security_profile,
+                        assessment.maintenance_status,
+                        assessment.reputation_score
                     );
                 }
             }
@@ -542,23 +539,27 @@ impl DefaultAssessmentRecorder {
             return Ok(Vec::new());
         }
 
-        let content = std::fs::read_to_string(&self.assessments_path)
-            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Io(e.to_string()))?;
+        let content = std::fs::read_to_string(&self.assessments_path).map_err(|e| {
+            crate::infrastructure::dependency_updates::error::Error::Io(e.to_string())
+        })?;
 
-        serde_json::from_str(&content)
-            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Other(e.to_string()))
+        serde_json::from_str(&content).map_err(|e| {
+            crate::infrastructure::dependency_updates::error::Error::Other(e.to_string())
+        })
     }
 
     /// Saves all assessments to disk
     fn save_assessments(&self, assessments: &[CrateAssessment]) -> Result<()> {
         // Create parent directory if it doesn't exist
         if let Some(parent) = self.assessments_path.parent() {
-            std::fs::create_dir_all(parent)
-                .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Io(e.to_string()))?;
+            std::fs::create_dir_all(parent).map_err(|e| {
+                crate::infrastructure::dependency_updates::error::Error::Io(e.to_string())
+            })?;
         }
 
-        let json = serde_json::to_string_pretty(assessments)
-            .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Other(e.to_string()))?;
+        let json = serde_json::to_string_pretty(assessments).map_err(|e| {
+            crate::infrastructure::dependency_updates::error::Error::Other(e.to_string())
+        })?;
 
         std::fs::write(&self.assessments_path, json)
             .map_err(|e| crate::infrastructure::dependency_updates::error::Error::Io(e.to_string()))
@@ -570,7 +571,9 @@ impl AssessmentRecorder for DefaultAssessmentRecorder {
         let mut assessments = self.load_assessments()?;
 
         // Remove existing assessment for this crate/version if it exists
-        assessments.retain(|a| !(a.crate_name == assessment.crate_name && a.version == assessment.version));
+        assessments.retain(|a| {
+            !(a.crate_name == assessment.crate_name && a.version == assessment.version)
+        });
 
         // Add the new assessment
         assessments.push(assessment.clone());
@@ -652,8 +655,7 @@ mod tests {
 
     #[test]
     fn test_security_assessment_creation() {
-        let assessment =
-            SecurityAssessment::new(MaintenanceStatus::Active, 85);
+        let assessment = SecurityAssessment::new(MaintenanceStatus::Active, 85);
         assert_eq!(assessment.maintenance_status, MaintenanceStatus::Active);
         assert_eq!(assessment.reputation_score, 85);
         assert!(assessment.known_issues.is_empty());
@@ -682,7 +684,10 @@ mod tests {
         );
         assert_eq!(alt.name, "tokio");
         assert_eq!(alt.security_profile, "Well-maintained async runtime");
-        assert_eq!(alt.comparison, "Similar functionality with better performance");
+        assert_eq!(
+            alt.comparison,
+            "Similar functionality with better performance"
+        );
     }
 
     #[test]
@@ -947,7 +952,13 @@ mod tests {
         let decision1 = AssessmentDecision::Pending {
             review_notes: "Awaiting review".to_string(),
         };
-        let assessment1 = CrateAssessment::new("serde", "1.0.0", metadata.clone(), security.clone(), decision1);
+        let assessment1 = CrateAssessment::new(
+            "serde",
+            "1.0.0",
+            metadata.clone(),
+            security.clone(),
+            decision1,
+        );
 
         recorder.record(&assessment1).unwrap();
 
@@ -964,7 +975,7 @@ mod tests {
         match retrieved_assessment.decision {
             AssessmentDecision::Approved { .. } => {
                 // Expected
-            }
+            },
             _ => panic!("Expected Approved decision"),
         }
     }

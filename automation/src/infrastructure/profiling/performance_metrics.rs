@@ -112,8 +112,7 @@ impl ConfigMetrics {
         if self.baseline_parse_time.as_secs_f64() == 0.0 {
             0.0
         } else {
-            ((self.baseline_parse_time.as_secs_f64()
-                - self.optimized_parse_time.as_secs_f64())
+            ((self.baseline_parse_time.as_secs_f64() - self.optimized_parse_time.as_secs_f64())
                 / self.baseline_parse_time.as_secs_f64())
                 * 100.0
         }
@@ -139,7 +138,11 @@ pub struct PerformanceMetrics {
 impl PerformanceMetrics {
     /// Creates new performance metrics
     pub fn new(startup: OperationMetric, io: IOStats, config: ConfigMetrics) -> Self {
-        Self { startup, io, config }
+        Self {
+            startup,
+            io,
+            config,
+        }
     }
 
     /// Calculates startup improvement percentage
@@ -303,22 +306,16 @@ mod tests {
 
     #[test]
     fn test_config_metrics_improvement() {
-        let metrics = ConfigMetrics::new(
-            Duration::from_millis(100),
-            Duration::from_millis(75),
-            0.8,
-        );
+        let metrics =
+            ConfigMetrics::new(Duration::from_millis(100), Duration::from_millis(75), 0.8);
         let improvement = metrics.improvement_percent();
         assert!((improvement - 25.0).abs() < 0.01);
     }
 
     #[test]
     fn test_config_metrics_meets_target() {
-        let metrics = ConfigMetrics::new(
-            Duration::from_millis(100),
-            Duration::from_millis(74),
-            0.8,
-        );
+        let metrics =
+            ConfigMetrics::new(Duration::from_millis(100), Duration::from_millis(74), 0.8);
         assert!(metrics.meets_target(25.0));
     }
 
@@ -330,11 +327,7 @@ mod tests {
             Duration::from_millis(80),
         );
         let io = IOStats::new(100, 1000, 700);
-        let config = ConfigMetrics::new(
-            Duration::from_millis(100),
-            Duration::from_millis(75),
-            0.8,
-        );
+        let config = ConfigMetrics::new(Duration::from_millis(100), Duration::from_millis(75), 0.8);
 
         let metrics = PerformanceMetrics::new(startup, io, config);
         let result = metrics.validate_targets();
@@ -353,11 +346,7 @@ mod tests {
             Duration::from_millis(80),
         );
         let io = IOStats::new(100, 1000, 700);
-        let config = ConfigMetrics::new(
-            Duration::from_millis(100),
-            Duration::from_millis(75),
-            0.8,
-        );
+        let config = ConfigMetrics::new(Duration::from_millis(100), Duration::from_millis(75), 0.8);
 
         let metrics = PerformanceMetrics::new(startup, io, config);
         let report = metrics.generate_report();
@@ -385,11 +374,7 @@ mod tests {
             Duration::from_millis(80),
         );
         let io = IOStats::new(100, 1000, 700);
-        let config = ConfigMetrics::new(
-            Duration::from_millis(100),
-            Duration::from_millis(75),
-            0.8,
-        );
+        let config = ConfigMetrics::new(Duration::from_millis(100), Duration::from_millis(75), 0.8);
 
         let metrics = PerformanceMetrics::new(startup, io, config);
         let report = metrics.generate_report();

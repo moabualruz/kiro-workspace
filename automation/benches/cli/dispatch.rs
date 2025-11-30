@@ -3,9 +3,9 @@
 //! Measures end-to-end CLI dispatch time including startup, parsing, routing, and execution.
 //! This is the most comprehensive benchmark for CLI performance.
 
+use clap::Parser;
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
 use workspace_tools::cli::parser::CliParser;
-use clap::Parser;
 
 /// Benchmark full CLI dispatch
 ///
@@ -38,14 +38,7 @@ fn cli_dispatch_benchmark(c: &mut Criterion) {
 
     c.bench_function("dispatch_with_global_flags", |b| {
         b.iter(|| {
-            let args = vec![
-                "wst",
-                "--verbose",
-                "--format",
-                "json",
-                "project",
-                "list",
-            ];
+            let args = vec!["wst", "--verbose", "--format", "json", "project", "list"];
             let result = CliParser::parse_from(black_box(args));
             black_box(result)
         });

@@ -7,17 +7,17 @@
 //! - Exit code consistency
 //! - Result aggregation and reporting
 
+use std::path::Path;
+use workspace_tools::infrastructure::dependency_updates::test_executor::TestResult;
+use workspace_tools::infrastructure::testing::failure_detection::{
+    DefaultFailureReporter, FailureDetectionResult, FailureReporter, TestFailure,
+};
 use workspace_tools::infrastructure::testing::test_automation_orchestrator::{
     DefaultTestAutomationOrchestrator, TestAutomationConfig, TestAutomationOrchestrator,
 };
 use workspace_tools::infrastructure::testing::unified_result_reporter::{
     AggregatedTestResult, DefaultUnifiedResultReporter, UnifiedResultReporter,
 };
-use workspace_tools::infrastructure::testing::failure_detection::{
-    DefaultFailureReporter, FailureDetectionResult, FailureReporter, TestFailure,
-};
-use workspace_tools::infrastructure::dependency_updates::test_executor::TestResult;
-use std::path::Path;
 
 /// Test that the orchestrator can be created and configured
 #[test]
@@ -30,7 +30,7 @@ fn test_cicd_orchestrator_creation() {
     assert!(config.run_property_tests);
     assert!(config.measure_coverage);
     assert!(!config.fail_fast);
-    
+
     // Verify orchestrator can be used
     let result = orchestrator.execute_all_tests(Path::new("."), &config);
     assert!(result.is_ok());
@@ -56,7 +56,7 @@ fn test_cicd_orchestrator_returns_aggregated_results() {
 
     // Verify result structure
     assert_eq!(result.exit_code, 0);
-    assert!(result.total_duration_ms >= 0);
+    assert!(result.total_duration_ms > 0);
 }
 
 /// Test that exit code is 0 when all tests pass
@@ -198,7 +198,8 @@ fn test_cicd_failure_detection_multiple_failure_types() {
         2000,
     );
 
-    let result = FailureDetectionResult::new(vec![unit_failure, integration_failure, property_failure]);
+    let result =
+        FailureDetectionResult::new(vec![unit_failure, integration_failure, property_failure]);
 
     assert!(result.has_failures);
     assert_eq!(result.failure_count, 3);
@@ -416,7 +417,8 @@ fn test_cicd_failure_reporter_groups_by_type() {
         5000,
     );
 
-    let result = FailureDetectionResult::new(vec![unit_failure1, unit_failure2, integration_failure]);
+    let result =
+        FailureDetectionResult::new(vec![unit_failure1, unit_failure2, integration_failure]);
     let output = reporter.format_console(&result);
 
     // Verify output contains grouped failures
@@ -436,10 +438,7 @@ fn test_cicd_test_failure_with_stack_trace() {
     .with_stack_trace("at line 42\nat line 43".to_string());
 
     assert!(failure.stack_trace.is_some());
-    assert_eq!(
-        failure.stack_trace.unwrap(),
-        "at line 42\nat line 43"
-    );
+    assert_eq!(failure.stack_trace.unwrap(), "at line 42\nat line 43");
 }
 
 /// Test that failure reporter formats stack traces in console output

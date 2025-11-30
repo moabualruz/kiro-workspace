@@ -251,7 +251,7 @@ fn test_cli_admin_reject_request() {
     match stored.status {
         RequestStatus::Rejected(reason) => {
             assert_eq!(reason, "Rationale does not justify exception");
-        }
+        },
         _ => panic!("Expected rejected status"),
     }
 }

@@ -313,7 +313,7 @@ impl QuestionGenerator {
                                 )
                                 .with_priority(question_priority)
                                 .with_related_assumption(description.to_string())
-                            }
+                            },
                             _ => ClarificationQuestion::new(
                                 format!("Please clarify: {}", description),
                                 QuestionType::FreeText,
@@ -414,7 +414,7 @@ impl AnswerValidator {
                 } else {
                     validated_answer = validated_answer.validated();
                 }
-            }
+            },
             QuestionType::MultipleChoice => {
                 // Validate against options
                 if let Some(options) = &question.options {
@@ -427,7 +427,7 @@ impl AnswerValidator {
                         ));
                     }
                 }
-            }
+            },
             QuestionType::YesNo => {
                 // Validate yes/no
                 let lower = answer.answer.to_lowercase();
@@ -437,7 +437,7 @@ impl AnswerValidator {
                     validated_answer = validated_answer
                         .with_validation_error("Answer must be 'yes' or 'no'".to_string());
                 }
-            }
+            },
             QuestionType::Numeric => {
                 // Validate numeric
                 if answer.answer.parse::<f64>().is_ok() {
@@ -446,7 +446,7 @@ impl AnswerValidator {
                     validated_answer = validated_answer
                         .with_validation_error("Answer must be a number".to_string());
                 }
-            }
+            },
             QuestionType::Structured => {
                 // Validate JSON
                 if serde_json::from_str::<Value>(&answer.answer).is_ok() {
@@ -455,7 +455,7 @@ impl AnswerValidator {
                     validated_answer = validated_answer
                         .with_validation_error("Answer must be valid JSON".to_string());
                 }
-            }
+            },
         }
 
         validated_answer

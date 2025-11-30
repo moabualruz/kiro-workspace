@@ -138,7 +138,7 @@ impl DirectoryManager {
             Ok(_) => {
                 let _ = fs::remove_file(&test_file);
                 Ok(())
-            }
+            },
             Err(e) => Err(super::error::PackagingError::directory(format!(
                 "{} directory is not writable: {}",
                 name, e
@@ -238,10 +238,7 @@ mod tests {
             manager.checksums_dir(),
             PathBuf::from("/tmp/dist/checksums")
         );
-        assert_eq!(
-            manager.metadata_dir(),
-            PathBuf::from("/tmp/dist/metadata")
-        );
+        assert_eq!(manager.metadata_dir(), PathBuf::from("/tmp/dist/metadata"));
     }
 
     #[test]

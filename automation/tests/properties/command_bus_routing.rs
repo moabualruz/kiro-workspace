@@ -297,7 +297,7 @@ async fn test_missing_handler_error() {
                 command_type.contains("TestCommand"),
                 "Should contain TestCommand in type name"
             );
-        }
+        },
         _ => panic!("Should return HandlerNotFound error"),
     }
 }

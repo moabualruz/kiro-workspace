@@ -131,7 +131,7 @@ impl ValidationResult {
             ViolationSeverity::Critical => self.has_critical = true,
             ViolationSeverity::Error => self.has_errors = true,
             ViolationSeverity::Warning => self.has_warnings = true,
-            ViolationSeverity::Info => {}
+            ViolationSeverity::Info => {},
         }
         self.total_violations += 1;
         self.violations.push(violation);

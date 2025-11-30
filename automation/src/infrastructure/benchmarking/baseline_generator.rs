@@ -4,8 +4,7 @@
 
 use super::baseline::{Baseline, BaselineMetadata, BenchmarkResult};
 use super::metadata_collection::{
-    collect_cpu_info, collect_rust_version, collect_system_info, generate_timestamp,
-    record_creator,
+    collect_cpu_info, collect_rust_version, collect_system_info, generate_timestamp, record_creator,
 };
 
 /// Generate a new baseline with current system metadata
@@ -38,10 +37,7 @@ pub fn generate_baseline() -> Result<Baseline, Box<dyn std::error::Error>> {
 ///
 /// * `baseline` - The baseline to add results to
 /// * `results` - Vector of benchmark results to add
-pub fn add_results(
-    baseline: &mut Baseline,
-    results: Vec<BenchmarkResult>,
-) {
+pub fn add_results(baseline: &mut Baseline, results: Vec<BenchmarkResult>) {
     for result in results {
         baseline.add_result(result);
     }

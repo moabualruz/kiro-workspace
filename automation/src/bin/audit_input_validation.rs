@@ -50,7 +50,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 
 /// Generate markdown report from audit report.
-fn generate_markdown_report(report: &workspace_tools::infrastructure::security::AuditReport) -> String {
+fn generate_markdown_report(
+    report: &workspace_tools::infrastructure::security::AuditReport,
+) -> String {
     let mut md = String::new();
 
     // Header
@@ -88,7 +90,7 @@ fn generate_markdown_report(report: &workspace_tools::infrastructure::security::
     for (input_type, count) in by_type.iter() {
         md.push_str(&format!("- **{}**: {}\n", input_type, count));
     }
-    md.push_str("\n");
+    md.push('\n');
 
     // Identified Entry Points
     md.push_str("## Identified Entry Points\n\n");
@@ -143,12 +145,17 @@ fn generate_markdown_report(report: &workspace_tools::infrastructure::security::
     // Recommendations
     md.push_str("## Recommendations\n\n");
     for (i, rec) in report.recommendations.iter().enumerate() {
-        md.push_str(&format!("### {}. {} ({})\n\n", i + 1, rec.description, rec.priority));
+        md.push_str(&format!(
+            "### {}. {} ({})\n\n",
+            i + 1,
+            rec.description,
+            rec.priority
+        ));
         md.push_str("**Implementation Steps:**\n\n");
         for (j, step) in rec.implementation_steps.iter().enumerate() {
             md.push_str(&format!("{}. {}\n", j + 1, step));
         }
-        md.push_str("\n");
+        md.push('\n');
     }
 
     // Conclusion

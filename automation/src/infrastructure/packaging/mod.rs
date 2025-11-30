@@ -52,9 +52,7 @@ pub use metadata::{MetadataManager, PackageMetadata};
 pub use models::{ChecksumEntry, ChecksumFile, Platform};
 pub use package::Package;
 pub use reproducibility::ReproducibilityReport;
-pub use traits::{
-    ChecksumGenerator, PackageManager, ReportGenerator, ReproducibilityVerifier,
-};
+pub use traits::{ChecksumGenerator, PackageManager, ReportGenerator, ReproducibilityVerifier};
 pub use verification::PackageVerifier;
 
 /// Prelude module for convenient imports

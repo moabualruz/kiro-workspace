@@ -167,10 +167,14 @@ pub use config_verification::{
 };
 
 // Re-export toolchain types
-pub use toolchain::{RustupToolchainChecker, ToolchainChecker, ToolchainError, ToolchainInfo, ToolchainStatus};
+pub use toolchain::{
+    RustupToolchainChecker, ToolchainChecker, ToolchainError, ToolchainInfo, ToolchainStatus,
+};
 
 // Re-export toolchain status types
-pub use toolchain_status::{DefaultToolchainStatusReporter, ToolchainStatusReport, ToolchainStatusReporter};
+pub use toolchain_status::{
+    DefaultToolchainStatusReporter, ToolchainStatusReport, ToolchainStatusReporter,
+};
 
 // Re-export verification report types
 pub use verification_report::{

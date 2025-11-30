@@ -153,7 +153,7 @@ impl LLMHealthCheckManager {
                     LLMHealthStatus::Healthy => "LLM is healthy and ready for use".to_string(),
                     LLMHealthStatus::Degraded => {
                         format!("LLM is degraded (response time: {}ms)", response_time_ms)
-                    }
+                    },
                     LLMHealthStatus::Unavailable => "LLM is unavailable".to_string(),
                 };
 

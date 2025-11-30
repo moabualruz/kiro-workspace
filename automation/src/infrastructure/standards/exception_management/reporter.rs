@@ -130,10 +130,10 @@ impl DefaultExceptionReporter {
                     super::ExceptionDuration::Permanent => {
                         // For permanent exceptions, use days since approval
                         (Utc::now() - e.approval_timestamp).num_days()
-                    }
+                    },
                     super::ExceptionDuration::TimeLimited { expires_at } => {
                         (*expires_at - e.approval_timestamp).num_days()
-                    }
+                    },
                 }
             })
             .sum();

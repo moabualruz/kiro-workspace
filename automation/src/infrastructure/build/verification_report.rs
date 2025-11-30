@@ -14,6 +14,7 @@ use thiserror::Error;
 
 /// Errors that can occur during verification report generation.
 #[derive(Debug, Error)]
+#[allow(clippy::enum_variant_names)]
 pub enum VerificationReportError {
     /// Failed to serialize report to JSON
     #[error("Failed to serialize report to JSON: {0}")]
@@ -153,18 +154,12 @@ impl VerificationReport {
                 "✗ FAILED"
             }
         ));
-        output.push_str(&format!(
-            "Total Targets: {}\n",
-            self.summary.total_targets
-        ));
+        output.push_str(&format!("Total Targets: {}\n", self.summary.total_targets));
         output.push_str(&format!(
             "Successful Builds: {}/{}\n",
             self.summary.successful_builds, self.summary.total_targets
         ));
-        output.push_str(&format!(
-            "Failed Builds: {}\n",
-            self.summary.failed_builds
-        ));
+        output.push_str(&format!("Failed Builds: {}\n", self.summary.failed_builds));
         output.push_str(&format!(
             "Verified Binaries: {}/{}\n",
             self.summary.verified_binaries,
@@ -182,31 +177,16 @@ impl VerificationReport {
             output.push('\n');
 
             for result in &self.build_results {
-                output.push_str(&format!(
-                    "Target: {}\n",
-                    result.target.name
-                ));
-                output.push_str(&format!(
-                    "  Status: {}\n",
-                    result.status
-                ));
-                output.push_str(&format!(
-                    "  Duration: {}ms\n",
-                    result.duration_ms
-                ));
+                output.push_str(&format!("Target: {}\n", result.target.name));
+                output.push_str(&format!("  Status: {}\n", result.status));
+                output.push_str(&format!("  Duration: {}ms\n", result.duration_ms));
 
                 if let Some(binary_path) = &result.binary_path {
-                    output.push_str(&format!(
-                        "  Binary: {}\n",
-                        binary_path.display()
-                    ));
+                    output.push_str(&format!("  Binary: {}\n", binary_path.display()));
                 }
 
                 if let Some(error) = &result.error_message {
-                    output.push_str(&format!(
-                        "  Error: {}\n",
-                        error
-                    ));
+                    output.push_str(&format!("  Error: {}\n", error));
                 }
             }
         }
@@ -218,29 +198,32 @@ impl VerificationReport {
             output.push('\n');
 
             for result in &self.verification_results {
-                output.push_str(&format!(
-                    "Target: {}\n",
-                    result.target_name
-                ));
+                output.push_str(&format!("Target: {}\n", result.target_name));
                 output.push_str(&format!(
                     "  Status: {}\n",
-                    if result.verified { "✓ VERIFIED" } else { "✗ FAILED" }
+                    if result.verified {
+                        "✓ VERIFIED"
+                    } else {
+                        "✗ FAILED"
+                    }
                 ));
-                output.push_str(&format!(
-                    "  Binary Exists: {}\n",
-                    result.binary_exists
-                ));
-                output.push_str(&format!(
-                    "  Binary Size: {} bytes\n",
-                    result.binary_size
-                ));
+                output.push_str(&format!("  Binary Exists: {}\n", result.binary_exists));
+                output.push_str(&format!("  Binary Size: {} bytes\n", result.binary_size));
                 output.push_str(&format!(
                     "  Version Test: {}\n",
-                    if result.version_test_passed { "✓ PASSED" } else { "✗ FAILED" }
+                    if result.version_test_passed {
+                        "✓ PASSED"
+                    } else {
+                        "✗ FAILED"
+                    }
                 ));
                 output.push_str(&format!(
                     "  Help Test: {}\n",
-                    if result.help_test_passed { "✓ PASSED" } else { "✗ FAILED" }
+                    if result.help_test_passed {
+                        "✓ PASSED"
+                    } else {
+                        "✗ FAILED"
+                    }
                 ));
 
                 if !result.errors.is_empty() {
@@ -406,7 +389,9 @@ impl VerificationReportGenerator for DefaultVerificationReportGenerator {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::infrastructure::build::cross_platform::{Architecture, BuildTarget, OperatingSystem};
+    use crate::infrastructure::build::cross_platform::{
+        Architecture, BuildTarget, OperatingSystem,
+    };
 
     fn create_test_build_result(target_name: &str, success: bool) -> BuildResult {
         let target = BuildTarget {
@@ -425,7 +410,10 @@ mod tests {
         }
     }
 
-    fn create_test_verification_result(target_name: &str, verified: bool) -> BinaryVerificationResult {
+    fn create_test_verification_result(
+        target_name: &str,
+        verified: bool,
+    ) -> BinaryVerificationResult {
         let mut result = BinaryVerificationResult::new(target_name.to_string());
         result.binary_exists = verified;
         result.binary_size = if verified { 1024 } else { 0 };

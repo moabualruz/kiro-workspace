@@ -132,11 +132,12 @@ pub struct InMemoryConnectionPool {
 impl InMemoryConnectionPool {
     /// Create a new in-memory connection pool
     pub fn new(size: usize) -> Self {
-        let mut connections = Vec::new();
-        for i in 0..size {
-            connections.push(Arc::new(InMemoryConnection::new(format!("conn-{}", i)))
-                as Arc<dyn DatabaseConnection>);
-        }
+        let connections = (0..size)
+            .map(|i| {
+                Arc::new(InMemoryConnection::new(format!("conn-{}", i)))
+                    as Arc<dyn DatabaseConnection>
+            })
+            .collect();
         Self { connections }
     }
 }

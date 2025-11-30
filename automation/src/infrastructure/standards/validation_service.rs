@@ -177,7 +177,7 @@ impl DefaultStandardsValidationService {
                         for violation in violations {
                             report.add_violation(violation);
                         }
-                    }
+                    },
                     Err(e) => {
                         // Log error but continue with other validators
                         eprintln!(
@@ -186,7 +186,7 @@ impl DefaultStandardsValidationService {
                             rule.id,
                             e
                         );
-                    }
+                    },
                 }
             }
         }

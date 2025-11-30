@@ -135,9 +135,7 @@ async fn test_orchestrator_result_aggregation() {
 
     // Verify that overall status is consistent with individual check results
     let all_checks = quality_result.all_checks();
-    let any_failed = all_checks
-        .iter()
-        .any(|c| !c.is_success());
+    let any_failed = all_checks.iter().any(|c| !c.is_success());
 
     if any_failed {
         assert!(

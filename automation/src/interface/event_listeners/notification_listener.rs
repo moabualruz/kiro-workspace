@@ -13,19 +13,19 @@ impl EventListener for NotificationEventListener {
         match event_type {
             "UserCreated" => {
                 println!("✓ New user created: {}", event_data);
-            }
+            },
             "ProjectCreated" => {
                 println!("✓ New project created: {}", event_data);
-            }
+            },
             "EntityCreated" => {
                 println!("✓ New entity created: {}", event_data);
-            }
+            },
             "Error" => {
                 eprintln!("✗ Error occurred: {}", event_data);
-            }
+            },
             _ => {
                 println!("ℹ Event: {}: {}", event_type, event_data);
-            }
+            },
         }
         Ok(())
     }

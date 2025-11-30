@@ -90,7 +90,10 @@ impl<T, const N: usize> StackVec<T, N> {
     /// Convert to a heap-allocated vector
     pub fn into_vec(self) -> Vec<T> {
         let result = self.heap;
-        for _item in self.buffer[..self.len].iter().filter_map(|opt| opt.as_ref()) {
+        for _item in self.buffer[..self.len]
+            .iter()
+            .filter_map(|opt| opt.as_ref())
+        {
             // This would require T: Clone, so we skip for now
         }
         result
@@ -337,4 +340,3 @@ mod tests {
         assert_eq!(format!("{}", buf), "Test");
     }
 }
-

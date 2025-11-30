@@ -300,7 +300,7 @@ impl ImprovementDetector {
                     "Unknown pattern type: {}",
                     pattern_type
                 )))
-            }
+            },
         };
 
         let impact = ImpactAssessment::new(

@@ -41,13 +41,11 @@ impl MetadataExtractor {
             ));
         }
 
-        let content = fs::read_to_string(&cargo_toml_path).map_err(|e| {
-            Error::MetadataExtraction(format!("Failed to read Cargo.toml: {}", e))
-        })?;
+        let content = fs::read_to_string(&cargo_toml_path)
+            .map_err(|e| Error::MetadataExtraction(format!("Failed to read Cargo.toml: {}", e)))?;
 
-        let toml: Value = toml::from_str(&content).map_err(|e| {
-            Error::MetadataExtraction(format!("Failed to parse Cargo.toml: {}", e))
-        })?;
+        let toml: Value = toml::from_str(&content)
+            .map_err(|e| Error::MetadataExtraction(format!("Failed to parse Cargo.toml: {}", e)))?;
 
         let package = toml
             .get("package")
@@ -146,13 +144,18 @@ impl MetadataExtractor {
         let mut commands = Vec::new();
 
         // Example commands
-        let mut help_cmd = CommandInfo::new("help".to_string(), "Show help information".to_string());
+        let mut help_cmd =
+            CommandInfo::new("help".to_string(), "Show help information".to_string());
         help_cmd.examples.push("cargo run -- help".to_string());
         commands.push(help_cmd);
 
-        let mut version_cmd =
-            CommandInfo::new("version".to_string(), "Show version information".to_string());
-        version_cmd.examples.push("cargo run -- version".to_string());
+        let mut version_cmd = CommandInfo::new(
+            "version".to_string(),
+            "Show version information".to_string(),
+        );
+        version_cmd
+            .examples
+            .push("cargo run -- version".to_string());
         commands.push(version_cmd);
 
         Ok(commands)
@@ -189,9 +192,7 @@ repository = "https://github.com/test/project"
         file.write_all(cargo_content.as_bytes()).unwrap();
 
         let extractor = MetadataExtractor::new();
-        let metadata = extractor
-            .extract_project_metadata(temp_dir.path())
-            .unwrap();
+        let metadata = extractor.extract_project_metadata(temp_dir.path()).unwrap();
 
         assert_eq!(metadata.name, "test-project");
         assert_eq!(metadata.version, "0.1.0");

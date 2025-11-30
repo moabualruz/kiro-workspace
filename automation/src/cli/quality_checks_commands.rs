@@ -3,13 +3,15 @@
 //! Provides CLI interface for running quality checks (formatting, linting, compilation, security).
 //! Supports individual check selection, multiple output formats, and detailed reporting.
 
-use clap::Subcommand;
-use crate::infrastructure::quality_checks::{
-    QualityCheckOrchestrator, DefaultQualityCheckOrchestrator, ErrorReporter,
-};
 use crate::infrastructure::quality_checks::reporter::DefaultErrorReporter;
-use crate::infrastructure::quality_checks::types::{CheckType, CheckResult, QualityCheckResult, CheckStatus, Severity};
+use crate::infrastructure::quality_checks::types::{
+    CheckResult, CheckStatus, CheckType, QualityCheckResult, Severity,
+};
+use crate::infrastructure::quality_checks::{
+    DefaultQualityCheckOrchestrator, ErrorReporter, QualityCheckOrchestrator,
+};
 use anyhow::Result;
+use clap::Subcommand;
 
 /// Quality checks subcommands
 #[derive(Subcommand, Debug)]
@@ -87,21 +89,23 @@ impl QualityChecksCommandHandler {
     /// Handle quality checks commands
     pub async fn handle(&self, command: QualityChecksCommands) -> Result<()> {
         match command {
-            QualityChecksCommands::Run { check, verbose, format } => {
-                self.handle_run(check, verbose, &format).await
-            }
+            QualityChecksCommands::Run {
+                check,
+                verbose,
+                format,
+            } => self.handle_run(check, verbose, &format).await,
             QualityChecksCommands::Format { verbose, format } => {
                 self.handle_format(verbose, &format).await
-            }
+            },
             QualityChecksCommands::Lint { verbose, format } => {
                 self.handle_lint(verbose, &format).await
-            }
+            },
             QualityChecksCommands::Compile { verbose, format } => {
                 self.handle_compile(verbose, &format).await
-            }
+            },
             QualityChecksCommands::Audit { verbose, format } => {
                 self.handle_audit(verbose, &format).await
-            }
+            },
         }
     }
 
@@ -127,7 +131,7 @@ impl QualityChecksCommandHandler {
                     } else {
                         reporter.format_text(&result)
                     }
-                }
+                },
             };
 
             println!("{}", output);
@@ -146,30 +150,25 @@ impl QualityChecksCommandHandler {
         let orchestrator = DefaultQualityCheckOrchestrator::new();
         let reporter = DefaultErrorReporter::new();
 
-        let result = orchestrator
-            .run_check(CheckType::Formatting)
-            .await?;
+        let result = orchestrator.run_check(CheckType::Formatting).await?;
 
         let output = match format {
             "json" => {
                 let full_result = QualityCheckResult::new(
                     result.clone(),
-                    CheckResult::new(CheckType::Linting)
-                        .passed(std::time::Duration::ZERO),
-                    CheckResult::new(CheckType::Compilation)
-                        .passed(std::time::Duration::ZERO),
-                    CheckResult::new(CheckType::Security)
-                        .passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Linting).passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Compilation).passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Security).passed(std::time::Duration::ZERO),
                 );
                 reporter.format_json(&full_result)
-            }
+            },
             _ => {
                 if verbose {
                     format_check_console(&result)
                 } else {
                     format_check_text(&result)
                 }
-            }
+            },
         };
 
         println!("{}", output);
@@ -186,30 +185,25 @@ impl QualityChecksCommandHandler {
         let orchestrator = DefaultQualityCheckOrchestrator::new();
         let reporter = DefaultErrorReporter::new();
 
-        let result = orchestrator
-            .run_check(CheckType::Linting)
-            .await?;
+        let result = orchestrator.run_check(CheckType::Linting).await?;
 
         let output = match format {
             "json" => {
                 let full_result = QualityCheckResult::new(
-                    CheckResult::new(CheckType::Formatting)
-                        .passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Formatting).passed(std::time::Duration::ZERO),
                     result.clone(),
-                    CheckResult::new(CheckType::Compilation)
-                        .passed(std::time::Duration::ZERO),
-                    CheckResult::new(CheckType::Security)
-                        .passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Compilation).passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Security).passed(std::time::Duration::ZERO),
                 );
                 reporter.format_json(&full_result)
-            }
+            },
             _ => {
                 if verbose {
                     format_check_console(&result)
                 } else {
                     format_check_text(&result)
                 }
-            }
+            },
         };
 
         println!("{}", output);
@@ -226,30 +220,25 @@ impl QualityChecksCommandHandler {
         let orchestrator = DefaultQualityCheckOrchestrator::new();
         let reporter = DefaultErrorReporter::new();
 
-        let result = orchestrator
-            .run_check(CheckType::Compilation)
-            .await?;
+        let result = orchestrator.run_check(CheckType::Compilation).await?;
 
         let output = match format {
             "json" => {
                 let full_result = QualityCheckResult::new(
-                    CheckResult::new(CheckType::Formatting)
-                        .passed(std::time::Duration::ZERO),
-                    CheckResult::new(CheckType::Linting)
-                        .passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Formatting).passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Linting).passed(std::time::Duration::ZERO),
                     result.clone(),
-                    CheckResult::new(CheckType::Security)
-                        .passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Security).passed(std::time::Duration::ZERO),
                 );
                 reporter.format_json(&full_result)
-            }
+            },
             _ => {
                 if verbose {
                     format_check_console(&result)
                 } else {
                     format_check_text(&result)
                 }
-            }
+            },
         };
 
         println!("{}", output);
@@ -266,30 +255,25 @@ impl QualityChecksCommandHandler {
         let orchestrator = DefaultQualityCheckOrchestrator::new();
         let reporter = DefaultErrorReporter::new();
 
-        let result = orchestrator
-            .run_check(CheckType::Security)
-            .await?;
+        let result = orchestrator.run_check(CheckType::Security).await?;
 
         let output = match format {
             "json" => {
                 let full_result = QualityCheckResult::new(
-                    CheckResult::new(CheckType::Formatting)
-                        .passed(std::time::Duration::ZERO),
-                    CheckResult::new(CheckType::Linting)
-                        .passed(std::time::Duration::ZERO),
-                    CheckResult::new(CheckType::Compilation)
-                        .passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Formatting).passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Linting).passed(std::time::Duration::ZERO),
+                    CheckResult::new(CheckType::Compilation).passed(std::time::Duration::ZERO),
                     result.clone(),
                 );
                 reporter.format_json(&full_result)
-            }
+            },
             _ => {
                 if verbose {
                     format_check_console(&result)
                 } else {
                     format_check_text(&result)
                 }
-            }
+            },
         };
 
         println!("{}", output);
@@ -316,9 +300,12 @@ impl QualityChecksCommandHandler {
             "compilation" => CheckType::Compilation,
             "security" => CheckType::Security,
             _ => {
-                eprintln!("Invalid check type: {}. Use: formatting, linting, compilation, security", check_type);
+                eprintln!(
+                    "Invalid check type: {}. Use: formatting, linting, compilation, security",
+                    check_type
+                );
                 std::process::exit(2);
-            }
+            },
         };
 
         let result = orchestrator.run_check(check).await?;
@@ -329,37 +316,33 @@ impl QualityChecksCommandHandler {
                     if check == CheckType::Formatting {
                         result.clone()
                     } else {
-                        CheckResult::new(CheckType::Formatting)
-                            .passed(std::time::Duration::ZERO)
+                        CheckResult::new(CheckType::Formatting).passed(std::time::Duration::ZERO)
                     },
                     if check == CheckType::Linting {
                         result.clone()
                     } else {
-                        CheckResult::new(CheckType::Linting)
-                            .passed(std::time::Duration::ZERO)
+                        CheckResult::new(CheckType::Linting).passed(std::time::Duration::ZERO)
                     },
                     if check == CheckType::Compilation {
                         result.clone()
                     } else {
-                        CheckResult::new(CheckType::Compilation)
-                            .passed(std::time::Duration::ZERO)
+                        CheckResult::new(CheckType::Compilation).passed(std::time::Duration::ZERO)
                     },
                     if check == CheckType::Security {
                         result.clone()
                     } else {
-                        CheckResult::new(CheckType::Security)
-                            .passed(std::time::Duration::ZERO)
+                        CheckResult::new(CheckType::Security).passed(std::time::Duration::ZERO)
                     },
                 );
                 reporter.format_json(&full_result)
-            }
+            },
             _ => {
                 if verbose {
                     format_check_console(&result)
                 } else {
                     format_check_text(&result)
                 }
-            }
+            },
         };
 
         println!("{}", output);
@@ -427,7 +410,9 @@ fn format_check_console(check: &CheckResult) -> String {
     let mut output = String::new();
     output.push_str(&format!(
         "{}: {} ({:.2}s)\n",
-        check.check_type, status_str, check.execution_time.as_secs_f64()
+        check.check_type,
+        status_str,
+        check.execution_time.as_secs_f64()
     ));
 
     if check.violations.is_empty() {
@@ -482,8 +467,8 @@ mod tests {
 
     #[test]
     fn test_format_check_text_with_no_violations() {
-        let check = CheckResult::new(CheckType::Formatting)
-            .passed(std::time::Duration::from_secs(1));
+        let check =
+            CheckResult::new(CheckType::Formatting).passed(std::time::Duration::from_secs(1));
 
         let output = format_check_text(&check);
         assert!(output.contains("Formatting"));
@@ -515,8 +500,7 @@ mod tests {
 
     #[test]
     fn test_format_check_console_with_no_violations() {
-        let check = CheckResult::new(CheckType::Linting)
-            .passed(std::time::Duration::from_secs(2));
+        let check = CheckResult::new(CheckType::Linting).passed(std::time::Duration::from_secs(2));
 
         let output = format_check_console(&check);
         assert!(output.contains("Linting"));
@@ -612,8 +596,8 @@ mod tests {
 
     #[test]
     fn test_format_check_text_execution_time() {
-        let check = CheckResult::new(CheckType::Linting)
-            .passed(std::time::Duration::from_secs_f64(1.5));
+        let check =
+            CheckResult::new(CheckType::Linting).passed(std::time::Duration::from_secs_f64(1.5));
 
         let output = format_check_text(&check);
         assert!(output.contains("1.50s"));

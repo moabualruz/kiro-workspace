@@ -6,7 +6,6 @@
 ///
 /// Feature: f28-guides
 /// Validates: Requirements F28-2.1, F28-2.2, F28-2.3
-
 use std::fs;
 use std::path::Path;
 
@@ -31,8 +30,7 @@ fn test_getting_started_contains_quick_start_section() {
     // Validates: Requirements F28-2.1, F28-2.2
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Quick Start") || content.contains("quick start"),
@@ -47,8 +45,7 @@ fn test_getting_started_contains_basic_concepts() {
     // Validates: Requirements F28-2.1
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Basic Concepts") || content.contains("basic concepts"),
@@ -68,8 +65,7 @@ fn test_getting_started_contains_next_steps() {
     // Validates: Requirements F28-2.3
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Next Steps") || content.contains("next steps"),
@@ -84,8 +80,7 @@ fn test_getting_started_links_to_installation_guides() {
     // Validates: Requirements F28-2.3
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Installation") || content.contains("installation"),
@@ -93,7 +88,8 @@ fn test_getting_started_links_to_installation_guides() {
     );
 
     assert!(
-        content.contains("docs/installation") || content.contains("linux-installation")
+        content.contains("docs/installation")
+            || content.contains("linux-installation")
             || content.contains("macos-installation")
             || content.contains("windows-installation"),
         "Getting started guide should contain links to platform-specific installation guides"
@@ -107,11 +103,11 @@ fn test_getting_started_links_to_usage_examples() {
     // Validates: Requirements F28-2.3
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
-        content.contains("usage-examples") || content.contains("Usage Examples")
+        content.contains("usage-examples")
+            || content.contains("Usage Examples")
             || content.contains("usage examples"),
         "Getting started guide should link to usage examples"
     );
@@ -124,8 +120,7 @@ fn test_getting_started_links_to_configuration() {
     // Validates: Requirements F28-2.3
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("configuration") || content.contains("Configuration"),
@@ -140,8 +135,7 @@ fn test_getting_started_contains_quick_start_steps() {
     // Validates: Requirements F28-2.2
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     // Check for numbered steps in quick-start section
     assert!(
@@ -167,8 +161,7 @@ fn test_getting_started_contains_expected_output() {
     // Validates: Requirements F28-2.2
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Expected Output") || content.contains("expected output"),
@@ -183,11 +176,11 @@ fn test_getting_started_contains_verification_steps() {
     // Validates: Requirements F28-2.2
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
-        content.contains("Verification") || content.contains("verification")
+        content.contains("Verification")
+            || content.contains("verification")
             || content.contains("Congratulations"),
         "Quick-start section should include verification steps"
     );
@@ -200,8 +193,7 @@ fn test_getting_started_contains_build_command() {
     // Validates: Requirements F28-2.2
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("cargo build"),
@@ -216,8 +208,7 @@ fn test_getting_started_contains_test_command() {
     // Validates: Requirements F28-2.2
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("cargo test"),
@@ -232,8 +223,7 @@ fn test_getting_started_is_valid_markdown() {
     // Validates: Requirements F28-2.1
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     // Check for markdown heading
     assert!(
@@ -258,8 +248,7 @@ fn test_getting_started_contains_table_of_contents() {
     // Validates: Requirements F28-2.1
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Table of Contents") || content.contains("table of contents"),
@@ -274,8 +263,7 @@ fn test_getting_started_contains_core_concepts() {
     // Validates: Requirements F28-2.1
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     // Check for key concepts
     assert!(
@@ -301,8 +289,7 @@ fn test_getting_started_contains_common_workflows() {
     // Validates: Requirements F28-2.1
 
     let guide_path = "automation/GETTING_STARTED.md";
-    let content = fs::read_to_string(guide_path)
-        .expect("Failed to read getting started guide");
+    let content = fs::read_to_string(guide_path).expect("Failed to read getting started guide");
 
     assert!(
         content.contains("Workflow") || content.contains("workflow"),

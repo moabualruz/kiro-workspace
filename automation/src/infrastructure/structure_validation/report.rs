@@ -176,7 +176,7 @@ impl ValidationReport {
     }
 
     /// Get the exit code for this report
-    /// 
+    ///
     /// Exit codes:
     /// - 0: All validations passed
     /// - 1: Validation failed (violations found)
@@ -256,11 +256,7 @@ mod tests {
         let mut report = ValidationReport::new();
 
         let mut result1 = ValidationResult::new("validator1");
-        result1.add_violation(Violation::new(
-            "error",
-            ViolationSeverity::Error,
-            "Error 1",
-        ));
+        result1.add_violation(Violation::new("error", ViolationSeverity::Error, "Error 1"));
         report.add_result(result1);
 
         let mut result2 = ValidationResult::new("validator2");

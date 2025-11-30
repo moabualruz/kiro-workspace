@@ -93,7 +93,7 @@ impl RollbackTriggerDetector {
             Some(_) => {
                 self.triggers.push(RollbackTrigger::FileSystemError);
                 true
-            }
+            },
             None => false,
         }
     }
@@ -344,7 +344,7 @@ impl AutomaticRollbackExecutor {
                 RollbackReason::ValidationFailure => stats.validation_failure_rollbacks += 1,
                 RollbackReason::MetadataInconsistency => {
                     stats.metadata_inconsistency_rollbacks += 1
-                }
+                },
                 RollbackReason::FileSystemError => stats.file_system_error_rollbacks += 1,
                 RollbackReason::UserCancellation => stats.user_cancellation_rollbacks += 1,
                 RollbackReason::Timeout => stats.timeout_rollbacks += 1,

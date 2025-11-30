@@ -3,7 +3,7 @@
 //! Renders README.md files from extracted metadata.
 //! Implements Requirements F27-1.1, F27-1.2, F27-1.3, F27-1.4
 
-use crate::documentation::{ReadmeInfo, DocumentationConfig, Result};
+use crate::documentation::{DocumentationConfig, ReadmeInfo, Result};
 
 /// Renders README documentation
 pub struct ReadmeRenderer;
@@ -39,7 +39,7 @@ impl ReadmeRenderer {
             for feature in &info.features {
                 content.push_str(&format!("- {}\n", feature));
             }
-            content.push_str("\n");
+            content.push('\n');
         }
 
         // Add installation section
@@ -48,7 +48,7 @@ impl ReadmeRenderer {
             for step in &info.installation_steps {
                 content.push_str(&format!("1. {}\n", step));
             }
-            content.push_str("\n");
+            content.push('\n');
         }
 
         // Add usage section
@@ -81,7 +81,7 @@ impl Default for ReadmeRenderer {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::documentation::{CodeExample};
+    use crate::documentation::CodeExample;
 
     #[test]
     fn test_readme_renderer_creation() {
@@ -92,15 +92,14 @@ mod tests {
     #[test]
     fn test_readme_rendering() {
         let renderer = ReadmeRenderer::new();
-        let mut info = ReadmeInfo::new(
-            "test-project".to_string(),
-            "A test project".to_string(),
-        );
+        let mut info = ReadmeInfo::new("test-project".to_string(), "A test project".to_string());
         info.features = vec!["Feature 1".to_string(), "Feature 2".to_string()];
         info.installation_steps = vec!["Step 1".to_string(), "Step 2".to_string()];
-        info.examples = vec![
-            CodeExample::new("Example 1".to_string(), "code".to_string(), "rust".to_string()),
-        ];
+        info.examples = vec![CodeExample::new(
+            "Example 1".to_string(),
+            "code".to_string(),
+            "rust".to_string(),
+        )];
 
         let config = DocumentationConfig::new(
             "test-project".to_string(),
@@ -110,7 +109,7 @@ mod tests {
         );
 
         let content = renderer.render(&info, &config).expect("Failed to render");
-        
+
         assert!(content.contains("# test-project"));
         assert!(content.contains("A test project"));
         assert!(content.contains("## Features"));

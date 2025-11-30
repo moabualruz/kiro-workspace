@@ -73,7 +73,7 @@ impl DeletedDocument {
                     .unwrap_or_else(chrono::Utc::now)
                     .to_rfc3339();
                 (Some(retention), Some(expires), true)
-            }
+            },
             DeletionType::Hard => (None, None, false),
         };
 

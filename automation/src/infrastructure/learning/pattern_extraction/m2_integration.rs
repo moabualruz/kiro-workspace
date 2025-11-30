@@ -136,7 +136,7 @@ impl M2PatternExtractionIntegration {
                 }
                 // Continue even if extraction fails
                 Vec::new()
-            }
+            },
         };
 
         let pattern_count = extracted_patterns.len();

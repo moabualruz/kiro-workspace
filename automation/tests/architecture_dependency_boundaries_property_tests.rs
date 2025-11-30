@@ -35,6 +35,7 @@ use std::path::Path;
 
 /// Represents a module in the codebase
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[allow(dead_code)]
 struct Module {
     path: String,
     layer: Layer,

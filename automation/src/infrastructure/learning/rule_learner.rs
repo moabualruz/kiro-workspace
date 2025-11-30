@@ -376,13 +376,13 @@ impl RuleImprovementDetector {
             let improvement_type = match pattern.pattern_type {
                 super::pattern_analyzer::PatternType::Naming => {
                     RuleImprovementType::NamingConvention
-                }
+                },
                 super::pattern_analyzer::PatternType::Architectural => {
                     RuleImprovementType::FolderStructure
-                }
+                },
                 super::pattern_analyzer::PatternType::Domain => {
                     RuleImprovementType::FileOrganization
-                }
+                },
                 super::pattern_analyzer::PatternType::Code => RuleImprovementType::ErrorHandling,
             };
 
@@ -413,22 +413,22 @@ impl RuleImprovementDetector {
             let matches = match rule_type {
                 RuleImprovementType::NamingConvention => {
                     pattern.pattern_type == super::pattern_analyzer::PatternType::Naming
-                }
+                },
                 RuleImprovementType::FolderStructure => {
                     pattern.pattern_type == super::pattern_analyzer::PatternType::Architectural
-                }
+                },
                 RuleImprovementType::FileOrganization => {
                     pattern.pattern_type == super::pattern_analyzer::PatternType::Architectural
-                }
+                },
                 RuleImprovementType::ErrorHandling => {
                     pattern.pattern_type == super::pattern_analyzer::PatternType::Code
-                }
+                },
                 RuleImprovementType::Logging => {
                     pattern.pattern_type == super::pattern_analyzer::PatternType::Code
-                }
+                },
                 RuleImprovementType::Testing => {
                     pattern.pattern_type == super::pattern_analyzer::PatternType::Code
-                }
+                },
                 _ => false,
             };
 
@@ -622,22 +622,22 @@ impl RuleLearner {
                     let matches = match improvement_type {
                         RuleImprovementType::NamingConvention => {
                             p.pattern_type == super::pattern_analyzer::PatternType::Naming
-                        }
+                        },
                         RuleImprovementType::FolderStructure => {
                             p.pattern_type == super::pattern_analyzer::PatternType::Architectural
-                        }
+                        },
                         RuleImprovementType::FileOrganization => {
                             p.pattern_type == super::pattern_analyzer::PatternType::Architectural
-                        }
+                        },
                         RuleImprovementType::ErrorHandling => {
                             p.pattern_type == super::pattern_analyzer::PatternType::Code
-                        }
+                        },
                         RuleImprovementType::Logging => {
                             p.pattern_type == super::pattern_analyzer::PatternType::Code
-                        }
+                        },
                         RuleImprovementType::Testing => {
                             p.pattern_type == super::pattern_analyzer::PatternType::Code
-                        }
+                        },
                         _ => false,
                     };
                     matches && p.confidence >= 0.7

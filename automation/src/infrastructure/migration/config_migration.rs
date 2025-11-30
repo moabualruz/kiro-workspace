@@ -234,7 +234,7 @@ impl ConfigMigrator {
             Some(path) => path,
             None => {
                 return Ok(MigrationResult::success("No legacy configuration found"));
-            }
+            },
         };
 
         // 2. Backup legacy configuration

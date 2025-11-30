@@ -83,7 +83,7 @@ pub fn run(
                 .find(|(name, _)| name == &t)
                 .context("Template not found")?;
             (found.0.clone(), found.1.clone())
-        }
+        },
         None => {
             let items: Vec<String> = all_templates
                 .iter()
@@ -95,7 +95,7 @@ pub fn run(
                 .items(&items)
                 .interact()?;
             all_templates[selection].clone()
-        }
+        },
     };
 
     success(&format!("Selected template: {}", template_type));
@@ -138,7 +138,7 @@ pub fn run(
                 .context("No template found for language")?;
 
             (l, file.path())
-        }
+        },
         None => {
             let items: Vec<String> = template_files
                 .iter()
@@ -166,7 +166,7 @@ pub fn run(
                 .interact()?;
 
             (items[selection].clone(), template_files[selection].path())
-        }
+        },
     };
 
     success(&format!("Selected language: {}", lang));
@@ -207,7 +207,7 @@ pub fn run(
                     .with_prompt("Enter output path (relative to workspace root)")
                     .interact_text()?;
                 workspace_root.join(path_str)
-            }
+            },
         };
 
         // Create directory if needed

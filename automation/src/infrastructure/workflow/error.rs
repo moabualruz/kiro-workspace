@@ -48,37 +48,37 @@ impl fmt::Display for WorkflowError {
         match self {
             WorkflowError::InvalidTransition { from, to, reason } => {
                 write!(f, "Invalid transition from {} to {}: {}", from, to, reason)
-            }
+            },
             WorkflowError::PhaseExecutionFailed { phase, reason } => {
                 write!(f, "Phase {} execution failed: {}", phase, reason)
-            }
+            },
             WorkflowError::ApprovalRequired { phase, reason } => {
                 write!(f, "Approval required for phase {}: {}", phase, reason)
-            }
+            },
             WorkflowError::WorkflowNotFound(id) => {
                 write!(f, "Workflow not found: {}", id)
-            }
+            },
             WorkflowError::InvalidState(msg) => {
                 write!(f, "Invalid workflow state: {}", msg)
-            }
+            },
             WorkflowError::PersistenceError(msg) => {
                 write!(f, "Persistence error: {}", msg)
-            }
+            },
             WorkflowError::CollaborationError(msg) => {
                 write!(f, "Collaboration error: {}", msg)
-            }
+            },
             WorkflowError::GuardConditionFailed { phase, reason } => {
                 write!(f, "Guard condition failed for phase {}: {}", phase, reason)
-            }
+            },
             WorkflowError::RollbackFailed { phase, reason } => {
                 write!(f, "Rollback failed for phase {}: {}", phase, reason)
-            }
+            },
             WorkflowError::ValidationFailed(msg) => {
                 write!(f, "Validation failed: {}", msg)
-            }
+            },
             WorkflowError::Other(msg) => {
                 write!(f, "Workflow error: {}", msg)
-            }
+            },
         }
     }
 }

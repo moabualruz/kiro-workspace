@@ -7,14 +7,14 @@
 //! ensuring that test execution, coverage measurement, and result reporting work correctly.
 
 use proptest::prelude::*;
-use workspace_tools::infrastructure::testing::unified_result_reporter::AggregatedTestResult;
+use std::collections::HashMap;
+use workspace_tools::infrastructure::benchmarking::baseline::BenchmarkResult;
+use workspace_tools::infrastructure::dependency_updates::test_executor::TestResult;
+use workspace_tools::infrastructure::testing::coverage::CoverageReport;
 use workspace_tools::infrastructure::testing::property_test_executor::{
     PropertyTestResult, PropertyTestResults,
 };
-use workspace_tools::infrastructure::dependency_updates::test_executor::TestResult;
-use workspace_tools::infrastructure::testing::coverage::CoverageReport;
-use workspace_tools::infrastructure::benchmarking::baseline::BenchmarkResult;
-use std::collections::HashMap;
+use workspace_tools::infrastructure::testing::unified_result_reporter::AggregatedTestResult;
 
 // ============================================================================
 // Property 1: Exit Code Consistency
@@ -518,8 +518,7 @@ proptest! {
 #[test]
 fn test_exit_code_consistency_all_pass() {
     let unit_result = TestResult::success(10, 0, 1000, "output".to_string());
-    let mut aggregated = AggregatedTestResult::new()
-        .with_unit_tests(unit_result);
+    let mut aggregated = AggregatedTestResult::new().with_unit_tests(unit_result);
 
     let exit_code = aggregated.calculate_exit_code();
     assert_eq!(exit_code, 0);
@@ -528,8 +527,7 @@ fn test_exit_code_consistency_all_pass() {
 #[test]
 fn test_exit_code_consistency_any_fail() {
     let unit_result = TestResult::failure(9, 1, 0, vec![], 1000, "output".to_string());
-    let mut aggregated = AggregatedTestResult::new()
-        .with_unit_tests(unit_result);
+    let mut aggregated = AggregatedTestResult::new().with_unit_tests(unit_result);
 
     let exit_code = aggregated.calculate_exit_code();
     assert_ne!(exit_code, 0);
@@ -557,12 +555,8 @@ fn test_coverage_range_validity() {
 
 #[test]
 fn test_property_test_iteration_minimum() {
-    let result = PropertyTestResult::success(
-        "test_property".to_string(),
-        100,
-        100,
-        "output".to_string(),
-    );
+    let result =
+        PropertyTestResult::success("test_property".to_string(), 100, 100, "output".to_string());
 
     assert!(result.meets_minimum_iterations(100));
 }

@@ -7,6 +7,7 @@ pub type Result<T> = std::result::Result<T, Error>;
 
 /// Error types for dependency update operations
 #[derive(Debug, Clone)]
+#[allow(clippy::enum_variant_names)]
 pub enum Error {
     /// Dependency not found
     DependencyNotFound(String),

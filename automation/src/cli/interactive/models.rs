@@ -355,7 +355,7 @@ impl WorkflowSummary {
             StepStatus::Success => self.successful_steps += 1,
             StepStatus::Failure(_) => self.failed_steps += 1,
             StepStatus::Skipped => self.skipped_steps += 1,
-            _ => {}
+            _ => {},
         }
         self.step_results.push(result);
     }

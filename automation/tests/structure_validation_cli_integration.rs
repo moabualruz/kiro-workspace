@@ -107,7 +107,10 @@ async fn test_cli_structure_validation_with_github_format() {
     )
     .await;
 
-    assert!(result.is_ok(), "GitHub format should work with valid project");
+    assert!(
+        result.is_ok(),
+        "GitHub format should work with valid project"
+    );
 }
 
 #[tokio::test]
@@ -292,10 +295,7 @@ async fn test_cli_structure_validation_exit_code_on_failure() {
     )
     .await;
 
-    assert!(
-        result.is_err(),
-        "Should return error when validation fails"
-    );
+    assert!(result.is_err(), "Should return error when validation fails");
 }
 
 #[tokio::test]

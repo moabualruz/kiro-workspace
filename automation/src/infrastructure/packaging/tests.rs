@@ -148,11 +148,8 @@ mod module_structure_tests {
     #[test]
     fn test_reproducibility_report_creation() {
         let results = vec![];
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         assert_eq!(report.build1_id, "build1");
         assert_eq!(report.build2_id, "build2");

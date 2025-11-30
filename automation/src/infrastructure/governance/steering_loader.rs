@@ -263,7 +263,7 @@ impl SteeringRuleLoader {
                         "fileMatch requires file_match_pattern".to_string(),
                     ))
                 }
-            }
+            },
             Some("projectType") => {
                 if let Some(pt) = &fm.project_type {
                     Ok(InclusionStrategy::ProjectType(pt.clone()))
@@ -272,7 +272,7 @@ impl SteeringRuleLoader {
                         "projectType requires project_type".to_string(),
                     ))
                 }
-            }
+            },
             Some("language") => {
                 if let Some(lang) = &fm.language {
                     Ok(InclusionStrategy::Language(lang.clone()))
@@ -281,7 +281,7 @@ impl SteeringRuleLoader {
                         "language requires language".to_string(),
                     ))
                 }
-            }
+            },
             Some("framework") => {
                 if let Some(fw) = &fm.framework {
                     Ok(InclusionStrategy::Framework(fw.clone()))
@@ -290,7 +290,7 @@ impl SteeringRuleLoader {
                         "framework requires framework".to_string(),
                     ))
                 }
-            }
+            },
             Some("phase") => {
                 if let Some(p) = &fm.phase {
                     Ok(InclusionStrategy::Phase(p.clone()))
@@ -299,7 +299,7 @@ impl SteeringRuleLoader {
                         "phase requires phase".to_string(),
                     ))
                 }
-            }
+            },
             Some("operation") => {
                 if let Some(op) = &fm.operation {
                     Ok(InclusionStrategy::Operation(op.clone()))
@@ -308,7 +308,7 @@ impl SteeringRuleLoader {
                         "operation requires operation".to_string(),
                     ))
                 }
-            }
+            },
             Some("manual") => Ok(InclusionStrategy::Manual),
             Some(other) => Err(SteeringRuleError::InvalidInclusionStrategy(format!(
                 "Unknown inclusion strategy: {}",
@@ -350,28 +350,28 @@ impl SteeringRuleLoader {
                 } else {
                     Ok(false)
                 }
-            }
+            },
 
             InclusionStrategy::ProjectType(_pt) => {
                 // TODO: Implement project type matching
                 Ok(true)
-            }
+            },
 
             InclusionStrategy::Language(lang) => {
                 Ok(context.language.as_ref().is_some_and(|l| l == lang))
-            }
+            },
 
             InclusionStrategy::Framework(fw) => {
                 Ok(context.framework.as_ref().is_some_and(|f| f == fw))
-            }
+            },
 
             InclusionStrategy::Phase(phase) => {
                 Ok(context.phase.as_ref().is_some_and(|p| p == phase))
-            }
+            },
 
             InclusionStrategy::Operation(op) => {
                 Ok(context.operation.as_ref().is_some_and(|o| o == op))
-            }
+            },
 
             InclusionStrategy::Manual => Ok(false), // Manual rules only included when explicitly referenced
         }

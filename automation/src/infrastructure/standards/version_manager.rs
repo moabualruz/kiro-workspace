@@ -151,13 +151,13 @@ impl VersionManager {
             match change {
                 VersionChange::RuleAdded(rule_id) => {
                     changelog.push_str(&format!("- Added rule: {}\n", rule_id));
-                }
+                },
                 VersionChange::RuleRemoved(rule_id) => {
                     changelog.push_str(&format!("- Removed rule: {}\n", rule_id));
-                }
+                },
                 VersionChange::RuleModified { rule_id, change } => {
                     changelog.push_str(&format!("- Modified rule {}: {}\n", rule_id, change));
-                }
+                },
                 VersionChange::SeverityChanged {
                     rule_id,
                     old_severity,
@@ -167,7 +167,7 @@ impl VersionManager {
                         "- Changed severity for rule {}: {} -> {}\n",
                         rule_id, old_severity, new_severity
                     ));
-                }
+                },
             }
         }
 

@@ -128,12 +128,12 @@ impl IntegrityCheckResult {
             IntegritySeverity::Critical => {
                 self.critical_count += 1;
                 self.is_passed = false;
-            }
+            },
             IntegritySeverity::High => {
                 self.high_count += 1;
                 self.is_passed = false;
-            }
-            _ => {}
+            },
+            _ => {},
         }
         self.total_issues += 1;
         self.issues.push(issue);
@@ -205,7 +205,7 @@ impl TemplateSyntaxValidator {
                         detected_at: Local::now().to_rfc3339(),
                     });
                 }
-            }
+            },
             Err(e) => {
                 issues.push(IntegrityIssue {
                     issue_type: IntegrityIssueType::InvalidSyntax,
@@ -215,7 +215,7 @@ impl TemplateSyntaxValidator {
                     remediation: "Ensure template file is readable and not corrupted".to_string(),
                     detected_at: Local::now().to_rfc3339(),
                 });
-            }
+            },
         }
 
         issues
@@ -241,22 +241,22 @@ impl TemplateSyntaxValidator {
                     if brace_count < 0 {
                         return false;
                     }
-                }
+                },
                 '[' => bracket_count += 1,
                 ']' => {
                     bracket_count -= 1;
                     if bracket_count < 0 {
                         return false;
                     }
-                }
+                },
                 '(' => paren_count += 1,
                 ')' => {
                     paren_count -= 1;
                     if paren_count < 0 {
                         return false;
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 
@@ -302,7 +302,7 @@ impl TemplateCompletenessChecker {
                         detected_at: Local::now().to_rfc3339(),
                     });
                 }
-            }
+            },
             Err(e) => {
                 issues.push(IntegrityIssue {
                     issue_type: IntegrityIssueType::Incomplete,
@@ -312,7 +312,7 @@ impl TemplateCompletenessChecker {
                     remediation: "Ensure template file is readable".to_string(),
                     detected_at: Local::now().to_rfc3339(),
                 });
-            }
+            },
         }
 
         issues
@@ -348,7 +348,7 @@ impl TemplateCorruptionDetector {
                             detected_at: Local::now().to_rfc3339(),
                         });
                     }
-                }
+                },
                 Err(e) => {
                     issues.push(IntegrityIssue {
                         issue_type: IntegrityIssueType::Corrupted,
@@ -358,7 +358,7 @@ impl TemplateCorruptionDetector {
                         remediation: "Restore template from backup".to_string(),
                         detected_at: Local::now().to_rfc3339(),
                     });
-                }
+                },
             }
         }
 

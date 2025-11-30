@@ -46,7 +46,7 @@ impl ImportGraph {
 
     fn add_node(&mut self, module_id: String, node: ModuleNode) {
         self.nodes.insert(module_id.clone(), node);
-        self.adjacency.entry(module_id).or_insert_with(Vec::new);
+        self.adjacency.entry(module_id).or_default();
     }
 
     fn add_edge(&mut self, from: String, to: String, line_number: usize) {
@@ -55,10 +55,7 @@ impl ImportGraph {
             to: to.clone(),
             line_number,
         });
-        self.adjacency
-            .entry(from)
-            .or_insert_with(Vec::new)
-            .push(to);
+        self.adjacency.entry(from).or_default().push(to);
     }
 
     /// Detect cycles using depth-first search
@@ -143,18 +140,16 @@ impl ImportValidator {
                         }
                     }
                 }
-            }
+            },
             "typescript" | "javascript" => {
                 // TypeScript/JavaScript import extraction
                 for (line_num, line) in content.lines().enumerate() {
                     let trimmed = line.trim();
-                    if trimmed.starts_with("import ") {
-                        imports.push((trimmed.to_string(), line_num + 1));
-                    } else if trimmed.starts_with("require(") {
+                    if trimmed.starts_with("import ") || trimmed.starts_with("require(") {
                         imports.push((trimmed.to_string(), line_num + 1));
                     }
                 }
-            }
+            },
             "python" => {
                 // Python import extraction
                 for (line_num, line) in content.lines().enumerate() {
@@ -163,7 +158,7 @@ impl ImportValidator {
                         imports.push((trimmed.to_string(), line_num + 1));
                     }
                 }
-            }
+            },
             "go" => {
                 // Go import extraction
                 for (line_num, line) in content.lines().enumerate() {
@@ -172,7 +167,7 @@ impl ImportValidator {
                         imports.push((trimmed.to_string(), line_num + 1));
                     }
                 }
-            }
+            },
             "java" | "kotlin" => {
                 // Java/Kotlin import extraction
                 for (line_num, line) in content.lines().enumerate() {
@@ -181,7 +176,7 @@ impl ImportValidator {
                         imports.push((trimmed.to_string(), line_num + 1));
                     }
                 }
-            }
+            },
             "php" => {
                 // PHP import extraction
                 for (line_num, line) in content.lines().enumerate() {
@@ -190,7 +185,7 @@ impl ImportValidator {
                         imports.push((trimmed.to_string(), line_num + 1));
                     }
                 }
-            }
+            },
             "dart" => {
                 // Dart import extraction
                 for (line_num, line) in content.lines().enumerate() {
@@ -199,8 +194,8 @@ impl ImportValidator {
                         imports.push((trimmed.to_string(), line_num + 1));
                     }
                 }
-            }
-            _ => {}
+            },
+            _ => {},
         }
 
         imports
@@ -217,21 +212,10 @@ impl ImportValidator {
                 } else {
                     None
                 }
-            }
+            },
             "typescript" | "javascript" => {
                 // Extract from "import ... from 'module'" or "require('module')"
-                if import_statement.contains("from ") {
-                    if let Some(start) = import_statement.find('\'') {
-                        if let Some(end) = import_statement[start + 1..].find('\'') {
-                            return Some(import_statement[start + 1..start + 1 + end].to_string());
-                        }
-                    }
-                    if let Some(start) = import_statement.find('"') {
-                        if let Some(end) = import_statement[start + 1..].find('"') {
-                            return Some(import_statement[start + 1..start + 1 + end].to_string());
-                        }
-                    }
-                } else if import_statement.contains("require(") {
+                if import_statement.contains("from ") || import_statement.contains("require(") {
                     if let Some(start) = import_statement.find('\'') {
                         if let Some(end) = import_statement[start + 1..].find('\'') {
                             return Some(import_statement[start + 1..start + 1 + end].to_string());
@@ -244,17 +228,18 @@ impl ImportValidator {
                     }
                 }
                 None
-            }
+            },
             "python" => {
                 // Extract from "import module" or "from module import"
-                if let Some(module) = import_statement.strip_prefix("import ") {
-                    Some(module.split('.').next().unwrap_or(module).to_string())
-                } else if let Some(module) = import_statement.strip_prefix("from ") {
-                    Some(module.split(' ').next().unwrap_or(module).to_string())
-                } else {
-                    None
-                }
-            }
+                import_statement
+                    .strip_prefix("import ")
+                    .map(|module| module.split('.').next().unwrap_or(module).to_string())
+                    .or_else(|| {
+                        import_statement
+                            .strip_prefix("from ")
+                            .map(|module| module.split(' ').next().unwrap_or(module).to_string())
+                    })
+            },
             "go" => {
                 // Extract from "import \"module\""
                 if let Some(start) = import_statement.find('"') {
@@ -263,7 +248,7 @@ impl ImportValidator {
                     }
                 }
                 None
-            }
+            },
             _ => None,
         }
     }
@@ -302,17 +287,14 @@ impl super::Validator for ImportValidator {
             .filter(|e| e.path().is_file())
         {
             let file_path = entry.path();
-            let file_name = file_path
-                .file_name()
-                .and_then(|n| n.to_str())
-                .unwrap_or("");
+            let file_name = file_path.file_name().and_then(|n| n.to_str()).unwrap_or("");
 
             // Check if this is a source file for the language
             let is_source_file = match self.config.workspace.language.to_string().as_str() {
                 "rust" => file_name.ends_with(".rs"),
                 "typescript" | "javascript" => {
                     file_name.ends_with(".ts") || file_name.ends_with(".js")
-                }
+                },
                 "python" => file_name.ends_with(".py"),
                 "go" => file_name.ends_with(".go"),
                 "java" => file_name.ends_with(".java"),
@@ -326,7 +308,7 @@ impl super::Validator for ImportValidator {
                 if let Ok(content) = std::fs::read_to_string(file_path) {
                     let imports = self.extract_imports(file_path, &content);
                     let file_key = file_path.display().to_string();
-                    
+
                     // Add node to graph
                     let module_id = file_key.clone();
                     graph.add_node(
@@ -488,18 +470,27 @@ mod tests {
         let mut graph = ImportGraph::new();
 
         // Add nodes
-        graph.add_node("a".to_string(), ModuleNode {
-            path: "a".to_string(),
-            file_path: PathBuf::from("a.rs"),
-        });
-        graph.add_node("b".to_string(), ModuleNode {
-            path: "b".to_string(),
-            file_path: PathBuf::from("b.rs"),
-        });
-        graph.add_node("c".to_string(), ModuleNode {
-            path: "c".to_string(),
-            file_path: PathBuf::from("c.rs"),
-        });
+        graph.add_node(
+            "a".to_string(),
+            ModuleNode {
+                path: "a".to_string(),
+                file_path: PathBuf::from("a.rs"),
+            },
+        );
+        graph.add_node(
+            "b".to_string(),
+            ModuleNode {
+                path: "b".to_string(),
+                file_path: PathBuf::from("b.rs"),
+            },
+        );
+        graph.add_node(
+            "c".to_string(),
+            ModuleNode {
+                path: "c".to_string(),
+                file_path: PathBuf::from("c.rs"),
+            },
+        );
 
         // Add edges to create cycle: a -> b -> c -> a
         graph.add_edge("a".to_string(), "b".to_string(), 1);
@@ -515,14 +506,20 @@ mod tests {
         let mut graph = ImportGraph::new();
 
         // Add nodes
-        graph.add_node("a".to_string(), ModuleNode {
-            path: "a".to_string(),
-            file_path: PathBuf::from("a.rs"),
-        });
-        graph.add_node("b".to_string(), ModuleNode {
-            path: "b".to_string(),
-            file_path: PathBuf::from("b.rs"),
-        });
+        graph.add_node(
+            "a".to_string(),
+            ModuleNode {
+                path: "a".to_string(),
+                file_path: PathBuf::from("a.rs"),
+            },
+        );
+        graph.add_node(
+            "b".to_string(),
+            ModuleNode {
+                path: "b".to_string(),
+                file_path: PathBuf::from("b.rs"),
+            },
+        );
 
         // Add edge without cycle: a -> b
         graph.add_edge("a".to_string(), "b".to_string(), 1);

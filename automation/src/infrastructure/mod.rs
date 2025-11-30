@@ -417,6 +417,7 @@ pub mod packaging;
 pub mod profiling;
 pub mod protocol;
 pub mod quality_checks;
+pub mod release;
 pub mod security;
 pub mod standards;
 pub mod storage;
@@ -428,10 +429,9 @@ pub mod workflow;
 // Re-export key dependency security types and orchestrator for convenient access
 #[allow(unused_imports)]
 pub use dependency_updates::{
-    DependencySecurityOrchestrator, SecurityOrchestratorConfig, SecurityReport,
-    Vulnerability, CrateAssessment, ComplianceReport, ComplianceStatus,
-    CargoAuditExecutor, VulnerabilityParser, SecurityAssessor, ComplianceChecker,
-    CertificateGenerator,
+    CargoAuditExecutor, CertificateGenerator, ComplianceChecker, ComplianceReport,
+    ComplianceStatus, CrateAssessment, DependencySecurityOrchestrator, SecurityAssessor,
+    SecurityOrchestratorConfig, SecurityReport, Vulnerability, VulnerabilityParser,
 };
 
 /// Prelude module for convenient imports
@@ -456,9 +456,9 @@ pub mod prelude {
 
     // Selective re-exports from dependency_updates to avoid ambiguous glob re-exports
     pub use super::dependency_updates::{
-        DependencySecurityOrchestrator, SecurityOrchestratorConfig, SecurityReport,
-        Vulnerability, CrateAssessment, ComplianceReport, ComplianceStatus,
-        CargoAuditExecutor, VulnerabilityParser, SecurityAssessor, ComplianceChecker,
-        CertificateGenerator, DependencyUpdateOrchestrator, OrchestratorConfig,
+        CargoAuditExecutor, CertificateGenerator, ComplianceChecker, ComplianceReport,
+        ComplianceStatus, CrateAssessment, DependencySecurityOrchestrator,
+        DependencyUpdateOrchestrator, OrchestratorConfig, SecurityAssessor,
+        SecurityOrchestratorConfig, SecurityReport, Vulnerability, VulnerabilityParser,
     };
 }

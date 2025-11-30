@@ -58,6 +58,6 @@ pub fn run(
             println!("Unknown standards subcommand: {}", subcommand);
             println!("Valid subcommands: validate");
             Ok(())
-        }
+        },
     }
 }

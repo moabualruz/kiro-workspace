@@ -10,8 +10,8 @@ use super::dependency_updates_commands::{
 };
 use super::packaging_commands::{PackageCommandHandler, PackageCommands};
 use super::parser::{
-    BoilerplateCommands, BuildCommands, Commands, DevCommands, DocumentCommands, EntityCommands, GenerateCommands,
-    LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
+    BoilerplateCommands, BuildCommands, Commands, DevCommands, DocumentCommands, EntityCommands,
+    GenerateCommands, LearnCommands, ProjectCommands, SpecCommands, WorkspaceCommands,
 };
 use super::quality_checks_commands::{QualityChecksCommandHandler, QualityChecksCommands};
 use super::validation_commands::ValidationCommands;
@@ -96,6 +96,11 @@ impl CommandRouter {
             Commands::Learn(cmd) => self.route_learn(cmd).await,
             Commands::Document(cmd) => self.route_document(cmd).await,
             Commands::Compliance(cmd) => self.route_compliance(cmd).await,
+            Commands::ComplianceM9(cmd) => self.route_compliance_m9(cmd).await,
+            Commands::DocumentationM9(cmd) => self.route_documentation_m9(cmd).await,
+            Commands::WebsiteM9(cmd) => self.route_website_m9(cmd).await,
+            Commands::ReleaseM9(cmd) => self.route_release_m9(cmd).await,
+            Commands::M9Release(cmd) => self.route_m9_release(cmd).await,
             Commands::Standards(cmd) => self.route_standards(cmd).await,
             Commands::Exception(cmd) => self.route_exception(cmd).await,
             Commands::Validate(cmd) => self.route_validate(cmd).await,
@@ -117,14 +122,14 @@ impl CommandRouter {
             } => {
                 self.handle_project_create(name, architecture, technology, workspace_type)
                     .await
-            }
+            },
             ProjectCommands::List { filter, detailed } => {
                 self.handle_project_list(filter, detailed).await
-            }
+            },
             ProjectCommands::Info { project } => self.handle_project_info(&project).await,
             ProjectCommands::Archive { project, force } => {
                 self.handle_project_archive(&project, force).await
-            }
+            },
         }
     }
 
@@ -135,7 +140,7 @@ impl CommandRouter {
             EntityCommands::List { project } => self.handle_entity_list(&project).await,
             EntityCommands::Info { project, entity } => {
                 self.handle_entity_info(&project, &entity).await
-            }
+            },
         }
     }
 
@@ -149,7 +154,7 @@ impl CommandRouter {
             } => {
                 self.handle_generate_code(&project, skip_validation, skip_approval)
                     .await
-            }
+            },
             GenerateCommands::Spec { project } => self.handle_generate_spec(&project).await,
             GenerateCommands::Cicd { project } => self.handle_generate_cicd(&project).await,
             GenerateCommands::Validate { project } => self.handle_generate_validate(&project).await,
@@ -173,7 +178,7 @@ impl CommandRouter {
                 // Disabled: requires workflow module not yet implemented
                 println!("Workspace health check is not yet available");
                 Ok(())
-            }
+            },
         }
     }
 
@@ -196,19 +201,19 @@ impl CommandRouter {
         match command {
             SpecCommands::Create { project, force } => {
                 self.handle_spec_create(&project, force).await
-            }
+            },
             SpecCommands::Review { project, detailed } => {
                 self.handle_spec_review(&project, detailed).await
-            }
+            },
             SpecCommands::Approve { project, force } => {
                 self.handle_spec_approve(&project, force).await
-            }
+            },
             SpecCommands::Status { project, detailed } => {
                 self.handle_workflow_status(project, detailed).await
-            }
+            },
             SpecCommands::Reset { project, force } => {
                 self.handle_workflow_reset(&project, force).await
-            }
+            },
         }
     }
 
@@ -233,13 +238,13 @@ impl CommandRouter {
                     .unwrap_or_default();
                 self.handle_learn_approve(&session_id, improvements_list, force)
                     .await
-            }
+            },
             LearnCommands::Apply { session_id, force } => {
                 self.handle_learn_apply(&session_id, force).await
-            }
+            },
             LearnCommands::History { filter, detailed } => {
                 self.handle_learn_history(filter, detailed).await
-            }
+            },
         }
     }
 
@@ -507,15 +512,15 @@ impl CommandRouter {
             BuildCommands::CrossPlatform { config, output } => {
                 let config_path = config.map(std::path::PathBuf::from);
                 let output_path = output.map(std::path::PathBuf::from);
-                handler.handle_cross_platform_build(config_path, output_path, true).await
-            }
+                handler
+                    .handle_cross_platform_build(config_path, output_path, true)
+                    .await
+            },
             BuildCommands::Verify { output } => {
                 let output_path = output.map(std::path::PathBuf::from);
                 handler.handle_verify_builds(output_path, true).await
-            }
-            BuildCommands::ToolchainStatus => {
-                handler.handle_toolchain_status(true).await
-            }
+            },
+            BuildCommands::ToolchainStatus => handler.handle_toolchain_status(true).await,
         }
     }
 
@@ -530,7 +535,11 @@ impl CommandRouter {
                 format,
                 output,
                 detailed,
-            } => handler.handle_audit(project, format, output, detailed).await,
+            } => {
+                handler
+                    .handle_audit(project, format, output, detailed)
+                    .await
+            },
             DependencyUpdatesCommands::Update {
                 project,
                 dry_run,
@@ -541,7 +550,7 @@ impl CommandRouter {
                 handler
                     .handle_update(project, dry_run, skip_breaking_changes, format, output)
                     .await
-            }
+            },
             DependencyUpdatesCommands::Verify {
                 project,
                 build,
@@ -552,7 +561,7 @@ impl CommandRouter {
                 handler
                     .handle_verify(project, build, test, format, output)
                     .await
-            }
+            },
             DependencyUpdatesCommands::Report {
                 project,
                 format,
@@ -569,7 +578,7 @@ impl CommandRouter {
                         output,
                     )
                     .await
-            }
+            },
             DependencyUpdatesCommands::Full {
                 project,
                 dry_run,
@@ -590,7 +599,7 @@ impl CommandRouter {
                         output,
                     )
                     .await
-            }
+            },
             DependencyUpdatesCommands::Assess {
                 crate_name,
                 project,
@@ -601,7 +610,7 @@ impl CommandRouter {
                 handler
                     .handle_assess(crate_name, project, format, alternatives, output)
                     .await
-            }
+            },
             DependencyUpdatesCommands::Compliance {
                 project,
                 standards,
@@ -612,7 +621,7 @@ impl CommandRouter {
                 handler
                     .handle_compliance(project, standards, format, certificate, output)
                     .await
-            }
+            },
         }
     }
 
@@ -676,7 +685,7 @@ impl CommandRouter {
             } => {
                 self.handle_document_upload(&project, &file, &document_type, description)
                     .await
-            }
+            },
             DocumentCommands::List {
                 project,
                 document_type,
@@ -684,17 +693,17 @@ impl CommandRouter {
             } => {
                 self.handle_document_list(&project, document_type, detailed)
                     .await
-            }
+            },
             DocumentCommands::Get {
                 document_id,
                 output,
             } => self.handle_document_get(&document_id, output).await,
             DocumentCommands::Update { document_id, file } => {
                 self.handle_document_update(&document_id, &file).await
-            }
+            },
             DocumentCommands::Delete { document_id, force } => {
                 self.handle_document_delete(&document_id, force).await
-            }
+            },
             DocumentCommands::AuditTrail {
                 project,
                 start_date,
@@ -703,7 +712,7 @@ impl CommandRouter {
             } => {
                 self.handle_document_audit_trail(&project, start_date, end_date, event_type)
                     .await
-            }
+            },
         }
     }
 
@@ -775,7 +784,7 @@ impl CommandRouter {
                     projects, standards, start_date, end_date, format, output,
                 )
                 .await
-            }
+            },
             ComplianceCommands::Trends {
                 project,
                 start_date,
@@ -793,7 +802,7 @@ impl CommandRouter {
                     output,
                 )
                 .await
-            }
+            },
             ComplianceCommands::Projects {
                 sort_by,
                 standards,
@@ -809,7 +818,7 @@ impl CommandRouter {
                     output,
                 )
                 .await
-            }
+            },
             ComplianceCommands::Export {
                 report_id,
                 format,
@@ -831,7 +840,7 @@ impl CommandRouter {
                     &output,
                 )
                 .await
-            }
+            },
             ComplianceCommands::Audit {
                 projects,
                 users,
@@ -855,7 +864,7 @@ impl CommandRouter {
                     limit,
                 )
                 .await
-            }
+            },
             ComplianceCommands::Verify {
                 hash_chain,
                 storage,
@@ -863,10 +872,10 @@ impl CommandRouter {
             } => {
                 self.handle_compliance_verify(hash_chain, storage, &format)
                     .await
-            }
+            },
             ComplianceCommands::Stats { format, output } => {
                 self.handle_compliance_stats(&format, output).await
-            }
+            },
         }
     }
 
@@ -955,6 +964,147 @@ impl CommandRouter {
         Ok(())
     }
 
+    /// Route legal compliance verification commands (M9 Release)
+    async fn route_compliance_m9(
+        &self,
+        command: crate::cli::parser::ComplianceM9Commands,
+    ) -> Result<()> {
+        use crate::cli::parser::ComplianceM9Commands;
+        match command {
+            ComplianceM9Commands::Verify { project, license } => {
+                self.handle_compliance_m9_verify(project, license).await
+            },
+        }
+    }
+
+    /// Handle legal compliance verification
+    async fn handle_compliance_m9_verify(
+        &self,
+        project: Option<String>,
+        license: String,
+    ) -> Result<()> {
+        let project_path = project.map(std::path::PathBuf::from);
+        crate::commands::compliance_m9::verify_compliance(project_path, license).await
+    }
+
+    /// Route documentation generation commands (M9 Release)
+    async fn route_documentation_m9(
+        &self,
+        command: crate::cli::parser::DocumentationM9Commands,
+    ) -> Result<()> {
+        use crate::cli::parser::DocumentationM9Commands;
+        match command {
+            DocumentationM9Commands::Generate {
+                project,
+                name,
+                version,
+                description,
+                license,
+                repository,
+                docs_url,
+                copyright,
+                year,
+            } => {
+                self.handle_documentation_m9_generate(
+                    project,
+                    name,
+                    version,
+                    description,
+                    license,
+                    repository,
+                    docs_url,
+                    copyright,
+                    year,
+                )
+                .await
+            },
+        }
+    }
+
+    /// Handle documentation generation
+    async fn handle_documentation_m9_generate(
+        &self,
+        project: Option<String>,
+        name: Option<String>,
+        version: Option<String>,
+        description: Option<String>,
+        license: Option<String>,
+        repository: Option<String>,
+        docs_url: Option<String>,
+        copyright: Option<String>,
+        year: Option<u32>,
+    ) -> Result<()> {
+        let project_path = project.map(std::path::PathBuf::from);
+        crate::commands::documentation_m9::generate_documentation(
+            project_path,
+            name,
+            version,
+            description,
+            license,
+            repository,
+            docs_url,
+            copyright,
+            year,
+        )
+        .await
+    }
+
+    /// Route website generation commands (M9 Release)
+    async fn route_website_m9(&self, command: crate::cli::parser::WebsiteM9Commands) -> Result<()> {
+        use crate::cli::parser::WebsiteM9Commands;
+        match command {
+            WebsiteM9Commands::Generate { project, output } => {
+                self.handle_website_m9_generate(project, output).await
+            },
+        }
+    }
+
+    /// Handle website generation
+    async fn handle_website_m9_generate(
+        &self,
+        project: Option<String>,
+        output: Option<String>,
+    ) -> Result<()> {
+        let project_path = project.map(std::path::PathBuf::from);
+        let output_path = output.map(std::path::PathBuf::from);
+        crate::commands::website_m9::generate_website(project_path, output_path).await
+    }
+
+    /// Route release preparation commands (M9 Release)
+    async fn route_release_m9(&self, command: crate::cli::parser::ReleaseM9Commands) -> Result<()> {
+        use crate::cli::parser::ReleaseM9Commands;
+        match command {
+            ReleaseM9Commands::Prepare { project, version } => {
+                self.handle_release_m9_prepare(project, version).await
+            },
+        }
+    }
+
+    /// Handle release preparation
+    async fn handle_release_m9_prepare(
+        &self,
+        project: Option<String>,
+        version: Option<String>,
+    ) -> Result<()> {
+        let project_path = project.map(std::path::PathBuf::from);
+        crate::commands::release_m9::prepare_release(project_path, version).await
+    }
+
+    /// Route M9 release orchestration commands (M9 Release)
+    async fn route_m9_release(&self, command: crate::cli::parser::M9ReleaseCommands) -> Result<()> {
+        use crate::cli::parser::M9ReleaseCommands;
+        match command {
+            M9ReleaseCommands::Execute { project } => self.handle_m9_release_execute(project).await,
+        }
+    }
+
+    /// Handle M9 release orchestration execution
+    async fn handle_m9_release_execute(&self, project: Option<String>) -> Result<()> {
+        let project_path = project.map(std::path::PathBuf::from);
+        crate::commands::m9_release::execute_m9_release(project_path).await?;
+        Ok(())
+    }
+
     /// Route standards commands
     async fn route_standards(
         &self,
@@ -966,7 +1116,7 @@ impl CommandRouter {
             StandardsCommands::Enable { standard } => self.handle_standards_enable(&standard).await,
             StandardsCommands::Disable { standard } => {
                 self.handle_standards_disable(&standard).await
-            }
+            },
             StandardsCommands::Audit {
                 standard,
                 start_date,
@@ -975,10 +1125,10 @@ impl CommandRouter {
             } => {
                 self.handle_standards_audit(standard, start_date, end_date, severity)
                     .await
-            }
+            },
             StandardsCommands::Report { format, output } => {
                 self.handle_standards_report(&format, output).await
-            }
+            },
             StandardsCommands::Define {
                 name,
                 category,
@@ -987,7 +1137,7 @@ impl CommandRouter {
             } => {
                 self.handle_standards_define(name, category, file, interactive)
                     .await
-            }
+            },
             StandardsCommands::Validate {
                 standard,
                 all,
@@ -1002,7 +1152,7 @@ impl CommandRouter {
             } => {
                 self.handle_standards_version(&standard, list, changelog, deprecate, guidance)
                     .await
-            }
+            },
             StandardsCommands::Profile {
                 name,
                 create,
@@ -1016,7 +1166,7 @@ impl CommandRouter {
                     name, create, list, show, apply, technology, standards,
                 )
                 .await
-            }
+            },
             StandardsCommands::Import {
                 source,
                 local,
@@ -1034,7 +1184,7 @@ impl CommandRouter {
                     skip_validation,
                 )
                 .await
-            }
+            },
             StandardsCommands::Export {
                 standard,
                 format,
@@ -1052,7 +1202,7 @@ impl CommandRouter {
                     publish,
                 )
                 .await
-            }
+            },
         }
     }
 
@@ -1233,7 +1383,7 @@ impl CommandRouter {
                     interactive,
                 )
                 .await
-            }
+            },
             ExceptionCommands::Status {
                 request_id,
                 all,
@@ -1242,7 +1392,7 @@ impl CommandRouter {
             } => {
                 self.handle_exception_status(request_id, all, status, &format)
                     .await
-            }
+            },
             ExceptionCommands::Admin(admin_cmd) => self.route_exception_admin(admin_cmd).await,
             ExceptionCommands::Report(report_cmd) => self.route_exception_report(report_cmd).await,
         }
@@ -1264,7 +1414,7 @@ impl CommandRouter {
             } => {
                 self.handle_exception_admin_pending(standard, developer, &sort, &format)
                     .await
-            }
+            },
             AdminExceptionCommands::Approve {
                 request_id,
                 notes,
@@ -1272,7 +1422,7 @@ impl CommandRouter {
             } => {
                 self.handle_exception_admin_approve(&request_id, notes, notify)
                     .await
-            }
+            },
             AdminExceptionCommands::Reject {
                 request_id,
                 reason,
@@ -1280,7 +1430,7 @@ impl CommandRouter {
             } => {
                 self.handle_exception_admin_reject(&request_id, &reason, notify)
                     .await
-            }
+            },
             AdminExceptionCommands::Modify {
                 request_id,
                 feedback,
@@ -1288,7 +1438,7 @@ impl CommandRouter {
             } => {
                 self.handle_exception_admin_modify(&request_id, &feedback, notify)
                     .await
-            }
+            },
             AdminExceptionCommands::Revoke {
                 exception_id,
                 reason,
@@ -1296,7 +1446,7 @@ impl CommandRouter {
             } => {
                 self.handle_exception_admin_revoke(&exception_id, &reason, notify)
                     .await
-            }
+            },
         }
     }
 
@@ -1320,7 +1470,7 @@ impl CommandRouter {
                     start_date, end_date, standard, project, &format, output,
                 )
                 .await
-            }
+            },
             ReportExceptionCommands::FrequentlyExcepted {
                 limit,
                 start_date,
@@ -1331,7 +1481,7 @@ impl CommandRouter {
                     limit, start_date, end_date, &format,
                 )
                 .await
-            }
+            },
             ReportExceptionCommands::Metrics {
                 start_date,
                 end_date,
@@ -1339,14 +1489,14 @@ impl CommandRouter {
             } => {
                 self.handle_exception_report_metrics(start_date, end_date, &format)
                     .await
-            }
+            },
             ReportExceptionCommands::Developer {
                 developer_id,
                 format,
             } => {
                 self.handle_exception_report_developer(developer_id, &format)
                     .await
-            }
+            },
         }
     }
 
@@ -1383,14 +1533,14 @@ impl CommandRouter {
         match scope {
             "file" | "project" | "workspace" => {
                 // Valid scope
-            }
+            },
             _ => {
                 println!(
                     "Invalid scope: {}. Use 'file', 'project', or 'workspace'",
                     scope
                 );
                 return Ok(());
-            }
+            },
         }
 
         // TODO: Implement actual request creation
@@ -1641,7 +1791,7 @@ impl CommandRouter {
                         strict,
                     )
                     .await
-            }
+            },
             ValidationCommands::List {
                 language,
                 detailed,
@@ -1658,7 +1808,7 @@ impl CommandRouter {
                 handler
                     .handle_config(show, load, save, validate, reset, &format)
                     .await
-            }
+            },
         }
     }
 
@@ -1688,9 +1838,14 @@ impl CommandRouter {
                     return Ok(());
                 }
 
-                crate::commands::structure_validation::run(project_root, validator, Some(format), config)
-                    .await
-            }
+                crate::commands::structure_validation::run(
+                    project_root,
+                    validator,
+                    Some(format),
+                    config,
+                )
+                .await
+            },
         }
     }
 
@@ -1709,7 +1864,9 @@ impl CommandRouter {
 
         println!("OPTIONS:");
         println!("  -v, --validator <VALIDATOR>    Specific validator to run");
-        println!("                                 (workspace, test_files, documentation, imports)");
+        println!(
+            "                                 (workspace, test_files, documentation, imports)"
+        );
         println!("  -f, --format <FORMAT>          Output format (console, json, github)");
         println!("                                 [default: console]");
         println!("  -c, --config <CONFIG>          Configuration file path (YAML or JSON)");
@@ -1793,7 +1950,7 @@ impl CommandRouter {
             } => {
                 self.handle_boilerplate_list(technology, feature, detailed)
                     .await
-            }
+            },
             BoilerplateCommands::Generate {
                 boilerplate,
                 name,
@@ -1811,7 +1968,7 @@ impl CommandRouter {
                     skip_validation,
                 )
                 .await
-            }
+            },
             BoilerplateCommands::Info {
                 boilerplate,
                 detailed,
@@ -1824,7 +1981,7 @@ impl CommandRouter {
             } => {
                 self.handle_boilerplate_configure(&boilerplate, feature, config, interactive)
                     .await
-            }
+            },
         }
     }
 
@@ -1878,30 +2035,32 @@ impl CommandRouter {
         match command {
             PackageCommands::Init { dist_dir, force } => {
                 PackageCommandHandler::handle_init(dist_dir, force).await
-            }
+            },
             PackageCommands::Create {
                 dist_dir,
                 artifacts_dir,
                 platforms,
                 skip_metadata,
             } => {
-                PackageCommandHandler::handle_create(dist_dir, artifacts_dir, platforms, skip_metadata).await
-            }
+                PackageCommandHandler::handle_create(
+                    dist_dir,
+                    artifacts_dir,
+                    platforms,
+                    skip_metadata,
+                )
+                .await
+            },
             PackageCommands::Checksum {
                 dist_dir,
                 packages,
                 format,
-            } => {
-                PackageCommandHandler::handle_checksum(dist_dir, packages, format).await
-            }
+            } => PackageCommandHandler::handle_checksum(dist_dir, packages, format).await,
             PackageCommands::Verify {
                 dist_dir,
                 checksums,
                 integrity,
                 format,
-            } => {
-                PackageCommandHandler::handle_verify(dist_dir, checksums, integrity, format).await
-            }
+            } => PackageCommandHandler::handle_verify(dist_dir, checksums, integrity, format).await,
             PackageCommands::Reproducibility {
                 build1_dir,
                 build2_dir,
@@ -1913,7 +2072,7 @@ impl CommandRouter {
                     build1_dir, build2_dir, build1_id, build2_id, format,
                 )
                 .await
-            }
+            },
         }
     }
 }

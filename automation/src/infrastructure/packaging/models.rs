@@ -47,7 +47,9 @@ impl Platform {
     /// Get the file extension for packages on this platform
     pub fn file_extension(&self) -> &'static str {
         match self {
-            Platform::LinuxX86_64 | Platform::LinuxAarch64 | Platform::MacosX86_64
+            Platform::LinuxX86_64
+            | Platform::LinuxAarch64
+            | Platform::MacosX86_64
             | Platform::MacosAarch64 => "tar.gz",
             Platform::WindowsX86_64 | Platform::WindowsAarch64 => "zip",
         }
@@ -144,25 +146,21 @@ impl ChecksumFile {
             created_at: chrono::Utc::now(),
         }
     }
-
-    /// Format as standard checksum file content
-    pub fn to_string(&self) -> String {
-        self.entries
-            .iter()
-            .map(|e| e.to_checksum_line())
-            .collect::<Vec<_>>()
-            .join("\n")
-    }
 }
 
 impl std::fmt::Display for ChecksumFile {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.to_string())
+        let content = self
+            .entries
+            .iter()
+            .map(|e| e.to_checksum_line())
+            .collect::<Vec<_>>()
+            .join("\n");
+        write!(f, "{}", content)
     }
 }
 
 impl ChecksumFile {
-
     /// Parse from standard checksum file content
     pub fn from_string(content: &str) -> PackagingResult<Self> {
         let mut entries = Vec::new();
@@ -240,10 +238,7 @@ mod tests {
 
     #[test]
     fn test_checksum_entry_creation() {
-        let entry = ChecksumEntry::new(
-            "abc123".to_string(),
-            "file.tar.gz".to_string(),
-        );
+        let entry = ChecksumEntry::new("abc123".to_string(), "file.tar.gz".to_string());
 
         assert_eq!(entry.hash, "abc123");
         assert_eq!(entry.filename, "file.tar.gz");
@@ -252,10 +247,7 @@ mod tests {
 
     #[test]
     fn test_checksum_entry_to_line() {
-        let entry = ChecksumEntry::new(
-            "abc123".to_string(),
-            "file.tar.gz".to_string(),
-        );
+        let entry = ChecksumEntry::new("abc123".to_string(), "file.tar.gz".to_string());
 
         let line = entry.to_checksum_line();
         assert_eq!(line, "abc123  file.tar.gz");

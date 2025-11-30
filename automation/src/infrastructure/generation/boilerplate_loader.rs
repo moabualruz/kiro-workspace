@@ -165,7 +165,7 @@ impl BoilerplateLoader {
                     Err(e) => {
                         // Log error but continue discovering other boilerplates
                         eprintln!("Failed to load boilerplate from {}: {}", path.display(), e);
-                    }
+                    },
                 }
             }
         }

@@ -21,9 +21,7 @@ mod f9_behavior_verification_tests {
     fn test_cli_help_command_produces_output() {
         // The CLI should respond to --help without errors
         // This verifies the CLI interface is still functional
-        let output = Command::new("cargo")
-            .args(&["run", "--", "--help"])
-            .output();
+        let output = Command::new("cargo").args(["run", "--", "--help"]).output();
 
         // We expect the command to complete (even if it times out in CI)
         // The important thing is that the CLI structure is intact
@@ -35,7 +33,7 @@ mod f9_behavior_verification_tests {
     fn test_cli_version_command_works() {
         // The CLI should respond to --version
         let output = Command::new("cargo")
-            .args(&["run", "--", "--version"])
+            .args(["run", "--", "--version"])
             .output();
 
         // We expect the command to complete
@@ -63,6 +61,7 @@ mod f9_behavior_verification_tests {
 
     /// Verify that domain layer types are accessible
     #[test]
+    #[allow(unused_imports)]
     fn test_domain_layer_types_are_accessible() {
         // Domain layer should be accessible through public API
         // This verifies the module re-export pattern is working
@@ -73,6 +72,7 @@ mod f9_behavior_verification_tests {
 
     /// Verify that application layer types are accessible
     #[test]
+    #[allow(unused_imports)]
     fn test_application_layer_types_are_accessible() {
         // Application layer should be accessible through public API
         use workspace_tools::application::prelude as _;
@@ -82,6 +82,7 @@ mod f9_behavior_verification_tests {
 
     /// Verify that infrastructure layer types are accessible
     #[test]
+    #[allow(unused_imports)]
     fn test_infrastructure_layer_types_are_accessible() {
         // Infrastructure layer should be accessible through public API
         use workspace_tools::infrastructure::prelude as _;
@@ -91,6 +92,7 @@ mod f9_behavior_verification_tests {
 
     /// Verify that interface layer types are accessible
     #[test]
+    #[allow(unused_imports)]
     fn test_interface_layer_types_are_accessible() {
         // Interface layer should be accessible through public API
         use workspace_tools::interface::prelude as _;
@@ -104,6 +106,7 @@ mod f9_behavior_verification_tests {
 
     /// Verify that all expected modules exist
     #[test]
+    #[allow(unused_imports)]
     fn test_all_expected_modules_exist() {
         // After refactoring, all four layers should exist
         // We verify by importing from each layer
@@ -117,6 +120,7 @@ mod f9_behavior_verification_tests {
 
     /// Verify that module re-exports are working
     #[test]
+    #[allow(unused_imports)]
     fn test_module_reexports_are_working() {
         // Each layer should re-export its public types
         // This enables simplified imports like: use crate::domain::{User, Email};
@@ -156,15 +160,19 @@ mod f9_behavior_verification_tests {
         // If the code compiles, the boundaries are correct
 
         // Domain layer should have no dependencies on other layers
+        #[allow(unused_imports)]
         use workspace_tools::domain::prelude as _;
 
         // Infrastructure layer should only depend on domain
+        #[allow(unused_imports)]
         use workspace_tools::infrastructure::prelude as _;
 
         // Application layer should only depend on domain and infrastructure
+        #[allow(unused_imports)]
         use workspace_tools::application::prelude as _;
 
         // Interface layer should only depend on application
+        #[allow(unused_imports)]
         use workspace_tools::interface::prelude as _;
 
         // If all these compile without errors, dependencies are correct
@@ -184,9 +192,13 @@ mod f9_behavior_verification_tests {
         // - Interface: User interaction
 
         // If the module structure is correct, separation of concerns is maintained
+        #[allow(unused_imports)]
         use workspace_tools::application::prelude as _;
+        #[allow(unused_imports)]
         use workspace_tools::domain::prelude as _;
+        #[allow(unused_imports)]
         use workspace_tools::infrastructure::prelude as _;
+        #[allow(unused_imports)]
         use workspace_tools::interface::prelude as _;
 
         // Verify each layer is accessible

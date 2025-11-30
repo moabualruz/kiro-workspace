@@ -173,14 +173,7 @@ impl PatternConsumer for DefaultPatternConsumer {
             ))
         })?;
 
-        let mut batch = Vec::new();
-        for _ in 0..batch_size {
-            if let Some(pattern) = buffer.pop_front() {
-                batch.push(pattern);
-            } else {
-                break;
-            }
-        }
+        let batch: Vec<_> = (0..batch_size).map_while(|_| buffer.pop_front()).collect();
 
         // Update statistics
         let mut stats = self.stats.lock().map_err(|e| {

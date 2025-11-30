@@ -4,8 +4,8 @@
 //! This benchmark tests the performance of template rendering with placeholder substitution.
 
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
 use std::collections::HashMap;
+use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
 
 /// Create a representative template for benchmarking
 fn create_sample_template() -> Template {
@@ -100,17 +100,9 @@ impl Display for {{NamePascal}}Status {
 }
 "#;
 
-    let mut template = Template::new(
-        "entity_template",
-        "1.0.0",
-        content,
-        "entity",
-    );
+    let mut template = Template::new("entity_template", "1.0.0", content, "entity");
 
-    template.required_placeholders = vec![
-        "NamePascal".to_string(),
-        "name".to_string(),
-    ];
+    template.required_placeholders = vec!["NamePascal".to_string(), "name".to_string()];
 
     template
 }
@@ -132,9 +124,7 @@ fn template_generation_benchmark(c: &mut Criterion) {
     let context = black_box(create_sample_context());
 
     c.bench_function("core_template_generation_simple", |b| {
-        b.iter(|| {
-            TemplateRenderer::render(&template, &context)
-        });
+        b.iter(|| TemplateRenderer::render(&template, &context));
     });
 
     // Benchmark with larger template (multiple entities)
@@ -146,20 +136,14 @@ fn template_generation_benchmark(c: &mut Criterion) {
         ));
     }
 
-    let mut large_template = Template::new(
-        "large_entity_template",
-        "1.0.0",
-        large_content,
-        "entity",
-    );
+    let mut large_template =
+        Template::new("large_entity_template", "1.0.0", large_content, "entity");
     large_template.required_placeholders = vec!["name".to_string()];
 
     let large_template = black_box(large_template);
 
     c.bench_function("core_template_generation_large", |b| {
-        b.iter(|| {
-            TemplateRenderer::render(&large_template, &context)
-        });
+        b.iter(|| TemplateRenderer::render(&large_template, &context));
     });
 }
 

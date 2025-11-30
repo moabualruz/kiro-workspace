@@ -212,17 +212,14 @@ impl ErrorSanitizer {
 
     fn redact_credentials(text: &str) -> String {
         static REGEX: OnceLock<Regex> = OnceLock::new();
-        let regex = REGEX.get_or_init(|| {
-            Regex::new(r"[a-zA-Z0-9_\-]+:[a-zA-Z0-9_\-!@#$%^&*()]+").unwrap()
-        });
+        let regex =
+            REGEX.get_or_init(|| Regex::new(r"[a-zA-Z0-9_\-]+:[a-zA-Z0-9_\-!@#$%^&*()]+").unwrap());
         regex.replace_all(text, "[CREDENTIALS]").to_string()
     }
 
     fn redact_env_vars(text: &str) -> String {
         static REGEX: OnceLock<Regex> = OnceLock::new();
-        let regex = REGEX.get_or_init(|| {
-            Regex::new(r"[A-Z_]+=[a-zA-Z0-9_\-./]+").unwrap()
-        });
+        let regex = REGEX.get_or_init(|| Regex::new(r"[A-Z_]+=[a-zA-Z0-9_\-./]+").unwrap());
         regex.replace_all(text, "[ENV_VAR]").to_string()
     }
 
@@ -236,9 +233,7 @@ impl ErrorSanitizer {
 
     fn redact_ip_addresses(text: &str) -> String {
         static REGEX: OnceLock<Regex> = OnceLock::new();
-        let regex = REGEX.get_or_init(|| {
-            Regex::new(r"\b(?:\d{1,3}\.){3}\d{1,3}\b").unwrap()
-        });
+        let regex = REGEX.get_or_init(|| Regex::new(r"\b(?:\d{1,3}\.){3}\d{1,3}\b").unwrap());
         regex.replace_all(text, "[IP_ADDRESS]").to_string()
     }
 }

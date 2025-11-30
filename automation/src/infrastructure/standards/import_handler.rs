@@ -153,11 +153,11 @@ impl ImportHandler {
             ImportSource::Remote => {
                 let file_path = file_path.ok_or(ImportError::InvalidImportSource)?;
                 self.import_from_remote_repository(source_url, file_path)
-            }
+            },
             ImportSource::Library => {
                 let file_path = file_path.ok_or(ImportError::InvalidImportSource)?;
                 self.import_from_library(source_url, file_path)
-            }
+            },
         }
     }
 

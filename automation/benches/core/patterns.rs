@@ -155,7 +155,8 @@ impl UserService {
         self.repository.create_user(user)
     }
 }
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Benchmark pattern extraction from code
@@ -163,21 +164,15 @@ fn pattern_extraction_benchmark(c: &mut Criterion) {
     let code = black_box(create_sample_code());
 
     c.bench_function("core_pattern_extraction_structs", |b| {
-        b.iter(|| {
-            extract_struct_patterns(&code)
-        });
+        b.iter(|| extract_struct_patterns(&code));
     });
 
     c.bench_function("core_pattern_extraction_functions", |b| {
-        b.iter(|| {
-            extract_function_patterns(&code)
-        });
+        b.iter(|| extract_function_patterns(&code));
     });
 
     c.bench_function("core_pattern_extraction_traits", |b| {
-        b.iter(|| {
-            extract_trait_patterns(&code)
-        });
+        b.iter(|| extract_trait_patterns(&code));
     });
 
     // Benchmark combined pattern extraction

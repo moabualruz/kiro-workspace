@@ -88,11 +88,11 @@ impl CliCommandBusIntegration {
             Ok(output) => {
                 println!("{}", output);
                 Ok(())
-            }
+            },
             Err(error) => {
                 eprintln!("Error: {}", self.format_error(error));
                 Err(anyhow::anyhow!("{}", error))
-            }
+            },
         }
     }
 
@@ -124,13 +124,13 @@ impl CliCommandBusIntegration {
                 reason,
             } => {
                 format!("Validation failed for {}: {}", command_type, reason)
-            }
+            },
             CommandError::ExecutionError {
                 command_type,
                 reason,
             } => {
                 format!("Failed to execute {}: {}", command_type, reason)
-            }
+            },
             CommandError::NotFound {
                 command_type,
                 resource_type,
@@ -140,16 +140,16 @@ impl CliCommandBusIntegration {
                     "{} not found for {}: {}",
                     resource_type, command_type, resource_id
                 )
-            }
+            },
             CommandError::Conflict {
                 command_type,
                 reason,
             } => {
                 format!("Conflict in {}: {}", command_type, reason)
-            }
+            },
             CommandError::HandlerNotFound { command_type } => {
                 format!("No handler registered for command: {}", command_type)
-            }
+            },
         }
     }
 

@@ -110,7 +110,7 @@ impl AuditIntegrityVerifier for DefaultAuditIntegrityVerifier {
                     .await
                     .unwrap_or_default();
                 (detections.is_empty(), detections)
-            }
+            },
             Err(_) => (false, Vec::new()),
         };
 

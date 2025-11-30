@@ -28,16 +28,16 @@ impl std::fmt::Display for IPBoundaryViolationType {
         match self {
             IPBoundaryViolationType::CrossProjectContamination => {
                 write!(f, "cross-project contamination")
-            }
+            },
             IPBoundaryViolationType::CrossTypeContamination => {
                 write!(f, "cross-type contamination")
-            }
+            },
             IPBoundaryViolationType::ProprietaryPatternLeak => {
                 write!(f, "proprietary pattern leak")
-            }
+            },
             IPBoundaryViolationType::UnauthorizedProprietaryLearning => {
                 write!(f, "unauthorized proprietary learning")
-            }
+            },
         }
     }
 }

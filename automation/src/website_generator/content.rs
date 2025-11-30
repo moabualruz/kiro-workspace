@@ -46,7 +46,10 @@ impl ContentGenerator {
         if !metadata.features.is_empty() {
             content.push_str("## Features\n\n");
             for feature in &metadata.features {
-                content.push_str(&format!("- **{}**: {}\n", feature.name, feature.description));
+                content.push_str(&format!(
+                    "- **{}**: {}\n",
+                    feature.name, feature.description
+                ));
             }
             content.push('\n');
         }
@@ -293,7 +296,9 @@ mod tests {
         )];
 
         let generator = ContentGenerator::new();
-        assert!(generator.generate_cli_reference(&commands, &structure).is_ok());
+        assert!(generator
+            .generate_cli_reference(&commands, &structure)
+            .is_ok());
 
         let cli_ref_path = structure.api_dir.join("cli-reference.md");
         assert!(cli_ref_path.exists());

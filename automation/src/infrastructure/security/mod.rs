@@ -233,25 +233,23 @@ pub mod types;
 pub use cli_argument_securer::{
     ArgumentType, ArgumentValidator, CliArgumentSecurer, CliArgumentSecurerError,
 };
-pub use debug_controller::{is_debug_mode};
+pub use debug_controller::is_debug_mode;
 pub use environment_securer::{
-    DefaultEnvironmentSecurer, EnvironmentSecurer, EnvironmentSecurerError, SecureString as EnvironmentSecureString,
+    DefaultEnvironmentSecurer, EnvironmentSecurer, EnvironmentSecurerError,
+    SecureString as EnvironmentSecureString,
 };
 pub use error_sanitizer::{ErrorSanitizer, SanitizedError};
-pub use file_access_auditor::{
-    DefaultFileAccessAuditor, FileAccessAuditor, FileAccessError,
-};
+pub use file_access_auditor::{DefaultFileAccessAuditor, FileAccessAuditor, FileAccessError};
 pub use input_auditor::{InputAuditor, InputAuditorError, ValidationAnalysis};
 pub use input_sanitizer::{InputSanitizer, SanitizationContext, ValidationError, ValidationRules};
 pub use logging_review::{LoggingFinding, LoggingReview, RiskLevel, SensitivePattern};
-pub use path_validator::{PathValidator, PathValidationError};
+pub use path_validator::{PathValidationError, PathValidator};
 pub use secure_error_handler::{
-    DefaultSecureErrorHandler, SecurityError, SecureErrorHandler, SecureErrorHandlerError,
+    DefaultSecureErrorHandler, SecureErrorHandler, SecureErrorHandlerError, SecurityError,
 };
 pub use secure_string::SecretString;
 pub use temporary_file_manager::{
-    DefaultTemporaryFileManager, SecureTempDir, SecureTempFile, TemporaryFileManager,
-    TempFileError,
+    DefaultTemporaryFileManager, SecureTempDir, SecureTempFile, TempFileError, TemporaryFileManager,
 };
 pub use types::{
     AuditReport, CodeLocation, InputEntryPoint, InputType, Priority, Recommendation, Severity,
@@ -271,26 +269,29 @@ pub mod prelude {
     };
     pub use super::debug_controller::is_debug_mode;
     pub use super::environment_securer::{
-        DefaultEnvironmentSecurer, EnvironmentSecurer, EnvironmentSecurerError, SecureString as EnvironmentSecureString,
+        DefaultEnvironmentSecurer, EnvironmentSecurer, EnvironmentSecurerError,
+        SecureString as EnvironmentSecureString,
     };
     pub use super::error_sanitizer::{ErrorSanitizer, SanitizedError};
     pub use super::file_access_auditor::{
         DefaultFileAccessAuditor, FileAccessAuditor, FileAccessError,
     };
     pub use super::input_auditor::{InputAuditor, InputAuditorError, ValidationAnalysis};
-    pub use super::input_sanitizer::{InputSanitizer, SanitizationContext, ValidationError, ValidationRules};
+    pub use super::input_sanitizer::{
+        InputSanitizer, SanitizationContext, ValidationError, ValidationRules,
+    };
     pub use super::logging_review::{LoggingFinding, LoggingReview, RiskLevel, SensitivePattern};
-    pub use super::path_validator::{PathValidator, PathValidationError};
+    pub use super::path_validator::{PathValidationError, PathValidator};
     pub use super::secure_error_handler::{
-        DefaultSecureErrorHandler, SecurityError, SecureErrorHandler, SecureErrorHandlerError,
+        DefaultSecureErrorHandler, SecureErrorHandler, SecureErrorHandlerError, SecurityError,
     };
     pub use super::secure_string::SecretString;
     pub use super::temporary_file_manager::{
-        DefaultTemporaryFileManager, SecureTempDir, SecureTempFile, TemporaryFileManager,
-        TempFileError,
+        DefaultTemporaryFileManager, SecureTempDir, SecureTempFile, TempFileError,
+        TemporaryFileManager,
     };
     pub use super::types::{
-        AuditReport, CodeLocation, InputEntryPoint, InputType, Priority, Recommendation,
-        Severity, ValidationApproach, ValidationGap, VulnerabilityType,
+        AuditReport, CodeLocation, InputEntryPoint, InputType, Priority, Recommendation, Severity,
+        ValidationApproach, ValidationGap, VulnerabilityType,
     };
 }

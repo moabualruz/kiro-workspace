@@ -168,7 +168,7 @@ impl LLMConfigManager {
                 Ok(config) => return Ok(config),
                 Err(e) => {
                     eprintln!("Warning: Failed to load config from file: {}", e);
-                }
+                },
             }
         }
 

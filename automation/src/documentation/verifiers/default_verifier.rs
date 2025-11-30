@@ -4,12 +4,12 @@
 //! Implements Requirements F27-1, F27-2, F27-3, F27-4
 
 use crate::documentation::{
-    DocumentationVerifier, ExtractedMetadata, VerificationReport, CodeExample, Result,
-    DocumentationError, ExampleResult, LinkResult,
+    CodeExample, DocumentationError, DocumentationVerifier, ExampleResult, ExtractedMetadata,
+    LinkResult, Result, VerificationReport,
 };
 use std::path::Path;
 
-use super::{CompletenessVerifier, LinkVerifier, FormattingVerifier};
+use super::{CompletenessVerifier, FormattingVerifier, LinkVerifier};
 
 /// Default implementation of DocumentationVerifier
 ///
@@ -84,9 +84,9 @@ impl DocumentationVerifier for DefaultDocumentationVerifier {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::documentation::{ReadmeInfo, CliCommand, ArchitectureInfo, ApiItem, ApiItemType};
-    use tempfile::TempDir;
+    use crate::documentation::{ApiItem, ApiItemType, ArchitectureInfo, CliCommand, ReadmeInfo};
     use std::fs;
+    use tempfile::TempDir;
 
     #[test]
     fn test_default_verifier_creation() {

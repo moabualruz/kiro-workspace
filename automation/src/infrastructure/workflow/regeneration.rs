@@ -147,7 +147,7 @@ impl std::fmt::Display for RegenerationConflict {
                     "Metadata conflict in {}.{}: {} vs {}",
                     entity, field, current, new
                 )
-            }
+            },
             RegenerationConflict::Code {
                 file,
                 line_number,
@@ -159,7 +159,7 @@ impl std::fmt::Display for RegenerationConflict {
                     "Code conflict in {}:{}: {} vs {}",
                     file, line_number, current, new
                 )
-            }
+            },
             RegenerationConflict::Template { file, templates } => {
                 write!(
                     f,
@@ -167,7 +167,7 @@ impl std::fmt::Display for RegenerationConflict {
                     file,
                     templates.join(", ")
                 )
-            }
+            },
             RegenerationConflict::Rule {
                 rule_id,
                 conflicting_rule,
@@ -178,7 +178,7 @@ impl std::fmt::Display for RegenerationConflict {
                     "Rule conflict: {} vs {} - {}",
                     rule_id, conflicting_rule, description
                 )
-            }
+            },
         }
     }
 }

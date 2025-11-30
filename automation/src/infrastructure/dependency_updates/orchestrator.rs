@@ -7,12 +7,11 @@
 //! crate assessment, and compliance verification.
 
 use crate::infrastructure::dependency_updates::{
-    BreakingChangeAnalyzer, BuildStatus, BuildValidator, Dependency, DependencyScanner,
-    DependencyUpdateDetail, ReportGenerator, Result, TestExecutor, TestStatus, UpdateReport,
-    VersionResolver, CargoAuditExecutor, VulnerabilityParser, AuditReporter,
-    SecurityAssessor, CratesIoClient, AlternativeCrateFinder, AssessmentRecorder,
-    ComplianceChecker, ComplianceReporter, CertificateGenerator, Vulnerability,
-    CrateAssessment, ComplianceReport, Error,
+    AlternativeCrateFinder, AssessmentRecorder, AuditReporter, BreakingChangeAnalyzer, BuildStatus,
+    BuildValidator, CargoAuditExecutor, CertificateGenerator, ComplianceChecker, ComplianceReport,
+    ComplianceReporter, CrateAssessment, CratesIoClient, Dependency, DependencyScanner,
+    DependencyUpdateDetail, Error, ReportGenerator, Result, SecurityAssessor, TestExecutor,
+    TestStatus, UpdateReport, VersionResolver, Vulnerability, VulnerabilityParser,
 };
 use serde::{Deserialize, Serialize};
 use std::path::Path;
@@ -425,10 +424,10 @@ impl SecurityReport {
         compliance_report_markdown: String,
     ) -> Self {
         // Determine if audit passed (no critical or high vulnerabilities)
-        let audit_passed = vulnerabilities
-            .iter()
-            .all(|v| v.severity != crate::infrastructure::dependency_updates::Severity::Critical
-                && v.severity != crate::infrastructure::dependency_updates::Severity::High);
+        let audit_passed = vulnerabilities.iter().all(|v| {
+            v.severity != crate::infrastructure::dependency_updates::Severity::Critical
+                && v.severity != crate::infrastructure::dependency_updates::Severity::High
+        });
 
         // Determine if compliance passed
         let compliance_passed = compliance_report.overall_status
@@ -465,15 +464,27 @@ impl SecurityReport {
         ));
         summary.push_str(&format!(
             "**Audit Status**: {}\n",
-            if self.audit_passed { "PASSED" } else { "FAILED" }
+            if self.audit_passed {
+                "PASSED"
+            } else {
+                "FAILED"
+            }
         ));
         summary.push_str(&format!(
             "**Compliance Status**: {}\n",
-            if self.compliance_passed { "PASSED" } else { "FAILED" }
+            if self.compliance_passed {
+                "PASSED"
+            } else {
+                "FAILED"
+            }
         ));
         summary.push_str(&format!(
             "**Overall Security**: {}\n",
-            if self.is_secure() { "SECURE" } else { "INSECURE" }
+            if self.is_secure() {
+                "SECURE"
+            } else {
+                "INSECURE"
+            }
         ));
         summary
     }
@@ -592,7 +603,8 @@ pub struct DependencySecurityOrchestrator<
     config: SecurityOrchestratorConfig,
 }
 
-impl<A, P, R, C, S, F, Rec, Ch, Cr, G> DependencySecurityOrchestrator<A, P, R, C, S, F, Rec, Ch, Cr, G>
+impl<A, P, R, C, S, F, Rec, Ch, Cr, G>
+    DependencySecurityOrchestrator<A, P, R, C, S, F, Rec, Ch, Cr, G>
 where
     A: CargoAuditExecutor,
     P: VulnerabilityParser,
@@ -680,8 +692,9 @@ where
         if self.config.generate_reports {
             let audit_report_markdown = self.audit_reporter.generate_report(&vulnerabilities)?;
             let audit_report_json = self.audit_reporter.generate_json_report(&vulnerabilities)?;
-            let compliance_report_markdown =
-                self.compliance_reporter.generate_report(&compliance_report)?;
+            let compliance_report_markdown = self
+                .compliance_reporter
+                .generate_report(&compliance_report)?;
 
             Ok(SecurityReport::new(
                 vulnerabilities,
@@ -784,7 +797,9 @@ where
         let mut report = self.compliance_checker.check_all(dependencies)?;
 
         // Generate certificate if all checks passed
-        if report.overall_status == crate::infrastructure::dependency_updates::ComplianceStatus::Pass {
+        if report.overall_status
+            == crate::infrastructure::dependency_updates::ComplianceStatus::Pass
+        {
             if let Ok(certificate) = self.certificate_generator.generate(&report) {
                 report = report.with_certificate(certificate);
             }
@@ -793,5 +808,3 @@ where
         Ok(report)
     }
 }
-
-

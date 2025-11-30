@@ -8,24 +8,28 @@
 //! - API documentation
 
 pub mod config;
+pub mod documentation_creator;
 pub mod error;
-pub mod models;
 pub mod extractors;
+pub mod generators;
+pub mod models;
 pub mod renderers;
 pub mod verifiers;
-pub mod generators;
 
 // Re-export commonly used types
 pub use config::DocumentationConfig;
+pub use documentation_creator::{
+    DocumentationCreator, DocumentationIssue, DocumentationReport, ProjectMetadata,
+};
 pub use error::DocumentationError;
+pub use extractors::DefaultCodeMetadataExtractor;
+pub use generators::DefaultDocumentationGenerator;
 pub use models::{
     ApiItem, ApiItemType, ArchitectureInfo, CliCommand, CodeExample, CommandOption, Component,
     DesignDecision, ExtractedMetadata, GenerationReport, Parameter, ReadmeInfo, Relationship,
 };
-pub use extractors::DefaultCodeMetadataExtractor;
 pub use renderers::DefaultDocumentationRenderer;
 pub use verifiers::DefaultDocumentationVerifier;
-pub use generators::DefaultDocumentationGenerator;
 
 use std::path::Path;
 

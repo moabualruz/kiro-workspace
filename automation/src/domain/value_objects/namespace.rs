@@ -64,7 +64,6 @@ impl AsRef<str> for Namespace {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -83,12 +82,12 @@ mod tests {
         ) {
             // Create namespace using borrowed references for validation
             let result = Namespace::new(value.clone());
-            
+
             // Verify that the namespace was created successfully
             prop_assert!(result.is_ok(), "Namespace creation should succeed with valid inputs");
-            
+
             let namespace = result.unwrap();
-            
+
             // Verify that the namespace maintains its value
             prop_assert_eq!(namespace.as_str(), value.as_str());
         }

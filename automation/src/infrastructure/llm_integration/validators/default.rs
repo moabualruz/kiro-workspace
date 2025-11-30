@@ -167,11 +167,11 @@ impl DefaultOutputValidator {
                 '{' | '[' | '(' => {
                     current_depth += 1;
                     max_depth = max_depth.max(current_depth);
-                }
+                },
                 '}' | ']' | ')' => {
                     current_depth = current_depth.saturating_sub(1);
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

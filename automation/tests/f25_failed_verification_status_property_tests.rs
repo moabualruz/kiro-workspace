@@ -33,8 +33,14 @@ fn prop_failed_verification_nonexistent_binary_reports_error() {
     let verification = result.unwrap();
 
     // Verification should fail
-    assert!(!verification.verified, "Verification should fail for non-existent binary");
-    assert!(!verification.binary_exists, "Binary should be marked as non-existent");
+    assert!(
+        !verification.verified,
+        "Verification should fail for non-existent binary"
+    );
+    assert!(
+        !verification.binary_exists,
+        "Binary should be marked as non-existent"
+    );
     assert!(!verification.errors.is_empty(), "Errors should be recorded");
 }
 
@@ -55,7 +61,10 @@ fn prop_failed_verification_empty_binary_reports_error() {
     let verification = result.unwrap();
 
     // Verification should fail
-    assert!(!verification.verified, "Verification should fail for empty binary");
+    assert!(
+        !verification.verified,
+        "Verification should fail for empty binary"
+    );
     assert!(verification.binary_exists, "Binary should exist");
     assert_eq!(verification.binary_size, 0, "Binary size should be 0");
     assert!(!verification.errors.is_empty(), "Errors should be recorded");
@@ -82,7 +91,10 @@ fn prop_failed_verification_no_tests_passed_reports_error() {
     let verification = result.unwrap();
 
     // Verification should fail (no tests passed)
-    assert!(!verification.verified, "Verification should fail when no tests pass");
+    assert!(
+        !verification.verified,
+        "Verification should fail when no tests pass"
+    );
     assert!(verification.binary_exists, "Binary should exist");
     assert!(verification.binary_size > 0, "Binary size should be > 0");
     assert!(
@@ -153,7 +165,11 @@ fn prop_failed_verification_with_all_targets() {
         // Verify non-existent binary
         let result = verifier.verify_binary(std::path::Path::new("/nonexistent/binary"), &target);
 
-        assert!(result.is_ok(), "Verification should return a result for target {}", target.name);
+        assert!(
+            result.is_ok(),
+            "Verification should return a result for target {}",
+            target.name
+        );
 
         let verification = result.unwrap();
 

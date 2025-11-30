@@ -100,7 +100,7 @@ impl FileSystemContextLoader {
                     Ok(item) => items.push(item),
                     Err(e) => {
                         eprintln!("Warning: Failed to load context file {:?}: {}", path, e);
-                    }
+                    },
                 }
             }
         }
@@ -137,16 +137,16 @@ impl ContextLoader for FileSystemContextLoader {
             match self.load_context(project_id, &context_type) {
                 Ok(items) if !items.is_empty() => {
                     all_context.insert(context_type, items);
-                }
+                },
                 Ok(_) => {
                     // No items for this type, skip
-                }
+                },
                 Err(e) => {
                     eprintln!(
                         "Warning: Failed to load context type {:?}: {}",
                         context_type, e
                     );
-                }
+                },
             }
         }
 

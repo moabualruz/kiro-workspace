@@ -131,7 +131,7 @@ impl MetricsStorage for JsonFileStorage {
                         e
                     );
                     None
-                }
+                },
             })
             .collect::<Vec<_>>();
 
@@ -152,14 +152,14 @@ impl MetricsStorage for JsonFileStorage {
                     if metrics.timestamp >= start && metrics.timestamp <= end {
                         metrics_list.push(metrics);
                     }
-                }
+                },
                 Err(e) => {
                     eprintln!(
                         "Warning: Failed to load metrics from {}: {}",
                         file.display(),
                         e
                     );
-                }
+                },
             }
         }
 

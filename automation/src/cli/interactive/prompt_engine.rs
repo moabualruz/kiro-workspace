@@ -242,7 +242,7 @@ impl InputReader {
                 } else {
                     self.read_line()
                 }
-            }
+            },
             _ => self.read_line(),
         }
     }
@@ -310,7 +310,7 @@ impl DefaultPromptEngine {
                     ))
                 })?;
                 Ok(input.to_string())
-            }
+            },
             InputType::Path => {
                 // Path validation - just ensure it's not empty
                 if input.is_empty() {
@@ -320,7 +320,7 @@ impl DefaultPromptEngine {
                 } else {
                     Ok(input.to_string())
                 }
-            }
+            },
             InputType::Choice(choices) => {
                 // Validate that input is in the list of choices
                 if choices.contains(&input.to_string()) {
@@ -331,7 +331,7 @@ impl DefaultPromptEngine {
                         input
                     )))
                 }
-            }
+            },
             InputType::Email => {
                 // Basic email validation
                 if input.contains('@') && input.contains('.') {
@@ -341,7 +341,7 @@ impl DefaultPromptEngine {
                         "Input is not a valid email address".to_string(),
                     ))
                 }
-            }
+            },
             InputType::Url => {
                 // Basic URL validation
                 if input.starts_with("http://") || input.starts_with("https://") {
@@ -352,7 +352,7 @@ impl DefaultPromptEngine {
                             .to_string(),
                     ))
                 }
-            }
+            },
         }
     }
 }

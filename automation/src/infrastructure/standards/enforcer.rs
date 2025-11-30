@@ -209,15 +209,15 @@ impl StandardsEnforcer for DefaultStandardsEnforcer {
                 Ok(Some(exception)) => {
                     // Exception applies to this violation
                     exceptions_applied.push((violation.clone(), exception));
-                }
+                },
                 Ok(None) => {
                     // No exception applies, keep the violation
                     filtered_violations.push(violation.clone());
-                }
+                },
                 Err(_) => {
                     // Error checking exceptions, keep the violation to be safe
                     filtered_violations.push(violation.clone());
-                }
+                },
             }
         }
 

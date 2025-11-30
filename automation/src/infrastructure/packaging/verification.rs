@@ -43,10 +43,10 @@ impl PackageVerifier {
             | super::models::Platform::MacosX86_64
             | super::models::Platform::MacosAarch64 => {
                 self.verify_tar_gz_integrity(&package.path)?;
-            }
+            },
             super::models::Platform::WindowsX86_64 | super::models::Platform::WindowsAarch64 => {
                 self.verify_zip_integrity(&package.path)?;
-            }
+            },
         }
 
         Ok(())
@@ -55,10 +55,7 @@ impl PackageVerifier {
     /// Verify tar.gz archive integrity
     fn verify_tar_gz_integrity(&self, path: &Path) -> PackagingResult<()> {
         let file = fs::File::open(path).map_err(|e| {
-            super::error::PackagingError::package_creation(format!(
-                "Failed to open package: {}",
-                e
-            ))
+            super::error::PackagingError::package_creation(format!("Failed to open package: {}", e))
         })?;
 
         let decoder = GzDecoder::new(file);
@@ -66,10 +63,7 @@ impl PackageVerifier {
 
         // Try to iterate entries to verify integrity
         let _ = tar.entries().map_err(|e| {
-            super::error::PackagingError::validation(format!(
-                "Invalid tar.gz archive: {}",
-                e
-            ))
+            super::error::PackagingError::validation(format!("Invalid tar.gz archive: {}", e))
         })?;
 
         Ok(())
@@ -78,28 +72,20 @@ impl PackageVerifier {
     /// Verify zip archive integrity
     fn verify_zip_integrity(&self, path: &Path) -> PackagingResult<()> {
         let file = fs::File::open(path).map_err(|e| {
-            super::error::PackagingError::package_creation(format!(
-                "Failed to open package: {}",
-                e
-            ))
+            super::error::PackagingError::package_creation(format!("Failed to open package: {}", e))
         })?;
 
         let mut zip = zip::ZipArchive::new(file).map_err(|e| {
-            super::error::PackagingError::validation(format!(
-                "Invalid zip archive: {}",
-                e
-            ))
+            super::error::PackagingError::validation(format!("Invalid zip archive: {}", e))
         })?;
 
         // Try to iterate files to verify integrity
-        for i in 0..zip.len() {
-            let _ = zip.by_index(i).map_err(|e| {
-                super::error::PackagingError::validation(format!(
-                    "Failed to read zip entry: {}",
-                    e
-                ))
+        (0..zip.len()).try_for_each(|i| {
+            zip.by_index(i).map_err(|e| {
+                super::error::PackagingError::validation(format!("Failed to read zip entry: {}", e))
             })?;
-        }
+            Ok::<(), super::error::PackagingError>(())
+        })?;
 
         Ok(())
     }
@@ -120,10 +106,10 @@ impl PackageVerifier {
             | super::models::Platform::MacosX86_64
             | super::models::Platform::MacosAarch64 => {
                 self.verify_tar_gz_artifacts(&package.path, expected_artifacts)?;
-            }
+            },
             super::models::Platform::WindowsX86_64 | super::models::Platform::WindowsAarch64 => {
                 self.verify_zip_artifacts(&package.path, expected_artifacts)?;
-            }
+            },
         }
 
         Ok(())
@@ -136,30 +122,21 @@ impl PackageVerifier {
         expected_artifacts: &[&str],
     ) -> PackagingResult<()> {
         let file = fs::File::open(path).map_err(|e| {
-            super::error::PackagingError::package_creation(format!(
-                "Failed to open package: {}",
-                e
-            ))
+            super::error::PackagingError::package_creation(format!("Failed to open package: {}", e))
         })?;
 
         let decoder = GzDecoder::new(file);
         let mut tar = tar::Archive::new(decoder);
 
         let entries = tar.entries().map_err(|e| {
-            super::error::PackagingError::validation(format!(
-                "Failed to read tar entries: {}",
-                e
-            ))
+            super::error::PackagingError::validation(format!("Failed to read tar entries: {}", e))
         })?;
 
         let mut found_artifacts = std::collections::HashSet::new();
 
         for entry in entries {
             let entry = entry.map_err(|e| {
-                super::error::PackagingError::validation(format!(
-                    "Failed to read tar entry: {}",
-                    e
-                ))
+                super::error::PackagingError::validation(format!("Failed to read tar entry: {}", e))
             })?;
 
             if let Ok(path) = entry.path() {
@@ -195,27 +172,18 @@ impl PackageVerifier {
         expected_artifacts: &[&str],
     ) -> PackagingResult<()> {
         let file = fs::File::open(path).map_err(|e| {
-            super::error::PackagingError::package_creation(format!(
-                "Failed to open package: {}",
-                e
-            ))
+            super::error::PackagingError::package_creation(format!("Failed to open package: {}", e))
         })?;
 
         let mut zip = zip::ZipArchive::new(file).map_err(|e| {
-            super::error::PackagingError::validation(format!(
-                "Invalid zip archive: {}",
-                e
-            ))
+            super::error::PackagingError::validation(format!("Invalid zip archive: {}", e))
         })?;
 
         let mut found_artifacts = std::collections::HashSet::new();
 
         for i in 0..zip.len() {
             let file = zip.by_index(i).map_err(|e| {
-                super::error::PackagingError::validation(format!(
-                    "Failed to read zip entry: {}",
-                    e
-                ))
+                super::error::PackagingError::validation(format!("Failed to read zip entry: {}", e))
             })?;
 
             let filename = file.name();
@@ -256,8 +224,8 @@ impl Default for PackageVerifier {
 
 #[cfg(test)]
 mod tests {
-    use super::*;
     use super::super::traits::PackageManager;
+    use super::*;
     use std::fs;
     use tempfile::TempDir;
 

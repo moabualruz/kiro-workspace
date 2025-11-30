@@ -91,19 +91,21 @@
 //! }
 //! ```
 
-pub mod directory;
-pub mod metadata;
 pub mod content;
-pub mod verification;
+pub mod directory;
 pub mod error;
+pub mod metadata;
 pub mod models;
+pub mod verification;
 
 // Re-export commonly used types
-pub use error::{Error, Result};
-pub use models::{ProjectMetadata, WebsiteStructure, CommandInfo, OptionInfo};
-pub use directory::DirectoryManager;
-pub use metadata::MetadataExtractor;
 pub use content::ContentGenerator;
+pub use directory::DirectoryManager;
+pub use error::{Error, Result};
+pub use metadata::MetadataExtractor;
+pub use models::{
+    CommandInfo, OptionInfo, ProjectMetadata, WebsiteIssue, WebsiteReport, WebsiteStructure,
+};
 pub use verification::VerificationEngine;
 
 /// Main website generator trait
@@ -209,6 +211,201 @@ impl DefaultWebsiteGenerator {
             verification_engine: VerificationEngine::new(),
         }
     }
+
+    /// Generate a website report for the given project
+    ///
+    /// Creates a comprehensive report of the website generation process including:
+    /// - Whether each step completed successfully
+    /// - List of generated files
+    /// - Any issues encountered
+    /// - Timestamp of generation
+    ///
+    /// # Arguments
+    ///
+    /// * `project_root` - Path to the project root directory
+    ///
+    /// # Returns
+    ///
+    /// A WebsiteReport with generation results
+    ///
+    /// # Example
+    ///
+    /// ```ignore
+    /// use workspace_tools::website_generator::DefaultWebsiteGenerator;
+    /// use std::path::Path;
+    ///
+    /// let generator = DefaultWebsiteGenerator::new();
+    /// let report = generator.generate_website_report(Path::new("."))?;
+    /// println!("Generated {} files", report.generated_files.len());
+    /// ```
+    pub fn generate_website_report(&self, project_root: &std::path::Path) -> Result<WebsiteReport> {
+        let mut report = WebsiteReport::new();
+
+        // Step 1: Create directory structure
+        match self
+            .directory_manager
+            .create_website_structure(project_root)
+        {
+            Ok(structure) => {
+                report.structure_created = true;
+
+                // Validate structure
+                if let Err(e) = self.directory_manager.validate_structure(&structure) {
+                    report.issues.push(WebsiteIssue {
+                        severity: "ERROR".to_string(),
+                        category: "directory_validation".to_string(),
+                        file_path: None,
+                        description: e.to_string(),
+                        remediation: "Ensure all directories are writable and accessible"
+                            .to_string(),
+                    });
+                    return Ok(report);
+                }
+
+                // Step 2: Extract metadata
+                match self
+                    .metadata_extractor
+                    .extract_project_metadata(project_root)
+                {
+                    Ok(metadata) => {
+                        report.metadata_extracted = true;
+
+                        // Step 3: Generate content
+                        if let Err(e) = self
+                            .content_generator
+                            .generate_overview(&metadata, &structure)
+                        {
+                            report.issues.push(WebsiteIssue {
+                                severity: "ERROR".to_string(),
+                                category: "overview_generation".to_string(),
+                                file_path: Some(structure.docs_dir.join("index.md")),
+                                description: e.to_string(),
+                                remediation: "Check project metadata is complete".to_string(),
+                            });
+                        } else {
+                            report.overview_generated = true;
+                            report
+                                .generated_files
+                                .push(structure.docs_dir.join("index.md"));
+                        }
+
+                        if let Err(e) = self
+                            .content_generator
+                            .generate_installation_guide(&metadata, &structure)
+                        {
+                            report.issues.push(WebsiteIssue {
+                                severity: "ERROR".to_string(),
+                                category: "installation_guide_generation".to_string(),
+                                file_path: Some(structure.guides_dir.join("installation.md")),
+                                description: e.to_string(),
+                                remediation: "Check project metadata is complete".to_string(),
+                            });
+                        } else {
+                            report.installation_guide_generated = true;
+                            report
+                                .generated_files
+                                .push(structure.guides_dir.join("installation.md"));
+                        }
+
+                        // Extract CLI commands
+                        match self.metadata_extractor.extract_cli_commands(project_root) {
+                            Ok(cli_commands) => {
+                                if let Err(e) = self
+                                    .content_generator
+                                    .generate_cli_reference(&cli_commands, &structure)
+                                {
+                                    report.issues.push(WebsiteIssue {
+                                        severity: "ERROR".to_string(),
+                                        category: "cli_reference_generation".to_string(),
+                                        file_path: Some(structure.api_dir.join("cli-reference.md")),
+                                        description: e.to_string(),
+                                        remediation: "Check CLI command definitions".to_string(),
+                                    });
+                                } else {
+                                    report.cli_reference_generated = true;
+                                    report
+                                        .generated_files
+                                        .push(structure.api_dir.join("cli-reference.md"));
+                                }
+                            },
+                            Err(e) => {
+                                report.issues.push(WebsiteIssue {
+                                    severity: "WARNING".to_string(),
+                                    category: "cli_extraction".to_string(),
+                                    file_path: None,
+                                    description: format!("Failed to extract CLI commands: {}", e),
+                                    remediation: "CLI reference will not be generated".to_string(),
+                                });
+                            },
+                        }
+
+                        // Step 4: Verify generated content
+                        if let Err(e) = self.verification_engine.verify_markdown_syntax(&structure)
+                        {
+                            report.issues.push(WebsiteIssue {
+                                severity: "ERROR".to_string(),
+                                category: "markdown_validation".to_string(),
+                                file_path: None,
+                                description: e.to_string(),
+                                remediation: "Check generated Markdown files for syntax errors"
+                                    .to_string(),
+                            });
+                        } else if let Err(e) = self.verification_engine.verify_links(&structure) {
+                            report.issues.push(WebsiteIssue {
+                                severity: "ERROR".to_string(),
+                                category: "link_validation".to_string(),
+                                file_path: None,
+                                description: e.to_string(),
+                                remediation: "Check all internal links point to existing files"
+                                    .to_string(),
+                            });
+                        } else if let Err(e) =
+                            self.verification_engine.verify_code_examples(&structure)
+                        {
+                            report.issues.push(WebsiteIssue {
+                                severity: "ERROR".to_string(),
+                                category: "code_validation".to_string(),
+                                file_path: None,
+                                description: e.to_string(),
+                                remediation: "Check code examples in generated files".to_string(),
+                            });
+                        } else {
+                            report.content_verified = true;
+                        }
+                    },
+                    Err(e) => {
+                        report.issues.push(WebsiteIssue {
+                            severity: "ERROR".to_string(),
+                            category: "metadata_extraction".to_string(),
+                            file_path: None,
+                            description: e.to_string(),
+                            remediation: "Ensure Cargo.toml exists and is valid".to_string(),
+                        });
+                        return Ok(report);
+                    },
+                }
+            },
+            Err(e) => {
+                report.issues.push(WebsiteIssue {
+                    severity: "ERROR".to_string(),
+                    category: "directory_creation".to_string(),
+                    file_path: None,
+                    description: e.to_string(),
+                    remediation: "Ensure project root directory is writable".to_string(),
+                });
+                return Ok(report);
+            },
+        }
+
+        // Determine overall success
+        report.success = report.structure_created
+            && report.metadata_extracted
+            && report.overview_generated
+            && report.installation_guide_generated
+            && report.content_verified;
+
+        Ok(report)
+    }
 }
 
 impl Default for DefaultWebsiteGenerator {
@@ -220,20 +417,28 @@ impl Default for DefaultWebsiteGenerator {
 impl WebsiteGenerator for DefaultWebsiteGenerator {
     fn generate(&self, project_root: &std::path::Path) -> Result<()> {
         // Step 1: Create directory structure
-        let structure = self.directory_manager.create_website_structure(project_root)?;
+        let structure = self
+            .directory_manager
+            .create_website_structure(project_root)?;
         self.directory_manager.validate_structure(&structure)?;
 
         // Step 2: Extract metadata
-        let metadata = self.metadata_extractor.extract_project_metadata(project_root)?;
+        let metadata = self
+            .metadata_extractor
+            .extract_project_metadata(project_root)?;
         let cli_commands = self.metadata_extractor.extract_cli_commands(project_root)?;
 
         // Step 3: Generate content
-        self.content_generator.generate_overview(&metadata, &structure)?;
-        self.content_generator.generate_installation_guide(&metadata, &structure)?;
-        self.content_generator.generate_cli_reference(&cli_commands, &structure)?;
+        self.content_generator
+            .generate_overview(&metadata, &structure)?;
+        self.content_generator
+            .generate_installation_guide(&metadata, &structure)?;
+        self.content_generator
+            .generate_cli_reference(&cli_commands, &structure)?;
 
         // Step 4: Verify generated content
-        self.verification_engine.verify_markdown_syntax(&structure)?;
+        self.verification_engine
+            .verify_markdown_syntax(&structure)?;
         self.verification_engine.verify_links(&structure)?;
         self.verification_engine.verify_code_examples(&structure)?;
 
@@ -244,8 +449,9 @@ impl WebsiteGenerator for DefaultWebsiteGenerator {
 /// Prelude module for convenient imports
 pub mod prelude {
     pub use super::{
-        WebsiteGenerator, DefaultWebsiteGenerator, DirectoryManager, MetadataExtractor,
-        ContentGenerator, VerificationEngine, Error, Result, ProjectMetadata, WebsiteStructure,
+        ContentGenerator, DefaultWebsiteGenerator, DirectoryManager, Error, MetadataExtractor,
+        ProjectMetadata, Result, VerificationEngine, WebsiteGenerator, WebsiteIssue, WebsiteReport,
+        WebsiteStructure,
     };
 }
 

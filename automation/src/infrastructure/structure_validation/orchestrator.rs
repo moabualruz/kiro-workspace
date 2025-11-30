@@ -8,8 +8,8 @@ use crate::infrastructure::structure_validation::config::StructureValidationConf
 use crate::infrastructure::structure_validation::error::StructureValidationResult;
 use crate::infrastructure::structure_validation::report::ValidationReport;
 use crate::infrastructure::structure_validation::validators::{
-    documentation::DocumentationValidator, imports::ImportValidator,
-    test_files::TestFileValidator, workspace::WorkspaceValidator, Validator,
+    documentation::DocumentationValidator, imports::ImportValidator, test_files::TestFileValidator,
+    workspace::WorkspaceValidator, Validator,
 };
 
 /// Trait for structure validation orchestrators
@@ -43,7 +43,7 @@ impl DefaultStructureValidationOrchestrator {
     }
 
     /// Get the exit code for a validation result
-    /// 
+    ///
     /// Exit codes:
     /// - 0: All validations passed
     /// - 1: Validation failed (violations found)
@@ -53,7 +53,9 @@ impl DefaultStructureValidationOrchestrator {
     pub fn get_exit_code(
         &self,
         report: Option<&ValidationReport>,
-        error: Option<&crate::infrastructure::structure_validation::error::StructureValidationError>,
+        error: Option<
+            &crate::infrastructure::structure_validation::error::StructureValidationError,
+        >,
     ) -> i32 {
         if let Some(err) = error {
             err.exit_code()
@@ -118,28 +120,28 @@ impl StructureValidationOrchestrator for DefaultStructureValidationOrchestrator 
                 let validator = WorkspaceValidator::new(self.config.clone());
                 let result = validator.validate(project_path).await?;
                 report.add_result(result);
-            }
+            },
             "test_files" | "test-files" => {
                 let validator = TestFileValidator::new(self.config.clone());
                 let result = validator.validate(project_path).await?;
                 report.add_result(result);
-            }
+            },
             "documentation" => {
                 let validator = DocumentationValidator::new(self.config.clone());
                 let result = validator.validate(project_path).await?;
                 report.add_result(result);
-            }
+            },
             "imports" => {
                 let validator = ImportValidator::new(self.config.clone());
                 let result = validator.validate(project_path).await?;
                 report.add_result(result);
-            }
+            },
             _ => {
                 return Err(crate::infrastructure::structure_validation::error::StructureValidationError::validation_with_suggestion(
                     format!("Unknown validator: {}", validator_name),
                     "Supported validators: workspace, test_files, documentation, imports",
                 ));
-            }
+            },
         }
 
         report.total_duration_ms = start.elapsed().as_millis();

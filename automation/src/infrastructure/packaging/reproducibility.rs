@@ -26,19 +26,12 @@ pub struct PackageReproducibilityResult {
 
 impl PackageReproducibilityResult {
     /// Create a new reproducibility result
-    pub fn new(
-        package: String,
-        hash1: String,
-        hash2: String,
-    ) -> Self {
+    pub fn new(package: String, hash1: String, hash2: String) -> Self {
         let reproducible = hash1 == hash2;
         let differences = if reproducible {
             vec![]
         } else {
-            vec![format!(
-                "Hash mismatch: {} vs {}",
-                hash1, hash2
-            )]
+            vec![format!("Hash mismatch: {} vs {}", hash1, hash2)]
         };
 
         PackageReproducibilityResult {
@@ -86,8 +79,10 @@ impl ReproducibilityVerifierImpl {
         build2_packages: &[Package],
     ) -> PackagingResult<Vec<PackageReproducibilityResult>> {
         // Create a map of filenames to packages for build2
-        let build2_map: HashMap<String, &Package> =
-            build2_packages.iter().map(|p| (p.filename.clone(), p)).collect();
+        let build2_map: HashMap<String, &Package> = build2_packages
+            .iter()
+            .map(|p| (p.filename.clone(), p))
+            .collect();
 
         let mut results = Vec::new();
 
@@ -130,7 +125,7 @@ impl ReproducibilityVerifierImpl {
                     }
 
                     results.push(result);
-                }
+                },
                 None => {
                     // Package from build1 not found in build2
                     let hash1 = compute_file_hash(&pkg1.path)?;
@@ -139,9 +134,10 @@ impl ReproducibilityVerifierImpl {
                         hash1,
                         String::new(),
                     );
-                    result.add_difference("[CRITICAL] Package not found in second build".to_string());
+                    result
+                        .add_difference("[CRITICAL] Package not found in second build".to_string());
                     results.push(result);
-                }
+                },
             }
         }
 
@@ -149,11 +145,8 @@ impl ReproducibilityVerifierImpl {
         for pkg2 in build2_packages {
             if !build1_packages.iter().any(|p| p.filename == pkg2.filename) {
                 let hash2 = compute_file_hash(&pkg2.path)?;
-                let mut result = PackageReproducibilityResult::new(
-                    pkg2.filename.clone(),
-                    String::new(),
-                    hash2,
-                );
+                let mut result =
+                    PackageReproducibilityResult::new(pkg2.filename.clone(), String::new(), hash2);
                 result.add_difference("[CRITICAL] Package not found in first build".to_string());
                 results.push(result);
             }
@@ -306,9 +299,10 @@ impl ReproducibilityReport {
     pub fn non_reproducible_packages(&self) -> Vec<&PackageReproducibilityResult> {
         self.results.iter().filter(|r| !r.reproducible).collect()
     }
+}
 
-    /// Format as human-readable report
-    pub fn to_string(&self) -> String {
+impl std::fmt::Display for ReproducibilityReport {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let mut report = format!(
             "Reproducibility Verification Report\n\
              Build 1: {}\n\
@@ -340,13 +334,7 @@ impl ReproducibilityReport {
             }
         }
 
-        report
-    }
-}
-
-impl std::fmt::Display for ReproducibilityReport {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.to_string())
+        write!(f, "{}", report)
     }
 }
 
@@ -362,13 +350,11 @@ impl ReproducibilityReport {
     }
 }
 
-
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use tempfile::TempDir;
     use std::fs;
+    use tempfile::TempDir;
 
     #[test]
     fn test_package_reproducibility_result_reproducible() {
@@ -422,11 +408,8 @@ mod tests {
             ),
         ];
 
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         assert!(report.overall_reproducible);
         assert_eq!(report.reproducible_count(), 2);
@@ -448,11 +431,8 @@ mod tests {
             ),
         ];
 
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         assert!(!report.overall_reproducible);
         assert_eq!(report.reproducible_count(), 1);
@@ -461,19 +441,14 @@ mod tests {
 
     #[test]
     fn test_reproducibility_report_to_string() {
-        let results = vec![
-            PackageReproducibilityResult::new(
-                "file1.tar.gz".to_string(),
-                "hash1".to_string(),
-                "hash1".to_string(),
-            ),
-        ];
+        let results = vec![PackageReproducibilityResult::new(
+            "file1.tar.gz".to_string(),
+            "hash1".to_string(),
+            "hash1".to_string(),
+        )];
 
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         let report_str = report.to_string();
         assert!(report_str.contains("Build 1: build1"));
@@ -496,11 +471,8 @@ mod tests {
             ),
         ];
 
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         assert_eq!(report.get_package_status("file1.tar.gz"), Some(true));
         assert_eq!(report.get_package_status("file2.tar.gz"), Some(false));
@@ -527,11 +499,8 @@ mod tests {
             ),
         ];
 
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         let non_repro = report.non_reproducible_packages();
         assert_eq!(non_repro.len(), 2);
@@ -541,19 +510,14 @@ mod tests {
 
     #[test]
     fn test_reproducibility_report_to_json() {
-        let results = vec![
-            PackageReproducibilityResult::new(
-                "file1.tar.gz".to_string(),
-                "hash1".to_string(),
-                "hash1".to_string(),
-            ),
-        ];
+        let results = vec![PackageReproducibilityResult::new(
+            "file1.tar.gz".to_string(),
+            "hash1".to_string(),
+            "hash1".to_string(),
+        )];
 
-        let report = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let report =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         let json = report.to_json().unwrap();
         assert!(json.contains("build1"));
@@ -563,19 +527,14 @@ mod tests {
 
     #[test]
     fn test_reproducibility_report_from_json() {
-        let results = vec![
-            PackageReproducibilityResult::new(
-                "file1.tar.gz".to_string(),
-                "hash1".to_string(),
-                "hash1".to_string(),
-            ),
-        ];
+        let results = vec![PackageReproducibilityResult::new(
+            "file1.tar.gz".to_string(),
+            "hash1".to_string(),
+            "hash1".to_string(),
+        )];
 
-        let original = ReproducibilityReport::new(
-            "build1".to_string(),
-            "build2".to_string(),
-            results,
-        );
+        let original =
+            ReproducibilityReport::new("build1".to_string(), "build2".to_string(), results);
 
         let json = original.to_json().unwrap();
         let restored = ReproducibilityReport::from_json(&json).unwrap();
@@ -675,9 +634,7 @@ mod tests {
             7,
         )];
 
-        let results = verifier
-            .compare_packages(&build1_packages, &[])
-            .unwrap();
+        let results = verifier.compare_packages(&build1_packages, &[]).unwrap();
 
         assert_eq!(results.len(), 1);
         assert!(!results[0].reproducible);
@@ -702,9 +659,7 @@ mod tests {
             7,
         )];
 
-        let results = verifier
-            .compare_packages(&[], &build2_packages)
-            .unwrap();
+        let results = verifier.compare_packages(&[], &build2_packages).unwrap();
 
         assert_eq!(results.len(), 1);
         assert!(!results[0].reproducible);
@@ -868,8 +823,8 @@ mod tests {
 mod property_tests {
     use super::*;
     use proptest::prelude::*;
-    use tempfile::TempDir;
     use std::fs;
+    use tempfile::TempDir;
 
     // **Feature: f26-packaging, Property 2: Reproducible Builds Produce Identical Hashes**
     // **Validates: Requirements F26-4**

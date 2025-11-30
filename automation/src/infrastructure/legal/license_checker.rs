@@ -40,7 +40,7 @@ impl LicenseChecker for LicenseCheckerImpl {
                 let message = match license_type {
                     LicenseType::Unknown => {
                         "LICENSE file found but license type could not be identified".to_string()
-                    }
+                    },
                     _ => format!("LICENSE file found: {}", license_type.display_name()),
                 };
 
@@ -50,7 +50,7 @@ impl LicenseChecker for LicenseCheckerImpl {
                     format_valid: true,
                     message,
                 })
-            }
+            },
             Err(e) => {
                 // Format validation failed
                 Ok(LicenseCheckResult {
@@ -59,7 +59,7 @@ impl LicenseChecker for LicenseCheckerImpl {
                     format_valid: false,
                     message: format!("LICENSE file format invalid: {}", e),
                 })
-            }
+            },
         }
     }
 }
@@ -95,7 +95,9 @@ impl LicenseCheckerImpl {
         // More specific patterns first to avoid false positives
 
         // MIT License
-        if content_lower.contains("mit license") || content_lower.contains("permission is hereby granted") {
+        if content_lower.contains("mit license")
+            || content_lower.contains("permission is hereby granted")
+        {
             return LicenseType::MIT;
         }
 
@@ -108,7 +110,9 @@ impl LicenseCheckerImpl {
         }
 
         // GPL v3
-        if content_lower.contains("gnu general public license") && content_lower.contains("version 3") {
+        if content_lower.contains("gnu general public license")
+            && content_lower.contains("version 3")
+        {
             return LicenseType::GPL3;
         }
         if content_lower.contains("gpl v3") || content_lower.contains("gplv3") {
@@ -116,7 +120,9 @@ impl LicenseCheckerImpl {
         }
 
         // GPL v2
-        if content_lower.contains("gnu general public license") && content_lower.contains("version 2") {
+        if content_lower.contains("gnu general public license")
+            && content_lower.contains("version 2")
+        {
             return LicenseType::GPL2;
         }
         if content_lower.contains("gpl v2") || content_lower.contains("gplv2") {
@@ -124,7 +130,9 @@ impl LicenseCheckerImpl {
         }
 
         // AGPL v3
-        if content_lower.contains("gnu affero general public license") && content_lower.contains("version 3") {
+        if content_lower.contains("gnu affero general public license")
+            && content_lower.contains("version 3")
+        {
             return LicenseType::AGPL3;
         }
         if content_lower.contains("agpl v3") || content_lower.contains("agplv3") {
@@ -132,7 +140,9 @@ impl LicenseCheckerImpl {
         }
 
         // LGPL v3
-        if content_lower.contains("gnu lesser general public license") && content_lower.contains("version 3") {
+        if content_lower.contains("gnu lesser general public license")
+            && content_lower.contains("version 3")
+        {
             return LicenseType::LGPL3;
         }
         if content_lower.contains("lgpl v3") || content_lower.contains("lgplv3") {
@@ -140,7 +150,9 @@ impl LicenseCheckerImpl {
         }
 
         // LGPL v2
-        if content_lower.contains("gnu lesser general public license") && content_lower.contains("version 2") {
+        if content_lower.contains("gnu lesser general public license")
+            && content_lower.contains("version 2")
+        {
             return LicenseType::LGPL2;
         }
         if content_lower.contains("lgpl v2") || content_lower.contains("lgplv2") {
@@ -194,43 +206,64 @@ mod tests {
     #[test]
     fn test_identify_mit_license() {
         let mit_content = "MIT License\n\nPermission is hereby granted, free of charge...";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(mit_content), LicenseType::MIT);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(mit_content),
+            LicenseType::MIT
+        );
     }
 
     #[test]
     fn test_identify_apache2_license() {
         let apache_content = "Apache License\nVersion 2.0, January 2004";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(apache_content), LicenseType::Apache2);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(apache_content),
+            LicenseType::Apache2
+        );
     }
 
     #[test]
     fn test_identify_gpl3_license() {
         let gpl3_content = "GNU General Public License\nVersion 3, 29 June 2007";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(gpl3_content), LicenseType::GPL3);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(gpl3_content),
+            LicenseType::GPL3
+        );
     }
 
     #[test]
     fn test_identify_gpl2_license() {
         let gpl2_content = "GNU General Public License\nVersion 2, June 1991";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(gpl2_content), LicenseType::GPL2);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(gpl2_content),
+            LicenseType::GPL2
+        );
     }
 
     #[test]
     fn test_identify_bsd3_license() {
         let bsd3_content = "BSD 3-Clause License\nNeither the name of the copyright holder nor the names of its contributors...";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(bsd3_content), LicenseType::BSD3);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(bsd3_content),
+            LicenseType::BSD3
+        );
     }
 
     #[test]
     fn test_identify_unknown_license() {
         let unknown_content = "This is some random license text";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(unknown_content), LicenseType::Unknown);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(unknown_content),
+            LicenseType::Unknown
+        );
     }
 
     #[test]
     fn test_case_insensitive_detection() {
         let mit_upper = "MIT LICENSE\n\nPERMISSION IS HEREBY GRANTED...";
-        assert_eq!(LicenseCheckerImpl::identify_license_type(mit_upper), LicenseType::MIT);
+        assert_eq!(
+            LicenseCheckerImpl::identify_license_type(mit_upper),
+            LicenseType::MIT
+        );
     }
 }
 

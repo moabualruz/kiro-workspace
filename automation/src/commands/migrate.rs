@@ -19,10 +19,10 @@ pub async fn check_migration() -> Result<()> {
         Some(path) => {
             println!("⚠️  Legacy configuration found at: {}", path.display());
             println!("   Run 'autohelper migrate run' to migrate configuration");
-        }
+        },
         None => {
             println!("✓ No legacy configuration found");
-        }
+        },
     }
 
     // Check migration status

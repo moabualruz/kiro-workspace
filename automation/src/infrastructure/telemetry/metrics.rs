@@ -42,7 +42,7 @@ impl MetricValue {
                 } else {
                     samples.iter().sum::<f64>() / samples.len() as f64
                 }
-            }
+            },
             MetricValue::Duration(ms) => *ms as f64,
         }
     }
@@ -118,7 +118,11 @@ impl Metric {
 
     /// Create a histogram metric
     pub fn histogram(name: impl Into<String>, samples: &[f64]) -> Self {
-        Self::new(name, MetricType::Histogram, MetricValue::Histogram(samples.to_vec()))
+        Self::new(
+            name,
+            MetricType::Histogram,
+            MetricValue::Histogram(samples.to_vec()),
+        )
     }
 }
 

@@ -45,8 +45,7 @@ impl ConfigurationManager {
     /// * `name` - Name of the configuration
     /// * `path` - Path to the configuration file
     pub fn register_config<P: AsRef<Path>>(&mut self, name: String, path: P) {
-        self.config_paths
-            .insert(name, path.as_ref().to_path_buf());
+        self.config_paths.insert(name, path.as_ref().to_path_buf());
     }
 
     /// Loads a configuration file with caching

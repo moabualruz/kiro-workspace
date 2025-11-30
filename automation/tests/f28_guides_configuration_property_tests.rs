@@ -6,7 +6,6 @@
 ///
 /// Feature: f28-guides
 /// Validates: Requirements F28-4.1, F28-4.2, F28-4.3, F28-4.4
-
 use std::fs;
 use std::path::Path;
 
@@ -31,8 +30,8 @@ fn test_configuration_has_table_of_contents() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Table of Contents"),
@@ -47,8 +46,8 @@ fn test_configuration_has_overview_section() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Configuration Overview"),
@@ -63,8 +62,8 @@ fn test_configuration_documents_environment_variables() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Environment Variables"),
@@ -90,8 +89,8 @@ fn test_configuration_documents_command_line_arguments() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Command-Line Arguments"),
@@ -117,8 +116,8 @@ fn test_configuration_documents_configuration_files() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Configuration Files"),
@@ -144,8 +143,8 @@ fn test_configuration_includes_examples() {
     // Validates: Requirements F28-4.2, F28-4.3
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Configuration Examples"),
@@ -171,8 +170,8 @@ fn test_configuration_includes_reference() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Configuration Options Reference") || content.contains("reference"),
@@ -187,8 +186,8 @@ fn test_configuration_includes_troubleshooting() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Troubleshooting"),
@@ -203,8 +202,8 @@ fn test_configuration_includes_best_practices() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Best Practices"),
@@ -219,12 +218,13 @@ fn test_configuration_documents_all_global_options() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for global options documentation
     assert!(
-        content.contains("Global") && (content.contains("Environment") || content.contains("Arguments")),
+        content.contains("Global")
+            && (content.contains("Environment") || content.contains("Arguments")),
         "Configuration documentation should document global options"
     );
 }
@@ -236,8 +236,8 @@ fn test_configuration_documents_feature_specific_options() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for feature-specific options
     assert!(
@@ -258,8 +258,8 @@ fn test_configuration_includes_default_values() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for default values in tables
     assert!(
@@ -281,8 +281,8 @@ fn test_configuration_includes_descriptions() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for descriptions in tables
     assert!(
@@ -298,8 +298,8 @@ fn test_configuration_includes_valid_values() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for valid values documentation
     assert!(
@@ -321,8 +321,8 @@ fn test_configuration_includes_usage_examples() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for code blocks with examples
     assert!(
@@ -344,8 +344,8 @@ fn test_configuration_is_valid_markdown() {
     // Validates: Requirements F28-4.1
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for markdown heading
     assert!(
@@ -370,8 +370,8 @@ fn test_configuration_has_next_steps() {
     // Validates: Requirements F28-4.1
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("Next Steps") || content.contains("next steps"),
@@ -386,8 +386,8 @@ fn test_configuration_documents_precedence() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
         content.contains("precedence") || content.contains("Precedence"),
@@ -402,11 +402,13 @@ fn test_configuration_documents_file_locations() {
     // Validates: Requirements F28-4.1, F28-4.2
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     assert!(
-        content.contains(".wst/config") || content.contains("config.yaml") || content.contains("config.toml"),
+        content.contains(".wst/config")
+            || content.contains("config.yaml")
+            || content.contains("config.toml"),
         "Configuration documentation should document configuration file locations"
     );
 }
@@ -418,8 +420,8 @@ fn test_configuration_includes_environment_variable_examples() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for environment variable examples
     assert!(
@@ -435,8 +437,8 @@ fn test_configuration_includes_yaml_examples() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for YAML examples
     assert!(
@@ -452,8 +454,8 @@ fn test_configuration_includes_toml_examples() {
     // Validates: Requirements F28-4.3, F28-4.4
 
     let config_path = "automation/docs/configuration.md";
-    let content = fs::read_to_string(config_path)
-        .expect("Failed to read configuration documentation file");
+    let content =
+        fs::read_to_string(config_path).expect("Failed to read configuration documentation file");
 
     // Check for TOML examples
     assert!(

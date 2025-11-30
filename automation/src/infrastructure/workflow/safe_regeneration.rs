@@ -124,7 +124,7 @@ impl SafeRegenerationEngine {
                     .fold(result, |acc, resolution| match resolution.decision {
                         ResolutionDecision::Manual => {
                             acc.add_unresolved_conflict(resolution.conflict)
-                        }
+                        },
                         _ => acc.add_resolved_conflict(
                             resolution.conflict,
                             resolution.decision.to_string(),

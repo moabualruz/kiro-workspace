@@ -162,20 +162,6 @@ pub use audit_engine::{
 };
 #[allow(unused_imports)]
 pub use build_validator::{BuildResult, BuildValidator, DefaultBuildValidator};
-pub use error::{Error, Result};
-#[allow(unused_imports)]
-pub use orchestrator::{
-    DependencyUpdateOrchestrator, OrchestratorConfig, DependencySecurityOrchestrator,
-    SecurityOrchestratorConfig, SecurityReport,
-};
-#[allow(unused_imports)]
-pub use report_generator::{DefaultReportGenerator, ReportGenerator};
-#[allow(unused_imports)]
-pub use resolver::{DefaultVersionResolver, UpdateResult, VersionResolver};
-#[allow(unused_imports)]
-pub use scanner::{DefaultDependencyScanner, DependencyScanner};
-#[allow(unused_imports)]
-pub use test_executor::{DefaultTestExecutor, TestExecutor, TestResult};
 pub use compliance::{
     CertificateGenerator, ComplianceCertificate, ComplianceChecker, ComplianceReport,
     ComplianceReporter, ComplianceResult, ComplianceStatus, DefaultCertificateGenerator,
@@ -191,6 +177,20 @@ pub use crate_assessment::{
     DefaultAssessmentRecorder, DefaultCratesIoClient, DefaultSecurityAssessor, MaintenanceStatus,
     PublicationRecord, SecurityAssessment, SecurityAssessor,
 };
+pub use error::{Error, Result};
+#[allow(unused_imports)]
+pub use orchestrator::{
+    DependencySecurityOrchestrator, DependencyUpdateOrchestrator, OrchestratorConfig,
+    SecurityOrchestratorConfig, SecurityReport,
+};
+#[allow(unused_imports)]
+pub use report_generator::{DefaultReportGenerator, ReportGenerator};
+#[allow(unused_imports)]
+pub use resolver::{DefaultVersionResolver, UpdateResult, VersionResolver};
+#[allow(unused_imports)]
+pub use scanner::{DefaultDependencyScanner, DependencyScanner};
+#[allow(unused_imports)]
+pub use test_executor::{DefaultTestExecutor, TestExecutor, TestResult};
 pub use types::{
     BreakingChange, BreakingChangeCategory, BuildStatus, Dependency, DependencyUpdateDetail,
     RemediationInfo, Severity, TestStatus, UpdateReport, Vulnerability,
@@ -230,7 +230,7 @@ pub mod prelude {
         },
         error::{Error, Result},
         orchestrator::{
-            DependencyUpdateOrchestrator, OrchestratorConfig, DependencySecurityOrchestrator,
+            DependencySecurityOrchestrator, DependencyUpdateOrchestrator, OrchestratorConfig,
             SecurityOrchestratorConfig, SecurityReport,
         },
         report_generator::{DefaultReportGenerator, ReportGenerator},

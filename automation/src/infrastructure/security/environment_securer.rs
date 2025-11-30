@@ -3,9 +3,9 @@
 //! Provides secure handling of environment variables containing sensitive data.
 //! Protects against exposure of credentials and secrets in process listings or logs.
 
+use regex::Regex;
 use std::collections::HashMap;
 use std::env;
-use regex::Regex;
 use thiserror::Error;
 use zeroize::Zeroize;
 
@@ -96,13 +96,20 @@ impl DefaultEnvironmentSecurer {
     /// Create a new environment securer with default patterns and whitelist
     pub fn new() -> Result<Self, EnvironmentSecurerError> {
         let secret_patterns = vec![
-            Regex::new("(?i).*API_KEY.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
-            Regex::new("(?i).*PASSWORD.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
-            Regex::new("(?i).*TOKEN.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
-            Regex::new("(?i).*SECRET.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
-            Regex::new("(?i).*CREDENTIAL.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
-            Regex::new("(?i).*AUTH.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
-            Regex::new("(?i).*KEY.*").map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*API_KEY.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*PASSWORD.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*TOKEN.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*SECRET.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*CREDENTIAL.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*AUTH.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
+            Regex::new("(?i).*KEY.*")
+                .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?,
         ];
 
         let whitelist = vec![
@@ -136,8 +143,8 @@ impl DefaultEnvironmentSecurer {
 
     /// Add a custom secret pattern
     pub fn add_secret_pattern(&mut self, pattern: &str) -> Result<(), EnvironmentSecurerError> {
-        let regex = Regex::new(pattern)
-            .map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?;
+        let regex =
+            Regex::new(pattern).map_err(|e| EnvironmentSecurerError::RegexError(e.to_string()))?;
         self.secret_patterns.push(regex);
         Ok(())
     }
@@ -169,7 +176,9 @@ impl EnvironmentSecurer for DefaultEnvironmentSecurer {
     }
 
     fn is_secret_pattern(&self, key: &str) -> bool {
-        self.secret_patterns.iter().any(|pattern| pattern.is_match(key))
+        self.secret_patterns
+            .iter()
+            .any(|pattern| pattern.is_match(key))
     }
 
     fn get_whitelisted_env(&self) -> HashMap<String, String> {

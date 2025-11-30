@@ -3,10 +3,10 @@
 //! Provides utilities for validating performance improvements against targets
 //! and generating comprehensive performance reports.
 
-use std::fs;
-use std::path::Path;
 use crate::infrastructure::profiling::performance_measurement::BaselineMetrics as PerfBaselineMetrics;
 use crate::infrastructure::profiling::PerformanceMeasurement;
+use std::fs;
+use std::path::Path;
 use std::time::Duration;
 
 /// Performance validation result
@@ -40,7 +40,11 @@ impl ValidationReport {
              Configuration Improvement: {:.2}% (Target: 25%)\n\
              \n\
              {}",
-            status, self.startup_improvement, self.io_improvement, self.config_improvement, self.message
+            status,
+            self.startup_improvement,
+            self.io_improvement,
+            self.config_improvement,
+            self.message
         )
     }
 }
@@ -59,11 +63,8 @@ impl PerformanceValidator {
         optimized_config_parse: Duration,
         cache_hit_rate: f64,
     ) -> ValidationReport {
-        let baseline = PerfBaselineMetrics::new(
-            baseline_startup,
-            baseline_io_calls,
-            baseline_config_parse,
-        );
+        let baseline =
+            PerfBaselineMetrics::new(baseline_startup, baseline_io_calls, baseline_config_parse);
 
         let mut measurement = PerformanceMeasurement::new(baseline);
         measurement.set_optimized_startup(optimized_startup);
@@ -138,11 +139,8 @@ impl PerformanceValidator {
         optimized_config_parse: Duration,
         cache_hit_rate: f64,
     ) -> String {
-        let baseline = PerfBaselineMetrics::new(
-            baseline_startup,
-            baseline_io_calls,
-            baseline_config_parse,
-        );
+        let baseline =
+            PerfBaselineMetrics::new(baseline_startup, baseline_io_calls, baseline_config_parse);
 
         let mut measurement = PerformanceMeasurement::new(baseline);
         measurement.set_optimized_startup(optimized_startup);

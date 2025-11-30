@@ -175,14 +175,14 @@ fn get_lint_command(
             } else {
                 ("npx", vec!["eslint", "."])
             }
-        }
+        },
         ProjectType::Rust => {
             if should_fix {
                 ("cargo", vec!["clippy", "--fix", "--allow-dirty"])
             } else {
                 ("cargo", vec!["clippy", "--", "-D", "warnings"])
             }
-        }
+        },
         ProjectType::Go => {
             if command_exists("golangci-lint") {
                 if should_fix {
@@ -193,7 +193,7 @@ fn get_lint_command(
             } else {
                 ("go", vec!["vet", "./..."])
             }
-        }
+        },
         ProjectType::Python => {
             if command_exists("pylint") {
                 ("pylint", vec!["**/*.py"])
@@ -202,7 +202,7 @@ fn get_lint_command(
             } else {
                 ("", vec![])
             }
-        }
+        },
         ProjectType::GradleKotlin => {
             #[cfg(target_os = "windows")]
             {
@@ -221,14 +221,14 @@ fn get_lint_command(
                     return ("./gradlew", vec!["ktlintCheck"]);
                 }
             }
-        }
+        },
         ProjectType::Gradle | ProjectType::Maven => {
             #[cfg(target_os = "windows")]
             return ("gradlew.bat", vec!["checkstyleMain"]);
 
             #[cfg(not(target_os = "windows"))]
             return ("./gradlew", vec!["checkstyleMain"]);
-        }
+        },
         ProjectType::Php => {
             if command_exists("php-cs-fixer") {
                 if should_fix {
@@ -241,7 +241,7 @@ fn get_lint_command(
             } else {
                 ("", vec![])
             }
-        }
+        },
         ProjectType::Flutter => ("dart", vec!["analyze"]),
         ProjectType::Unknown => ("", vec![]),
     }

@@ -60,9 +60,18 @@ pub struct RegressionDetectionResult {
 impl RegressionDetectionResult {
     /// Create a new regression detection result
     pub fn new(reports: Vec<RegressionReport>) -> Self {
-        let regression_count = reports.iter().filter(|r| r.is_regression && r.change_percent > 0.0).count();
-        let improvement_count = reports.iter().filter(|r| !r.is_regression && r.change_percent < 0.0).count();
-        let stable_count = reports.iter().filter(|r| !r.is_regression && r.change_percent.abs() <= 5.0).count();
+        let regression_count = reports
+            .iter()
+            .filter(|r| r.is_regression && r.change_percent > 0.0)
+            .count();
+        let improvement_count = reports
+            .iter()
+            .filter(|r| !r.is_regression && r.change_percent < 0.0)
+            .count();
+        let stable_count = reports
+            .iter()
+            .filter(|r| !r.is_regression && r.change_percent.abs() <= 5.0)
+            .count();
 
         Self {
             reports,
@@ -225,7 +234,8 @@ mod tests {
             1100.0,
             10.0,
             true,
-            "Performance degraded by 10.00%. Consider profiling to identify bottlenecks.".to_string(),
+            "Performance degraded by 10.00%. Consider profiling to identify bottlenecks."
+                .to_string(),
         );
 
         assert_eq!(report.benchmark_name, "cli/startup");
@@ -272,16 +282,14 @@ mod tests {
     #[test]
     fn test_detect_regressions_with_improvement() {
         let baseline = create_test_baseline();
-        let current_results = vec![
-            BenchmarkResult::new(
-                "cli/startup".to_string(),
-                900.0, // 10% faster
-                850.0,
-                40.0,
-                800.0,
-                950.0,
-            ),
-        ];
+        let current_results = vec![BenchmarkResult::new(
+            "cli/startup".to_string(),
+            900.0, // 10% faster
+            850.0,
+            40.0,
+            800.0,
+            950.0,
+        )];
 
         let result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -297,16 +305,14 @@ mod tests {
     #[test]
     fn test_detect_regressions_within_threshold() {
         let baseline = create_test_baseline();
-        let current_results = vec![
-            BenchmarkResult::new(
-                "cli/startup".to_string(),
-                1030.0, // 3% slower (within 5% threshold)
-                980.0,
-                50.0,
-                930.0,
-                1130.0,
-            ),
-        ];
+        let current_results = vec![BenchmarkResult::new(
+            "cli/startup".to_string(),
+            1030.0, // 3% slower (within 5% threshold)
+            980.0,
+            50.0,
+            930.0,
+            1130.0,
+        )];
 
         let result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -320,16 +326,14 @@ mod tests {
     #[test]
     fn test_detect_regressions_exceeds_threshold() {
         let baseline = create_test_baseline();
-        let current_results = vec![
-            BenchmarkResult::new(
-                "cli/startup".to_string(),
-                1060.0, // 6% slower (exceeds 5% threshold)
-                1010.0,
-                50.0,
-                960.0,
-                1160.0,
-            ),
-        ];
+        let current_results = vec![BenchmarkResult::new(
+            "cli/startup".to_string(),
+            1060.0, // 6% slower (exceeds 5% threshold)
+            1010.0,
+            50.0,
+            960.0,
+            1160.0,
+        )];
 
         let result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -377,16 +381,14 @@ mod tests {
     #[test]
     fn test_detect_regressions_missing_baseline() {
         let baseline = create_test_baseline();
-        let current_results = vec![
-            BenchmarkResult::new(
-                "unknown/benchmark".to_string(),
-                1000.0,
-                1100.0,
-                50.0,
-                900.0,
-                1200.0,
-            ),
-        ];
+        let current_results = vec![BenchmarkResult::new(
+            "unknown/benchmark".to_string(),
+            1000.0,
+            1100.0,
+            50.0,
+            900.0,
+            1200.0,
+        )];
 
         let result = detect_regressions(&baseline, &current_results, 5.0);
 

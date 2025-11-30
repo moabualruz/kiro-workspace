@@ -184,11 +184,11 @@ impl AtomicTransactionManager {
                         store.write(&operation.project_id, metadata.clone())?;
                         tracker.increment_version(&operation.project_id);
                     }
-                }
+                },
                 OperationType::Delete => {
                     store.delete(&operation.project_id)?;
                     tracker.reset_version(&operation.project_id);
-                }
+                },
             }
         }
 

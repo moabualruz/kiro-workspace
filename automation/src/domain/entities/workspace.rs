@@ -147,16 +147,16 @@ mod tests {
         ) {
             // Create workspace using borrowed references for validation
             let result = Workspace::new(id.clone(), name.clone());
-            
+
             // Verify that the workspace was created successfully
             prop_assert!(result.is_ok(), "Workspace creation should succeed with valid inputs");
-            
+
             let workspace = result.unwrap();
-            
+
             // Verify that the workspace maintains its invariants
             prop_assert_eq!(workspace.id(), id.as_str());
             prop_assert_eq!(workspace.name(), name.as_str());
-            
+
             // Verify that validation passes
             prop_assert!(workspace.validate().is_ok(), "Workspace should pass validation");
         }
@@ -171,7 +171,7 @@ mod tests {
             // Empty ID should be rejected
             let result = Workspace::new(String::new(), name.clone());
             prop_assert!(result.is_err(), "Empty ID should be rejected");
-            
+
             // Empty name should be rejected
             let result = Workspace::new("ws-1".to_string(), String::new());
             prop_assert!(result.is_err(), "Empty name should be rejected");
@@ -208,17 +208,17 @@ mod tests {
             // Create workspace with all fields
             let mut workspace = Workspace::new(id.clone(), name.clone())
                 .expect("Workspace creation should succeed");
-            
+
             // Set description
             if !description.is_empty() {
                 workspace.set_description(Some(description.clone()))
                     .expect("Setting description should succeed");
             }
-            
+
             // Verify all fields are accessible and have correct values
             prop_assert_eq!(workspace.id(), id.as_str(), "ID field should be accessible");
             prop_assert_eq!(workspace.name(), name.as_str(), "Name field should be accessible");
-            
+
             // Verify description field
             if !description.is_empty() {
                 prop_assert_eq!(
@@ -233,7 +233,7 @@ mod tests {
                     "Description should be None when not set"
                 );
             }
-            
+
             // Verify timestamps are accessible
             let created_at = workspace.created_at();
             let updated_at = workspace.updated_at();
@@ -243,10 +243,7 @@ mod tests {
 
     #[test]
     fn test_workspace_creation_success() {
-        let workspace = Workspace::new(
-            "ws-1".to_string(),
-            "Test Workspace".to_string(),
-        );
+        let workspace = Workspace::new("ws-1".to_string(), "Test Workspace".to_string());
         assert!(workspace.is_ok());
         let w = workspace.unwrap();
         assert_eq!(w.id(), "ws-1");
@@ -255,29 +252,20 @@ mod tests {
 
     #[test]
     fn test_workspace_creation_empty_id() {
-        let result = Workspace::new(
-            String::new(),
-            "Test Workspace".to_string(),
-        );
+        let result = Workspace::new(String::new(), "Test Workspace".to_string());
         assert!(result.is_err());
     }
 
     #[test]
     fn test_workspace_creation_empty_name() {
-        let result = Workspace::new(
-            "ws-1".to_string(),
-            String::new(),
-        );
+        let result = Workspace::new("ws-1".to_string(), String::new());
         assert!(result.is_err());
     }
 
     #[test]
     fn test_workspace_creation_name_too_long() {
         let long_name = "a".repeat(256);
-        let result = Workspace::new(
-            "ws-1".to_string(),
-            long_name,
-        );
+        let result = Workspace::new("ws-1".to_string(), long_name);
         assert!(result.is_err());
     }
 }

@@ -146,7 +146,7 @@ impl StandardsConfigurationManager {
                     "Unsupported configuration format: {}. Expected .yaml, .yml, or .json",
                     extension
                 ))
-            }
+            },
         };
 
         // Validate the configuration

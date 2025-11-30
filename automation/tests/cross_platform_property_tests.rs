@@ -2,7 +2,6 @@
 //!
 //! These tests verify correctness properties that should hold across all valid inputs.
 
-use proptest::prelude::*;
 use workspace_tools::infrastructure::build::{
     Architecture, BuildConfigLoader, BuildTarget, MemoryConfigLoader, OperatingSystem,
 };
@@ -47,19 +46,19 @@ fn prop_configuration_completeness() {
             "linux-x86_64" => {
                 assert_eq!(target.os, OperatingSystem::Linux);
                 assert_eq!(target.arch, Architecture::X86_64);
-            }
+            },
             "macos-x86_64" => {
                 assert_eq!(target.os, OperatingSystem::MacOS);
                 assert_eq!(target.arch, Architecture::X86_64);
-            }
+            },
             "macos-arm64" => {
                 assert_eq!(target.os, OperatingSystem::MacOS);
                 assert_eq!(target.arch, Architecture::ARM64);
-            }
+            },
             "windows-x86_64" => {
                 assert_eq!(target.os, OperatingSystem::Windows);
                 assert_eq!(target.arch, Architecture::X86_64);
-            }
+            },
             _ => panic!("Unexpected target: {}", target.name),
         }
     }
@@ -131,10 +130,7 @@ fn prop_target_validation_correctness() {
 
         // Verify error message is clear and actionable
         let error_msg = result.unwrap_err();
-        assert!(
-            !error_msg.is_empty(),
-            "Error message should not be empty"
-        );
+        assert!(!error_msg.is_empty(), "Error message should not be empty");
         assert!(
             error_msg.contains("Invalid") || error_msg.contains("invalid"),
             "Error message should indicate what is invalid"

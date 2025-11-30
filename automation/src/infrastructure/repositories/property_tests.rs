@@ -313,12 +313,36 @@ mod tests {
 
         // Create projects in multiple workspaces
         let projects = vec![
-            Project::new("p1".to_string(), "ws-1".to_string(), "Project 1".to_string())?,
-            Project::new("p2".to_string(), "ws-1".to_string(), "Project 2".to_string())?,
-            Project::new("p3".to_string(), "ws-1".to_string(), "Project 3".to_string())?,
-            Project::new("p4".to_string(), "ws-2".to_string(), "Project 4".to_string())?,
-            Project::new("p5".to_string(), "ws-2".to_string(), "Project 5".to_string())?,
-            Project::new("p6".to_string(), "ws-3".to_string(), "Project 6".to_string())?,
+            Project::new(
+                "p1".to_string(),
+                "ws-1".to_string(),
+                "Project 1".to_string(),
+            )?,
+            Project::new(
+                "p2".to_string(),
+                "ws-1".to_string(),
+                "Project 2".to_string(),
+            )?,
+            Project::new(
+                "p3".to_string(),
+                "ws-1".to_string(),
+                "Project 3".to_string(),
+            )?,
+            Project::new(
+                "p4".to_string(),
+                "ws-2".to_string(),
+                "Project 4".to_string(),
+            )?,
+            Project::new(
+                "p5".to_string(),
+                "ws-2".to_string(),
+                "Project 5".to_string(),
+            )?,
+            Project::new(
+                "p6".to_string(),
+                "ws-3".to_string(),
+                "Project 6".to_string(),
+            )?,
         ];
 
         // Save all projects
@@ -357,11 +381,31 @@ mod tests {
 
         // Create templates in multiple projects
         let templates = vec![
-            Template::new("t1".to_string(), "proj-1".to_string(), "Template 1".to_string())?,
-            Template::new("t2".to_string(), "proj-1".to_string(), "Template 2".to_string())?,
-            Template::new("t3".to_string(), "proj-2".to_string(), "Template 3".to_string())?,
-            Template::new("t4".to_string(), "proj-2".to_string(), "Template 4".to_string())?,
-            Template::new("t5".to_string(), "proj-2".to_string(), "Template 5".to_string())?,
+            Template::new(
+                "t1".to_string(),
+                "proj-1".to_string(),
+                "Template 1".to_string(),
+            )?,
+            Template::new(
+                "t2".to_string(),
+                "proj-1".to_string(),
+                "Template 2".to_string(),
+            )?,
+            Template::new(
+                "t3".to_string(),
+                "proj-2".to_string(),
+                "Template 3".to_string(),
+            )?,
+            Template::new(
+                "t4".to_string(),
+                "proj-2".to_string(),
+                "Template 4".to_string(),
+            )?,
+            Template::new(
+                "t5".to_string(),
+                "proj-2".to_string(),
+                "Template 5".to_string(),
+            )?,
         ];
 
         // Save all templates
@@ -374,8 +418,16 @@ mod tests {
         let proj2_templates = repo.list_by_project("proj-2")?;
 
         // Verify counts
-        assert_eq!(proj1_templates.len(), 2, "Project 1 should have 2 templates");
-        assert_eq!(proj2_templates.len(), 3, "Project 2 should have 3 templates");
+        assert_eq!(
+            proj1_templates.len(),
+            2,
+            "Project 1 should have 2 templates"
+        );
+        assert_eq!(
+            proj2_templates.len(),
+            3,
+            "Project 2 should have 3 templates"
+        );
 
         // Verify all templates are present
         assert!(proj1_templates.iter().any(|t| t.id() == "t1"));
@@ -434,9 +486,21 @@ mod tests {
         let repo = ProjectRepositoryImpl::new();
 
         // Create projects with specific workspace IDs
-        let proj1 = Project::new("p1".to_string(), "target-ws".to_string(), "Project 1".to_string())?;
-        let proj2 = Project::new("p2".to_string(), "target-ws".to_string(), "Project 2".to_string())?;
-        let proj3 = Project::new("p3".to_string(), "other-ws".to_string(), "Project 3".to_string())?;
+        let proj1 = Project::new(
+            "p1".to_string(),
+            "target-ws".to_string(),
+            "Project 1".to_string(),
+        )?;
+        let proj2 = Project::new(
+            "p2".to_string(),
+            "target-ws".to_string(),
+            "Project 2".to_string(),
+        )?;
+        let proj3 = Project::new(
+            "p3".to_string(),
+            "other-ws".to_string(),
+            "Project 3".to_string(),
+        )?;
 
         repo.save(&proj1)?;
         repo.save(&proj2)?;

@@ -243,7 +243,7 @@ fn test_exception_recording_with_different_durations() {
     match limited.duration {
         ExceptionDuration::TimeLimited { expires_at } => {
             assert!(expires_at > chrono::Utc::now());
-        }
+        },
         _ => panic!("Expected TimeLimited duration"),
     }
 }

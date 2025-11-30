@@ -35,9 +35,13 @@ impl std::fmt::Display for OrchestratorError {
             OrchestratorError::UnitTestsFailed(msg) => write!(f, "Unit tests failed: {}", msg),
             OrchestratorError::IntegrationTestsFailed(msg) => {
                 write!(f, "Integration tests failed: {}", msg)
-            }
-            OrchestratorError::PropertyTestsFailed(msg) => write!(f, "Property tests failed: {}", msg),
-            OrchestratorError::CoverageFailed(msg) => write!(f, "Coverage measurement failed: {}", msg),
+            },
+            OrchestratorError::PropertyTestsFailed(msg) => {
+                write!(f, "Property tests failed: {}", msg)
+            },
+            OrchestratorError::CoverageFailed(msg) => {
+                write!(f, "Coverage measurement failed: {}", msg)
+            },
             OrchestratorError::ConfigurationError(msg) => write!(f, "Configuration error: {}", msg),
         }
     }
@@ -224,12 +228,13 @@ mod tests {
         let orchestrator = DefaultTestAutomationOrchestrator::new();
         let mut config = TestAutomationConfig::new().unwrap();
         // Create an invalid config by setting min_iterations to 0
-        config.property_test_config = PropertyTestConfig::new(0, 1000, 60000).unwrap_or_else(|_| {
-            // If creation fails, use default and manually set invalid state
-            let mut cfg = PropertyTestConfig::default_config();
-            cfg.min_iterations = 0; // Make it invalid
-            cfg
-        });
+        config.property_test_config =
+            PropertyTestConfig::new(0, 1000, 60000).unwrap_or_else(|_| {
+                // If creation fails, use default and manually set invalid state
+                let mut cfg = PropertyTestConfig::default_config();
+                cfg.min_iterations = 0; // Make it invalid
+                cfg
+            });
 
         let result = orchestrator.execute_all_tests(Path::new("."), &config);
         // The result should be an error because the config is invalid

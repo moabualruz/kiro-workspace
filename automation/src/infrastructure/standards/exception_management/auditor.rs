@@ -34,7 +34,7 @@ impl std::fmt::Display for ExceptionAuditEventType {
             ExceptionAuditEventType::RequestRejected => write!(f, "RequestRejected"),
             ExceptionAuditEventType::RequestModificationRequested => {
                 write!(f, "RequestModificationRequested")
-            }
+            },
             ExceptionAuditEventType::ExceptionApplied => write!(f, "ExceptionApplied"),
             ExceptionAuditEventType::ExceptionExpired => write!(f, "ExceptionExpired"),
             ExceptionAuditEventType::ExceptionRevoked => write!(f, "ExceptionRevoked"),

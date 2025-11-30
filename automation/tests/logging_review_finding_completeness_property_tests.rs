@@ -126,7 +126,7 @@ proptest! {
             // Remediation should contain guidance keywords
             let remediation_lower = finding.remediation.to_lowercase();
             prop_assert!(
-                remediation_lower.contains("log") || 
+                remediation_lower.contains("log") ||
                 remediation_lower.contains("use") ||
                 remediation_lower.contains("implement") ||
                 remediation_lower.contains("store") ||

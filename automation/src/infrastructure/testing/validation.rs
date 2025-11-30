@@ -65,16 +65,16 @@ impl std::fmt::Display for ValidationError {
                     "Invalid JSON at line {}, column {}: {}",
                     line, column, message
                 )
-            }
+            },
             ValidationError::InvalidYaml { message } => {
                 write!(f, "Invalid YAML: {}", message)
-            }
+            },
             ValidationError::UnsupportedFormat { extension } => {
                 write!(f, "Unsupported file format: .{}", extension)
-            }
+            },
             ValidationError::ValidationNotApplicable { extension } => {
                 write!(f, "Validation not applicable for .{} files", extension)
-            }
+            },
         }
     }
 }

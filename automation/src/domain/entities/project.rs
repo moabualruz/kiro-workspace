@@ -160,17 +160,17 @@ mod tests {
         ) {
             // Create project using borrowed references for validation
             let result = Project::new(id.clone(), workspace_id.clone(), name.clone());
-            
+
             // Verify that the project was created successfully
             prop_assert!(result.is_ok(), "Project creation should succeed with valid inputs");
-            
+
             let project = result.unwrap();
-            
+
             // Verify that the project maintains its invariants
             prop_assert_eq!(project.id(), id.as_str());
             prop_assert_eq!(project.workspace_id(), workspace_id.as_str());
             prop_assert_eq!(project.name(), name.as_str());
-            
+
             // Verify that validation passes
             prop_assert!(project.validate().is_ok(), "Project should pass validation");
         }
@@ -186,11 +186,11 @@ mod tests {
             // Empty ID should be rejected
             let result = Project::new(String::new(), workspace_id.clone(), name.clone());
             prop_assert!(result.is_err(), "Empty ID should be rejected");
-            
+
             // Empty workspace ID should be rejected
             let result = Project::new("proj-1".to_string(), String::new(), name.clone());
             prop_assert!(result.is_err(), "Empty workspace ID should be rejected");
-            
+
             // Empty name should be rejected
             let result = Project::new("proj-1".to_string(), workspace_id, String::new());
             prop_assert!(result.is_err(), "Empty name should be rejected");
@@ -229,18 +229,18 @@ mod tests {
             // Create project with all fields
             let mut project = Project::new(id.clone(), workspace_id.clone(), name.clone())
                 .expect("Project creation should succeed");
-            
+
             // Set description
             if !description.is_empty() {
                 project.set_description(Some(description.clone()))
                     .expect("Setting description should succeed");
             }
-            
+
             // Verify all fields are accessible and have correct values
             prop_assert_eq!(project.id(), id.as_str(), "ID field should be accessible");
             prop_assert_eq!(project.workspace_id(), workspace_id.as_str(), "Workspace ID field should be accessible");
             prop_assert_eq!(project.name(), name.as_str(), "Name field should be accessible");
-            
+
             // Verify description field
             if !description.is_empty() {
                 prop_assert_eq!(
@@ -255,7 +255,7 @@ mod tests {
                     "Description should be None when not set"
                 );
             }
-            
+
             // Verify timestamps are accessible
             let created_at = project.created_at();
             let updated_at = project.updated_at();
@@ -299,22 +299,14 @@ mod tests {
 
     #[test]
     fn test_project_creation_empty_name() {
-        let result = Project::new(
-            "proj-1".to_string(),
-            "ws-1".to_string(),
-            String::new(),
-        );
+        let result = Project::new("proj-1".to_string(), "ws-1".to_string(), String::new());
         assert!(result.is_err());
     }
 
     #[test]
     fn test_project_creation_name_too_long() {
         let long_name = "a".repeat(256);
-        let result = Project::new(
-            "proj-1".to_string(),
-            "ws-1".to_string(),
-            long_name,
-        );
+        let result = Project::new("proj-1".to_string(), "ws-1".to_string(), long_name);
         assert!(result.is_err());
     }
 }

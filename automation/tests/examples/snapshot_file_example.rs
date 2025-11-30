@@ -273,7 +273,7 @@ insta = "1.34"
     /// This example shows how to normalize volatile data in file snapshots.
     #[test]
     fn example_capture_with_normalization() {
-        use automation::testing::Normalizer;
+        use workspace_tools::testing::Normalizer;
 
         let temp_dir = TempDir::new().expect("Failed to create temp dir");
         let file_path = temp_dir.path().join("config.txt");

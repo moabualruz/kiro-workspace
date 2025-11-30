@@ -25,10 +25,10 @@
 
 pub mod config;
 pub mod error;
+pub mod orchestrator;
 pub mod report;
 pub mod report_generator;
 pub mod validators;
-pub mod orchestrator;
 
 #[cfg(test)]
 mod tests;
@@ -42,6 +42,9 @@ pub mod prelude {
     pub use crate::infrastructure::structure_validation::error::{
         StructureValidationError, StructureValidationResult,
     };
+    pub use crate::infrastructure::structure_validation::orchestrator::{
+        DefaultStructureValidationOrchestrator, StructureValidationOrchestrator,
+    };
     pub use crate::infrastructure::structure_validation::report::{
         ValidationReport, ValidationResult, ValidationStatus, Violation, ViolationSeverity,
     };
@@ -49,14 +52,11 @@ pub mod prelude {
         ReportFormat, ReportGenerator,
     };
     pub use crate::infrastructure::structure_validation::validators::Validator;
-    pub use crate::infrastructure::structure_validation::orchestrator::{
-        DefaultStructureValidationOrchestrator, StructureValidationOrchestrator,
-    };
 }
 
 pub use config::StructureValidationConfig;
 pub use error::{StructureValidationError, StructureValidationResult};
+pub use orchestrator::StructureValidationOrchestrator;
 pub use report::{ValidationReport, Violation, ViolationSeverity};
 pub use report_generator::{ReportFormat, ReportGenerator};
 pub use validators::Validator;
-pub use orchestrator::StructureValidationOrchestrator;

@@ -150,10 +150,18 @@ fn test_linux_x86_64_configuration() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::linux_x86_64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"linux".to_string()));
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ARCH"), Some(&"x86_64".to_string()));
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_OS"),
+        Some(&"linux".to_string())
+    );
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_ARCH"),
+        Some(&"x86_64".to_string())
+    );
 }
 
 #[test]
@@ -161,10 +169,18 @@ fn test_macos_x86_64_configuration() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::macos_x86_64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"macos".to_string()));
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ARCH"), Some(&"x86_64".to_string()));
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_OS"),
+        Some(&"macos".to_string())
+    );
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_ARCH"),
+        Some(&"x86_64".to_string())
+    );
     // macOS should have compiler flags for version compatibility
     assert!(!env.compiler_flags.is_empty());
 }
@@ -174,10 +190,18 @@ fn test_macos_arm64_configuration() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::macos_arm64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"macos".to_string()));
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ARCH"), Some(&"aarch64".to_string()));
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_OS"),
+        Some(&"macos".to_string())
+    );
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_ARCH"),
+        Some(&"aarch64".to_string())
+    );
 }
 
 #[test]
@@ -185,8 +209,16 @@ fn test_windows_x86_64_configuration() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::windows_x86_64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"windows".to_string()));
-    assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ENV"), Some(&"msvc".to_string()));
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_OS"),
+        Some(&"windows".to_string())
+    );
+    assert_eq!(
+        env.env_vars.get("CARGO_CFG_TARGET_ENV"),
+        Some(&"msvc".to_string())
+    );
 }

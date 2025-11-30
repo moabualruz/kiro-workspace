@@ -105,7 +105,7 @@ impl CargoConfigurationVerifier {
         // Create a minimal test command that checks if the target can be compiled
         // We use `cargo check` with the target to verify the configuration without full compilation
         let output = Command::new("cargo")
-            .args(&["check", "--target", &target.rustup_target])
+            .args(["check", "--target", &target.rustup_target])
             .output()
             .map_err(|e| format!("Failed to execute cargo: {}", e))?;
 
@@ -144,7 +144,9 @@ impl ConfigurationVerifier for CargoConfigurationVerifier {
 
         match self.test_compile(&env.target) {
             Ok(()) => VerificationResult::success(target_name, start.elapsed().as_millis() as u64),
-            Err(e) => VerificationResult::failure(target_name, e, start.elapsed().as_millis() as u64),
+            Err(e) => {
+                VerificationResult::failure(target_name, e, start.elapsed().as_millis() as u64)
+            },
         }
     }
 }
@@ -192,7 +194,7 @@ mod tests {
     use super::*;
     use crate::infrastructure::build::cross_platform::BuildTarget;
     use crate::infrastructure::build::environment_config::{
-        BuildEnvironment, DefaultBuildEnvironmentConfigurator, BuildEnvironmentConfigurator,
+        BuildEnvironment, BuildEnvironmentConfigurator, DefaultBuildEnvironmentConfigurator,
     };
 
     #[test]
@@ -224,7 +226,9 @@ mod tests {
         let verifier = MockConfigurationVerifier::success();
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::linux_x86_64();
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         let result = verifier.verify(&env);
 
@@ -237,7 +241,9 @@ mod tests {
         let verifier = MockConfigurationVerifier::failure();
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::linux_x86_64();
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         let result = verifier.verify(&env);
 
@@ -250,7 +256,9 @@ mod tests {
         let verifier = MockConfigurationVerifier::success();
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let targets = vec![BuildTarget::linux_x86_64(), BuildTarget::macos_x86_64()];
-        let envs = configurator.configure_all(&targets).expect("Configuration failed");
+        let envs = configurator
+            .configure_all(&targets)
+            .expect("Configuration failed");
 
         let results = verifier.verify_all(&envs);
 
@@ -263,7 +271,9 @@ mod tests {
         let verifier = MockConfigurationVerifier::failure();
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let targets = vec![BuildTarget::linux_x86_64(), BuildTarget::macos_x86_64()];
-        let envs = configurator.configure_all(&targets).expect("Configuration failed");
+        let envs = configurator
+            .configure_all(&targets)
+            .expect("Configuration failed");
 
         let results = verifier.verify_all(&envs);
 

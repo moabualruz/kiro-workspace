@@ -148,7 +148,7 @@ impl PatternExtractor {
                     source_file, e
                 );
                 Vec::new() // Continue with empty patterns
-            }
+            },
         };
 
         let architectural_patterns =
@@ -160,7 +160,7 @@ impl PatternExtractor {
                         source_file, e
                     );
                     Vec::new() // Continue with empty patterns
-                }
+                },
             };
 
         let domain_patterns = match self.domain_extractor.extract(code, language).await {
@@ -171,7 +171,7 @@ impl PatternExtractor {
                     source_file, e
                 );
                 Vec::new() // Continue with empty patterns
-            }
+            },
         };
 
         let style_patterns = match self.style_extractor.extract(code, language).await {
@@ -179,7 +179,7 @@ impl PatternExtractor {
             Err(e) => {
                 eprintln!("Style pattern extraction failed for {}: {}", source_file, e);
                 Vec::new() // Continue with empty patterns
-            }
+            },
         };
 
         // Step 3: Convert extracted patterns to ExtractedPattern with metadata
@@ -269,7 +269,7 @@ impl PatternExtractor {
                     Err(e) => {
                         eprintln!("Error extracting patterns from {}: {}", source_file, e);
                         // Continue with next file on error
-                    }
+                    },
                 }
             }
             Ok(all_patterns)
@@ -302,11 +302,11 @@ impl PatternExtractor {
                     Ok(Err(e)) => {
                         eprintln!("Error during parallel extraction: {}", e);
                         // Continue with next file on error
-                    }
+                    },
                     Err(e) => {
                         eprintln!("Task join error: {}", e);
                         // Continue with next file on error
-                    }
+                    },
                 }
             }
 
@@ -363,7 +363,7 @@ impl PatternExtractor {
                             std::time::Duration::from_millis(100 * (2_u64.pow(attempt as u32)));
                         tokio::time::sleep(delay).await;
                     }
-                }
+                },
             }
         }
 

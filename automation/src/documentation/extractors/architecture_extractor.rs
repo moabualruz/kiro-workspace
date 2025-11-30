@@ -3,10 +3,12 @@
 //! Extracts system architecture information from source code structure.
 //! Implements Requirements F27-3.1, F27-3.3, F27-3.4
 
-use crate::documentation::{ArchitectureInfo, Component, DesignDecision, Relationship, Result, DocumentationError};
-use std::path::Path;
-use std::fs;
+use crate::documentation::{
+    ArchitectureInfo, Component, DesignDecision, DocumentationError, Relationship, Result,
+};
 use std::collections::HashSet;
+use std::fs;
+use std::path::Path;
 
 /// Extracts architecture metadata from source code
 pub struct ArchitectureMetadataExtractor;
@@ -31,20 +33,29 @@ impl ArchitectureMetadataExtractor {
 
         // Define major components based on typical Rust project structure
         let major_dirs = vec![
-            ("domain", "Domain layer containing business logic and entities"),
-            ("application", "Application layer containing services and handlers"),
-            ("infrastructure", "Infrastructure layer containing adapters and external integrations"),
-            ("interface", "Interface layer containing CLI and API endpoints"),
+            (
+                "domain",
+                "Domain layer containing business logic and entities",
+            ),
+            (
+                "application",
+                "Application layer containing services and handlers",
+            ),
+            (
+                "infrastructure",
+                "Infrastructure layer containing adapters and external integrations",
+            ),
+            (
+                "interface",
+                "Interface layer containing CLI and API endpoints",
+            ),
             ("core", "Core utilities and abstractions"),
         ];
 
         for (dir_name, description) in major_dirs {
             let dir_path = source_dir.join(dir_name);
             if dir_path.exists() && dir_path.is_dir() {
-                let mut component = Component::new(
-                    dir_name.to_string(),
-                    description.to_string(),
-                );
+                let mut component = Component::new(dir_name.to_string(), description.to_string());
 
                 // Extract responsibility from module documentation
                 component.responsibility = self.extract_module_responsibility(&dir_path)?;
@@ -65,21 +76,17 @@ impl ArchitectureMetadataExtractor {
     /// Extract module responsibility from documentation
     fn extract_module_responsibility(&self, module_path: &Path) -> Result<String> {
         let mod_file = module_path.join("mod.rs");
-        
+
         if !mod_file.exists() {
             return Ok("Module".to_string());
         }
 
-        let content = fs::read_to_string(&mod_file)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(&mod_file).map_err(DocumentationError::IoError)?;
 
         // Extract first doc comment
         for line in content.lines() {
             if line.trim().starts_with("//!") {
-                return Ok(line
-                    .trim_start_matches("//!")
-                    .trim()
-                    .to_string());
+                return Ok(line.trim_start_matches("//!").trim().to_string());
             }
         }
 
@@ -89,23 +96,24 @@ impl ArchitectureMetadataExtractor {
     /// Extract module dependencies from imports
     fn extract_module_dependencies(&self, module_path: &Path) -> Result<Vec<String>> {
         let mod_file = module_path.join("mod.rs");
-        
+
         if !mod_file.exists() {
             return Ok(Vec::new());
         }
 
-        let content = fs::read_to_string(&mod_file)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(&mod_file).map_err(DocumentationError::IoError)?;
 
         let mut dependencies = HashSet::new();
 
         for line in content.lines() {
             if line.trim().starts_with("use crate::") {
                 if let Some(dep) = line.split("::").nth(1) {
-                    dependencies.insert(dep.split(|c: char| !c.is_alphanumeric() && c != '_')
-                        .next()
-                        .unwrap_or("")
-                        .to_string());
+                    dependencies.insert(
+                        dep.split(|c: char| !c.is_alphanumeric() && c != '_')
+                            .next()
+                            .unwrap_or("")
+                            .to_string(),
+                    );
                 }
             }
         }
@@ -116,13 +124,12 @@ impl ArchitectureMetadataExtractor {
     /// Extract public interfaces from module
     fn extract_public_interfaces(&self, module_path: &Path) -> Result<Vec<String>> {
         let mod_file = module_path.join("mod.rs");
-        
+
         if !mod_file.exists() {
             return Ok(Vec::new());
         }
 
-        let content = fs::read_to_string(&mod_file)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        let content = fs::read_to_string(&mod_file).map_err(DocumentationError::IoError)?;
 
         let mut interfaces = Vec::new();
 
@@ -134,7 +141,8 @@ impl ArchitectureMetadataExtractor {
                 }
             } else if trimmed.starts_with("pub struct ") {
                 if let Some(name) = trimmed.split_whitespace().nth(2) {
-                    let name = name.split(|c: char| !c.is_alphanumeric() && c != '_')
+                    let name = name
+                        .split(|c: char| !c.is_alphanumeric() && c != '_')
                         .next()
                         .unwrap_or("");
                     if !name.is_empty() {
@@ -174,8 +182,7 @@ impl ArchitectureMetadataExtractor {
         for arch_file in arch_files {
             let path = source_dir.join(arch_file);
             if path.exists() {
-                let content = fs::read_to_string(&path)
-                    .map_err(|e| DocumentationError::IoError(e))?;
+                let content = fs::read_to_string(&path).map_err(DocumentationError::IoError)?;
 
                 // Extract design decisions from markdown sections
                 let lines: Vec<&str> = content.lines().collect();
@@ -247,9 +254,8 @@ impl ArchitectureMetadataExtractor {
         let relationships = self.extract_component_relationships(&components);
         let design_decisions = self.extract_design_decisions(source_dir)?;
 
-        let mut arch_info = ArchitectureInfo::new(
-            "System architecture with layered design pattern".to_string(),
-        );
+        let mut arch_info =
+            ArchitectureInfo::new("System architecture with layered design pattern".to_string());
         arch_info.components = components;
         arch_info.relationships = relationships;
         arch_info.design_decisions = design_decisions;
@@ -292,9 +298,10 @@ mod tests {
     #[test]
     fn test_extract_design_decisions_defaults() {
         let extractor = ArchitectureMetadataExtractor::new();
-        let decisions = extractor.extract_design_decisions(Path::new("./nonexistent"))
+        let decisions = extractor
+            .extract_design_decisions(Path::new("./nonexistent"))
             .expect("Failed to extract decisions");
-        
+
         assert_eq!(decisions.len(), 3);
         assert_eq!(decisions[0].title, "Layered Architecture");
         assert_eq!(decisions[1].title, "Trait-Based Design");
@@ -304,27 +311,30 @@ mod tests {
     #[test]
     fn test_extract_module_responsibility_nonexistent() {
         let extractor = ArchitectureMetadataExtractor::new();
-        let responsibility = extractor.extract_module_responsibility(Path::new("./nonexistent"))
+        let responsibility = extractor
+            .extract_module_responsibility(Path::new("./nonexistent"))
             .expect("Failed to extract responsibility");
-        
+
         assert_eq!(responsibility, "Module");
     }
 
     #[test]
     fn test_extract_module_dependencies_nonexistent() {
         let extractor = ArchitectureMetadataExtractor::new();
-        let dependencies = extractor.extract_module_dependencies(Path::new("./nonexistent"))
+        let dependencies = extractor
+            .extract_module_dependencies(Path::new("./nonexistent"))
             .expect("Failed to extract dependencies");
-        
+
         assert!(dependencies.is_empty());
     }
 
     #[test]
     fn test_extract_public_interfaces_nonexistent() {
         let extractor = ArchitectureMetadataExtractor::new();
-        let interfaces = extractor.extract_public_interfaces(Path::new("./nonexistent"))
+        let interfaces = extractor
+            .extract_public_interfaces(Path::new("./nonexistent"))
             .expect("Failed to extract interfaces");
-        
+
         assert!(interfaces.is_empty());
     }
 }

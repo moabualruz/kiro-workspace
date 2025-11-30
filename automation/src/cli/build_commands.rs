@@ -10,13 +10,13 @@ use std::path::PathBuf;
 use std::sync::Arc;
 
 use crate::infrastructure::build::{
-    config_loader::{FileConfigLoader, MemoryConfigLoader, BuildConfigLoader},
-    coordinator::{DefaultCrossCompilationCoordinator, CrossCompilationCoordinator},
-    binary_verifier::{DefaultBinaryVerifier, BinaryVerifier},
-    artifact_manager::{DefaultArtifactManager, ArtifactManager},
-    verification_report::{DefaultVerificationReportGenerator, VerificationReportGenerator},
+    artifact_manager::{ArtifactManager, DefaultArtifactManager},
+    binary_verifier::{BinaryVerifier, DefaultBinaryVerifier},
+    config_loader::{BuildConfigLoader, FileConfigLoader, MemoryConfigLoader},
+    coordinator::{CrossCompilationCoordinator, DefaultCrossCompilationCoordinator},
     toolchain::{RustupToolchainChecker, ToolchainChecker},
     toolchain_status::{DefaultToolchainStatusReporter, ToolchainStatusReporter},
+    verification_report::{DefaultVerificationReportGenerator, VerificationReportGenerator},
 };
 use crate::infrastructure::di::ServiceContainer;
 
@@ -91,8 +91,12 @@ impl BuildCommandHandler {
             println!("Toolchain status:");
             for (target_name, info) in &toolchain_status {
                 let status = match info.status {
-                    crate::infrastructure::build::toolchain::ToolchainStatus::Available => "✓ Available",
-                    crate::infrastructure::build::toolchain::ToolchainStatus::Missing => "✗ Missing",
+                    crate::infrastructure::build::toolchain::ToolchainStatus::Available => {
+                        "✓ Available"
+                    },
+                    crate::infrastructure::build::toolchain::ToolchainStatus::Missing => {
+                        "✗ Missing"
+                    },
                 };
                 println!("  - {}: {}", target_name, status);
             }
@@ -101,9 +105,11 @@ impl BuildCommandHandler {
         // Report missing toolchains
         let missing_toolchains: Vec<_> = toolchain_status
             .iter()
-            .filter(|(_, info)| info.status == crate::infrastructure::build::toolchain::ToolchainStatus::Missing)
+            .filter(|(_, info)| {
+                info.status == crate::infrastructure::build::toolchain::ToolchainStatus::Missing
+            })
             .collect();
-        
+
         if !missing_toolchains.is_empty() {
             eprintln!("Error: Some required toolchains are missing");
             for (_, info) in missing_toolchains {
@@ -116,7 +122,9 @@ impl BuildCommandHandler {
 
         // Execute builds
         let coordinator = DefaultCrossCompilationCoordinator::new("automation".to_string(), false);
-        let output_path = output_dir.as_deref().unwrap_or_else(|| std::path::Path::new("target/debug"));
+        let output_path = output_dir
+            .as_deref()
+            .unwrap_or_else(|| std::path::Path::new("target/debug"));
         let build_results = coordinator
             .build_all(&targets, output_path)
             .context("Failed to execute builds")?;
@@ -126,10 +134,17 @@ impl BuildCommandHandler {
             for result in &build_results {
                 let status = match result.status {
                     crate::infrastructure::build::coordinator::BuildStatus::Success => "✓ Success",
-                    crate::infrastructure::build::coordinator::BuildStatus::CompilationFailed => "✗ Compilation Failed",
-                    crate::infrastructure::build::coordinator::BuildStatus::VerificationFailed => "✗ Verification Failed",
+                    crate::infrastructure::build::coordinator::BuildStatus::CompilationFailed => {
+                        "✗ Compilation Failed"
+                    },
+                    crate::infrastructure::build::coordinator::BuildStatus::VerificationFailed => {
+                        "✗ Verification Failed"
+                    },
                 };
-                println!("  - {}: {} ({} ms)", result.target.name, status, result.duration_ms);
+                println!(
+                    "  - {}: {} ({} ms)",
+                    result.target.name, status, result.duration_ms
+                );
                 if let Some(error) = &result.error_message {
                     println!("    Error: {}", error);
                 }
@@ -145,14 +160,20 @@ impl BuildCommandHandler {
         if !failed_builds.is_empty() {
             eprintln!("Error: {} build(s) failed", failed_builds.len());
             for result in failed_builds {
-                eprintln!("  - {}: {}", result.target.name, result.error_message.as_deref().unwrap_or("Unknown error"));
+                eprintln!(
+                    "  - {}: {}",
+                    result.target.name,
+                    result.error_message.as_deref().unwrap_or("Unknown error")
+                );
             }
             anyhow::bail!("Build failed");
         }
 
         // Organize artifacts
         let artifact_manager = DefaultArtifactManager::new("automation".to_string());
-        let output_path = output_dir.as_deref().unwrap_or_else(|| std::path::Path::new("target/release"));
+        let output_path = output_dir
+            .as_deref()
+            .unwrap_or_else(|| std::path::Path::new("target/release"));
         artifact_manager
             .organize_artifacts(&build_results, output_path)
             .context("Failed to organize artifacts")?;
@@ -190,7 +211,8 @@ impl BuildCommandHandler {
         let output_dir = output_dir.unwrap_or_else(|| PathBuf::from("target/release"));
 
         // Load build configuration to get targets
-        let config_loader: Box<dyn BuildConfigLoader> = Box::new(MemoryConfigLoader::with_defaults());
+        let config_loader: Box<dyn BuildConfigLoader> =
+            Box::new(MemoryConfigLoader::with_defaults());
         let targets = config_loader
             .load_targets()
             .context("Failed to load build targets")?;
@@ -202,8 +224,7 @@ impl BuildCommandHandler {
         for target in &targets {
             let binary_path = output_dir.join(format!(
                 "automation-{}{}",
-                target.name,
-                target.binary_suffix
+                target.name, target.binary_suffix
             ));
 
             if verbose {
@@ -216,13 +237,13 @@ impl BuildCommandHandler {
                         println!("  ✓ Verification passed");
                     }
                     verification_results.push(result);
-                }
+                },
                 Err(e) => {
                     if verbose {
                         println!("  ✗ Verification failed: {}", e);
                     }
                     eprintln!("Error verifying {}: {}", target.name, e);
-                }
+                },
             }
         }
 
@@ -273,17 +294,19 @@ impl BuildCommandHandler {
         }
 
         // Load build configuration
-        let config_loader: Box<dyn BuildConfigLoader> = Box::new(MemoryConfigLoader::with_defaults());
+        let config_loader: Box<dyn BuildConfigLoader> =
+            Box::new(MemoryConfigLoader::with_defaults());
         let targets = config_loader
             .load_targets()
             .context("Failed to load build targets")?;
 
         // Check toolchains
         let toolchain_checker = RustupToolchainChecker::new();
-        
+
         // Generate status report
         let status_reporter = DefaultToolchainStatusReporter::new(toolchain_checker);
-        let report = status_reporter.generate_report(&targets)
+        let report = status_reporter
+            .generate_report(&targets)
             .map_err(|e| anyhow::anyhow!("Failed to generate toolchain status report: {}", e))?;
 
         println!("{}", report.detailed_report());

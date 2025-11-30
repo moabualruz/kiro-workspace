@@ -552,17 +552,17 @@ impl ConfigurationFileGenerator {
             let security_config = match technology_stack {
                 "java" | "kotlin" => {
                     SecurityConfigurationGenerator::generate_spring_boot_security()
-                }
+                },
                 "typescript" | "javascript" => {
                     SecurityConfigurationGenerator::generate_nestjs_security()
-                }
+                },
                 "python" => SecurityConfigurationGenerator::generate_fastapi_security(),
                 _ => {
                     return Err(format!(
                         "Unsupported technology stack: {}",
                         technology_stack
                     ))
-                }
+                },
             };
 
             configs.push(("config/security.yml".to_string(), security_config));

@@ -27,7 +27,10 @@ impl RemediationInfo {
     }
 
     /// Creates a new remediation info with a workaround
-    pub fn with_workaround(workaround: impl Into<String>, recommendation: impl Into<String>) -> Self {
+    pub fn with_workaround(
+        workaround: impl Into<String>,
+        recommendation: impl Into<String>,
+    ) -> Self {
         Self {
             patched_version: None,
             workaround: Some(workaround.into()),
@@ -527,7 +530,10 @@ mod tests {
             "Apply workaround until patch available",
         );
         assert!(remediation.patched_version.is_none());
-        assert_eq!(remediation.workaround, Some("Disable feature X".to_string()));
+        assert_eq!(
+            remediation.workaround,
+            Some("Disable feature X".to_string())
+        );
         assert_eq!(
             remediation.recommendation,
             "Apply workaround until patch available"

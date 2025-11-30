@@ -51,58 +51,58 @@ impl fmt::Display for ComplianceError {
                     write!(f, " ({})", d)?;
                 }
                 Ok(())
-            }
+            },
             ComplianceError::TrendAnalysisFailed { project_id, reason } => {
                 write!(
                     f,
                     "Trend analysis failed for project {}: {}",
                     project_id, reason
                 )
-            }
+            },
             ComplianceError::ProjectRankingFailed { reason } => {
                 write!(f, "Project ranking failed: {}", reason)
-            }
+            },
             ComplianceError::ExportFailed { format, reason } => {
                 write!(f, "Export to {} format failed: {}", format, reason)
-            }
+            },
             ComplianceError::AuditLoggingFailed { reason } => {
                 write!(f, "Audit logging failed: {}", reason)
-            }
+            },
             ComplianceError::StorageError { operation, reason } => {
                 write!(f, "Storage operation '{}' failed: {}", operation, reason)
-            }
+            },
             ComplianceError::InvalidInput { field, reason } => {
                 write!(f, "Invalid input for field '{}': {}", field, reason)
-            }
+            },
             ComplianceError::NotFound {
                 resource_type,
                 resource_id,
             } => {
                 write!(f, "{} '{}' not found", resource_type, resource_id)
-            }
+            },
             ComplianceError::PermissionDenied { operation, reason } => {
                 write!(
                     f,
                     "Permission denied for operation '{}': {}",
                     operation, reason
                 )
-            }
+            },
             ComplianceError::ValidationFailed { field, reason } => {
                 write!(f, "Validation failed for field '{}': {}", field, reason)
-            }
+            },
             ComplianceError::IntegrityCheckFailed { check_type, reason } => {
                 write!(f, "Integrity check '{}' failed: {}", check_type, reason)
-            }
+            },
             ComplianceError::ConfigurationError { setting, reason } => {
                 write!(
                     f,
                     "Configuration error for setting '{}': {}",
                     setting, reason
                 )
-            }
+            },
             ComplianceError::Internal { reason } => {
                 write!(f, "Internal error: {}", reason)
-            }
+            },
         }
     }
 }
@@ -129,7 +129,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n2. Check that filter parameters are valid");
                 msg.push_str("\n3. Ensure storage is accessible");
                 msg
-            }
+            },
             _ => format!("Unexpected error during report generation: {}", error),
         }
     }
@@ -150,7 +150,7 @@ impl ComplianceErrorHandler {
                     "\n4. Ensure the time granularity is supported (daily, weekly, monthly)",
                 );
                 msg
-            }
+            },
             _ => format!("Unexpected error during trend analysis: {}", error),
         }
     }
@@ -165,7 +165,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n2. Check that the sorting criteria is valid");
                 msg.push_str("\n3. Ensure all projects have valid compliance metrics");
                 msg
-            }
+            },
             _ => format!("Unexpected error during project ranking: {}", error),
         }
     }
@@ -181,7 +181,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Ensure the output file path is writable");
                 msg.push_str("\n4. Verify that filters are correctly specified");
                 msg
-            }
+            },
             _ => format!("Unexpected error during export: {}", error),
         }
     }
@@ -197,7 +197,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Ensure that the event data is valid");
                 msg.push_str("\n4. Verify that the hash chain is intact");
                 msg
-            }
+            },
             _ => format!("Unexpected error during audit logging: {}", error),
         }
     }
@@ -213,7 +213,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Ensure that the database schema is up to date");
                 msg.push_str("\n4. Verify that the user has appropriate permissions");
                 msg
-            }
+            },
             _ => format!("Unexpected storage error: {}", error),
         }
     }
@@ -229,7 +229,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Ensure that required fields are provided");
                 msg.push_str("\n4. Verify that the input does not exceed length limits");
                 msg
-            }
+            },
             _ => format!("Unexpected input error: {}", error),
         }
     }
@@ -251,7 +251,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Ensure that you have permission to access this resource");
                 msg.push_str("\n4. Try listing available resources to find the correct ID");
                 msg
-            }
+            },
             _ => format!("Unexpected not found error: {}", error),
         }
     }
@@ -270,7 +270,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Contact your administrator if you need additional permissions");
                 msg.push_str("\n4. Ensure that the resource is not restricted");
                 msg
-            }
+            },
             _ => format!("Unexpected permission error: {}", error),
         }
     }
@@ -286,7 +286,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Check for any format requirements");
                 msg.push_str("\n4. Ensure that dependent fields are also valid");
                 msg
-            }
+            },
             _ => format!("Unexpected validation error: {}", error),
         }
     }
@@ -302,7 +302,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Restore from a backup if necessary");
                 msg.push_str("\n4. Contact support if the issue persists");
                 msg
-            }
+            },
             _ => format!("Unexpected integrity error: {}", error),
         }
     }
@@ -318,7 +318,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Ensure that the setting value is in the correct format");
                 msg.push_str("\n4. Review the configuration documentation");
                 msg
-            }
+            },
             _ => format!("Unexpected configuration error: {}", error),
         }
     }
@@ -334,7 +334,7 @@ impl ComplianceErrorHandler {
                 msg.push_str("\n3. Restart the application if the issue persists");
                 msg.push_str("\n4. Contact support with the error details");
                 msg
-            }
+            },
             _ => format!("Unexpected internal error: {}", error),
         }
     }
@@ -344,11 +344,11 @@ impl ComplianceErrorHandler {
         match error {
             ComplianceError::ReportGenerationFailed { .. } => {
                 Self::handle_report_generation_error(error)
-            }
+            },
             ComplianceError::TrendAnalysisFailed { .. } => Self::handle_trend_analysis_error(error),
             ComplianceError::ProjectRankingFailed { .. } => {
                 Self::handle_project_ranking_error(error)
-            }
+            },
             ComplianceError::ExportFailed { .. } => Self::handle_export_error(error),
             ComplianceError::AuditLoggingFailed { .. } => Self::handle_audit_logging_error(error),
             ComplianceError::StorageError { .. } => Self::handle_storage_error(error),
@@ -358,7 +358,7 @@ impl ComplianceErrorHandler {
             ComplianceError::ValidationFailed { .. } => Self::handle_validation_error(error),
             ComplianceError::IntegrityCheckFailed { .. } => {
                 Self::handle_integrity_check_error(error)
-            }
+            },
             ComplianceError::ConfigurationError { .. } => Self::handle_configuration_error(error),
             ComplianceError::Internal { .. } => Self::handle_internal_error(error),
         }

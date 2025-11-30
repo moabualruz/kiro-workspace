@@ -35,15 +35,19 @@ impl ApiRenderer {
         if !items.is_empty() {
             content.push_str("## Table of Contents\n\n");
             for item in items {
-                content.push_str(&format!("- [{}](#{})\n", item.name, item.name.to_lowercase()));
+                content.push_str(&format!(
+                    "- [{}](#{})\n",
+                    item.name,
+                    item.name.to_lowercase()
+                ));
             }
-            content.push_str("\n");
+            content.push('\n');
         }
 
         // Add API items
         for item in items {
             content.push_str(&format!("## {}\n\n", item.name));
-            content.push_str(&format!("**Type:** {}\n\n", format!("{:?}", item.item_type)));
+            content.push_str(&format!("**Type:** {:?}\n\n", item.item_type));
             content.push_str(&format!("**Description:** {}\n\n", item.description));
 
             // Signature
@@ -66,7 +70,7 @@ impl ApiRenderer {
                         content.push_str("  - Optional\n");
                     }
                 }
-                content.push_str("\n");
+                content.push('\n');
             }
 
             // Return type
@@ -112,16 +116,16 @@ mod tests {
         let mut item = ApiItem::new(
             "generate".to_string(),
             ApiItemType::Function,
-            "Generate documentation".to_string(),
+            "pub fn generate(config: Config) -> Result<Report>".to_string(),
         );
-        item.signature = "pub fn generate(config: Config) -> Result<Report>".to_string();
+        item.description = "Generate documentation".to_string();
         item.return_type = "Result<Report>".to_string();
-        item.parameters = vec![
-            Parameter::new("config".to_string(), "Config".to_string()),
-        ];
-        item.examples = vec![
-            CodeExample::new("Basic usage".to_string(), "generate(config)?".to_string(), "rust".to_string()),
-        ];
+        item.parameters = vec![Parameter::new("config".to_string(), "Config".to_string())];
+        item.examples = vec![CodeExample::new(
+            "Basic usage".to_string(),
+            "generate(config)?".to_string(),
+            "rust".to_string(),
+        )];
 
         let config = DocumentationConfig::new(
             "test".to_string(),
@@ -131,7 +135,7 @@ mod tests {
         );
 
         let content = renderer.render(&[item], &config).expect("Failed to render");
-        
+
         assert!(content.contains("# API Reference"));
         assert!(content.contains("## generate"));
         assert!(content.contains("Generate documentation"));

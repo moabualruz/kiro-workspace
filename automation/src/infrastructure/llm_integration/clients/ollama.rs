@@ -239,7 +239,7 @@ impl LLMClient for OllamaClient {
                 } else {
                     Ok(HealthStatus::Degraded)
                 }
-            }
+            },
             Err(_) => Ok(HealthStatus::Unavailable),
         }
     }

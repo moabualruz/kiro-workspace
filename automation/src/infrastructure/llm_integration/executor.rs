@@ -210,7 +210,7 @@ impl DefaultLLMExecutor {
             Err(_) => {
                 self.report_error("LLM health check timed out");
                 false
-            }
+            },
         }
     }
 
@@ -306,7 +306,7 @@ impl LLMExecutor for DefaultLLMExecutor {
                     suggestions: vec![],
                     changes_made: vec![],
                 });
-            }
+            },
         };
 
         // Validate output
@@ -331,7 +331,7 @@ impl LLMExecutor for DefaultLLMExecutor {
                     suggestions: vec![],
                     changes_made: vec![],
                 });
-            }
+            },
         };
 
         if !is_valid {

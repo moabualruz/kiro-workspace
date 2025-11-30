@@ -3,6 +3,7 @@ use std::io;
 
 /// Errors that can occur during documentation generation
 #[derive(Debug)]
+#[allow(clippy::enum_variant_names)]
 pub enum DocumentationError {
     /// Error parsing source code
     ParseError(String),

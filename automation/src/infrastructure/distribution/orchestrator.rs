@@ -8,10 +8,10 @@
 //!
 //! Implements Requirements M8-1, M8-2, M8-3, M8-4
 
+use super::error::{DistributionError, Result};
+use crate::infrastructure::build::cross_platform::BuildTarget;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
-use crate::infrastructure::build::cross_platform::BuildTarget;
-use super::error::{DistributionError, Result};
 
 /// Distribution pipeline configuration
 #[derive(Debug, Clone)]
@@ -37,7 +37,7 @@ impl DistributionConfig {
         output_dir: PathBuf,
     ) -> Self {
         use crate::infrastructure::build::cross_platform::{Architecture, OperatingSystem};
-        
+
         Self {
             project_name,
             version,
@@ -133,14 +133,12 @@ impl DistributionPipeline {
     /// Distribution report with all generated artifacts
     pub fn execute(&self, config: &DistributionConfig) -> Result<DistributionReport> {
         let start_time = Instant::now();
-        
+
         // Validate configuration
         config.validate()?;
 
-        let mut report = DistributionReport::new(
-            config.project_name.clone(),
-            config.version.clone(),
-        );
+        let mut report =
+            DistributionReport::new(config.project_name.clone(), config.version.clone());
 
         // Step 1: Build binaries for all targets
         if let Err(e) = self.build_binaries(config, &mut report) {
@@ -174,7 +172,7 @@ impl DistributionPipeline {
 
         report.success = true;
         let _elapsed = start_time.elapsed();
-        
+
         Ok(report)
     }
 
@@ -187,10 +185,7 @@ impl DistributionPipeline {
         report.add_step("Building binaries for all targets".to_string());
 
         for target in &config.build_targets {
-            report.add_artifact(format!(
-                "Binary for {} ({})",
-                target.os, target.arch
-            ));
+            report.add_artifact(format!("Binary for {} ({})", target.os, target.arch));
         }
 
         Ok(())
@@ -206,12 +201,14 @@ impl DistributionPipeline {
 
         // Create packages for each platform
         for target in &config.build_targets {
-            let format = if target.os == crate::infrastructure::build::cross_platform::OperatingSystem::Windows {
+            let format = if target.os
+                == crate::infrastructure::build::cross_platform::OperatingSystem::Windows
+            {
                 "zip"
             } else {
                 "tar.gz"
             };
-            
+
             report.add_artifact(format!("{} package ({})", target.name, format));
         }
 

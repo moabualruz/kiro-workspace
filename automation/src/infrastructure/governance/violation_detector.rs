@@ -281,14 +281,14 @@ impl ViolationDetector {
                 } else {
                     false
                 }
-            }
+            },
             ScopeType::SpecificEntities(entities) => {
                 if let Some(ref entity) = context.entity {
                     entities.contains(entity)
                 } else {
                     false
                 }
-            }
+            },
         }
     }
 

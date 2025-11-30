@@ -92,7 +92,7 @@ impl AnalyticsReporter {
                 "memory_usage_mb" => current_memory_usage_mb = agg.mean,
                 "error_rate" => recent_error_rate = agg.mean,
                 "generation_duration_ms" => avg_generation_time_ms = agg.mean,
-                _ => {}
+                _ => {},
             }
         }
 
@@ -163,13 +163,13 @@ impl AnalyticsReporter {
                     if let Some(template) = agg.tags.get("template") {
                         *top_templates.entry(template.clone()).or_insert(0) += agg.sum as u64;
                     }
-                }
+                },
                 "errors" => {
                     if let Some(error_type) = agg.tags.get("error_type") {
                         *error_summary.entry(error_type.clone()).or_insert(0) += agg.sum as u64;
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

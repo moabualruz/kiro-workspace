@@ -82,14 +82,14 @@ impl DirectoryManager {
             match fs::write(&test_file, "") {
                 Ok(_) => {
                     let _ = fs::remove_file(&test_file);
-                }
+                },
                 Err(e) => {
                     return Err(Error::DirectoryValidation(format!(
                         "Directory is not writable: {} ({})",
                         dir.display(),
                         e
                     )));
-                }
+                },
             }
         }
 

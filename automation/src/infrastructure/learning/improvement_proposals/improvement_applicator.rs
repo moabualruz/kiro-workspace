@@ -352,14 +352,14 @@ impl DefaultImprovementApplicator {
                     );
                 }
                 ValidationResult::success()
-            }
+            },
             "standard" => {
                 // Check for required standard markers
                 if content.is_empty() {
                     return ValidationResult::failure(vec!["Standard cannot be empty".to_string()]);
                 }
                 ValidationResult::success()
-            }
+            },
             _ => ValidationResult::success(),
         }
     }

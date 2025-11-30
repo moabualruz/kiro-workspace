@@ -250,7 +250,7 @@ async fn test_empty_name_validation_fails() {
         }) => {
             assert_eq!(command_type, "ValidCommand");
             assert_eq!(reason, "Name cannot be empty");
-        }
+        },
         _ => panic!("Should return ValidationError"),
     }
 }
@@ -277,7 +277,7 @@ async fn test_zero_id_validation_fails() {
         }) => {
             assert_eq!(command_type, "ValidCommand");
             assert_eq!(reason, "ID must be greater than 0");
-        }
+        },
         _ => panic!("Should return ValidationError"),
     }
 }
@@ -304,7 +304,7 @@ async fn test_execution_error_formatting() {
         }) => {
             assert_eq!(command_type, "InvalidCommand");
             assert_eq!(reason, "Execution failed");
-        }
+        },
         _ => panic!("Should return ExecutionError"),
     }
 }
@@ -329,10 +329,10 @@ async fn test_validation_before_execution() {
     match result {
         Err(CommandError::ValidationError { .. }) => {
             // Correct: validation error returned
-        }
+        },
         Err(CommandError::ExecutionError { .. }) => {
             panic!("Should return ValidationError, not ExecutionError");
-        }
+        },
         _ => panic!("Should return an error"),
     }
 }

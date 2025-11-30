@@ -16,7 +16,10 @@ mod tests {
     #[test]
     fn test_language_parsing_valid() {
         assert_eq!("rust".parse::<Language>().unwrap(), Language::Rust);
-        assert_eq!("typescript".parse::<Language>().unwrap(), Language::TypeScript);
+        assert_eq!(
+            "typescript".parse::<Language>().unwrap(),
+            Language::TypeScript
+        );
         assert_eq!("ts".parse::<Language>().unwrap(), Language::TypeScript);
         assert_eq!("python".parse::<Language>().unwrap(), Language::Python);
         assert_eq!("py".parse::<Language>().unwrap(), Language::Python);
@@ -104,7 +107,9 @@ mod tests {
     fn test_documentation_config_defaults() {
         let config = DocumentationConfig::new();
         assert!(config.required_files.contains(&"README.md".to_string()));
-        assert!(config.required_files.contains(&"CONTRIBUTING.md".to_string()));
+        assert!(config
+            .required_files
+            .contains(&"CONTRIBUTING.md".to_string()));
         assert!(config.required_files.contains(&"CHANGELOG.md".to_string()));
     }
 
@@ -228,10 +233,8 @@ imports:
 
     #[test]
     fn test_configuration_error_with_suggestion() {
-        let error = StructureValidationError::configuration_with_suggestion(
-            "Test error",
-            "Try this fix",
-        );
+        let error =
+            StructureValidationError::configuration_with_suggestion("Test error", "Try this fix");
         assert_eq!(error.exit_code(), 2);
         assert_eq!(error.suggestion(), Some("Try this fix"));
     }
@@ -419,11 +422,7 @@ imports:
         let mut report = ValidationReport::new();
 
         let mut result1 = ValidationResult::new("validator1");
-        result1.add_violation(Violation::new(
-            "error",
-            ViolationSeverity::Error,
-            "Error 1",
-        ));
+        result1.add_violation(Violation::new("error", ViolationSeverity::Error, "Error 1"));
         report.add_result(result1);
 
         let mut result2 = ValidationResult::new("validator2");
@@ -432,11 +431,7 @@ imports:
             ViolationSeverity::Warning,
             "Warning 1",
         ));
-        result2.add_violation(Violation::new(
-            "error",
-            ViolationSeverity::Error,
-            "Error 2",
-        ));
+        result2.add_violation(Violation::new("error", ViolationSeverity::Error, "Error 2"));
         report.add_result(result2);
 
         assert_eq!(report.violation_count(), 3);

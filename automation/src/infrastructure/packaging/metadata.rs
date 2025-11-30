@@ -96,10 +96,7 @@ impl MetadataManager {
         // Write metadata to file
         let json = metadata.to_json()?;
         fs::write(&metadata_path, json).map_err(|e| {
-            super::error::PackagingError::directory(format!(
-                "Failed to write metadata file: {}",
-                e
-            ))
+            super::error::PackagingError::directory(format!("Failed to write metadata file: {}", e))
         })?;
 
         Ok(metadata_path)
@@ -118,12 +115,13 @@ impl MetadataManager {
     }
 
     /// Retrieve metadata for a package
-    pub fn retrieve_metadata(&self, filename: &str, platform: Platform) -> PackagingResult<PackageMetadata> {
-        let metadata_filename = format!(
-            "{}-{}.json",
-            platform.as_str(),
-            filename.replace('.', "_")
-        );
+    pub fn retrieve_metadata(
+        &self,
+        filename: &str,
+        platform: Platform,
+    ) -> PackagingResult<PackageMetadata> {
+        let metadata_filename =
+            format!("{}-{}.json", platform.as_str(), filename.replace('.', "_"));
         let metadata_path = self.metadata_dir.join(&metadata_filename);
 
         if !metadata_path.exists() {
@@ -131,10 +129,7 @@ impl MetadataManager {
         }
 
         let json = fs::read_to_string(&metadata_path).map_err(|e| {
-            super::error::PackagingError::directory(format!(
-                "Failed to read metadata file: {}",
-                e
-            ))
+            super::error::PackagingError::directory(format!("Failed to read metadata file: {}", e))
         })?;
 
         PackageMetadata::from_json(&json)
@@ -178,7 +173,7 @@ impl MetadataManager {
                     Err(_) => {
                         // Skip invalid metadata files
                         continue;
-                    }
+                    },
                 }
             }
         }
@@ -386,14 +381,12 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let manager = MetadataManager::new(temp_dir.path());
 
-        let packages = vec![
-            Package::new(
-                Platform::LinuxX86_64,
-                "automation-linux-x86_64.tar.gz".to_string(),
-                PathBuf::from("/tmp/automation-linux-x86_64.tar.gz"),
-                1024,
-            ),
-        ];
+        let packages = vec![Package::new(
+            Platform::LinuxX86_64,
+            "automation-linux-x86_64.tar.gz".to_string(),
+            PathBuf::from("/tmp/automation-linux-x86_64.tar.gz"),
+            1024,
+        )];
 
         manager.record_all_metadata(&packages).unwrap();
 
@@ -408,14 +401,12 @@ mod tests {
         let temp_dir = TempDir::new().unwrap();
         let manager = MetadataManager::new(temp_dir.path());
 
-        let packages = vec![
-            Package::new(
-                Platform::LinuxX86_64,
-                "automation-linux-x86_64.tar.gz".to_string(),
-                PathBuf::from("/tmp/automation-linux-x86_64.tar.gz"),
-                1024,
-            ),
-        ];
+        let packages = vec![Package::new(
+            Platform::LinuxX86_64,
+            "automation-linux-x86_64.tar.gz".to_string(),
+            PathBuf::from("/tmp/automation-linux-x86_64.tar.gz"),
+            1024,
+        )];
 
         manager.record_all_metadata(&packages).unwrap();
 

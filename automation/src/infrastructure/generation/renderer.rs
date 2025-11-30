@@ -203,14 +203,14 @@ impl TemplateRenderer {
                         content.push('{');
                         content.push('{');
                     }
-                }
+                },
                 Some(ch) => content.push(ch),
                 None => {
                     return Err(GenerationError::validation_failed(format!(
                         "Unclosed conditional block: {{{{#{}}}}}",
                         condition_type
                     )))
-                }
+                },
             }
         }
 
@@ -223,7 +223,7 @@ impl TemplateRenderer {
                     "Unknown conditional type: {}",
                     condition_type
                 )))
-            }
+            },
         };
 
         if should_include {
@@ -307,7 +307,6 @@ impl TemplateRenderer {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -331,7 +330,7 @@ mod tests {
             // Create a template with a placeholder
             let placeholder = format!("{{{{{}}}}}", key);
             let template_content = format!("{}{}{}", prefix, placeholder, suffix);
-            
+
             let template = Template::new(
                 "test",
                 "1.0.0",
@@ -431,12 +430,16 @@ mod tests {
             "test",
             "1.0.0",
             "Hello {{name}}, welcome to {{place}}!",
-            "test"
+            "test",
         );
 
         let mut context = TemplateContext::new();
-        context.variables.insert("name".to_string(), "Alice".to_string());
-        context.variables.insert("place".to_string(), "Wonderland".to_string());
+        context
+            .variables
+            .insert("name".to_string(), "Alice".to_string());
+        context
+            .variables
+            .insert("place".to_string(), "Wonderland".to_string());
 
         let result = TemplateRenderer::render(&template, &context).unwrap();
         assert_eq!(result, "Hello Alice, welcome to Wonderland!");
@@ -449,11 +452,13 @@ mod tests {
             "test",
             "1.0.0",
             "{{#if premium}}Premium content{{/if}}",
-            "test"
+            "test",
         );
 
         let mut context = TemplateContext::new();
-        context.variables.insert("premium".to_string(), "true".to_string());
+        context
+            .variables
+            .insert("premium".to_string(), "true".to_string());
 
         let result = TemplateRenderer::render(&template, &context).unwrap();
         assert_eq!(result, "Premium content");
@@ -466,7 +471,7 @@ mod tests {
             "test",
             "1.0.0",
             "{{#if premium}}Premium content{{/if}}",
-            "test"
+            "test",
         );
 
         let context = TemplateContext::new();

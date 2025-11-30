@@ -8,7 +8,7 @@ use proptest::prelude::*;
 use std::fs;
 use tempfile::TempDir;
 use workspace_tools::website_generator::{
-    ContentGenerator, ProjectMetadata, WebsiteStructure, CommandInfo,
+    CommandInfo, ContentGenerator, ProjectMetadata, WebsiteStructure,
 };
 
 /// Property 3: Overview Page Completeness

@@ -10,8 +10,6 @@ use super::models::{ChecksumEntry, ChecksumFile};
 use super::package::Package;
 use super::traits::ChecksumGenerator;
 
-
-
 /// Report from checksum verification
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct VerificationReport {
@@ -30,9 +28,10 @@ impl VerificationReport {
     pub fn all_passed(&self) -> bool {
         self.failed == 0
     }
+}
 
-    /// Format as human-readable report
-    pub fn to_string(&self) -> String {
+impl std::fmt::Display for VerificationReport {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         let mut report = format!(
             "Checksum Verification Report\n\
              Total: {}\n\
@@ -48,13 +47,7 @@ impl VerificationReport {
             }
         }
 
-        report
-    }
-}
-
-impl std::fmt::Display for VerificationReport {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", self.to_string())
+        write!(f, "{}", report)
     }
 }
 
@@ -115,38 +108,36 @@ impl ChecksumGenerator for ChecksumGeneratorImpl {
 
         for entry in &checksums.entries {
             match package_map.get(&entry.filename) {
-                Some(package) => {
-                    match compute_file_hash(&package.path) {
-                        Ok(computed_hash) => {
-                            if computed_hash == entry.hash {
-                                passed += 1;
-                            } else {
-                                failed += 1;
-                                failures.push(VerificationFailure {
-                                    filename: entry.filename.clone(),
-                                    reason: format!(
-                                        "Hash mismatch: expected {}, got {}",
-                                        entry.hash, computed_hash
-                                    ),
-                                });
-                            }
-                        }
-                        Err(e) => {
+                Some(package) => match compute_file_hash(&package.path) {
+                    Ok(computed_hash) => {
+                        if computed_hash == entry.hash {
+                            passed += 1;
+                        } else {
                             failed += 1;
                             failures.push(VerificationFailure {
                                 filename: entry.filename.clone(),
-                                reason: format!("Failed to compute hash: {}", e),
+                                reason: format!(
+                                    "Hash mismatch: expected {}, got {}",
+                                    entry.hash, computed_hash
+                                ),
                             });
                         }
-                    }
-                }
+                    },
+                    Err(e) => {
+                        failed += 1;
+                        failures.push(VerificationFailure {
+                            filename: entry.filename.clone(),
+                            reason: format!("Failed to compute hash: {}", e),
+                        });
+                    },
+                },
                 None => {
                     failed += 1;
                     failures.push(VerificationFailure {
                         filename: entry.filename.clone(),
                         reason: "Package file not found".to_string(),
                     });
-                }
+                },
             }
         }
 
@@ -184,15 +175,12 @@ pub fn compute_file_hash(path: &Path) -> PackagingResult<String> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use tempfile::{NamedTempFile, TempDir};
     use std::io::Write;
+    use tempfile::{NamedTempFile, TempDir};
 
     #[test]
     fn test_checksum_entry_creation() {
-        let entry = ChecksumEntry::new(
-            "abc123".to_string(),
-            "file.tar.gz".to_string(),
-        );
+        let entry = ChecksumEntry::new("abc123".to_string(), "file.tar.gz".to_string());
 
         assert_eq!(entry.hash, "abc123");
         assert_eq!(entry.filename, "file.tar.gz");
@@ -201,10 +189,7 @@ mod tests {
 
     #[test]
     fn test_checksum_entry_to_line() {
-        let entry = ChecksumEntry::new(
-            "abc123".to_string(),
-            "file.tar.gz".to_string(),
-        );
+        let entry = ChecksumEntry::new("abc123".to_string(), "file.tar.gz".to_string());
 
         let line = entry.to_checksum_line();
         assert_eq!(line, "abc123  file.tar.gz");

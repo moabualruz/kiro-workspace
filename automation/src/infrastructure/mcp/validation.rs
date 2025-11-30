@@ -73,7 +73,7 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("boolean") => {
             if !value.is_boolean() {
                 return Err(anyhow!(
@@ -82,7 +82,7 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("integer") => {
             if !value.is_i64() {
                 return Err(anyhow!(
@@ -91,7 +91,7 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("number") => {
             if !value.is_number() {
                 return Err(anyhow!(
@@ -100,7 +100,7 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("array") => {
             if !value.is_array() {
                 return Err(anyhow!(
@@ -109,7 +109,7 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("object") => {
             if !value.is_object() {
                 return Err(anyhow!(
@@ -118,8 +118,8 @@ fn validate_parameter_value(name: &str, value: &Value, schema: &Value) -> Result
                     value.type_str()
                 ));
             }
-        }
-        _ => {}
+        },
+        _ => {},
     }
 
     Ok(())
@@ -183,7 +183,7 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("boolean") => {
             if !value.is_boolean() {
                 return Err(anyhow!(
@@ -192,7 +192,7 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("integer") => {
             if !value.is_i64() {
                 return Err(anyhow!(
@@ -201,7 +201,7 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("number") => {
             if !value.is_number() {
                 return Err(anyhow!(
@@ -210,7 +210,7 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("array") => {
             if !value.is_array() {
                 return Err(anyhow!(
@@ -219,7 +219,7 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                     value.type_str()
                 ));
             }
-        }
+        },
         Some("object") => {
             if !value.is_object() {
                 return Err(anyhow!(
@@ -228,8 +228,8 @@ fn validate_response_field(name: &str, value: &Value, schema: &Value) -> Result<
                     value.type_str()
                 ));
             }
-        }
-        _ => {}
+        },
+        _ => {},
     }
 
     Ok(())

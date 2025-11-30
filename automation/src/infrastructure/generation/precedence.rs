@@ -233,15 +233,15 @@ impl TemplatePrecedenceEngine {
                     OverrideMarker::Override => {
                         // Use this template, ignore others
                         return Ok(template.template.clone());
-                    }
+                    },
                     OverrideMarker::Skip => {
                         // Skip this template, continue with others
                         continue;
-                    }
+                    },
                     OverrideMarker::Merge => {
                         // Merge with others
                         break;
-                    }
+                    },
                 }
             }
         }

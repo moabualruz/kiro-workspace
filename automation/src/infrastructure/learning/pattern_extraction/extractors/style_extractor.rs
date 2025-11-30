@@ -132,13 +132,13 @@ impl DefaultCodeStylePatternExtractor {
         let comment_patterns = match language {
             "typescript" | "javascript" | "rust" | "go" | "kotlin" | "java" | "php" => {
                 vec![("//", "single_line_comment"), ("/*", "multi_line_comment")]
-            }
+            },
             "python" | "dart" => {
                 vec![
                     ("#", "single_line_comment"),
                     ("\"\"\"", "multi_line_comment"),
                 ]
-            }
+            },
             _ => vec![("//", "single_line_comment")],
         };
 
@@ -247,7 +247,7 @@ impl CodeStylePatternExtractor for DefaultCodeStylePatternExtractor {
                             indent_type, metrics.indentation_width
                         ),
                     )
-                }
+                },
                 StylePatternType::SpacingConvention => (
                     "spacing_convention".to_string(),
                     format!("Spacing conventions: {}", metrics.average_line_length),

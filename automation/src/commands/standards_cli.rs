@@ -200,13 +200,13 @@ impl StandardsCliHandler {
         match format {
             "json" => {
                 println!("\nJSON output format selected");
-            }
+            },
             "text" => {
                 // Default text format already displayed
-            }
+            },
             _ => {
                 println!("Unknown format: {}. Use 'text' or 'json'", format);
-            }
+            },
         }
 
         Ok(())
@@ -348,13 +348,13 @@ impl StandardsCliHandler {
         match on_conflict {
             "keep" | "replace" | "merge" | "ask" => {
                 // Valid option
-            }
+            },
             _ => {
                 return Err(anyhow!(
                     "Invalid conflict resolution option: {}. Use 'keep', 'replace', 'merge', or 'ask'",
                     on_conflict
                 ));
-            }
+            },
         }
 
         println!("\n✓ Standards imported successfully");
@@ -381,10 +381,10 @@ impl StandardsCliHandler {
         match format {
             "yaml" | "json" => {
                 // Valid format
-            }
+            },
             _ => {
                 return Err(anyhow!("Invalid format: {}. Use 'yaml' or 'json'", format));
-            }
+            },
         }
 
         if let Some(o) = output {
@@ -466,13 +466,13 @@ impl StandardsCliHandler {
                         r#"{"total_standards": 3, "compliant": 2, "compliance_percentage": 66.67}"#;
                     std::fs::write(&path, json)?;
                     println!("\n✓ Report exported to: {}", path);
-                }
+                },
                 "csv" => {
                     println!("\n✓ Report exported to: {} (CSV format)", path);
-                }
+                },
                 _ => {
                     println!("\nUnknown format: {}", output_format);
-                }
+                },
             }
         }
 
@@ -547,7 +547,7 @@ impl StandardsCliHandler {
                     println!("  auto_fix: false");
                     println!("  report_format: text");
                 }
-            }
+            },
             "set" => {
                 if let (Some(k), Some(v)) = (key, value) {
                     println!("Setting {} = {}", k, v);
@@ -555,15 +555,15 @@ impl StandardsCliHandler {
                 } else {
                     println!("Please provide both key and value");
                 }
-            }
+            },
             "reset" => {
                 println!("Resetting configuration to defaults");
                 println!("✓ Configuration reset");
-            }
+            },
             _ => {
                 println!("Unknown config action: {}", action);
                 println!("Valid actions: get, set, reset");
-            }
+            },
         }
 
         Ok(())
@@ -585,14 +585,14 @@ impl StandardsCliHandler {
                 println!("✓ Exception requested");
                 println!("  Exception ID: EXC-001");
                 println!("  Status: Pending approval");
-            }
+            },
             "list" => {
                 println!("Listing exceptions...\n");
                 println!("{:<15} {:<20} {:<30}", "ID", "Status", "Expires");
                 println!("{}", "=".repeat(65));
                 println!("{:<15} {:<20} {:<30}", "EXC-001", "Approved", "2024-12-20");
                 println!("{:<15} {:<20} {:<30}", "EXC-002", "Pending", "N/A");
-            }
+            },
             "approve" => {
                 if let Some(id) = exception_id {
                     println!("Approving exception: {}", id);
@@ -600,7 +600,7 @@ impl StandardsCliHandler {
                 } else {
                     println!("Please provide exception ID");
                 }
-            }
+            },
             "reject" => {
                 if let Some(id) = exception_id {
                     println!("Rejecting exception: {}", id);
@@ -611,11 +611,11 @@ impl StandardsCliHandler {
                 } else {
                     println!("Please provide exception ID");
                 }
-            }
+            },
             _ => {
                 println!("Unknown exception action: {}", action);
                 println!("Valid actions: request, list, approve, reject");
-            }
+            },
         }
 
         Ok(())

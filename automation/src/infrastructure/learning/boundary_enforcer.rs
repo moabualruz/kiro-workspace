@@ -233,11 +233,11 @@ impl LearningBoundaryEnforcer {
             WorkspaceType::Commercial => {
                 // Exclude commercial and private projects
                 project_type != ProjectType::Commercial && project_type != ProjectType::Private
-            }
+            },
             WorkspaceType::OpenSource => {
                 // Exclude only private projects
                 project_type != ProjectType::Private
-            }
+            },
         }
     }
 
@@ -248,11 +248,11 @@ impl LearningBoundaryEnforcer {
             DataClassification::Internal => {
                 // Internal data allowed in same workspace type
                 self.config.workspace_type != WorkspaceType::Commercial
-            }
+            },
             DataClassification::Proprietary => {
                 // Proprietary data only allowed in personal workspace
                 self.config.workspace_type == WorkspaceType::Personal
-            }
+            },
             DataClassification::Sensitive => false,
         }
     }
@@ -279,7 +279,7 @@ impl LearningBoundaryEnforcer {
             "security_credentials" => self.config.forbidden_data.security_credentials,
             "compliance_sensitive_content" => {
                 self.config.forbidden_data.compliance_sensitive_content
-            }
+            },
             _ => false,
         }
     }

@@ -158,15 +158,15 @@ impl MigrationExecutor {
                 std::fs::create_dir_all(src_path.join("repositories"))?;
                 std::fs::create_dir_all(src_path.join("entities"))?;
                 std::fs::create_dir_all(src_path.join("dto"))?;
-            }
+            },
             "microservices" => {
                 std::fs::create_dir_all(src_path.join("api"))?;
                 std::fs::create_dir_all(src_path.join("domain"))?;
                 std::fs::create_dir_all(src_path.join("infrastructure"))?;
-            }
+            },
             _ => {
                 std::fs::create_dir_all(src_path.join("modules"))?;
-            }
+            },
         }
 
         // Create tests directory

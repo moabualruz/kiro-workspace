@@ -149,16 +149,18 @@ impl StartupOptimizationReport {
 
     /// Gets the slowest phase
     pub fn slowest_phase(&self) -> Option<&crate::infrastructure::profiling::PhaseMetric> {
-        self.startup_report.phases.iter().max_by_key(|p| {
-            p.duration.as_millis() as u64
-        })
+        self.startup_report
+            .phases
+            .iter()
+            .max_by_key(|p| p.duration.as_millis() as u64)
     }
 
     /// Gets the fastest phase
     pub fn fastest_phase(&self) -> Option<&crate::infrastructure::profiling::PhaseMetric> {
-        self.startup_report.phases.iter().min_by_key(|p| {
-            p.duration.as_millis() as u64
-        })
+        self.startup_report
+            .phases
+            .iter()
+            .min_by_key(|p| p.duration.as_millis() as u64)
     }
 
     /// Formats the report as a human-readable string
@@ -171,7 +173,10 @@ impl StartupOptimizationReport {
             "Total Startup Time: {:.2}ms\n",
             self.total_startup_time().as_secs_f64() * 1000.0
         ));
-        summary.push_str(&format!("Phases Measured: {}\n", self.startup_report.phases.len()));
+        summary.push_str(&format!(
+            "Phases Measured: {}\n",
+            self.startup_report.phases.len()
+        ));
 
         if let Some(slowest) = self.slowest_phase() {
             summary.push_str(&format!(
@@ -290,10 +295,9 @@ mod tests {
         let context = StartupOptimizationContext::new(true);
 
         // Register a module
-        let result = context.lazy_loader.register(
-            "test_module".to_string(),
-            Box::new(|| Ok(())),
-        );
+        let result = context
+            .lazy_loader
+            .register("test_module".to_string(), Box::new(|| Ok(())));
         assert!(result.is_ok());
 
         // Check if module is loaded (should be false initially)

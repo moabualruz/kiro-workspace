@@ -400,10 +400,7 @@ mod tests {
 
     #[test]
     fn test_vulnerability_type_display() {
-        assert_eq!(
-            VulnerabilityType::SqlInjection.to_string(),
-            "SQL Injection"
-        );
+        assert_eq!(VulnerabilityType::SqlInjection.to_string(), "SQL Injection");
         assert_eq!(
             VulnerabilityType::CommandInjection.to_string(),
             "Command Injection"

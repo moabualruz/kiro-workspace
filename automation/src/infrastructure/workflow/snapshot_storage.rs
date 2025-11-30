@@ -67,7 +67,7 @@ impl RetentionPolicy {
             RetentionPolicy::Months(months) => {
                 // Approximate: 30 days per month
                 duration.num_days() < (*months as i64 * 30)
-            }
+            },
         }
     }
 }

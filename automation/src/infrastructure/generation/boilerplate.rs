@@ -334,12 +334,12 @@ impl BoilerplateApplier {
             match Self::apply_file(file, project_dir, context) {
                 Ok(file_path) => {
                     result.files_created.push(file_path);
-                }
+                },
                 Err(e) => {
                     result
                         .errors
                         .push(format!("Failed to apply file {}: {}", file.path, e));
-                }
+                },
             }
         }
 

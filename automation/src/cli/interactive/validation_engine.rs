@@ -95,7 +95,7 @@ impl InputValidationEngine for DefaultValidationEngine {
                     });
                 }
                 Ok(())
-            }
+            },
             InputType::Number => {
                 if !Self::is_valid_number(input) {
                     return Err(ValidationError::InvalidType {
@@ -105,7 +105,7 @@ impl InputValidationEngine for DefaultValidationEngine {
                     });
                 }
                 Ok(())
-            }
+            },
             InputType::Email => {
                 if !Self::is_valid_email(input) {
                     return Err(ValidationError::InvalidType {
@@ -115,7 +115,7 @@ impl InputValidationEngine for DefaultValidationEngine {
                     });
                 }
                 Ok(())
-            }
+            },
             InputType::Url => {
                 if !Self::is_valid_url(input) {
                     return Err(ValidationError::InvalidType {
@@ -125,7 +125,7 @@ impl InputValidationEngine for DefaultValidationEngine {
                     });
                 }
                 Ok(())
-            }
+            },
             InputType::Path => {
                 if !Self::is_valid_path(input) {
                     return Err(ValidationError::InvalidType {
@@ -135,7 +135,7 @@ impl InputValidationEngine for DefaultValidationEngine {
                     });
                 }
                 Ok(())
-            }
+            },
             InputType::Choice(choices) => {
                 if !choices.contains(&input.to_string()) {
                     return Err(ValidationError::NotInAllowedValues {
@@ -145,7 +145,7 @@ impl InputValidationEngine for DefaultValidationEngine {
                     });
                 }
                 Ok(())
-            }
+            },
         }
     }
 

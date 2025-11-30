@@ -292,7 +292,7 @@ mod command_bus_properties {
         match result {
             Err(CommandError::HandlerNotFound { command_type }) => {
                 assert!(command_type.contains("TestCommand"));
-            }
+            },
             _ => panic!("Expected HandlerNotFound error"),
         }
     }
@@ -357,7 +357,7 @@ mod command_bus_properties {
             }) => {
                 assert_eq!(command_type, "TestCommand");
                 assert!(!reason.is_empty());
-            }
+            },
             _ => panic!("Expected ValidationError"),
         }
     }
@@ -673,7 +673,7 @@ mod command_bus_properties {
             }) => {
                 assert_eq!(command_type, "TestCommand");
                 assert!(!reason.is_empty());
-            }
+            },
             _ => panic!("Expected ValidationError"),
         }
     }

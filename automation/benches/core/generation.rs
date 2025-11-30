@@ -4,13 +4,12 @@
 //! This benchmark tests the performance of the code generation pipeline.
 
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
 use std::collections::HashMap;
+use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
 
 /// Generate a simple code file from template
 fn generate_simple_code(template: &Template, context: &TemplateContext) -> Result<String, String> {
-    TemplateRenderer::render(template, context)
-        .map_err(|e| format!("Generation error: {:?}", e))
+    TemplateRenderer::render(template, context).map_err(|e| format!("Generation error: {:?}", e))
 }
 
 /// Generate multiple code files from templates
@@ -46,12 +45,7 @@ impl {{NamePascal}} {
 }
 "#;
 
-    let mut template = Template::new(
-        "entity",
-        "1.0.0",
-        content,
-        "entity",
-    );
+    let mut template = Template::new("entity", "1.0.0", content, "entity");
     template.required_placeholders = vec!["NamePascal".to_string()];
     template
 }
@@ -114,12 +108,7 @@ impl {{NamePascal}}Repository for In{{NamePascal}}Repository {
 }
 "#;
 
-    let mut template = Template::new(
-        "repository",
-        "1.0.0",
-        content,
-        "repository",
-    );
+    let mut template = Template::new("repository", "1.0.0", content, "repository");
     template.required_placeholders = vec!["NamePascal".to_string()];
     template
 }
@@ -159,12 +148,7 @@ impl {{NamePascal}}Service {
 }
 "#;
 
-    let mut template = Template::new(
-        "service",
-        "1.0.0",
-        content,
-        "service",
-    );
+    let mut template = Template::new("service", "1.0.0", content, "service");
     template.required_placeholders = vec!["NamePascal".to_string(), "name".to_string()];
     template
 }
@@ -187,21 +171,15 @@ fn code_generation_benchmark(c: &mut Criterion) {
     let context = black_box(create_context());
 
     c.bench_function("core_generation_entity", |b| {
-        b.iter(|| {
-            generate_simple_code(&entity_template, &context)
-        });
+        b.iter(|| generate_simple_code(&entity_template, &context));
     });
 
     c.bench_function("core_generation_repository", |b| {
-        b.iter(|| {
-            generate_simple_code(&repository_template, &context)
-        });
+        b.iter(|| generate_simple_code(&repository_template, &context));
     });
 
     c.bench_function("core_generation_service", |b| {
-        b.iter(|| {
-            generate_simple_code(&service_template, &context)
-        });
+        b.iter(|| generate_simple_code(&service_template, &context));
     });
 
     // Benchmark generating multiple files
@@ -212,9 +190,7 @@ fn code_generation_benchmark(c: &mut Criterion) {
     ];
 
     c.bench_function("core_generation_multiple_files", |b| {
-        b.iter(|| {
-            generate_multiple_files(&templates, &context)
-        });
+        b.iter(|| generate_multiple_files(&templates, &context));
     });
 
     // Benchmark with different contexts

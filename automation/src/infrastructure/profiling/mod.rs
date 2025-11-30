@@ -73,8 +73,8 @@ pub use models::{
     WorkloadParams,
 };
 pub use performance_measurement::{
-    BaselineMetrics as PerfBaselineMetrics, PerformanceMeasurement, PerformanceReport as PerfReport,
-    ValidationSummary,
+    BaselineMetrics as PerfBaselineMetrics, PerformanceMeasurement,
+    PerformanceReport as PerfReport, ValidationSummary,
 };
 pub use performance_metrics::{
     ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics, PerformanceReport,
@@ -84,7 +84,9 @@ pub use performance_validator::{PerformanceValidator, ValidationReport};
 pub use pipeline::ProfilingPipeline;
 pub use profiler::Profiler;
 pub use reporter::Reporter;
-pub use startup_profiler::{Bottleneck as StartupBottleneck, PhaseMetric, StartupProfiler, StartupReport};
+pub use startup_profiler::{
+    Bottleneck as StartupBottleneck, PhaseMetric, StartupProfiler, StartupReport,
+};
 
 /// Prelude module for convenient imports
 ///
@@ -99,8 +101,8 @@ pub mod prelude {
     pub use super::error::{ProfilingError, Result};
     pub use super::models::*;
     pub use super::performance_measurement::{
-        BaselineMetrics as PerfBaselineMetrics, PerformanceMeasurement, PerformanceReport as PerfReport,
-        ValidationSummary,
+        BaselineMetrics as PerfBaselineMetrics, PerformanceMeasurement,
+        PerformanceReport as PerfReport, ValidationSummary,
     };
     pub use super::performance_metrics::{
         ConfigMetrics, IOStats, OperationMetric, PerformanceMetrics, PerformanceReport,

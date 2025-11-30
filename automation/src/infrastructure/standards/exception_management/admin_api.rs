@@ -62,7 +62,7 @@ pub async fn approve_exception(
                     message: format!("Exception request {} not found", request_id),
                 }),
             ))
-        }
+        },
         Err(e) => {
             return Err((
                 StatusCode::INTERNAL_SERVER_ERROR,
@@ -71,7 +71,7 @@ pub async fn approve_exception(
                     message: format!("{:?}", e),
                 }),
             ))
-        }
+        },
     };
 
     // Approve the exception
@@ -95,7 +95,7 @@ pub async fn approve_exception(
                 StatusCode::OK,
                 Json(ApprovedExceptionResponseDto::from_domain(&approved_record)),
             ))
-        }
+        },
         Err(e) => Err((
             StatusCode::BAD_REQUEST,
             Json(ErrorResponse {
@@ -185,7 +185,7 @@ pub async fn get_pending_requests(
                 .collect();
 
             Ok(Json(pending_dtos))
-        }
+        },
         Err(e) => Err((
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ErrorResponse {

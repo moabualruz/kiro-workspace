@@ -29,11 +29,11 @@
 //! assert!(result.is_err());
 //! ```
 
+use crate::infrastructure::document_management::logging::{LogLevel, StructuredLogEntry};
+use chrono::Utc;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::SystemTime;
-use crate::infrastructure::document_management::logging::{LogLevel, StructuredLogEntry};
-use chrono::Utc;
 
 /// Represents an error that occurred during path validation.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -56,19 +56,11 @@ pub enum PathValidationError {
         base_directory: String,
     },
     /// Path is invalid or cannot be resolved
-    InvalidPath {
-        path: String,
-        reason: String,
-    },
+    InvalidPath { path: String, reason: String },
     /// Symlink loop detected
-    SymlinkLoop {
-        path: String,
-    },
+    SymlinkLoop { path: String },
     /// IO error during path resolution
-    IoError {
-        path: String,
-        reason: String,
-    },
+    IoError { path: String, reason: String },
 }
 
 impl std::fmt::Display for PathValidationError {
@@ -83,7 +75,7 @@ impl std::fmt::Display for PathValidationError {
                     "Path traversal attempt detected: '{}' from base '{}'",
                     attempted_path, base_directory
                 )
-            }
+            },
             PathValidationError::OutsideBoundaries {
                 attempted_path,
                 base_directory,
@@ -94,7 +86,7 @@ impl std::fmt::Display for PathValidationError {
                     "Path '{}' resolves outside boundaries (base: '{}', resolved: '{}')",
                     attempted_path, base_directory, resolved_path
                 )
-            }
+            },
             PathValidationError::SymlinkEscape {
                 symlink_path,
                 target_path,
@@ -105,16 +97,16 @@ impl std::fmt::Display for PathValidationError {
                     "Symlink escape attempt: '{}' -> '{}' (base: '{}')",
                     symlink_path, target_path, base_directory
                 )
-            }
+            },
             PathValidationError::InvalidPath { path, reason } => {
                 write!(f, "Invalid path '{}': {}", path, reason)
-            }
+            },
             PathValidationError::SymlinkLoop { path } => {
                 write!(f, "Symlink loop detected at '{}'", path)
-            }
+            },
             PathValidationError::IoError { path, reason } => {
                 write!(f, "IO error processing path '{}': {}", path, reason)
-            }
+            },
         }
     }
 }
@@ -211,13 +203,22 @@ impl PathValidator {
         // Step 1: Detect traversal attempts in raw path
         if self.detect_traversal_attempt(path) {
             // Log traversal attempt
-            let traversal_log = StructuredLogEntry::new("path_validator_traversal_attempt", "Path traversal attempt detected")
-                .with_level(LogLevel::Warn)
-                .with_context("attempted_path".to_string(), serde_json::json!(path))
-                .with_context("base_directory".to_string(), serde_json::json!(self.base_directory.to_string_lossy().to_string()))
-                .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+            let traversal_log = StructuredLogEntry::new(
+                "path_validator_traversal_attempt",
+                "Path traversal attempt detected",
+            )
+            .with_level(LogLevel::Warn)
+            .with_context("attempted_path".to_string(), serde_json::json!(path))
+            .with_context(
+                "base_directory".to_string(),
+                serde_json::json!(self.base_directory.to_string_lossy().to_string()),
+            )
+            .with_context(
+                "timestamp".to_string(),
+                serde_json::json!(Utc::now().to_rfc3339()),
+            );
             println!("{}", traversal_log.to_json_pretty().unwrap_or_default());
-            
+
             return Err(PathValidationError::TraversalAttempt {
                 attempted_path: path.to_string(),
                 base_directory: self.base_directory.to_string_lossy().to_string(),
@@ -237,14 +238,26 @@ impl PathValidator {
         // Step 4: Verify path is within boundaries
         if !self.is_within_boundaries(&canonical_path) {
             // Log boundary violation
-            let boundary_log = StructuredLogEntry::new("path_validator_boundary_violation", "Path resolves outside allowed boundaries")
-                .with_level(LogLevel::Warn)
-                .with_context("attempted_path".to_string(), serde_json::json!(path))
-                .with_context("base_directory".to_string(), serde_json::json!(self.base_directory.to_string_lossy().to_string()))
-                .with_context("resolved_path".to_string(), serde_json::json!(canonical_path.to_string_lossy().to_string()))
-                .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+            let boundary_log = StructuredLogEntry::new(
+                "path_validator_boundary_violation",
+                "Path resolves outside allowed boundaries",
+            )
+            .with_level(LogLevel::Warn)
+            .with_context("attempted_path".to_string(), serde_json::json!(path))
+            .with_context(
+                "base_directory".to_string(),
+                serde_json::json!(self.base_directory.to_string_lossy().to_string()),
+            )
+            .with_context(
+                "resolved_path".to_string(),
+                serde_json::json!(canonical_path.to_string_lossy().to_string()),
+            )
+            .with_context(
+                "timestamp".to_string(),
+                serde_json::json!(Utc::now().to_rfc3339()),
+            );
             println!("{}", boundary_log.to_json_pretty().unwrap_or_default());
-            
+
             return Err(PathValidationError::OutsideBoundaries {
                 attempted_path: path.to_string(),
                 base_directory: self.base_directory.to_string_lossy().to_string(),
@@ -256,11 +269,20 @@ impl PathValidator {
         self.resolve_symlinks(&canonical_path)?;
 
         // Log successful validation
-        let success_log = StructuredLogEntry::new("path_validator_validation_success", "Path validation passed")
-            .with_level(LogLevel::Debug)
-            .with_context("attempted_path".to_string(), serde_json::json!(path))
-            .with_context("canonical_path".to_string(), serde_json::json!(canonical_path.to_string_lossy().to_string()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let success_log = StructuredLogEntry::new(
+            "path_validator_validation_success",
+            "Path validation passed",
+        )
+        .with_level(LogLevel::Debug)
+        .with_context("attempted_path".to_string(), serde_json::json!(path))
+        .with_context(
+            "canonical_path".to_string(),
+            serde_json::json!(canonical_path.to_string_lossy().to_string()),
+        )
+        .with_context(
+            "timestamp".to_string(),
+            serde_json::json!(Utc::now().to_rfc3339()),
+        );
         println!("{}", success_log.to_json_pretty().unwrap_or_default());
 
         Ok(canonical_path)
@@ -410,14 +432,29 @@ impl PathValidator {
             // Verify target is within boundaries
             if !self.is_within_boundaries(&canonical_target) {
                 // Log symlink escape attempt
-                let escape_log = StructuredLogEntry::new("path_validator_symlink_escape_attempt", "Symlink escape attempt detected")
-                    .with_level(LogLevel::Warn)
-                    .with_context("symlink_path".to_string(), serde_json::json!(path.to_string_lossy().to_string()))
-                    .with_context("target_path".to_string(), serde_json::json!(canonical_target.to_string_lossy().to_string()))
-                    .with_context("base_directory".to_string(), serde_json::json!(self.base_directory.to_string_lossy().to_string()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let escape_log = StructuredLogEntry::new(
+                    "path_validator_symlink_escape_attempt",
+                    "Symlink escape attempt detected",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "symlink_path".to_string(),
+                    serde_json::json!(path.to_string_lossy().to_string()),
+                )
+                .with_context(
+                    "target_path".to_string(),
+                    serde_json::json!(canonical_target.to_string_lossy().to_string()),
+                )
+                .with_context(
+                    "base_directory".to_string(),
+                    serde_json::json!(self.base_directory.to_string_lossy().to_string()),
+                )
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", escape_log.to_json_pretty().unwrap_or_default());
-                
+
                 return Err(PathValidationError::SymlinkEscape {
                     symlink_path: path.to_string_lossy().to_string(),
                     target_path: canonical_target.to_string_lossy().to_string(),
@@ -471,7 +508,11 @@ mod tests {
 
         // Validate a path within boundaries - use backslash for Windows compatibility
         let result = validator.validate_path("subdir\\file.txt");
-        assert!(result.is_ok(), "Failed to validate path: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -547,7 +588,7 @@ mod tests {
         let result = validator.validate_path("../../../etc/passwd");
         assert!(result.is_err());
         match result.unwrap_err() {
-            PathValidationError::TraversalAttempt { .. } => {}
+            PathValidationError::TraversalAttempt { .. } => {},
             _ => panic!("Expected TraversalAttempt error"),
         }
     }
@@ -560,7 +601,7 @@ mod tests {
         let result = validator.validate_path("/etc/passwd");
         assert!(result.is_err());
         match result.unwrap_err() {
-            PathValidationError::TraversalAttempt { .. } => {}
+            PathValidationError::TraversalAttempt { .. } => {},
             _ => panic!("Expected TraversalAttempt error"),
         }
     }
@@ -590,7 +631,11 @@ mod tests {
 
         // Test path with . (current directory)
         let result = validator.validate_path("a/./b/./c");
-        assert!(result.is_ok(), "Failed to validate path with dots: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with dots: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -608,7 +653,11 @@ mod tests {
 
         // Test path with mixed separators (forward and back slashes)
         let result = validator.validate_path("subdir/file.txt");
-        assert!(result.is_ok(), "Failed to validate path with mixed separators: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with mixed separators: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -626,7 +675,11 @@ mod tests {
 
         // Test path with unicode characters
         let result = validator.validate_path("тест/файл.txt");
-        assert!(result.is_ok(), "Failed to validate path with unicode: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with unicode: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -773,7 +826,11 @@ mod tests {
 
         // Validating the symlink should succeed
         let result = validator.validate_path("link.txt");
-        assert!(result.is_ok(), "Failed to validate symlink within boundaries: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate symlink within boundaries: {:?}",
+            result.err()
+        );
     }
 
     #[test]
@@ -798,7 +855,7 @@ mod tests {
         let result = validator.validate_path("escape_link.txt");
         assert!(result.is_err(), "Should reject symlink escape attempt");
         match result.unwrap_err() {
-            PathValidationError::SymlinkEscape { .. } => {}
+            PathValidationError::SymlinkEscape { .. } => {},
             _ => panic!("Expected SymlinkEscape error"),
         }
     }
@@ -835,7 +892,11 @@ mod tests {
 
         // Single dot should resolve to the base directory
         let result = validator.validate_path(".");
-        assert!(result.is_ok(), "Failed to validate single dot: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate single dot: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -878,11 +939,17 @@ mod tests {
 
         // Validator1 should accept the file
         let result1 = validator1.validate_path("file.txt");
-        assert!(result1.is_ok(), "Validator1 should accept file in its base directory");
+        assert!(
+            result1.is_ok(),
+            "Validator1 should accept file in its base directory"
+        );
 
         // Validator2 should reject the file (it's not in its base directory)
         let result2 = validator2.validate_path("file.txt");
-        assert!(result2.is_err(), "Validator2 should reject file not in its base directory");
+        assert!(
+            result2.is_err(),
+            "Validator2 should reject file not in its base directory"
+        );
     }
 
     // Additional sophisticated attack vector tests
@@ -930,7 +997,11 @@ mod tests {
 
         // Validate path with special characters
         let result = validator.validate_path("special-chars_123/file@#$.txt");
-        assert!(result.is_ok(), "Failed to validate path with special characters: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with special characters: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -948,7 +1019,11 @@ mod tests {
 
         // Validate path with spaces
         let result = validator.validate_path("dir with spaces/file with spaces.txt");
-        assert!(result.is_ok(), "Failed to validate path with spaces: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with spaces: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -979,7 +1054,11 @@ mod tests {
 
         // Validate long path
         let result = validator.validate_path(&rel_path);
-        assert!(result.is_ok(), "Failed to validate long path: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate long path: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -1075,7 +1154,11 @@ mod tests {
 
         // Validate path with leading ./
         let result = validator.validate_path("./subdir/file.txt");
-        assert!(result.is_ok(), "Failed to validate path with leading ./: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with leading ./: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }
@@ -1151,7 +1234,11 @@ mod tests {
 
         // Validate path with consecutive slashes
         let result = validator.validate_path("subdir//file.txt");
-        assert!(result.is_ok(), "Failed to validate path with consecutive slashes: {:?}", result.err());
+        assert!(
+            result.is_ok(),
+            "Failed to validate path with consecutive slashes: {:?}",
+            result.err()
+        );
         let validated = result.unwrap();
         assert!(validator.is_within_boundaries(&validated));
     }

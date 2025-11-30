@@ -60,19 +60,19 @@ impl QualityCheckOrchestrator for DefaultQualityCheckOrchestrator {
             CheckType::Formatting => {
                 let check = FormattingCheck::new();
                 check.run().await
-            }
+            },
             CheckType::Linting => {
                 let check = LintingCheck::new();
                 check.run().await
-            }
+            },
             CheckType::Compilation => {
                 let check = CompilationCheck::new();
                 check.run().await
-            }
+            },
             CheckType::Security => {
                 let audit = SecurityAudit::new();
                 audit.run().await
-            }
+            },
         }
     }
 }
@@ -113,13 +113,16 @@ mod tests {
                 // Verify that the result has all check types
                 assert_eq!(quality_result.formatting.check_type, CheckType::Formatting);
                 assert_eq!(quality_result.linting.check_type, CheckType::Linting);
-                assert_eq!(quality_result.compilation.check_type, CheckType::Compilation);
+                assert_eq!(
+                    quality_result.compilation.check_type,
+                    CheckType::Compilation
+                );
                 assert_eq!(quality_result.security.check_type, CheckType::Security);
-            }
+            },
             Err(_) => {
                 // It's acceptable for checks to fail if there are actual issues
                 // The important thing is that the orchestrator can be called
-            }
+            },
         }
     }
 }

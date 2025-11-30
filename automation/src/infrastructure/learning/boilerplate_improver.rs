@@ -364,7 +364,7 @@ impl BoilerplateImprovementDetector {
                         "Unknown pattern type: {}",
                         pattern_type
                     )))
-                }
+                },
             };
 
         // Boilerplate improvements have higher risk baseline than templates

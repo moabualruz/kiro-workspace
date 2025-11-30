@@ -1,5 +1,6 @@
 //! Data models for website generation
 
+use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -215,6 +216,70 @@ impl OptionInfo {
         }
         Ok(())
     }
+}
+
+/// Website generation report
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct WebsiteReport {
+    /// Whether generation was successful
+    pub success: bool,
+    /// Directory structure created
+    pub structure_created: bool,
+    /// Metadata extracted successfully
+    pub metadata_extracted: bool,
+    /// Overview page generated
+    pub overview_generated: bool,
+    /// Installation guide generated
+    pub installation_guide_generated: bool,
+    /// CLI reference generated
+    pub cli_reference_generated: bool,
+    /// Content verified
+    pub content_verified: bool,
+    /// List of generated files
+    pub generated_files: Vec<PathBuf>,
+    /// List of issues found
+    pub issues: Vec<WebsiteIssue>,
+    /// Timestamp of generation
+    pub timestamp: DateTime<Utc>,
+}
+
+impl WebsiteReport {
+    /// Create a new website report
+    pub fn new() -> Self {
+        Self {
+            success: false,
+            structure_created: false,
+            metadata_extracted: false,
+            overview_generated: false,
+            installation_guide_generated: false,
+            cli_reference_generated: false,
+            content_verified: false,
+            generated_files: Vec::new(),
+            issues: Vec::new(),
+            timestamp: Utc::now(),
+        }
+    }
+}
+
+impl Default for WebsiteReport {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+/// Website generation issue
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct WebsiteIssue {
+    /// Issue severity (ERROR, WARNING, INFO)
+    pub severity: String,
+    /// Issue category
+    pub category: String,
+    /// File path where issue occurred
+    pub file_path: Option<PathBuf>,
+    /// Issue description
+    pub description: String,
+    /// Suggested remediation
+    pub remediation: String,
 }
 
 #[cfg(test)]

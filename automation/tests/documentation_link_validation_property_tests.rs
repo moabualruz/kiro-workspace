@@ -5,10 +5,9 @@
 //!
 //! Tests that all links in generated documentation are valid and point to existing files.
 
-use automation::documentation::verifiers::LinkVerifier;
 use std::fs;
-use std::path::Path;
 use tempfile::TempDir;
+use workspace_tools::documentation::verifiers::LinkVerifier;
 
 #[test]
 fn test_property_readme_links_are_valid() {
@@ -22,9 +21,21 @@ fn test_property_readme_links_are_valid() {
     let temp_dir = TempDir::new().unwrap();
 
     // Create target documentation files
-    fs::write(temp_dir.path().join("ARCHITECTURE.md"), "# Architecture\n\nSystem design.").unwrap();
-    fs::write(temp_dir.path().join("API_REFERENCE.md"), "# API Reference\n\nPublic APIs.").unwrap();
-    fs::write(temp_dir.path().join("CLI_REFERENCE.md"), "# CLI Reference\n\nCommands.").unwrap();
+    fs::write(
+        temp_dir.path().join("ARCHITECTURE.md"),
+        "# Architecture\n\nSystem design.",
+    )
+    .unwrap();
+    fs::write(
+        temp_dir.path().join("API_REFERENCE.md"),
+        "# API Reference\n\nPublic APIs.",
+    )
+    .unwrap();
+    fs::write(
+        temp_dir.path().join("CLI_REFERENCE.md"),
+        "# CLI Reference\n\nCommands.",
+    )
+    .unwrap();
 
     // Create README with links to other documentation
     let readme_content = r#"# My Project
@@ -70,8 +81,7 @@ fn demo() {}
         assert!(
             result.valid,
             "Link '{}' should be valid, but got error: {:?}",
-            result.link_target,
-            result.error
+            result.link_target, result.error
         );
     }
 
@@ -241,16 +251,8 @@ fn test_property_relative_paths_are_resolved_correctly() {
 
     // Create subdirectory structure
     fs::create_dir(temp_dir.path().join("docs")).unwrap();
-    fs::write(
-        temp_dir.path().join("docs").join("guide.md"),
-        "# Guide",
-    )
-    .unwrap();
-    fs::write(
-        temp_dir.path().join("ARCHITECTURE.md"),
-        "# Architecture",
-    )
-    .unwrap();
+    fs::write(temp_dir.path().join("docs").join("guide.md"), "# Guide").unwrap();
+    fs::write(temp_dir.path().join("ARCHITECTURE.md"), "# Architecture").unwrap();
 
     // Create README in subdirectory with relative links
     let readme_content = r#"# My Project
@@ -258,7 +260,11 @@ fn test_property_relative_paths_are_resolved_correctly() {
 - [Architecture](../ARCHITECTURE.md)
 - [Guide](guide.md)
 "#;
-    fs::write(temp_dir.path().join("docs").join("README.md"), readme_content).unwrap();
+    fs::write(
+        temp_dir.path().join("docs").join("README.md"),
+        readme_content,
+    )
+    .unwrap();
 
     // Verify links
     let results = verifier
@@ -273,8 +279,7 @@ fn test_property_relative_paths_are_resolved_correctly() {
         assert!(
             result.valid,
             "Relative link '{}' should be valid, error: {:?}",
-            result.link_target,
-            result.error
+            result.link_target, result.error
         );
     }
 }

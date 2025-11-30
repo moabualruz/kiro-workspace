@@ -19,7 +19,7 @@ use proptest::prelude::*;
 #[test]
 fn prop_debug_features_isolated() {
     // This property verifies that debug features are properly isolated
-    
+
     // In debug builds, debug features should be available
     #[cfg(debug_assertions)]
     {
@@ -28,7 +28,7 @@ fn prop_debug_features_isolated() {
         workspace_tools::debug_assert!(true);
         workspace_tools::debug_print!("Debug feature is active");
     }
-    
+
     // In release builds, debug features should be completely absent
     #[cfg(not(debug_assertions))]
     {
@@ -38,7 +38,7 @@ fn prop_debug_features_isolated() {
         workspace_tools::debug_assert!(true);
         workspace_tools::debug_print!("This should not appear");
     }
-    
+
     // Verify we reached this point (test passed)
     assert!(true);
 }
@@ -53,20 +53,23 @@ fn prop_debug_features_isolated() {
 #[test]
 fn prop_debug_code_guarded() {
     // This property verifies that debug-only code is properly guarded
-    
+
     // Verify that debug mode detection works correctly
     let _is_debug = cfg!(debug_assertions);
-    
+
     // In debug builds, debug mode should be true
     #[cfg(debug_assertions)]
     {
         assert!(_is_debug, "Debug mode should be enabled in debug builds");
     }
-    
+
     // In release builds, debug mode should be false
     #[cfg(not(debug_assertions))]
     {
-        assert!(!_is_debug, "Debug mode should be disabled in release builds");
+        assert!(
+            !_is_debug,
+            "Debug mode should be disabled in release builds"
+        );
     }
 }
 
@@ -80,7 +83,7 @@ fn prop_debug_code_guarded() {
 #[test]
 fn prop_development_features_isolated() {
     // This property verifies that development features are isolated
-    
+
     // In release builds, development features should be completely absent
     #[cfg(not(debug_assertions))]
     {
@@ -89,7 +92,7 @@ fn prop_development_features_isolated() {
             !cfg!(debug_assertions),
             "Debug assertions should be disabled in release builds"
         );
-        
+
         // Verify that is_debug_mode() returns false
         assert!(
             !workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),
@@ -98,13 +101,6 @@ fn prop_development_features_isolated() {
     }
 }
 
-/// Property: Debug features are active only in debug mode
-///
-/// For any debug feature, it must be active in debug builds and completely
-/// inactive in release builds, with no debug output present in release binaries.
-///
-/// **Feature: f19-logging-security, Property 9: Debug Feature Isolation**
-/// **Validates: Requirements F19-4.2**
 proptest! {
     #[test]
     fn prop_debug_features_mode_specific(_dummy in any::<u32>()) {
@@ -113,25 +109,25 @@ proptest! {
         // inactive in release mode, with consistent behavior across all checks.
         // **Feature: f19-logging-security, Property 9: Debug Feature Isolation**
         // **Validates: Requirements F19-4.2**
-        
+
         // This property verifies that debug features are mode-specific
-        
+
         // Debug mode should be consistent
         let debug_mode = cfg!(debug_assertions);
-        
+
         // is_debug_mode() should match cfg!(debug_assertions)
         assert_eq!(
             workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),
             debug_mode,
             "Debug mode should be consistent"
         );
-        
+
         // In debug mode, debug features should be available
         #[cfg(debug_assertions)]
         {
             assert!(debug_mode, "Debug mode should be true in debug builds");
         }
-        
+
         // In release mode, debug features should be absent
         #[cfg(not(debug_assertions))]
         {
@@ -150,7 +146,7 @@ proptest! {
 #[test]
 fn prop_debug_macros_no_side_effects_in_release() {
     // This property verifies that debug macros have no side effects in release mode
-    
+
     // In release builds, debug macros should have no side effects
     #[cfg(not(debug_assertions))]
     {
@@ -159,7 +155,7 @@ fn prop_debug_macros_no_side_effects_in_release() {
         workspace_tools::debug_assert!(true);
         workspace_tools::debug_assert_eq!(1, 1);
         workspace_tools::debug_print!("No side effects");
-        
+
         // If we reach here, no side effects occurred
         assert!(true);
     }
@@ -175,10 +171,10 @@ fn prop_debug_macros_no_side_effects_in_release() {
 #[test]
 fn prop_debug_features_isolated_from_production() {
     // This property verifies that debug features are isolated from production
-    
+
     // Verify that debug mode is correctly detected
     let _is_debug = cfg!(debug_assertions);
-    
+
     // In production (release builds), debug features should be absent
     #[cfg(not(debug_assertions))]
     {
@@ -187,7 +183,7 @@ fn prop_debug_features_isolated_from_production() {
             !_is_debug,
             "Should be in release mode for production isolation test"
         );
-        
+
         // Verify that debug mode detection returns false
         assert!(
             !workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),

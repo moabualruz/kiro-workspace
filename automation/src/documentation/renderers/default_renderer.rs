@@ -4,10 +4,11 @@
 //! Implements Requirements F27-1, F27-2, F27-3, F27-4
 
 use crate::documentation::{
-    DocumentationRenderer, ReadmeInfo, CliCommand, ArchitectureInfo, ApiItem, DocumentationConfig, Result,
+    ApiItem, ArchitectureInfo, CliCommand, DocumentationConfig, DocumentationRenderer, ReadmeInfo,
+    Result,
 };
 
-use super::{ReadmeRenderer, CliReferenceRenderer, ArchitectureRenderer, ApiRenderer};
+use super::{ApiRenderer, ArchitectureRenderer, CliReferenceRenderer, ReadmeRenderer};
 
 /// Default implementation of DocumentationRenderer
 ///

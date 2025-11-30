@@ -53,7 +53,7 @@ fn prop_build_failure_halting_prevents_further_builds() {
     match result {
         Err(BuildError::InvalidConfiguration(msg)) => {
             assert!(msg.contains("No build targets"));
-        }
+        },
         _ => panic!("Expected InvalidConfiguration error"),
     }
 }
@@ -214,7 +214,7 @@ fn test_coordinator_build_all_empty_targets_fails() {
     match result {
         Err(BuildError::InvalidConfiguration(msg)) => {
             assert!(msg.contains("No build targets"));
-        }
+        },
         _ => panic!("Expected InvalidConfiguration error"),
     }
 }
@@ -231,7 +231,10 @@ fn test_build_failure_serialization() {
         serde_json::from_str(&json).expect("deserialization should succeed");
 
     assert_eq!(deserialized.status, BuildStatus::CompilationFailed);
-    assert_eq!(deserialized.error_message, Some("compilation failed".to_string()));
+    assert_eq!(
+        deserialized.error_message,
+        Some("compilation failed".to_string())
+    );
     assert_eq!(deserialized.duration_ms, 2000);
 }
 
@@ -250,11 +253,8 @@ fn test_multiple_targets_first_failure_halts() {
     assert_eq!(targets[2].name, "windows-x86_64");
 
     // If first target fails, build should halt
-    let first_result = BuildResult::failed(
-        targets[0].clone(),
-        "compilation error".to_string(),
-        1000,
-    );
+    let first_result =
+        BuildResult::failed(targets[0].clone(), "compilation error".to_string(), 1000);
 
     assert!(first_result.is_failed());
     // In a real scenario, targets[1] and targets[2] would not be built

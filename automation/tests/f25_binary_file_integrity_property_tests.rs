@@ -4,7 +4,6 @@
 //! **Validates: Requirements F25-4.1**
 
 use proptest::prelude::*;
-use std::fs::File;
 use std::io::Write;
 use tempfile::NamedTempFile;
 use workspace_tools::build::{BinaryVerifier, BuildTarget, DefaultBinaryVerifier};
@@ -25,7 +24,10 @@ fn prop_binary_file_integrity_detects_nonexistent_files() {
 
     // Test that non-existent file is detected
     let result = verifier.verify_file_integrity(std::path::Path::new("/nonexistent/binary"));
-    assert!(result.is_err(), "Non-existent file should fail integrity check");
+    assert!(
+        result.is_err(),
+        "Non-existent file should fail integrity check"
+    );
 }
 
 #[test]
@@ -47,7 +49,9 @@ fn prop_binary_file_integrity_accepts_valid_files() {
     // Create a temporary file with content
     let mut temp_file = NamedTempFile::new().expect("Failed to create temp file");
     let content = b"test binary content";
-    temp_file.write_all(content).expect("Failed to write to temp file");
+    temp_file
+        .write_all(content)
+        .expect("Failed to write to temp file");
     temp_file.flush().expect("Failed to flush temp file");
 
     // Test that valid file passes integrity check
@@ -56,7 +60,11 @@ fn prop_binary_file_integrity_accepts_valid_files() {
 
     // Verify file size is correct
     let size = result.unwrap();
-    assert_eq!(size, content.len() as u64, "File size should match content length");
+    assert_eq!(
+        size,
+        content.len() as u64,
+        "File size should match content length"
+    );
 }
 
 proptest! {
@@ -105,8 +113,12 @@ proptest! {
         assert!(result2.is_ok(), "Second integrity check should succeed");
         assert!(result3.is_ok(), "Third integrity check should succeed");
 
-        assert_eq!(result1.unwrap(), result2.unwrap(), "Size should be consistent");
-        assert_eq!(result2.unwrap(), result3.unwrap(), "Size should be consistent");
+        let val1 = result1.unwrap();
+        let val2 = result2.unwrap();
+        let val3 = result3.unwrap();
+
+        assert_eq!(val1, val2, "Size should be consistent");
+        assert_eq!(val2, val3, "Size should be consistent");
     }
 }
 
@@ -132,6 +144,10 @@ fn prop_binary_file_integrity_with_all_targets() {
         );
 
         let size = result.unwrap();
-        assert!(size > 0, "File size should be > 0 for target {}", target.name);
+        assert!(
+            size > 0,
+            "File size should be > 0 for target {}",
+            target.name
+        );
     }
 }

@@ -506,7 +506,7 @@ impl NamingConventionValidator {
                     }
                 }
                 result
-            }
+            },
             NamingPattern::Pascal => {
                 let mut result = String::new();
                 let mut capitalize_next = true;
@@ -523,7 +523,7 @@ impl NamingConventionValidator {
                     }
                 }
                 result
-            }
+            },
             NamingPattern::Snake => {
                 let mut result = String::new();
                 for (i, ch) in name.chars().enumerate() {
@@ -539,7 +539,7 @@ impl NamingConventionValidator {
                     }
                 }
                 result
-            }
+            },
             NamingPattern::ScreamingSnake => {
                 let mut result = String::new();
                 let mut prev_was_upper = false;
@@ -565,7 +565,7 @@ impl NamingConventionValidator {
                     }
                 }
                 result
-            }
+            },
             NamingPattern::Kebab => {
                 let mut result = String::new();
                 for (i, ch) in name.chars().enumerate() {
@@ -581,7 +581,7 @@ impl NamingConventionValidator {
                     }
                 }
                 result
-            }
+            },
         }
     }
 }

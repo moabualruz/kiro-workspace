@@ -6,9 +6,9 @@
 
 #[cfg(test)]
 mod tests {
-    use proptest::prelude::*;
-    use crate::infrastructure::testing::prelude::*;
     use crate::infrastructure::dependency_updates::test_executor::TestResult;
+    use crate::infrastructure::testing::prelude::*;
+    use proptest::prelude::*;
 
     // ============================================================================
     // Property 1: Exit Code Consistency
@@ -24,7 +24,7 @@ mod tests {
         ) {
             let result = TestResult::success(passed, 0, duration, "all tests passed".to_string());
             let mut aggregated = AggregatedTestResult::new().with_unit_tests(result);
-            
+
             let exit_code = aggregated.calculate_exit_code();
             prop_assert_eq!(exit_code, 0);
         }
@@ -37,7 +37,7 @@ mod tests {
         ) {
             let result = TestResult::failure(passed, failed, 0, vec![], duration, "some tests failed".to_string());
             let mut aggregated = AggregatedTestResult::new().with_unit_tests(result);
-            
+
             let exit_code = aggregated.calculate_exit_code();
             prop_assert_ne!(exit_code, 0);
         }
@@ -68,7 +68,7 @@ mod tests {
                 total_functions: 20,
                 covered_functions: 18,
             };
-            
+
             prop_assert!(report.line_coverage >= 0.0 && report.line_coverage <= 100.0);
             prop_assert!(report.branch_coverage >= 0.0 && report.branch_coverage <= 100.0);
             prop_assert!(report.function_coverage >= 0.0 && report.function_coverage <= 100.0);
@@ -81,7 +81,7 @@ mod tests {
         ) {
             let covered = covered_lines.min(total_lines);
             let percentage = (covered as f64 / total_lines as f64) * 100.0;
-            
+
             prop_assert!(percentage >= 0.0 && percentage <= 100.0);
         }
     }
@@ -117,7 +117,7 @@ mod tests {
         ) {
             let actual_min = min.min(mean).min(max);
             let actual_max = min.max(mean).max(max);
-            
+
             prop_assert!(actual_min > 0.0);
             prop_assert!(actual_max > 0.0);
             prop_assert!(mean > 0.0);
@@ -138,7 +138,7 @@ mod tests {
         ) {
             let config = PropertyTestConfig::new(configured_iterations, 10000, 60000)
                 .expect("Valid config");
-            
+
             prop_assert_eq!(config.min_iterations, configured_iterations);
         }
 
@@ -147,7 +147,7 @@ mod tests {
             iterations in 1..100usize,
         ) {
             let config_result = PropertyTestConfig::new(iterations, 10000, 60000);
-            
+
             if iterations < 100 {
                 prop_assert!(config_result.is_err());
             }
@@ -174,7 +174,7 @@ mod tests {
                 1,
                 "output".to_string(),
             );
-            
+
             prop_assert_eq!(result.counterexample, Some(counterexample));
         }
     }
@@ -193,9 +193,9 @@ mod tests {
         ) {
             let degradation_factor = 1.0 + (threshold_percent / 100.0) + 0.01;
             let current_mean = baseline_mean * degradation_factor;
-            
+
             let change_percent = ((current_mean - baseline_mean) / baseline_mean) * 100.0;
-            
+
             prop_assert!(change_percent > threshold_percent);
         }
 
@@ -206,9 +206,9 @@ mod tests {
         ) {
             let degradation_factor = 1.0 + (threshold_percent / 100.0) * 0.5;
             let current_mean = baseline_mean * degradation_factor;
-            
+
             let change_percent = ((current_mean - baseline_mean) / baseline_mean) * 100.0;
-            
+
             prop_assert!(change_percent < threshold_percent);
         }
 
@@ -217,9 +217,9 @@ mod tests {
             baseline_mean in 1.0f64..1000.0,
         ) {
             let current_mean = baseline_mean * 0.9;
-            
+
             let change_percent = ((current_mean - baseline_mean) / baseline_mean) * 100.0;
-            
+
             prop_assert!(change_percent < 0.0);
         }
     }

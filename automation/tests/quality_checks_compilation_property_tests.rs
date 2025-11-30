@@ -35,7 +35,7 @@ async fn test_compilation_check_execution_time_recorded() {
     let check_result = result.unwrap();
 
     assert!(
-        check_result.execution_time.as_nanos() >= 0,
+        check_result.execution_time.as_nanos() > 0,
         "Execution time should be recorded"
     );
 }

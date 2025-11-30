@@ -8,10 +8,7 @@
 //! and remediation steps for each violation.
 
 use proptest::prelude::*;
-use workspace_tools::infrastructure::dependency_updates::{
-    prelude::*,
-    types::Dependency,
-};
+use workspace_tools::infrastructure::dependency_updates::{prelude::*, types::Dependency};
 
 /// Strategy for generating valid dependency names
 fn dependency_name_strategy() -> impl Strategy<Value = String> {

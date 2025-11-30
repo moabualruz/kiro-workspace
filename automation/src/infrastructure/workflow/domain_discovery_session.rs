@@ -119,7 +119,7 @@ impl DomainDiscoverySessionHandler {
                 return Err(DomainDiscoveryError::SessionError(
                     "Session already completed".to_string(),
                 ))
-            }
+            },
         };
 
         self.current_phase = new_phase;
@@ -204,7 +204,7 @@ impl DomainDiscoverySessionHandler {
                         QuestionType::GlossaryDefinition,
                     ))
                 }
-            }
+            },
             DiscoveryPhase::EntityDiscovery => {
                 if self.session.proposed_entities.is_empty() {
                     Ok(DiscoveryQuestion::new(
@@ -217,7 +217,7 @@ impl DomainDiscoverySessionHandler {
                         QuestionType::EntityAttribute,
                     ))
                 }
-            }
+            },
             DiscoveryPhase::EventDiscovery => {
                 if self.session.proposed_events.is_empty() {
                     Ok(DiscoveryQuestion::new(
@@ -230,7 +230,7 @@ impl DomainDiscoverySessionHandler {
                         QuestionType::EventTrigger,
                     ))
                 }
-            }
+            },
             DiscoveryPhase::Finalization => Ok(DiscoveryQuestion::new(
                 "Does the discovered domain model look complete and accurate?".to_string(),
                 QuestionType::Validation,

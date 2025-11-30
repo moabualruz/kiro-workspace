@@ -1,3 +1,11 @@
+// Copyright (c) 2025 Workspace Tools Contributors
+// SPDX-License-Identifier: MIT
+//
+// This file is part of Workspace Tools, a comprehensive automation and code generation
+// framework for managing enterprise workspaces, boilerplates, and development workflows.
+//
+// Licensed under the MIT License. See LICENSE file in the project root for full license text.
+
 #![allow(
     clippy::should_implement_trait,
     clippy::wrong_self_convention,

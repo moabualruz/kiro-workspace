@@ -35,16 +35,16 @@ proptest! {
     fn prop_remediation_actionable(pattern in sensitive_pattern_strategy()) {
         let remediation = LoggingReview::get_remediation(&pattern);
         let lower = remediation.to_lowercase();
-        
+
         // Should contain action words
-        let has_action = lower.contains("log") || 
+        let has_action = lower.contains("log") ||
                         lower.contains("use") ||
                         lower.contains("implement") ||
                         lower.contains("store") ||
                         lower.contains("never") ||
                         lower.contains("avoid") ||
                         lower.contains("instead");
-        
+
         prop_assert!(has_action, "Remediation should contain actionable guidance");
     }
 
@@ -52,14 +52,14 @@ proptest! {
     #[test]
     fn prop_remediation_has_steps(pattern in sensitive_pattern_strategy()) {
         let remediation = LoggingReview::get_remediation(&pattern);
-        
+
         // Should contain numbered steps or bullet points
-        let has_structure = remediation.contains("1.") || 
+        let has_structure = remediation.contains("1.") ||
                            remediation.contains("2.") ||
                            remediation.contains("3.") ||
                            remediation.contains("-") ||
                            remediation.contains("•");
-        
+
         prop_assert!(has_structure, "Remediation should have structured steps");
     }
 
@@ -76,11 +76,11 @@ proptest! {
     fn prop_code_example_shows_both(pattern in sensitive_pattern_strategy()) {
         let example = LoggingReview::get_code_example(&pattern);
         let lower = example.to_lowercase();
-        
+
         // Should show both insecure and secure patterns
         let has_insecure = lower.contains("insecure") || lower.contains("bad") || lower.contains("wrong");
         let has_secure = lower.contains("secure") || lower.contains("good") || lower.contains("correct");
-        
+
         prop_assert!(has_insecure && has_secure, "Code example should show both insecure and secure patterns");
     }
 
@@ -88,16 +88,16 @@ proptest! {
     #[test]
     fn prop_code_example_contains_code(pattern in sensitive_pattern_strategy()) {
         let example = LoggingReview::get_code_example(&pattern);
-        
+
         // Should contain code-like content
-        let has_code = example.contains("log::") || 
+        let has_code = example.contains("log::") ||
                       example.contains("println!") ||
                       example.contains("eprintln!") ||
                       example.contains("tracing::") ||
                       example.contains("format!") ||
                       example.contains("\"") ||
                       example.contains("{}");
-        
+
         prop_assert!(has_code, "Code example should contain actual code");
     }
 
@@ -106,11 +106,11 @@ proptest! {
     fn prop_remediation_pattern_specific(pattern in sensitive_pattern_strategy()) {
         let remediation = LoggingReview::get_remediation(&pattern);
         let lower = remediation.to_lowercase();
-        
+
         // Check pattern-specific content
         match pattern {
             SensitivePattern::Password => {
-                prop_assert!(lower.contains("password") || lower.contains("credential"), 
+                prop_assert!(lower.contains("password") || lower.contains("credential"),
                            "Password remediation should mention passwords");
             }
             SensitivePattern::ApiKey => {
@@ -144,7 +144,7 @@ proptest! {
     fn prop_code_example_pattern_specific(pattern in sensitive_pattern_strategy()) {
         let example = LoggingReview::get_code_example(&pattern);
         let lower = example.to_lowercase();
-        
+
         // Check pattern-specific content
         match pattern {
             SensitivePattern::Password => {
@@ -182,11 +182,11 @@ proptest! {
     fn prop_remediation_and_example_complementary(pattern in sensitive_pattern_strategy()) {
         let remediation = LoggingReview::get_remediation(&pattern);
         let example = LoggingReview::get_code_example(&pattern);
-        
+
         // Both should be present and substantial
         prop_assert!(!remediation.is_empty() && !example.is_empty(),
                    "Both remediation and example should be present");
-        
+
         // Example should be shorter than remediation (example is code, remediation is guidance)
         prop_assert!(example.len() > 0 && remediation.len() > 0,
                    "Both should have content");
@@ -196,13 +196,13 @@ proptest! {
     #[test]
     fn prop_remediation_multiple_approaches(pattern in sensitive_pattern_strategy()) {
         let remediation = LoggingReview::get_remediation(&pattern);
-        
+
         // Should suggest multiple approaches or steps
-        let approach_count = remediation.matches("1.").count() + 
+        let approach_count = remediation.matches("1.").count() +
                             remediation.matches("2.").count() +
                             remediation.matches("3.").count() +
                             remediation.matches("4.").count();
-        
+
         prop_assert!(approach_count >= 2, "Remediation should suggest multiple approaches");
     }
 }

@@ -210,25 +210,25 @@ impl DesignGenerator {
                 design.push_str("- Services communicate via APIs\n");
                 design.push_str("- Each service has its own database\n");
                 design.push_str("- Services are organized by domain\n\n");
-            }
+            },
             "monolith" => {
                 design.push_str("### Monolithic Architecture\n\n");
                 design.push_str("- Single deployable unit\n");
                 design.push_str("- Shared database\n");
                 design.push_str("- Organized by layers (presentation, business, data)\n");
                 design.push_str("- Easier to develop initially, harder to scale\n\n");
-            }
+            },
             "serverless" => {
                 design.push_str("### Serverless Architecture\n\n");
                 design.push_str("- Functions as the primary unit of deployment\n");
                 design.push_str("- Event-driven execution\n");
                 design.push_str("- Managed infrastructure\n");
                 design.push_str("- Pay-per-execution pricing\n\n");
-            }
+            },
             _ => {
                 design.push_str("### Custom Architecture\n\n");
                 design.push_str("- Custom architecture pattern\n\n");
-            }
+            },
         }
 
         // Add technology stack section

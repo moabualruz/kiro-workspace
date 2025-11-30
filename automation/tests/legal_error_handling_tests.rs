@@ -1,5 +1,5 @@
-use automation::infrastructure::legal::*;
 use std::path::{Path, PathBuf};
+use workspace_tools::infrastructure::legal::*;
 
 #[test]
 fn test_license_error_file_not_found() {
@@ -130,10 +130,7 @@ fn test_timeout_error() {
 
 #[test]
 fn test_file_read_error() {
-    let error = LegalError::FileReadError(
-        PathBuf::from("LICENSE"),
-        "File not found".to_string(),
-    );
+    let error = LegalError::FileReadError(PathBuf::from("LICENSE"), "File not found".to_string());
 
     let message = error.to_string();
     assert!(message.contains("File read error"));
@@ -143,10 +140,7 @@ fn test_file_read_error() {
 
 #[test]
 fn test_file_write_error() {
-    let error = LegalError::FileWriteError(
-        PathBuf::from("src/main.rs"),
-        "Disk full".to_string(),
-    );
+    let error = LegalError::FileWriteError(PathBuf::from("src/main.rs"), "Disk full".to_string());
 
     let message = error.to_string();
     assert!(message.contains("File write error"));
@@ -268,10 +262,7 @@ fn test_legal_result_error_propagation() {
 #[test]
 fn test_error_context_preservation() {
     let original_path = PathBuf::from("src/main.rs");
-    let error = LegalError::FileReadError(
-        original_path.clone(),
-        "Permission denied".to_string(),
-    );
+    let error = LegalError::FileReadError(original_path.clone(), "Permission denied".to_string());
 
     let message = error.to_string();
     assert!(message.contains(&original_path.to_string_lossy().to_string()));

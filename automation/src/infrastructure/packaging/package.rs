@@ -26,12 +26,7 @@ pub struct Package {
 
 impl Package {
     /// Create a new package
-    pub fn new(
-        platform: Platform,
-        filename: String,
-        path: PathBuf,
-        size: u64,
-    ) -> Self {
+    pub fn new(platform: Platform, filename: String, path: PathBuf, size: u64) -> Self {
         Package {
             platform,
             filename,
@@ -65,8 +60,6 @@ impl Package {
         Ok(())
     }
 }
-
-
 
 #[cfg(test)]
 mod tests {

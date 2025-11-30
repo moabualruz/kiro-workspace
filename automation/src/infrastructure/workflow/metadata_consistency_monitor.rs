@@ -59,7 +59,7 @@ impl std::fmt::Display for ConsistencyIssueType {
             ConsistencyIssueType::MissingRequiredField => write!(f, "Missing Required Field"),
             ConsistencyIssueType::ReferenceIntegrityViolation => {
                 write!(f, "Reference Integrity Violation")
-            }
+            },
             ConsistencyIssueType::DuplicateResource => write!(f, "Duplicate Resource"),
             ConsistencyIssueType::NamingInconsistency => write!(f, "Naming Inconsistency"),
             ConsistencyIssueType::VersionMismatch => write!(f, "Version Mismatch"),
@@ -130,12 +130,12 @@ impl ConsistencyCheckResult {
             IssueSeverity::Critical => {
                 self.critical_count += 1;
                 self.passed = false;
-            }
+            },
             IssueSeverity::High => {
                 self.high_count += 1;
                 self.passed = false;
-            }
-            _ => {}
+            },
+            _ => {},
         }
         self.total_issues += 1;
         self.issues.push(issue);
@@ -501,27 +501,27 @@ impl MetadataConsistencyMonitor {
                     for issue in issues {
                         result.add_issue(issue);
                     }
-                }
+                },
                 "circular" => {
                     let issues = CircularDependencyDetector::detect_circular_dependencies(metadata);
                     for issue in issues {
                         result.add_issue(issue);
                     }
-                }
+                },
                 "schema" => {
                     let issues = SchemaViolationDetector::detect_schema_violations(metadata);
                     for issue in issues {
                         result.add_issue(issue);
                     }
-                }
+                },
                 "integrity" => {
                     let issues =
                         ReferenceIntegrityValidator::validate_reference_integrity(metadata);
                     for issue in issues {
                         result.add_issue(issue);
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

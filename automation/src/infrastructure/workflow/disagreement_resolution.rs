@@ -306,18 +306,18 @@ impl DisagreementResolver {
         let resolution = match authority {
             Authority::Automation => {
                 format!("Automation wins: {}", disagreement.automation_position)
-            }
+            },
             Authority::AI => {
                 format!("AI wins: {}", disagreement.ai_position)
-            }
+            },
             Authority::Human => {
                 // Should not reach here
                 "Requires human approval".to_string()
-            }
+            },
             Authority::Unresolvable => {
                 // Should not reach here
                 "Unresolvable".to_string()
-            }
+            },
         };
 
         disagreement.resolve(resolution);

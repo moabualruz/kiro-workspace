@@ -6,9 +6,9 @@
 //! **Feature: M4.F16, Property 4: CLI Phase Timing Breakdown**
 //! **Validates: Requirements F16-3.3**
 
+use clap::Parser;
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
 use workspace_tools::cli::parser::CliParser;
-use clap::Parser;
 
 /// Benchmark CLI startup time
 ///
@@ -164,14 +164,7 @@ fn cli_dispatch_benchmark(c: &mut Criterion) {
 
     c.bench_function("dispatch_with_global_flags", |b| {
         b.iter(|| {
-            let args = vec![
-                "wst",
-                "--verbose",
-                "--format",
-                "json",
-                "project",
-                "list",
-            ];
+            let args = vec!["wst", "--verbose", "--format", "json", "project", "list"];
             let result = CliParser::parse_from(black_box(args));
             black_box(result)
         });

@@ -120,7 +120,10 @@ pub trait BuildEnvironmentConfigurator {
     /// # Returns
     ///
     /// A vector of configured environments or an error if any configuration fails.
-    fn configure_all(&self, targets: &[BuildTarget]) -> Result<Vec<BuildEnvironment>, EnvironmentConfigError> {
+    fn configure_all(
+        &self,
+        targets: &[BuildTarget],
+    ) -> Result<Vec<BuildEnvironment>, EnvironmentConfigError> {
         targets.iter().map(|t| self.configure(t)).collect()
     }
 }
@@ -135,7 +138,10 @@ impl DefaultBuildEnvironmentConfigurator {
     }
 
     /// Configures environment for Linux targets.
-    fn configure_linux(&self, target: &BuildTarget) -> Result<BuildEnvironment, EnvironmentConfigError> {
+    fn configure_linux(
+        &self,
+        target: &BuildTarget,
+    ) -> Result<BuildEnvironment, EnvironmentConfigError> {
         let mut env_vars = HashMap::new();
         let mut compiler_flags = vec![];
 
@@ -144,13 +150,13 @@ impl DefaultBuildEnvironmentConfigurator {
                 // x86_64 Linux typically doesn't need special flags
                 env_vars.insert("CARGO_CFG_TARGET_ARCH".to_string(), "x86_64".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_OS".to_string(), "linux".to_string());
-            }
+            },
             Architecture::ARM64 => {
                 compiler_flags.push("-C".to_string());
                 compiler_flags.push("target-feature=+crt-static".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_ARCH".to_string(), "aarch64".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_OS".to_string(), "linux".to_string());
-            }
+            },
         }
 
         let linker_settings = LinkerSettings::new();
@@ -164,7 +170,10 @@ impl DefaultBuildEnvironmentConfigurator {
     }
 
     /// Configures environment for macOS targets.
-    fn configure_macos(&self, target: &BuildTarget) -> Result<BuildEnvironment, EnvironmentConfigError> {
+    fn configure_macos(
+        &self,
+        target: &BuildTarget,
+    ) -> Result<BuildEnvironment, EnvironmentConfigError> {
         let mut env_vars = HashMap::new();
         let mut compiler_flags = vec![];
 
@@ -174,13 +183,13 @@ impl DefaultBuildEnvironmentConfigurator {
                 compiler_flags.push("link-arg=-mmacosx-version-min=10.13".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_ARCH".to_string(), "x86_64".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_OS".to_string(), "macos".to_string());
-            }
+            },
             Architecture::ARM64 => {
                 compiler_flags.push("-C".to_string());
                 compiler_flags.push("link-arg=-mmacosx-version-min=11.0".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_ARCH".to_string(), "aarch64".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_OS".to_string(), "macos".to_string());
-            }
+            },
         }
 
         let linker_settings = LinkerSettings::new();
@@ -194,7 +203,10 @@ impl DefaultBuildEnvironmentConfigurator {
     }
 
     /// Configures environment for Windows targets.
-    fn configure_windows(&self, target: &BuildTarget) -> Result<BuildEnvironment, EnvironmentConfigError> {
+    fn configure_windows(
+        &self,
+        target: &BuildTarget,
+    ) -> Result<BuildEnvironment, EnvironmentConfigError> {
         let mut env_vars = HashMap::new();
         let compiler_flags = vec![];
 
@@ -203,12 +215,12 @@ impl DefaultBuildEnvironmentConfigurator {
                 env_vars.insert("CARGO_CFG_TARGET_ARCH".to_string(), "x86_64".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_OS".to_string(), "windows".to_string());
                 env_vars.insert("CARGO_CFG_TARGET_ENV".to_string(), "msvc".to_string());
-            }
+            },
             Architecture::ARM64 => {
                 return Err(EnvironmentConfigError::UnsupportedPlatform(
                     "Windows ARM64 is not currently supported".to_string(),
                 ));
-            }
+            },
         }
 
         let linker_settings = LinkerSettings::new();
@@ -233,7 +245,7 @@ impl BuildEnvironmentConfigurator for DefaultBuildEnvironmentConfigurator {
         // Validate target first
         target
             .validate()
-            .map_err(|e| EnvironmentConfigError::InvalidConfiguration(e))?;
+            .map_err(EnvironmentConfigError::InvalidConfiguration)?;
 
         let env = match target.os {
             OperatingSystem::Linux => self.configure_linux(target)?,
@@ -284,13 +296,21 @@ mod tests {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::linux_x86_64();
 
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         assert_eq!(env.target.name, "linux-x86_64");
         assert!(env.env_vars.contains_key("CARGO_CFG_TARGET_OS"));
         assert!(env.env_vars.contains_key("CARGO_CFG_TARGET_ARCH"));
-        assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"linux".to_string()));
-        assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ARCH"), Some(&"x86_64".to_string()));
+        assert_eq!(
+            env.env_vars.get("CARGO_CFG_TARGET_OS"),
+            Some(&"linux".to_string())
+        );
+        assert_eq!(
+            env.env_vars.get("CARGO_CFG_TARGET_ARCH"),
+            Some(&"x86_64".to_string())
+        );
     }
 
     #[test]
@@ -298,11 +318,16 @@ mod tests {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::macos_x86_64();
 
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         assert_eq!(env.target.name, "macos-x86_64");
         assert!(env.env_vars.contains_key("CARGO_CFG_TARGET_OS"));
-        assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"macos".to_string()));
+        assert_eq!(
+            env.env_vars.get("CARGO_CFG_TARGET_OS"),
+            Some(&"macos".to_string())
+        );
         assert!(!env.compiler_flags.is_empty());
     }
 
@@ -311,10 +336,15 @@ mod tests {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::macos_arm64();
 
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         assert_eq!(env.target.name, "macos-arm64");
-        assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ARCH"), Some(&"aarch64".to_string()));
+        assert_eq!(
+            env.env_vars.get("CARGO_CFG_TARGET_ARCH"),
+            Some(&"aarch64".to_string())
+        );
     }
 
     #[test]
@@ -322,18 +352,28 @@ mod tests {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::windows_x86_64();
 
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         assert_eq!(env.target.name, "windows-x86_64");
-        assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_OS"), Some(&"windows".to_string()));
-        assert_eq!(env.env_vars.get("CARGO_CFG_TARGET_ENV"), Some(&"msvc".to_string()));
+        assert_eq!(
+            env.env_vars.get("CARGO_CFG_TARGET_OS"),
+            Some(&"windows".to_string())
+        );
+        assert_eq!(
+            env.env_vars.get("CARGO_CFG_TARGET_ENV"),
+            Some(&"msvc".to_string())
+        );
     }
 
     #[test]
     fn test_validate_valid_environment() {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::linux_x86_64();
-        let env = configurator.configure(&target).expect("Configuration failed");
+        let env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         assert!(configurator.validate(&env).is_ok());
     }
@@ -342,7 +382,9 @@ mod tests {
     fn test_validate_missing_os_variable() {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let target = BuildTarget::linux_x86_64();
-        let mut env = configurator.configure(&target).expect("Configuration failed");
+        let mut env = configurator
+            .configure(&target)
+            .expect("Configuration failed");
 
         env.env_vars.remove("CARGO_CFG_TARGET_OS");
 
@@ -354,7 +396,9 @@ mod tests {
         let configurator = DefaultBuildEnvironmentConfigurator::new();
         let targets = vec![BuildTarget::linux_x86_64(), BuildTarget::macos_x86_64()];
 
-        let envs = configurator.configure_all(&targets).expect("Configuration failed");
+        let envs = configurator
+            .configure_all(&targets)
+            .expect("Configuration failed");
 
         assert_eq!(envs.len(), 2);
         assert_eq!(envs[0].target.name, "linux-x86_64");

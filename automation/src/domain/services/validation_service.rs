@@ -32,7 +32,13 @@ impl ValidationService {
         project: &Project,
         workspace_id: &str,
     ) -> Result<(), String> {
-        Self::validate_relationship(project.workspace_id(), workspace_id, "Project", project.id(), "workspace")
+        Self::validate_relationship(
+            project.workspace_id(),
+            workspace_id,
+            "Project",
+            project.id(),
+            "workspace",
+        )
     }
 
     /// Validate that a template belongs to a project using borrowed references
@@ -40,7 +46,13 @@ impl ValidationService {
         template: &Template,
         project_id: &str,
     ) -> Result<(), String> {
-        Self::validate_relationship(template.project_id(), project_id, "Template", template.id(), "project")
+        Self::validate_relationship(
+            template.project_id(),
+            project_id,
+            "Template",
+            template.id(),
+            "project",
+        )
     }
 
     /// Helper method to validate relationships using borrowed references

@@ -17,7 +17,10 @@ async fn test_orchestrator_runs_all_checks() {
     // Verify all checks were executed
     assert_eq!(quality_result.formatting.check_type, CheckType::Formatting);
     assert_eq!(quality_result.linting.check_type, CheckType::Linting);
-    assert_eq!(quality_result.compilation.check_type, CheckType::Compilation);
+    assert_eq!(
+        quality_result.compilation.check_type,
+        CheckType::Compilation
+    );
     assert_eq!(quality_result.security.check_type, CheckType::Security);
 }
 
@@ -38,7 +41,10 @@ async fn test_orchestrator_runs_individual_checks() {
     // Test compilation check
     let compilation_result = orchestrator.run_check(CheckType::Compilation).await;
     assert!(compilation_result.is_ok());
-    assert_eq!(compilation_result.unwrap().check_type, CheckType::Compilation);
+    assert_eq!(
+        compilation_result.unwrap().check_type,
+        CheckType::Compilation
+    );
 
     // Test security audit
     let security_result = orchestrator.run_check(CheckType::Security).await;
@@ -145,7 +151,10 @@ async fn test_linting_check_execution() {
 #[tokio::test]
 async fn test_compilation_check_execution() {
     let orchestrator = DefaultQualityCheckOrchestrator::new();
-    let result = orchestrator.run_check(CheckType::Compilation).await.unwrap();
+    let result = orchestrator
+        .run_check(CheckType::Compilation)
+        .await
+        .unwrap();
 
     // Verify compilation check executed
     assert_eq!(result.check_type, CheckType::Compilation);

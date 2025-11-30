@@ -5,7 +5,7 @@
 
 #[cfg(test)]
 mod normalization_examples {
-    use automation::testing::Normalizer;
+    use workspace_tools::testing::Normalizer;
 
     /// Example 1: Default normalization
     ///

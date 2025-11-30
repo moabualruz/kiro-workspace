@@ -137,7 +137,7 @@ impl ValidatorFactory {
             match validator.validate(code, rule, file_path) {
                 Ok(violations) => {
                     all_violations.extend(violations);
-                }
+                },
                 Err(e) => {
                     // Log error but continue with other validators
                     eprintln!(
@@ -146,7 +146,7 @@ impl ValidatorFactory {
                         language,
                         e
                     );
-                }
+                },
             }
         }
 
@@ -167,10 +167,10 @@ impl ValidatorFactory {
             match self.validate_rule(code, language, rule, file_path) {
                 Ok(violations) => {
                     all_violations.extend(violations);
-                }
+                },
                 Err(e) => {
                     eprintln!("Failed to validate rule {}: {}", rule.id, e);
-                }
+                },
             }
         }
 
@@ -345,7 +345,7 @@ impl SyntaxValidator {
                         violations.push(violation);
                     }
                 }
-            }
+            },
             "ts-unused-variable" => {
                 // Find declared but unused variables
                 let declare_pattern =
@@ -378,11 +378,11 @@ impl SyntaxValidator {
                         }
                     }
                 }
-            }
+            },
             _ => {
                 // Fall back to pattern matching
                 violations = self.base.validate(code, rule, file_path)?;
-            }
+            },
         }
 
         Ok(violations)
@@ -424,10 +424,10 @@ impl SyntaxValidator {
                         violations.push(violation);
                     }
                 }
-            }
+            },
             _ => {
                 violations = self.base.validate(code, rule, file_path)?;
-            }
+            },
         }
 
         Ok(violations)
@@ -439,12 +439,12 @@ impl CodeValidator for SyntaxValidator {
         match self.language().to_lowercase().as_str() {
             "typescript" | "javascript" | "ts" | "js" => {
                 self.validate_typescript_syntax(code, rule, file_path)
-            }
+            },
             "python" | "py" => self.validate_python_syntax(code, rule, file_path),
             _ => {
                 // Fall back to pattern matching for other languages
                 self.base.validate(code, rule, file_path)
-            }
+            },
         }
     }
 
@@ -574,7 +574,7 @@ impl StyleValidator {
                         violations.push(violation);
                     }
                 }
-            }
+            },
             "style-trailing-whitespace" => {
                 for (line_num, line) in code.lines().enumerate() {
                     if line.ends_with(' ') || line.ends_with('\t') {
@@ -595,7 +595,7 @@ impl StyleValidator {
                         violations.push(violation);
                     }
                 }
-            }
+            },
             "style-indentation" => {
                 let indent_size: usize = rule
                     .parameters
@@ -630,10 +630,10 @@ impl StyleValidator {
                         violations.push(violation);
                     }
                 }
-            }
+            },
             _ => {
                 violations = self.base.validate(code, rule, file_path)?;
-            }
+            },
         }
 
         Ok(violations)
@@ -1070,7 +1070,7 @@ impl CodeValidator for SecurityValidator {
             "security-xss" => self.check_xss_vulnerabilities(code, rule, file_path),
             "security-insecure-deserialization" => {
                 self.check_insecure_deserialization(code, rule, file_path)
-            }
+            },
             _ => self.base.validate(code, rule, file_path),
         }
     }

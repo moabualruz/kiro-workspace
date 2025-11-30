@@ -73,7 +73,7 @@ impl StandardsValidationPipeline {
                     "Unsupported file extension: {}",
                     extension
                 )))
-            }
+            },
         };
 
         Ok(language.to_string())
@@ -114,10 +114,10 @@ impl StandardsValidationPipeline {
                         all_violations.extend(result.violations.clone());
                     }
                     file_results.insert(file.path.clone(), result);
-                }
+                },
                 Err(e) => {
                     return Err(e);
-                }
+                },
             }
         }
 

@@ -4,6 +4,13 @@ version = "1.0.0"
 edition = "2021"
 authors = ["Workspace Tools Contributors"]
 description = "Cross-platform automation tools for multi-project workspaces"
+license = "MIT"
+repository = "https://github.com/workspace-tools/automation"
+homepage = "https://github.com/workspace-tools/automation"
+documentation = "https://docs.rs/workspace-tools"
+readme = "README.md"
+keywords = ["automation", "workspace", "build", "testing", "orchestration"]
+categories = ["development-tools", "development-tools::build-utils"]
 
 [features]
 testing = ["insta"]

@@ -152,22 +152,26 @@ impl SecureTempFile {
     /// Internal implementation of secure deletion.
     fn secure_delete_impl(path: &Path) -> Result<(), TempFileError> {
         // Get file size
-        let _metadata = std::fs::metadata(path).map_err(|e| TempFileError::SecureDeletionFailed {
-            path: path.to_path_buf(),
-            reason: format!("Failed to get file metadata: {}", e),
-        })?;
+        let _metadata =
+            std::fs::metadata(path).map_err(|e| TempFileError::SecureDeletionFailed {
+                path: path.to_path_buf(),
+                reason: format!("Failed to get file metadata: {}", e),
+            })?;
 
         let file_size = _metadata.len() as usize;
 
         // Perform 3-pass overwrite
         for pass in 0..3 {
-            let mut file = OpenOptions::new()
-                .write(true)
-                .open(path)
-                .map_err(|e| TempFileError::SecureDeletionFailed {
+            let mut file = OpenOptions::new().write(true).open(path).map_err(|e| {
+                TempFileError::SecureDeletionFailed {
                     path: path.to_path_buf(),
-                    reason: format!("Failed to open file for overwrite (pass {}): {}", pass + 1, e),
-                })?;
+                    reason: format!(
+                        "Failed to open file for overwrite (pass {}): {}",
+                        pass + 1,
+                        e
+                    ),
+                }
+            })?;
 
             // Generate random data for this pass
             let pattern = match pass {
@@ -179,13 +183,17 @@ impl SecureTempFile {
                     use rand::RngCore;
                     rand::thread_rng().fill_bytes(&mut random_data);
                     random_data
-                }
+                },
             };
 
             file.write_all(&pattern)
                 .map_err(|e| TempFileError::SecureDeletionFailed {
                     path: path.to_path_buf(),
-                    reason: format!("Failed to write overwrite pattern (pass {}): {}", pass + 1, e),
+                    reason: format!(
+                        "Failed to write overwrite pattern (pass {}): {}",
+                        pass + 1,
+                        e
+                    ),
                 })?;
 
             file.sync_all()
@@ -284,9 +292,7 @@ struct TempFileRegistry {
 impl TempFileRegistry {
     /// Create a new empty registry.
     fn new() -> Self {
-        Self {
-            files: Vec::new(),
-        }
+        Self { files: Vec::new() }
     }
 
     /// Register a temporary file.
@@ -383,8 +389,9 @@ impl TemporaryFileManager for DefaultTemporaryFileManager {
         }
 
         // Persist the temporary file so it doesn't get deleted when NamedTempFile is dropped
-        let file = temp_file.persist(&path)
-            .map_err(|e| TempFileError::CreationFailed(format!("Failed to persist temp file: {}", e)))?;
+        let file = temp_file.persist(&path).map_err(|e| {
+            TempFileError::CreationFailed(format!("Failed to persist temp file: {}", e))
+        })?;
 
         // Register in registry
         if let Ok(mut registry) = self.registry.lock() {
@@ -454,7 +461,9 @@ mod tests {
     #[test]
     fn test_create_temp_file_with_correct_permissions() {
         let manager = DefaultTemporaryFileManager::new();
-        let temp_file = manager.create_temp_file().expect("Failed to create temp file");
+        let temp_file = manager
+            .create_temp_file()
+            .expect("Failed to create temp file");
 
         let path = temp_file.path();
         assert!(path.exists(), "Temporary file should exist");
@@ -474,7 +483,9 @@ mod tests {
     #[test]
     fn test_create_temp_dir_with_correct_permissions() {
         let manager = DefaultTemporaryFileManager::new();
-        let temp_dir = manager.create_temp_dir().expect("Failed to create temp dir");
+        let temp_dir = manager
+            .create_temp_dir()
+            .expect("Failed to create temp dir");
 
         let path = temp_dir.path();
         assert!(path.exists(), "Temporary directory should exist");
@@ -488,14 +499,20 @@ mod tests {
             let permissions = metadata.permissions();
             let mode = permissions.mode();
             // Check that permissions are 0700 (user read/write/execute only)
-            assert_eq!(mode & 0o777, 0o700, "Directory should have 0700 permissions");
+            assert_eq!(
+                mode & 0o777,
+                0o700,
+                "Directory should have 0700 permissions"
+            );
         }
     }
 
     #[test]
     fn test_secure_temp_file_cleanup_on_drop() {
         let manager = DefaultTemporaryFileManager::new();
-        let temp_file = manager.create_temp_file().expect("Failed to create temp file");
+        let temp_file = manager
+            .create_temp_file()
+            .expect("Failed to create temp file");
         let path = temp_file.path().to_path_buf();
 
         assert!(path.exists(), "File should exist before drop");
@@ -508,7 +525,9 @@ mod tests {
     #[test]
     fn test_secure_temp_dir_cleanup_on_drop() {
         let manager = DefaultTemporaryFileManager::new();
-        let temp_dir = manager.create_temp_dir().expect("Failed to create temp dir");
+        let temp_dir = manager
+            .create_temp_dir()
+            .expect("Failed to create temp dir");
         let path = temp_dir.path().to_path_buf();
 
         assert!(path.exists(), "Directory should exist before drop");
@@ -521,27 +540,39 @@ mod tests {
     #[test]
     fn test_secure_delete_overwrites_file() {
         let manager = DefaultTemporaryFileManager::new();
-        let mut temp_file = manager.create_temp_file().expect("Failed to create temp file");
+        let mut temp_file = manager
+            .create_temp_file()
+            .expect("Failed to create temp file");
         let path = temp_file.path().to_path_buf();
 
         // Write some data to the file
         if let Some(file) = temp_file.file_mut() {
-            file.write_all(b"sensitive data").expect("Failed to write to file");
+            file.write_all(b"sensitive data")
+                .expect("Failed to write to file");
             file.sync_all().expect("Failed to sync file");
         }
 
         // Securely delete the file
-        temp_file.secure_delete_now().expect("Failed to securely delete");
+        temp_file
+            .secure_delete_now()
+            .expect("Failed to securely delete");
 
-        assert!(!path.exists(), "File should be deleted after secure deletion");
+        assert!(
+            !path.exists(),
+            "File should be deleted after secure deletion"
+        );
     }
 
     #[test]
     fn test_temp_file_registry_tracks_files() {
         let manager = DefaultTemporaryFileManager::new();
 
-        let temp_file1 = manager.create_temp_file().expect("Failed to create temp file 1");
-        let temp_file2 = manager.create_temp_file().expect("Failed to create temp file 2");
+        let temp_file1 = manager
+            .create_temp_file()
+            .expect("Failed to create temp file 1");
+        let temp_file2 = manager
+            .create_temp_file()
+            .expect("Failed to create temp file 2");
 
         let path1 = temp_file1.path().to_path_buf();
         let path2 = temp_file2.path().to_path_buf();
@@ -559,7 +590,9 @@ mod tests {
     #[test]
     fn test_secure_temp_file_into_file() {
         let manager = DefaultTemporaryFileManager::new();
-        let temp_file = manager.create_temp_file().expect("Failed to create temp file");
+        let temp_file = manager
+            .create_temp_file()
+            .expect("Failed to create temp file");
         let path = temp_file.path().to_path_buf();
 
         // Extract the file without cleanup
@@ -575,14 +608,19 @@ mod tests {
     #[test]
     fn test_secure_temp_dir_into_path() {
         let manager = DefaultTemporaryFileManager::new();
-        let temp_dir = manager.create_temp_dir().expect("Failed to create temp dir");
+        let temp_dir = manager
+            .create_temp_dir()
+            .expect("Failed to create temp dir");
         let path = temp_dir.path().to_path_buf();
 
         // Extract the path without cleanup
         let _extracted_path = temp_dir.into_path();
 
         // Directory should still exist because we extracted it
-        assert!(path.exists(), "Directory should still exist after into_path");
+        assert!(
+            path.exists(),
+            "Directory should still exist after into_path"
+        );
 
         // Clean up manually
         std::fs::remove_dir(&path).expect("Failed to remove directory");

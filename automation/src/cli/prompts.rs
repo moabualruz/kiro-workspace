@@ -273,14 +273,14 @@ impl ApprovalCheckpoint {
                     .interact_text()
                     .ok();
                 Ok(ApprovalDecision::Approved { rationale })
-            }
+            },
             "review" => Ok(ApprovalDecision::Review),
             "reject" => {
                 let reason = Input::new()
                     .with_prompt("Rejection reason")
                     .interact_text()?;
                 Ok(ApprovalDecision::Rejected { reason })
-            }
+            },
             _ => Err(anyhow!("Invalid decision")),
         }
     }

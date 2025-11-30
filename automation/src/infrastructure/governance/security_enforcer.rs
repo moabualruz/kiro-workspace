@@ -179,7 +179,7 @@ impl SecurityEnforcer {
                                 detected_at: Utc::now(),
                             };
                             violations.push(violation);
-                        }
+                        },
                         SecurityActionType::Warn => {
                             warnings.push(SecurityWarning {
                                 message: format!("Security warning: {}", constraint.name),
@@ -191,7 +191,7 @@ impl SecurityEnforcer {
                                     entity: context.entity.clone(),
                                 }),
                             });
-                        }
+                        },
                         SecurityActionType::Log => {
                             self.log_security_event(
                                 SecurityEventType::ConstraintViolation,
@@ -199,7 +199,7 @@ impl SecurityEnforcer {
                                 context,
                                 OperationResult::Success,
                             )?;
-                        }
+                        },
                         SecurityActionType::RequireApproval => {
                             self.log_security_event(
                                 SecurityEventType::ApprovalRequired,
@@ -207,8 +207,8 @@ impl SecurityEnforcer {
                                 context,
                                 OperationResult::PendingApproval,
                             )?;
-                        }
-                        _ => {}
+                        },
+                        _ => {},
                     }
                 }
             }
@@ -506,14 +506,14 @@ impl SecurityEnforcer {
                 } else {
                     false
                 }
-            }
+            },
             ScopeTarget::SpecificResources(resources) => {
                 if let Some(ref resource) = context.resource {
                     resources.contains(resource)
                 } else {
                     false
                 }
-            }
+            },
             ScopeTarget::SpecificOperations(operations) => operations.contains(&context.operation),
         }
     }
@@ -532,18 +532,18 @@ impl SecurityEnforcer {
             SecurityOperator::In => {
                 let values: Vec<&str> = rule.condition.value.split(',').map(|s| s.trim()).collect();
                 values.contains(&field_value.as_str())
-            }
+            },
             SecurityOperator::NotIn => {
                 let values: Vec<&str> = rule.condition.value.split(',').map(|s| s.trim()).collect();
                 !values.contains(&field_value.as_str())
-            }
+            },
             SecurityOperator::Contains => field_value.contains(&rule.condition.value),
             SecurityOperator::StartsWith => field_value.starts_with(&rule.condition.value),
             SecurityOperator::EndsWith => field_value.ends_with(&rule.condition.value),
             SecurityOperator::Matches => {
                 // Simple regex matching
                 field_value.contains(&rule.condition.value)
-            }
+            },
         };
 
         Ok(matches)

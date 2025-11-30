@@ -107,7 +107,7 @@ impl TemplateTestExecutor {
                         warnings: Vec::new(),
                     };
                     collector.add_result(result);
-                }
+                },
             }
         }
 

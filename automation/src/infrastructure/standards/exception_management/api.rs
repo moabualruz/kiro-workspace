@@ -57,7 +57,7 @@ impl ExceptionScopeDto {
         match scope {
             ExceptionScope::SingleFile(file) => {
                 ExceptionScopeDto::SingleFile { file: file.clone() }
-            }
+            },
             ExceptionScope::Project(project_id) => ExceptionScopeDto::Project {
                 project_id: project_id.clone(),
             },
@@ -89,7 +89,7 @@ impl ExceptionDurationDto {
                     })?
                     .with_timezone(&chrono::Utc);
                 Ok(ExceptionDuration::TimeLimited { expires_at })
-            }
+            },
         }
     }
 
@@ -260,7 +260,7 @@ pub async fn create_exception_request(
                 StatusCode::CREATED,
                 Json(ExceptionRequestResponseDto::from_domain(&exception_request)),
             ))
-        }
+        },
         Err(e) => Err((
             StatusCode::BAD_REQUEST,
             Json(ErrorResponse {

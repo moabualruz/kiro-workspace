@@ -53,7 +53,7 @@ pub fn run(
                 .interact()?;
 
             items[selection].clone()
-        }
+        },
     };
 
     let boilerplate_path = boilerplates_dir.join(&tech);
@@ -96,7 +96,7 @@ pub fn run(
                     .interact_text()?;
                 format!("projects/{}/{}", product_name, project_name)
             }
-        }
+        },
     };
 
     let target_path = workspace_root.join(&loc);
@@ -240,7 +240,7 @@ fn install_dependencies(path: &Path) -> Result<()> {
                     warning("npm install failed");
                 }
             }
-        }
+        },
         ProjectType::Python => {
             if path.join("requirements.txt").exists() {
                 info("Detected Python project, installing pip dependencies...");
@@ -252,7 +252,7 @@ fn install_dependencies(path: &Path) -> Result<()> {
                     warning("pip install failed");
                 }
             }
-        }
+        },
         ProjectType::Rust => {
             info("Detected Rust project, building with cargo...");
             if execute_command_silent("cargo", &["build"], path).unwrap_or(false) {
@@ -260,7 +260,7 @@ fn install_dependencies(path: &Path) -> Result<()> {
             } else {
                 warning("cargo build failed");
             }
-        }
+        },
         ProjectType::Go => {
             info("Detected Go project, downloading dependencies...");
             if execute_command_silent("go", &["mod", "download"], path).unwrap_or(false) {
@@ -268,10 +268,10 @@ fn install_dependencies(path: &Path) -> Result<()> {
             } else {
                 warning("go mod download failed");
             }
-        }
+        },
         _ => {
             info("No dependency manager detected, skipping installation");
-        }
+        },
     }
 
     Ok(())

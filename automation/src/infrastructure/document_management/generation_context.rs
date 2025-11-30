@@ -211,7 +211,7 @@ impl GenerationContextSummary {
         match self.quality {
             ContextQuality::Excellent => {
                 self.recommendations.push("Excellent context quality. Generated code should align well with requirements.".to_string());
-            }
+            },
             ContextQuality::Good => {
                 self.recommendations.push("Good context quality. Consider uploading missing documents for better results.".to_string());
                 if self.failed_documents > 0 {
@@ -220,7 +220,7 @@ impl GenerationContextSummary {
                         self.failed_documents
                     ));
                 }
-            }
+            },
             ContextQuality::Fair => {
                 self.recommendations.push(
                     "Fair context quality. Upload more documents to improve code generation."
@@ -229,7 +229,7 @@ impl GenerationContextSummary {
                 self.recommendations.push(
                     "Review generated code carefully for alignment with requirements.".to_string(),
                 );
-            }
+            },
             ContextQuality::Poor => {
                 self.recommendations.push(
                     "Poor context quality. Upload more documents before generating code."
@@ -238,13 +238,13 @@ impl GenerationContextSummary {
                 self.recommendations.push(
                     "Consider collecting requirements, diagrams, and specifications.".to_string(),
                 );
-            }
+            },
             ContextQuality::Fallback => {
                 self.recommendations.push(
                     "Using fallback context. Upload documents to improve generation quality."
                         .to_string(),
                 );
-            }
+            },
         }
     }
 
@@ -382,7 +382,7 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
                     match String::from_utf8(doc_content.content) {
                         Ok(content_str) => {
                             contexts.push(DocumentContext::new(metadata, content_str));
-                        }
+                        },
                         Err(e) => {
                             eprintln!(
                                 "[WARN] Failed to decode document content as UTF-8 (document_id: {}, error: {})",
@@ -393,9 +393,9 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
                                 metadata,
                                 format!("Failed to decode content: {}", e),
                             ));
-                        }
+                        },
                     }
-                }
+                },
                 Err(e) => {
                     eprintln!(
                         "[WARN] Failed to retrieve document content (document_id: {}, error: {})",
@@ -406,7 +406,7 @@ impl GenerationContextProvider for DefaultGenerationContextProvider {
                         metadata,
                         format!("Failed to retrieve: {}", e),
                     ));
-                }
+                },
             }
         }
 

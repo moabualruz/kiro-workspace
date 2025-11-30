@@ -52,7 +52,6 @@ impl AsRef<str> for Identity {
     }
 }
 
-
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -71,12 +70,12 @@ mod tests {
         ) {
             // Create identity using borrowed references for validation
             let result = Identity::new(value.clone());
-            
+
             // Verify that the identity was created successfully
             prop_assert!(result.is_ok(), "Identity creation should succeed with valid inputs");
-            
+
             let identity = result.unwrap();
-            
+
             // Verify that the identity maintains its value
             prop_assert_eq!(identity.as_str(), value.as_str());
         }

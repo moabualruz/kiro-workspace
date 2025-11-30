@@ -16,17 +16,17 @@ impl DomainModelExtractor {
         match analysis.technology_stack.language.as_str() {
             "typescript" | "javascript" => {
                 Self::extract_typescript_models(codebase_path, analysis)?;
-            }
+            },
             "python" => {
                 Self::extract_python_models(codebase_path, analysis)?;
-            }
+            },
             "java" => {
                 Self::extract_java_models(codebase_path, analysis)?;
-            }
+            },
             _ => {
                 // For unsupported languages, return empty models
                 // Developer can manually add them during refinement
-            }
+            },
         }
 
         Ok(())

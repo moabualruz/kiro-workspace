@@ -193,17 +193,17 @@ impl SynchronizationEngine {
             match strategy {
                 ResolutionStrategy::LocalFirst => {
                     // Keep local version
-                }
+                },
                 ResolutionStrategy::RemoteFirst => {
                     // Use remote version
-                }
+                },
                 ResolutionStrategy::Merge => {
                     // Merge versions
-                }
+                },
                 ResolutionStrategy::Manual => {
                     // Manual resolution required
                     return false;
-                }
+                },
             }
 
             self.statistics.conflicts_resolved += 1;

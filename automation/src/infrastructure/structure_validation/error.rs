@@ -9,6 +9,7 @@ pub type StructureValidationResult<T> = Result<T, StructureValidationError>;
 
 /// Errors that can occur during structure validation
 #[derive(Debug, Clone)]
+#[allow(clippy::enum_variant_names)]
 pub enum StructureValidationError {
     /// Configuration error
     ConfigurationError {
@@ -87,11 +88,7 @@ impl StructureValidationError {
     }
 
     /// Create a parse error
-    pub fn parse(
-        file: impl Into<PathBuf>,
-        line: usize,
-        message: impl Into<String>,
-    ) -> Self {
+    pub fn parse(file: impl Into<PathBuf>, line: usize, message: impl Into<String>) -> Self {
         Self::ParseError {
             file: file.into(),
             line,
@@ -143,10 +140,7 @@ impl StructureValidationError {
     }
 
     /// Create an IO error with suggestion
-    pub fn io_with_suggestion(
-        message: impl Into<String>,
-        suggestion: impl Into<String>,
-    ) -> Self {
+    pub fn io_with_suggestion(message: impl Into<String>, suggestion: impl Into<String>) -> Self {
         Self::IoError {
             message: message.into(),
             suggestion: Some(suggestion.into()),
@@ -179,13 +173,16 @@ impl StructureValidationError {
 impl fmt::Display for StructureValidationError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::ConfigurationError { message, suggestion } => {
+            Self::ConfigurationError {
+                message,
+                suggestion,
+            } => {
                 write!(f, "Configuration error: {}", message)?;
                 if let Some(s) = suggestion {
                     write!(f, "\nSuggestion: {}", s)?;
                 }
                 Ok(())
-            }
+            },
             Self::FileSystemError {
                 path,
                 message,
@@ -196,7 +193,7 @@ impl fmt::Display for StructureValidationError {
                     write!(f, "\nSuggestion: {}", s)?;
                 }
                 Ok(())
-            }
+            },
             Self::ParseError {
                 file,
                 line,
@@ -214,21 +211,27 @@ impl fmt::Display for StructureValidationError {
                     write!(f, "\nSuggestion: {}", s)?;
                 }
                 Ok(())
-            }
-            Self::ValidationError { message, suggestion } => {
+            },
+            Self::ValidationError {
+                message,
+                suggestion,
+            } => {
                 write!(f, "Validation error: {}", message)?;
                 if let Some(s) = suggestion {
                     write!(f, "\nSuggestion: {}", s)?;
                 }
                 Ok(())
-            }
-            Self::IoError { message, suggestion } => {
+            },
+            Self::IoError {
+                message,
+                suggestion,
+            } => {
                 write!(f, "IO error: {}", message)?;
                 if let Some(s) = suggestion {
                     write!(f, "\nSuggestion: {}", s)?;
                 }
                 Ok(())
-            }
+            },
         }
     }
 }

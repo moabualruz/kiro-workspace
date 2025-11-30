@@ -20,7 +20,7 @@ pub use config_manager::ConfigurationManager;
 pub use file_operations::OptimizedFileOperations;
 pub use lazy_loader::{LazyLoadError, LazyLoadResult, LazyModule, LazyModuleLoader};
 pub use lazy_loading_integration::LazyLoadingIntegration;
-pub use optimizer::{IOOptimizer, IOOperation, OperationType};
+pub use optimizer::{IOOperation, IOOptimizer, OperationType};
 pub use startup::{ModuleStatistics, StartupInitializer};
 pub use startup_optimization::{StartupOptimizationContext, StartupOptimizationReport};
 pub use stats::IOStats;

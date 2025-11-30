@@ -69,15 +69,12 @@ impl super::Validator for DocumentationValidator {
                                 .with_suggestion(format!("Add content to {}", file)),
                             );
                         }
-                    }
+                    },
                     Err(e) => {
                         let (error_type, suggestion) = match e.kind() {
                             std::io::ErrorKind::PermissionDenied => (
                                 "permission_denied",
-                                format!(
-                                    "Check file permissions: chmod +r {}",
-                                    file_path.display()
-                                ),
+                                format!("Check file permissions: chmod +r {}", file_path.display()),
                             ),
                             _ => (
                                 "documentation_read_error",
@@ -94,7 +91,7 @@ impl super::Validator for DocumentationValidator {
                             .with_location(file_path.display().to_string())
                             .with_suggestion(suggestion),
                         );
-                    }
+                    },
                 }
             }
         }

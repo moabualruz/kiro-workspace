@@ -59,14 +59,17 @@ impl ArchitectureRenderer {
             for component in &info.components {
                 content.push_str(&format!("### {}\n\n", component.name));
                 content.push_str(&format!("**Description:** {}\n\n", component.description));
-                content.push_str(&format!("**Responsibility:** {}\n\n", component.responsibility));
+                content.push_str(&format!(
+                    "**Responsibility:** {}\n\n",
+                    component.responsibility
+                ));
 
                 if !component.dependencies.is_empty() {
                     content.push_str("**Dependencies:**\n\n");
                     for dep in &component.dependencies {
                         content.push_str(&format!("- {}\n", dep));
                     }
-                    content.push_str("\n");
+                    content.push('\n');
                 }
 
                 if !component.public_interfaces.is_empty() {
@@ -74,7 +77,7 @@ impl ArchitectureRenderer {
                     for iface in &component.public_interfaces {
                         content.push_str(&format!("- {}\n", iface));
                     }
-                    content.push_str("\n");
+                    content.push('\n');
                 }
             }
         }
@@ -114,7 +117,7 @@ mod tests {
     fn test_architecture_rendering() {
         let renderer = ArchitectureRenderer::new();
         let mut info = ArchitectureInfo::new("Layered architecture".to_string());
-        
+
         let mut component = Component::new("domain".to_string(), "Domain layer".to_string());
         component.responsibility = "Business logic".to_string();
         component.dependencies = vec!["core".to_string()];
@@ -134,7 +137,7 @@ mod tests {
         );
 
         let content = renderer.render(&info, &config).expect("Failed to render");
-        
+
         assert!(content.contains("# Architecture Documentation"));
         assert!(content.contains("## System Design"));
         assert!(content.contains("## Component Diagram"));

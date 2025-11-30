@@ -35,6 +35,7 @@ struct TestScenario {
 
 impl TestScenario {
     /// Check if test is properly isolated
+    #[allow(dead_code)]
     fn is_properly_isolated(&self) -> bool {
         // A test is isolated if it uses mocks and has no external dependencies
         self.uses_mocks && !self.has_external_dependencies

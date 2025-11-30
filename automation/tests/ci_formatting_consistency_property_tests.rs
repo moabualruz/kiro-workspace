@@ -17,13 +17,13 @@ fn prop_formatting_is_idempotent() {
     // by running it twice and ensuring both runs have the same exit status
 
     let output1 = Command::new("cargo")
-        .args(&["fmt", "--check"])
+        .args(["fmt", "--check"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo fmt --check (first run)");
 
     let output2 = Command::new("cargo")
-        .args(&["fmt", "--check"])
+        .args(["fmt", "--check"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo fmt --check (second run)");
@@ -48,7 +48,7 @@ fn prop_formatting_check_detects_violations() {
     // by checking that the command fails when there are formatting issues
 
     let output = Command::new("cargo")
-        .args(&["fmt", "--check"])
+        .args(["fmt", "--check"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo fmt --check");
@@ -74,7 +74,7 @@ fn prop_all_source_files_formatted_consistently() {
     // by running cargo fmt --check and ensuring it passes
 
     let output = Command::new("cargo")
-        .args(&["fmt", "--check", "--all"])
+        .args(["fmt", "--check", "--all"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo fmt --check --all");
@@ -104,7 +104,7 @@ proptest! {
 
         for _ in 0..3 {
             let output = Command::new("cargo")
-                .args(&["fmt", "--check"])
+                .args(["fmt", "--check"])
                 .current_dir("automation")
                 .output()
                 .expect("Failed to run cargo fmt --check");

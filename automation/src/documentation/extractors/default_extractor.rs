@@ -4,11 +4,14 @@
 //! Implements Requirements F27-1, F27-2, F27-3, F27-4
 
 use crate::documentation::{
-    CodeMetadataExtractor, ReadmeInfo, CliCommand, ArchitectureInfo, ApiItem, Result,
+    ApiItem, ArchitectureInfo, CliCommand, CodeMetadataExtractor, ReadmeInfo, Result,
 };
 use std::path::Path;
 
-use super::{ReadmeMetadataExtractor, CliCommandExtractor, ArchitectureMetadataExtractor, ApiMetadataExtractor};
+use super::{
+    ApiMetadataExtractor, ArchitectureMetadataExtractor, CliCommandExtractor,
+    ReadmeMetadataExtractor,
+};
 
 /// Default implementation of CodeMetadataExtractor
 ///

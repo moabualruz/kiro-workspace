@@ -5,9 +5,9 @@
 //!
 //! Implements Requirements F27-1, F27-2, F27-3, F27-4
 
-use crate::documentation::{ExtractedMetadata, Result, DocumentationError};
-use std::path::Path;
+use crate::documentation::{DocumentationError, ExtractedMetadata, Result};
 use std::fs;
+use std::path::Path;
 
 /// Verifies documentation completeness
 ///
@@ -36,8 +36,9 @@ impl CompletenessVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(readme_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read README: {}", e)))?;
+        let content = fs::read_to_string(readme_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read README: {}", e))
+        })?;
 
         // Check for required sections
         let required_sections = vec![
@@ -68,7 +69,11 @@ impl CompletenessVerifier {
     /// Verify CLI reference completeness
     ///
     /// Checks that CLI reference includes all commands with descriptions and examples
-    pub fn verify_cli_reference(&self, cli_ref_path: &Path, expected_command_count: usize) -> Result<Vec<String>> {
+    pub fn verify_cli_reference(
+        &self,
+        cli_ref_path: &Path,
+        expected_command_count: usize,
+    ) -> Result<Vec<String>> {
         let mut issues = Vec::new();
 
         if !cli_ref_path.exists() {
@@ -76,8 +81,9 @@ impl CompletenessVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(cli_ref_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read CLI reference: {}", e)))?;
+        let content = fs::read_to_string(cli_ref_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read CLI reference: {}", e))
+        })?;
 
         // Check for required sections
         if !content.contains("## Commands") {
@@ -108,7 +114,11 @@ impl CompletenessVerifier {
     /// Verify architecture documentation completeness
     ///
     /// Checks that architecture documentation includes all components
-    pub fn verify_architecture(&self, arch_path: &Path, expected_component_count: usize) -> Result<Vec<String>> {
+    pub fn verify_architecture(
+        &self,
+        arch_path: &Path,
+        expected_component_count: usize,
+    ) -> Result<Vec<String>> {
         let mut issues = Vec::new();
 
         if !arch_path.exists() {
@@ -116,8 +126,9 @@ impl CompletenessVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(arch_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read architecture doc: {}", e)))?;
+        let content = fs::read_to_string(arch_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read architecture doc: {}", e))
+        })?;
 
         // Check for required sections
         let required_sections = vec![
@@ -134,7 +145,8 @@ impl CompletenessVerifier {
 
         // Check for diagrams (Mermaid or similar)
         if !content.contains("```mermaid") && !content.contains("```diagram") {
-            issues.push("Architecture documentation should include at least one diagram".to_string());
+            issues
+                .push("Architecture documentation should include at least one diagram".to_string());
         }
 
         // Count component entries
@@ -152,7 +164,11 @@ impl CompletenessVerifier {
     /// Verify API documentation completeness
     ///
     /// Checks that API documentation includes all public items
-    pub fn verify_api_docs(&self, api_path: &Path, expected_item_count: usize) -> Result<Vec<String>> {
+    pub fn verify_api_docs(
+        &self,
+        api_path: &Path,
+        expected_item_count: usize,
+    ) -> Result<Vec<String>> {
         let mut issues = Vec::new();
 
         if !api_path.exists() {
@@ -160,8 +176,9 @@ impl CompletenessVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(api_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read API docs: {}", e)))?;
+        let content = fs::read_to_string(api_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read API docs: {}", e))
+        })?;
 
         // Check for required sections
         if !content.contains("## API Reference") && !content.contains("# API Reference") {

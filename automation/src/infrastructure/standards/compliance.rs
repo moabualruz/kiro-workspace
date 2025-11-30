@@ -151,11 +151,11 @@ impl ComplianceTrends {
                 } else {
                     self.trend_direction = TrendDirection::Stable;
                 }
-            }
+            },
             _ => {
                 self.trend_direction = TrendDirection::Stable;
                 self.improvement_rate = 0.0;
-            }
+            },
         }
     }
 }

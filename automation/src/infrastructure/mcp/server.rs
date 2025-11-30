@@ -235,7 +235,7 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                             id: request.id,
                         }),
                     );
-                }
+                },
             };
 
             // Extract tool name and arguments
@@ -255,7 +255,7 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                             id: request.id,
                         }),
                     );
-                }
+                },
             };
 
             let arguments = params
@@ -280,7 +280,7 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                             id: request.id,
                         }),
                     );
-                }
+                },
             };
 
             // Validate parameters against tool schema
@@ -339,7 +339,7 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                             id: request.id,
                         }),
                     )
-                }
+                },
                 Err(e) => (
                     StatusCode::INTERNAL_SERVER_ERROR,
                     Json(JsonRpcResponse {
@@ -357,7 +357,7 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                     }),
                 ),
             }
-        }
+        },
         _ => {
             // Unknown method
             (
@@ -373,7 +373,7 @@ async fn handle_jsonrpc(Json(request): Json<JsonRpcRequest>) -> impl IntoRespons
                     id: request.id,
                 }),
             )
-        }
+        },
     }
 }
 

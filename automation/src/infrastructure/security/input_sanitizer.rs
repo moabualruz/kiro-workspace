@@ -31,10 +31,10 @@
 //! let result = sanitizer.validate_string("valid-input", &rules)?;
 //! ```
 
-use regex::Regex;
-use std::fmt;
 use crate::infrastructure::document_management::logging::{LogLevel, StructuredLogEntry};
 use chrono::Utc;
+use regex::Regex;
+use std::fmt;
 
 /// Represents the context in which sanitization should be applied.
 ///
@@ -126,26 +126,34 @@ impl fmt::Display for ValidationError {
         match self {
             ValidationError::EmptyInput => write!(f, "Input cannot be empty"),
             ValidationError::TooShort { min, actual } => {
-                write!(f, "Input too short: minimum {} characters, got {}", min, actual)
-            }
+                write!(
+                    f,
+                    "Input too short: minimum {} characters, got {}",
+                    min, actual
+                )
+            },
             ValidationError::TooLong { max, actual } => {
-                write!(f, "Input too long: maximum {} characters, got {}", max, actual)
-            }
+                write!(
+                    f,
+                    "Input too long: maximum {} characters, got {}",
+                    max, actual
+                )
+            },
             ValidationError::PatternMismatch { pattern } => {
                 write!(f, "Input does not match required pattern: {}", pattern)
-            }
+            },
             ValidationError::DisallowedCharacters { characters } => {
                 write!(f, "Input contains disallowed characters: {}", characters)
-            }
+            },
             ValidationError::ShellMetacharacters { characters } => {
                 write!(f, "Input contains shell metacharacters: {}", characters)
-            }
+            },
             ValidationError::EdgeCaseHandling { reason } => {
                 write!(f, "Edge case handling failed: {}", reason)
-            }
+            },
             ValidationError::SanitizationFailed { reason } => {
                 write!(f, "Sanitization failed: {}", reason)
-            }
+            },
         }
     }
 }
@@ -209,12 +217,21 @@ impl InputSanitizer {
         // Handle edge cases first
         if let Err(e) = self.handle_edge_cases(input) {
             // Log validation failure
-            let failure_log = StructuredLogEntry::new("input_sanitizer_validation_failure", "Input validation failed: edge case")
-                .with_level(LogLevel::Warn)
-                .with_context("context".to_string(), serde_json::json!(rules.context.to_string()))
-                .with_context("error".to_string(), serde_json::json!(e.to_string()))
-                .with_context("input_length".to_string(), serde_json::json!(input.len()))
-                .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+            let failure_log = StructuredLogEntry::new(
+                "input_sanitizer_validation_failure",
+                "Input validation failed: edge case",
+            )
+            .with_level(LogLevel::Warn)
+            .with_context(
+                "context".to_string(),
+                serde_json::json!(rules.context.to_string()),
+            )
+            .with_context("error".to_string(), serde_json::json!(e.to_string()))
+            .with_context("input_length".to_string(), serde_json::json!(input.len()))
+            .with_context(
+                "timestamp".to_string(),
+                serde_json::json!(Utc::now().to_rfc3339()),
+            );
             println!("{}", failure_log.to_json_pretty().unwrap_or_default());
             return Err(e);
         }
@@ -222,12 +239,21 @@ impl InputSanitizer {
         // Check length constraints
         if let Some(min_length) = rules.min_length {
             if input.len() < min_length {
-                let failure_log = StructuredLogEntry::new("input_sanitizer_validation_failure", "Input validation failed: too short")
-                    .with_level(LogLevel::Warn)
-                    .with_context("context".to_string(), serde_json::json!(rules.context.to_string()))
-                    .with_context("min_length".to_string(), serde_json::json!(min_length))
-                    .with_context("actual_length".to_string(), serde_json::json!(input.len()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let failure_log = StructuredLogEntry::new(
+                    "input_sanitizer_validation_failure",
+                    "Input validation failed: too short",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "context".to_string(),
+                    serde_json::json!(rules.context.to_string()),
+                )
+                .with_context("min_length".to_string(), serde_json::json!(min_length))
+                .with_context("actual_length".to_string(), serde_json::json!(input.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", failure_log.to_json_pretty().unwrap_or_default());
                 return Err(ValidationError::TooShort {
                     min: min_length,
@@ -238,12 +264,21 @@ impl InputSanitizer {
 
         if let Some(max_length) = rules.max_length {
             if input.len() > max_length {
-                let failure_log = StructuredLogEntry::new("input_sanitizer_validation_failure", "Input validation failed: too long")
-                    .with_level(LogLevel::Warn)
-                    .with_context("context".to_string(), serde_json::json!(rules.context.to_string()))
-                    .with_context("max_length".to_string(), serde_json::json!(max_length))
-                    .with_context("actual_length".to_string(), serde_json::json!(input.len()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let failure_log = StructuredLogEntry::new(
+                    "input_sanitizer_validation_failure",
+                    "Input validation failed: too long",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "context".to_string(),
+                    serde_json::json!(rules.context.to_string()),
+                )
+                .with_context("max_length".to_string(), serde_json::json!(max_length))
+                .with_context("actual_length".to_string(), serde_json::json!(input.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", failure_log.to_json_pretty().unwrap_or_default());
                 return Err(ValidationError::TooLong {
                     max: max_length,
@@ -255,12 +290,21 @@ impl InputSanitizer {
         // Check pattern match (allowlist)
         if let Some(pattern) = &rules.allowed_pattern {
             if !pattern.is_match(input) {
-                let failure_log = StructuredLogEntry::new("input_sanitizer_validation_failure", "Input validation failed: pattern mismatch")
-                    .with_level(LogLevel::Warn)
-                    .with_context("context".to_string(), serde_json::json!(rules.context.to_string()))
-                    .with_context("pattern".to_string(), serde_json::json!(pattern.as_str()))
-                    .with_context("input_length".to_string(), serde_json::json!(input.len()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let failure_log = StructuredLogEntry::new(
+                    "input_sanitizer_validation_failure",
+                    "Input validation failed: pattern mismatch",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "context".to_string(),
+                    serde_json::json!(rules.context.to_string()),
+                )
+                .with_context("pattern".to_string(), serde_json::json!(pattern.as_str()))
+                .with_context("input_length".to_string(), serde_json::json!(input.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", failure_log.to_json_pretty().unwrap_or_default());
                 return Err(ValidationError::PatternMismatch {
                     pattern: pattern.as_str().to_string(),
@@ -272,11 +316,23 @@ impl InputSanitizer {
         if let Some(allowed_chars) = &rules.allowed_characters {
             for ch in input.chars() {
                 if !allowed_chars.contains(ch) {
-                    let failure_log = StructuredLogEntry::new("input_sanitizer_validation_failure", "Input validation failed: disallowed character")
-                        .with_level(LogLevel::Warn)
-                        .with_context("context".to_string(), serde_json::json!(rules.context.to_string()))
-                        .with_context("disallowed_character".to_string(), serde_json::json!(ch.to_string()))
-                        .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                    let failure_log = StructuredLogEntry::new(
+                        "input_sanitizer_validation_failure",
+                        "Input validation failed: disallowed character",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context(
+                        "context".to_string(),
+                        serde_json::json!(rules.context.to_string()),
+                    )
+                    .with_context(
+                        "disallowed_character".to_string(),
+                        serde_json::json!(ch.to_string()),
+                    )
+                    .with_context(
+                        "timestamp".to_string(),
+                        serde_json::json!(Utc::now().to_rfc3339()),
+                    );
                     println!("{}", failure_log.to_json_pretty().unwrap_or_default());
                     return Err(ValidationError::DisallowedCharacters {
                         characters: ch.to_string(),
@@ -286,11 +342,20 @@ impl InputSanitizer {
         }
 
         // Log successful validation
-        let success_log = StructuredLogEntry::new("input_sanitizer_validation_success", "Input validation passed")
-            .with_level(LogLevel::Debug)
-            .with_context("context".to_string(), serde_json::json!(rules.context.to_string()))
-            .with_context("input_length".to_string(), serde_json::json!(input.len()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let success_log = StructuredLogEntry::new(
+            "input_sanitizer_validation_success",
+            "Input validation passed",
+        )
+        .with_level(LogLevel::Debug)
+        .with_context(
+            "context".to_string(),
+            serde_json::json!(rules.context.to_string()),
+        )
+        .with_context("input_length".to_string(), serde_json::json!(input.len()))
+        .with_context(
+            "timestamp".to_string(),
+            serde_json::json!(Utc::now().to_rfc3339()),
+        );
         println!("{}", success_log.to_json_pretty().unwrap_or_default());
 
         Ok(input.to_string())
@@ -326,11 +391,15 @@ impl InputSanitizer {
     /// ```
     pub fn sanitize_html(&self, input: &str) -> String {
         // Log sanitization operation
-        let sanitize_start_log = StructuredLogEntry::new("input_sanitizer_sanitization", "Starting HTML sanitization")
-            .with_level(LogLevel::Debug)
-            .with_context("context".to_string(), serde_json::json!("HTML"))
-            .with_context("input_length".to_string(), serde_json::json!(input.len()));
-        println!("{}", sanitize_start_log.to_json_pretty().unwrap_or_default());
+        let sanitize_start_log =
+            StructuredLogEntry::new("input_sanitizer_sanitization", "Starting HTML sanitization")
+                .with_level(LogLevel::Debug)
+                .with_context("context".to_string(), serde_json::json!("HTML"))
+                .with_context("input_length".to_string(), serde_json::json!(input.len()));
+        println!(
+            "{}",
+            sanitize_start_log.to_json_pretty().unwrap_or_default()
+        );
 
         // To make this idempotent, we need to escape & first, but only if it's not
         // already part of an HTML entity. We detect entities by looking for & followed
@@ -368,36 +437,48 @@ impl InputSanitizer {
                         result.push_str("&amp;");
                         result.push_str(&entity[1..]); // Push back the lookahead characters
                     }
-                }
+                },
                 '<' => {
                     dangerous_chars_found.push('<');
                     result.push_str("&lt;");
-                }
+                },
                 '>' => {
                     dangerous_chars_found.push('>');
                     result.push_str("&gt;");
-                }
+                },
                 '"' => {
                     dangerous_chars_found.push('"');
                     result.push_str("&quot;");
-                }
+                },
                 '\'' => {
                     dangerous_chars_found.push('\'');
                     result.push_str("&#39;");
-                }
+                },
                 _ => result.push(ch),
             }
         }
 
         // Log sanitization completion
-        let sanitize_complete_log = StructuredLogEntry::new("input_sanitizer_sanitization", "HTML sanitization completed")
-            .with_level(LogLevel::Debug)
-            .with_context("context".to_string(), serde_json::json!("HTML"))
-            .with_context("input_length".to_string(), serde_json::json!(input.len()))
-            .with_context("output_length".to_string(), serde_json::json!(result.len()))
-            .with_context("dangerous_chars_escaped".to_string(), serde_json::json!(dangerous_chars_found.len()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
-        println!("{}", sanitize_complete_log.to_json_pretty().unwrap_or_default());
+        let sanitize_complete_log = StructuredLogEntry::new(
+            "input_sanitizer_sanitization",
+            "HTML sanitization completed",
+        )
+        .with_level(LogLevel::Debug)
+        .with_context("context".to_string(), serde_json::json!("HTML"))
+        .with_context("input_length".to_string(), serde_json::json!(input.len()))
+        .with_context("output_length".to_string(), serde_json::json!(result.len()))
+        .with_context(
+            "dangerous_chars_escaped".to_string(),
+            serde_json::json!(dangerous_chars_found.len()),
+        )
+        .with_context(
+            "timestamp".to_string(),
+            serde_json::json!(Utc::now().to_rfc3339()),
+        );
+        println!(
+            "{}",
+            sanitize_complete_log.to_json_pretty().unwrap_or_default()
+        );
 
         result
     }
@@ -465,18 +546,29 @@ impl InputSanitizer {
     /// ```
     pub fn sanitize_shell(&self, input: &str) -> Result<String, ValidationError> {
         // Detect shell metacharacters
-        let shell_metacharacters = ['$', ';', '|', '&', '>', '<', '`', '(', ')', '{', '}', '*', '?', '[', ']'];
+        let shell_metacharacters = [
+            '$', ';', '|', '&', '>', '<', '`', '(', ')', '{', '}', '*', '?', '[', ']',
+        ];
 
         for ch in input.chars() {
             if shell_metacharacters.contains(&ch) {
                 // Log shell metacharacter detection
-                let metachar_log = StructuredLogEntry::new("input_sanitizer_shell_metacharacter_detected", "Shell metacharacter detected in input")
-                    .with_level(LogLevel::Warn)
-                    .with_context("metacharacter".to_string(), serde_json::json!(ch.to_string()))
-                    .with_context("input_length".to_string(), serde_json::json!(input.len()))
-                    .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+                let metachar_log = StructuredLogEntry::new(
+                    "input_sanitizer_shell_metacharacter_detected",
+                    "Shell metacharacter detected in input",
+                )
+                .with_level(LogLevel::Warn)
+                .with_context(
+                    "metacharacter".to_string(),
+                    serde_json::json!(ch.to_string()),
+                )
+                .with_context("input_length".to_string(), serde_json::json!(input.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
                 println!("{}", metachar_log.to_json_pretty().unwrap_or_default());
-                
+
                 return Err(ValidationError::ShellMetacharacters {
                     characters: ch.to_string(),
                 });
@@ -484,11 +576,15 @@ impl InputSanitizer {
         }
 
         // Log successful shell sanitization
-        let sanitize_log = StructuredLogEntry::new("input_sanitizer_sanitization", "Shell sanitization passed")
-            .with_level(LogLevel::Debug)
-            .with_context("context".to_string(), serde_json::json!("Shell"))
-            .with_context("input_length".to_string(), serde_json::json!(input.len()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let sanitize_log =
+            StructuredLogEntry::new("input_sanitizer_sanitization", "Shell sanitization passed")
+                .with_level(LogLevel::Debug)
+                .with_context("context".to_string(), serde_json::json!("Shell"))
+                .with_context("input_length".to_string(), serde_json::json!(input.len()))
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
         println!("{}", sanitize_log.to_json_pretty().unwrap_or_default());
 
         Ok(input.to_string())
@@ -633,9 +729,15 @@ mod tests {
     #[test]
     fn test_sanitize_shell_accepts_safe_input() {
         let sanitizer = InputSanitizer::new();
-        assert_eq!(sanitizer.sanitize_shell("safe_input").unwrap(), "safe_input");
+        assert_eq!(
+            sanitizer.sanitize_shell("safe_input").unwrap(),
+            "safe_input"
+        );
         assert_eq!(sanitizer.sanitize_shell("file.txt").unwrap(), "file.txt");
-        assert_eq!(sanitizer.sanitize_shell("path/to/file").unwrap(), "path/to/file");
+        assert_eq!(
+            sanitizer.sanitize_shell("path/to/file").unwrap(),
+            "path/to/file"
+        );
     }
 
     #[test]
@@ -735,7 +837,11 @@ mod tests {
             "Input too short: minimum 5 characters, got 3"
         );
         assert_eq!(
-            ValidationError::TooLong { max: 10, actual: 15 }.to_string(),
+            ValidationError::TooLong {
+                max: 10,
+                actual: 15
+            }
+            .to_string(),
             "Input too long: maximum 10 characters, got 15"
         );
     }

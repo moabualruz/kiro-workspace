@@ -126,13 +126,7 @@ impl DefaultCoverageReporter {
 
     /// Formats a percentage value with color coding
     fn format_percentage(value: f64) -> String {
-        if value >= 80.0 {
-            format!("{:.2}%", value)
-        } else if value >= 60.0 {
-            format!("{:.2}%", value)
-        } else {
-            format!("{:.2}%", value)
-        }
+        format!("{:.2}%", value)
     }
 }
 
@@ -233,7 +227,11 @@ impl CoverageReporter for DefaultCoverageReporter {
         let branch_coverage_met = report.branch_coverage >= thresholds.branch_coverage;
         let function_coverage_met = report.function_coverage >= thresholds.function_coverage;
 
-        ThresholdValidationResult::new(line_coverage_met, branch_coverage_met, function_coverage_met)
+        ThresholdValidationResult::new(
+            line_coverage_met,
+            branch_coverage_met,
+            function_coverage_met,
+        )
     }
 }
 

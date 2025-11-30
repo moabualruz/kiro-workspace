@@ -32,7 +32,7 @@ impl std::fmt::Display for TrendAnalysisError {
             TrendAnalysisError::InsufficientData(msg) => write!(f, "Insufficient data: {}", msg),
             TrendAnalysisError::InvalidGranularity(msg) => {
                 write!(f, "Invalid granularity: {}", msg)
-            }
+            },
             TrendAnalysisError::Internal(msg) => write!(f, "Internal error: {}", msg),
         }
     }
@@ -143,7 +143,7 @@ impl DefaultTrendAnalyzer {
                     let week_start = snapshot.timestamp
                         - Duration::days(snapshot.timestamp.weekday().num_days_from_monday() as i64);
                     week_start.format("%Y-W%V").to_string()
-                }
+                },
                 TimeGranularity::Monthly => snapshot.timestamp.format("%Y-%m").to_string(),
             };
 

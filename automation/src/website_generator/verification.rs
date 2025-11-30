@@ -65,12 +65,11 @@ impl VerificationEngine {
             return Ok(());
         }
 
-        for entry in fs::read_dir(dir).map_err(|e| {
-            Error::MarkdownValidation(format!("Failed to read directory: {}", e))
-        })? {
-            let entry = entry.map_err(|e| {
-                Error::MarkdownValidation(format!("Failed to read entry: {}", e))
-            })?;
+        for entry in fs::read_dir(dir)
+            .map_err(|e| Error::MarkdownValidation(format!("Failed to read directory: {}", e)))?
+        {
+            let entry = entry
+                .map_err(|e| Error::MarkdownValidation(format!("Failed to read entry: {}", e)))?;
             let path = entry.path();
 
             if path.is_dir() {
@@ -115,12 +114,11 @@ impl VerificationEngine {
             return Ok(());
         }
 
-        for entry in fs::read_dir(dir).map_err(|e| {
-            Error::LinkValidation(format!("Failed to read directory: {}", e))
-        })? {
-            let entry = entry.map_err(|e| {
-                Error::LinkValidation(format!("Failed to read entry: {}", e))
-            })?;
+        for entry in fs::read_dir(dir)
+            .map_err(|e| Error::LinkValidation(format!("Failed to read directory: {}", e)))?
+        {
+            let entry =
+                entry.map_err(|e| Error::LinkValidation(format!("Failed to read entry: {}", e)))?;
             let path = entry.path();
 
             if path.is_dir() {
@@ -136,7 +134,11 @@ impl VerificationEngine {
     /// Verify links in a single file
     fn verify_links_in_file(&self, file_path: &Path, base_dir: &Path) -> Result<()> {
         let content = fs::read_to_string(file_path).map_err(|e| {
-            Error::LinkValidation(format!("Failed to read file {}: {}", file_path.display(), e))
+            Error::LinkValidation(format!(
+                "Failed to read file {}: {}",
+                file_path.display(),
+                e
+            ))
         })?;
 
         // Find all markdown links: [text](path)
@@ -182,12 +184,11 @@ impl VerificationEngine {
             return Ok(());
         }
 
-        for entry in fs::read_dir(dir).map_err(|e| {
-            Error::CodeValidation(format!("Failed to read directory: {}", e))
-        })? {
-            let entry = entry.map_err(|e| {
-                Error::CodeValidation(format!("Failed to read entry: {}", e))
-            })?;
+        for entry in fs::read_dir(dir)
+            .map_err(|e| Error::CodeValidation(format!("Failed to read directory: {}", e)))?
+        {
+            let entry =
+                entry.map_err(|e| Error::CodeValidation(format!("Failed to read entry: {}", e)))?;
             let path = entry.path();
 
             if path.is_dir() {
@@ -203,7 +204,11 @@ impl VerificationEngine {
     /// Verify code examples in a single file
     fn verify_code_in_file(&self, file_path: &Path) -> Result<()> {
         let content = fs::read_to_string(file_path).map_err(|e| {
-            Error::CodeValidation(format!("Failed to read file {}: {}", file_path.display(), e))
+            Error::CodeValidation(format!(
+                "Failed to read file {}: {}",
+                file_path.display(),
+                e
+            ))
         })?;
 
         let mut in_code_block = false;
@@ -235,12 +240,7 @@ impl VerificationEngine {
     }
 
     /// Verify a code block
-    fn verify_code_block(
-        &self,
-        _language: &str,
-        _content: &str,
-        _file_path: &Path,
-    ) -> Result<()> {
+    fn verify_code_block(&self, _language: &str, _content: &str, _file_path: &Path) -> Result<()> {
         // Basic validation - just check that code block is not empty
         if _content.trim().is_empty() {
             return Err(Error::CodeValidation(format!(
@@ -288,7 +288,8 @@ mod tests {
 
         let test_file = structure.docs_dir.join("test.md");
         let mut file = File::create(&test_file).unwrap();
-        file.write_all(b"# Test\n\n[Link](https://example.com)").unwrap();
+        file.write_all(b"# Test\n\n[Link](https://example.com)")
+            .unwrap();
 
         let engine = VerificationEngine::new();
         assert!(engine.verify_links(&structure).is_ok());
@@ -302,7 +303,8 @@ mod tests {
 
         let test_file = structure.docs_dir.join("test.md");
         let mut file = File::create(&test_file).unwrap();
-        file.write_all(b"# Test\n\n```bash\necho hello\n```").unwrap();
+        file.write_all(b"# Test\n\n```bash\necho hello\n```")
+            .unwrap();
 
         let engine = VerificationEngine::new();
         assert!(engine.verify_code_examples(&structure).is_ok());

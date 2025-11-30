@@ -262,7 +262,9 @@ impl CoverageMeasurer for DefaultCoverageMeasurer {
             .arg("Json")
             .current_dir(project_dir)
             .output()
-            .map_err(|e| CoverageError::ExecutionFailed(format!("Failed to execute cargo tarpaulin: {}", e)))?;
+            .map_err(|e| {
+                CoverageError::ExecutionFailed(format!("Failed to execute cargo tarpaulin: {}", e))
+            })?;
 
         let stdout = String::from_utf8_lossy(&output.stdout);
 

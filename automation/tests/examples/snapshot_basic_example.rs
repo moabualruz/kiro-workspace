@@ -4,7 +4,7 @@
 
 #[cfg(test)]
 mod basic_snapshot_examples {
-    use automation::testing::CommandOutput;
+    use workspace_tools::testing::CommandOutput;
 
     /// Example 1: Simple CLI output snapshot
     ///

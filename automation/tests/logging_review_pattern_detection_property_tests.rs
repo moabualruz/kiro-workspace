@@ -119,13 +119,13 @@ proptest! {
     #[test]
     fn prop_multiple_patterns_all_detected(code in multi_log_code_strategy()) {
         let findings = LoggingReview::analyze_log_statements(&code);
-        
+
         // Should detect at least one of each pattern type
         let has_password = findings.iter().any(|f| f.pattern == SensitivePattern::Password);
         let has_api_key = findings.iter().any(|f| f.pattern == SensitivePattern::ApiKey);
         let has_token = findings.iter().any(|f| f.pattern == SensitivePattern::Token);
         let has_file_path = findings.iter().any(|f| f.pattern == SensitivePattern::FilePath);
-        
+
         prop_assert!(
             has_password && has_api_key && has_token && has_file_path,
             "Not all patterns detected in code:\n{}",

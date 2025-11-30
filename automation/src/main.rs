@@ -1,3 +1,11 @@
+// Copyright (c) 2025 Workspace Tools Contributors
+// SPDX-License-Identifier: MIT
+//
+// This file is part of Workspace Tools, a comprehensive automation and code generation
+// framework for managing enterprise workspaces, boilerplates, and development workflows.
+//
+// Licensed under the MIT License. See LICENSE file in the project root for full license text.
+
 #![allow(
     clippy::should_implement_trait,
     clippy::wrong_self_convention,
@@ -12,6 +20,7 @@ mod cli;
 mod commands;
 mod core;
 mod deprecated;
+mod documentation;
 mod domain;
 mod infrastructure;
 mod interface;
@@ -586,6 +595,49 @@ enum Commands {
     ///   - Requirement 22: Snapshot Review Tool
     #[command(subcommand)]
     Snapshot(SnapshotCommands),
+
+    /// Manage release artifacts and publication
+    ///
+    /// Provides commands for preparing release artifacts including creating semantic version tags,
+    /// generating release notes from commit history, building platform-specific binaries,
+    /// and verifying artifacts before publication.
+    ///
+    /// EXAMPLES:
+    ///
+    ///   # Create a release tag
+    ///   wst release create-tag
+    ///
+    ///   # Generate release notes
+    ///   wst release generate-notes
+    ///
+    ///   # Prepare binaries for all platforms
+    ///   wst release prepare-binaries
+    ///
+    ///   # Verify all artifacts
+    ///   wst release verify
+    ///
+    ///   # Run complete release pipeline
+    ///   wst release full
+    ///
+    ///   # Run pipeline skipping specific steps
+    ///   wst release full --skip tag --skip verify
+    ///
+    /// WORKFLOW:
+    ///
+    ///   1. Create tag: wst release create-tag
+    ///   2. Generate notes: wst release generate-notes
+    ///   3. Prepare binaries: wst release prepare-binaries
+    ///   4. Verify artifacts: wst release verify
+    ///   5. Publish artifacts
+    ///
+    /// REQUIREMENTS:
+    ///
+    ///   - Requirement F32-1: Release Tag Creation
+    ///   - Requirement F32-2: Release Notes Generation
+    ///   - Requirement F32-3: Binary Preparation
+    ///   - Requirement F32-4: Public Tool Verification
+    #[command(subcommand)]
+    Release(ReleaseCommands),
 }
 
 #[derive(Subcommand)]
@@ -628,6 +680,47 @@ enum SnapshotCommands {
         /// Filter tests by name
         #[arg(short, long)]
         filter: Option<String>,
+    },
+}
+
+#[derive(Subcommand)]
+enum ReleaseCommands {
+    /// Create a release tag
+    ///
+    /// Creates a semantic version tag following the format vX.Y.Z and pushes it to the remote repository.
+    CreateTag,
+
+    /// Generate release notes
+    ///
+    /// Generates release notes from commit history between the previous tag and current tag.
+    /// Categorizes commits by type (features, bug fixes, breaking changes, documentation).
+    GenerateNotes,
+
+    /// Prepare binaries for release
+    ///
+    /// Builds platform-specific binaries for Linux, macOS (x86_64 and ARM64), and Windows.
+    /// Strips debug symbols, optimizes for size, and generates SHA256 checksums.
+    PrepareBinaries,
+
+    /// Verify release artifacts
+    ///
+    /// Verifies that all artifacts meet quality and functional requirements.
+    /// Checks binary version output, help text, test suite, and checksums.
+    Verify,
+
+    /// Run the complete release pipeline
+    ///
+    /// Orchestrates all release operations in sequence:
+    /// 1. Create release tag
+    /// 2. Generate release notes
+    /// 3. Prepare binaries
+    /// 4. Verify artifacts
+    ///
+    /// If any step fails, attempts to rollback previous steps.
+    Full {
+        /// Steps to skip (e.g., "tag", "notes", "binaries", "verify")
+        #[arg(short, long)]
+        skip: Option<Vec<String>>,
     },
 }
 
@@ -699,7 +792,10 @@ async fn main() -> Result<()> {
             baseline,
             output_dir,
             iterations,
-        } => commands::profiling::run(workflow, should_report, baseline, output_dir, iterations).await,
+        } => {
+            commands::profiling::run(workflow, should_report, baseline, output_dir, iterations)
+                .await
+        },
 
         Commands::ValidateSchemas {
             path,
@@ -728,7 +824,7 @@ async fn main() -> Result<()> {
                     should_force,
                 } => handler.remove(&project, &entity, should_force).await,
             }
-        }
+        },
 
         Commands::Mcp { port, host } => infrastructure::mcp::server::run(host, port).await,
 
@@ -759,7 +855,7 @@ async fn main() -> Result<()> {
         } => {
             commands::generation::generate(&project, should_skip_validation, should_skip_approval)
                 .await
-        }
+        },
 
         Commands::Validate { project } => commands::generation::validate(&project).await,
 
@@ -799,7 +895,7 @@ async fn main() -> Result<()> {
             // Disabled: standards module not yet implemented
             println!("Standards command is not yet available");
             Ok(())
-        }
+        },
 
         Commands::Migrate { command } => match command {
             MigrateCommands::Check => commands::migrate::check_migration().await,
@@ -813,6 +909,14 @@ async fn main() -> Result<()> {
             SnapshotCommands::Accept { pattern } => commands::snapshot::accept(pattern),
             SnapshotCommands::Reject { pattern } => commands::snapshot::reject(pattern),
             SnapshotCommands::Test { filter } => commands::snapshot::test(filter),
+        },
+
+        Commands::Release(command) => match command {
+            ReleaseCommands::CreateTag => commands::release::create_tag().await,
+            ReleaseCommands::GenerateNotes => commands::release::generate_notes().await,
+            ReleaseCommands::PrepareBinaries => commands::release::prepare_binaries().await,
+            ReleaseCommands::Verify => commands::release::verify_artifacts().await,
+            ReleaseCommands::Full { skip } => commands::release::run_full_pipeline(skip).await,
         },
     }
 }

@@ -210,7 +210,7 @@ impl ProjectRanker for DefaultProjectRanker {
         match sort_by {
             RankingCriteria::ViolationCount => {
                 ranked_projects.sort_by_key(|p| p.violation_count);
-            }
+            },
             RankingCriteria::Severity => {
                 // Sort by highest severity violations first
                 ranked_projects.sort_by(|a, b| {
@@ -236,17 +236,17 @@ impl ProjectRanker for DefaultProjectRanker {
 
                     b_high.cmp(&a_high)
                 });
-            }
+            },
             RankingCriteria::CompliancePercentage => {
                 ranked_projects.sort_by(|a, b| {
                     b.compliance_percentage
                         .partial_cmp(&a.compliance_percentage)
                         .unwrap_or(std::cmp::Ordering::Equal)
                 });
-            }
+            },
             RankingCriteria::LastUpdated => {
                 ranked_projects.sort_by(|a, b| b.last_updated.cmp(&a.last_updated));
-            }
+            },
         }
 
         // Assign ranks

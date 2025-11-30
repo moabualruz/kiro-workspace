@@ -161,12 +161,8 @@ impl ConfigurationManager {
     /// - Uses string slicing instead of creating intermediate strings
     /// - Skips unnecessary allocations for comments and empty lines
     fn parse_config_file(&self) -> ConfigResult<HashMap<String, String>> {
-        let content = fs::read_to_string(&self.config_path).map_err(|e| {
-            ConfigError::FileNotFound(format!(
-                "Failed to read config file: {}",
-                e
-            ))
-        })?;
+        let content = fs::read_to_string(&self.config_path)
+            .map_err(|e| ConfigError::FileNotFound(format!("Failed to read config file: {}", e)))?;
 
         // Estimate capacity based on line count to reduce reallocations
         let estimated_entries = content.lines().count() / 2;
@@ -311,7 +307,8 @@ mod tests {
 
     #[test]
     fn test_parse_config_with_comments() {
-        let config_file = create_test_config_file("# Comment\nkey1=value1\n# Another comment\nkey2=value2\n");
+        let config_file =
+            create_test_config_file("# Comment\nkey1=value1\n# Another comment\nkey2=value2\n");
         let mut manager = ConfigurationManager::new(config_file.path().to_path_buf());
 
         let config = manager.load_config().unwrap();
@@ -340,12 +337,15 @@ mod tests {
     #[test]
     fn test_load_section() {
         let config_file = create_test_config_file(
-            "database.host=localhost\ndatabase.port=5432\napp.name=myapp\napp.version=1.0\n"
+            "database.host=localhost\ndatabase.port=5432\napp.name=myapp\napp.version=1.0\n",
         );
         let mut manager = ConfigurationManager::new(config_file.path().to_path_buf());
 
         let db_section = manager.load_section("database").unwrap();
-        assert_eq!(db_section.get("host").map(|s| s.as_str()), Some("localhost"));
+        assert_eq!(
+            db_section.get("host").map(|s| s.as_str()),
+            Some("localhost")
+        );
         assert_eq!(db_section.get("port").map(|s| s.as_str()), Some("5432"));
         assert!(!db_section.contains_key("name"));
     }
@@ -362,7 +362,7 @@ mod tests {
     #[test]
     fn test_parsing_optimization_with_capacity() {
         let config_file = create_test_config_file(
-            "key1=value1\nkey2=value2\nkey3=value3\nkey4=value4\nkey5=value5\n"
+            "key1=value1\nkey2=value2\nkey3=value3\nkey4=value4\nkey5=value5\n",
         );
         let mut manager = ConfigurationManager::new(config_file.path().to_path_buf());
 
@@ -423,7 +423,7 @@ mod property_tests {
         #[test]
         fn prop_configuration_parsing_improvement(
             config_lines in prop::collection::vec(
-                (prop::string::string_regex("[a-z0-9_]+").unwrap(), 
+                (prop::string::string_regex("[a-z0-9_]+").unwrap(),
                  prop::string::string_regex("\\w+").unwrap()),
                 1..20
             )
@@ -431,7 +431,7 @@ mod property_tests {
             // Build config content from unique keys
             let mut config_content = String::new();
             let mut seen_keys = std::collections::HashSet::new();
-            
+
             for (key, value) in config_lines {
                 if !seen_keys.contains(&key) {
                     config_content.push_str(&format!("{}={}\n", key, value));
@@ -453,10 +453,10 @@ mod property_tests {
                 .lines()
                 .filter(|line| !line.trim().is_empty() && !line.trim().starts_with('#'))
                 .count();
-            
-            prop_assert_eq!(config.len(), expected_pairs, 
+
+            prop_assert_eq!(config.len(), expected_pairs,
                 "parsed config should have same number of entries as input");
-            
+
             // Verify all keys are present
             for line in config_content.lines() {
                 if let Some((key, value)) = line.split_once('=') {

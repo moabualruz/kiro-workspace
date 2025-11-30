@@ -20,17 +20,18 @@
 //! let report = auditor.generate_report(&all_gaps)?;
 //! ```
 
+use crate::infrastructure::document_management::logging::{LogLevel, StructuredLogEntry};
 use crate::infrastructure::security::types::{
     AuditReport, CodeLocation, InputEntryPoint, InputType, Priority, Recommendation, Severity,
     ValidationApproach, ValidationGap, VulnerabilityType,
 };
-use crate::infrastructure::document_management::logging::{LogLevel, StructuredLogEntry};
 use chrono::Utc;
 use std::error::Error;
 use std::fmt;
 
 /// Error type for input auditor operations.
 #[derive(Debug, Clone)]
+#[allow(clippy::enum_variant_names)]
 pub enum InputAuditorError {
     /// Error scanning entry points
     ScanError(String),
@@ -49,10 +50,10 @@ impl fmt::Display for InputAuditorError {
             InputAuditorError::AnalysisError(msg) => write!(f, "Analysis error: {}", msg),
             InputAuditorError::GapIdentificationError(msg) => {
                 write!(f, "Gap identification error: {}", msg)
-            }
+            },
             InputAuditorError::ReportGenerationError(msg) => {
                 write!(f, "Report generation error: {}", msg)
-            }
+            },
         }
     }
 }
@@ -105,52 +106,86 @@ impl InputAuditor {
     /// Returns an error if scanning fails.
     pub fn scan_entry_points(&self) -> Result<Vec<InputEntryPoint>, InputAuditorError> {
         // Log scan start
-        let scan_start_log = StructuredLogEntry::new("input_auditor_scan", "Starting input entry point scan")
-            .with_level(LogLevel::Info)
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let scan_start_log =
+            StructuredLogEntry::new("input_auditor_scan", "Starting input entry point scan")
+                .with_level(LogLevel::Info)
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
         println!("{}", scan_start_log.to_json_pretty().unwrap_or_default());
 
         // Scan CLI argument parsing code
         let mut entry_points = self.scan_cli_entry_points()?;
         let cli_count = entry_points.len();
-        let cli_log = StructuredLogEntry::new("input_auditor_scan", format!("Scanned CLI entry points: {}", cli_count))
-            .with_level(LogLevel::Debug)
-            .with_context("entry_point_type".to_string(), serde_json::json!("CLI"));
+        let cli_log = StructuredLogEntry::new(
+            "input_auditor_scan",
+            format!("Scanned CLI entry points: {}", cli_count),
+        )
+        .with_level(LogLevel::Debug)
+        .with_context("entry_point_type".to_string(), serde_json::json!("CLI"));
         println!("{}", cli_log.to_json_pretty().unwrap_or_default());
 
         // Scan file path handling code
         let file_path_points = self.scan_file_path_entry_points()?;
         let file_path_count = file_path_points.len();
         entry_points.extend(file_path_points);
-        let file_log = StructuredLogEntry::new("input_auditor_scan", format!("Scanned file path entry points: {}", file_path_count))
-            .with_level(LogLevel::Debug)
-            .with_context("entry_point_type".to_string(), serde_json::json!("FilePath"));
+        let file_log = StructuredLogEntry::new(
+            "input_auditor_scan",
+            format!("Scanned file path entry points: {}", file_path_count),
+        )
+        .with_level(LogLevel::Debug)
+        .with_context(
+            "entry_point_type".to_string(),
+            serde_json::json!("FilePath"),
+        );
         println!("{}", file_log.to_json_pretty().unwrap_or_default());
 
         // Scan API parameter processing code
         let api_points = self.scan_api_entry_points()?;
         let api_count = api_points.len();
         entry_points.extend(api_points);
-        let api_log = StructuredLogEntry::new("input_auditor_scan", format!("Scanned API entry points: {}", api_count))
-            .with_level(LogLevel::Debug)
-            .with_context("entry_point_type".to_string(), serde_json::json!("API"));
+        let api_log = StructuredLogEntry::new(
+            "input_auditor_scan",
+            format!("Scanned API entry points: {}", api_count),
+        )
+        .with_level(LogLevel::Debug)
+        .with_context("entry_point_type".to_string(), serde_json::json!("API"));
         println!("{}", api_log.to_json_pretty().unwrap_or_default());
 
         // Scan configuration value loading code
         let config_points = self.scan_config_entry_points()?;
         let config_count = config_points.len();
         entry_points.extend(config_points);
-        let config_log = StructuredLogEntry::new("input_auditor_scan", format!("Scanned configuration entry points: {}", config_count))
-            .with_level(LogLevel::Debug)
-            .with_context("entry_point_type".to_string(), serde_json::json!("Configuration"));
+        let config_log = StructuredLogEntry::new(
+            "input_auditor_scan",
+            format!("Scanned configuration entry points: {}", config_count),
+        )
+        .with_level(LogLevel::Debug)
+        .with_context(
+            "entry_point_type".to_string(),
+            serde_json::json!("Configuration"),
+        );
         println!("{}", config_log.to_json_pretty().unwrap_or_default());
 
         // Log scan completion
         let total_count = entry_points.len();
-        let scan_complete_log = StructuredLogEntry::new("input_auditor_scan", format!("Input entry point scan completed: {} total entry points identified", total_count))
-            .with_level(LogLevel::Info)
-            .with_context("total_entry_points".to_string(), serde_json::json!(total_count))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
+        let scan_complete_log = StructuredLogEntry::new(
+            "input_auditor_scan",
+            format!(
+                "Input entry point scan completed: {} total entry points identified",
+                total_count
+            ),
+        )
+        .with_level(LogLevel::Info)
+        .with_context(
+            "total_entry_points".to_string(),
+            serde_json::json!(total_count),
+        )
+        .with_context(
+            "timestamp".to_string(),
+            serde_json::json!(Utc::now().to_rfc3339()),
+        );
         println!("{}", scan_complete_log.to_json_pretty().unwrap_or_default());
 
         Ok(entry_points)
@@ -375,7 +410,10 @@ impl InputAuditor {
     ) -> Result<ValidationAnalysis, InputAuditorError> {
         let has_validation = !entry_point.current_validation.validation_rules.is_empty()
             && entry_point.current_validation.validation_rules != "None";
-        let has_sanitization = !entry_point.current_validation.sanitization_methods.is_empty()
+        let has_sanitization = !entry_point
+            .current_validation
+            .sanitization_methods
+            .is_empty()
             && entry_point.current_validation.sanitization_methods != "None";
         let has_error_handling = !entry_point.current_validation.error_handling.is_empty()
             && entry_point.current_validation.error_handling != "None";
@@ -413,19 +451,31 @@ impl InputAuditor {
                         severity: Severity::High,
                         remediation: "Add shell metacharacter detection and escaping".to_string(),
                     };
-                    
+
                     // Log gap identification
-                    let gap_log = StructuredLogEntry::new("input_auditor_gap_identified", "Command injection vulnerability identified")
-                        .with_level(LogLevel::Warn)
-                        .with_context("entry_point_file".to_string(), serde_json::json!(&entry_point.location.file))
-                        .with_context("entry_point_line".to_string(), serde_json::json!(entry_point.location.line))
-                        .with_context("vulnerability_type".to_string(), serde_json::json!("CommandInjection"))
-                        .with_context("severity".to_string(), serde_json::json!("High"));
+                    let gap_log = StructuredLogEntry::new(
+                        "input_auditor_gap_identified",
+                        "Command injection vulnerability identified",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context(
+                        "entry_point_file".to_string(),
+                        serde_json::json!(&entry_point.location.file),
+                    )
+                    .with_context(
+                        "entry_point_line".to_string(),
+                        serde_json::json!(entry_point.location.line),
+                    )
+                    .with_context(
+                        "vulnerability_type".to_string(),
+                        serde_json::json!("CommandInjection"),
+                    )
+                    .with_context("severity".to_string(), serde_json::json!("High"));
                     println!("{}", gap_log.to_json_pretty().unwrap_or_default());
-                    
+
                     gaps.push(gap);
                 }
-            }
+            },
             InputType::FilePath => {
                 // File paths need traversal prevention
                 if !entry_point
@@ -443,19 +493,31 @@ impl InputAuditor {
                         severity: Severity::Critical,
                         remediation: "Add path canonicalization and boundary checking".to_string(),
                     };
-                    
+
                     // Log gap identification
-                    let gap_log = StructuredLogEntry::new("input_auditor_gap_identified", "Path traversal vulnerability identified")
-                        .with_level(LogLevel::Warn)
-                        .with_context("entry_point_file".to_string(), serde_json::json!(&entry_point.location.file))
-                        .with_context("entry_point_line".to_string(), serde_json::json!(entry_point.location.line))
-                        .with_context("vulnerability_type".to_string(), serde_json::json!("PathTraversal"))
-                        .with_context("severity".to_string(), serde_json::json!("Critical"));
+                    let gap_log = StructuredLogEntry::new(
+                        "input_auditor_gap_identified",
+                        "Path traversal vulnerability identified",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context(
+                        "entry_point_file".to_string(),
+                        serde_json::json!(&entry_point.location.file),
+                    )
+                    .with_context(
+                        "entry_point_line".to_string(),
+                        serde_json::json!(entry_point.location.line),
+                    )
+                    .with_context(
+                        "vulnerability_type".to_string(),
+                        serde_json::json!("PathTraversal"),
+                    )
+                    .with_context("severity".to_string(), serde_json::json!("Critical"));
                     println!("{}", gap_log.to_json_pretty().unwrap_or_default());
-                    
+
                     gaps.push(gap);
                 }
-            }
+            },
             InputType::ApiParameter => {
                 // API parameters need injection prevention
                 if !entry_point
@@ -471,44 +533,71 @@ impl InputAuditor {
                         entry_point: entry_point.clone(),
                         vulnerability_type: VulnerabilityType::SqlInjection,
                         severity: Severity::High,
-                        remediation: "Add parameterized query support and input escaping".to_string(),
+                        remediation: "Add parameterized query support and input escaping"
+                            .to_string(),
                     };
-                    
+
                     // Log gap identification
-                    let gap_log = StructuredLogEntry::new("input_auditor_gap_identified", "SQL injection vulnerability identified")
-                        .with_level(LogLevel::Warn)
-                        .with_context("entry_point_file".to_string(), serde_json::json!(&entry_point.location.file))
-                        .with_context("entry_point_line".to_string(), serde_json::json!(entry_point.location.line))
-                        .with_context("vulnerability_type".to_string(), serde_json::json!("SqlInjection"))
-                        .with_context("severity".to_string(), serde_json::json!("High"));
+                    let gap_log = StructuredLogEntry::new(
+                        "input_auditor_gap_identified",
+                        "SQL injection vulnerability identified",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context(
+                        "entry_point_file".to_string(),
+                        serde_json::json!(&entry_point.location.file),
+                    )
+                    .with_context(
+                        "entry_point_line".to_string(),
+                        serde_json::json!(entry_point.location.line),
+                    )
+                    .with_context(
+                        "vulnerability_type".to_string(),
+                        serde_json::json!("SqlInjection"),
+                    )
+                    .with_context("severity".to_string(), serde_json::json!("High"));
                     println!("{}", gap_log.to_json_pretty().unwrap_or_default());
-                    
+
                     gaps.push(gap);
                 }
-            }
+            },
             InputType::ConfigurationValue => {
                 // Configuration values need type validation
                 if entry_point.current_validation.validation_rules == "None" {
                     let gap = ValidationGap {
                         entry_point: entry_point.clone(),
-                        vulnerability_type: VulnerabilityType::Other("Invalid Configuration".to_string()),
+                        vulnerability_type: VulnerabilityType::Other(
+                            "Invalid Configuration".to_string(),
+                        ),
                         severity: Severity::Medium,
                         remediation: "Add type and format validation for configuration values"
                             .to_string(),
                     };
-                    
+
                     // Log gap identification
-                    let gap_log = StructuredLogEntry::new("input_auditor_gap_identified", "Configuration validation gap identified")
-                        .with_level(LogLevel::Warn)
-                        .with_context("entry_point_file".to_string(), serde_json::json!(&entry_point.location.file))
-                        .with_context("entry_point_line".to_string(), serde_json::json!(entry_point.location.line))
-                        .with_context("vulnerability_type".to_string(), serde_json::json!("InvalidConfiguration"))
-                        .with_context("severity".to_string(), serde_json::json!("Medium"));
+                    let gap_log = StructuredLogEntry::new(
+                        "input_auditor_gap_identified",
+                        "Configuration validation gap identified",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context(
+                        "entry_point_file".to_string(),
+                        serde_json::json!(&entry_point.location.file),
+                    )
+                    .with_context(
+                        "entry_point_line".to_string(),
+                        serde_json::json!(entry_point.location.line),
+                    )
+                    .with_context(
+                        "vulnerability_type".to_string(),
+                        serde_json::json!("InvalidConfiguration"),
+                    )
+                    .with_context("severity".to_string(), serde_json::json!("Medium"));
                     println!("{}", gap_log.to_json_pretty().unwrap_or_default());
-                    
+
                     gaps.push(gap);
                 }
-            }
+            },
             InputType::UserInput => {
                 // User input needs comprehensive validation
                 if entry_point.current_validation.validation_rules == "None" {
@@ -519,19 +608,31 @@ impl InputAuditor {
                         remediation: "Add comprehensive input validation and sanitization"
                             .to_string(),
                     };
-                    
+
                     // Log gap identification
-                    let gap_log = StructuredLogEntry::new("input_auditor_gap_identified", "User input validation gap identified")
-                        .with_level(LogLevel::Warn)
-                        .with_context("entry_point_file".to_string(), serde_json::json!(&entry_point.location.file))
-                        .with_context("entry_point_line".to_string(), serde_json::json!(entry_point.location.line))
-                        .with_context("vulnerability_type".to_string(), serde_json::json!("NoValidation"))
-                        .with_context("severity".to_string(), serde_json::json!("High"));
+                    let gap_log = StructuredLogEntry::new(
+                        "input_auditor_gap_identified",
+                        "User input validation gap identified",
+                    )
+                    .with_level(LogLevel::Warn)
+                    .with_context(
+                        "entry_point_file".to_string(),
+                        serde_json::json!(&entry_point.location.file),
+                    )
+                    .with_context(
+                        "entry_point_line".to_string(),
+                        serde_json::json!(entry_point.location.line),
+                    )
+                    .with_context(
+                        "vulnerability_type".to_string(),
+                        serde_json::json!("NoValidation"),
+                    )
+                    .with_context("severity".to_string(), serde_json::json!("High"));
                     println!("{}", gap_log.to_json_pretty().unwrap_or_default());
-                    
+
                     gaps.push(gap);
                 }
-            }
+            },
         }
 
         // Check for missing sanitization
@@ -542,16 +643,28 @@ impl InputAuditor {
                 severity: Severity::Medium,
                 remediation: "Add context-appropriate sanitization".to_string(),
             };
-            
+
             // Log gap identification
-            let gap_log = StructuredLogEntry::new("input_auditor_gap_identified", "Missing sanitization identified")
-                .with_level(LogLevel::Warn)
-                .with_context("entry_point_file".to_string(), serde_json::json!(&entry_point.location.file))
-                .with_context("entry_point_line".to_string(), serde_json::json!(entry_point.location.line))
-                .with_context("vulnerability_type".to_string(), serde_json::json!("NoSanitization"))
-                .with_context("severity".to_string(), serde_json::json!("Medium"));
+            let gap_log = StructuredLogEntry::new(
+                "input_auditor_gap_identified",
+                "Missing sanitization identified",
+            )
+            .with_level(LogLevel::Warn)
+            .with_context(
+                "entry_point_file".to_string(),
+                serde_json::json!(&entry_point.location.file),
+            )
+            .with_context(
+                "entry_point_line".to_string(),
+                serde_json::json!(entry_point.location.line),
+            )
+            .with_context(
+                "vulnerability_type".to_string(),
+                serde_json::json!("NoSanitization"),
+            )
+            .with_context("severity".to_string(), serde_json::json!("Medium"));
             println!("{}", gap_log.to_json_pretty().unwrap_or_default());
-            
+
             gaps.push(gap);
         }
 
@@ -583,11 +696,17 @@ impl InputAuditor {
     /// # Returns
     ///
     /// A comprehensive audit report with recommendations.
-    pub fn generate_report(&self, gaps: &[ValidationGap]) -> Result<AuditReport, InputAuditorError> {
+    pub fn generate_report(
+        &self,
+        gaps: &[ValidationGap],
+    ) -> Result<AuditReport, InputAuditorError> {
         // Log report generation start
-        let report_start_log = StructuredLogEntry::new("input_auditor_report_generation", "Starting audit report generation")
-            .with_level(LogLevel::Info)
-            .with_context("total_gaps".to_string(), serde_json::json!(gaps.len()));
+        let report_start_log = StructuredLogEntry::new(
+            "input_auditor_report_generation",
+            "Starting audit report generation",
+        )
+        .with_level(LogLevel::Info)
+        .with_context("total_gaps".to_string(), serde_json::json!(gaps.len()));
         println!("{}", report_start_log.to_json_pretty().unwrap_or_default());
 
         // Collect all unique entry points
@@ -618,14 +737,33 @@ impl InputAuditor {
         let recommendations = self.generate_recommendations(gaps)?;
 
         // Log report summary
-        let report_summary_log = StructuredLogEntry::new("input_auditor_report_generation", "Audit report generated")
-            .with_level(LogLevel::Info)
-            .with_context("total_entry_points".to_string(), serde_json::json!(total_entry_points))
-            .with_context("validated_entry_points".to_string(), serde_json::json!(validated_entry_points))
-            .with_context("identified_gaps".to_string(), serde_json::json!(identified_gaps))
-            .with_context("recommendations_count".to_string(), serde_json::json!(recommendations.len()))
-            .with_context("timestamp".to_string(), serde_json::json!(Utc::now().to_rfc3339()));
-        println!("{}", report_summary_log.to_json_pretty().unwrap_or_default());
+        let report_summary_log =
+            StructuredLogEntry::new("input_auditor_report_generation", "Audit report generated")
+                .with_level(LogLevel::Info)
+                .with_context(
+                    "total_entry_points".to_string(),
+                    serde_json::json!(total_entry_points),
+                )
+                .with_context(
+                    "validated_entry_points".to_string(),
+                    serde_json::json!(validated_entry_points),
+                )
+                .with_context(
+                    "identified_gaps".to_string(),
+                    serde_json::json!(identified_gaps),
+                )
+                .with_context(
+                    "recommendations_count".to_string(),
+                    serde_json::json!(recommendations.len()),
+                )
+                .with_context(
+                    "timestamp".to_string(),
+                    serde_json::json!(Utc::now().to_rfc3339()),
+                );
+        println!(
+            "{}",
+            report_summary_log.to_json_pretty().unwrap_or_default()
+        );
 
         Ok(AuditReport {
             total_entry_points,
@@ -675,8 +813,7 @@ impl InputAuditor {
                         Priority::High,
                         "Implement SQL injection prevention".to_string(),
                         vec![
-                            "Use parameterized queries instead of string concatenation"
-                                .to_string(),
+                            "Use parameterized queries instead of string concatenation".to_string(),
                             "Validate input against allowlist patterns".to_string(),
                             "Escape special characters for SQL context".to_string(),
                             "Use prepared statements for all database queries".to_string(),
@@ -687,8 +824,7 @@ impl InputAuditor {
                         "Implement XSS injection prevention".to_string(),
                         vec![
                             "Escape HTML special characters in output".to_string(),
-                            "Use context-appropriate encoding (HTML, JavaScript, URL)"
-                                .to_string(),
+                            "Use context-appropriate encoding (HTML, JavaScript, URL)".to_string(),
                             "Validate input against allowlist patterns".to_string(),
                             "Use templating engines with auto-escaping".to_string(),
                         ],
@@ -738,7 +874,9 @@ mod tests {
     #[test]
     fn test_scan_entry_points() {
         let auditor = InputAuditor::new();
-        let entry_points = auditor.scan_entry_points().expect("Failed to scan entry points");
+        let entry_points = auditor
+            .scan_entry_points()
+            .expect("Failed to scan entry points");
         assert!(!entry_points.is_empty());
         assert!(entry_points.len() >= 10);
     }
@@ -750,7 +888,9 @@ mod tests {
             .scan_cli_entry_points()
             .expect("Failed to scan CLI entry points");
         assert_eq!(entry_points.len(), 4);
-        assert!(entry_points.iter().all(|ep| ep.input_type == InputType::CliArgument));
+        assert!(entry_points
+            .iter()
+            .all(|ep| ep.input_type == InputType::CliArgument));
     }
 
     #[test]
@@ -760,7 +900,9 @@ mod tests {
             .scan_file_path_entry_points()
             .expect("Failed to scan file path entry points");
         assert_eq!(entry_points.len(), 3);
-        assert!(entry_points.iter().all(|ep| ep.input_type == InputType::FilePath));
+        assert!(entry_points
+            .iter()
+            .all(|ep| ep.input_type == InputType::FilePath));
     }
 
     #[test]
@@ -770,7 +912,9 @@ mod tests {
             .scan_api_entry_points()
             .expect("Failed to scan API entry points");
         assert_eq!(entry_points.len(), 2);
-        assert!(entry_points.iter().all(|ep| ep.input_type == InputType::ApiParameter));
+        assert!(entry_points
+            .iter()
+            .all(|ep| ep.input_type == InputType::ApiParameter));
     }
 
     #[test]

@@ -3,8 +3,8 @@
 //! This module provides functionality for organizing compiled binaries by platform,
 //! applying platform-specific naming conventions, and tracking artifact metadata.
 
-use crate::infrastructure::build::cross_platform::BuildTarget;
 use crate::infrastructure::build::coordinator::BuildResult;
+use crate::infrastructure::build::cross_platform::BuildTarget;
 use serde::{Deserialize, Serialize};
 use std::collections::HashMap;
 use std::fs;
@@ -157,20 +157,23 @@ impl DefaultArtifactManager {
         output_dir: &Path,
     ) -> Result<(PathBuf, u64), ArtifactError> {
         // Ensure output directory exists
-        fs::create_dir_all(output_dir)
-            .map_err(|e| ArtifactError::OrganizationError(format!("Failed to create output directory: {}", e)))?;
+        fs::create_dir_all(output_dir).map_err(|e| {
+            ArtifactError::OrganizationError(format!("Failed to create output directory: {}", e))
+        })?;
 
         // Generate the destination path with platform-specific naming
         let binary_name = self.generate_binary_name(target);
         let dest_path = output_dir.join(&binary_name);
 
         // Copy the binary
-        fs::copy(source, &dest_path)
-            .map_err(|e| ArtifactError::OrganizationError(format!("Failed to copy binary: {}", e)))?;
+        fs::copy(source, &dest_path).map_err(|e| {
+            ArtifactError::OrganizationError(format!("Failed to copy binary: {}", e))
+        })?;
 
         // Get file size
-        let metadata = fs::metadata(&dest_path)
-            .map_err(|e| ArtifactError::OrganizationError(format!("Failed to get file metadata: {}", e)))?;
+        let metadata = fs::metadata(&dest_path).map_err(|e| {
+            ArtifactError::OrganizationError(format!("Failed to get file metadata: {}", e))
+        })?;
 
         Ok((dest_path, metadata.len()))
     }
@@ -191,15 +194,16 @@ impl ArtifactManager for DefaultArtifactManager {
             }
 
             // Get the binary path from the result
-            let source_path = result
-                .binary_path
-                .as_ref()
-                .ok_or_else(|| ArtifactError::OrganizationError(
-                    format!("No binary path for successful build of {}", result.target.name),
-                ))?;
+            let source_path = result.binary_path.as_ref().ok_or_else(|| {
+                ArtifactError::OrganizationError(format!(
+                    "No binary path for successful build of {}",
+                    result.target.name
+                ))
+            })?;
 
             // Copy binary to output directory with platform-specific naming
-            let (dest_path, size_bytes) = self.copy_binary_to_output(source_path, &result.target, output_dir)?;
+            let (dest_path, size_bytes) =
+                self.copy_binary_to_output(source_path, &result.target, output_dir)?;
 
             // Create artifact metadata
             let metadata = ArtifactMetadata::new(
@@ -229,8 +233,9 @@ impl ArtifactManager for DefaultArtifactManager {
             "timestamp": chrono::Utc::now().to_rfc3339(),
         });
 
-        serde_json::to_string_pretty(&manifest)
-            .map_err(|e| ArtifactError::ManifestError(format!("Failed to serialize manifest: {}", e)))
+        serde_json::to_string_pretty(&manifest).map_err(|e| {
+            ArtifactError::ManifestError(format!("Failed to serialize manifest: {}", e))
+        })
     }
 
     fn verify_all_binaries_exist(
@@ -289,13 +294,22 @@ mod tests {
         let manager = DefaultArtifactManager::new("automation".to_string());
 
         let linux_target = BuildTarget::linux_x86_64();
-        assert_eq!(manager.generate_binary_name(&linux_target), "automation-linux-x86_64");
+        assert_eq!(
+            manager.generate_binary_name(&linux_target),
+            "automation-linux-x86_64"
+        );
 
         let windows_target = BuildTarget::windows_x86_64();
-        assert_eq!(manager.generate_binary_name(&windows_target), "automation-windows-x86_64.exe");
+        assert_eq!(
+            manager.generate_binary_name(&windows_target),
+            "automation-windows-x86_64.exe"
+        );
 
         let macos_arm_target = BuildTarget::macos_arm64();
-        assert_eq!(manager.generate_binary_name(&macos_arm_target), "automation-macos-arm64");
+        assert_eq!(
+            manager.generate_binary_name(&macos_arm_target),
+            "automation-macos-arm64"
+        );
     }
 
     #[test]
@@ -306,7 +320,10 @@ mod tests {
         let target = BuildTarget::linux_x86_64();
         let path = manager.get_artifact_path(&target, output_dir);
 
-        assert_eq!(path, PathBuf::from("/tmp/artifacts/automation-linux-x86_64"));
+        assert_eq!(
+            path,
+            PathBuf::from("/tmp/artifacts/automation-linux-x86_64")
+        );
     }
 
     #[test]
@@ -317,7 +334,10 @@ mod tests {
         let target = BuildTarget::windows_x86_64();
         let path = manager.get_artifact_path(&target, output_dir);
 
-        assert_eq!(path, PathBuf::from("/tmp/artifacts/automation-windows-x86_64.exe"));
+        assert_eq!(
+            path,
+            PathBuf::from("/tmp/artifacts/automation-windows-x86_64.exe")
+        );
     }
 
     #[test]
@@ -427,10 +447,22 @@ mod tests {
 
         // Verify all paths are unique
         assert_eq!(paths.len(), 4);
-        assert_eq!(paths[0], PathBuf::from("/tmp/artifacts/automation-linux-x86_64"));
-        assert_eq!(paths[1], PathBuf::from("/tmp/artifacts/automation-macos-x86_64"));
-        assert_eq!(paths[2], PathBuf::from("/tmp/artifacts/automation-macos-arm64"));
-        assert_eq!(paths[3], PathBuf::from("/tmp/artifacts/automation-windows-x86_64.exe"));
+        assert_eq!(
+            paths[0],
+            PathBuf::from("/tmp/artifacts/automation-linux-x86_64")
+        );
+        assert_eq!(
+            paths[1],
+            PathBuf::from("/tmp/artifacts/automation-macos-x86_64")
+        );
+        assert_eq!(
+            paths[2],
+            PathBuf::from("/tmp/artifacts/automation-macos-arm64")
+        );
+        assert_eq!(
+            paths[3],
+            PathBuf::from("/tmp/artifacts/automation-windows-x86_64.exe")
+        );
     }
 
     #[test]
@@ -440,7 +472,10 @@ mod tests {
 
         let target = BuildTarget::linux_x86_64();
 
-        assert_eq!(manager1.generate_binary_name(&target), "automation-linux-x86_64");
+        assert_eq!(
+            manager1.generate_binary_name(&target),
+            "automation-linux-x86_64"
+        );
         assert_eq!(manager2.generate_binary_name(&target), "tool-linux-x86_64");
     }
 
@@ -450,7 +485,9 @@ mod tests {
         let output_dir = Path::new("/tmp/test_artifacts");
 
         let results = vec![];
-        let missing = manager.verify_all_binaries_exist(&results, output_dir).unwrap();
+        let missing = manager
+            .verify_all_binaries_exist(&results, output_dir)
+            .unwrap();
 
         assert_eq!(missing.len(), 0);
     }
@@ -464,7 +501,9 @@ mod tests {
         let failed_result = BuildResult::failed(target, "compilation error".to_string(), 1000);
 
         let results = vec![failed_result];
-        let missing = manager.verify_all_binaries_exist(&results, output_dir).unwrap();
+        let missing = manager
+            .verify_all_binaries_exist(&results, output_dir)
+            .unwrap();
 
         // Failed builds should be skipped
         assert_eq!(missing.len(), 0);
@@ -476,10 +515,13 @@ mod tests {
         let output_dir = Path::new("/tmp/nonexistent_artifacts");
 
         let target = BuildTarget::linux_x86_64();
-        let result = BuildResult::success(target, PathBuf::from("/tmp/automation-linux-x86_64"), 5000);
+        let result =
+            BuildResult::success(target, PathBuf::from("/tmp/automation-linux-x86_64"), 5000);
 
         let results = vec![result];
-        let missing = manager.verify_all_binaries_exist(&results, output_dir).unwrap();
+        let missing = manager
+            .verify_all_binaries_exist(&results, output_dir)
+            .unwrap();
 
         // Since the output directory doesn't exist, the binary should be reported as missing
         assert_eq!(missing.len(), 1);
@@ -502,7 +544,9 @@ mod tests {
             .map(|t| BuildResult::success(t.clone(), PathBuf::from("/tmp/binary"), 5000))
             .collect();
 
-        let missing = manager.verify_all_binaries_exist(&results, output_dir).unwrap();
+        let missing = manager
+            .verify_all_binaries_exist(&results, output_dir)
+            .unwrap();
 
         // All binaries should be reported as missing
         assert_eq!(missing.len(), 3);

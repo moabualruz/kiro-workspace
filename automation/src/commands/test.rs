@@ -154,14 +154,14 @@ fn get_test_command(project_type: &ProjectType) -> (&'static str, Vec<&'static s
             } else {
                 ("python", vec!["-m", "unittest", "discover"])
             }
-        }
+        },
         ProjectType::GradleKotlin | ProjectType::Gradle => {
             #[cfg(target_os = "windows")]
             return ("gradlew.bat", vec!["test"]);
 
             #[cfg(not(target_os = "windows"))]
             return ("./gradlew", vec!["test"]);
-        }
+        },
         ProjectType::Maven => ("mvn", vec!["test"]),
         ProjectType::Php => {
             if command_exists("phpunit") {
@@ -169,7 +169,7 @@ fn get_test_command(project_type: &ProjectType) -> (&'static str, Vec<&'static s
             } else {
                 ("", vec![])
             }
-        }
+        },
         ProjectType::Flutter => ("flutter", vec!["test"]),
         ProjectType::Unknown => ("", vec![]),
     }

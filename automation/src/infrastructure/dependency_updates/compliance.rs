@@ -1,10 +1,10 @@
 //! Security compliance verification and reporting
 
+use super::error::Result;
+use super::types::Dependency;
+use crate::infrastructure::security::Severity as SecuritySeverity;
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use crate::infrastructure::security::Severity as SecuritySeverity;
-use super::types::Dependency;
-use super::error::Result;
 
 /// Compliance status
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, PartialEq, Eq)]
@@ -207,14 +207,14 @@ impl ComplianceReport {
         match (&self.overall_status, &result.status) {
             (ComplianceStatus::Pass, ComplianceStatus::Fail) => {
                 self.overall_status = ComplianceStatus::Fail;
-            }
+            },
             (ComplianceStatus::Pass, ComplianceStatus::PartialPass) => {
                 self.overall_status = ComplianceStatus::PartialPass;
-            }
+            },
             (ComplianceStatus::PartialPass, ComplianceStatus::Fail) => {
                 self.overall_status = ComplianceStatus::Fail;
-            }
-            _ => {}
+            },
+            _ => {},
         }
         self.results.push(result);
         self
@@ -335,16 +335,25 @@ impl ComplianceReporter for DefaultComplianceReporter {
         // Header
         output.push_str("# Security Compliance Report\n\n");
         output.push_str(&format!("**Report ID**: {}\n", report.report_id));
-        output.push_str(&format!("**Generated**: {}\n", report.generated_date.format("%Y-%m-%d %H:%M:%S UTC")));
-        output.push_str(&format!("**Dependencies Checked**: {}\n", report.dependencies_checked));
-        output.push_str(&format!("**Overall Status**: {}\n\n", report.overall_status));
+        output.push_str(&format!(
+            "**Generated**: {}\n",
+            report.generated_date.format("%Y-%m-%d %H:%M:%S UTC")
+        ));
+        output.push_str(&format!(
+            "**Dependencies Checked**: {}\n",
+            report.dependencies_checked
+        ));
+        output.push_str(&format!(
+            "**Overall Status**: {}\n\n",
+            report.overall_status
+        ));
 
         // Standards Checked
         output.push_str("## Standards Checked\n\n");
         for standard in &report.standards_checked {
             output.push_str(&format!("- {}\n", standard));
         }
-        output.push_str("\n");
+        output.push('\n');
 
         // Results
         output.push_str("## Compliance Results\n\n");
@@ -355,9 +364,12 @@ impl ComplianceReporter for DefaultComplianceReporter {
             if !result.violations.is_empty() {
                 output.push_str("**Violations**:\n\n");
                 for violation in &result.violations {
-                    output.push_str(&format!("- **{}**: {} [{}]\n", violation.crate_name, violation.issue, violation.severity));
+                    output.push_str(&format!(
+                        "- **{}**: {} [{}]\n",
+                        violation.crate_name, violation.issue, violation.severity
+                    ));
                 }
-                output.push_str("\n");
+                output.push('\n');
             }
 
             if !result.remediation_steps.is_empty() {
@@ -365,15 +377,21 @@ impl ComplianceReporter for DefaultComplianceReporter {
                 for (i, step) in result.remediation_steps.iter().enumerate() {
                     output.push_str(&format!("{}. {}\n", i + 1, step));
                 }
-                output.push_str("\n");
+                output.push('\n');
             }
         }
 
         // Certificate
         if let Some(cert) = &report.certificate {
             output.push_str("## Compliance Certificate\n\n");
-            output.push_str(&format!("**Issued**: {}\n", cert.issued_date.format("%Y-%m-%d %H:%M:%S UTC")));
-            output.push_str(&format!("**Valid Until**: {}\n", cert.valid_until.format("%Y-%m-%d %H:%M:%S UTC")));
+            output.push_str(&format!(
+                "**Issued**: {}\n",
+                cert.issued_date.format("%Y-%m-%d %H:%M:%S UTC")
+            ));
+            output.push_str(&format!(
+                "**Valid Until**: {}\n",
+                cert.valid_until.format("%Y-%m-%d %H:%M:%S UTC")
+            ));
             output.push_str(&format!("**Signature**: {}\n\n", cert.signature));
             output.push_str("**Standards Verified**:\n\n");
             for standard in &cert.standards_verified {
@@ -427,11 +445,11 @@ impl CertificateGenerator for DefaultCertificateGenerator {
         // Generate SHA256 hash of the report as signature
         let report_json = serde_json::to_string(report)
             .map_err(|e| super::error::Error::ComplianceError(e.to_string()))?;
-        
+
         // Use SHA256 hash of the report as the signature
         use std::collections::hash_map::DefaultHasher;
         use std::hash::{Hash, Hasher};
-        
+
         let mut hasher = DefaultHasher::new();
         report_json.hash(&mut hasher);
         let signature = format!("{:x}", hasher.finish());
@@ -567,8 +585,7 @@ mod tests {
         let result_pass = ComplianceResult::new("standard-1", ComplianceStatus::Pass);
         let result_fail = ComplianceResult::new("standard-2", ComplianceStatus::Fail);
 
-        let report = ComplianceReport::new("report-001", 10)
-            .with_result(result_pass);
+        let report = ComplianceReport::new("report-001", 10).with_result(result_pass);
         assert_eq!(report.overall_status, ComplianceStatus::Pass);
 
         let report = report.with_result(result_fail);
@@ -625,8 +642,7 @@ mod tests {
         let later = now + chrono::Duration::days(90);
         let cert = ComplianceCertificate::new(now, later, "abc123def456");
 
-        let report = ComplianceReport::new("report-001", 10)
-            .with_certificate(cert.clone());
+        let report = ComplianceReport::new("report-001", 10).with_certificate(cert.clone());
 
         assert!(report.certificate.is_some());
         assert_eq!(report.certificate.unwrap(), cert);
@@ -634,13 +650,16 @@ mod tests {
 
     #[test]
     fn test_compliance_report_serialization() {
-        let report = ComplianceReport::new("report-001", 10)
-            .with_standard_checked("no-vulnerabilities");
+        let report =
+            ComplianceReport::new("report-001", 10).with_standard_checked("no-vulnerabilities");
 
         let json = serde_json::to_string(&report).unwrap();
         let deserialized: ComplianceReport = serde_json::from_str(&json).unwrap();
         assert_eq!(report.report_id, deserialized.report_id);
-        assert_eq!(report.dependencies_checked, deserialized.dependencies_checked);
+        assert_eq!(
+            report.dependencies_checked,
+            deserialized.dependencies_checked
+        );
     }
 
     #[test]
@@ -676,9 +695,15 @@ mod tests {
         let checker = DefaultComplianceChecker::new();
         let dependencies = vec![Dependency::new("serde", "1.0.0", "1.1.0", true)];
         let report = checker.check_all(&dependencies).unwrap();
-        assert!(report.standards_checked.contains(&"no-vulnerabilities".to_string()));
-        assert!(report.standards_checked.contains(&"maintained-crates".to_string()));
-        assert!(report.standards_checked.contains(&"documented-crates".to_string()));
+        assert!(report
+            .standards_checked
+            .contains(&"no-vulnerabilities".to_string()));
+        assert!(report
+            .standards_checked
+            .contains(&"maintained-crates".to_string()));
+        assert!(report
+            .standards_checked
+            .contains(&"documented-crates".to_string()));
     }
 
     #[test]
@@ -701,8 +726,8 @@ mod tests {
     #[test]
     fn test_default_compliance_reporter_generate_report() {
         let reporter = DefaultComplianceReporter::new();
-        let report = ComplianceReport::new("report-001", 10)
-            .with_standard_checked("no-vulnerabilities");
+        let report =
+            ComplianceReport::new("report-001", 10).with_standard_checked("no-vulnerabilities");
 
         let markdown = reporter.generate_report(&report).unwrap();
         assert!(markdown.contains("Security Compliance Report"));
@@ -714,8 +739,8 @@ mod tests {
     #[test]
     fn test_default_compliance_reporter_generate_json_report() {
         let reporter = DefaultComplianceReporter::new();
-        let report = ComplianceReport::new("report-001", 10)
-            .with_standard_checked("no-vulnerabilities");
+        let report =
+            ComplianceReport::new("report-001", 10).with_standard_checked("no-vulnerabilities");
 
         let json = reporter.generate_json_report(&report).unwrap();
         assert!(json.contains("report-001"));
@@ -735,8 +760,7 @@ mod tests {
             .with_violation(violation)
             .with_remediation_step("Update serde to version 1.2.0");
 
-        let report = ComplianceReport::new("report-001", 10)
-            .with_result(result);
+        let report = ComplianceReport::new("report-001", 10).with_result(result);
 
         let markdown = reporter.generate_report(&report).unwrap();
         assert!(markdown.contains("Violations"));
@@ -754,8 +778,7 @@ mod tests {
         let cert = ComplianceCertificate::new(now, later, "abc123def456")
             .with_standard("no-vulnerabilities");
 
-        let report = ComplianceReport::new("report-001", 10)
-            .with_certificate(cert);
+        let report = ComplianceReport::new("report-001", 10).with_certificate(cert);
 
         let markdown = reporter.generate_report(&report).unwrap();
         assert!(markdown.contains("Compliance Certificate"));
@@ -777,8 +800,12 @@ mod tests {
 
         let cert = generator.generate(&report).unwrap();
         assert_eq!(cert.standards_verified.len(), 2);
-        assert!(cert.standards_verified.contains(&"no-vulnerabilities".to_string()));
-        assert!(cert.standards_verified.contains(&"maintained-crates".to_string()));
+        assert!(cert
+            .standards_verified
+            .contains(&"no-vulnerabilities".to_string()));
+        assert!(cert
+            .standards_verified
+            .contains(&"maintained-crates".to_string()));
         assert!(cert.is_valid());
     }
 
@@ -786,8 +813,7 @@ mod tests {
     fn test_default_certificate_generator_generate_fail() {
         let generator = DefaultCertificateGenerator::new();
         let result = ComplianceResult::new("no-vulnerabilities", ComplianceStatus::Fail);
-        let report = ComplianceReport::new("report-001", 10)
-            .with_result(result);
+        let report = ComplianceReport::new("report-001", 10).with_result(result);
 
         let result = generator.generate(&report);
         assert!(result.is_err());
@@ -797,8 +823,7 @@ mod tests {
     fn test_default_certificate_generator_generate_partial_pass() {
         let generator = DefaultCertificateGenerator::new();
         let result = ComplianceResult::new("no-vulnerabilities", ComplianceStatus::PartialPass);
-        let report = ComplianceReport::new("report-001", 10)
-            .with_result(result);
+        let report = ComplianceReport::new("report-001", 10).with_result(result);
 
         let result = generator.generate(&report);
         assert!(result.is_err());
@@ -807,23 +832,25 @@ mod tests {
     #[test]
     fn test_default_certificate_generator_validity() {
         let generator = DefaultCertificateGenerator::new();
-        let report = ComplianceReport::new("report-001", 10)
-            .with_standard_checked("no-vulnerabilities");
+        let report =
+            ComplianceReport::new("report-001", 10).with_standard_checked("no-vulnerabilities");
 
         let cert = generator.generate(&report).unwrap();
         assert!(cert.is_valid());
-        
+
         // Check that valid_until is approximately 90 days from now
         let expected_valid_until = Utc::now() + chrono::Duration::days(90);
-        let diff = (cert.valid_until - expected_valid_until).num_seconds().abs();
+        let diff = (cert.valid_until - expected_valid_until)
+            .num_seconds()
+            .abs();
         assert!(diff < 60); // Allow 60 seconds difference
     }
 
     #[test]
     fn test_default_certificate_generator_signature() {
         let generator = DefaultCertificateGenerator::new();
-        let report = ComplianceReport::new("report-001", 10)
-            .with_standard_checked("no-vulnerabilities");
+        let report =
+            ComplianceReport::new("report-001", 10).with_standard_checked("no-vulnerabilities");
 
         let cert = generator.generate(&report).unwrap();
         assert!(!cert.signature.is_empty());

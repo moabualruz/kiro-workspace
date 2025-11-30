@@ -351,25 +351,25 @@ impl ArchitecturalPatternExtractor for DefaultArchitecturalPatternExtractor {
         match () {
             _ if self.detect_repository_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::Repository)
-            }
+            },
             _ if self.detect_dependency_injection_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::DependencyInjection)
-            }
+            },
             _ if self.detect_layered_architecture_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::LayeredArchitecture)
-            }
+            },
             _ if self.detect_service_locator_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::ServiceLocator)
-            }
+            },
             _ if self.detect_factory_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::FactoryPattern)
-            }
+            },
             _ if self.detect_singleton_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::SingletonPattern)
-            }
+            },
             _ if self.detect_decorator_pattern(code).is_some() => {
                 Some(ArchitecturalPatternType::DecoratorPattern)
-            }
+            },
             _ => None,
         }
     }

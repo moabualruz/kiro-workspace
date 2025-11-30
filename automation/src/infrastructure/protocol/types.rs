@@ -101,12 +101,12 @@ impl AIMessageType {
             "AnalysisResponse" | "analysisresponse" => Some(AIMessageType::AnalysisResponse),
             "ClarificationResponse" | "clarificationresponse" => {
                 Some(AIMessageType::ClarificationResponse)
-            }
+            },
             "RefinementResponse" | "refinementresponse" => Some(AIMessageType::RefinementResponse),
             "ValidationResponse" | "validationresponse" => Some(AIMessageType::ValidationResponse),
             "DisagreementNotification" | "disagreementnotification" => {
                 Some(AIMessageType::DisagreementNotification)
-            }
+            },
             _ => None,
         }
     }

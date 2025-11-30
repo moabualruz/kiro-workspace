@@ -336,7 +336,7 @@ impl ErrorRecoveryManager {
             ErrorCategory::Integrity => RecoveryStrategy::Rollback,
             ErrorCategory::Permission | ErrorCategory::Configuration | ErrorCategory::System => {
                 RecoveryStrategy::Manual
-            }
+            },
         }
     }
 

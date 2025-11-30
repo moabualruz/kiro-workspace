@@ -155,7 +155,7 @@ impl ExceptionDashboard for DefaultExceptionDashboard {
                 } else {
                     Ok(None)
                 }
-            }
+            },
             None => Ok(None),
         }
     }

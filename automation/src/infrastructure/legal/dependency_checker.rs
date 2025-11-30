@@ -26,12 +26,12 @@ impl DependencyChecker for DependencyCheckerImpl {
                         "requirements.txt" => Self::extract_pip_dependencies(&manifest_path)?,
                         "setup.py" | "pyproject.toml" => {
                             Self::extract_python_dependencies(&manifest_path)?
-                        }
+                        },
                         "go.mod" => Self::extract_go_dependencies(&manifest_path)?,
                         "pom.xml" => Self::extract_maven_dependencies(&manifest_path)?,
                         "build.gradle" | "build.gradle.kts" => {
                             Self::extract_gradle_dependencies(&manifest_path)?
-                        }
+                        },
                         "composer.json" => Self::extract_composer_dependencies(&manifest_path)?,
                         "pubspec.yaml" => Self::extract_dart_dependencies(&manifest_path)?,
                         _ => Vec::new(),
@@ -173,7 +173,7 @@ impl DependencyCheckerImpl {
                 continue;
             }
 
-            let name = if let Some(op_pos) = line.find(|c| c == '=' || c == '<' || c == '>' || c == '!' || c == '~') {
+            let name = if let Some(op_pos) = line.find(['=', '<', '>', '!', '~']) {
                 line[..op_pos].trim().to_string()
             } else {
                 line.to_string()
@@ -215,10 +215,24 @@ impl DependencyCheckerImpl {
                     continue;
                 }
 
-                let name = if let Some(op_pos) = line.find(|c| c == '=' || c == '<' || c == '>' || c == '!' || c == '~' || c == '"' || c == '\'' || c == ',' || c == ']') {
-                    line[..op_pos].trim().trim_matches(|c| c == '"' || c == '\'').to_string()
+                let name = if let Some(op_pos) = line.find(|c| {
+                    c == '='
+                        || c == '<'
+                        || c == '>'
+                        || c == '!'
+                        || c == '~'
+                        || c == '"'
+                        || c == '\''
+                        || c == ','
+                        || c == ']'
+                }) {
+                    line[..op_pos]
+                        .trim()
+                        .trim_matches(|c| c == '"' || c == '\'')
+                        .to_string()
                 } else {
-                    line.trim_matches(|c| c == '"' || c == '\'' || c == ',').to_string()
+                    line.trim_matches(|c| c == '"' || c == '\'' || c == ',')
+                        .to_string()
                 };
 
                 if !name.is_empty() && !name.starts_with('#') {
@@ -306,7 +320,9 @@ impl DependencyCheckerImpl {
         let mut deps = Vec::new();
         for line in content.lines() {
             let line = line.trim();
-            if (line.contains("implementation") || line.contains("api") || line.contains("testImplementation"))
+            if (line.contains("implementation")
+                || line.contains("api")
+                || line.contains("testImplementation"))
                 && line.contains('"')
             {
                 if let Some(start) = line.find('"') {
@@ -317,7 +333,10 @@ impl DependencyCheckerImpl {
                             if !parts.is_empty() {
                                 deps.push(Dependency {
                                     name: parts[0].to_string(),
-                                    version: parts.get(1).map(|s| s.to_string()).unwrap_or_default(),
+                                    version: parts
+                                        .get(1)
+                                        .map(|s| s.to_string())
+                                        .unwrap_or_default(),
                                     license: None,
                                 });
                             }
@@ -371,7 +390,11 @@ impl DependencyCheckerImpl {
                 in_deps = false;
             }
 
-            if in_deps && !line.starts_with("dependencies:") && !line.is_empty() && !line.starts_with('#') {
+            if in_deps
+                && !line.starts_with("dependencies:")
+                && !line.is_empty()
+                && !line.starts_with('#')
+            {
                 let name = if let Some(colon_pos) = line.find(':') {
                     line[..colon_pos].trim().to_string()
                 } else {
@@ -399,23 +422,37 @@ impl DependencyCheckerImpl {
             | LicenseType::BSD3
             | LicenseType::ISC => CompatibilityLevel::Permissive,
             LicenseType::LGPL2 | LicenseType::LGPL3 => CompatibilityLevel::WeakCopyleft,
-            LicenseType::GPL2 | LicenseType::GPL3 | LicenseType::AGPL3 => CompatibilityLevel::StrongCopyleft,
+            LicenseType::GPL2 | LicenseType::GPL3 | LicenseType::AGPL3 => {
+                CompatibilityLevel::StrongCopyleft
+            },
             LicenseType::MPL2 => CompatibilityLevel::WeakCopyleft,
             LicenseType::Unknown => CompatibilityLevel::Unknown,
         }
     }
 
     fn is_compatible(project_level: CompatibilityLevel, dep_level: CompatibilityLevel) -> bool {
-        match (project_level, dep_level) {
-            (CompatibilityLevel::Unknown, _) => true,
-            (_, CompatibilityLevel::Unknown) => true,
-            (CompatibilityLevel::Permissive, _) => true,
-            (CompatibilityLevel::WeakCopyleft, CompatibilityLevel::Permissive) => true,
-            (CompatibilityLevel::WeakCopyleft, CompatibilityLevel::WeakCopyleft) => true,
-            (CompatibilityLevel::StrongCopyleft, CompatibilityLevel::Permissive) => true,
-            (CompatibilityLevel::StrongCopyleft, CompatibilityLevel::StrongCopyleft) => true,
-            _ => false,
-        }
+        matches!(
+            (project_level, dep_level),
+            (CompatibilityLevel::Unknown, _)
+                | (_, CompatibilityLevel::Unknown)
+                | (CompatibilityLevel::Permissive, _)
+                | (
+                    CompatibilityLevel::WeakCopyleft,
+                    CompatibilityLevel::Permissive
+                )
+                | (
+                    CompatibilityLevel::WeakCopyleft,
+                    CompatibilityLevel::WeakCopyleft
+                )
+                | (
+                    CompatibilityLevel::StrongCopyleft,
+                    CompatibilityLevel::Permissive
+                )
+                | (
+                    CompatibilityLevel::StrongCopyleft,
+                    CompatibilityLevel::StrongCopyleft
+                )
+        )
     }
 
     fn get_incompatibility_reason(
@@ -424,21 +461,22 @@ impl DependencyCheckerImpl {
     ) -> String {
         match (project_level, dep_level) {
             (CompatibilityLevel::WeakCopyleft, CompatibilityLevel::StrongCopyleft) => {
-                "Strong copyleft dependency incompatible with weak copyleft project license".to_string()
-            }
+                "Strong copyleft dependency incompatible with weak copyleft project license"
+                    .to_string()
+            },
             (CompatibilityLevel::Permissive, CompatibilityLevel::StrongCopyleft) => {
-                "Strong copyleft dependency incompatible with permissive project license".to_string()
-            }
+                "Strong copyleft dependency incompatible with permissive project license"
+                    .to_string()
+            },
             (CompatibilityLevel::Permissive, CompatibilityLevel::WeakCopyleft) => {
                 "Weak copyleft dependency may require source disclosure".to_string()
-            }
+            },
             _ => "License compatibility issue detected".to_string(),
         }
     }
 }
 
-#
-[cfg(test)]
+#[cfg(test)]
 mod tests {
     use super::*;
     use std::fs;
@@ -446,10 +484,9 @@ mod tests {
 
     #[test]
     fn test_extract_cargo_dependencies() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            std::path::PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new().map_err(|e| {
+            LegalError::FileReadError(std::path::PathBuf::from("temp"), e.to_string())
+        })?;
         let cargo_file = temp_dir.path().join("Cargo.toml");
         fs::write(
             &cargo_file,
@@ -469,10 +506,9 @@ tokio = "1.0"
 
     #[test]
     fn test_extract_npm_dependencies() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            std::path::PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new().map_err(|e| {
+            LegalError::FileReadError(std::path::PathBuf::from("temp"), e.to_string())
+        })?;
         let package_file = temp_dir.path().join("package.json");
         fs::write(
             &package_file,
@@ -495,10 +531,9 @@ tokio = "1.0"
 
     #[test]
     fn test_extract_pip_dependencies() -> LegalResult<()> {
-        let temp_dir = TempDir::new().map_err(|e| LegalError::FileReadError(
-            std::path::PathBuf::from("temp"),
-            e.to_string(),
-        ))?;
+        let temp_dir = TempDir::new().map_err(|e| {
+            LegalError::FileReadError(std::path::PathBuf::from("temp"), e.to_string())
+        })?;
         let req_file = temp_dir.path().join("requirements.txt");
         fs::write(
             &req_file,
@@ -522,7 +557,10 @@ numpy
     fn test_compatibility_permissive_with_permissive() {
         let project_level = CompatibilityLevel::Permissive;
         let dep_level = CompatibilityLevel::Permissive;
-        assert!(DependencyCheckerImpl::is_compatible(project_level, dep_level));
+        assert!(DependencyCheckerImpl::is_compatible(
+            project_level,
+            dep_level
+        ));
     }
 
     #[test]
@@ -530,21 +568,30 @@ numpy
         let project_level = CompatibilityLevel::Permissive;
         let dep_level = CompatibilityLevel::StrongCopyleft;
         // Permissive licenses can use any dependency
-        assert!(DependencyCheckerImpl::is_compatible(project_level, dep_level));
+        assert!(DependencyCheckerImpl::is_compatible(
+            project_level,
+            dep_level
+        ));
     }
 
     #[test]
     fn test_compatibility_weak_copyleft_with_strong_copyleft() {
         let project_level = CompatibilityLevel::WeakCopyleft;
         let dep_level = CompatibilityLevel::StrongCopyleft;
-        assert!(!DependencyCheckerImpl::is_compatible(project_level, dep_level));
+        assert!(!DependencyCheckerImpl::is_compatible(
+            project_level,
+            dep_level
+        ));
     }
 
     #[test]
     fn test_compatibility_strong_copyleft_with_strong_copyleft() {
         let project_level = CompatibilityLevel::StrongCopyleft;
         let dep_level = CompatibilityLevel::StrongCopyleft;
-        assert!(DependencyCheckerImpl::is_compatible(project_level, dep_level));
+        assert!(DependencyCheckerImpl::is_compatible(
+            project_level,
+            dep_level
+        ));
     }
 
     #[test]

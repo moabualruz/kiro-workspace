@@ -114,16 +114,14 @@ fn property_regression_detection_threshold_within_5_percent() {
     ));
 
     // Create current results with 3% slowdown (within 5% threshold)
-    let current_results = vec![
-        BenchmarkResult::new(
-            "cli/startup".to_string(),
-            1030.0, // 3% slower
-            980.0,
-            50.0,
-            930.0,
-            1130.0,
-        ),
-    ];
+    let current_results = vec![BenchmarkResult::new(
+        "cli/startup".to_string(),
+        1030.0, // 3% slower
+        980.0,
+        50.0,
+        930.0,
+        1130.0,
+    )];
 
     let result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -162,16 +160,14 @@ fn property_regression_detection_threshold_exactly_5_percent() {
     ));
 
     // Create current results with exactly 5% slowdown (boundary case)
-    let current_results = vec![
-        BenchmarkResult::new(
-            "cli/startup".to_string(),
-            1050.0, // exactly 5% slower
-            1000.0,
-            50.0,
-            950.0,
-            1150.0,
-        ),
-    ];
+    let current_results = vec![BenchmarkResult::new(
+        "cli/startup".to_string(),
+        1050.0, // exactly 5% slower
+        1000.0,
+        50.0,
+        950.0,
+        1150.0,
+    )];
 
     let result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -218,16 +214,14 @@ fn property_regression_reporting_with_regressions() {
     ));
 
     // Create current results with 10% slowdown
-    let current_results = vec![
-        BenchmarkResult::new(
-            "cli/startup".to_string(),
-            1100.0, // 10% slower
-            1050.0,
-            50.0,
-            1000.0,
-            1200.0,
-        ),
-    ];
+    let current_results = vec![BenchmarkResult::new(
+        "cli/startup".to_string(),
+        1100.0, // 10% slower
+        1050.0,
+        50.0,
+        1000.0,
+        1200.0,
+    )];
 
     let detection_result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -238,7 +232,8 @@ fn property_regression_reporting_with_regressions() {
             "Regression should have a suggestion"
         );
         assert!(
-            regression.suggestion.contains("degraded") || regression.suggestion.contains("profiling"),
+            regression.suggestion.contains("degraded")
+                || regression.suggestion.contains("profiling"),
             "Suggestion should mention degradation or profiling"
         );
     }
@@ -247,7 +242,8 @@ fn property_regression_reporting_with_regressions() {
     let report_output = generate_report(&detection_result);
 
     assert_eq!(
-        report_output.regressions.len(), 1,
+        report_output.regressions.len(),
+        1,
         "Report should contain all regressions"
     );
 
@@ -307,16 +303,14 @@ fn property_regression_reporting_with_improvements() {
     ));
 
     // Create current results with 10% improvement
-    let current_results = vec![
-        BenchmarkResult::new(
-            "cli/startup".to_string(),
-            900.0, // 10% faster
-            850.0,
-            40.0,
-            800.0,
-            950.0,
-        ),
-    ];
+    let current_results = vec![BenchmarkResult::new(
+        "cli/startup".to_string(),
+        900.0, // 10% faster
+        850.0,
+        40.0,
+        800.0,
+        950.0,
+    )];
 
     let detection_result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -327,7 +321,8 @@ fn property_regression_reporting_with_improvements() {
             "Improvement should have a suggestion"
         );
         assert!(
-            improvement.suggestion.contains("improved") || improvement.suggestion.contains("optimization"),
+            improvement.suggestion.contains("improved")
+                || improvement.suggestion.contains("optimization"),
             "Suggestion should mention improvement or optimization"
         );
     }
@@ -336,7 +331,8 @@ fn property_regression_reporting_with_improvements() {
     let report_output = generate_report(&detection_result);
 
     assert_eq!(
-        report_output.improvements.len(), 1,
+        report_output.improvements.len(),
+        1,
         "Report should contain all improvements"
     );
 
@@ -376,16 +372,14 @@ fn property_regression_reporting_with_stable_benchmarks() {
     ));
 
     // Create current results with 2% slowdown (within 5% threshold)
-    let current_results = vec![
-        BenchmarkResult::new(
-            "cli/startup".to_string(),
-            1020.0, // 2% slower
-            970.0,
-            50.0,
-            920.0,
-            1120.0,
-        ),
-    ];
+    let current_results = vec![BenchmarkResult::new(
+        "cli/startup".to_string(),
+        1020.0, // 2% slower
+        970.0,
+        50.0,
+        920.0,
+        1120.0,
+    )];
 
     let detection_result = detect_regressions(&baseline, &current_results, 5.0);
 
@@ -403,7 +397,8 @@ fn property_regression_reporting_with_stable_benchmarks() {
     let report_output = generate_report(&detection_result);
 
     assert_eq!(
-        report_output.stable.len(), 1,
+        report_output.stable.len(),
+        1,
         "Report should contain all stable benchmarks"
     );
 
@@ -489,15 +484,29 @@ fn property_regression_reporting_mixed_results() {
     let detection_result = detect_regressions(&baseline, &current_results, 5.0);
 
     // Verify counts
-    assert_eq!(detection_result.regression_count, 1, "Should have 1 regression");
-    assert_eq!(detection_result.improvement_count, 1, "Should have 1 improvement");
+    assert_eq!(
+        detection_result.regression_count, 1,
+        "Should have 1 regression"
+    );
+    assert_eq!(
+        detection_result.improvement_count, 1,
+        "Should have 1 improvement"
+    );
     assert_eq!(detection_result.stable_count, 1, "Should have 1 stable");
 
     // Generate report and verify it contains all categories
     let report_output = generate_report(&detection_result);
 
-    assert_eq!(report_output.regressions.len(), 1, "Should have 1 regression");
-    assert_eq!(report_output.improvements.len(), 1, "Should have 1 improvement");
+    assert_eq!(
+        report_output.regressions.len(),
+        1,
+        "Should have 1 regression"
+    );
+    assert_eq!(
+        report_output.improvements.len(),
+        1,
+        "Should have 1 improvement"
+    );
     assert_eq!(report_output.stable.len(), 1, "Should have 1 stable");
 
     assert_eq!(
@@ -528,16 +537,14 @@ fn property_regression_reporting_console_format() {
     ));
 
     // Create current results with regression
-    let current_results = vec![
-        BenchmarkResult::new(
-            "cli/startup".to_string(),
-            1100.0, // 10% slower
-            1050.0,
-            50.0,
-            1000.0,
-            1200.0,
-        ),
-    ];
+    let current_results = vec![BenchmarkResult::new(
+        "cli/startup".to_string(),
+        1100.0, // 10% slower
+        1050.0,
+        50.0,
+        1000.0,
+        1200.0,
+    )];
 
     let detection_result = detect_regressions(&baseline, &current_results, 5.0);
     let report_output = generate_report(&detection_result);

@@ -26,7 +26,7 @@ impl fmt::Display for PromptError {
             PromptError::UserCancelled => write!(f, "User cancelled the prompt"),
             PromptError::InvalidConfiguration(msg) => {
                 write!(f, "Invalid prompt configuration: {}", msg)
-            }
+            },
         }
     }
 }
@@ -80,7 +80,7 @@ impl fmt::Display for ValidationError {
                     "Field '{}': expected type {}, got {}",
                     field, expected, received
                 )
-            }
+            },
             ValidationError::LengthConstraintViolation {
                 field,
                 min,
@@ -98,7 +98,7 @@ impl fmt::Display for ValidationError {
                     "Field '{}': length must be {}, got {}",
                     field, constraint, actual
                 )
-            }
+            },
             ValidationError::PatternMismatch {
                 field,
                 pattern,
@@ -109,7 +109,7 @@ impl fmt::Display for ValidationError {
                     "Field '{}': value '{}' doesn't match pattern '{}'",
                     field, value, pattern
                 )
-            }
+            },
             ValidationError::NotInAllowedValues {
                 field,
                 allowed,
@@ -122,13 +122,13 @@ impl fmt::Display for ValidationError {
                     value,
                     allowed.join(", ")
                 )
-            }
+            },
             ValidationError::RequiredFieldMissing(field) => {
                 write!(f, "Required field '{}' is missing", field)
-            }
+            },
             ValidationError::Custom { field, message } => {
                 write!(f, "Field '{}': {}", field, message)
-            }
+            },
         }
     }
 }
@@ -156,17 +156,17 @@ impl fmt::Display for ProgressError {
         match self {
             ProgressError::StateUpdateFailed(msg) => {
                 write!(f, "Failed to update progress state: {}", msg)
-            }
+            },
             ProgressError::RenderFailed(msg) => {
                 write!(f, "Failed to render progress: {}", msg)
-            }
+            },
             ProgressError::InvalidStateTransition { current, attempted } => {
                 write!(
                     f,
                     "Invalid state transition from '{}' to '{}'",
                     current, attempted
                 )
-            }
+            },
             ProgressError::StepOutOfRange {
                 total_steps,
                 attempted_step,
@@ -176,7 +176,7 @@ impl fmt::Display for ProgressError {
                     "Step {} out of range (total steps: {})",
                     attempted_step, total_steps
                 )
-            }
+            },
         }
     }
 }
@@ -201,16 +201,16 @@ impl fmt::Display for SummaryError {
         match self {
             SummaryError::CollectionFailed(msg) => {
                 write!(f, "Failed to collect step results: {}", msg)
-            }
+            },
             SummaryError::FormatFailed(msg) => {
                 write!(f, "Failed to format summary: {}", msg)
-            }
+            },
             SummaryError::NoResults => {
                 write!(f, "No results to summarize")
-            }
+            },
             SummaryError::InvalidState(msg) => {
                 write!(f, "Invalid summary state: {}", msg)
-            }
+            },
         }
     }
 }

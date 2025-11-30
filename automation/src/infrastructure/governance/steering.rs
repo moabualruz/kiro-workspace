@@ -341,12 +341,12 @@ impl std::fmt::Display for SteeringRuleError {
             SteeringRuleError::RuleNotFound(id) => write!(f, "Steering rule not found: {}", id),
             SteeringRuleError::InvalidFormat(msg) => {
                 write!(f, "Invalid steering rule format: {}", msg)
-            }
+            },
             SteeringRuleError::FileError(msg) => write!(f, "File error: {}", msg),
             SteeringRuleError::YamlError(msg) => write!(f, "YAML error: {}", msg),
             SteeringRuleError::InvalidInclusionStrategy(msg) => {
                 write!(f, "Invalid inclusion strategy: {}", msg)
-            }
+            },
             SteeringRuleError::ConflictDetected(msg) => write!(f, "Conflict detected: {}", msg),
             SteeringRuleError::Other(msg) => write!(f, "Error: {}", msg),
         }

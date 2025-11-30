@@ -133,26 +133,26 @@ impl OptimizedBoilerplateManagementService {
                             &mut project,
                             &feature.config,
                         )?;
-                    }
+                    },
                     "compliance" => {
                         FeatureConfigurator::inject_compliance_features(
                             &mut project,
                             &feature.config,
                         )?;
-                    }
+                    },
                     "monitoring" => {
                         FeatureConfigurator::inject_monitoring_features(
                             &mut project,
                             &feature.config,
                         )?;
-                    }
+                    },
                     "multi-tenancy" => {
                         FeatureConfigurator::inject_multi_tenancy_features(
                             &mut project,
                             &feature.config,
                         )?;
-                    }
-                    _ => {}
+                    },
+                    _ => {},
                 }
 
                 let feature_duration = feature_timer.elapsed_ms();

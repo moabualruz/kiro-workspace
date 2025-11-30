@@ -130,7 +130,7 @@ impl PrivacyProtector {
             PrivacyLevel::Full => {
                 // Exclude all tags
                 vec!["*".to_string()]
-            }
+            },
         }
     }
 
@@ -172,7 +172,7 @@ impl PrivacyProtector {
             PrivacyLevel::Hashed => "Project and user identifiers are hashed".to_string(),
             PrivacyLevel::Aggregated => {
                 "Individual identifiers are removed, only aggregated data retained".to_string()
-            }
+            },
             PrivacyLevel::Full => "All identifying information is removed".to_string(),
         }
     }

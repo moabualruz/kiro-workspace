@@ -37,10 +37,8 @@ fn vulnerability_with_patch_strategy() -> impl Strategy<Value = Vulnerability> {
                 _ => Severity::Low,
             };
 
-            let remediation = RemediationInfo::with_patch(
-                patched_version.clone(),
-                "Update to patched version",
-            );
+            let remediation =
+                RemediationInfo::with_patch(patched_version.clone(), "Update to patched version");
 
             Vulnerability::new(
                 cve_id,

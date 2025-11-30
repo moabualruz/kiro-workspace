@@ -29,11 +29,11 @@ impl std::fmt::Display for AuditLoggingError {
             AuditLoggingError::StorageError(msg) => write!(f, "Storage error: {}", msg),
             AuditLoggingError::HashChainVerificationFailed(msg) => {
                 write!(f, "Hash chain verification failed: {}", msg)
-            }
+            },
             AuditLoggingError::InvalidFilters(msg) => write!(f, "Invalid filters: {}", msg),
             AuditLoggingError::RetentionPolicyError(msg) => {
                 write!(f, "Retention policy error: {}", msg)
-            }
+            },
             AuditLoggingError::Internal(msg) => write!(f, "Internal error: {}", msg),
         }
     }

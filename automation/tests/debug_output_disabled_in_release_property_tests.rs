@@ -20,20 +20,26 @@ fn prop_debug_output_disabled_in_release() {
     // This property verifies that debug output is disabled in release builds
     // In debug builds, this test will pass
     // In release builds, this test will also pass (debug output is disabled)
-    
+
     // Verify that cfg!(debug_assertions) works correctly
     let is_debug = cfg!(debug_assertions);
-    
+
     // In debug builds, debug assertions should be enabled
     #[cfg(debug_assertions)]
     {
-        assert!(is_debug, "Debug assertions should be enabled in debug builds");
+        assert!(
+            is_debug,
+            "Debug assertions should be enabled in debug builds"
+        );
     }
-    
+
     // In release builds, debug assertions should be disabled
     #[cfg(not(debug_assertions))]
     {
-        assert!(!is_debug, "Debug assertions should be disabled in release builds");
+        assert!(
+            !is_debug,
+            "Debug assertions should be disabled in release builds"
+        );
     }
 }
 
@@ -47,13 +53,13 @@ fn prop_debug_output_disabled_in_release() {
 #[test]
 fn prop_debug_macros_no_overhead_in_release() {
     // This property verifies that debug macros have zero overhead in release builds
-    
+
     // Test that debug macros compile without errors
     workspace_tools::debug_log!("Test message");
     workspace_tools::debug_assert!(true);
     workspace_tools::debug_assert_eq!(1, 1);
     workspace_tools::debug_print!("Test message");
-    
+
     // If we reach here, all macros compiled successfully
     // In release builds, these macros expand to nothing
     // In debug builds, these macros expand to actual code
@@ -70,7 +76,7 @@ fn prop_debug_macros_no_overhead_in_release() {
 #[test]
 fn prop_debug_mode_detection_consistent() {
     // This property verifies that debug mode detection is consistent
-    
+
     // is_debug_mode() should match cfg!(debug_assertions)
     assert_eq!(
         workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),
@@ -89,17 +95,20 @@ fn prop_debug_mode_detection_consistent() {
 #[test]
 fn prop_debug_output_guarded_by_cfg() {
     // This property verifies that debug output is properly guarded
-    
+
     // In debug builds, debug output should be active
     #[cfg(debug_assertions)]
     {
         assert!(cfg!(debug_assertions), "Debug assertions should be enabled");
     }
-    
+
     // In release builds, debug output should be inactive
     #[cfg(not(debug_assertions))]
     {
-        assert!(!cfg!(debug_assertions), "Debug assertions should be disabled");
+        assert!(
+            !cfg!(debug_assertions),
+            "Debug assertions should be disabled"
+        );
     }
 }
 
@@ -114,13 +123,13 @@ proptest! {
     #[test]
     fn prop_runtime_debug_check_accuracy(_dummy in any::<u32>()) {
         // This property verifies that runtime debug checks are accurate
-        
+
         // cfg!(debug_assertions) should be consistent across multiple checks
         let check1 = cfg!(debug_assertions);
         let check2 = cfg!(debug_assertions);
-        
+
         assert_eq!(check1, check2, "Debug mode should be consistent");
-        
+
         // is_debug_mode() should match cfg!(debug_assertions)
         assert_eq!(
             workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),
@@ -140,7 +149,7 @@ proptest! {
 #[test]
 fn prop_debug_output_absent_in_release() {
     // This property verifies that debug output is completely absent in release builds
-    
+
     // In release builds, debug output should be completely disabled
     #[cfg(not(debug_assertions))]
     {
@@ -149,7 +158,7 @@ fn prop_debug_output_absent_in_release() {
             !cfg!(debug_assertions),
             "Debug assertions should be disabled in release builds"
         );
-        
+
         // Verify that is_debug_mode() returns false
         assert!(
             !workspace_tools::infrastructure::security::debug_controller::is_debug_mode(),

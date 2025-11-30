@@ -122,12 +122,12 @@ impl ConflictDetectionResult {
             ConflictSeverity::Critical => {
                 self.critical_count += 1;
                 self.is_passed = false;
-            }
+            },
             ConflictSeverity::High => {
                 self.high_count += 1;
                 self.is_passed = false;
-            }
-            _ => {}
+            },
+            _ => {},
         }
         self.total_conflicts += 1;
         self.conflicts.push(conflict);
@@ -466,28 +466,28 @@ impl RuleConflictDetector {
                     conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
                     });
-                }
+                },
                 "validation" => {
                     let conflicts =
                         ValidationRuleConflictDetector::detect_conflicts(validation_rules);
                     conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
                     });
-                }
+                },
                 "naming" => {
                     let conflicts =
                         NamingConventionConflictDetector::detect_conflicts(naming_rules);
                     conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
                     });
-                }
+                },
                 "policy" => {
                     let conflicts = PolicyConflictDetector::detect_conflicts(policies);
                     conflicts.into_iter().for_each(|conflict| {
                         result.add_conflict(conflict);
                     });
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

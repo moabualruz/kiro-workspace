@@ -25,10 +25,10 @@ impl std::fmt::Display for RemediationTrackingError {
         match self {
             RemediationTrackingError::ViolationNotFound(id) => {
                 write!(f, "Violation not found: {}", id)
-            }
+            },
             RemediationTrackingError::InvalidStatusTransition(msg) => {
                 write!(f, "Invalid status transition: {}", msg)
-            }
+            },
             RemediationTrackingError::StorageError(msg) => write!(f, "Storage error: {}", msg),
             RemediationTrackingError::Internal(msg) => write!(f, "Internal error: {}", msg),
         }
@@ -102,7 +102,7 @@ impl RemediationRecord {
                 Err(RemediationTrackingError::InvalidStatusTransition(
                     "Cannot transition from Resolved status".to_string(),
                 ))
-            }
+            },
             _ => Ok(()),
         }
     }

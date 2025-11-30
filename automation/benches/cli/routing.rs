@@ -3,9 +3,9 @@
 //! Measures the time to route commands to their handlers.
 //! Tests routing for various command types and hierarchies.
 
+use clap::Parser;
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
 use workspace_tools::cli::parser::CliParser;
-use clap::Parser;
 
 /// Benchmark command routing
 ///

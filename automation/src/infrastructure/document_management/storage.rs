@@ -61,11 +61,9 @@ impl FilesystemStorage {
     /// Validate a document path if validator is configured
     fn validate_path(&self, path: &Path) -> DocumentResult<PathBuf> {
         if let Some(validator) = &self.validator {
-            let path_str = path
-                .to_str()
-                .ok_or_else(|| DocumentError::invalid_path(
-                    "Path contains invalid UTF-8".to_string(),
-                ))?;
+            let path_str = path.to_str().ok_or_else(|| {
+                DocumentError::invalid_path("Path contains invalid UTF-8".to_string())
+            })?;
             validator
                 .validate_path(path_str)
                 .map_err(|e| DocumentError::security_error(e.to_string()))

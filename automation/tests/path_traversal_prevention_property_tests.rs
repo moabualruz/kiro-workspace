@@ -345,8 +345,8 @@ fn prop_path_validation_is_deterministic() {
 #[test]
 fn prop_traversal_detection_case_sensitivity() {
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
-    let validator = PathValidator::new(temp_dir.path().to_path_buf())
-        .expect("Failed to create path validator");
+    let validator =
+        PathValidator::new(temp_dir.path().to_path_buf()).expect("Failed to create path validator");
 
     // ".." should be detected
     assert!(validator.detect_traversal_attempt("../file.txt"));
@@ -368,8 +368,8 @@ fn prop_traversal_detection_case_sensitivity() {
 #[test]
 fn prop_empty_path_handling() {
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
-    let validator = PathValidator::new(temp_dir.path().to_path_buf())
-        .expect("Failed to create path validator");
+    let validator =
+        PathValidator::new(temp_dir.path().to_path_buf()).expect("Failed to create path validator");
 
     // Empty string should be handled gracefully
     let result = validator.validate_path("");
@@ -388,12 +388,15 @@ fn prop_empty_path_handling() {
 #[test]
 fn prop_dot_only_path_handling() {
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
-    let validator = PathValidator::new(temp_dir.path().to_path_buf())
-        .expect("Failed to create path validator");
+    let validator =
+        PathValidator::new(temp_dir.path().to_path_buf()).expect("Failed to create path validator");
 
     // Single dot should resolve to base directory
     let result = validator.validate_path(".");
-    assert!(result.is_ok(), "Single dot should resolve to base directory");
+    assert!(
+        result.is_ok(),
+        "Single dot should resolve to base directory"
+    );
 
     // Double dots with slash should be detected as traversal
     assert!(validator.detect_traversal_attempt("../"));

@@ -24,7 +24,7 @@ impl FallbackProvider {
                 conventions.class_case = "PascalCase".to_string();
                 conventions.constant_case = "SCREAMING_SNAKE_CASE".to_string();
                 conventions.file_extensions = vec!["ts".to_string(), "js".to_string()];
-            }
+            },
             "python" => {
                 conventions.entity_file_pattern = "{name}_entity.py".to_string();
                 conventions.service_file_pattern = "{name}_service.py".to_string();
@@ -36,7 +36,7 @@ impl FallbackProvider {
                 conventions.class_case = "PascalCase".to_string();
                 conventions.constant_case = "SCREAMING_SNAKE_CASE".to_string();
                 conventions.file_extensions = vec!["py".to_string()];
-            }
+            },
             "rust" => {
                 conventions.entity_file_pattern = "{name}.rs".to_string();
                 conventions.service_file_pattern = "{name}.rs".to_string();
@@ -48,7 +48,7 @@ impl FallbackProvider {
                 conventions.class_case = "PascalCase".to_string();
                 conventions.constant_case = "SCREAMING_SNAKE_CASE".to_string();
                 conventions.file_extensions = vec!["rs".to_string()];
-            }
+            },
             "kotlin" => {
                 conventions.entity_file_pattern = "{name}.kt".to_string();
                 conventions.service_file_pattern = "{name}Service.kt".to_string();
@@ -60,7 +60,7 @@ impl FallbackProvider {
                 conventions.class_case = "PascalCase".to_string();
                 conventions.constant_case = "SCREAMING_SNAKE_CASE".to_string();
                 conventions.file_extensions = vec!["kt".to_string()];
-            }
+            },
             "go" => {
                 conventions.entity_file_pattern = "{name}.go".to_string();
                 conventions.service_file_pattern = "{name}.go".to_string();
@@ -72,7 +72,7 @@ impl FallbackProvider {
                 conventions.class_case = "PascalCase".to_string();
                 conventions.constant_case = "SCREAMING_SNAKE_CASE".to_string();
                 conventions.file_extensions = vec!["go".to_string()];
-            }
+            },
             "java" => {
                 conventions.entity_file_pattern = "{name}.java".to_string();
                 conventions.service_file_pattern = "{name}Service.java".to_string();
@@ -84,7 +84,7 @@ impl FallbackProvider {
                 conventions.class_case = "PascalCase".to_string();
                 conventions.constant_case = "SCREAMING_SNAKE_CASE".to_string();
                 conventions.file_extensions = vec!["java".to_string()];
-            }
+            },
             _ => {
                 // Generic defaults
                 conventions.entity_file_pattern = "{name}.entity".to_string();
@@ -92,7 +92,7 @@ impl FallbackProvider {
                 conventions.controller_file_pattern = "{name}.controller".to_string();
                 conventions.repository_file_pattern = "{name}.repository".to_string();
                 conventions.test_file_pattern = "{name}.test".to_string();
-            }
+            },
         }
 
         conventions
@@ -117,7 +117,7 @@ impl FallbackProvider {
                 structures.migration_folder = "migrations".to_string();
                 structures.config_folder = "src/config".to_string();
                 structures.utils_folder = "src/utils".to_string();
-            }
+            },
             "python" => {
                 structures.entity_folder = "src/entities".to_string();
                 structures.service_folder = "src/services".to_string();
@@ -127,7 +127,7 @@ impl FallbackProvider {
                 structures.migration_folder = "migrations".to_string();
                 structures.config_folder = "src/config".to_string();
                 structures.utils_folder = "src/utils".to_string();
-            }
+            },
             "rust" => {
                 structures.entity_folder = "src/entities".to_string();
                 structures.service_folder = "src/services".to_string();
@@ -137,7 +137,7 @@ impl FallbackProvider {
                 structures.migration_folder = "migrations".to_string();
                 structures.config_folder = "src/config".to_string();
                 structures.utils_folder = "src/utils".to_string();
-            }
+            },
             "kotlin" => {
                 structures.entity_folder = "src/main/kotlin/entities".to_string();
                 structures.service_folder = "src/main/kotlin/services".to_string();
@@ -147,7 +147,7 @@ impl FallbackProvider {
                 structures.migration_folder = "src/main/resources/db/migration".to_string();
                 structures.config_folder = "src/main/kotlin/config".to_string();
                 structures.utils_folder = "src/main/kotlin/utils".to_string();
-            }
+            },
             "go" => {
                 structures.entity_folder = "internal/entities".to_string();
                 structures.service_folder = "internal/services".to_string();
@@ -157,7 +157,7 @@ impl FallbackProvider {
                 structures.migration_folder = "migrations".to_string();
                 structures.config_folder = "internal/config".to_string();
                 structures.utils_folder = "internal/utils".to_string();
-            }
+            },
             "java" => {
                 structures.entity_folder = "src/main/java/entities".to_string();
                 structures.service_folder = "src/main/java/services".to_string();
@@ -167,14 +167,14 @@ impl FallbackProvider {
                 structures.migration_folder = "src/main/resources/db/migration".to_string();
                 structures.config_folder = "src/main/java/config".to_string();
                 structures.utils_folder = "src/main/java/utils".to_string();
-            }
+            },
             _ => {
                 // Generic defaults
                 structures.entity_folder = "src/entities".to_string();
                 structures.service_folder = "src/services".to_string();
                 structures.controller_folder = "src/controllers".to_string();
                 structures.repository_folder = "src/repositories".to_string();
-            }
+            },
         }
 
         structures

@@ -159,15 +159,15 @@ impl ResourceStorageIntegration {
             ResourceType::Boilerplate => {
                 // Validate boilerplate structure
                 Ok(!content.is_empty() && content.len() < 10_000_000) // Max 10MB
-            }
+            },
             ResourceType::Template => {
                 // Validate template syntax
                 Ok(!content.is_empty() && content.len() < 1_000_000) // Max 1MB
-            }
+            },
             ResourceType::Standard => {
                 // Validate standard format
                 Ok(!content.is_empty() && content.len() < 100_000) // Max 100KB
-            }
+            },
         }
     }
 

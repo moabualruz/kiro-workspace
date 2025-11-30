@@ -13,10 +13,14 @@
 
 pub mod entity;
 pub mod project;
+pub mod release_error;
+pub mod release_tag;
 pub mod template;
 pub mod workspace;
 
 pub use entity::AggregateRoot;
 pub use project::Project;
+pub use release_error::{ReleaseError, ReleaseResult};
+pub use release_tag::ReleaseTag;
 pub use template::Template;
 pub use workspace::Workspace;

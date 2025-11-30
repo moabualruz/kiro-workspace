@@ -417,13 +417,13 @@ fn generate_changelog(changes: &[VersionChange]) -> String {
         match change {
             VersionChange::RuleAdded(rule_id) => {
                 added.push(format!("- Added rule: {}", rule_id));
-            }
+            },
             VersionChange::RuleRemoved(rule_id) => {
                 removed.push(format!("- Removed rule: {}", rule_id));
-            }
+            },
             VersionChange::RuleModified { rule_id, change } => {
                 modified.push(format!("- Modified rule {}: {}", rule_id, change));
-            }
+            },
             VersionChange::SeverityChanged {
                 rule_id,
                 old_severity,
@@ -433,7 +433,7 @@ fn generate_changelog(changes: &[VersionChange]) -> String {
                     "- Changed severity of {}: {} → {}",
                     rule_id, old_severity, new_severity
                 ));
-            }
+            },
         }
     }
 

@@ -39,10 +39,22 @@ documentation = "https://docs.example.com"
     // Verify directory structure
     let docs_dir = project_root.join("docs");
     assert!(docs_dir.exists(), "docs/ directory not created");
-    assert!(docs_dir.join("guides").exists(), "docs/guides/ directory not created");
-    assert!(docs_dir.join("api").exists(), "docs/api/ directory not created");
-    assert!(docs_dir.join("examples").exists(), "docs/examples/ directory not created");
-    assert!(docs_dir.join("assets").exists(), "docs/assets/ directory not created");
+    assert!(
+        docs_dir.join("guides").exists(),
+        "docs/guides/ directory not created"
+    );
+    assert!(
+        docs_dir.join("api").exists(),
+        "docs/api/ directory not created"
+    );
+    assert!(
+        docs_dir.join("examples").exists(),
+        "docs/examples/ directory not created"
+    );
+    assert!(
+        docs_dir.join("assets").exists(),
+        "docs/assets/ directory not created"
+    );
 
     // Verify generated files
     let overview_path = docs_dir.join("index.md");
@@ -73,7 +85,8 @@ documentation = "https://docs.example.com"
         "Repository link not in overview"
     );
 
-    let install_content = fs::read_to_string(&install_path).expect("Failed to read installation guide");
+    let install_content =
+        fs::read_to_string(&install_path).expect("Failed to read installation guide");
     assert!(
         install_content.contains("## Linux"),
         "Linux section not in installation guide"
@@ -125,7 +138,11 @@ description = "A verified test project"
     let result = generator.generate(project_root);
 
     // Verify generation succeeded
-    assert!(result.is_ok(), "Website generation failed: {:?}", result.err());
+    assert!(
+        result.is_ok(),
+        "Website generation failed: {:?}",
+        result.err()
+    );
 
     // Verify all required files exist
     let docs_dir = project_root.join("docs");
@@ -183,14 +200,16 @@ description = "Testing idempotent generation"
         .expect("First generation failed");
 
     let overview_path = project_root.join("docs").join("index.md");
-    let first_content = fs::read_to_string(&overview_path).expect("Failed to read first generation");
+    let first_content =
+        fs::read_to_string(&overview_path).expect("Failed to read first generation");
 
     // Generate website second time
     generator
         .generate(project_root)
         .expect("Second generation failed");
 
-    let second_content = fs::read_to_string(&overview_path).expect("Failed to read second generation");
+    let second_content =
+        fs::read_to_string(&overview_path).expect("Failed to read second generation");
 
     // Verify content is identical (idempotent)
     assert_eq!(

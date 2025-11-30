@@ -140,7 +140,7 @@ fn test_profile_reject_invalid_technology() {
     match result {
         Err(e) => {
             assert!(e.to_string().contains("Invalid technology stack"));
-        }
+        },
         Ok(_) => panic!("Should have rejected invalid technology"),
     }
 }
@@ -159,7 +159,7 @@ fn test_profile_reject_duplicate_standard() {
     match result {
         Err(e) => {
             assert!(e.to_string().contains("already added to profile"));
-        }
+        },
         Ok(_) => panic!("Should have rejected duplicate standard"),
     }
 }
@@ -176,7 +176,7 @@ fn test_profile_reject_empty_standards() {
     match result {
         Err(e) => {
             assert!(e.to_string().contains("must contain at least one standard"));
-        }
+        },
         Ok(_) => panic!("Should have rejected profile without standards"),
     }
 }
@@ -195,7 +195,7 @@ fn test_profile_reject_empty_technology_stack() {
             assert!(e
                 .to_string()
                 .contains("must specify at least one technology"));
-        }
+        },
         Ok(_) => panic!("Should have rejected profile without technology"),
     }
 }
@@ -214,7 +214,7 @@ fn test_profile_override_severity_nonexistent() {
     match result {
         Err(e) => {
             assert!(e.to_string().contains("not found"));
-        }
+        },
         Ok(_) => panic!("Should have rejected override for non-existent standard"),
     }
 }

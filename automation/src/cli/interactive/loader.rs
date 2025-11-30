@@ -37,7 +37,7 @@ impl std::fmt::Display for LoaderError {
             LoaderError::MissingField(field) => write!(f, "Missing required field: {}", field),
             LoaderError::InvalidField { field, reason } => {
                 write!(f, "Invalid field '{}': {}", field, reason)
-            }
+            },
             LoaderError::ValidationFailed(msg) => write!(f, "Validation failed: {}", msg),
         }
     }
@@ -228,7 +228,7 @@ impl WorkflowDefinitionLoader {
                     .filter_map(|v| v.as_str().map(|s| s.to_string()))
                     .collect();
                 Ok(InputType::Choice(choices))
-            }
+            },
             _ => Err(LoaderError::InvalidField {
                 field: "input_type".to_string(),
                 reason: format!("Unknown input type: {}", type_str),

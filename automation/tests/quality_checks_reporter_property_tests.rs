@@ -3,12 +3,12 @@
 //! **Feature: f22-quality-checks, Property 4: Error Messages Are Actionable**
 //! **Validates: Requirements F22-1.2, F22-2.2, F22-3.2, F22-4.2**
 
+use std::path::PathBuf;
+use std::time::Duration;
 use workspace_tools::infrastructure::quality_checks::{
     CheckResult, CheckType, DefaultErrorReporter, ErrorReporter, QualityCheckResult, Severity,
     Violation,
 };
-use std::path::PathBuf;
-use std::time::Duration;
 
 #[test]
 fn test_reporter_formats_json() {
@@ -28,9 +28,15 @@ fn test_reporter_formats_json() {
     let json = reporter.format_json(&result);
 
     // Verify JSON contains required fields
-    assert!(json.contains("overall_status"), "JSON should contain overall_status");
+    assert!(
+        json.contains("overall_status"),
+        "JSON should contain overall_status"
+    );
     assert!(json.contains("checks"), "JSON should contain checks");
-    assert!(json.contains("total_violations"), "JSON should contain total_violations");
+    assert!(
+        json.contains("total_violations"),
+        "JSON should contain total_violations"
+    );
 }
 
 #[test]
@@ -55,7 +61,10 @@ fn test_reporter_formats_text() {
         text.contains("Quality Check Results"),
         "Text should contain title"
     );
-    assert!(text.contains("Summary"), "Text should contain summary section");
+    assert!(
+        text.contains("Summary"),
+        "Text should contain summary section"
+    );
 }
 
 #[test]
@@ -76,7 +85,10 @@ fn test_reporter_formats_console() {
     let console = reporter.format_console(&result);
 
     // Verify console output contains visual indicators
-    assert!(console.contains("✓"), "Console should contain success indicator");
+    assert!(
+        console.contains("✓"),
+        "Console should contain success indicator"
+    );
     assert!(
         console.contains("Quality Check Results"),
         "Console should contain title"

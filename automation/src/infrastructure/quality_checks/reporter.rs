@@ -93,7 +93,9 @@ impl DefaultErrorReporter {
         let mut output = String::new();
         output.push_str(&format!(
             "{}: {} ({:.2}s)\n",
-            check.check_type, status_str, check.execution_time.as_secs_f64()
+            check.check_type,
+            status_str,
+            check.execution_time.as_secs_f64()
         ));
 
         if check.violations.is_empty() {
@@ -150,9 +152,8 @@ impl ErrorReporter for DefaultErrorReporter {
             "total_violations": result.all_violations().len(),
         });
 
-        serde_json::to_string_pretty(&json_result).unwrap_or_else(|_| {
-            "Failed to serialize results to JSON".to_string()
-        })
+        serde_json::to_string_pretty(&json_result)
+            .unwrap_or_else(|_| "Failed to serialize results to JSON".to_string())
     }
 
     fn format_text(&self, result: &QualityCheckResult) -> String {

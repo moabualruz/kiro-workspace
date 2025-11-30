@@ -6,13 +6,13 @@
 //! Implements Requirements F27-1, F27-2, F27-3, F27-4
 
 use crate::documentation::{
-    DocumentationGenerator, DocumentationConfig, ExtractedMetadata, VerificationReport, Result,
-    DocumentationError, CodeMetadataExtractor, DocumentationRenderer, DocumentationVerifier,
-    DefaultCodeMetadataExtractor, DefaultDocumentationRenderer, DefaultDocumentationVerifier,
-    GenerationReport,
+    CodeMetadataExtractor, DefaultCodeMetadataExtractor, DefaultDocumentationRenderer,
+    DefaultDocumentationVerifier, DocumentationConfig, DocumentationError, DocumentationGenerator,
+    DocumentationRenderer, DocumentationVerifier, ExtractedMetadata, GenerationReport, Result,
+    VerificationReport,
 };
-use std::path::Path;
 use std::fs;
+use std::path::Path;
 use std::time::Instant;
 
 /// Default implementation of DocumentationGenerator
@@ -40,8 +40,7 @@ impl DefaultDocumentationGenerator {
     /// Create output directory if it doesn't exist
     fn ensure_output_dir(&self, output_dir: &Path) -> Result<()> {
         if !output_dir.exists() {
-            fs::create_dir_all(output_dir)
-                .map_err(|e| DocumentationError::IoError(e))?;
+            fs::create_dir_all(output_dir).map_err(DocumentationError::IoError)?;
         }
         Ok(())
     }
@@ -54,8 +53,7 @@ impl DefaultDocumentationGenerator {
         content: &str,
     ) -> Result<String> {
         let file_path = output_dir.join(filename);
-        fs::write(&file_path, content)
-            .map_err(|e| DocumentationError::IoError(e))?;
+        fs::write(&file_path, content).map_err(DocumentationError::IoError)?;
         Ok(file_path.display().to_string())
     }
 }
@@ -84,13 +82,35 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
         let verification_report = self.verify_documentation(&config.output_dir)?;
 
         // Populate generation report
-        report.generated_files.push(config.output_dir.join("README.md").display().to_string());
-        report.generated_files.push(config.output_dir.join("CLI_REFERENCE.md").display().to_string());
-        report.generated_files.push(config.output_dir.join("ARCHITECTURE.md").display().to_string());
-        report.generated_files.push(config.output_dir.join("API_REFERENCE.md").display().to_string());
+        report
+            .generated_files
+            .push(config.output_dir.join("README.md").display().to_string());
+        report.generated_files.push(
+            config
+                .output_dir
+                .join("CLI_REFERENCE.md")
+                .display()
+                .to_string(),
+        );
+        report.generated_files.push(
+            config
+                .output_dir
+                .join("ARCHITECTURE.md")
+                .display()
+                .to_string(),
+        );
+        report.generated_files.push(
+            config
+                .output_dir
+                .join("API_REFERENCE.md")
+                .display()
+                .to_string(),
+        );
 
         // Add verification issues as warnings
-        report.warnings.extend(verification_report.completeness_issues.clone());
+        report
+            .warnings
+            .extend(verification_report.completeness_issues.clone());
 
         // Add link validation results
         for link_result in &verification_report.link_results {
@@ -145,14 +165,18 @@ impl DocumentationGenerator for DefaultDocumentationGenerator {
 
         // Render CLI reference
         if config.include_cli_reference {
-            let cli_content = self.renderer.render_cli_reference(&metadata.cli_commands, config)?;
+            let cli_content = self
+                .renderer
+                .render_cli_reference(&metadata.cli_commands, config)?;
             self.write_documentation(&config.output_dir, "CLI_REFERENCE.md", &cli_content)?;
         }
 
         // Render architecture documentation
         if config.include_architecture {
             if let Some(architecture_info) = &metadata.architecture_info {
-                let arch_content = self.renderer.render_architecture(architecture_info, config)?;
+                let arch_content = self
+                    .renderer
+                    .render_architecture(architecture_info, config)?;
                 self.write_documentation(&config.output_dir, "ARCHITECTURE.md", &arch_content)?;
             }
         }
@@ -231,6 +255,14 @@ mod tests {
     fn test_extract_metadata() {
         let generator = DefaultDocumentationGenerator::new();
         let temp_dir = TempDir::new().unwrap();
+
+        // Create a minimal Cargo.toml file
+        let cargo_toml_content = r#"[package]
+name = "test-project"
+version = "0.1.0"
+description = "A test project"
+"#;
+        fs::write(temp_dir.path().join("Cargo.toml"), cargo_toml_content).unwrap();
 
         let metadata = generator.extract_metadata(temp_dir.path()).unwrap();
         assert_eq!(metadata.cli_commands.len(), 0);

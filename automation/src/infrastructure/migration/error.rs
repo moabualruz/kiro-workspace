@@ -38,22 +38,22 @@ impl std::fmt::Display for MigrationError {
             MigrationError::IoError(e) => write!(f, "IO error: {}", e),
             MigrationError::InvalidCodebasePath(p) => {
                 write!(f, "Invalid codebase path: {}", p.display())
-            }
+            },
             MigrationError::TechnologyDetectionFailed(msg) => {
                 write!(f, "Failed to detect technology stack: {}", msg)
-            }
+            },
             MigrationError::DomainExtractionFailed(msg) => {
                 write!(f, "Failed to extract domain models: {}", msg)
-            }
+            },
             MigrationError::APIExtractionFailed(msg) => {
                 write!(f, "Failed to extract APIs: {}", msg)
-            }
+            },
             MigrationError::InvalidMigrationOptions(msg) => {
                 write!(f, "Invalid migration options: {}", msg)
-            }
+            },
             MigrationError::ProjectCreationFailed(msg) => {
                 write!(f, "Failed to create workspace project: {}", msg)
-            }
+            },
             MigrationError::MetadataError(msg) => write!(f, "Metadata error: {}", msg),
             MigrationError::SerializationError(msg) => write!(f, "Serialization error: {}", msg),
             MigrationError::LowConfidence {
@@ -66,10 +66,10 @@ impl std::fmt::Display for MigrationError {
                     confidence * 100.0,
                     threshold * 100.0
                 )
-            }
+            },
             MigrationError::UnsupportedLanguage(lang) => {
                 write!(f, "Unsupported language: {}", lang)
-            }
+            },
             MigrationError::Other(msg) => write!(f, "{}", msg),
         }
     }

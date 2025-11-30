@@ -385,12 +385,12 @@ impl RecoveryProceduresManager {
         match status {
             StepExecutionStatus::Completed => {
                 execution.completed_steps.push(step_id.clone());
-            }
+            },
             StepExecutionStatus::Failed => {
                 execution.failed_steps.push(step_id.clone());
                 execution.error_message = error_message;
-            }
-            _ => {}
+            },
+            _ => {},
         }
 
         // Store step record

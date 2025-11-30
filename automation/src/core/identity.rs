@@ -148,11 +148,11 @@ impl IpBoundaryEnforcer {
         match ip_classification {
             IpClassification::Personal => {
                 !is_private || workspace_behavior.learning_includes_proprietary
-            }
+            },
             IpClassification::Proprietary => workspace_behavior.learning_includes_proprietary,
             IpClassification::OpenSource => {
                 !is_private || workspace_behavior.learning_includes_private
-            }
+            },
             IpClassification::Public => true,
         }
     }

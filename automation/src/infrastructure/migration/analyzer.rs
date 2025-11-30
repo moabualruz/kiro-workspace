@@ -188,7 +188,7 @@ impl LegacyCodebaseAnalyzer {
                             database = Some("mongodb".to_string());
                         }
                     }
-                }
+                },
                 "pyproject.toml" | "setup.py" | "requirements.txt" => {
                     if let Ok(content) = fs::read_to_string(codebase_path.join(config_file)) {
                         if content.contains("django") {
@@ -209,7 +209,7 @@ impl LegacyCodebaseAnalyzer {
                             database = Some("mongodb".to_string());
                         }
                     }
-                }
+                },
                 "pom.xml" => {
                     if let Ok(content) = fs::read_to_string(codebase_path.join(config_file)) {
                         if content.contains("spring-boot") {
@@ -220,7 +220,7 @@ impl LegacyCodebaseAnalyzer {
                             orm = Some("hibernate".to_string());
                         }
                     }
-                }
+                },
                 "go.mod" => {
                     if let Ok(content) = fs::read_to_string(codebase_path.join(config_file)) {
                         if content.contains("gin") {
@@ -229,7 +229,7 @@ impl LegacyCodebaseAnalyzer {
                             framework = Some("echo".to_string());
                         }
                     }
-                }
+                },
                 "Cargo.toml" => {
                     if let Ok(content) = fs::read_to_string(codebase_path.join(config_file)) {
                         if content.contains("actix") {
@@ -238,8 +238,8 @@ impl LegacyCodebaseAnalyzer {
                             framework = Some("axum".to_string());
                         }
                     }
-                }
-                _ => {}
+                },
+                _ => {},
             }
         }
 

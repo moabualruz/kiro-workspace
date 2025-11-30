@@ -81,8 +81,7 @@ impl FileScanner {
             // Check if file is a supported manifest
             if let Some(file_name) = path.file_name() {
                 if let Some(name_str) = file_name.to_str() {
-                    if crate::infrastructure::legal::types::SUPPORTED_MANIFESTS
-                        .contains(&name_str)
+                    if crate::infrastructure::legal::types::SUPPORTED_MANIFESTS.contains(&name_str)
                     {
                         manifests.push(path.to_path_buf());
                     }
@@ -118,7 +117,7 @@ impl FileScanner {
                 // and doesn't contain too many null bytes
                 let null_count = content.iter().filter(|&&b| b == 0).count();
                 null_count < content.len() / 100 // Less than 1% null bytes
-            }
+            },
             Err(_) => false,
         }
     }
@@ -177,7 +176,9 @@ mod tests {
     #[test]
     fn test_should_skip_path() {
         assert!(FileScanner::should_skip_path(Path::new("target/debug")));
-        assert!(FileScanner::should_skip_path(Path::new("node_modules/package")));
+        assert!(FileScanner::should_skip_path(Path::new(
+            "node_modules/package"
+        )));
         assert!(FileScanner::should_skip_path(Path::new(".git/objects")));
         assert!(!FileScanner::should_skip_path(Path::new("src/main.rs")));
     }
@@ -187,17 +188,17 @@ mod tests {
         // Create a temporary text file with a unique name to avoid conflicts
         let temp_dir = std::env::temp_dir();
         let test_file = temp_dir.join(format!("test_text_{}.txt", std::process::id()));
-        
+
         // Write test content
         let write_result = std::fs::write(&test_file, "Hello, world!");
-        
+
         if write_result.is_ok() {
             // Test that the file is recognized as text
             let is_text = FileScanner::is_text_file(&test_file);
-            
+
             // Clean up
             let _ = std::fs::remove_file(&test_file);
-            
+
             // Only assert if file was successfully written and read
             if is_text {
                 assert!(is_text, "File should be recognized as text");

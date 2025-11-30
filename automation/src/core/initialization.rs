@@ -67,15 +67,15 @@ impl InitializationConfig {
                         "Commercial workspace requires organization name".to_string(),
                     ));
                 }
-            }
+            },
             WorkspaceType::OpenSource => {
                 if self.community.is_none() {
                     return Err(CoreError::InvalidIdentity(
                         "Open-source workspace requires community name".to_string(),
                     ));
                 }
-            }
-            _ => {}
+            },
+            _ => {},
         }
 
         Ok(())
@@ -155,7 +155,7 @@ impl WorkspaceInitializer {
         match self.config.workspace_type {
             WorkspaceType::Personal => {
                 WorkspaceIdentity::personal(self.config.workspace_name.clone())
-            }
+            },
             WorkspaceType::Commercial => WorkspaceIdentity::commercial(
                 self.config.workspace_name.clone(),
                 self.config.organization.clone().unwrap_or_default(),
@@ -387,7 +387,7 @@ See CONFLICT-RESOLUTION.md for procedures.
 "#,
                     identity.name
                 )
-            }
+            },
             WorkspaceType::Commercial => {
                 format!(
                     r#"# Governance - {} ({})
@@ -433,7 +433,7 @@ See CONFLICT-RESOLUTION.md for procedures.
                         .as_ref()
                         .unwrap_or(&"Organization".to_string())
                 )
-            }
+            },
             WorkspaceType::OpenSource => {
                 format!(
                     r#"# Governance - {} ({})
@@ -479,7 +479,7 @@ See CONFLICT-RESOLUTION.md for procedures.
                         .as_ref()
                         .unwrap_or(&"Community".to_string())
                 )
-            }
+            },
         }
     }
 

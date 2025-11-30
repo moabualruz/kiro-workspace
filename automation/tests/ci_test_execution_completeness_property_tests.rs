@@ -110,18 +110,11 @@ fn prop_tests_cover_all_modules() {
         .expect("Failed to run cargo test --all --list");
 
     // The command should complete successfully
-    assert_eq!(
-        output.status.code(),
-        Some(0),
-        "cargo test --list failed"
-    );
+    assert_eq!(output.status.code(), Some(0), "cargo test --list failed");
 
     // The output should contain test names
     let stdout = String::from_utf8_lossy(&output.stdout);
-    assert!(
-        !stdout.is_empty(),
-        "No tests found in the project"
-    );
+    assert!(!stdout.is_empty(), "No tests found in the project");
 }
 
 proptest! {

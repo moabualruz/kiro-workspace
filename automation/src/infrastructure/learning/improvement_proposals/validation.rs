@@ -169,7 +169,7 @@ impl StatusConsistencyValidator {
             | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Applied
             | crate::infrastructure::learning::improvement_proposals::ProposalStatus::Failed => {
                 Ok(())
-            }
+            },
         }
     }
 

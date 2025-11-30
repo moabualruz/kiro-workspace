@@ -276,16 +276,15 @@ mod tests {
         let reporter = ConcreteReporter::new();
 
         // Create analysis with many functions
-        let mut metrics = Vec::new();
-        for i in 0..100 {
-            metrics.push(FunctionMetrics {
+        let metrics: Vec<FunctionMetrics> = (0..100)
+            .map(|i| FunctionMetrics {
                 function_name: format!("func_{}", i),
                 cpu_time_ms: 100.0 / (i as f64 + 1.0),
                 call_count: (i as u64 + 1) * 10,
                 memory_bytes: (i as u64 + 1) * 1024,
                 percentage_of_total: 1.0 / (i as f64 + 1.0),
-            });
-        }
+            })
+            .collect();
 
         let analysis = AnalysisResult {
             total_execution_time: Duration::from_secs(10),

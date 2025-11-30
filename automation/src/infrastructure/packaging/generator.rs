@@ -3,8 +3,8 @@
 use std::fs;
 use std::path::{Path, PathBuf};
 
-use flate2::write::GzEncoder;
 use flate2::read::GzDecoder;
+use flate2::write::GzEncoder;
 use flate2::Compression;
 use tar::Builder as TarBuilder;
 use zip::ZipWriter;
@@ -111,8 +111,8 @@ impl PackageGenerator {
         })?;
 
         let mut zip = ZipWriter::new(file);
-        let options = zip::write::FileOptions::default()
-            .compression_method(zip::CompressionMethod::Deflated);
+        let options =
+            zip::write::FileOptions::default().compression_method(zip::CompressionMethod::Deflated);
 
         for artifact in artifacts {
             let file_name = artifact
@@ -133,13 +133,12 @@ impl PackageGenerator {
                 ))
             })?;
 
-            zip.start_file(file_name.as_ref(), options)
-                .map_err(|e| {
-                    super::error::PackagingError::package_creation(format!(
-                        "Failed to add file to zip: {}",
-                        e
-                    ))
-                })?;
+            zip.start_file(file_name.as_ref(), options).map_err(|e| {
+                super::error::PackagingError::package_creation(format!(
+                    "Failed to add file to zip: {}",
+                    e
+                ))
+            })?;
 
             std::io::copy(&mut file, &mut zip).map_err(|e| {
                 super::error::PackagingError::package_creation(format!(
@@ -210,10 +209,10 @@ impl PackageManager for PackageGenerator {
             | Platform::MacosX86_64
             | Platform::MacosAarch64 => {
                 self.create_tar_gz(platform, artifacts, &output_path)?;
-            }
+            },
             Platform::WindowsX86_64 | Platform::WindowsAarch64 => {
                 self.create_zip(platform, artifacts, &output_path)?;
-            }
+            },
         }
 
         // Get package size
@@ -287,7 +286,7 @@ impl PackageManager for PackageGenerator {
                         e
                     ))
                 })?;
-            }
+            },
             Platform::WindowsX86_64 | Platform::WindowsAarch64 => {
                 // Verify zip can be read
                 let file = fs::File::open(&package.path).map_err(|e| {
@@ -298,22 +297,20 @@ impl PackageManager for PackageGenerator {
                 })?;
 
                 let mut zip = zip::ZipArchive::new(file).map_err(|e| {
-                    super::error::PackagingError::validation(format!(
-                        "Invalid zip archive: {}",
-                        e
-                    ))
+                    super::error::PackagingError::validation(format!("Invalid zip archive: {}", e))
                 })?;
 
                 // Try to iterate files to verify integrity
-                for i in 0..zip.len() {
-                    let _ = zip.by_index(i).map_err(|e| {
+                (0..zip.len()).try_for_each(|i| {
+                    zip.by_index(i).map_err(|e| {
                         super::error::PackagingError::validation(format!(
                             "Failed to read zip entry: {}",
                             e
                         ))
                     })?;
-                }
-            }
+                    Ok::<(), super::error::PackagingError>(())
+                })?;
+            },
         }
 
         Ok(())
@@ -399,10 +396,8 @@ mod tests {
         let output_dir = temp_dir.path().join("output");
         let generator = PackageGenerator::new(&output_dir);
 
-        let result = generator.create_package(
-            Platform::LinuxX86_64,
-            &[PathBuf::from("/nonexistent/file")],
-        );
+        let result =
+            generator.create_package(Platform::LinuxX86_64, &[PathBuf::from("/nonexistent/file")]);
 
         assert!(result.is_err());
     }

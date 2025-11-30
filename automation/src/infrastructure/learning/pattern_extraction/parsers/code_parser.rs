@@ -29,14 +29,14 @@ impl GenericCodeParser {
         let identifier_pattern = match language {
             "typescript" | "javascript" => {
                 r"(?:const|let|var|function|class|interface|type)\s+([a-zA-Z_$][a-zA-Z0-9_$]*)"
-            }
+            },
             "python" => r"(?:def|class)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "rust" => r"(?:fn|struct|enum|trait|impl|pub fn|pub struct)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "go" => r"(?:func|type|const|var)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "kotlin" => r"(?:fun|class|interface|object|data class)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "java" => {
                 r"(?:public|private|protected)?\s*(?:static)?\s*(?:class|interface|enum)\s+([a-zA-Z_][a-zA-Z0-9_]*)"
-            }
+            },
             "php" => r"(?:function|class|interface)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "dart" => r"(?:class|void|int|String|bool|dynamic)\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             _ => r"([a-zA-Z_][a-zA-Z0-9_]*)",
@@ -67,14 +67,14 @@ impl GenericCodeParser {
         let function_pattern = match language {
             "typescript" | "javascript" => {
                 r"(?:async\s+)?(?:function\s+)?([a-zA-Z_$][a-zA-Z0-9_$]*)\s*\("
-            }
+            },
             "python" => r"def\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "rust" => r"(?:pub\s+)?(?:async\s+)?fn\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "go" => r"func\s+(?:\([^)]*\)\s+)?([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "kotlin" => r"(?:fun|suspend fun)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "java" => {
                 r"(?:public|private|protected)?\s*(?:static)?\s*(?:void|int|String|boolean|[A-Z][a-zA-Z0-9_]*)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\("
-            }
+            },
             "php" => r"function\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             "dart" => r"(?:void|int|String|bool|dynamic|Future)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
             _ => r"(?:function|fn|def)\s+([a-zA-Z_][a-zA-Z0-9_]*)\s*\(",
@@ -105,14 +105,14 @@ impl GenericCodeParser {
         let class_pattern = match language {
             "typescript" | "javascript" => {
                 r"(?:export\s+)?(?:abstract\s+)?class\s+([a-zA-Z_$][a-zA-Z0-9_$]*)"
-            }
+            },
             "python" => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "rust" => r"(?:pub\s+)?struct\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "go" => r"type\s+([a-zA-Z_][a-zA-Z0-9_]*)\s+struct",
             "kotlin" => r"(?:data\s+)?class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "java" => {
                 r"(?:public|private|protected)?\s*(?:abstract)?\s*class\s+([a-zA-Z_][a-zA-Z0-9_]*)"
-            }
+            },
             "php" => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             "dart" => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
             _ => r"class\s+([a-zA-Z_][a-zA-Z0-9_]*)",
@@ -143,7 +143,7 @@ impl GenericCodeParser {
         let import_pattern = match language {
             "typescript" | "javascript" => {
                 r#"(?:import|require)\s+(?:\{[^}]*\}|[a-zA-Z_$][a-zA-Z0-9_$]*)\s+from\s+['"]([^'"]+)['"]"#
-            }
+            },
             "python" => r"(?:import|from)\s+([a-zA-Z0-9_.]+)",
             "rust" => r"use\s+([a-zA-Z0-9_:]+)",
             "go" => r#"import\s+(?:\(|")?([a-zA-Z0-9_/]+)"#,
@@ -253,17 +253,17 @@ impl CodeParser for GenericCodeParser {
                 '"' | '\'' if !in_string => {
                     in_string = true;
                     string_char = ch;
-                }
+                },
                 c if in_string && c == string_char => {
                     in_string = false;
-                }
+                },
                 '{' if !in_string => brace_count += 1,
                 '}' if !in_string => brace_count -= 1,
                 '[' if !in_string => bracket_count += 1,
                 ']' if !in_string => bracket_count -= 1,
                 '(' if !in_string => paren_count += 1,
                 ')' if !in_string => paren_count -= 1,
-                _ => {}
+                _ => {},
             }
         }
 

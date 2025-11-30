@@ -275,7 +275,7 @@ impl SecureAuditLogStorage for SecureAuditLogStorageImpl {
                 "usage" => stats.usage_events += 1,
                 "deletion" => stats.deletion_events += 1,
                 "update" => stats.update_events += 1,
-                _ => {}
+                _ => {},
             }
         }
 

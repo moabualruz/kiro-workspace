@@ -69,7 +69,7 @@ impl GenerationBlocker {
                 ViolationSeverity::Critical if self.config.block_on_critical => return true,
                 ViolationSeverity::Error if self.config.block_on_error => return true,
                 ViolationSeverity::Warning if self.config.block_on_warning => return true,
-                _ => {}
+                _ => {},
             }
         }
 

@@ -459,14 +459,14 @@ impl PatternAnalyzer {
                 // For commercial workspaces, only learn from non-proprietary projects
                 // Note: Project trait doesn't expose purpose field directly
                 // This validation would be done at a higher level with concrete project types
-            }
+            },
             WorkspaceType::OpenSource => {
                 // For open-source workspaces, respect licensing
                 // This would be checked against project metadata
-            }
+            },
             WorkspaceType::Personal => {
                 // Personal workspaces can learn from all projects
-            }
+            },
         }
 
         Ok(())

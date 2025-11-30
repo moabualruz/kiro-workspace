@@ -2,11 +2,11 @@
 //!
 //! Tests the StartupInitializer and module registration/loading functionality.
 
+use std::sync::atomic::{AtomicUsize, Ordering};
+use std::sync::Arc;
 use workspace_tools::infrastructure::io_optimization::{
     LazyLoadError, LazyModuleLoader, StartupInitializer,
 };
-use std::sync::atomic::{AtomicUsize, Ordering};
-use std::sync::Arc;
 
 #[test]
 fn test_startup_initializer_creates_successfully() {
@@ -21,11 +21,19 @@ fn test_startup_initializer_registers_all_modules() {
 
     let stats = initializer.module_statistics();
     assert_eq!(stats.total_registered, 6);
-    assert!(stats.registered_modules.contains(&"llm_integration".to_string()));
-    assert!(stats.registered_modules.contains(&"learning_system".to_string()));
+    assert!(stats
+        .registered_modules
+        .contains(&"llm_integration".to_string()));
+    assert!(stats
+        .registered_modules
+        .contains(&"learning_system".to_string()));
     assert!(stats.registered_modules.contains(&"mcp_server".to_string()));
-    assert!(stats.registered_modules.contains(&"workflow_engine".to_string()));
-    assert!(stats.registered_modules.contains(&"boilerplate_management".to_string()));
+    assert!(stats
+        .registered_modules
+        .contains(&"workflow_engine".to_string()));
+    assert!(stats
+        .registered_modules
+        .contains(&"boilerplate_management".to_string()));
     assert!(stats.registered_modules.contains(&"governance".to_string()));
 }
 

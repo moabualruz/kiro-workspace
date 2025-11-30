@@ -189,13 +189,13 @@ async fn scaffold_tool(params: Value) -> Result<Value> {
             return Err(anyhow!(
                 "Missing required parameter 'name': Project name (kebab-case recommended)"
             ));
-        }
+        },
         (_, None) => {
             return Err(anyhow!(
                 "Missing required parameter 'technology': Technology/boilerplate to use"
             ));
-        }
-        _ => {}
+        },
+        _ => {},
     }
 
     crate::commands::scaffold::run(name, technology, location, skip_deps, skip_tests)?;
@@ -230,18 +230,18 @@ async fn generate_tool(params: Value) -> Result<Value> {
             return Err(anyhow!(
                 "Missing required parameter 'template': Template type (e.g., 'domain/entity')"
             ));
-        }
+        },
         (_, None, _) => {
             return Err(anyhow!(
                 "Missing required parameter 'language': Target language"
             ));
-        }
+        },
         (_, _, None) => {
             return Err(anyhow!(
                 "Missing required parameter 'name': Name for the generated code"
             ));
-        }
-        _ => {}
+        },
+        _ => {},
     }
 
     crate::commands::generate::run(template, language, name, output, false)?;

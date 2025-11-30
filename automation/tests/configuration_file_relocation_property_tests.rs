@@ -445,7 +445,7 @@ fn test_configuration_files_match_expected_format() {
                                     "TOML file {:?} should not be empty",
                                     path
                                 );
-                            }
+                            },
                             Some("yaml") => {
                                 // YAML files should have valid YAML syntax
                                 // At minimum, should not be empty
@@ -454,8 +454,8 @@ fn test_configuration_files_match_expected_format() {
                                     "YAML file {:?} should not be empty",
                                     path
                                 );
-                            }
-                            _ => {}
+                            },
+                            _ => {},
                         }
                     }
                 }

@@ -79,7 +79,7 @@ impl StandardsConfigLoader {
                             path.display(),
                             e
                         );
-                    }
+                    },
                 }
             }
         }

@@ -121,10 +121,7 @@ impl ReportGenerator {
                     }
                 };
 
-                let location = violation
-                    .location
-                    .as_deref()
-                    .unwrap_or("unknown location");
+                let location = violation.location.as_deref().unwrap_or("unknown location");
 
                 output.push_str(&format!(
                     "::{} file={},title={}::{}\n",
@@ -145,7 +142,7 @@ impl ReportGenerator {
 mod tests {
     use super::*;
     use crate::infrastructure::structure_validation::report::{
-        Violation, ViolationSeverity, ValidationResult,
+        ValidationResult, Violation, ViolationSeverity,
     };
 
     #[test]

@@ -58,7 +58,9 @@ pub use audit::{AuditLogger, AuditLoggerResult, EnforcementAuditEvent, Validatio
 pub use auditor::StandardsAuditor;
 
 // Re-export compliance types
-pub use compliance::{ComplianceExportFormat, ComplianceReport};
+pub use compliance::{
+    ComplianceExportFormat, ComplianceReport, ComplianceReporter, DefaultComplianceReporter,
+};
 
 // Re-export configuration types
 pub use config_parser::ConfigurationParser;

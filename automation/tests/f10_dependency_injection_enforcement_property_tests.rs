@@ -35,11 +35,13 @@ struct ModuleWithDependencies {
 
 impl ModuleWithDependencies {
     /// Check if all dependencies are properly injected
+    #[allow(dead_code)]
     fn all_dependencies_injected(&self) -> bool {
         self.is_injected && !self.dependencies.is_empty()
     }
 
     /// Check if module has no direct instantiation
+    #[allow(dead_code)]
     fn has_no_direct_instantiation(&self) -> bool {
         // A module with injected dependencies should not directly instantiate them
         self.is_injected
@@ -548,5 +550,5 @@ fn test_service_container_trait_objects_are_shared() {
     let _gen2 = cloned.get_code_generator();
 
     // Both should be able to access the same services
-    assert!(true, "Container trait objects are properly shared");
+    // Container trait objects are properly shared
 }

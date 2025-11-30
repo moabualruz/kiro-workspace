@@ -27,63 +27,45 @@ fn arb_code_example() -> impl Strategy<Value = CodeExample> {
 
 /// Generate a random Parameter
 fn arb_parameter() -> impl Strategy<Value = Parameter> {
-    (
-        "[a-z_]{1,20}",
-        "(String|i32|bool|Vec|Option)",
-    )
-        .prop_map(|(name, param_type)| {
-            Parameter::new(name.to_string(), param_type.to_string())
-        })
+    ("[a-z_]{1,20}", "(String|i32|bool|Vec|Option)")
+        .prop_map(|(name, param_type)| Parameter::new(name.to_string(), param_type.to_string()))
 }
 
 /// Generate a random CommandOption
 fn arb_command_option() -> impl Strategy<Value = CommandOption> {
-    (
-        "[a-z_]{1,20}",
-        "--[a-z_]{1,20}",
-        "[a-z ]{1,50}",
-    )
-        .prop_map(|(name, long_flag, description)| {
-            CommandOption::new(
-                name.to_string(),
-                long_flag.to_string(),
-                description.to_string(),
-            )
-        })
+    ("[a-z_]{1,20}", "--[a-z_]{1,20}", "[a-z ]{1,50}").prop_map(|(name, long_flag, description)| {
+        CommandOption::new(
+            name.to_string(),
+            long_flag.to_string(),
+            description.to_string(),
+        )
+    })
 }
 
 /// Generate a random ReadmeInfo
 fn arb_readme_info() -> impl Strategy<Value = ReadmeInfo> {
-    (
-        "[a-z-]{1,20}",
-        "[a-z ]{1,50}",
-    )
-        .prop_map(|(project_name, description)| {
-            ReadmeInfo::new(project_name.to_string(), description.to_string())
-        })
+    ("[a-z-]{1,20}", "[a-z ]{1,50}").prop_map(|(project_name, description)| {
+        ReadmeInfo::new(project_name.to_string(), description.to_string())
+    })
 }
 
 /// Generate a random CliCommand
 fn arb_cli_command() -> impl Strategy<Value = CliCommand> {
-    (
-        "[a-z-]{1,20}",
-        "[a-z ]{1,50}",
-        "(util|core|admin)",
+    ("[a-z-]{1,20}", "[a-z ]{1,50}", "(util|core|admin)").prop_map(
+        |(name, description, category)| {
+            CliCommand::new(
+                name.to_string(),
+                description.to_string(),
+                category.to_string(),
+            )
+        },
     )
-        .prop_map(|(name, description, category)| {
-            CliCommand::new(name.to_string(), description.to_string(), category.to_string())
-        })
 }
 
 /// Generate a random Component
 fn arb_component() -> impl Strategy<Value = Component> {
-    (
-        "[A-Z][a-zA-Z]{1,20}",
-        "[a-z ]{1,50}",
-    )
-        .prop_map(|(name, description)| {
-            Component::new(name.to_string(), description.to_string())
-        })
+    ("[A-Z][a-zA-Z]{1,20}", "[a-z ]{1,50}")
+        .prop_map(|(name, description)| Component::new(name.to_string(), description.to_string()))
 }
 
 /// Generate a random Relationship
@@ -93,35 +75,25 @@ fn arb_relationship() -> impl Strategy<Value = Relationship> {
         "[A-Z][a-zA-Z]{1,20}",
         "(depends|uses|contains)",
     )
-        .prop_map(|(source, target, relationship_type)| {
-            Relationship {
-                source: source.to_string(),
-                target: target.to_string(),
-                relationship_type: relationship_type.to_string(),
-            }
+        .prop_map(|(source, target, relationship_type)| Relationship {
+            source: source.to_string(),
+            target: target.to_string(),
+            relationship_type: relationship_type.to_string(),
         })
 }
 
 /// Generate a random DesignDecision
 fn arb_design_decision() -> impl Strategy<Value = DesignDecision> {
-    (
-        "[A-Z][a-zA-Z ]{1,30}",
-        "[a-z ]{1,100}",
-    )
-        .prop_map(|(title, rationale)| {
-            DesignDecision {
-                title: title.to_string(),
-                rationale: rationale.to_string(),
-            }
-        })
+    ("[A-Z][a-zA-Z ]{1,30}", "[a-z ]{1,100}").prop_map(|(title, rationale)| DesignDecision {
+        title: title.to_string(),
+        rationale: rationale.to_string(),
+    })
 }
 
 /// Generate a random ArchitectureInfo
 fn arb_architecture_info() -> impl Strategy<Value = ArchitectureInfo> {
     "[a-z ]{1,50}"
-        .prop_map(|design_description| {
-            ArchitectureInfo::new(design_description.to_string())
-        })
+        .prop_map(|design_description| ArchitectureInfo::new(design_description.to_string()))
 }
 
 /// Generate a random ApiItemType
@@ -148,18 +120,12 @@ fn arb_api_item() -> impl Strategy<Value = ApiItem> {
 
 /// Generate a random ExtractedMetadata
 fn arb_extracted_metadata() -> impl Strategy<Value = ExtractedMetadata> {
-    Just(ExtractedMetadata::new())
-        .prop_map(|_| {
-            ExtractedMetadata::new()
-        })
+    Just(ExtractedMetadata::new()).prop_map(|_| ExtractedMetadata::new())
 }
 
 /// Generate a random GenerationReport
 fn arb_generation_report() -> impl Strategy<Value = GenerationReport> {
-    Just(GenerationReport::new())
-        .prop_map(|_| {
-            GenerationReport::new()
-        })
+    Just(GenerationReport::new()).prop_map(|_| GenerationReport::new())
 }
 
 // ============================================================================

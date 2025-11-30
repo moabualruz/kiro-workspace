@@ -115,7 +115,7 @@ pub async fn get_usage_report(
                             message: "Invalid date format for start_date or end_date".to_string(),
                         }),
                     ))
-                }
+                },
             }
         } else {
             let now = chrono::Utc::now();
@@ -215,7 +215,7 @@ pub async fn get_frequently_excepted_standards(
             };
 
             Ok(Json(dto))
-        }
+        },
         Err(e) => Err((
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ErrorResponse {
@@ -247,7 +247,7 @@ pub async fn get_approval_metrics(
                             message: "Invalid date format for start_date or end_date".to_string(),
                         }),
                     ))
-                }
+                },
             }
         } else {
             let now = chrono::Utc::now();
@@ -270,7 +270,7 @@ pub async fn get_approval_metrics(
             };
 
             Ok(Json(dto))
-        }
+        },
         Err(e) => Err((
             StatusCode::INTERNAL_SERVER_ERROR,
             Json(ErrorResponse {

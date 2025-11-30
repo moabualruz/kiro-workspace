@@ -7,8 +7,8 @@
 //! 100 iterations to ensure statistical significance.
 
 use proptest::prelude::*;
-use std::time::Instant;
 use std::collections::HashMap;
+use std::time::Instant;
 
 /// Create representative metadata for testing
 fn create_test_metadata() -> HashMap<String, String> {
@@ -41,7 +41,8 @@ impl User {
         }
     }
 }
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Create sample configuration for testing
@@ -55,7 +56,8 @@ projects:
   - name: "project-a"
     path: "./projects/project-a"
     language: "rust"
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Property: Benchmark Iteration Minimum
@@ -312,4 +314,3 @@ fn prop_infrastructure_operations_completeness() {
         assert!(duration.as_nanos() > 0 || duration.as_nanos() == 0, "Operation should complete");
     });
 }
-

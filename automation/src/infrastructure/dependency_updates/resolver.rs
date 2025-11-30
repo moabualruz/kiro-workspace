@@ -136,15 +136,15 @@ impl DefaultVersionResolver {
                         // Simple string version
                         *dep = toml_edit::value(new_version);
                         return Ok(true);
-                    }
+                    },
                     Item::Table(dep_table) => {
                         // Dependency with features or other options
                         if let Some(version_item) = dep_table.get_mut("version") {
                             *version_item = toml_edit::value(new_version);
                             return Ok(true);
                         }
-                    }
-                    _ => {}
+                    },
+                    _ => {},
                 }
             }
         }
@@ -156,14 +156,14 @@ impl DefaultVersionResolver {
                     Item::Value(_) => {
                         *dep = toml_edit::value(new_version);
                         return Ok(true);
-                    }
+                    },
                     Item::Table(dep_table) => {
                         if let Some(version_item) = dep_table.get_mut("version") {
                             *version_item = toml_edit::value(new_version);
                             return Ok(true);
                         }
-                    }
-                    _ => {}
+                    },
+                    _ => {},
                 }
             }
         }
@@ -175,14 +175,14 @@ impl DefaultVersionResolver {
                     Item::Value(_) => {
                         *dep = toml_edit::value(new_version);
                         return Ok(true);
-                    }
+                    },
                     Item::Table(dep_table) => {
                         if let Some(version_item) = dep_table.get_mut("version") {
                             *version_item = toml_edit::value(new_version);
                             return Ok(true);
                         }
-                    }
-                    _ => {}
+                    },
+                    _ => {},
                 }
             }
         }
@@ -224,13 +224,13 @@ impl VersionResolver for DefaultVersionResolver {
                 match Self::update_dependency_in_doc(&mut doc, &dep.name, &version_constraint) {
                     Ok(true) => {
                         updated_count += 1;
-                    }
+                    },
                     Ok(false) => {
                         conflicts.push(format!("{}: dependency not found in Cargo.toml", dep.name));
-                    }
+                    },
                     Err(e) => {
                         conflicts.push(format!("{}: {}", dep.name, e));
-                    }
+                    },
                 }
             }
         }

@@ -108,18 +108,18 @@ impl ConflictResolver {
             ConflictResolutionStrategy::FirstMatch => {
                 // Use first template (highest priority)
                 Ok(templates[0].clone())
-            }
+            },
             ConflictResolutionStrategy::DeepMerge => {
                 // Merge all templates
                 self.merge_templates(templates)
-            }
+            },
             ConflictResolutionStrategy::Manual => {
                 // Return error requiring manual resolution
                 Err(GenerationError::template(format!(
                     "Manual resolution required for file: {}",
                     file_path
                 )))
-            }
+            },
         }
     }
 

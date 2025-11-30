@@ -34,25 +34,25 @@ impl fmt::Display for ProfilingError {
         match self {
             ProfilingError::ToolsNotAvailable(msg) => {
                 write!(f, "Profiling tools not available: {}", msg)
-            }
+            },
             ProfilingError::PermissionDenied => {
                 write!(f, "Permission denied for profiling operation")
-            }
+            },
             ProfilingError::CollectionFailed(msg) => {
                 write!(f, "Profiling data collection failed: {}", msg)
-            }
+            },
             ProfilingError::AnalysisFailed(msg) => {
                 write!(f, "Profiling analysis failed: {}", msg)
-            }
+            },
             ProfilingError::ReportGenerationFailed(msg) => {
                 write!(f, "Report generation failed: {}", msg)
-            }
+            },
             ProfilingError::BaselineNotFound(msg) => {
                 write!(f, "Baseline not found: {}", msg)
-            }
+            },
             ProfilingError::ValidationFailed(msg) => {
                 write!(f, "Tool validation failed: {}", msg)
-            }
+            },
         }
     }
 }

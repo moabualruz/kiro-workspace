@@ -148,13 +148,13 @@ impl StandardsValidator for StandardsValidatorAdapter {
                         });
                     }
                 }
-            }
+            },
             Err(e) => {
                 return Err(StandardsValidatorError::rule_error(format!(
                     "Invalid regex pattern '{}': {}",
                     rule.pattern, e
                 )));
-            }
+            },
         }
 
         Ok(violations)

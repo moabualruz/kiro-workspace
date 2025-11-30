@@ -43,23 +43,23 @@ impl fmt::Display for SnapshotError {
                     "Snapshot mismatch for '{}':\n\n{}\n\nRun `cargo insta review` to review and approve changes.",
                     name, diff
                 )
-            }
+            },
             SnapshotError::MissingSnapshot { name } => {
                 write!(
                     f,
                     "No approved snapshot found for '{}'.\n\nThis is a new test. Run `cargo insta review` to approve the initial snapshot.",
                     name
                 )
-            }
+            },
             SnapshotError::CaptureFailure(err) => {
                 write!(f, "Failed to capture snapshot: {}", err)
-            }
+            },
             SnapshotError::NormalizationFailure(err) => {
                 write!(f, "Invalid normalization pattern: {}", err)
-            }
+            },
             SnapshotError::ApprovalFailure(msg) => {
                 write!(f, "Failed to approve snapshot: {}", msg)
-            }
+            },
         }
     }
 }

@@ -74,7 +74,8 @@ impl BinaryVerificationResult {
 
     /// Marks the verification as successful if all checks passed.
     pub fn finalize(&mut self) {
-        self.verified = self.binary_exists && self.binary_size > 0
+        self.verified = self.binary_exists
+            && self.binary_size > 0
             && (self.version_test_passed || self.help_test_passed);
     }
 
@@ -96,7 +97,11 @@ pub trait BinaryVerifier {
     /// # Returns
     ///
     /// A verification result, or an error if verification cannot be performed.
-    fn verify_binary(&self, path: &Path, target: &BuildTarget) -> Result<BinaryVerificationResult, BinaryVerificationError>;
+    fn verify_binary(
+        &self,
+        path: &Path,
+        target: &BuildTarget,
+    ) -> Result<BinaryVerificationResult, BinaryVerificationError>;
 
     /// Verifies binary file integrity (size > 0, readable).
     ///
@@ -149,7 +154,11 @@ impl Default for DefaultBinaryVerifier {
 }
 
 impl BinaryVerifier for DefaultBinaryVerifier {
-    fn verify_binary(&self, path: &Path, target: &BuildTarget) -> Result<BinaryVerificationResult, BinaryVerificationError> {
+    fn verify_binary(
+        &self,
+        path: &Path,
+        target: &BuildTarget,
+    ) -> Result<BinaryVerificationResult, BinaryVerificationError> {
         let mut result = BinaryVerificationResult::new(target.name.clone());
 
         // Check file integrity
@@ -157,12 +166,12 @@ impl BinaryVerifier for DefaultBinaryVerifier {
             Ok(size) => {
                 result.binary_exists = true;
                 result.binary_size = size;
-            }
+            },
             Err(e) => {
                 result.add_error(format!("File integrity check failed: {}", e));
                 result.finalize();
                 return Ok(result);
-            }
+            },
         }
 
         // Run version test
@@ -172,10 +181,10 @@ impl BinaryVerifier for DefaultBinaryVerifier {
                 if !passed {
                     result.add_error("--version test failed".to_string());
                 }
-            }
+            },
             Err(e) => {
                 result.add_error(format!("--version test error: {}", e));
-            }
+            },
         }
 
         // Run help test
@@ -185,10 +194,10 @@ impl BinaryVerifier for DefaultBinaryVerifier {
                 if !passed {
                     result.add_error("--help test failed".to_string());
                 }
-            }
+            },
             Err(e) => {
                 result.add_error(format!("--help test error: {}", e));
-            }
+            },
         }
 
         result.finalize();
@@ -198,12 +207,15 @@ impl BinaryVerifier for DefaultBinaryVerifier {
     fn verify_file_integrity(&self, path: &Path) -> Result<u64, BinaryVerificationError> {
         // Check if file exists
         if !path.exists() {
-            return Err(BinaryVerificationError::BinaryNotFound(path.display().to_string()));
+            return Err(BinaryVerificationError::BinaryNotFound(
+                path.display().to_string(),
+            ));
         }
 
         // Get file metadata
-        let metadata = std::fs::metadata(path)
-            .map_err(|e| BinaryVerificationError::BinaryCorrupted(format!("Cannot read metadata: {}", e)))?;
+        let metadata = std::fs::metadata(path).map_err(|e| {
+            BinaryVerificationError::BinaryCorrupted(format!("Cannot read metadata: {}", e))
+        })?;
 
         // Check file size
         let size = metadata.len();
@@ -222,20 +234,18 @@ impl BinaryVerifier for DefaultBinaryVerifier {
     }
 
     fn run_version_test(&self, path: &Path) -> Result<bool, BinaryVerificationError> {
-        let output = Command::new(path)
-            .arg("--version")
-            .output()
-            .map_err(|e| BinaryVerificationError::ExecutionError(format!("Failed to execute binary: {}", e)))?;
+        let output = Command::new(path).arg("--version").output().map_err(|e| {
+            BinaryVerificationError::ExecutionError(format!("Failed to execute binary: {}", e))
+        })?;
 
         // Test passes if the command succeeds and produces output
         Ok(output.status.success() && !output.stdout.is_empty())
     }
 
     fn run_help_test(&self, path: &Path) -> Result<bool, BinaryVerificationError> {
-        let output = Command::new(path)
-            .arg("--help")
-            .output()
-            .map_err(|e| BinaryVerificationError::ExecutionError(format!("Failed to execute binary: {}", e)))?;
+        let output = Command::new(path).arg("--help").output().map_err(|e| {
+            BinaryVerificationError::ExecutionError(format!("Failed to execute binary: {}", e))
+        })?;
 
         // Test passes if the command succeeds and produces output
         Ok(output.status.success() && !output.stdout.is_empty())
@@ -367,7 +377,9 @@ mod tests {
         use tempfile::NamedTempFile;
 
         let mut temp_file = NamedTempFile::new().expect("Failed to create temp file");
-        temp_file.write_all(b"test content").expect("Failed to write to temp file");
+        temp_file
+            .write_all(b"test content")
+            .expect("Failed to write to temp file");
         temp_file.flush().expect("Failed to flush temp file");
 
         let verifier = DefaultBinaryVerifier::new();

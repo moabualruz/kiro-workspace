@@ -145,7 +145,7 @@ impl FileScanner {
                             ScanDecision::Block => {
                                 // Skip this directory and all its contents (Requirement 1.4)
                                 continue;
-                            }
+                            },
                             ScanDecision::Unknown => {
                                 // Track unknown directory (Requirement 1.5)
                                 if let Ok(rel_path) = path.strip_prefix(&self.workspace_root) {
@@ -154,10 +154,10 @@ impl FileScanner {
                                         unknown_dirs.insert(normalized);
                                     }
                                 }
-                            }
+                            },
                             ScanDecision::Include => {
                                 // Continue scanning
-                            }
+                            },
                         }
                     }
                     // Handle files
@@ -187,24 +187,24 @@ impl FileScanner {
                                         relative_path: self.normalize_path_cached(rel_path),
                                     });
                                 }
-                            }
+                            },
                             Err(e) => {
                                 // Collect error but continue scanning (Requirement 8.1)
                                 errors.push(ScanError {
                                     path: path.to_path_buf(),
                                     error: e.to_string(),
                                 });
-                            }
+                            },
                         }
                     }
-                }
+                },
                 Err(e) => {
                     // Collect directory access error but continue (Requirement 8.3)
                     errors.push(ScanError {
                         path: self.workspace_root.clone(),
                         error: format!("Directory access error: {}", e),
                     });
-                }
+                },
             }
         }
 
@@ -282,13 +282,13 @@ impl FileScanner {
                         path.display()
                     );
                 }
-            }
+            },
             Err(e) => {
                 return Err(DatasetBuilderError::FileReadError {
                     path: path.to_path_buf(),
                     error: format!("Failed to read file metadata: {}", e),
                 });
-            }
+            },
         }
 
         // Try to read as UTF-8 first
@@ -345,7 +345,7 @@ impl FileScanner {
             _ => {
                 // If canonicalization fails, be conservative and reject
                 false
-            }
+            },
         }
     }
 

@@ -386,10 +386,10 @@ impl SnapshotRollbackExecutor {
             RiskLevel::High => {
                 recommendations.push("Consider creating a backup before rollback".to_string());
                 recommendations.push("Review the rollback preview carefully".to_string());
-            }
+            },
             RiskLevel::Medium | RiskLevel::Low => {
                 // No additional recommendations for lower risk levels
-            }
+            },
         }
 
         // Add metadata-related recommendations

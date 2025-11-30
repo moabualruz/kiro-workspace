@@ -312,9 +312,7 @@ fn test_full_telemetry_pipeline() {
         .iter()
         .map(|a| Metric::duration(&a.name, a.mean as u64))
         .collect();
-    let _protected = protector
-        .protect_metrics(&metrics)
-        .unwrap();
+    let _protected = protector.protect_metrics(&metrics).unwrap();
 
     // 4. Generate reports
     let dashboard = AnalyticsReporter::generate_dashboard(&aggregated).unwrap();

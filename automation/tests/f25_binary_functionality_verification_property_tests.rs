@@ -34,10 +34,10 @@ fn prop_binary_functionality_version_test_on_valid_binary() {
             if passed {
                 // Success - cargo --version works
             }
-        }
+        },
         Err(_) => {
             // Expected if cargo is not in PATH
-        }
+        },
     }
 }
 
@@ -58,10 +58,10 @@ fn prop_binary_functionality_help_test_on_valid_binary() {
             if passed {
                 // Success - cargo --help works
             }
-        }
+        },
         Err(_) => {
             // Expected if cargo is not in PATH
-        }
+        },
     }
 }
 
@@ -71,10 +71,16 @@ fn prop_binary_functionality_nonexistent_binary_fails_gracefully() {
 
     // Test with non-existent binary
     let result = verifier.run_version_test(std::path::Path::new("/nonexistent/binary"));
-    assert!(result.is_err(), "Version test should fail for non-existent binary");
+    assert!(
+        result.is_err(),
+        "Version test should fail for non-existent binary"
+    );
 
     let result = verifier.run_help_test(std::path::Path::new("/nonexistent/binary"));
-    assert!(result.is_err(), "Help test should fail for non-existent binary");
+    assert!(
+        result.is_err(),
+        "Help test should fail for non-existent binary"
+    );
 }
 
 proptest! {
@@ -126,7 +132,11 @@ fn prop_binary_functionality_verification_with_all_targets() {
         let _help_result = verifier.run_help_test(cargo_path);
 
         // Verify that the target is valid
-        assert!(target.validate().is_ok(), "Target {} should be valid", target.name);
+        assert!(
+            target.validate().is_ok(),
+            "Target {} should be valid",
+            target.name
+        );
     }
 }
 

@@ -1,5 +1,5 @@
-use crate::infrastructure::legal::types::*;
 use crate::infrastructure::legal::error::LegalResult;
+use crate::infrastructure::legal::types::*;
 use std::path::Path;
 
 /// Trait for verifying LICENSE file compliance

@@ -44,8 +44,7 @@ fn arb_traversal_path() -> impl Strategy<Value = String> {
 
 /// Strategy for generating safe paths (no traversal)
 fn arb_safe_path() -> impl Strategy<Value = String> {
-    prop::collection::vec("[a-z_]{1,10}", 1..4)
-        .prop_map(|parts| parts.join("/"))
+    prop::collection::vec("[a-z_]{1,10}", 1..4).prop_map(|parts| parts.join("/"))
 }
 
 proptest! {

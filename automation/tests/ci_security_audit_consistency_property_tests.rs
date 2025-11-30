@@ -17,7 +17,7 @@ fn prop_security_audit_is_deterministic() {
 
     for _ in 0..3 {
         let output = Command::new("cargo")
-            .args(&["audit"])
+            .args(["audit"])
             .current_dir("automation")
             .output()
             .expect("Failed to run cargo audit");
@@ -45,7 +45,7 @@ fn prop_security_audit_is_deterministic() {
 fn prop_security_audit_detects_vulnerabilities() {
     // This test verifies that cargo audit can detect vulnerabilities
     let output = Command::new("cargo")
-        .args(&["audit"])
+        .args(["audit"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo audit");
@@ -70,13 +70,13 @@ fn prop_security_audit_detects_vulnerabilities() {
 fn prop_security_audit_consistency() {
     // Run cargo audit twice and compare output
     let output1 = Command::new("cargo")
-        .args(&["audit"])
+        .args(["audit"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo audit (first run)");
 
     let output2 = Command::new("cargo")
-        .args(&["audit"])
+        .args(["audit"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo audit (second run)");
@@ -104,7 +104,7 @@ fn prop_security_audit_consistency() {
 fn prop_security_audit_covers_all_dependencies() {
     // This test verifies that cargo audit checks all dependencies
     let output = Command::new("cargo")
-        .args(&["audit"])
+        .args(["audit"])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo audit");
@@ -139,7 +139,7 @@ proptest! {
     ) {
         // Run cargo audit and verify it completes
         let output = Command::new("cargo")
-            .args(&["audit"])
+            .args(["audit"])
             .current_dir("automation")
             .output()
             .expect("Failed to run cargo audit");
@@ -175,11 +175,10 @@ fn prop_security_audit_fails_on_vulnerabilities() {
 
     // If there are vulnerabilities, exit code should be non-zero
     // If there are no vulnerabilities, exit code should be 0
-    // Both are valid outcomes
-    let exit_code = output.status.code().unwrap_or(-1);
+    // Both are valid outcomes - just verify the command completed
+    let exit_code = output.status.code();
     assert!(
-        exit_code == 0 || exit_code != 0,
-        "Unexpected exit code: {}",
-        exit_code
+        exit_code.is_some(),
+        "cargo audit did not complete successfully"
     );
 }

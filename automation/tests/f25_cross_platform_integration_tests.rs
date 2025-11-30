@@ -6,13 +6,12 @@
 #[cfg(test)]
 mod tests {
     use std::fs;
-    use std::path::{Path, PathBuf};
+    use std::path::Path;
     use tempfile::TempDir;
     use workspace_tools::infrastructure::build::{
-        ArtifactManager, BinaryVerifier, BuildConfigLoader, BuildTarget, CrossCompilationCoordinator,
-        DefaultArtifactManager, DefaultBinaryVerifier, DefaultCrossCompilationCoordinator,
-        DefaultToolchainStatusReporter, FileConfigLoader, MemoryConfigLoader, OperatingSystem,
-        ToolchainChecker, ToolchainStatusReporter, VerificationReportGenerator,
+        ArtifactManager, BinaryVerifier, BuildConfigLoader, DefaultArtifactManager,
+        DefaultBinaryVerifier, DefaultVerificationReportGenerator, MemoryConfigLoader,
+        OperatingSystem, ToolchainChecker, VerificationReportGenerator,
     };
 
     /// Helper function to create a temporary directory for test artifacts
@@ -61,15 +60,21 @@ mod tests {
         }
 
         // Step 2: Check toolchains (this will report which are available)
-        let toolchain_checker = workspace_tools::infrastructure::build::RustupToolchainChecker::new();
+        let toolchain_checker =
+            workspace_tools::infrastructure::build::RustupToolchainChecker::new();
         let toolchain_status = toolchain_checker
-            .check_toolchains(&targets)
+            .check_targets(&targets)
             .expect("Failed to check toolchains");
 
         // At least one toolchain should be available (the current build platform)
         let available_count = targets
             .iter()
-            .filter(|t| toolchain_status.is_available(&t.rustup_target))
+            .filter(|t| {
+                toolchain_status
+                    .get(&t.rustup_target)
+                    .map(|info| info.is_available())
+                    .unwrap_or(false)
+            })
             .count();
 
         assert!(
@@ -79,17 +84,17 @@ mod tests {
 
         // Step 3: Verify artifact manager can organize binaries
         let temp_dir = create_temp_dir();
-        let artifact_manager = DefaultArtifactManager::new(temp_dir.path().to_path_buf());
+        let artifact_manager = DefaultArtifactManager::new("test-binary".to_string());
 
         // Create mock binaries for each target
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, temp_dir.path());
             create_mock_binary(&binary_path).expect("Failed to create mock binary");
         }
 
         // Verify all binaries exist
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, temp_dir.path());
             assert!(
                 binary_path.exists(),
                 "Binary for target {} should exist at {:?}",
@@ -102,7 +107,7 @@ mod tests {
         let binary_verifier = DefaultBinaryVerifier::new();
 
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, temp_dir.path());
 
             // Verify binary file integrity
             let verification_result = binary_verifier
@@ -119,12 +124,42 @@ mod tests {
 
         // Step 5: Verify report generation
         let report_generator = DefaultVerificationReportGenerator::new();
+
+        // Create mock build results for each target
+        let build_results: Vec<_> = targets
+            .iter()
+            .map(|target| {
+                workspace_tools::infrastructure::build::BuildResult::success(
+                    target.clone(),
+                    temp_dir.path().join(format!("binary-{}", target.name)),
+                    1000,
+                )
+            })
+            .collect();
+
+        // Create mock verification results
+        let verification_results: Vec<_> = targets
+            .iter()
+            .map(|target| {
+                let mut result =
+                    workspace_tools::infrastructure::build::BinaryVerificationResult::new(
+                        target.name.clone(),
+                    );
+                result.binary_exists = true;
+                result.binary_size = 1024;
+                result.version_test_passed = true;
+                result.verified = true;
+                result
+            })
+            .collect();
+
         let report = report_generator
-            .generate_report(&targets, &temp_dir.path().to_path_buf())
+            .generate(build_results, verification_results)
             .expect("Failed to generate report");
 
         assert_eq!(
-            report.total_targets, targets.len(),
+            report.summary.total_targets,
+            targets.len(),
             "Report should include all targets"
         );
     }
@@ -154,16 +189,16 @@ mod tests {
         let output_dir = temp_dir.path();
 
         // Create mock binaries for all targets
-        let artifact_manager = DefaultArtifactManager::new(output_dir.to_path_buf());
+        let artifact_manager = DefaultArtifactManager::new("test-binary".to_string());
 
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
             create_mock_binary(&binary_path).expect("Failed to create mock binary");
         }
 
         // Verify all binaries exist with correct naming
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
 
             // Verify binary exists
             assert!(
@@ -196,9 +231,11 @@ mod tests {
 
         // Verify all binaries pass verification
         let binary_verifier = DefaultBinaryVerifier::new();
+        let mut verification_results = Vec::new();
+        let mut build_results = Vec::new();
 
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
             let verification_result = binary_verifier
                 .verify_binary(&binary_path, target)
                 .expect("Failed to verify binary");
@@ -208,17 +245,29 @@ mod tests {
                 "Binary for target {} should pass existence check",
                 target.name
             );
+
+            verification_results.push(verification_result);
+
+            // Create corresponding build result
+            build_results.push(
+                workspace_tools::infrastructure::build::BuildResult::success(
+                    target.clone(),
+                    binary_path,
+                    1000,
+                ),
+            );
         }
 
         // Generate verification report
         let report_generator = DefaultVerificationReportGenerator::new();
         let report = report_generator
-            .generate_report(&targets, output_dir)
+            .generate(build_results, verification_results)
             .expect("Failed to generate report");
 
         // Verify report shows all targets as successful
         assert_eq!(
-            report.total_targets, targets.len(),
+            report.summary.total_targets,
+            targets.len(),
             "Report should include all targets"
         );
     }
@@ -251,10 +300,10 @@ mod tests {
         // This will cause verification to fail
 
         // Verify that missing binaries are detected
-        let artifact_manager = DefaultArtifactManager::new(output_dir.to_path_buf());
+        let artifact_manager = DefaultArtifactManager::new("test-binary".to_string());
 
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
 
             // Binary should not exist (simulating build failure)
             assert!(
@@ -266,17 +315,30 @@ mod tests {
 
         // Generate verification report (should show failures)
         let report_generator = DefaultVerificationReportGenerator::new();
+
+        // Create empty build and verification results (simulating failures)
+        let build_results = Vec::new();
+        let verification_results: Vec<_> = targets
+            .iter()
+            .map(|target| {
+                workspace_tools::infrastructure::build::BinaryVerificationResult::new(
+                    target.name.clone(),
+                )
+            })
+            .collect();
+
         let report = report_generator
-            .generate_report(&targets, output_dir)
+            .generate(build_results, verification_results)
             .expect("Failed to generate report");
 
         // Report should show failures
         assert_eq!(
-            report.total_targets, targets.len(),
+            report.summary.total_targets,
+            targets.len(),
             "Report should include all targets"
         );
         assert!(
-            report.failed_builds > 0,
+            report.summary.failed_builds > 0,
             "Report should show failed builds"
         );
     }
@@ -306,13 +368,12 @@ mod tests {
         let output_dir = temp_dir.path();
 
         // Create empty/invalid binaries to simulate verification failure
-        let artifact_manager = DefaultArtifactManager::new(output_dir.to_path_buf());
+        let artifact_manager = DefaultArtifactManager::new("test-binary".to_string());
 
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
             // Create empty file (0 bytes) - should fail verification
-            fs::create_dir_all(binary_path.parent().unwrap())
-                .expect("Failed to create directory");
+            fs::create_dir_all(binary_path.parent().unwrap()).expect("Failed to create directory");
             fs::write(&binary_path, b"").expect("Failed to create empty binary");
         }
 
@@ -320,7 +381,7 @@ mod tests {
         let binary_verifier = DefaultBinaryVerifier::new();
 
         for target in &targets {
-            let binary_path = artifact_manager.get_artifact_path(target);
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
             let verification_result = binary_verifier
                 .verify_binary(&binary_path, target)
                 .expect("Failed to verify binary");
@@ -335,13 +396,34 @@ mod tests {
 
         // Generate verification report (should show failures)
         let report_generator = DefaultVerificationReportGenerator::new();
+
+        // Collect verification results
+        let mut verification_results = Vec::new();
+        let mut build_results = Vec::new();
+
+        for target in &targets {
+            let binary_path = artifact_manager.get_artifact_path(target, output_dir);
+            let verification_result = binary_verifier
+                .verify_binary(&binary_path, target)
+                .expect("Failed to verify binary");
+
+            verification_results.push(verification_result);
+
+            // Create corresponding build result (failed)
+            build_results.push(workspace_tools::infrastructure::build::BuildResult::failed(
+                target.clone(),
+                "Binary verification failed".to_string(),
+                1000,
+            ));
+        }
+
         let report = report_generator
-            .generate_report(&targets, output_dir)
+            .generate(build_results, verification_results)
             .expect("Failed to generate report");
 
         // Report should show failures
         assert!(
-            report.failed_builds > 0,
+            report.summary.failed_builds > 0,
             "Report should show failed verification"
         );
     }

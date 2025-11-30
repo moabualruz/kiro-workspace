@@ -11,13 +11,13 @@
 
 use proptest::prelude::*;
 use workspace_tools::build::{
-    BuildTarget, DefaultToolchainStatusReporter, ToolchainChecker, ToolchainStatusReporter,
+    BuildTarget, DefaultToolchainStatusReporter, ToolchainStatusReporter,
 };
 
 #[cfg(test)]
 mod mock_toolchain_checker {
     use std::collections::HashMap;
-    use workspace_tools::build::{ToolchainChecker, ToolchainError, ToolchainInfo, BuildTarget};
+    use workspace_tools::build::{BuildTarget, ToolchainChecker, ToolchainError, ToolchainInfo};
 
     /// Mock toolchain checker for property testing
     pub struct MockToolchainChecker {
@@ -39,7 +39,10 @@ mod mock_toolchain_checker {
             }
         }
 
-        fn check_targets(&self, targets: &[BuildTarget]) -> Result<HashMap<String, ToolchainInfo>, ToolchainError> {
+        fn check_targets(
+            &self,
+            targets: &[BuildTarget],
+        ) -> Result<HashMap<String, ToolchainInfo>, ToolchainError> {
             let mut result = HashMap::new();
             for target in targets {
                 let info = if self.installed_targets.contains(&target.rustup_target) {
@@ -52,7 +55,10 @@ mod mock_toolchain_checker {
             Ok(result)
         }
 
-        fn get_installation_instructions(&self, targets: &[BuildTarget]) -> Result<Vec<String>, ToolchainError> {
+        fn get_installation_instructions(
+            &self,
+            targets: &[BuildTarget],
+        ) -> Result<Vec<String>, ToolchainError> {
             let status = self.check_targets(targets)?;
             let instructions: Vec<String> = status
                 .values()
@@ -254,8 +260,10 @@ fn property_report_summary_accuracy() {
         if num_installed == 4 {
             prop_assert!(summary.contains("All 4 toolchains are available"));
         } else {
-            prop_assert!(summary.contains(&format!("{} of 4", num_installed)));
-            prop_assert!(summary.contains(&format!("{} missing", 4 - num_installed)));
+            let expected_installed = format!("{} of 4", num_installed);
+            let expected_missing = format!("{} missing", 4 - num_installed);
+            prop_assert!(summary.contains(&expected_installed));
+            prop_assert!(summary.contains(&expected_missing));
         }
     });
 }

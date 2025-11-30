@@ -130,7 +130,7 @@ impl SummaryFormatter {
                 let secs = duration.as_secs();
                 let nanos = duration.subsec_nanos();
                 format!("{}.{:09}", secs, nanos)
-            }
+            },
             Err(_) => "unknown".to_string(),
         }
     }
@@ -238,20 +238,20 @@ impl RecommendationGenerator {
         match summary.overall_status {
             WorkflowStatus::Success => {
                 recommendations.push("All steps completed successfully!".to_string());
-            }
+            },
             WorkflowStatus::PartialSuccess => {
                 recommendations
                     .push("Some steps failed. Review the failed steps above.".to_string());
                 recommendations.push("Consider retrying the failed steps.".to_string());
-            }
+            },
             WorkflowStatus::Failure => {
                 recommendations
                     .push("Workflow failed. Check the error messages above.".to_string());
                 recommendations.push("Verify your inputs and try again.".to_string());
-            }
+            },
             WorkflowStatus::Cancelled => {
                 recommendations.push("Workflow was cancelled by the user.".to_string());
-            }
+            },
         }
 
         // Performance recommendations
@@ -341,25 +341,25 @@ impl RecommendationGenerator {
                 next_steps.push("- Review the workflow results".to_string());
                 next_steps.push("- Verify all expected outputs were generated".to_string());
                 next_steps.push("- Consider running related workflows if needed".to_string());
-            }
+            },
             WorkflowStatus::PartialSuccess => {
                 next_steps.push("Next steps:".to_string());
                 next_steps.push("- Fix the failed steps".to_string());
                 next_steps.push("- Re-run the workflow".to_string());
                 next_steps.push("- Verify all outputs are now complete".to_string());
-            }
+            },
             WorkflowStatus::Failure => {
                 next_steps.push("Next steps:".to_string());
                 next_steps.push("- Review the error messages".to_string());
                 next_steps.push("- Correct the issues".to_string());
                 next_steps.push("- Re-run the workflow".to_string());
-            }
+            },
             WorkflowStatus::Cancelled => {
                 next_steps.push("Next steps:".to_string());
                 next_steps.push("- Review why the workflow was cancelled".to_string());
                 next_steps.push("- Address any issues".to_string());
                 next_steps.push("- Re-run the workflow when ready".to_string());
-            }
+            },
         }
 
         next_steps

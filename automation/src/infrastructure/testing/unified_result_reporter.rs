@@ -5,8 +5,8 @@
 
 use super::coverage::CoverageReport;
 use super::property_test_executor::PropertyTestResults;
-use crate::infrastructure::dependency_updates::test_executor::TestResult;
 use crate::infrastructure::benchmarking::baseline::BenchmarkResult;
+use crate::infrastructure::dependency_updates::test_executor::TestResult;
 use serde_json::json;
 
 /// Aggregated test results from all test types
@@ -99,9 +99,12 @@ impl AggregatedTestResult {
 
     /// Checks if all tests passed
     pub fn all_passed(&self) -> bool {
-        let unit_passed = self.unit_tests.as_ref().map_or(true, |t| t.all_passed());
-        let integration_passed = self.integration_tests.as_ref().map_or(true, |t| t.all_passed());
-        let property_passed = self.property_tests.as_ref().map_or(true, |t| t.all_passed());
+        let unit_passed = self.unit_tests.as_ref().is_none_or(|t| t.all_passed());
+        let integration_passed = self
+            .integration_tests
+            .as_ref()
+            .is_none_or(|t| t.all_passed());
+        let property_passed = self.property_tests.as_ref().is_none_or(|t| t.all_passed());
 
         unit_passed && integration_passed && property_passed
     }
@@ -204,7 +207,11 @@ impl UnifiedResultReporter for DefaultUnifiedResultReporter {
         // Unit tests
         if let Some(ref tests) = result.unit_tests {
             output.push_str("Unit Tests:\n");
-            output.push_str(&Self::format_test_summary(tests.passed, tests.failed, tests.skipped));
+            output.push_str(&Self::format_test_summary(
+                tests.passed,
+                tests.failed,
+                tests.skipped,
+            ));
             output.push('\n');
 
             if let Some(ref coverage) = tests.coverage {
@@ -218,7 +225,11 @@ impl UnifiedResultReporter for DefaultUnifiedResultReporter {
         // Integration tests
         if let Some(ref tests) = result.integration_tests {
             output.push_str("Integration Tests:\n");
-            output.push_str(&Self::format_test_summary(tests.passed, tests.failed, tests.skipped));
+            output.push_str(&Self::format_test_summary(
+                tests.passed,
+                tests.failed,
+                tests.skipped,
+            ));
             output.push('\n');
 
             if let Some(ref coverage) = tests.coverage {

@@ -1131,7 +1131,7 @@ impl RuleValidator {
                             .with_severity(2),
                         );
                     }
-                }
+                },
                 "require_events" => {
                     if !domain_logic.events.is_empty() {
                         results = results.add_passed_rule("has_events".to_string());
@@ -1145,11 +1145,11 @@ impl RuleValidator {
                             .with_severity(2),
                         );
                     }
-                }
+                },
                 _ => {
                     results =
                         results.add_passed_rule(format!("workspace_rule_{}_checked", rule_name));
-                }
+                },
             }
         }
 

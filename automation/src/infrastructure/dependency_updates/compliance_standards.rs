@@ -1,9 +1,9 @@
 //! Compliance standards definitions and checking
 
-use crate::infrastructure::security::Severity as SecuritySeverity;
-use super::types::Dependency;
 use super::compliance::{ComplianceResult, ComplianceStatus, Violation};
 use super::error::Result;
+use super::types::Dependency;
+use crate::infrastructure::security::Severity as SecuritySeverity;
 
 /// Trait for defining and checking compliance standards
 pub trait ComplianceStandard: Send + Sync {
@@ -155,8 +155,11 @@ impl ComplianceStandardRegistry {
     }
 
     /// Gets a standard by name
-    pub fn get_standard(&self, name: &str) -> Option<&Box<dyn ComplianceStandard>> {
-        self.standards.iter().find(|s| s.name() == name)
+    pub fn get_standard(&self, name: &str) -> Option<&dyn ComplianceStandard> {
+        self.standards
+            .iter()
+            .find(|s| s.name() == name)
+            .map(|b| b.as_ref())
     }
 }
 
@@ -193,15 +196,16 @@ mod tests {
     fn test_maintained_crates_standard() {
         let standard = MaintainedCratesStandard::new();
         assert_eq!(standard.name(), "maintained-crates");
-        assert_eq!(standard.description(), "All crates updated within last 2 years");
+        assert_eq!(
+            standard.description(),
+            "All crates updated within last 2 years"
+        );
     }
 
     #[test]
     fn test_maintained_crates_check() {
         let standard = MaintainedCratesStandard::new();
-        let dependencies = vec![
-            Dependency::new("serde", "1.0.0", "1.1.0", true),
-        ];
+        let dependencies = vec![Dependency::new("serde", "1.0.0", "1.1.0", true)];
         let result = standard.check(&dependencies).unwrap();
         assert_eq!(result.standard, "maintained-crates");
         assert_eq!(result.status, ComplianceStatus::Pass);
@@ -211,15 +215,16 @@ mod tests {
     fn test_documented_crates_standard() {
         let standard = DocumentedCratesStandard::new();
         assert_eq!(standard.name(), "documented-crates");
-        assert_eq!(standard.description(), "All crates have documentation and repository links");
+        assert_eq!(
+            standard.description(),
+            "All crates have documentation and repository links"
+        );
     }
 
     #[test]
     fn test_documented_crates_check() {
         let standard = DocumentedCratesStandard::new();
-        let dependencies = vec![
-            Dependency::new("serde", "1.0.0", "1.1.0", true),
-        ];
+        let dependencies = vec![Dependency::new("serde", "1.0.0", "1.1.0", true)];
         let result = standard.check(&dependencies).unwrap();
         assert_eq!(result.standard, "documented-crates");
         assert_eq!(result.status, ComplianceStatus::Pass);

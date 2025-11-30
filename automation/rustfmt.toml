@@ -22,24 +22,6 @@ reorder_imports = true
 # Reorder modules
 reorder_modules = true
 
-# Format code in doc comments
-format_code_in_doc_comments = true
-
-# Format strings
-format_strings = true
-
-# Normalize doc attributes
-normalize_doc_attributes = true
-
-# Wrap comments
-wrap_comments = true
-
-# Comment width
-comment_width = 80
-
-# Normalize comments
-normalize_comments = true
-
 # Merge derives
 merge_derives = true
 
@@ -49,50 +31,11 @@ use_field_init_shorthand = true
 # Use try shorthand
 use_try_shorthand = true
 
-# Condense wildcard imports
-condense_wildcard_imports = true
-
-# Reorder impl items
-reorder_impl_items = true
-
-# Match block trailing comma
-match_block_trailing_comma = true
-
-# Fn single line
-fn_single_line = false
-
-# Fn args layout
-fn_args_layout = "Tall"
-
-# Spaces before colon
-space_before_colon = false
-
-# Spaces after colon
-space_after_colon = true
-
-# Spaces around ranges
-spaces_around_ranges = false
-
 # Remove nested parens
 remove_nested_parens = true
-
-# Space after match keyword
-space_after_match_keyword = true
 
 # Match arm leading pipes
 match_arm_leading_pipes = "Never"
 
-# Trailing comma
-trailing_comma = "Vertical"
-
-# Trailing semicolon
-trailing_semicolon = true
-
-# Type annotation spaces
-type_annotation_spacing = "Always"
-
-# Unstable features
-unstable_features = false
-
-# Verbose
-verbose = false
+# Match block trailing comma
+match_block_trailing_comma = true

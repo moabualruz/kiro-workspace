@@ -77,10 +77,7 @@ impl LazyLoadingIntegration {
     /// # Errors
     ///
     /// Returns an error if any module registration fails.
-    pub fn register_modules(
-        &self,
-        modules: Vec<ModuleInitializer>,
-    ) -> LazyLoadResult<()> {
+    pub fn register_modules(&self, modules: Vec<ModuleInitializer>) -> LazyLoadResult<()> {
         for (name, initializer) in modules {
             self.loader.register(name, initializer)?;
         }
@@ -172,7 +169,10 @@ mod tests {
         let integration = LazyLoadingIntegration::new(loader);
 
         let modules = vec![
-            ("module1".to_string(), Box::new(|| Ok(())) as Box<dyn Fn() -> LazyLoadResult<()> + Send + Sync>),
+            (
+                "module1".to_string(),
+                Box::new(|| Ok(())) as Box<dyn Fn() -> LazyLoadResult<()> + Send + Sync>,
+            ),
             ("module2".to_string(), Box::new(|| Ok(()))),
             ("module3".to_string(), Box::new(|| Ok(()))),
         ];

@@ -264,11 +264,11 @@ impl LLMIntegrationAPI {
             LLMPlatform::Ollama => {
                 let client = OllamaClient::with_default_model(config.endpoint.clone());
                 Ok(Arc::new(client))
-            }
+            },
             LLMPlatform::LMStudio => {
                 let client = LMStudioClient::with_default_model(config.endpoint.clone());
                 Ok(Arc::new(client))
-            }
+            },
         }
     }
 }

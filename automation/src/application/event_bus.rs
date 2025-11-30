@@ -105,7 +105,7 @@ impl std::fmt::Display for EventBusError {
             EventBusError::InvalidEventType(msg) => write!(f, "Invalid event type: {}", msg),
             EventBusError::HandlerExecutionFailed { handler, reason } => {
                 write!(f, "Handler execution failed for {}: {}", handler, reason)
-            }
+            },
         }
     }
 }
@@ -357,7 +357,7 @@ impl EventBus {
                 match handler.handle(&*event_box) {
                     Ok(()) => {
                         // Handler executed successfully
-                    }
+                    },
                     Err(reason) => {
                         // Log handler error with context
                         let error_msg = format!(
@@ -368,7 +368,7 @@ impl EventBus {
 
                         // Track error for potential recovery strategies
                         handler_errors.push((metadata.name.clone(), reason));
-                    }
+                    },
                 }
             }
 

@@ -182,10 +182,7 @@ pub fn format_console_report(report_output: &RegressionReportOutput) -> String {
         output.push_str("⚠️  REGRESSIONS DETECTED:\n");
         output.push_str("─────────────────────────────────────────────────────────────\n");
         for report in &report_output.regressions {
-            output.push_str(&format!(
-                "  {} ({})\n",
-                report.name, report.status
-            ));
+            output.push_str(&format!("  {} ({})\n", report.name, report.status));
             output.push_str(&format!(
                 "    Baseline: {} → Current: {} ({})\n",
                 report.baseline_formatted, report.current_formatted, report.change_formatted
@@ -199,10 +196,7 @@ pub fn format_console_report(report_output: &RegressionReportOutput) -> String {
         output.push_str("✨ IMPROVEMENTS DETECTED:\n");
         output.push_str("─────────────────────────────────────────────────────────────\n");
         for report in &report_output.improvements {
-            output.push_str(&format!(
-                "  {} ({})\n",
-                report.name, report.status
-            ));
+            output.push_str(&format!("  {} ({})\n", report.name, report.status));
             output.push_str(&format!(
                 "    Baseline: {} → Current: {} ({})\n",
                 report.baseline_formatted, report.current_formatted, report.change_formatted
@@ -216,10 +210,7 @@ pub fn format_console_report(report_output: &RegressionReportOutput) -> String {
         output.push_str("✓ STABLE BENCHMARKS:\n");
         output.push_str("─────────────────────────────────────────────────────────────\n");
         for report in &report_output.stable {
-            output.push_str(&format!(
-                "  {} ({})\n",
-                report.name, report.status
-            ));
+            output.push_str(&format!("  {} ({})\n", report.name, report.status));
             output.push_str(&format!(
                 "    Baseline: {} → Current: {} ({})\n",
                 report.baseline_formatted, report.current_formatted, report.change_formatted
@@ -234,7 +225,9 @@ pub fn format_console_report(report_output: &RegressionReportOutput) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::infrastructure::benchmarking::baseline::{Baseline, BaselineMetadata, BenchmarkResult};
+    use crate::infrastructure::benchmarking::baseline::{
+        Baseline, BaselineMetadata, BenchmarkResult,
+    };
     use crate::infrastructure::benchmarking::regression::{detect_regressions, RegressionReport};
 
     #[test]
@@ -272,7 +265,8 @@ mod tests {
             1100.0,
             10.0,
             true,
-            "Performance degraded by 10.00%. Consider profiling to identify bottlenecks.".to_string(),
+            "Performance degraded by 10.00%. Consider profiling to identify bottlenecks."
+                .to_string(),
         );
 
         let formatted = format_regression_report(&report);
@@ -316,16 +310,14 @@ mod tests {
 
     #[test]
     fn test_generate_report_all_stable() {
-        let reports = vec![
-            RegressionReport::new(
-                "bench1".to_string(),
-                1000.0,
-                1020.0,
-                2.0,
-                false,
-                "Stable".to_string(),
-            ),
-        ];
+        let reports = vec![RegressionReport::new(
+            "bench1".to_string(),
+            1000.0,
+            1020.0,
+            2.0,
+            false,
+            "Stable".to_string(),
+        )];
 
         let detection_result = RegressionDetectionResult::new(reports);
         let report_output = generate_report(&detection_result);
@@ -338,16 +330,15 @@ mod tests {
 
     #[test]
     fn test_format_console_report() {
-        let reports = vec![
-            RegressionReport::new(
-                "cli/startup".to_string(),
-                1000.0,
-                1100.0,
-                10.0,
-                true,
-                "Performance degraded by 10.00%. Consider profiling to identify bottlenecks.".to_string(),
-            ),
-        ];
+        let reports = vec![RegressionReport::new(
+            "cli/startup".to_string(),
+            1000.0,
+            1100.0,
+            10.0,
+            true,
+            "Performance degraded by 10.00%. Consider profiling to identify bottlenecks."
+                .to_string(),
+        )];
 
         let detection_result = RegressionDetectionResult::new(reports);
         let report_output = generate_report(&detection_result);
@@ -362,16 +353,14 @@ mod tests {
 
     #[test]
     fn test_format_console_report_with_improvements() {
-        let reports = vec![
-            RegressionReport::new(
-                "bench1".to_string(),
-                1000.0,
-                900.0,
-                -10.0,
-                false,
-                "Performance improved by 10.00%. Consider documenting optimization.".to_string(),
-            ),
-        ];
+        let reports = vec![RegressionReport::new(
+            "bench1".to_string(),
+            1000.0,
+            900.0,
+            -10.0,
+            false,
+            "Performance improved by 10.00%. Consider documenting optimization.".to_string(),
+        )];
 
         let detection_result = RegressionDetectionResult::new(reports);
         let report_output = generate_report(&detection_result);

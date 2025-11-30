@@ -92,9 +92,15 @@ impl LintingCheck {
             let severity_and_msg = parts[3].trim();
 
             let (severity, message) = if severity_and_msg.starts_with("warning") {
-                (Severity::Warning, severity_and_msg.trim_start_matches("warning").trim())
+                (
+                    Severity::Warning,
+                    severity_and_msg.trim_start_matches("warning").trim(),
+                )
             } else if severity_and_msg.starts_with("error") {
-                (Severity::Error, severity_and_msg.trim_start_matches("error").trim())
+                (
+                    Severity::Error,
+                    severity_and_msg.trim_start_matches("error").trim(),
+                )
             } else {
                 (Severity::Warning, severity_and_msg)
             };

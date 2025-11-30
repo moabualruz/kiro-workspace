@@ -37,7 +37,12 @@ pub struct PropertyTestResult {
 
 impl PropertyTestResult {
     /// Creates a new passing property test result
-    pub fn success(property_name: String, iterations: usize, duration_ms: u64, output: String) -> Self {
+    pub fn success(
+        property_name: String,
+        iterations: usize,
+        duration_ms: u64,
+        output: String,
+    ) -> Self {
         Self {
             property_name,
             iterations,
@@ -144,9 +149,9 @@ impl PropertyTestResults {
         self.get_failures()
             .iter()
             .filter_map(|r| {
-                r.counterexample.as_ref().map(|ce| {
-                    (ce.clone(), r.counterexample_input.clone())
-                })
+                r.counterexample
+                    .as_ref()
+                    .map(|ce| (ce.clone(), r.counterexample_input.clone()))
             })
             .collect()
     }
@@ -176,11 +181,13 @@ impl std::fmt::Display for PropertyTestError {
         match self {
             PropertyTestError::ExecutionFailed(msg) => {
                 write!(f, "Property test execution failed: {}", msg)
-            }
-            PropertyTestError::ParseError(msg) => write!(f, "Failed to parse property test output: {}", msg),
+            },
+            PropertyTestError::ParseError(msg) => {
+                write!(f, "Failed to parse property test output: {}", msg)
+            },
             PropertyTestError::InvalidConfiguration(msg) => {
                 write!(f, "Invalid property test configuration: {}", msg)
-            }
+            },
         }
     }
 }
@@ -205,7 +212,11 @@ pub struct PropertyTestConfig {
 
 impl PropertyTestConfig {
     /// Creates a new property test configuration
-    pub fn new(min_iterations: usize, max_iterations: usize, timeout_ms: u64) -> Result<Self, PropertyTestError> {
+    pub fn new(
+        min_iterations: usize,
+        max_iterations: usize,
+        timeout_ms: u64,
+    ) -> Result<Self, PropertyTestError> {
         if min_iterations < 100 {
             return Err(PropertyTestError::InvalidConfiguration(
                 "Minimum iterations must be at least 100".to_string(),

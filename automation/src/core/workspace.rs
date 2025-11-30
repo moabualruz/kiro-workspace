@@ -133,10 +133,10 @@ impl WorkspaceType {
             WorkspaceType::Personal => "personal".to_string(),
             WorkspaceType::Commercial => {
                 format!("com.{}", org_or_community.unwrap_or("organization"))
-            }
+            },
             WorkspaceType::OpenSource => {
                 format!("org.{}", org_or_community.unwrap_or("community"))
-            }
+            },
         }
     }
 
@@ -316,7 +316,7 @@ impl WorkspaceIdentity {
                         "Personal workspace should not have organization or community".to_string(),
                     ));
                 }
-            }
+            },
             WorkspaceType::Commercial => {
                 if self.organization.is_none() {
                     return Err(crate::core::error::CoreError::InvalidIdentity(
@@ -330,7 +330,7 @@ impl WorkspaceIdentity {
                         ));
                     }
                 }
-            }
+            },
             WorkspaceType::OpenSource => {
                 if self.community.is_none() {
                     return Err(crate::core::error::CoreError::InvalidIdentity(
@@ -344,7 +344,7 @@ impl WorkspaceIdentity {
                         ));
                     }
                 }
-            }
+            },
         }
 
         Ok(())
@@ -638,14 +638,10 @@ impl NamespaceRegistry {
 
     /// Generate alternative namespaces if collision detected
     pub fn suggest_alternatives(&self, base_namespace: &str, count: usize) -> Vec<String> {
-        let mut suggestions = Vec::new();
-        for i in 1..=count {
-            let candidate = format!("{}-{}", base_namespace, i);
-            if self.is_available(&candidate) {
-                suggestions.push(candidate);
-            }
-        }
-        suggestions
+        (1..=count)
+            .map(|i| format!("{}-{}", base_namespace, i))
+            .filter(|candidate| self.is_available(candidate))
+            .collect()
     }
 
     /// Get all registered namespaces

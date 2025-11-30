@@ -2,12 +2,12 @@
 //!
 //! Tests the orchestrator's ability to coordinate all validators and generate reports.
 
-use workspace_tools::infrastructure::structure_validation::prelude::*;
-use workspace_tools::infrastructure::structure_validation::{
-    StructureValidationError, ReportGenerator, ReportFormat,
-};
 use std::fs;
 use tempfile::TempDir;
+use workspace_tools::infrastructure::structure_validation::prelude::*;
+use workspace_tools::infrastructure::structure_validation::{
+    ReportFormat, ReportGenerator, StructureValidationError,
+};
 
 /// Helper function to create a test project structure
 fn create_test_project(temp_dir: &TempDir, language: Language) -> std::path::PathBuf {
@@ -20,20 +20,20 @@ fn create_test_project(temp_dir: &TempDir, language: Language) -> std::path::Pat
             fs::create_dir(project_root.join("tests")).unwrap();
             fs::create_dir(project_root.join("benches")).unwrap();
             fs::create_dir(project_root.join("docs")).unwrap();
-        }
+        },
         Language::TypeScript => {
             fs::create_dir(project_root.join("src")).unwrap();
             fs::create_dir(project_root.join("tests")).unwrap();
             fs::create_dir(project_root.join("docs")).unwrap();
-        }
+        },
         Language::Python => {
             fs::create_dir(project_root.join("src")).unwrap();
             fs::create_dir(project_root.join("tests")).unwrap();
             fs::create_dir(project_root.join("docs")).unwrap();
-        }
+        },
         _ => {
             fs::create_dir(project_root.join("src")).unwrap();
-        }
+        },
     }
 
     // Create required documentation files

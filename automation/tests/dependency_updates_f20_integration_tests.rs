@@ -6,8 +6,8 @@
 //! - Compliance verification workflow
 //! - End-to-end security report generation
 
-use workspace_tools::infrastructure::dependency_updates::prelude::*;
 use chrono::Utc;
+use workspace_tools::infrastructure::dependency_updates::prelude::*;
 
 #[test]
 fn test_audit_workflow_creates_report() {
@@ -71,8 +71,8 @@ fn test_audit_workflow_json_report() {
         .expect("JSON report generation should succeed");
 
     // Verify JSON is valid
-    let parsed: serde_json::Value = serde_json::from_str(&json_report)
-        .expect("JSON should be valid");
+    let parsed: serde_json::Value =
+        serde_json::from_str(&json_report).expect("JSON should be valid");
 
     // Verify structure
     assert_eq!(parsed["total_vulnerabilities"], 2);
@@ -112,7 +112,7 @@ fn test_crate_assessment_workflow() {
     match crate_assessment.decision {
         AssessmentDecision::Approved { .. } => {
             // Expected
-        }
+        },
         _ => panic!("Expected Approved decision"),
     }
 }
@@ -230,8 +230,7 @@ fn test_compliance_json_report_generation() {
         .expect("JSON report generation should succeed");
 
     // Verify JSON is valid
-    let parsed: serde_json::Value = serde_json::from_str(&json)
-        .expect("JSON should be valid");
+    let parsed: serde_json::Value = serde_json::from_str(&json).expect("JSON should be valid");
 
     // Verify structure
     assert_eq!(parsed["dependencies_checked"], 1);

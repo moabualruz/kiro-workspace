@@ -357,7 +357,7 @@ impl DependencyUpdatesCommandHandler {
         let project_path = project.unwrap_or_else(|| PathBuf::from("."));
 
         println!("Verifying compliance for: {}", project_path.display());
-        
+
         if let Some(standards_list) = standards {
             println!("Standards to check: {}", standards_list);
         } else {

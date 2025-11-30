@@ -17,7 +17,14 @@ fn prop_clippy_detects_all_violations() {
     // by running it and checking the output
 
     let output = Command::new("cargo")
-        .args(&["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
+        .args([
+            "clippy",
+            "--all-targets",
+            "--all-features",
+            "--",
+            "-D",
+            "warnings",
+        ])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo clippy");
@@ -41,7 +48,14 @@ fn prop_clippy_detects_all_violations() {
 fn prop_all_targets_pass_linting() {
     // This test verifies that all targets pass linting checks
     let output = Command::new("cargo")
-        .args(&["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
+        .args([
+            "clippy",
+            "--all-targets",
+            "--all-features",
+            "--",
+            "-D",
+            "warnings",
+        ])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo clippy");
@@ -68,7 +82,14 @@ fn prop_linting_rules_are_deterministic() {
 
     for _ in 0..3 {
         let output = Command::new("cargo")
-            .args(&["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
+            .args([
+                "clippy",
+                "--all-targets",
+                "--all-features",
+                "--",
+                "-D",
+                "warnings",
+            ])
             .current_dir("automation")
             .output()
             .expect("Failed to run cargo clippy");
@@ -80,7 +101,7 @@ fn prop_linting_rules_are_deterministic() {
     let first_result = results[0];
     for result in &results[1..] {
         assert_eq!(
-            first_result, result,
+            first_result, *result,
             "Linting check produced different results across runs"
         );
     }
@@ -99,7 +120,7 @@ proptest! {
     ) {
         // Run cargo clippy and verify it completes successfully
         let output = Command::new("cargo")
-            .args(&["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
+            .args(["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
             .current_dir("automation")
             .output()
             .expect("Failed to run cargo clippy");
@@ -122,7 +143,14 @@ proptest! {
 fn prop_linting_checks_all_targets() {
     // This test verifies that linting checks all targets
     let output = Command::new("cargo")
-        .args(&["clippy", "--all-targets", "--all-features", "--", "-D", "warnings"])
+        .args([
+            "clippy",
+            "--all-targets",
+            "--all-features",
+            "--",
+            "-D",
+            "warnings",
+        ])
         .current_dir("automation")
         .output()
         .expect("Failed to run cargo clippy");
@@ -137,9 +165,5 @@ fn prop_linting_checks_all_targets() {
     // If there are violations, exit code should be non-zero
     // Both are valid outcomes for this property
     let exit_code = output.status.code().unwrap_or(-1);
-    assert!(
-        exit_code == 0 || exit_code != 0,
-        "Unexpected exit code: {}",
-        exit_code
-    );
+    assert!(exit_code == 0, "Unexpected exit code: {}", exit_code);
 }

@@ -215,7 +215,7 @@ impl ErrorHandler {
                 eprintln!("  Field: {}", field);
                 eprintln!("  Expected type: {}", expected);
                 eprintln!("  Received: {}", received);
-            }
+            },
             ValidationError::LengthConstraintViolation {
                 field,
                 min,
@@ -230,7 +230,7 @@ impl ErrorHandler {
                     eprintln!("  Maximum length: {}", m);
                 }
                 eprintln!("  Actual length: {}", actual);
-            }
+            },
             ValidationError::PatternMismatch {
                 field,
                 pattern,
@@ -239,7 +239,7 @@ impl ErrorHandler {
                 eprintln!("  Field: {}", field);
                 eprintln!("  Pattern: {}", pattern);
                 eprintln!("  Value: {}", value);
-            }
+            },
             ValidationError::NotInAllowedValues {
                 field,
                 allowed,
@@ -248,14 +248,14 @@ impl ErrorHandler {
                 eprintln!("  Field: {}", field);
                 eprintln!("  Allowed values: {}", allowed.join(", "));
                 eprintln!("  Value: {}", value);
-            }
+            },
             ValidationError::RequiredFieldMissing(field) => {
                 eprintln!("  Field: {}", field);
-            }
+            },
             ValidationError::Custom { field, message } => {
                 eprintln!("  Field: {}", field);
                 eprintln!("  Message: {}", message);
-            }
+            },
         }
     }
 
@@ -265,19 +265,19 @@ impl ErrorHandler {
             PromptError::InputReadFailed(msg) => {
                 eprintln!("  Reason: {}", msg);
                 eprintln!("  Suggestion: Check your input and try again");
-            }
+            },
             PromptError::DisplayFailed(msg) => {
                 eprintln!("  Reason: {}", msg);
                 eprintln!("  Suggestion: Check terminal settings");
-            }
+            },
             PromptError::UserCancelled => {
                 eprintln!("  Reason: User cancelled the prompt");
                 eprintln!("  Suggestion: Re-run the workflow to try again");
-            }
+            },
             PromptError::InvalidConfiguration(msg) => {
                 eprintln!("  Reason: {}", msg);
                 eprintln!("  Suggestion: Check the workflow configuration");
-            }
+            },
         }
     }
 
@@ -286,21 +286,21 @@ impl ErrorHandler {
         match error {
             ProgressError::StateUpdateFailed(msg) => {
                 eprintln!("  Reason: {}", msg);
-            }
+            },
             ProgressError::RenderFailed(msg) => {
                 eprintln!("  Reason: {}", msg);
-            }
+            },
             ProgressError::InvalidStateTransition { current, attempted } => {
                 eprintln!("  Current state: {}", current);
                 eprintln!("  Attempted transition: {}", attempted);
-            }
+            },
             ProgressError::StepOutOfRange {
                 total_steps,
                 attempted_step,
             } => {
                 eprintln!("  Total steps: {}", total_steps);
                 eprintln!("  Attempted step: {}", attempted_step);
-            }
+            },
         }
     }
 
@@ -309,16 +309,16 @@ impl ErrorHandler {
         match error {
             SummaryError::CollectionFailed(msg) => {
                 eprintln!("  Reason: {}", msg);
-            }
+            },
             SummaryError::FormatFailed(msg) => {
                 eprintln!("  Reason: {}", msg);
-            }
+            },
             SummaryError::NoResults => {
                 eprintln!("  Reason: No workflow results to summarize");
-            }
+            },
             SummaryError::InvalidState(msg) => {
                 eprintln!("  Reason: {}", msg);
-            }
+            },
         }
     }
 
@@ -356,7 +356,7 @@ impl ErrorHandler {
                     format!("Please provide a valid {} value", expected),
                     "Check the format requirements above".to_string(),
                 ]
-            }
+            },
             ValidationError::LengthConstraintViolation { min, max, .. } => {
                 let mut suggestions = Vec::new();
                 if let Some(m) = min {
@@ -366,22 +366,22 @@ impl ErrorHandler {
                     suggestions.push(format!("Input must be at most {} characters", m));
                 }
                 suggestions
-            }
+            },
             ValidationError::PatternMismatch { pattern, .. } => {
                 vec![
                     format!("Input must match the pattern: {}", pattern),
                     "Check the format requirements above".to_string(),
                 ]
-            }
+            },
             ValidationError::NotInAllowedValues { allowed, .. } => {
                 vec![format!("Please choose one of: {}", allowed.join(", "))]
-            }
+            },
             ValidationError::RequiredFieldMissing(_) => {
                 vec!["This field is required".to_string()]
-            }
+            },
             ValidationError::Custom { message, .. } => {
                 vec![message.clone()]
-            }
+            },
         }
     }
 

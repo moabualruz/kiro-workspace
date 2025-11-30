@@ -80,7 +80,7 @@ impl std::fmt::Display for UpdateOperationStatus {
             UpdateOperationStatus::AutoResolved => write!(f, "AutoResolved"),
             UpdateOperationStatus::AwaitingManualResolution => {
                 write!(f, "AwaitingManualResolution")
-            }
+            },
             UpdateOperationStatus::Committed => write!(f, "Committed"),
             UpdateOperationStatus::Failed => write!(f, "Failed"),
             UpdateOperationStatus::RolledBack => write!(f, "RolledBack"),
@@ -189,11 +189,11 @@ impl ConcurrentUpdateHandler {
                 operation.status = UpdateOperationStatus::AutoResolved;
                 operation.conflicts.clear();
                 Ok(true)
-            }
+            },
             Err(_) => {
                 operation.status = UpdateOperationStatus::AwaitingManualResolution;
                 Ok(false)
-            }
+            },
         }
     }
 

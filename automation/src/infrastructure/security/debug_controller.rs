@@ -191,13 +191,13 @@ mod tests {
     fn test_conditional_compilation_runtime_check() {
         // Test that cfg!(debug_assertions) works correctly at runtime
         let debug_mode = cfg!(debug_assertions);
-        
+
         // In debug builds, this should be true
         #[cfg(debug_assertions)]
         {
             assert!(debug_mode);
         }
-        
+
         // In release builds, this should be false
         #[cfg(not(debug_assertions))]
         {
@@ -213,12 +213,12 @@ mod tests {
         // These macros should compile without errors in both debug and release modes
         // In debug mode, they expand to actual code
         // In release mode, they expand to nothing
-        
+
         debug_log!("This should compile");
         debug_assert!(true);
         debug_assert_eq!(1, 1);
         debug_print!("This should compile");
-        
+
         // If we reach here, all macros compiled successfully
         assert!(true);
     }

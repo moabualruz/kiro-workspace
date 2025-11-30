@@ -7,10 +7,10 @@
 //! - `package verify` - Verify packages and checksums
 //! - `package reproducibility` - Verify reproducibility across builds
 
+use crate::infrastructure::packaging::checksum::ChecksumGeneratorImpl;
+use crate::infrastructure::packaging::prelude::*;
 use clap::Subcommand;
 use std::path::PathBuf;
-use crate::infrastructure::packaging::prelude::*;
-use crate::infrastructure::packaging::checksum::ChecksumGeneratorImpl;
 
 /// Packaging subcommands
 #[derive(Subcommand, Debug)]
@@ -37,7 +37,11 @@ pub enum PackageCommands {
         artifacts_dir: PathBuf,
 
         /// Platforms to package (comma-separated: linux-x86_64, macos-x86_64, windows-x86_64, etc.)
-        #[arg(short, long, default_value = "linux-x86_64,macos-x86_64,windows-x86_64")]
+        #[arg(
+            short,
+            long,
+            default_value = "linux-x86_64,macos-x86_64,windows-x86_64"
+        )]
         platforms: String,
 
         /// Skip metadata recording
@@ -118,7 +122,10 @@ impl PackageCommandHandler {
         }
 
         dir_manager.initialize()?;
-        println!("✓ Distribution directory initialized at {}", dist_dir.display());
+        println!(
+            "✓ Distribution directory initialized at {}",
+            dist_dir.display()
+        );
         Ok(())
     }
 
@@ -209,7 +216,10 @@ impl PackageCommandHandler {
         if let Some(package_paths) = packages {
             for path in package_paths {
                 if !path.exists() {
-                    return Err(anyhow::anyhow!("Package file not found: {}", path.display()));
+                    return Err(anyhow::anyhow!(
+                        "Package file not found: {}",
+                        path.display()
+                    ));
                 }
                 let filename = path
                     .file_name()
@@ -276,11 +286,14 @@ impl PackageCommandHandler {
                     "created_at": checksum_file.created_at.to_rfc3339(),
                 });
                 println!("{}", serde_json::to_string_pretty(&json)?);
-            }
+            },
             _ => {
-                println!("✓ Generated checksums for {} packages", checksum_file.entries.len());
+                println!(
+                    "✓ Generated checksums for {} packages",
+                    checksum_file.entries.len()
+                );
                 println!("✓ Checksums saved to: {}", checksum_path.display());
-            }
+            },
         }
 
         Ok(())
@@ -347,7 +360,8 @@ impl PackageCommandHandler {
 
             // Verify checksums
             let checksum_gen = ChecksumGeneratorImpl::new(&checksum_dir);
-            let verification_report = checksum_gen.verify_checksums(&checksum_file, &package_list)?;
+            let verification_report =
+                checksum_gen.verify_checksums(&checksum_file, &package_list)?;
 
             results["checksums_verified"] = serde_json::json!(verification_report.all_passed());
             results["checksum_details"] = serde_json::json!({
@@ -399,7 +413,7 @@ impl PackageCommandHandler {
         match format.as_str() {
             "json" => {
                 println!("{}", serde_json::to_string_pretty(&results)?);
-            }
+            },
             _ => {
                 if checksums {
                     let verified = results["checksums_verified"].as_bool().unwrap_or(false);
@@ -415,7 +429,7 @@ impl PackageCommandHandler {
                         if verified { "VALID" } else { "INVALID" }
                     );
                 }
-            }
+            },
         }
 
         Ok(())
@@ -488,7 +502,11 @@ impl PackageCommandHandler {
         let mut reproducible = true;
         let mut differences = Vec::new();
 
-        for (entry1, entry2) in checksum_file1.entries.iter().zip(checksum_file2.entries.iter()) {
+        for (entry1, entry2) in checksum_file1
+            .entries
+            .iter()
+            .zip(checksum_file2.entries.iter())
+        {
             if entry1.hash != entry2.hash {
                 reproducible = false;
                 differences.push(format!(
@@ -508,11 +526,15 @@ impl PackageCommandHandler {
                     "differences": differences,
                 });
                 println!("{}", serde_json::to_string_pretty(&json)?);
-            }
+            },
             _ => {
                 println!(
                     "✓ Reproducibility: {}",
-                    if reproducible { "REPRODUCIBLE" } else { "NOT REPRODUCIBLE" }
+                    if reproducible {
+                        "REPRODUCIBLE"
+                    } else {
+                        "NOT REPRODUCIBLE"
+                    }
                 );
                 if !differences.is_empty() {
                     println!("\nDifferences found:");
@@ -520,7 +542,7 @@ impl PackageCommandHandler {
                         println!("  - {}", diff);
                     }
                 }
-            }
+            },
         }
 
         Ok(())

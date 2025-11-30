@@ -19,15 +19,10 @@ pub enum SecureErrorHandlerError {
 #[derive(Debug, Clone)]
 pub enum SecurityError {
     /// File access denied
-    FileAccessDenied {
-        path: PathBuf,
-        required: String,
-    },
+    FileAccessDenied { path: PathBuf, required: String },
 
     /// File not found
-    FileNotFound {
-        path: PathBuf,
-    },
+    FileNotFound { path: PathBuf },
 
     /// Invalid file permissions
     InvalidPermissions {
@@ -37,41 +32,25 @@ pub enum SecurityError {
     },
 
     /// Environment variable not found
-    EnvironmentVariableNotFound {
-        key: String,
-    },
+    EnvironmentVariableNotFound { key: String },
 
     /// Invalid environment variable
-    EnvironmentVariableInvalid {
-        key: String,
-        reason: String,
-    },
+    EnvironmentVariableInvalid { key: String, reason: String },
 
     /// Temporary file creation failed
-    TemporaryFileCreationFailed {
-        reason: String,
-    },
+    TemporaryFileCreationFailed { reason: String },
 
     /// Temporary file deletion failed
-    TemporaryFileDeletionFailed {
-        path: PathBuf,
-        reason: String,
-    },
+    TemporaryFileDeletionFailed { path: PathBuf, reason: String },
 
     /// IO error
-    IoError {
-        message: String,
-    },
+    IoError { message: String },
 
     /// Permission error
-    PermissionError {
-        message: String,
-    },
+    PermissionError { message: String },
 
     /// General security error
-    General {
-        message: String,
-    },
+    General { message: String },
 }
 
 /// Trait for secure error handling
@@ -110,8 +89,10 @@ impl DefaultSecureErrorHandler {
             ),
             // Redact API keys and tokens (common patterns)
             (
-                Regex::new(r"(?i)(api[_-]?key|token|secret|password|credential|auth)[:\s=]+([^\s]+)")
-                    .map_err(|e| SecureErrorHandlerError::RegexError(e.to_string()))?,
+                Regex::new(
+                    r"(?i)(api[_-]?key|token|secret|password|credential|auth)[:\s=]+([^\s]+)",
+                )
+                .map_err(|e| SecureErrorHandlerError::RegexError(e.to_string()))?,
                 "$1=[REDACTED]",
             ),
             // Redact hex strings that look like tokens/hashes (32+ hex chars)
@@ -122,9 +103,7 @@ impl DefaultSecureErrorHandler {
             ),
         ];
 
-        Ok(Self {
-            redaction_patterns,
-        })
+        Ok(Self { redaction_patterns })
     }
 
     /// Add a custom redaction pattern
@@ -133,8 +112,8 @@ impl DefaultSecureErrorHandler {
         pattern: &str,
         replacement: &'static str,
     ) -> Result<(), SecureErrorHandlerError> {
-        let regex = Regex::new(pattern)
-            .map_err(|e| SecureErrorHandlerError::RegexError(e.to_string()))?;
+        let regex =
+            Regex::new(pattern).map_err(|e| SecureErrorHandlerError::RegexError(e.to_string()))?;
         self.redaction_patterns.push((regex, replacement));
         Ok(())
     }
@@ -154,16 +133,16 @@ impl SecureErrorHandler for DefaultSecureErrorHandler {
             SecurityError::InvalidPermissions { .. } => "Invalid permissions".to_string(),
             SecurityError::EnvironmentVariableNotFound { .. } => {
                 "Environment variable not found".to_string()
-            }
+            },
             SecurityError::EnvironmentVariableInvalid { .. } => {
                 "Invalid environment variable".to_string()
-            }
+            },
             SecurityError::TemporaryFileCreationFailed { .. } => {
                 "Failed to create temporary file".to_string()
-            }
+            },
             SecurityError::TemporaryFileDeletionFailed { .. } => {
                 "Failed to delete temporary file".to_string()
-            }
+            },
             SecurityError::IoError { .. } => "An I/O error occurred".to_string(),
             SecurityError::PermissionError { .. } => "Permission denied".to_string(),
             SecurityError::General { .. } => "An error occurred".to_string(),
@@ -178,10 +157,10 @@ impl SecureErrorHandler for DefaultSecureErrorHandler {
                     path.display(),
                     required
                 )
-            }
+            },
             SecurityError::FileNotFound { path } => {
                 format!("File not found: {}", path.display())
-            }
+            },
             SecurityError::InvalidPermissions {
                 path,
                 actual,
@@ -193,32 +172,32 @@ impl SecureErrorHandler for DefaultSecureErrorHandler {
                     actual,
                     expected
                 )
-            }
+            },
             SecurityError::EnvironmentVariableNotFound { key } => {
                 format!("Environment variable not found: {}", key)
-            }
+            },
             SecurityError::EnvironmentVariableInvalid { key, reason } => {
                 format!("Invalid environment variable: {} - {}", key, reason)
-            }
+            },
             SecurityError::TemporaryFileCreationFailed { reason } => {
                 format!("Failed to create temporary file: {}", reason)
-            }
+            },
             SecurityError::TemporaryFileDeletionFailed { path, reason } => {
                 format!(
                     "Failed to delete temporary file: {} - {}",
                     path.display(),
                     reason
                 )
-            }
+            },
             SecurityError::IoError { message } => {
                 format!("I/O error: {}", message)
-            }
+            },
             SecurityError::PermissionError { message } => {
                 format!("Permission error: {}", message)
-            }
+            },
             SecurityError::General { message } => {
                 format!("Error: {}", message)
-            }
+            },
         }
     }
 

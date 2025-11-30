@@ -92,11 +92,7 @@ pub struct Violation {
 
 impl Violation {
     /// Create a new violation
-    pub fn new(
-        file: PathBuf,
-        severity: Severity,
-        message: impl Into<String>,
-    ) -> Self {
+    pub fn new(file: PathBuf, severity: Severity, message: impl Into<String>) -> Self {
         Self {
             file,
             line: None,
@@ -249,7 +245,7 @@ impl fmt::Display for BuildStatus {
                     checks_passed,
                     execution_time.as_secs_f64()
                 )
-            }
+            },
             BuildStatus::Failed {
                 checks_failed,
                 total_violations,
@@ -262,7 +258,7 @@ impl fmt::Display for BuildStatus {
                     total_violations,
                     execution_time.as_secs_f64()
                 )
-            }
+            },
         }
     }
 }
@@ -290,7 +286,6 @@ impl QualityCheckResult {
         compilation: CheckResult,
         security: CheckResult,
     ) -> Self {
-
         // Calculate overall status
         let failed_checks = [&formatting, &linting, &compilation, &security]
             .iter()
@@ -367,14 +362,10 @@ mod tests {
 
     #[test]
     fn test_violation_builder() {
-        let violation = Violation::new(
-            PathBuf::from("src/main.rs"),
-            Severity::Error,
-            "test error",
-        )
-        .with_line(42)
-        .with_column(10)
-        .with_suggestion("fix this");
+        let violation = Violation::new(PathBuf::from("src/main.rs"), Severity::Error, "test error")
+            .with_line(42)
+            .with_column(10)
+            .with_suggestion("fix this");
 
         assert_eq!(violation.line, Some(42));
         assert_eq!(violation.column, Some(10));
@@ -383,8 +374,7 @@ mod tests {
 
     #[test]
     fn test_check_result_success() {
-        let result = CheckResult::new(CheckType::Formatting)
-            .passed(Duration::from_secs(1));
+        let result = CheckResult::new(CheckType::Formatting).passed(Duration::from_secs(1));
 
         assert!(result.is_success());
         assert_eq!(result.violation_count(), 0);
@@ -397,8 +387,8 @@ mod tests {
             Violation::new(PathBuf::from("src/lib.rs"), Severity::Warning, "warning 1"),
         ];
 
-        let result = CheckResult::new(CheckType::Linting)
-            .failed(violations, Duration::from_secs(2));
+        let result =
+            CheckResult::new(CheckType::Linting).failed(violations, Duration::from_secs(2));
 
         assert!(!result.is_success());
         assert_eq!(result.violation_count(), 2);

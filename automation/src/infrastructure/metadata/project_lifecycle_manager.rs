@@ -222,7 +222,7 @@ impl ProjectLifecycleManager {
                         state
                     )));
                 }
-            }
+            },
             "add_entity" => {
                 if !state.allows_entity_addition() {
                     return Err(MetadataError::invalid(format!(
@@ -230,7 +230,7 @@ impl ProjectLifecycleManager {
                         state
                     )));
                 }
-            }
+            },
             "modify_metadata" => {
                 if !state.allows_metadata_modification() {
                     return Err(MetadataError::invalid(format!(
@@ -238,7 +238,7 @@ impl ProjectLifecycleManager {
                         state
                     )));
                 }
-            }
+            },
             "enforce_consistency" => {
                 if !state.allows_consistency_enforcement() {
                     return Err(MetadataError::invalid(format!(
@@ -246,13 +246,13 @@ impl ProjectLifecycleManager {
                         state
                     )));
                 }
-            }
+            },
             _ => {
                 return Err(MetadataError::invalid(format!(
                     "Unknown operation: {}",
                     operation
                 )));
-            }
+            },
         }
 
         Ok(())

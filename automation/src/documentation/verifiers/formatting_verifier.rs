@@ -5,9 +5,9 @@
 //!
 //! Implements Requirements F27-1, F27-2, F27-3, F27-4
 
-use crate::documentation::{Result, DocumentationError};
-use std::path::Path;
+use crate::documentation::{DocumentationError, Result};
 use std::fs;
+use std::path::Path;
 
 /// Verifies documentation formatting
 ///
@@ -30,8 +30,9 @@ impl FormattingVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(file_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read file: {}", e)))?;
+        let content = fs::read_to_string(file_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read file: {}", e))
+        })?;
 
         // Check for unmatched brackets
         let open_brackets = content.matches('[').count();
@@ -72,30 +73,31 @@ impl FormattingVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(file_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read file: {}", e)))?;
+        let content = fs::read_to_string(file_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read file: {}", e))
+        })?;
 
         let mut min_level = 7;
         let mut max_level = 0;
         let mut prev_level = 0;
 
         for line in content.lines() {
-            if let Some(stripped) = line.strip_prefix('#') {
-                let level = line.len() - stripped.len();
-                if level > 0 && level <= 6 {
-                    min_level = min_level.min(level);
-                    max_level = max_level.max(level);
+            // Count the number of '#' characters at the start of the line
+            let level = line.chars().take_while(|c| *c == '#').count();
 
-                    // Check for skipped levels (e.g., # then ###)
-                    if prev_level > 0 && level > prev_level + 1 {
-                        issues.push(format!(
-                            "Heading level skipped: level {} to level {}",
-                            prev_level, level
-                        ));
-                    }
+            if level > 0 && level <= 6 {
+                min_level = min_level.min(level);
+                max_level = max_level.max(level);
 
-                    prev_level = level;
+                // Check for skipped levels (e.g., # then ###)
+                if prev_level > 0 && level > prev_level + 1 {
+                    issues.push(format!(
+                        "Heading level skipped: level {} to level {}",
+                        prev_level, level
+                    ));
                 }
+
+                prev_level = level;
             }
         }
 
@@ -112,8 +114,9 @@ impl FormattingVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(file_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read file: {}", e)))?;
+        let content = fs::read_to_string(file_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read file: {}", e))
+        })?;
 
         let mut in_code_block = false;
         let mut line_num = 0;
@@ -121,12 +124,11 @@ impl FormattingVerifier {
         for line in content.lines() {
             line_num += 1;
 
-            if line.starts_with("```") {
+            if let Some(after_backticks) = line.strip_prefix("```") {
                 if in_code_block {
                     in_code_block = false;
                 } else {
                     // Check if language is specified
-                    let after_backticks = &line[3..];
                     if after_backticks.trim().is_empty() {
                         issues.push(format!(
                             "Code block at line {} does not specify a language",
@@ -151,8 +153,9 @@ impl FormattingVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(file_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read file: {}", e)))?;
+        let content = fs::read_to_string(file_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read file: {}", e))
+        })?;
 
         let crlf_count = content.matches("\r\n").count();
         let lf_count = content.matches('\n').count() - crlf_count;
@@ -177,8 +180,9 @@ impl FormattingVerifier {
             return Ok(issues);
         }
 
-        let content = fs::read_to_string(file_path)
-            .map_err(|e| DocumentationError::VerificationError(format!("Failed to read file: {}", e)))?;
+        let content = fs::read_to_string(file_path).map_err(|e| {
+            DocumentationError::VerificationError(format!("Failed to read file: {}", e))
+        })?;
 
         let mut line_num = 0;
         for line in content.lines() {
@@ -283,16 +287,20 @@ fn main() {}
         let temp_dir = TempDir::new().unwrap();
         let file_path = temp_dir.path().join("test.md");
 
-        let content = r#"
-# Title
-
-### Subsection (skipped level 2)
-"#;
+        // Use content without leading newline to ensure proper parsing
+        let content = "# Title\n\n### Subsection (skipped level 2)\n";
         fs::write(&file_path, content).unwrap();
 
         let issues = verifier.verify_heading_levels(&file_path).unwrap();
-        assert!(!issues.is_empty());
-        assert!(issues[0].contains("skipped"));
+        assert!(
+            !issues.is_empty(),
+            "Expected issues for skipped heading levels, but got none"
+        );
+        assert!(
+            issues[0].contains("skipped"),
+            "Expected 'skipped' in issue message, got: {}",
+            issues[0]
+        );
     }
 
     #[test]

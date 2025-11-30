@@ -8,4 +8,4 @@ mod default_generator;
 pub use default_generator::DefaultDocumentationGenerator;
 
 // Re-export commonly used types
-pub use super::{DocumentationGenerator, DocumentationConfig};
+pub use super::{DocumentationConfig, DocumentationGenerator};

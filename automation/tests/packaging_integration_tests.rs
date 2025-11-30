@@ -5,8 +5,8 @@
 use std::fs;
 use std::path::PathBuf;
 use tempfile::TempDir;
-use workspace_tools::infrastructure::packaging::prelude::*;
 use workspace_tools::infrastructure::packaging::checksum::ChecksumGeneratorImpl;
+use workspace_tools::infrastructure::packaging::prelude::*;
 
 /// Helper to create test artifacts
 fn create_test_artifacts(dir: &std::path::Path) -> Vec<PathBuf> {
@@ -38,14 +38,31 @@ fn test_complete_packaging_workflow_single_platform() {
     // Step 1: Initialize distribution directory
     let dist_dir = base_path.join("dist");
     let dir_manager = DirectoryManager::new(&dist_dir);
-    dir_manager.initialize().expect("Failed to initialize directory");
+    dir_manager
+        .initialize()
+        .expect("Failed to initialize directory");
 
     // Verify directory structure
-    assert!(dist_dir.join("linux").exists(), "linux directory should exist");
-    assert!(dist_dir.join("macos").exists(), "macos directory should exist");
-    assert!(dist_dir.join("windows").exists(), "windows directory should exist");
-    assert!(dist_dir.join("checksums").exists(), "checksums directory should exist");
-    assert!(dist_dir.join("metadata").exists(), "metadata directory should exist");
+    assert!(
+        dist_dir.join("linux").exists(),
+        "linux directory should exist"
+    );
+    assert!(
+        dist_dir.join("macos").exists(),
+        "macos directory should exist"
+    );
+    assert!(
+        dist_dir.join("windows").exists(),
+        "windows directory should exist"
+    );
+    assert!(
+        dist_dir.join("checksums").exists(),
+        "checksums directory should exist"
+    );
+    assert!(
+        dist_dir.join("metadata").exists(),
+        "metadata directory should exist"
+    );
 
     // Step 2: Create artifacts
     let artifacts_dir = base_path.join("artifacts");
@@ -62,7 +79,11 @@ fn test_complete_packaging_workflow_single_platform() {
     // Verify package was created
     assert!(package.path.exists(), "Package file should exist");
     assert!(package.size > 0, "Package should not be empty");
-    assert_eq!(package.platform, Platform::LinuxX86_64, "Platform should match");
+    assert_eq!(
+        package.platform,
+        Platform::LinuxX86_64,
+        "Platform should match"
+    );
 
     // Step 4: Record metadata
     let metadata_manager = MetadataManager::new(&dist_dir.join("metadata"));
@@ -85,18 +106,21 @@ fn test_complete_packaging_workflow_single_platform() {
 
     // Verify checksum file was created
     assert!(checksum_path.exists(), "Checksum file should exist");
-    assert!(!checksum_file.entries.is_empty(), "Checksum entries should not be empty");
+    assert!(
+        !checksum_file.entries.is_empty(),
+        "Checksum entries should not be empty"
+    );
 
     // Step 6: Verify checksums
     let verification_report = checksum_gen
         .verify_checksums(&checksum_file, &[package.clone()])
         .expect("Failed to verify checksums");
 
-    assert!(verification_report.all_passed(), "All checksums should be valid");
-    assert_eq!(
-        verification_report.total, 1,
-        "Should have 1 package"
+    assert!(
+        verification_report.all_passed(),
+        "All checksums should be valid"
     );
+    assert_eq!(verification_report.total, 1, "Should have 1 package");
     assert_eq!(
         verification_report.passed, 1,
         "All packages should be valid"
@@ -111,7 +135,9 @@ fn test_multi_platform_package_generation() {
     // Initialize distribution directory
     let dist_dir = base_path.join("dist");
     let dir_manager = DirectoryManager::new(&dist_dir);
-    dir_manager.initialize().expect("Failed to initialize directory");
+    dir_manager
+        .initialize()
+        .expect("Failed to initialize directory");
 
     // Create artifacts
     let artifacts_dir = base_path.join("artifacts");
@@ -133,7 +159,11 @@ fn test_multi_platform_package_generation() {
             .create_package(platform, &artifacts)
             .expect("Failed to create package");
 
-        assert!(package.path.exists(), "Package should exist for {}", platform_dir);
+        assert!(
+            package.path.exists(),
+            "Package should exist for {}",
+            platform_dir
+        );
         packages.push(package);
     }
 
@@ -173,11 +203,11 @@ fn test_multi_platform_package_generation() {
         .verify_checksums(&checksum_file, &packages)
         .expect("Failed to verify checksums");
 
-    assert!(verification_report.all_passed(), "All checksums should be valid");
-    assert_eq!(
-        verification_report.total, 3,
-        "Should have 3 packages"
+    assert!(
+        verification_report.all_passed(),
+        "All checksums should be valid"
     );
+    assert_eq!(verification_report.total, 3, "Should have 3 packages");
     assert_eq!(
         verification_report.passed, 3,
         "All packages should be valid"
@@ -214,7 +244,10 @@ fn test_checksum_generation_and_verification() {
     fs::write(&checksum_path, checksum_file.to_string()).expect("Failed to write checksum file");
 
     // Verify checksum file format
-    assert!(!checksum_file.entries.is_empty(), "Should have checksum entries");
+    assert!(
+        !checksum_file.entries.is_empty(),
+        "Should have checksum entries"
+    );
     let entry = &checksum_file.entries[0];
     assert!(!entry.hash.is_empty(), "Hash should not be empty");
     assert!(!entry.filename.is_empty(), "Filename should not be empty");
@@ -225,11 +258,11 @@ fn test_checksum_generation_and_verification() {
         .verify_checksums(&checksum_file, &[package.clone()])
         .expect("Failed to verify checksums");
 
-    assert!(verification_report.all_passed(), "All checksums should be valid");
-    assert_eq!(
-        verification_report.passed, 1,
-        "Package should be valid"
+    assert!(
+        verification_report.all_passed(),
+        "All checksums should be valid"
     );
+    assert_eq!(verification_report.passed, 1, "Package should be valid");
 
     // Verify that modifying the package fails verification
     let modified_package_path = package.path.clone();
@@ -352,7 +385,10 @@ fn test_package_verification_with_missing_artifacts() {
 
     // Verify package verification fails
     let result = verifier.verify_complete(&package);
-    assert!(result.is_err(), "Verification should fail for missing package");
+    assert!(
+        result.is_err(),
+        "Verification should fail for missing package"
+    );
 }
 
 #[test]
@@ -420,8 +456,8 @@ fn test_checksum_file_format_standard_compliance() {
     fs::write(&checksum_path, checksum_file.to_string()).expect("Failed to write checksum file");
 
     // Read the checksum file and verify format
-    let checksum_content = fs::read_to_string(&checksum_path)
-        .expect("Failed to read checksum file");
+    let checksum_content =
+        fs::read_to_string(&checksum_path).expect("Failed to read checksum file");
 
     // Verify format: <hash> <filename>
     for line in checksum_content.lines() {

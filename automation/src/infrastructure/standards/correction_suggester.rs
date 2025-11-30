@@ -511,9 +511,9 @@ impl CorrectionSuggester {
                             };
 
                             effort_order(b_effort).cmp(&effort_order(a_effort))
-                        }
+                        },
                     }
-                }
+                },
                 other => other,
             }
         });

@@ -222,7 +222,7 @@ impl InteractiveWorkflowOrchestrator {
                     self.user_inputs
                         .insert(prompt.field_name.clone(), validated_input);
                     return Ok(());
-                }
+                },
                 Err(error) => {
                     let error_message = self.validation_engine.format_error_message(&error);
                     println!("Error: {}\n", error_message);
@@ -234,7 +234,7 @@ impl InteractiveWorkflowOrchestrator {
                         )
                         .into());
                     }
-                }
+                },
             }
         }
     }
@@ -265,12 +265,12 @@ impl InteractiveWorkflowOrchestrator {
                     self.progress_engine
                         .update_step_status(StepStatus::Success)?;
                     Ok(output)
-                }
+                },
                 Err(error) => {
                     self.progress_engine
                         .update_step_status(StepStatus::Failure(error.clone()))?;
                     Err(error)
-                }
+                },
             };
 
             let step_duration = step_start.elapsed().unwrap_or(Duration::ZERO);

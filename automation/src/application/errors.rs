@@ -144,13 +144,13 @@ impl fmt::Display for CommandError {
                 reason,
             } => {
                 write!(f, "Validation error for {}: {}", command_type, reason)
-            }
+            },
             CommandError::ExecutionError {
                 command_type,
                 reason,
             } => {
                 write!(f, "Execution error for {}: {}", command_type, reason)
-            }
+            },
             CommandError::NotFound {
                 command_type,
                 resource_type,
@@ -161,16 +161,16 @@ impl fmt::Display for CommandError {
                     "{} not found for {}: {}",
                     resource_type, command_type, resource_id
                 )
-            }
+            },
             CommandError::Conflict {
                 command_type,
                 reason,
             } => {
                 write!(f, "Conflict error for {}: {}", command_type, reason)
-            }
+            },
             CommandError::HandlerNotFound { command_type } => {
                 write!(f, "No handler registered for command: {}", command_type)
-            }
+            },
         }
     }
 }
@@ -253,16 +253,16 @@ impl fmt::Display for QueryError {
         match self {
             QueryError::ValidationError { query_type, reason } => {
                 write!(f, "Validation error for {}: {}", query_type, reason)
-            }
+            },
             QueryError::ExecutionError { query_type, reason } => {
                 write!(f, "Execution error for {}: {}", query_type, reason)
-            }
+            },
             QueryError::NotFound { query_type, reason } => {
                 write!(f, "{} not found for {}", reason, query_type)
-            }
+            },
             QueryError::HandlerNotFound { query_type } => {
                 write!(f, "No handler registered for query: {}", query_type)
-            }
+            },
         }
     }
 }

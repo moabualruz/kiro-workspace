@@ -57,7 +57,7 @@ impl Default for ReportConfig {
 fn generate_comprehensive_report(
     analysis: &AnalysisResult,
     workflow: &str,
-    output_dir: &PathBuf,
+    output_dir: &std::path::Path,
 ) -> Result<()> {
     let mut report = String::new();
 
@@ -65,7 +65,10 @@ fn generate_comprehensive_report(
     report.push_str("# Comprehensive Profiling Report\n\n");
     report.push_str(&format!("**Generated:** {}\n", Utc::now().to_rfc3339()));
     report.push_str(&format!("**Workflow:** {}\n", workflow));
-    report.push_str(&format!("**Report Directory:** {}\n\n", output_dir.display()));
+    report.push_str(&format!(
+        "**Report Directory:** {}\n\n",
+        output_dir.display()
+    ));
 
     // Executive Summary
     report.push_str("## Executive Summary\n\n");
@@ -145,7 +148,9 @@ fn generate_comprehensive_report(
 
     // Optimization Recommendations
     report.push_str("## Optimization Recommendations\n\n");
-    report.push_str("Based on the profiling analysis, the following optimizations are recommended:\n\n");
+    report.push_str(
+        "Based on the profiling analysis, the following optimizations are recommended:\n\n",
+    );
 
     if analysis.recommendations.is_empty() {
         report.push_str("**No recommendations at this time.**\n\n");
@@ -238,22 +243,24 @@ fn generate_comprehensive_report(
     report.push_str("- [Profiling Best Practices](../../docs/profiling-best-practices.md)\n");
     report.push_str("- [Performance Optimization Guide](../../docs/performance-optimization.md)\n");
     report.push_str("- [Linux Perf Documentation](https://perf.wiki.kernel.org/)\n");
-    report.push_str("- [Flamegraph Documentation](https://www.brendangregg.com/flamegraphs.html)\n\n");
+    report.push_str(
+        "- [Flamegraph Documentation](https://www.brendangregg.com/flamegraphs.html)\n\n",
+    );
 
     // Write report to file
     let report_path = output_dir.join(format!("PROFILING_REPORT_{}.md", workflow));
     fs::write(&report_path, report)?;
 
-    println!("✓ Comprehensive report generated: {}", report_path.display());
+    println!(
+        "✓ Comprehensive report generated: {}",
+        report_path.display()
+    );
 
     Ok(())
 }
 
 /// Generate profiling summary
-fn generate_profiling_summary(
-    workflows: &[String],
-    output_dir: &PathBuf,
-) -> Result<()> {
+fn generate_profiling_summary(workflows: &[String], output_dir: &std::path::Path) -> Result<()> {
     let mut summary = String::new();
 
     summary.push_str("# Profiling Execution Summary\n\n");
@@ -317,7 +324,7 @@ async fn main() -> Result<()> {
                 } else {
                     i += 1;
                 }
-            }
+            },
             "--all-workflows" => {
                 config.workflows = vec![
                     "generation".to_string(),
@@ -325,7 +332,7 @@ async fn main() -> Result<()> {
                     "transformation".to_string(),
                 ];
                 i += 1;
-            }
+            },
             "--iterations" => {
                 if i + 1 < args.len() {
                     config.iterations = args[i + 1].parse().unwrap_or(10);
@@ -333,7 +340,7 @@ async fn main() -> Result<()> {
                 } else {
                     i += 1;
                 }
-            }
+            },
             "--output-dir" => {
                 if i + 1 < args.len() {
                     config.output_dir = PathBuf::from(&args[i + 1]);
@@ -341,15 +348,15 @@ async fn main() -> Result<()> {
                 } else {
                     i += 1;
                 }
-            }
+            },
             "--record-baseline" => {
                 config.record_baseline = true;
                 i += 1;
-            }
+            },
             "--compare-baseline" => {
                 config.compare_baseline = true;
                 i += 1;
-            }
+            },
             _ => i += 1,
         }
     }
@@ -378,12 +385,15 @@ async fn main() -> Result<()> {
     println!("📋 Validating profiling tools...");
     match pipeline.validate_tools() {
         Ok(validation) => {
-            println!("  ✓ Flamegraph available: {}", validation.flamegraph_available);
+            println!(
+                "  ✓ Flamegraph available: {}",
+                validation.flamegraph_available
+            );
             println!("  ✓ Perf available: {}", validation.perf_available);
-        }
+        },
         Err(e) => {
             println!("  ⚠ Tool validation failed: {}", e);
-        }
+        },
     }
     println!();
 
@@ -538,10 +548,10 @@ async fn main() -> Result<()> {
             match pipeline.record_baseline(&analysis, &metadata) {
                 Ok(baseline_info) => {
                     println!("  ✓ Baseline recorded: {}", baseline_info.id);
-                }
+                },
                 Err(e) => {
                     println!("  ⚠ Failed to record baseline: {}", e);
-                }
+                },
             }
         }
 

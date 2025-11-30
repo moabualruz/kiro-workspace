@@ -219,7 +219,7 @@ impl LearningSystemAPI {
                         // Log error but continue with other patterns
                         eprintln!("Failed to generate proposal for pattern: {}", e);
                         None
-                    }
+                    },
                 }
             })
             .collect();
@@ -246,10 +246,10 @@ impl LearningSystemAPI {
             match self.approval_workflow.present_for_approval(&proposal.id) {
                 Ok(_) => {
                     presented_count += 1;
-                }
+                },
                 Err(e) => {
                     eprintln!("Failed to present proposal for approval: {}", e);
-                }
+                },
             }
         }
 
@@ -287,10 +287,10 @@ impl LearningSystemAPI {
                             }
                         }
                     }
-                }
+                },
                 Err(e) => {
                     eprintln!("Failed to check approval status: {}", e);
-                }
+                },
             }
         }
 
@@ -349,7 +349,7 @@ impl LearningSystemAPI {
                     timestamp: start_time,
                     error: None,
                 })
-            }
+            },
             Err(e) => Ok(LearningOperationResult {
                 success: false,
                 patterns_processed: patterns_extracted,

@@ -61,7 +61,9 @@ pub async fn run(
     // Run validation
     let report = if let Some(validator_name) = validator {
         info(&format!("Running validator: {}\n", validator_name));
-        orchestrator.validate_specific(&root_path, &validator_name).await?
+        orchestrator
+            .validate_specific(&root_path, &validator_name)
+            .await?
     } else {
         info("Running all validators\n");
         orchestrator.validate(&root_path).await?
@@ -84,9 +86,12 @@ pub async fn run(
         // In tests, we return an error instead of calling exit
         #[cfg(not(test))]
         std::process::exit(exit_code);
-        
+
         #[cfg(test)]
-        return Err(anyhow::anyhow!("Validation failed with exit code {}", exit_code));
+        return Err(anyhow::anyhow!(
+            "Validation failed with exit code {}",
+            exit_code
+        ));
     }
 
     Ok(())
@@ -131,7 +136,7 @@ mod tests {
 
         // Create only src directory
         std::fs::create_dir(project_root.join("src")).unwrap();
-        
+
         // Create documentation files
         std::fs::write(project_root.join("README.md"), "# Test").unwrap();
         std::fs::write(project_root.join("CONTRIBUTING.md"), "# Contributing").unwrap();

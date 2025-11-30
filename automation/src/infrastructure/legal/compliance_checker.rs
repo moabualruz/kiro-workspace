@@ -1,6 +1,6 @@
 use crate::infrastructure::legal::error::LegalResult;
-use crate::infrastructure::legal::types::*;
 use crate::infrastructure::legal::traits::*;
+use crate::infrastructure::legal::types::*;
 use chrono::Utc;
 use std::path::{Path, PathBuf};
 
@@ -159,12 +159,7 @@ mod tests {
 
     impl PrivateRefScanner for MockPrivateRefScanner {
         fn scan_private_refs(&self, _project_root: &Path) -> LegalResult<Vec<PrivateReference>> {
-            Ok(self
-                .result
-                .lock()
-                .unwrap()
-                .take()
-                .unwrap_or_else(Vec::new))
+            Ok(self.result.lock().unwrap().take().unwrap_or_else(Vec::new))
         }
 
         fn remove_private_refs(&self, _project_root: &Path) -> LegalResult<Vec<PrivateReference>> {

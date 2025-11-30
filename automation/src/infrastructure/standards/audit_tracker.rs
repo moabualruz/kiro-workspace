@@ -127,7 +127,7 @@ impl AuditTracker {
                 } else {
                     Ok(Some(records[records.len() - 1].clone()))
                 }
-            }
+            },
             None => Ok(None),
         }
     }

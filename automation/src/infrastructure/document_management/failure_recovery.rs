@@ -271,7 +271,7 @@ impl RetryExecutor {
 
                     let backoff = self.retry_strategy.calculate_backoff(attempt - 1);
                     tokio::time::sleep(backoff).await;
-                }
+                },
             }
         }
     }

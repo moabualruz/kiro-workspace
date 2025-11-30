@@ -6,9 +6,8 @@
 
 use proptest::prelude::*;
 use std::fs;
-use std::path::PathBuf;
 use workspace_tools::infrastructure::security::{
-    DefaultTemporaryFileManager, TemporaryFileManager, TempFileError,
+    DefaultTemporaryFileManager, TemporaryFileManager,
 };
 
 /// Property 4: Secure Temporary File Deletion
@@ -32,7 +31,7 @@ fn prop_secure_temp_file_deletion() {
 
     // Get file size
     let metadata = fs::metadata(&path).expect("Failed to get file metadata");
-    let file_size = metadata.len();
+    let _file_size = metadata.len();
 
     // Write some data to the file
     {
@@ -126,8 +125,14 @@ fn prop_temporary_directory_cleanup_on_exit() {
     drop(temp_dir2);
 
     // Verify all directories are cleaned up
-    assert!(!path1.exists(), "Temporary directory 1 should be cleaned up");
-    assert!(!path2.exists(), "Temporary directory 2 should be cleaned up");
+    assert!(
+        !path1.exists(),
+        "Temporary directory 1 should be cleaned up"
+    );
+    assert!(
+        !path2.exists(),
+        "Temporary directory 2 should be cleaned up"
+    );
 }
 
 /// Property: Multiple temporary files are independent
@@ -188,8 +193,7 @@ fn prop_temporary_files_are_writable() {
         let file = temp_file
             .file_mut()
             .expect("Failed to get mutable file reference");
-        file.write_all(test_data)
-            .expect("Failed to write to file");
+        file.write_all(test_data).expect("Failed to write to file");
         file.sync_all().expect("Failed to sync file");
     }
 
@@ -229,17 +233,20 @@ fn prop_temporary_directories_can_contain_files() {
     }
 
     // Verify file exists
-    assert!(file_path.exists(), "File should exist in temporary directory");
+    assert!(
+        file_path.exists(),
+        "File should exist in temporary directory"
+    );
 
     // Drop the temporary directory
     drop(temp_dir);
 
     // Verify directory and file are both deleted
+    assert!(!dir_path.exists(), "Temporary directory should be deleted");
     assert!(
-        !dir_path.exists(),
-        "Temporary directory should be deleted"
+        !file_path.exists(),
+        "File in temporary directory should be deleted"
     );
-    assert!(!file_path.exists(), "File in temporary directory should be deleted");
 }
 
 /// Property: Secure delete removes all file content
@@ -279,10 +286,10 @@ fn prop_secure_delete_removes_file() {
     );
 }
 
-/// Property: Multiple temporary files can be created and cleaned up
-///
-/// *For any* number of temporary files created by the system, all files should
-/// be independently manageable and cleanable.
+// Property: Multiple temporary files can be created and cleaned up
+//
+// *For any* number of temporary files created by the system, all files should
+// be independently manageable and cleanable.
 proptest! {
     #[test]
     fn prop_multiple_temp_files_cleanup(count in 1usize..10) {

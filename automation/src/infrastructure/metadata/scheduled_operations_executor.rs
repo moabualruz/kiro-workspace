@@ -112,7 +112,7 @@ impl ScheduledOperationsExecutor {
             ScheduledOperationType::ValidationCheck => self.execute_validation_check(&operation),
             ScheduledOperationType::ApprovalExpiration => {
                 self.execute_approval_expiration(&operation)
-            }
+            },
             ScheduledOperationType::HealthCheck => self.execute_health_check(&operation),
             ScheduledOperationType::Custom => self.execute_custom_operation(&operation),
         };
@@ -137,14 +137,14 @@ impl ScheduledOperationsExecutor {
                 });
 
                 Ok(exec_result.clone())
-            }
+            },
             Err(error) => {
                 let _ = self
                     .constraints_manager
                     .mark_operation_failed(&operation_id, error.clone());
 
                 Err(error.clone())
-            }
+            },
         }?;
 
         // Remove from executing

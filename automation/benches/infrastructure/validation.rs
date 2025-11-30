@@ -86,7 +86,8 @@ mod tests {
         assert_eq!(user.email(), "jane@example.com");
     }
 }
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Benchmark standards validation

@@ -545,7 +545,7 @@ impl ProjectGenerator {
                     DirectoryDefinition::new("src/test/java", "Java test code")
                         .with_purpose("Unit and integration tests"),
                 );
-            }
+            },
             "typescript" | "javascript" => {
                 structure.add_directory(
                     DirectoryDefinition::new("src", "TypeScript/JavaScript source code")
@@ -560,7 +560,7 @@ impl ProjectGenerator {
                         .with_purpose("Build output directory")
                         .with_required(false),
                 );
-            }
+            },
             "python" => {
                 structure.add_directory(
                     DirectoryDefinition::new("src", "Python source code")
@@ -570,13 +570,13 @@ impl ProjectGenerator {
                     DirectoryDefinition::new("tests", "Test files")
                         .with_purpose("Unit and integration tests"),
                 );
-            }
+            },
             _ => {
                 return Err(format!(
                     "Unsupported technology stack: {}",
                     self.config.technology_stack
                 ))
-            }
+            },
         }
 
         // Add common directories

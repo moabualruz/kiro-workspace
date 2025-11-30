@@ -195,7 +195,7 @@ impl PhaseHandler for LLMRefinementHandler {
                 );
 
                 Ok(response_message)
-            }
+            },
             _ => Err(ProtocolError::UnknownMessageType(format!(
                 "LLMRefinementHandler does not support: {}",
                 message.message_type()

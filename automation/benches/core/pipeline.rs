@@ -4,9 +4,9 @@
 //! This includes template loading, pattern extraction, and code generation.
 
 use criterion::{black_box, criterion_group, criterion_main, Criterion};
-use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
 use regex::Regex;
 use std::collections::HashMap;
+use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
 
 /// Simulate full generation pipeline
 struct GenerationPipeline;
@@ -38,8 +38,8 @@ impl GenerationPipeline {
 
     /// Extract patterns from input code
     fn extract_patterns(code: &str) -> Result<Vec<String>, String> {
-        let struct_regex = Regex::new(r"pub\s+struct\s+(\w+)")
-            .map_err(|e| format!("Regex error: {}", e))?;
+        let struct_regex =
+            Regex::new(r"pub\s+struct\s+(\w+)").map_err(|e| format!("Regex error: {}", e))?;
         let patterns: Vec<String> = struct_regex
             .captures_iter(code)
             .filter_map(|cap| cap.get(1).map(|m| m.as_str().to_string()))
@@ -202,7 +202,8 @@ pub struct Order {
     pub id: String,
     pub user_id: String,
 }
-"#.to_string()
+"#
+    .to_string()
 }
 
 /// Create representative context
@@ -221,9 +222,7 @@ fn full_generation_pipeline_benchmark(c: &mut Criterion) {
     let context = black_box(create_context());
 
     c.bench_function("core_pipeline_full_generation", |b| {
-        b.iter(|| {
-            GenerationPipeline::execute(&input_code, &templates, &context)
-        });
+        b.iter(|| GenerationPipeline::execute(&input_code, &templates, &context));
     });
 
     // Benchmark with larger input
@@ -237,9 +236,7 @@ fn full_generation_pipeline_benchmark(c: &mut Criterion) {
     let large_input = black_box(large_input);
 
     c.bench_function("core_pipeline_large_input", |b| {
-        b.iter(|| {
-            GenerationPipeline::execute(&large_input, &templates, &context)
-        });
+        b.iter(|| GenerationPipeline::execute(&large_input, &templates, &context));
     });
 
     // Benchmark with multiple contexts

@@ -26,9 +26,7 @@ pub mod prelude {
         collect_cpu_info, collect_rust_version, collect_system_info, generate_timestamp,
         record_creator,
     };
-    pub use super::regression::{
-        detect_regressions, RegressionDetectionResult, RegressionReport,
-    };
+    pub use super::regression::{detect_regressions, RegressionDetectionResult, RegressionReport};
     pub use super::report::{
         format_console_report, format_timing, generate_report, FormattedReport,
         RegressionReportOutput, ReportSummary,

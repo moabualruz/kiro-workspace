@@ -125,9 +125,9 @@ impl ProtocolCoordinator {
                         }
 
                         return Err(e);
-                    }
+                    },
                 }
-            }
+            },
             None => {
                 // No router configured, return error
                 if let Some(timeout_manager) = &self.timeout_manager {
@@ -136,7 +136,7 @@ impl ProtocolCoordinator {
                 return Err(ProtocolError::RoutingError(
                     "No router configured".to_string(),
                 ));
-            }
+            },
         };
 
         // Step 5: Check if timeout occurred during processing
@@ -207,11 +207,11 @@ impl ProtocolCoordinator {
                     }
 
                     Ok(())
-                }
+                },
                 Ok(None) => {
                     // No disagreement detected
                     Ok(())
-                }
+                },
                 Err(e) => {
                     // Log detection error
                     if let Some(logger) = &self.logger {
@@ -220,7 +220,7 @@ impl ProtocolCoordinator {
                             .ok();
                     }
                     Err(e)
-                }
+                },
             }
         } else {
             Ok(())

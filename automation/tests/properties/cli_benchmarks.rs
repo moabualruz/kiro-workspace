@@ -6,10 +6,10 @@
 //! This test verifies that all CLI benchmarks include timing measurements
 //! for startup, parsing, routing, and execution phases.
 
+use clap::Parser;
 use proptest::prelude::*;
 use std::time::Instant;
 use workspace_tools::cli::parser::CliParser;
-use clap::Parser;
 
 /// Property: CLI Phase Timing Breakdown
 ///

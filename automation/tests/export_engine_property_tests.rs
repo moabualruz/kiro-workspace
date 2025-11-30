@@ -221,7 +221,7 @@ async fn property_export_format_support_with_violations() {
                     output.contains("50.00"),
                     "CSV must contain compliance percentage"
                 );
-            }
+            },
             ExportFormat::Json => {
                 assert!(
                     output.contains("Test Project"),
@@ -231,7 +231,7 @@ async fn property_export_format_support_with_violations() {
                     output.contains("50"),
                     "JSON must contain compliance percentage"
                 );
-            }
+            },
             ExportFormat::Pdf => {
                 assert!(
                     output.contains("Test Project"),
@@ -241,7 +241,7 @@ async fn property_export_format_support_with_violations() {
                     output.contains("50.00"),
                     "PDF must contain compliance percentage"
                 );
-            }
+            },
         }
     }
 }

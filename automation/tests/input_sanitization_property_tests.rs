@@ -232,13 +232,19 @@ fn prop_html_sanitization_handles_all_dangerous_chars() {
 /// 3. Detection is correct for each character
 #[test]
 fn prop_shell_sanitization_handles_all_metacharacters() {
-    let shell_metacharacters = ['$', ';', '|', '&', '>', '<', '`', '(', ')', '{', '}', '*', '?', '[', ']'];
+    let shell_metacharacters = [
+        '$', ';', '|', '&', '>', '<', '`', '(', ')', '{', '}', '*', '?', '[', ']',
+    ];
 
     for &metachar in &shell_metacharacters {
         let input = format!("test{}input", metachar);
         let sanitizer = InputSanitizer::new();
         let result = sanitizer.sanitize_shell(&input);
 
-        assert!(result.is_err(), "Metacharacter '{}' should be detected", metachar);
+        assert!(
+            result.is_err(),
+            "Metacharacter '{}' should be detected",
+            metachar
+        );
     }
 }

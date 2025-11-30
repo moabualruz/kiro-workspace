@@ -46,8 +46,14 @@ fn prop_configuration_verification_produces_results_for_all_targets() {
 
     for env in envs {
         // Each environment should have a valid target reference
-        assert!(!env.target.name.is_empty(), "Environment should have a target name");
-        assert!(!env.target.rustup_target.is_empty(), "Environment should have a rustup target");
+        assert!(
+            !env.target.name.is_empty(),
+            "Environment should have a target name"
+        );
+        assert!(
+            !env.target.rustup_target.is_empty(),
+            "Environment should have a rustup target"
+        );
 
         // Each environment should have required environment variables
         assert!(
@@ -163,7 +169,9 @@ fn test_verification_environment_for_linux_x86_64() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::linux_x86_64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
     assert_eq!(env.target.name, "linux-x86_64");
     assert_eq!(env.target.rustup_target, "x86_64-unknown-linux-gnu");
@@ -175,7 +183,9 @@ fn test_verification_environment_for_macos_x86_64() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::macos_x86_64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
     assert_eq!(env.target.name, "macos-x86_64");
     assert_eq!(env.target.rustup_target, "x86_64-apple-darwin");
@@ -187,7 +197,9 @@ fn test_verification_environment_for_macos_arm64() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::macos_arm64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
     assert_eq!(env.target.name, "macos-arm64");
     assert_eq!(env.target.rustup_target, "aarch64-apple-darwin");
@@ -199,7 +211,9 @@ fn test_verification_environment_for_windows_x86_64() {
     let configurator = DefaultBuildEnvironmentConfigurator::new();
     let target = BuildTarget::windows_x86_64();
 
-    let env = configurator.configure(&target).expect("Configuration should succeed");
+    let env = configurator
+        .configure(&target)
+        .expect("Configuration should succeed");
 
     assert_eq!(env.target.name, "windows-x86_64");
     assert_eq!(env.target.rustup_target, "x86_64-pc-windows-msvc");
@@ -218,7 +232,10 @@ fn test_all_targets_can_be_configured_for_verification() {
     assert_eq!(envs.len(), 4, "Should have 4 configured environments");
 
     for env in envs {
-        assert!(!env.target.name.is_empty(), "Each environment should have a target");
+        assert!(
+            !env.target.name.is_empty(),
+            "Each environment should have a target"
+        );
         assert!(
             env.env_vars.contains_key("CARGO_CFG_TARGET_OS"),
             "Each environment should have CARGO_CFG_TARGET_OS"

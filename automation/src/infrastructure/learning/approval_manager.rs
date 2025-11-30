@@ -266,13 +266,13 @@ impl LearningApprovalRequest {
         match self.status {
             LearningApprovalStatus::Pending | LearningApprovalStatus::ChangesRequested => {
                 // Can add decisions
-            }
+            },
             _ => {
                 return Err(super::error::LearningError::internal(format!(
                     "Cannot add decision to approval request with status: {}",
                     self.status
                 )));
-            }
+            },
         }
 
         self.decisions.push(decision);

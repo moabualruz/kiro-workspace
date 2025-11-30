@@ -7,9 +7,9 @@
 //! metrics (mean, median, standard deviation) for statistical analysis.
 
 use proptest::prelude::*;
+use std::collections::HashMap;
 use std::time::Instant;
 use workspace_tools::infrastructure::generation::{Template, TemplateContext, TemplateRenderer};
-use std::collections::HashMap;
 
 /// Create a sample template for testing
 fn create_test_template() -> Template {
@@ -31,12 +31,7 @@ impl {{NamePascal}} {
 }
 "#;
 
-    let mut template = Template::new(
-        "test_entity",
-        "1.0.0",
-        content,
-        "entity",
-    );
+    let mut template = Template::new("test_entity", "1.0.0", content, "entity");
     template.required_placeholders = vec!["NamePascal".to_string()];
     template
 }
@@ -283,4 +278,3 @@ fn prop_benchmark_timing_validity() {
         assert!(avg > 0 && avg < 1_000_000_000, "Average should be reasonable");
     });
 }
-

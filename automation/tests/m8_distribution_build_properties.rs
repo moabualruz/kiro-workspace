@@ -9,13 +9,14 @@
 //! - Property 3: Binary verification identifies correct architecture
 
 use proptest::prelude::*;
-use workspace_tools::infrastructure::build::cross_platform::{Architecture, BuildTarget, OperatingSystem};
+use workspace_tools::infrastructure::build::cross_platform::{
+    Architecture, BuildTarget, OperatingSystem,
+};
 
 /// Strategy for generating valid BuildTarget instances
 fn arb_build_target() -> impl Strategy<Value = BuildTarget> {
     prop_oneof![
         Just(BuildTarget::linux_x86_64()),
-        Just(BuildTarget::linux_arm64()),
         Just(BuildTarget::macos_x86_64()),
         Just(BuildTarget::macos_arm64()),
         Just(BuildTarget::windows_x86_64()),
@@ -139,7 +140,6 @@ proptest! {
         // Create a target for this OS/arch combination
         let target = match (os, arch) {
             (OperatingSystem::Linux, Architecture::X86_64) => BuildTarget::linux_x86_64(),
-            (OperatingSystem::Linux, Architecture::ARM64) => BuildTarget::linux_arm64(),
             (OperatingSystem::MacOS, Architecture::X86_64) => BuildTarget::macos_x86_64(),
             (OperatingSystem::MacOS, Architecture::ARM64) => BuildTarget::macos_arm64(),
             (OperatingSystem::Windows, Architecture::X86_64) => BuildTarget::windows_x86_64(),
@@ -193,7 +193,7 @@ proptest! {
         // Binary name should be consistent across calls
         let binary_name_1 = target.binary_name("app");
         let binary_name_2 = target.binary_name("app");
-        prop_assert_eq!(binary_name_1, binary_name_2, "Binary name should be deterministic");
+        prop_assert_eq!(&binary_name_1, &binary_name_2, "Binary name should be deterministic");
 
         // Binary name should contain the app name
         prop_assert!(binary_name_1.contains("app"), "Binary name should contain app name");
@@ -221,13 +221,13 @@ proptest! {
         // Windows-specific checks
         if target.os == OperatingSystem::Windows {
             prop_assert!(binary_name.ends_with(".exe"), "Windows binary must end with .exe");
-            prop_assert_eq!(target.binary_suffix, ".exe", "Windows target should have .exe suffix");
+            prop_assert_eq!(&target.binary_suffix, ".exe", "Windows target should have .exe suffix");
         }
 
         // Unix-specific checks (Linux and macOS)
         if target.os == OperatingSystem::Linux || target.os == OperatingSystem::MacOS {
             prop_assert!(!binary_name.ends_with(".exe"), "Unix binary should not end with .exe");
-            prop_assert!(target.binary_suffix.is_empty() || target.binary_suffix == "", "Unix target should have empty suffix");
+            prop_assert!(target.binary_suffix.is_empty() || &target.binary_suffix == "", "Unix target should have empty suffix");
         }
 
         // All targets should have valid rustup targets
@@ -245,7 +245,7 @@ proptest! {
     fn prop_binary_verification_architecture_detection(target in arb_build_target()) {
         // Architecture should be correctly identified from rustup target
         let rustup_target = &target.rustup_target;
-        
+
         if rustup_target.contains("x86_64") {
             prop_assert_eq!(target.arch, Architecture::X86_64, "x86_64 in rustup target should map to X86_64 architecture");
         } else if rustup_target.contains("aarch64") || rustup_target.contains("arm64") {
@@ -317,7 +317,10 @@ mod tests {
     #[test]
     fn test_all_default_targets_exist() {
         let targets = BuildTarget::all_defaults();
-        assert!(!targets.is_empty(), "Should have at least one default target");
+        assert!(
+            !targets.is_empty(),
+            "Should have at least one default target"
+        );
         assert!(targets.len() >= 4, "Should have at least 4 default targets");
     }
 

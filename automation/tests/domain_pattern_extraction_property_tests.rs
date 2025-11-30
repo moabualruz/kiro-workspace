@@ -585,7 +585,7 @@ async fn property_domain_pattern_extraction_valid_cardinality() {
                 | Cardinality::ZeroOrMany
                 | Cardinality::OneOrMany => {
                     // Valid cardinality
-                }
+                },
             }
         }
     }
@@ -628,14 +628,14 @@ async fn property_domain_pattern_extraction_relationship_type_consistency() {
                         RelationshipType::OneToOne,
                         "One/ZeroOrOne cardinality should be OneToOne relationship"
                     );
-                }
+                },
                 Cardinality::OneOrMany | Cardinality::ZeroOrMany => {
                     assert_eq!(
                         relationship.relationship_type,
                         RelationshipType::OneToMany,
                         "OneOrMany/ZeroOrMany cardinality should be OneToMany relationship"
                     );
-                }
+                },
             }
         }
     }

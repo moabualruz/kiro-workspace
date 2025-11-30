@@ -133,10 +133,10 @@ impl MergeConflictResolver {
                     if let Some(c) = conflict {
                         conflicts.push(c);
                     }
-                }
+                },
                 Err(e) => {
                     return Err(e);
-                }
+                },
             }
         }
 
@@ -180,7 +180,7 @@ impl MergeConflictResolver {
                     conflict_type: MergeConflictType::ModificationConflict,
                 };
                 Ok((Some(c.clone()), Some(conflict)))
-            }
+            },
 
             // Current added, new removed - conflict
             (None, Some(c), None) => {
@@ -192,7 +192,7 @@ impl MergeConflictResolver {
                     conflict_type: MergeConflictType::AddRemoveConflict,
                 };
                 Ok((Some(c.clone()), Some(conflict)))
-            }
+            },
 
             // Current removed, new added - conflict
             (None, None, Some(n)) => {
@@ -204,7 +204,7 @@ impl MergeConflictResolver {
                     conflict_type: MergeConflictType::AddRemoveConflict,
                 };
                 Ok((Some(n.clone()), Some(conflict)))
-            }
+            },
 
             // Both added (same value)
             (None, Some(c), Some(n)) if c == n => Ok((Some(c.clone()), None)),
@@ -219,7 +219,7 @@ impl MergeConflictResolver {
                     conflict_type: MergeConflictType::AddAddConflict,
                 };
                 Ok((Some(c.clone()), Some(conflict)))
-            }
+            },
 
             // Both removed
             (Some(_), None, None) => Ok((None, None)),
@@ -240,7 +240,7 @@ impl MergeConflictResolver {
                     conflict_type: MergeConflictType::AddRemoveConflict,
                 };
                 Ok((Some(n.clone()), Some(conflict)))
-            }
+            },
 
             // Current changed, new removed
             (Some(_), Some(c), None) => {
@@ -252,7 +252,7 @@ impl MergeConflictResolver {
                     conflict_type: MergeConflictType::AddRemoveConflict,
                 };
                 Ok((Some(c.clone()), Some(conflict)))
-            }
+            },
 
             _ => Ok((None, None)),
         }
@@ -268,12 +268,12 @@ impl MergeConflictResolver {
             match strategy {
                 MergeResolutionStrategy::Manual => {
                     // Cannot auto-resolve
-                }
+                },
                 _ => {
                     Self::apply_resolution(&mut result.merged, conflict, strategy)?;
                     result.resolutions.insert(conflict.path.clone(), strategy);
                     resolved_conflicts.push(conflict.clone());
-                }
+                },
             }
         }
 
@@ -302,7 +302,7 @@ impl MergeConflictResolver {
                 } else {
                     MergeResolutionStrategy::Manual
                 }
-            }
+            },
 
             // Removal conflicts require manual resolution
             MergeConflictType::AddRemoveConflict => MergeResolutionStrategy::Manual,
@@ -331,7 +331,7 @@ impl MergeConflictResolver {
                 } else {
                     merged.content.remove(&conflict.path);
                 }
-            }
+            },
 
             MergeResolutionStrategy::UseNew => {
                 if let Some(val) = &conflict.new_value {
@@ -339,7 +339,7 @@ impl MergeConflictResolver {
                 } else {
                     merged.content.remove(&conflict.path);
                 }
-            }
+            },
 
             MergeResolutionStrategy::UseBase => {
                 if let Some(val) = &conflict.base_value {
@@ -347,7 +347,7 @@ impl MergeConflictResolver {
                 } else {
                     merged.content.remove(&conflict.path);
                 }
-            }
+            },
 
             MergeResolutionStrategy::MergeArrays => {
                 if let (Some(Value::Array(curr)), Some(Value::Array(new))) =
@@ -363,7 +363,7 @@ impl MergeConflictResolver {
                         .content
                         .insert(conflict.path.clone(), Value::Array(merged_array));
                 }
-            }
+            },
 
             MergeResolutionStrategy::MergeObjects => {
                 if let (Some(Value::Object(curr)), Some(Value::Object(new))) =
@@ -377,11 +377,11 @@ impl MergeConflictResolver {
                         .content
                         .insert(conflict.path.clone(), Value::Object(merged_obj));
                 }
-            }
+            },
 
             MergeResolutionStrategy::Manual => {
                 // No automatic resolution
-            }
+            },
         }
 
         Ok(())

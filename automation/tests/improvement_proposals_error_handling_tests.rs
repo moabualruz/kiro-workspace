@@ -39,7 +39,7 @@ fn test_error_handling_analysis_invalid_pattern_data() {
                 msg.contains("No patterns provided") || msg.contains("empty"),
                 "Error message should indicate no patterns"
             );
-        }
+        },
         _ => panic!("Expected AnalysisFailed error"),
     }
 }
@@ -115,7 +115,7 @@ fn test_error_handling_generation_invalid_affected_resource() {
                 msg.contains("affected resource") || msg.contains("empty"),
                 "Error message should indicate invalid affected resource"
             );
-        }
+        },
         _ => panic!("Expected GenerationFailed error"),
     }
 }
@@ -144,7 +144,7 @@ fn test_error_handling_generation_invalid_rationale() {
                 msg.contains("rationale") || msg.contains("empty"),
                 "Error message should indicate invalid rationale"
             );
-        }
+        },
         _ => panic!("Expected GenerationFailed error"),
     }
 }
@@ -173,7 +173,7 @@ fn test_error_handling_generation_invalid_impact() {
                 msg.contains("impact") || msg.contains("empty"),
                 "Error message should indicate invalid impact"
             );
-        }
+        },
         _ => panic!("Expected GenerationFailed error"),
     }
 }
@@ -199,7 +199,7 @@ fn test_error_handling_workflow_proposal_not_found() {
                 msg.contains("non-existent-proposal") || msg.contains("not found"),
                 "Error message should indicate proposal not found"
             );
-        }
+        },
         _ => panic!("Expected ProposalNotFound error"),
     }
 }
@@ -238,7 +238,7 @@ fn test_error_handling_workflow_invalid_state_transition() {
                 msg.contains("invalid") || msg.contains("transition"),
                 "Error message should indicate invalid transition"
             );
-        }
+        },
         _ => panic!("Expected InvalidStateTransition error"),
     }
 }
@@ -274,7 +274,7 @@ fn test_error_handling_workflow_unauthorized_approver() {
                 msg.contains("approver") || msg.contains("empty"),
                 "Error message should indicate unauthorized approver"
             );
-        }
+        },
         _ => panic!("Expected Unauthorized error"),
     }
 }
@@ -342,7 +342,7 @@ fn test_error_handling_application_file_write_failure() {
                 msg.contains("Proposal ID") || msg.contains("empty"),
                 "Error message should indicate proposal ID error"
             );
-        }
+        },
         _ => panic!("Expected ApplicationError"),
     }
 }
@@ -530,7 +530,7 @@ fn test_error_recovery_logging_failure_prevents_approval() {
                 msg.contains("proposal") || msg.contains("empty"),
                 "Error message should indicate logging error"
             );
-        }
+        },
         _ => panic!("Expected LoggingError"),
     }
 }
@@ -552,7 +552,7 @@ fn test_error_messages_are_descriptive() {
             let error_msg = err.to_string();
             assert!(!error_msg.is_empty(), "Error message should not be empty");
             assert!(error_msg.len() > 10, "Error message should be descriptive");
-        }
+        },
         _ => panic!("Expected error"),
     }
 }

@@ -438,7 +438,11 @@ mod tests {
 
     #[test]
     fn test_cli_command_creation() {
-        let cmd = CliCommand::new("test".to_string(), "desc".to_string(), "category".to_string());
+        let cmd = CliCommand::new(
+            "test".to_string(),
+            "desc".to_string(),
+            "category".to_string(),
+        );
         assert_eq!(cmd.name, "test");
         assert_eq!(cmd.description, "desc");
     }
@@ -491,8 +495,7 @@ mod tests {
     fn test_readme_info_serialization_roundtrip() {
         let original = ReadmeInfo::new("test-project".to_string(), "A test project".to_string());
         let json = serde_json::to_string(&original).expect("Failed to serialize");
-        let deserialized: ReadmeInfo =
-            serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: ReadmeInfo = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(original.project_name, deserialized.project_name);
         assert_eq!(original.description, deserialized.description);
     }
@@ -505,8 +508,7 @@ mod tests {
             "testing".to_string(),
         );
         let json = serde_json::to_string(&original).expect("Failed to serialize");
-        let deserialized: CliCommand =
-            serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: CliCommand = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(original.name, deserialized.name);
         assert_eq!(original.description, deserialized.description);
         assert_eq!(original.category, deserialized.category);
@@ -539,8 +541,7 @@ mod tests {
     fn test_component_serialization_roundtrip() {
         let original = Component::new("Core".to_string(), "Core component".to_string());
         let json = serde_json::to_string(&original).expect("Failed to serialize");
-        let deserialized: Component =
-            serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: Component = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(original.name, deserialized.name);
         assert_eq!(original.description, deserialized.description);
     }
@@ -553,8 +554,7 @@ mod tests {
             "fn process() -> Result<()>".to_string(),
         );
         let json = serde_json::to_string(&original).expect("Failed to serialize");
-        let deserialized: ApiItem =
-            serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: ApiItem = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(original.name, deserialized.name);
         assert_eq!(original.item_type, deserialized.item_type);
         assert_eq!(original.signature, deserialized.signature);
@@ -564,8 +564,7 @@ mod tests {
     fn test_parameter_serialization_roundtrip() {
         let original = Parameter::new("input".to_string(), "String".to_string());
         let json = serde_json::to_string(&original).expect("Failed to serialize");
-        let deserialized: Parameter =
-            serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: Parameter = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(original.name, deserialized.name);
         assert_eq!(original.param_type, deserialized.param_type);
     }
@@ -578,8 +577,7 @@ mod tests {
             "rust".to_string(),
         );
         let json = serde_json::to_string(&original).expect("Failed to serialize");
-        let deserialized: CodeExample =
-            serde_json::from_str(&json).expect("Failed to deserialize");
+        let deserialized: CodeExample = serde_json::from_str(&json).expect("Failed to deserialize");
         assert_eq!(original.title, deserialized.title);
         assert_eq!(original.code, deserialized.code);
         assert_eq!(original.language, deserialized.language);

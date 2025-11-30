@@ -3,11 +3,9 @@
 //! These tests verify correctness properties that should hold across all inputs.
 
 use proptest::prelude::*;
-use workspace_tools::infrastructure::security::{
-    DefaultEnvironmentSecurer, EnvironmentSecurer,
-};
-use workspace_tools::infrastructure::security::environment_securer::SecureString;
 use std::env;
+use workspace_tools::infrastructure::security::environment_securer::SecureString;
+use workspace_tools::infrastructure::security::{DefaultEnvironmentSecurer, EnvironmentSecurer};
 
 // **Feature: file-security, Property 7: Sensitive Data Memory Zeroing**
 // **Validates: Requirements F18-2**

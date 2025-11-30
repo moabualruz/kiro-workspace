@@ -79,7 +79,7 @@ impl StandardsValidationIntegration {
                 crate::infrastructure::standards::ViolationSeverity::Critical
                 | crate::infrastructure::standards::ViolationSeverity::Error => {
                     errors.push(error);
-                }
+                },
                 crate::infrastructure::standards::ViolationSeverity::Warning => {
                     warnings.push(ValidationWarning {
                         file: violation.location.file.clone(),
@@ -87,7 +87,7 @@ impl StandardsValidationIntegration {
                         code: violation.rule_id.clone(),
                         line: Some(violation.location.line),
                     });
-                }
+                },
                 crate::infrastructure::standards::ViolationSeverity::Info => {
                     warnings.push(ValidationWarning {
                         file: violation.location.file.clone(),
@@ -95,7 +95,7 @@ impl StandardsValidationIntegration {
                         code: violation.rule_id.clone(),
                         line: Some(violation.location.line),
                     });
-                }
+                },
             }
         }
 

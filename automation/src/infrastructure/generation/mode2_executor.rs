@@ -263,12 +263,12 @@ impl Mode2Executor {
                         rejected_files += 1;
                     }
                     file_results.push(result);
-                }
+                },
                 Err(e) => {
                     // Log error but continue with other files
                     eprintln!("Error refining file {}: {}", file.path.display(), e);
                     rejected_files += 1;
-                }
+                },
             }
         }
 

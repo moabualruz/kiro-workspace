@@ -29,64 +29,50 @@ impl StartupInitializer {
     /// Registers all non-critical modules for lazy loading
     fn register_lazy_modules(&self) -> LazyLoadResult<()> {
         // Register LLM integration module
-        self.lazy_loader.register(
-            "llm_integration".to_string(),
-            || {
+        self.lazy_loader
+            .register("llm_integration".to_string(), || {
                 // Placeholder for LLM integration initialization
                 // In a real implementation, this would initialize LLM clients
                 Ok(())
-            },
-        )?;
+            })?;
 
         // Register learning system module
-        self.lazy_loader.register(
-            "learning_system".to_string(),
-            || {
+        self.lazy_loader
+            .register("learning_system".to_string(), || {
                 // Placeholder for learning system initialization
                 // In a real implementation, this would initialize learning models
                 Ok(())
-            },
-        )?;
+            })?;
 
         // Register MCP server module
-        self.lazy_loader.register(
-            "mcp_server".to_string(),
-            || {
-                // Placeholder for MCP server initialization
-                // In a real implementation, this would initialize server infrastructure
-                Ok(())
-            },
-        )?;
+        self.lazy_loader.register("mcp_server".to_string(), || {
+            // Placeholder for MCP server initialization
+            // In a real implementation, this would initialize server infrastructure
+            Ok(())
+        })?;
 
         // Register workflow engine module
-        self.lazy_loader.register(
-            "workflow_engine".to_string(),
-            || {
+        self.lazy_loader
+            .register("workflow_engine".to_string(), || {
                 // Placeholder for workflow engine initialization
                 // In a real implementation, this would initialize workflow orchestration
                 Ok(())
-            },
-        )?;
+            })?;
 
         // Register boilerplate management module
-        self.lazy_loader.register(
-            "boilerplate_management".to_string(),
-            || {
+        self.lazy_loader
+            .register("boilerplate_management".to_string(), || {
                 // Placeholder for boilerplate management initialization
                 // In a real implementation, this would scan boilerplate directories
                 Ok(())
-            },
-        )?;
+            })?;
 
         // Register governance module
-        self.lazy_loader.register(
-            "governance".to_string(),
-            || {
-                // Placeholder for governance initialization
-                // In a real implementation, this would initialize governance rules
-                Ok(())
-            },
-        )?;
+        self.lazy_loader.register("governance".to_string(), || {
+            // Placeholder for governance initialization
+            // In a real implementation, this would initialize governance rules
+            Ok(())
+        })?;
 
         Ok(())
     }

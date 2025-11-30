@@ -344,7 +344,7 @@ impl FileBasedAuditor {
                     Ok(log_entry) => self.entries.push(log_entry),
                     Err(e) => {
                         eprintln!("Failed to parse log file {:?}: {}", path, e);
-                    }
+                    },
                 }
             }
         }

@@ -98,7 +98,7 @@ impl ConfigurationParser {
                     "Unsupported format: {}. Expected 'yaml' or 'json'",
                     format
                 ))
-            }
+            },
         };
 
         std::fs::write(path, content).map_err(|e| anyhow!("Failed to write standard file: {}", e))
@@ -114,7 +114,7 @@ impl ConfigurationParser {
                     "Unsupported format: {}. Expected 'yaml' or 'json'",
                     format
                 ))
-            }
+            },
         };
 
         std::fs::write(path, content).map_err(|e| anyhow!("Failed to write profile file: {}", e))

@@ -19,8 +19,9 @@ impl HeaderValidatorImpl {
         // Also matches: # Copyright [YEAR] [HOLDER]. Licensed under [LICENSE]
         // And: /* Copyright [YEAR] [HOLDER]. Licensed under [LICENSE] */
         let header_pattern = Regex::new(
-            r"(?i)(?://|#|<!--|\*)\s*Copyright\s+\d{4}\s+[^.]+\.\s*Licensed\s+under\s+[^\n*/]*"
-        ).map_err(|e| LegalError::PatternError {
+            r"(?i)(?://|#|<!--|\*)\s*Copyright\s+\d{4}\s+[^.]+\.\s*Licensed\s+under\s+[^\n*/]*",
+        )
+        .map_err(|e| LegalError::PatternError {
             reason: format!("Failed to compile header pattern: {}", e),
         })?;
 
@@ -51,7 +52,7 @@ impl HeaderValidator for HeaderValidatorImpl {
                     } else {
                         files_without_headers.push(file_path);
                     }
-                }
+                },
                 Err(e) => {
                     // If we can read the file but it has a malformed header, record it
                     if let Ok(content) = FileScanner::read_text_file(&file_path) {
@@ -65,7 +66,7 @@ impl HeaderValidator for HeaderValidatorImpl {
                         // If we can't read the file, skip it
                         files_without_headers.push(file_path);
                     }
-                }
+                },
             }
         }
 
@@ -85,11 +86,7 @@ impl HeaderValidatorImpl {
         let content = FileScanner::read_text_file(file_path)?;
 
         // Check first 10 lines for copyright header
-        let first_lines: String = content
-            .lines()
-            .take(10)
-            .collect::<Vec<_>>()
-            .join("\n");
+        let first_lines: String = content.lines().take(10).collect::<Vec<_>>().join("\n");
 
         // Check if header pattern matches
         Ok(self.header_pattern.is_match(&first_lines))
@@ -97,11 +94,7 @@ impl HeaderValidatorImpl {
 
     /// Check if a file has a malformed copyright header
     fn has_malformed_header(&self, content: &str) -> bool {
-        let first_lines: String = content
-            .lines()
-            .take(10)
-            .collect::<Vec<_>>()
-            .join("\n");
+        let first_lines: String = content.lines().take(10).collect::<Vec<_>>().join("\n");
 
         // Check for copyright keyword in first 10 lines
         first_lines.to_lowercase().contains("copyright")
@@ -123,7 +116,9 @@ mod tests {
         fs::write(&file_path, content).expect("Failed to write test file");
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let has_header = validator.check_file_header(&file_path).expect("Failed to check header");
+        let has_header = validator
+            .check_file_header(&file_path)
+            .expect("Failed to check header");
 
         assert!(has_header, "Should detect valid Rust header");
     }
@@ -137,7 +132,9 @@ mod tests {
         fs::write(&file_path, content).expect("Failed to write test file");
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let has_header = validator.check_file_header(&file_path).expect("Failed to check header");
+        let has_header = validator
+            .check_file_header(&file_path)
+            .expect("Failed to check header");
 
         assert!(has_header, "Should detect valid Python header");
     }
@@ -151,7 +148,9 @@ mod tests {
         fs::write(&file_path, content).expect("Failed to write test file");
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let has_header = validator.check_file_header(&file_path).expect("Failed to check header");
+        let has_header = validator
+            .check_file_header(&file_path)
+            .expect("Failed to check header");
 
         assert!(has_header, "Should detect valid multiline header");
     }
@@ -165,7 +164,9 @@ mod tests {
         fs::write(&file_path, content).expect("Failed to write test file");
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let has_header = validator.check_file_header(&file_path).expect("Failed to check header");
+        let has_header = validator
+            .check_file_header(&file_path)
+            .expect("Failed to check header");
 
         assert!(!has_header, "Should not detect header when missing");
     }
@@ -179,7 +180,9 @@ mod tests {
         fs::write(&file_path, content).expect("Failed to write test file");
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let has_header = validator.check_file_header(&file_path).expect("Failed to check header");
+        let has_header = validator
+            .check_file_header(&file_path)
+            .expect("Failed to check header");
 
         assert!(has_header, "Should detect header case-insensitively");
     }
@@ -193,7 +196,9 @@ mod tests {
         fs::write(&file_path, content).expect("Failed to write test file");
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let has_header = validator.check_file_header(&file_path).expect("Failed to check header");
+        let has_header = validator
+            .check_file_header(&file_path)
+            .expect("Failed to check header");
 
         assert!(has_header, "Should detect header within first 10 lines");
     }
@@ -205,21 +210,38 @@ mod tests {
 
         // Create files with headers
         let file1 = project_root.join("file1.rs");
-        fs::write(&file1, "// Copyright 2024 Example Corp. Licensed under MIT\n\nfn main() {}").ok();
+        fs::write(
+            &file1,
+            "// Copyright 2024 Example Corp. Licensed under MIT\n\nfn main() {}",
+        )
+        .ok();
 
         let file2 = project_root.join("file2.rs");
-        fs::write(&file2, "// Copyright 2024 Example Corp. Licensed under MIT\n\nfn helper() {}").ok();
+        fs::write(
+            &file2,
+            "// Copyright 2024 Example Corp. Licensed under MIT\n\nfn helper() {}",
+        )
+        .ok();
 
         // Create file without header
         let file3 = project_root.join("file3.rs");
         fs::write(&file3, "fn other() {}").ok();
 
         let validator = HeaderValidatorImpl::new().expect("Failed to create validator");
-        let result = validator.scan_headers(project_root).expect("Failed to scan headers");
+        let result = validator
+            .scan_headers(project_root)
+            .expect("Failed to scan headers");
 
         assert_eq!(result.total_files, 3, "Should find 3 files");
-        assert_eq!(result.files_with_headers, 2, "Should find 2 files with headers");
-        assert_eq!(result.files_without_headers.len(), 1, "Should find 1 file without header");
+        assert_eq!(
+            result.files_with_headers, 2,
+            "Should find 2 files with headers"
+        );
+        assert_eq!(
+            result.files_without_headers.len(),
+            1,
+            "Should find 1 file without header"
+        );
     }
 
     #[test]
@@ -243,7 +265,11 @@ mod tests {
             malformed_headers: vec![],
         };
 
-        assert_eq!(result.coverage_percentage(), 0.0, "Coverage should be 0% for empty project");
+        assert_eq!(
+            result.coverage_percentage(),
+            0.0,
+            "Coverage should be 0% for empty project"
+        );
     }
 }
 

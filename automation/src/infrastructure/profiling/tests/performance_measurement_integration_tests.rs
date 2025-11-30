@@ -8,7 +8,9 @@ mod performance_measurement_integration {
     use std::time::Duration;
     use tempfile::TempDir;
     use workspace_tools::infrastructure::profiling::performance_measurement::BaselineMetrics as PerfBaselineMetrics;
-    use workspace_tools::infrastructure::profiling::{PerformanceMeasurement, PerformanceValidator};
+    use workspace_tools::infrastructure::profiling::{
+        PerformanceMeasurement, PerformanceValidator,
+    };
 
     /// Test: Complete performance measurement workflow
     ///
@@ -17,11 +19,8 @@ mod performance_measurement_integration {
     #[test]
     fn test_complete_performance_workflow() {
         // Step 1: Establish baseline metrics
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         // Step 2: Measure optimized performance
         let mut measurement = PerformanceMeasurement::new(baseline);
@@ -49,11 +48,8 @@ mod performance_measurement_integration {
         let baseline_path = temp_dir.path().join("baseline.json");
 
         // Create and save baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         baseline.save(&baseline_path).unwrap();
 
         // Load baseline
@@ -75,11 +71,8 @@ mod performance_measurement_integration {
         let text_path = temp_dir.path().join("report.txt");
 
         // Create measurement and generate report
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         let mut measurement = PerformanceMeasurement::new(baseline);
         measurement.set_optimized_startup(Duration::from_millis(80));
         measurement.set_optimized_io_calls(700);
@@ -136,11 +129,8 @@ mod performance_measurement_integration {
         let baseline_path = temp_dir.path().join("baseline.json");
 
         // Create and save baseline
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
         baseline.save(&baseline_path).unwrap();
 
         // Validate using baseline file
@@ -161,11 +151,8 @@ mod performance_measurement_integration {
     /// Tests that multiple measurements can be taken against the same baseline
     #[test]
     fn test_multiple_measurements() {
-        let baseline = PerfBaselineMetrics::new(
-            Duration::from_millis(100),
-            1000,
-            Duration::from_millis(100),
-        );
+        let baseline =
+            PerfBaselineMetrics::new(Duration::from_millis(100), 1000, Duration::from_millis(100));
 
         // First measurement
         let mut measurement1 = PerformanceMeasurement::new(baseline.clone());
@@ -273,8 +260,8 @@ mod performance_measurement_integration {
             Duration::from_millis(100),
             1000,
             Duration::from_millis(100),
-            Duration::from_millis(80), // 20% improvement
-            1000, // 0% improvement
+            Duration::from_millis(80),  // 20% improvement
+            1000,                       // 0% improvement
             Duration::from_millis(100), // 0% improvement
             0.8,
         );
@@ -286,7 +273,7 @@ mod performance_measurement_integration {
             1000,
             Duration::from_millis(100),
             Duration::from_millis(100), // 0% improvement
-            700, // 30% improvement
+            700,                        // 30% improvement
             Duration::from_millis(100), // 0% improvement
             0.8,
         );
@@ -298,8 +285,8 @@ mod performance_measurement_integration {
             1000,
             Duration::from_millis(100),
             Duration::from_millis(100), // 0% improvement
-            1000, // 0% improvement
-            Duration::from_millis(75), // 25% improvement
+            1000,                       // 0% improvement
+            Duration::from_millis(75),  // 25% improvement
             0.8,
         );
         assert!(!report3.all_targets_met);
@@ -315,7 +302,7 @@ mod performance_measurement_integration {
             1000,
             Duration::from_millis(100),
             Duration::from_millis(50), // 50% improvement (target 20%)
-            500, // 50% improvement (target 30%)
+            500,                       // 50% improvement (target 30%)
             Duration::from_millis(50), // 50% improvement (target 25%)
             0.9,
         );
