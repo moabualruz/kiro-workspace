@@ -2657,6 +2657,414 @@ domains:
 - Compliance audit success rate (target: 100%)
 - Developer satisfaction score (target: 4.5/5)
 
+## Database Migration Strategies
+
+### Purpose
+
+Provide comprehensive guidance for managing database schema changes in multi-tenant environments with zero-downtime deployments and rollback capabilities.
+
+### Migration Tools
+
+**Flyway**:
+- Version-based migrations (V1__initial.sql, V2__add_column.sql)
+- Multi-tenant schema support
+- Baseline for existing databases
+- Callback hooks for custom logic
+
+**Liquibase**:
+- XML/YAML/JSON change logs
+- Rollback support
+- Preconditions for conditional migrations
+- Database-agnostic syntax
+
+### Multi-Tenant Migration Patterns
+
+**Schema-Per-Tenant**:
+- Migrate each tenant schema independently
+- Parallel migration for performance
+- Rollback per tenant if needed
+- Tenant-specific schema versions
+
+**Shared Schema with RLS**:
+- Single migration for all tenants
+- Row-level security policies updated
+- Simpler deployment process
+- Requires careful testing
+
+### Zero-Downtime Migrations
+
+**Expand-Contract Pattern**:
+1. **Expand**: Add new column/table without removing old
+2. **Migrate**: Backfill data in background
+3. **Dual-Write**: Write to both old and new
+4. **Verify**: Ensure data consistency
+5. **Contract**: Remove old column/table
+
+**Blue-Green Database**:
+1. Create new database with new schema
+2. Migrate data in background
+3. Switch connection string
+4. Keep old database as rollback
+
+### Migration Testing
+
+- Test on production-like data volume
+- Verify performance impact
+- Test rollback procedures
+- Validate data integrity
+- Load test after migration
+
+### Rollback Procedures
+
+- Automated rollback scripts
+- Point-in-time recovery
+- Backup verification
+- Rollback testing in staging
+
+## API Versioning & Deprecation
+
+### Purpose
+
+Maintain backward compatibility while evolving APIs with clear deprecation policies.
+
+### Versioning Strategies
+
+**URL-Based Versioning**:
+- `/api/v1/users` vs `/api/v2/users`
+- Clear version in URL
+- Easy to route to different handlers
+- Visible in documentation
+
+**Header-Based Versioning**:
+- `Accept-Version: 2.0` header
+- Cleaner URLs
+- Requires client awareness
+- Good for internal APIs
+
+**Content Negotiation**:
+- `Accept: application/vnd.api+json;version=2`
+- Standards-based approach
+- Complex to implement
+- Rarely used
+
+### Deprecation Strategy
+
+**Timeline**:
+1. **Announce**: Deprecation notice in API response headers
+2. **Grace Period**: Minimum 6 months before removal
+3. **Sunset**: Final removal date clearly communicated
+4. **Support**: Detailed migration guide provided
+
+**Response Headers**:
+```
+Deprecation: true
+Sunset: Sun, 01 Jan 2025 00:00:00 GMT
+Link: <https://docs.example.com/migration>; rel="deprecation"
+```
+
+### Backward Compatibility Guidelines
+
+- Add new fields with defaults
+- Never remove existing fields
+- Never change field types
+- Never change HTTP status codes
+- Support old and new formats during transition
+
+### API Changelog
+
+- Document all changes
+- Semantic versioning for APIs
+- Breaking changes clearly marked
+- Migration guides for major versions
+
+## Event Sourcing & CQRS Patterns
+
+### Purpose
+
+Implement event-driven architecture with complete audit trail and read model optimization.
+
+### Event Sourcing
+
+**Core Concept**:
+- Store all changes as immutable events
+- Rebuild state by replaying events
+- Complete audit trail
+- Temporal queries (state at any point in time)
+
+**Event Store Design**:
+- Event ID (UUID)
+- Aggregate ID (entity being changed)
+- Event type (UserCreated, OrderPlaced, etc.)
+- Event data (JSON payload)
+- Timestamp
+- Version (for optimistic locking)
+- Tenant ID (for multi-tenancy)
+
+**Event Replay**:
+- Rebuild aggregate state from events
+- Snapshots for performance (every 100 events)
+- Event versioning for schema evolution
+- Upcasting for old event formats
+
+### CQRS (Command Query Responsibility Segregation)
+
+**Separation**:
+- **Commands**: Write operations (CreateUser, PlaceOrder)
+- **Queries**: Read operations (GetUser, ListOrders)
+- **Command Handler**: Validates and executes command
+- **Query Handler**: Reads from optimized read model
+
+**Benefits**:
+- Independent scaling of reads and writes
+- Optimized read models (denormalized)
+- Clear separation of concerns
+- Event-driven updates to read models
+
+### Eventual Consistency
+
+**Pattern**:
+1. Command executed, event published
+2. Read model updated asynchronously
+3. Brief window where read model is stale
+4. Consistency eventually achieved
+
+**Handling**:
+- Correlation IDs for tracing
+- Idempotent event handlers
+- Conflict resolution strategies
+- User communication about delays
+
+### Saga Pattern
+
+**Distributed Transactions**:
+- Orchestrator coordinates steps
+- Each step publishes events
+- Compensating transactions for rollback
+- Handles failures gracefully
+
+**Example: Order Processing**:
+1. CreateOrder command
+2. OrderCreated event
+3. ReserveInventory command
+4. InventoryReserved event
+5. ProcessPayment command
+6. PaymentProcessed event
+7. OrderConfirmed event
+
+**Failure Handling**:
+- If payment fails: CancelOrderSaga
+- Compensating transactions: ReleaseInventory, RefundPayment
+
+## Contract Testing Templates
+
+### Purpose
+
+Validate service contracts and ensure API compatibility between services.
+
+### Pact Consumer-Driven Testing
+
+**Workflow**:
+1. Consumer defines expected API contract
+2. Pact generates mock provider
+3. Consumer tests against mock
+4. Pact file generated with contract
+5. Provider verifies against Pact file
+6. Shared Pact broker for coordination
+
+**Benefits**:
+- Consumer-driven design
+- Early detection of breaking changes
+- Independent service testing
+- Clear contract documentation
+
+### Spring Cloud Contract
+
+**Workflow**:
+1. Provider defines contracts in Groovy/YAML
+2. Generates tests and stubs
+3. Consumer uses stubs for testing
+4. Provider verifies contracts
+5. Stubs published for consumer use
+
+**Benefits**:
+- Provider-driven approach
+- Automatic stub generation
+- Clear contract documentation
+- Integration with Spring Boot
+
+### GraphQL Schema Validation
+
+**Approach**:
+- Schema versioning
+- Breaking change detection
+- Query validation against schema
+- Subscription contract testing
+
+### Kafka Message Contract Testing
+
+**Approach**:
+- Event schema validation (JSON Schema, Avro)
+- Message format consistency
+- Topic naming conventions
+- Serialization/deserialization testing
+
+## Self-Hosted Sentry Operations
+
+### Purpose
+
+Deploy and configure self-hosted Sentry for error tracking and performance monitoring.
+
+### Deployment
+
+**Docker Compose Setup**:
+- Sentry web service
+- Sentry worker service
+- PostgreSQL database
+- Redis cache
+- Nginx reverse proxy
+
+**Configuration**:
+- Email settings for notifications
+- Secret key for security
+- Allowed hosts configuration
+- SSL certificate setup
+
+### Project Management
+
+**DSN (Data Source Name)**:
+- Unique identifier per project
+- Format: `https://key@sentry.example.com/project-id`
+- Used by SDKs to send events
+- Rotate keys for security
+
+**Release Tracking**:
+- Associate errors with releases
+- Track which version introduced bug
+- Deployment tracking
+- Release health monitoring
+
+### Performance Monitoring
+
+**Transactions**:
+- Track request lifecycle
+- Measure endpoint performance
+- Identify slow operations
+- Distributed tracing
+
+**Alerts**:
+- Error rate thresholds
+- Performance degradation
+- New issue detection
+- Custom alert rules
+
+### Integration Examples
+
+**Spring Boot**:
+- Sentry Spring Boot Starter
+- Automatic exception capture
+- Performance monitoring
+- Release tracking
+
+**Flutter**:
+- Sentry Flutter SDK
+- Crash reporting
+- Performance monitoring
+- Release tracking
+
+## GraphQL Persisted Queries Patterns
+
+### Purpose
+
+Implement persisted queries for security, performance, and bandwidth optimization.
+
+### Persisted Query Concepts
+
+**Benefits**:
+- Query whitelisting (security)
+- Reduced bandwidth (send query ID instead of full query)
+- Caching at CDN level
+- Protection against malicious queries
+
+**Implementation**:
+- Store queries in database or file
+- Map query ID to query string
+- Client sends query ID instead of query
+- Server looks up and executes query
+
+### Query Whitelisting
+
+**Approach**:
+- Define allowed queries
+- Reject queries not in whitelist
+- Prevent arbitrary query execution
+- Useful for public APIs
+
+**Configuration**:
+```kotlin
+@Configuration
+class GraphQLConfig {
+    @Bean
+    fun graphQLQueryWhitelist(): QueryWhitelist {
+        return QueryWhitelist(
+            allowedQueries = mapOf(
+                "GetUser" to "query GetUser($id: ID!) { user(id: $id) { id name } }",
+                "ListUsers" to "query ListUsers { users { id name } }"
+            )
+        )
+    }
+}
+```
+
+### Automatic Persisted Queries (APQ)
+
+**Protocol**:
+1. Client sends query hash
+2. Server checks if query exists
+3. If not found, client sends full query
+4. Server caches query for future use
+5. Subsequent requests use hash only
+
+**Benefits**:
+- Automatic caching
+- No pre-registration needed
+- Backward compatible
+- Bandwidth savings
+
+### Query Complexity Analysis
+
+**Purpose**:
+- Prevent expensive queries
+- Protect against DoS attacks
+- Enforce query complexity limits
+
+**Implementation**:
+```kotlin
+@Component
+class QueryComplexityAnalyzer {
+    fun analyze(query: String): Int {
+        // Calculate complexity score
+        // Depth * breadth * multipliers
+    }
+    
+    fun isWithinLimit(complexity: Int, limit: Int): Boolean {
+        return complexity <= limit
+    }
+}
+```
+
+### GraphQL Federation
+
+**Approach**:
+- Multiple GraphQL services
+- Federated schema composition
+- Entity references between services
+- Transparent service boundaries
+
+**Persisted Queries in Federation**:
+- Persist queries per service
+- Coordinate across services
+- Maintain query IDs across federation
+
 ## Next Steps
 
 After design approval, proceed to the implementation phase using the tasks defined in `tasks.md`. Each task should be executed incrementally with proper testing and validation at each step.
@@ -2665,7 +3073,7 @@ After design approval, proceed to the implementation phase using the tasks defin
 
 1. **Review Tasks**: Open `tasks.md` and review the implementation plan
 2. **Execute Tasks**: Click "Start task" next to each task item in the tasks file
-3. **Incremental Progress**: Complete one task at a time, ensuring each builds on previous work
+3. **Incremental Progress**: Complete one task at a time, ensuring each builds on previous workds on previous work
 4. **Testing**: Validate each component as it's implemented
 5. **Documentation**: Update documentation as features are completed
 6. **Review**: Conduct peer review at major milestones
