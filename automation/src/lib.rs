@@ -263,6 +263,24 @@ pub mod domain;
 /// ```
 pub mod documentation;
 
+/// Website generation module
+///
+/// Provides automated website generation for Rust projects including:
+/// - Directory structure management
+/// - Project metadata extraction
+/// - Content generation (overview, installation guides, CLI reference)
+/// - Generated content verification
+///
+/// # Example
+///
+/// ```ignore
+/// use workspace_tools::website_generator::prelude::*;
+///
+/// let generator = DefaultWebsiteGenerator::new();
+/// generator.generate(std::path::Path::new("."))?;
+/// ```
+pub mod website_generator;
+
 /// Application layer - Use case orchestration and command/query handling
 ///
 /// This module contains the application services, command handlers, query handlers,

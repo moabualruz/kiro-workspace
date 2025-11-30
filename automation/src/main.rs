@@ -16,6 +16,7 @@ mod domain;
 mod infrastructure;
 mod interface;
 mod utils;
+mod website_generator;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};

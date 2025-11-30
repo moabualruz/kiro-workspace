@@ -7,72 +7,81 @@
 
 ## Introduction
 
-Feature F31 focuses on generating project website for discoverability.
+Feature F31 focuses on generating a static project website for discoverability and user onboarding. The website serves as the primary entry point for new users, providing project overview, installation instructions, CLI reference documentation, and usage examples.
+
+## Glossary
+
+- **Website Generator**: Tool that creates static HTML/Markdown website content from project metadata and templates
+- **Project Metadata**: Structured information about the project (name, description, features, version, repository URL)
+- **CLI Reference**: Auto-generated documentation of all CLI commands, options, and examples
+- **Installation Guide**: Step-by-step instructions for installing the project on different platforms
+- **Static Site**: Pre-generated HTML files served without server-side processing
 
 ## Requirements
 
-### Requirement F31-1: Website Directory Creation
+### Requirement F31-1: Website Directory Structure
 
-**User Story**: As a marketing engineer, I want website directory created, so that website is organized.
+**User Story**: As a marketing engineer, I want the website directory structure created with proper organization, so that content is logically organized and maintainable.
 
 #### Acceptance Criteria
 
-1. WHEN directory is created THEN structure SHALL be correct
-2. WHEN organization is set up THEN files SHALL be organized
-3. WHEN verification runs THEN structure is valid
-4. WHEN setup completes THEN website can be built
+1. WHEN the website generator runs THEN the system SHALL create a `docs/` directory at the project root
+2. WHEN the website generator runs THEN the system SHALL create subdirectories: `docs/guides/`, `docs/api/`, `docs/examples/`, `docs/assets/`
+3. WHEN the website generator runs THEN the system SHALL create an `index.md` file in the `docs/` directory
+4. WHEN the website generator completes THEN the system SHALL verify all required directories exist and are accessible
 
 **Priority**: MUST
 
-### Requirement F31-2: Project Information Generation
+### Requirement F31-2: Project Overview Generation
 
-**User Story**: As a marketing engineer, I want project info generated, so that overview is complete.
+**User Story**: As a marketing engineer, I want project overview content generated automatically, so that the project description is consistent and up-to-date.
 
 #### Acceptance Criteria
 
-1. WHEN info is generated THEN overview SHALL be complete
-2. WHEN content is written THEN features SHALL be described
-3. WHEN examples are added THEN usage SHALL be clear
-4. WHEN verification runs THEN information is complete
+1. WHEN the website generator runs THEN the system SHALL extract project name, version, and description from `Cargo.toml` or equivalent manifest
+2. WHEN the website generator runs THEN the system SHALL generate an overview page that includes project purpose, key features, and target use cases
+3. WHEN the website generator runs THEN the system SHALL include links to repository, issue tracker, and documentation
+4. WHEN the website generator completes THEN the system SHALL verify the overview page contains all required sections and is valid Markdown
 
 **Priority**: MUST
 
-### Requirement F31-3: Installation Page Creation
+### Requirement F31-3: Installation Guide Generation
 
-**User Story**: As a marketing engineer, I want installation pages created, so that setup is clear.
+**User Story**: As a marketing engineer, I want installation guides created for multiple platforms, so that users can easily set up the project.
 
 #### Acceptance Criteria
 
-1. WHEN pages are created THEN setup SHALL be clear
-2. WHEN content is written THEN steps SHALL be documented
-3. WHEN examples are added THEN usage SHALL be obvious
-4. WHEN verification runs THEN pages are complete
+1. WHEN the website generator runs THEN the system SHALL generate installation instructions for Linux, macOS, and Windows platforms
+2. WHEN the website generator runs THEN the system SHALL include package manager installation methods (cargo, npm, pip, homebrew, etc. as applicable)
+3. WHEN the website generator runs THEN the system SHALL include build-from-source instructions with prerequisite requirements
+4. WHEN the website generator completes THEN the system SHALL verify all installation guides are valid Markdown with executable code examples
 
 **Priority**: SHOULD
 
-### Requirement F31-4: CLI Reference Generation
+### Requirement F31-4: CLI Reference Documentation Generation
 
-**User Story**: As a marketing engineer, I want CLI reference generated, so that commands are documented.
+**User Story**: As a marketing engineer, I want CLI command reference documentation generated automatically, so that users can discover available commands and options.
 
 #### Acceptance Criteria
 
-1. WHEN reference is generated THEN commands SHALL be listed
-2. WHEN documentation is created THEN options SHALL be described
-3. WHEN examples are added THEN usage SHALL be clear
-4. WHEN verification runs THEN reference is complete
+1. WHEN the website generator runs THEN the system SHALL extract all CLI commands from the application's command definitions
+2. WHEN the website generator runs THEN the system SHALL generate documentation for each command including name, description, all options, and usage examples
+3. WHEN the website generator runs THEN the system SHALL organize commands hierarchically (top-level commands, subcommands, options)
+4. WHEN the website generator completes THEN the system SHALL verify the CLI reference is complete, valid Markdown, and all commands are documented
 
 **Priority**: SHOULD
 
 ## Exit Criteria
 
-- [ ] Website directory created
-- [ ] Project information generated
-- [ ] Installation pages created
-- [ ] CLI reference generated
-- [ ] All website content complete
-- [ ] All examples working
-- [ ] Website ready for deployment
+- [ ] Website directory structure created with all required subdirectories (`docs/`, `docs/guides/`, `docs/api/`, `docs/examples/`, `docs/assets/`)
+- [ ] Project overview page generated with name, version, description, features, and links
+- [ ] Installation guides generated for Linux, macOS, and Windows with package manager and build-from-source instructions
+- [ ] CLI reference documentation generated with all commands, options, and examples
+- [ ] All generated Markdown files are valid and pass linting
+- [ ] All code examples in documentation are syntactically correct
+- [ ] Website can be built and deployed using standard static site generator (Hugo, Jekyll, or equivalent)
 
 ## Related Context Files
 
-- [best-practices/white-labeling/](best-practices/white-labeling/)
+- [best-practices/white-labeling/](../../best-practices/white-labeling/) - Branding and customization guidance
+- [best-practices/documentation/](../../best-practices/documentation/) - Documentation best practices

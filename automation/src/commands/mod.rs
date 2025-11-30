@@ -266,7 +266,7 @@ pub mod boilerplate;
 pub mod build;
 pub mod dataset_builder;
 pub mod document;
-pub mod documentation;
+// pub mod documentation;  // Temporarily disabled for website_generator development
 pub mod entity;
 pub mod generate;
 pub mod generation;
@@ -278,6 +278,7 @@ pub mod scaffold;
 pub mod snapshot;
 pub mod spec;
 pub mod standards;
+pub mod website_generator;
 pub mod standards_cli;
 pub mod standards_validation_cli;
 pub mod structure_validation;
