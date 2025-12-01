@@ -135,6 +135,5 @@ Zen Provider Integration adds OpenCode's curated set of AI models to RiceCoder's
 - **Providers Spec**: `.kiro/specs/ricecoder-providers/requirements.md` - Provider abstraction and architecture
 - **Providers Design**: `.kiro/specs/ricecoder-providers/design.md` - Provider trait and interfaces
 - **Storage Spec**: `.kiro/specs/ricecoder-storage/requirements.md` - Configuration and API key storage
-- **OpenCode Zen**: https://opencode.ai/zen - Zen provider documentation
+- **OpenCode Zen**: <https://opencode.ai/zen> - Zen provider documentation
 - **Main Spec**: `.kiro/specs/ricecoder/requirements.md` - RiceCoder main specification
-

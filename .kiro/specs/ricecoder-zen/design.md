@@ -12,11 +12,12 @@
 
 Zen Provider Integration adds OpenCode's curated model provider to RiceCoder's provider system. Zen is implemented as a provider module within ricecoder-providers, following the same architecture as other providers (OpenAI, Anthropic, Ollama, Google). The Zen provider implements the Provider trait, enabling seamless integration with RiceCoder's provider registry, configuration system, and model routing.
 
-**Inspired by**: OpenCode Zen (https://opencode.ai/zen)
+**Inspired by**: OpenCode Zen (<https://opencode.ai/zen>)
 
 **Implementation Location**: `ricecoder-providers/src/providers/zen.rs`
 
 **Key Design Decisions**:
+
 - **Provider Trait Implementation**: Zen implements the Provider trait from ricecoder-providers for consistency
 - **Configuration Integration**: API keys stored via ricecoder-storage, configuration via ProviderManager
 - **Model Caching**: Models cached with 5-minute TTL to reduce API calls
@@ -78,6 +79,7 @@ ricecoder-providers/
 **Purpose**: Zen provider implementation that integrates with ricecoder-providers
 
 **Responsibilities**:
+
 - Implement Provider trait methods (id, name, models, chat, chat_stream, count_tokens, health_check)
 - Manage Zen API client and authentication
 - Cache model listings and health check results
@@ -85,6 +87,7 @@ ricecoder-providers/
 - Support configuration via ProviderManager
 
 **Key Methods** (from Provider trait):
+
 - `id() -> &str` - Returns "zen"
 - `name() -> &str` - Returns "OpenCode Zen"
 - `models() -> Vec<ModelInfo>` - Get available models (cached)
@@ -98,6 +101,7 @@ ricecoder-providers/
 **Purpose**: Low-level communication with Zen API (opencode.ai)
 
 **Responsibilities**:
+
 - HTTP request/response handling
 - Request marshaling (convert to Zen API format)
 - Response unmarshaling (parse Zen API responses)
@@ -108,6 +112,7 @@ ricecoder-providers/
 - Fallback strategies (use cached data or approximations when API unavailable)
 
 **Endpoints**:
+
 - `GET /models` - List available models
 - `POST /chat/completions` - Chat completion (non-streaming)
 - `POST /chat/completions` with `stream: true` - Streaming chat completion
@@ -115,6 +120,7 @@ ricecoder-providers/
 - `GET /health` - Health check endpoint
 
 **Key Methods**:
+
 - `list_models() -> Result<Vec<ZenModel>>` - Fetch available models
 - `chat(request: ChatRequest) -> Result<ChatResponse>` - Non-streaming request
 - `chat_stream(request: ChatRequest) -> Result<Stream<ChatDelta>>` - Streaming request
@@ -127,12 +133,14 @@ ricecoder-providers/
 **Purpose**: Integrate Zen with ricecoder-providers configuration system
 
 **Responsibilities**:
+
 - Load Zen API key from ricecoder-storage or environment variables
 - Validate API key format and connectivity
 - Support per-command and per-action defaults
 - Integrate with ProviderManager configuration loading
 
 **Configuration Keys**:
+
 - `providers.zen.api_key` - Zen API key (from env or storage)
 - `providers.zen.enabled` - Enable/disable Zen provider
 - `providers.zen.default_model` - Default model for Zen
@@ -274,21 +282,25 @@ Zen provider errors integrate with ricecoder-providers ProviderError type:
 ### Error Categories and Handling
 
 **Authentication Errors**:
+
 - Invalid API key → Return ProviderError::AuthError
 - Missing API key → Return ProviderError::ConfigError
 - Network error → Retry with backoff, then return ProviderError::NetworkError
 
 **Model Errors**:
+
 - Model not found → Return ProviderError::InvalidModel
 - Model unavailable → Return ProviderError::ProviderError
 - Rate limited → Return ProviderError::RateLimited
 
 **Network Errors**:
+
 - Timeout → Retry with backoff (max 3 retries, 30 second timeout), then return ProviderError::Timeout
 - Connection refused → Return ProviderError::NetworkError
 - DNS resolution failure → Return ProviderError::NetworkError
 
 **Fallback Strategies**:
+
 - Model listing unavailable → Use cached models if available, otherwise return error
 - Token counting unavailable → Use approximation (4 characters ≈ 1 token) as fallback
 - Health check unavailable → Assume API is down, return error
@@ -365,4 +377,3 @@ Zen provider errors integrate with ricecoder-providers ProviderError type:
 - **Providers Spec**: `.kiro/specs/ricecoder-providers/requirements.md`
 - **Providers Design**: `.kiro/specs/ricecoder-providers/design.md`
 - **Storage Spec**: `.kiro/specs/ricecoder-storage/design.md`
-
