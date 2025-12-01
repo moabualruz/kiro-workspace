@@ -126,6 +126,7 @@ See `.kiro/specs/ricecoder-development/SPEC_STATUS.md` for detailed status.
 5. **Multi-Provider**: Support local and remote AI models
 6. **Terminal-First**: Beautiful, modern CLI/TUI experience
 7. **Offline-First**: Local models for privacy and offline work
+8. **Spec Archival**: Upon completion of each phase, all completed feature specs are archived to `.kiro/specs/ricecoder/done-specs/` for organization and historical reference
 
 ---
 
@@ -197,3 +198,10 @@ These NFRs apply across all feature specs.
 2. WHEN errors occur THEN the system SHALL provide helpful error messages
 3. WHEN documenting THEN the system SHALL provide comprehensive documentation
 4. WHEN configuring THEN the system SHALL support sensible defaults
+
+### NFR-5: Spec Management
+
+1. WHEN a phase is completed THEN the system SHALL archive all completed feature specs to `.kiro/specs/ricecoder/done-specs/`
+2. WHEN specs are archived THEN the system SHALL maintain complete history and traceability
+3. WHEN archiving specs THEN the system SHALL update design documentation to reflect archived status
+4. WHEN archiving specs THEN the system SHALL create git commits documenting the archival

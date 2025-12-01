@@ -12,7 +12,7 @@
 
 Permissions System provides fine-grained control over tool access with allow/ask/deny levels, per-agent overrides, and audit logging.
 
-**Related OpenCode Features**: https://opencode.ai/docs/agents/#permissions
+**Related OpenCode Features**: [OpenCode Permissions](https://opencode.ai/docs/agents/#permissions)
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
 

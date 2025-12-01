@@ -16,6 +16,40 @@ Ricecoder is a terminal-first, spec-driven coding assistant built in Rust. It is
 
 This document provides the high-level system architecture and links to detailed feature designs.
 
+---
+
+## Glossary
+
+- **Ricecoder**: A terminal-first, spec-driven coding assistant that generates code from specifications
+- **Spec**: A specification document (YAML default, Markdown supported) defining requirements, design, and tasks
+- **Steering**: Project-level rules and standards that guide AI behavior
+- **Provider**: An AI service provider (OpenAI, Anthropic, GitHub Copilot, local ollama, OpenCode Zen, etc.)
+- **OpenCode Zen**: A curated set of AI models tested and verified by the OpenCode team for coding tasks
+- **MCP**: Model Context Protocol - a protocol for extending agents with custom tools and services
+- **Template**: A code template with placeholders for variable substitution
+- **Boilerplate**: A project scaffold with pre-configured structure and dependencies
+- **Global Knowledge Base**: User-level reusable resources at `~/Documents/.ricecoder/` (customizable via `RICECODER_HOME` env var)
+- **Project Knowledge Base**: Project-specific resources at `./.agent/`
+- **TUI**: Terminal User Interface - the core visual interface for ricecoder
+- **Industry-Standard Files**: Common AI agent config files (`.cursorrules`, `CLAUDE.md`, `AGENTS.md`, etc.)
+- **Agent**: A specialized AI assistant with custom prompts, models, and tool access
+- **Mode**: A configuration profile that customizes agent behavior, tools, and prompts for specific use cases
+- **Custom Command**: User-defined commands with templates, arguments, and shell output injection
+- **Permission**: Fine-grained access control for tools (allow/ask/deny)
+
+---
+
+## Key Principles
+
+1. **Research-First**: Analyze project context before generating code
+2. **Spec-Driven**: All code generation flows from specifications
+3. **Reuse-First**: Copy and refactor from automation project before rewriting
+4. **Safe by Default**: Explicit user approval for deviations
+5. **Multi-Provider**: Support local and remote AI models
+6. **Terminal-First**: Beautiful, modern CLI/TUI experience
+7. **Offline-First**: Local models for privacy and offline work
+8. **Spec Archival**: Upon completion of each phase, all completed feature specs are archived to `.kiro/specs/ricecoder/done-specs/` for organization and historical reference
+
 ## High-Level Architecture
 
 ```text
@@ -141,31 +175,31 @@ ricecoder/
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| Storage | `.kiro/specs/ricecoder-storage/design.md` | ✅ |
-| CLI | `.kiro/specs/ricecoder-cli/design.md` | ✅ |
-| TUI | `.kiro/specs/ricecoder-tui/design.md` | ✅ |
-| Providers | `.kiro/specs/ricecoder-providers/design.md` | ✅ |
-| **Permissions System** | `.kiro/specs/ricecoder-permissions/design.md` | 🆕 |
-| Local Models | `.kiro/specs/ricecoder-local-models/design.md` | ✅ |
-| **Custom Commands** | `.kiro/specs/ricecoder-commands/design.md` | 🆕 |
-| Specs | `.kiro/specs/ricecoder-specs/design.md` | ✅ |
-| Files | `.kiro/specs/ricecoder-files/design.md` | ✅ |
-| Templates | `.kiro/specs/ricecoder-templates/design.md` | ✅ |
-| Research | `.kiro/specs/ricecoder-research/design.md` | ✅ |
+| Storage | `.kiro/specs/ricecoder/done-specs/ricecoder-storage/design.md` | ✅ Archived |
+| CLI | `.kiro/specs/ricecoder/done-specs/ricecoder-cli/design.md` | ✅ Archived |
+| TUI | `.kiro/specs/ricecoder-tui/design.md` | ⏳ In Progress |
+| Providers | `.kiro/specs/ricecoder/done-specs/ricecoder-providers/design.md` | ✅ Archived |
+| **Permissions System** | `.kiro/specs/ricecoder-permissions/design.md` | ⏳ Pending |
+| Local Models | `.kiro/specs/ricecoder-local-models/design.md` | ⏳ Pending |
+| **Custom Commands** | `.kiro/specs/ricecoder-commands/design.md` | ⏳ Pending |
+| Specs | `.kiro/specs/ricecoder-specs/design.md` | ⏳ Pending |
+| Files | `.kiro/specs/ricecoder-files/design.md` | ⏳ Pending |
+| Templates | `.kiro/specs/ricecoder-templates/design.md` | ⏳ Pending |
+| Research | `.kiro/specs/ricecoder-research/design.md` | ⏳ Pending |
 
 ### Phase 2: Intelligent Generation (Weeks 7-12) - 9 Features
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| Generation | `.kiro/specs/ricecoder-generation/design.md` | ✅ |
-| **Undo/Redo** | `.kiro/specs/ricecoder-undo-redo/design.md` | 🆕 |
-| Agents | `.kiro/specs/ricecoder-agents/design.md` | ✅ |
-| **Zen Provider** | `.kiro/specs/ricecoder-zen/design.md` | 🆕 |
-| **Enhanced Tools** | `.kiro/specs/ricecoder-tools-enhanced/design.md` | 🆕 |
-| Workflows | `.kiro/specs/ricecoder-workflows/design.md` | ✅ |
-| Execution | `.kiro/specs/ricecoder-execution/design.md` | ✅ |
-| Sessions | `.kiro/specs/ricecoder-sessions/design.md` | ✅ |
-| Modes | `.kiro/specs/ricecoder-modes/design.md` | ✅ |
+| Generation | `.kiro/specs/ricecoder-generation/design.md` | ⏳ Pending |
+| **Undo/Redo** | `.kiro/specs/ricecoder-undo-redo/design.md` | ⏳ Pending |
+| Agents | `.kiro/specs/ricecoder-agents/design.md` | ⏳ Pending |
+| **Zen Provider** | `.kiro/specs/ricecoder/done-specs/ricecoder-zen/design.md` | ✅ Archived |
+| **Enhanced Tools** | `.kiro/specs/ricecoder-tools-enhanced/design.md` | ⏳ Pending |
+| Workflows | `.kiro/specs/ricecoder-workflows/design.md` | ⏳ Pending |
+| Execution | `.kiro/specs/ricecoder-execution/design.md` | ⏳ Pending |
+| Sessions | `.kiro/specs/ricecoder-sessions/design.md` | ⏳ Pending |
+| Modes | `.kiro/specs/ricecoder-modes/design.md` | ⏳ Pending |
 
 ### Phase 3: Production MVP (Weeks 13-16) - 6 Features
 
@@ -225,4 +259,121 @@ ricecoder/
 - Adoption: Easy installation in Phase 3
 
 See `.kiro/specs/ricecoder-development/REVISED_PRODUCT_PLAN.md` for complete product plan.
+
+---
+
+## Non-Functional Requirements
+
+These cross-cutting requirements apply across all feature implementations.
+
+### NFR-1: Performance
+
+1. WHEN executing CLI commands THEN the system SHALL respond in < 2 seconds
+2. WHEN generating code THEN the system SHALL complete in < 30 seconds
+3. WHEN rendering templates THEN the system SHALL complete in < 1 second
+4. WHEN performing file operations THEN the system SHALL complete in < 5 seconds
+5. WHEN handling large projects THEN the system SHALL support 1000+ files
+
+**Design Implications**:
+- Async/await throughout for non-blocking I/O
+- Caching for frequently-accessed data
+- Streaming for large file operations
+- Lazy loading for project analysis
+
+### NFR-2: Reliability
+
+1. WHEN errors occur THEN the system SHALL handle them gracefully with clear messages
+2. WHEN operations fail THEN the system SHALL support error recovery
+3. WHEN writing files THEN the system SHALL never lose user data
+4. WHEN changes are made THEN the system SHALL support rollback
+
+**Design Implications**:
+- Atomic file operations with backups
+- Comprehensive error handling with context
+- Undo/Redo system for all state changes
+- Transaction-like semantics for multi-step operations
+
+### NFR-3: Security
+
+1. WHEN storing API keys THEN the system SHALL store them securely
+2. WHEN logging THEN the system SHALL prevent key leakage in logs
+3. WHEN generating code THEN the system SHALL not execute it automatically
+4. WHEN validating THEN the system SHALL validate generated code before writing
+
+**Design Implications**:
+- Secure credential storage (OS keychain integration)
+- Redaction filters for all logging
+- Code review before execution
+- Input validation at all boundaries
+
+### NFR-4: Usability
+
+1. WHEN onboarding THEN the system SHALL be intuitive for new users
+2. WHEN errors occur THEN the system SHALL provide helpful error messages
+3. WHEN documenting THEN the system SHALL provide comprehensive documentation
+4. WHEN configuring THEN the system SHALL support sensible defaults
+
+**Design Implications**:
+- Interactive setup wizard for first-time users
+- Contextual help and suggestions
+- Comprehensive CLI help and documentation
+- Sensible defaults for all configuration
+
+### NFR-5: Spec Management
+
+1. WHEN a phase is completed THEN the system SHALL archive all completed feature specs to `.kiro/specs/ricecoder/done-specs/`
+2. WHEN specs are archived THEN the system SHALL maintain complete history and traceability
+3. WHEN archiving specs THEN the system SHALL update design documentation to reflect archived status
+4. WHEN archiving specs THEN the system SHALL create git commits documenting the archival
+
+**Design Implications**:
+- Spec archival is a formal phase completion step
+- Archive directory structure mirrors active specs for easy reference
+- Design document feature tables updated to show archived status
+- Git history provides audit trail of spec completion
+- Completed specs remain accessible for historical reference and pattern analysis
+
+---
+
+## Success Criteria
+
+### Alpha Exit Criteria (Week 6)
+
+- [ ] CLI commands work (init, gen, chat, config)
+- [ ] TUI displays chat interface
+- [ ] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
+- [ ] Specs can be loaded and parsed
+- [ ] Files can be read/written safely
+- [ ] All Phase 1 tests pass
+- [ ] No critical security issues
+
+### Beta Exit Criteria (Week 12)
+
+- [ ] Code generation from specs works
+- [ ] Multi-agent framework operational
+- [ ] Sessions persist across restarts
+- [ ] Modes (code/ask/vibe) switchable
+- [ ] All Phase 2 tests pass
+- [ ] Performance targets met for generation
+
+### MVP Exit Criteria (Week 16)
+
+- [ ] LSP provides semantic understanding
+- [ ] Tab completion works
+- [ ] Hooks trigger on events
+- [ ] Performance targets met (<2s response)
+- [ ] Documentation complete
+- [ ] All Phase 3 tests pass
+- [ ] Ready for production release
+
+---
+
+## Related Documents
+
+- **Requirements**: `.kiro/specs/ricecoder/requirements.md` - Acceptance criteria and user stories
+- **Tasks**: `.kiro/specs/ricecoder/tasks.md` - Implementation plan
+- **MVP Plan**: `.kiro/specs/ricecoder-development/MVP_PLAN.md`
+- **Spec Status**: `.kiro/specs/ricecoder-development/SPEC_STATUS.md`
+- **Competitive Analysis**: `.kiro/specs/ricecoder-development/COMPETITIVE_ANALYSIS.md`
+- **Development Archive**: `.kiro/specs/ricecoder-development/`
 
