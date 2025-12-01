@@ -1,0 +1,67 @@
+# Ricecoder Team Collaboration - Requirements
+
+**Status**: DEFERRED (Phase 3)
+
+**Date**: December 1, 2025
+
+**Phase**: Phase 3 (Post-Phase 2)
+
+**Parent Spec**: `.kiro/specs/ricecoder/`
+
+---
+
+## Introduction
+
+The Team Collaboration module enables sharing of standards, templates, and learned rules across teams and organizations with inheritance and approval workflows.
+
+## Glossary
+
+- **Team Standards**: Shared code review rules, templates, and guidelines
+- **Standards Inheritance**: Organization → Team → Project hierarchy
+- **Rule Promotion**: Moving rules from project to team to organization level
+
+---
+
+## Requirements
+
+### Requirement 1: Shared Standards and Governance
+
+**User Story:** As a team lead, I want to share standards across my team, so that everyone follows consistent practices.
+
+#### Acceptance Criteria
+
+1. WHEN storing standards THEN the system SHALL support team-level standards storage
+2. WHEN sharing THEN the system SHALL enable sharing of code review rules and standards
+3. WHEN sharing THEN the system SHALL enable sharing of project templates and boilerplates
+4. WHEN sharing THEN the system SHALL enable sharing of steering documents and guidelines
+5. WHEN sharing THEN the system SHALL enable sharing of compliance requirements
+6. WHEN inheriting THEN the system SHALL support hierarchy: Organization → Team → Project
+7. WHEN overriding THEN the system SHALL support explicit override capability
+8. WHEN tracking THEN the system SHALL track standards changes and versions
+
+**Priority**: MUST (Phase 3)
+
+### Requirement 2: Team Learning and Rule Promotion
+
+**User Story:** As a team lead, I want to promote useful rules to the team level, so that everyone benefits from good patterns.
+
+#### Acceptance Criteria
+
+1. WHEN learning THEN the system SHALL support team-level rule learning
+2. WHEN promoting THEN the system SHALL enable promotion: Project → Team → Organization
+3. WHEN promoting THEN the system SHALL require approval workflow
+4. WHEN tracking THEN the system SHALL track rule adoption and effectiveness
+5. WHEN reverting THEN the system SHALL support rule rollback and versioning
+
+**Priority**: MUST (Phase 3)
+
+---
+
+## Dependencies
+
+- `.kiro/specs/ricecoder-learning/` - Learning system foundation (Phase 2)
+- `.kiro/specs/ricecoder-storage/` - Team storage locations
+
+## Related Specs
+
+- `.kiro/specs/ricecoder-agents/` - Compliance agents (Phase 3)

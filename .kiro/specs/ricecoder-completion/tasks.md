@@ -1,0 +1,157 @@
+# Ricecoder Completion - Tasks
+
+**Status**: TASKS PHASE
+
+**Date**: December 1, 2025
+
+**Phase**: MVP
+
+---
+
+## Implementation Plan
+
+- [ ] 1. Core Completion Infrastructure
+  - Set up crate structure for ricecoder-completion
+  - Define completion data models
+  - _Requirements: 1.1, 1.2, 1.3_
+
+  - [ ] 1.1 Create completion data models
+    - CompletionRequest, CompletionResponse
+    - Suggestion, SuggestionKind
+    - CompletionContext, CompletionConfig
+    - _Requirements: 1.1_
+
+  - [ ] 1.2 Create CompletionManager
+    - Central coordinator
+    - Lifecycle management
+    - Request handling
+    - _Requirements: 1.2_
+
+- [ ] 2. Completion Engine
+  - Generate completions using AI
+  - _Requirements: 2.1-2.4_
+
+  - [ ] 2.1 Implement CompletionEngine
+    - Call AI provider
+    - Handle streaming
+    - Parse completions
+    - _Requirements: 2.1_
+
+  - [ ] 2.2 Implement completion generation
+    - Single-line completion
+    - Multi-line completion
+    - Snippet completion
+    - _Requirements: 2.2, 2.3_
+
+  - [ ]* 2.3 Write property test for completion relevance
+    - **Property 1: Completion Relevance**
+    - **Validates: Requirements 1.1, 1.2**
+
+- [ ] 3. Context Building
+  - Build context for completion
+  - _Requirements: 3.1-3.4_
+
+  - [ ] 3.1 Implement ContextBuilder
+    - Gather relevant code
+    - Include imports
+    - Manage token budget
+    - _Requirements: 3.1_
+
+  - [ ] 3.2 Implement context optimization
+    - Prioritize relevant files
+    - Include symbols
+    - Truncate if needed
+    - _Requirements: 3.2, 3.3_
+
+- [ ] 4. Suggestion Ranking
+  - Rank completion suggestions
+  - _Requirements: 4.1-4.3_
+
+  - [ ] 4.1 Implement SuggestionRanker
+    - Score suggestions
+    - Sort by relevance
+    - Filter duplicates
+    - _Requirements: 4.1_
+
+  - [ ] 4.2 Implement ranking factors
+    - Relevance score
+    - Recency score
+    - Frequency score
+    - _Requirements: 4.2, 4.3_
+
+- [ ] 5. Ghost Text
+  - Render ghost text suggestions
+  - _Requirements: 5.1-5.4_
+
+  - [ ] 5.1 Implement GhostText
+    - Render suggestion
+    - Handle acceptance (Tab)
+    - Handle rejection (Esc)
+    - _Requirements: 5.1_
+
+  - [ ] 5.2 Implement ghost text styling
+    - Configure color
+    - Configure opacity
+    - Configure style
+    - _Requirements: 5.2, 5.3_
+
+- [ ] 6. Cache Management
+  - Cache completions
+  - _Requirements: 6.1-6.4_
+
+  - [ ] 6.1 Implement CacheManager
+    - Store completions
+    - Lookup completions
+    - Invalidate on change
+    - _Requirements: 6.1_
+
+  - [ ] 6.2 Implement cache invalidation
+    - Invalidate on file change
+    - Invalidate on position change
+    - TTL-based invalidation
+    - _Requirements: 6.2, 6.3_
+
+  - [ ]* 6.3 Write property test for cache consistency
+    - **Property 2: Cache Consistency**
+    - **Validates: Requirements 2.1, 2.2**
+
+- [ ] 7. Debouncing
+  - Debounce completion requests
+  - _Requirements: 7.1-7.3_
+
+  - [ ] 7.1 Implement Debouncer
+    - Debounce requests
+    - Configurable delay
+    - Cancel pending
+    - _Requirements: 7.1_
+
+  - [ ]* 7.2 Write property test for debouncing
+    - **Property 3: Debounce Effectiveness**
+    - **Validates: Requirements 3.1, 3.2**
+
+- [ ] 8. TUI Integration
+  - Integrate with TUI
+  - _Requirements: 8.1-8.3_
+
+  - [ ] 8.1 Implement completion UI
+    - Show suggestions list
+    - Show ghost text
+    - Handle selection
+    - _Requirements: 8.1_
+
+  - [ ] 8.2 Implement keyboard handling
+    - Tab to accept
+    - Escape to dismiss
+    - Arrow keys to navigate
+    - _Requirements: 8.2, 8.3_
+
+- [ ] 9. Checkpoint - Ensure all tests pass
+  - Ensure all tests pass, ask the user if questions arise.
+
+- [ ]* 10. Testing
+  - Unit and integration tests
+
+  - [ ]* 10.1 Unit tests for completion engine
+  - [ ]* 10.2 Unit tests for context building
+  - [ ]* 10.3 Unit tests for caching
+  - [ ]* 10.4 Integration tests for full completion flow
