@@ -2,6 +2,8 @@
 
 This workspace is designed to support multiple isolated projects with optional grouping for related products.
 
+**Note**: This workspace includes the RiceCoder project, which is inspired by and aims to achieve feature parity with [OpenCode](https://github.com/sst/opencode) - a terminal-first AI coding agent. See `.kiro/specs/ricecoder-development/OPENCODE_FEATURE_ANALYSIS.md` for detailed feature comparison and implementation roadmap.
+
 ## Structure
 
 ```

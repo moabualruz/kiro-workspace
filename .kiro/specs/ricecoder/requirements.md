@@ -24,16 +24,22 @@ This spec serves as the **central tracking document** for all ricecoder developm
 
 ## Glossary
 
-- **Ricecoder**: A terminal-first, spec-driven coding assistant that generates code from specifications
+- **Ricecoder**: A terminal-first, spec-driven coding assistant that generates code from specifications. Inspired by and achieving feature parity with [OpenCode](https://github.com/sst/opencode)
 - **Spec**: A specification document (YAML default, Markdown supported) defining requirements, design, and tasks
 - **Steering**: Project-level rules and standards (YAML default, Markdown supported) that guide AI behavior
-- **Provider**: An AI service provider (OpenAI, Anthropic, GitHub Copilot, local ollama, etc.)
+- **Provider**: An AI service provider (OpenAI, Anthropic, GitHub Copilot, local ollama, OpenCode Zen, etc.)
+- **OpenCode Zen**: A curated set of AI models tested and verified by the OpenCode team for coding tasks
+- **MCP**: Model Context Protocol - a protocol for extending agents with custom tools and services
 - **Template**: A code template with placeholders for variable substitution
 - **Boilerplate**: A project scaffold with pre-configured structure and dependencies
 - **Global Knowledge Base**: User-level reusable resources at `~/Documents/.ricecoder/` (customizable via `RICECODER_HOME` env var)
 - **Project Knowledge Base**: Project-specific resources at `./.agent/`
 - **TUI**: Terminal User Interface - the core visual interface for ricecoder
 - **Industry-Standard Files**: Common AI agent config files (`.cursorrules`, `CLAUDE.md`, `AGENTS.md`, etc.) that RiceCoder can read
+- **Agent**: A specialized AI assistant with custom prompts, models, and tool access (primary agents like Build/Plan, or subagents)
+- **Mode**: A configuration profile that customizes agent behavior, tools, and prompts for specific use cases
+- **Custom Command**: User-defined commands with templates, arguments, and shell output injection
+- **Permission**: Fine-grained access control for tools (allow/ask/deny)
 
 ---
 
@@ -92,6 +98,23 @@ See `.kiro/specs/ricecoder-development/SPEC_STATUS.md` for detailed status.
 | Teams | `.kiro/specs/ricecoder-teams/` | ✅ Complete | Team collaboration |
 | Domain Agents | `.kiro/specs/ricecoder-domain-agents/` | ✅ Complete | Web, backend, DevOps agents |
 
+### Phase 5: OpenCode Feature Parity (Weeks 21-28) - Missing Features
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| MCP Integration | `.kiro/specs/ricecoder-mcp/` | 📋 Planned | Model Context Protocol for custom tools |
+| Zen Provider | `.kiro/specs/ricecoder-zen/` | 📋 Planned | OpenCode Zen curated models integration |
+| Custom Commands | `.kiro/specs/ricecoder-commands/` | 📋 Planned | User-defined commands with templates |
+| Permissions System | `.kiro/specs/ricecoder-permissions/` | 📋 Planned | Fine-grained tool access control |
+| Undo/Redo | `.kiro/specs/ricecoder-undo-redo/` | 📋 Planned | Full change history and rollback |
+| Conversation Sharing | `.kiro/specs/ricecoder-sharing/` | 📋 Planned | Share conversations with team |
+| Image Support | `.kiro/specs/ricecoder-images/` | 📋 Planned | Drag-and-drop image support |
+| Keybind Customization | `.kiro/specs/ricecoder-keybinds/` | 📋 Planned | Fully customizable keyboard shortcuts |
+| Theme System | `.kiro/specs/ricecoder-themes/` | 📋 Planned | Built-in and custom themes |
+| Enhanced Tools | `.kiro/specs/ricecoder-tools-enhanced/` | 📋 Planned | webfetch, patch, todo tools |
+| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/` | 📋 Planned | Markdown-based agent/mode/command definition |
+| Installation Methods | `.kiro/specs/ricecoder-installation/` | 📋 Planned | Multiple installation options |
+
 ---
 
 ## Key Principles
@@ -109,6 +132,7 @@ See `.kiro/specs/ricecoder-development/SPEC_STATUS.md` for detailed status.
 ## Success Criteria
 
 ### Alpha Exit Criteria
+
 - [ ] CLI commands work (init, gen, chat, config)
 - [ ] TUI displays chat interface
 - [ ] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
@@ -116,12 +140,14 @@ See `.kiro/specs/ricecoder-development/SPEC_STATUS.md` for detailed status.
 - [ ] Files can be read/written safely
 
 ### Beta Exit Criteria
+
 - [ ] Code generation from specs works
 - [ ] Multi-agent framework operational
 - [ ] Sessions persist across restarts
 - [ ] Modes (code/ask/vibe) switchable
 
 ### MVP Exit Criteria
+
 - [ ] LSP provides semantic understanding
 - [ ] Tab completion works
 - [ ] Hooks trigger on events

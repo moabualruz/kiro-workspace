@@ -145,10 +145,6 @@ The `r[` branding appears in terminal prompts and visual output, but the actual 
 
 ---
 
-## Dependencies
-
-- None (foundation module)
-
 ### Requirement 7: Branding and Visual Identity
 
 **User Story:** As a developer, I want RiceCoder to have a distinctive visual identity, so that it feels polished and professional.

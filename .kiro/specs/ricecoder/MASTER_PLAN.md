@@ -30,7 +30,7 @@ RiceCoder is a terminal-first, spec-driven coding assistant. This document serve
 
 | # | Feature | Spec Folder | Priority | Status |
 |---|---------|-------------|----------|--------|
-| 1 | Storage & Configuration | `ricecoder-storage` | CRITICAL | ✅ SPEC COMPLETE |
+| 1 | Storage & Configuration | `ricecoder-storage` | CRITICAL | ✅ IMPLEMENTED |
 | 2 | CLI Foundation | `ricecoder-cli` | CRITICAL | ✅ SPEC COMPLETE |
 | 3 | AI Providers | `ricecoder-providers` | CRITICAL | ✅ SPEC COMPLETE |
 | 4 | Local Models | `ricecoder-local-models` | HIGH | ✅ SPEC COMPLETE |
