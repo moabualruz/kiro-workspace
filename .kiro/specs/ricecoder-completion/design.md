@@ -1,4 +1,4 @@
-# Ricecoder Completion - Design
+# Code Completion - Design
 
 **Status**: DESIGN PHASE
 
@@ -6,28 +6,32 @@
 
 **Phase**: MVP
 
+**Parent Spec**: `.kiro/specs/ricecoder-ide/`
+
 ---
 
 ## Overview
 
-The Completion module provides AI-powered code completion with tab completion, inline suggestions, ghost text, and multi-line completion support.
+Code Completion provides AI-powered code completion with tab completion, inline suggestions, ghost text, and multi-line completion support. Completion is implemented as a module within ricecoder-ide, enabling inline suggestions in the editor.
+
+**Implementation Location**: `ricecoder-ide/src/completion/`
 
 ## Architecture
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                  Completion Manager                          │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │ Completion  │  │   Context   │  │    Suggestion       │ │
-│  │   Engine    │  │   Builder   │  │    Ranker           │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Ghost     │  │   Cache     │  │    Debouncer        │ │
-│  │   Text      │  │   Manager   │  │                     │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-└─────────────────────────────────────────────────────────────┘
+Code Completion is implemented as a module within ricecoder-ide:
+
+```
+ricecoder-ide/
+├── src/
+│   ├── lib.rs
+│   ├── editor.rs
+│   ├── completion/
+│   │   ├── mod.rs
+│   │   ├── engine.rs        ← Completion engine
+│   │   ├── context.rs
+│   │   └── ranker.rs
+│   ├── themes/
+│   └── ui/
 ```
 
 ## Components

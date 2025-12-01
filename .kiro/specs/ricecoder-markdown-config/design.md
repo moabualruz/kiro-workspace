@@ -4,13 +4,15 @@
 
 **Date**: December 1, 2025
 
+**Parent Spec**: `.kiro/specs/ricecoder-storage/`
+
 ---
 
 ## Overview
 
-Markdown Configuration provides markdown-based definition of agents, modes, and commands with YAML frontmatter.
+Markdown Configuration provides markdown-based definition of agents, modes, and commands with YAML frontmatter. Markdown configuration is implemented as a module within ricecoder-storage, enabling consistent configuration parsing and storage across the system.
 
-**Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+**Implementation Location**: `ricecoder-storage/src/markdown_config/`
 
 ---
 

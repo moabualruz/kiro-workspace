@@ -4,25 +4,33 @@
 
 **Date**: December 1, 2025
 
+**Parent Spec**: `.kiro/specs/ricecoder-cli/`
+
 ---
 
 ## Overview
 
-Implement custom command system with template engine, argument substitution, shell output injection, and file references.
+Implement custom commands as a module within ricecoder-cli. Custom commands extend the CLI command system with template engine, argument substitution, shell output injection, and file references.
+
+**Implementation Location**: `ricecoder-cli/src/commands/custom.rs`
+
+**Dependency**: Requires ricecoder-cli to be implemented first. Custom commands is a specific command module that uses the CLI command system.
 
 **Related Specs**:
 - Requirements: `.kiro/specs/ricecoder-commands/requirements.md`
 - Design: `.kiro/specs/ricecoder-commands/design.md`
+- CLI Spec: `.kiro/specs/ricecoder-cli/requirements.md`
 
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Command Core Infrastructure
-  - [ ] 1.1 Create ricecoder-commands crate
-    - Create crate structure
-    - Add dependencies (handlebars, etc.)
-    - Set up module organization
+- [ ] 1. Create custom commands module in ricecoder-cli
+
+  - [ ] 1.1 Create custom.rs command module
+    - Create `ricecoder-cli/src/commands/custom.rs` file
+    - Add module declaration to `ricecoder-cli/src/commands/mod.rs`
+    - Re-export CustomCommand from commands module
     - _Requirements: 1.1_
 
   - [ ] 1.2 Implement command parser

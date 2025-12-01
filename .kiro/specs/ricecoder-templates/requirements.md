@@ -1,4 +1,4 @@
-# Ricecoder Templates & Boilerplates - Requirements
+# Code Templates - Requirements
 
 **Status**: REQUIREMENTS PHASE
 
@@ -6,20 +6,26 @@
 
 **Phase**: Alpha (1a) - Basic, Beta (1b) - Full
 
-**Parent Spec**: `.kiro/specs/ricecoder/`
+**Parent Spec**: `.kiro/specs/ricecoder-generation/`
 
 ---
 
 ## Introduction
 
-The Templates & Boilerplates module provides code generation from templates with variable substitution, and project scaffolding from boilerplates with interactive customization.
+Code Templates provide code generation from templates with variable substitution and conditional logic. Templates are implemented as a module within ricecoder-generation, enabling consistent code generation across the system. Boilerplates remain as separate project scaffolds in the `/boilerplates/` directory.
 
 ## Glossary
 
 - **Template**: A code template with placeholders for variable substitution
-- **Boilerplate**: A project scaffold with pre-configured structure and dependencies
 - **Placeholder**: A variable marker in templates (e.g., `{{Name}}`, `{{name_snake}}`)
 - **Variable Substitution**: Replacing placeholders with actual values
+- **Template Engine**: System for parsing and rendering templates with variable substitution
+
+**Related Specs**:
+- `.kiro/specs/ricecoder-generation/` - Code generation system
+- `.kiro/specs/ricecoder-generation/design.md` - Generation architecture
+
+**Implementation Location**: `ricecoder-generation/src/templates/`
 
 ---
 
@@ -35,11 +41,13 @@ The Templates & Boilerplates module provides code generation from templates with
 2. WHEN rendering templates THEN the system SHALL support variable substitution
 3. WHEN templates have logic THEN the system SHALL support conditional (if/else) logic
 4. WHEN templates have repeated sections THEN the system SHALL support loops
-5. WHEN generating files THEN the system SHALL create files from templates
+5. WHEN generating code THEN the system SHALL integrate with ricecoder-generation system
 6. WHEN using templates frequently THEN the system SHALL cache them for performance
 7. WHEN template errors occur THEN the system SHALL provide clear error messages
 
 **Priority**: MUST
+
+**Implementation Location**: `ricecoder-generation/src/templates/engine.rs`
 
 ### Requirement 2: Variable Substitution
 

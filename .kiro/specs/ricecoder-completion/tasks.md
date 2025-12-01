@@ -1,4 +1,4 @@
-# Ricecoder Completion - Tasks
+# Code Completion - Implementation Plan
 
 **Status**: TASKS PHASE
 
@@ -6,30 +6,49 @@
 
 **Phase**: MVP
 
+**Parent Spec**: `.kiro/specs/ricecoder-ide/`
+
+---
+
+## Overview
+
+Implement code completion as a module within ricecoder-ide. Code completion provides AI-powered code completion with tab completion, inline suggestions, ghost text, and multi-line completion support.
+
+**Implementation Location**: `ricecoder-ide/src/completion/`
+
+**Dependency**: Requires ricecoder-ide to be implemented first. Completion is a specific module that uses the IDE system.
+
+**Related Specs**:
+- Requirements: `.kiro/specs/ricecoder-completion/requirements.md`
+- Design: `.kiro/specs/ricecoder-completion/design.md`
+- IDE Spec: `.kiro/specs/ricecoder-ide/requirements.md`
+
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Core Completion Infrastructure
-  - Set up crate structure for ricecoder-completion
-  - Define completion data models
-  - _Requirements: 1.1, 1.2, 1.3_
+- [ ] 1. Create completion module in ricecoder-ide
 
-  - [ ] 1.1 Create completion data models
+  - [ ] 1.1 Create completion module
+    - Create `ricecoder-ide/src/completion/` directory
+    - Create `ricecoder-ide/src/completion/mod.rs`
+    - Add module declaration to `ricecoder-ide/src/lib.rs`
+    - Re-export CompletionEngine from completion module
+    - _Requirements: 1.1_
+
+  - [ ] 1.2 Create completion data models
     - CompletionRequest, CompletionResponse
     - Suggestion, SuggestionKind
     - CompletionContext, CompletionConfig
     - _Requirements: 1.1_
 
-  - [ ] 1.2 Create CompletionManager
+  - [ ] 1.3 Create CompletionManager
     - Central coordinator
     - Lifecycle management
     - Request handling
     - _Requirements: 1.2_
 
-- [ ] 2. Completion Engine
-  - Generate completions using AI
-  - _Requirements: 2.1-2.4_
+- [ ] 2. Implement completion engine
 
   - [ ] 2.1 Implement CompletionEngine
     - Call AI provider

@@ -4,13 +4,19 @@
 
 **Date**: December 1, 2025
 
+**Parent Specs**: 
+- `.kiro/specs/ricecoder-ide/` (IDE themes)
+- `.kiro/specs/ricecoder-tui/` (TUI themes)
+
 ---
 
 ## Overview
 
-Theme System provides built-in and custom themes with color and font customization.
+Theme System provides built-in and custom themes with color and font customization. Themes are implemented as modules within both ricecoder-ide and ricecoder-tui, enabling consistent theming across the IDE and terminal interfaces.
 
-**Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+**Implementation Locations**: 
+- IDE themes: `ricecoder-ide/src/themes/`
+- TUI themes: `ricecoder-tui/src/themes/`
 
 ---
 

@@ -1,4 +1,4 @@
-# Ricecoder Hooks - Requirements
+# Agent Hooks - Requirements
 
 **Status**: REQUIREMENTS PHASE
 
@@ -6,7 +6,7 @@
 
 **Phase**: Beta (1b)
 
-**Parent Spec**: `.kiro/specs/ricecoder/`
+**Parent Spec**: `.kiro/specs/ricecoder-orchestration/`
 
 **Reference**: Kiro IDE
 
@@ -14,7 +14,7 @@
 
 ## Introduction
 
-The Hooks module provides event-driven automation triggers that execute agent actions based on file changes, commands, or custom events.
+Agent Hooks provide event-driven automation triggers that execute agent actions based on file changes, commands, or custom events. Hooks are implemented as a module within ricecoder-orchestration, enabling automated agent execution based on system events.
 
 ## Glossary
 
@@ -22,6 +22,12 @@ The Hooks module provides event-driven automation triggers that execute agent ac
 - **Event**: File save, command completion, session start, etc.
 - **Action**: Agent message, shell command, or workflow
 - **Trigger**: Condition that activates a hook
+
+**Related Specs**:
+- `.kiro/specs/ricecoder-orchestration/` - Agent orchestration system
+- `.kiro/specs/ricecoder-orchestration/design.md` - Orchestration architecture
+
+**Implementation Location**: `ricecoder-orchestration/src/hooks/`
 
 ---
 

@@ -25,6 +25,7 @@ pub mod client;
 pub mod clients;
 pub mod config;
 pub mod config_manager;
+pub mod context_compaction;
 pub mod error;
 pub mod executor;
 pub mod feedback;

@@ -4,25 +4,34 @@
 
 **Date**: December 1, 2025
 
+**Parent Spec**: `.kiro/specs/ricecoder-storage/`
+
 ---
 
 ## Overview
 
-Implement markdown-based configuration for agents, modes, and commands.
+Implement markdown configuration as a module within ricecoder-storage. Markdown configuration provides markdown-based definition of agents, modes, and commands with YAML frontmatter.
+
+**Implementation Location**: `ricecoder-storage/src/markdown_config/`
+
+**Dependency**: Requires ricecoder-storage to be implemented first. Markdown config is a specific module that uses the storage system.
 
 **Related Specs**:
 - Requirements: `.kiro/specs/ricecoder-markdown-config/requirements.md`
 - Design: `.kiro/specs/ricecoder-markdown-config/design.md`
+- Storage Spec: `.kiro/specs/ricecoder-storage/requirements.md`
 
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Markdown Configuration Infrastructure
-  - [ ] 1.1 Create ricecoder-markdown-config crate
-    - Create crate structure
-    - Add dependencies (yaml, markdown)
-    - Set up module organization
+- [ ] 1. Create markdown configuration module in ricecoder-storage
+
+  - [ ] 1.1 Create markdown_config module
+    - Create `ricecoder-storage/src/markdown_config/` directory
+    - Create `ricecoder-storage/src/markdown_config/mod.rs`
+    - Add module declaration to `ricecoder-storage/src/lib.rs`
+    - Re-export MarkdownConfig from markdown_config module
     - _Requirements: 1.1_
 
   - [ ] 1.2 Implement markdown parser

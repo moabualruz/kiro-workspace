@@ -6,15 +6,17 @@
 
 **Purpose**: Define requirements for markdown-based agent/mode/command definition
 
+**Parent Spec**: `.kiro/specs/ricecoder-storage/`
+
 ---
 
 ## Overview
 
-Markdown Configuration enables users to define agents, modes, and commands using markdown files with YAML frontmatter.
+Markdown Configuration enables users to define agents, modes, and commands using markdown files with YAML frontmatter. Markdown configuration is implemented as a module within ricecoder-storage, enabling consistent configuration parsing and storage across the system.
 
 **Related OpenCode Features**: https://opencode.ai/docs/agents/
 
-**Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+**Implementation Location**: `ricecoder-storage/src/markdown_config/`
 
 ---
 

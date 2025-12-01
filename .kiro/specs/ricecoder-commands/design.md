@@ -4,19 +4,38 @@
 
 **Date**: December 1, 2025
 
+**Parent Spec**: `.kiro/specs/ricecoder-cli/`
+
 ---
 
 ## Overview
 
-Custom Commands provides a template-based system for defining user commands with argument substitution, shell output injection, and file references.
+Custom Commands provides a template-based system for defining user commands with argument substitution, shell output injection, and file references. Custom Commands is implemented as a module within ricecoder-cli, extending the CLI command system.
 
 **Inspired by**: OpenCode Commands (https://opencode.ai/docs/commands/)
 
-**Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+**Implementation Location**: `ricecoder-cli/src/commands/custom.rs`
 
 ---
 
 ## Architecture
+
+Custom Commands is implemented as a module within ricecoder-cli:
+
+```
+ricecoder-cli/
+├── src/
+│   ├── lib.rs
+│   ├── router.rs (Command routing)
+│   ├── commands/
+│   │   ├── mod.rs
+│   │   ├── auth.rs
+│   │   ├── gen.rs
+│   │   ├── refactor.rs
+│   │   └── custom.rs        ← Custom Commands module
+│   ├── parser.rs
+│   └── prompts.rs
+```
 
 Command execution pipeline: Parse → Substitute → Execute → Return
 

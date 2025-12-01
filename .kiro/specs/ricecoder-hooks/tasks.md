@@ -1,4 +1,4 @@
-# Ricecoder Hooks - Tasks
+# Agent Hooks - Implementation Plan
 
 **Status**: TASKS PHASE
 
@@ -6,30 +6,49 @@
 
 **Phase**: MVP
 
+**Parent Spec**: `.kiro/specs/ricecoder-orchestration/`
+
+---
+
+## Overview
+
+Implement agent hooks as a module within ricecoder-orchestration. Agent hooks provide event-driven automation with triggers for file saves, commands, and custom events.
+
+**Implementation Location**: `ricecoder-orchestration/src/hooks/`
+
+**Dependency**: Requires ricecoder-orchestration to be implemented first. Hooks is a specific module that uses the orchestration system.
+
+**Related Specs**:
+- Requirements: `.kiro/specs/ricecoder-hooks/requirements.md`
+- Design: `.kiro/specs/ricecoder-hooks/design.md`
+- Orchestration Spec: `.kiro/specs/ricecoder-orchestration/requirements.md`
+
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Core Hook Infrastructure
-  - Set up crate structure for ricecoder-hooks
-  - Define hook data models
-  - _Requirements: 1.1, 1.2, 1.3_
+- [ ] 1. Create hooks module in ricecoder-orchestration
 
-  - [ ] 1.1 Create hook data models
+  - [ ] 1.1 Create hooks module
+    - Create `ricecoder-orchestration/src/hooks/` directory
+    - Create `ricecoder-orchestration/src/hooks/mod.rs`
+    - Add module declaration to `ricecoder-orchestration/src/lib.rs`
+    - Re-export HookManager from hooks module
+    - _Requirements: 1.1_
+
+  - [ ] 1.2 Create hook data models
     - Hook, Trigger, Condition
     - Action, HookConfig
     - HookExecution, Event
     - _Requirements: 1.1_
 
-  - [ ] 1.2 Create HookManager
+  - [ ] 1.3 Create HookManager
     - Central coordinator
     - Lifecycle management
     - Event handling
     - _Requirements: 1.2_
 
-- [ ] 2. Hook Registry
-  - Register and discover hooks
-  - _Requirements: 2.1-2.4_
+- [ ] 2. Implement hook registry
 
   - [ ] 2.1 Implement HookRegistry
     - Register hooks

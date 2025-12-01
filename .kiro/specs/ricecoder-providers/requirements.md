@@ -73,10 +73,12 @@ The AI Providers module provides a unified abstraction layer for multiple AI pro
 2. WHEN a user sets per-command defaults THEN the system SHALL use different defaults for gen, refactor, review
 3. WHEN a user sets per-action defaults THEN the system SHALL use different defaults for analysis vs generation
 4. WHEN project config exists THEN the system SHALL override global configuration
-5. WHEN loading config THEN the system SHALL read from `~/.ricecoder/` and `./.ricecoder/`
+5. WHEN loading config THEN the system SHALL read from `~/Documents/.ricecoder/` (global) and `./.agent/` (project)
 6. WHEN validating config THEN the system SHALL validate provider configuration before use
 
 **Priority**: MUST
+
+**Related Spec**: `.kiro/specs/ricecoder-storage/` - Configuration storage and precedence
 
 ### Requirement 4: API Key Management
 

@@ -4,17 +4,24 @@
 
 **Date**: December 1, 2025
 
-**Purpose**: Define requirements for OpenCode Zen provider integration
+**Purpose**: Define requirements for OpenCode Zen provider integration within ricecoder-providers
+
+**Parent Spec**: `.kiro/specs/ricecoder-providers/`
 
 ---
 
 ## Overview
 
-Zen Provider Integration enables RiceCoder to use OpenCode's curated set of AI models that have been tested and verified for coding tasks. This provides users with a reliable, optimized model selection without needing to manage multiple provider accounts.
+Zen Provider Integration adds OpenCode's curated set of AI models to RiceCoder's provider system. Zen models are tested and verified for coding tasks, providing users with reliable, optimized model selection without managing multiple provider accounts. Zen is implemented as a provider module within ricecoder-providers, following the same architecture as other providers (OpenAI, Anthropic, Ollama, Google).
 
-**Related OpenCode Features**: https://opencode.ai/zen
+**Related OpenCode Features**: [OpenCode Zen](https://opencode.ai/zen)
 
-**Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+**Implementation Location**: `ricecoder-providers/src/providers/zen.rs`
+
+**Related Specs**:
+
+- `.kiro/specs/ricecoder-providers/` - Provider abstraction and registry
+- `.kiro/specs/ricecoder-providers/design.md` - Provider trait and architecture
 
 ---
 
@@ -30,96 +37,104 @@ Zen Provider Integration enables RiceCoder to use OpenCode's curated set of AI m
 
 ## Requirements
 
-### Requirement 1: Zen Authentication
+### Requirement 1: Zen Provider Implementation
 
-**User Story**: As a user, I want to authenticate with Zen using a single API key, so that I can access all curated models without managing multiple accounts.
+**User Story**: As a developer, I want to use Zen models through RiceCoder's provider system, so that I can access curated models with the same interface as other providers.
 
 #### Acceptance Criteria
 
-1. WHEN a user runs `ricecoder auth login` THEN the system SHALL prompt for provider selection
-2. WHEN the user selects "zen" THEN the system SHALL direct them to opencode.ai/auth
-3. WHEN the user provides a Zen API key THEN the system SHALL validate and store it securely
+1. WHEN Zen is configured THEN the system SHALL implement the Provider trait from ricecoder-providers
+2. WHEN the system initializes THEN the system SHALL register Zen with the ProviderRegistry
+3. WHEN a user provides a Zen API key THEN the system SHALL validate and store it securely via ricecoder-storage
 4. WHEN authentication succeeds THEN the system SHALL enable access to all Zen models
 5. WHEN authentication fails THEN the system SHALL report the error and allow retry
 
-### Requirement 2: Zen Model Access
+### Requirement 2: Zen Model Discovery and Listing
 
-**User Story**: As a user, I want to use Zen models for code generation, so that I can leverage tested and optimized models.
-
-#### Acceptance Criteria
-
-1. WHEN Zen is configured THEN the system SHALL list all available Zen models
-2. WHEN a user selects a Zen model THEN the system SHALL use that model for generation
-3. WHEN a Zen model is used THEN the system SHALL route requests through Zen API
-4. WHEN a Zen model request completes THEN the system SHALL return results to the agent
-5. WHEN a Zen model is unavailable THEN the system SHALL fallback to alternative model
-
-### Requirement 3: Model Routing and Selection
-
-**User Story**: As a developer, I want automatic model selection based on task type, so that I get optimal performance for each task.
+**User Story**: As a user, I want to discover available Zen models, so that I can choose the best model for my task.
 
 #### Acceptance Criteria
 
-1. WHEN a code generation task is requested THEN the system SHALL select appropriate Zen model
-2. WHEN a planning task is requested THEN the system SHALL select a faster Zen model
-3. WHEN a complex task is requested THEN the system SHALL select a more capable Zen model
-4. WHEN model selection is complete THEN the system SHALL use the selected model
-5. WHEN user overrides model selection THEN the system SHALL use the user-selected model
+1. WHEN Zen is configured THEN the system SHALL fetch all available Zen models from Zen API
+2. WHEN models are fetched THEN the system SHALL cache them with TTL (5 minutes)
+3. WHEN a user lists models THEN the system SHALL return model info (id, name, capabilities, pricing)
+4. WHEN cache expires THEN the system SHALL refresh models from Zen API
+5. WHEN Zen API is unavailable THEN the system SHALL use cached models or report error
 
-### Requirement 4: Billing Integration
+### Requirement 3: Zen Chat Completion
 
-**User Story**: As a user, I want to manage billing through Zen, so that I have a single billing interface for all models.
-
-#### Acceptance Criteria
-
-1. WHEN Zen is configured THEN the system SHALL connect to Zen billing API
-2. WHEN usage occurs THEN the system SHALL track usage for billing
-3. WHEN billing information is requested THEN the system SHALL display current usage and costs
-4. WHEN billing limit is reached THEN the system SHALL notify the user
-5. WHEN billing is updated THEN the system SHALL reflect changes immediately
-
-### Requirement 5: Model Fallback and Reliability
-
-**User Story**: As a user, I want reliable model access with automatic fallback, so that failures don't interrupt my work.
+**User Story**: As a developer, I want to send chat requests to Zen models, so that I can use them for code generation and analysis.
 
 #### Acceptance Criteria
 
-1. WHEN a Zen model fails THEN the system SHALL attempt fallback to alternative model
-2. WHEN fallback succeeds THEN the system SHALL complete the request with fallback model
-3. WHEN all Zen models fail THEN the system SHALL fallback to configured alternative provider
-4. WHEN fallback occurs THEN the system SHALL notify the user
-5. WHEN fallback is complete THEN the system SHALL continue normal operation
+1. WHEN a chat request is sent to Zen THEN the system SHALL route it through Zen API
+2. WHEN a request completes THEN the system SHALL return the response with token usage
+3. WHEN streaming is requested THEN the system SHALL stream responses from Zen API
+4. WHEN a request fails THEN the system SHALL return appropriate error with context
+5. WHEN rate limiting occurs THEN the system SHALL handle 429 responses with retry logic
+
+### Requirement 4: Token Counting
+
+**User Story**: As a developer, I want accurate token counting for Zen models, so that I can estimate costs and manage context windows.
+
+#### Acceptance Criteria
+
+1. WHEN token counting is requested THEN the system SHALL count tokens for Zen models
+2. WHEN counting tokens THEN the system SHALL use Zen's token counting API
+3. WHEN cache is available THEN the system SHALL use cached token counts
+4. WHEN counting completes THEN the system SHALL return accurate token count
+5. WHEN API is unavailable THEN the system SHALL use reasonable approximation
+
+### Requirement 5: Health Checks
+
+**User Story**: As a developer, I want to verify Zen availability before use, so that I can detect issues early.
+
+#### Acceptance Criteria
+
+1. WHEN health check is requested THEN the system SHALL verify Zen API availability
+2. WHEN API key is valid THEN the system SHALL return success
+3. WHEN API key is invalid THEN the system SHALL return authentication error
+4. WHEN API is unavailable THEN the system SHALL return connectivity error
+5. WHEN health check completes THEN the system SHALL cache result with TTL
 
 ---
 
 ## Non-Functional Requirements
 
 ### Performance
-- Model selection SHALL complete in < 500ms
+
+- Model listing SHALL complete in < 500ms (cached)
 - Zen API requests SHALL complete in < 30 seconds
-- Fallback to alternative model SHALL complete in < 5 seconds
+- Token counting SHALL complete in < 100ms (cached)
+- Health checks SHALL complete in < 5 seconds
 
 ### Reliability
-- Zen authentication SHALL persist across sessions
-- Model routing SHALL be consistent for same task type
-- Fallback mechanism SHALL prevent service interruption
+
+- Zen API key validation SHALL persist across sessions
+- Model listing SHALL be cached with 5-minute TTL
+- Health checks SHALL be cached with 1-minute TTL
+- Zen provider SHALL implement Provider trait correctly
 
 ### Security
-- Zen API keys SHALL be stored securely
-- API keys SHALL not appear in logs
-- Zen API communication SHALL use HTTPS
 
-### Usability
-- Zen setup SHALL be intuitive
-- Model selection SHALL be transparent to user
-- Billing information SHALL be clear and accessible
+- Zen API keys SHALL be stored securely via ricecoder-storage
+- API keys SHALL not appear in logs or error messages
+- Zen API communication SHALL use HTTPS only
+- All requests SHALL include proper authentication headers
+
+### Compatibility
+
+- Zen provider SHALL implement Provider trait from ricecoder-providers
+- Zen provider SHALL work with ProviderRegistry and ProviderManager
+- Zen provider SHALL support configuration via ricecoder-storage
 
 ---
 
 ## Related Documents
 
-- **Project Structure**: `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
-- **OpenCode Zen**: https://opencode.ai/zen
-- **Main Spec**: `.kiro/specs/ricecoder/requirements.md`
-- **Providers**: `.kiro/specs/ricecoder-providers/requirements.md`
+- **Providers Spec**: `.kiro/specs/ricecoder-providers/requirements.md` - Provider abstraction and architecture
+- **Providers Design**: `.kiro/specs/ricecoder-providers/design.md` - Provider trait and interfaces
+- **Storage Spec**: `.kiro/specs/ricecoder-storage/requirements.md` - Configuration and API key storage
+- **OpenCode Zen**: https://opencode.ai/zen - Zen provider documentation
+- **Main Spec**: `.kiro/specs/ricecoder/requirements.md` - RiceCoder main specification
 

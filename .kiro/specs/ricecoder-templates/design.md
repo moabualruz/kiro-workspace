@@ -1,4 +1,4 @@
-# Ricecoder Templates & Boilerplates - Design
+# Code Templates - Design
 
 **Status**: DESIGN PHASE
 
@@ -6,28 +6,30 @@
 
 **Phase**: Alpha
 
+**Parent Spec**: `.kiro/specs/ricecoder-generation/`
+
 ---
 
 ## Overview
 
-The Templates module provides a template engine for code generation and boilerplate management for project scaffolding. Supports multiple languages and placeholder substitution.
+Code Templates provides a template engine for code generation with variable substitution and conditional logic. Templates are implemented as a module within ricecoder-generation, enabling consistent code generation across the system.
 
 ## Architecture
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                   Template Manager                           │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │  Template   │  │ Boilerplate │  │    Placeholder      │ │
-│  │   Engine    │  │   Manager   │  │    Resolver         │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │  Template   │  │   Output    │  │    Validation       │ │
-│  │   Loader    │  │  Formatter  │  │    Engine           │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-└─────────────────────────────────────────────────────────────┘
+Code Templates is implemented as a module within ricecoder-generation:
+
+```
+ricecoder-generation/
+├── src/
+│   ├── lib.rs
+│   ├── generator.rs (Code generator)
+│   ├── templates/
+│   │   ├── mod.rs
+│   │   ├── engine.rs        ← Template engine
+│   │   ├── parser.rs
+│   │   └── resolver.rs
+│   ├── context_compactor.rs
+│   └── token_counter.rs
 ```
 
 ## Components

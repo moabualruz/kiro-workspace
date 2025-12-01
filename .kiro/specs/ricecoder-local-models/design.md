@@ -1,4 +1,4 @@
-# Ricecoder Local Models - Design
+# Local Models Provider - Design
 
 **Status**: DESIGN PHASE
 
@@ -6,48 +6,76 @@
 
 **Phase**: Alpha
 
+**Parent Spec**: `.kiro/specs/ricecoder-providers/`
+
 ---
 
 ## Overview
 
-The Local Models module provides integration with local AI models via Ollama, enabling offline-first development with privacy-preserving local inference.
+Local Models Provider adds offline-first AI capabilities to RiceCoder's provider system through Ollama integration. Local Models is implemented as a provider module within ricecoder-providers, following the same architecture as other providers (OpenAI, Anthropic, Zen, Google).
 
 ## Architecture
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                   Local Model Manager                        │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Ollama    │  │   Model     │  │    Health           │ │
-│  │   Client    │  │   Registry  │  │    Monitor          │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Model     │  │   Context   │  │    Performance      │ │
-│  │   Loader    │  │   Manager   │  │    Tracker          │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-└─────────────────────────────────────────────────────────────┘
+Local Models is implemented as a provider module within ricecoder-providers:
+
+```
+ricecoder-providers/
+├── src/
+│   ├── lib.rs
+│   ├── provider.rs (Provider trait)
+│   ├── registry.rs (ProviderRegistry)
+│   ├── config.rs (Configuration)
+│   ├── providers/
+│   │   ├── mod.rs
+│   │   ├── openai.rs
+│   │   ├── anthropic.rs
+│   │   ├── zen.rs
+│   │   ├── google.rs
+│   │   └── ollama.rs        ← Local Models provider implementation
+│   ├── context_compactor.rs
+│   └── token_counter.rs
 ```
 
-## Components
+## Components and Interfaces
 
-### LocalModelManager
-- Coordinates local model operations
-- Manages Ollama connection
-- Handles model lifecycle
+### OllamaProvider (implements Provider trait)
 
-### OllamaClient
-- HTTP client for Ollama API
-- Supports chat, generate, embeddings
-- Streaming response handling
+**Purpose**: Ollama provider implementation that integrates with ricecoder-providers
 
-### ModelRegistry
-- Lists available local models
-- Tracks model capabilities
-- Caches model metadata
+**Responsibilities**:
+- Implement Provider trait methods (id, name, models, chat, chat_stream, count_tokens, health_check)
+- Manage Ollama API client and connection
+- Cache model listings and health check results
+- Handle errors and convert to Provider error types
+- Support configuration via ProviderManager
 
-### HealthMonitor
+**Key Methods** (from Provider trait):
+- `id() -> &str` - Returns "ollama"
+- `name() -> &str` - Returns "Ollama (Local Models)"
+- `models() -> Vec<ModelInfo>` - Get available models (cached)
+- `chat(request: ChatRequest) -> Result<ChatResponse>` - Send chat request
+- `chat_stream(request: ChatRequest) -> Result<ChatStream>` - Stream chat response
+- `count_tokens(content: &str, model: &str) -> Result<usize>` - Count tokens
+- `health_check() -> Result<bool>` - Verify Ollama availability
+
+### Ollama API Client
+
+**Purpose**: Low-level communication with Ollama API
+
+**Responsibilities**:
+- HTTP request/response handling
+- Request marshaling (convert to Ollama API format)
+- Response unmarshaling (parse Ollama API response)
+- Error handling (map Ollama errors to local error types)
+- Retry logic (exponential backoff for transient errors)
+- Connection management (verify Ollama is running)
+
+**Endpoints**:
+- `GET /api/tags` - List available models
+- `POST /api/chat` - Chat completion (non-streaming)
+- `POST /api/chat` with `stream: true` - Streaming chat completion
+- `GET /api/show` - Get model details
+- `GET /` - Health check endpoint
 - Checks Ollama availability
 - Monitors model loading status
 - Reports resource usage

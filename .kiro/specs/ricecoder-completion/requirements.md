@@ -1,4 +1,4 @@
-# Ricecoder Completion - Requirements
+# Code Completion - Requirements
 
 **Status**: REQUIREMENTS PHASE
 
@@ -6,7 +6,7 @@
 
 **Phase**: Beta (1b)
 
-**Parent Spec**: `.kiro/specs/ricecoder/`
+**Parent Spec**: `.kiro/specs/ricecoder-ide/`
 
 **Reference**: Cursor, Windsurf, GitHub Copilot
 
@@ -14,7 +14,7 @@
 
 ## Introduction
 
-The Completion module provides inline code completion, tab suggestions, and intelligent code predictions similar to Cursor's Tab completion feature.
+Code Completion provides inline code completion, tab suggestions, and intelligent code predictions similar to Cursor's Tab completion feature. Completion is implemented as a module within ricecoder-ide, enabling inline suggestions in the editor.
 
 ## Glossary
 
@@ -22,6 +22,12 @@ The Completion module provides inline code completion, tab suggestions, and inte
 - **Ghost Text**: Semi-transparent preview of suggested code
 - **Multi-line Completion**: Suggestions spanning multiple lines
 - **Context-aware**: Completions based on surrounding code context
+
+**Related Specs**:
+- `.kiro/specs/ricecoder-ide/` - IDE system
+- `.kiro/specs/ricecoder-ide/design.md` - IDE architecture
+
+**Implementation Location**: `ricecoder-ide/src/completion/`
 
 ---
 

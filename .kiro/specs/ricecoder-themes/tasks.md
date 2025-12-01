@@ -4,40 +4,75 @@
 
 **Date**: December 1, 2025
 
+**Parent Specs**: 
+- `.kiro/specs/ricecoder-ide/` (IDE themes)
+- `.kiro/specs/ricecoder-tui/` (TUI themes)
+
 ---
 
 ## Overview
 
-Implement theme system with built-in themes, custom themes, and color/font customization.
+Implement theme system as modules within both ricecoder-ide and ricecoder-tui. Themes provide built-in themes, custom themes, and color/font customization for both IDE and terminal interfaces.
+
+**Implementation Locations**: 
+- IDE themes: `ricecoder-ide/src/themes/`
+- TUI themes: `ricecoder-tui/src/themes/`
+
+**Dependency**: Requires ricecoder-ide and ricecoder-tui to be implemented first. Themes are specific modules that use the IDE and TUI systems.
 
 **Related Specs**:
 - Requirements: `.kiro/specs/ricecoder-themes/requirements.md`
 - Design: `.kiro/specs/ricecoder-themes/design.md`
+- IDE Spec: `.kiro/specs/ricecoder-ide/requirements.md`
+- TUI Spec: `.kiro/specs/ricecoder-tui/requirements.md`
 
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Theme Infrastructure
-  - [ ] 1.1 Create ricecoder-themes crate
-    - Create crate structure
-    - Add dependencies
-    - Set up module organization
+- [ ] 1. Create IDE themes module in ricecoder-ide
+
+  - [ ] 1.1 Create IDE themes module
+    - Create `ricecoder-ide/src/themes/` directory
+    - Create `ricecoder-ide/src/themes/mod.rs`
+    - Add module declaration to `ricecoder-ide/src/lib.rs`
+    - Re-export ThemeManager from themes module
     - _Requirements: 1.1_
 
-  - [ ] 1.2 Implement theme manager
+  - [ ] 1.2 Implement IDE theme manager
     - Store themes
     - Apply themes
     - Manage lifecycle
     - _Requirements: 1.1, 1.2_
 
-  - [ ] 1.3 Implement built-in themes
+  - [ ] 1.3 Implement IDE built-in themes
     - Create default themes
     - Define colors
     - Define fonts
     - _Requirements: 1.1, 1.4, 1.5_
 
-- [ ] 2. Theme Customization
+- [ ] 2. Create TUI themes module in ricecoder-tui
+
+  - [ ] 2.1 Create TUI themes module
+    - Create `ricecoder-tui/src/themes/` directory
+    - Create `ricecoder-tui/src/themes/mod.rs`
+    - Add module declaration to `ricecoder-tui/src/lib.rs`
+    - Re-export ThemeManager from themes module
+    - _Requirements: 1.1_
+
+  - [ ] 2.2 Implement TUI theme manager
+    - Store themes
+    - Apply themes
+    - Manage lifecycle
+    - _Requirements: 1.1, 1.2_
+
+  - [ ] 2.3 Implement TUI built-in themes
+    - Create default themes
+    - Define colors
+    - Define fonts
+    - _Requirements: 1.1, 1.4, 1.5_
+
+- [ ] 3. Theme Customization
   - [ ] 2.1 Implement custom themes
     - Define custom themes
     - Register themes

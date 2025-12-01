@@ -1,4 +1,4 @@
-# Ricecoder Templates & Boilerplates - Tasks
+# Code Templates - Implementation Plan
 
 **Status**: TASKS PHASE
 
@@ -6,30 +6,49 @@
 
 **Phase**: Alpha
 
+**Parent Spec**: `.kiro/specs/ricecoder-generation/`
+
+---
+
+## Overview
+
+Implement code templates as a module within ricecoder-generation. Code templates provide a template engine for code generation with variable substitution and conditional logic.
+
+**Implementation Location**: `ricecoder-generation/src/templates/`
+
+**Dependency**: Requires ricecoder-generation to be implemented first. Templates is a specific module that uses the generation system.
+
+**Related Specs**:
+- Requirements: `.kiro/specs/ricecoder-templates/requirements.md`
+- Design: `.kiro/specs/ricecoder-templates/design.md`
+- Generation Spec: `.kiro/specs/ricecoder-generation/requirements.md`
+
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Core Template Infrastructure
-  - Set up crate structure for ricecoder-templates
-  - Define template data models
-  - _Requirements: 1.1, 1.2, 1.3_
+- [ ] 1. Create templates module in ricecoder-generation
 
-  - [ ] 1.1 Create template data models
+  - [ ] 1.1 Create templates module
+    - Create `ricecoder-generation/src/templates/` directory
+    - Create `ricecoder-generation/src/templates/mod.rs`
+    - Add module declaration to `ricecoder-generation/src/lib.rs`
+    - Re-export TemplateEngine from templates module
+    - _Requirements: 1.1_
+
+  - [ ] 1.2 Create template data models
     - Template, Placeholder structs
     - CaseTransform enum
     - TemplateContext, RenderOptions
     - _Requirements: 1.1_
 
-  - [ ] 1.2 Create TemplateManager
+  - [ ] 1.3 Create TemplateManager
     - Template discovery
     - Template caching
     - Lifecycle management
     - _Requirements: 1.2_
 
-- [ ] 2. Template Engine
-  - Render templates with context
-  - _Requirements: 2.1-2.5_
+- [ ] 2. Implement template engine
 
   - [ ] 2.1 Implement TemplateEngine
     - Integrate handlebars or tera

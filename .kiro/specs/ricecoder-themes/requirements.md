@@ -6,15 +6,21 @@
 
 **Purpose**: Define requirements for built-in and custom themes
 
+**Parent Specs**: 
+- `.kiro/specs/ricecoder-ide/` (IDE themes)
+- `.kiro/specs/ricecoder-tui/` (TUI themes)
+
 ---
 
 ## Overview
 
-Theme System provides built-in themes and custom theme support with color and font customization.
+Theme System provides built-in themes and custom theme support with color and font customization. Themes are implemented as modules within both ricecoder-ide and ricecoder-tui, enabling consistent theming across the IDE and terminal interfaces.
 
 **Related OpenCode Features**: https://opencode.ai/docs/
 
-**Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+**Implementation Locations**: 
+- IDE themes: `ricecoder-ide/src/themes/`
+- TUI themes: `ricecoder-tui/src/themes/`
 
 ---
 

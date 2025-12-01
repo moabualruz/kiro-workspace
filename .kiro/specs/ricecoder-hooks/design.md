@@ -1,4 +1,4 @@
-# Ricecoder Hooks - Design
+# Agent Hooks - Design
 
 **Status**: DESIGN PHASE
 
@@ -6,28 +6,32 @@
 
 **Phase**: MVP
 
+**Parent Spec**: `.kiro/specs/ricecoder-orchestration/`
+
 ---
 
 ## Overview
 
-The Hooks module provides event-driven automation with triggers for file saves, commands, and custom events. Enables automated workflows and integrations.
+Agent Hooks provide event-driven automation with triggers for file saves, commands, and custom events. Hooks are implemented as a module within ricecoder-orchestration, enabling automated agent execution based on system events.
+
+**Implementation Location**: `ricecoder-orchestration/src/hooks/`
 
 ## Architecture
 
-```text
-┌─────────────────────────────────────────────────────────────┐
-│                    Hook Manager                              │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │    Hook     │  │   Event     │  │    Action           │ │
-│  │  Registry   │  │   Emitter   │  │    Executor         │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Trigger   │  │  Condition  │  │    History          │ │
-│  │   Matcher   │  │   Evaluator │  │    Tracker          │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-└─────────────────────────────────────────────────────────────┘
+Agent Hooks is implemented as a module within ricecoder-orchestration:
+
+```
+ricecoder-orchestration/
+├── src/
+│   ├── lib.rs
+│   ├── orchestrator.rs
+│   ├── hooks/
+│   │   ├── mod.rs
+│   │   ├── registry.rs      ← Hook registry
+│   │   ├── executor.rs
+│   │   └── triggers.rs
+│   ├── workflows/
+│   └── agents/
 ```
 
 ## Components
