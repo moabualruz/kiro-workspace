@@ -14,7 +14,7 @@
 
 Custom Commands enable users to define their own commands with templates, arguments, and shell output injection, allowing automation of repetitive tasks without modifying core code. Custom Commands is implemented as a module within ricecoder-cli, extending the CLI command system.
 
-**Related OpenCode Features**: https://opencode.ai/docs/commands/
+**Related OpenCode Features**: [OpenCode Commands](https://opencode.ai/docs/commands/)
 
 **Implementation Location**: `ricecoder-cli/src/commands/custom.rs`
 
@@ -98,21 +98,25 @@ Custom Commands enable users to define their own commands with templates, argume
 ## Non-Functional Requirements
 
 ### Performance
+
 - Command execution SHALL complete in < 30 seconds
 - Command discovery SHALL complete in < 1 second
 - Argument substitution SHALL complete in < 100ms
 
 ### Reliability
+
 - Command failures SHALL not crash the system
 - Shell command failures SHALL be handled gracefully
 - File read failures SHALL be handled gracefully
 
 ### Security
+
 - Shell commands SHALL be executed safely
 - File access SHALL be restricted to project directory
 - Arguments SHALL be properly escaped
 
 ### Usability
+
 - Command definition SHALL be intuitive
 - Command discovery SHALL be easy
 - Error messages SHALL be helpful
@@ -122,7 +126,7 @@ Custom Commands enable users to define their own commands with templates, argume
 ## Related Documents
 
 - **Project Structure**: `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
-- **OpenCode Commands**: https://opencode.ai/docs/commands/
+- **OpenCode Commands**: [OpenCode Commands](https://opencode.ai/docs/commands/)
 - **Main Spec**: `.kiro/specs/ricecoder/requirements.md`
 - **CLI**: `.kiro/specs/ricecoder-cli/requirements.md`
 

@@ -96,21 +96,25 @@ Permissions System provides fine-grained control over tool access with allow/ask
 ## Non-Functional Requirements
 
 ### Performance
+
 - Permission check SHALL complete in < 100ms
 - Permission prompt SHALL display in < 500ms
 - Audit log query SHALL complete in < 1 second
 
 ### Reliability
+
 - Permission checks SHALL never fail silently
 - Audit logs SHALL be persistent
 - Permission denials SHALL be enforced
 
 ### Security
+
 - Permissions SHALL be enforced for all tool executions
 - Audit logs SHALL not contain sensitive data
 - Permission overrides SHALL require explicit action
 
 ### Usability
+
 - Permission prompts SHALL be clear
 - Permission configuration SHALL be intuitive
 - Audit logs SHALL be readable
@@ -120,7 +124,7 @@ Permissions System provides fine-grained control over tool access with allow/ask
 ## Related Documents
 
 - **Project Structure**: `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
-- **OpenCode Permissions**: https://opencode.ai/docs/agents/#permissions
+- **OpenCode Permissions**: [OpenCode Agents Documentation](https://opencode.ai/docs/agents/#permissions)
 - **Main Spec**: `.kiro/specs/ricecoder/requirements.md`
 - **MCP Integration**: `.kiro/specs/ricecoder-mcp/requirements.md`
 

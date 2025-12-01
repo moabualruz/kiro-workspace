@@ -4,7 +4,7 @@
 
 **Date**: December 1, 2025
 
-**Current Progress**: 3/11 Phase 1 features complete (ricecoder-storage ✅, ricecoder-cli ✅, ricecoder-providers ✅) | 8/11 Phase 1 features pending
+**Current Progress**: 4/11 Phase 1 features complete (ricecoder-storage ✅, ricecoder-cli ✅, ricecoder-providers ✅, ricecoder-permissions ✅) | 7/11 Phase 1 features pending
 
 ---
 
@@ -75,26 +75,26 @@ Core infrastructure and essential features for basic functionality.
     - **Property 1: Provider interface consistency**
     - **Validates: Requirements Providers-1.1**
 
-- [ ] 4. Permissions System
-  - [ ] 4.1 Create ricecoder-permissions crate and implement permission model
+- [x] 4. Permissions System
+  - [x] 4.1 Create ricecoder-permissions crate and implement permission model
     - Create new crate: `crates/ricecoder-permissions/`
     - Define permission types (allow/ask/deny)
     - Implement permission checking and enforcement
     - _Requirements: Permissions-1.1, Permissions-1.2_
   
-  - [ ] 4.2 Implement fine-grained tool access control
+  - [x] 4.2 Implement fine-grained tool access control
     - Create tool permission matrix
     - Implement per-tool permission checks
     - Add permission override mechanisms
     - _Requirements: Permissions-2.1, Permissions-2.2_
   
-  - [ ] 4.3 Implement permission configuration and management
+  - [x] 4.3 Implement permission configuration and management
     - Load permissions from config files
     - Implement permission enable/disable
     - Add permission listing and inspection
     - _Requirements: Permissions-3.1, Permissions-3.2_
   
-  - [ ] 4.4 Write property tests for permissions
+  - [x] 4.4 Write property tests for permissions
     - **Property 1: Permission enforcement consistency**
     - **Validates: Requirements Permissions-1.1**
 
@@ -671,7 +671,6 @@ For detailed tasks on individual features, see:
 | Feature | Task Document |
 |---------|---------------|
 | TUI | `.kiro/specs/ricecoder-tui/tasks.md` |
-| Permissions | `.kiro/specs/ricecoder-permissions/tasks.md` |
 | Custom Commands | `.kiro/specs/ricecoder-commands/tasks.md` |
 | Local Models | `.kiro/specs/ricecoder-local-models/tasks.md` |
 | Specs | `.kiro/specs/ricecoder-specs/tasks.md` |
@@ -683,6 +682,7 @@ For detailed tasks on individual features, see:
 
 | Feature | Task Document | Status |
 |---------|---------------|--------|
+| Permissions | `.kiro/specs/ricecoder-permissions/tasks.md` | ✅ Archived |
 | Zen Provider | `.kiro/specs/ricecoder/done-specs/ricecoder-zen/tasks.md` | ✅ Archived |
 
 ### Phase 2: Pending
