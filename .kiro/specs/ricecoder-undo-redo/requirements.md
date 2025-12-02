@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for full change history and rollback
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

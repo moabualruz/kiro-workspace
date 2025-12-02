@@ -6,6 +6,8 @@
 
 **Phase**: Beta
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

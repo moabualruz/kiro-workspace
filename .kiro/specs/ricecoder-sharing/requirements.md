@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for sharing conversations with team
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

@@ -10,6 +10,8 @@
 
 **Reference**: GitHub Copilot Coding Agent
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

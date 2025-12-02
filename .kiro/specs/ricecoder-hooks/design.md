@@ -8,6 +8,8 @@
 
 **Parent Spec**: `.kiro/specs/ricecoder-orchestration/`
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

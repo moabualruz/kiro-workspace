@@ -6,6 +6,8 @@
 
 **Phase**: Post-MVP (Phase 2)
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Implementation Plan

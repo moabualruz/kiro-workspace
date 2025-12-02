@@ -10,6 +10,8 @@
 
 **Reference**: Kiro IDE
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

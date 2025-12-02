@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for multiple installation options
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

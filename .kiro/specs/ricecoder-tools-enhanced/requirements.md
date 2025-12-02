@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for webfetch, patch, and todo tools
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

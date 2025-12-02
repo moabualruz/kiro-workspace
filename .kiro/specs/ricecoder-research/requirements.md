@@ -16,8 +16,6 @@ The Research System provides project analysis and context gathering capabilities
 
 ## Glossary
 
-**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
-
 - **Research System**: The component responsible for analyzing projects and gathering context
 - **Research-First**: Analyzing project context before making decisions or generating code
 - **Project Context**: Gathered information about project structure, dependencies, and patterns
@@ -25,6 +23,8 @@ The Research System provides project analysis and context gathering capabilities
 - **Standards Detection**: Extracting naming conventions and coding standards
 - **Semantic Index**: A searchable index of code symbols, references, and relationships
 - **Codebase-Wide Search**: Ability to find symbols and patterns across all project files
+
+**Implementation Scope**: All terms and features in this spec refer to the **RiceCoder project** located at `projects/ricecoder/`. This is a standalone project separate from the automation folder. All implementation must be in `projects/ricecoder/`, not in the `automation/` folder.
 
 ---
 
@@ -98,6 +98,16 @@ The Research System provides project analysis and context gathering capabilities
 4. WHEN reporting THEN the Research System SHALL provide cache statistics
 
 **Priority**: SHOULD
+
+---
+
+## Constraints
+
+- Implementation must be in `projects/ricecoder/crates/ricecoder-research/`, not in `automation/`
+- Research System must support async operations for non-blocking analysis
+- Analysis results must be deterministic (same input always produces same output)
+- Caching must not compromise correctness (invalidation must be reliable)
+- Multi-language support must handle missing manifest files gracefully
 
 ---
 

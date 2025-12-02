@@ -10,6 +10,8 @@
 
 **Reference**: Prespec F14, Change impact mapping
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

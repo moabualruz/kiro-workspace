@@ -10,6 +10,8 @@
 
 **Reference**: Prespec F13, Workspace-level operations
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

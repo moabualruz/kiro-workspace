@@ -14,9 +14,13 @@
 
 The Multi-Agent Framework provides specialized agents for different tasks (code review, testing, documentation, refactoring) with orchestration capabilities for sequential, parallel, and conditional workflows.
 
+## Implementation Location
+
+**CRITICAL**: All code for this spec must be implemented in `projects/ricecoder/`, NOT in the `automation/` folder.
+
 ## Code Reuse
 
-**REUSE FIRST**: Copy and adapt from `automation/src/application/` before writing new code.
+**REUSE FIRST**: Copy and adapt from `automation/src/application/` before writing new code in `projects/ricecoder/`.
 
 | Component | Source |
 |-----------|--------|

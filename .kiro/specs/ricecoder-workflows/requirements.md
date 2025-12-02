@@ -10,6 +10,8 @@
 
 **Reference**: Prespec F19, Declarative workflow language
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for fully customizable keyboard shortcuts
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

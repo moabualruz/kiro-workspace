@@ -10,6 +10,8 @@
 
 **Reference**: Prespec F22, Domain-specific agents
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for Model Context Protocol (MCP) integration
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

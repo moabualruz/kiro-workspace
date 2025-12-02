@@ -10,6 +10,8 @@
 
 **Reference**: OpenCode, Cursor, Windsurf
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

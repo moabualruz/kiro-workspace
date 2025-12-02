@@ -10,6 +10,8 @@
 
 **Reference**: Cursor, Windsurf, GitHub Copilot
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

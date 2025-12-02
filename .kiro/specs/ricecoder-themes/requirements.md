@@ -10,6 +10,8 @@
 - `.kiro/specs/ricecoder-ide/` (IDE themes)
 - `.kiro/specs/ricecoder-tui/` (TUI themes)
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

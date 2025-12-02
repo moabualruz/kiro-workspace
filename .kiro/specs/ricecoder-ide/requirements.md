@@ -10,6 +10,8 @@
 
 **Reference**: Prespec F21, IDE Integration
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

@@ -8,6 +8,8 @@
 
 **Parent Spec**: `.kiro/specs/ricecoder-ide/`
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview

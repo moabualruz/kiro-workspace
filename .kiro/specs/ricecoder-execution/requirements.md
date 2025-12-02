@@ -10,6 +10,8 @@
 
 **Reference**: Junie, GitHub Copilot, Cursor
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Introduction

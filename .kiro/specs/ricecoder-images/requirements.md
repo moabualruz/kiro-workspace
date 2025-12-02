@@ -6,6 +6,8 @@
 
 **Purpose**: Define requirements for drag-and-drop image support
 
+**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
 ---
 
 ## Overview
