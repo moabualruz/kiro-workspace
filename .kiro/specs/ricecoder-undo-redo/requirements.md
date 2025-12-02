@@ -10,13 +10,11 @@
 
 ## Overview
 
-Undo/Redo System provides full change tracking, history management, and rollback capabilities for all file operations and code generation.
+Undo/Redo System provides full change tracking, history management, and rollback capabilities for all file operations and code generation in `projects/ricecoder/`.
 
 **Related OpenCode Features**: https://opencode.ai/docs/commands/ (undo/redo commands)
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
-
----
 
 ## Glossary
 

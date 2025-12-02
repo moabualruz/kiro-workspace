@@ -27,7 +27,7 @@ Code Templates provide code generation from templates with variable substitution
 - `.kiro/specs/ricecoder-generation/` - Code generation system
 - `.kiro/specs/ricecoder-generation/design.md` - Generation architecture
 
-**Implementation Location**: `ricecoder-generation/src/templates/`
+**Implementation Location**: `projects/ricecoder/crates/ricecoder-generation/src/templates/`
 
 ---
 

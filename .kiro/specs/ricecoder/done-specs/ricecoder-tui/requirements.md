@@ -20,12 +20,14 @@ The TUI is the PRIMARY interface for ricecoder - all user interactions flow thro
 
 ## Glossary
 
-- **TUI**: Terminal User Interface - rich interactive UI in the terminal
-- **Theme**: Color scheme and styling configuration
-- **Code Diff**: Visual representation of code changes
+**Project Context**: All TUI features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **TUI**: Terminal User Interface - rich interactive UI in the terminal for `projects/ricecoder/`
+- **Theme**: Color scheme and styling configuration stored in `projects/ricecoder/.agent/steering/`
+- **Code Diff**: Visual representation of code changes in `projects/ricecoder/`
 - **Responsive Layout**: UI that adapts to terminal size
 - **Command Block**: Grouped display of related commands and output
-- **Chat Interface**: Conversational UI for AI interaction
+- **Chat Interface**: Conversational UI for AI interaction in `projects/ricecoder/`
 - **Free Chat Mode**: Natural language interaction without strict commands
 - **Beautiful Prompt**: Styled command prompt with context indicators
 

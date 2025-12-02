@@ -16,18 +16,21 @@ Custom Commands enable users to define their own commands with templates, argume
 
 **Related OpenCode Features**: [OpenCode Commands](https://opencode.ai/docs/commands/)
 
-**Implementation Location**: `ricecoder-cli/src/commands/custom.rs`
+**Implementation Location**: `projects/ricecoder/crates/ricecoder-cli/src/commands/custom.rs`
 
 ---
 
 ## Glossary
 
-- **Custom Command**: User-defined command with template and configuration
+**Project Context**: All custom command features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Custom Command**: User-defined command with template and configuration in `projects/ricecoder/`
 - **Command Template**: Prompt template with placeholders for arguments
 - **Argument Substitution**: Replacing placeholders with actual arguments
 - **Shell Output Injection**: Including shell command output in prompt
 - **File Reference**: Including file content in prompt
-- **Command Palette**: UI for discovering and executing commands
+- **Command Palette**: UI for discovering and executing commands in `projects/ricecoder/`
+- **Command Configuration**: Stored in `projects/ricecoder/.agent/config.yaml`
 
 ---
 

@@ -42,11 +42,14 @@ The `r[` branding appears in terminal prompts and visual output, but the actual 
 
 ## Glossary
 
-- **CLI**: Command-line interface for user interaction
-- **Command Router**: Dispatches commands to appropriate handlers
+**Project Context**: All CLI features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **CLI**: Command-line interface for user interaction with `projects/ricecoder/`
+- **Command Router**: Dispatches commands to appropriate handlers in `projects/ricecoder/`
 - **Shell Completion**: Auto-completion for bash/zsh/fish shells
 - **Multi-Call Binary**: Pattern where each command can be invoked as subcommand or standalone binary
 - **Branded Prompt**: The `r[` visual identity shown in terminal output
+- **Project Configuration**: Configuration stored in `projects/ricecoder/.agent/config.yaml`
 
 ---
 

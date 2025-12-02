@@ -29,7 +29,7 @@ Code Completion provides inline code completion, tab suggestions, and intelligen
 - `.kiro/specs/ricecoder-ide/` - IDE system
 - `.kiro/specs/ricecoder-ide/design.md` - IDE architecture
 
-**Implementation Location**: `ricecoder-ide/src/completion/`
+**Implementation Location**: `projects/ricecoder/crates/ricecoder-ide/src/completion/`
 
 ---
 

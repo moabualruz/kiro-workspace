@@ -10,11 +10,19 @@
 
 ## Overview
 
-Enhanced Tools provides webfetch, patch, todowrite, and todoread tools for extended functionality.
+Enhanced Tools provides webfetch, patch, todowrite, and todoread tools for extended functionality in `projects/ricecoder/`.
 
 **Related OpenCode Features**: https://opencode.ai/docs/tools/
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Webfetch Tool**: Tool for fetching web content in `projects/ricecoder/`
+- **Patch Tool**: Tool for applying patches in `projects/ricecoder/`
+- **Todo Tools**: Tools for managing todos in `projects/ricecoder/`
 
 ---
 

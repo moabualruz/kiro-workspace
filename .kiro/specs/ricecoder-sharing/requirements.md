@@ -10,11 +10,19 @@
 
 ## Overview
 
-Conversation Sharing enables users to share conversations with team members via shareable links with read-only access and access control.
+Conversation Sharing enables users to share conversations from `projects/ricecoder/` with team members via shareable links with read-only access and access control.
 
 **Related OpenCode Features**: https://opencode.ai/docs/commands/ (share command)
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Conversation Sharing**: Sharing conversations from `projects/ricecoder/` with team members
+- **Shareable Link**: URL for accessing shared conversations
+- **Read-Only Access**: Viewing conversations without modification capability
 
 ---
 

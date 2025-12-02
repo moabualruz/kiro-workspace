@@ -19,8 +19,16 @@ Theme System provides built-in themes and custom theme support with color and fo
 **Related OpenCode Features**: https://opencode.ai/docs/
 
 **Implementation Locations**: 
-- IDE themes: `ricecoder-ide/src/themes/`
-- TUI themes: `ricecoder-tui/src/themes/`
+- IDE themes: `projects/ricecoder/crates/ricecoder-ide/src/themes/`
+- TUI themes: `projects/ricecoder/crates/ricecoder-tui/src/themes/`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Theme**: Color and font configuration for `projects/ricecoder/`
+- **Built-in Theme**: Pre-configured themes in `projects/ricecoder/`
+- **Custom Theme**: User-defined themes stored in `projects/ricecoder/.agent/themes/`
 
 ---
 

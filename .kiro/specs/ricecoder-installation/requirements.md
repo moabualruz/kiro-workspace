@@ -10,11 +10,19 @@
 
 ## Overview
 
-Installation Methods provides multiple ways to install RiceCoder including curl script, package managers, Docker, and binary releases.
+Installation Methods provides multiple ways to install the `projects/ricecoder/` project including curl script, package managers, Docker, and binary releases.
 
 **Related OpenCode Features**: https://opencode.ai/docs/
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Installation**: Setting up `projects/ricecoder/` for use
+- **Package Manager**: Tools for installing `projects/ricecoder/` (npm, cargo, homebrew)
+- **Binary Release**: Compiled executable of `projects/ricecoder/`
 
 ---
 

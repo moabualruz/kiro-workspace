@@ -16,7 +16,16 @@ Markdown Configuration enables users to define agents, modes, and commands using
 
 **Related OpenCode Features**: https://opencode.ai/docs/agents/
 
-**Implementation Location**: `ricecoder-storage/src/markdown_config/`
+**Implementation Location**: `projects/ricecoder/crates/ricecoder-storage/src/markdown_config/`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Markdown Configuration**: Configuration files in markdown format for `projects/ricecoder/`
+- **YAML Frontmatter**: Metadata section in markdown files
+- **Agent Definition**: Markdown-based agent configuration in `projects/ricecoder/.agent/`
+- **Mode Definition**: Markdown-based mode configuration in `projects/ricecoder/.agent/`
 
 ---
 

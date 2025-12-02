@@ -10,11 +10,19 @@
 
 ## Overview
 
-Keybind Customization enables users to customize all keyboard shortcuts with conflict detection and keybind profiles.
+Keybind Customization enables users to customize all keyboard shortcuts in `projects/ricecoder/` with conflict detection and keybind profiles.
 
 **Related OpenCode Features**: https://opencode.ai/docs/
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Keybind**: Keyboard shortcut configuration in `projects/ricecoder/`
+- **Keybind Profile**: Saved keybind configuration set
+- **Conflict Detection**: Identifying duplicate keybinds in `projects/ricecoder/`
 
 ---
 

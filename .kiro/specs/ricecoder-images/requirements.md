@@ -10,11 +10,19 @@
 
 ## Overview
 
-Image Support enables users to drag-and-drop images into the terminal, which are analyzed by the agent and included in prompts.
+Image Support enables users to drag-and-drop images into the terminal for the `projects/ricecoder/` project, which are analyzed by the agent and included in prompts.
 
 **Related OpenCode Features**: https://opencode.ai/docs/
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+
+## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Image Drag-and-Drop**: User interface feature for including images in `projects/ricecoder/`
+- **Image Analysis**: AI analysis of images in `projects/ricecoder/`
+- **Image Caching**: Caching analyzed images in `projects/ricecoder/.agent/cache/`
 
 ---
 

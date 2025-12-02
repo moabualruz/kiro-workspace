@@ -28,11 +28,13 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 ## Glossary
 
-- **Storage_Module**: The RiceCoder component responsible for managing global and project-local knowledge bases, configuration loading, and data persistence
+**Project Context**: All storage and configuration features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Storage_Module**: The RiceCoder component in `projects/ricecoder/` responsible for managing global and project-local knowledge bases, configuration loading, and data persistence
 - **Global Knowledge Base**: User-level resources stored in the OS-specific global location (`~/Documents/.ricecoder/`)
-- **Project Knowledge Base**: Project-specific resources stored at `./.agent/` within a project directory
+- **Project Knowledge Base**: Project-specific resources stored at `projects/ricecoder/.agent/` within the RiceCoder project directory
 - **Configuration Precedence**: Rules for which configuration source takes priority (environment > project > legacy > global > defaults)
-- **Steering**: Project-level rules and standards that override global defaults
+- **Steering**: Project-level rules and standards in `projects/ricecoder/.agent/steering/` that override global defaults
 - **XDG Base Directory**: Cross-platform standard for config file locations
 - **Industry-Standard Files**: Configuration files from other AI coding tools (`.cursorrules`, `CLAUDE.md`, etc.) that RiceCoder can read for compatibility
 
@@ -71,12 +73,12 @@ RiceCoder stores global data in user-accessible, easily movable locations:
 └── sessions/                # Saved sessions (optional)
 ```
 
-### Project Storage (`./.agent/`)
+### Project Storage (`projects/ricecoder/.agent/`)
 
-Primary project directory following emerging AI agent standards:
+Primary project directory for `projects/ricecoder/` following emerging AI agent standards:
 
 ```text
-./.agent/
+projects/ricecoder/.agent/
 ├── config.yaml              # Project configuration (overrides global)
 ├── templates/               # Project-specific templates
 ├── boilerplates/            # Project-specific boilerplates

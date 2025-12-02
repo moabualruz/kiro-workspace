@@ -20,12 +20,14 @@ Permissions System provides fine-grained control over tool access with allow/ask
 
 ## Glossary
 
-- **Permission**: Access control level (allow/ask/deny)
-- **Tool Permission**: Permission for a specific tool
+**Project Context**: All permission features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Permission**: Access control level (allow/ask/deny) for `projects/ricecoder/`
+- **Tool Permission**: Permission for a specific tool in `projects/ricecoder/`
 - **Global Permission**: Default permission for all tools
-- **Per-Agent Permission**: Permission override for specific agent
+- **Per-Agent Permission**: Permission override for specific agent in `projects/ricecoder/`
 - **Glob Pattern**: Wildcard pattern for matching multiple tools
-- **Audit Log**: Record of permission checks and denials
+- **Audit Log**: Record of permission checks and denials in `projects/ricecoder/.agent/`
 
 ---
 

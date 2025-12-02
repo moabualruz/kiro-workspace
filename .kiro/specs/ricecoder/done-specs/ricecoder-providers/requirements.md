@@ -16,11 +16,14 @@ The AI Providers module provides a unified abstraction layer for multiple AI pro
 
 ## Glossary
 
-- **Provider**: An AI service (OpenAI, Anthropic, ollama, etc.)
+**Project Context**: All provider features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
+- **Provider**: An AI service (OpenAI, Anthropic, ollama, etc.) used by `projects/ricecoder/`
 - **Model**: A specific AI model within a provider (GPT-4, Claude 3, llama2)
 - **Provider ID**: Unique identifier for a provider (e.g., "openai-gpt4")
 - **Context Window**: Maximum tokens a provider can process in one request
 - **Token Counting**: Calculating token count for a specific provider
+- **Provider Configuration**: Configuration stored in `projects/ricecoder/.agent/config.yaml` and `~/Documents/.ricecoder/config.yaml`
 
 ---
 
@@ -73,7 +76,7 @@ The AI Providers module provides a unified abstraction layer for multiple AI pro
 2. WHEN a user sets per-command defaults THEN the system SHALL use different defaults for gen, refactor, review
 3. WHEN a user sets per-action defaults THEN the system SHALL use different defaults for analysis vs generation
 4. WHEN project config exists THEN the system SHALL override global configuration
-5. WHEN loading config THEN the system SHALL read from `~/Documents/.ricecoder/` (global) and `./.agent/` (project)
+5. WHEN loading config THEN the system SHALL read from `~/Documents/.ricecoder/` (global) and `projects/ricecoder/.agent/` (project)
 6. WHEN validating config THEN the system SHALL validate provider configuration before use
 
 **Priority**: MUST

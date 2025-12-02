@@ -16,7 +16,7 @@ Zen Provider Integration adds OpenCode's curated set of AI models to RiceCoder's
 
 **Related OpenCode Features**: [OpenCode Zen](https://opencode.ai/zen)
 
-**Implementation Location**: `ricecoder-providers/src/providers/zen.rs`
+**Implementation Location**: `projects/ricecoder/crates/ricecoder-providers/src/providers/zen.rs`
 
 **Related Specs**:
 
@@ -27,9 +27,11 @@ Zen Provider Integration adds OpenCode's curated set of AI models to RiceCoder's
 
 ## Glossary
 
+**Project Context**: All Zen provider features in this spec refer to the **RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Zen**: OpenCode's curated set of AI models tested and verified for coding
-- **Zen API Key**: Authentication token for accessing Zen models
-- **Model Routing**: Automatic selection of best model for a task
+- **Zen API Key**: Authentication token for accessing Zen models, stored in `projects/ricecoder/.agent/`
+- **Model Routing**: Automatic selection of best model for a task in `projects/ricecoder/`
 - **Billing Integration**: Integration with Zen billing system
 - **Model Fallback**: Automatic fallback to alternative model if primary fails
 
