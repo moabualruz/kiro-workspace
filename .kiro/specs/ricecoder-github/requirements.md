@@ -18,6 +18,8 @@ The GitHub Integration module provides autonomous PR creation, issue assignment 
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Auto PR**: Automatically created pull request from agent work
 - **Issue Assignment**: Assigning GitHub issues to agent for resolution
 - **Coding Agent**: Autonomous agent that implements features/fixes

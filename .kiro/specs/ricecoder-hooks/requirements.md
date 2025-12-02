@@ -18,6 +18,8 @@ Agent Hooks provide event-driven automation triggers that execute agent actions 
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Hook**: Automated trigger that executes on specific events
 - **Event**: File save, command completion, session start, etc.
 - **Action**: Agent message, shell command, or workflow

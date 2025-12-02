@@ -6,9 +6,9 @@
 
 **Last Updated**: December 2, 2025 - Archived ricecoder-commands spec
 
-**Current Progress**: 5/11 Phase 1 features complete (ricecoder-storage ✅, ricecoder-cli ✅, ricecoder-providers ✅, ricecoder-permissions ✅, ricecoder-commands ✅) | 6/11 Phase 1 features pending
+**Current Progress**: 6/11 Phase 1 features complete (ricecoder-storage ✅, ricecoder-cli ✅, ricecoder-providers ✅, ricecoder-permissions ✅, ricecoder-commands ✅, ricecoder-tui ✅) | 5/11 Phase 1 features pending
 
-**Archived Specs**: ricecoder-commands moved to `.kiro/specs/ricecoder/done-specs/ricecoder-commands/`
+**Archived Specs**: ricecoder-commands, ricecoder-tui moved to `.kiro/specs/ricecoder/done-specs/`
 
 ---
 
@@ -88,67 +88,73 @@ Core infrastructure and essential features for basic functionality.
     - **Property 1: Command execution consistency**
     - **Validates: Requirements Commands-1.1**
 
-- [ ] 6. TUI Framework
-  - [ ] 6.1 Create ricecoder-tui crate and set up ratatui framework
+- [x] 6. TUI Framework
+  - [x] 6.1 Create ricecoder-tui crate and set up ratatui framework
     - Create new crate: `crates/ricecoder-tui/`
     - Set up ratatui with event handling (keyboard, mouse, resize)
     - Implement terminal initialization and cleanup
     - _Requirements: TUI-1.1, TUI-1.2_
   
-  - [ ] 6.2 Implement chat interface with message display
+  - [x] 6.2 Implement chat interface with message display
     - Create message buffer and rendering logic
     - Implement scrolling and pagination
     - Add sender/timestamp display for each message
     - _Requirements: TUI-2.1, TUI-2.2_
   
-  - [ ] 6.3 Implement input handling and command parsing
+  - [x] 6.3 Implement input handling and command parsing
     - Create input widget with line editing
     - Implement command parsing (/, @, etc.)
     - Add input history navigation
     - _Requirements: TUI-3.1, TUI-3.2_
   
-  - [ ] 6.4 Implement syntax highlighting for code blocks
+  - [x] 6.4 Implement syntax highlighting for code blocks
     - Integrate syntect for code highlighting
     - Detect language from code blocks
     - Apply theme colors to highlighted code
     - _Requirements: TUI-4.1, TUI-4.2_
   
-  - [ ] 6.5 Implement theme system with color schemes
+  - [x] 6.5 Implement theme system with color schemes
     - Create theme configuration structure
     - Load themes from config files
     - Apply themes to all UI elements
     - _Requirements: TUI-5.1, TUI-5.2_
   
-  - [ ]* 6.6 Write property tests for TUI rendering
+  - [x] 6.6 Write property tests for TUI rendering
     - **Property 1: TUI state consistency**
     - **Validates: Requirements TUI-2.1**
 
-- [ ] 7. Local Models Integration (Ollama)
-  - [ ] 7.1 Implement Ollama provider integration in ricecoder-providers
+- [-] 7. Local Models Integration (Ollama)
+
+  - [x] 7.1 Implement Ollama provider integration in ricecoder-providers
+
     - Add OllamaProvider implementation with HTTP client
     - Implement chat completion endpoint integration
     - Handle Ollama-specific response formats
     - _Requirements: LocalModels-1.1, LocalModels-1.2_
   
-  - [ ] 7.2 Implement model discovery and listing
+  - [x] 7.2 Implement model discovery and listing
+
     - Add model listing endpoint integration
     - Cache available models with TTL
     - Implement model metadata retrieval
     - _Requirements: LocalModels-2.1, LocalModels-2.2_
   
-  - [ ] 7.3 Create ricecoder-local-models crate and implement model management
+  - [x] 7.3 Create ricecoder-local-models crate and implement model management
+
     - Create new crate: `crates/ricecoder-local-models/`
     - Implement model pull/download functionality
     - Add model version management
     - _Requirements: LocalModels-3.1, LocalModels-3.2_
   
-  - [ ] 7.4 Implement offline-first fallback
+  - [x] 7.4 Implement offline-first fallback
+
     - Detect Ollama availability at startup
     - Fall back to cached responses when offline
     - Implement graceful degradation
     - _Requirements: LocalModels-4.1, LocalModels-4.2_
   
-  - [ ]* 7.5 Write property tests for Ollama integration
+  - [x] 7.5 Write property tests for Ollama integration
+
     - **Property 1: Model availability consistency**
     - **Validates: Requirements LocalModels-2.1**
 
@@ -314,7 +320,7 @@ Advanced capabilities and agent framework.
     - Support auto-approval with flags
     - _Requirements: Generation-3.1, Generation-3.2_
   
-  - [ ] 13.4 Write property tests for code generation
+  - [ ]* 13.4 Write property tests for code generation
     - **Property 1: Generated code validity**
     - **Validates: Requirements Generation-2.1**
 
@@ -337,7 +343,7 @@ Advanced capabilities and agent framework.
     - Implement DocumentationAgent
     - _Requirements: Agents-3.1, Agents-3.2_
   
-  - [ ] 14.4 Write property tests for agent orchestration
+  - [ ]* 14.4 Write property tests for agent orchestration
     - **Property 1: Agent interface consistency**
     - **Validates: Requirements Agents-1.1**
 
@@ -360,7 +366,7 @@ Advanced capabilities and agent framework.
     - Support resume and rollback
     - _Requirements: Workflows-3.1, Workflows-3.2_
   
-  - [ ] 15.4 Write property tests for workflow execution
+  - [ ]* 15.4 Write property tests for workflow execution
     - **Property 1: Workflow state consistency**
     - **Validates: Requirements Workflows-3.1**
 
@@ -383,7 +389,7 @@ Advanced capabilities and agent framework.
     - Create execution reports
     - _Requirements: Execution-3.1, Execution-3.2_
   
-  - [ ] 16.4 Write property tests for execution plans
+  - [ ]* 16.4 Write property tests for execution plans
     - **Property 1: Plan validity**
     - **Validates: Requirements Execution-1.1**
 
@@ -406,7 +412,7 @@ Advanced capabilities and agent framework.
     - Add session list and management
     - _Requirements: Sessions-3.1, Sessions-3.2_
   
-  - [ ] 17.4 Write property tests for session management
+  - [ ]* 17.4 Write property tests for session management
     - **Property 1: Session persistence round-trip**
     - **Validates: Requirements Sessions-2.1**
 
@@ -429,7 +435,7 @@ Advanced capabilities and agent framework.
     - Add reasoning display in UI
     - _Requirements: Modes-3.1, Modes-3.2_
   
-  - [ ] 18.4 Write property tests for mode switching
+  - [ ]* 18.4 Write property tests for mode switching
     - **Property 1: Mode behavior consistency**
     - **Validates: Requirements Modes-1.1**
 
@@ -474,7 +480,7 @@ Production-ready features for MVP release.
     - Add quick fixes
     - _Requirements: LSP-3.1, LSP-3.2_
   
-  - [ ] 20.4 Write property tests for LSP functionality
+  - [ ]* 20.4 Write property tests for LSP functionality
     - **Property 1: LSP protocol compliance**
     - **Validates: Requirements LSP-1.1**
 
@@ -497,7 +503,7 @@ Production-ready features for MVP release.
     - Rank suggestions by relevance
     - _Requirements: Completion-3.1, Completion-3.2_
   
-  - [ ] 21.4 Write property tests for completion
+  - [ ]* 21.4 Write property tests for completion
     - **Property 1: Completion relevance**
     - **Validates: Requirements Completion-1.1**
 
@@ -520,7 +526,7 @@ Production-ready features for MVP release.
     - Add hook listing and inspection
     - _Requirements: Hooks-3.1, Hooks-3.2_
   
-  - [ ] 22.4 Write property tests for hooks
+  - [ ]* 22.4 Write property tests for hooks
     - **Property 1: Hook execution consistency**
     - **Validates: Requirements Hooks-1.1**
 

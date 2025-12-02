@@ -18,6 +18,8 @@ The Multi-Project Orchestration module enables workspace-level operations across
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Workspace**: Collection of related projects
 - **Cross-Project Dependency**: Dependencies between different projects
 - **Orchestration**: Coordinated execution across multiple projects

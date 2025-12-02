@@ -18,6 +18,8 @@ Code Completion provides inline code completion, tab suggestions, and intelligen
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Tab Completion**: Inline code suggestions accepted with Tab key
 - **Ghost Text**: Semi-transparent preview of suggested code
 - **Multi-line Completion**: Suggestions spanning multiple lines

@@ -28,6 +28,8 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Generation Engine**: Orchestrates the code generation pipeline
 - **Spec-to-Code Translation**: Converting specifications into code structure
 - **AI Enhancement**: Using AI to improve generated code

@@ -18,6 +18,8 @@ The IDE Integration module provides seamless integration with popular IDEs and e
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **LSP Server**: Language Server Protocol server for IDE integration
 - **IDE Extension**: Native IDE plugin or extension
 - **Editor Integration**: Direct integration with text editors

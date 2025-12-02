@@ -16,6 +16,8 @@ The Learning System captures user decisions and converts them into reusable rule
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Rule Learning**: System's ability to capture and apply user decisions
 - **Learning Scope**: Where learned rules are stored (global, project, session)
 - **Rule Promotion**: Moving rules from project to global scope

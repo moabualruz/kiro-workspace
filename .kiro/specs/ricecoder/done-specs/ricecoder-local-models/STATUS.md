@@ -5,15 +5,19 @@
 **Priority**: HIGH
 **Week**: 3-4
 
+**Project**: Standalone RiceCoder (`projects/ricecoder/`)
+
 ---
 
 ## Overview
 
-Local Models - Ollama integration for offline-first AI capabilities.
+Local Models - Ollama integration for offline-first AI capabilities in the standalone RiceCoder project.
+
+**Important**: This spec is for the **standalone RiceCoder project** at `projects/ricecoder/crates/ricecoder-providers/`, NOT the automation folder.
 
 ## Dependencies
 
-- ricecoder-providers
+- ricecoder-providers (in standalone RiceCoder project)
 
 ## Dependents
 
@@ -31,4 +35,3 @@ Local Models - Ollama integration for offline-first AI capabilities.
 ## Implementation Priority
 
 **MEDIUM** - Important for offline-first, but not blocking.
-

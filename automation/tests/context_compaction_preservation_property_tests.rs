@@ -6,7 +6,7 @@
 //! Tests that compaction preserves semantic meaning while reducing token count below target.
 
 use proptest::prelude::*;
-use automation::infrastructure::llm_integration::context_compaction::{
+use workspace_tools::infrastructure::llm_integration::context_compaction::{
     ContextCompactor, ContentItem, DefaultContextCompactor, CompactionConfig,
     EmbeddingContextCompactor, MockEmbeddingProvider, SummaryContextCompactor, MockSummaryProvider,
 };

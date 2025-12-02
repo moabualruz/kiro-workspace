@@ -16,6 +16,8 @@ The Research System provides project analysis and context gathering capabilities
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Research-First**: Analyzing project context before making decisions or generating code
 - **Project Context**: Gathered information about project structure, dependencies, and patterns
 - **Pattern Detection**: Identifying coding patterns and architectural styles

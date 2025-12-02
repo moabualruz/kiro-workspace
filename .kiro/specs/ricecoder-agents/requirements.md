@@ -29,6 +29,8 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Agent**: A specialized AI component for a specific task
 - **Agent Orchestrator**: Coordinates multiple agents in workflows
 - **Finding**: An issue or observation from an agent

@@ -18,6 +18,8 @@ The LSP module provides Language Server Protocol integration for enhanced code u
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **LSP**: Language Server Protocol - standard for language intelligence
 - **Semantic Search**: Code search based on meaning, not just text
 - **Code Navigation**: Go to definition, find references, etc.

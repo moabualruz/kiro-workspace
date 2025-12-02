@@ -16,6 +16,8 @@ The Specification System provides spec-driven development capabilities, includin
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Spec**: A specification document (YAML or Markdown format) defining requirements, design, and tasks
 - **Steering**: Project-level rules and standards (YAML or Markdown) that guide AI behavior
 - **Spec Inheritance**: Hierarchical structure where project specs override feature specs override task specs
@@ -117,7 +119,9 @@ The Specification System provides spec-driven development capabilities, includin
 ## Dependencies
 
 - `.kiro/specs/ricecoder-storage/` - Spec and steering storage locations
-- `.kiro/specs/ricecoder-providers/` - AI providers for assisted writing
+- AI providers for assisted writing:
+  - Active: `.kiro/specs/ricecoder-providers/` (if not archived)
+  - Archived: `.kiro/specs/ricecoder/done-specs/ricecoder-providers/`
 
 ## Related Specs
 

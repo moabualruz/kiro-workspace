@@ -16,12 +16,18 @@
 //! - [`CodeGenerator`]: Abstraction for code generation operations
 //! - [`StandardsValidator`]: Abstraction for standards validation operations
 //! - [`StorageProvider`]: Abstraction for storage operations
+//! - [`Provider`]: Abstraction for AI model providers
 
 pub mod code_generator;
+pub mod provider;
 pub mod standards_validator;
 pub mod storage_provider;
 
 // Re-export public types for convenient access
 pub use code_generator::{CodeGenerator, CodeGeneratorError};
+pub use provider::{
+    ChatMessage, ChatRequest, ChatResponse, ChatStream, MessageRole, ModelInfo, Provider,
+    ProviderError, ProviderResult, TokenUsage,
+};
 pub use standards_validator::{StandardsValidator, StandardsValidatorError};
 pub use storage_provider::{StorageProvider, StorageProviderError};

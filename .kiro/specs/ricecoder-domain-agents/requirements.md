@@ -18,6 +18,8 @@ The Domain-Specific Agents module provides specialized AI agents for different d
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Domain Agent**: AI agent specialized for specific development domain
 - **Domain Knowledge**: Specialized knowledge for specific technology stack
 - **Agent Specialization**: Agent configured for specific tasks and domains

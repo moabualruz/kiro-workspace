@@ -16,6 +16,8 @@ The Team Collaboration module enables sharing of standards, templates, and learn
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Team Standards**: Shared code review rules, templates, and guidelines
 - **Standards Inheritance**: Organization → Team → Project hierarchy
 - **Rule Promotion**: Moving rules from project to team to organization level

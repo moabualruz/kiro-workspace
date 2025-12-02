@@ -18,6 +18,8 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Impact Analysis**: Analysis of code changes across the entire codebase
 - **Safe Refactoring**: Refactoring with automated testing and rollback
 - **Dependency Graph**: Map of code dependencies and relationships

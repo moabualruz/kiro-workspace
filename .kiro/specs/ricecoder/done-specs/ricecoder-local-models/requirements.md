@@ -6,15 +6,22 @@
 
 **Phase**: Alpha (1a)
 
-**Parent Spec**: `.kiro/specs/ricecoder-providers/`
+**Project**: Standalone RiceCoder (`projects/ricecoder/`)
+
+**Parent Spec**:
+
+- Active: `.kiro/specs/ricecoder-providers/` (if not archived)
+- Archived: `.kiro/specs/ricecoder/done-specs/ricecoder-providers/`
 
 ---
 
 ## Introduction
 
-Local Models Provider adds offline-first AI capabilities to RiceCoder's provider system through ollama integration, enabling developers to work without internet connectivity using locally-running models. Local Models is implemented as a provider module within ricecoder-providers, following the same architecture as other providers (OpenAI, Anthropic, Zen, Google).
+Local Models Provider adds offline-first AI capabilities to RiceCoder's provider system through ollama integration, enabling developers to work without internet connectivity using locally-running models. Local Models is implemented as a provider module within the standalone RiceCoder project's ricecoder-providers crate (`projects/ricecoder/crates/ricecoder-providers/`), following the same architecture as other providers (OpenAI, Anthropic, Zen, Google).
 
 ## Glossary
+
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
 
 - **Ollama**: A local LLM runtime for running models offline
 - **Local Model**: An AI model running on the user's machine via ollama
@@ -23,8 +30,14 @@ Local Models Provider adds offline-first AI capabilities to RiceCoder's provider
 - **Provider Trait**: Interface from ricecoder-providers that all providers implement
 
 **Related Specs**:
-- `.kiro/specs/ricecoder-providers/` - Provider abstraction and registry
-- `.kiro/specs/ricecoder-providers/design.md` - Provider trait and architecture
+
+- Provider abstraction and registry:
+  - Active: `.kiro/specs/ricecoder-providers/`
+  - Archived: `.kiro/specs/ricecoder/done-specs/ricecoder-providers/`
+
+- Provider trait and architecture:
+  - Active: `.kiro/specs/ricecoder-providers/design.md`
+  - Archived: `.kiro/specs/ricecoder/done-specs/ricecoder-providers/design.md`
 
 ---
 
@@ -44,7 +57,7 @@ Local Models Provider adds offline-first AI capabilities to RiceCoder's provider
 
 **Priority**: MUST
 
-**Implementation Location**: `ricecoder-providers/src/providers/ollama.rs`
+**Implementation Location**: `projects/ricecoder/crates/ricecoder-providers/src/providers/ollama.rs`
 
 ### Requirement 2: Model Discovery and Listing
 
@@ -91,7 +104,10 @@ Local Models Provider adds offline-first AI capabilities to RiceCoder's provider
 
 ## Dependencies
 
-- `.kiro/specs/ricecoder-providers/` - Provider abstraction layer
+- Provider abstraction layer:
+  - Active: `.kiro/specs/ricecoder-providers/` (if not archived)
+  - Archived: `.kiro/specs/ricecoder/done-specs/ricecoder-providers/`
+
 - `.kiro/specs/ricecoder-storage/` - Cache storage for responses
 
 ## Related Specs

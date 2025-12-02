@@ -18,6 +18,8 @@ The Sessions module provides multi-session support for running multiple agents i
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Session**: An isolated agent conversation and execution context
 - **Multi-session**: Running multiple sessions simultaneously
 - **Background Agent**: Agent running asynchronously without blocking

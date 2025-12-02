@@ -18,6 +18,8 @@ The Execution module provides execution plans, test running integration, and ste
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Execution Plan**: Proposed steps before execution
 - **Test Running**: Integrated test execution and validation
 - **Step Approval**: User confirmation before each step

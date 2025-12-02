@@ -20,6 +20,8 @@ MCP Integration enables RiceCoder to extend its capabilities through the Model C
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **MCP**: Model Context Protocol - a protocol for extending agents with custom tools and services
 - **MCP Server**: External service providing tools via MCP protocol
 - **Tool**: A function that an agent can invoke to perform actions

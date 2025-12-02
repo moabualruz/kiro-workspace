@@ -416,6 +416,7 @@ pub mod migration;
 pub mod packaging;
 pub mod profiling;
 pub mod protocol;
+pub mod providers;
 pub mod quality_checks;
 pub mod release;
 pub mod security;

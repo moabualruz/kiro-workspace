@@ -20,6 +20,8 @@ Undo/Redo System provides full change tracking, history management, and rollback
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Change**: A single modification to a file or system state
 - **Change History**: Complete record of all changes
 - **Undo**: Revert to previous state

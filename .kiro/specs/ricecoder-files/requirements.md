@@ -28,6 +28,8 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Atomic Write**: Write operation that either completes fully or not at all
 - **Rollback**: Reverting file changes to a previous state
 - **Audit Trail**: Complete log of all file operations

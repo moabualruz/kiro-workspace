@@ -16,6 +16,8 @@ Code Templates provide code generation from templates with variable substitution
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Template**: A code template with placeholders for variable substitution
 - **Placeholder**: A variable marker in templates (e.g., `{{Name}}`, `{{name_snake}}`)
 - **Variable Substitution**: Replacing placeholders with actual values

@@ -18,6 +18,8 @@ The Modes module provides different interaction modes including Code Mode, Ask M
 
 ## Glossary
 
+**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
+
 - **Code Mode**: Agent executes tasks and writes code
 - **Ask Mode**: Agent answers questions without executing
 - **Vibe Mode**: Quick prototyping without formal specs
