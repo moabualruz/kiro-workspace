@@ -193,55 +193,67 @@ Core infrastructure and essential features for basic functionality.
     - **Property 1: Spec format round-trip**
     - **Validates: Requirements Specs-1.1**
 
-- [ ] 9. File Management
-  - [ ] 9.1 Create ricecoder-files crate and implement safe file operations
+- [x] 9. File Management
+
+  - [x] 9.1 Create ricecoder-files crate and implement safe file operations
+
     - Create new crate: `crates/ricecoder-files/`
     - Implement atomic file write with temp files
     - Add permission preservation and error handling
     - _Requirements: Files-1.1, Files-1.2_
   
-  - [ ] 9.2 Implement backup and rollback functionality
+  - [x] 9.2 Implement backup and rollback functionality
+
     - Create backup directory structure
     - Implement automatic backup before writes
     - Add rollback to previous version
     - _Requirements: Files-2.1, Files-2.2_
   
-  - [ ] 9.3 Implement git integration for change tracking
+  - [x] 9.3 Implement git integration for change tracking
+
     - Detect git repository
     - Stage changes automatically
     - Create commits with change descriptions
     - _Requirements: Files-3.1, Files-3.2_
   
-  - [ ] 9.4 Implement file validation and integrity checks
+  - [x] 9.4 Implement file validation and integrity checks
+
     - Validate file syntax before writing
     - Check file permissions and ownership
     - Verify file integrity after write
     - _Requirements: Files-4.1, Files-4.2_
   
-  - [ ] 9.5 Write property tests for file operations
+  - [x] 9.5 Write property tests for file operations
+
     - **Property 1: File write safety**
     - **Validates: Requirements Files-1.1**
 
-- [ ] 10. Templates & Boilerplates
-  - [ ] 10.1 Create ricecoder-templates crate and implement template engine
+- [x] 10. Templates & Boilerplates
+
+
+  - [x] 10.1 Create ricecoder-templates crate and implement template engine
+
     - Create new crate: `crates/ricecoder-templates/`
     - Implement placeholder substitution ({{Name}}, {{name}}, {{NAME}}, etc.)
     - Support conditional blocks and loops
     - _Requirements: Templates-1.1, Templates-1.2_
   
-  - [ ] 10.2 Implement boilerplate scaffolding
+  - [x] 10.2 Implement boilerplate scaffolding
+
     - Load boilerplate definitions from config
     - Create project structure from boilerplate
     - Apply template substitutions to all files
     - _Requirements: Templates-2.1, Templates-2.2_
   
-  - [ ] 10.3 Implement template validation and testing
+  - [x] 10.3 Implement template validation and testing
+
     - Validate template syntax
     - Test placeholder substitution
     - Verify generated code compiles
     - _Requirements: Templates-3.1, Templates-3.2_
   
-  - [ ]* 10.4 Write property tests for template rendering
+  - [x] 10.4 Write property tests for template rendering
+
     - **Property 1: Template placeholder substitution**
     - **Validates: Requirements Templates-1.1**
 
@@ -270,7 +282,7 @@ Core infrastructure and essential features for basic functionality.
     - Support selective context inclusion
     - _Requirements: Research-4.1, Research-4.2_
   
-  - [ ]* 11.5 Write property tests for project analysis
+  - [ ] 11.5 Write property tests for project analysis
     - **Property 1: Project analysis consistency**
     - **Validates: Requirements Research-1.1**
 
@@ -296,7 +308,7 @@ Core infrastructure and essential features for basic functionality.
 ## Task Marking Convention
 
 - **No asterisk** (`- [ ] 1.1`): Required task for core functionality
-- **Asterisk** (`- [ ]* 1.1`): Optional task (testing, documentation) that can be deferred
+- **Asterisk** (`- [ ] 1.1`): Optional task (testing, documentation) that can be deferred
 - **Checked** (`- [x] 1.1`): Completed task
 
 Optional tasks marked with `*` are testing-related and can be deferred to focus on core feature implementation first. They should be completed before final release but can be skipped during initial development phases.
@@ -326,7 +338,7 @@ Advanced capabilities and agent framework.
     - Support auto-approval with flags
     - _Requirements: Generation-3.1, Generation-3.2_
   
-  - [ ]* 13.4 Write property tests for code generation
+  - [ ] 13.4 Write property tests for code generation
     - **Property 1: Generated code validity**
     - **Validates: Requirements Generation-2.1**
 
@@ -349,7 +361,7 @@ Advanced capabilities and agent framework.
     - Implement DocumentationAgent
     - _Requirements: Agents-3.1, Agents-3.2_
   
-  - [ ]* 14.4 Write property tests for agent orchestration
+  - [ ] 14.4 Write property tests for agent orchestration
     - **Property 1: Agent interface consistency**
     - **Validates: Requirements Agents-1.1**
 
@@ -372,7 +384,7 @@ Advanced capabilities and agent framework.
     - Support resume and rollback
     - _Requirements: Workflows-3.1, Workflows-3.2_
   
-  - [ ]* 15.4 Write property tests for workflow execution
+  - [ ] 15.4 Write property tests for workflow execution
     - **Property 1: Workflow state consistency**
     - **Validates: Requirements Workflows-3.1**
 
@@ -395,7 +407,7 @@ Advanced capabilities and agent framework.
     - Create execution reports
     - _Requirements: Execution-3.1, Execution-3.2_
   
-  - [ ]* 16.4 Write property tests for execution plans
+  - [ ] 16.4 Write property tests for execution plans
     - **Property 1: Plan validity**
     - **Validates: Requirements Execution-1.1**
 
@@ -418,7 +430,7 @@ Advanced capabilities and agent framework.
     - Add session list and management
     - _Requirements: Sessions-3.1, Sessions-3.2_
   
-  - [ ]* 17.4 Write property tests for session management
+  - [ ] 17.4 Write property tests for session management
     - **Property 1: Session persistence round-trip**
     - **Validates: Requirements Sessions-2.1**
 
@@ -441,7 +453,7 @@ Advanced capabilities and agent framework.
     - Add reasoning display in UI
     - _Requirements: Modes-3.1, Modes-3.2_
   
-  - [ ]* 18.4 Write property tests for mode switching
+  - [ ] 18.4 Write property tests for mode switching
     - **Property 1: Mode behavior consistency**
     - **Validates: Requirements Modes-1.1**
 
@@ -486,7 +498,7 @@ Production-ready features for MVP release.
     - Add quick fixes
     - _Requirements: LSP-3.1, LSP-3.2_
   
-  - [ ]* 20.4 Write property tests for LSP functionality
+  - [ ] 20.4 Write property tests for LSP functionality
     - **Property 1: LSP protocol compliance**
     - **Validates: Requirements LSP-1.1**
 
@@ -509,7 +521,7 @@ Production-ready features for MVP release.
     - Rank suggestions by relevance
     - _Requirements: Completion-3.1, Completion-3.2_
   
-  - [ ]* 21.4 Write property tests for completion
+  - [ ] 21.4 Write property tests for completion
     - **Property 1: Completion relevance**
     - **Validates: Requirements Completion-1.1**
 
@@ -532,7 +544,7 @@ Production-ready features for MVP release.
     - Add hook listing and inspection
     - _Requirements: Hooks-3.1, Hooks-3.2_
   
-  - [ ]* 22.4 Write property tests for hooks
+  - [ ] 22.4 Write property tests for hooks
     - **Property 1: Hook execution consistency**
     - **Validates: Requirements Hooks-1.1**
 

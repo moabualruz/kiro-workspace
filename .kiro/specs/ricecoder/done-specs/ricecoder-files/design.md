@@ -4,7 +4,7 @@
 
 **Date**: December 1, 2025
 
-**Phase**: Alpha
+**Phase**: Alpha (1a) - Basic, Beta (1b) - Full with Audit
 
 ---
 
@@ -316,51 +316,51 @@ Backup integrity is verified by comparing stored hash with computed hash of back
 
 ### Property 1: Atomic Write Integrity
 
-*For any* file write operation, either the complete content is written or the original file remains unchanged.
+For any file write operation, either the complete content is written or the original file remains unchanged.
 
-**Validates: Requirements 1.1, 1.4**
+Validates: Requirements 1.1, 1.4
 
 ### Property 2: Content Verification
 
-*For any* file write operation, the written content SHALL match the source content byte-for-byte after verification.
+For any file write operation, the written content SHALL match the source content byte-for-byte after verification.
 
-**Validates: Requirements 1.6**
+Validates: Requirements 1.6
 
 ### Property 3: Backup Restoration
 
-*For any* backed-up file, restoring from backup SHALL produce content identical to the original.
+For any backed-up file, restoring from backup SHALL produce content identical to the original.
 
-**Validates: Requirements 4.1, 4.3**
+Validates: Requirements 4.1, 4.3
 
 ### Property 4: Backup Integrity
 
-*For any* backup, computing the hash of the backup file SHALL match the stored hash, detecting any corruption.
+For any backup, computing the hash of the backup file SHALL match the stored hash, detecting any corruption.
 
-**Validates: Requirements 4.4**
+Validates: Requirements 4.4
 
 ### Property 5: Transaction Rollback
 
-*For any* transaction, rollback SHALL restore all files to their pre-transaction state.
+For any transaction, rollback SHALL restore all files to their pre-transaction state.
 
-**Validates: Requirements 2.2, 2.4**
+Validates: Requirements 2.2, 2.4
 
 ### Property 6: Conflict Detection
 
-*For any* file write to an existing path, the system SHALL detect the conflict and report it before overwriting.
+For any file write to an existing path, the system SHALL detect the conflict and report it before overwriting.
 
-**Validates: Requirements 1.2**
+Validates: Requirements 1.2
 
 ### Property 7: Audit Trail Completeness
 
-*For any* file operation, an audit entry SHALL be created with timestamp, path, operation type, and content hash.
+For any file operation, an audit entry SHALL be created with timestamp, path, operation type, and content hash.
 
-**Validates: Requirements 3.1**
+Validates: Requirements 3.1
 
 ### Property 8: Diff Round Trip
 
-*For any* two file versions, applying the generated diff to the old version SHALL produce the new version.
+For any two file versions, applying the generated diff to the old version SHALL produce the new version.
 
-**Validates: Requirements 3.4, 3.5**
+Validates: Requirements 3.4, 3.5
 
 ---
 
@@ -409,13 +409,29 @@ pub enum FileError {
 
 ## Code Reuse Strategy
 
-The implementation reuses existing utilities from `automation/src/utils/`:
+Following the "REUSE FIRST" principle from requirements, the implementation reuses existing utilities from `automation/src/utils/`:
 
-- **File operations**: Copy and adapt `automation/src/utils/fs.rs` for safe file I/O patterns
-- **Workspace detection**: Adapt `automation/src/core/workspace.rs` for project context detection
-- **Project utilities**: Leverage `automation/src/utils/project.rs` for project-specific operations
+- **File operations** (`automation/src/utils/fs.rs`): Copy and adapt safe file I/O patterns, error handling, and path utilities
+- **Workspace detection** (`automation/src/core/workspace.rs`): Adapt project context detection and workspace utilities
+- **Project utilities** (`automation/src/utils/project.rs`): Leverage project-specific operations and configuration handling
 
-This approach ensures consistency with existing patterns and reduces duplication.
+This approach ensures consistency with existing patterns, reduces duplication, and maintains alignment with the automation codebase.
+
+### Phase-Specific Implementation
+
+**Alpha (1a) - Basic Features**:
+- Safe file writing with atomic operations
+- Conflict detection and resolution (skip, overwrite)
+- Backup creation and restoration
+- Basic audit logging
+- Content verification
+
+**Beta (1b) - Full Features**:
+- Merge conflict resolution strategy
+- Git integration (status checking, auto-commit)
+- Comprehensive audit trail with change history
+- Diff generation and review
+- Advanced transaction management
 
 ## Testing Strategy
 

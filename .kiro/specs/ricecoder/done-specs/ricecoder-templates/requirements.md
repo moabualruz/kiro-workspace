@@ -24,6 +24,7 @@ Code Templates provide code generation from templates with variable substitution
 - **Template Engine**: System for parsing and rendering templates with variable substitution
 
 **Related Specs**:
+
 - `.kiro/specs/ricecoder-generation/` - Code generation system
 - `.kiro/specs/ricecoder-generation/design.md` - Generation architecture
 

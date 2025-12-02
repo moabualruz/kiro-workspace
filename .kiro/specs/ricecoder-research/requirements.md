@@ -18,10 +18,13 @@ The Research System provides project analysis and context gathering capabilities
 
 **Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
 
+- **Research System**: The component responsible for analyzing projects and gathering context
 - **Research-First**: Analyzing project context before making decisions or generating code
 - **Project Context**: Gathered information about project structure, dependencies, and patterns
 - **Pattern Detection**: Identifying coding patterns and architectural styles
 - **Standards Detection**: Extracting naming conventions and coding standards
+- **Semantic Index**: A searchable index of code symbols, references, and relationships
+- **Codebase-Wide Search**: Ability to find symbols and patterns across all project files
 
 ---
 
@@ -33,16 +36,16 @@ The Research System provides project analysis and context gathering capabilities
 
 #### Acceptance Criteria
 
-1. WHEN analyzing projects THEN the system SHALL analyze project structure recursively
-2. WHEN detecting dependencies THEN the system SHALL discover dependencies from manifest files
-3. WHEN detecting patterns THEN the system SHALL identify code patterns through analysis
-4. WHEN understanding architecture THEN the system SHALL detect architectural patterns
-5. WHEN detecting standards THEN the system SHALL extract naming conventions and coding standards
-6. WHEN analyzing repeatedly THEN the system SHALL cache analysis results
-7. WHEN indexing THEN the system SHALL build semantic index of entire codebase
-8. WHEN searching THEN the system SHALL support codebase-wide semantic search
-9. WHEN understanding THEN the system SHALL track cross-file relationships and dependencies
-10. WHEN contextualizing THEN the system SHALL provide relevant context to AI automatically
+1. WHEN analyzing projects THEN the Research System SHALL analyze project structure recursively
+2. WHEN detecting dependencies THEN the Research System SHALL discover dependencies from manifest files
+3. WHEN detecting patterns THEN the Research System SHALL identify code patterns through analysis
+4. WHEN understanding architecture THEN the Research System SHALL detect architectural patterns
+5. WHEN detecting standards THEN the Research System SHALL extract naming conventions and coding standards
+6. WHEN analyzing repeatedly THEN the Research System SHALL cache analysis results
+7. WHEN indexing THEN the Research System SHALL build semantic index of entire codebase
+8. WHEN searching THEN the Research System SHALL support codebase-wide semantic search
+9. WHEN understanding THEN the Research System SHALL track cross-file relationships and dependencies
+10. WHEN contextualizing THEN the Research System SHALL provide relevant context to AI automatically
 
 **Priority**: MUST
 
@@ -54,25 +57,32 @@ The Research System provides project analysis and context gathering capabilities
 
 #### Acceptance Criteria
 
-1. WHEN gathering context THEN the system SHALL collect information from project files
-2. WHEN extracting code THEN the system SHALL extract relevant code snippets
-3. WHEN understanding conventions THEN the system SHALL identify project conventions
-4. WHEN identifying patterns THEN the system SHALL find applicable patterns
-5. WHEN providing context THEN the system SHALL pass context to AI providers
+1. WHEN gathering context THEN the Research System SHALL collect information from project files
+2. WHEN extracting code THEN the Research System SHALL extract relevant code snippets
+3. WHEN understanding conventions THEN the Research System SHALL identify project conventions
+4. WHEN identifying patterns THEN the Research System SHALL find applicable patterns
+5. WHEN providing context THEN the Research System SHALL pass context to AI providers
 
 **Priority**: MUST
 
-### Requirement 3: Dependency Detection
+### Requirement 3: Multi-Language Dependency Detection
 
-**User Story:** As a developer, I want ricecoder to understand my dependencies, so that generated code uses existing libraries correctly.
+**User Story:** As a developer working with diverse technology stacks, I want ricecoder to understand dependencies across multiple languages, so that generated code integrates correctly with existing libraries.
 
 #### Acceptance Criteria
 
-1. WHEN analyzing Rust projects THEN the system SHALL parse Cargo.toml
-2. WHEN analyzing Node projects THEN the system SHALL parse package.json
-3. WHEN analyzing Python projects THEN the system SHALL parse pyproject.toml/requirements.txt
-4. WHEN analyzing Go projects THEN the system SHALL parse go.mod
-5. WHEN dependencies are found THEN the system SHALL extract version information
+1. WHEN analyzing Rust projects THEN the Research System SHALL parse Cargo.toml
+2. WHEN analyzing Node.js projects THEN the Research System SHALL parse package.json
+3. WHEN analyzing Python projects THEN the Research System SHALL parse pyproject.toml/requirements.txt
+4. WHEN analyzing Go projects THEN the Research System SHALL parse go.mod
+5. WHEN analyzing Java projects THEN the Research System SHALL parse pom.xml (Maven) and build.gradle (Gradle)
+6. WHEN analyzing Kotlin projects THEN the Research System SHALL parse build.gradle.kts and pom.xml
+7. WHEN analyzing .NET projects THEN the Research System SHALL parse .csproj and packages.config
+8. WHEN analyzing PHP projects THEN the Research System SHALL parse composer.json
+9. WHEN analyzing Ruby projects THEN the Research System SHALL parse Gemfile
+10. WHEN analyzing Swift projects THEN the Research System SHALL parse Package.swift
+11. WHEN analyzing Dart/Flutter projects THEN the Research System SHALL parse pubspec.yaml
+12. WHEN dependencies are found THEN the Research System SHALL extract version information and constraints
 
 **Priority**: MUST
 
@@ -82,10 +92,10 @@ The Research System provides project analysis and context gathering capabilities
 
 #### Acceptance Criteria
 
-1. WHEN analysis completes THEN the system SHALL cache results
-2. WHEN files change THEN the system SHALL invalidate affected cache entries
-3. WHEN cache is valid THEN the system SHALL use cached results
-4. WHEN reporting THEN the system SHALL provide cache statistics
+1. WHEN analysis completes THEN the Research System SHALL cache results
+2. WHEN files change THEN the Research System SHALL invalidate affected cache entries
+3. WHEN cache is valid THEN the Research System SHALL use cached results
+4. WHEN reporting THEN the Research System SHALL provide cache statistics
 
 **Priority**: SHOULD
 
