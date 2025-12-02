@@ -37,7 +37,7 @@ Custom Commands enable users to define their own commands with templates, argume
 
 **User Story**: As a user, I want to define custom commands in configuration, so that I can automate repetitive tasks.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN a custom command is defined in JSON THEN the system SHALL parse and register the command
 2. WHEN a custom command is defined in Markdown THEN the system SHALL parse and register the command
@@ -49,7 +49,7 @@ Custom Commands enable users to define their own commands with templates, argume
 
 **User Story**: As a user, I want to pass arguments to commands, so that I can customize command behavior.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN a command uses $ARGUMENTS THEN the system SHALL replace it with all provided arguments
 2. WHEN a command uses $1, $2, etc. THEN the system SHALL replace with specific arguments
@@ -61,7 +61,7 @@ Custom Commands enable users to define their own commands with templates, argume
 
 **User Story**: As a user, I want to include shell command output in prompts, so that I can use dynamic information.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN a command uses !command THEN the system SHALL execute the command and inject output
 2. WHEN shell command succeeds THEN the system SHALL include output in the prompt
@@ -73,7 +73,7 @@ Custom Commands enable users to define their own commands with templates, argume
 
 **User Story**: As a user, I want to include file content in commands, so that I can reference code in prompts.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN a command uses @filename THEN the system SHALL include file content in prompt
 2. WHEN file exists THEN the system SHALL read and include content
@@ -85,7 +85,7 @@ Custom Commands enable users to define their own commands with templates, argume
 
 **User Story**: As a user, I want to discover available commands and understand their usage, so that I can use them effectively.
 
-#### Acceptance Criteria
+**Acceptance Criteria**
 
 1. WHEN the user requests command list THEN the system SHALL display all available commands
 2. WHEN a command is selected THEN the system SHALL display its description

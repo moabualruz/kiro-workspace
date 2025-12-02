@@ -179,9 +179,9 @@ ricecoder/
 | CLI | `.kiro/specs/ricecoder/done-specs/ricecoder-cli/design.md` | ✅ Archived |
 | TUI | `.kiro/specs/ricecoder-tui/design.md` | ⏳ In Progress |
 | Providers | `.kiro/specs/ricecoder/done-specs/ricecoder-providers/design.md` | ✅ Archived |
-| **Permissions System** | `.kiro/specs/ricecoder-permissions/design.md` | ⏳ Pending |
+| **Permissions System** | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/design.md` | ✅ Archived |
 | Local Models | `.kiro/specs/ricecoder-local-models/design.md` | ⏳ Pending |
-| **Custom Commands** | `.kiro/specs/ricecoder-commands/design.md` | ⏳ Pending |
+| **Custom Commands** | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/design.md` | ✅ Archived |
 | Specs | `.kiro/specs/ricecoder-specs/design.md` | ⏳ Pending |
 | Files | `.kiro/specs/ricecoder-files/design.md` | ⏳ Pending |
 | Templates | `.kiro/specs/ricecoder-templates/design.md` | ⏳ Pending |
