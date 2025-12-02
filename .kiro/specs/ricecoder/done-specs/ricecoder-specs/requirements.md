@@ -46,7 +46,7 @@ The Specification System provides spec-driven development capabilities, includin
 7. WHEN inheriting specs in `projects/ricecoder/.ricecoder/specs/` THEN the system SHALL support hierarchy (project > feature > task) with explicit precedence
 8. WHEN converting specs in `projects/ricecoder/.ricecoder/specs/` THEN the system SHALL support conversion between YAML and Markdown formats with semantic equivalence
 
-**Priority**: MUST
+**Priority:** MUST
 
 ### Requirement 2: Spec Querying and Management
 
@@ -60,7 +60,7 @@ The Specification System provides spec-driven development capabilities, includin
 4. WHEN requesting metadata THEN the system SHALL provide spec metadata including version, author, and creation date
 5. WHEN a circular dependency exists THEN the system SHALL detect and report it with affected specs
 
-**Priority**: MUST
+**Priority:** MUST
 
 ### Requirement 3: AI-Assisted Spec Writing (Kiro-Style)
 
@@ -81,9 +81,9 @@ The Specification System provides spec-driven development capabilities, includin
 11. WHEN tracking THEN the system SHALL track spec evolution with timestamps and change history
 12. WHEN syncing THEN the system SHALL link specs to implementation tasks and track completion
 
-**Priority**: MUST (Beta)
+**Priority:** MUST (Beta)
 
-**Competitive Reference**: Kiro IDE spec-driven development workflow
+**Competitive Reference:** Kiro IDE spec-driven development workflow
 
 ### Requirement 4: Spec-Driven Development Workflow
 
@@ -97,7 +97,7 @@ The Specification System provides spec-driven development capabilities, includin
 4. WHEN implementing THEN the system SHALL link each task to specific acceptance criteria from requirements
 5. WHEN validating THEN the system SHALL verify all acceptance criteria are satisfied by implementation
 
-**Priority**: MUST
+**Priority:** MUST
 
 ### Requirement 5: Steering Files
 
@@ -114,9 +114,9 @@ The Specification System provides spec-driven development capabilities, includin
 7. WHEN validating steering in `projects/ricecoder/.ricecoder/steering/` THEN the system SHALL check steering syntax, structure, and semantic consistency
 8. WHEN steering in `projects/ricecoder/.ricecoder/steering/` is invalid THEN the system SHALL report validation errors with specific line numbers and suggestions
 
-**Priority**: MUST
+**Priority:** MUST
 
-**Competitive Reference**: Kiro IDE steering files
+**Competitive Reference:** Kiro IDE steering files
 
 ---
 

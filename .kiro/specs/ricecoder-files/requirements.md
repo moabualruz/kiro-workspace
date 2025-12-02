@@ -45,12 +45,12 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 #### Acceptance Criteria
 
-1. WHEN writing files THEN the system SHALL create backups before writing
-2. WHEN files exist THEN the system SHALL detect conflicts
-3. WHEN conflicts occur THEN the system SHALL support resolution strategies (skip/overwrite/merge)
-4. WHEN writing THEN the system SHALL implement atomic writes
-5. WHEN writes fail THEN the system SHALL support rollback
-6. WHEN writes complete THEN the system SHALL verify file integrity
+1. WHEN writing a file THEN the system SHALL create a backup of the original file before overwriting
+2. WHEN a file exists at the target path THEN the system SHALL detect the conflict and report it
+3. WHEN a conflict is detected THEN the system SHALL support three resolution strategies: skip (abort write), overwrite (replace existing), or merge (combine changes)
+4. WHEN writing a file THEN the system SHALL write to a temporary file first, then atomically rename to target path
+5. WHEN a write operation fails THEN the system SHALL support rollback to restore the original file from backup
+6. WHEN a write completes successfully THEN the system SHALL verify file integrity by comparing written content with source
 
 **Priority**: MUST
 
@@ -60,10 +60,10 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 #### Acceptance Criteria
 
-1. WHEN writing multiple files THEN the system SHALL support transactions
-2. WHEN any write fails THEN the system SHALL rollback all changes in transaction
-3. WHEN transaction completes THEN the system SHALL ensure all-or-nothing semantics
-4. WHEN rollback occurs THEN the system SHALL restore from backups
+1. WHEN writing multiple files THEN the system SHALL group them into a single transaction with a unique transaction ID
+2. WHEN any write in a transaction fails THEN the system SHALL rollback all completed writes in that transaction
+3. WHEN a transaction completes successfully THEN the system SHALL ensure all files are written (all-or-nothing semantics)
+4. WHEN a transaction is rolled back THEN the system SHALL restore all files to their pre-transaction state from backups
 
 **Priority**: MUST
 
@@ -73,11 +73,11 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 #### Acceptance Criteria
 
-1. WHEN files change THEN the system SHALL log all changes
-2. WHEN git is available THEN the system SHALL integrate with git
-3. WHEN configured THEN the system SHALL support auto-commit
-4. WHEN requested THEN the system SHALL provide change history
-5. WHEN reviewing THEN the system SHALL support change review before commit
+1. WHEN a file is written THEN the system SHALL log the operation with timestamp, file path, operation type (create/update/delete), and content hash
+2. WHEN git is available in the project THEN the system SHALL check git status and report modified/staged/untracked files
+3. WHEN configured with auto-commit enabled THEN the system SHALL automatically commit file changes to git with a descriptive message
+4. WHEN requested THEN the system SHALL provide change history showing all file operations with timestamps and diffs
+5. WHEN reviewing changes THEN the system SHALL display a unified diff before committing and allow accepting or rejecting changes
 
 **Priority**: MUST (Beta)
 
@@ -87,10 +87,10 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 #### Acceptance Criteria
 
-1. WHEN writing files THEN the system SHALL create backups automatically
-2. WHEN backups exist THEN the system SHALL manage backup retention
-3. WHEN restoring THEN the system SHALL support restore from backup
-4. WHEN verifying THEN the system SHALL verify backup integrity
+1. WHEN writing a file THEN the system SHALL automatically create a timestamped backup in the backup directory before overwriting
+2. WHEN backups accumulate THEN the system SHALL enforce a retention policy (keep last 10 backups per file, delete older backups)
+3. WHEN restoring from backup THEN the system SHALL copy the backup file to the target location and verify integrity
+4. WHEN verifying backup integrity THEN the system SHALL compute a hash of the backup and compare against the stored hash to detect corruption
 
 **Priority**: MUST
 

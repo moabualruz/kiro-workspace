@@ -10,7 +10,7 @@
 
 ## Overview
 
-The Specification System manages specs (requirements, design, tasks) and steering documents in the `projects/ricecoder/` project that guide code generation. Supports YAML (default) and Markdown formats. Provides spec discovery, loading, validation, querying, and AI-assisted spec writing capabilities to enable spec-driven development workflows. All specs are stored in `projects/ricecoder/.ricecoder/specs/` and all steering documents are stored in `projects/ricecoder/.ricecoder/steering/`.
+The Specification System manages specs (requirements, design, tasks) and steering documents in the `projects/ricecoder/` project that guide code generation and development. Supports YAML (default) and Markdown formats. Provides spec discovery, loading, validation, querying, AI-assisted spec writing, and spec-driven development workflow capabilities. All specs are stored in `projects/ricecoder/.ricecoder/specs/` and all steering documents are stored in `projects/ricecoder/.ricecoder/steering/`. The system enables developers to create comprehensive specifications through an iterative, AI-assisted process with explicit approval gates between phases (requirements → design → tasks → execution).
 
 ## Architecture
 
@@ -33,13 +33,19 @@ The Specification System manages specs (requirements, design, tasks) and steerin
 │  │    YAML      │  │   Markdown   │  │    Template          │   │
 │  │   Parser     │  │   Parser     │  │    Resolver          │   │
 │  └──────────────┘  └──────────────┘  └──────────────────────┘   │
+├──────────────────────────────────────────────────────────────────┤
+│  ┌──────────────┐  ┌──────────────┐  ┌──────────────────────┐   │
+│  │    AI Spec   │  │   Approval   │  │    Workflow          │   │
+│  │   Writer     │  │   Manager    │  │    Orchestrator      │   │
+│  └──────────────┘  └──────────────┘  └──────────────────────┘   │
 └──────────────────────────────────────────────────────────────────┘
 ```
 
-**Design Rationale**: The architecture separates concerns into three layers:
+**Design Rationale**: The architecture separates concerns into four layers:
 - **Management Layer**: Coordinates spec operations and lifecycle
 - **Query & Inheritance Layer**: Enables spec discovery, filtering, and hierarchical resolution
 - **Parsing Layer**: Handles format-specific parsing and serialization
+- **AI & Workflow Layer**: Manages AI-assisted spec writing, approval gates, and spec-driven development workflows
 
 ## Components
 
@@ -134,6 +140,40 @@ Resolves template references and inheritance.
 - Handles template inheritance
 - Merges template configurations
 - Supports template variables
+
+### AISpecWriter
+
+Manages AI-assisted spec writing with conversation history and approval gates.
+
+- Guides users through spec phases sequentially (requirements → design → tasks)
+- Maintains conversation history for context
+- Generates EARS-compliant requirements from user input
+- Creates design documents addressing all requirements
+- Breaks down work into actionable tasks with dependencies
+- Validates specs against EARS and INCOSE rules
+- Identifies gaps and suggests required sections
+- Manages approval gates between phases
+- Integrates with steering context for AI prompts
+
+### ApprovalManager
+
+Manages approval gates and phase transitions.
+
+- Enforces sequential phase progression
+- Tracks approval status for each phase
+- Prevents phase transitions without explicit approval
+- Records approval timestamps and approver information
+- Enables rollback to previous phases for revisions
+
+### WorkflowOrchestrator
+
+Orchestrates spec-driven development workflows.
+
+- Links specs to implementation tasks
+- Tracks task completion status
+- Validates implementation against acceptance criteria
+- Manages spec-to-implementation traceability
+- Supports iterative refinement with spec updates
 
 ## Data Models
 
@@ -242,6 +282,38 @@ pub struct ChangeDetail {
     pub new_value: Option<String>,
 }
 
+pub struct ConversationMessage {
+    pub id: String,
+    pub spec_id: String,
+    pub role: MessageRole,  // User, Assistant, System
+    pub content: String,
+    pub timestamp: DateTime<Utc>,
+}
+
+pub enum MessageRole {
+    User,
+    Assistant,
+    System,
+}
+
+pub struct ApprovalGate {
+    pub phase: SpecPhase,
+    pub approved: bool,
+    pub approved_at: Option<DateTime<Utc>>,
+    pub approved_by: Option<String>,
+    pub feedback: Option<String>,
+}
+
+pub struct SpecWritingSession {
+    pub id: String,
+    pub spec_id: String,
+    pub phase: SpecPhase,
+    pub conversation_history: Vec<ConversationMessage>,
+    pub approval_gates: Vec<ApprovalGate>,
+    pub created_at: DateTime<Utc>,
+    pub updated_at: DateTime<Utc>,
+}
+
 pub struct SpecQuery {
     pub name: Option<String>,
     pub spec_type: Option<SpecType>,
@@ -347,6 +419,36 @@ tasks:
 *For any* query with filters, the system SHALL return only specs matching all filter criteria, and results SHALL be consistent across multiple executions with identical input.
 
 **Validates: Requirements 2.1, 2.2**
+
+### Property 7: Phase Progression Enforcement
+
+*For any* spec writing session, phase transitions SHALL only occur after explicit approval of the current phase, and phases SHALL progress sequentially (requirements → design → tasks).
+
+**Validates: Requirements 3.1, 3.8**
+
+### Property 8: Conversation History Preservation
+
+*For any* spec writing session, all conversation messages SHALL be preserved with timestamps and roles, enabling context recovery and audit trails.
+
+**Validates: Requirements 3.7, 3.11**
+
+### Property 9: EARS Compliance Validation
+
+*For any* requirement generated by the AI, validation SHALL verify EARS pattern compliance (Ubiquitous, Event-driven, State-driven, Unwanted event, Optional feature, or Complex).
+
+**Validates: Requirements 3.3, 3.9**
+
+### Property 10: Steering Context Integration
+
+*For any* AI prompt generation, steering context from `projects/ricecoder/.ricecoder/steering/` SHALL be included with project steering taking precedence over global steering.
+
+**Validates: Requirements 5.5, 5.6**
+
+### Property 11: Spec-to-Task Traceability
+
+*For any* implementation task, there SHALL be explicit links to acceptance criteria from the requirements document, enabling validation of implementation against requirements.
+
+**Validates: Requirements 4.4, 4.5**
 
 ---
 
@@ -464,6 +566,53 @@ pub enum Severity {
 
 **Design Rationale**: Errors include file paths and line numbers to enable precise error reporting. Specific error types (CircularDependency, InheritanceConflict) help users understand and fix issues.
 
+## AI-Assisted Spec Writing Workflow
+
+The system guides users through spec creation with AI assistance and explicit approval gates:
+
+**Phase 1: Requirements**
+- User provides initial feature idea
+- AI expands with research findings and context
+- System generates EARS-compliant requirements
+- User reviews and approves requirements
+
+**Phase 2: Design**
+- AI generates design document addressing all requirements
+- System validates design completeness
+- User reviews and approves design
+
+**Phase 3: Tasks**
+- AI breaks down design into actionable tasks
+- System validates task dependencies and traceability
+- User reviews and approves tasks
+
+**Phase 4: Execution**
+- System links tasks to implementation
+- Tracks task completion and validates against acceptance criteria
+- Enables iterative refinement with spec updates
+
+**Key Features**:
+- Conversation history maintained throughout session
+- Approval gates prevent phase transitions without explicit approval
+- EARS and INCOSE validation as specs are written
+- Gap identification and suggestions for missing sections
+- Change tracking with timestamps and rationale
+
+## Steering Context Integration
+
+Steering documents guide AI behavior and code generation:
+
+**Steering Loading**:
+- Load from `projects/ricecoder/.ricecoder/steering/` (project-level)
+- Load from global steering (workspace-level)
+- Merge with project taking precedence over global
+
+**Steering Application**:
+- Include steering context in all AI prompts
+- Apply steering rules to generated code
+- Validate generated code against steering standards
+- Support steering-driven code generation
+
 ## Testing Strategy
 
 ### Unit Tests
@@ -474,6 +623,8 @@ pub enum Severity {
 - Query filtering and sorting
 - Inheritance resolution
 - Change tracking
+- EARS compliance validation
+- Phase progression logic
 
 ### Property-Based Tests
 
@@ -483,6 +634,11 @@ pub enum Severity {
 - **Property 4**: Spec inheritance precedence
 - **Property 5**: Circular dependency detection
 - **Property 6**: Query result consistency
+- **Property 7**: Phase progression enforcement
+- **Property 8**: Conversation history preservation
+- **Property 9**: EARS compliance validation
+- **Property 10**: Steering context integration
+- **Property 11**: Spec-to-task traceability
 
 ### Integration Tests
 
@@ -491,6 +647,9 @@ pub enum Severity {
 - Spec discovery and querying
 - Inheritance resolution with multiple levels
 - Change tracking and history
+- AI-assisted spec writing workflow with approval gates
+- Spec-to-task linking and traceability
+- Steering context in AI prompts
 
 ---
 

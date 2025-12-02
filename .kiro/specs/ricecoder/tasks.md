@@ -158,32 +158,38 @@ Core infrastructure and essential features for basic functionality.
     - **Property 1: Model availability consistency**
     - **Validates: Requirements LocalModels-2.1**
 
-- [ ] 8. Specification System
-  - [ ] 8.1 Create ricecoder-specs crate and implement spec file parser
+- [-] 8. Specification System
+
+  - [x] 8.1 Create ricecoder-specs crate and implement spec file parser
+
     - Create new crate: `crates/ricecoder-specs/`
     - Implement YAML/Markdown spec file parsing
     - Support requirements.md, design.md, tasks.md formats
     - _Requirements: Specs-1.1, Specs-1.2_
   
-  - [ ] 8.2 Implement spec validation and schema checking
+  - [x] 8.2 Implement spec validation and schema checking
+
     - Create spec schema validator
     - Validate requirement format (WHEN/THEN)
     - Validate design structure and milestones
     - _Requirements: Specs-2.1, Specs-2.2_
   
-  - [ ] 8.3 Implement steering file loading and merging
+  - [x] 8.3 Implement steering file loading and merging
+
     - Load steering files from .kiro/steering/
     - Implement steering file merging logic
     - Apply steering rules to spec context
     - _Requirements: Specs-3.1, Specs-3.2_
   
-  - [ ] 8.4 Implement spec context building
+  - [x] 8.4 Implement spec context building
+
     - Build complete context from spec files
     - Include requirements, design, and tasks
     - Resolve cross-references and links
     - _Requirements: Specs-4.1, Specs-4.2_
   
-  - [ ]* 8.5 Write property tests for spec parsing
+  - [x] 8.5 Write property tests for spec parsing
+
     - **Property 1: Spec format round-trip**
     - **Validates: Requirements Specs-1.1**
 
@@ -212,7 +218,7 @@ Core infrastructure and essential features for basic functionality.
     - Verify file integrity after write
     - _Requirements: Files-4.1, Files-4.2_
   
-  - [ ]* 9.5 Write property tests for file operations
+  - [ ] 9.5 Write property tests for file operations
     - **Property 1: File write safety**
     - **Validates: Requirements Files-1.1**
 
