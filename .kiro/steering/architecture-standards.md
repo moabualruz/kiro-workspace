@@ -10,154 +10,380 @@ inclusion: always
 
 ## Core Principles
 
-1. **Project Isolation by Default**: Each project under `/projects/` is completely independent; shared resources only created when explicitly requested. Never assume cross-project dependencies exist.
-2. **Metadata-Driven Design**: Use metadata and configuration as source of truth; avoid implicit assumptions and magic behavior. All constraints should be explicit and discoverable.
-3. **Deterministic Generation**: All code generation must be reproducible and produce consistent results across runs. Same input → identical output, always.
-4. **Governance Enforcement**: Enforce workspace rules consistently; make all constraints explicit and auditable. Rules defined in `.kiro/steering/` apply uniformly.
-5. **Rust-First Implementation**: Leverage Rust's type system, ownership model, and performance for core tools; prioritize safety and correctness over convenience.
+1. **Project Isolation by Default**: Each project under `/projects/` is completely independent; shared resources only created when explicitly requested.
+2. **Metadata-Driven Design**: Use metadata and configuration as source of truth; avoid implicit assumptions and magic behavior.
+3. **Deterministic Generation**: All code generation must be reproducible. Same input → identical output, always.
+4. **Governance Enforcement**: Enforce workspace rules consistently; make all constraints explicit and auditable.
+5. **Rust-First Implementation**: Leverage Rust's type system, ownership model, and performance for core tools.
 
 ---
 
-## Workspace Architecture
+## Workspace Organization
 
-| Aspect | Standard | Details |
-|--------|----------|---------|
-| **Project Structure** | `/projects/` for all project code | Each project is isolated; no implicit cross-project dependencies. Treat each project as independent unless explicitly instructed to share. |
-| **Shared Resources** | `/shared/` for opt-in sharing | Only created when explicitly requested; document all sharing decisions. Default assumption: no sharing. |
-| **Boilerplates** | `/boilerplates/` for scaffolding | Technology-specific project templates with consistent structure. Use to scaffold new projects; customize as needed. |
-| **Templates** | `/templates/` for code generation | Language-specific code templates with placeholder support. Always validate generated code before writing. |
-| **Configuration** | `.kiro/` for workspace config | Specs, steering, and settings; per-project specs in `.kiro/specs/<project>/`. Steering files apply workspace-wide. |
-| **Documentation** | Distributed by type | Best practices, knowledge base, style guides, operations guides. Link to comprehensive guides; don't duplicate content in steering. |
+### Project Structure
 
----
+All projects live in `/projects/` with complete independence:
 
-## Rust Module Organization
+```
+/projects/
+├── ricecoder/              # Main RiceCoder project
+│   ├── src/
+│   ├── tests/
+│   ├── Cargo.toml
+│   └── .kiro/specs/        # Project-specific specs
+├── other-project/
+│   └── ...
+```
 
-| Pattern | Use Case | When to Apply |
-|---------|----------|---------------|
-| **Re-Export Public Types** | Every module's `mod.rs` re-exports public types from submodules | Always. Enables `use crate::generation::Template` instead of `crate::generation::templates::Template`. |
-| **Simplified Imports** | Clean public API without exposing internal structure | Always for public modules. Internal modules can skip if not part of public API. |
-| **Prelude Pattern** | Convenience imports for commonly-used types | Use for modules with 5+ commonly-imported types. Example: `pub mod prelude { pub use super::*; }` |
-| **Error Types** | Always re-export at module level | Always. Enables `use crate::generation::Error` instead of `crate::generation::error::Error`. |
-| **Leaf Modules** | Single file with no submodules | Use when module has <3 related items. Otherwise create submodules with re-exports. |
+**Rules**:
+- Each project has its own `Cargo.toml`, `package.json`, or equivalent
+- No implicit dependencies between projects
+- Each project has its own `.kiro/specs/` directory
+- Cross-project dependencies must be explicitly documented in project README
 
----
+### Shared Resources
 
-## Code Generation and Templates
+Shared resources live in `/shared/` and are **opt-in only**:
 
-| Aspect | Standard | Implementation |
-|--------|----------|-----------------|
-| **Placeholder Support** | Support all name case variations | `{{Name}}`, `{{name}}`, `{{NAME}}`, `{{name-kebab}}`, `{{name_snake}}`, `{{NamePascal}}`, `{{nameCamel}}`. Always provide all variations. |
-| **Determinism** | Reproducible output, always | Same input → identical output. Never include timestamps, random data, or environment-specific values in generated code. |
-| **Language Support** | Multi-language templates | TypeScript, Python, Rust, Kotlin, Java, Go, PHP, Dart. Choose template based on target language. |
-| **Template Organization** | By domain and language | `templates/domain/entity/`, `templates/application/`, `templates/infrastructure/`. Organize for discoverability. |
-| **Validation** | Validate before writing | Always validate generated code syntax and schema before writing to disk. Provide clear error messages with context. |
-| **Idempotency** | Safe to run multiple times | Generating same template twice should produce identical results. Support overwrite and merge modes. |
+```
+/shared/
+├── README.md               # Explains what's shared and why
+├── common-types/           # Shared type definitions
+├── utilities/              # Reusable utility functions
+└── templates/              # Shared code templates
+```
 
----
-
-## API and Interface Design
-
-| Aspect | Standard | Implementation |
-|--------|----------|-----------------|
-| **CLI Design** | User-friendly, composable | Support both interactive and parameter modes. Work well with pipes and other CLI tools. Provide sensible defaults. |
-| **Error Messages** | Clear and actionable | Include context, suggestions, and links to documentation. Never output raw stack traces to users. |
-| **Output Formats** | Multiple format support | JSON for automation, human-readable text for CLI, structured logs for analysis. Default to human-readable. |
-| **Versioning** | Semantic versioning | Major.Minor.Patch; document breaking changes clearly. Maintain backward compatibility within major versions. |
-| **Backward Compatibility** | Never remove/rename fields | Add new fields with defaults; provide migration guides for breaking changes. Deprecate before removing. |
-| **Help and Documentation** | Comprehensive and discoverable | Every command should have `--help`. Include examples. Link to detailed documentation. |
+**Rules**:
+- Only create shared resources when explicitly requested
+- Document all sharing decisions in `/shared/README.md`
+- Shared code must be language-agnostic or clearly marked for specific languages
+- Shared resources must not create circular dependencies
 
 ---
 
-## Governance and Constraints
+## Module Organization (Rust)
 
-| Aspect | Standard | Implementation |
-|--------|----------|-----------------|
-| **Audit Trail** | All operations auditable | Log all significant operations with timestamps and context. Enable compliance and debugging. Store logs persistently. |
-| **Workspace Rules** | Explicit and enforced | Define in `.kiro/steering/`. Apply consistently across all projects. Never make implicit assumptions. |
-| **Approval Workflow** | Human approval required | Significant changes require explicit developer approval before execution. Provide clear diffs and impact analysis. |
-| **Security** | Defense in depth | Prevent cross-project contamination. Validate all inputs. Handle sensitive data carefully. Never log secrets. |
-| **Extensibility** | Plugin-ready design | Support custom generators, validators, and pipelines. Document extension points clearly. Provide examples. |
-| **Constraints** | Make explicit, not implicit | All workspace constraints should be discoverable in steering files or configuration. No magic behavior. |
+### Standard Module Structure
+
+```
+src/
+├── lib.rs                  # Root module; re-exports public API
+├── mod.rs                  # (if using src/mod.rs pattern)
+├── domain/
+│   ├── mod.rs              # Re-exports domain types
+│   ├── entity.rs
+│   ├── value_object.rs
+│   └── aggregate.rs
+├── application/
+│   ├── mod.rs              # Re-exports application types
+│   ├── service.rs
+│   └── dto.rs
+├── infrastructure/
+│   ├── mod.rs              # Re-exports infrastructure types
+│   ├── persistence.rs
+│   └── config.rs
+├── interfaces/
+│   ├── mod.rs              # Re-exports interface types
+│   ├── cli.rs
+│   └── api.rs
+└── utils/
+    ├── mod.rs              # Re-exports utility types
+    └── helpers.rs
+```
+
+### Module Re-export Pattern
+
+Every module must re-export its public types in `mod.rs`:
+
+```rust
+// src/domain/mod.rs
+pub use self::entity::Entity;
+pub use self::value_object::ValueObject;
+pub use self::aggregate::Aggregate;
+
+mod entity;
+mod value_object;
+mod aggregate;
+```
+
+**Benefits**:
+- Clean public API surface
+- Clear visibility boundaries
+- Easier refactoring (move implementation without changing imports)
+- Reduces import complexity for consumers
+
+### Public API Design
+
+Root `lib.rs` should re-export only the public API:
+
+```rust
+// src/lib.rs
+pub use crate::domain::{Entity, ValueObject};
+pub use crate::application::Service;
+
+mod domain;
+mod application;
+mod infrastructure;
+mod interfaces;
+mod utils;
+```
+
+**Rules**:
+- Only re-export types that are part of the public API
+- Keep internal modules private
+- Document public types with doc comments
+- Use `#![warn(missing_docs)]` to enforce documentation
 
 ---
 
-## Decision Guide for AI Assistants
+## Code Generation
 
-### When to Share Code Between Projects
+### Deterministic Output
 
-**Default**: Don't share. Each project is independent.
+All code generation must be reproducible:
 
-**Share only when**:
+```rust
+// ✓ Good: Same input always produces identical output
+fn generate_code(name: &str, fields: &[Field]) -> String {
+    // Deterministic: no timestamps, no random data
+    // Sorted output: consistent ordering
+}
 
-- Explicitly requested by user
-- Code is truly generic and language-agnostic
-- Sharing is documented in `.kiro/steering/` or project specs
-- No circular dependencies are created
-- Shared code has clear ownership and versioning
+// ✗ Bad: Non-deterministic output
+fn generate_code(name: &str) -> String {
+    format!("// Generated at {}", chrono::Local::now())
+}
+```
 
-**Never share**:
+**Rules**:
+- No timestamps in generated code
+- No random data or UUIDs
+- Sort collections before generating output
+- Use consistent formatting (same indentation, line endings)
 
-- Project-specific business logic
-- Configuration or secrets
-- Generated code (regenerate in each project)
-- Language-specific implementations
+### Name Case Variations
 
-### When to Create New Modules vs. Leaf Files
+Support all common name case variations:
 
-**Create a module** (directory with `mod.rs`) when:
+```rust
+pub struct NameVariations {
+    pub pascal_case: String,    // MyProject
+    pub camel_case: String,     // myProject
+    pub snake_case: String,     // my_project
+    pub kebab_case: String,     // my-project
+    pub upper_case: String,     // MY_PROJECT
+}
 
-- You have 3+ related items
-- Items will have submodules
-- You want to control public API with re-exports
+impl NameVariations {
+    pub fn from_input(input: &str) -> Self {
+        // Convert input to all variations
+        // Handle edge cases (numbers, special chars)
+    }
+}
+```
 
-**Use a leaf file** when:
+**Usage**:
+- Accept user input in any case
+- Normalize to canonical form
+- Provide all variations for template substitution
 
-- You have 1-2 related items
-- No submodules needed
-- Simple, self-contained functionality
+---
 
-### When to Use Templates vs. Boilerplates
+## Configuration and Metadata
 
-**Use boilerplates** to:
+### Configuration Hierarchy
 
-- Scaffold new projects quickly
-- Establish consistent project structure
-- Provide language-specific setup
+Configuration is loaded in priority order (highest to lowest):
 
-**Use templates** to:
+1. **Runtime overrides** (CLI flags, environment variables)
+2. **Project-level config** (`.ricecoder/config.yaml` or `Cargo.toml`)
+3. **User-level config** (`~/.ricecoder/config.yaml`)
+4. **Built-in defaults** (hardcoded in application)
 
-- Generate code within existing projects
-- Maintain consistency across similar components
-- Support multiple languages/frameworks
+### Configuration Format
 
-### When to Add to Steering vs. Comprehensive Guides
+Use YAML for human-readable configuration:
 
-**Add to steering** when:
+```yaml
+# .ricecoder/config.yaml
+project:
+  name: ricecoder
+  version: 0.1.0
+  
+features:
+  tui:
+    enabled: true
+    theme: dracula
+  
+  agents:
+    - name: chat
+      enabled: true
+    - name: diff
+      enabled: true
+```
 
-- Guidance applies workspace-wide
-- Decision criteria are needed
-- Quick reference is valuable
-- Guidance is stable and unlikely to change
+**Rules**:
+- Use YAML for configuration files
+- Provide schema validation
+- Support environment variable substitution (`${VAR_NAME}`)
+- Document all configuration options
 
-**Link to comprehensive guides** for:
+---
 
-- Detailed implementation examples
-- Step-by-step tutorials
-- Language-specific patterns
-- Troubleshooting and edge cases
+## Error Handling and Validation
+
+### Explicit Error Types
+
+Use explicit error types with context:
+
+```rust
+#[derive(Debug, thiserror::Error)]
+pub enum ProjectError {
+    #[error("Project not found: {0}")]
+    NotFound(String),
+    
+    #[error("Invalid configuration: {0}")]
+    InvalidConfig(String),
+    
+    #[error("IO error: {0}")]
+    IoError(#[from] std::io::Error),
+}
+```
+
+**Rules**:
+- Never use generic `String` errors in public APIs
+- Never use `anyhow::Error` in library code
+- Include context in error messages
+- Use `thiserror` crate for error definitions
+
+### Input Validation
+
+Validate all external input:
+
+```rust
+pub fn validate_project_name(name: &str) -> Result<(), ValidationError> {
+    if name.is_empty() {
+        return Err(ValidationError::Empty);
+    }
+    if !name.chars().all(|c| c.is_alphanumeric() || c == '_' || c == '-') {
+        return Err(ValidationError::InvalidCharacters);
+    }
+    Ok(())
+}
+```
+
+**Rules**:
+- Validate at system boundaries (CLI, API, file I/O)
+- Use allowlists for valid characters/patterns
+- Provide clear error messages
+- Never trust external input
+
+---
+
+## Dependency Management
+
+### Dependency Boundaries
+
+Respect layered architecture boundaries:
+
+```
+Interfaces (CLI, API) → Application → Domain
+                    ↓
+            Infrastructure (optional)
+```
+
+**Rules**:
+- Domain layer has no external dependencies (except std)
+- Application layer depends on domain only
+- Infrastructure layer can depend on domain and application
+- Interfaces layer can depend on all layers
+- Never create circular dependencies
+
+### Crate Organization
+
+For multi-crate projects:
+
+```
+Cargo.toml (workspace)
+├── crates/
+│   ├── domain/
+│   ├── application/
+│   ├── infrastructure/
+│   └── interfaces/
+```
+
+**Rules**:
+- Use workspace for multi-crate projects
+- Each crate has a single responsibility
+- Crates depend on lower layers only
+- Use path dependencies for workspace crates
+
+---
+
+## Testing Architecture
+
+### Test Organization
+
+```
+src/
+├── lib.rs
+└── module.rs
+
+tests/
+├── integration_tests.rs    # Integration tests
+└── fixtures/
+    └── sample_data.rs      # Test fixtures
+```
+
+**Rules**:
+- Unit tests live in `src/` (same file as code)
+- Integration tests live in `tests/`
+- Use `#[cfg(test)]` for test-only code
+- Organize fixtures in `tests/fixtures/`
+
+### Test Naming
+
+```rust
+#[test]
+fn test_validate_project_name_accepts_valid_names() {
+    // Test name describes what is being tested
+}
+
+#[test]
+fn test_validate_project_name_rejects_empty_string() {
+    // Test name describes the specific case
+}
+```
+
+**Rules**:
+- Test names describe the behavior being tested
+- Use `test_<function>_<scenario>` pattern
+- One assertion per test (or related assertions)
+- Use descriptive variable names
+
+---
+
+## Quick Reference
+
+| Aspect | Standard | Link |
+|--------|----------|------|
+| **Project Structure** | `/projects/` for all project code; each project is independent | [Architecture Guide - Projects](../../knowledge-base/architecture/#project-structure) |
+| **Shared Resources** | `/shared/` for opt-in sharing only | [Architecture Guide - Sharing](../../knowledge-base/architecture/#shared-resources) |
+| **Code Generation** | Deterministic, reproducible output; support all name case variations | [Architecture Guide - Generation](../../knowledge-base/architecture/#code-generation) |
+| **Module Organization** | Re-export public types in `mod.rs`; clean public APIs | [Architecture Guide - Modules](../../knowledge-base/architecture/#module-organization) |
+| **Error Handling** | Explicit error types with `thiserror`; no generic `String` errors | [Architecture Guide - Errors](../../knowledge-base/architecture/#error-handling) |
+| **Configuration** | YAML format; runtime → project → user → defaults hierarchy | [Architecture Guide - Configuration](../../knowledge-base/architecture/#configuration) |
 
 ---
 
 ## See Also
 
-- **Architecture Patterns**: [knowledge-base/architecture/](../../knowledge-base/architecture/)
-- **API Design**: [best-practices/api-design/](../../best-practices/api-design/)
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
-- **Rust Module Organization**: [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
-- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md)
-- **Specification-Driven Development**: [.kiro/steering/specification-process.md](./specification-process.md)
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
+- **Architecture Patterns**: [knowledge-base/architecture/](../../knowledge-base/architecture/) - Comprehensive patterns and examples
+- **API Design**: [best-practices/api-design/](../../best-practices/api-design/) - API design patterns
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards
+- **Agent Architecture**: [.kiro/steering/agent-architecture.md](./agent-architecture.md) - Agent design patterns
+- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Workspace organization
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Quality enforcement
 
 ---
 

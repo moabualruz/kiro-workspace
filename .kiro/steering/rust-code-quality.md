@@ -5,375 +5,328 @@ fileMatchPattern: ['**/src/**/*.rs', '**/tests/**/*.rs', '**/benches/**/*.rs']
 
 # Rust Code Quality Steering
 
-**Purpose**: Rust-specific code quality standards, compiler/linter configuration, and patterns for writing safe, idiomatic code. For comprehensive details, see [Rust Code Quality Guide](../../best-practices/rust/).
+**Purpose**: High-level guidance for Rust-specific code quality standards, compiler/linter configuration, and idiomatic patterns. Applies to all Rust code in the workspace. For comprehensive details, see [Rust Code Quality Guide](../../best-practices/rust/).
 
 ---
 
 ## Core Principles
 
-1. **Type Safety First**: Leverage Rust's type system for compile-time correctness. Use `Result<T, E>` for fallible operations; never use `unwrap()` in library code.
-2. **Zero Warnings**: All code must compile without compiler or clippy warnings. Warnings indicate potential bugs; fix them or suppress with explicit justification in comments.
-3. **Idiomatic Rust**: Follow Rust conventions and leverage language features effectively. Prefer pattern matching over conditionals; use iterators over loops; leverage trait-based design.
-4. **Explicit Over Implicit**: Make intent clear through explicit patterns and documentation. Avoid magic behavior; document non-obvious code with comments explaining the "why".
-5. **Safety and Performance**: Write efficient code without sacrificing readability or safety. Avoid unsafe blocks unless absolutely necessary; document safety invariants when used.
+1. **Memory Safety First**: Leverage Rust's compile-time memory safety guarantees. Safe code is guaranteed memory-safe; unsafe code requires explicit justification and documentation. See [Memory Safety Steering](./rust-memory-safety.md) for detailed guidance.
+
+2. **Type Safety Over Convenience**: Use Rust's type system for compile-time correctness. Prefer `Result<T, E>` over `Option<T>` for fallible operations; never use `unwrap()` or `panic!()` in library code. Use explicit error types with `thiserror` crate.
+
+3. **Zero Warnings Policy**: All code must compile without compiler or clippy warnings. Warnings indicate potential bugs; fix them or suppress with explicit `#[allow(...)]` comments including justification. Treat warnings as errors in CI/CD.
+
+4. **Idiomatic Rust**: Follow Rust conventions and leverage language features effectively. Prefer pattern matching over conditionals; use iterators over loops; use `?` operator for error propagation; leverage trait objects for polymorphism.
+
+5. **Explicit Over Implicit**: Make intent clear through explicit patterns and documentation. Avoid magic behavior; document non-obvious code with comments explaining *why*, not *what*. Use type-driven design to encode invariants in the type system.
 
 ---
 
-## Implementation Standards
+## Compiler and Linter Configuration
 
-| Aspect | Standard | Details |
-|--------|----------|---------|
-| **Compiler Warnings** | Deny all warnings in production | Use `#![deny(warnings)]` at crate root. Fix all warnings; never suppress without explicit justification. |
-| **Clippy Lints** | Deny all, warn pedantic, allow specific with justification | Configure in `Cargo.toml`: `[lints.clippy]` with `all = "deny"`, `pedantic = "warn"`. Document suppressions with `#[allow(...)]` comments. |
-| **Naming Conventions** | `snake_case` vars/functions, `PascalCase` types/traits, `SCREAMING_SNAKE_CASE` constants | Follow [style-guides/rust.md](../../style-guides/rust.md). Never use abbreviations unless universally recognized (e.g., `id`, `url`). |
-| **Error Handling** | Custom error types with `thiserror`, propagate with `?` operator | Define error types in `error.rs` or `errors.rs`. Use `Result<T>` type alias. Never silently swallow errors. |
-| **Module Organization** | Re-export public types in `mod.rs`, use prelude pattern | Follow [rust-module-organization.md](./rust-module-organization.md). Every module's `mod.rs` re-exports public types from submodules. |
-| **Documentation** | Doc comments on all public items with examples | Use `///` for doc comments. Include usage examples. Link to comprehensive guides. Never leave public APIs undocumented. |
-| **Testing** | Unit tests in same file, integration tests in `tests/` directory | Aim for 80%+ coverage. Test error cases and edge cases. Use `#[test]` for unit tests; create separate test files for integration tests. |
-| **Unsafe Code** | Minimize and document safety invariants | Use `unsafe` only when necessary. Document why it's safe with comments explaining invariants. Never use `unsafe` to suppress compiler errors. |
-
----
-
-## Decision Guide for AI Assistants
-
-### When to Use `Result<T, E>` vs. `Option<T>`
-
-**Use `Result<T, E>` when**:
-- Operation can fail with an error that needs context
-- Caller needs to know why operation failed
-- Error should be propagated up the call stack
-
-**Use `Option<T>` when**:
-- Value may or may not exist (no error context needed)
-- Absence of value is not an error condition
-- Caller doesn't need error details
-
-**Example**:
-```rust
-// Good: Result for fallible operations
-fn parse_config(path: &Path) -> Result<Config, ConfigError> { ... }
-
-// Good: Option for optional values
-fn find_user(id: u64) -> Option<User> { ... }
-
-// Bad: Option when error context is needed
-fn parse_config(path: &Path) -> Option<Config> { ... }  // Loses error info
-```
-
-### When to Use `unwrap()` vs. `?` vs. Error Handling
-
-**Never use `unwrap()` in**:
-- Library code (breaks composability)
-- Production code paths (causes panics)
-- Error handling (defeats the purpose)
-
-**Use `?` operator when**:
-- Propagating errors up the call stack
-- Error type implements `From<E>` for conversion
-- Caller is responsible for handling error
-
-**Use explicit error handling when**:
-- You need to recover from the error
-- You need to log or transform the error
-- You need to provide context or fallback
-
-**Example**:
-```rust
-// Good: Propagate with ?
-fn process_file(path: &Path) -> Result<Data> {
-    let content = std::fs::read_to_string(path)?;
-    parse_content(&content)
-}
-
-// Good: Explicit handling with recovery
-fn process_file_with_default(path: &Path) -> Data {
-    match std::fs::read_to_string(path) {
-        Ok(content) => parse_content(&content).unwrap_or_default(),
-        Err(e) => {
-            eprintln!("Warning: Failed to read file: {}", e);
-            Data::default()
-        }
-    }
-}
-
-// Bad: unwrap() in library code
-fn process_file(path: &Path) -> Data {
-    let content = std::fs::read_to_string(path).unwrap();  // Panics!
-    parse_content(&content).unwrap()
-}
-```
-
-### When to Use Pattern Matching vs. Conditionals
-
-**Use pattern matching when**:
-- Destructuring complex types
-- Handling multiple cases exhaustively
-- Combining conditions with data extraction
-
-**Use conditionals when**:
-- Simple boolean logic
-- Single condition check
-- Readability is clearer
-
-**Example**:
-```rust
-// Good: Pattern matching for exhaustive handling
-match result {
-    Ok(value) => process(value),
-    Err(e) if e.is_recoverable() => recover(),
-    Err(e) => return Err(e),
-}
-
-// Good: Conditional for simple check
-if let Some(value) = optional {
-    process(value);
-}
-
-// Bad: Nested conditionals instead of pattern matching
-if result.is_ok() {
-    if let Ok(value) = result {
-        process(value);
-    }
-}
-```
-
-### When to Use Traits vs. Concrete Types
-
-**Use traits when**:
-- Abstracting over multiple implementations
-- Enabling dependency injection
-- Defining interfaces for testing
-
-**Use concrete types when**:
-- Single implementation exists
-- Type is simple and unlikely to change
-- Performance is critical (avoid vtable overhead)
-
-**Example**:
-```rust
-// Good: Trait for abstraction
-trait DataStore {
-    fn get(&self, key: &str) -> Result<Data>;
-}
-
-// Good: Concrete type for simple cases
-struct Config {
-    timeout: Duration,
-    retries: u32,
-}
-
-// Bad: Over-engineering with traits
-trait ConfigProvider {
-    fn get_timeout(&self) -> Duration;
-}
-```
-
-### When to Suppress Clippy Warnings
-
-**Suppress only when**:
-- Warning is a false positive
-- Code is intentionally different for good reason
-- Performance or readability justifies suppression
-
-**Always document** with comment explaining why:
-```rust
-// Suppress: This pattern is intentional for performance reasons
-#[allow(clippy::needless_collect)]
-let items: Vec<_> = iter.collect();
-```
-
-**Never suppress** without justification or when:
-- Warning indicates actual bug
-- Code can be easily fixed
-- Suppression hides real issues
-
----
-
-## Common Rust Patterns and Anti-Patterns
-
-### ✅ Good Patterns
-
-**Explicit error types with context**:
-```rust
-use thiserror::Error;
-
-#[derive(Error, Debug)]
-pub enum ConfigError {
-    #[error("Failed to read config file: {0}")]
-    IoError(#[from] std::io::Error),
-    
-    #[error("Invalid configuration: {0}")]
-    ParseError(String),
-}
-
-pub fn load_config(path: &Path) -> Result<Config, ConfigError> {
-    let content = std::fs::read_to_string(path)?;
-    parse_config(&content)
-}
-```
-
-**Type-safe builder pattern**:
-```rust
-pub struct RequestBuilder {
-    url: String,
-    timeout: Option<Duration>,
-}
-
-impl RequestBuilder {
-    pub fn new(url: impl Into<String>) -> Self {
-        Self { url: url.into(), timeout: None }
-    }
-    
-    pub fn timeout(mut self, duration: Duration) -> Self {
-        self.timeout = Some(duration);
-        self
-    }
-    
-    pub fn build(self) -> Request {
-        Request { url: self.url, timeout: self.timeout.unwrap_or_default() }
-    }
-}
-```
-
-**Leveraging type system for validation**:
-```rust
-// Use newtypes to prevent invalid states
-pub struct UserId(u64);
-pub struct Email(String);
-
-// Compiler prevents mixing types
-fn get_user(id: UserId) -> Result<User> { ... }
-fn send_email(to: Email) -> Result<()> { ... }
-
-// Type mismatch caught at compile time
-get_user(email);  // Compile error!
-```
-
-### ❌ Anti-Patterns to Avoid
-
-**Using `unwrap()` in library code**:
-```rust
-// Bad: Panics on error
-pub fn parse_config(path: &Path) -> Config {
-    let content = std::fs::read_to_string(path).unwrap();
-    serde_json::from_str(&content).unwrap()
-}
-
-// Good: Propagate errors
-pub fn parse_config(path: &Path) -> Result<Config> {
-    let content = std::fs::read_to_string(path)?;
-    serde_json::from_str(&content).map_err(Into::into)
-}
-```
-
-**Ignoring errors silently**:
-```rust
-// Bad: Error is lost
-let _ = std::fs::remove_file(path);
-
-// Good: Handle or propagate error
-std::fs::remove_file(path)?;
-
-// Good: Explicit handling with logging
-if let Err(e) = std::fs::remove_file(path) {
-    eprintln!("Warning: Failed to remove file: {}", e);
-}
-```
-
-**Mixing error handling patterns**:
-```rust
-// Bad: Inconsistent error handling
-pub fn process() -> Result<Data> {
-    let x = get_data()?;  // Propagate
-    let y = parse_data(&x).unwrap();  // Panic
-    let z = validate_data(&y).ok()?;  // Convert Option to Result
-    Ok(z)
-}
-
-// Good: Consistent error handling
-pub fn process() -> Result<Data> {
-    let x = get_data()?;
-    let y = parse_data(&x)?;
-    let z = validate_data(&y)?;
-    Ok(z)
-}
-```
-
-**Over-using `unsafe` blocks**:
-```rust
-// Bad: unsafe without justification
-unsafe {
-    let ptr = &x as *const _ as *mut _;
-    *ptr = new_value;  // Undefined behavior!
-}
-
-// Good: unsafe only when necessary with documented invariants
-// SAFETY: We know this pointer is valid and properly aligned
-// because it comes from a mutable reference.
-unsafe {
-    std::ptr::write(ptr, value);
-}
-```
-
----
-
-## Integration with Other Steering
-
-### With Module Organization
-
-- Follow [rust-module-organization.md](./rust-module-organization.md) for all module structure
-- Re-export public types in every `mod.rs`
-- Use prelude pattern for commonly-imported types
-- Keep error types at module level for easy access
-
-### With Quality Standards
-
-- Apply [quality-standards.md](./quality-standards.md) for testing and documentation
-- Aim for 80%+ unit test coverage
-- Document all public APIs with examples
-- Test error cases and edge cases
-
-### With CLI Patterns
-
-- Apply [rust-cli-patterns.md](./rust-cli-patterns.md) for CLI-specific code
-- Use `thiserror` for CLI error types
-- Provide user-friendly error messages
-- Never output raw stack traces to users
-
----
-
-## Clippy Configuration Example
-
-Add to `Cargo.toml`:
+### Cargo.toml Lint Configuration
 
 ```toml
+[lints.rust]
+unsafe_code = "deny"
+missing_docs = "warn"
+missing_debug_implementations = "warn"
+
 [lints.clippy]
 all = "deny"
 pedantic = "warn"
 nursery = "warn"
-
-# Allow specific lints with justification
-cargo = "allow"  # Not applicable to libraries
 ```
 
-Add to `src/lib.rs` or `src/main.rs`:
+### Clippy Suppressions
+
+Only suppress clippy warnings with explicit justification:
 
 ```rust
-#![deny(warnings)]
-#![warn(missing_docs)]
+// ✓ Good: Explicit justification
+#[allow(clippy::module_name_repetitions)]
+// Naming convention requires this pattern for clarity
+pub struct ConfigConfig { ... }
+
+// ✗ Bad: No justification
+#[allow(clippy::module_name_repetitions)]
+pub struct ConfigConfig { ... }
 ```
+
+### Compiler Warnings
+
+Never ignore compiler warnings:
+
+```rust
+// ✓ Good: Fix the warning
+let x = 5;  // Use x or remove it
+println!("{}", x);
+
+// ✗ Bad: Suppress without fixing
+#[allow(unused_variables)]
+let x = 5;
+```
+
+---
+
+## Error Handling Standards
+
+### Use Result<T, E> for Fallible Operations
+
+```rust
+// ✓ Good: Explicit error type
+#[derive(Debug, thiserror::Error)]
+pub enum ConfigError {
+    #[error("File not found: {0}")]
+    NotFound(String),
+    #[error("Invalid format: {0}")]
+    InvalidFormat(String),
+}
+
+pub fn load_config(path: &str) -> Result<Config, ConfigError> {
+    // Implementation
+}
+
+// ✗ Bad: Generic error or unwrap
+pub fn load_config(path: &str) -> Config {
+    std::fs::read_to_string(path).unwrap()  // Panics on error
+}
+```
+
+### Never Use unwrap() in Library Code
+
+```rust
+// ✓ Good: Propagate error with ?
+pub fn process(input: &str) -> Result<Output, ProcessError> {
+    let parsed = parse(input)?;
+    Ok(Output::new(parsed))
+}
+
+// ✗ Bad: unwrap() in library code
+pub fn process(input: &str) -> Output {
+    let parsed = parse(input).unwrap();  // Panics if parse fails
+    Output::new(parsed)
+}
+```
+
+### Use thiserror for Error Types
+
+```rust
+// ✓ Good: thiserror with context
+use thiserror::Error;
+
+#[derive(Debug, Error)]
+pub enum AgentError {
+    #[error("Agent '{name}' not found")]
+    NotFound { name: String },
+    
+    #[error("Configuration error: {0}")]
+    Config(#[from] ConfigError),
+    
+    #[error("IO error: {0}")]
+    Io(#[from] std::io::Error),
+}
+
+// ✗ Bad: Generic String errors
+pub fn get_agent(name: &str) -> Result<Agent, String> {
+    Err(format!("Agent {} not found", name))
+}
+```
+
+---
+
+## Naming Conventions
+
+| Category | Convention | Example |
+|----------|-----------|---------|
+| **Variables** | `snake_case` | `let config_path = ...` |
+| **Functions** | `snake_case` | `fn load_config() { }` |
+| **Types** | `PascalCase` | `struct ConfigManager { }` |
+| **Constants** | `UPPER_SNAKE_CASE` | `const MAX_RETRIES: u32 = 3;` |
+| **Traits** | `PascalCase` | `trait Configurable { }` |
+| **Modules** | `snake_case` | `mod config_manager { }` |
+| **Lifetimes** | `'lowercase` | `fn borrow<'a>(x: &'a str)` |
+| **Type Parameters** | `PascalCase` | `fn process<T: Serialize>(item: T)` |
+
+---
+
+## Testing Standards
+
+### Test Organization
+
+```rust
+// Unit tests in same file as code
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_load_config_success() {
+        // Test successful case
+    }
+
+    #[test]
+    fn test_load_config_file_not_found() {
+        // Test error case
+    }
+}
+```
+
+### Test Naming
+
+```rust
+// ✓ Good: Descriptive test names
+#[test]
+fn test_validate_project_name_accepts_valid_names() { }
+
+#[test]
+fn test_validate_project_name_rejects_empty_string() { }
+
+// ✗ Bad: Vague test names
+#[test]
+fn test_validation() { }
+
+#[test]
+fn test_error() { }
+```
+
+### Test Coverage
+
+- All public APIs must have tests
+- Test both success and error paths
+- Use property-based testing for deterministic operations
+- Aim for 80%+ unit test coverage
+
+---
+
+## Documentation Standards
+
+### Doc Comments for Public Items
+
+```rust
+// ✓ Good: Clear, concise doc comments
+/// Loads configuration from the specified file.
+///
+/// # Arguments
+/// * `path` - Path to the configuration file
+///
+/// # Returns
+/// Returns `Ok(Config)` on success, or `ConfigError` on failure.
+///
+/// # Errors
+/// Returns `ConfigError::NotFound` if the file doesn't exist.
+/// Returns `ConfigError::InvalidFormat` if the file is malformed.
+///
+/// # Example
+/// ```
+/// let config = load_config("config.yaml")?;
+/// ```
+pub fn load_config(path: &str) -> Result<Config, ConfigError> { }
+
+// ✗ Bad: Missing or vague doc comments
+pub fn load_config(path: &str) -> Result<Config, ConfigError> { }
+```
+
+### Inline Comments
+
+```rust
+// ✓ Good: Explain *why*, not *what*
+// Use Arc<Mutex<T>> to allow safe concurrent access
+let shared_state = Arc::new(Mutex::new(state));
+
+// ✗ Bad: Explain *what* (code already shows this)
+// Create an Arc with a Mutex
+let shared_state = Arc::new(Mutex::new(state));
+```
+
+---
+
+## Common Patterns
+
+### Pattern: Result Propagation
+
+```rust
+// ✓ Good: Use ? operator
+pub fn process(input: &str) -> Result<Output, Error> {
+    let parsed = parse(input)?;
+    let validated = validate(&parsed)?;
+    Ok(Output::new(validated))
+}
+
+// ✗ Bad: Manual error handling
+pub fn process(input: &str) -> Result<Output, Error> {
+    match parse(input) {
+        Ok(parsed) => match validate(&parsed) {
+            Ok(validated) => Ok(Output::new(validated)),
+            Err(e) => Err(e),
+        },
+        Err(e) => Err(e),
+    }
+}
+```
+
+### Pattern: Pattern Matching
+
+```rust
+// ✓ Good: Pattern matching
+match result {
+    Ok(value) => println!("Success: {}", value),
+    Err(e) => eprintln!("Error: {}", e),
+}
+
+// ✗ Bad: Conditional checks
+if result.is_ok() {
+    println!("Success: {}", result.unwrap());
+} else {
+    eprintln!("Error: {}", result.unwrap_err());
+}
+```
+
+### Pattern: Iterator Chains
+
+```rust
+// ✓ Good: Iterator chains
+let results: Vec<_> = items
+    .iter()
+    .filter(|item| item.is_valid())
+    .map(|item| process(item))
+    .collect();
+
+// ✗ Bad: Manual loops
+let mut results = Vec::new();
+for item in items {
+    if item.is_valid() {
+        results.push(process(item));
+    }
+}
+```
+
+---
+
+## Quick Reference
+
+| Aspect | Standard | When to Apply |
+|--------|----------|---------------|
+| **Compiler Warnings** | Deny all; fix or suppress with justification | All code; enforce in CI |
+| **Clippy Lints** | `all = "deny"`, `pedantic = "warn"` | All code; enforce in CI |
+| **Error Types** | Explicit `Result<T, E>` with `thiserror` | All fallible operations |
+| **Unwrap** | Never in library code; only in tests/binaries | Library: forbidden; tests: acceptable |
+| **Naming** | `snake_case` vars/functions, `PascalCase` types | All code; enforce with clippy |
+| **Tests** | All public APIs; both success and error paths | All public APIs |
+| **Doc Comments** | Required for all public items | All public types/functions |
 
 ---
 
 ## See Also
 
-- **Rust Code Quality Guide**: [best-practices/rust/](../../best-practices/rust/)
-- **Rust Module Organization**: [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
-- **Rust CLI Patterns**: [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
-- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md)
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
+- **Rust Code Quality Guide**: [best-practices/rust/](../../best-practices/rust/) - Comprehensive patterns and examples
+- **Memory Safety Steering**: [.kiro/steering/rust-memory-safety.md](./rust-memory-safety.md) - Memory safety guarantees and patterns
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Module organization and project structure
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - General quality standards and testing
+- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions
 
 ---
 
 **For detailed guidance, examples, implementation details, and best practices, see the [Rust Code Quality Guide](../../best-practices/rust/).**
+

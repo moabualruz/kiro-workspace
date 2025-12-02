@@ -4,186 +4,128 @@ inclusion: always
 
 # Language Steering
 
-**Purpose**: Language-specific patterns, conventions, and best practices for all workspace projects. For comprehensive details, see [Language Style Guides](../../style-guides/).
+**Purpose**: High-level guidance for language-specific patterns, conventions, and best practices. Language idioms always take precedence over workspace preferences. For comprehensive details, see [Language Style Guides](../../style-guides/).
 
 ---
 
 ## Core Principles
 
-1. **Language-First Conventions**: Follow language-specific naming and style conventions before applying workspace preferences. Language idioms take precedence over workspace preferences.
-2. **Consistent Patterns**: Use language-native patterns and idioms; avoid forcing patterns from other languages into contexts where they don't belong.
-3. **Type Safety**: Leverage each language's type system for validation and correctness. Avoid `any` types and unsafe patterns.
-4. **Error Handling**: Use language-native error handling mechanisms with explicit error propagation. Never silently swallow errors.
-5. **Testing**: Write tests using language-native frameworks and patterns. Follow the testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%).
+1. **Language Idioms First**: Follow language-specific conventions and idioms before workspace preferences. When in doubt, choose the idiomatic approach for the language. Never force patterns from other languages.
+2. **Type Safety Over Flexibility**: Leverage each language's type system for compile-time correctness. Avoid `any` types, implicit coercions, and unsafe patterns. Use strict type checking modes.
+3. **Explicit Error Handling**: Use language-native error handling with explicit propagation. Never silently swallow errors or use generic error types. Errors must be specific and actionable.
+4. **Idiomatic Patterns**: Use language-native patterns and constructs. Prefer pattern matching over conditionals (Rust), async/await over callbacks (TypeScript), context managers over try/finally (Python).
+5. **Comprehensive Testing**: Write tests using language-native frameworks. Follow testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%). All public APIs must have tests.
 
 ---
 
-## Language Quick Reference
-
-| Language | Naming Conventions | Key Patterns | Style Guide |
-|----------|-------------------|--------------|-------------|
-| **TypeScript** | `camelCase` vars/functions, `PascalCase` classes/types | Type safety, async/await, discriminated unions | [style-guides/typescript.md](../../style-guides/typescript.md) |
-| **Python** | `snake_case` vars/functions, `PascalCase` classes | Type hints, async/await, custom exceptions | [style-guides/python.md](../../style-guides/python.md) |
-| **Rust** | `snake_case` vars/functions, `PascalCase` types/traits | Ownership, Result types, trait-based design | [style-guides/rust.md](../../style-guides/rust.md) |
-| **Kotlin** | `camelCase` vars/functions, `PascalCase` classes | Null safety, coroutines, data classes | [style-guides/kotlin.md](../../style-guides/kotlin.md) |
-| **Java** | `camelCase` vars/functions, `PascalCase` classes | Generics, streams, dependency injection | [style-guides/java.md](../../style-guides/java.md) |
-| **Go** | `camelCase` unexported, `PascalCase` exported | Explicit error handling, interfaces, concurrency | [style-guides/go.md](../../style-guides/go.md) |
-| **PHP** | `$camelCase` vars, `snake_case` functions, `PascalCase` classes | Type declarations, dependency injection, traits | [style-guides/php.md](../../style-guides/php.md) |
-| **Dart** | `camelCase` vars/functions, `PascalCase` classes | Null safety, async/await, mixins | [style-guides/dart.md](../../style-guides/dart.md) |
-
----
-
-## Error Handling by Language
-
-| Language | Pattern | Example |
-|----------|---------|---------|
-| **TypeScript** | Throw `Error` or custom error classes; use try/catch | `throw new ValidationError("Invalid input")` |
-| **Python** | Raise custom exceptions; use try/except | `raise ValueError("Invalid input")` |
-| **Rust** | Return `Result<T, E>`; use `?` operator for propagation | `fn validate() -> Result<(), Error> { ... }` |
-| **Kotlin** | Throw exceptions or use sealed classes for typed errors | `throw IllegalArgumentException("Invalid input")` |
-| **Java** | Throw checked/unchecked exceptions; use try/catch/finally | `throw new IllegalArgumentException("Invalid input")` |
-| **Go** | Return error as last value; check explicitly | `if err != nil { return err }` |
-| **PHP** | Throw exceptions; use try/catch | `throw new InvalidArgumentException("Invalid input")` |
-
----
-
-## Language-Specific Implementation Guidance
+## Language-Specific Standards
 
 ### Rust
 
-- Always use `Result<T, E>` for fallible operations; never use `unwrap()` in library code
-- Leverage the type system for compile-time correctness
-- Use trait-based design for abstraction and polymorphism
-- See [rust-code-quality.md](./rust-code-quality.md) and [rust-module-organization.md](./rust-module-organization.md) for detailed guidance
+**When to Use**: Core tools, performance-critical code, systems programming, CLI applications.
+
+**Key Standards**:
+- Naming: `snake_case` for variables/functions, `PascalCase` for types/traits
+- Formatter: `rustfmt` (non-negotiable)
+- Linter: `clippy` with `all = "deny"` (zero warnings)
+- Error Handling: `Result<T, E>` with `thiserror` crate; use `?` operator
+- Memory: Leverage ownership/borrowing; avoid `clone()` without justification
+- Testing: Unit tests in `src/`, integration tests in `tests/`
+
+**Guidance**: See [Rust Code Quality Steering](./rust-code-quality.md) and [Rust Style Guide](../../style-guides/rust.md).
 
 ### TypeScript
 
-- Enable strict mode in `tsconfig.json`; never use `any` types
-- Use discriminated unions for type-safe error handling
-- Prefer `const` over `let`; avoid `var`
-- Use async/await over promise chains
+**When to Use**: Web frontends, Node.js backends, CLI tools with rapid iteration.
+
+**Key Standards**:
+- Naming: `camelCase` for variables/functions, `PascalCase` for types/classes
+- Formatter: `prettier` (non-negotiable)
+- Linter: `ESLint` with strict config; no `any` types
+- Error Handling: `throw Error` with specific error classes; use try/catch
+- Type Safety: Strict mode enabled; use discriminated unions for variants
+- Testing: Jest or Vitest; unit tests in `__tests__/` or `.test.ts` files
+
+**Guidance**: See [TypeScript Style Guide](../../style-guides/typescript.md).
 
 ### Python
 
-- Use type hints on all function signatures
-- Leverage dataclasses or Pydantic for data validation
-- Use custom exception classes for domain-specific errors
-- Follow PEP 8 naming conventions strictly
+**When to Use**: Data processing, scripting, rapid prototyping, machine learning.
+
+**Key Standards**:
+- Naming: `snake_case` for variables/functions, `PascalCase` for classes
+- Formatter: `black` (non-negotiable)
+- Linter: `pylint` or `flake8` with strict config
+- Error Handling: `raise Exception` with specific exception types; use context managers
+- Type Safety: Type hints required; use `mypy` in strict mode
+- Testing: `pytest` or `unittest`; tests in `tests/` directory
+
+**Guidance**: See [Python Style Guide](../../style-guides/python.md).
 
 ### Go
 
-- Always check errors explicitly; never ignore error returns
-- Use interfaces for abstraction; keep them small (1-3 methods)
-- Leverage goroutines for concurrency; use channels for communication
-- Avoid global state; prefer dependency injection
+**When to Use**: Microservices, concurrent systems, cloud-native tools.
+
+**Key Standards**:
+- Naming: `camelCase` for unexported, `PascalCase` for exported identifiers
+- Formatter: `go fmt` (non-negotiable)
+- Linter: `golangci-lint` with strict config
+- Error Handling: Return `error` as last return value; check explicitly
+- Concurrency: Use goroutines and channels; avoid shared memory
+- Testing: `testing` package; tests in `*_test.go` files
+
+**Guidance**: See [Go Style Guide](../../style-guides/go.md).
 
 ### Java/Kotlin
 
-- Use generics for type safety; avoid raw types
-- Leverage streams API for functional operations
-- Use dependency injection frameworks (Spring, Dagger)
-- Kotlin: prefer data classes, sealed classes, and extension functions
+**When to Use**: Enterprise applications, JVM-based systems, Android development.
 
-### PHP
+**Key Standards**:
+- Naming: `camelCase` for variables/methods, `PascalCase` for classes
+- Formatter: `google-java-format` (Java) or `ktfmt` (Kotlin)
+- Linter: `checkstyle` (Java) or `ktlint` (Kotlin)
+- Error Handling: `throw Exception` with specific exception types; use try-with-resources
+- Type Safety: Generics required; avoid raw types
+- Testing: JUnit or Kotest; tests in `src/test/`
 
-- Use type declarations on all function parameters and return types
-- Leverage PSR standards for consistency
-- Use dependency injection containers
-- Avoid global state and superglobals
-
----
-
-## Decision Guide for AI Assistants
-
-### When Choosing a Language
-
-- **Rust**: Core tools, performance-critical code, CLI applications, systems programming
-- **TypeScript**: Web frontends, Node.js backends, full-stack applications
-- **Python**: Data processing, scripting, rapid prototyping, machine learning
-- **Go**: Microservices, concurrent systems, cloud-native applications
-- **Java/Kotlin**: Enterprise applications, Android development, large-scale systems
-- **PHP**: Web applications, content management systems
-- **Dart**: Flutter mobile applications, cross-platform UI
-
-### When to Apply Workspace vs Language Conventions
-
-**Always apply language conventions for**:
-
-- Naming (camelCase, snake_case, PascalCase)
-- Error handling patterns
-- Async/concurrency patterns
-- Module/package organization
-- Testing frameworks and patterns
-
-**Apply workspace conventions for**:
-
-- File naming (when language doesn't specify)
-- Directory structure (when language doesn't specify)
-- Documentation format (markdown, doc comments)
-- Commit message format
-- CI/CD pipeline structure
-
-**When in conflict**: Language conventions always win.
-
-### Common Pitfalls to Avoid
-
-- ❌ Using `any` types in TypeScript; use proper typing instead
-- ❌ Silently catching exceptions; always handle or propagate errors
-- ❌ Mixing error handling patterns (e.g., exceptions + return codes)
-- ❌ Ignoring language-specific idioms (e.g., using loops instead of streams in Java)
-- ❌ Forcing naming conventions from one language into another
-- ❌ Writing tests in wrong framework for the language
-- ❌ Ignoring null/nil safety features (use Optional, Option, nullable types)
+**Guidance**: See [Java Style Guide](../../style-guides/java.md) or [Kotlin Style Guide](../../style-guides/kotlin.md).
 
 ---
 
-## AI Assistant Decision Tree
+## Quick Reference: Decision Matrix
 
-### Step 1: Identify the Language
+| Scenario | Decision | Rationale |
+|----------|----------|-----------|
+| **Naming conflict** | Use language convention | Language idioms are more familiar to developers |
+| **Error handling** | Use language-native mechanism | Each language has evolved its own best practices |
+| **Type safety** | Enable strict mode for language | Catch errors at compile-time, not runtime |
+| **Code style** | Use language formatter | Consistency within language community matters more |
+| **Testing framework** | Use language-native framework | Developers expect familiar tools |
+| **Pattern choice** | Use idiomatic pattern for language | Avoid forcing patterns from other languages |
 
-When working with code, first identify the target language. If not specified, check:
+---
 
-1. File extension (`.ts`, `.py`, `.rs`, etc.)
-2. Project configuration (package.json, Cargo.toml, pyproject.toml, etc.)
-3. Existing codebase patterns
-4. User request context
+## Common Pitfalls to Avoid
 
-### Step 2: Apply Language-Specific Conventions
-
-Once language is identified:
-
-1. **Check the language's style guide** in `style-guides/` directory
-2. **Apply naming conventions** from the quick reference table below
-3. **Use language-native patterns** for error handling, async, testing
-4. **Never override** language conventions with workspace preferences
-
-### Step 3: When Language Doesn't Specify
-
-For aspects not covered by language conventions:
-
-1. Check workspace conventions in `.kiro/steering/`
-2. Apply workspace standards for file naming, directory structure, documentation
-3. Document any custom decisions in code comments
-
-### Step 4: Validate Against Quality Standards
-
-Before finalizing code:
-
-1. Check [quality-standards.md](./quality-standards.md) for code quality requirements
-2. Verify type safety and error handling
-3. Ensure tests follow language-native patterns
-4. Confirm documentation is complete
+- ❌ Using `any` types in TypeScript or generic `Object` in Java
+- ❌ Silently catching exceptions without re-throwing or logging
+- ❌ Ignoring compiler/linter warnings
+- ❌ Forcing functional patterns in imperative languages (or vice versa)
+- ❌ Mixing naming conventions within the same file
+- ❌ Using generic error types instead of specific exceptions
+- ❌ Skipping tests for "simple" code
 
 ---
 
 ## See Also
 
 - **Style Guides**: [style-guides/](../../style-guides/) - Language-specific conventions and patterns
-- **Rust Guidance**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md), [.kiro/steering/rust-module-organization.md](./rust-module-organization.md), [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Code quality across all languages
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns and API design
-- **Testing Best Practices**: [best-practices/testing/](../../best-practices/testing/) - Language-agnostic testing strategies
+- **Rust Guidance**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - General quality standards
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns
+- **Code Review Standards**: [.kiro/steering/code-review-standards.md](./code-review-standards.md) - Review criteria
 
 ---
 
 **For detailed guidance, examples, implementation details, and best practices, see the [Language Style Guides](../../style-guides/).**
+

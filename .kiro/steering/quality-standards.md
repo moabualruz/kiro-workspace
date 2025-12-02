@@ -4,162 +4,120 @@ inclusion: always
 
 # Quality Standards Steering
 
-**Purpose**: High-level guidance for code quality, testing strategies, and quality enforcement. For comprehensive details, see [Quality Standards Guide](../../best-practices/code-quality/).
+**Purpose**: High-level guidance for code quality, testing strategies, and quality enforcement across all projects. For comprehensive details, see [Quality Standards Guide](../../best-practices/code-quality/).
 
 ---
 
 ## Core Principles
 
-1. **Zero Warnings in Production**: All code must compile/lint without warnings. Warnings indicate potential bugs; fix them or suppress with explicit justification.
-2. **Language-First Conventions**: Follow language-specific naming and style conventions before workspace preferences. Language idioms always take precedence.
-3. **Type Safety First**: Leverage language type systems for correctness. Avoid `any` types, unsafe patterns, and implicit coercions.
-4. **Comprehensive Testing**: Use testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%). All public APIs must have tests.
-5. **Test Failures Are Bugs**: Assertion failures must always be fixed immediately. Structural errors can be temporarily quarantined with explicit expiration dates.
-6. **Documentation is Code**: Public APIs require documentation with examples. Undocumented code is incomplete code.
+1. **Zero Warnings in Production**: All code must compile/lint without warnings. Warnings indicate potential bugs; fix them or suppress with explicit justification and comments. Never ignore warnings in CI/CD pipelines.
+
+2. **Language-First Conventions**: Follow language-specific naming and style conventions before workspace preferences. Language idioms always take precedence. When in doubt, choose the idiomatic approach for the language.
+
+3. **Type Safety First**: Leverage language type systems for compile-time correctness. Avoid `any` types, implicit coercions, and unsafe patterns. Use strict type checking modes (TypeScript strict mode, Rust's type system, Python type hints with mypy).
+
+4. **Comprehensive Testing**: Use testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%). All public APIs must have tests. Test both happy paths and error cases.
+
+5. **Test Failures Are Bugs**: Assertion failures must be fixed immediately. Structural errors can be temporarily quarantined with explicit expiration dates (e.g., `#[ignore = "TODO: fix by 2025-01-15"]`). Never commit skipped tests without justification.
 
 ---
 
-## Quality Enforcement Standards
+## Quick Reference
 
-| Aspect | Standard | Implementation |
-|--------|----------|-----------------|
-| **Code Formatting** | Language-specific formatters (prettier, rustfmt, black, go fmt) | Run formatters in CI/CD; reject unformatted code. Auto-format on save in development. |
-| **Linting** | Enable all linters; treat warnings as errors | Rust: clippy with deny-all; TypeScript: ESLint strict; Python: pylint/flake8. Document suppressions. |
-| **Type Checking** | Strict mode enabled; no `any` types | TypeScript: `strict: true`; Python: type hints on all functions; Rust: leverage type system. |
-| **Documentation** | 100% of public APIs documented with examples | Doc comments on all public items. Include usage examples. Link to comprehensive guides. |
-| **Testing Coverage** | Unit tests (80%+), Integration (60%+), E2E (critical paths) | Measure coverage; aim for 80%+ unit test coverage. Integration tests for cross-module interactions. |
-| **Error Handling** | Explicit error propagation; never silently swallow errors | Use language-native error types (Result, Exception, Error). Log errors with context. |
-| **Naming Conventions** | Follow language conventions; workspace standards for files/databases | See [language-steering.md](./language-steering.md) for language-specific patterns. |
+| Aspect | Standard | When to Apply |
+|--------|----------|---------------|
+| **Code Formatting** | Use language-specific formatters (rustfmt, prettier, black, go fmt) | Before every commit; enforce in CI |
+| **Linting** | Enable all linters; treat warnings as errors | All code; configure in CI to fail on warnings |
+| **Type Checking** | Strict mode enabled; no `any` types or implicit coercions | All code; enforce in CI |
+| **Testing Coverage** | Unit (80%+), Integration (60%+), E2E (critical paths) | All public APIs; enforce minimum coverage in CI |
 
 ---
 
-## Test Failure Classification and Handling
+## Decision Criteria
 
-### Assertion Failures (Must Fix Immediately)
+### When to Add Tests
 
-**Definition**: Test assertions fail because code logic is incorrect.
+✅ **Always test**:
+- Public APIs and exported functions
+- Error handling and edge cases
+- Business logic and domain rules
+- Integration points (file I/O, network, database)
+- Concurrent or async code
 
-**Examples**:
-- Expected value doesn't match actual value
-- Function returns wrong type or value
-- Business logic produces incorrect result
+❌ **Don't test**:
+- Trivial getters/setters (unless they contain logic)
+- Framework boilerplate (unless customized)
+- Third-party library code
+- UI rendering (use snapshot tests instead)
 
-**Action**: Fix the code immediately. Assertion failures indicate bugs that must be resolved.
+### When to Suppress Warnings
 
-**Never**: Skip, ignore, or quarantine assertion failures.
+✅ **Acceptable suppressions**:
+- Dead code in library crates (may be used by consumers)
+- Unused imports in generated code
+- Clippy warnings that conflict with readability
+- Platform-specific code (with `#[cfg(...)]`)
 
-### Structural Errors (Can Quarantine Temporarily)
+❌ **Never suppress**:
+- Compiler errors or safety warnings
+- Unused variables in business logic
+- Deprecated API usage
+- Type mismatches or coercions
 
-**Definition**: Test infrastructure issues, not code logic issues.
+### When to Use Unsafe Code
 
-**Examples**:
-- Test setup/teardown fails
-- External service unavailable
-- Test environment misconfigured
-- Flaky timing issues
+✅ **Acceptable unsafe**:
+- FFI (Foreign Function Interface) calls
+- Performance-critical operations with documented safety invariants
+- Memory layout assumptions with explicit comments
 
-**Action**: Quarantine with explicit expiration date (max 7 days). Document reason and fix plan.
-
-**Format**:
-```rust
-#[test]
-#[ignore = "QUARANTINE: Database connection timeout - Fix by 2025-01-31"]
-fn test_database_integration() { ... }
-```
-
-### When to Quarantine vs. Fix
-
-| Scenario | Action | Reason |
-|----------|--------|--------|
-| Code logic is wrong | Fix immediately | Assertion failures are bugs |
-| Test infrastructure broken | Quarantine + fix | Temporary infrastructure issue |
-| External service down | Quarantine + mock | Mock external dependencies |
-| Flaky timing issue | Fix test, not code | Improve test reliability |
-| Environment misconfigured | Quarantine + document | Fix environment, not code |
-
----
-
-## Code Quality Decision Guide for AI Assistants
-
-### When Writing Code
-
-**Always**:
-- ✓ Follow language-specific naming conventions (see [language-steering.md](./language-steering.md))
-- ✓ Enable strict type checking and linting
-- ✓ Document all public APIs with examples
-- ✓ Write tests for all public functions (unit + integration)
-- ✓ Handle errors explicitly; never silently swallow
-- ✓ Use language-native error types and patterns
-- ✓ Format code with language-specific formatters
-
-**Never**:
-- ✗ Use `any` types or unsafe patterns
-- ✗ Suppress linter warnings without justification
-- ✗ Leave TODOs without context or owner
-- ✗ Commit code with failing tests
-- ✗ Skip documentation for public APIs
-- ✗ Ignore compiler/linter warnings
-
-### When Reviewing Generated Code
-
-**Validate**:
-- [ ] Code compiles/lints without warnings
-- [ ] All public APIs are documented
-- [ ] Tests exist for all public functions
-- [ ] Error handling is explicit
-- [ ] Naming follows language conventions
-- [ ] Type checking is strict (no `any` types)
-
-**Fix before writing**:
-- [ ] Format code with language formatter
-- [ ] Suppress linter warnings with justification
-- [ ] Add missing documentation
-- [ ] Add missing tests
-- [ ] Fix type safety issues
-
-### When Encountering Test Failures
-
-**Step 1: Classify the failure**
-- Is it an assertion failure (code logic wrong)?
-- Is it a structural error (infrastructure issue)?
-
-**Step 2: Take action**
-- Assertion failure → Fix code immediately
-- Structural error → Quarantine with expiration + fix infrastructure
-
-**Step 3: Document**
-- Record reason for quarantine
-- Set explicit expiration date (max 7 days)
-- Link to fix plan or issue tracker
-
-**Step 4: Follow up**
-- Re-enable test when fixed
-- Verify fix resolves issue
-- Update documentation if needed
+❌ **Never use unsafe**:
+- To work around type system limitations
+- For convenience or brevity
+- Without explicit safety documentation
+- In library code without strong justification
 
 ---
 
-## Language-Specific Quality Standards
+## Common Pitfalls to Avoid
 
-| Language | Formatter | Linter | Type Checking | Error Pattern |
-|----------|-----------|--------|---------------|---------------|
-| **Rust** | rustfmt | clippy (deny-all) | Strict (Result types) | `Result<T, E>` with `?` operator |
-| **TypeScript** | prettier | ESLint (strict) | `strict: true` in tsconfig | `throw Error` or custom error classes |
-| **Python** | black | pylint/flake8 | Type hints on all functions | `raise Exception` or custom exceptions |
-| **Kotlin** | ktlint | detekt | Strict null safety | `throw Exception` or sealed classes |
-| **Java** | google-java-format | checkstyle | Generics, no raw types | `throw Exception` or custom exceptions |
-| **Go** | go fmt | golangci-lint | Strict type checking | Return error as last value |
-| **PHP** | php-cs-fixer | phpstan | Type declarations | `throw Exception` or custom exceptions |
+| Pitfall | Problem | Solution |
+|---------|---------|----------|
+| **Ignoring compiler warnings** | Warnings often indicate real bugs | Fix warnings or suppress with explicit justification |
+| **Using `any` types** | Defeats type safety; enables runtime errors | Use specific types; leverage type system |
+| **Skipping error cases** | Tests pass but code fails in production | Test both success and failure paths |
+| **Mixing naming conventions** | Confuses readers; violates language idioms | Follow language conventions consistently |
+| **Suppressing linter warnings** | Hides code quality issues | Fix underlying issues; suppress only when justified |
+| **Insufficient test coverage** | Bugs slip through to production | Aim for 80%+ unit test coverage |
+| **Untested public APIs** | Consumers encounter bugs; breaking changes go unnoticed | Test all public APIs |
+
+---
+
+## Implementation Checklist
+
+Before committing code:
+
+- [ ] Code compiles/runs without warnings
+- [ ] All linters pass (or warnings are explicitly suppressed)
+- [ ] Type checking passes in strict mode
+- [ ] All public APIs have tests
+- [ ] Error cases are tested
+- [ ] Test coverage meets minimum thresholds
+- [ ] Code follows language conventions
+- [ ] No `any` types or implicit coercions
+- [ ] Comments explain *why*, not *what*
+- [ ] No skipped tests without expiration dates
 
 ---
 
 ## See Also
 
-- **Code Quality Best Practices**: [best-practices/code-quality/](../../best-practices/code-quality/)
-- **Testing Best Practices**: [best-practices/testing/](../../best-practices/testing/)
-- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md)
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md)
+- **Code Quality Best Practices**: [best-practices/code-quality/](../../best-practices/code-quality/) - Comprehensive patterns and examples
+- **Testing Best Practices**: [best-practices/testing/](../../best-practices/testing/) - Language-agnostic testing strategies
+- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards
+- **Code Review Standards**: [.kiro/steering/code-review-standards.md](./code-review-standards.md) - Review criteria
 
 ---
 

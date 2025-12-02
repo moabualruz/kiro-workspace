@@ -10,6 +10,7 @@ These guides cover the fundamental patterns and idioms that make Rust code effec
 
 ### Foundational Concepts
 
+- **[Memory Safety](../../knowledge-base/rust/memory-model/memory-safety.md)** - Rust's core safety guarantees: no buffer overflows, null pointers, use-after-free, or data races
 - **[Ownership and Borrowing](./ownership-and-borrowing.md)** - Master Rust's memory management system with practical patterns and anti-patterns
 - **[Error Handling](./error-handling.md)** - Comprehensive error handling strategies for libraries and applications
 - **[Pattern Matching](./pattern-matching.md)** - Powerful pattern matching techniques for expressive code
@@ -46,11 +47,12 @@ These guides cover the fundamental patterns and idioms that make Rust code effec
 5. Review [CLI Configuration](./cli-configuration.md)
 
 **Building a Library**:
-1. Master [Ownership and Borrowing](./ownership-and-borrowing.md)
-2. Learn [Error Handling](./error-handling.md) (library patterns)
-3. Study [Trait-Based Design](./trait-based-design.md)
-4. Understand [Generics and Traits](./generics-and-traits.md)
-5. Review [Modular Design](./modular-design.md)
+1. Understand [Memory Safety](../../knowledge-base/rust/memory-model/memory-safety.md) guarantees
+2. Master [Ownership and Borrowing](./ownership-and-borrowing.md)
+3. Learn [Error Handling](./error-handling.md) (library patterns)
+4. Study [Trait-Based Design](./trait-based-design.md)
+5. Understand [Generics and Traits](./generics-and-traits.md)
+6. Review [Modular Design](./modular-design.md)
 
 **Building Async Applications**:
 1. Understand [Async/Concurrency](./async-concurrency.md)

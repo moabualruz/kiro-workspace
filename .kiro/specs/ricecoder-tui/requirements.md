@@ -134,19 +134,6 @@ The TUI is the PRIMARY interface for ricecoder - all user interactions flow thro
 
 **Phase**: Beta (integrates with ricecoder-sessions)
 
----
-
-## Incremental Feature Roadmap
-
-| Phase | TUI Features |
-|-------|--------------|
-| **Alpha** | Basic TUI framework, chat interface, simple diff view, built-in themes |
-| **Beta** | Command blocks, session tabs, custom themes, advanced navigation |
-| **MVP** | Polish, performance optimization, accessibility |
-| **Post-MVP** | Plugin system for custom widgets, advanced layouts |
-
----
-
 ### Requirement 7: Chat Interface (MVP Core)
 
 **User Story:** As a developer, I want a chat-like interface for AI interaction, so that I can have natural conversations with the assistant.

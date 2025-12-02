@@ -4,247 +4,173 @@ inclusion: always
 
 # Templates and Boilerplates Steering
 
-**Purpose**: High-level guidance for project boilerplates, code templates, and automatic correction of generated code. For comprehensive details, see [Templates and Boilerplates Guide](../../best-practices/).
+**Purpose**: High-level guidance for selecting and using project boilerplates, organizing code templates, and ensuring generated code is consistent, deterministic, and maintainable. For comprehensive details, see [Templates and Boilerplates Guide](../../best-practices/).
 
 ---
 
 ## Core Principles
 
-1. **Boilerplate-Driven Development**: Use appropriate boilerplates to quickly scaffold new projects with consistent structure and best practices
-2. **Template Reusability**: Leverage code templates for consistent implementation patterns across projects; always validate generated code before writing
-3. **Automatic Correction**: Fix both generated files and their sources to prevent recurring issues; corrections feed back into templates for continuous improvement
-4. **Deterministic Generation**: All code generation must be reproducible; same input always produces identical output (no timestamps, random data, or environment-specific values)
-5. **Consistency**: Maintain consistent patterns and standards across all generated code; follow language conventions and workspace standards
+1. **Boilerplate-Driven Development**: Always use appropriate boilerplates for new projects. Boilerplates provide consistent structure, enforce workspace standards, and reduce setup time. Choose boilerplate by language and framework; never scaffold projects manually.
+
+2. **Template Reusability**: Code templates enable consistent implementation patterns across projects. Templates are organized by domain (application, domain, infrastructure, interfaces) and language. Reuse templates to maintain consistency and reduce duplication.
+
+3. **Deterministic Generation**: All code generation must be reproducible. Same input always produces identical output. Never include timestamps, random data, UUIDs, or environment-dependent values in generated code. This ensures generated code is predictable and testable.
+
+4. **Placeholder Standardization**: Support all common name case variations in templates. Placeholders must handle `{{Name}}` (PascalCase), `{{name}}` (camelCase), `{{NAME}}` (UPPER_CASE), `{{name-kebab}}` (kebab-case), and `{{name_snake}}` (snake_case). Accept user input in any case and normalize internally.
+
+5. **Automatic Correction**: When fixing generated code, fix both the generated file and its source template to prevent recurring issues. Document the fix in the template to prevent future occurrences. Never leave templates broken after fixing generated output.
 
 ---
 
-## Boilerplate Selection Guide
+## Boilerplate Selection
 
-### By Language and Framework
+Choose boilerplate by language and framework:
 
-| Language | Boilerplate Options | Use Case | Notes |
-|----------|-------------------|----------|-------|
-| **Rust** | `rust-simple-cli`, `rust-complex-cli`, `rust-async-cli`, `rust-library`, `rust-workspace`, `rust-actix`, `rust-axum`, `rust-ecs-application`, `rust-event-driven`, `rust-plugin-system`, `rust-gpui` | CLI tools, libraries, web services, desktop apps | Choose based on architecture pattern; see [rust-cli-patterns.md](./rust-cli-patterns.md) for CLI guidance |
-| **TypeScript** | `typescript-nestjs`, `typescript-nestjs-enterprise`, `sveltekit-typescript` | Backend APIs, full-stack applications | NestJS for REST/GraphQL; SvelteKit for full-stack |
-| **Python** | `python-fastapi`, `python-fastapi-enterprise`, `python-django`, `python-flask` | Web APIs, web applications | FastAPI for modern APIs; Django for full-featured apps |
-| **Go** | `go-echo`, `go-fiber`, `go-gin` | Microservices, REST APIs | Echo/Fiber for lightweight; Gin for performance |
-| **Java/Kotlin** | `java-spring-boot`, `java-spring-boot-enterprise`, `kotlin-spring-boot`, `kotlin-spring-boot-enterprise`, `java-quarkus`, `java-micronaut`, `kotlin-ktor` | Enterprise applications, microservices | Spring Boot for standard; Quarkus/Micronaut for lightweight |
-| **PHP** | `php-symfony` | Web applications, REST APIs | Symfony for full-featured framework |
-| **Dart/Flutter** | `flutter-dart`, `flutter-melos-monorepo` | Mobile applications, cross-platform UI | Flutter for mobile; Melos for monorepo management |
+- **Rust**: `rust-simple-cli`, `rust-async-cli`, `rust-complex-cli`, `rust-library`, `rust-workspace`, `rust-actix`, `rust-axum`, `rust-ecs-application`, `rust-event-driven`, `rust-plugin-system`, `rust-gpui`
+- **TypeScript**: `typescript-nestjs`, `typescript-nestjs-enterprise`, `sveltekit-typescript`
+- **Python**: `python-fastapi`, `python-fastapi-enterprise`, `python-django`, `python-flask`
+- **Go**: `go-gin`, `go-fiber`, `go-echo`
+- **Java/Kotlin**: `java-spring-boot`, `java-spring-boot-enterprise`, `java-quarkus`, `java-micronaut`, `kotlin-spring-boot`, `kotlin-spring-boot-enterprise`, `kotlin-ktor`
+- **PHP**: `php-symfony`
+- **Flutter/Dart**: `flutter-dart`, `flutter-melos-monorepo`
 
-### Boilerplate Usage Workflow
-
-1. **Identify requirements**: Language, framework, architecture pattern, deployment target
-2. **Select boilerplate**: Match to requirements from table above
-3. **Scaffold project**: Copy boilerplate structure to new project directory
-4. **Customize**: Modify configuration, dependencies, and structure as needed
-5. **Validate**: Ensure project builds, tests pass, and follows workspace standards
-6. **Document**: Record any customizations or deviations from boilerplate
+**When to Use**:
+- ✅ Creating a new project in a supported language/framework
+- ✅ Establishing consistent project structure across team
+- ✅ Ensuring workspace standards are applied from the start
+- ❌ Don't use for existing projects (use templates for incremental updates instead)
 
 ---
 
-## Template Organization and Usage
+## Template Organization
 
-### Template Categories
+Templates are organized by domain and language:
 
-| Category | Purpose | Location | Examples |
-|----------|---------|----------|----------|
-| **Domain** | Entity, aggregate, value object templates | `templates/domain/` | Entity, aggregate root, value object patterns |
-| **Application** | Service, use case, command/query templates | `templates/application/` | Application services, CQRS patterns, validation |
-| **Infrastructure** | Repository, adapter, configuration templates | `templates/infrastructure/` | Database repositories, external service adapters |
-| **Interfaces** | API, CLI, event handler templates | `templates/interfaces/` | REST endpoints, CLI commands, event handlers |
-| **Rust-Specific** | Rust module, trait, macro templates | `templates/rust/` | Module organization, trait patterns, derive macros |
-| **UI Compositions** | Component, layout, theme templates | `templates/ui-compositions/` | React components, Vue components, styling patterns |
-| **Workflows** | Process, state machine, orchestration templates | `templates/workflows/` | Workflow definitions, state machines, orchestration |
+- **`templates/application/`**: Application layer templates (services, DTOs, use cases)
+- **`templates/domain/`**: Domain layer templates (entities, value objects, aggregates)
+- **`templates/infrastructure/`**: Infrastructure layer templates (repositories, adapters, config)
+- **`templates/interfaces/`**: Interface layer templates (CLI, API, event handlers)
+- **`templates/rust/`**: Rust-specific templates (modules, traits, macros)
+- **`templates/documentation/`**: Documentation templates (README, API docs, guides)
+- **`templates/legal/`**: Legal templates (LICENSE, CONTRIBUTING, CODE_OF_CONDUCT)
+- **`templates/ui-compositions/`**: UI component templates (widgets, layouts)
+- **`templates/workflows/`**: Workflow templates (CI/CD, automation)
 
-### Template Placeholder Support
+**Template Naming Convention**:
+- Use descriptive names: `entity-template.rs`, `service-template.ts`, `repository-template.py`
+- Include language extension: `.rs`, `.ts`, `.py`, `.go`, `.java`, `.kt`
+- Use kebab-case for multi-word names: `event-handler-template.rs`
 
-All templates must support these name case variations:
+---
+
+## Placeholder Support
+
+All templates must support name case variations:
 
 | Placeholder | Example | Use Case |
-|------------|---------|----------|
-| `{{Name}}` | `{{Name}}` → `User` | PascalCase (classes, types) |
-| `{{name}}` | `{{name}}` → `user` | lowercase (variables, functions) |
-| `{{NAME}}` | `{{NAME}}` → `USER` | UPPERCASE (constants, enums) |
-| `{{name-kebab}}` | `{{name-kebab}}` → `user-service` | kebab-case (URLs, file names) |
-| `{{name_snake}}` | `{{name_snake}}` → `user_service` | snake_case (database, Python) |
-| `{{NamePascal}}` | `{{NamePascal}}` → `UserService` | PascalCase (classes) |
-| `{{nameCamel}}` | `{{nameCamel}}` → `userService` | camelCase (JavaScript, Java) |
+|-------------|---------|----------|
+| `{{Name}}` | `UserService` | PascalCase (classes, types, modules) |
+| `{{name}}` | `userService` | camelCase (variables, functions, properties) |
+| `{{NAME}}` | `USER_SERVICE` | UPPER_CASE (constants, environment variables) |
+| `{{name-kebab}}` | `user-service` | kebab-case (file names, URLs, CLI args) |
+| `{{name_snake}}` | `user_service` | snake_case (database tables, Python functions) |
 
-### Template Generation Workflow
+**Implementation**:
+- Accept user input in any case (e.g., "UserService", "user-service", "user_service")
+- Normalize to canonical form (e.g., "UserService" → PascalCase)
+- Provide all variations for template substitution
+- Handle edge cases: numbers, special characters, acronyms
 
-1. **Select template**: Choose from `templates/` directory matching your needs
-2. **Prepare context**: Gather all required information (name, type, language, etc.)
-3. **Generate code**: Apply template with placeholder substitutions
-4. **Validate syntax**: Ensure generated code compiles/lints without errors
-5. **Validate schema**: Verify generated code matches expected structure and patterns
-6. **Review and customize**: Adjust generated code as needed for specific use case
-7. **Write to disk**: Save generated code to appropriate location
-8. **Update imports**: Add necessary imports and module declarations
-9. **Run tests**: Verify generated code works in context
+**Example Template**:
+```rust
+// src/{{name_snake}}/mod.rs
+pub struct {{Name}} {
+    // Implementation
+}
 
----
-
-## Automatic Correction and Self-Improvement
-
-### When to Correct Generated Code
-
-**Always correct**:
-- Syntax errors or compilation failures
-- Linting violations or style issues
-- Missing documentation or type annotations
-- Incorrect naming conventions for language
-- Missing error handling or validation
-
-**Document corrections**:
-- Record what was corrected and why
-- Update template if issue is recurring
-- Link correction to template source
-- Consider if correction should apply to all generated code
-
-### Correction Workflow
-
-1. **Identify issue**: Detect problem in generated code
-2. **Fix generated file**: Correct the specific instance
-3. **Analyze root cause**: Determine if issue is in template or generation logic
-4. **Update template**: Fix template to prevent future occurrences
-5. **Validate fix**: Regenerate code and verify correction applies
-6. **Document change**: Record template update and rationale
-
-### Self-Improving Workspace
-
-- Track recurring issues in generated code
-- Update templates when patterns emerge
-- Share corrections across similar templates
-- Maintain template quality metrics
-- Review and refine templates quarterly
+impl {{Name}} {
+    pub fn new() -> Self {
+        // Constructor
+    }
+}
+```
 
 ---
 
-## Language-Specific Template Guidance
+## Deterministic Generation
 
-### Rust Templates
+All generated code must be reproducible:
 
-- Always use `Result<T, E>` for fallible operations; never use `unwrap()` in generated code
-- Leverage type system for compile-time correctness
-- Use trait-based design for abstraction
-- See [rust-cli-patterns.md](./rust-cli-patterns.md) for CLI-specific guidance
-- See [rust-module-organization.md](./rust-module-organization.md) for module structure
+- ✅ **Do**: Use consistent formatting, sorted collections, deterministic ordering
+- ✅ **Do**: Include only user-provided input in generated code
+- ✅ **Do**: Document generation parameters in generated files
+- ❌ **Don't**: Include timestamps, dates, or time-based values
+- ❌ **Don't**: Use random data, UUIDs, or non-deterministic functions
+- ❌ **Don't**: Include environment-dependent values (paths, usernames, hostnames)
 
-### TypeScript Templates
-
-- Enable strict mode; never generate `any` types
-- Use discriminated unions for type-safe patterns
-- Generate async/await patterns, not promise chains
-- Include proper error handling with custom error types
-
-### Python Templates
-
-- Include type hints on all function signatures
-- Use dataclasses or Pydantic for data validation
-- Generate custom exception classes for domain errors
-- Follow PEP 8 naming conventions
-
-### Go Templates
-
-- Always include explicit error handling
-- Use interfaces for abstraction; keep them small
-- Generate idiomatic Go patterns (receivers, interfaces)
-- Avoid global state; prefer dependency injection
+**Validation**:
+- Generate code twice with identical input
+- Verify output is byte-for-byte identical
+- Include in CI/CD to prevent non-deterministic regressions
 
 ---
 
-## Decision Guide for AI Assistants
+## Quick Reference
 
-### When to Use a Boilerplate
-
-**Use boilerplate when**:
-- Starting a new project from scratch
-- Need consistent project structure
-- Want language/framework best practices included
-- Scaffolding multiple similar projects
-
-**Don't use boilerplate when**:
-- Adding to existing project (use templates instead)
-- Need highly customized structure
-- Project has unique requirements
-
-### When to Use a Template
-
-**Use template when**:
-- Adding new components to existing project
-- Need consistent implementation patterns
-- Generating similar code multiple times
-- Want to enforce workspace standards
-
-**Don't use template when**:
-- Code is highly project-specific
-- Template doesn't match your needs
-- Customization would exceed template value
-
-### When to Create New Templates
-
-**Create template when**:
-- Same pattern appears 3+ times across projects
-- Pattern is language-agnostic or language-specific
-- Pattern enforces workspace standards
-- Pattern has clear placeholder requirements
-
-**Document new template**:
-- Purpose and use cases
-- Placeholder variables and variations
-- Language-specific considerations
-- Example usage and customization
-
-### When to Update Existing Templates
-
-**Update template when**:
-- Generated code has recurring issues
-- Workspace standards change
-- Language best practices evolve
-- Template is missing placeholder variations
-
-**Validate updates**:
-- Regenerate existing code with updated template
-- Verify no breaking changes
-- Test in multiple projects
-- Document changes and rationale
+| Aspect | Standard | When to Apply |
+|--------|----------|---------------|
+| **Boilerplate Selection** | Choose by language/framework; use for new projects | Creating new projects |
+| **Template Organization** | By domain and language; use for incremental updates | Adding new modules or components |
+| **Placeholder Support** | Support all name case variations; normalize input | All templates with user-provided names |
+| **Determinism** | Same input → identical output; no timestamps/random data | All code generation; validate in CI/CD |
+| **Automatic Correction** | Fix both generated file and source template | When fixing generated code issues |
 
 ---
 
-## Quality Assurance for Generated Code
+## Common Patterns
 
-### Before Writing Generated Code
+### Pattern: Using a Boilerplate
 
-- [ ] All placeholders are substituted correctly
-- [ ] Generated code compiles/lints without errors
-- [ ] Generated code follows language conventions
-- [ ] Generated code includes proper error handling
-- [ ] Generated code includes documentation/comments
-- [ ] Generated code includes type annotations
-- [ ] Generated code follows workspace standards
+```bash
+# 1. Choose boilerplate by language and framework
+# 2. Copy boilerplate to /projects/{project-name}/
+# 3. Customize configuration (Cargo.toml, package.json, etc.)
+# 4. Verify project builds and tests pass
+# 5. Commit to version control
+```
 
-### After Writing Generated Code
+### Pattern: Creating a Template
 
-- [ ] Code is readable and maintainable
-- [ ] Code follows project structure conventions
-- [ ] Code integrates properly with existing code
-- [ ] Tests pass (if applicable)
-- [ ] Documentation is complete
-- [ ] No warnings or linting issues
+```
+templates/{domain}/{language}-{component}-template.{ext}
+
+Example: templates/domain/rust-entity-template.rs
+```
+
+Template structure:
+- Use `{{Name}}`, `{{name}}`, `{{NAME}}`, `{{name-kebab}}`, `{{name_snake}}` placeholders
+- Include comments explaining what to customize
+- Follow language conventions and workspace standards
+- Add to appropriate domain directory
+
+### Pattern: Fixing Generated Code
+
+1. Identify the issue in generated code
+2. Fix the generated file
+3. Locate the source template
+4. Apply the same fix to the template
+5. Regenerate code to verify fix
+6. Document the fix in template comments
 
 ---
 
 ## See Also
 
-- **Available Boilerplates**: [boilerplates/](../../boilerplates/)
-- **Code Templates**: [templates/](../../templates/)
-- **Rust CLI Patterns**: [.kiro/steering/rust-cli-patterns.md](./rust-cli-patterns.md)
-- **Rust Module Organization**: [.kiro/steering/rust-module-organization.md](./rust-module-organization.md)
-- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md)
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md)
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
-- **White-Labeling Standards**: [.kiro/steering/white-labeling-standards.md](./white-labeling-standards.md)
+- **Templates and Boilerplates Guide**: [best-practices/](../../best-practices/) - Comprehensive patterns and examples
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Module organization and project structure
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Code quality and testing standards
+- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions and patterns
+- **Code Review Standards**: [.kiro/steering/code-review-standards.md](./code-review-standards.md) - Review criteria for generated code
 
 ---
 

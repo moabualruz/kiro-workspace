@@ -1,219 +1,183 @@
+---
+inclusion: fileMatch
+fileMatchPattern: ['projects/ricecoder/**/*.rs', 'projects/ricecoder/**/*.toml']
+---
+
 # RiceCoder Code Reuse Steering
 
-**Purpose**: Enforce reuse of existing code from the `automation/` project when building RiceCoder. Don't reinvent the wheel.
-
-**Scope**: All RiceCoder specs and implementation
+**Purpose**: High-level guidance for reusing existing code from the `automation/` project when building RiceCoder. Maximizes code reuse while maintaining RiceCoder's focused scope and TUI-first architecture. For comprehensive details, see [Code Reuse Guide](../../best-practices/code-reuse/).
 
 ---
 
-## Core Principle
+## Core Principles
 
-**REUSE FIRST**: Before writing new code for RiceCoder, check if equivalent functionality exists in `automation/src/`. Copy and adapt rather than rewrite from scratch.
-
----
-
-## Reusable Components from `automation/`
-
-### High-Value Reuse (Copy Directly)
-
-| RiceCoder Feature | Automation Source | What to Reuse |
-|-------------------|-------------------|---------------|
-| **CLI Foundation** | `automation/src/cli/` | Command routing, parser, prompts, completion |
-| **Error Handling** | `automation/src/core/error.rs` | Error types, display formatting |
-| **File Operations** | `automation/src/utils/fs.rs` | Safe file read/write, backup |
-| **Config/Storage** | `automation/src/infrastructure/storage/` | Config loading, persistence |
-| **DI Container** | `automation/src/infrastructure/di/` | Dependency injection pattern |
-| **Validation** | `automation/src/application/validation.rs` | Input validation patterns |
-| **Colors/Styling** | `automation/src/utils/colors.rs` | Terminal colors, styling |
-
-### Medium-Value Reuse (Adapt)
-
-| RiceCoder Feature | Automation Source | What to Adapt |
-|-------------------|-------------------|---------------|
-| **Code Generation** | `automation/src/infrastructure/generation/` | Template rendering, code gen |
-| **Spec System** | `automation/src/commands/spec.rs` | Spec parsing patterns |
-| **Project Analysis** | `automation/src/utils/project.rs` | Project detection |
-| **Caching** | `automation/src/infrastructure/cache/` | Caching patterns |
-| **Telemetry** | `automation/src/infrastructure/telemetry/` | Logging, metrics |
-
-### Architecture Patterns (Follow)
-
-| Pattern | Automation Source | Apply To |
-|---------|-------------------|----------|
-| **Layered Architecture** | `automation/src/ARCHITECTURE.md` | RiceCoder structure |
-| **Domain-Driven Design** | `automation/src/domain/` | Core domain models |
-| **CQRS** | `automation/src/application/command_bus.rs` | Command/Query separation |
-| **Repository Pattern** | `automation/src/domain/repositories/` | Data access |
+1. **Reuse First, Write Second**: Before writing new code for RiceCoder, search `automation/src/` for equivalent functionality. Reuse saves time and maintains consistency.
+2. **Copy and Adapt, Don't Link**: Copy code into RiceCoder and adapt it. Don't create cross-project dependencies; each project must be independent.
+3. **Preserve Patterns**: Keep the same architectural patterns, error handling, and module organization from automation. Consistency matters.
+4. **Document Source**: Add comments noting the source file from automation. Example: `// Adapted from automation/src/utils/fs.rs`
+5. **Minimal Adaptation**: Only change what's necessary for RiceCoder's context (paths, feature flags, TUI-specific behavior). Avoid refactoring reused code.
+6. **Validate Compatibility**: Ensure reused code compiles without warnings and passes tests in RiceCoder's context before committing.
 
 ---
 
-## Directory Mapping
+## Reuse Decision Matrix
 
-```
-automation/src/              →  projects/ricecoder/src/
-├── cli/                     →  cli/           (command routing, prompts)
-├── core/                    →  core/          (error, identity, workspace)
-├── utils/                   →  utils/         (fs, colors, exec)
-├── application/             →  application/   (command bus, validation)
-├── domain/                  →  domain/        (entities, value objects)
-├── infrastructure/          →  infrastructure/
-│   ├── storage/             →  storage/       (config, persistence)
-│   ├── di/                  →  di/            (dependency injection)
-│   ├── generation/          →  generation/    (code generation)
-│   ├── cache/               →  cache/         (caching)
-│   └── telemetry/           →  telemetry/     (logging)
-└── interface/               →  interface/     (CLI integration)
-```
+### When to Reuse
 
----
+✅ **Reuse code from automation when**:
+- The functionality is stable and well-tested in automation
+- The code has no external dependencies beyond what RiceCoder already uses
+- The code follows Rust idioms and passes clippy without warnings
+- The functionality is generic (not specific to automation's domain)
+- You can adapt it with minimal changes (< 20% modification)
 
-## Reuse Checklist for Each Feature
+### When to Write New Code
 
-When implementing a RiceCoder feature:
-
-- [ ] **Check automation/** - Does equivalent code exist?
-- [ ] **Copy if exists** - Copy the file/module to ricecoder
-- [ ] **Adapt minimally** - Only change what's necessary
-- [ ] **Document source** - Add comment noting the source
-- [ ] **Write new only if needed** - Only write new code if nothing exists
+❌ **Write new code when**:
+- The functionality is TUI-specific (widgets, rendering, event handling)
+- The code requires significant changes (> 20% modification)
+- The code has dependencies RiceCoder doesn't need
+- The functionality is simpler to write fresh than to adapt
+- The code is experimental or unstable in automation
 
 ---
 
-## Specific Reuse Instructions by Spec
+## Quick Reference: Reusable Modules
 
-### ricecoder-storage
+| RiceCoder Feature | Automation Source | Reuse Strategy | Notes |
+|-------------------|-------------------|-----------------|-------|
+| **Error Handling** | `automation/src/core/error.rs` | Copy error types; use `thiserror` | Adapt error variants for RiceCoder domain |
+| **File Operations** | `automation/src/utils/fs.rs` | Copy safe file operations | Validated path handling, no unsafe code |
+| **Configuration** | `automation/src/infrastructure/config/` | Copy config loading patterns | YAML parsing, environment variable support |
+| **CLI Parsing** | `automation/src/cli/parser.rs` | Reference for structure; write new for TUI | RiceCoder uses TUI, not CLI args |
+| **Dependency Injection** | `automation/src/infrastructure/di/` | Copy DI container pattern | Service registration and resolution |
+| **Logging/Telemetry** | `automation/src/infrastructure/telemetry/` | Copy structured logging setup | Tracing integration, metrics collection |
+| **Project Utilities** | `automation/src/utils/project.rs` | Copy project detection logic | Git integration, workspace detection |
+| **Validation** | `automation/src/application/validation.rs` | Copy validation patterns | Input sanitization, allowlist validation |
 
-**Reuse from**: `automation/src/infrastructure/storage/`
+---
+
+## Adaptation Patterns
+
+### Pattern 1: Error Types
+
+**Source**: `automation/src/core/error.rs`
 
 ```rust
-// Copy these files:
-// - storage/mod.rs
-// - storage/config.rs (adapt paths)
-// - infrastructure/config/ (config loading)
+// ✓ Good: Copy and adapt error types
+#[derive(Debug, thiserror::Error)]
+pub enum RicecoderError {
+    #[error("TUI rendering failed: {0}")]
+    RenderError(String),
+    
+    #[error("Configuration error: {0}")]
+    ConfigError(#[from] ConfigError),
+    
+    // Add RiceCoder-specific variants
+    #[error("Agent execution failed: {0}")]
+    AgentError(String),
+}
+
+// ✗ Bad: Don't reuse automation's error types directly
+use automation::core::error::AutomationError;  // Creates cross-project dependency
 ```
 
-### ricecoder-cli
+### Pattern 2: File Operations
 
-**Reuse from**: `automation/src/cli/`
+**Source**: `automation/src/utils/fs.rs`
 
 ```rust
-// Copy these files:
-// - cli/router.rs (command routing)
-// - cli/parser.rs (argument parsing)
-// - cli/prompts.rs (interactive prompts)
-// - cli/completion.rs (shell completion)
-// - cli/error.rs (CLI errors)
-// - utils/colors.rs (terminal styling)
+// ✓ Good: Copy safe file operations
+pub fn read_file_safe(path: &Path) -> Result<String, RicecoderError> {
+    // Copy implementation from automation/src/utils/fs.rs
+    // Validate path, handle errors explicitly
+}
+
+// ✗ Bad: Don't call automation functions directly
+use automation::utils::fs::read_file_safe;  // Creates cross-project dependency
 ```
 
-### ricecoder-files
+### Pattern 3: Configuration Loading
 
-**Reuse from**: `automation/src/utils/fs.rs`
+**Source**: `automation/src/infrastructure/config/`
 
 ```rust
-// Copy these files:
-// - utils/fs.rs (file operations)
-// - core/workspace.rs (workspace detection)
+// ✓ Good: Copy config loading pattern
+pub struct RicecoderConfig {
+    pub theme: String,
+    pub keybindings: KeybindingConfig,
+}
+
+impl RicecoderConfig {
+    pub fn load() -> Result<Self, ConfigError> {
+        // Copy pattern from automation
+        // Load from ~/.ricecoder/config.yaml
+        // Support environment variable overrides
+    }
+}
 ```
 
-### ricecoder-providers
+### Pattern 4: Dependency Injection
 
-**Reuse from**: `automation/src/infrastructure/llm_integration/`
-
-```rust
-// Check for:
-// - LLM client patterns
-// - API abstraction
-// - Token counting
-```
-
-### ricecoder-generation
-
-**Reuse from**: `automation/src/infrastructure/generation/`
+**Source**: `automation/src/infrastructure/di/`
 
 ```rust
-// Copy these files:
-// - generation/ (template rendering)
-// - commands/generate.rs (generation commands)
-```
+// ✓ Good: Copy DI container pattern
+pub struct ServiceContainer {
+    services: HashMap<String, Box<dyn Any>>,
+}
 
-### ricecoder-agents
-
-**Reuse from**: `automation/src/application/`
-
-```rust
-// Copy patterns from:
-// - command_bus.rs (orchestration)
-// - event_bus.rs (event handling)
-// - pub_sub.rs (agent communication)
+impl ServiceContainer {
+    pub fn register<T: 'static>(&mut self, name: &str, service: T) {
+        // Copy registration pattern from automation
+    }
+    
+    pub fn resolve<T: 'static>(&self, name: &str) -> Result<&T, DIError> {
+        // Copy resolution pattern from automation
+    }
+}
 ```
 
 ---
 
-## What NOT to Reuse
+## Reuse Checklist
 
-**DO NOT copy from automation/:**
+Before copying code from automation to RiceCoder:
 
-| Exclude | Reason |
-|---------|--------|
-| `automation/tests/` | Tests are specific to automation's implementation |
-| `automation/docs/` | Documentation is project-specific |
-| `*_tests.rs` files | Test files won't match RiceCoder's code |
-| `automation/benches/` | Benchmarks are implementation-specific |
-| Markdown docs in src/ | Architecture docs are automation-specific |
-
-**Write fresh for RiceCoder:**
-- All tests (unit, integration, property-based)
-- All documentation
-- README, CONTRIBUTING, etc.
-- Benchmarks
+- [ ] Code compiles without warnings in automation
+- [ ] Code passes all tests in automation
+- [ ] Code has no external dependencies beyond RiceCoder's stack
+- [ ] Code follows Rust idioms (clippy clean)
+- [ ] Code has explicit error handling (no unwrap/panic)
+- [ ] Code is documented with doc comments
+- [ ] Adaptation requires < 20% changes
+- [ ] Added source comment: `// Adapted from automation/src/...`
+- [ ] Code compiles without warnings in RiceCoder
+- [ ] Code passes RiceCoder's tests
 
 ---
 
-## Implementation Notes
+## Common Reuse Mistakes to Avoid
 
-### When Copying Code
-
-1. **Preserve structure** - Keep the same module organization
-2. **Update imports** - Change `crate::` to new crate paths
-3. **Remove unused** - Delete code not needed for RiceCoder
-4. **Add attribution** - Comment: `// Adapted from automation/src/...`
-5. **Skip tests** - Do NOT copy test files; write new tests for RiceCoder
-
-### When Adapting Code
-
-1. **Minimal changes** - Only change what's necessary
-2. **Keep patterns** - Preserve the architectural patterns
-3. **Document changes** - Note what was changed and why
-
-### When Writing New Code
-
-1. **Follow patterns** - Use same patterns as automation/
-2. **Same style** - Match code style and conventions
-3. **Consider backport** - Could this be useful in automation/?
-
----
-
-## Enforcement
-
-This steering document should be referenced in:
-
-- [ ] All ricecoder-* spec design documents
-- [ ] All ricecoder-* spec task documents
-- [ ] Code review checklist
-
-When reviewing PRs, check:
-
-- Was automation/ checked for existing code?
-- Is reuse documented?
-- Are patterns consistent with automation/?
+| Mistake | Problem | Solution |
+|---------|---------|----------|
+| **Cross-project imports** | Creates dependency; breaks isolation | Copy code instead; add source comment |
+| **Over-adaptation** | Refactoring reused code defeats purpose | Keep changes minimal; preserve patterns |
+| **Ignoring warnings** | Warnings indicate potential bugs | Fix warnings or suppress with justification |
+| **Skipping tests** | Reused code may have different behavior | Test in RiceCoder context; add tests |
+| **Removing error handling** | Simplifying error handling hides bugs | Preserve explicit error handling |
+| **Ignoring documentation** | Reused code becomes unmaintainable | Keep doc comments; add RiceCoder context |
 
 ---
 
 ## See Also
 
-- `automation/src/ARCHITECTURE.md` - Architecture overview
-- `automation/src/MODULE_INTERFACES.md` - Module interfaces
-- `automation/src/SEPARATION_OF_CONCERNS.md` - Layer separation
-- `.kiro/steering/architecture-standards.md` - Architecture standards
+- **Code Reuse Guide**: [best-practices/code-reuse/](../../best-practices/code-reuse/) - Comprehensive patterns and examples
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Project isolation and module organization
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards and patterns
+- **Agent Architecture**: [.kiro/steering/agent-architecture.md](./agent-architecture.md) - RiceCoder agent design patterns
+- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Project isolation principles
 
+---
+
+**For detailed guidance, examples, implementation details, and best practices, see the [Code Reuse Guide](../../best-practices/code-reuse/).**

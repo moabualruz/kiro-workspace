@@ -2,334 +2,84 @@
 inclusion: always
 ---
 
-# Cross-Reference Validation Guide
+# Documentation Link Validation Steering
 
-**Purpose**: Validate markdown links in documentation to identify broken references, circular dependencies, and orphaned files.
-
-**Scope**: `.kiro/steering/`, `best-practices/`, `knowledge-base/`, `templates/`, `checklists/`, `style-guides/`, `operations/`, and `projects/*/docs/` directories.
-
-## What This Guide Covers
-
-- **Broken Links**: References to non-existent files
-- **Circular References**: Chains where A → B → C → A
-- **Orphaned Files**: Files with no incoming references
-- **Malformed Links**: Incorrect markdown syntax
+**Purpose**: High-level guidance for validating and maintaining markdown links in documentation. Ensures all references point to existing files and documentation remains navigable. For comprehensive details, see [Validation Guide](../../best-practices/documentation/validation.md).
 
 ---
 
-## Validation Process
+## Core Principles
 
-### Phase 1: Collect Files and Links
-
-Identify all markdown files in scope directories and extract all links from each file.
-
-**Find all markdown files:**
-
-```bash
-find . -name "*.md" -type f | grep -E "(steering|best-practices|knowledge-base|templates|checklists|style-guides|operations)" | sort
-```
-
-**Extract all markdown links:**
-
-```bash
-grep -rn "\[.*\](.*)" . --include="*.md" | grep -E "(steering|best-practices|knowledge-base)"
-```
-
-**Link format to match:**
-
-```markdown
-[link text](path/to/file.md)
-[link text](../relative/path.md)
-[link text](https://external-url.com)
-```
-
-**Record for each link:**
-
-- File path (where link is located)
-- Line number
-- Link text (visible text)
-- Link target (URL or path)
-- Link type (relative, absolute, external)
-
-### Phase 2: Validate Links
-
-For each link, verify the target exists and is accessible.
-
-**For relative links:**
-
-1. Resolve the path from the source file
-2. Check if target file exists: `test -f "path/to/file.md"`
-3. Check if target directory exists: `test -d "path/to/directory"`
-4. Record result: ✓ Valid, ✗ Broken, ? Uncertain
-
-**For external links:**
-
-1. Verify URL format (http/https/ftp protocol)
-2. Verify domain is valid
-3. Optional: Check HTTP status code
-4. Record result: ✓ Valid, ✗ Malformed, ? Uncertain
-
-**Common link patterns:**
-
-| Pattern | Example | Type |
-|---------|---------|------|
-| Relative | `./file.md` | Relative |
-| Parent | `../other/file.md` | Relative |
-| Absolute | `/absolute/path/file.md` | Absolute |
-| External | `https://example.com` | External |
-| Anchor | `#section-name` | Internal |
-| File + anchor | `./file.md#section` | Relative + anchor |
-
-### Phase 3: Detect Circular References
-
-Build a reference graph and identify cycles (A → B → C → A).
-
-**Process:**
-
-1. Create mapping: file → [files it references]
-2. For each file, follow all reference chains
-3. Check if any chain leads back to starting file
-4. Record complete cycle path
-
-**Cycle types:**
-
-- **Direct**: A → A (file references itself)
-- **Two-way**: A → B → A
-- **Multi-way**: A → B → C → A
-- **Indirect**: A → B → C → D → A
-
-**Acceptable cycles:**
-
-- ✓ "See Also" sections (cross-references between related docs)
-- ✓ Bidirectional links (A links to B, B links back to A for navigation)
-- ✓ Hub-and-spoke (central doc links to many, many link back)
-
-**Problem cycles:**
-
-- ✗ Circular dependencies (A requires B, B requires A)
-- ✗ Unintended cycles (created by mistake during consolidation)
-- ✗ Deep cycles (long chains hard to follow)
-
-### Phase 4: Identify Orphaned Files
-
-Find files with no incoming references from other documentation files.
-
-**Process:**
-
-1. For each file, count how many other files reference it
-2. Identify files with 0 incoming references
-3. Classify as intentional, accidental, or deprecated
-4. Record findings
-
-**Classification:**
-
-- **Intentional**: Standalone documents not meant to be linked
-- **Accidental**: Should be linked but aren't
-- **Deprecated**: Old files that should be removed
-
-**Actions:**
-
-- **Link it**: Add reference from appropriate index
-- **Archive it**: Move to archive if deprecated
-- **Delete it**: Remove if no longer needed
-- **Keep it**: If intentionally standalone
+1. **Broken Links Must Be Fixed**: All markdown links must point to existing files. Broken links block navigation and confuse users. Identify and fix immediately.
+2. **Circular References Require Intent**: Cycles (A → B → C → A) are acceptable only when intentional. Accidental cycles indicate organizational issues and should be refactored.
+3. **Orphaned Files Need Classification**: Files with zero incoming references should be archived, deleted, or linked from an index. Orphaned files waste space and confuse navigation.
+4. **Malformed Syntax Must Be Corrected**: Incorrect markdown link syntax prevents proper rendering. All links must follow `[text](path)` format with valid relative paths.
+5. **Validation Enables Maintenance**: Regular validation catches issues early, prevents documentation rot, and enables confident refactoring.
 
 ---
 
-## Validation Report
+## Validation Workflow
 
-After completing all phases, generate a report documenting findings.
+### When to Validate
 
-**Report structure:**
+- ✅ After file reorganization or consolidation
+- ✅ Before publishing documentation
+- ✅ When adding new documentation files
+- ✅ Periodically (monthly) as part of maintenance
+- ✅ After running update-guide operations
 
-```markdown
-# Documentation Validation Report
+### How to Validate
 
-**Date**: [YYYY-MM-DD]
-**Validator**: [Name/AI Assistant]
-**Scope**: Steering, best practices, knowledge base, templates
+1. **Search for broken links**: Use `grepSearch` to find all markdown links and verify targets exist
+2. **Detect circular references**: Trace link chains to identify cycles; classify as intentional or accidental
+3. **Find orphaned files**: Identify files with no incoming references; decide: keep, archive, or delete
+4. **Check syntax**: Verify all links follow markdown format `[text](path)` with valid relative paths
+5. **Generate report**: Document findings with file paths, link counts, and recommendations
 
-## Summary
+### Tools and Patterns
 
-- Total files checked: [X]
-- Total links checked: [X]
-- Broken links found: [X]
-- Circular references found: [X]
-- Orphaned files found: [X]
-- Overall status: [PASS / FAIL / WARNINGS]
+| Task | Tool | Pattern |
+|------|------|---------|
+| **Find all links** | `grepSearch` | `\[.*?\]\(.*?\)` to find markdown links |
+| **Verify file exists** | `fileSearch` | Search for target filename to confirm existence |
+| **Find references** | `grepSearch` | Search for filename to find all incoming links |
+| **Check syntax** | `grepSearch` | `\[.*?\]\([^)]*\)` to validate link format |
+| **Trace cycles** | Manual analysis | Follow link chains to identify circular patterns |
 
-## Broken Links
+---
 
-| File | Line | Link Text | Target | Issue | Severity | Fix |
-|------|------|-----------|--------|-------|----------|-----|
-| path/to/file.md | 42 | [Old Guide] | ../../old/guide.md | File not found | HIGH | Update to ../../new/guide.md |
+## Quick Reference
 
-## Circular References
-
-| Type | Chain | Files | Severity | Recommendation |
-|------|-------|-------|----------|-----------------|
-| Two-way | A → B → A | file-a.md, file-b.md | MEDIUM | Review if intentional |
-
-## Orphaned Files
-
-| File | References | Status | Recommendation |
-|------|-----------|--------|-----------------|
-| best-practices/old-pattern.md | 0 | Deprecated | Archive or delete |
-
-## Recommendations
-
-1. **High Priority**: Fix all broken links
-2. **Medium Priority**: Review intentional circular references
-3. **Low Priority**: Archive deprecated files
-```
+| Aspect | Standard | When to Apply |
+|--------|----------|---------------|
+| **Broken Links** | All links must point to existing files; fix immediately | After file moves or deletions |
+| **Circular References** | Acceptable only if intentional; document or refactor | During validation; before publishing |
+| **Orphaned Files** | Classify and handle (keep, archive, delete, link) | During periodic maintenance |
+| **Link Syntax** | Must follow `[text](relative/path.md)` format | All new documentation |
+| **Relative Paths** | Use `../` for parent directories; avoid absolute paths | All cross-file links |
 
 ---
 
 ## Common Issues and Fixes
 
-### Incorrect Relative Path
-
-**Problem**: Too many or too few `../` levels
-
-**Fix**:
-
-1. Count directory levels from current file to workspace root
-2. Count directory levels from workspace root to target
-3. Adjust `../` count accordingly
-
-Example:
-
-```text
-Current: .kiro/steering/language-steering.md
-Target: style-guides/rust.md
-
-From .kiro/steering/ to root: 2 levels (.., ..)
-From root to style-guides/: 1 level (style-guides/)
-
-Correct: ../../style-guides/rust.md
-```
-
-### Broken File Reference
-
-**Problem**: Link target doesn't exist
-
-**Fix**:
-
-1. Verify file exists
-2. If moved, update path
-3. If deleted, remove link or create redirect
-
-### Circular Reference
-
-**Problem**: A → B → A cycle
-
-**Fix**:
-
-1. Determine if intentional (navigation) or accidental
-2. If accidental, remove one link in cycle
-3. If intentional, document as "See Also" section
-
-### Orphaned File
-
-**Problem**: No incoming references
-
-**Fix**:
-
-1. Determine if still relevant
-2. If relevant, add link from appropriate index
-3. If deprecated, archive or delete
-
-### Malformed Link Syntax
-
-**Problem**: Space between `]` and `(`, missing parenthesis, etc.
-
-**Fix**:
-
-1. Ensure no spaces between `]` and `(`
-2. Ensure all parentheses are balanced
-3. Correct syntax: `[text](path)`
-
----
-
-## AI Assistant Decision Guide
-
-### When to Run Validation
-
-**Run validation when:**
-
-- Documentation is consolidated or reorganized
-- Large number of files are moved or renamed
-- Cross-references are updated
-- New documentation is added
-- Before major releases or documentation updates
-
-**Quick validation** (5-10 min): Check specific files or directories
-
-**Full validation** (30-60 min): Check all documentation directories
-
-### How to Approach Validation
-
-1. **Collect phase**: Find all markdown files and extract links
-2. **Validate phase**: Check each link target exists
-3. **Analyze phase**: Detect cycles and orphaned files
-4. **Report phase**: Document findings and recommendations
-5. **Fix phase**: Address issues and re-validate
-
-### When to Accept vs. Fix Issues
-
-**Always fix:**
-
-- ✗ Broken links (file doesn't exist)
-- ✗ Malformed syntax (invalid markdown)
-- ✗ Unintended cycles (created by mistake)
-
-**Review before fixing:**
-
-- ? Circular references (may be intentional navigation)
-- ? Orphaned files (may be intentionally standalone)
-
-**Can defer:**
-
-- External link accessibility (may be temporarily unavailable)
-- Minor formatting issues (if link still works)
-
----
-
-## Validation Checklist
-
-- [ ] All markdown files identified
-- [ ] All links extracted from each file
-- [ ] Each link validated for existence
-- [ ] Circular references detected and documented
-- [ ] Orphaned files identified and classified
-- [ ] Validation report generated
-- [ ] Broken links documented with fixes
-- [ ] Circular references reviewed for intent
-- [ ] Orphaned files reviewed for relevance
-- [ ] Recommendations prioritized
-
----
-
-## Useful Commands
-
-```bash
-# Find all markdown files in scope
-find . -name "*.md" -type f | grep -E "(steering|best-practices|knowledge-base|templates|checklists|style-guides|operations)" | sort
-
-# Extract all markdown links
-grep -rn "\[.*\](.*)" . --include="*.md" | grep -E "(steering|best-practices|knowledge-base)"
-
-# Check if file exists
-test -f "path/to/file.md" && echo "EXISTS" || echo "BROKEN"
-
-# Count incoming references to a file
-grep -r "filename.md" . --include="*.md" | wc -l
-```
+| Issue | Cause | Fix |
+|-------|-------|-----|
+| **Broken link** | Target file moved or deleted | Update link to new path or delete link |
+| **Circular reference** | A → B → C → A pattern | Refactor to remove cycle or document as intentional |
+| **Orphaned file** | No incoming links | Add to index, archive, or delete |
+| **Malformed syntax** | Incorrect markdown format | Correct to `[text](path)` format |
+| **Absolute path** | Using `/path/to/file` instead of relative | Convert to relative path `../path/to/file` |
 
 ---
 
 ## See Also
 
-- **Cross-Reference Update Guide**: [UPDATE-GUIDE.md](./UPDATE-GUIDE.md) - How to update links after consolidation
-- **Workspace Governance**: [workspace-governance.md](./workspace-governance.md) - Workspace organization rules
-- **Operations Guide**: [operations.md](./operations.md) - Operational procedures
+- **Validation Guide**: [best-practices/documentation/validation.md](../../best-practices/documentation/validation.md) - Comprehensive validation patterns and examples
+- **Update Guide**: [.kiro/steering/update-guide.md](./update-guide.md) - Systematically updating links after reorganization
+- **Operations Guide**: [.kiro/steering/operations.md](./operations.md) - Operational procedures and logging
+- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Documentation organization standards
+
+---
+
+**For detailed guidance, examples, implementation details, and best practices, see the [Validation Guide](../../best-practices/documentation/validation.md).**
+

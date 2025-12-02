@@ -1,346 +1,284 @@
+---
+inclusion: always
+---
+
 # Agent Architecture Steering
 
-**Purpose**: Guide the design and implementation of specialized agents in ricecoder.
-
-**Scope**: All agents (code review, testing, documentation, refactoring, compliance)
+**Purpose**: Guidance for designing and implementing specialized agents in ricecoder. Agents are focused, composable components that perform specific tasks within the ricecoder ecosystem.
 
 ---
 
 ## Core Principles
 
-1. **Single Responsibility**: Each agent focuses on one specific task
-2. **Composability**: Agents can be combined in workflows
-3. **Extensibility**: New agents can be added without modifying core
-4. **Consistency**: All agents follow the same interface and patterns
-5. **Transparency**: Agent decisions are explainable and auditable
-6. **Safety**: Agents never execute code; they only analyze and suggest
+1. **Single Responsibility**: Each agent has one clear purpose (e.g., TUI rendering, code analysis, diff generation).
+2. **Composability**: Agents integrate into workflows; they don't operate in isolation.
+3. **Async-First**: Agents must support async operations for streaming responses and non-blocking I/O.
+4. **State Management**: Agents maintain minimal state; prefer immutable data structures.
+5. **Error Transparency**: All errors must be explicit and propagated; never silently fail.
 
 ---
 
-## Agent Interface Contract
+## Agent Types in Ricecoder
 
-Every agent MUST implement:
+### UI Agents
+Render and manage terminal interfaces. Examples: TUI agent, prompt agent, diff agent.
+
+**Characteristics**:
+- Manage widget state and lifecycle
+- Handle keyboard/mouse events
+- Render to terminal using ratatui
+- Support theme customization
+- Must be responsive to terminal resize events
+
+**Key Patterns**:
+- Use `crossterm` for terminal backend
+- Implement `Widget` trait from ratatui
+- Store theme state in `ThemeManager`
+- Use `Event` enum for input handling
+
+### Analysis Agents
+Analyze code, generate insights, or validate structure. Examples: code review agent, diff analysis agent.
+
+**Characteristics**:
+- Process input data (code, diffs, configs)
+- Generate structured output
+- Support streaming results
+- May be computationally intensive
+
+**Key Patterns**:
+- Accept `&str` or `Path` inputs
+- Return `Result<Output, Error>` with explicit error types
+- Support cancellation via `CancellationToken`
+- Implement progress reporting for long operations
+
+### Transformation Agents
+Convert between formats or apply changes. Examples: code formatter, diff applier.
+
+**Characteristics**:
+- Deterministic transformations
+- Preserve source information (line numbers, positions)
+- Support partial application (e.g., hunk-level diffs)
+- Reversible when possible
+
+**Key Patterns**:
+- Accept source and target specifications
+- Return detailed change information
+- Support dry-run mode
+- Provide rollback capability
+
+---
+
+## Implementation Standards
+
+### Module Organization
+
+```
+src/agents/
+├── mod.rs                 # Re-exports public agent types
+├── ui/
+│   ├── mod.rs
+│   ├── tui.rs            # Main TUI agent
+│   ├── widgets/
+│   │   ├── chat.rs
+│   │   ├── diff.rs
+│   │   └── prompt.rs
+│   └── theme.rs
+├── analysis/
+│   ├── mod.rs
+│   └── code_review.rs
+└── transform/
+    ├── mod.rs
+    └── diff_applier.rs
+```
+
+### Trait Definition
+
+All agents should implement a common interface:
 
 ```rust
 pub trait Agent: Send + Sync {
-    /// Agent name (e.g., "code-review", "test-generator")
-    fn name(&self) -> &str;
+    type Input;
+    type Output;
+    type Error: std::error::Error;
+
+    async fn execute(&self, input: Self::Input) -> Result<Self::Output, Self::Error>;
+}
+```
+
+### Configuration
+
+Each agent should support configuration:
+
+```rust
+pub struct AgentConfig {
+    pub enabled: bool,
+    pub timeout_ms: u64,
+    pub custom_settings: serde_json::Value,
+}
+```
+
+Configuration sources (in priority order):
+1. Runtime overrides (CLI flags, API calls)
+2. Project-level config (`.ricecoder/agents.yaml`)
+3. User-level config (`~/.ricecoder/agents.yaml`)
+4. Built-in defaults
+
+### Error Handling
+
+Use explicit error types with context:
+
+```rust
+#[derive(Debug, thiserror::Error)]
+pub enum AgentError {
+    #[error("TUI rendering failed: {0}")]
+    RenderError(String),
     
-    /// Human-readable description
-    fn description(&self) -> &str;
+    #[error("Configuration error: {0}")]
+    ConfigError(#[from] ConfigError),
     
-    /// Analyze input and return findings
-    async fn analyze(&self, input: &AgentInput) -> Result<AgentOutput>;
-    
-    /// Check if agent supports this task type
-    fn supports(&self, task_type: TaskType) -> bool;
-    
-    /// Get agent configuration schema
-    fn config_schema(&self) -> ConfigSchema;
+    #[error("Timeout after {0}ms")]
+    Timeout(u64),
 }
 ```
 
-### Input Contract
+Never use generic `String` errors or `anyhow::Error` in public APIs.
+
+### Testing
+
+Each agent must have:
+- Unit tests for core logic
+- Integration tests for agent composition
+- Property tests for deterministic operations (transformations)
 
 ```rust
-pub struct AgentInput {
-    pub code: String,                    // Code to analyze
-    pub context: ProjectContext,         // Project context
-    pub config: AgentConfig,             // Agent-specific config
-    pub metadata: AnalysisMetadata,      // Analysis context
-}
-```
-
-### Output Contract
-
-```rust
-pub struct AgentOutput {
-    pub findings: Vec<Finding>,          // Issues found
-    pub suggestions: Vec<Suggestion>,    // Recommendations
-    pub severity: Severity,              // Overall severity
-    pub metadata: AgentMetadata,         // Execution metadata
-}
-
-pub struct Finding {
-    pub id: String,                      // Unique finding ID
-    pub severity: Severity,              // Critical, Warning, Info
-    pub category: String,                // Category (quality, security, performance)
-    pub message: String,                 // Human-readable message
-    pub location: CodeLocation,          // Where in code
-    pub suggestion: Option<String>,      // How to fix
-}
-```
-
----
-
-## Agent Lifecycle
-
-### 1. Registration
-
-Agents register with the agent registry:
-
-```rust
-let registry = AgentRegistry::new();
-registry.register(Box::new(CodeReviewAgent::new(config)));
-registry.register(Box::new(TestAgent::new(config)));
-```
-
-### 2. Discovery
-
-Agents are discovered by task type:
-
-```rust
-let agents = registry.find_agents_for(TaskType::CodeReview);
-```
-
-### 3. Execution
-
-Agents are executed in orchestrated workflows:
-
-```rust
-let orchestrator = AgentOrchestrator::new(agents);
-let results = orchestrator.execute(&input).await?;
-```
-
-### 4. Result Aggregation
-
-Results from multiple agents are aggregated:
-
-```rust
-pub struct AggregatedResults {
-    pub all_findings: Vec<Finding>,
-    pub prioritized: Vec<Finding>,      // Sorted by severity
-    pub by_agent: HashMap<String, Vec<Finding>>,
-    pub conflicts: Vec<Conflict>,
-}
-```
-
----
-
-## Agent Configuration
-
-Each agent has a configuration schema:
-
-```yaml
-# Example: code-review agent config
-agents:
-  code-review:
-    enabled: true
-    checks:
-      quality:
-        enabled: true
-        severity: warning
-      security:
-        enabled: true
-        severity: critical
-      performance:
-        enabled: true
-        severity: info
-    custom_rules:
-      - pattern: "TODO"
-        severity: warning
-        message: "TODO comments should be resolved"
-```
-
-### Configuration Hierarchy
-
-1. **Global defaults**: `~/.ricecoder/agents/config.yaml`
-2. **Project overrides**: `./.ricecoder/agents/config.yaml`
-3. **Command-line flags**: `--agent-config`
-4. **Runtime configuration**: Programmatic API
-
----
-
-## Agent Workflow Patterns
-
-### Sequential Workflow
-
-Agents execute in sequence, each using output from previous:
-
-```
-Input → Agent1 → Agent2 → Agent3 → Output
-```
-
-**Use case**: Generation → Review → Refinement → Validation
-
-### Parallel Workflow
-
-Agents execute in parallel, results are aggregated:
-
-```
-Input → Agent1 ┐
-        Agent2 ├→ Aggregator → Output
-        Agent3 ┘
-```
-
-**Use case**: Multiple analysis agents (quality, security, performance)
-
-### Conditional Workflow
-
-Agents execute based on conditions:
-
-```
-Input → Decision → Agent1 (if condition1)
-                → Agent2 (if condition2)
-                → Agent3 (if condition3)
-                → Output
-```
-
-**Use case**: Different agents for different code types
-
----
-
-## Agent Error Handling
-
-### Error Categories
-
-1. **Configuration Errors**: Invalid agent config
-2. **Input Errors**: Invalid input to agent
-3. **Execution Errors**: Agent fails during execution
-4. **Provider Errors**: AI provider unavailable
-5. **Timeout Errors**: Agent takes too long
-
-### Error Handling Strategy
-
-- **Configuration Errors**: Fail fast with clear message
-- **Input Errors**: Validate input before passing to agent
-- **Execution Errors**: Log error, continue with other agents
-- **Provider Errors**: Fallback to local analysis or skip agent
-- **Timeout Errors**: Interrupt agent, use partial results
-
-### Error Reporting
-
-```rust
-pub struct AgentError {
-    pub agent: String,
-    pub error_type: ErrorType,
-    pub message: String,
-    pub recovery_suggestion: Option<String>,
-}
-```
-
----
-
-## Agent Testing
-
-### Unit Testing
-
-- Test agent in isolation with mock input
-- Test all check types
-- Test configuration options
-- Test error conditions
-
-### Integration Testing
-
-- Test agent in orchestrator
-- Test with real project context
-- Test with multiple agents
-- Test result aggregation
-
-### Property-Based Testing
-
-- For any valid code input, agent should produce valid findings
-- For any configuration, agent should respect settings
-- For any error condition, agent should handle gracefully
-
----
-
-## Agent Performance
-
-### Performance Targets
-
-| Operation | Target |
-|-----------|--------|
-| Agent initialization | < 100ms |
-| Single agent analysis | < 5 seconds |
-| Multiple agents (parallel) | < 10 seconds |
-| Result aggregation | < 1 second |
-
-### Performance Optimization
-
-- Cache agent instances
-- Parallelize independent agents
-- Implement timeouts for long-running agents
-- Use incremental analysis where possible
-- Cache analysis results
-
----
-
-## Agent Extensibility
-
-### Adding a New Agent
-
-1. **Define agent struct** implementing `Agent` trait
-2. **Implement required methods**: `name()`, `description()`, `analyze()`, `supports()`
-3. **Register with registry**: `registry.register(Box::new(MyAgent::new()))`
-4. **Add configuration schema**: Define config options
-5. **Add tests**: Unit and integration tests
-6. **Document**: Add documentation for users
-
-### Example: Adding a Test Agent
-
-```rust
-pub struct TestAgent {
-    config: TestAgentConfig,
-    provider: Arc<dyn Provider>,
-}
-
-impl Agent for TestAgent {
-    fn name(&self) -> &str { "test-generator" }
-    fn description(&self) -> &str { "Generate tests for code" }
-    
-    async fn analyze(&self, input: &AgentInput) -> Result<AgentOutput> {
-        // Analyze code
-        // Generate test suggestions
-        // Return findings
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[tokio::test]
+    async fn test_agent_success() {
+        // Test successful execution
     }
-    
-    fn supports(&self, task_type: TaskType) -> bool {
-        matches!(task_type, TaskType::TestGeneration)
+
+    #[tokio::test]
+    async fn test_agent_error_handling() {
+        // Test error cases
     }
 }
 ```
 
 ---
 
-## Agent Versioning
+## Ricecoder-Specific Patterns
 
-- Agents follow semantic versioning
-- Breaking changes require major version bump
-- New checks are minor version bump
-- Bug fixes are patch version bump
-- Agents can be pinned to specific versions
+### TUI Agent Pattern
+
+The TUI agent manages the terminal interface lifecycle:
+
+```rust
+pub struct TuiAgent {
+    theme: ThemeManager,
+    widgets: WidgetRegistry,
+    event_loop: EventLoop,
+}
+
+impl TuiAgent {
+    pub async fn run(&mut self) -> Result<(), TuiError> {
+        // Initialize terminal
+        // Run event loop
+        // Handle resize events
+        // Render widgets
+    }
+}
+```
+
+**Key Requirements**:
+- Support theme switching without restart
+- Handle terminal resize gracefully
+- Stream AI responses in real-time
+- Support copy/paste operations
+- Implement vim-style keybindings (optional)
+
+### Diff Agent Pattern
+
+The diff agent handles code change visualization and application:
+
+```rust
+pub struct DiffAgent {
+    syntax_highlighter: SyntaxHighlighter,
+}
+
+impl DiffAgent {
+    pub async fn generate_diff(&self, old: &str, new: &str) -> Result<Diff, DiffError> {
+        // Generate unified or side-by-side diff
+    }
+
+    pub async fn apply_hunk(&self, source: &str, hunk: &Hunk) -> Result<String, DiffError> {
+        // Apply individual hunk
+    }
+}
+```
+
+**Key Requirements**:
+- Support multiple diff formats (unified, side-by-side)
+- Preserve line numbers and positions
+- Support hunk-level accept/reject
+- Syntax highlight code blocks
+
+### Chat Agent Pattern
+
+The chat agent manages conversation state and streaming:
+
+```rust
+pub struct ChatAgent {
+    message_store: MessageStore,
+    streaming_handler: StreamingHandler,
+}
+
+impl ChatAgent {
+    pub async fn send_message(&mut self, msg: &str) -> Result<Stream<String>, ChatError> {
+        // Send message and return streaming response
+    }
+}
+```
+
+**Key Requirements**:
+- Support streaming responses
+- Maintain conversation history
+- Render markdown with code blocks
+- Support message editing/deletion
 
 ---
 
-## Agent Monitoring and Observability
+## Composition and Workflows
 
-### Metrics
+Agents compose into workflows:
 
-- Agent execution time
-- Number of findings per agent
-- Agent error rate
-- Agent usage frequency
+```rust
+pub struct Workflow {
+    agents: Vec<Box<dyn Agent>>,
+}
 
-### Logging
+impl Workflow {
+    pub async fn execute(&self) -> Result<WorkflowOutput, WorkflowError> {
+        // Execute agents sequentially or in parallel
+        // Handle errors and retries
+        // Aggregate results
+    }
+}
+```
 
-- Log agent initialization
-- Log agent execution start/end
-- Log findings and suggestions
-- Log errors with context
-
-### Tracing
-
-- Trace agent execution through workflow
-- Trace finding propagation
-- Trace result aggregation
+**Patterns**:
+- Sequential: Agent A → Agent B → Agent C
+- Parallel: Agent A, Agent B, Agent C (concurrent)
+- Conditional: If Agent A succeeds, run Agent B
+- Retry: Retry failed agents with backoff
 
 ---
 
 ## See Also
 
-- **Code Review Standards**: [code-review-standards.md](./code-review-standards.md)
-- **Architecture Standards**: [architecture-standards.md](./architecture-standards.md)
-- **Quality Standards**: [quality-standards.md](./quality-standards.md)
-- **Specification Process**: [specification-process.md](./specification-process.md)
-
+- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Project structure and module organization
+- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards and patterns
+- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Testing and error handling
+- **Ricecoder TUI Spec**: [.kiro/specs/ricecoder-tui/](../../.kiro/specs/ricecoder-tui/) - TUI agent requirements and design
