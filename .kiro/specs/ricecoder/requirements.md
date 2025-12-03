@@ -20,6 +20,8 @@ Ricecoder is a terminal-first, spec-driven coding assistant that helps developer
 
 This spec serves as the **central tracking document** for all ricecoder development. Individual features have their own dedicated specs.
 
+**CRITICAL ARCHITECTURAL PRINCIPLE**: All path resolution throughout the entire codebase MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. This is enforced across all specs and implementations.
+
 ---
 
 ## Glossary

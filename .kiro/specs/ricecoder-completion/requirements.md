@@ -18,6 +18,8 @@
 
 Code Completion provides inline code completion, tab suggestions, and intelligent code predictions similar to Cursor's Tab completion feature. Completion is implemented as a module within ricecoder-ide, enabling inline suggestions in the editor.
 
+**CRITICAL PATH RESOLUTION REQUIREMENT**: All path resolution MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. Every file operation must resolve paths through the storage abstraction layer.
+
 ## Glossary
 
 **Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.

@@ -18,6 +18,8 @@
 
 The Execution module provides execution plans, test running integration, and step-by-step task execution with user approval.
 
+**CRITICAL PATH RESOLUTION REQUIREMENT**: All path resolution MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. Every file operation must resolve paths through the storage abstraction layer.
+
 ## Glossary
 
 **Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.

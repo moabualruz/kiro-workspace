@@ -1,8 +1,8 @@
 # Ricecoder Code Generation - Tasks
 
-**Status**: TASKS PHASE
+**Status**: IMPLEMENTATION COMPLETE - WIKI DOCUMENTATION REMAINING
 
-**Date**: December 1, 2025
+**Date**: December 3, 2025
 
 **Phase**: Beta
 
@@ -10,194 +10,237 @@
 
 ---
 
-## Implementation Plan
+## Implementation Status
 
-- [ ] 1. Core Generation Infrastructure
-  - Set up crate structure for ricecoder-generation
-  - Define generation data models
+### ✅ COMPLETE: Core Generation Infrastructure
+
+- [x] 1. Core Generation Infrastructure
+  - [x] Template engine with placeholder resolution
+  - [x] Boilerplate management and scaffolding
+  - [x] Case transformation support (PascalCase, camelCase, snake_case, kebab-case, UPPERCASE)
+  - [x] Template caching and discovery
+  - [x] Spec processor for parsing requirements
+  - [x] Generation plan builder
+  - [x] Prompt builder with steering rules
   - _Requirements: 1.1, 1.2, 1.3_
 
-  - [ ] 1.1 Create generation data models
-    - GenerationRequest, GenerationTarget
-    - GenerationResult, GeneratedFile
-    - GenerationPlan, GenerationStep
-    - _Requirements: 1.1_
+### ✅ COMPLETE: Code Generation and Quality
 
-  - [ ] 1.2 Create GenerationManager
-    - Central coordinator
-    - Pipeline management
-    - Retry logic
-    - _Requirements: 1.2_
+- [x] 2. CodeGenerator Implementation
+  - [x] 2.1 Implement CodeGenerator
+    - [x] Call AI provider with built prompts
+    - [x] Handle streaming responses
+    - [x] Parse and structure generated code
+    - [x] Extract multiple files from single response
+    - [x] Support retry logic with exponential backoff
+    - [x] Fallback to alternative providers on failure
+    - _Requirements: 1.1, 3.3_
 
-- [ ] 2. Spec Processing
-  - Process specs into generation plans
-  - _Requirements: 2.1-2.4_
-
-  - [ ] 2.1 Implement SpecProcessor
-    - Parse spec requirements
-    - Extract constraints
-    - Build generation plan
-    - _Requirements: 2.1_
-
-  - [ ] 2.2 Implement plan generation
-    - Create generation steps
-    - Determine dependencies
-    - Order steps
-    - _Requirements: 2.2, 2.3_
-
-  - [ ]* 2.3 Write property test for spec traceability
-    - **Property 1: Spec Traceability**
+  - [x] 2.2 Write property test for spec traceability
+    - **Feature: ricecoder-generation, Property 1: Spec Traceability**
     - **Validates: Requirements 1.1, 1.2**
 
-- [ ] 3. Prompt Building
-  - Build prompts for AI generation
-  - _Requirements: 3.1-3.4_
+- [x] 3. Code Quality Enforcement
+  - [x] 3.1 Implement CodeQualityEnforcer
+    - [x] Generate doc comments for all public types and functions
+    - [x] Apply language-specific naming conventions (snake_case for Rust, camelCase for TypeScript)
+    - [x] Include error handling for fallible operations using language-native error types
+    - [x] Optionally generate unit tests for public functions
+    - _Requirements: 2.2, 2.3, 2.4_
 
-  - [ ] 3.1 Implement PromptBuilder
-    - Build system prompts
-    - Include context
-    - Apply steering rules
+  - [x] 3.2 Write property test for code quality standards
+    - **Feature: ricecoder-generation, Property 7: Code Quality Standards**
+    - **Validates: Requirements 2.2, 2.4**
+
+  - [x] 3.3 Write property test for steering rules application
+    - **Feature: ricecoder-generation, Property 6: Steering Rules Application**
+    - **Validates: Requirements 2.1, 2.3**
+
+### ✅ COMPLETE: Validation and Conflict Handling
+
+- [x] 4. Code Validation
+  - [x] 4.1 Implement CodeValidator
+    - [x] Check syntax for target language
+    - [x] Run linters (clippy for Rust, eslint for TypeScript, etc.)
+    - [x] Check types (cargo check, tsc, mypy)
+    - [x] Report all errors with file paths and line numbers
+    - [x] Prevent writing if validation fails
+    - _Requirements: 1.4, 3.4_
+
+  - [x] 4.2 Implement language-specific validation
+    - [x] Rust: cargo check, clippy
+    - [x] TypeScript: tsc, eslint
+    - [x] Python: mypy, pylint
+    - _Requirements: 1.4, 3.4_
+
+  - [x] 4.3 Write property test for validation completeness
+    - **Feature: ricecoder-generation, Property 2: Validation Completeness**
+    - **Validates: Requirements 1.4, 3.4**
+
+- [x] 5. Conflict Detection and Resolution
+  - [x] 5.1 Implement ConflictDetector
+    - [x] Detect file conflicts before writing
+    - [x] Compute diffs between old and new content
+    - [x] Report file paths and conflict details
+    - _Requirements: 1.5, 4.1_
+
+  - [x] 5.2 Implement conflict resolution strategies
+    - [x] Skip strategy: don't write conflicting files
+    - [x] Overwrite strategy: write and backup original
+    - [x] Merge strategy: attempt intelligent merge
+    - [x] Prompt strategy: ask user for each conflict
+    - _Requirements: 4.2, 4.3, 4.4_
+
+  - [x] 5.3 Implement user prompting for conflicts
+    - [x] Prompt user to choose strategy for each conflict
+    - [x] Show diff for each conflict
+    - [x] Allow batch decisions
+    - _Requirements: 4.5_
+
+  - [x] 5.4 Write property test for conflict detection
+    - **Feature: ricecoder-generation, Property 4: Conflict Detection**
+    - **Validates: Requirements 1.5, 4.1**
+
+  - [x] 5.5 Write property test for conflict resolution
+    - **Feature: ricecoder-generation, Property 5: Conflict Resolution Strategies**
+    - **Validates: Requirements 4.2, 4.3, 4.4, 4.5**
+
+### ✅ COMPLETE: Output and Rollback
+
+- [x] 6. Output Writing with Rollback Support
+  - [x] 6.1 Implement OutputWriter
+    - [x] Write files safely with atomic operations
+    - [x] Create pre-write backups of existing files
+    - [x] Format code according to language standards
+    - [x] Implement conflict resolution strategies
+    - _Requirements: 1.6, 4.2, 4.3, 4.4_
+
+  - [x] 6.2 Implement dry-run mode
+    - [x] Preview changes without writing
+    - [x] Show diffs for all changes
+    - [x] No file writes in dry-run mode
     - _Requirements: 3.1_
 
-  - [ ] 3.2 Implement context inclusion
-    - Include relevant files
-    - Include examples
-    - Manage token budget
-    - _Requirements: 3.2, 3.3_
+  - [x] 6.3 Implement rollback support
+    - [x] Create pre-write backups of existing files
+    - [x] Implement atomic writes (all-or-nothing)
+    - [x] Restore backups on failure
+    - [x] Report rollback actions to user
+    - _Requirements: 3.5_
 
-  - [ ] 3.3 Implement steering application
-    - Apply project rules
-    - Apply global rules
-    - _Requirements: 3.4_
-
-- [ ] 4. Code Generation
-  - Generate code using AI
-  - _Requirements: 4.1-4.4_
-
-  - [ ] 4.1 Implement CodeGenerator
-    - Call AI provider
-    - Handle streaming
-    - Parse response
-    - _Requirements: 4.1_
-
-  - [ ] 4.2 Implement multi-file generation
-    - Generate multiple files
-    - Handle dependencies
-    - _Requirements: 4.2, 4.3_
-
-  - [ ] 4.3 Implement retry logic
-    - Retry on failure
-    - Fallback providers
-    - _Requirements: 4.4_
-
-- [ ] 5. Code Validation
-  - Validate generated code
-  - _Requirements: 5.1-5.4_
-
-  - [ ] 5.1 Implement CodeValidator
-    - Check syntax
-    - Run linters
-    - Check types
-    - _Requirements: 5.1_
-
-  - [ ] 5.2 Implement language-specific validation
-    - Rust: cargo check
-    - TypeScript: tsc
-    - Python: mypy
-    - _Requirements: 5.2, 5.3_
-
-  - [ ]* 5.3 Write property test for validation completeness
-    - **Property 2: Validation Completeness**
-    - **Validates: Requirements 2.1, 2.2**
-
-- [ ] 6. Output Writing
-  - Write generated code to files
-  - _Requirements: 6.1-6.4_
-
-  - [ ] 6.1 Implement OutputWriter
-    - Write files safely
-    - Create backups
-    - Format code
-    - _Requirements: 6.1_
-
-  - [ ] 6.2 Implement dry-run mode
-    - Preview changes
-    - Show diffs
-    - No file writes
-    - _Requirements: 6.2, 6.3_
-
-  - [ ]* 6.3 Write property test for dry-run safety
-    - **Property 3: Dry-Run Safety**
+  - [x] 6.4 Write property test for dry-run safety
+    - **Feature: ricecoder-generation, Property 3: Dry-Run Safety**
     - **Validates: Requirements 3.1**
 
-- [ ] 7. Review Engine
-  - Review generated code
-  - _Requirements: 7.1-7.3_
+  - [x] 6.5 Write property test for rollback capability
+    - **Feature: ricecoder-generation, Property 9: Rollback Capability**
+    - **Validates: Requirements 3.5**
 
-  - [ ] 7.1 Implement ReviewEngine
-    - Review against spec
-    - Check quality
-    - Suggest improvements
-    - _Requirements: 7.1_
+### ✅ COMPLETE: Review and Reporting
 
-  - [ ] 7.2 Implement scoring
-    - Score code quality
-    - Score spec compliance
-    - _Requirements: 7.2, 7.3_
+- [x] 7. Review Engine
+  - [x] 7.1 Implement ReviewEngine
+    - [x] Review generated code against spec requirements
+    - [x] Check code quality metrics
+    - [x] Suggest improvements
+    - _Requirements: 1.6_
 
-- [ ] 8. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
+  - [x] 7.2 Implement scoring system
+    - [x] Score code quality (complexity, coverage, style)
+    - [x] Score spec compliance (requirement coverage)
+    - [x] Provide actionable feedback
+    - _Requirements: 1.6_
 
-- [ ]* 9. Testing
-  - Unit and integration tests
+- [x] 8. Generation Report
+  - [x] 8.1 Implement report generation
+    - [x] Report file count and lines generated
+    - [x] Report validation results
+    - [x] Report conflict statistics
+    - [x] Report time elapsed and tokens used
+    - _Requirements: 1.6_
 
-  - [ ]* 9.1 Unit tests for spec processing
-  - [ ]* 9.2 Unit tests for prompt building
-  - [ ]* 9.3 Unit tests for validation
-  - [ ]* 9.4 Integration tests for full pipeline
+### ✅ COMPLETE: Integration and Testing
+
+- [x] 9. GenerationManager Integration
+  - [x] 9.1 Implement GenerationManager
+    - [x] Coordinate spec processing, prompt building, code generation
+    - [x] Enforce pipeline ordering (spec → plan → prompt → generate → validate → write)
+    - [x] Handle retries and fallbacks
+    - [x] Aggregate results and statistics
+    - _Requirements: 3.1_
+
+  - [x] 9.2 Write property test for pipeline ordering
+    - **Feature: ricecoder-generation, Property 8: Pipeline Ordering**
+    - **Validates: Requirements 3.1**
+
+- [x] 10. Checkpoint - Ensure all tests pass
+  - [x] All core implementation tests passing
+  - [x] Property tests for all properties passing
+  - [x] No compiler warnings or clippy violations
+
+- [x] 11. Integration Tests
+  - [x] 11.1 Full generation pipeline with spec input
+  - [x] 11.2 Multi-file generation from single spec
+  - [x] 11.3 Conflict resolution workflows with different strategies
+  - [x] 11.4 Rollback scenarios on validation failure
+  - [x] 11.5 Template-based generation with variable substitution
+  - [x] 11.6 AI-based generation with streaming responses
+  - [x] 11.7 Code quality enforcement across generated files
+  - _Requirements: 1.1, 1.2, 1.4, 1.5, 1.6, 3.1, 3.5_
 
 ---
 
-## Wiki Documentation Tasks
+## Remaining Tasks: Wiki Documentation
 
-When this feature is complete, create and update wiki documentation:
+### Requirement 5: Wiki Documentation
 
-- [ ] Create Feature Guide Page
+- [x] 12. Create Feature Guide Page
+
   - Location: `projects/ricecoder.wiki/Code-Generation.md`
-  - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
-  - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
-  - _Requirements: Requirement 5_
+  - Content: Overview, key features, how to use, configuration, examples, troubleshooting
+  - Include step-by-step usage instructions with practical examples
+  - Link from Home page in Phase 2 section
+  - _Requirements: 5.1, 5.2_
 
-- [ ] Update Development Roadmap
+-
+
+- [x] 13. Update Development Roadmap
+
   - File: `projects/ricecoder.wiki/Development-Roadmap.md`
-  - Mark feature as complete (✅)
+  - Mark Code Generation feature as complete (✅)
   - Update status from 📋 Planned to ✅ Complete
-  - Update timeline if needed
+  - Update Phase 2 feature table
   - Add link to feature guide
-  - _Requirements: Requirement 5_
+  - _Requirements: 5.3_
+-
 
-- [ ] Update Project Status
+- [x] 14. Update Project Status
+
   - File: `projects/ricecoder.wiki/Project-Status.md`
-  - Update feature status table
+  - Update Phase 2 feature status table
+  - Mark Code Generation as ✅ Complete
   - Update metrics and statistics
   - Update success criteria
-  - _Requirements: Requirement 5_
+  - _Requirements: 5.4_
+  
+- [x] 15. Update Home Page
 
-- [ ] Update Home Page
   - File: `projects/ricecoder.wiki/Home.md`
-  - Add link to feature guide in Phase 2 section
-  - Update latest news if applicable
-  - _Requirements: Requirement 5_
+  - Add link to Code-Generation.md feature guide in Phase 2 section
+  - Update latest news/announcements if applicable
+  - _Requirements: 5.5_
 
-- [ ] Update Main README
+- [x] 16. Update Main README
+
   - File: `projects/ricecoder/README.md`
-  - Update development status
-  - Update feature checklist
+  - Update development status to reflect Phase 2 progress
+  - Update feature checklist to mark Code Generation complete
   - Update phase completion info
-  - _Requirements: Requirement 5_
+  - _Requirements: 5.6_
+-
 
-- [ ] Commit Wiki Updates
-  - Commit message: "Document Code Generation in wiki"
-  - Include link to feature guide
-  - _Requirements: Requirement 5_
+- [x] 17. Commit Wiki Updates
+
+  - Commit message: "Document Code Generation feature in wiki"
+  - Include reference to feature guide and updated roadmap
+  - _Requirements: 5_

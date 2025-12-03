@@ -14,6 +14,8 @@
 
 The Multi-Agent Framework provides specialized agents for different tasks (code review, testing, documentation, refactoring) with orchestration capabilities for sequential, parallel, and conditional workflows.
 
+**CRITICAL PATH RESOLUTION REQUIREMENT**: All path resolution MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. Every file operation must resolve paths through the storage abstraction layer.
+
 ## Implementation Location
 
 **CRITICAL**: All code for this spec must be implemented in `projects/ricecoder/`, NOT in the `automation/` folder.
