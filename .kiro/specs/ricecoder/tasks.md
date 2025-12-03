@@ -480,6 +480,19 @@ Advanced capabilities and agent framework.
   - Update `.kiro/specs/ricecoder/design.md` to reflect archived specs
   - Commit with message: "Archive Phase 2 completed specs"
 
+- [ ] 19.2 Update Wiki Documentation for Phase 2
+  - Create/update wiki pages for each Phase 2 feature
+  - Add feature documentation to `projects/ricecoder.wiki/`
+  - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
+  - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+  - Create feature-specific guides:
+    - [ ] Code Generation guide
+    - [ ] Multi-Agent Framework guide
+    - [ ] Workflows & Execution guide
+    - [ ] Sessions & Modes guide
+  - Update main README with Phase 2 status
+  - Commit with message: "Document Phase 2 features in wiki"
+
 ---
 
 ## Phase 3: MVP Production Ready (Weeks 13-16)
@@ -573,6 +586,19 @@ Production-ready features for MVP release.
   - Update `.kiro/specs/ricecoder/design.md` to reflect archived specs
   - Commit with message: "Archive Phase 3 completed specs"
 
+- [ ] 23.2 Update Wiki Documentation for Phase 3
+  - Create/update wiki pages for each Phase 3 feature
+  - Add feature documentation to `projects/ricecoder.wiki/`
+  - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
+  - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+  - Create feature-specific guides:
+    - [ ] LSP Integration guide
+    - [ ] Code Completion guide
+    - [ ] Hooks System guide
+  - Update main README with Phase 3 status
+  - Create MVP Release Notes
+  - Commit with message: "Document Phase 3 features in wiki"
+
 ---
 
 ## Feature-Specific Task Documents
@@ -621,6 +647,72 @@ For detailed tasks on individual features, see:
 
 ---
 
+## Wiki Documentation Tasks
+
+All features must have corresponding wiki documentation. After completing each feature, update the wiki:
+
+### Documentation Requirements
+
+For each completed feature:
+
+1. **Create Feature Guide** (if not exists)
+   - Location: `projects/ricecoder.wiki/{Feature-Name}.md`
+   - Content: Overview, usage examples, configuration, troubleshooting
+   - Link from [Home](../ricecoder.wiki/Home.md)
+
+2. **Update Roadmap**
+   - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
+   - Mark feature as complete
+   - Update timeline if needed
+
+3. **Update Status**
+   - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+   - Update metrics and statistics
+   - Update success criteria
+
+4. **Update Main README**
+   - Update `projects/ricecoder/README.md`
+   - Update development status
+   - Update feature list
+
+5. **Create Phase Completion Report** (at end of each phase)
+   - Location: `projects/ricecoder/PHASE_{N}_COMPLETION.md`
+   - Content: Summary, metrics, achievements, next steps
+
+### Wiki Pages to Create
+
+**Phase 2 Features**:
+- [ ] Code-Generation.md
+- [ ] Multi-Agent-Framework.md
+- [ ] Workflows-Execution.md
+- [ ] Sessions-Modes.md
+
+**Phase 3 Features**:
+- [ ] LSP-Integration.md
+- [ ] Code-Completion.md
+- [ ] Hooks-System.md
+
+**Phase 4 Features**:
+- [ ] Learning-System.md
+- [ ] GitHub-Integration.md
+- [ ] IDE-Integration.md
+- [ ] Team-Collaboration.md
+- [ ] Domain-Agents.md
+
+**Reference Pages**:
+- [ ] Configuration.md
+- [ ] CLI-Commands.md
+- [ ] TUI-Interface.md
+- [ ] AI-Providers.md
+- [ ] Local-Models.md
+- [ ] Custom-Commands.md
+- [ ] Templates-Boilerplates.md
+- [ ] Spec-Driven-Development.md
+- [ ] FAQ.md
+- [ ] Troubleshooting.md
+
+---
+
 ## Implementation Notes
 
 - **Reuse First**: Copy and adapt from `automation/src/` before writing new code (see ricecoder-reuse.md steering)
@@ -628,4 +720,5 @@ For detailed tasks on individual features, see:
 - **Incremental Development**: Each task builds on previous tasks; respect dependencies
 - **Code Quality**: All code must pass clippy, have 80%+ test coverage, and follow Rust idioms
 - **Documentation**: All public APIs must be documented with examples
+- **Wiki Documentation**: Each feature must have corresponding wiki documentation (see Wiki Documentation Tasks above)
 - **Optional vs Required**: Core implementation tasks (no asterisk) are required. Testing and documentation tasks (with asterisk) are optional and can be deferred to focus on MVP delivery first

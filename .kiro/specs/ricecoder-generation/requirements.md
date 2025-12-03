@@ -111,3 +111,22 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 ## Related Specs
 
 - `.kiro/specs/ricecoder-agents/` - Code review agent validates generated code
+
+---
+
+## Wiki Documentation Requirements
+
+### Requirement 5: Wiki Documentation
+
+**User Story:** As a user, I want comprehensive wiki documentation for code generation, so that I can understand and use the feature effectively.
+
+#### Acceptance Criteria
+
+1. WHEN the feature is complete THEN the system SHALL have a feature guide page at `projects/ricecoder.wiki/Code-Generation.md`
+2. WHEN the feature guide is created THEN it SHALL include overview, usage examples, configuration, and troubleshooting
+3. WHEN the feature is complete THEN the system SHALL update [Development Roadmap](../../projects/ricecoder.wiki/Development-Roadmap.md) to mark feature as complete
+4. WHEN the feature is complete THEN the system SHALL update [Project Status](../../projects/ricecoder.wiki/Project-Status.md) with feature status
+5. WHEN the feature is complete THEN the system SHALL update [Home](../../projects/ricecoder.wiki/Home.md) with link to feature guide
+6. WHEN the feature is complete THEN the system SHALL update main README with feature status
+
+**Priority**: MUST

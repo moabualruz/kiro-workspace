@@ -161,3 +161,49 @@
   - [ ]* 10.2 Unit tests for state management
   - [ ]* 10.3 Unit tests for step execution
   - [ ]* 10.4 Integration tests for full workflows
+
+---
+
+## Wiki Documentation Tasks
+
+When this feature is complete, create and update wiki documentation:
+
+- [ ] Create Feature Guide Page
+  - Location: `projects/ricecoder.wiki/Workflows-Execution.md`
+  - Content: Overview, usage, configuration, examples, troubleshooting
+  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
+  - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
+  - _Requirements: Requirement 4_
+
+- [ ] Update Development Roadmap
+  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
+  - Mark feature as complete (✅)
+  - Update status from 📋 Planned to ✅ Complete
+  - Update timeline if needed
+  - Add link to feature guide
+  - _Requirements: Requirement 4_
+
+- [ ] Update Project Status
+  - File: `projects/ricecoder.wiki/Project-Status.md`
+  - Update feature status table
+  - Update metrics and statistics
+  - Update success criteria
+  - _Requirements: Requirement 4_
+
+- [ ] Update Home Page
+  - File: `projects/ricecoder.wiki/Home.md`
+  - Add link to feature guide in Phase 2 section
+  - Update latest news if applicable
+  - _Requirements: Requirement 4_
+
+- [ ] Update Main README
+  - File: `projects/ricecoder/README.md`
+  - Update development status
+  - Update feature checklist
+  - Update phase completion info
+  - _Requirements: Requirement 4_
+
+- [ ] Commit Wiki Updates
+  - Commit message: "Document Workflows & Execution in wiki"
+  - Include link to feature guide
+  - _Requirements: Requirement 4_

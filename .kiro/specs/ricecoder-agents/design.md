@@ -255,3 +255,51 @@ pub enum AgentError {
 - `ricecoder-providers` - AI providers
 - `ricecoder-files` - File operations
 - `tokio` - Async runtime
+
+---
+
+## Wiki Documentation Design
+
+### Feature Guide Page
+
+**Location**: `projects/ricecoder.wiki/Multi-Agent-Framework.md`
+
+**Structure**:
+- Overview of multi-agent framework
+- Key capabilities (specialized agents, orchestration, parallel execution)
+- How to use (basic and advanced examples)
+- Configuration options
+- Practical examples
+- Troubleshooting section
+- Related links
+
+### Documentation Updates
+
+**Development Roadmap** (`projects/ricecoder.wiki/Development-Roadmap.md`):
+- Mark feature as complete (✅)
+- Update status from 📋 Planned to ✅ Complete
+- Update timeline if needed
+- Add link to feature guide
+
+**Project Status** (`projects/ricecoder.wiki/Project-Status.md`):
+- Update feature status table
+- Update metrics and statistics
+- Update success criteria
+
+**Home Page** (`projects/ricecoder.wiki/Home.md`):
+- Add link to feature guide in Phase 2 section
+- Update latest news if applicable
+
+**Main README** (`projects/ricecoder/README.md`):
+- Update development status
+- Update feature checklist
+- Update phase completion info
+
+### Documentation Standards
+
+- All pages must follow consistent formatting
+- All pages must have navigation links
+- All pages must have last updated date
+- All code examples must be correct and runnable
+- All links must be valid and use relative paths
+- All pages must include troubleshooting section
