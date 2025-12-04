@@ -6,6 +6,24 @@
 
 **Last Updated**: December 4, 2025 - Refreshed task list with 5-phase strategy
 
+---
+
+## ⚠️ CRITICAL CONSTRAINT: Folder Structure
+
+**ALL implementation MUST be placed in `projects/ricecoder/` directory structure ONLY.**
+
+- ✅ Code: `projects/ricecoder/src/`
+- ✅ Tests: `projects/ricecoder/tests/`
+- ✅ Configuration: `projects/ricecoder/config/`
+- ✅ Detailed documentation: `projects/ricecoder.wiki/`
+- ❌ NEVER modify `automation/` folder
+- ❌ NEVER modify other workspace folders
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+
+This constraint applies to ALL tasks, code generation, and file modifications.
+
+---
+
 **Current Progress**:
 
 - Phase 1 (Alpha v0.1.0): 11/11 features complete and archived ✅

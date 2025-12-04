@@ -8,6 +8,22 @@
 
 ---
 
+## ⚠️ CRITICAL CONSTRAINT: Folder Structure
+
+**ALL implementation MUST be placed in `projects/ricecoder/` directory structure ONLY.**
+
+- ✅ Code: `projects/ricecoder/src/`
+- ✅ Tests: `projects/ricecoder/tests/`
+- ✅ Configuration: `projects/ricecoder/config/`
+- ✅ Detailed documentation: `projects/ricecoder.wiki/`
+- ❌ NEVER modify `automation/` folder
+- ❌ NEVER modify other workspace folders
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+
+This constraint applies to ALL tasks, code generation, and file modifications.
+
+---
+
 ## Introduction
 
 The LSP Integration feature enables ricecoder to provide semantic code analysis through the Language Server Protocol. This allows ricecoder to understand code structure, provide diagnostics, suggest fixes, and offer contextual information about code elements.

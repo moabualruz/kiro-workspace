@@ -6,6 +6,22 @@
 
 ---
 
+## ⚠️ CRITICAL CONSTRAINT: Folder Structure
+
+**ALL implementation MUST be placed in `projects/ricecoder/` directory structure ONLY.**
+
+- ✅ Code: `projects/ricecoder/src/`
+- ✅ Tests: `projects/ricecoder/tests/`
+- ✅ Configuration: `projects/ricecoder/config/`
+- ✅ Detailed documentation: `projects/ricecoder.wiki/`
+- ❌ NEVER modify `automation/` folder
+- ❌ NEVER modify other workspace folders
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+
+This constraint applies to ALL tasks, code generation, and file modifications.
+
+---
+
 ## Overview
 
 The Code Completion feature provides intelligent code completion suggestions as developers type. It analyzes surrounding code context and suggests relevant completions ranked by relevance and frequency.

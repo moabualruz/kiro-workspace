@@ -8,6 +8,22 @@
 
 **Parent Spec**: `.kiro/specs/ricecoder/`
 
+---
+
+## ⚠️ CRITICAL CONSTRAINT: Folder Structure
+
+**ALL implementation MUST be placed in `projects/ricecoder/` directory structure ONLY.**
+
+- ✅ Code: `projects/ricecoder/src/`
+- ✅ Tests: `projects/ricecoder/tests/`
+- ✅ Configuration: `projects/ricecoder/config/`
+- ✅ Detailed documentation: `projects/ricecoder.wiki/`
+- ❌ NEVER modify `automation/` folder
+- ❌ NEVER modify other workspace folders
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+
+This constraint applies to ALL tasks, code generation, and file modifications.
+
 **Reference**: Prespec F21, IDE Integration
 
 **Implementation Location**: `projects/ricecoder/` (NOT `automation/`)

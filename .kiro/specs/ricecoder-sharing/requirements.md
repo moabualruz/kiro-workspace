@@ -10,6 +10,22 @@
 
 ---
 
+## ⚠️ CRITICAL CONSTRAINT: Folder Structure
+
+**ALL implementation MUST be placed in `projects/ricecoder/` directory structure ONLY.**
+
+- ✅ Code: `projects/ricecoder/src/`
+- ✅ Tests: `projects/ricecoder/tests/`
+- ✅ Configuration: `projects/ricecoder/config/`
+- ✅ Detailed documentation: `projects/ricecoder.wiki/`
+- ❌ NEVER modify `automation/` folder
+- ❌ NEVER modify other workspace folders
+- ❌ NEVER create files outside `projects/ricecoder/` or `projects/ricecoder.wiki/`
+
+This constraint applies to ALL tasks, code generation, and file modifications.
+
+---
+
 ## Overview
 
 Conversation Sharing enables users to share conversations from `projects/ricecoder/` with team members via shareable links with read-only access and access control.
