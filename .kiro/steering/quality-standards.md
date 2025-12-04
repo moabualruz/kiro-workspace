@@ -10,15 +10,11 @@ inclusion: always
 
 ## Core Principles
 
-1. **Zero Warnings in Production**: All code must compile/lint without warnings. Warnings indicate potential bugs; fix them or suppress with explicit justification and comments. Never ignore warnings in CI/CD pipelines.
-
-2. **Language-First Conventions**: Follow language-specific naming and style conventions before workspace preferences. Language idioms always take precedence. When in doubt, choose the idiomatic approach for the language.
-
-3. **Type Safety First**: Leverage language type systems for compile-time correctness. Avoid `any` types, implicit coercions, and unsafe patterns. Use strict type checking modes (TypeScript strict mode, Rust's type system, Python type hints with mypy).
-
-4. **Comprehensive Testing**: Use testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%). All public APIs must have tests. Test both happy paths and error cases.
-
-5. **Test Failures Are Bugs**: Assertion failures must be fixed immediately. Structural errors can be temporarily quarantined with explicit expiration dates (e.g., `#[ignore = "TODO: fix by 2025-01-15"]`). Never commit skipped tests without justification.
+1. **Zero Warnings in Production**: All code must compile/lint without warnings. Warnings indicate potential bugs; fix them or suppress with explicit justification and comments.
+2. **Language-First Conventions**: Follow language-specific naming and style conventions before workspace preferences. Language idioms always take precedence.
+3. **Type Safety First**: Leverage language type systems for compile-time correctness. Avoid `any` types, implicit coercions, and unsafe patterns.
+4. **Comprehensive Testing**: Use testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%). All public APIs must have tests.
+5. **Test Failures Are Bugs**: Assertion failures must be fixed immediately. Never commit skipped tests without explicit expiration dates.
 
 ---
 
@@ -64,50 +60,6 @@ inclusion: always
 - Deprecated API usage
 - Type mismatches or coercions
 
-### When to Use Unsafe Code
-
-✅ **Acceptable unsafe**:
-- FFI (Foreign Function Interface) calls
-- Performance-critical operations with documented safety invariants
-- Memory layout assumptions with explicit comments
-
-❌ **Never use unsafe**:
-- To work around type system limitations
-- For convenience or brevity
-- Without explicit safety documentation
-- In library code without strong justification
-
----
-
-## Common Pitfalls to Avoid
-
-| Pitfall | Problem | Solution |
-|---------|---------|----------|
-| **Ignoring compiler warnings** | Warnings often indicate real bugs | Fix warnings or suppress with explicit justification |
-| **Using `any` types** | Defeats type safety; enables runtime errors | Use specific types; leverage type system |
-| **Skipping error cases** | Tests pass but code fails in production | Test both success and failure paths |
-| **Mixing naming conventions** | Confuses readers; violates language idioms | Follow language conventions consistently |
-| **Suppressing linter warnings** | Hides code quality issues | Fix underlying issues; suppress only when justified |
-| **Insufficient test coverage** | Bugs slip through to production | Aim for 80%+ unit test coverage |
-| **Untested public APIs** | Consumers encounter bugs; breaking changes go unnoticed | Test all public APIs |
-
----
-
-## Implementation Checklist
-
-Before committing code:
-
-- [ ] Code compiles/runs without warnings
-- [ ] All linters pass (or warnings are explicitly suppressed)
-- [ ] Type checking passes in strict mode
-- [ ] All public APIs have tests
-- [ ] Error cases are tested
-- [ ] Test coverage meets minimum thresholds
-- [ ] Code follows language conventions
-- [ ] No `any` types or implicit coercions
-- [ ] Comments explain *why*, not *what*
-- [ ] No skipped tests without expiration dates
-
 ---
 
 ## See Also
@@ -115,7 +67,6 @@ Before committing code:
 - **Code Quality Best Practices**: [best-practices/code-quality/](../../best-practices/code-quality/) - Comprehensive patterns and examples
 - **Testing Best Practices**: [best-practices/testing/](../../best-practices/testing/) - Language-agnostic testing strategies
 - **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns
 - **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards
 - **Code Review Standards**: [.kiro/steering/code-review-standards.md](./code-review-standards.md) - Review criteria
 

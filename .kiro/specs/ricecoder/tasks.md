@@ -564,33 +564,45 @@ Advanced capabilities and agent framework.
 
 MVP features for Beta release (v0.3.0).
 
-**Status**: 0/3 features started ⏳
+**Status**: 1/3 features partially started ⏳
 
 **Note**: Phase 3 completes Beta v0.3.0. Phase 4 will polish and harden for Beta v0.4.0. Production release (v1.0.0) will follow in Phase 5.
 
-- [ ] 20. LSP Integration
-  - [ ] 20.1 Create ricecoder-lsp crate and implement LSP server
-    - Create new crate: `crates/ricecoder-lsp/`
+**Implementation Note**: Features are implemented as modules within the monolithic `automation` crate at `automation/src/{feature}/`, not as separate crates. This maintains the current architecture while organizing code by feature.
+
+- [-] 20. LSP Integration
+
+
+  - [x] 20.1 Create LSP module structure and implement LSP server foundation
+    - Module location: `automation/src/lsp/`
+    - Existing modules: `code_actions/`, `diagnostics/`, `semantic/`
     - Implement LSP protocol server with stdio transport
     - Add language server initialization and shutdown
     - Implement document synchronization
     - _Requirements: LSP-1.1, LSP-1.2_
   
-  - [ ] 20.2 Implement semantic analysis
-    - Analyze code structure (AST parsing)
+  - [x] 20.2 Complete semantic analysis implementation
+
+
+    - Expand AST parsing for multiple languages
     - Extract symbols and definitions
     - Build semantic index for fast lookup
-    - Support multiple languages (Rust, TypeScript, Python)
+    - Support Rust, TypeScript, Python
     - _Requirements: LSP-2.1, LSP-2.2_
   
-  - [ ] 20.3 Implement diagnostics and code actions
-    - Generate diagnostics from analysis
+
+  - [x] 20.3 Complete diagnostics and code actions
+
+    - Finalize diagnostics generation from analysis
     - Implement code actions (refactoring, fixes)
     - Add quick fixes for common issues
     - Support hover information
     - _Requirements: LSP-3.1, LSP-3.2_
   
-  - [ ] 20.4 Write property tests for LSP functionality
+  - [x] 20.4 Write property tests for LSP functionality
+
+
+
     - **Property 1: LSP protocol compliance**
     - **Validates: Requirements LSP-1.1**
     - Test: Valid LSP messages are processed
@@ -598,8 +610,8 @@ MVP features for Beta release (v0.3.0).
     - Test: Code actions are applicable
 
 - [ ] 21. Code Completion
-  - [ ] 21.1 Create ricecoder-completion crate and implement completion engine
-    - Create new crate: `crates/ricecoder-completion/`
+  - [ ] 21.1 Create completion module and implement completion engine
+    - Module location: `automation/src/completion/`
     - Implement completion item generation from context
     - Add completion filtering by prefix
     - Implement completion ranking by relevance
@@ -624,8 +636,8 @@ MVP features for Beta release (v0.3.0).
     - **Validates: Requirements Completion-1.1**
 
 - [ ] 22. Hooks System
-  - [ ] 22.1 Create ricecoder-hooks crate and implement hook registration
-    - Create new crate: `crates/ricecoder-hooks/`
+  - [ ] 22.1 Create hooks module and implement hook registration
+    - Module location: `automation/src/hooks/`
     - Implement Hook data model (name, event, action, enabled)
     - Implement hook registration system with validation
     - Add hook configuration loading from YAML/JSON
@@ -703,103 +715,108 @@ Beta polishing and hardening for v0.4.0 release.
 
 **Note**: Phase 4 continues Beta with v0.4.0. Production release (v1.0.0) will follow in Phase 5 after final validation.
 
+**Implementation Note**: Performance, security, and UX improvements are implemented as enhancements to existing modules and new utilities within the `automation` crate.
+
 - [ ] 24. Performance Optimization
 
   - [ ] 24.1 Profile and optimize hot paths
-    - Profile CLI startup time
-    - Profile TUI rendering performance
-    - Profile workflow execution
+    - Profile CLI startup time using `cargo flamegraph`
+    - Profile workflow execution performance
     - Identify and optimize bottlenecks
+    - Document performance improvements
     - _Requirements: NFR-1 (Performance)_
   
   - [ ] 24.2 Implement caching strategies
-    - Cache provider responses
-    - Cache parsed specs
-    - Cache theme definitions
-    - Implement cache invalidation
+    - Add caching layer for provider responses
+    - Cache parsed specifications
+    - Implement cache invalidation strategies
+    - Add cache statistics and monitoring
     - _Requirements: NFR-1 (Performance)_
   
   - [ ] 24.3 Optimize memory usage
-    - Profile memory allocations
-    - Reduce unnecessary clones
-    - Implement streaming for large files
+    - Profile memory allocations using `valgrind` or similar
+    - Reduce unnecessary clones in hot paths
+    - Implement streaming for large file operations
+    - Document memory optimization results
     - _Requirements: NFR-1 (Performance)_
 
 - [ ] 25. Security Hardening
 
-  - [ ] 25.1 Conduct security audit
-    - Review input validation
-    - Review secret handling
-    - Review file permissions
-    - Review network communication
+  - [ ] 25.1 Conduct comprehensive security audit
+    - Review all input validation points
+    - Review secret/credential handling
+    - Review file permission checks
+    - Review network communication security
+    - Document findings and create remediation plan
     - _Requirements: NFR-3 (Security)_
   
   - [ ] 25.2 Implement security best practices
-    - Add rate limiting
-    - Implement request signing
-    - Add audit logging
-    - Implement security headers
+    - Add rate limiting for API calls
+    - Implement request signing where applicable
+    - Enhance audit logging for security events
+    - Add security headers to responses
     - _Requirements: NFR-3 (Security)_
   
   - [ ] 25.3 Add security documentation
-    - Security best practices guide
-    - Vulnerability reporting process
-    - Security update policy
+    - Create security best practices guide
+    - Document vulnerability reporting process
+    - Create security update policy
+    - Add security considerations to API docs
     - _Requirements: NFR-3 (Security)_
 
 - [ ] 26. User Experience Polish
 
   - [ ] 26.1 Improve error messages
-    - Review all error messages
-    - Add actionable suggestions
-    - Add links to documentation
-    - Improve error context
+    - Review all error messages for clarity
+    - Add actionable suggestions to errors
+    - Add links to relevant documentation
+    - Improve error context and debugging info
     - _Requirements: NFR-4 (Usability)_
   
-  - [ ] 26.2 Enhance onboarding
+  - [ ] 26.2 Enhance onboarding experience
     - Create interactive setup wizard
-    - Add guided tutorials
-    - Add example projects
-    - Improve documentation
+    - Add guided tutorials for common tasks
+    - Create example projects and templates
+    - Improve getting-started documentation
     - _Requirements: NFR-4 (Usability)_
   
   - [ ] 26.3 Improve accessibility
-    - Add keyboard shortcuts guide
+    - Document keyboard shortcuts
     - Improve screen reader support
-    - Add high contrast theme
+    - Add high contrast theme option
     - Test with accessibility tools
     - _Requirements: NFR-4 (Usability)_
 
 - [ ] 27. Documentation and Support
 
   - [ ] 27.1 Create comprehensive documentation
-    - API documentation
-    - User guide
-    - Developer guide
-    - Architecture documentation
+    - Generate API documentation from code
+    - Create user guide with examples
+    - Create developer guide for contributors
+    - Document architecture and design decisions
     - _Requirements: NFR-4 (Usability)_
   
   - [ ] 27.2 Create support resources
-    - FAQ with common issues
-    - Troubleshooting guide
-    - Community guidelines
-    - Support contact information
+    - Create FAQ with common issues
+    - Create troubleshooting guide
+    - Document community guidelines
+    - Add support contact information
     - _Requirements: NFR-4 (Usability)_
   
   - [ ] 27.3 Create deployment guides
-    - Installation guide for all platforms
-    - Configuration guide
-    - Upgrade guide
-    - Backup and recovery guide
+    - Create installation guide for all platforms
+    - Create configuration guide
+    - Create upgrade guide for existing users
+    - Create backup and recovery guide
     - _Requirements: NFR-4 (Usability)_
 
 - [ ] 28. Beta v0.4.0 Release Checkpoint
 
   - [ ] 28.1 Final validation
-    - Run full test suite
-    - Run security scan
-    - Run performance benchmarks
-    - Validate all documentation
+    - Run full test suite: `cargo test --all`
+    - Run security scan: `cargo audit`
+    - Run performance benchmarks: `cargo bench --all`
+    - Validate all documentation links
     - _Requirements: All NFRs_
   
   - [ ] 28.2 Create Beta release (v0.4.0)
@@ -811,7 +828,7 @@ Beta polishing and hardening for v0.4.0 release.
     - _Requirements: All NFRs_
   
   - [ ] 28.3 Post-release support
-    - Monitor for issues
+    - Monitor for issues and bug reports
     - Respond to user feedback
     - Plan for Phase 5 production release
     - Create post-release roadmap
@@ -825,113 +842,139 @@ Production release and final validation for v1.0.0.
 
 **Status**: 0/3 features planned 📋
 
-**Note**: Phase 5 is the final phase before production release.
+**Note**: Phase 5 is the final phase before production release. Incorporates community feedback from Beta phases.
 
-- [ ] 29. Final Validation
+- [ ] 29. Final Validation and Community Integration
 
-  - [ ] 29.1 Comprehensive testing
+  - [ ] 29.1 Comprehensive testing and validation
     - Run full test suite: `cargo test --all`
     - Run security audit: `cargo audit`
     - Run performance benchmarks: `cargo bench --all`
-    - Validate all documentation
+    - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [ ] 29.2 Production readiness checklist
-    - All tests passing
-    - Security audit passed
-    - Performance targets met
-    - Documentation complete
-    - Deployment guide ready
-    - Support resources ready
+  - [ ] 29.2 Integrate community feedback
+    - Review and prioritize community feedback from Beta
+    - Implement critical bug fixes
+    - Incorporate feature requests where applicable
+    - Update documentation based on user feedback
+    - _Requirements: All NFRs_
+  
+  - [ ] 29.3 Production readiness checklist
+    - All tests passing with >80% coverage
+    - Security audit passed with no critical issues
+    - Performance targets met (<2s response time)
+    - Documentation complete and validated
+    - Deployment guide ready for all platforms
+    - Support resources ready and tested
     - _Requirements: All NFRs_
 
 - [ ] 30. Production Release (v1.0.0)
 
   - [ ] 30.1 Create production release
     - Tag release: `git tag v1.0.0`
-    - Create GitHub release with Release Notes
+    - Create GitHub release with comprehensive Release Notes
     - Update version in Cargo.toml to 1.0.0
     - Publish to crates.io as stable
-    - Announce production release
+    - Announce production release to community
     - _Requirements: All NFRs_
   
-  - [ ] 30.2 Update documentation
+  - [ ] 30.2 Update documentation and resources
     - Update README with v1.0.0 status
     - Update wiki with production status
     - Create production deployment guide
-    - Create support documentation
+    - Create comprehensive support documentation
+    - Archive Beta documentation
     - _Requirements: All NFRs_
 
-- [ ] 31. Post-Release Support
+- [ ] 31. Post-Release Support and Planning
 
-  - [ ] 31.1 Monitor and support
-    - Monitor for issues
-    - Respond to user feedback
-    - Create hotfix releases if needed
-    - Plan for v1.1.0 features
+  - [ ] 31.1 Monitor and support production release
+    - Monitor for issues and bug reports
+    - Respond to user feedback and support requests
+    - Create hotfix releases if critical issues found
+    - Maintain security and stability
+    - _Requirements: All NFRs_
+  
+  - [ ] 31.2 Plan for future releases
+    - Analyze community feedback for v1.1.0
+    - Plan feature roadmap for next release
+    - Document lessons learned from development
+    - Create v1.1.0 feature specifications
     - _Requirements: All NFRs_
 
 ---
 
-## Feature-Specific Task Documents
+## Implementation Architecture
 
-For detailed tasks on individual features, see:
+**Codebase Location**: `automation/` (monolithic Rust crate)
+
+**Module Organization**:
+- `automation/src/lsp/` - LSP server and semantic analysis
+- `automation/src/completion/` - Code completion engine (to be created)
+- `automation/src/hooks/` - Event-driven hooks system (to be created)
+- `automation/src/infrastructure/` - Infrastructure layer (providers, storage, etc.)
+- `automation/src/domain/` - Domain layer (core business logic)
+- `automation/src/application/` - Application layer (use cases, orchestration)
+- `automation/src/interface/` - Interface layer (CLI, API)
+
+**Testing**:
+- Unit tests: `automation/tests/` directory
+- Property-based tests: Using `proptest` crate
+- Integration tests: End-to-end workflow tests
+
+## Feature Implementation Status
 
 ### Phase 1: Completed (Archived) ✅
 
-| Feature | Status | Location |
-|---------|--------|----------|
-| Storage | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-storage/` |
-| CLI | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-cli/` |
-| TUI | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-tui/` |
-| Providers | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-providers/` |
-| Permissions | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/` |
-| Local Models | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-local-models/` |
-| Custom Commands | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/` |
-| Specs | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-specs/` |
-| Files | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-files/` |
-| Templates | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-templates/` |
-| Research | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-research/` |
+All Phase 1 features are complete and archived at `.kiro/specs/ricecoder/done-specs/`:
+
+| Feature | Module | Status |
+|---------|--------|--------|
+| Storage & Config | `automation/src/infrastructure/storage/` | ✅ Complete |
+| CLI Foundation | `automation/src/cli/` | ✅ Complete |
+| TUI Framework | `automation/src/interface/tui/` | ✅ Complete |
+| AI Providers | `automation/src/infrastructure/providers/` | ✅ Complete |
+| Permissions | `automation/src/infrastructure/permissions/` | ✅ Complete |
+| Local Models | `automation/src/infrastructure/providers/ollama.rs` | ✅ Complete |
+| Custom Commands | `automation/src/commands/` | ✅ Complete |
+| Specs System | `automation/src/ricecoder_specs/` | ✅ Complete |
+| File Management | `automation/src/infrastructure/files/` | ✅ Complete |
+| Templates | `automation/src/infrastructure/templates/` | ✅ Complete |
+| Research System | `automation/src/infrastructure/research/` | ✅ Complete |
 
 ### Phase 2: Complete (Archived) ✅
 
-| Feature | Status | Location |
-|---------|--------|----------|
-| Code Generation | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-generation/` |
-| Multi-Agent Framework | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-agents/` |
-| Workflows | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-workflows/` |
-| Execution Plans | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-execution/` |
-| Sessions | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/` |
-| Modes | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/` |
+All Phase 2 features are complete and archived at `.kiro/specs/ricecoder/done-specs/`:
+
+| Feature | Module | Status |
+|---------|--------|--------|
+| Code Generation | `automation/src/infrastructure/generation/` | ✅ Complete |
+| Multi-Agent Framework | `automation/src/infrastructure/agents/` | ✅ Complete |
+| Workflows | `automation/src/infrastructure/workflow/` | ✅ Complete |
+| Execution Plans | `automation/src/infrastructure/execution/` | ✅ Complete |
+| Sessions | `automation/src/infrastructure/sessions/` | ✅ Complete |
+| Modes | `automation/src/infrastructure/modes/` | ✅ Complete |
 
 ### Phase 3: In Progress ⏳
 
-| Feature | Status | Spec Location |
-|---------|--------|---------------|
-| LSP Integration | 📋 Planned | `.kiro/specs/ricecoder-lsp/` |
-| Code Completion | 📋 Planned | `.kiro/specs/ricecoder-completion/` |
-| Hooks System | 📋 Planned | `.kiro/specs/ricecoder-hooks/` |
+| Feature | Module | Status | Progress |
+|---------|--------|--------|----------|
+| LSP Integration | `automation/src/lsp/` | ⏳ In Progress | 30% - Foundation exists |
+| Code Completion | `automation/src/completion/` | 📋 Not Started | 0% - To be created |
+| Hooks System | `automation/src/hooks/` | 📋 Not Started | 0% - To be created |
 
 ### Phase 4+: Future Features
 
-| Feature | Spec Location | Phase |
-|---------|---------------|-------|
-| Learning System | `.kiro/specs/ricecoder-learning/` | Phase 4 |
-| GitHub Integration | `.kiro/specs/ricecoder-github/` | Phase 4 |
-| IDE Integration | `.kiro/specs/ricecoder-ide/` | Phase 4 |
-| Team Collaboration | `.kiro/specs/ricecoder-teams/` | Phase 4 |
-| Domain Agents | `.kiro/specs/ricecoder-domain-agents/` | Phase 4 |
-| Orchestration | `.kiro/specs/ricecoder-orchestration/` | Phase 4 |
-| Refactoring | `.kiro/specs/ricecoder-refactoring/` | Phase 4 |
-| MCP Integration | `.kiro/specs/ricecoder-mcp/` | Phase 5 |
-| Undo/Redo | `.kiro/specs/ricecoder-undo-redo/` | Phase 5 |
-| Enhanced Tools | `.kiro/specs/ricecoder-tools-enhanced/` | Phase 5 |
-| Themes | `.kiro/specs/ricecoder-themes/` | Phase 5 |
-| Conversation Sharing | `.kiro/specs/ricecoder-sharing/` | Phase 5 |
-| Image Support | `.kiro/specs/ricecoder-images/` | Phase 5 |
-| Keybind Customization | `.kiro/specs/ricecoder-keybinds/` | Phase 5 |
-| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/` | Phase 5 |
-| Installation Methods | `.kiro/specs/ricecoder-installation/` | Phase 5 |
+| Feature | Phase | Status |
+|---------|-------|--------|
+| Performance Optimization | Phase 4 | 📋 Planned |
+| Security Hardening | Phase 4 | 📋 Planned |
+| User Experience Polish | Phase 4 | 📋 Planned |
+| Documentation & Support | Phase 4 | 📋 Planned |
+| Final Validation | Phase 5 | 📋 Planned |
+| Production Release (v1.0.0) | Phase 5 | 📋 Planned |
+| Post-Release Support | Phase 5 | 📋 Planned |
 
 ---
 
@@ -1007,10 +1050,56 @@ For each completed feature:
 
 ## Implementation Notes
 
-- **Reuse First**: Copy and adapt from `automation/src/` before writing new code (see ricecoder-reuse.md steering)
-- **Property-Based Testing**: All core functionality must have property-based tests using proptest
+### Architecture & Code Organization
+
+- **Monolithic Crate**: All features are implemented as modules within the `automation` crate at `automation/src/{feature}/`
+- **Layered Architecture**: Code follows strict layered architecture (Domain → Infrastructure → Application → Interface)
+- **Module Re-exports**: Each module re-exports its public API in `mod.rs` for clean boundaries
+- **Path Resolution**: All path operations use `ricecoder_storage::PathResolver` for consistency
+
+### Development Practices
+
+- **Reuse First**: Copy and adapt from existing `automation/src/` modules before writing new code
+- **Property-Based Testing**: All core functionality must have property-based tests using `proptest`
 - **Incremental Development**: Each task builds on previous tasks; respect dependencies
-- **Code Quality**: All code must pass clippy, have 80%+ test coverage, and follow Rust idioms
-- **Documentation**: All public APIs must be documented with examples
-- **Wiki Documentation**: Each feature must have corresponding wiki documentation (see Wiki Documentation Tasks above)
-- **Optional vs Required**: Core implementation tasks (no asterisk) are required. Testing and documentation tasks (with asterisk) are optional and can be deferred to focus on MVP delivery first
+- **Code Quality**: All code must pass `cargo clippy`, have 80%+ test coverage, and follow Rust idioms
+- **Documentation**: All public APIs must be documented with examples using doc comments
+- **Wiki Documentation**: Each feature must have corresponding wiki documentation in `projects/ricecoder.wiki/`
+
+### Testing Strategy
+
+- **Unit Tests**: Located in `automation/tests/` with descriptive names
+- **Property Tests**: Use `proptest` for universal properties; tag with `**Feature: {name}, Property {N}: {text}**`
+- **Integration Tests**: End-to-end workflow tests validating feature interactions
+- **Test Coverage**: Minimum 80% coverage for all public APIs
+- **Optional Tests**: Tasks marked with `*` are optional testing tasks that can be deferred
+
+### Quality Gates
+
+Before completing each phase:
+
+1. **Compilation**: `cargo build --release` succeeds
+2. **Linting**: `cargo clippy --all -- -D warnings` passes
+3. **Testing**: `cargo test --all` passes with >80% coverage
+4. **Documentation**: All public APIs documented with examples
+5. **Performance**: Benchmarks meet targets (see NFR-1)
+6. **Security**: `cargo audit` passes with no vulnerabilities
+
+### Release Process
+
+Each phase ends with:
+
+1. **Archive Specs**: Move completed feature specs to `.kiro/specs/ricecoder/done-specs/`
+2. **Update Design**: Update `.kiro/specs/ricecoder/design.md` to reflect archived status
+3. **Wiki Documentation**: Create/update wiki pages for all features
+4. **Git Commit**: Commit with message "Archive Phase {N} completed specs"
+5. **Version Update**: Update version in `Cargo.toml` for release
+6. **Release Tag**: Create git tag (e.g., `v0.3.0-beta`)
+
+### Optional vs Required Tasks
+
+- **No asterisk** (`- [ ] 1.1`): Required task for core functionality
+- **Asterisk** (`- [ ] 1.1`): Optional task (testing, documentation) that can be deferred
+- **Checked** (`- [x] 1.1`): Completed task
+
+Optional tasks marked with `*` are testing-related and can be deferred to focus on MVP delivery first. They should be completed before final release but can be skipped during initial development phases.

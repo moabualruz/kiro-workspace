@@ -18,33 +18,6 @@ inclusion: always
 
 ---
 
-## Operational Standards
-
-### Command Execution
-
-- **Large Outputs**: Log to file if output exceeds 1000 lines. Use `executePwsh` with output redirection: `command > output.log 2>&1`
-- **Long-Running Commands**: Use `timeout` parameter (milliseconds) to prevent blocking. For dev servers/watchers, use `controlPwshProcess` with `action: "start"` instead
-- **Path Handling**: Always use `path` parameter in `executePwsh` instead of `cd` command. Example: `path: "automation"` instead of `cd automation`
-- **Command Separator**: Use `;` (semicolon) for Windows CMD, not `&&`. PowerShell uses `;` as well
-- **Error Handling**: Check command exit codes. Log errors to file for analysis. Never silently ignore failures
-
-### Logging Standards
-
-- **Log Location**: Store all logs in `.kiro/logs/` directory with descriptive names: `{feature}-{date}-{operation}.log`
-- **Log Format**: Include timestamp, operation, status (success/failure), and relevant context
-- **Sensitive Data**: Never log secrets, API keys, passwords, or PII. Sanitize logs before sharing
-- **Retention**: Keep logs for 30 days minimum; archive older logs to `archive/` subdirectory
-- **Searchability**: Use consistent naming and structure to enable grep/search across logs
-
-### Workspace Maintenance
-
-- **Steering Documents**: Update `.kiro/steering/*.md` when workspace patterns change. Keep in sync with actual practices
-- **Documentation Links**: Verify all markdown links point to existing files. Use `grepSearch` to find broken references
-- **Configuration**: Document all configuration in `.kiro/settings/` or project-level config files. Never hardcode values
-- **Dependencies**: Keep `Cargo.toml`, `package.json`, and other dependency files up-to-date. Document breaking changes
-
----
-
 ## Quick Reference
 
 | Aspect | Standard | When to Apply |
@@ -58,38 +31,33 @@ inclusion: always
 
 ---
 
-## Common Patterns
+## Decision Criteria
 
-### Pattern: Logging Large Command Output
+### When to Log Output
 
-```powershell
-# ✓ Good: Log to file, check exit code
-cargo build --release > build.log 2>&1
-if ($LASTEXITCODE -ne 0) { Write-Error "Build failed"; exit 1 }
+✅ **Log to file when**:
+- Command output exceeds 1000 lines
+- Long-running commands (>30 seconds)
+- Build or test output
+- Deployment or migration logs
 
-# ✗ Bad: Floods terminal, no error handling
-cargo build --release
-```
+❌ **Don't log when**:
+- Output is minimal (<100 lines)
+- Output is sensitive (secrets, PII)
+- Output is temporary/diagnostic only
 
-### Pattern: Long-Running Commands
+### When to Use Long-Running Process Tools
 
-```powershell
-# ✓ Good: Use controlPwshProcess for dev servers
-controlPwshProcess action: "start" command: "npm run dev" path: "projects/ricecoder"
+✅ **Use `controlPwshProcess` for**:
+- Development servers (npm run dev, yarn start)
+- Build watchers (webpack --watch, cargo watch)
+- Test watchers (jest --watch, vitest --watch)
+- Long-running background tasks
 
-# ✗ Bad: Blocks execution
-executePwsh command: "npm run dev" path: "projects/ricecoder"
-```
-
-### Pattern: Path Navigation
-
-```powershell
-# ✓ Good: Use path parameter
-executePwsh command: "cargo build" path: "automation"
-
-# ✗ Bad: Uses cd command
-executePwsh command: "cd automation; cargo build"
-```
+❌ **Don't use for**:
+- One-time commands
+- Commands that should complete quickly
+- Commands that need immediate output
 
 ---
 

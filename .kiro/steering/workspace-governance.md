@@ -10,15 +10,11 @@ inclusion: always
 
 ## Core Principles
 
-1. **Project Isolation by Default**: Each project in `/projects/` is completely independent with its own codebase, specs, and standards. Never assume dependencies exist between projects. Treat each project as a separate entity unless explicitly documented otherwise.
-
-2. **Spec-Driven Execution**: Always work from specs when available. Read phases in order: discovery → requirements → design → tasks. Never skip phases or work out of order. Specs define what to build and how to build it; follow them as the source of truth.
-
-3. **Explicit Sharing Only**: Shared resources in `/shared/` are opt-in only. Default assumption is no sharing. Only create shared resources when explicitly requested. Document all sharing decisions in `/shared/README.md` with clear rationale.
-
-4. **Per-Project Context**: Each project has its own `.kiro/specs/<project>/` directory, architecture decisions, and implementation standards. Never apply one project's patterns to another without explicit approval. Respect project-specific context and constraints.
-
-5. **No Implicit Dependencies**: Cross-project dependencies must be explicitly documented in project READMEs. Never assume a project can use code from another project. Treat all projects as independent unless proven otherwise.
+1. **Project Isolation by Default**: Each project in `/projects/` is completely independent with its own codebase, specs, and standards. Never assume dependencies exist between projects.
+2. **Spec-Driven Execution**: Always work from specs when available. Read phases in order: discovery → requirements → design → tasks. Specs define what to build and how to build it.
+3. **Explicit Sharing Only**: Shared resources in `/shared/` are opt-in only. Default assumption is no sharing. Only create shared resources when explicitly requested.
+4. **Per-Project Context**: Each project has its own `.kiro/specs/<project>/` directory, architecture decisions, and implementation standards. Never apply one project's patterns to another without explicit approval.
+5. **No Implicit Dependencies**: Cross-project dependencies must be explicitly documented in project READMEs. Never assume a project can use code from another project.
 
 ---
 
@@ -34,15 +30,33 @@ inclusion: always
 
 ---
 
-## When to Apply
+## Decision Criteria
 
-- ✅ **Always**: Treat projects as independent; verify no implicit dependencies
-- ✅ **Always**: Follow spec phases in order when specs exist
-- ✅ **Always**: Document sharing decisions explicitly
-- ✅ **Before Implementation**: Read all spec phases (discovery, requirements, design, tasks)
-- ❌ **Never**: Assume one project can use another's code without documentation
-- ❌ **Never**: Skip spec phases or work out of order
-- ❌ **Never**: Create shared resources without explicit request
+### When to Create Shared Resources
+
+✅ **Create shared resources when**:
+- Multiple projects need identical code
+- Explicitly requested by project owners
+- No circular dependencies created
+- Documented in `/shared/README.md`
+
+❌ **Don't create shared resources for**:
+- Code used by single project
+- Language-specific implementations
+- Project-specific utilities
+- Experimental or unstable code
+
+### When to Apply Workspace Patterns
+
+✅ **Apply workspace patterns when**:
+- Pattern is documented in steering
+- Pattern doesn't conflict with project-specific standards
+- Pattern improves consistency across projects
+
+❌ **Don't apply workspace patterns when**:
+- Project has explicit alternative standard
+- Pattern conflicts with language idioms
+- Pattern reduces project autonomy
 
 ---
 

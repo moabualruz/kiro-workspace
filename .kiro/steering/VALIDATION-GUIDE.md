@@ -18,36 +18,6 @@ inclusion: always
 
 ---
 
-## Validation Workflow
-
-### When to Validate
-
-- ✅ After file reorganization or consolidation
-- ✅ Before publishing documentation
-- ✅ When adding new documentation files
-- ✅ Periodically (monthly) as part of maintenance
-- ✅ After running update-guide operations
-
-### How to Validate
-
-1. **Search for broken links**: Use `grepSearch` to find all markdown links and verify targets exist
-2. **Detect circular references**: Trace link chains to identify cycles; classify as intentional or accidental
-3. **Find orphaned files**: Identify files with no incoming references; decide: keep, archive, or delete
-4. **Check syntax**: Verify all links follow markdown format `[text](path)` with valid relative paths
-5. **Generate report**: Document findings with file paths, link counts, and recommendations
-
-### Tools and Patterns
-
-| Task | Tool | Pattern |
-|------|------|---------|
-| **Find all links** | `grepSearch` | `\[.*?\]\(.*?\)` to find markdown links |
-| **Verify file exists** | `fileSearch` | Search for target filename to confirm existence |
-| **Find references** | `grepSearch` | Search for filename to find all incoming links |
-| **Check syntax** | `grepSearch` | `\[.*?\]\([^)]*\)` to validate link format |
-| **Trace cycles** | Manual analysis | Follow link chains to identify circular patterns |
-
----
-
 ## Quick Reference
 
 | Aspect | Standard | When to Apply |
@@ -60,15 +30,32 @@ inclusion: always
 
 ---
 
-## Common Issues and Fixes
+## Decision Criteria
 
-| Issue | Cause | Fix |
-|-------|-------|-----|
-| **Broken link** | Target file moved or deleted | Update link to new path or delete link |
-| **Circular reference** | A → B → C → A pattern | Refactor to remove cycle or document as intentional |
-| **Orphaned file** | No incoming links | Add to index, archive, or delete |
-| **Malformed syntax** | Incorrect markdown format | Correct to `[text](path)` format |
-| **Absolute path** | Using `/path/to/file` instead of relative | Convert to relative path `../path/to/file` |
+### When to Validate
+
+✅ **Validate when**:
+- After file reorganization or consolidation
+- Before publishing documentation
+- When adding new documentation files
+- Periodically (monthly) as part of maintenance
+- After running update-guide operations
+
+❌ **Don't validate for**:
+- Temporary draft files
+- Work-in-progress documentation
+- External links (use separate tool)
+
+### When to Fix Broken Links
+
+✅ **Always fix**:
+- Links to moved or deleted files
+- Malformed link syntax
+- Incorrect relative paths
+
+❌ **Don't fix**:
+- External links (outside workspace)
+- Links to files not yet created (document as TODO)
 
 ---
 

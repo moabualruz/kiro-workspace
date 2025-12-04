@@ -16,16 +16,24 @@ The Refactoring Engine provides safe refactoring operations with impact analysis
 
 ```text
 ┌─────────────────────────────────────────────────────────────┐
-│                  Refactoring Manager                         │
+│         Language Configuration Loader                        │
+│  - Load refactoring rules for detected language             │
+│  - Load refactoring transformations                         │
+│  - Fallback to generic refactoring if unconfigured          │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│                  Refactoring Manager (Language-Agnostic)     │
 ├─────────────────────────────────────────────────────────────┤
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
 │  │ Refactoring │  │   Impact    │  │    Preview          │ │
 │  │   Engine    │  │   Analyzer  │  │    Generator        │ │
+│  │ (Generic)   │  │ (Generic)   │  │    (Generic)        │ │
 │  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
 │  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │   Safety    │  │   Rollback  │  │    Validation       │ │
-│  │   Checker   │  │   Handler   │  │    Engine           │ │
+│  │ Language-   │  │   Rollback  │  │    Validation       │ │
+│  │ Specific    │  │   Handler   │  │    Engine           │ │
+│  │ Provider    │  │             │  │                     │ │
 │  └─────────────┘  └─────────────┘  └─────────────────────┘ │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -64,6 +72,27 @@ pub struct RefactoringTarget {
     pub range: Range,
 }
 
+pub struct RefactoringConfig {
+    pub language: String,
+    pub rules: Vec<RefactoringRule>,
+    pub transformations: Vec<RefactoringTransformation>,
+    pub provider: Option<String>,  // Reference to external provider
+}
+
+pub struct RefactoringRule {
+    pub name: String,
+    pub pattern: String,  // Pattern to match (language-specific)
+    pub refactoring_type: RefactoringType,
+    pub enabled: bool,
+}
+
+pub struct RefactoringTransformation {
+    pub name: String,
+    pub from_pattern: String,
+    pub to_pattern: String,
+    pub description: String,
+}
+
 pub struct RefactoringResult {
     pub changes: Vec<FileChange>,
     pub impact: ImpactAnalysis,
@@ -80,6 +109,14 @@ pub struct RefactoringResult {
 ### Property 2: Semantic Preservation
 *For any* refactoring, the code semantics SHALL be preserved.
 **Validates: Requirements 2.1, 2.2**
+
+### Property 3: Configuration-Driven Language Support
+*For any* language with a configured refactoring provider, refactoring rules SHALL be applied correctly.
+**Validates: Requirements 4.1, 4.2**
+
+### Property 4: Generic Fallback for Unconfigured Languages
+*For any* language without a configured refactoring provider, the system SHALL provide generic text-based refactoring.
+**Validates: Requirements 4.3, 4.4**
 
 ---
 

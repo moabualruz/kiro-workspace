@@ -4,211 +4,253 @@
 
 **Date**: December 4, 2025
 
+**Architecture**: Language-Agnostic, Configuration-Driven
+
 ---
 
 ## Overview
 
-This document provides the implementation plan for Code Completion. Tasks are organized hierarchically and build incrementally on previous work.
+This document provides the implementation plan for Code Completion. Tasks are organized hierarchically and build incrementally on previous work. The implementation follows a bottom-up approach: core data structures and traits first, then context analysis, then completion generation, then ranking, and finally integration.
+
+**IMPORTANT**: All implementation MUST be language-agnostic by default with configuration-driven language support. Language-specific behavior is provided through pluggable providers and configuration files, not hardcoded in code. See requirements LSP-4.1 through LSP-6.2 for details.
 
 ---
 
 ## Implementation Tasks
 
-- [ ] 1. Completion Engine Foundation
-  - [ ] 1.1 Create ricecoder-completion crate and set up infrastructure
+- [ ] 1. Completion Engine Foundation (Language-Agnostic)
+  - [ ] 1.1 Create ricecoder-completion crate with language-agnostic architecture
     - Create new crate: `crates/ricecoder-completion/`
-    - Add tree-sitter and async dependencies
-    - Implement CompletionEngine trait
-    - Set up completion item data structures
+    - Add dependencies: tree-sitter, async-trait, thiserror, serde (for config)
+    - Create module structure: `src/lib.rs`, `src/types.rs`, `src/engine.rs`, `src/config.rs`, `src/providers.rs`
+    - Implement core data structures: `CompletionItem`, `CompletionItemKind`, `CompletionContext`, `Position`, `Range`
+    - Implement `CompletionEngine` trait with generic language support (language: &str parameter)
+    - Implement `CompletionProvider` trait for language-specific providers
+    - Implement configuration loader for language definitions
+    - _Requirements: Completion-1.1, Completion-1.2, Completion-4.1, Completion-6.1_
+
+  - [ ] 1.2 Implement completion request handling in LSP
+    - Add `textDocument/completion` request handler to ricecoder-lsp
+    - Parse completion parameters (position, context, partial text)
+    - Call completion engine with parsed parameters
+    - Return completion items in LSP format
     - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 1.2 Implement completion request handling
-    - Implement textDocument/completion request handler
-    - Parse completion parameters (position, context)
-    - Call completion engine
-    - Return completion items
+  - [ ] 1.3 Implement completion item resolution in LSP
+    - Add `completionItem/resolve` request handler to ricecoder-lsp
+    - Resolve completion item details (documentation, additional edits)
+    - Apply completion item to code at cursor position
+    - Maintain code validity after insertion
     - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 1.3 Implement completion item insertion
-    - Implement textDocument/completionItem/resolve handler
-    - Apply completion item to code
-    - Maintain code validity
-    - Handle multi-line completions
+  - [ ] 1.4 Write unit tests for completion engine core
+    - Test CompletionItem creation and serialization
+    - Test CompletionContext creation
+    - Test error handling for invalid inputs
     - _Requirements: Completion-1.1, Completion-1.2_
-
-  - [ ]* 1.4 Write property tests for completion engine
-    - **Property 1: Completion relevance**
-    - **Validates: Requirements Completion-1.1**
-    - Test: Top completion is relevant to context
-    - Test: Completions are applicable at cursor position
 
 - [ ] 2. Context Analysis
-  - [ ] 2.1 Implement context analyzer
-    - Create ContextAnalyzer trait
-    - Implement scope detection
-    - Implement symbol resolution
-    - Implement type inference
+  - [ ] 2.1 Implement ContextAnalyzer trait and basic scope detection
+    - Create `ContextAnalyzer` trait with methods for scope detection and symbol resolution
+    - Implement basic scope detection using tree-sitter
+    - Detect function, class/struct, module, and block scopes
+    - Return scope information in `CompletionContext`
     - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ] 2.2 Implement scope detection for each language
-    - Detect function scope
-    - Detect class/struct scope
-    - Detect module scope
-    - Detect block scope
+  - [ ] 2.2 Implement symbol resolution for available symbols
+    - Implement symbol collection from current scope
+    - Implement symbol collection from imported modules
+    - Implement built-in symbol collection per language
+    - Track symbol types (variable, function, type, constant)
     - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ] 2.3 Implement symbol resolution
-    - Resolve available symbols in scope
-    - Resolve imported symbols
-    - Resolve built-in symbols
-    - Track symbol types and definitions
+  - [ ] 2.3 Implement type inference for expected types
+    - Infer expected type at cursor position from context
+    - Infer variable types from assignments and declarations
+    - Infer function return types from signatures
+    - Handle generic type parameters
     - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ] 2.4 Implement type inference
-    - Infer expected type at cursor position
-    - Infer variable types
-    - Infer function return types
-    - Infer generic type parameters
+  - [ ] 2.4 Write unit tests for context analysis
+    - Test scope detection for each language (Rust, TypeScript, Python)
+    - Test symbol resolution accuracy
+    - Test type inference correctness
+    - Test error handling for invalid code
     - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ]* 2.5 Write property tests for context analysis
-    - **Property 3: Context-aware filtering**
-    - **Validates: Requirements Completion-3.1**
-    - Test: Only available symbols are suggested
-    - Test: Type filtering is correct
+  - [ ] 2.5 Write property test for context-aware filtering
+    - **Feature: ricecoder-completion, Property 3: Context-aware filtering**
+    - **Validates: Requirements Completion-3.1, Completion-3.2**
+    - Property: For any code context, only available symbols are suggested
+    - Generate random code with various scopes and verify symbol availability
+    - Run 100+ iterations with different code patterns
+    - _Requirements: Completion-3.1, Completion-3.2_
 
 - [ ] 3. Completion Generation
   - [ ] 3.1 Implement symbol completion suggestions
-    - Generate completions for available symbols
-    - Include variable completions
-    - Include function completions
-    - Include type completions
+    - Generate completions for available symbols from context
+    - Include variable completions with types
+    - Include function completions with signatures
+    - Include type completions with documentation
     - _Requirements: Completion-1.1, Completion-1.2_
 
   - [ ] 3.2 Implement keyword completion suggestions
     - Generate completions for language keywords
-    - Include control flow keywords
-    - Include declaration keywords
-    - Include type keywords
+    - Include control flow keywords (if, while, for, match, etc.)
+    - Include declaration keywords (fn, struct, impl, etc.)
+    - Include type keywords (i32, String, bool, etc.)
     - _Requirements: Completion-1.1, Completion-1.2_
 
   - [ ] 3.3 Implement snippet completion suggestions
     - Generate completions for common code patterns
-    - Include function templates
-    - Include loop templates
-    - Include conditional templates
+    - Include function templates with parameter placeholders
+    - Include loop templates (for, while, iterator patterns)
+    - Include conditional templates (if/else, match patterns)
     - _Requirements: Completion-1.1, Completion-1.2_
 
   - [ ] 3.4 Implement language-specific completions
-    - Implement Rust-specific completions (traits, macros)
-    - Implement TypeScript-specific completions (interfaces, generics)
-    - Implement Python-specific completions (decorators, type hints)
+    - Implement Rust-specific completions (traits, macros, derive attributes)
+    - Implement TypeScript-specific completions (interfaces, generics, decorators)
+    - Implement Python-specific completions (decorators, type hints, context managers)
+    - Apply language-specific naming conventions to suggestions
     - _Requirements: Completion-4.1, Completion-4.2_
 
-  - [ ]* 3.5 Write property tests for completion generation
-    - **Property 4: Language-specific completions**
-    - **Validates: Requirements Completion-4.1**
-    - Test: Language-specific suggestions are included
-    - Test: Suggestions follow language conventions
+  - [ ] 3.5 Write unit tests for completion generation
+    - Test symbol completion generation
+    - Test keyword completion generation
+    - Test snippet completion generation
+    - Test language-specific completions for each language
+    - _Requirements: Completion-1.1, Completion-1.2, Completion-4.1_
+
+  - [ ] 3.6 Write property test for language-specific completions
+    - **Feature: ricecoder-completion, Property 4: Language-specific completions**
+    - **Validates: Requirements Completion-4.1, Completion-4.2**
+    - Property: For any supported language, completions follow language conventions
+    - Generate random code in each language and verify convention compliance
+    - Run 100+ iterations with different language patterns
+    - _Requirements: Completion-4.1, Completion-4.2_
 
 - [ ] 4. Completion Ranking
-  - [ ] 4.1 Implement completion ranker
-    - Create CompletionRanker trait
-    - Implement relevance scoring
-    - Implement frequency scoring
-    - Implement recency scoring
-    - _Requirements: Completion-5.1, Completion-5.2_
-
-  - [ ] 4.2 Implement prefix matching and filtering
-    - Filter completions by typed prefix
-    - Implement fuzzy matching
+  - [ ] 4.1 Implement CompletionRanker trait and prefix matching
+    - Create `CompletionRanker` trait with ranking methods
+    - Implement prefix matching filter
+    - Implement fuzzy matching algorithm
     - Implement case-insensitive matching
-    - Sort by match quality
+    - Sort completions by match quality
     - _Requirements: Completion-5.1, Completion-5.2_
 
-  - [ ] 4.3 Implement relevance scoring
-    - Score by context relevance
-    - Score by type compatibility
-    - Score by scope proximity
+  - [ ] 4.2 Implement relevance scoring
+    - Score completions by context relevance
+    - Score by type compatibility with expected type
+    - Score by scope proximity (closer scopes rank higher)
     - Combine scores into final ranking
     - _Requirements: Completion-5.1, Completion-5.2_
 
-  - [ ] 4.4 Implement frequency and recency tracking
-    - Track completion usage frequency
-    - Track completion usage recency
-    - Update scores based on history
-    - Persist history to storage
+  - [ ] 4.3 Implement frequency and recency tracking
+    - Track completion usage frequency in storage
+    - Track completion usage recency (last used timestamp)
+    - Update scores based on usage history
+    - Persist history to ricecoder-storage
     - _Requirements: Completion-5.1, Completion-5.2_
 
-  - [ ]* 4.5 Write property tests for completion ranking
-    - **Property 5: Prefix matching**
-    - **Validates: Requirements Completion-5.1**
-    - Test: Completions match typed prefix
-    - Test: Fuzzy matching works correctly
+  - [ ] 4.4 Write unit tests for completion ranking
+    - Test prefix matching and filtering
+    - Test fuzzy matching accuracy
+    - Test relevance scoring
+    - Test frequency and recency scoring
+    - _Requirements: Completion-5.1, Completion-5.2_
+
+  - [ ] 4.5 Write property test for prefix matching
+    - **Feature: ricecoder-completion, Property 5: Prefix matching**
+    - **Validates: Requirements Completion-5.1, Completion-5.2**
+    - Property: For any typed prefix, only matching completions are returned
+    - Generate random completions and prefixes, verify all results match prefix
+    - Run 100+ iterations with various prefix patterns
+    - _Requirements: Completion-5.1, Completion-5.2_
 
 - [ ] 5. Ghost Text Display
-  - [ ] 5.1 Implement ghost text renderer
-    - Create GhostText data model
-    - Implement ghost text generation
-    - Implement ghost text display
-    - Implement ghost text styling
+  - [ ] 5.1 Implement ghost text data model and generation
+    - Create `GhostText` data structure with text and range
+    - Implement ghost text generation from top completion
+    - Implement ghost text styling (lighter color, different formatting)
+    - Handle multi-line ghost text
     - _Requirements: Completion-2.1, Completion-2.2_
 
   - [ ] 5.2 Implement ghost text acceptance and dismissal
-    - Implement Tab key acceptance
-    - Implement Escape key dismissal
-    - Implement partial acceptance
-    - Update ghost text on context change
+    - Implement Tab key handler to accept ghost text
+    - Implement Escape key handler to dismiss ghost text
+    - Implement partial acceptance (accept word, line, etc.)
+    - Update ghost text on context change (new typing)
     - _Requirements: Completion-2.1, Completion-2.2_
 
-  - [ ]* 5.3 Write property tests for ghost text
-    - **Property 2: Ghost text accuracy**
-    - **Validates: Requirements Completion-2.1**
-    - Test: Ghost text matches completion
-    - Test: Ghost text updates correctly
+  - [ ] 5.3 Write unit tests for ghost text
+    - Test ghost text generation from completions
+    - Test ghost text acceptance
+    - Test ghost text dismissal
+    - Test ghost text updates on context change
+    - _Requirements: Completion-2.1, Completion-2.2_
 
-- [ ] 6. Integration and Testing
-  - [ ] 6.1 Integrate completion engine with ricecoder
-    - Integrate with LSP server (if available)
-    - Integrate with TUI (if available)
-    - Add completion configuration options
+  - [ ] 5.4 Write property test for ghost text accuracy
+    - **Feature: ricecoder-completion, Property 2: Ghost text accuracy**
+    - **Validates: Requirements Completion-2.1, Completion-2.2**
+    - Property: For any completion, ghost text accurately represents what will be inserted
+    - Generate random completions and verify ghost text matches insertion
+    - Run 100+ iterations with various completion types
+    - _Requirements: Completion-2.1, Completion-2.2_
+
+- [ ] 6. Completion Relevance Validation
+  - [ ] 6.1 Write property test for completion relevance
+    - **Feature: ricecoder-completion, Property 1: Completion relevance**
+    - **Validates: Requirements Completion-1.1, Completion-3.1**
+    - Property: For any code context, top-ranked completion is relevant and applicable
+    - Generate random code contexts and verify top completion relevance
+    - Run 100+ iterations with various code patterns
+    - _Requirements: Completion-1.1, Completion-3.1_
+
+- [ ] 7. Integration and Performance
+  - [ ] 7.1 Integrate completion engine with ricecoder
+    - Register completion engine with ricecoder-lsp
+    - Add completion configuration options to ricecoder config
     - Add completion enable/disable toggle
+    - Integrate with ricecoder-storage for history persistence
     - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 6.2 Write integration tests
+  - [ ] 7.2 Write integration tests
     - Test completion workflow end-to-end
-    - Test multi-language support
-    - Test rapid typing handling
+    - Test multi-language support (Rust, TypeScript, Python)
+    - Test rapid typing handling (queue and process requests)
     - Test memory usage under load
     - _Requirements: All Completion requirements_
 
-  - [ ] 6.3 Performance testing and optimization
-    - Profile completion generation time
-    - Profile ghost text update time
-    - Optimize hot paths
-    - Validate performance targets
+  - [ ] 7.3 Performance testing and optimization
+    - Profile completion generation time (target: < 100ms)
+    - Profile ghost text update time (target: < 50ms)
+    - Profile prefix filtering time (target: < 50ms)
+    - Optimize hot paths identified by profiling
+    - Validate all performance targets are met
     - _Requirements: NFR-1 (Performance)_
 
-- [ ] 7. Documentation and Checkpoint
-  - [ ] 7.1 Write API documentation
-    - Document CompletionEngine interface
-    - Document ContextAnalyzer interface
-    - Document CompletionRanker interface
-    - Add usage examples
+- [ ] 8. Documentation and Final Checkpoint
+  - [ ] 8.1 Write API documentation
+    - Document CompletionEngine trait and implementations
+    - Document ContextAnalyzer trait and implementations
+    - Document CompletionRanker trait and implementations
+    - Add usage examples for each component
     - _Requirements: All Completion requirements_
 
-  - [ ] 7.2 Create user documentation
-    - Create Code Completion guide
+  - [ ] 8.2 Create user documentation
+    - Create Code Completion guide in wiki
     - Document configuration options
-    - Document keyboard shortcuts
+    - Document keyboard shortcuts (Tab, Escape, etc.)
     - Add troubleshooting guide
     - _Requirements: All Completion requirements_
 
-  - [ ] 7.3 Final checkpoint - Ensure all tests pass
+  - [ ] 8.3 Final checkpoint - Ensure all tests pass
     - Run full test suite: `cargo test --all`
-    - Check code coverage: `cargo tarpaulin --all`
+    - Verify all property tests pass (100+ iterations each)
+    - Check code coverage for completion crate
     - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
-    - Verify all property tests pass
+    - Verify all requirements are satisfied
     - _Requirements: All Completion requirements_
 
 ---

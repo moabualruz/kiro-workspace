@@ -19,6 +19,9 @@ The Code Completion feature provides context-aware code completion suggestions a
 - **Context**: The surrounding code that informs completion suggestions
 - **Relevance**: How well a completion matches the current context
 - **Frequency**: How often a completion is used in similar contexts
+- **Language Configuration**: Configuration that defines language-specific completion rules and patterns
+- **Completion Provider**: Pluggable provider for generating completions in a specific language or context
+- **Generic Completion**: Language-agnostic completion based on text patterns and frequency
 
 ---
 
@@ -60,17 +63,18 @@ The Code Completion feature provides context-aware code completion suggestions a
 4. WHEN generating suggestions THEN the system SHALL filter by expected type
 5. WHEN generating suggestions THEN the system SHALL prioritize symbols from current scope
 
-### Requirement 4: Language-Specific Completions
+### Requirement 4: Configuration-Driven Language-Specific Completions
 
-**User Story:** As a developer, I want ricecoder to provide language-specific completions, so that suggestions follow language conventions.
+**User Story:** As a developer or system administrator, I want ricecoder to provide language-specific completions through configuration, so that suggestions follow language conventions for any language.
 
 #### Acceptance Criteria
 
-1. WHEN analyzing Rust code THEN the system SHALL provide Rust-specific completions (traits, macros, etc.)
-2. WHEN analyzing TypeScript code THEN the system SHALL provide TypeScript-specific completions (interfaces, generics, etc.)
-3. WHEN analyzing Python code THEN the system SHALL provide Python-specific completions (decorators, type hints, etc.)
-4. WHEN generating completions THEN the system SHALL apply language-specific naming conventions
-5. WHEN generating completions THEN the system SHALL include language-specific documentation
+1. WHEN a language configuration is provided THEN the system SHALL load completion providers for that language
+2. WHEN analyzing code in a configured language THEN the system SHALL provide language-specific completions based on configuration
+3. WHEN analyzing code in an unconfigured language THEN the system SHALL provide generic text-based completions
+4. WHEN generating completions THEN the system SHALL apply language-specific naming conventions from configuration
+5. WHEN generating completions THEN the system SHALL include language-specific documentation from configuration
+6. WHEN language configuration changes THEN the system SHALL reload completion providers without restarting
 
 ### Requirement 5: Completion Filtering and Ranking
 
@@ -83,6 +87,19 @@ The Code Completion feature provides context-aware code completion suggestions a
 3. WHEN ranking completions THEN the system SHALL prioritize by relevance to context
 4. WHEN ranking completions THEN the system SHALL prioritize by frequency of use
 5. WHEN ranking completions THEN the system SHALL prioritize by recency of use
+
+### Requirement 6: Completion Configuration Management
+
+**User Story:** As a system administrator, I want to configure completion behavior through configuration files, so that I can customize completions for any language without code changes.
+
+#### Acceptance Criteria
+
+1. WHEN loading configuration THEN the system SHALL read completion definitions from configuration files (YAML/JSON)
+2. WHEN loading configuration THEN the system SHALL validate completion configuration for completeness
+3. WHEN loading configuration THEN the system SHALL support completion provider references (built-in or external)
+4. WHEN loading configuration THEN the system SHALL support completion pattern definitions (keywords, snippets, templates)
+5. WHEN loading configuration THEN the system SHALL support ranking rule definitions (relevance, frequency, recency weights)
+6. WHEN configuration is invalid THEN the system SHALL report errors with clear remediation steps
 
 ---
 
@@ -113,10 +130,12 @@ The Code Completion feature provides context-aware code completion suggestions a
 
 ## Success Criteria
 
-- [ ] Completion engine generates relevant suggestions
+- [ ] Completion engine generates relevant suggestions for any language
 - [ ] Ghost text displays and updates correctly
-- [ ] Context-aware filtering works for all supported languages
-- [ ] Language-specific completions are accurate
+- [ ] Generic text-based completions work for unconfigured languages
+- [ ] Configuration-driven language-specific completions are accurate
+- [ ] Completion configuration can be added/modified without code changes
+- [ ] Context-aware filtering works for all languages
 - [ ] Performance targets are met
 - [ ] All tests pass (unit, integration, property-based)
 - [ ] Documentation is complete

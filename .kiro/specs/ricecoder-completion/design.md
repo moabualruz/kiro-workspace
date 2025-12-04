@@ -18,24 +18,33 @@ The Code Completion feature provides intelligent code completion suggestions as 
 └────────────────────────┬────────────────────────────────────┘
                          │
 ┌────────────────────────▼────────────────────────────────────┐
-│              Completion Engine                               │
+│         Language Configuration Loader                        │
+│  - Load completion providers for detected language          │
+│  - Load completion rules and patterns                       │
+│  - Fallback to generic completion if unconfigured           │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│              Completion Engine (Language-Agnostic)           │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │         Context Analyzer                             │  │
-│  │  - Scope Detection                                   │  │
-│  │  - Symbol Resolution                                │  │
-│  │  - Type Inference                                   │  │
+│  │    Generic Context Analyzer                          │  │
+│  │  - Text-based scope detection                        │  │
+│  │  - Symbol extraction (language-agnostic)             │  │
+│  │  - Pattern-based type inference                      │  │
+│  │  - Language-specific analyzer (if configured)        │  │
 │  └──────────────────────────────────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │      Completion Generator                            │  │
-│  │  - Symbol Suggestions                               │  │
-│  │  - Keyword Suggestions                              │  │
-│  │  - Snippet Suggestions                              │  │
+│  │    Completion Generator (Pluggable)                  │  │
+│  │  - Generic text-based suggestions                    │  │
+│  │  - Language-specific provider (if configured)        │  │
+│  │  - Keyword suggestions from configuration            │  │
+│  │  - Snippet suggestions from configuration            │  │
 │  └──────────────────────────────────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │      Completion Ranker                               │  │
-│  │  - Relevance Scoring                                │  │
-│  │  - Frequency Ranking                                │  │
-│  │  - Recency Ranking                                  │  │
+│  │    Completion Ranker (Configuration-Driven)          │  │
+│  │  - Relevance scoring (configurable weights)          │  │
+│  │  - Frequency ranking (from usage data)               │  │
+│  │  - Recency ranking (from history)                    │  │
 │  └──────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
                          │
@@ -51,7 +60,7 @@ The Code Completion feature provides intelligent code completion suggestions as 
 
 ### Completion Engine Component
 
-**Responsibility**: Generate and rank completion suggestions
+**Responsibility**: Generate and rank completion suggestions (language-agnostic with pluggable providers)
 
 **Interface**:
 ```rust
@@ -60,7 +69,7 @@ pub trait CompletionEngine {
         &self,
         code: &str,
         position: Position,
-        language: Language,
+        language: &str,  // Generic language identifier
     ) -> Result<Vec<CompletionItem>>;
     
     async fn resolve_completion(
@@ -68,11 +77,21 @@ pub trait CompletionEngine {
         item: &CompletionItem,
     ) -> Result<CompletionItem>;
 }
+
+// Pluggable completion provider for language-specific behavior
+pub trait CompletionProvider: Send + Sync {
+    fn language(&self) -> &str;
+    async fn generate_completions(
+        &self,
+        code: &str,
+        position: Position,
+    ) -> Result<Vec<CompletionItem>>;
+}
 ```
 
 ### Context Analyzer Component
 
-**Responsibility**: Analyze code context to inform completions
+**Responsibility**: Analyze code context to inform completions (generic with language-specific extensions)
 
 **Interface**:
 ```rust
@@ -81,11 +100,21 @@ pub trait ContextAnalyzer {
         &self,
         code: &str,
         position: Position,
-        language: Language,
+        language: &str,
     ) -> Result<CompletionContext>;
     
     fn get_available_symbols(&self, context: &CompletionContext) -> Vec<Symbol>;
     fn infer_expected_type(&self, context: &CompletionContext) -> Option<Type>;
+}
+
+// Pluggable context analyzer for language-specific analysis
+pub trait ContextAnalyzerProvider: Send + Sync {
+    fn language(&self) -> &str;
+    fn analyze_context(
+        &self,
+        code: &str,
+        position: Position,
+    ) -> Result<CompletionContext>;
 }
 ```
 
@@ -156,7 +185,21 @@ pub struct CompletionContext {
     pub available_symbols: Vec<Symbol>,
     pub expected_type: Option<Type>,
     pub prefix: String,
-    pub language: Language,
+    pub language: String,  // Generic language identifier
+}
+
+pub struct CompletionConfig {
+    pub language: String,
+    pub keywords: Vec<String>,
+    pub snippets: Vec<CompletionSnippet>,
+    pub ranking_weights: RankingWeights,
+    pub provider: Option<String>,  // Reference to external provider
+}
+
+pub struct RankingWeights {
+    pub relevance: f32,
+    pub frequency: f32,
+    pub recency: f32,
 }
 
 pub struct GhostText {
@@ -193,13 +236,21 @@ A property is a characteristic or behavior that should hold true across all vali
 
 **Rationale**: Suggesting unavailable symbols is confusing and incorrect.
 
-### Property 4: Language-Specific Completions
+### Property 4: Configuration-Driven Language Support
 
-*For any* supported language, completions SHALL follow language-specific conventions and include language-specific suggestions.
+*For any* language with a configured completion provider, completions SHALL follow language-specific conventions and include language-specific suggestions.
 
-**Validates: Requirements Completion-4.1, Completion-4.2**
+**Validates: Requirements Completion-4.1, Completion-4.2, Completion-6.1**
 
-**Rationale**: Each language has different conventions that must be respected.
+**Rationale**: Language-specific behavior is driven by configuration, not hardcoded.
+
+### Property 6: Generic Fallback for Unconfigured Languages
+
+*For any* language without a configured completion provider, the system SHALL provide generic text-based completions.
+
+**Validates: Requirements Completion-4.3, Completion-6.2**
+
+**Rationale**: System must gracefully degrade for unconfigured languages.
 
 ### Property 5: Prefix Matching
 

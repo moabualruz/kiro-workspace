@@ -11,14 +11,10 @@ inclusion: always
 ## Core Principles
 
 1. **Defense in Depth**: Implement multiple layers of security controls. Never rely on a single security mechanism. Each layer should be independent and fail-safe.
-
-2. **Least Privilege**: Grant minimum necessary permissions for each role. Default to deny; explicitly allow only what's needed. Audit and revoke unused permissions regularly.
-
+2. **Least Privilege**: Grant minimum necessary permissions for each role. Default to deny; explicitly allow only what's needed.
 3. **Explicit Security**: Make security decisions explicit and documented. No implicit trust or magic behavior. Security assumptions must be visible in code and comments.
-
 4. **Never Log Secrets**: Passwords, API keys, tokens, and PII must never appear in logs, error messages, or debug output. Sanitize all output before logging.
-
-5. **Compliance First**: Build compliance into architecture from the start. Don't add it as an afterthought. Compliance requirements drive design decisions.
+5. **Compliance First**: Build compliance into architecture from the start. Compliance requirements drive design decisions.
 
 ---
 
@@ -33,18 +29,35 @@ inclusion: always
 
 ---
 
-## Implementation Checklist
+## Decision Criteria
 
-Before committing code:
+### When to Validate Input
 
-- [ ] All external input is validated (CLI args, file paths, API data, user input)
-- [ ] No secrets in code, logs, error messages, or debug output
-- [ ] Authentication/authorization checks are explicit and documented
-- [ ] Sensitive data is encrypted at rest and in transit
-- [ ] Error messages don't leak sensitive information
-- [ ] Unsafe code has explicit justification and safety comments
-- [ ] Configuration is centralized and validated
-- [ ] Compliance requirements are documented and enforced
+✅ **Always validate**:
+- CLI arguments and flags
+- File paths and names
+- API request data
+- User input from any source
+- Environment variables
+- Configuration values
+
+❌ **Don't validate**:
+- Internal function parameters (use types instead)
+- Data from trusted internal sources
+- Compiler-verified data
+
+### When to Encrypt Data
+
+✅ **Always encrypt**:
+- Sensitive data at rest (passwords, API keys, PII)
+- Data in transit over networks
+- Backups and archives
+- Data in logs or error messages
+
+❌ **Don't encrypt**:
+- Public data
+- Metadata needed for routing/indexing
+- Data already protected by other means
 
 ---
 

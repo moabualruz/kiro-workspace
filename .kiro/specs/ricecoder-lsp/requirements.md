@@ -46,6 +46,10 @@ projects/ricecoder/
 - **Hover Information**: Contextual information displayed when hovering over code elements
 - **AST**: Abstract Syntax Tree - a tree representation of code structure
 - **Symbol**: A named entity in code (function, variable, type, etc.)
+- **Language Configuration**: Configuration that defines language-specific parsers, rules, and handlers
+- **Parser Plugin**: Pluggable parser for analyzing code in a specific language or format
+- **Rule Engine**: Configuration-driven system for generating diagnostics based on code patterns
+- **Generic Analysis**: Language-agnostic code analysis that works for any language
 
 ---
 
@@ -63,29 +67,31 @@ projects/ricecoder/
 4. WHEN document synchronization is requested THEN the system SHALL track document changes and maintain current state
 5. WHEN the LSP server receives invalid messages THEN the system SHALL handle errors gracefully without crashing
 
-### Requirement 2: Semantic Analysis
+### Requirement 2: Semantic Analysis (Language-Agnostic)
 
-**User Story:** As a developer, I want ricecoder to analyze code structure, so that I can understand code organization and relationships.
+**User Story:** As a developer, I want ricecoder to analyze code structure in any language, so that I can understand code organization and relationships regardless of programming language.
 
 #### Acceptance Criteria (LSP-2)
 
-1. WHEN analyzing code THEN the system SHALL parse code into an AST (Abstract Syntax Tree)
-2. WHEN analyzing code THEN the system SHALL extract all symbols (functions, types, variables, etc.)
+1. WHEN analyzing code THEN the system SHALL parse code into an AST using configured parser plugins
+2. WHEN analyzing code THEN the system SHALL extract all symbols (functions, types, variables, etc.) based on language configuration
 3. WHEN analyzing code THEN the system SHALL build a semantic index for fast symbol lookup
-4. WHEN analyzing code THEN the system SHALL support multiple languages (Rust, TypeScript, Python)
-5. WHEN analyzing code THEN the system SHALL track symbol relationships (imports, dependencies, references)
+4. WHEN analyzing code THEN the system SHALL support any language via configuration-driven parser plugins
+5. WHEN analyzing code THEN the system SHALL track symbol relationships (imports, dependencies, references) using generic analysis
+6. WHEN a language parser is not configured THEN the system SHALL provide basic text-based analysis as fallback
 
-### Requirement 3: Diagnostics and Code Actions
+### Requirement 3: Diagnostics and Code Actions (Configuration-Driven)
 
-**User Story:** As a developer, I want ricecoder to identify code issues and suggest fixes, so that I can improve code quality.
+**User Story:** As a developer, I want ricecoder to identify code issues and suggest fixes based on configurable rules, so that I can improve code quality for any language.
 
 #### Acceptance Criteria (LSP-3)
 
-1. WHEN analyzing code THEN the system SHALL generate diagnostics for identified issues
+1. WHEN analyzing code THEN the system SHALL generate diagnostics using configured rule engines
 2. WHEN diagnostics are generated THEN the system SHALL include error, warning, and hint severity levels
 3. WHEN diagnostics are generated THEN the system SHALL include actionable messages with fix suggestions
-4. WHEN a code action is requested THEN the system SHALL provide applicable fixes for the issue
+4. WHEN a code action is requested THEN the system SHALL provide applicable fixes based on configured transformations
 5. WHEN a code action is applied THEN the system SHALL modify the code correctly and preserve formatting
+6. WHEN diagnostic rules are not configured THEN the system SHALL provide generic diagnostics (syntax errors, basic patterns)
 
 ### Requirement 4: Hover Information
 
@@ -99,17 +105,31 @@ projects/ricecoder/
 4. WHEN hovering over a symbol THEN the system SHALL provide usage count
 5. WHEN hovering over a symbol THEN the system SHALL format information clearly and concisely
 
-### Requirement 5: Multi-Language Support
+### Requirement 5: Configuration-Driven Language Support
 
-**User Story:** As a developer, I want ricecoder to support multiple programming languages, so that I can use ricecoder with my preferred language.
+**User Story:** As a developer or system administrator, I want ricecoder to support any programming language through configuration, so that I can extend support to new languages without code changes.
 
 #### Acceptance Criteria (LSP-5)
 
-1. WHEN analyzing Rust code THEN the system SHALL provide Rust-specific analysis and diagnostics
-2. WHEN analyzing TypeScript code THEN the system SHALL provide TypeScript-specific analysis and diagnostics
-3. WHEN analyzing Python code THEN the system SHALL provide Python-specific analysis and diagnostics
-4. WHEN analyzing unsupported language THEN the system SHALL gracefully degrade and provide basic analysis
-5. WHEN language is detected THEN the system SHALL apply language-specific rules and conventions
+1. WHEN a language configuration is provided THEN the system SHALL load parser plugins for that language
+2. WHEN a language configuration is provided THEN the system SHALL load diagnostic rules for that language
+3. WHEN a language configuration is provided THEN the system SHALL load code action transformations for that language
+4. WHEN analyzing code in a configured language THEN the system SHALL apply language-specific analysis and diagnostics
+5. WHEN analyzing code in an unconfigured language THEN the system SHALL gracefully degrade and provide generic analysis
+6. WHEN language configuration changes THEN the system SHALL reload without restarting the LSP server
+
+### Requirement 6: Language Configuration Management
+
+**User Story:** As a system administrator, I want to configure language support through configuration files, so that I can add or customize language support without modifying code.
+
+#### Acceptance Criteria (LSP-6)
+
+1. WHEN loading configuration THEN the system SHALL read language definitions from configuration files (YAML/JSON)
+2. WHEN loading configuration THEN the system SHALL validate language configuration for completeness
+3. WHEN loading configuration THEN the system SHALL support parser plugin references (built-in or external)
+4. WHEN loading configuration THEN the system SHALL support diagnostic rule definitions (patterns, messages, fixes)
+5. WHEN loading configuration THEN the system SHALL support code action transformation definitions
+6. WHEN configuration is invalid THEN the system SHALL report errors with clear remediation steps
 
 ---
 
@@ -141,10 +161,13 @@ projects/ricecoder/
 ## Success Criteria
 
 - [ ] LSP server initializes and responds to client requests
-- [ ] Semantic analysis works for Rust, TypeScript, and Python
-- [ ] Diagnostics are generated and include actionable messages
+- [ ] Generic semantic analysis works for any language (with or without configuration)
+- [ ] Configuration-driven language support is fully functional
+- [ ] Diagnostics are generated using configured rules
 - [ ] Code actions are applicable and correct
 - [ ] Hover information is accurate and helpful
+- [ ] Graceful degradation works for unconfigured languages
+- [ ] Language configuration can be added/modified without code changes
 - [ ] Performance targets are met
 - [ ] All tests pass (unit, integration, property-based)
 - [ ] Documentation is complete

@@ -26,6 +26,9 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 - **Safe Refactoring**: Refactoring with automated testing and rollback
 - **Dependency Graph**: Map of code dependencies and relationships
 - **Refactoring Pattern**: Reusable refactoring template
+- **Language Configuration**: Configuration that defines language-specific refactoring rules and transformations
+- **Generic Refactoring**: Language-agnostic refactoring based on text patterns and structure
+- **Refactoring Rule**: Configuration-driven rule for detecting and applying refactoring transformations
 
 ---
 
@@ -76,6 +79,23 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 3. WHEN storing patterns THEN the system SHALL support global and project patterns
 4. WHEN sharing patterns THEN the system SHALL support pattern export/import
 5. WHEN validating patterns THEN the system SHALL check pattern correctness
+
+**Priority**: SHOULD
+
+**Phase**: Post-MVP
+
+### Requirement 4: Configuration-Driven Language Support for Refactoring
+
+**User Story:** As a system administrator, I want to configure refactoring rules for any language through configuration, so that I can extend refactoring support without code changes.
+
+#### Acceptance Criteria
+
+1. WHEN loading configuration THEN the system SHALL read refactoring rules from configuration files (YAML/JSON)
+2. WHEN loading configuration THEN the system SHALL validate refactoring rule configuration for completeness
+3. WHEN analyzing code in a configured language THEN the system SHALL apply language-specific refactoring rules
+4. WHEN analyzing code in an unconfigured language THEN the system SHALL provide generic text-based refactoring
+5. WHEN refactoring configuration changes THEN the system SHALL reload without restarting
+6. WHEN configuration is invalid THEN the system SHALL report errors with clear remediation steps
 
 **Priority**: SHOULD
 

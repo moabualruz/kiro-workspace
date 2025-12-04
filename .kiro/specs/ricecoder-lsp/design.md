@@ -54,7 +54,15 @@ projects/ricecoder/crates/ricecoder-lsp/
                          │ LSP Protocol (JSON-RPC)
                          │
 ┌────────────────────────▼────────────────────────────────────┐
-│                  LSP Server (ricecoder)                      │
+│         Language Configuration Loader                        │
+│  - Load parser plugins for detected language               │
+│  - Load diagnostic rules for detected language             │
+│  - Load code action transformations                        │
+│  - Fallback to generic analysis if unconfigured            │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│              LSP Server (ricecoder) - Language-Agnostic     │
 │  ┌──────────────────────────────────────────────────────┐  │
 │  │              LSP Protocol Handler                     │  │
 │  │  - Initialize/Shutdown                               │  │
@@ -62,19 +70,22 @@ projects/ricecoder/crates/ricecoder-lsp/
 │  │  - Request Routing                                   │  │
 │  └──────────────────────────────────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │           Semantic Analysis Engine                    │  │
+│  │    Semantic Analysis Engine (Generic + Pluggable)     │  │
 │  │  ┌────────────────┐  ┌────────────────┐              │  │
-│  │  │  AST Parser    │  │  Symbol Index  │              │  │
-│  │  │  - Rust        │  │  - Lookup      │              │  │
-│  │  │  - TypeScript  │  │  - References  │              │  │
-│  │  │  - Python      │  │  - Definitions │              │  │
+│  │  │  Generic AST   │  │  Symbol Index  │              │  │
+│  │  │  Parser        │  │  - Lookup      │              │  │
+│  │  │  - Fallback    │  │  - References  │              │  │
+│  │  │  - Pluggable   │  │  - Definitions │              │  │
+│  │  │    providers   │  │  (Language-    │              │  │
+│  │  │    (per lang)  │  │   agnostic)    │              │  │
 │  │  └────────────────┘  └────────────────┘              │  │
 │  └──────────────────────────────────────────────────────┘  │
 │  ┌──────────────────────────────────────────────────────┐  │
-│  │           Diagnostics & Code Actions                 │  │
-│  │  - Issue Detection                                   │  │
-│  │  - Fix Suggestions                                   │  │
-│  │  - Code Transformations                              │  │
+│  │  Diagnostics & Code Actions (Config-Driven)          │  │
+│  │  - Generic issue detection                           │  │
+│  │  - Language-specific rules (if configured)           │  │
+│  │  - Fix suggestions from configuration                │  │
+│  │  - Code transformations from configuration           │  │
 │  └──────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
@@ -101,28 +112,42 @@ pub trait LspServer {
 
 ### Semantic Analyzer Component
 
-**Responsibility**: Analyze code and extract semantic information
+**Responsibility**: Analyze code and extract semantic information (language-agnostic with pluggable providers)
 
 **Interface**:
 ```rust
 pub trait SemanticAnalyzer {
-    fn analyze(&self, code: &str, language: Language) -> Result<SemanticInfo>;
-    fn get_symbols(&self, code: &str, language: Language) -> Result<Vec<Symbol>>;
+    fn analyze(&self, code: &str, language: &str) -> Result<SemanticInfo>;
+    fn get_symbols(&self, code: &str, language: &str) -> Result<Vec<Symbol>>;
     fn get_hover_info(&self, code: &str, position: Position) -> Result<Option<HoverInfo>>;
-    fn get_diagnostics(&self, code: &str, language: Language) -> Result<Vec<Diagnostic>>;
+    fn get_diagnostics(&self, code: &str, language: &str) -> Result<Vec<Diagnostic>>;
+}
+
+// Pluggable semantic analyzer for language-specific behavior
+pub trait SemanticAnalyzerProvider: Send + Sync {
+    fn language(&self) -> &str;
+    fn analyze(&self, code: &str) -> Result<SemanticInfo>;
+    fn get_symbols(&self, code: &str) -> Result<Vec<Symbol>>;
 }
 ```
 
 ### Diagnostics Engine Component
 
-**Responsibility**: Generate diagnostics and code actions
+**Responsibility**: Generate diagnostics and code actions (configuration-driven)
 
 **Interface**:
 ```rust
 pub trait DiagnosticsEngine {
-    fn generate_diagnostics(&self, ast: &Ast, language: Language) -> Vec<Diagnostic>;
+    fn generate_diagnostics(&self, ast: &Ast, language: &str) -> Vec<Diagnostic>;
     fn suggest_code_actions(&self, diagnostic: &Diagnostic) -> Vec<CodeAction>;
     fn apply_code_action(&self, code: &str, action: &CodeAction) -> Result<String>;
+}
+
+// Pluggable diagnostics provider for language-specific rules
+pub trait DiagnosticsProvider: Send + Sync {
+    fn language(&self) -> &str;
+    fn generate_diagnostics(&self, ast: &Ast) -> Vec<Diagnostic>;
+    fn suggest_code_actions(&self, diagnostic: &Diagnostic) -> Vec<CodeAction>;
 }
 ```
 
@@ -136,6 +161,29 @@ pub struct SemanticInfo {
     pub imports: Vec<Import>,
     pub definitions: Vec<Definition>,
     pub references: Vec<Reference>,
+}
+
+pub struct LanguageConfig {
+    pub language: String,
+    pub file_extensions: Vec<String>,
+    pub parser_plugin: Option<String>,  // Reference to parser plugin
+    pub diagnostic_rules: Vec<DiagnosticRule>,
+    pub code_actions: Vec<CodeActionTemplate>,
+}
+
+pub struct DiagnosticRule {
+    pub name: String,
+    pub pattern: String,  // Pattern to match
+    pub severity: DiagnosticSeverity,
+    pub message: String,
+    pub fix_template: Option<String>,
+}
+
+pub struct CodeActionTemplate {
+    pub name: String,
+    pub title: String,
+    pub kind: CodeActionKind,
+    pub transformation: String,  // How to transform code
 }
 
 pub struct Symbol {
@@ -224,13 +272,21 @@ A property is a characteristic or behavior that should hold true across all vali
 
 **Rationale**: Hover information must be accurate to be helpful for developers.
 
-### Property 6: Multi-Language Support
+### Property 6: Configuration-Driven Multi-Language Support
 
-*For any* supported language, the system SHALL provide language-specific analysis and diagnostics.
+*For any* language with a configured parser and diagnostic rules, the system SHALL provide language-specific analysis and diagnostics.
 
-**Validates: Requirements LSP-5.1, LSP-5.2**
+**Validates: Requirements LSP-5.1, LSP-5.2, LSP-6.1**
 
-**Rationale**: Each language has different syntax and semantics that must be handled correctly.
+**Rationale**: Language-specific behavior is driven by configuration, not hardcoded.
+
+### Property 7: Generic Fallback for Unconfigured Languages
+
+*For any* language without a configured parser, the system SHALL provide generic text-based analysis and diagnostics.
+
+**Validates: Requirements LSP-5.3, LSP-5.4**
+
+**Rationale**: System must gracefully degrade for unconfigured languages.
 
 ## Error Handling
 

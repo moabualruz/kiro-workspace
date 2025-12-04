@@ -6,17 +6,32 @@
 
 **Phase**: Post-MVP (Phase 2)
 
+**Architecture**: Language-Agnostic, Configuration-Driven
+
 ---
 
 ## Implementation Plan
 
-- [ ] 1. Core Refactoring Infrastructure
-  - Set up crate structure
-  - Define refactoring data models
-  - _Requirements: 1.1, 1.2_
+**IMPORTANT**: All implementation MUST be language-agnostic by default with configuration-driven language support. Language-specific refactoring rules are provided through configuration files and pluggable providers, not hardcoded in code. See requirements 4.1 through 4.4 for details.
 
-  - [ ] 1.1 Create refactoring data models
-  - [ ] 1.2 Create RefactoringManager
+- [ ] 1. Core Refactoring Infrastructure (Language-Agnostic)
+  - Set up crate structure with language-agnostic architecture
+  - Define refactoring data models with configuration support
+  - _Requirements: 1.1, 1.2, 4.1, 4.2_
+
+  - [ ] 1.1 Create refactoring data models with configuration support
+    - Define `RefactoringConfig` struct for language-specific rules
+    - Define `RefactoringRule` struct for pattern-based rules
+    - Define `RefactoringTransformation` struct for transformations
+    - Support loading configurations from YAML/JSON files
+    - _Requirements: 4.1, 4.2_
+
+  - [ ] 1.2 Create RefactoringManager with pluggable providers
+    - Implement `RefactoringProvider` trait for language-specific behavior
+    - Create configuration loader for language definitions
+    - Implement provider registry for managing multiple languages
+    - Support fallback to generic refactoring for unconfigured languages
+    - _Requirements: 4.1, 4.2, 4.3_
 
 - [ ] 2. Refactoring Engine
   - Execute refactoring operations
