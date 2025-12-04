@@ -16,13 +16,9 @@ The Multi-Agent Framework provides specialized agents for different tasks (code 
 
 **CRITICAL PATH RESOLUTION REQUIREMENT**: All path resolution MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. Every file operation must resolve paths through the storage abstraction layer.
 
-## Implementation Location
+**CRITICAL IMPLEMENTATION LOCATION**: All code for this spec must be implemented in `projects/ricecoder/`, NOT in the `automation/` folder.
 
-**CRITICAL**: All code for this spec must be implemented in `projects/ricecoder/`, NOT in the `automation/` folder.
-
-## Code Reuse
-
-**REUSE FIRST**: Copy and adapt from `automation/src/application/` before writing new code in `projects/ricecoder/`.
+**CODE REUSE FIRST**: Copy and adapt from `automation/src/application/` before writing new code in `projects/ricecoder/`.
 
 | Component | Source |
 |-----------|--------|
@@ -46,7 +42,7 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 
 ## Requirements
 
-### Requirement 1: Agent Architecture and Abstraction (Cursor/Windsurf Style)
+### Requirement 1: Agent Architecture and Abstraction
 
 **User Story:** As a developer, I want specialized agents for different tasks like Cursor and Windsurf, so that I get expert-level assistance for each type of work.
 
@@ -62,15 +58,11 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 8. WHEN implementing agents THEN each agent SHALL have input/output contracts
 9. WHEN implementing agents THEN each agent SHALL have error handling and fallback logic
 10. WHEN implementing agents THEN each agent SHALL have performance metrics and logging
-11. WHEN running agents THEN the system SHALL support parallel agent execution (Cursor-style)
+11. WHEN running agents THEN the system SHALL support parallel agent execution
 12. WHEN isolating THEN the system SHALL support agent isolation in separate environments
-13. WHEN cascading THEN the system SHALL support Windsurf-style cascade/flow agents
+13. WHEN cascading THEN the system SHALL support cascade/flow agent patterns
 
-**Priority**: MUST
-
-**Competitive Reference**: Cursor multi-agent parallel, Windsurf Cascade agent
-
-### Requirement 2: Code Review Agent (MVP)
+### Requirement 2: Code Review Agent
 
 **User Story:** As a developer, I want AI-powered code review, so that I can catch issues before they become problems.
 
@@ -87,8 +79,6 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 9. WHEN configuring THEN the system SHALL support enable/disable specific checks
 10. WHEN configuring THEN the system SHALL support custom rules per project
 
-**Priority**: MUST
-
 ### Requirement 3: Agent Orchestration and Workflow
 
 **User Story:** As a developer, I want agents to work together, so that I get comprehensive analysis from multiple perspectives.
@@ -103,8 +93,6 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 6. WHEN aggregating THEN the system SHALL aggregate and prioritize results from multiple agents
 7. WHEN reporting THEN the system SHALL provide clear reporting of agent activities
 
-**Priority**: MUST
-
 ### Requirement 4: Agent Communication
 
 **User Story:** As a developer, I want agents to share information, so that later agents can build on earlier findings.
@@ -115,9 +103,23 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 2. WHEN aggregating THEN the system SHALL aggregate results from multiple agents
 3. WHEN conflicts occur THEN the system SHALL handle agent conflicts and prioritization
 
-**Priority**: SHOULD
-
 ---
+
+## Constraints
+
+- All agents must be async-first and support concurrent execution
+- Agent execution must be deterministic for the same input
+- All path operations must use `ricecoder_storage::PathResolver`
+- No hardcoded file paths or environment-dependent values
+- All agents must have explicit error handling with typed errors
+- Configuration must be centralized and validated
+
+## Assumptions
+
+- AI providers are available via `ricecoder-providers` spec
+- File system operations are abstracted through `ricecoder_storage`
+- Async runtime (tokio) is available in the project
+- Agents will be composed into workflows by orchestrator
 
 ## Dependencies
 
@@ -145,5 +147,3 @@ See [ricecoder-reuse.md](../../../steering/ricecoder-reuse.md) for full guidance
 4. WHEN the feature is complete THEN the system SHALL update [Project Status](../../projects/ricecoder.wiki/Project-Status.md) with feature status
 5. WHEN the feature is complete THEN the system SHALL update [Home](../../projects/ricecoder.wiki/Home.md) with link to feature guide
 6. WHEN the feature is complete THEN the system SHALL update main README with feature status
-
-**Priority**: MUST

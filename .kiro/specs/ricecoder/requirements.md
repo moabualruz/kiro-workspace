@@ -207,3 +207,5 @@ These NFRs apply across all feature specs.
 2. WHEN specs are archived THEN the system SHALL maintain complete history and traceability
 3. WHEN archiving specs THEN the system SHALL update design documentation to reflect archived status
 4. WHEN archiving specs THEN the system SHALL create git commits documenting the archival
+
+---

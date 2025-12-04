@@ -37,12 +37,12 @@ The Agentic Workflows module provides a declarative workflow definition language
 
 #### Acceptance Criteria
 
-1. WHEN defining workflows THEN the system SHALL support workflow definitions
-2. WHEN specifying steps THEN the system SHALL support conditional execution
-3. WHEN handling errors THEN the system SHALL support error handling and retry logic
-4. WHEN requiring approval THEN the system SHALL support approval gates
-5. WHEN parameterizing THEN the system SHALL support workflow parameters
-6. WHEN validating THEN the system SHALL validate workflow syntax
+1. WHEN a developer provides a YAML workflow definition THEN the system SHALL parse the definition and create a Workflow object with all specified steps
+2. WHEN a workflow step includes a condition field THEN the system SHALL support conditional branching based on step results
+3. WHEN a workflow step specifies error handling THEN the system SHALL support retry, skip, fail, and rollback error actions
+4. WHEN a workflow step requires approval THEN the system SHALL block execution until explicit approval is received
+5. WHEN a workflow definition includes parameters THEN the system SHALL accept parameter values at execution time and substitute them into step configurations
+6. WHEN a workflow definition is provided THEN the system SHALL validate syntax and report all validation errors before execution
 
 **Priority**: MUST
 
@@ -54,12 +54,12 @@ The Agentic Workflows module provides a declarative workflow definition language
 
 #### Acceptance Criteria
 
-1. WHEN executing THEN the system SHALL maintain execution state
-2. WHEN pausing THEN the system SHALL support workflow pause/resume
-3. WHEN failing THEN the system SHALL provide detailed error information
-4. WHEN recovering THEN the system SHALL support workflow recovery
-5. WHEN monitoring THEN the system SHALL provide real-time execution status
-6. WHEN logging THEN the system SHALL log all workflow activities
+1. WHEN a workflow begins execution THEN the system SHALL persist execution state including current step, completed steps, and step results
+2. WHEN a workflow is paused THEN the system SHALL stop execution at the current step and allow resumption from that point
+3. WHEN a workflow step fails THEN the system SHALL capture error details including error type, message, and stack trace
+4. WHEN a workflow fails THEN the system SHALL support recovery by resuming from the last completed step
+5. WHEN a workflow is executing THEN the system SHALL provide real-time status updates including current step, progress percentage, and estimated completion time
+6. WHEN a workflow executes THEN the system SHALL log all workflow activities including step start, completion, errors, and state transitions
 
 **Priority**: MUST
 
@@ -71,11 +71,11 @@ The Agentic Workflows module provides a declarative workflow definition language
 
 #### Acceptance Criteria
 
-1. WHEN analyzing THEN the system SHALL calculate risk scores for operations
-2. WHEN scoring THEN the system SHALL consider impact, reversibility, and complexity
-3. WHEN requiring approval THEN the system SHALL require approval for high-risk operations
-4. WHEN executing THEN the system SHALL apply safety constraints based on risk
-5. WHEN reporting THEN the system SHALL provide risk assessment reports
+1. WHEN a workflow step is analyzed THEN the system SHALL calculate a risk score from 0 to 100 based on operation characteristics
+2. WHEN calculating risk scores THEN the system SHALL consider impact (data loss potential), reversibility (ability to undo), and complexity (number of dependencies)
+3. WHEN a workflow step has a risk score above the configured threshold THEN the system SHALL require explicit approval before execution
+4. WHEN a high-risk operation is approved THEN the system SHALL apply safety constraints including execution timeouts, resource limits, and rollback capability
+5. WHEN a workflow completes THEN the system SHALL generate a risk assessment report including risk scores for all steps and approval decisions
 
 **Priority**: SHOULD
 

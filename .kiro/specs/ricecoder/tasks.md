@@ -1,14 +1,19 @@
 # Ricecoder - Implementation Tasks
 
-**Status**: PHASE 1 COMPLETE - Alpha Foundation Archived
+**Status**: PHASE 2 IN PROGRESS - Code Generation & Agents Complete
 
 **Date**: December 2, 2025
 
-**Last Updated**: December 3, 2025 - Archived all Phase 1 completed specs
+**Last Updated**: December 3, 2025 - Refreshed task list based on current implementation status
 
-**Current Progress**: 11/11 Phase 1 features complete and archived ✅
+**Current Progress**:
 
-**Archived Specs**: All Phase 1 specs moved to `.kiro/specs/ricecoder/done-specs/`
+- Phase 1: 11/11 features complete and archived ✅
+- Phase 2: 2/6 features complete (Code Generation, Multi-Agent Framework) ✅
+- Phase 2: 4/6 features pending (Workflows, Execution, Sessions, Modes)
+- Phase 3: 0/3 features pending (LSP, Completion, Hooks)
+
+**Archived Specs**: Phase 1 and partial Phase 2 specs moved to `.kiro/specs/ricecoder/done-specs/`
 
 ---
 
@@ -326,168 +331,192 @@ Optional tasks marked with `*` are testing-related and can be deferred to focus 
 
 Advanced capabilities and agent framework.
 
-- [ ] 13. Code Generation
-  - [ ] 13.1 Create ricecoder-generation crate and implement spec-driven code generation
-    - Create new crate: `crates/ricecoder-generation/`
-    - Implement code generation from specs
-    - Support multiple language targets
+**Status**: 2/6 features complete ✅
+
+- [x] 13. Code Generation (ARCHIVED)
+
+  - [x] 13.1 Create ricecoder-generation crate and implement spec-driven code generation
+    - Spec archived at: `.kiro/specs/ricecoder/done-specs/ricecoder-generation/`
+    - Implementation complete in: `crates/ricecoder-generation/`
     - _Requirements: Generation-1.1, Generation-1.2_
   
-  - [ ] 13.2 Implement code validation and linting
-    - Integrate language-specific linters
-    - Validate generated code syntax
-    - Check code style compliance
+  - [x] 13.2 Implement code validation and linting
     - _Requirements: Generation-2.1, Generation-2.2_
-  
-  - [ ] 13.3 Implement generation preview and approval workflow
-    - Show diff before writing
-    - Request user approval
-    - Support auto-approval with flags
+
+  - [x] 13.3 Implement generation preview and approval workflow
     - _Requirements: Generation-3.1, Generation-3.2_
   
-  - [ ] 13.4 Write property tests for code generation
+  - [x] 13.4 Write property tests for code generation
     - **Property 1: Generated code validity**
     - **Validates: Requirements Generation-2.1**
 
-- [ ] 14. Multi-Agent Framework
-  - [ ] 14.1 Create ricecoder-agents crate and implement agent trait
-    - Create new crate: `crates/ricecoder-agents/`
-    - Define Agent trait with analyze() method
-    - Implement agent registry and discovery
+- [x] 14. Multi-Agent Framework (ARCHIVED)
+
+  - [x] 14.1 Create ricecoder-agents crate and implement agent trait
+    - Spec archived at: `.kiro/specs/ricecoder/done-specs/ricecoder-agents/`
+    - Implementation complete in: `crates/ricecoder-agents/`
     - _Requirements: Agents-1.1, Agents-1.2_
   
-  - [ ] 14.2 Implement agent orchestrator
-    - Create orchestrator for sequential/parallel execution
-    - Implement result aggregation
-    - Add error handling and timeouts
+  - [x] 14.2 Implement agent orchestrator
     - _Requirements: Agents-2.1, Agents-2.2_
   
-  - [ ] 14.3 Implement specialized agents (code review, test, doc)
-    - Implement CodeReviewAgent
-    - Implement TestAgent
-    - Implement DocumentationAgent
+  - [x] 14.3 Implement specialized agents (code review, test, doc)
     - _Requirements: Agents-3.1, Agents-3.2_
   
-  - [ ] 14.4 Write property tests for agent orchestration
+  - [x] 14.4 Write property tests for agent orchestration
     - **Property 1: Agent interface consistency**
     - **Validates: Requirements Agents-1.1**
 
-- [ ] 15. Agentic Workflows
-  - [ ] 15.1 Create ricecoder-workflows crate and implement workflow definition
+- [x] 15. Agentic Workflows
+
+  - [x] 15.1 Create ricecoder-workflows crate and implement workflow definition
+
     - Create new crate: `crates/ricecoder-workflows/`
-    - Define workflow YAML/JSON format
-    - Implement workflow parser
+    - Define workflow YAML/JSON format with step definitions
+    - Implement workflow parser with validation
+    - Create workflow data models (Workflow, Step, StepResult)
     - _Requirements: Workflows-1.1, Workflows-1.2_
   
-  - [ ] 15.2 Implement workflow execution engine
-    - Create workflow executor
-    - Support sequential and parallel steps
-    - Implement conditional branching
+  - [x] 15.2 Implement workflow execution engine
+
+    - Create workflow executor with async support
+    - Support sequential and parallel step execution
+    - Implement conditional branching (if/else)
+    - Add step result aggregation
     - _Requirements: Workflows-2.1, Workflows-2.2_
-  
-  - [ ] 15.3 Implement workflow state management
-    - Track workflow execution state
-    - Persist state to storage
-    - Support resume and rollback
+
+  - [x] 15.3 Implement workflow state management
+
+    - Track workflow execution state (pending, running, completed, failed)
+    - Persist state to storage via ricecoder-storage
+    - Support resume from checkpoint
+    - Implement rollback to previous state
     - _Requirements: Workflows-3.1, Workflows-3.2_
   
-  - [ ] 15.4 Write property tests for workflow execution
+  - [x] 15.4 Write property tests for workflow execution
+
     - **Property 1: Workflow state consistency**
     - **Validates: Requirements Workflows-3.1**
+    - Test: State transitions are valid
+    - Test: Parallel steps complete independently
+    - Test: Conditional branching follows rules
 
 - [ ] 16. Execution Plans
   - [ ] 16.1 Create ricecoder-execution crate and implement plan generation
     - Create new crate: `crates/ricecoder-execution/`
     - Implement execution plan generation from workflows
-    - Add plan validation
+    - Create ExecutionPlan data model with steps and dependencies
+    - Add plan validation (check for cycles, missing dependencies)
     - _Requirements: Execution-1.1, Execution-1.2_
   
   - [ ] 16.2 Implement risk scoring and validation
-    - Analyze plan for potential issues
-    - Score risk level
-    - Provide mitigation suggestions
+    - Analyze plan for potential issues (resource conflicts, timeouts)
+    - Score risk level (low/medium/high)
+    - Provide mitigation suggestions for high-risk steps
+    - Validate resource availability
     - _Requirements: Execution-2.1, Execution-2.2_
   
   - [ ] 16.3 Implement execution tracking and logging
-    - Track execution progress
-    - Log all operations
-    - Create execution reports
+    - Track execution progress (step completion, timing)
+    - Log all operations with timestamps and context
+    - Create execution reports with metrics
+    - Integrate with ricecoder-storage for persistence
     - _Requirements: Execution-3.1, Execution-3.2_
   
   - [ ] 16.4 Write property tests for execution plans
     - **Property 1: Plan validity**
     - **Validates: Requirements Execution-1.1**
+    - Test: Valid plans have no cycles
+    - Test: All dependencies are resolvable
+    - Test: Risk scores are consistent
 
 - [ ] 17. Sessions
   - [ ] 17.1 Create ricecoder-sessions crate and implement session management
     - Create new crate: `crates/ricecoder-sessions/`
-    - Implement session creation and lifecycle
-    - Add session metadata tracking
+    - Implement Session data model (id, name, created_at, metadata)
+    - Implement session creation with unique IDs
+    - Add session lifecycle management (active, paused, completed)
+    - Track session metadata (mode, provider, context)
     - _Requirements: Sessions-1.1, Sessions-1.2_
   
   - [ ] 17.2 Implement session persistence
-    - Persist sessions to storage
-    - Load sessions on startup
-    - Support session recovery
+    - Persist sessions to storage via ricecoder-storage
+    - Load sessions on startup from storage
+    - Support session recovery from crashes
+    - Implement session cleanup (archive old sessions)
     - _Requirements: Sessions-2.1, Sessions-2.2_
   
   - [ ] 17.3 Implement multi-session support
     - Support multiple concurrent sessions
-    - Implement session switching
-    - Add session list and management
+    - Implement session switching (set active session)
+    - Add session list and filtering
+    - Implement session context isolation
     - _Requirements: Sessions-3.1, Sessions-3.2_
   
   - [ ] 17.4 Write property tests for session management
     - **Property 1: Session persistence round-trip**
     - **Validates: Requirements Sessions-2.1**
+    - Test: Session data survives serialization/deserialization
+    - Test: Multiple sessions don't interfere
+    - Test: Session switching preserves state
 
 - [ ] 18. Modes
   - [ ] 18.1 Create ricecoder-modes crate and implement mode system
     - Create new crate: `crates/ricecoder-modes/`
-    - Define Code, Ask, and Vibe modes
-    - Implement mode switching
+    - Define Mode enum (Code, Ask, Vibe, ThinkMore)
+    - Create Mode data model with configuration
+    - Implement mode switching with validation
+    - Load mode definitions from config files
     - _Requirements: Modes-1.1, Modes-1.2_
   
   - [ ] 18.2 Implement mode-specific prompts and behaviors
-    - Create mode-specific system prompts
-    - Implement mode-specific tool access
-    - Add mode-specific UI customization
+    - Create mode-specific system prompts (Code: focus on implementation, Ask: focus on explanation, Vibe: focus on style)
+    - Implement mode-specific tool access (Code: all tools, Ask: read-only, Vibe: creative tools)
+    - Add mode-specific UI customization (colors, widgets, layout)
+    - Implement mode-specific response formatting
     - _Requirements: Modes-2.1, Modes-2.2_
   
   - [ ] 18.3 Implement Think More mode
-    - Add extended reasoning mode
-    - Implement multi-step thinking
-    - Add reasoning display in UI
+    - Add extended reasoning mode with multi-step thinking
+    - Implement reasoning chain display
+    - Add reasoning step visualization in UI
+    - Support reasoning caching for performance
     - _Requirements: Modes-3.1, Modes-3.2_
   
   - [ ] 18.4 Write property tests for mode switching
     - **Property 1: Mode behavior consistency**
     - **Validates: Requirements Modes-1.1**
+    - Test: Mode switching preserves session state
+    - Test: Mode-specific tools are correctly filtered
+    - Test: Mode prompts are applied correctly
 
 - [ ] 19. Beta Checkpoint - Validate Phase 2 Enhanced Features
-  - Ensure all Beta feature tests pass
-  - Validate Beta exit criteria:
-    - [ ] Code generation from specs works
-    - [ ] Multi-agent framework operational
+  - [ ] 19.1 Run comprehensive test suite
+    - Run full test suite: `cargo test --all`
+    - Check code coverage: `cargo tarpaulin --all`
+    - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
+    - Verify all property tests pass
+  
+  - [ ] 19.2 Validate Beta exit criteria
+    - [ ] Code generation from specs works (already archived)
+    - [ ] Multi-agent framework operational (already archived)
+    - [ ] Workflows execute correctly
+    - [ ] Execution plans generate and validate
     - [ ] Sessions persist across restarts
-    - [ ] Modes (code/ask/vibe) switchable
-  - Run full test suite: `cargo test --all`
-  - Check code coverage: `cargo tarpaulin --all`
-  - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
+    - [ ] Modes (code/ask/vibe/think-more) switchable
+    - [ ] All integration tests pass
+  
+  - [ ] 19.3 Archive Phase 2 Completed Specs
+    - Move completed feature spec folders to `.kiro/specs/ricecoder/done-specs/`
+    - Update `.kiro/specs/ricecoder/design.md` to reflect archived specs
+    - Commit with message: "Archive Phase 2 completed specs"
 
-- [ ] 19.1 Archive Phase 2 Completed Specs
-  - Move completed feature spec folders to `.kiro/specs/ricecoder/done-specs/`
-  - Update `.kiro/specs/ricecoder/design.md` to reflect archived specs
-  - Commit with message: "Archive Phase 2 completed specs"
-
-- [ ] 19.2 Update Wiki Documentation for Phase 2
+- [ ] 19.4 Update Wiki Documentation for Phase 2
   - Create/update wiki pages for each Phase 2 feature
   - Add feature documentation to `projects/ricecoder.wiki/`
   - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
   - Update [Project Status](../ricecoder.wiki/Project-Status.md)
   - Create feature-specific guides:
-    - [ ] Code Generation guide
-    - [ ] Multi-Agent Framework guide
     - [ ] Workflows & Execution guide
     - [ ] Sessions & Modes guide
   - Update main README with Phase 2 status
@@ -499,46 +528,57 @@ Advanced capabilities and agent framework.
 
 Production-ready features for MVP release.
 
+**Status**: 0/3 features started
+
 - [ ] 20. LSP Integration
   - [ ] 20.1 Create ricecoder-lsp crate and implement LSP server
     - Create new crate: `crates/ricecoder-lsp/`
-    - Implement LSP protocol server
-    - Add language server initialization
+    - Implement LSP protocol server with stdio transport
+    - Add language server initialization and shutdown
+    - Implement document synchronization
     - _Requirements: LSP-1.1, LSP-1.2_
   
   - [ ] 20.2 Implement semantic analysis
-    - Analyze code structure
+    - Analyze code structure (AST parsing)
     - Extract symbols and definitions
-    - Build semantic index
+    - Build semantic index for fast lookup
+    - Support multiple languages (Rust, TypeScript, Python)
     - _Requirements: LSP-2.1, LSP-2.2_
   
   - [ ] 20.3 Implement diagnostics and code actions
     - Generate diagnostics from analysis
-    - Implement code actions
-    - Add quick fixes
+    - Implement code actions (refactoring, fixes)
+    - Add quick fixes for common issues
+    - Support hover information
     - _Requirements: LSP-3.1, LSP-3.2_
   
   - [ ] 20.4 Write property tests for LSP functionality
     - **Property 1: LSP protocol compliance**
     - **Validates: Requirements LSP-1.1**
+    - Test: Valid LSP messages are processed
+    - Test: Diagnostics are accurate
+    - Test: Code actions are applicable
 
 - [ ] 21. Code Completion
   - [ ] 21.1 Create ricecoder-completion crate and implement completion engine
     - Create new crate: `crates/ricecoder-completion/`
-    - Implement completion item generation
-    - Add completion filtering and ranking
+    - Implement completion item generation from context
+    - Add completion filtering by prefix
+    - Implement completion ranking by relevance
     - _Requirements: Completion-1.1, Completion-1.2_
   
   - [ ] 21.2 Implement ghost text suggestions
-    - Generate inline suggestions
-    - Implement suggestion acceptance
-    - Add suggestion dismissal
+    - Generate inline suggestions for next token
+    - Implement suggestion acceptance (Tab key)
+    - Add suggestion dismissal (Escape key)
+    - Support partial acceptance
     - _Requirements: Completion-2.1, Completion-2.2_
   
   - [ ] 21.3 Implement context-aware completions
     - Analyze surrounding code context
     - Generate context-aware suggestions
-    - Rank suggestions by relevance
+    - Rank suggestions by relevance and frequency
+    - Support language-specific completion rules
     - _Requirements: Completion-3.1, Completion-3.2_
   
   - [ ] 21.4 Write property tests for completion
@@ -548,56 +588,64 @@ Production-ready features for MVP release.
 - [ ] 22. Hooks System
   - [ ] 22.1 Create ricecoder-hooks crate and implement hook registration
     - Create new crate: `crates/ricecoder-hooks/`
-    - Implement hook registration system
-    - Add hook configuration loading
+    - Implement Hook data model (name, event, action, enabled)
+    - Implement hook registration system with validation
+    - Add hook configuration loading from YAML/JSON
     - _Requirements: Hooks-1.1, Hooks-1.2_
-  
+
   - [ ] 22.2 Implement event-driven automation
-    - Define hook events
-    - Implement event triggering
-    - Add hook execution
+    - Define hook events (file_saved, test_passed, generation_complete, etc.)
+    - Implement event triggering system
+    - Add hook execution with context passing
+    - Support hook chaining (hook A triggers hook B)
     - _Requirements: Hooks-2.1, Hooks-2.2_
-  
+
   - [ ] 22.3 Implement hook configuration and management
-    - Load hooks from config files
+    - Load hooks from config files (.ricecoder/hooks.yaml)
     - Implement hook enable/disable
     - Add hook listing and inspection
+    - Support hook templates for common patterns
     - _Requirements: Hooks-3.1, Hooks-3.2_
-  
+
   - [ ] 22.4 Write property tests for hooks
     - **Property 1: Hook execution consistency**
     - **Validates: Requirements Hooks-1.1**
+    - Test: Hooks execute in correct order
+    - Test: Hook context is passed correctly
+    - Test: Disabled hooks don't execute
 
 - [ ] 23. MVP Checkpoint - Validate Phase 3 Production Ready
-  - Ensure all MVP feature tests pass
-  - Validate MVP exit criteria:
+  - [ ] 23.1 Run comprehensive test suite
+    - Run full test suite: `cargo test --all`
+    - Check code coverage: `cargo tarpaulin --all`
+    - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
+    - Run performance benchmarks: `cargo bench --all`
+
+  - [ ] 23.2 Validate MVP exit criteria
     - [ ] LSP provides semantic understanding
-    - [ ] Tab completion works
-    - [ ] Hooks trigger on events
-    - [ ] Performance targets met (<2s response)
-    - [ ] Documentation complete
-  - Run full test suite: `cargo test --all`
-  - Check code coverage: `cargo tarpaulin --all`
-  - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
-  - Performance testing: `cargo bench --all`
+    - [ ] Tab completion works with context awareness
+    - [ ] Hooks trigger on events correctly
+    - [ ] Performance targets met (<2s response time)
+    - [ ] All integration tests pass
+    - [ ] Documentation is complete
 
-- [ ] 23.1 Archive Phase 3 Completed Specs
-  - Move completed feature spec folders to `.kiro/specs/ricecoder/done-specs/`
-  - Update `.kiro/specs/ricecoder/design.md` to reflect archived specs
-  - Commit with message: "Archive Phase 3 completed specs"
+  - [ ] 23.3 Archive Phase 3 Completed Specs
+    - Move completed feature spec folders to `.kiro/specs/ricecoder/done-specs/`
+    - Update `.kiro/specs/ricecoder/design.md` to reflect archived specs
+    - Commit with message: "Archive Phase 3 completed specs"
 
-- [ ] 23.2 Update Wiki Documentation for Phase 3
-  - Create/update wiki pages for each Phase 3 feature
-  - Add feature documentation to `projects/ricecoder.wiki/`
-  - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
-  - Update [Project Status](../ricecoder.wiki/Project-Status.md)
-  - Create feature-specific guides:
-    - [ ] LSP Integration guide
-    - [ ] Code Completion guide
-    - [ ] Hooks System guide
-  - Update main README with Phase 3 status
-  - Create MVP Release Notes
-  - Commit with message: "Document Phase 3 features in wiki"
+  - [ ] 23.4 Update Wiki Documentation for Phase 3
+    - Create/update wiki pages for each Phase 3 feature
+    - Add feature documentation to `projects/ricecoder.wiki/`
+    - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
+    - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+    - Create feature-specific guides:
+      - [ ] LSP Integration guide
+      - [ ] Code Completion guide
+      - [ ] Hooks System guide
+    - Update main README with Phase 3 status
+    - Create MVP Release Notes
+    - Commit with message: "Document Phase 3 features in wiki"
 
 ---
 
@@ -605,45 +653,69 @@ Production-ready features for MVP release.
 
 For detailed tasks on individual features, see:
 
-### Phase 1: Completed (Archived)
+### Phase 1: Completed (Archived) ✅
 
 | Feature | Status | Location |
 |---------|--------|----------|
 | Storage | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-storage/` |
 | CLI | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-cli/` |
+| TUI | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-tui/` |
 | Providers | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-providers/` |
 | Permissions | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/` |
+| Local Models | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-local-models/` |
 | Custom Commands | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/` |
+| Specs | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-specs/` |
+| Files | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-files/` |
+| Templates | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-templates/` |
+| Research | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-research/` |
 
-### Phase 1: In Progress
+### Phase 2: Partially Complete
 
-| Feature | Task Document |
+**Completed & Archived** ✅:
+
+| Feature | Status | Location |
+|---------|--------|----------|
+| Code Generation | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-generation/` |
+| Multi-Agent Framework | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-agents/` |
+| Zen Provider | ✅ Archived | `.kiro/specs/ricecoder/done-specs/ricecoder-zen/` |
+
+**Pending** ⏳:
+
+| Feature | Spec Location |
 |---------|---------------|
-| TUI | `.kiro/specs/ricecoder-tui/tasks.md` |
-| Local Models | `.kiro/specs/ricecoder-local-models/tasks.md` |
-| Specs | `.kiro/specs/ricecoder-specs/tasks.md` |
-| Files | `.kiro/specs/ricecoder-files/tasks.md` |
-| Templates | `.kiro/specs/ricecoder-templates/tasks.md` |
-| Research | `.kiro/specs/ricecoder-research/tasks.md` |
+| Workflows | `.kiro/specs/ricecoder-workflows/` |
+| Execution Plans | `.kiro/specs/ricecoder-execution/` |
+| Sessions | `.kiro/specs/ricecoder-sessions/` |
+| Modes | `.kiro/specs/ricecoder-modes/` |
 
-### Phase 2: Pending
+### Phase 3: Not Started
 
-| Feature | Task Document |
+| Feature | Spec Location |
 |---------|---------------|
-| Generation | `.kiro/specs/ricecoder-generation/tasks.md` |
-| Agents | `.kiro/specs/ricecoder-agents/tasks.md` |
-| Workflows | `.kiro/specs/ricecoder-workflows/tasks.md` |
-| Execution | `.kiro/specs/ricecoder-execution/tasks.md` |
-| Sessions | `.kiro/specs/ricecoder-sessions/tasks.md` |
-| Modes | `.kiro/specs/ricecoder-modes/tasks.md` |
+| LSP Integration | `.kiro/specs/ricecoder-lsp/` |
+| Code Completion | `.kiro/specs/ricecoder-completion/` |
+| Hooks System | `.kiro/specs/ricecoder-hooks/` |
 
-### Phase 3: Pending
+### Phase 4+: Future Features
 
-| Feature | Task Document |
-|---------|---------------|
-| LSP | `.kiro/specs/ricecoder-lsp/tasks.md` |
-| Completion | `.kiro/specs/ricecoder-completion/tasks.md` |
-| Hooks | `.kiro/specs/ricecoder-hooks/tasks.md` |
+| Feature | Spec Location | Phase |
+|---------|---------------|-------|
+| Learning System | `.kiro/specs/ricecoder-learning/` | Phase 4 |
+| GitHub Integration | `.kiro/specs/ricecoder-github/` | Phase 4 |
+| IDE Integration | `.kiro/specs/ricecoder-ide/` | Phase 4 |
+| Team Collaboration | `.kiro/specs/ricecoder-teams/` | Phase 4 |
+| Domain Agents | `.kiro/specs/ricecoder-domain-agents/` | Phase 4 |
+| Orchestration | `.kiro/specs/ricecoder-orchestration/` | Phase 4 |
+| Refactoring | `.kiro/specs/ricecoder-refactoring/` | Phase 4 |
+| MCP Integration | `.kiro/specs/ricecoder-mcp/` | Phase 5 |
+| Undo/Redo | `.kiro/specs/ricecoder-undo-redo/` | Phase 5 |
+| Enhanced Tools | `.kiro/specs/ricecoder-tools-enhanced/` | Phase 5 |
+| Themes | `.kiro/specs/ricecoder-themes/` | Phase 5 |
+| Conversation Sharing | `.kiro/specs/ricecoder-sharing/` | Phase 5 |
+| Image Support | `.kiro/specs/ricecoder-images/` | Phase 5 |
+| Keybind Customization | `.kiro/specs/ricecoder-keybinds/` | Phase 5 |
+| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/` | Phase 5 |
+| Installation Methods | `.kiro/specs/ricecoder-installation/` | Phase 5 |
 
 ---
 
@@ -682,17 +754,20 @@ For each completed feature:
 ### Wiki Pages to Create
 
 **Phase 2 Features**:
+
 - [ ] Code-Generation.md
 - [ ] Multi-Agent-Framework.md
 - [ ] Workflows-Execution.md
 - [ ] Sessions-Modes.md
 
 **Phase 3 Features**:
+
 - [ ] LSP-Integration.md
 - [ ] Code-Completion.md
 - [ ] Hooks-System.md
 
 **Phase 4 Features**:
+
 - [ ] Learning-System.md
 - [ ] GitHub-Integration.md
 - [ ] IDE-Integration.md
@@ -700,6 +775,7 @@ For each completed feature:
 - [ ] Domain-Agents.md
 
 **Reference Pages**:
+
 - [ ] Configuration.md
 - [ ] CLI-Commands.md
 - [ ] TUI-Interface.md
