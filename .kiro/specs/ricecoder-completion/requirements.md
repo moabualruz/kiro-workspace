@@ -38,10 +38,25 @@ The Code Completion feature provides context-aware code completion suggestions a
 - **Language Configuration**: Configuration that defines language-specific completion rules and patterns
 - **Completion Provider**: Pluggable provider for generating completions in a specific language or context
 - **Generic Completion**: Language-agnostic completion based on text patterns and frequency
+- **Code Reusability**: Sharing common code and patterns across ricecoder crates to reduce duplication
+- **Shared Utilities**: Common functionality extracted to shared modules or crates
 
 ---
 
 ## Requirements
+
+### Requirement 0: Code Reusability Across Ricecoder Crates
+
+**User Story:** As a developer, I want to reuse common code patterns across ricecoder crates, so that I can reduce duplication and maintain consistency.
+
+#### Acceptance Criteria
+
+1. WHEN implementing completion features THEN the system SHALL identify and reuse common code from other ricecoder crates
+2. WHEN common patterns exist THEN the system SHALL extract to shared modules in `ricecoder-storage`, `ricecoder-files`, or other shared crates
+3. WHEN implementing configuration loading THEN the system SHALL use `ricecoder-storage` crate instead of duplicating code
+4. WHEN implementing error handling THEN the system SHALL use common error types from shared crates
+5. WHEN implementing file operations THEN the system SHALL use `ricecoder-files` crate instead of duplicating code
+6. WHEN code is duplicated across crates THEN the system SHALL refactor to shared modules with clear ownership
 
 ### Requirement 1: Completion Engine
 

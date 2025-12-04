@@ -45,10 +45,29 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 - **Language Configuration**: Configuration that defines language-specific refactoring rules and transformations
 - **Generic Refactoring**: Language-agnostic refactoring based on text patterns and structure
 - **Refactoring Rule**: Configuration-driven rule for detecting and applying refactoring transformations
+- **Code Reusability**: Sharing common code and patterns across ricecoder crates to reduce duplication
+- **Shared Utilities**: Common functionality extracted to shared modules or crates
 
 ---
 
 ## Requirements
+
+### Requirement 0: Code Reusability Across Ricecoder Crates
+
+**User Story:** As a developer, I want to reuse common code patterns across ricecoder crates, so that I can reduce duplication and maintain consistency.
+
+#### Acceptance Criteria
+
+1. WHEN implementing refactoring features THEN the system SHALL identify and reuse common code from other ricecoder crates
+2. WHEN common patterns exist THEN the system SHALL extract to shared modules in `ricecoder-storage`, `ricecoder-files`, or other shared crates
+3. WHEN implementing configuration loading THEN the system SHALL use `ricecoder-storage` crate instead of duplicating code
+4. WHEN implementing error handling THEN the system SHALL use common error types from shared crates
+5. WHEN implementing file operations THEN the system SHALL use `ricecoder-files` crate instead of duplicating code
+6. WHEN code is duplicated across crates THEN the system SHALL refactor to shared modules with clear ownership
+
+**Priority**: MUST
+
+**Phase**: MVP
 
 ### Requirement 1: Impact Analysis Engine
 

@@ -1,0 +1,195 @@
+================================================================================
+BATCH REFACTORING: STORAGE INTEGRATION & ARCHITECTURE ALIGNMENT
+================================================================================
+
+STATUS: ✅ READY FOR IMPLEMENTATION
+
+DATE: December 4, 2025
+
+SCOPE: 3 Features (LSP, Completion, Refactoring)
+
+================================================================================
+WHAT'S BEEN DONE
+================================================================================
+
+✅ SPECS UPDATED (3 specs)
+   - LSP Integration: Phase 11 added (6 tasks)
+   - Code Completion: Phase 9 added (6 tasks)
+   - Refactoring Engine: Phase 9 added (6 tasks)
+
+✅ PLANNING DOCUMENTS CREATED (4 documents)
+   - BATCH_REFACTORING_PLAN.md
+   - SPECS_UPDATE_SUMMARY.md
+   - ARCHITECTURE_REVIEW_FINDINGS.md
+   - REFACTORING_PLAN_LSP_CONFIG.md
+
+✅ UNIFIED PATTERN DEFINED (6 tasks per feature)
+   - Task 1: Storage Integration (2-3 hours)
+   - Task 2: Configuration Migration (1-2 hours)
+   - Task 3: Module Reorganization (1 hour)
+   - Task 4: Documentation Migration (1-2 hours)
+   - Task 5: Test Updates (1 hour)
+   - Task 6: Checkpoint (30 minutes)
+
+================================================================================
+IMPLEMENTATION TIMELINE
+================================================================================
+
+TOTAL DURATION: 2-3 days (parallel execution)
+
+DAY 1: Storage Integration & Configuration Migration
+   - Create storage modules for all three features
+   - Migrate configurations to storage
+   - Implement configuration discovery
+
+DAY 2: Module Reorganization & Documentation
+   - Reorganize modules for all three features
+   - Create wiki pages
+   - Update wiki home page
+
+DAY 3: Testing & Verification
+   - Update tests for all three features
+   - Run full test suite
+   - Verify backward compatibility
+
+================================================================================
+RESOURCE TYPES TO ADD
+================================================================================
+
+Add to ricecoder-storage/src/types.rs:
+
+pub enum ResourceType {
+    // ... existing types ...
+    LspLanguageConfig,
+    CompletionLanguageConfig,
+    RefactoringLanguageConfig,
+}
+
+================================================================================
+STORAGE MODULES TO CREATE
+================================================================================
+
+LSP Module:
+  ricecoder-storage/src/lsp/
+  ├── mod.rs
+  └── languages/
+      ├── rust.yaml
+      ├── typescript.yaml
+      └── python.yaml
+
+Completion Module:
+  ricecoder-storage/src/completion/
+  ├── mod.rs
+  └── languages/
+      ├── rust.yaml
+      ├── typescript.yaml
+      └── python.yaml
+
+Refactoring Module:
+  ricecoder-storage/src/refactoring/
+  ├── mod.rs
+  └── languages/
+      ├── rust.yaml
+      ├── typescript.yaml
+      └── python.yaml
+
+================================================================================
+WIKI PAGES TO CREATE
+================================================================================
+
+LSP Wiki Pages (4 pages):
+  - projects/ricecoder.wiki/LSP-Integration.md
+  - projects/ricecoder.wiki/LSP-Configuration.md
+  - projects/ricecoder.wiki/LSP-Architecture.md
+  - projects/ricecoder.wiki/LSP-Language-Support.md
+
+Completion Wiki Pages (3 pages):
+  - projects/ricecoder.wiki/Code-Completion.md
+  - projects/ricecoder.wiki/Completion-Configuration.md
+  - projects/ricecoder.wiki/Completion-Architecture.md
+
+Refactoring Wiki Pages (3 pages):
+  - projects/ricecoder.wiki/Refactoring-Engine.md
+  - projects/ricecoder.wiki/Refactoring-Configuration.md
+  - projects/ricecoder.wiki/Refactoring-Architecture.md
+
+================================================================================
+SUCCESS CRITERIA
+================================================================================
+
+All Features:
+  ✓ Storage integration complete
+  ✓ Configuration migration complete
+  ✓ Module reorganization complete
+  ✓ Documentation moved to wiki
+  ✓ All tests passing
+  ✓ Zero clippy warnings
+  ✓ Backward compatibility maintained
+
+LSP Specific:
+  ✓ 214 tests passing
+  ✓ Storage manager integration verified
+  ✓ Configuration discovery working
+  ✓ Wiki pages created
+
+Completion Specific:
+  ✓ All completion tests passing
+  ✓ Storage manager integration verified
+  ✓ Configuration discovery working
+  ✓ Wiki pages created
+
+Refactoring Specific:
+  ✓ All refactoring tests passing
+  ✓ Storage manager integration verified
+  ✓ Configuration discovery working
+  ✓ Wiki pages created
+
+================================================================================
+KEY BENEFITS
+================================================================================
+
+✓ Consistent with workspace architecture
+✓ Centralized configuration management
+✓ Proper path resolution for all platforms
+✓ Support for global/project-level configurations
+✓ Easier to extend with new languages
+✓ Centralized documentation in wiki
+✓ Follows Rust module organization standards
+✓ Zero breaking changes to public APIs
+✓ All tests continue to pass
+✓ Backward compatibility maintained
+
+================================================================================
+RELATED DOCUMENTS
+================================================================================
+
+- BATCH_REFACTORING_PLAN.md
+- SPECS_UPDATE_SUMMARY.md
+- ARCHITECTURE_REVIEW_FINDINGS.md
+- REFACTORING_PLAN_LSP_CONFIG.md
+- READY_FOR_IMPLEMENTATION.md
+- .kiro/specs/ricecoder-lsp/tasks.md (Phase 11)
+- .kiro/specs/ricecoder-completion/tasks.md (Phase 9)
+- .kiro/specs/ricecoder-refactoring/tasks.md (Phase 9)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+Ready to proceed with implementation:
+
+1. Phase 1: Storage Integration (6-9 hours parallel)
+2. Phase 2: Configuration Migration (3-6 hours parallel)
+3. Phase 3: Module Reorganization (3 hours parallel)
+4. Phase 4: Documentation Migration (3-6 hours parallel)
+5. Phase 5: Test Updates (3 hours parallel)
+6. Phase 6: Checkpoint (1.5 hours parallel)
+
+Total: 2-3 days of focused work
+
+================================================================================
+STATUS: ✅ READY FOR IMPLEMENTATION
+================================================================================
+
+Date: December 4, 2025
+Estimated Duration: 2-3 days (parallel execution)

@@ -269,6 +269,60 @@ This document provides the implementation plan for Code Completion. Tasks are or
     - Verify all requirements are satisfied
     - _Requirements: All Completion requirements_
 
+- [ ] 9. Refactor for Storage Integration and Architecture Alignment
+
+  **Status**: 📋 Planned - Architectural alignment with workspace standards
+
+  **Purpose**: Integrate completion configuration with ricecoder-storage crate and move documentation to wiki. Ensures consistency with workspace architecture and improves maintainability.
+
+  **Related Steering**: [Architecture Standards](../../.kiro/steering/architecture-standards.md), [Module Organization](../../.kiro/steering/rust-module-organization.md)
+
+  - [ ] 9.1 Integrate completion configuration with ricecoder-storage
+
+    - Add `ricecoder-storage` dependency to `ricecoder-completion/Cargo.toml`
+    - Refactor configuration loading to use `StorageManager` trait
+    - Use `PathResolver` for cross-platform path resolution
+    - Implement configuration hierarchy: Runtime → Project → User → Built-in → Fallback
+    - _Requirements: Completion-4.1, Completion-6.1_
+
+  - [ ] 9.2 Move configuration files to ricecoder-storage
+
+    - Create `ricecoder-storage/src/completion/` module
+    - Create `ricecoder-storage/src/completion/languages/` directory
+    - Move built-in language configurations
+    - Add `ResourceType::CompletionLanguageConfig` to storage types
+    - _Requirements: Completion-6.1, Completion-6.2_
+
+  - [ ] 9.3 Update module organization for Rust standards
+
+    - Reorganize configuration module with proper re-exports
+    - Add re-exports in `src/lib.rs`
+    - Update all imports to use re-exported types
+    - _Requirements: Architecture standards_
+
+  - [ ] 9.4 Move documentation to ricecoder.wiki
+
+    - Create `projects/ricecoder.wiki/Code-Completion.md` - Main guide
+    - Create `projects/ricecoder.wiki/Completion-Configuration.md` - Configuration guide
+    - Create `projects/ricecoder.wiki/Completion-Architecture.md` - Architecture documentation
+    - Update `projects/ricecoder.wiki/Home.md` with completion links
+    - _Requirements: Documentation standards_
+
+  - [ ] 9.5 Update tests for storage integration
+
+    - Update configuration tests to use storage paths
+    - Update integration tests to use storage manager
+    - Verify all tests pass with new system
+    - _Requirements: All Completion requirements_
+
+  - [ ] 9.6 Checkpoint - Verify architecture alignment
+
+    - Run full test suite: `cargo test --all`
+    - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
+    - Verify storage integration works correctly
+    - Verify backward compatibility maintained
+    - _Requirements: All Completion requirements_
+
 ---
 
 ## Task Marking Convention

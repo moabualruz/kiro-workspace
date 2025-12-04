@@ -26,6 +26,8 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 The LSP Integration feature provides semantic code analysis through the Language Server Protocol. It enables ricecoder to understand code structure, provide diagnostics, suggest fixes, and offer contextual information about code elements.
 
+The implementation prioritizes code reusability across ricecoder crates by leveraging shared utilities from `ricecoder-storage`, `ricecoder-files`, and other shared crates instead of duplicating code. This reduces maintenance burden and ensures consistency across the ricecoder ecosystem.
+
 ## Project Location
 
 **All implementation MUST be in**: `projects/ricecoder/crates/ricecoder-lsp/`
@@ -105,6 +107,45 @@ projects/ricecoder/crates/ricecoder-lsp/
 │  └──────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
+
+## Code Reusability and Shared Dependencies
+
+**Design Decision**: Leverage existing ricecoder crates for common functionality instead of duplicating code.
+
+**Rationale**: Reduces code duplication, improves maintainability, and ensures consistency across ricecoder components.
+
+### Shared Crate Integration
+
+The LSP integration uses the following shared crates:
+
+- **ricecoder-storage**: Configuration loading, language configuration management, and resource discovery
+  - Use `StorageManager` trait for configuration access
+  - Use `PathResolver` for cross-platform path resolution
+  - Store language configurations in storage hierarchy (runtime → project → user → built-in)
+
+- **ricecoder-files**: File operations and path handling
+  - Use for reading source files and configuration files
+  - Leverage cross-platform path utilities
+
+- **ricecoder-errors**: Common error types and error handling
+  - Use `LspError` type from shared error crate
+  - Implement `From` conversions for error propagation
+
+- **ricecoder-config**: Configuration schema and validation
+  - Use for language configuration schema validation
+  - Leverage configuration hierarchy and hot-reload support
+
+### Configuration Hierarchy
+
+Language configurations are loaded in priority order:
+
+1. **Runtime**: Configuration passed via CLI or API
+2. **Project**: `.ricecoder/lsp/languages/` in project root
+3. **User**: `~/.ricecoder/lsp/languages/` in user home
+4. **Built-in**: Configurations bundled with ricecoder-storage
+5. **Fallback**: Generic analysis for unconfigured languages
+
+This hierarchy is managed by `ricecoder-storage` crate, avoiding duplication of configuration loading logic.
 
 ## Components and Interfaces
 
@@ -304,6 +345,14 @@ A property is a characteristic or behavior that should hold true across all vali
 
 **Rationale**: System must gracefully degrade for unconfigured languages.
 
+### Property 8: Code Reusability and Shared Crate Integration
+
+*For any* LSP feature requiring configuration loading, file operations, or error handling, the system SHALL use shared crates (`ricecoder-storage`, `ricecoder-files`, `ricecoder-errors`) instead of duplicating code.
+
+**Validates: Requirements LSP-0.1, LSP-0.2, LSP-0.3, LSP-0.4, LSP-0.5, LSP-0.6**
+
+**Rationale**: Reduces code duplication, improves maintainability, and ensures consistency across ricecoder components.
+
 ## Error Handling
 
 - **Invalid LSP Messages**: Return LSP error response with descriptive message
@@ -338,6 +387,7 @@ A property is a characteristic or behavior that should hold true across all vali
 - **Property 4**: Code action applicability (100+ iterations)
 - **Property 5**: Hover information accuracy (100+ iterations)
 - **Property 6**: Multi-language support (100+ iterations)
+- **Property 8**: Code reusability and shared crate integration (100+ iterations)
 
 ### Performance Tests
 
