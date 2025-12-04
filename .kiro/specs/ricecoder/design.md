@@ -20,9 +20,9 @@ This document provides the high-level system architecture and links to detailed 
 
 ## Glossary
 
-- **Ricecoder**: A terminal-first, spec-driven coding assistant that generates code from specifications
+- **Ricecoder**: A terminal-first, spec-driven coding assistant that generates code from specifications. Inspired by and achieving feature parity with [OpenCode](https://github.com/sst/opencode)
 - **Spec**: A specification document (YAML default, Markdown supported) defining requirements, design, and tasks
-- **Steering**: Project-level rules and standards that guide AI behavior
+- **Steering**: Project-level rules and standards (YAML default, Markdown supported) that guide AI behavior
 - **Provider**: An AI service provider (OpenAI, Anthropic, GitHub Copilot, local ollama, OpenCode Zen, etc.)
 - **OpenCode Zen**: A curated set of AI models tested and verified by the OpenCode team for coding tasks
 - **MCP**: Model Context Protocol - a protocol for extending agents with custom tools and services
@@ -31,8 +31,8 @@ This document provides the high-level system architecture and links to detailed 
 - **Global Knowledge Base**: User-level reusable resources at `~/Documents/.ricecoder/` (customizable via `RICECODER_HOME` env var)
 - **Project Knowledge Base**: Project-specific resources at `./.agent/`
 - **TUI**: Terminal User Interface - the core visual interface for ricecoder
-- **Industry-Standard Files**: Common AI agent config files (`.cursorrules`, `CLAUDE.md`, `AGENTS.md`, etc.)
-- **Agent**: A specialized AI assistant with custom prompts, models, and tool access
+- **Industry-Standard Files**: Common AI agent config files (`.cursorrules`, `CLAUDE.md`, `AGENTS.md`, etc.) that RiceCoder can read
+- **Agent**: A specialized AI assistant with custom prompts, models, and tool access (primary agents like Build/Plan, or subagents)
 - **Mode**: A configuration profile that customizes agent behavior, tools, and prompts for specific use cases
 - **Custom Command**: User-defined commands with templates, arguments, and shell output injection
 - **Permission**: Fine-grained access control for tools (allow/ask/deny)
@@ -49,6 +49,17 @@ This document provides the high-level system architecture and links to detailed 
 6. **Terminal-First**: Beautiful, modern CLI/TUI experience
 7. **Offline-First**: Local models for privacy and offline work
 8. **Spec Archival**: Upon completion of each phase, all completed feature specs are archived to `.kiro/specs/ricecoder/done-specs/` for organization and historical reference
+
+## Critical Architectural Principle
+
+**Path Resolution**: All path resolution throughout the entire codebase MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. This is enforced across all specs and implementations.
+
+**Rationale**: Centralized path resolution enables:
+- Consistent handling of global vs. project-level paths
+- Support for `RICECODER_HOME` environment variable customization
+- Testability through path mocking
+- Future support for remote storage backends
+- Clear audit trail of all file system operations
 
 ## High-Level Architecture
 
@@ -191,15 +202,15 @@ ricecoder/
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| Generation | `.kiro/specs/ricecoder-generation/design.md` | ⏳ Pending |
+| Generation | `.kiro/specs/ricecoder/done-specs/ricecoder-generation/design.md` | ✅ Archived |
 | **Undo/Redo** | `.kiro/specs/ricecoder-undo-redo/design.md` | ⏳ Pending |
-| Agents | `.kiro/specs/ricecoder-agents/design.md` | ⏳ Pending |
+| Agents | `.kiro/specs/ricecoder/done-specs/ricecoder-agents/design.md` | ✅ Archived |
 | **Zen Provider** | `.kiro/specs/ricecoder/done-specs/ricecoder-zen/design.md` | ✅ Archived |
 | **Enhanced Tools** | `.kiro/specs/ricecoder-tools-enhanced/design.md` | ⏳ Pending |
-| Workflows | `.kiro/specs/ricecoder-workflows/design.md` | ⏳ Pending |
-| Execution | `.kiro/specs/ricecoder-execution/design.md` | ⏳ Pending |
-| Sessions | `.kiro/specs/ricecoder-sessions/design.md` | ⏳ Pending |
-| Modes | `.kiro/specs/ricecoder-modes/design.md` | ⏳ Pending |
+| Workflows | `.kiro/specs/ricecoder/done-specs/ricecoder-workflows/design.md` | ✅ Archived |
+| Execution | `.kiro/specs/ricecoder/done-specs/ricecoder-execution/design.md` | ✅ Archived |
+| Sessions | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/design.md` | ✅ Archived |
+| Modes | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/design.md` | ✅ Archived |
 
 ### Phase 3: Production MVP (Weeks 13-16) - 6 Features
 
@@ -251,6 +262,7 @@ ricecoder/
 **Competitive Advantage**: 100% OpenCode parity + spec-driven development + offline-first
 
 **Key Improvements**:
+
 - Security: Permissions system in Phase 1
 - Safety: Undo/Redo in Phase 2
 - Quality: Zen models in Phase 2
@@ -275,6 +287,7 @@ These cross-cutting requirements apply across all feature implementations.
 5. WHEN handling large projects THEN the system SHALL support 1000+ files
 
 **Design Implications**:
+
 - Async/await throughout for non-blocking I/O
 - Caching for frequently-accessed data
 - Streaming for large file operations
@@ -288,6 +301,7 @@ These cross-cutting requirements apply across all feature implementations.
 4. WHEN changes are made THEN the system SHALL support rollback
 
 **Design Implications**:
+
 - Atomic file operations with backups
 - Comprehensive error handling with context
 - Undo/Redo system for all state changes
@@ -301,6 +315,7 @@ These cross-cutting requirements apply across all feature implementations.
 4. WHEN validating THEN the system SHALL validate generated code before writing
 
 **Design Implications**:
+
 - Secure credential storage (OS keychain integration)
 - Redaction filters for all logging
 - Code review before execution
@@ -314,6 +329,7 @@ These cross-cutting requirements apply across all feature implementations.
 4. WHEN configuring THEN the system SHALL support sensible defaults
 
 **Design Implications**:
+
 - Interactive setup wizard for first-time users
 - Contextual help and suggestions
 - Comprehensive CLI help and documentation
@@ -327,6 +343,7 @@ These cross-cutting requirements apply across all feature implementations.
 4. WHEN archiving specs THEN the system SHALL create git commits documenting the archival
 
 **Design Implications**:
+
 - Spec archival is a formal phase completion step
 - Archive directory structure mirrors active specs for easy reference
 - Design document feature tables updated to show archived status
