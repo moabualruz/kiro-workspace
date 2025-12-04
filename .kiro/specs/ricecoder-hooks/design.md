@@ -1,298 +1,260 @@
-# Agent Hooks - Design
+# Hooks System - Design
 
-**Status**: DESIGN PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
-
-**Phase**: MVP
-
-**Parent Spec**: `.kiro/specs/ricecoder-orchestration/`
-
-**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+**Date**: December 4, 2025
 
 ---
 
 ## Overview
 
-Agent Hooks provide event-driven automation with triggers for file saves, commands, and custom events. Hooks are implemented as a module within ricecoder-orchestration, enabling automated agent execution based on system events.
-
-**Implementation Location**: `ricecoder-orchestration/src/hooks/`
+The Hooks System enables event-driven automation through a registry of hooks that trigger on specific events. Hooks can execute shell commands, call functions, or trigger other hooks.
 
 ## Architecture
 
-Agent Hooks is implemented as a module within ricecoder-orchestration:
-
 ```
-ricecoder-orchestration/
-├── src/
-│   ├── lib.rs
-│   ├── orchestrator.rs
-│   ├── hooks/
-│   │   ├── mod.rs
-│   │   ├── registry.rs      ← Hook registry
-│   │   ├── executor.rs
-│   │   └── triggers.rs
-│   ├── workflows/
-│   └── agents/
+┌─────────────────────────────────────────────────────────────┐
+│                    System Events                             │
+│  (file_saved, test_passed, generation_complete, etc.)       │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│                  Event Dispatcher                            │
+│  - Trigger matching hooks                                   │
+│  - Pass event context                                       │
+│  - Handle hook execution                                    │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│                  Hook Registry                               │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │         Hook Storage & Management                    │  │
+│  │  - Store hooks in memory                             │  │
+│  │  - Persist to configuration                          │  │
+│  │  - Enable/disable hooks                              │  │
+│  └──────────────────────────────────────────────────────┘  │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│                  Hook Executor                               │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │         Action Execution                             │  │
+│  │  - Execute shell commands                            │  │
+│  │  - Call functions                                    │  │
+│  │  - Chain hooks                                       │  │
+│  │  - Handle timeouts                                   │  │
+│  └──────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-## Components
+## Components and Interfaces
 
-### HookManager
-- Central coordinator for hooks
-- Manages hook lifecycle
-- Handles hook execution
+### Hook Registry Component
 
-### HookRegistry
-- Registers hooks
-- Stores hook configurations
-- Provides hook discovery
+**Responsibility**: Store and manage hooks
 
-### EventEmitter
-- Emits events
-- Notifies listeners
-- Handles event queue
+**Interface**:
+```rust
+pub trait HookRegistry {
+    fn register_hook(&mut self, hook: Hook) -> Result<String>;
+    fn unregister_hook(&self, hook_id: &str) -> Result<()>;
+    fn get_hook(&self, hook_id: &str) -> Result<Hook>;
+    fn list_hooks(&self) -> Result<Vec<Hook>>;
+    fn list_hooks_for_event(&self, event: &str) -> Result<Vec<Hook>>;
+    fn enable_hook(&mut self, hook_id: &str) -> Result<()>;
+    fn disable_hook(&mut self, hook_id: &str) -> Result<()>;
+}
+```
 
-### ActionExecutor
-- Executes hook actions
-- Handles action types
-- Reports results
+### Event Dispatcher Component
 
-### TriggerMatcher
-- Matches events to triggers
-- Supports patterns
-- Handles conditions
+**Responsibility**: Dispatch events and trigger hooks
 
-### ConditionEvaluator
-- Evaluates hook conditions
-- Supports expressions
-- Handles variables
+**Interface**:
+```rust
+pub trait EventDispatcher {
+    async fn dispatch_event(&self, event: Event) -> Result<()>;
+    fn register_event_listener(&mut self, listener: Box<dyn EventListener>) -> Result<()>;
+    fn unregister_event_listener(&mut self, listener_id: &str) -> Result<()>;
+}
+```
 
-### HistoryTracker
-- Tracks hook executions
-- Stores results
-- Provides history queries
+### Hook Executor Component
+
+**Responsibility**: Execute hook actions
+
+**Interface**:
+```rust
+pub trait HookExecutor {
+    async fn execute_hook(&self, hook: &Hook, context: &EventContext) -> Result<HookResult>;
+    async fn execute_action(&self, action: &Action, context: &EventContext) -> Result<ActionResult>;
+}
+```
 
 ## Data Models
+
+### Core Types
 
 ```rust
 pub struct Hook {
     pub id: String,
     pub name: String,
-    pub description: String,
-    pub trigger: Trigger,
-    pub conditions: Vec<Condition>,
-    pub actions: Vec<Action>,
+    pub description: Option<String>,
+    pub event: String,
+    pub action: Action,
     pub enabled: bool,
-    pub config: HookConfig,
-}
-
-pub enum Trigger {
-    FileSave { pattern: String },
-    FileCreate { pattern: String },
-    FileDelete { pattern: String },
-    Command { command: String },
-    Schedule { cron: String },
-    Manual { button: String },
-    Custom { event: String },
-}
-
-pub struct Condition {
-    pub expression: String,
-    pub variables: HashMap<String, String>,
+    pub tags: Vec<String>,
+    pub metadata: serde_json::Value,
 }
 
 pub enum Action {
-    RunAgent { agent: String, task: AgentTask },
-    RunCommand { command: String, args: Vec<String> },
-    SendMessage { message: String },
-    ModifyFile { path: PathBuf, operation: FileOperation },
-    TriggerWorkflow { workflow: String },
-    Notify { message: String, level: NotifyLevel },
+    Command(CommandAction),
+    Function(FunctionAction),
+    Chain(ChainAction),
 }
 
-pub enum FileOperation {
-    Append { content: String },
-    Prepend { content: String },
-    Replace { pattern: String, replacement: String },
+pub struct CommandAction {
+    pub command: String,
+    pub args: Vec<String>,
+    pub timeout_ms: Option<u64>,
+    pub capture_output: bool,
 }
 
-pub enum NotifyLevel {
-    Info,
-    Warning,
-    Error,
+pub struct FunctionAction {
+    pub function_name: String,
+    pub parameters: serde_json::Value,
 }
 
-pub struct HookConfig {
-    pub timeout: Duration,
-    pub retry: RetryConfig,
-    pub async_execution: bool,
-}
-
-pub struct RetryConfig {
-    pub max_attempts: usize,
-    pub delay: Duration,
-    pub backoff: BackoffStrategy,
-}
-
-pub enum BackoffStrategy {
-    Fixed,
-    Linear,
-    Exponential,
-}
-
-pub struct HookExecution {
-    pub id: String,
-    pub hook_id: String,
-    pub trigger_event: Event,
-    pub started_at: DateTime<Utc>,
-    pub completed_at: Option<DateTime<Utc>>,
-    pub status: ExecutionStatus,
-    pub results: Vec<ActionResult>,
+pub struct ChainAction {
+    pub hook_ids: Vec<String>,
 }
 
 pub struct Event {
     pub event_type: String,
-    pub data: HashMap<String, Value>,
-    pub timestamp: DateTime<Utc>,
+    pub context: EventContext,
+    pub timestamp: SystemTime,
 }
 
-pub struct ActionResult {
-    pub action_index: usize,
-    pub status: ActionStatus,
+pub struct EventContext {
+    pub data: serde_json::Value,
+    pub metadata: serde_json::Value,
+}
+
+pub struct HookResult {
+    pub hook_id: String,
+    pub status: HookStatus,
     pub output: Option<String>,
     pub error: Option<String>,
-    pub duration: Duration,
+    pub duration_ms: u64,
 }
 
-pub enum ActionStatus {
+pub enum HookStatus {
     Success,
     Failed,
-    Skipped,
     Timeout,
-}
-```
-
-## Hook Definition (YAML)
-
-```yaml
-id: format-on-save
-name: Format on Save
-description: Format code when files are saved
-
-trigger:
-  type: file_save
-  pattern: "*.rs"
-
-conditions:
-  - expression: "file.size < 1000000"
-
-actions:
-  - type: run_command
-    command: rustfmt
-    args: ["{{file.path}}"]
-    
-  - type: notify
-    message: "Formatted {{file.name}}"
-    level: info
-
-config:
-  timeout: 30s
-  async: true
-```
-
-## Hook Execution
-
-```rust
-impl HookManager {
-    pub async fn on_event(&self, event: Event) -> Result<Vec<HookExecution>, HookError> {
-        // 1. Find matching hooks
-        let hooks = self.registry.find_matching(&event);
-        
-        // 2. Evaluate conditions
-        let applicable: Vec<_> = hooks
-            .into_iter()
-            .filter(|h| self.condition_evaluator.evaluate(&h.conditions, &event))
-            .collect();
-        
-        // 3. Execute hooks
-        let mut executions = Vec::new();
-        for hook in applicable {
-            let execution = self.execute_hook(&hook, &event).await?;
-            executions.push(execution);
-        }
-        
-        // 4. Track history
-        for execution in &executions {
-            self.history.track(execution);
-        }
-        
-        Ok(executions)
-    }
+    Skipped,
 }
 ```
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
-### Property 1: Trigger Matching Accuracy
-*For any* event, only hooks with matching triggers SHALL be executed.
-**Validates: Requirements 1.1, 1.2**
+### Property 1: Hook Execution Order
 
-### Property 2: Condition Evaluation Consistency
-*For any* condition and event, evaluation SHALL produce consistent results.
-**Validates: Requirements 2.1, 2.2**
+*For any* event with multiple registered hooks, hooks SHALL execute in the order they were registered.
 
-### Property 3: Action Execution Order
-*For any* hook, actions SHALL execute in the defined order.
-**Validates: Requirements 3.1, 3.2**
+**Validates: Requirements Hooks-2.1, Hooks-2.2**
 
----
+**Rationale**: Predictable execution order is essential for reliable automation.
+
+### Property 2: Hook Context Passing
+
+*For any* hook execution, the hook SHALL receive accurate event context with all relevant information.
+
+**Validates: Requirements Hooks-2.1, Hooks-2.2**
+
+**Rationale**: Hooks must have accurate context to make correct decisions.
+
+### Property 3: Hook Isolation
+
+*For any* hook failure, other hooks for the same event SHALL continue executing.
+
+**Validates: Requirements Hooks-2.1, Hooks-2.2**
+
+**Rationale**: One hook's failure should not prevent other hooks from running.
+
+### Property 4: Hook Chaining
+
+*For any* chain of hooks, each hook SHALL receive the output of the previous hook as context.
+
+**Validates: Requirements Hooks-4.1, Hooks-4.2**
+
+**Rationale**: Hook chains must maintain context across the chain.
+
+### Property 5: Hook Configuration Persistence
+
+*For any* hook registered and saved to configuration, reloading configuration SHALL restore the hook with identical properties.
+
+**Validates: Requirements Hooks-3.1, Hooks-3.2**
+
+**Rationale**: Hook configuration must persist across restarts.
+
+### Property 6: Hook Enable/Disable
+
+*For any* disabled hook, the hook SHALL NOT execute when its event is triggered.
+
+**Validates: Requirements Hooks-1.1, Hooks-1.2**
+
+**Rationale**: Disabled hooks must not execute.
 
 ## Error Handling
 
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum HookError {
-    #[error("Hook not found: {0}")]
-    NotFound(String),
-    
-    #[error("Invalid hook: {0}")]
-    Invalid(String),
-    
-    #[error("Action failed: {0}")]
-    ActionFailed(String),
-    
-    #[error("Condition error: {0}")]
-    ConditionError(String),
-    
-    #[error("Timeout")]
-    Timeout,
-}
-```
+- **Invalid Hook Configuration**: Return validation error with details
+- **Hook Execution Failure**: Log error and continue with other hooks
+- **Hook Timeout**: Terminate hook and mark as timeout
+- **Missing Event Context**: Provide default context
+- **Configuration Load Failure**: Use previously loaded configuration
 
 ## Testing Strategy
 
 ### Unit Tests
-- Trigger matching tests
-- Condition evaluation tests
-- Action execution tests
 
-### Property-Based Tests
-- Trigger matching accuracy
-- Condition evaluation consistency
-- Action execution order
+- Hook registration and storage
+- Hook enable/disable
+- Event dispatching
+- Hook execution
+- Hook chaining
+- Configuration loading
 
 ### Integration Tests
-- Full hook execution
-- File system triggers
+
+- End-to-end hook workflow
+- Multiple hooks for same event
+- Hook chaining
+- Configuration persistence
+- Error handling
+
+### Property-Based Tests
+
+- **Property 1**: Hook execution order (100+ iterations)
+- **Property 2**: Hook context passing (100+ iterations)
+- **Property 3**: Hook isolation (100+ iterations)
+- **Property 4**: Hook chaining (100+ iterations)
+- **Property 5**: Hook configuration persistence (100+ iterations)
+- **Property 6**: Hook enable/disable (100+ iterations)
+
+### Performance Tests
+
+- Measure hook execution time
+- Measure event dispatch time
+- Profile memory usage
+- Test with many hooks
 
 ---
 
-## Dependencies
+## Related Documents
 
-- `ricecoder-agents` - Agent execution
-- `ricecoder-files` - File watching
-- `notify` - File system events
-- `cron` - Schedule parsing
+- **Requirements**: `.kiro/specs/ricecoder-hooks/requirements.md`
+- **Tasks**: `.kiro/specs/ricecoder-hooks/tasks.md`
+- **Main Design**: `.kiro/specs/ricecoder/design.md`

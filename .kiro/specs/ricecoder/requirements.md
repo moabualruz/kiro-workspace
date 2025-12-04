@@ -1,8 +1,10 @@
 # Ricecoder - Development Tracking
 
-**Status**: ACTIVE DEVELOPMENT - ALL SPECS COMPLETE
+**Status**: PHASE 1 & 2 COMPLETE ✅ - PHASE 3 IN PROGRESS ⏳
 
 **Date**: December 1, 2025
+
+**Last Updated**: December 4, 2025
 
 **Purpose**: Central tracking hub for ricecoder development and feature specifications
 
@@ -47,60 +49,71 @@ This spec serves as the **central tracking document** for all ricecoder developm
 
 ## Spec Completion Status
 
-**ALL 25 SPECS COMPLETE** with requirements, design, and tasks.
+**PHASE 1 & 2: 17 SPECS COMPLETE AND ARCHIVED** ✅
+**PHASE 3: 3 SPECS IN PROGRESS** ⏳
+**PHASE 4+: PLANNED** 📋
 
-See `.kiro/specs/ricecoder-development/SPEC_STATUS.md` for detailed status.
+See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1 & 2 specs.
 
 ---
 
 ## Feature Specs by Phase
 
-### Phase 1: Alpha (Weeks 1-6) - Foundation
+### Phase 1: Alpha (Weeks 1-6) - Foundation ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| Storage & Config | `.kiro/specs/ricecoder-storage/` | ✅ Complete | Global/project storage, industry file support |
-| CLI Foundation | `.kiro/specs/ricecoder-cli/` | ✅ Complete | Commands, shell completion, beautiful UX |
-| TUI Framework | `.kiro/specs/ricecoder-tui/` | ✅ Complete | Native TUI, themes, chat interface |
-| AI Providers | `.kiro/specs/ricecoder-providers/` | ✅ Complete | 75+ providers, context compaction |
-| Local Models | `.kiro/specs/ricecoder-local-models/` | ✅ Complete | Ollama integration, offline-first |
-| Spec System | `.kiro/specs/ricecoder-specs/` | ✅ Complete | YAML/MD specs, steering files |
-| File Management | `.kiro/specs/ricecoder-files/` | ✅ Complete | Safe writes, git integration |
-| Templates | `.kiro/specs/ricecoder-templates/` | ✅ Complete | Template engine, boilerplates |
-| Research | `.kiro/specs/ricecoder-research/` | ✅ Complete | Project analysis, context building |
+| Storage & Config | `.kiro/specs/ricecoder/done-specs/ricecoder-storage/` | ✅ Archived | Global/project storage, industry file support |
+| CLI Foundation | `.kiro/specs/ricecoder/done-specs/ricecoder-cli/` | ✅ Archived | Commands, shell completion, beautiful UX |
+| TUI Framework | `.kiro/specs/ricecoder/done-specs/ricecoder-tui/` | ✅ Archived | Native TUI, themes, chat interface |
+| AI Providers | `.kiro/specs/ricecoder/done-specs/ricecoder-providers/` | ✅ Archived | 75+ providers, context compaction |
+| Local Models | `.kiro/specs/ricecoder/done-specs/ricecoder-local-models/` | ✅ Archived | Ollama integration, offline-first |
+| Spec System | `.kiro/specs/ricecoder/done-specs/ricecoder-specs/` | ✅ Archived | YAML/MD specs, steering files |
+| File Management | `.kiro/specs/ricecoder/done-specs/ricecoder-files/` | ✅ Archived | Safe writes, git integration |
+| Templates | `.kiro/specs/ricecoder/done-specs/ricecoder-templates/` | ✅ Archived | Template engine, boilerplates |
+| Research | `.kiro/specs/ricecoder/done-specs/ricecoder-research/` | ✅ Archived | Project analysis, context building |
+| Permissions | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/` | ✅ Archived | Fine-grained tool access control |
+| Custom Commands | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/` | ✅ Archived | User-defined commands with templates |
 
-### Phase 2: Beta (Weeks 7-12) - Enhanced Features
-
-| Feature | Spec Location | Status | Description |
-|---------|---------------|--------|-------------|
-| Code Generation | `.kiro/specs/ricecoder-generation/` | ✅ Complete | Spec-driven generation, validation |
-| Multi-Agent | `.kiro/specs/ricecoder-agents/` | ✅ Complete | Agent framework, specialized agents |
-| Workflows | `.kiro/specs/ricecoder-workflows/` | ✅ Complete | Declarative workflows, state management |
-| Execution | `.kiro/specs/ricecoder-execution/` | ✅ Complete | Execution plans, risk scoring |
-| Sessions | `.kiro/specs/ricecoder-sessions/` | ✅ Complete | Multi-session, persistence |
-| Modes | `.kiro/specs/ricecoder-modes/` | ✅ Complete | Code/Ask/Vibe modes, Think More |
-
-### Phase 3: MVP (Weeks 13-16) - Production Ready
+### Phase 2: Beta (Weeks 7-12) - Enhanced Features ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| LSP Integration | `.kiro/specs/ricecoder-lsp/` | ✅ Complete | Semantic understanding, diagnostics |
-| Completion | `.kiro/specs/ricecoder-completion/` | ✅ Complete | Tab completion, ghost text |
-| Hooks | `.kiro/specs/ricecoder-hooks/` | ✅ Complete | Event-driven automation |
+| Code Generation | `.kiro/specs/ricecoder/done-specs/ricecoder-generation/` | ✅ Archived | Spec-driven generation, validation |
+| Multi-Agent | `.kiro/specs/ricecoder/done-specs/ricecoder-agents/` | ✅ Archived | Agent framework, specialized agents |
+| Workflows | `.kiro/specs/ricecoder/done-specs/ricecoder-workflows/` | ✅ Archived | Declarative workflows, state management |
+| Execution | `.kiro/specs/ricecoder/done-specs/ricecoder-execution/` | ✅ Archived | Execution plans, risk scoring |
+| Sessions | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/` | ✅ Archived | Multi-session, persistence |
+| Modes | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/` | ✅ Archived | Code/Ask/Vibe modes, Think More |
 
-### Phase 4: Post-MVP (Weeks 17+) - Advanced Features
+### Phase 3: MVP (Weeks 13-16) - Production Ready ⏳ IN PROGRESS
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| Learning | `.kiro/specs/ricecoder-learning/` | ✅ Complete | Pattern capture, rule promotion |
-| GitHub | `.kiro/specs/ricecoder-github/` | ✅ Complete | Auto PR, issue assignment |
-| Orchestration | `.kiro/specs/ricecoder-orchestration/` | ✅ Complete | Multi-project operations |
-| Refactoring | `.kiro/specs/ricecoder-refactoring/` | ✅ Complete | Safe refactoring, impact analysis |
-| IDE | `.kiro/specs/ricecoder-ide/` | ✅ Complete | VS Code, LSP server |
-| Teams | `.kiro/specs/ricecoder-teams/` | ✅ Complete | Team collaboration |
-| Domain Agents | `.kiro/specs/ricecoder-domain-agents/` | ✅ Complete | Web, backend, DevOps agents |
+| LSP Integration | `.kiro/specs/ricecoder-lsp/` | ⏳ In Progress | Semantic understanding, diagnostics |
+| Completion | `.kiro/specs/ricecoder-completion/` | ⏳ In Progress | Tab completion, ghost text |
+| Hooks | `.kiro/specs/ricecoder-hooks/` | ⏳ In Progress | Event-driven automation |
 
-### Phase 5: OpenCode Feature Parity (Weeks 21-28) - Missing Features
+### Phase 4: Beta MVP Polishing (Weeks 17-20) - Hardening and Optimization
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| Performance Optimization | `.kiro/specs/ricecoder-performance/` | 📋 Planned | Profiling, caching, memory optimization |
+| Security Hardening | `.kiro/specs/ricecoder-security/` | 📋 Planned | Security audit, best practices, hardening |
+| User Experience Polish | `.kiro/specs/ricecoder-ux-polish/` | 📋 Planned | Error messages, onboarding, accessibility |
+| Documentation & Support | `.kiro/specs/ricecoder-documentation/` | 📋 Planned | Comprehensive docs, guides, support resources |
+| Beta Release | `.kiro/specs/ricecoder-beta-release/` | 📋 Planned | Beta v0.4.0 release, feedback gathering |
+
+### Phase 5: Production Release (Weeks 21+) - Final Validation and Production v1.0.0
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| Feedback Integration | `.kiro/specs/ricecoder-feedback/` | 📋 Planned | Incorporate community feedback from Beta |
+| Contributions | `.kiro/specs/ricecoder-contributions/` | 📋 Planned | Integrate community contributions |
+| Final Validation | `.kiro/specs/ricecoder-final-validation/` | 📋 Planned | Final testing, security audit, performance validation |
+| Production Release | `.kiro/specs/ricecoder-production/` | 📋 Planned | v1.0.0 release, production deployment |
+
+### Phase 6: OpenCode Feature Parity (Weeks 25+) - Advanced Features
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
@@ -134,28 +147,57 @@ See `.kiro/specs/ricecoder-development/SPEC_STATUS.md` for detailed status.
 
 ## Success Criteria
 
-### Alpha Exit Criteria
+### Alpha Exit Criteria (Phase 1)
 
-- [ ] CLI commands work (init, gen, chat, config)
-- [ ] TUI displays chat interface
-- [ ] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
-- [ ] Specs can be loaded and parsed
-- [ ] Files can be read/written safely
+- [x] CLI commands work (init, gen, chat, config)
+- [x] TUI displays chat interface
+- [x] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
+- [x] Specs can be loaded and parsed
+- [x] Files can be read/written safely
 
-### Beta Exit Criteria
+### Beta Exit Criteria (Phase 2 + Phase 3 + Phase 4)
 
-- [ ] Code generation from specs works
-- [ ] Multi-agent framework operational
-- [ ] Sessions persist across restarts
-- [ ] Modes (code/ask/vibe) switchable
+**Phase 2 Complete** (Beta v0.2.0):
 
-### MVP Exit Criteria
+- [x] Code generation from specs works
+- [x] Multi-agent framework operational
+- [x] Sessions persist across restarts
+- [x] Modes (code/ask/vibe) switchable
+
+**Phase 3 Complete** (Beta v0.3.0):
 
 - [ ] LSP provides semantic understanding
 - [ ] Tab completion works
 - [ ] Hooks trigger on events
 - [ ] Performance targets met (<2s response)
 - [ ] Documentation complete
+- [ ] All features tested and validated
+- [ ] Ready for Beta release (v0.3.0)
+
+**Phase 4 Complete** (Beta v0.4.0):
+
+- [ ] Performance optimized
+- [ ] Security audit complete and hardened
+- [ ] User experience polished
+- [ ] Documentation comprehensive
+- [ ] All features tested and validated
+- [ ] Community feedback gathered
+- [ ] Ready for Beta release (v0.4.0)
+
+### Production Release Criteria (v1.0.0 - Phase 5)
+
+After Phase 4 Beta release and community feedback:
+
+- [ ] Community feedback integrated
+- [ ] Community contributions evaluated
+- [ ] Final validation complete
+- [ ] All tests passing
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Production deployment guide
+- [ ] Enterprise feature support
+- [ ] SLA and support documentation
+- [ ] Ready for production release (v1.0.0)
 
 ---
 

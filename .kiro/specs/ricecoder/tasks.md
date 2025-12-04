@@ -4,13 +4,22 @@
 
 **Date**: December 2, 2025
 
-**Last Updated**: December 4, 2025 - Refreshed task list based on current implementation status
+**Last Updated**: December 4, 2025 - Refreshed task list with 5-phase strategy
 
 **Current Progress**:
 
-- Phase 1: 11/11 features complete and archived ✅
-- Phase 2: 6/6 features complete and archived ✅
-- Phase 3: 0/3 features started (LSP, Completion, Hooks) ⏳
+- Phase 1 (Alpha v0.1.0): 11/11 features complete and archived ✅
+- Phase 2 (Beta v0.2.0): 6/6 features complete and archived ✅
+- Phase 3 (Beta v0.3.0): 0/3 features started (LSP, Completion, Hooks) ⏳
+- Phase 4 (Beta v0.4.0): 0/5 features planned (Polishing, Security, UX, Docs, Release) 📋
+- Phase 5 (Production v1.0.0): 0/3 features planned (Validation, Release, Support) 📋
+
+**Release Strategy** (5 Phases):
+- **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅
+- **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅
+- **Beta (v0.3.0)**: Phase 3 - MVP features ⏳
+- **Beta (v0.4.0)**: Phase 4 - Polished and hardened 📋
+- **Production (v1.0.0)**: Phase 5 - Production release 📋
 
 **Archived Specs**: Phase 1 and partial Phase 2 specs moved to `.kiro/specs/ricecoder/done-specs/`
 
@@ -551,11 +560,13 @@ Advanced capabilities and agent framework.
 
 ---
 
-## Phase 3: MVP Production Ready (Weeks 13-16)
+## Phase 3: Beta MVP Features (Weeks 13-16)
 
-Production-ready features for MVP release.
+MVP features for Beta release (v0.3.0).
 
 **Status**: 0/3 features started ⏳
+
+**Note**: Phase 3 completes Beta v0.3.0. Phase 4 will polish and harden for Beta v0.4.0. Production release (v1.0.0) will follow in Phase 5.
 
 - [ ] 20. LSP Integration
   - [ ] 20.1 Create ricecoder-lsp crate and implement LSP server
@@ -641,20 +652,21 @@ Production-ready features for MVP release.
     - Test: Hook context is passed correctly
     - Test: Disabled hooks don't execute
 
-- [ ] 23. MVP Checkpoint - Validate Phase 3 Production Ready
+- [ ] 23. Beta v0.3.0 Release Checkpoint - Validate Phase 3 Features
   - [ ] 23.1 Run comprehensive test suite
     - Run full test suite: `cargo test --all`
     - Check code coverage: `cargo tarpaulin --all`
     - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
     - Run performance benchmarks: `cargo bench --all`
 
-  - [ ] 23.2 Validate MVP exit criteria
+  - [ ] 23.2 Validate Beta v0.3.0 exit criteria
     - [ ] LSP provides semantic understanding
     - [ ] Tab completion works with context awareness
     - [ ] Hooks trigger on events correctly
     - [ ] Performance targets met (<2s response time)
     - [ ] All integration tests pass
     - [ ] Documentation is complete
+    - [ ] Ready for Beta release (v0.3.0)
 
   - [ ] 23.3 Archive Phase 3 Completed Specs
     - Move completed feature spec folders to `.kiro/specs/ricecoder/done-specs/`
@@ -671,8 +683,193 @@ Production-ready features for MVP release.
       - [ ] Code Completion guide
       - [ ] Hooks System guide
     - Update main README with Phase 3 status
-    - Create MVP Release Notes
+    - Create Beta Release Notes (v0.3.0)
     - Commit with message: "Document Phase 3 features in wiki"
+
+  - [ ] 23.5 Create Beta Release (v0.3.0)
+    - Tag release: `git tag v0.3.0-beta`
+    - Create GitHub release with Beta Release Notes
+    - Update version in Cargo.toml to 0.3.0
+    - Publish to crates.io as beta
+    - Announce Beta release
+
+---
+
+## Phase 4: Beta Polishing (Post-Phase 3)
+
+Beta polishing and hardening for v0.4.0 release.
+
+**Status**: 0/5 features planned 📋
+
+**Note**: Phase 4 continues Beta with v0.4.0. Production release (v1.0.0) will follow in Phase 5 after final validation.
+
+- [ ] 24. Performance Optimization
+
+  - [ ] 24.1 Profile and optimize hot paths
+    - Profile CLI startup time
+    - Profile TUI rendering performance
+    - Profile workflow execution
+    - Identify and optimize bottlenecks
+    - _Requirements: NFR-1 (Performance)_
+  
+  - [ ] 24.2 Implement caching strategies
+    - Cache provider responses
+    - Cache parsed specs
+    - Cache theme definitions
+    - Implement cache invalidation
+    - _Requirements: NFR-1 (Performance)_
+  
+  - [ ] 24.3 Optimize memory usage
+    - Profile memory allocations
+    - Reduce unnecessary clones
+    - Implement streaming for large files
+    - _Requirements: NFR-1 (Performance)_
+
+- [ ] 25. Security Hardening
+
+  - [ ] 25.1 Conduct security audit
+    - Review input validation
+    - Review secret handling
+    - Review file permissions
+    - Review network communication
+    - _Requirements: NFR-3 (Security)_
+  
+  - [ ] 25.2 Implement security best practices
+    - Add rate limiting
+    - Implement request signing
+    - Add audit logging
+    - Implement security headers
+    - _Requirements: NFR-3 (Security)_
+  
+  - [ ] 25.3 Add security documentation
+    - Security best practices guide
+    - Vulnerability reporting process
+    - Security update policy
+    - _Requirements: NFR-3 (Security)_
+
+- [ ] 26. User Experience Polish
+
+  - [ ] 26.1 Improve error messages
+    - Review all error messages
+    - Add actionable suggestions
+    - Add links to documentation
+    - Improve error context
+    - _Requirements: NFR-4 (Usability)_
+  
+  - [ ] 26.2 Enhance onboarding
+    - Create interactive setup wizard
+    - Add guided tutorials
+    - Add example projects
+    - Improve documentation
+    - _Requirements: NFR-4 (Usability)_
+  
+  - [ ] 26.3 Improve accessibility
+    - Add keyboard shortcuts guide
+    - Improve screen reader support
+    - Add high contrast theme
+    - Test with accessibility tools
+    - _Requirements: NFR-4 (Usability)_
+
+- [ ] 27. Documentation and Support
+
+  - [ ] 27.1 Create comprehensive documentation
+    - API documentation
+    - User guide
+    - Developer guide
+    - Architecture documentation
+    - _Requirements: NFR-4 (Usability)_
+  
+  - [ ] 27.2 Create support resources
+    - FAQ with common issues
+    - Troubleshooting guide
+    - Community guidelines
+    - Support contact information
+    - _Requirements: NFR-4 (Usability)_
+  
+  - [ ] 27.3 Create deployment guides
+    - Installation guide for all platforms
+    - Configuration guide
+    - Upgrade guide
+    - Backup and recovery guide
+    - _Requirements: NFR-4 (Usability)_
+
+- [ ] 28. Beta v0.4.0 Release Checkpoint
+
+  - [ ] 28.1 Final validation
+    - Run full test suite
+    - Run security scan
+    - Run performance benchmarks
+    - Validate all documentation
+    - _Requirements: All NFRs_
+  
+  - [ ] 28.2 Create Beta release (v0.4.0)
+    - Tag release: `git tag v0.4.0-beta`
+    - Create GitHub release with Beta Release Notes
+    - Update version in Cargo.toml to 0.4.0
+    - Publish to crates.io as beta
+    - Announce Beta release
+    - _Requirements: All NFRs_
+  
+  - [ ] 28.3 Post-release support
+    - Monitor for issues
+    - Respond to user feedback
+    - Plan for Phase 5 production release
+    - Create post-release roadmap
+    - _Requirements: All NFRs_
+
+---
+
+## Phase 5: Production Release (Post-Phase 4)
+
+Production release and final validation for v1.0.0.
+
+**Status**: 0/3 features planned 📋
+
+**Note**: Phase 5 is the final phase before production release.
+
+- [ ] 29. Final Validation
+
+  - [ ] 29.1 Comprehensive testing
+    - Run full test suite: `cargo test --all`
+    - Run security audit: `cargo audit`
+    - Run performance benchmarks: `cargo bench --all`
+    - Validate all documentation
+    - _Requirements: All NFRs_
+  
+  - [ ] 29.2 Production readiness checklist
+    - All tests passing
+    - Security audit passed
+    - Performance targets met
+    - Documentation complete
+    - Deployment guide ready
+    - Support resources ready
+    - _Requirements: All NFRs_
+
+- [ ] 30. Production Release (v1.0.0)
+
+  - [ ] 30.1 Create production release
+    - Tag release: `git tag v1.0.0`
+    - Create GitHub release with Release Notes
+    - Update version in Cargo.toml to 1.0.0
+    - Publish to crates.io as stable
+    - Announce production release
+    - _Requirements: All NFRs_
+  
+  - [ ] 30.2 Update documentation
+    - Update README with v1.0.0 status
+    - Update wiki with production status
+    - Create production deployment guide
+    - Create support documentation
+    - _Requirements: All NFRs_
+
+- [ ] 31. Post-Release Support
+
+  - [ ] 31.1 Monitor and support
+    - Monitor for issues
+    - Respond to user feedback
+    - Create hotfix releases if needed
+    - Plan for v1.1.0 features
+    - _Requirements: All NFRs_
 
 ---
 

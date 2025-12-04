@@ -1,113 +1,129 @@
 # Code Completion - Design
 
-**Status**: DESIGN PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
-
-**Phase**: MVP
-
-**Parent Spec**: `.kiro/specs/ricecoder-ide/`
-
-**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+**Date**: December 4, 2025
 
 ---
 
 ## Overview
 
-Code Completion provides AI-powered code completion with tab completion, inline suggestions, ghost text, and multi-line completion support. Completion is implemented as a module within ricecoder-ide, enabling inline suggestions in the editor.
-
-**Implementation Location**: `ricecoder-ide/src/completion/`
+The Code Completion feature provides intelligent code completion suggestions as developers type. It analyzes surrounding code context and suggests relevant completions ranked by relevance and frequency.
 
 ## Architecture
 
-Code Completion is implemented as a module within ricecoder-ide:
-
 ```
-ricecoder-ide/
-├── src/
-│   ├── lib.rs
-│   ├── editor.rs
-│   ├── completion/
-│   │   ├── mod.rs
-│   │   ├── engine.rs        ← Completion engine
-│   │   ├── context.rs
-│   │   └── ranker.rs
-│   ├── themes/
-│   └── ui/
+┌─────────────────────────────────────────────────────────────┐
+│                    User Input (Typing)                      │
+└────────────────────────┬────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│              Completion Engine                               │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │         Context Analyzer                             │  │
+│  │  - Scope Detection                                   │  │
+│  │  - Symbol Resolution                                │  │
+│  │  - Type Inference                                   │  │
+│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │      Completion Generator                            │  │
+│  │  - Symbol Suggestions                               │  │
+│  │  - Keyword Suggestions                              │  │
+│  │  - Snippet Suggestions                              │  │
+│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │      Completion Ranker                               │  │
+│  │  - Relevance Scoring                                │  │
+│  │  - Frequency Ranking                                │  │
+│  │  - Recency Ranking                                  │  │
+│  └──────────────────────────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│              Ghost Text Renderer                             │
+│  - Display Top Suggestion                                   │
+│  - Update on Context Change                                 │
+│  - Accept/Dismiss Handling                                  │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-## Components
+## Components and Interfaces
 
-### CompletionManager
-- Central coordinator for completion
-- Manages completion lifecycle
-- Handles completion requests
+### Completion Engine Component
 
-### CompletionEngine
-- Generates completions using AI
-- Supports multiple providers
-- Handles streaming
+**Responsibility**: Generate and rank completion suggestions
 
-### ContextBuilder
-- Builds context for completion
-- Includes relevant code
-- Manages token budget
+**Interface**:
+```rust
+pub trait CompletionEngine {
+    async fn generate_completions(
+        &self,
+        code: &str,
+        position: Position,
+        language: Language,
+    ) -> Result<Vec<CompletionItem>>;
+    
+    async fn resolve_completion(
+        &self,
+        item: &CompletionItem,
+    ) -> Result<CompletionItem>;
+}
+```
 
-### SuggestionRanker
-- Ranks completion suggestions
-- Considers relevance
-- Considers recency
+### Context Analyzer Component
 
-### GhostText
-- Renders ghost text suggestions
-- Handles acceptance
-- Handles rejection
+**Responsibility**: Analyze code context to inform completions
 
-### CacheManager
-- Caches completions
-- Handles invalidation
-- Improves performance
+**Interface**:
+```rust
+pub trait ContextAnalyzer {
+    fn analyze_context(
+        &self,
+        code: &str,
+        position: Position,
+        language: Language,
+    ) -> Result<CompletionContext>;
+    
+    fn get_available_symbols(&self, context: &CompletionContext) -> Vec<Symbol>;
+    fn infer_expected_type(&self, context: &CompletionContext) -> Option<Type>;
+}
+```
 
-### Debouncer
-- Debounces completion requests
-- Reduces API calls
-- Improves responsiveness
+### Completion Ranker Component
+
+**Responsibility**: Rank completions by relevance and frequency
+
+**Interface**:
+```rust
+pub trait CompletionRanker {
+    fn rank_completions(
+        &self,
+        items: Vec<CompletionItem>,
+        context: &CompletionContext,
+    ) -> Vec<CompletionItem>;
+    
+    fn score_relevance(&self, item: &CompletionItem, context: &CompletionContext) -> f32;
+    fn score_frequency(&self, item: &CompletionItem) -> f32;
+}
+```
 
 ## Data Models
 
+### Core Types
+
 ```rust
-pub struct CompletionRequest {
-    pub file: PathBuf,
-    pub position: Position,
-    pub prefix: String,
-    pub suffix: String,
-    pub language: String,
-    pub context: CompletionContext,
-}
-
-pub struct CompletionContext {
-    pub files: Vec<FileContext>,
-    pub symbols: Vec<Symbol>,
-    pub imports: Vec<String>,
-    pub max_tokens: usize,
-}
-
-pub struct CompletionResponse {
-    pub suggestions: Vec<Suggestion>,
-    pub is_incomplete: bool,
-    pub metadata: CompletionMetadata,
-}
-
-pub struct Suggestion {
-    pub text: String,
-    pub display_text: String,
-    pub kind: SuggestionKind,
-    pub range: Range,
-    pub score: f32,
+pub struct CompletionItem {
+    pub label: String,
+    pub kind: CompletionItemKind,
+    pub detail: Option<String>,
     pub documentation: Option<String>,
+    pub sort_text: Option<String>,
+    pub filter_text: Option<String>,
+    pub insert_text: String,
+    pub score: f32,
 }
 
-pub enum SuggestionKind {
+pub enum CompletionItemKind {
     Text,
     Method,
     Function,
@@ -130,131 +146,113 @@ pub enum SuggestionKind {
     EnumMember,
     Constant,
     Struct,
-    Event,
+    EventListener,
     Operator,
     TypeParameter,
 }
 
-pub struct CompletionMetadata {
-    pub provider: String,
-    pub model: String,
-    pub tokens_used: usize,
-    pub latency: Duration,
-    pub cached: bool,
+pub struct CompletionContext {
+    pub scope: Scope,
+    pub available_symbols: Vec<Symbol>,
+    pub expected_type: Option<Type>,
+    pub prefix: String,
+    pub language: Language,
 }
 
-pub struct GhostTextConfig {
-    pub enabled: bool,
-    pub delay: Duration,
-    pub max_lines: usize,
-    pub style: GhostTextStyle,
-}
-
-pub struct GhostTextStyle {
-    pub color: String,
-    pub opacity: f32,
-    pub italic: bool,
-}
-
-pub struct CompletionConfig {
-    pub enabled: bool,
-    pub provider: String,
-    pub model: String,
-    pub debounce_ms: u64,
-    pub max_suggestions: usize,
-    pub ghost_text: GhostTextConfig,
-}
-```
-
-## Completion Flow
-
-```rust
-impl CompletionManager {
-    pub async fn complete(&self, request: CompletionRequest) -> Result<CompletionResponse, CompletionError> {
-        // 1. Check cache
-        if let Some(cached) = self.cache.get(&request) {
-            return Ok(cached);
-        }
-        
-        // 2. Build context
-        let context = self.context_builder.build(&request)?;
-        
-        // 3. Generate completions
-        let suggestions = self.engine.complete(&request, &context).await?;
-        
-        // 4. Rank suggestions
-        let ranked = self.ranker.rank(suggestions);
-        
-        // 5. Cache result
-        let response = CompletionResponse {
-            suggestions: ranked,
-            is_incomplete: false,
-            metadata: CompletionMetadata::default(),
-        };
-        self.cache.set(&request, &response);
-        
-        Ok(response)
-    }
+pub struct GhostText {
+    pub text: String,
+    pub range: Range,
 }
 ```
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
 ### Property 1: Completion Relevance
-*For any* completion request, suggestions SHALL be syntactically valid for the given position.
-**Validates: Requirements 1.1, 1.2**
 
-### Property 2: Cache Consistency
-*For any* cached completion, the cache SHALL be invalidated when the file changes.
-**Validates: Requirements 2.1, 2.2**
+*For any* code context, the top-ranked completion SHALL be relevant to the context and applicable at the cursor position.
 
-### Property 3: Debounce Effectiveness
-*For any* rapid sequence of requests, only the final request SHALL trigger completion.
-**Validates: Requirements 3.1, 3.2**
+**Validates: Requirements Completion-1.1, Completion-3.1**
 
----
+**Rationale**: Completions must be relevant to be useful for developers.
+
+### Property 2: Ghost Text Accuracy
+
+*For any* completion suggestion, the ghost text SHALL accurately represent the completion that will be inserted.
+
+**Validates: Requirements Completion-2.1, Completion-2.2**
+
+**Rationale**: Ghost text must accurately represent what will be inserted to avoid surprises.
+
+### Property 3: Context-Aware Filtering
+
+*For any* code context, completions SHALL be filtered to only include symbols available in that context.
+
+**Validates: Requirements Completion-3.1, Completion-3.2**
+
+**Rationale**: Suggesting unavailable symbols is confusing and incorrect.
+
+### Property 4: Language-Specific Completions
+
+*For any* supported language, completions SHALL follow language-specific conventions and include language-specific suggestions.
+
+**Validates: Requirements Completion-4.1, Completion-4.2**
+
+**Rationale**: Each language has different conventions that must be respected.
+
+### Property 5: Prefix Matching
+
+*For any* typed prefix, completions SHALL be filtered to only include items matching the prefix.
+
+**Validates: Requirements Completion-5.1, Completion-5.2**
+
+**Rationale**: Completions must match what the user has typed.
 
 ## Error Handling
 
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum CompletionError {
-    #[error("Context building failed: {0}")]
-    ContextError(String),
-    
-    #[error("Completion failed: {0}")]
-    CompletionFailed(String),
-    
-    #[error("Provider error: {0}")]
-    ProviderError(#[from] ProviderError),
-    
-    #[error("Timeout")]
-    Timeout,
-}
-```
+- **Context Analysis Failure**: Provide generic suggestions
+- **Completion Generation Failure**: Return empty suggestions
+- **Ranking Failure**: Return unranked suggestions
+- **Invalid Code**: Continue providing suggestions
+- **Memory Pressure**: Reduce suggestion count
 
 ## Testing Strategy
 
 ### Unit Tests
-- Context building tests
-- Suggestion ranking tests
-- Cache tests
 
-### Property-Based Tests
-- Completion relevance
-- Cache consistency
-- Debounce effectiveness
+- Context analysis for each language
+- Completion generation
+- Completion ranking
+- Ghost text rendering
+- Prefix matching and filtering
 
 ### Integration Tests
-- Full completion flow
-- Provider integration
+
+- End-to-end completion workflow
+- Multi-language support
+- Performance under load
+- Rapid typing handling
+
+### Property-Based Tests
+
+- **Property 1**: Completion relevance (100+ iterations)
+- **Property 2**: Ghost text accuracy (100+ iterations)
+- **Property 3**: Context-aware filtering (100+ iterations)
+- **Property 4**: Language-specific completions (100+ iterations)
+- **Property 5**: Prefix matching (100+ iterations)
+
+### Performance Tests
+
+- Measure completion generation time
+- Measure ghost text update time
+- Profile memory usage
+- Test with rapid typing
 
 ---
 
-## Dependencies
+## Related Documents
 
-- `ricecoder-providers` - AI providers
-- `ricecoder-lsp` - LSP integration
-- `tokio` - Async runtime
+- **Requirements**: `.kiro/specs/ricecoder-completion/requirements.md`
+- **Tasks**: `.kiro/specs/ricecoder-completion/tasks.md`
+- **Main Design**: `.kiro/specs/ricecoder/design.md`

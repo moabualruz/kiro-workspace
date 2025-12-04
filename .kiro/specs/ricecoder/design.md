@@ -1,10 +1,10 @@
 # Ricecoder - System Design Overview
 
-**Status**: DESIGN COMPLETE - REVISED WITH PHASE 5 INTEGRATION
+**Status**: PHASE 1 & 2 DESIGN COMPLETE ✅ - PHASE 3 DESIGN IN PROGRESS ⏳
 
 **Date**: December 1, 2025
 
-**Last Updated**: December 1, 2025 - Integrated Phase 5 features into earlier phases
+**Last Updated**: December 4, 2025 - Phase 1 & 2 complete and archived, Phase 3 in progress
 
 ---
 
@@ -182,7 +182,7 @@ ricecoder/
 
 ## Feature Design Documents by Phase
 
-### Phase 1: Secure Foundation (Weeks 1-6) - 11 Features
+### Phase 1: Secure Foundation (Weeks 1-6) - 11 Features ✅ COMPLETE
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
@@ -190,54 +190,49 @@ ricecoder/
 | CLI | `.kiro/specs/ricecoder/done-specs/ricecoder-cli/design.md` | ✅ Archived |
 | TUI | `.kiro/specs/ricecoder/done-specs/ricecoder-tui/design.md` | ✅ Archived |
 | Providers | `.kiro/specs/ricecoder/done-specs/ricecoder-providers/design.md` | ✅ Archived |
-| **Permissions System** | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/design.md` | ✅ Archived |
+| Permissions System | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/design.md` | ✅ Archived |
 | Local Models | `.kiro/specs/ricecoder/done-specs/ricecoder-local-models/design.md` | ✅ Archived |
-| **Custom Commands** | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/design.md` | ✅ Archived |
+| Custom Commands | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/design.md` | ✅ Archived |
 | Specs | `.kiro/specs/ricecoder/done-specs/ricecoder-specs/design.md` | ✅ Archived |
 | Files | `.kiro/specs/ricecoder/done-specs/ricecoder-files/design.md` | ✅ Archived |
 | Templates | `.kiro/specs/ricecoder/done-specs/ricecoder-templates/design.md` | ✅ Archived |
 | Research | `.kiro/specs/ricecoder/done-specs/ricecoder-research/design.md` | ✅ Archived |
 
-### Phase 2: Intelligent Generation (Weeks 7-12) - 9 Features
+### Phase 2: Intelligent Generation (Weeks 7-12) - 6 Features ✅ COMPLETE
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
 | Generation | `.kiro/specs/ricecoder/done-specs/ricecoder-generation/design.md` | ✅ Archived |
-| **Undo/Redo** | `.kiro/specs/ricecoder-undo-redo/design.md` | ⏳ Pending |
 | Agents | `.kiro/specs/ricecoder/done-specs/ricecoder-agents/design.md` | ✅ Archived |
-| **Zen Provider** | `.kiro/specs/ricecoder/done-specs/ricecoder-zen/design.md` | ✅ Archived |
-| **Enhanced Tools** | `.kiro/specs/ricecoder-tools-enhanced/design.md` | ⏳ Pending |
+| Zen Provider | `.kiro/specs/ricecoder/done-specs/ricecoder-zen/design.md` | ✅ Archived |
 | Workflows | `.kiro/specs/ricecoder/done-specs/ricecoder-workflows/design.md` | ✅ Archived |
 | Execution | `.kiro/specs/ricecoder/done-specs/ricecoder-execution/design.md` | ✅ Archived |
 | Sessions | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/design.md` | ✅ Archived |
 | Modes | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/design.md` | ✅ Archived |
 
-### Phase 3: Production MVP (Weeks 13-16) - 6 Features
+### Phase 3: Production MVP (Weeks 13-16) - 3 Features ⏳ IN PROGRESS
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| LSP | `.kiro/specs/ricecoder-lsp/design.md` | ✅ |
-| **MCP Integration** | `.kiro/specs/ricecoder-mcp/design.md` | 🆕 |
-| Completion | `.kiro/specs/ricecoder-completion/design.md` | ✅ |
-| Hooks | `.kiro/specs/ricecoder-hooks/design.md` | ✅ |
-| **Themes** | `.kiro/specs/ricecoder-themes/design.md` | 🆕 |
-| **Installation Methods** | `.kiro/specs/ricecoder-installation/design.md` | 🆕 |
+| LSP | `.kiro/specs/ricecoder-lsp/design.md` | ⏳ In Progress |
+| Completion | `.kiro/specs/ricecoder-completion/design.md` | ⏳ In Progress |
+| Hooks | `.kiro/specs/ricecoder-hooks/design.md` | ⏳ In Progress |
 
-### Phase 4: Advanced Features (Weeks 17-24) - 11 Features
+### Phase 4: Advanced Features (Weeks 17-24) - 11 Features 📋 PLANNED
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| Learning | `.kiro/specs/ricecoder-learning/design.md` | ✅ |
-| **Conversation Sharing** | `.kiro/specs/ricecoder-sharing/design.md` | 🆕 |
-| GitHub | `.kiro/specs/ricecoder-github/design.md` | ✅ |
-| Orchestration | `.kiro/specs/ricecoder-orchestration/design.md` | ✅ |
-| **Keybind Customization** | `.kiro/specs/ricecoder-keybinds/design.md` | 🆕 |
-| Refactoring | `.kiro/specs/ricecoder-refactoring/design.md` | ✅ |
-| IDE | `.kiro/specs/ricecoder-ide/design.md` | ✅ |
-| **Image Support** | `.kiro/specs/ricecoder-images/design.md` | 🆕 |
-| Teams | `.kiro/specs/ricecoder-teams/design.md` | ✅ |
-| **Markdown Configuration** | `.kiro/specs/ricecoder-markdown-config/design.md` | 🆕 |
-| Domain Agents | `.kiro/specs/ricecoder-domain-agents/design.md` | ✅ |
+| Learning | `.kiro/specs/ricecoder-learning/design.md` | 📋 Planned |
+| Conversation Sharing | `.kiro/specs/ricecoder-sharing/design.md` | 📋 Planned |
+| GitHub | `.kiro/specs/ricecoder-github/design.md` | 📋 Planned |
+| Orchestration | `.kiro/specs/ricecoder-orchestration/design.md` | 📋 Planned |
+| Keybind Customization | `.kiro/specs/ricecoder-keybinds/design.md` | 📋 Planned |
+| Refactoring | `.kiro/specs/ricecoder-refactoring/design.md` | 📋 Planned |
+| IDE | `.kiro/specs/ricecoder-ide/design.md` | 📋 Planned |
+| Image Support | `.kiro/specs/ricecoder-images/design.md` | 📋 Planned |
+| Teams | `.kiro/specs/ricecoder-teams/design.md` | 📋 Planned |
+| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/design.md` | 📋 Planned |
+| Domain Agents | `.kiro/specs/ricecoder-domain-agents/design.md` | 📋 Planned |
 
 ## Key Design Decisions
 
@@ -253,11 +248,33 @@ ricecoder/
 10. **Premium Quality**: Zen models provide superior AI quality
 11. **Unlimited Extensibility**: MCP enables custom tool ecosystem
 
+## Release Strategy
+
+**Versioning Approach**:
+- **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅ COMPLETE
+- **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅ COMPLETE
+- **Beta (v0.3.0)**: Phase 3 - MVP features ⏳ IN PROGRESS
+- **Beta (v0.4.0)**: Phase 4 - Polished and hardened 📋 PLANNED
+- **Production (v1.0.0)**: Phase 5 - Production release after feedback 📋 PLANNED
+
+**Why Extended Beta?**
+- Gather user feedback before production release
+- Identify and fix edge cases in real-world usage
+- Optimize performance based on actual usage patterns
+- Harden security based on community testing
+- Ensure documentation is comprehensive and accurate
+- Integrate community contributions and feedback
+- Two Beta releases (v0.3.0 and v0.4.0) for thorough testing before production
+
 ## Phase Integration Summary
 
-**Total Features**: 37 (11 Phase 1 + 9 Phase 2 + 6 Phase 3 + 11 Phase 4)
+**Total Features**: 37 (11 Phase 1 + 9 Phase 2 + 6 Phase 3 + 5 Phase 4 + 6 Phase 5)
 
-**MVP Delivery**: Week 16 (unchanged timeline)
+**Beta Release v0.3.0**: Week 16 (Phase 3 complete)
+
+**Beta Release v0.4.0**: Post-Phase 3 (Phase 4 complete, feedback gathering begins)
+
+**Production Release v1.0.0**: Post-Phase 4 (Phase 5 complete, after community feedback integration)
 
 **Competitive Advantage**: 100% OpenCode parity + spec-driven development + offline-first
 
@@ -269,6 +286,8 @@ ricecoder/
 - Extensibility: MCP in Phase 3
 - Polish: Themes in Phase 3
 - Adoption: Easy installation in Phase 3
+- Hardening: Performance and security optimization in Phase 4
+- Production: Community feedback integration in Phase 5
 
 See `.kiro/specs/ricecoder-development/REVISED_PRODUCT_PLAN.md` for complete product plan.
 
@@ -354,33 +373,53 @@ These cross-cutting requirements apply across all feature implementations.
 
 ## Success Criteria
 
-### Alpha Exit Criteria (Week 6)
+### Alpha Exit Criteria (Phase 1 - Week 6) ✅ COMPLETE
 
-- [ ] CLI commands work (init, gen, chat, config)
-- [ ] TUI displays chat interface
-- [ ] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
-- [ ] Specs can be loaded and parsed
-- [ ] Files can be read/written safely
-- [ ] All Phase 1 tests pass
-- [ ] No critical security issues
+- [x] CLI commands work (init, gen, chat, config)
+- [x] TUI displays chat interface
+- [x] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
+- [x] Specs can be loaded and parsed
+- [x] Files can be read/written safely
+- [x] All Phase 1 tests pass
+- [x] No critical security issues
 
-### Beta Exit Criteria (Week 12)
+### Beta Exit Criteria (Phase 2 + Phase 3 + Phase 4)
 
-- [ ] Code generation from specs works
-- [ ] Multi-agent framework operational
-- [ ] Sessions persist across restarts
-- [ ] Modes (code/ask/vibe) switchable
-- [ ] All Phase 2 tests pass
-- [ ] Performance targets met for generation
+**Phase 2 Complete** ✅ (Beta v0.2.0):
+- [x] Code generation from specs works
+- [x] Multi-agent framework operational
+- [x] Sessions persist across restarts
+- [x] Modes (code/ask/vibe) switchable
+- [x] All Phase 2 tests pass
+- [x] Performance targets met for generation
 
-### MVP Exit Criteria (Week 16)
-
+**Phase 3 In Progress** (Beta v0.3.0):
 - [ ] LSP provides semantic understanding
 - [ ] Tab completion works
 - [ ] Hooks trigger on events
 - [ ] Performance targets met (<2s response)
 - [ ] Documentation complete
 - [ ] All Phase 3 tests pass
+- [ ] Ready for Beta release (not production)
+
+**Phase 4 Planned** (Beta v0.4.0):
+- [ ] Performance optimized
+- [ ] Security audit complete and hardened
+- [ ] User experience polished
+- [ ] Documentation comprehensive
+- [ ] All Phase 4 tests pass
+- [ ] Ready for Beta release (not production)
+
+### Production Release Criteria (v1.0.0 - Phase 5)
+
+After Phase 4 Beta release, final work required:
+- [ ] Final validation complete
+- [ ] All tests passing
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Production deployment guide
+- [ ] Enterprise feature support
+- [ ] SLA and support documentation
 - [ ] Ready for production release
 
 ---

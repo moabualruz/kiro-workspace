@@ -1,273 +1,283 @@
-# Ricecoder LSP Integration - Design
+# LSP Integration - Design
 
-**Status**: DESIGN PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
-
-**Phase**: MVP
+**Date**: December 4, 2025
 
 ---
 
 ## Overview
 
-The LSP module provides Language Server Protocol integration for semantic code understanding, diagnostics, and codebase-wide search capabilities.
+The LSP Integration feature provides semantic code analysis through the Language Server Protocol. It enables ricecoder to understand code structure, provide diagnostics, suggest fixes, and offer contextual information about code elements.
+
+## Project Location
+
+**All implementation MUST be in**: `projects/ricecoder/crates/ricecoder-lsp/`
+
+**Directory Structure**:
+```
+projects/ricecoder/crates/ricecoder-lsp/
+├── src/
+│   ├── lib.rs                      # Public API re-exports
+│   ├── types.rs                    # Core LSP types (Position, Range, Diagnostic, etc.)
+│   ├── transport.rs                # JSON-RPC message transport
+│   ├── server.rs                   # LSP server lifecycle and request routing
+│   ├── semantic/
+│   │   ├── mod.rs                  # Semantic analyzer trait and factory
+│   │   ├── rust_analyzer.rs        # Rust-specific analysis
+│   │   ├── typescript_analyzer.rs  # TypeScript-specific analysis
+│   │   ├── python_analyzer.rs      # Python-specific analysis
+│   │   └── fallback_analyzer.rs    # Fallback for unknown languages
+│   ├── diagnostics/
+│   │   ├── mod.rs                  # DiagnosticsEngine trait
+│   │   ├── rust_rules.rs           # Rust diagnostic rules
+│   │   ├── typescript_rules.rs     # TypeScript diagnostic rules
+│   │   └── python_rules.rs         # Python diagnostic rules
+│   ├── code_actions/
+│   │   ├── mod.rs                  # CodeActionsEngine trait
+│   │   └── applier.rs              # Code action application logic
+│   └── handlers/                   # (Future) LSP request handlers
+├── tests/
+│   └── integration_tests.rs        # Integration tests
+├── Cargo.toml                      # Crate manifest
+└── README.md                       # Crate documentation
+```
+
+**DO NOT place code in**: `automation/src/lsp/` - This is incorrect and will be removed.
 
 ## Architecture
 
-```text
+```
 ┌─────────────────────────────────────────────────────────────┐
-│                    LSP Manager                               │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │    LSP      │  │   Symbol    │  │    Diagnostics      │ │
-│  │   Client    │  │   Index     │  │    Collector        │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
-├─────────────────────────────────────────────────────────────┤
-│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────────┐ │
-│  │  Semantic   │  │   Code      │  │    Hover            │ │
-│  │   Search    │  │   Actions   │  │    Provider         │ │
-│  └─────────────┘  └─────────────┘  └─────────────────────┘ │
+│                    LSP Client (IDE)                         │
+└────────────────────────┬────────────────────────────────────┘
+                         │ LSP Protocol (JSON-RPC)
+                         │
+┌────────────────────────▼────────────────────────────────────┐
+│                  LSP Server (ricecoder)                      │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │              LSP Protocol Handler                     │  │
+│  │  - Initialize/Shutdown                               │  │
+│  │  - Document Synchronization                          │  │
+│  │  - Request Routing                                   │  │
+│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │           Semantic Analysis Engine                    │  │
+│  │  ┌────────────────┐  ┌────────────────┐              │  │
+│  │  │  AST Parser    │  │  Symbol Index  │              │  │
+│  │  │  - Rust        │  │  - Lookup      │              │  │
+│  │  │  - TypeScript  │  │  - References  │              │  │
+│  │  │  - Python      │  │  - Definitions │              │  │
+│  │  └────────────────┘  └────────────────┘              │  │
+│  └──────────────────────────────────────────────────────┘  │
+│  ┌──────────────────────────────────────────────────────┐  │
+│  │           Diagnostics & Code Actions                 │  │
+│  │  - Issue Detection                                   │  │
+│  │  - Fix Suggestions                                   │  │
+│  │  - Code Transformations                              │  │
+│  └──────────────────────────────────────────────────────┘  │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## Components
+## Components and Interfaces
 
-### LspManager
-- Central coordinator for LSP
-- Manages language server connections
-- Handles server lifecycle
+### LSP Server Component
 
-### LspClient
-- Communicates with language servers
-- Handles LSP protocol
-- Manages requests/responses
+**Responsibility**: Handle LSP protocol communication and request routing
 
-### SymbolIndex
-- Indexes symbols from LSP
-- Provides fast symbol lookup
-- Handles incremental updates
+**Interface**:
+```rust
+pub trait LspServer {
+    async fn initialize(&mut self, params: InitializeParams) -> Result<InitializeResult>;
+    async fn shutdown(&mut self) -> Result<()>;
+    async fn did_open(&mut self, params: DidOpenTextDocumentParams) -> Result<()>;
+    async fn did_change(&mut self, params: DidChangeTextDocumentParams) -> Result<()>;
+    async fn did_close(&mut self, params: DidCloseTextDocumentParams) -> Result<()>;
+    async fn hover(&self, params: HoverParams) -> Result<Option<Hover>>;
+    async fn code_action(&self, params: CodeActionParams) -> Result<Option<Vec<CodeAction>>>;
+    async fn diagnostics(&self, uri: &str) -> Result<Vec<Diagnostic>>;
+}
+```
 
-### DiagnosticsCollector
-- Collects diagnostics from LSP
-- Aggregates across files
-- Provides diagnostic queries
+### Semantic Analyzer Component
 
-### SemanticSearch
-- Semantic code search
-- Symbol-aware search
-- Reference finding
+**Responsibility**: Analyze code and extract semantic information
 
-### CodeActions
-- Provides code actions
-- Handles quick fixes
-- Supports refactoring
+**Interface**:
+```rust
+pub trait SemanticAnalyzer {
+    fn analyze(&self, code: &str, language: Language) -> Result<SemanticInfo>;
+    fn get_symbols(&self, code: &str, language: Language) -> Result<Vec<Symbol>>;
+    fn get_hover_info(&self, code: &str, position: Position) -> Result<Option<HoverInfo>>;
+    fn get_diagnostics(&self, code: &str, language: Language) -> Result<Vec<Diagnostic>>;
+}
+```
 
-### HoverProvider
-- Provides hover information
-- Shows type information
-- Shows documentation
+### Diagnostics Engine Component
+
+**Responsibility**: Generate diagnostics and code actions
+
+**Interface**:
+```rust
+pub trait DiagnosticsEngine {
+    fn generate_diagnostics(&self, ast: &Ast, language: Language) -> Vec<Diagnostic>;
+    fn suggest_code_actions(&self, diagnostic: &Diagnostic) -> Vec<CodeAction>;
+    fn apply_code_action(&self, code: &str, action: &CodeAction) -> Result<String>;
+}
+```
 
 ## Data Models
 
-```rust
-pub struct LspConfig {
-    pub servers: HashMap<String, ServerConfig>,
-    pub auto_start: bool,
-    pub timeout: Duration,
-}
+### Core Types
 
-pub struct ServerConfig {
-    pub command: String,
-    pub args: Vec<String>,
-    pub languages: Vec<String>,
-    pub root_patterns: Vec<String>,
+```rust
+pub struct SemanticInfo {
+    pub symbols: Vec<Symbol>,
+    pub imports: Vec<Import>,
+    pub definitions: Vec<Definition>,
+    pub references: Vec<Reference>,
 }
 
 pub struct Symbol {
     pub name: String,
     pub kind: SymbolKind,
-    pub location: Location,
-    pub container: Option<String>,
-    pub detail: Option<String>,
+    pub range: Range,
+    pub definition: Option<Definition>,
+    pub references: Vec<Reference>,
 }
 
 pub enum SymbolKind {
-    File,
-    Module,
-    Namespace,
-    Package,
-    Class,
-    Method,
-    Property,
-    Field,
-    Constructor,
-    Enum,
-    Interface,
     Function,
+    Type,
     Variable,
     Constant,
-    String,
-    Number,
-    Boolean,
-    Array,
-    Object,
-    Key,
-    Null,
-    EnumMember,
-    Struct,
-    Event,
-    Operator,
-    TypeParameter,
-}
-
-pub struct Location {
-    pub uri: String,
-    pub range: Range,
-}
-
-pub struct Range {
-    pub start: Position,
-    pub end: Position,
-}
-
-pub struct Position {
-    pub line: u32,
-    pub character: u32,
+    Module,
+    Class,
+    Interface,
+    Enum,
+    Trait,
 }
 
 pub struct Diagnostic {
     pub range: Range,
     pub severity: DiagnosticSeverity,
-    pub code: Option<String>,
-    pub source: Option<String>,
     pub message: String,
-    pub related: Vec<RelatedInformation>,
-}
-
-pub enum DiagnosticSeverity {
-    Error,
-    Warning,
-    Information,
-    Hint,
+    pub code: Option<String>,
+    pub source: String,
+    pub related_information: Option<Vec<DiagnosticRelatedInformation>>,
 }
 
 pub struct CodeAction {
     pub title: String,
     pub kind: CodeActionKind,
-    pub diagnostics: Vec<Diagnostic>,
-    pub edit: Option<WorkspaceEdit>,
-    pub command: Option<Command>,
-}
-
-pub enum CodeActionKind {
-    QuickFix,
-    Refactor,
-    RefactorExtract,
-    RefactorInline,
-    RefactorRewrite,
-    Source,
-    SourceOrganizeImports,
+    pub edit: WorkspaceEdit,
+    pub diagnostics: Option<Vec<Diagnostic>>,
 }
 
 pub struct HoverInfo {
-    pub contents: String,
+    pub contents: MarkupContent,
     pub range: Option<Range>,
-}
-```
-
-## LSP Communication
-
-```rust
-impl LspClient {
-    pub async fn initialize(&mut self, root: &Path) -> Result<InitializeResult, LspError> {
-        let params = InitializeParams {
-            root_uri: Some(Url::from_file_path(root).unwrap()),
-            capabilities: self.client_capabilities(),
-            ..Default::default()
-        };
-        self.request("initialize", params).await
-    }
-    
-    pub async fn document_symbols(&self, uri: &str) -> Result<Vec<Symbol>, LspError> {
-        let params = DocumentSymbolParams {
-            text_document: TextDocumentIdentifier { uri: uri.to_string() },
-        };
-        self.request("textDocument/documentSymbol", params).await
-    }
-    
-    pub async fn references(&self, uri: &str, position: Position) -> Result<Vec<Location>, LspError> {
-        let params = ReferenceParams {
-            text_document_position: TextDocumentPositionParams {
-                text_document: TextDocumentIdentifier { uri: uri.to_string() },
-                position,
-            },
-            context: ReferenceContext { include_declaration: true },
-        };
-        self.request("textDocument/references", params).await
-    }
 }
 ```
 
 ## Correctness Properties
 
-*A property is a characteristic or behavior that should hold true across all valid executions of a system-essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.*
+A property is a characteristic or behavior that should hold true across all valid executions of a system—essentially, a formal statement about what the system should do. Properties serve as the bridge between human-readable specifications and machine-verifiable correctness guarantees.
 
-### Property 1: Symbol Index Consistency
-*For any* file change, the symbol index SHALL be updated to reflect the current state.
-**Validates: Requirements 1.1, 1.2**
+### Property 1: LSP Protocol Compliance
 
-### Property 2: Diagnostic Accuracy
-*For any* file, diagnostics SHALL match the language server's reported diagnostics.
-**Validates: Requirements 2.1, 2.2**
+*For any* valid LSP request message, the system SHALL respond with a valid LSP response message that conforms to the LSP specification.
 
-### Property 3: Reference Completeness
-*For any* symbol, finding references SHALL return all references in the workspace.
-**Validates: Requirements 3.1, 3.2**
+**Validates: Requirements LSP-1.1, LSP-1.2**
 
----
+**Rationale**: LSP communication must follow the protocol specification to ensure compatibility with all LSP clients.
+
+### Property 2: Semantic Analysis Consistency
+
+*For any* code file, analyzing it multiple times SHALL produce identical semantic information (symbols, imports, definitions).
+
+**Validates: Requirements LSP-2.1, LSP-2.2**
+
+**Rationale**: Semantic analysis must be deterministic to ensure consistent results across multiple analyses.
+
+### Property 3: Diagnostic Accuracy
+
+*For any* code with known issues, the diagnostics engine SHALL identify all issues and provide accurate messages.
+
+**Validates: Requirements LSP-3.1, LSP-3.2**
+
+**Rationale**: Diagnostics must be accurate to be useful for developers.
+
+### Property 4: Code Action Applicability
+
+*For any* code action suggested for a diagnostic, applying the action SHALL resolve the diagnostic without introducing new issues.
+
+**Validates: Requirements LSP-3.1, LSP-3.2**
+
+**Rationale**: Code actions must be correct and not introduce new problems.
+
+### Property 5: Hover Information Accuracy
+
+*For any* symbol in code, hover information SHALL provide accurate type information and definition location.
+
+**Validates: Requirements LSP-4.1, LSP-4.2**
+
+**Rationale**: Hover information must be accurate to be helpful for developers.
+
+### Property 6: Multi-Language Support
+
+*For any* supported language, the system SHALL provide language-specific analysis and diagnostics.
+
+**Validates: Requirements LSP-5.1, LSP-5.2**
+
+**Rationale**: Each language has different syntax and semantics that must be handled correctly.
 
 ## Error Handling
 
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum LspError {
-    #[error("Server not found: {0}")]
-    ServerNotFound(String),
-    
-    #[error("Server failed to start: {0}")]
-    StartFailed(String),
-    
-    #[error("Request failed: {0}")]
-    RequestFailed(String),
-    
-    #[error("Timeout")]
-    Timeout,
-    
-    #[error("Protocol error: {0}")]
-    ProtocolError(String),
-}
-```
+- **Invalid LSP Messages**: Return LSP error response with descriptive message
+- **Malformed Code**: Generate diagnostics instead of crashing
+- **Unsupported Language**: Gracefully degrade to basic analysis
+- **Analysis Timeout**: Return partial results or cached results
+- **Memory Pressure**: Implement caching and cleanup strategies
 
 ## Testing Strategy
 
 ### Unit Tests
-- LSP client tests
-- Symbol index tests
-- Diagnostic tests
 
-### Property-Based Tests
-- Symbol index consistency
-- Diagnostic accuracy
-- Reference completeness
+- LSP protocol message handling
+- AST parsing for each language
+- Symbol extraction and indexing
+- Diagnostic generation
+- Code action application
+- Hover information retrieval
 
 ### Integration Tests
-- Real language server tests
-- Multi-file tests
+
+- End-to-end LSP server communication
+- Multi-document analysis
+- Document change handling
+- Performance under load
+
+### Property-Based Tests
+
+- **Property 1**: LSP protocol compliance (100+ iterations)
+- **Property 2**: Semantic analysis consistency (100+ iterations)
+- **Property 3**: Diagnostic accuracy (100+ iterations)
+- **Property 4**: Code action applicability (100+ iterations)
+- **Property 5**: Hover information accuracy (100+ iterations)
+- **Property 6**: Multi-language support (100+ iterations)
+
+### Performance Tests
+
+- Analyze files of various sizes
+- Measure response times for LSP requests
+- Profile memory usage
+- Test with rapid document changes
 
 ---
 
-## Dependencies
+## Related Documents
 
-- `lsp-types` - LSP type definitions
-- `tokio` - Async runtime
-- `serde_json` - JSON-RPC
+- **Requirements**: `.kiro/specs/ricecoder-lsp/requirements.md`
+- **Tasks**: `.kiro/specs/ricecoder-lsp/tasks.md`
+- **Main Design**: `.kiro/specs/ricecoder/design.md`

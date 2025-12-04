@@ -1,101 +1,158 @@
-# Ricecoder LSP Integration - Requirements
+# LSP Integration - Requirements
 
-**Status**: REQUIREMENTS PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
+**Date**: December 4, 2025
 
-**Phase**: Beta (1b)
-
-**Parent Spec**: `.kiro/specs/ricecoder/`
-
-**Reference**: OpenCode, Cursor, Windsurf
-
-**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+**Purpose**: Enable semantic understanding of code through Language Server Protocol (LSP) integration, providing diagnostics, code actions, and hover information.
 
 ---
 
 ## Introduction
 
-The LSP module provides Language Server Protocol integration for enhanced code understanding, semantic search, and intelligent code navigation.
+The LSP Integration feature enables ricecoder to provide semantic code analysis through the Language Server Protocol. This allows ricecoder to understand code structure, provide diagnostics, suggest fixes, and offer contextual information about code elements.
 
-**CRITICAL PATH RESOLUTION REQUIREMENT**: All path resolution MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. Every file operation must resolve paths through the storage abstraction layer.
+## Project Structure
+
+All implementation MUST be placed in the `projects/ricecoder` folder structure:
+
+```yaml
+projects/ricecoder/
+├── crates/
+│   ├── ricecoder-lsp/              # NEW: LSP integration crate
+│   │   ├── src/
+│   │   │   ├── lib.rs              # Main library entry point
+│   │   │   ├── types.rs            # Core LSP types
+│   │   │   ├── transport.rs        # JSON-RPC transport
+│   │   │   ├── server.rs           # LSP server implementation
+│   │   │   ├── semantic/           # Semantic analysis module
+│   │   │   ├── diagnostics/        # Diagnostics engine module
+│   │   │   └── code_actions/       # Code actions module
+│   │   ├── tests/                  # Integration tests
+│   │   └── Cargo.toml
+│   └── [other crates...]
+├── tests/                          # Property-based tests
+└── Cargo.toml                      # Workspace manifest
+```
+
+**CRITICAL**: Do NOT place any code in the `automation` folder. All LSP implementation belongs in `projects/ricecoder/crates/ricecoder-lsp/`.
 
 ## Glossary
 
-**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
-
-- **LSP**: Language Server Protocol - standard for language intelligence
-- **Semantic Search**: Code search based on meaning, not just text
-- **Code Navigation**: Go to definition, find references, etc.
-- **Diagnostics**: Errors, warnings, and hints from language servers
+- **LSP**: Language Server Protocol - a standardized protocol for language servers to communicate with editors
+- **Semantic Analysis**: Understanding code structure, symbols, and relationships
+- **Diagnostics**: Issues found in code (errors, warnings, hints)
+- **Code Actions**: Suggested fixes or refactorings for code issues
+- **Hover Information**: Contextual information displayed when hovering over code elements
+- **AST**: Abstract Syntax Tree - a tree representation of code structure
+- **Symbol**: A named entity in code (function, variable, type, etc.)
 
 ---
 
 ## Requirements
 
-### Requirement 1: LSP Client Integration
+### Requirement 1: LSP Server Implementation
 
-**User Story:** As a developer, I want ricecoder to understand my code semantically, so that it can provide better suggestions and navigation.
+**User Story:** As a developer, I want ricecoder to provide LSP server capabilities, so that I can integrate ricecoder with my IDE for semantic code analysis.
 
-#### Acceptance Criteria
+#### Acceptance Criteria (LSP-1)
 
-1. WHEN analyzing code THEN the system SHALL connect to appropriate language servers
-2. WHEN detecting languages THEN the system SHALL auto-detect and load correct LSP
-3. WHEN managing servers THEN the system SHALL handle LSP lifecycle (start, stop, restart)
-4. WHEN configuring THEN the system SHALL support custom LSP configurations
-5. WHEN falling back THEN the system SHALL work without LSP when unavailable
+1. WHEN ricecoder starts in LSP mode THEN the system SHALL initialize an LSP server with stdio transport
+2. WHEN an LSP client connects THEN the system SHALL respond to initialize requests with server capabilities
+3. WHEN an LSP client sends shutdown request THEN the system SHALL gracefully shutdown the server
+4. WHEN document synchronization is requested THEN the system SHALL track document changes and maintain current state
+5. WHEN the LSP server receives invalid messages THEN the system SHALL handle errors gracefully without crashing
 
-**Priority**: MUST
+### Requirement 2: Semantic Analysis
 
-### Requirement 2: Semantic Code Search
+**User Story:** As a developer, I want ricecoder to analyze code structure, so that I can understand code organization and relationships.
 
-**User Story:** As a developer, I want to search code by meaning, so that I can find relevant code even with different naming.
+#### Acceptance Criteria (LSP-2)
 
-#### Acceptance Criteria
+1. WHEN analyzing code THEN the system SHALL parse code into an AST (Abstract Syntax Tree)
+2. WHEN analyzing code THEN the system SHALL extract all symbols (functions, types, variables, etc.)
+3. WHEN analyzing code THEN the system SHALL build a semantic index for fast symbol lookup
+4. WHEN analyzing code THEN the system SHALL support multiple languages (Rust, TypeScript, Python)
+5. WHEN analyzing code THEN the system SHALL track symbol relationships (imports, dependencies, references)
 
-1. WHEN searching THEN the system SHALL support semantic code search
-2. WHEN indexing THEN the system SHALL build semantic index of codebase
-3. WHEN querying THEN the system SHALL find symbols, references, and implementations
-4. WHEN ranking THEN the system SHALL rank results by relevance
-5. WHEN caching THEN the system SHALL cache search index for performance
+### Requirement 3: Diagnostics and Code Actions
 
-**Priority**: MUST
+**User Story:** As a developer, I want ricecoder to identify code issues and suggest fixes, so that I can improve code quality.
 
-### Requirement 3: Code Navigation
+#### Acceptance Criteria (LSP-3)
 
-**User Story:** As a developer, I want to navigate code efficiently, so that I can understand and modify code quickly.
+1. WHEN analyzing code THEN the system SHALL generate diagnostics for identified issues
+2. WHEN diagnostics are generated THEN the system SHALL include error, warning, and hint severity levels
+3. WHEN diagnostics are generated THEN the system SHALL include actionable messages with fix suggestions
+4. WHEN a code action is requested THEN the system SHALL provide applicable fixes for the issue
+5. WHEN a code action is applied THEN the system SHALL modify the code correctly and preserve formatting
 
-#### Acceptance Criteria
+### Requirement 4: Hover Information
 
-1. WHEN navigating THEN the system SHALL support go-to-definition
-2. WHEN finding THEN the system SHALL support find-all-references
-3. WHEN exploring THEN the system SHALL support symbol outline/hierarchy
-4. WHEN hovering THEN the system SHALL show type information and documentation
-5. WHEN completing THEN the system SHALL provide context-aware completions
+**User Story:** As a developer, I want ricecoder to provide information about code elements, so that I can understand what code does without reading documentation.
 
-**Priority**: SHOULD
+#### Acceptance Criteria (LSP-4)
 
-### Requirement 4: Diagnostics Integration
+1. WHEN hovering over a symbol THEN the system SHALL provide type information
+2. WHEN hovering over a symbol THEN the system SHALL provide documentation if available
+3. WHEN hovering over a symbol THEN the system SHALL provide definition location
+4. WHEN hovering over a symbol THEN the system SHALL provide usage count
+5. WHEN hovering over a symbol THEN the system SHALL format information clearly and concisely
 
-**User Story:** As a developer, I want to see code issues from language servers, so that I can fix problems before running.
+### Requirement 5: Multi-Language Support
 
-#### Acceptance Criteria
+**User Story:** As a developer, I want ricecoder to support multiple programming languages, so that I can use ricecoder with my preferred language.
 
-1. WHEN analyzing THEN the system SHALL display LSP diagnostics
-2. WHEN categorizing THEN the system SHALL show errors, warnings, and hints
-3. WHEN fixing THEN the system SHALL support quick-fix suggestions
-4. WHEN filtering THEN the system SHALL allow filtering by severity
-5. WHEN updating THEN the system SHALL refresh diagnostics on file changes
+#### Acceptance Criteria (LSP-5)
 
-**Priority**: SHOULD
+1. WHEN analyzing Rust code THEN the system SHALL provide Rust-specific analysis and diagnostics
+2. WHEN analyzing TypeScript code THEN the system SHALL provide TypeScript-specific analysis and diagnostics
+3. WHEN analyzing Python code THEN the system SHALL provide Python-specific analysis and diagnostics
+4. WHEN analyzing unsupported language THEN the system SHALL gracefully degrade and provide basic analysis
+5. WHEN language is detected THEN the system SHALL apply language-specific rules and conventions
 
 ---
 
-## Dependencies
+## Non-Functional Requirements
 
-- `.kiro/specs/ricecoder-research/` - Code analysis foundation
+### NFR-1: Performance
 
-## Related Specs
+1. WHEN analyzing code THEN the system SHALL complete analysis in < 500ms for files < 10KB
+2. WHEN analyzing code THEN the system SHALL complete analysis in < 2s for files < 100KB
+3. WHEN responding to LSP requests THEN the system SHALL respond in < 100ms for cached results
+4. WHEN building semantic index THEN the system SHALL use < 100MB memory for typical projects
 
-- `.kiro/specs/ricecoder-completion/` - Uses LSP for completions
-- `.kiro/specs/ricecoder-generation/` - Uses LSP for validation
+### NFR-2: Reliability
+
+1. WHEN LSP server crashes THEN the system SHALL be recoverable without data loss
+2. WHEN analyzing malformed code THEN the system SHALL handle errors gracefully
+3. WHEN document changes rapidly THEN the system SHALL queue and process changes correctly
+4. WHEN LSP client disconnects THEN the system SHALL cleanup resources properly
+
+### NFR-3: Correctness
+
+1. WHEN analyzing code THEN the system SHALL provide accurate diagnostics
+2. WHEN suggesting code actions THEN the system SHALL only suggest applicable fixes
+3. WHEN providing hover information THEN the system SHALL provide accurate type information
+4. WHEN tracking symbols THEN the system SHALL maintain consistency across document changes
+
+---
+
+## Success Criteria
+
+- [ ] LSP server initializes and responds to client requests
+- [ ] Semantic analysis works for Rust, TypeScript, and Python
+- [ ] Diagnostics are generated and include actionable messages
+- [ ] Code actions are applicable and correct
+- [ ] Hover information is accurate and helpful
+- [ ] Performance targets are met
+- [ ] All tests pass (unit, integration, property-based)
+- [ ] Documentation is complete
+
+---
+
+## Related Documents
+
+- **Design**: `.kiro/specs/ricecoder-lsp/design.md`
+- **Tasks**: `.kiro/specs/ricecoder-lsp/tasks.md`
+- **Main Spec**: `.kiro/specs/ricecoder/requirements.md`

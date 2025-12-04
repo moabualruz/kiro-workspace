@@ -1,224 +1,228 @@
-# Code Completion - Implementation Plan
+# Code Completion - Implementation Tasks
 
-**Status**: TASKS PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
-
-**Phase**: MVP
-
-**Parent Spec**: `.kiro/specs/ricecoder-ide/`
-
-**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+**Date**: December 4, 2025
 
 ---
 
 ## Overview
 
-Implement code completion as a module within ricecoder-ide. Code completion provides AI-powered code completion with tab completion, inline suggestions, ghost text, and multi-line completion support.
-
-**Implementation Location**: `ricecoder-ide/src/completion/`
-
-**Dependency**: Requires ricecoder-ide to be implemented first. Completion is a specific module that uses the IDE system.
-
-**Related Specs**:
-- Requirements: `.kiro/specs/ricecoder-completion/requirements.md`
-- Design: `.kiro/specs/ricecoder-completion/design.md`
-- IDE Spec: `.kiro/specs/ricecoder-ide/requirements.md`
+This document provides the implementation plan for Code Completion. Tasks are organized hierarchically and build incrementally on previous work.
 
 ---
 
-## Implementation Plan
+## Implementation Tasks
 
-- [ ] 1. Create completion module in ricecoder-ide
+- [ ] 1. Completion Engine Foundation
+  - [ ] 1.1 Create ricecoder-completion crate and set up infrastructure
+    - Create new crate: `crates/ricecoder-completion/`
+    - Add tree-sitter and async dependencies
+    - Implement CompletionEngine trait
+    - Set up completion item data structures
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 1.1 Create completion module
-    - Create `ricecoder-ide/src/completion/` directory
-    - Create `ricecoder-ide/src/completion/mod.rs`
-    - Add module declaration to `ricecoder-ide/src/lib.rs`
-    - Re-export CompletionEngine from completion module
-    - _Requirements: 1.1_
+  - [ ] 1.2 Implement completion request handling
+    - Implement textDocument/completion request handler
+    - Parse completion parameters (position, context)
+    - Call completion engine
+    - Return completion items
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 1.2 Create completion data models
-    - CompletionRequest, CompletionResponse
-    - Suggestion, SuggestionKind
-    - CompletionContext, CompletionConfig
-    - _Requirements: 1.1_
+  - [ ] 1.3 Implement completion item insertion
+    - Implement textDocument/completionItem/resolve handler
+    - Apply completion item to code
+    - Maintain code validity
+    - Handle multi-line completions
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 1.3 Create CompletionManager
-    - Central coordinator
-    - Lifecycle management
-    - Request handling
-    - _Requirements: 1.2_
+  - [ ]* 1.4 Write property tests for completion engine
+    - **Property 1: Completion relevance**
+    - **Validates: Requirements Completion-1.1**
+    - Test: Top completion is relevant to context
+    - Test: Completions are applicable at cursor position
 
-- [ ] 2. Implement completion engine
+- [ ] 2. Context Analysis
+  - [ ] 2.1 Implement context analyzer
+    - Create ContextAnalyzer trait
+    - Implement scope detection
+    - Implement symbol resolution
+    - Implement type inference
+    - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ] 2.1 Implement CompletionEngine
-    - Call AI provider
-    - Handle streaming
-    - Parse completions
-    - _Requirements: 2.1_
+  - [ ] 2.2 Implement scope detection for each language
+    - Detect function scope
+    - Detect class/struct scope
+    - Detect module scope
+    - Detect block scope
+    - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ] 2.2 Implement completion generation
-    - Single-line completion
-    - Multi-line completion
-    - Snippet completion
-    - _Requirements: 2.2, 2.3_
+  - [ ] 2.3 Implement symbol resolution
+    - Resolve available symbols in scope
+    - Resolve imported symbols
+    - Resolve built-in symbols
+    - Track symbol types and definitions
+    - _Requirements: Completion-3.1, Completion-3.2_
 
-  - [ ]* 2.3 Write property test for completion relevance
-    - **Property 1: Completion Relevance**
-    - **Validates: Requirements 1.1, 1.2**
+  - [ ] 2.4 Implement type inference
+    - Infer expected type at cursor position
+    - Infer variable types
+    - Infer function return types
+    - Infer generic type parameters
+    - _Requirements: Completion-3.1, Completion-3.2_
 
-- [ ] 3. Context Building
-  - Build context for completion
-  - _Requirements: 3.1-3.4_
+  - [ ]* 2.5 Write property tests for context analysis
+    - **Property 3: Context-aware filtering**
+    - **Validates: Requirements Completion-3.1**
+    - Test: Only available symbols are suggested
+    - Test: Type filtering is correct
 
-  - [ ] 3.1 Implement ContextBuilder
-    - Gather relevant code
-    - Include imports
-    - Manage token budget
-    - _Requirements: 3.1_
+- [ ] 3. Completion Generation
+  - [ ] 3.1 Implement symbol completion suggestions
+    - Generate completions for available symbols
+    - Include variable completions
+    - Include function completions
+    - Include type completions
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 3.2 Implement context optimization
-    - Prioritize relevant files
-    - Include symbols
-    - Truncate if needed
-    - _Requirements: 3.2, 3.3_
+  - [ ] 3.2 Implement keyword completion suggestions
+    - Generate completions for language keywords
+    - Include control flow keywords
+    - Include declaration keywords
+    - Include type keywords
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-- [ ] 4. Suggestion Ranking
-  - Rank completion suggestions
-  - _Requirements: 4.1-4.3_
+  - [ ] 3.3 Implement snippet completion suggestions
+    - Generate completions for common code patterns
+    - Include function templates
+    - Include loop templates
+    - Include conditional templates
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ] 4.1 Implement SuggestionRanker
-    - Score suggestions
-    - Sort by relevance
-    - Filter duplicates
-    - _Requirements: 4.1_
+  - [ ] 3.4 Implement language-specific completions
+    - Implement Rust-specific completions (traits, macros)
+    - Implement TypeScript-specific completions (interfaces, generics)
+    - Implement Python-specific completions (decorators, type hints)
+    - _Requirements: Completion-4.1, Completion-4.2_
 
-  - [ ] 4.2 Implement ranking factors
-    - Relevance score
-    - Recency score
-    - Frequency score
-    - _Requirements: 4.2, 4.3_
+  - [ ]* 3.5 Write property tests for completion generation
+    - **Property 4: Language-specific completions**
+    - **Validates: Requirements Completion-4.1**
+    - Test: Language-specific suggestions are included
+    - Test: Suggestions follow language conventions
 
-- [ ] 5. Ghost Text
-  - Render ghost text suggestions
-  - _Requirements: 5.1-5.4_
+- [ ] 4. Completion Ranking
+  - [ ] 4.1 Implement completion ranker
+    - Create CompletionRanker trait
+    - Implement relevance scoring
+    - Implement frequency scoring
+    - Implement recency scoring
+    - _Requirements: Completion-5.1, Completion-5.2_
 
-  - [ ] 5.1 Implement GhostText
-    - Render suggestion
-    - Handle acceptance (Tab)
-    - Handle rejection (Esc)
-    - _Requirements: 5.1_
+  - [ ] 4.2 Implement prefix matching and filtering
+    - Filter completions by typed prefix
+    - Implement fuzzy matching
+    - Implement case-insensitive matching
+    - Sort by match quality
+    - _Requirements: Completion-5.1, Completion-5.2_
 
-  - [ ] 5.2 Implement ghost text styling
-    - Configure color
-    - Configure opacity
-    - Configure style
-    - _Requirements: 5.2, 5.3_
+  - [ ] 4.3 Implement relevance scoring
+    - Score by context relevance
+    - Score by type compatibility
+    - Score by scope proximity
+    - Combine scores into final ranking
+    - _Requirements: Completion-5.1, Completion-5.2_
 
-- [ ] 6. Cache Management
-  - Cache completions
-  - _Requirements: 6.1-6.4_
+  - [ ] 4.4 Implement frequency and recency tracking
+    - Track completion usage frequency
+    - Track completion usage recency
+    - Update scores based on history
+    - Persist history to storage
+    - _Requirements: Completion-5.1, Completion-5.2_
 
-  - [ ] 6.1 Implement CacheManager
-    - Store completions
-    - Lookup completions
-    - Invalidate on change
-    - _Requirements: 6.1_
+  - [ ]* 4.5 Write property tests for completion ranking
+    - **Property 5: Prefix matching**
+    - **Validates: Requirements Completion-5.1**
+    - Test: Completions match typed prefix
+    - Test: Fuzzy matching works correctly
 
-  - [ ] 6.2 Implement cache invalidation
-    - Invalidate on file change
-    - Invalidate on position change
-    - TTL-based invalidation
-    - _Requirements: 6.2, 6.3_
+- [ ] 5. Ghost Text Display
+  - [ ] 5.1 Implement ghost text renderer
+    - Create GhostText data model
+    - Implement ghost text generation
+    - Implement ghost text display
+    - Implement ghost text styling
+    - _Requirements: Completion-2.1, Completion-2.2_
 
-  - [ ]* 6.3 Write property test for cache consistency
-    - **Property 2: Cache Consistency**
-    - **Validates: Requirements 2.1, 2.2**
+  - [ ] 5.2 Implement ghost text acceptance and dismissal
+    - Implement Tab key acceptance
+    - Implement Escape key dismissal
+    - Implement partial acceptance
+    - Update ghost text on context change
+    - _Requirements: Completion-2.1, Completion-2.2_
 
-- [ ] 7. Debouncing
-  - Debounce completion requests
-  - _Requirements: 7.1-7.3_
+  - [ ]* 5.3 Write property tests for ghost text
+    - **Property 2: Ghost text accuracy**
+    - **Validates: Requirements Completion-2.1**
+    - Test: Ghost text matches completion
+    - Test: Ghost text updates correctly
 
-  - [ ] 7.1 Implement Debouncer
-    - Debounce requests
-    - Configurable delay
-    - Cancel pending
-    - _Requirements: 7.1_
+- [ ] 6. Integration and Testing
+  - [ ] 6.1 Integrate completion engine with ricecoder
+    - Integrate with LSP server (if available)
+    - Integrate with TUI (if available)
+    - Add completion configuration options
+    - Add completion enable/disable toggle
+    - _Requirements: Completion-1.1, Completion-1.2_
 
-  - [ ]* 7.2 Write property test for debouncing
-    - **Property 3: Debounce Effectiveness**
-    - **Validates: Requirements 3.1, 3.2**
+  - [ ] 6.2 Write integration tests
+    - Test completion workflow end-to-end
+    - Test multi-language support
+    - Test rapid typing handling
+    - Test memory usage under load
+    - _Requirements: All Completion requirements_
 
-- [ ] 8. TUI Integration
-  - Integrate with TUI
-  - _Requirements: 8.1-8.3_
+  - [ ] 6.3 Performance testing and optimization
+    - Profile completion generation time
+    - Profile ghost text update time
+    - Optimize hot paths
+    - Validate performance targets
+    - _Requirements: NFR-1 (Performance)_
 
-  - [ ] 8.1 Implement completion UI
-    - Show suggestions list
-    - Show ghost text
-    - Handle selection
-    - _Requirements: 8.1_
+- [ ] 7. Documentation and Checkpoint
+  - [ ] 7.1 Write API documentation
+    - Document CompletionEngine interface
+    - Document ContextAnalyzer interface
+    - Document CompletionRanker interface
+    - Add usage examples
+    - _Requirements: All Completion requirements_
 
-  - [ ] 8.2 Implement keyboard handling
-    - Tab to accept
-    - Escape to dismiss
-    - Arrow keys to navigate
-    - _Requirements: 8.2, 8.3_
+  - [ ] 7.2 Create user documentation
+    - Create Code Completion guide
+    - Document configuration options
+    - Document keyboard shortcuts
+    - Add troubleshooting guide
+    - _Requirements: All Completion requirements_
 
-- [ ] 9. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
-
-- [ ]* 10. Testing
-  - Unit and integration tests
-
-  - [ ]* 10.1 Unit tests for completion engine
-  - [ ]* 10.2 Unit tests for context building
-  - [ ]* 10.3 Unit tests for caching
-  - [ ]* 10.4 Integration tests for full completion flow
+  - [ ] 7.3 Final checkpoint - Ensure all tests pass
+    - Run full test suite: `cargo test --all`
+    - Check code coverage: `cargo tarpaulin --all`
+    - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
+    - Verify all property tests pass
+    - _Requirements: All Completion requirements_
 
 ---
 
-## Wiki Documentation Tasks
+## Task Marking Convention
 
-When this feature is complete, create and update wiki documentation:
+- **No asterisk** (`- [ ] 1.1`): Required task for core functionality
+- **Asterisk** (`- [ ]* 1.1`): Optional task (testing, documentation) that can be deferred
+- **Checked** (`- [x] 1.1`): Completed task
 
-- [ ] Create Feature Guide Page
-  - Location: `projects/ricecoder.wiki/Code-Completion.md`
-  - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
-  - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
-  - _Requirements: Requirement 5_
+---
 
-- [ ] Update Development Roadmap
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
-  - Mark feature as complete (✅)
-  - Update status from 📋 Planned to ✅ Complete
-  - Update timeline if needed
-  - Add link to feature guide
-  - _Requirements: Requirement 5_
+## Related Documents
 
-- [ ] Update Project Status
-  - File: `projects/ricecoder.wiki/Project-Status.md`
-  - Update feature status table
-  - Update metrics and statistics
-  - Update success criteria
-  - _Requirements: Requirement 5_
-
-- [ ] Update Home Page
-  - File: `projects/ricecoder.wiki/Home.md`
-  - Add link to feature guide in Phase 3 section
-  - Update latest news if applicable
-  - _Requirements: Requirement 5_
-
-- [ ] Update Main README
-  - File: `projects/ricecoder/README.md`
-  - Update development status
-  - Update feature checklist
-  - Update phase completion info
-  - _Requirements: Requirement 5_
-
-- [ ] Commit Wiki Updates
-  - Commit message: "Document Code Completion in wiki"
-  - Include link to feature guide
-  - _Requirements: Requirement 5_
+- **Requirements**: `.kiro/specs/ricecoder-completion/requirements.md`
+- **Design**: `.kiro/specs/ricecoder-completion/design.md`
+- **Main Tasks**: `.kiro/specs/ricecoder/tasks.md`

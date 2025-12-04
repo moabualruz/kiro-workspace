@@ -1,213 +1,392 @@
-# Ricecoder LSP Integration - Tasks
+# LSP Integration - Implementation Tasks
 
-**Status**: TASKS PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
-
-**Phase**: MVP
+**Date**: December 4, 2025
 
 ---
 
-## Implementation Plan
+## Overview
 
-- [ ] 1. Core LSP Infrastructure
-  - Set up crate structure for ricecoder-lsp
-  - Define LSP data models
-  - _Requirements: 1.1, 1.2, 1.3_
+This document provides the implementation plan for LSP Integration. Tasks are organized hierarchically and build incrementally on previous work. The implementation focuses on creating a Language Server Protocol server that provides semantic code analysis for Rust, TypeScript, and Python.
 
-  - [ ] 1.1 Create LSP data models
-    - Symbol, SymbolKind
-    - Location, Range, Position
-    - Diagnostic, CodeAction
-    - _Requirements: 1.1_
-
-  - [ ] 1.2 Create LspManager
-    - Central coordinator
-    - Server lifecycle
-    - Connection management
-    - _Requirements: 1.2_
-
-- [ ] 2. LSP Client
-  - Communicate with language servers
-  - _Requirements: 2.1-2.5_
-
-  - [ ] 2.1 Implement LspClient
-    - JSON-RPC communication
-    - Request/response handling
-    - Notification handling
-    - _Requirements: 2.1_
-
-  - [ ] 2.2 Implement initialization
-    - Initialize server
-    - Send capabilities
-    - Handle initialized
-    - _Requirements: 2.2, 2.3_
-
-  - [ ] 2.3 Implement document sync
-    - Open document
-    - Change document
-    - Close document
-    - _Requirements: 2.4, 2.5_
-
-- [ ] 3. Symbol Index
-  - Index symbols from LSP
-  - _Requirements: 3.1-3.4_
-
-  - [ ] 3.1 Implement SymbolIndex
-    - Store symbols
-    - Fast lookup
-    - Incremental updates
-    - _Requirements: 3.1_
-
-  - [ ] 3.2 Implement symbol operations
-    - Get document symbols
-    - Get workspace symbols
-    - Find symbol by name
-    - _Requirements: 3.2, 3.3_
-
-  - [ ]* 3.3 Write property test for symbol index
-    - **Property 1: Symbol Index Consistency**
-    - **Validates: Requirements 1.1, 1.2**
-
-- [ ] 4. Diagnostics
-  - Collect and query diagnostics
-  - _Requirements: 4.1-4.4_
-
-  - [ ] 4.1 Implement DiagnosticsCollector
-    - Collect diagnostics
-    - Aggregate by file
-    - Query diagnostics
-    - _Requirements: 4.1_
-
-  - [ ] 4.2 Implement diagnostic operations
-    - Get file diagnostics
-    - Get workspace diagnostics
-    - Filter by severity
-    - _Requirements: 4.2, 4.3_
-
-  - [ ]* 4.3 Write property test for diagnostics
-    - **Property 2: Diagnostic Accuracy**
-    - **Validates: Requirements 2.1, 2.2**
-
-- [ ] 5. Semantic Search
-  - Semantic code search
-  - _Requirements: 5.1-5.4_
-
-  - [ ] 5.1 Implement SemanticSearch
-    - Search by symbol
-    - Search by type
-    - Search by reference
-    - _Requirements: 5.1_
-
-  - [ ] 5.2 Implement reference finding
-    - Find references
-    - Find definition
-    - Find implementation
-    - _Requirements: 5.2, 5.3_
-
-  - [ ]* 5.3 Write property test for references
-    - **Property 3: Reference Completeness**
-    - **Validates: Requirements 3.1, 3.2**
-
-- [ ] 6. Code Actions
-  - Provide code actions
-  - _Requirements: 6.1-6.3_
-
-  - [ ] 6.1 Implement CodeActions
-    - Get code actions
-    - Execute code action
-    - Apply workspace edit
-    - _Requirements: 6.1_
-
-  - [ ] 6.2 Implement action types
-    - Quick fixes
-    - Refactoring
-    - Source actions
-    - _Requirements: 6.2, 6.3_
-
-- [ ] 7. Hover Provider
-  - Provide hover information
-  - _Requirements: 7.1-7.3_
-
-  - [ ] 7.1 Implement HoverProvider
-    - Get hover info
-    - Format hover content
-    - _Requirements: 7.1_
-
-  - [ ] 7.2 Implement hover display
-    - Show type info
-    - Show documentation
-    - _Requirements: 7.2, 7.3_
-
-- [ ] 8. Language Server Support
-  - Support multiple language servers
-  - _Requirements: 8.1-8.4_
-
-  - [ ] 8.1 Implement Rust support
-    - rust-analyzer integration
-    - _Requirements: 8.1_
-
-  - [ ] 8.2 Implement TypeScript support
-    - tsserver integration
-    - _Requirements: 8.2_
-
-  - [ ] 8.3 Implement Python support
-    - pyright/pylsp integration
-    - _Requirements: 8.3, 8.4_
-
-- [ ] 9. Checkpoint - Ensure all tests pass
-  - Ensure all tests pass, ask the user if questions arise.
-
-- [ ]* 10. Testing
-  - Unit and integration tests
-
-  - [ ]* 10.1 Unit tests for LSP client
-  - [ ]* 10.2 Unit tests for symbol index
-  - [ ]* 10.3 Unit tests for diagnostics
-  - [ ]* 10.4 Integration tests with real servers
+**Current Status**: LSP code exists in `automation/src/lsp/` but needs to be migrated to the proper location in `projects/ricecoder/crates/ricecoder-lsp/` per workspace governance standards.
 
 ---
 
-## Wiki Documentation Tasks
+## Implementation Location
 
-When this feature is complete, create and update wiki documentation:
+**ALL code must be placed in**: `projects/ricecoder/crates/ricecoder-lsp/`
 
-- [ ] Create Feature Guide Page
-  - Location: `projects/ricecoder.wiki/LSP-Integration.md`
-  - Content: Overview, usage, configuration, examples, troubleshooting
-  - Link from [Home](../../projects/ricecoder.wiki/Home.md)
-  - Use template from [WIKI_DOCUMENTATION_TEMPLATE.md](../ricecoder/WIKI_DOCUMENTATION_TEMPLATE.md)
-  - _Requirements: Requirement 9_
+**DO NOT use**: `automation/src/lsp/` (incorrect location - will be removed after migration)
 
-- [ ] Update Development Roadmap
-  - File: `projects/ricecoder.wiki/Development-Roadmap.md`
-  - Mark feature as complete (✅)
-  - Update status from 📋 Planned to ✅ Complete
-  - Update timeline if needed
-  - Add link to feature guide
-  - _Requirements: Requirement 9_
+---
 
-- [ ] Update Project Status
-  - File: `projects/ricecoder.wiki/Project-Status.md`
-  - Update feature status table
-  - Update metrics and statistics
-  - Update success criteria
-  - _Requirements: Requirement 9_
+## Implementation Tasks
 
-- [ ] Update Home Page
-  - File: `projects/ricecoder.wiki/Home.md`
-  - Add link to feature guide in Phase 3 section
-  - Update latest news if applicable
-  - _Requirements: Requirement 9_
+- [ ] 0. Project Setup and Migration
 
-- [ ] Update Main README
-  - File: `projects/ricecoder/README.md`
-  - Update development status
-  - Update feature checklist
-  - Update phase completion info
-  - _Requirements: Requirement 9_
+  - [ ] 0.1 Create ricecoder-lsp crate structure
+    - Create directory `projects/ricecoder/crates/ricecoder-lsp/`
+    - Create `Cargo.toml` with dependencies (tree-sitter, tree-sitter-rust, tree-sitter-typescript, tree-sitter-python)
+    - Create `src/lib.rs` with module declarations
+    - Add ricecoder-lsp to workspace members in `projects/ricecoder/Cargo.toml`
+    - _Requirements: LSP-1.1_
 
-- [ ] Commit Wiki Updates
-  - Commit message: "Document LSP Integration in wiki"
-  - Include link to feature guide
-  - _Requirements: Requirement 9_
+  - [ ] 0.2 Migrate LSP code from automation to ricecoder-lsp
+    - Copy `automation/src/lsp/types.rs` to `projects/ricecoder/crates/ricecoder-lsp/src/types.rs`
+    - Copy `automation/src/lsp/transport.rs` to `projects/ricecoder/crates/ricecoder-lsp/src/transport.rs`
+    - Copy `automation/src/lsp/server.rs` to `projects/ricecoder/crates/ricecoder-lsp/src/server.rs`
+    - Copy `automation/src/lsp/semantic/` to `projects/ricecoder/crates/ricecoder-lsp/src/semantic/`
+    - Copy `automation/src/lsp/diagnostics/` to `projects/ricecoder/crates/ricecoder-lsp/src/diagnostics/`
+    - Copy `automation/src/lsp/code_actions/` to `projects/ricecoder/crates/ricecoder-lsp/src/code_actions/`
+    - Update all module paths and imports to reflect new location
+    - _Requirements: LSP-1.1, LSP-1.2_
+
+  - [ ] 0.3 Update workspace configuration
+    - Add ricecoder-lsp to workspace members in `projects/ricecoder/Cargo.toml`
+    - Verify workspace builds: `cargo build --all`
+    - Verify no compilation errors or warnings
+    - _Requirements: LSP-1.1_
+
+- [ ] 1. LSP Server Foundation and Infrastructure
+
+  - [ ] 1.1 Verify LSP module structure and core types
+
+    - Verify `projects/ricecoder/crates/ricecoder-lsp/src/types.rs` contains all core LSP types
+    - Verify types include: `LspServer`, `LspError`, `ServerState`, `Position`, `Range`, `Diagnostic`
+    - Verify LSP message types are defined (Initialize, Shutdown, DidOpen, DidChange, DidClose)
+    - Verify response types are defined (InitializeResult, Hover, CodeAction, Diagnostic)
+    - _Requirements: LSP-1.1, LSP-1.2_
+
+  - [ ] 1.2 Verify stdio transport and JSON-RPC message handling
+
+    - Verify `src/transport.rs` implements stdio communication
+    - Verify JSON-RPC message parsing and serialization work correctly
+    - Verify message framing with Content-Length header is implemented
+    - Verify error handling for malformed messages is in place
+    - Run tests: `cargo test --lib transport`
+    - _Requirements: LSP-1.1, LSP-1.2, LSP-1.5_
+
+  - [ ] 1.3 Verify LSP server initialization and lifecycle
+
+    - Verify `src/server.rs` implements LspServer struct
+    - Verify initialize request handler returns server capabilities
+    - Verify shutdown request handler works correctly
+    - Verify exit notification handler is implemented
+    - Verify client capabilities are tracked and stored
+    - Run tests: `cargo test --lib server`
+    - _Requirements: LSP-1.1, LSP-1.2_
+
+  - [ ] 1.4 Verify document synchronization
+
+    - Verify did_open notification handler tracks opened documents
+    - Verify did_change notification handler updates document state
+    - Verify did_close notification handler cleans up document state
+    - Verify in-memory document store with URI-based lookup works
+    - Run tests: `cargo test --lib server::document`
+    - _Requirements: LSP-1.1, LSP-1.2, LSP-1.4_
+
+  - [ ] 1.5 Write property tests for LSP protocol compliance
+
+    - **Feature: ricecoder-lsp, Property 1: LSP protocol compliance**
+    - **Validates: Requirements LSP-1.1, LSP-1.2**
+    - Create `projects/ricecoder/tests/lsp_protocol_compliance_properties.rs`
+    - Test: Valid LSP initialize messages produce valid responses
+    - Test: Invalid messages are handled gracefully without crashing
+    - Test: Server responds with correct message format (Content-Length header)
+    - Test: Document synchronization maintains correct state across operations
+    - Run tests: `cargo test --test lsp_protocol_compliance_properties`
+
+- [ ] 2. Semantic Analysis Engine
+
+  - [ ] 2.1 Verify semantic analyzer trait and language detection
+    - Verify `src/semantic/mod.rs` module exists and is properly organized
+    - Verify `SemanticAnalyzer` trait is defined with core methods
+    - Verify language detection from file extension works (.rs, .ts, .py)
+    - Verify language detection from file content works (shebang, imports)
+    - Verify `Language` enum is defined (Rust, TypeScript, Python, Unknown)
+    - Run tests: `cargo test --lib semantic`
+    - _Requirements: LSP-2.1, LSP-2.2, LSP-2.4_
+
+  - [ ] 2.2 Verify Rust semantic analysis
+    - Verify `src/semantic/rust_analyzer.rs` exists and is complete
+    - Verify tree-sitter integration for Rust parsing works
+    - Verify symbol extraction works (functions, types, structs, traits, modules)
+    - Verify symbol index with name-based lookup is functional
+    - Verify imports are extracted and dependencies tracked
+    - Run tests: `cargo test --lib semantic::rust_analyzer`
+    - _Requirements: LSP-2.1, LSP-2.2, LSP-2.5_
+
+  - [ ] 2.3 Verify TypeScript semantic analysis
+    - Verify `src/semantic/typescript_analyzer.rs` exists and is complete
+    - Verify tree-sitter integration for TypeScript parsing works
+    - Verify symbol extraction works (functions, types, classes, interfaces, variables)
+    - Verify symbol index with name-based lookup is functional
+    - Verify imports are extracted and dependencies tracked
+    - Run tests: `cargo test --lib semantic::typescript_analyzer`
+    - _Requirements: LSP-2.1, LSP-2.2, LSP-2.5_
+
+  - [ ] 2.4 Verify Python semantic analysis
+    - Verify `src/semantic/python_analyzer.rs` exists and is complete
+    - Verify tree-sitter integration for Python parsing works
+    - Verify symbol extraction works (functions, classes, variables, imports)
+    - Verify symbol index with name-based lookup is functional
+    - Verify imports are extracted and dependencies tracked
+    - Run tests: `cargo test --lib semantic::python_analyzer`
+    - _Requirements: LSP-2.1, LSP-2.2, LSP-2.5_
+
+  - [ ] 2.5 Verify graceful degradation for unsupported languages
+    - Verify `src/semantic/fallback_analyzer.rs` exists and is complete
+    - Verify basic analysis for unknown languages works (no parsing)
+    - Verify empty symbol list and diagnostics are returned for unsupported languages
+    - Verify warning is logged when unsupported language is encountered
+    - Verify operation continues without crashing
+    - Run tests: `cargo test --lib semantic::fallback_analyzer`
+    - _Requirements: LSP-2.4, LSP-5.4_
+
+  - [ ] 2.6 Write property tests for semantic analysis consistency
+    - **Feature: ricecoder-lsp, Property 2: Semantic analysis consistency**
+    - **Validates: Requirements LSP-2.1, LSP-2.2**
+    - Create `projects/ricecoder/tests/lsp_semantic_analysis_properties.rs`
+    - Test: Analyzing same code twice produces identical symbols
+    - Test: Symbol extraction is complete for all symbol types
+    - Test: Import tracking is accurate and consistent
+    - Test: Symbol index lookup returns correct results
+    - Run tests: `cargo test --test lsp_semantic_analysis_properties`
+
+- [ ] 3. Diagnostics and Code Actions
+
+  - [ ] 3.1 Verify diagnostics engine
+
+    - Verify `src/diagnostics/mod.rs` module exists and is properly organized
+    - Verify `DiagnosticsEngine` trait is defined
+    - Verify error detection works (syntax errors from parser failures)
+    - Verify warning detection works (unused symbols, unreachable code)
+    - Verify hint detection works (style suggestions, naming conventions)
+    - Verify `Diagnostic` struct has range, severity, message, code fields
+    - Run tests: `cargo test --lib diagnostics`
+    - _Requirements: LSP-3.1, LSP-3.2_
+
+  - [ ] 3.2 Verify language-specific diagnostic rules
+    - Verify `src/diagnostics/rust_rules.rs` exists for Rust-specific rules
+    - Verify `src/diagnostics/typescript_rules.rs` exists for TypeScript-specific rules
+    - Verify `src/diagnostics/python_rules.rs` exists for Python-specific rules
+    - Verify rule evaluation against AST works correctly
+    - Verify diagnostics are generated with actionable messages
+    - Run tests: `cargo test --lib diagnostics`
+    - _Requirements: LSP-3.1, LSP-3.2, LSP-5.1_
+
+  - [ ] 3.3 Verify code action suggestions
+
+    - Verify `src/code_actions/mod.rs` module exists and is properly organized
+    - Verify `CodeAction` struct has title, kind, edit fields
+    - Verify fix suggestions work for common errors (unused imports, naming)
+    - Verify refactoring suggestions work (extract function, rename)
+    - Verify style improvement suggestions are generated
+    - Run tests: `cargo test --lib code_actions`
+    - _Requirements: LSP-3.1, LSP-3.2_
+
+  - [ ] 3.4 Verify code action application
+    - Verify `src/code_actions/applier.rs` exists and is complete
+    - Verify text edit application works (insert, replace, delete)
+    - Verify workspace edit handling works (multi-file edits)
+    - Verify code formatting is preserved when applying edits
+    - Verify edits are validated before applying (check ranges are valid)
+    - Run tests: `cargo test --lib code_actions::applier`
+    - _Requirements: LSP-3.1, LSP-3.2, LSP-3.5_
+
+  - [ ] 3.5 Write property tests for diagnostics and code actions
+
+    - Create `projects/ricecoder/tests/lsp_diagnostics_code_actions_properties.rs`
+    - **Feature: ricecoder-lsp, Property 3: Diagnostic accuracy**
+    - **Validates: Requirements LSP-3.1, LSP-3.2**
+    - Test: All known issues are detected by diagnostics engine
+    - Test: Diagnostic messages are accurate and actionable
+    - Test: Code actions resolve their associated diagnostics
+    - **Feature: ricecoder-lsp, Property 4: Code action applicability**
+    - **Validates: Requirements LSP-3.1, LSP-3.2**
+    - Test: Applying code action produces valid code
+    - Test: Code action does not introduce new issues
+    - Run tests: `cargo test --test lsp_diagnostics_code_actions_properties`
+
+- [ ] 4. Hover Information and Symbol Resolution
+
+  - [ ] 4.1 Verify hover information provider
+    - Verify `src/hover/mod.rs` module exists (or hover functionality in types.rs)
+    - Verify `HoverInfo` struct has contents and range fields
+    - Verify type information retrieval from symbol table works
+    - Verify definition location retrieval works (file, line, column)
+    - Verify documentation retrieval works (from comments or docstrings)
+    - Run tests: `cargo test --lib hover`
+    - _Requirements: LSP-4.1, LSP-4.2_
+
+  - [ ] 4.2 Verify symbol position resolution
+    - Verify symbol position resolution is implemented
+    - Verify position-to-symbol mapping works (find symbol at cursor)
+    - Verify symbol lookup in semantic index works
+    - Verify edge cases are handled (nested scopes, shadowing)
+    - Verify symbol information with location is returned
+    - Run tests: `cargo test --lib hover`
+    - _Requirements: LSP-4.1, LSP-4.2, LSP-4.3_
+
+  - [ ] 4.3 Verify hover request handler
+    - Verify hover request handler is implemented
+    - Verify textDocument/hover request handler works
+    - Verify symbol at cursor position is resolved correctly
+    - Verify hover information is formatted (markdown with type info)
+    - Verify hover response with range is returned
+    - Run tests: `cargo test --lib server`
+    - _Requirements: LSP-4.1, LSP-4.2_
+
+  - [ ] 4.4 Write property tests for hover information accuracy
+
+    - Create `projects/ricecoder/tests/lsp_hover_properties.rs`
+    - **Feature: ricecoder-lsp, Property 5: Hover information accuracy**
+    - **Validates: Requirements LSP-4.1, LSP-4.2**
+    - Test: Hover information is accurate for all symbol types
+    - Test: Type information is correct for variables and functions
+    - Test: Definition location points to correct file and line
+    - Test: Documentation is retrieved when available
+    - Run tests: `cargo test --test lsp_hover_properties`
+
+- [ ] 5. LSP Request Handlers
+
+  - [ ] 5.1 Verify core LSP request handlers
+    - Verify request handler module exists and is properly organized
+    - Verify textDocument/diagnostics handler is implemented
+    - Verify textDocument/codeAction handler is implemented
+    - Verify textDocument/hover handler is implemented
+    - Verify requests are routed to appropriate handlers
+    - Run tests: `cargo test --lib server`
+    - _Requirements: LSP-1.1, LSP-3.1, LSP-4.1_
+
+  - [ ] 5.2 Verify error handling for all handlers
+    - Verify error handling for malformed requests works
+    - Verify LSP error responses are returned with descriptive messages
+    - Verify timeouts and resource exhaustion are handled gracefully
+    - Verify errors are logged for debugging
+    - Run tests: `cargo test --lib server`
+    - _Requirements: LSP-1.5, LSP-2.2_
+
+  - [ ] 5.3 Verify semantic analysis integration with request handlers
+    - Verify diagnostics handler is connected to diagnostics engine
+    - Verify code action handler is connected to code action suggestions
+    - Verify hover handler is connected to hover information provider
+    - Verify document content and position are passed to handlers correctly
+    - Run tests: `cargo test --lib server`
+    - _Requirements: LSP-1.1, LSP-3.1, LSP-4.1_
+
+- [ ] 6. CLI Integration
+
+  - [ ] 6.1 Verify LSP subcommand in CLI
+    - Verify `lsp` subcommand exists in CLI parser
+    - Verify `lsp start` command is implemented
+    - Verify configuration options are available (log level, port for future TCP support)
+    - Verify CLI integration with ricecoder-cli crate
+    - _Requirements: LSP-1.1, LSP-1.2_
+
+  - [ ] 6.2 Verify LSP server startup and shutdown
+    - Verify server initialization on startup works
+    - Verify graceful shutdown on SIGTERM/SIGINT is handled
+    - Verify resource cleanup works (close documents, flush logs)
+    - Verify logging for server lifecycle events is in place
+    - Run integration tests: `cargo test --test '*' --lib`
+    - _Requirements: LSP-1.1, LSP-1.2, LSP-1.3_
+
+  - [ ] 6.3 Verify logging and debugging support
+    - Verify tracing integration for LSP server logging
+    - Verify all LSP requests and responses are logged
+    - Verify debug mode for verbose logging is available
+    - Verify performance metrics are logged (analysis time, memory usage)
+    - Run tests: `cargo test --lib server`
+    - _Requirements: LSP-1.1, LSP-1.2_
+
+- [ ] 7. Testing and Validation
+
+  - [ ] 7.1 Verify unit tests for LSP components
+    - Verify LSP message parsing and serialization tests exist
+    - Verify semantic analyzer tests for each language exist
+    - Verify diagnostics engine rule tests exist
+    - Verify code action application tests exist
+    - Verify hover information retrieval tests exist
+    - Run all unit tests: `cargo test --lib`
+    - _Requirements: All LSP requirements_
+
+  - [ ] 7.2 Verify integration tests
+    - Verify LSP server integration tests with simulated LSP client exist
+    - Verify document synchronization workflow tests exist
+    - Verify diagnostic generation tests for real code exist
+    - Verify code action application workflow tests exist
+    - Verify hover information tests for real code exist
+    - Run all integration tests: `cargo test --test '*'`
+    - _Requirements: All LSP requirements_
+
+  - [ ] 7.3 Verify property-based tests for all properties
+    - Verify Property 1: LSP protocol compliance tests exist (100+ iterations)
+    - Verify Property 2: Semantic analysis consistency tests exist (100+ iterations)
+    - Verify Property 3: Diagnostic accuracy tests exist (100+ iterations)
+    - Verify Property 4: Code action applicability tests exist (100+ iterations)
+    - Verify Property 5: Hover information accuracy tests exist (100+ iterations)
+    - **Feature: ricecoder-lsp, Property 6: Multi-language support**
+    - **Validates: Requirements LSP-5.1, LSP-5.2**
+    - Verify: Each language is analyzed correctly
+    - Verify: Unsupported languages degrade gracefully
+    - Verify: Language-specific rules are applied correctly
+    - Run all property tests: `cargo test --test '*properties*'`
+
+- [ ] 8. Performance and Optimization
+
+  - [ ] 8.1 Verify LSP server performance
+    - Verify semantic analysis performance is acceptable
+    - Verify hot paths are optimized (symbol lookup, diagnostics generation)
+    - Verify caching for frequently analyzed files is implemented
+    - Verify performance targets are met (< 500ms for < 10KB files)
+    - _Requirements: NFR-1 (Performance)_
+
+  - [ ] 8.2 Verify caching strategies
+    - Verify parsed ASTs are cached for unchanged documents
+    - Verify symbol indexes are cached for unchanged files
+    - Verify cache invalidation works on document changes
+    - Verify cache hit rates are monitored
+    - _Requirements: NFR-1 (Performance)_
+
+- [ ] 9. Documentation and Checkpoint
+
+  - [ ] 9.1 Verify API documentation
+    - Verify LSP server interface is documented
+    - Verify semantic analyzer interface is documented
+    - Verify diagnostics engine interface is documented
+    - Verify usage examples exist for each component
+    - _Requirements: All LSP requirements_
+
+  - [ ] 9.2 Verify user documentation
+    - Verify LSP Integration guide exists
+    - Verify IDE integration steps are documented (VS Code, Neovim, etc.)
+    - Verify configuration options are documented
+    - Verify troubleshooting guide exists
+    - _Requirements: All LSP requirements_
+
+  - [ ] 9.3 Final checkpoint - Ensure all tests pass
+    - Run full test suite: `cargo test --all`
+    - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
+    - Verify all property tests pass (100+ iterations each)
+    - Check code coverage for LSP module
+    - Verify workspace builds successfully
+    - _Requirements: All LSP requirements_
+
+---
+
+## Task Marking Convention
+
+- **No asterisk** (`- [ ] 1.1`): Required task for core functionality
+- **Asterisk** (`- [ ] 1.1`): Optional task (testing, documentation, optimization) that can be deferred
+- **Checked** (`- [ ] 1.1`): Completed task
+
+---
+
+## Related Documents
+
+- **Requirements**: `.kiro/specs/ricecoder-lsp/requirements.md`
+- **Design**: `.kiro/specs/ricecoder-lsp/design.md`
+- **Main Tasks**: `.kiro/specs/ricecoder/tasks.md`

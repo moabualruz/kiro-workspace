@@ -1,105 +1,131 @@
-# Agent Hooks - Requirements
+# Hooks System - Requirements
 
-**Status**: REQUIREMENTS PHASE
+**Status**: Phase 3 - MVP Features
 
-**Date**: December 1, 2025
+**Date**: December 4, 2025
 
-**Phase**: Beta (1b)
-
-**Parent Spec**: `.kiro/specs/ricecoder-orchestration/`
-
-**Reference**: Kiro IDE
-
-**Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+**Purpose**: Enable event-driven automation through a hooks system that triggers actions on specific events.
 
 ---
 
 ## Introduction
 
-Agent Hooks provide event-driven automation triggers that execute agent actions based on file changes, commands, or custom events. Hooks are implemented as a module within ricecoder-orchestration, enabling automated agent execution based on system events.
+The Hooks System enables users to define automated actions that trigger on specific events. This allows ricecoder to integrate with external tools and automate common workflows.
 
 ## Glossary
 
-**Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
-
-- **Hook**: Automated trigger that executes on specific events
-- **Event**: File save, command completion, session start, etc.
-- **Action**: Agent message, shell command, or workflow
-- **Trigger**: Condition that activates a hook
-
-**Related Specs**:
-- `.kiro/specs/ricecoder-orchestration/` - Agent orchestration system
-- `.kiro/specs/ricecoder-orchestration/design.md` - Orchestration architecture
-
-**Implementation Location**: `ricecoder-orchestration/src/hooks/`
+- **Hook**: A registered action that triggers on a specific event
+- **Event**: A system occurrence that can trigger hooks (file_saved, test_passed, etc.)
+- **Action**: The code or command executed when a hook is triggered
+- **Context**: Information passed to hooks about the triggering event
+- **Hook Chain**: Multiple hooks triggered in sequence
 
 ---
 
 ## Requirements
 
-### Requirement 1: Hook Definition
+### Requirement 1: Hook Registration
 
-**User Story:** As a developer, I want to define automation hooks, so that repetitive tasks run automatically.
-
-#### Acceptance Criteria
-
-1. WHEN defining hooks THEN the system SHALL support YAML/JSON hook configuration
-2. WHEN specifying triggers THEN the system SHALL support file save events
-3. WHEN specifying triggers THEN the system SHALL support command completion events
-4. WHEN specifying triggers THEN the system SHALL support session events
-5. WHEN specifying triggers THEN the system SHALL support manual trigger buttons
-
-**Priority**: MUST
-
-### Requirement 2: Hook Actions
-
-**User Story:** As a developer, I want hooks to perform various actions, so that I can automate different workflows.
+**User Story:** As a user, I want to register hooks for specific events, so that I can automate actions when those events occur.
 
 #### Acceptance Criteria
 
-1. WHEN acting THEN the system SHALL support sending messages to agent
-2. WHEN acting THEN the system SHALL support executing shell commands
-3. WHEN acting THEN the system SHALL support running workflows
-4. WHEN chaining THEN the system SHALL support multiple actions per hook
-5. WHEN passing data THEN the system SHALL support passing event context to actions
+1. WHEN registering a hook THEN the system SHALL validate the hook configuration
+2. WHEN registering a hook THEN the system SHALL store the hook in the hook registry
+3. WHEN registering a hook THEN the system SHALL assign a unique ID to the hook
+4. WHEN registering a hook THEN the system SHALL support enabling and disabling hooks
+5. WHEN registering a hook THEN the system SHALL support hook metadata (name, description, tags)
 
-**Priority**: MUST
+### Requirement 2: Event-Driven Automation
 
-### Requirement 3: Hook Management
-
-**User Story:** As a developer, I want to manage my hooks easily, so that I can enable, disable, and modify them.
+**User Story:** As a user, I want hooks to trigger automatically on events, so that I can automate repetitive tasks.
 
 #### Acceptance Criteria
 
-1. WHEN listing THEN the system SHALL show all defined hooks
-2. WHEN toggling THEN the system SHALL support enable/disable per hook
-3. WHEN editing THEN the system SHALL support hook modification
-4. WHEN testing THEN the system SHALL support manual hook triggering
-5. WHEN logging THEN the system SHALL log hook executions
+1. WHEN an event occurs THEN the system SHALL trigger all registered hooks for that event
+2. WHEN a hook is triggered THEN the system SHALL pass event context to the hook
+3. WHEN a hook is triggered THEN the system SHALL execute the hook action
+4. WHEN a hook fails THEN the system SHALL log the error and continue with other hooks
+5. WHEN multiple hooks are registered for an event THEN the system SHALL execute them in order
 
-**Priority**: MUST
+### Requirement 3: Hook Configuration
 
-### Requirement 4: Hook Scopes
-
-**User Story:** As a developer, I want hooks at different scopes, so that I can have global and project-specific automation.
+**User Story:** As a user, I want to configure hooks through configuration files, so that I can manage hooks easily.
 
 #### Acceptance Criteria
 
-1. WHEN scoping THEN the system SHALL support global hooks (`~/.ricecoder/hooks/`)
-2. WHEN scoping THEN the system SHALL support project hooks (`./.ricecoder/hooks/`)
-3. WHEN merging THEN the system SHALL apply project hooks over global
-4. WHEN isolating THEN the system SHALL support project-only mode
-5. WHEN sharing THEN the system SHALL support hook export/import
+1. WHEN loading configuration THEN the system SHALL read hooks from .ricecoder/hooks.yaml
+2. WHEN loading configuration THEN the system SHALL validate hook configuration
+3. WHEN loading configuration THEN the system SHALL support hook enable/disable
+4. WHEN loading configuration THEN the system SHALL support hook templates for common patterns
+5. WHEN configuration changes THEN the system SHALL reload hooks without restarting
 
-**Priority**: SHOULD
+### Requirement 4: Hook Execution
+
+**User Story:** As a user, I want hooks to execute reliably, so that I can depend on them for automation.
+
+#### Acceptance Criteria
+
+1. WHEN executing a hook THEN the system SHALL execute the hook action with provided context
+2. WHEN executing a hook THEN the system SHALL capture hook output and logs
+3. WHEN executing a hook THEN the system SHALL support timeout for long-running hooks
+4. WHEN executing a hook THEN the system SHALL support hook chaining (hook A triggers hook B)
+5. WHEN executing a hook THEN the system SHALL support conditional execution based on context
+
+### Requirement 5: Hook Management
+
+**User Story:** As a user, I want to manage hooks easily, so that I can add, remove, and modify hooks as needed.
+
+#### Acceptance Criteria
+
+1. WHEN listing hooks THEN the system SHALL display all registered hooks with status
+2. WHEN inspecting a hook THEN the system SHALL display hook configuration and metadata
+3. WHEN disabling a hook THEN the system SHALL prevent it from triggering
+4. WHEN enabling a hook THEN the system SHALL allow it to trigger again
+5. WHEN deleting a hook THEN the system SHALL remove it from the registry
 
 ---
 
-## Dependencies
+## Non-Functional Requirements
 
-- `.kiro/specs/ricecoder-storage/` - Hook storage
-- `.kiro/specs/ricecoder-agents/` - Agent execution
+### NFR-1: Performance
 
-## Related Specs
+1. WHEN triggering hooks THEN the system SHALL execute in < 100ms for simple hooks
+2. WHEN triggering hooks THEN the system SHALL execute in < 1s for complex hooks
+3. WHEN managing hooks THEN the system SHALL respond in < 50ms
+4. WHEN loading configuration THEN the system SHALL complete in < 500ms
 
-- `.kiro/specs/ricecoder-execution/` - Execution of hook actions
+### NFR-2: Reliability
+
+1. WHEN a hook fails THEN the system SHALL not affect other hooks
+2. WHEN the system crashes THEN hooks SHALL be recoverable from configuration
+3. WHEN a hook times out THEN the system SHALL terminate it gracefully
+4. WHEN configuration is invalid THEN the system SHALL provide clear error messages
+
+### NFR-3: Correctness
+
+1. WHEN executing hooks THEN the system SHALL execute in the correct order
+2. WHEN passing context THEN the system SHALL pass accurate information
+3. WHEN chaining hooks THEN the system SHALL maintain context across chain
+4. WHEN filtering hooks THEN the system SHALL only execute matching hooks
+
+---
+
+## Success Criteria
+
+- [ ] Hooks can be registered and stored
+- [ ] Events trigger registered hooks
+- [ ] Hooks can be configured through YAML files
+- [ ] Hooks execute reliably with proper error handling
+- [ ] Hooks can be managed (list, inspect, enable, disable, delete)
+- [ ] Performance targets are met
+- [ ] All tests pass (unit, integration, property-based)
+- [ ] Documentation is complete
+
+---
+
+## Related Documents
+
+- **Design**: `.kiro/specs/ricecoder-hooks/design.md`
+- **Tasks**: `.kiro/specs/ricecoder-hooks/tasks.md`
+- **Main Spec**: `.kiro/specs/ricecoder/requirements.md`
