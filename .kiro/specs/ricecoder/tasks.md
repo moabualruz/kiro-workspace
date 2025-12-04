@@ -435,8 +435,10 @@ Advanced capabilities and agent framework.
     - Test: All dependencies are resolvable
     - Test: Risk scores are consistent
 
-- [ ] 17. Sessions
-  - [ ] 17.1 Create ricecoder-sessions crate and implement session management
+- [x] 17. Sessions
+
+  - [x] 17.1 Create ricecoder-sessions crate and implement session management
+
     - Create new crate: `crates/ricecoder-sessions/`
     - Implement Session data model (id, name, created_at, metadata)
     - Implement session creation with unique IDs
@@ -444,21 +446,24 @@ Advanced capabilities and agent framework.
     - Track session metadata (mode, provider, context)
     - _Requirements: Sessions-1.1, Sessions-1.2_
   
-  - [ ] 17.2 Implement session persistence
+  - [x] 17.2 Implement session persistence
+
     - Persist sessions to storage via ricecoder-storage
     - Load sessions on startup from storage
     - Support session recovery from crashes
     - Implement session cleanup (archive old sessions)
     - _Requirements: Sessions-2.1, Sessions-2.2_
   
-  - [ ] 17.3 Implement multi-session support
+  - [x] 17.3 Implement multi-session support
+
     - Support multiple concurrent sessions
     - Implement session switching (set active session)
     - Add session list and filtering
     - Implement session context isolation
     - _Requirements: Sessions-3.1, Sessions-3.2_
   
-  - [ ] 17.4 Write property tests for session management
+  - [x] 17.4 Write property tests for session management
+
     - **Property 1: Session persistence round-trip**
     - **Validates: Requirements Sessions-2.1**
     - Test: Session data survives serialization/deserialization
