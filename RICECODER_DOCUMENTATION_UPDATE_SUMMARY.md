@@ -262,15 +262,15 @@ projects/ricecoder.wiki/
 
 ### Online
 
-1. **GitHub Wiki**: https://github.com/your-org/ricecoder/wiki
-2. **Project README**: https://github.com/your-org/ricecoder/blob/main/projects/ricecoder/README.md
-3. **Phase 1 Report**: https://github.com/your-org/ricecoder/blob/main/projects/ricecoder/PHASE_1_COMPLETION.md
+1. **GitHub Wiki**: https://github.com/moabualruz/ricecoder/wiki
+2. **Project README**: https://github.com/moabualruz/ricecoder/blob/main/projects/ricecoder/README.md
+3. **Phase 1 Report**: https://github.com/moabualruz/ricecoder/blob/main/projects/ricecoder/PHASE_1_COMPLETION.md
 
 ### Locally
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-org/ricecoder.git
+git clone https://github.com/moabualruz/ricecoder.git
 
 # View wiki pages
 cd ricecoder/projects/ricecoder.wiki

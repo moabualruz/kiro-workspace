@@ -401,29 +401,34 @@ Advanced capabilities and agent framework.
     - Test: Parallel steps complete independently
     - Test: Conditional branching follows rules
 
-- [ ] 16. Execution Plans
-  - [ ] 16.1 Create ricecoder-execution crate and implement plan generation
+- [x] 16. Execution Plans
+
+  - [x] 16.1 Create ricecoder-execution crate and implement plan generation
+
     - Create new crate: `crates/ricecoder-execution/`
     - Implement execution plan generation from workflows
     - Create ExecutionPlan data model with steps and dependencies
     - Add plan validation (check for cycles, missing dependencies)
     - _Requirements: Execution-1.1, Execution-1.2_
   
-  - [ ] 16.2 Implement risk scoring and validation
+  - [x] 16.2 Implement risk scoring and validation
+
     - Analyze plan for potential issues (resource conflicts, timeouts)
     - Score risk level (low/medium/high)
     - Provide mitigation suggestions for high-risk steps
     - Validate resource availability
     - _Requirements: Execution-2.1, Execution-2.2_
   
-  - [ ] 16.3 Implement execution tracking and logging
+  - [x] 16.3 Implement execution tracking and logging
+
     - Track execution progress (step completion, timing)
     - Log all operations with timestamps and context
     - Create execution reports with metrics
     - Integrate with ricecoder-storage for persistence
     - _Requirements: Execution-3.1, Execution-3.2_
   
-  - [ ] 16.4 Write property tests for execution plans
+  - [x] 16.4 Write property tests for execution plans
+
     - **Property 1: Plan validity**
     - **Validates: Requirements Execution-1.1**
     - Test: Valid plans have no cycles

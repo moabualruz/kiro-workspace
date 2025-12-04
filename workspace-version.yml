@@ -96,10 +96,10 @@ deprecations:
 
 # Metadata
 metadata:
-  repository: "https://github.com/your-org/workspace"
+  repository: "https://github.com/moabualruz/workspace"
   documentation: "https://workspace.example.com"
-  issues: "https://github.com/your-org/workspace/issues"
-  discussions: "https://github.com/your-org/workspace/discussions"
+  issues: "https://github.com/moabualruz/workspace/issues"
+  discussions: "https://github.com/moabualruz/workspace/discussions"
   license: "MIT"
   maintainers:
     - name: "Maintainer Name"

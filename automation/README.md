@@ -728,7 +728,7 @@ Or use pre-built binaries:
 ```yaml
 - name: Download wst
   run: |
-    curl -L https://github.com/your-org/workspace-tools/releases/latest/download/wst-linux-x64 -o wst
+    curl -L https://github.com/moabualruz/workspace-tools/releases/latest/download/wst-linux-x64 -o wst
     chmod +x wst
 
 - name: Run Tests

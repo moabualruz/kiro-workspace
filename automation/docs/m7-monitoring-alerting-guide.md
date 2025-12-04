@@ -613,9 +613,9 @@ tail -100 ~/.wst/logs/wst.log | grep audit
 
 ### Monitoring Support
 
-- **Email**: monitoring@your-org.com
+- **Email**: monitoring@moabualruz.com
 - **Slack**: #monitoring
-- **GitHub**: https://github.com/your-org/automation/issues
+- **GitHub**: https://github.com/moabualruz/automation/issues
 - **Phone**: +1-XXX-XXX-XXXX (emergency only)
 
 ### Documentation

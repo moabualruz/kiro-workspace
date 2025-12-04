@@ -424,4 +424,4 @@ For questions or feedback, please reach out to the development team.
 
 **Thank you for using the Regression Testing System!**
 
-For the latest updates and documentation, visit the [project repository](https://github.com/your-org/workspace-tools).
+For the latest updates and documentation, visit the [project repository](https://github.com/moabualruz/workspace-tools).

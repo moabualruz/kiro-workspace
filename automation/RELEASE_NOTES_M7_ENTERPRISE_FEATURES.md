@@ -296,9 +296,9 @@ No migration is required. M7 Enterprise Features are additive and do not affect 
 - **FAQ**: See `docs/business-document-collection-faq.md`
 
 ### Reporting Issues
-- Report bugs on GitHub: https://github.com/your-org/automation/issues
-- Contact support: support@your-org.com
-- Community forum: https://forum.your-org.com
+- Report bugs on GitHub: https://github.com/moabualruz/automation/issues
+- Contact support: support@moabualruz.com
+- Community forum: https://forum.moabualruz.com
 
 ## Contributors
 

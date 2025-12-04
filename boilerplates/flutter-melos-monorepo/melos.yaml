@@ -1,5 +1,5 @@
 name: flutter_monorepo
-repository: https://github.com/your-org/flutter-monorepo
+repository: https://github.com/moabualruz/flutter-monorepo
 
 packages:
   - packages/**

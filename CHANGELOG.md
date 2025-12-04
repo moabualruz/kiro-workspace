@@ -222,8 +222,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 Found a bug or have a suggestion? Please:
 
-1. Check [existing issues](https://github.com/your-org/workspace/issues)
-2. Create a [new issue](https://github.com/your-org/workspace/issues/new) with:
+1. Check [existing issues](https://github.com/moabualruz/workspace/issues)
+2. Create a [new issue](https://github.com/moabualruz/workspace/issues/new) with:
    - Clear description
    - Steps to reproduce (if applicable)
    - Expected vs actual behavior
@@ -247,4 +247,4 @@ This workspace is licensed under the MIT License. See LICENSE file for details.
 
 **Last Updated**: 2024-11-15
 **Maintained By**: [Maintainer Name]
-**Repository**: https://github.com/your-org/workspace
+**Repository**: https://github.com/moabualruz/workspace

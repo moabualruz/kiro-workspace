@@ -482,9 +482,9 @@ aspell check projects/ricecoder.wiki/*.md
 
 ## Questions & Feedback
 
-- **GitHub Issues**: [Report documentation issues](https://github.com/your-org/ricecoder/issues)
-- **GitHub Discussions**: [Discuss documentation](https://github.com/your-org/ricecoder/discussions)
-- **Pull Requests**: [Suggest improvements](https://github.com/your-org/ricecoder/pulls)
+- **GitHub Issues**: [Report documentation issues](https://github.com/moabualruz/ricecoder/issues)
+- **GitHub Discussions**: [Discuss documentation](https://github.com/moabualruz/ricecoder/discussions)
+- **Pull Requests**: [Suggest improvements](https://github.com/moabualruz/ricecoder/pulls)
 
 ---
 

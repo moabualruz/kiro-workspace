@@ -28,6 +28,10 @@ The Execution module provides execution plans, test running integration, and ste
 - **Test Running**: Integrated test execution and validation
 - **Step Approval**: User confirmation before each step
 - **Rollback**: Reverting executed steps on failure
+- **Risk Score**: Numerical assessment of change impact and approval requirements
+- **Execution Mode**: User preference for automation level (automatic, step-by-step, dry-run)
+- **Approval Gate**: Checkpoint requiring user confirmation before proceeding
+- **Dry-Run**: Preview mode showing changes without applying them
 
 ---
 
