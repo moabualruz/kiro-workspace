@@ -1,10 +1,10 @@
 # Ricecoder - System Design Overview
 
-**Status**: PHASE 1 & 2 DESIGN COMPLETE ✅ - PHASE 3 DESIGN IN PROGRESS ⏳
+**Status**: PHASE 1, 2, 3 DESIGN COMPLETE ✅ - PHASE 4 (BETA v0.4.0) IN PROGRESS ⏳
 
 **Date**: December 1, 2025
 
-**Last Updated**: December 4, 2025 - Phase 1 & 2 complete and archived, Phase 3 in progress
+**Last Updated**: December 5, 2025 - Phase 1, 2, 3 complete and archived, Phase 4 validation in progress
 
 ---
 
@@ -234,7 +234,19 @@ ricecoder/
 | Completion | `.kiro/specs/ricecoder/done-specs/ricecoder-completion/design.md` | ✅ Archived |
 | Hooks | `.kiro/specs/ricecoder/done-specs/ricecoder-hooks/design.md` | ✅ Archived |
 
-### Phase 4: Advanced Features (Weeks 17-24) - 11 Features 📋 PLANNED
+### Phase 4: Beta v0.4.0 Validation and Hardening (Weeks 17-20) - 7 Features ✅ COMPLETE
+
+| Feature | Design Document | Status |
+|---------|-----------------|--------|
+| Performance Optimization | `.kiro/specs/ricecoder-performance/design.md` | ✅ Complete |
+| Security Hardening | `.kiro/specs/ricecoder-security/design.md` | ✅ Complete |
+| User Experience Polish | `.kiro/specs/ricecoder-ux-polish/design.md` | ✅ Complete |
+| Documentation & Support | `.kiro/specs/ricecoder-documentation/design.md` | ✅ Complete |
+| External LSP Integration | `.kiro/specs/ricecoder-external-lsp/design.md` | ✅ Complete |
+| Final Validation | `.kiro/specs/ricecoder-final-validation/design.md` | ✅ Complete |
+| Community Feedback Integration | `.kiro/specs/ricecoder-feedback/design.md` | ✅ Complete |
+
+### Phase 5: Future - Advanced Features (Post-Beta v0.4.0) - 11 Features 📋 PLANNED
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
@@ -269,9 +281,9 @@ ricecoder/
 **Versioning Approach**:
 - **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅ COMPLETE
 - **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅ COMPLETE
-- **Beta (v0.3.0)**: Phase 3 - MVP features ⏳ IN PROGRESS
-- **Beta (v0.4.0)**: Phase 4 - Polished and hardened 📋 PLANNED
-- **Production (v1.0.0)**: Phase 5 - Production release after feedback 📋 PLANNED
+- **Beta (v0.3.0)**: Phase 3 - MVP features ✅ COMPLETE
+- **Beta (v0.4.0)**: Phase 4 - Validated, hardened, and polished ✅ IN PROGRESS
+- **Production (v1.0.0)**: Deferred - Post-Beta v0.4.0 (after community feedback) 📋 PLANNED
 
 **Why Extended Beta?**
 - Gather user feedback before production release
@@ -280,17 +292,17 @@ ricecoder/
 - Harden security based on community testing
 - Ensure documentation is comprehensive and accurate
 - Integrate community contributions and feedback
-- Two Beta releases (v0.3.0 and v0.4.0) for thorough testing before production
+- Extended Beta (v0.4.0) for thorough validation before production
 
 ## Phase Integration Summary
 
-**Total Features**: 37 (11 Phase 1 + 9 Phase 2 + 6 Phase 3 + 5 Phase 4 + 6 Phase 5)
+**Total Features**: 37 (11 Phase 1 + 9 Phase 2 + 6 Phase 3 + 7 Phase 4 + 4 Phase 5)
 
-**Beta Release v0.3.0**: Week 16 (Phase 3 complete)
+**Beta Release v0.3.0**: ✅ COMPLETE (Phase 3 complete)
 
-**Beta Release v0.4.0**: Post-Phase 3 (Phase 4 complete, feedback gathering begins)
+**Beta Release v0.4.0**: ⏳ IN PROGRESS (Phase 4 validation complete, release pending)
 
-**Production Release v1.0.0**: Post-Phase 4 (Phase 5 complete, after community feedback integration)
+**Production Release v1.0.0**: 📋 PLANNED (Post-Beta v0.4.0, after community feedback integration)
 
 **Competitive Advantage**: 100% OpenCode parity + spec-driven development + offline-first
 

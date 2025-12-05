@@ -38,7 +38,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 - **Beta (v0.3.0)**: Phase 3 - MVP features ✅
 - **Beta (v0.4.0)**: Phase 4 - Polished, hardened, and validated ✅
 
-**Note**: Production release (v1.0.0) deferred. RiceCoder remains in extended Beta (v0.4.0) for continued community feedback and refinement.
+**Note**: RiceCoder is in extended Beta (v0.4.0) for continued community feedback and refinement.
 
 **Archived Specs**: Phase 1 and partial Phase 2 specs moved to `.kiro/specs/ricecoder/done-specs/`
 
@@ -956,62 +956,6 @@ Extended Beta validation, hardening, and community feedback integration.
     - _Requirements: All NFRs_
 
 ---
-
-## Future: Production Release (v1.0.0) - Deferred
-
-Production release deferred to allow for extended Beta v0.4.0 community feedback and refinement.
-
-**Timeline**: Post-Beta v0.4.0 (after community feedback integration and final validation)
-
-**Note**: Version numbering and git tags for v1.0.0 will be created AFTER all production work is complete, not before.
-
-**Planned Activities**:
-
-- [ ] 31. Production Release Preparation (v1.0.0)
-
-  - [ ] 31.1 Integrate community feedback from Beta
-
-    - Review all GitHub issues and discussions from Beta period
-    - Prioritize and implement critical bug fixes
-    - Incorporate high-value community feature requests
-    - Update documentation based on user feedback
-    - _Requirements: All NFRs_
-  
-  - [ ] 31.2 Final production validation
-
-    - Run comprehensive test suite with extended scenarios
-    - Perform security audit and penetration testing
-    - Validate performance under production load
-    - Test on all supported platforms (Windows, macOS, Linux)
-    - Verify all documentation is accurate and complete
-    - _Requirements: All NFRs_
-
-  - [ ] 31.3 Create production release documentation
-
-    - Create comprehensive Release Notes for v1.0.0
-    - Create production deployment guide
-    - Create comprehensive support documentation
-    - Create migration guide from Beta to Production
-    - Archive Beta documentation
-    - _Requirements: All NFRs_
-
-- [ ] 32. Post-Production Support and Planning
-
-  - [ ] 32.1 Monitor and support production release
-
-    - Monitor for issues and bug reports
-    - Respond to user feedback and support requests
-    - Create hotfix releases if critical issues found
-    - Maintain security and stability
-    - _Requirements: All NFRs_
-  
-  - [ ] 32.2 Plan for future releases
-
-    - Analyze community feedback for v1.1.0
-    - Plan feature roadmap for next release
-    - Document lessons learned from development
-    - Create v1.1.0 feature specifications
-    - _Requirements: All NFRs_
 
 ---
 
