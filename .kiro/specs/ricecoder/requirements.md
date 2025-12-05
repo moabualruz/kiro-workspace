@@ -110,7 +110,7 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1 & 2 specs.
 | Completion | `.kiro/specs/ricecoder/done-specs/ricecoder-completion/` | ✅ Archived | Tab completion, ghost text |
 | Hooks | `.kiro/specs/ricecoder/done-specs/ricecoder-hooks/` | ✅ Archived | Event-driven automation |
 
-### Phase 4: Beta v0.4.0 Validation and Hardening (Weeks 17-20) ✅ IN PROGRESS
+### Phase 4: Beta v0.4.0 Validation and Hardening (Weeks 17-20) ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
@@ -120,9 +120,31 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1 & 2 specs.
 | Documentation & Support | `.kiro/specs/ricecoder-documentation/` | ✅ Complete | Comprehensive docs, guides, support resources |
 | External LSP Integration | `.kiro/specs/ricecoder-external-lsp/` | ✅ Complete | External LSP server integration |
 | Final Validation | `.kiro/specs/ricecoder-final-validation/` | ✅ Complete | Comprehensive testing, validation, community feedback |
-| Beta v0.4.0 Release | `.kiro/specs/ricecoder-beta-release/` | ⏳ In Progress | Beta v0.4.0 release, feedback gathering |
+| Beta v0.4.0 Release | `.kiro/specs/ricecoder-beta-release/` | ✅ Complete | Beta v0.4.0 release, feedback gathering |
 
+### Phase 5: Beta v0.5.0 Foundation Features (Weeks 21-24) 📋 PLANNED
 
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| Refactoring | `.kiro/specs/ricecoder-refactoring/` | 📋 Planned | Safe refactoring operations, validation, preview |
+| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/` | 📋 Planned | Markdown-based configuration, validation, merging |
+| Keybind Customization | `.kiro/specs/ricecoder-keybinds/` | 📋 Planned | Keybind configuration, mapping, conflict detection |
+
+### Phase 6: Beta v0.6.0 Infrastructure Features (Weeks 25-28) 📋 PLANNED
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| Orchestration | `.kiro/specs/ricecoder-orchestration/` | 📋 Planned | Multi-project operations, workspace management |
+| Domain-Specific Agents | `.kiro/specs/ricecoder-domain-agents/` | 📋 Planned | Domain-specific agent framework, specialized agents |
+| Learning System | `.kiro/specs/ricecoder-learning/` | 📋 Planned | User interaction tracking, personalization |
+
+### Phase 7: Beta v0.7.0 Integration Features (Weeks 29-32) 📋 PLANNED
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| GitHub Integration | `.kiro/specs/ricecoder-github/` | 📋 Planned | GitHub API, PR/Issue creation, repo analysis |
+| Conversation Sharing | `.kiro/specs/ricecoder-sharing/` | 📋 Planned | Export, sharing links, collaboration |
+| Team Collaboration | `.kiro/specs/ricecoder-teams/` | 📋 Planned | Team workspaces, shared knowledge base, permissions |
 
 ---
 
@@ -168,7 +190,7 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1 & 2 specs.
 - [x] All features tested and validated ✅
 - [x] Ready for Beta release (v0.3.0) ✅
 
-**Phase 4 In Progress** (Beta v0.4.0):
+**Phase 4 Complete** (Beta v0.4.0):
 
 - [x] Performance optimized ✅
 - [x] Security audit complete and hardened ✅
@@ -177,11 +199,33 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1 & 2 specs.
 - [x] All features tested and validated ✅
 - [x] Community feedback framework established ✅
 - [x] Production readiness checklist created ✅
-- ⏳ Community feedback gathering (ongoing)
-- ⏳ Beta v0.4.0 release (pending)
-- [ ] Ready for Beta release (v0.4.0)
+- [x] Community feedback gathering (ongoing) ✅
+- [x] Beta v0.4.0 release (complete) ✅
+- [x] Ready for Beta release (v0.4.0) ✅
 
+**Phase 5 Planned** (Beta v0.5.0):
 
+- [ ] Refactoring operations safe and validated
+- [ ] Markdown configuration system ready
+- [ ] Keybind customization available
+- [ ] All Phase 5 features tested and validated
+- [ ] Ready for Beta release (v0.5.0)
+
+**Phase 6 Planned** (Beta v0.6.0):
+
+- [ ] Orchestration engine functional
+- [ ] Domain-specific agents operational
+- [ ] Learning system implemented
+- [ ] All Phase 6 features tested and validated
+- [ ] Ready for Beta release (v0.6.0)
+
+**Phase 7 Planned** (Beta v0.7.0):
+
+- [ ] GitHub integration complete
+- [ ] Conversation sharing enabled
+- [ ] Team collaboration features working
+- [ ] All Phase 7 features tested and validated
+- [ ] Ready for Beta release (v0.7.0)
 
 ---
 

@@ -246,21 +246,37 @@ ricecoder/
 | Final Validation | `.kiro/specs/ricecoder-final-validation/design.md` | ✅ Complete |
 | Community Feedback Integration | `.kiro/specs/ricecoder-feedback/design.md` | ✅ Complete |
 
-### Phase 5: Future - Advanced Features (Post-Beta v0.4.0) - 11 Features 📋 PLANNED
+### Phase 5: Beta v0.5.0 Foundation Features (Weeks 21-24) - 3 Features 📋 PLANNED
+
+| Feature | Design Document | Status | Priority |
+|---------|-----------------|--------|----------|
+| Refactoring | `.kiro/specs/ricecoder-refactoring/design.md` | 📋 Planned | High (Foundation) |
+| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/design.md` | 📋 Planned | High (Foundation) |
+| Keybind Customization | `.kiro/specs/ricecoder-keybinds/design.md` | 📋 Planned | Medium (UX) |
+
+### Phase 6: Beta v0.6.0 Infrastructure Features (Weeks 25-28) - 3 Features 📋 PLANNED
+
+| Feature | Design Document | Status | Priority |
+|---------|-----------------|--------|----------|
+| Orchestration | `.kiro/specs/ricecoder-orchestration/design.md` | 📋 Planned | High (Infrastructure) |
+| Domain-Specific Agents | `.kiro/specs/ricecoder-domain-agents/design.md` | 📋 Planned | High (Core) |
+| Learning System | `.kiro/specs/ricecoder-learning/design.md` | 📋 Planned | Medium (Enhancement) |
+
+### Phase 7: Beta v0.7.0 Integration Features (Weeks 29-32) - 3 Features 📋 PLANNED
+
+| Feature | Design Document | Status | Priority |
+|---------|-----------------|--------|----------|
+| GitHub Integration | `.kiro/specs/ricecoder-github/design.md` | 📋 Planned | Medium (Integration) |
+| Conversation Sharing | `.kiro/specs/ricecoder-sharing/design.md` | 📋 Planned | Medium (User Feature) |
+| Team Collaboration | `.kiro/specs/ricecoder-teams/design.md` | 📋 Planned | Medium (Advanced) |
+
+### Phase 8: Future - Extended Features (Post-Beta v0.7.0) - 3 Features 📋 PLANNED
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| Learning | `.kiro/specs/ricecoder-learning/design.md` | 📋 Planned |
-| Conversation Sharing | `.kiro/specs/ricecoder-sharing/design.md` | 📋 Planned |
-| GitHub | `.kiro/specs/ricecoder-github/design.md` | 📋 Planned |
-| Orchestration | `.kiro/specs/ricecoder-orchestration/design.md` | 📋 Planned |
-| Keybind Customization | `.kiro/specs/ricecoder-keybinds/design.md` | 📋 Planned |
-| Refactoring | `.kiro/specs/ricecoder-refactoring/design.md` | 📋 Planned |
-| IDE | `.kiro/specs/ricecoder-ide/design.md` | 📋 Planned |
+| IDE Integration | `.kiro/specs/ricecoder-ide/design.md` | 📋 Planned |
 | Image Support | `.kiro/specs/ricecoder-images/design.md` | 📋 Planned |
-| Teams | `.kiro/specs/ricecoder-teams/design.md` | 📋 Planned |
-| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/design.md` | 📋 Planned |
-| Domain Agents | `.kiro/specs/ricecoder-domain-agents/design.md` | 📋 Planned |
+| Theme System | `.kiro/specs/ricecoder-themes/design.md` | 📋 Planned |
 
 ## Key Design Decisions
 
@@ -282,40 +298,55 @@ ricecoder/
 - **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅ COMPLETE
 - **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅ COMPLETE
 - **Beta (v0.3.0)**: Phase 3 - MVP features ✅ COMPLETE
-- **Beta (v0.4.0)**: Phase 4 - Validated, hardened, and polished ✅ IN PROGRESS
-- **Production (v1.0.0)**: Deferred - Post-Beta v0.4.0 (after community feedback) 📋 PLANNED
+- **Beta (v0.4.0)**: Phase 4 - Validated, hardened, and polished ✅ COMPLETE
+- **Beta (v0.5.0)**: Phase 5 - Foundation features (Refactoring, Markdown Config, Keybinds) 📋 PLANNED
+- **Beta (v0.6.0)**: Phase 6 - Infrastructure features (Orchestration, Domain Agents, Learning) 📋 PLANNED
+- **Beta (v0.7.0)**: Phase 7 - Integration features (GitHub, Sharing, Teams) 📋 PLANNED
+- **Production (v1.0.0)**: After Phase 7 completion - All core features complete and validated 📋 PLANNED
 
-**Why Extended Beta?**
+**Why Extended Beta with Multiple Phases?**
 - Gather user feedback before production release
 - Identify and fix edge cases in real-world usage
 - Optimize performance based on actual usage patterns
 - Harden security based on community testing
 - Ensure documentation is comprehensive and accurate
 - Integrate community contributions and feedback
-- Extended Beta (v0.4.0) for thorough validation before production
+- Split advanced features into smaller phases (v0.5.0 → v0.6.0 → v0.7.0) for manageable releases
+- Each phase adds value while maintaining stability
+- Foundation features (Phase 5) enable infrastructure features (Phase 6)
+- Infrastructure features enable integration features (Phase 7)
 
 ## Phase Integration Summary
 
-**Total Features**: 37 (11 Phase 1 + 9 Phase 2 + 6 Phase 3 + 7 Phase 4 + 4 Phase 5)
+**Total Features**: 37 (11 Phase 1 + 7 Phase 2 + 3 Phase 3 + 7 Phase 4 + 3 Phase 5 + 3 Phase 6 + 3 Phase 7)
 
-**Beta Release v0.3.0**: ✅ COMPLETE (Phase 3 complete)
+**Beta Release v0.1.0**: ✅ COMPLETE (Phase 1 - Foundation features)
 
-**Beta Release v0.4.0**: ⏳ IN PROGRESS (Phase 4 validation complete, release pending)
+**Beta Release v0.2.0**: ✅ COMPLETE (Phase 2 - Enhanced features)
 
-**Production Release v1.0.0**: 📋 PLANNED (Post-Beta v0.4.0, after community feedback integration)
+**Beta Release v0.3.0**: ✅ COMPLETE (Phase 3 - MVP features)
 
-**Competitive Advantage**: 100% OpenCode parity + spec-driven development + offline-first
+**Beta Release v0.4.0**: ✅ COMPLETE (Phase 4 - Validated, hardened, and polished)
 
-**Key Improvements**:
+**Beta Release v0.5.0**: 📋 PLANNED (Phase 5 - Foundation features: Refactoring, Markdown Config, Keybinds)
 
-- Security: Permissions system in Phase 1
-- Safety: Undo/Redo in Phase 2
-- Quality: Zen models in Phase 2
-- Extensibility: MCP in Phase 3
-- Polish: Themes in Phase 3
-- Adoption: Easy installation in Phase 3
-- Hardening: Performance and security optimization in Phase 4
-- Production: Community feedback integration in Phase 5
+**Beta Release v0.6.0**: 📋 PLANNED (Phase 6 - Infrastructure features: Orchestration, Domain Agents, Learning)
+
+**Beta Release v0.7.0**: 📋 PLANNED (Phase 7 - Integration features: GitHub, Sharing, Teams)
+
+**Production Release v1.0.0**: 📋 PLANNED (Post-Beta v0.7.0, after Phase 7 completion and community feedback integration)
+
+**Competitive Advantage**: 100% OpenCode parity + spec-driven development + offline-first + advanced features + extensibility
+
+**Key Improvements by Phase**:
+
+- **Phase 1**: Security (Permissions system), Foundation (Storage, CLI, TUI, Providers)
+- **Phase 2**: Safety (Undo/Redo), Quality (Zen models), Extensibility (MCP)
+- **Phase 3**: Polish (Themes), Adoption (Easy installation), Intelligence (LSP, Completion, Hooks)
+- **Phase 4**: Hardening (Performance and security optimization), Validation (Community feedback)
+- **Phase 5**: Foundation (Refactoring, Markdown Config, Keybinds) - Enables advanced features
+- **Phase 6**: Infrastructure (Orchestration, Domain Agents, Learning) - Enables integration
+- **Phase 7**: Integration (GitHub, Sharing, Teams) - Completes feature set
 
 See `.kiro/specs/ricecoder-development/REVISED_PRODUCT_PLAN.md` for complete product plan.
 
@@ -421,34 +452,73 @@ These cross-cutting requirements apply across all feature implementations.
 - [x] All Phase 2 tests pass
 - [x] Performance targets met for generation
 
-**Phase 3 In Progress** (Beta v0.3.0):
-- [ ] LSP provides semantic understanding
-- [ ] Tab completion works
-- [ ] Hooks trigger on events
-- [ ] Performance targets met (<2s response)
-- [ ] Documentation complete
-- [ ] All Phase 3 tests pass
-- [ ] Ready for Beta release (not production)
+**Phase 3 Complete** ✅ (Beta v0.3.0):
+- [x] LSP provides semantic understanding
+- [x] Tab completion works
+- [x] Hooks trigger on events
+- [x] Performance targets met (<2s response)
+- [x] Documentation complete
+- [x] All Phase 3 tests pass
+- [x] Ready for Beta release (v0.3.0)
 
-**Phase 4 Planned** (Beta v0.4.0):
-- [ ] Performance optimized
-- [ ] Security audit complete and hardened
-- [ ] User experience polished
-- [ ] Documentation comprehensive
-- [ ] All Phase 4 tests pass
-- [ ] Ready for Beta release (not production)
+**Phase 4 In Progress** (Beta v0.4.0):
+- [x] Performance optimized
+- [x] Security audit complete and hardened
+- [x] User experience polished
+- [x] Documentation comprehensive
+- [x] All Phase 4 tests pass
+- ⏳ Community feedback gathering (ongoing)
+- ⏳ Beta v0.4.0 release (pending)
 
-### Production Release Criteria (v1.0.0 - Phase 5)
+### Phase 5 Exit Criteria (Beta v0.5.0)
 
-After Phase 4 Beta release, final work required:
-- [ ] Final validation complete
-- [ ] All tests passing
+After Phase 4 Beta release, Phase 5 work required:
+- [ ] Refactoring operations safe and validated
+- [ ] Markdown configuration system ready
+- [ ] Keybind customization available
+- [ ] All Phase 5 tests passing with >80% coverage
 - [ ] Security audit passed
 - [ ] Performance benchmarks met
-- [ ] Production deployment guide
-- [ ] Enterprise feature support
-- [ ] SLA and support documentation
-- [ ] Ready for production release
+- [ ] Documentation complete and validated
+- [ ] Ready for Beta release (v0.5.0)
+
+### Phase 6 Exit Criteria (Beta v0.6.0)
+
+After Phase 5 Beta release, Phase 6 work required:
+- [ ] Orchestration engine functional
+- [ ] Domain-specific agents operational
+- [ ] Learning system implemented and tested
+- [ ] All Phase 6 tests passing with >80% coverage
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Documentation complete and validated
+- [ ] Ready for Beta release (v0.6.0)
+
+### Phase 7 Exit Criteria (Beta v0.7.0)
+
+After Phase 6 Beta release, Phase 7 work required:
+- [ ] GitHub integration complete and working
+- [ ] Conversation sharing enabled and validated
+- [ ] Team collaboration features operational
+- [ ] All Phase 7 tests passing with >80% coverage
+- [ ] Security audit passed
+- [ ] Performance benchmarks met
+- [ ] Documentation complete and validated
+- [ ] Ready for Beta release (v0.7.0)
+
+### Production Release Criteria (v1.0.0)
+
+After Phase 7 Beta release, final work required:
+- [ ] All Phase 5-7 features validated in production
+- [ ] Community feedback integrated
+- [ ] Final validation complete
+- [ ] All tests passing with >80% coverage
+- [ ] Security audit passed with no critical issues
+- [ ] Performance benchmarks met
+- [ ] Production deployment guide complete
+- [ ] Enterprise feature support ready
+- [ ] SLA and support documentation complete
+- [ ] Ready for production release (v1.0.0)
 
 ---
 
