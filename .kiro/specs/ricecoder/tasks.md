@@ -581,7 +581,7 @@ MVP features for Beta release (v0.3.0).
 
 **Status**: 3/3 features complete ✅ (LSP ✅, Completion ✅, Hooks ✅)
 
-**Note**: Phase 3 completes Beta v0.3.0. Phase 4 will polish and harden for Beta v0.4.0. Production release (v1.0.0) will follow in Phase 5.
+**Note**: Phase 3 completes Beta v0.3.0. Phase 4 will polish and harden for Beta v0.4.0.
 
 **Implementation Note**: Phase 3 features are implemented as separate crates in `projects/ricecoder/crates/ricecoder-{feature}/`.
 
@@ -710,7 +710,7 @@ Beta polishing and hardening for v0.4.0 release.
 
 **Status**: 0/5 features planned 📋 (NEXT PHASE TO WORK ON)
 
-**Note**: Phase 4 continues Beta with v0.4.0. Production release (v1.0.0) will follow in Phase 5 after final validation.
+**Note**: Phase 4 continues Beta with v0.4.0 for comprehensive validation and hardening.
 
 **Implementation Note**: Phase 4 features are implemented as separate crates in `projects/ricecoder/crates/ricecoder-{feature}/` following the same pattern as Phase 3.
 
@@ -889,7 +889,6 @@ Beta polishing and hardening for v0.4.0 release.
   - [x] 29.3 Post-release support
     - Monitor for issues and bug reports
     - Respond to user feedback
-    - Plan for Phase 5 production release
     - Create post-release roadmap
     - _Requirements: All NFRs_
 
@@ -901,7 +900,7 @@ Extended Beta validation, hardening, and community feedback integration.
 
 **Status**: 3/3 validation tasks complete ✅
 
-**Note**: Phase 4 continues with comprehensive validation and hardening. Production release (v1.0.0) deferred to allow for extended community feedback and refinement during Beta v0.4.0.
+**Note**: Phase 4 continues with comprehensive validation and hardening for extended community feedback and refinement during Beta v0.4.0.
 
 - [x] 29. Beta v0.4.0 Release Checkpoint
 
@@ -1029,9 +1028,6 @@ All Phase 2 features are complete and archived at `.kiro/specs/ricecoder/done-sp
 | User Experience Polish | Phase 4 | 📋 Planned |
 | Documentation & Support | Phase 4 | 📋 Planned |
 | External LSP Integration | Phase 4 (End) | 📋 Planned |
-| Final Validation | Phase 5 | 📋 Planned |
-| Production Release (v1.0.0) | Phase 5 | 📋 Planned |
-| Post-Release Support | Phase 5 | 📋 Planned |
 
 ---
 
