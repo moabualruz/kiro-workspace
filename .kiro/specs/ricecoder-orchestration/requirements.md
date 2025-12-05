@@ -40,10 +40,13 @@ The Multi-Project Orchestration module enables workspace-level operations across
 
 **Project Context**: All terms and features in this spec refer to the **standalone RiceCoder project** (`projects/ricecoder/`), not the automation folder.
 
-- **Workspace**: Collection of related projects
-- **Cross-Project Dependency**: Dependencies between different projects
-- **Orchestration**: Coordinated execution across multiple projects
-- **Workspace Rules**: Rules that apply across all projects in workspace
+- **Workspace**: Collection of related projects managed together
+- **Project**: Individual codebase within the workspace (e.g., ricecoder, ricecoder-lsp, ricecoder-completion)
+- **Cross-Project Dependency**: Dependencies between different projects in the workspace
+- **Orchestration**: Coordinated execution and management across multiple projects
+- **Workspace Rules**: Rules and policies that apply across all projects in the workspace
+- **Dependency Graph**: Directed graph representing relationships between projects
+- **Impact Analysis**: Assessment of how changes in one project affect dependent projects
 
 ---
 
@@ -55,11 +58,11 @@ The Multi-Project Orchestration module enables workspace-level operations across
 
 #### Acceptance Criteria
 
-1. WHEN defining workspace THEN the system SHALL detect related projects
-2. WHEN managing projects THEN the system SHALL track project relationships
-3. WHEN configuring THEN the system SHALL support workspace-level configuration
-4. WHEN applying rules THEN the system SHALL enforce workspace rules across projects
-5. WHEN monitoring THEN the system SHALL provide workspace-level status
+1. WHEN scanning a workspace THEN the system SHALL discover all projects and their metadata
+2. WHEN querying workspace state THEN the system SHALL return accurate project relationships and status
+3. WHEN loading workspace configuration THEN the system SHALL apply workspace-level settings to all projects
+4. WHEN enforcing workspace rules THEN the system SHALL validate compliance across all projects
+5. WHEN reporting workspace status THEN the system SHALL provide aggregated metrics and health indicators
 
 **Priority**: MUST
 
@@ -71,11 +74,11 @@ The Multi-Project Orchestration module enables workspace-level operations across
 
 #### Acceptance Criteria
 
-1. WHEN executing commands THEN the system SHALL support cross-project execution
-2. WHEN making changes THEN the system SHALL coordinate dependent project updates
-3. WHEN testing THEN the system SHALL run tests across affected projects
-4. WHEN deploying THEN the system SHALL support coordinated deployments
-5. WHEN rolling back THEN the system SHALL support workspace-level rollback
+1. WHEN executing a batch command THEN the system SHALL apply it to all specified projects in dependency order
+2. WHEN updating a project THEN the system SHALL automatically update dependent projects with new versions
+3. WHEN running tests THEN the system SHALL execute tests across all affected projects and report results
+4. WHEN deploying changes THEN the system SHALL coordinate deployment across dependent projects
+5. WHEN an operation fails THEN the system SHALL support rolling back changes across all affected projects
 
 **Priority**: MUST
 
@@ -87,11 +90,11 @@ The Multi-Project Orchestration module enables workspace-level operations across
 
 #### Acceptance Criteria
 
-1. WHEN analyzing THEN the system SHALL map cross-project dependencies
-2. WHEN updating THEN the system SHALL validate dependency compatibility
-3. WHEN changing THEN the system SHALL update dependent projects automatically
-4. WHEN versioning THEN the system SHALL coordinate version updates
-5. WHEN reporting THEN the system SHALL provide dependency impact reports
+1. WHEN scanning projects THEN the system SHALL build a complete dependency graph showing all cross-project relationships
+2. WHEN updating a dependency THEN the system SHALL validate that the new version is compatible with all dependent projects
+3. WHEN a project changes THEN the system SHALL identify all affected downstream projects
+4. WHEN releasing a new version THEN the system SHALL coordinate version updates across dependent projects
+5. WHEN analyzing impact THEN the system SHALL generate reports showing which projects are affected by proposed changes
 
 **Priority**: SHOULD
 
