@@ -18,6 +18,8 @@
 
 This design describes the integration of external LSP servers into ricecoder to provide real semantic intelligence. The architecture uses a proxy pattern where ricecoder acts as an LSP client to external servers while maintaining its own LSP server interface for editors.
 
+The system supports **unlimited LSP servers** through configuration-driven output mapping. Any LSP server implementing the Language Server Protocol can be configured, and non-standard response formats can be handled through transformation rules that map LSP output to ricecoder's internal models.
+
 ---
 
 ## Architecture
@@ -81,6 +83,13 @@ projects/ricecoder/crates/ricecoder-external-lsp/
 │   │   ├── config.rs            # Registry configuration
 │   │   ├── discovery.rs         # LSP server discovery
 │   │   └── defaults.rs          # Default server configurations
+│   ├── mapping/
+│   │   ├── mod.rs               # Re-exports
+│   │   ├── transformer.rs       # Output transformation engine
+│   │   ├── json_path.rs         # JSON path expression parser
+│   │   ├── completion.rs        # Completion mapping
+│   │   ├── diagnostics.rs       # Diagnostics mapping
+│   │   └── hover.rs             # Hover mapping
 │   ├── merger/
 │   │   ├── mod.rs               # Re-exports
 │   │   ├── completion.rs        # Completion merging
@@ -90,6 +99,7 @@ projects/ricecoder/crates/ricecoder-external-lsp/
 ├── tests/
 │   ├── process_manager_tests.rs
 │   ├── client_tests.rs
+│   ├── mapping_tests.rs
 │   └── integration_tests.rs
 └── Cargo.toml
 ```
@@ -124,6 +134,54 @@ pub struct LspServerConfig {
     pub max_restarts: u32,
     /// Idle timeout before shutdown (0 = never)
     pub idle_timeout_ms: u64,
+    /// Output mapping rules for transforming LSP responses
+    pub output_mapping: Option<OutputMappingConfig>,
+}
+
+/// Configuration for mapping LSP server output to ricecoder models
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct OutputMappingConfig {
+    /// Mapping rules for completion items
+    pub completion: Option<CompletionMappingRules>,
+    /// Mapping rules for diagnostics
+    pub diagnostics: Option<DiagnosticsMappingRules>,
+    /// Mapping rules for hover information
+    pub hover: Option<HoverMappingRules>,
+    /// Custom transformation functions (by name)
+    pub custom_transforms: Option<HashMap<String, String>>,
+}
+
+/// Mapping rules for completion items
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CompletionMappingRules {
+    /// JSON path to completion items array
+    pub items_path: String,  // e.g., "$.result.items"
+    /// Field mappings for each completion item
+    pub field_mappings: HashMap<String, String>,  // e.g., {"label": "$.label", "detail": "$.detail"}
+    /// Optional transformation function name
+    pub transform: Option<String>,
+}
+
+/// Mapping rules for diagnostics
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct DiagnosticsMappingRules {
+    /// JSON path to diagnostics array
+    pub items_path: String,  // e.g., "$.result"
+    /// Field mappings for each diagnostic
+    pub field_mappings: HashMap<String, String>,
+    /// Optional transformation function name
+    pub transform: Option<String>,
+}
+
+/// Mapping rules for hover information
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct HoverMappingRules {
+    /// JSON path to hover content
+    pub content_path: String,  // e.g., "$.result.contents"
+    /// Field mappings for hover data
+    pub field_mappings: HashMap<String, String>,
+    /// Optional transformation function name
+    pub transform: Option<String>,
 }
 
 /// Registry of all configured LSP servers
@@ -350,6 +408,73 @@ impl LspClient {
 
 ---
 
+## Output Mapping and Transformation
+
+### Mapping Architecture
+
+The output mapping system transforms LSP server responses to ricecoder's internal models using configuration-driven rules:
+
+```
+LSP Server Response (JSON)
+  ↓ (Extract via JSON path)
+Raw Fields
+  ↓ (Apply field mappings)
+Intermediate Model
+  ↓ (Apply transformation function)
+Ricecoder Model (CompletionItem, Diagnostic, etc.)
+```
+
+### JSON Path Expression Support
+
+The system uses JSON path expressions to extract fields from LSP responses:
+
+- `$.result.items` - Array of items in result
+- `$.result.items[*].label` - Label field from each item
+- `$.result.contents.value` - Nested field access
+- `$[0].range.start.line` - Array indexing
+
+### Transformation Functions
+
+Custom transformation functions can be registered to handle complex mappings:
+
+```rust
+pub trait OutputTransformer: Send + Sync {
+    /// Transform extracted fields to ricecoder model
+    fn transform(&self, fields: serde_json::Value) -> Result<serde_json::Value, TransformError>;
+}
+
+/// Built-in transformers
+pub struct CompletionTransformer;
+pub struct DiagnosticTransformer;
+pub struct HoverTransformer;
+```
+
+### Configuration Example
+
+```yaml
+servers:
+  custom-lsp:
+    language: custom
+    extensions: [".custom"]
+    executable: custom-lsp-server
+    output_mapping:
+      completion:
+        items_path: "$.completions"  # Non-standard path
+        field_mappings:
+          label: "$.name"            # Non-standard field name
+          detail: "$.description"
+          kind: "$.type"
+        transform: "custom_completion_transform"
+      diagnostics:
+        items_path: "$.issues"       # Non-standard path
+        field_mappings:
+          message: "$.error_message"
+          range: "$.location"
+          severity: "$.level"
+```
+
+---
+
 ## Response Merging Strategy
 
 ### Completion Merging
@@ -483,6 +608,12 @@ pub type Result<T> = std::result::Result<T, ExternalLspError>;
 *For any* configuration change, the system SHALL reload without losing active LSP connections or pending requests.
 
 **Validates: Requirements ELSP-2.4**
+
+### Property 5: Output Mapping Correctness
+
+*For any* LSP server response and configured output mapping rules, the transformed result SHALL contain all required fields mapped correctly, and invalid mappings SHALL be rejected with clear error messages.
+
+**Validates: Requirements ELSP-2.5**
 
 ---
 

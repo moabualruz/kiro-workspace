@@ -36,10 +36,13 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 - **LSP Proxy**: Middleware that routes requests between ricecoder and appropriate external LSP servers
 - **Capability Negotiation**: LSP handshake process to determine supported features
 - **Workspace Root**: The root directory of the project being analyzed
-- **Language Server Registry**: Configuration mapping languages to their LSP server executables
+- **Language Server Registry**: Configuration mapping languages to their LSP server executables and transformation rules
 - **Fallback Provider**: Internal completion/diagnostics provider used when external LSP is unavailable
 - **Health Check**: Periodic verification that external LSP servers are responsive
 - **Graceful Degradation**: Falling back to internal providers when external LSP fails
+- **Output Mapping**: Configuration-driven transformation rules that convert LSP server responses to ricecoder internal models
+- **Transformation Rule**: A rule that extracts and transforms fields from LSP server responses using JSON path expressions
+- **JSON Path Expression**: A query language for extracting values from JSON structures (e.g., `$.result.items[*].label`)
 
 ---
 
@@ -72,7 +75,7 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 
 ### Requirement 2: LSP Server Registry and Configuration
 
-**User Story:** As a system administrator, I want to configure which LSP servers to use for each language, so that I can customize the development environment.
+**User Story:** As a system administrator, I want to configure which LSP servers to use for each language and map their output to ricecoder models, so that I can support unlimited LSP servers and customize the development environment.
 
 #### Acceptance Criteria (ELSP-2)
 
@@ -82,6 +85,22 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 4. WHEN configuration changes THEN the system SHALL reload without restarting ricecoder
 5. WHEN an LSP server executable is not found THEN the system SHALL report clear error with installation instructions
 6. WHEN multiple LSP servers are configured for a language THEN the system SHALL use the first available
+7. WHEN an LSP server is not in the built-in list THEN the system SHALL support configuring it via configuration files
+8. WHEN LSP server output needs mapping to ricecoder models THEN the system SHALL use configured transformation rules
+
+### Requirement 2.5: LSP Output Mapping and Transformation
+
+**User Story:** As a developer, I want to map external LSP server output to ricecoder's internal models, so that I can support any LSP server regardless of its response format variations.
+
+#### Acceptance Criteria (ELSP-2.5)
+
+1. WHEN an LSP server returns completion items THEN the system SHALL apply configured transformation rules to map to ricecoder CompletionItem
+2. WHEN an LSP server returns diagnostics THEN the system SHALL apply configured transformation rules to map to ricecoder Diagnostic
+3. WHEN an LSP server returns hover information THEN the system SHALL apply configured transformation rules to map to ricecoder HoverInfo
+4. WHEN transformation rules are not defined THEN the system SHALL use default LSP-compliant mapping
+5. WHEN transformation rules contain invalid expressions THEN the system SHALL report clear error with rule location
+6. WHEN LSP server response structure differs from standard THEN the system SHALL support custom JSON path expressions for field extraction
+7. WHEN multiple transformation rules apply THEN the system SHALL apply them in order with output of one feeding into next
 
 ### Requirement 3: LSP Client Communication
 
@@ -214,7 +233,11 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 
 ## Supported External LSP Servers
 
-### Tier 1 (Full Support)
+### Unlimited LSP Support
+
+The system supports **any** LSP server that implements the Language Server Protocol, regardless of whether it's in the built-in list. Configuration-driven output mapping enables support for LSP servers with non-standard response formats.
+
+### Built-in Tier 1 (Pre-configured)
 
 | Language | LSP Server | Executable | Notes |
 |----------|------------|------------|-------|
@@ -222,7 +245,7 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 | TypeScript/JavaScript | tsserver | `typescript-language-server` | Via typescript-language-server wrapper |
 | Python | pylsp | `pylsp` | Python Language Server |
 
-### Tier 2 (Basic Support)
+### Built-in Tier 2 (Pre-configured)
 
 | Language | LSP Server | Executable | Notes |
 |----------|------------|------------|-------|
@@ -231,7 +254,7 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 | Kotlin | kotlin-language-server | `kotlin-language-server` | JetBrains Kotlin LSP |
 | Dart | dart-language-server | `dart language-server` | Dart SDK LSP |
 
-### Tier 3 (Community Support)
+### Built-in Tier 3 (Pre-configured)
 
 | Language | LSP Server | Executable | Notes |
 |----------|------------|------------|-------|
@@ -240,16 +263,29 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 | Ruby | solargraph | `solargraph` | Ruby LSP |
 | PHP | intelephense | `intelephense` | PHP LSP |
 
+### Custom LSP Servers
+
+Any LSP server can be configured via `lsp-servers.yaml` with optional output mapping rules. Examples:
+
+- Custom language-specific LSP servers
+- Proprietary LSP implementations
+- LSP servers with non-standard response formats
+- LSP servers with custom extensions
+
 ---
 
 ## Success Criteria
 
 - [ ] External LSP servers can be spawned and managed automatically
 - [ ] LSP server registry is configurable via YAML
+- [ ] Unlimited LSP servers are supported (not limited to built-in list)
+- [ ] Output mapping rules can be configured for LSP server responses
 - [ ] Completions from external LSP servers are integrated
 - [ ] Diagnostics from external LSP servers are displayed
 - [ ] Hover and navigation work with external LSP servers
 - [ ] Graceful degradation to internal providers works
+- [ ] Custom LSP servers can be added without code changes
+- [ ] LSP server output can be transformed to ricecoder models via configuration
 - [ ] Performance targets are met
 - [ ] All tests pass (unit, integration, property-based)
 - [ ] Documentation is complete
@@ -257,6 +293,7 @@ The current ricecoder LSP and completion systems use internal, hardcoded rules t
 - [ ] Internal providers are marked as fallback with clear documentation
 - [ ] Code cleanup is complete with no redundant code paths
 - [ ] Migration notes are available for users
+- [ ] Configuration examples for custom LSP servers are provided
 
 ---
 
