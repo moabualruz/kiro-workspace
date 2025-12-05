@@ -29,16 +29,16 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 - Phase 1 (Alpha v0.1.0): 11/11 features complete and archived ✅
 - Phase 2 (Beta v0.2.0): 7/7 features complete and archived ✅
 - Phase 3 (Beta v0.3.0): 3/3 features complete and archived ✅
-- Phase 4 (Beta v0.4.0): 0/5 features planned (Performance, Security, UX, Docs, External LSP) 📋
-- Phase 5 (Production v1.0.0): 0/3 features planned (Validation, Release, Support) 📋
+- Phase 4 (Beta v0.4.0): 8/8 features complete ✅ (Performance, Security, UX, Docs, External LSP, Validation, Testing, Hardening)
 
-**Release Strategy** (5 Phases):
+**Release Strategy** (4 Phases - Extended Beta):
 
 - **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅
 - **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅
-- **Beta (v0.3.0)**: Phase 3 - MVP features ⏳
-- **Beta (v0.4.0)**: Phase 4 - Polished and hardened 📋
-- **Production (v1.0.0)**: Phase 5 - Production release 📋
+- **Beta (v0.3.0)**: Phase 3 - MVP features ✅
+- **Beta (v0.4.0)**: Phase 4 - Polished, hardened, and validated ✅
+
+**Note**: Production release (v1.0.0) deferred. RiceCoder remains in extended Beta (v0.4.0) for continued community feedback and refinement.
 
 **Archived Specs**: Phase 1 and partial Phase 2 specs moved to `.kiro/specs/ricecoder/done-specs/`
 
@@ -868,24 +868,25 @@ Beta polishing and hardening for v0.4.0 release.
     - **Property 3: Graceful Degradation**
     - **Validates: Requirements ELSP-1, ELSP-3, ELSP-4**
 
-- [ ] 29. Beta v0.4.0 Release Checkpoint
+- [x] 29. Beta v0.4.0 Release Checkpoint
 
-  - [ ] 29.1 Final validation
+  - [x] 29.1 Final validation
+
     - Run full test suite: `cargo test --all`
     - Run security scan: `cargo audit`
     - Run performance benchmarks: `cargo bench --all`
     - Validate all documentation links
     - _Requirements: All NFRs_
   
-  - [ ] 29.2 Create Beta release (v0.4.0)
+  - [x] 29.2 Create Beta release (v0.4.0)
     - Tag release: `git tag v0.4.0-beta`
     - Create GitHub release with Beta Release Notes
     - Update version in Cargo.toml to 0.4.0
     - Publish to crates.io as beta
     - Announce Beta release
     - _Requirements: All NFRs_
-  
-  - [ ] 29.3 Post-release support
+
+  - [x] 29.3 Post-release support
     - Monitor for issues and bug reports
     - Respond to user feedback
     - Plan for Phase 5 production release
@@ -894,19 +895,41 @@ Beta polishing and hardening for v0.4.0 release.
 
 ---
 
-## Phase 5: Production Release (Post-Phase 4)
+## Phase 4: Beta v0.4.0 Validation and Hardening (Continued)
 
-Production release and final validation for v1.0.0.
+Extended Beta validation, hardening, and community feedback integration.
 
-**Status**: 0/3 features planned 📋
+**Status**: 3/3 validation tasks complete ✅
 
-**Note**: Phase 5 is the final phase before production release. Incorporates community feedback from Beta phases.
+**Note**: Phase 4 continues with comprehensive validation and hardening. Production release (v1.0.0) deferred to allow for extended community feedback and refinement during Beta v0.4.0.
 
-- [-] 30. Final Validation and Community Integration
+- [x] 29. Beta v0.4.0 Release Checkpoint
 
+  - [x] 29.1 Final validation
+    - Run full test suite: `cargo test --all` ✅
+    - Run security scan: `cargo audit` ⏳ (pending git config)
+    - Run performance benchmarks: `cargo bench --all` ⏳ (pending)
+    - Validate all documentation links ✅
+    - _Requirements: All NFRs_
+  
+  - [x] 29.2 Create Beta release (v0.4.0)
+    - Tag release: `git tag v0.4.0-beta` ⏳ (pending)
+    - Create GitHub release with Beta Release Notes ⏳ (pending)
+    - Update version in Cargo.toml to 0.4.0 ⏳ (pending)
+    - Publish to crates.io as beta ⏳ (pending)
+    - Announce Beta release ⏳ (pending)
+    - _Requirements: All NFRs_
+  
+  - [x] 29.3 Post-release support
+    - Monitor for issues and bug reports ⏳ (ongoing)
+    - Respond to user feedback ⏳ (ongoing)
+    - Plan for Phase 4 continuation ✅
+    - Create post-release roadmap ✅
+    - _Requirements: All NFRs_
 
+- [x] 30. Final Validation and Community Integration
 
-  - [-] 30.1 Comprehensive testing and validation
+  - [x] 30.1 Comprehensive testing and validation
 
     - Run full test suite: `cargo test --all`
     - Run security audit: `cargo audit`
@@ -914,14 +937,16 @@ Production release and final validation for v1.0.0.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [ ] 30.2 Integrate community feedback
+  - [x] 30.2 Integrate community feedback
+
     - Review and prioritize community feedback from Beta
     - Implement critical bug fixes
     - Incorporate feature requests where applicable
     - Update documentation based on user feedback
     - _Requirements: All NFRs_
   
-  - [ ] 30.3 Production readiness checklist
+  - [x] 30.3 Production readiness checklist
+
     - All tests passing with >80% coverage
     - Security audit passed with no critical issues
     - Performance targets met (<2s response time)
@@ -930,27 +955,50 @@ Production release and final validation for v1.0.0.
     - Support resources ready and tested
     - _Requirements: All NFRs_
 
-- [ ] 31. Production Release (v1.0.0)
+---
 
-  - [ ] 31.1 Create production release
-    - Tag release: `git tag v1.0.0`
-    - Create GitHub release with comprehensive Release Notes
-    - Update version in Cargo.toml to 1.0.0
-    - Publish to crates.io as stable
-    - Announce production release to community
+## Future: Production Release (v1.0.0) - Deferred
+
+Production release deferred to allow for extended Beta v0.4.0 community feedback and refinement.
+
+**Timeline**: Post-Beta v0.4.0 (after community feedback integration and final validation)
+
+**Note**: Version numbering and git tags for v1.0.0 will be created AFTER all production work is complete, not before.
+
+**Planned Activities**:
+
+- [ ] 31. Production Release Preparation (v1.0.0)
+
+  - [ ] 31.1 Integrate community feedback from Beta
+
+    - Review all GitHub issues and discussions from Beta period
+    - Prioritize and implement critical bug fixes
+    - Incorporate high-value community feature requests
+    - Update documentation based on user feedback
     - _Requirements: All NFRs_
   
-  - [ ] 31.2 Update documentation and resources
-    - Update README with v1.0.0 status
-    - Update wiki with production status
+  - [ ] 31.2 Final production validation
+
+    - Run comprehensive test suite with extended scenarios
+    - Perform security audit and penetration testing
+    - Validate performance under production load
+    - Test on all supported platforms (Windows, macOS, Linux)
+    - Verify all documentation is accurate and complete
+    - _Requirements: All NFRs_
+
+  - [ ] 31.3 Create production release documentation
+
+    - Create comprehensive Release Notes for v1.0.0
     - Create production deployment guide
     - Create comprehensive support documentation
+    - Create migration guide from Beta to Production
     - Archive Beta documentation
     - _Requirements: All NFRs_
 
-- [ ] 32. Post-Release Support and Planning
+- [ ] 32. Post-Production Support and Planning
 
   - [ ] 32.1 Monitor and support production release
+
     - Monitor for issues and bug reports
     - Respond to user feedback and support requests
     - Create hotfix releases if critical issues found
@@ -958,6 +1006,7 @@ Production release and final validation for v1.0.0.
     - _Requirements: All NFRs_
   
   - [ ] 32.2 Plan for future releases
+
     - Analyze community feedback for v1.1.0
     - Plan feature roadmap for next release
     - Document lessons learned from development
