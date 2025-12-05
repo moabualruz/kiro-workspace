@@ -731,7 +731,7 @@ Beta polishing and hardening for v0.4.0 release.
     - Implement cache invalidation strategies
     - Add cache statistics and monitoring
     - _Requirements: NFR-1 (Performance)_
-  
+
   - [x] 24.3 Optimize memory usage
 
     - Profile memory allocations using `valgrind` or similar
@@ -740,9 +740,10 @@ Beta polishing and hardening for v0.4.0 release.
     - Document memory optimization results
     - _Requirements: NFR-1 (Performance)_
 
-- [ ] 25. Security Hardening
+- [x] 25. Security Hardening
 
-  - [ ] 25.1 Conduct comprehensive security audit
+  - [x] 25.1 Conduct comprehensive security audit
+
     - Review all input validation points
     - Review secret/credential handling
     - Review file permission checks
@@ -750,14 +751,15 @@ Beta polishing and hardening for v0.4.0 release.
     - Document findings and create remediation plan
     - _Requirements: NFR-3 (Security)_
   
-  - [ ] 25.2 Implement security best practices
+  - [x] 25.2 Implement security best practices
     - Add rate limiting for API calls
     - Implement request signing where applicable
     - Enhance audit logging for security events
     - Add security headers to responses
     - _Requirements: NFR-3 (Security)_
-  
-  - [ ] 25.3 Add security documentation
+
+  - [x] 25.3 Add security documentation
+
     - Create security best practices guide
     - Document vulnerability reporting process
     - Create security update policy
@@ -810,45 +812,51 @@ Beta polishing and hardening for v0.4.0 release.
     - Create backup and recovery guide
     - _Requirements: NFR-4 (Usability)_
 
-- [ ] 28. External LSP Server Integration
+- [x] 28. External LSP Server Integration
 
   **Status**: Not Started
   **Spec**: `.kiro/specs/ricecoder-external-lsp/`
   **Purpose**: Integrate with external LSP servers (rust-analyzer, tsserver, pylsp, etc.) for real semantic intelligence
 
-  - [ ] 28.1 LSP Server Registry and Configuration
+  - [x] 28.1 LSP Server Registry and Configuration
+
     - Create ricecoder-external-lsp crate
     - Implement configuration loading from YAML
     - Implement LSP server discovery
     - Create default configurations for Tier 1 servers
     - _Requirements: ELSP-0, ELSP-2, ELSP-7_
 
-  - [ ] 28.2 Process Manager
+  - [x] 28.2 Process Manager
+
     - Implement process spawning and lifecycle management
     - Implement health checking and auto-restart
     - Implement client pool management
     - _Requirements: ELSP-1_
 
-  - [ ] 28.3 LSP Client Communication
+  - [x] 28.3 LSP Client Communication
+
     - Implement JSON-RPC 2.0 protocol handler
     - Implement capability negotiation
     - Implement request/response correlation
     - Implement document synchronization
     - _Requirements: ELSP-3_
 
-  - [ ] 28.4 Semantic Feature Integration
+  - [x] 28.4 Semantic Feature Integration
+
     - Implement completion forwarding and merging
     - Implement diagnostics forwarding and merging
     - Implement hover and navigation forwarding
     - _Requirements: ELSP-4, ELSP-5, ELSP-6_
 
-  - [ ] 28.5 Tier 1 Server Support
+  - [x] 28.5 Tier 1 Server Support
+
     - rust-analyzer support
     - typescript-language-server support
     - pylsp support
     - _Requirements: ELSP-1, ELSP-4, ELSP-5, ELSP-6_
 
-  - [ ] 28.6 Write property tests for external LSP
+  - [x] 28.6 Write property tests for external LSP
+
     - **Property 1: Process Lifecycle Consistency**
     - **Property 2: Request-Response Correlation**
     - **Property 3: Graceful Degradation**
