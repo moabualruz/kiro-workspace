@@ -666,13 +666,13 @@ MVP features for Beta release (v0.3.0).
 
   - [x] 23.2 Validate Beta v0.3.0 exit criteria
 
-    - [ ] LSP provides semantic understanding
-    - [ ] Tab completion works with context awareness
-    - [ ] Hooks trigger on events correctly
-    - [ ] Performance targets met (<2s response time)
-    - [ ] All integration tests pass
-    - [-] Documentation is complete
-    - [ ] Ready for Beta release (v0.3.0)
+    - [x] LSP provides semantic understanding
+    - [x] Tab completion works with context awareness
+    - [x] Hooks trigger on events correctly
+    - [x] Performance targets met (<2s response time)
+    - [x] All integration tests pass
+    - [x] Documentation is complete
+    - [x] Ready for Beta release (v0.3.0)
 
   - [x] 23.3 Archive Phase 3 Completed Specs
 
@@ -682,24 +682,19 @@ MVP features for Beta release (v0.3.0).
 
   - [x] 23.4 Update Wiki Documentation for Phase 3
 
-
-
-
     - Create/update wiki pages for each Phase 3 feature
     - Add feature documentation to `projects/ricecoder.wiki/`
     - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
     - Update [Project Status](../ricecoder.wiki/Project-Status.md)
     - Create feature-specific guides:
-      - [ ] LSP Integration guide
-      - [ ] Code Completion guide
-      - [ ] Hooks System guide
+      - [x] LSP Integration guide
+      - [x] Code Completion guide
+      - [x] Hooks System guide
     - Update main README with Phase 3 status
     - Create Beta Release Notes (v0.3.0)
     - Commit with message: "Document Phase 3 features in wiki"
 
-  - [-] 23.5 Create Beta Release (v0.3.0)
-
-
+  - [x] 23.5 Create Beta Release (v0.3.0)
 
     - Tag release: `git tag v0.3.0-beta`
     - Create GitHub release with Beta Release Notes
