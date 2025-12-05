@@ -102,13 +102,13 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1 & 2 specs.
 | Sessions | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/` | ✅ Archived | Multi-session, persistence |
 | Modes | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/` | ✅ Archived | Code/Ask/Vibe modes, Think More |
 
-### Phase 3: MVP (Weeks 13-16) - Production Ready ⏳ IN PROGRESS
+### Phase 3: MVP (Weeks 13-16) - Production Ready ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| LSP Integration | `.kiro/specs/ricecoder-lsp/` | ⏳ In Progress | Semantic understanding, diagnostics |
-| Completion | `.kiro/specs/ricecoder-completion/` | ⏳ In Progress | Tab completion, ghost text |
-| Hooks | `.kiro/specs/ricecoder-hooks/` | ⏳ In Progress | Event-driven automation |
+| LSP Integration | `.kiro/specs/ricecoder/done-specs/ricecoder-lsp/` | ✅ Archived | Semantic understanding, diagnostics |
+| Completion | `.kiro/specs/ricecoder/done-specs/ricecoder-completion/` | ✅ Archived | Tab completion, ghost text |
+| Hooks | `.kiro/specs/ricecoder/done-specs/ricecoder-hooks/` | ✅ Archived | Event-driven automation |
 
 ### Phase 4: Beta MVP Polishing (Weeks 17-20) - Hardening and Optimization
 

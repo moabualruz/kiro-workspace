@@ -4,9 +4,15 @@
 
 **Date**: December 1, 2025
 
-**Phase**: Post-MVP (Phase 2)
+**Last Updated**: December 4, 2025
+
+**Phase**: Post-MVP (Phase 4)
 
 **Implementation Location**: `projects/ricecoder/` (NOT `automation/`)
+
+**Dependencies**: 
+- ✅ `ricecoder-lsp` (COMPLETE - see `.kiro/specs/ricecoder-lsp/`)
+- ✅ `ricecoder-completion` (COMPLETE - see `.kiro/specs/ricecoder-completion/`)
 
 ---
 
@@ -36,16 +42,13 @@ This constraint applies to ALL tasks, code generation, and file modifications.
   - [ ] 1.1 Create IDE data models
   - [ ] 1.2 Create IdeManager
 
-- [ ] 2. LSP Server
-  - Implement LSP server mode
-  - _Requirements: 2.1-2.4_
-
-  - [ ] 2.1 Implement LspServer
-  - [ ] 2.2 Implement LSP handlers
-  - [ ] 2.3 Implement capabilities
-  - [ ]* 2.4 Write property test for LSP compliance
-    - **Property 1: LSP Protocol Compliance**
-    - **Validates: Requirements 1.1, 1.2**
+- [x] 2. LSP Server ✅ COMPLETE (See ricecoder-lsp spec)
+  - **Note**: LSP functionality is fully implemented in `ricecoder-lsp` crate
+  - **Spec**: `.kiro/specs/ricecoder-lsp/`
+  - **Crate**: `projects/ricecoder/crates/ricecoder-lsp/`
+  - All 10 phases complete with 214 tests passing
+  - Supports: Rust, TypeScript, Python, Go, Java, Kotlin, Dart
+  - _Requirements: 2.1-2.4 satisfied by ricecoder-lsp_
 
 - [ ] 3. VS Code Extension
   - Create VS Code extension

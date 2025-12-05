@@ -226,13 +226,13 @@ ricecoder/
 | Sessions | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/design.md` | ✅ Archived |
 | Modes | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/design.md` | ✅ Archived |
 
-### Phase 3: Production MVP (Weeks 13-16) - 3 Features ⏳ IN PROGRESS
+### Phase 3: Production MVP (Weeks 13-16) - 3 Features ✅ COMPLETE
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| LSP | `.kiro/specs/ricecoder-lsp/design.md` | ⏳ In Progress |
-| Completion | `.kiro/specs/ricecoder-completion/design.md` | ⏳ In Progress |
-| Hooks | `.kiro/specs/ricecoder-hooks/design.md` | ⏳ In Progress |
+| LSP | `.kiro/specs/ricecoder/done-specs/ricecoder-lsp/design.md` | ✅ Archived |
+| Completion | `.kiro/specs/ricecoder/done-specs/ricecoder-completion/design.md` | ✅ Archived |
+| Hooks | `.kiro/specs/ricecoder/done-specs/ricecoder-hooks/design.md` | ✅ Archived |
 
 ### Phase 4: Advanced Features (Weeks 17-24) - 11 Features 📋 PLANNED
 
