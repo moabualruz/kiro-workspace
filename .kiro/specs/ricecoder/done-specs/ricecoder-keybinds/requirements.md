@@ -30,7 +30,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 Keybind Customization enables users to customize all keyboard shortcuts in `projects/ricecoder/` with conflict detection and keybind profiles.
 
-**Related OpenCode Features**: https://opencode.ai/docs/
+**Related OpenCode Features**: [OpenCode Documentation](https://opencode.ai/docs/)
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
 
@@ -111,21 +111,25 @@ Keybind Customization enables users to customize all keyboard shortcuts in `proj
 ## Non-Functional Requirements
 
 ### Performance
+
 - Keybind lookup SHALL complete in < 10ms
 - Keybind application SHALL be immediate
 - Conflict detection SHALL complete in < 100ms
 
 ### Reliability
+
 - Keybinds SHALL persist across sessions
 - Conflict detection SHALL be accurate
 - Keybind application SHALL be reliable
 
 ### Security
+
 - Keybind configuration SHALL be validated
 - Keybinds SHALL not execute arbitrary code
 - Configuration files SHALL be protected
 
 ### Usability
+
 - Keybind configuration SHALL be intuitive
 - Conflict detection SHALL be helpful
 - Keybind help SHALL be clear

@@ -703,6 +703,7 @@ MVP features for Beta release (v0.3.0).
   - [x] 23.5 Create Beta Release (v0.3.0)
 
     - Tag release: `git tag v0.3.0-beta`
+    - Push tag: `git push origin v0.3.0-beta`
     - Create GitHub release with Beta Release Notes
     - Update version in Cargo.toml to 0.3.0
     - Publish to crates.io as beta
@@ -886,6 +887,7 @@ Beta polishing, hardening, and community feedback integration for v0.4.0 release
   
   - [x] 29.2 Create Beta release (v0.4.0)
     - Tag release: `git tag v0.4.0-beta`
+    - Push tag: `git push origin v0.4.0-beta`
     - Create GitHub release with Beta Release Notes
     - Update version in Cargo.toml to 0.4.0
     - Publish to crates.io as beta
@@ -1008,7 +1010,7 @@ Foundation features that enable advanced capabilities.
     - [x] Zero compiler warnings, clippy clean
     - [x] Production-ready implementation
     - _Requirements: Keybinds-1.1, Keybinds-1.2_
-    
+
     **Completion Details**:
     - Crate location: `projects/ricecoder/crates/ricecoder-keybinds/`
     - Config: `projects/ricecoder/config/keybinds/defaults.json` (20 default keybinds)
@@ -1016,9 +1018,9 @@ Foundation features that enable advanced capabilities.
     - Code Quality: Zero warnings, all clippy checks passing
     - Status: ✅ Ready for integration
 
-- [ ] 34. Beta v0.5.0 Release Checkpoint
+- [x] 34. Beta v0.5.0 Release Checkpoint
 
-  - [ ] 34.1 Final validation for Phase 5
+  - [x] 34.1 Final validation for Phase 5
 
     - Run full test suite: `cargo test --all`
     - Run security audit: `cargo audit`
@@ -1026,8 +1028,10 @@ Foundation features that enable advanced capabilities.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [ ] 34.2 Create Beta release (v0.5.0)
+  - [x] 34.2 Create Beta release (v0.5.0)
+
     - Tag release: `git tag v0.5.0-beta`
+    - Push tag: `git push origin v0.5.0-beta`
     - Create GitHub release with Beta Release Notes
     - Update version in Cargo.toml to 0.5.0
     - Publish to crates.io as beta
@@ -1095,6 +1099,7 @@ Infrastructure features that enable integration capabilities.
   
   - [ ] 38.2 Create Beta release (v0.6.0)
     - Tag release: `git tag v0.6.0-beta`
+    - Push tag: `git push origin v0.6.0-beta`
     - Create GitHub release with Beta Release Notes
     - Update version in Cargo.toml to 0.6.0
     - Publish to crates.io as beta
@@ -1155,6 +1160,7 @@ Integration features that complete the feature set.
   
   - [ ] 42.2 Create Beta release (v0.7.0)
     - Tag release: `git tag v0.7.0-beta`
+    - Push tag: `git push origin v0.7.0-beta`
     - Create GitHub release with Beta Release Notes
     - Update version in Cargo.toml to 0.7.0
     - Publish to crates.io as beta
@@ -1182,6 +1188,7 @@ Production release after Phase 7 completion.
   
   - [ ] 43.2 Create production release (v1.0.0)
     - Tag release: `git tag v1.0.0`
+    - Push tag: `git push origin v1.0.0`
     - Create GitHub release with Production Release Notes
     - Update version in Cargo.toml to 1.0.0
     - Publish to crates.io as stable

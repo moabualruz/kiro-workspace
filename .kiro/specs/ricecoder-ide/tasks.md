@@ -50,6 +50,49 @@ This constraint applies to ALL tasks, code generation, and file modifications.
   - Supports: Rust, TypeScript, Python, Go, Java, Kotlin, Dart
   - _Requirements: 2.1-2.4 satisfied by ricecoder-lsp_
 
+- [ ] 2.5. LSP-First Architecture for IDE Integration
+  - Implement provider priority chain for IDE features
+  - _Requirements: IDE-LSP-FIRST (Requirement 2)_
+
+  - [ ] 2.5.1 Create LSP provider trait and registry
+    - Define `LspProvider` trait for IDE features (completion, diagnostics, hover)
+    - Create `ProviderRegistry` for managing LSP and fallback providers
+    - Support hot-reload of provider availability
+    - **Exit Criteria**: Trait compiles, registry supports provider queries by language
+
+  - [ ] 2.5.2 Integrate with ricecoder-lsp for IDE features
+    - Query ricecoder-lsp for available LSP servers
+    - Delegate IDE operations (completion, diagnostics, hover) to LSP
+    - Handle LSP failures gracefully
+    - **Exit Criteria**: IDE features use LSP when available, tests pass
+
+  - [ ] 2.5.3 Implement provider priority chain
+    - Priority 1: External LSP servers (language-specific)
+    - Priority 2: Configured IDE rules (YAML/JSON)
+    - Priority 3: Built-in language-specific providers
+    - Priority 4: Generic text-based IDE features
+    - **Exit Criteria**: All 4 provider levels implemented, tests verify chain order
+
+  - [ ] 2.5.4 Add hot-reload monitoring for LSP availability
+    - Detect LSP server availability changes
+    - Automatically switch providers without restart
+    - Monitor configuration changes
+    - **Exit Criteria**: Hot-reload works, tests verify provider switching
+
+  - [ ] 2.5.5 Write integration tests for LSP-first provider chain
+    - Test all provider chain scenarios
+    - Test LSP availability detection
+    - Test graceful fallback on LSP failure
+    - Test configuration reload
+    - **Exit Criteria**: All integration tests pass, coverage > 80%
+
+  - [ ] 2.5.6 Update IDE documentation with LSP-first architecture
+    - Create wiki page: `projects/ricecoder.wiki/IDE-LSP-First-Architecture.md`
+    - Document provider priority chain
+    - Document configuration options
+    - Add examples for each provider level
+    - **Exit Criteria**: Documentation complete, links updated in wiki home
+
 - [ ] 3. VS Code Extension
   - Create VS Code extension
   - _Requirements: 3.1-3.3_

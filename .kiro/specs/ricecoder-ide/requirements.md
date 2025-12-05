@@ -66,7 +66,37 @@ The IDE Integration module provides seamless integration with popular IDEs and e
 
 **Phase**: Phase 2
 
-### Requirement 2: VS Code Extension
+---
+
+### Requirement 2: External LSP-First Language Support for IDE Integration
+
+**User Story:** As a system administrator, I want the IDE integration to prioritize external LSP servers for language support, so that I can leverage specialized, maintained language tools instead of building them into ricecoder.
+
+#### Acceptance Criteria (IDE-LSP-FIRST)
+
+1. WHEN analyzing code for IDE features THEN the system SHALL first attempt to use external LSP servers for language-specific analysis
+2. WHEN external LSP is available THEN the system SHALL delegate IDE features (completion, diagnostics, hover) to the LSP server
+3. WHEN external LSP is unavailable THEN the system SHALL fall back to configured IDE rules (YAML/JSON)
+4. WHEN configured rules are unavailable THEN the system SHALL fall back to built-in language-specific providers
+5. WHEN built-in providers are unavailable THEN the system SHALL provide generic text-based IDE features
+6. WHEN LSP server fails THEN the system SHALL gracefully fall back to next available provider
+7. WHEN IDE configuration changes THEN the system SHALL reload without restarting
+8. WHEN configuration is invalid THEN the system SHALL report errors with clear remediation steps
+9. WHEN LSP server becomes available THEN the system SHALL automatically use it without restart
+10. WHEN LSP server becomes unavailable THEN the system SHALL automatically fall back to next provider
+
+**Priority**: MUST
+
+**Phase**: Phase 2
+
+**Provider Priority (Highest to Lowest)**:
+
+1. External LSP servers (language-specific, maintained by language communities)
+2. Configured IDE rules (YAML/JSON configuration files)
+3. Built-in language-specific providers (Rust, TypeScript, Python)
+4. Generic text-based IDE features (fallback for any language)
+
+### Requirement 3: VS Code Extension
 
 **User Story:** As a VS Code user, I want native ricecoder integration, so that I can access all features seamlessly.
 
@@ -83,7 +113,7 @@ The IDE Integration module provides seamless integration with popular IDEs and e
 
 **Phase**: Phase 2
 
-### Requirement 3: Terminal Editor Integration
+### Requirement 4: Terminal Editor Integration
 
 **User Story:** As a terminal editor user, I want ricecoder integration, so that I can use AI assistance in vim/neovim/emacs.
 

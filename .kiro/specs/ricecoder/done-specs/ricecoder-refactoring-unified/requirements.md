@@ -133,22 +133,32 @@ The Refactoring Engine provides safe, automated code refactoring with impact ana
 
 ---
 
-### Requirement 4: Configuration-Driven Language Support for Refactoring
+### Requirement 4: External LSP-First Language Support for Refactoring
 
-**User Story:** As a system administrator, I want to configure refactoring rules for any language through configuration, so that I can extend refactoring support without code changes.
+**User Story:** As a system administrator, I want the refactoring engine to prioritize external LSP servers for language support, so that I can leverage specialized, maintained language tools instead of building them into ricecoder.
 
 #### Acceptance Criteria (REF-4)
 
-1. WHEN loading configuration THEN the system SHALL read refactoring rules from configuration files (YAML/JSON)
-2. WHEN loading configuration THEN the system SHALL validate refactoring rule configuration for completeness
-3. WHEN analyzing code in a configured language THEN the system SHALL apply language-specific refactoring rules
-4. WHEN analyzing code in an unconfigured language THEN the system SHALL provide generic text-based refactoring
-5. WHEN refactoring configuration changes THEN the system SHALL reload without restarting
-6. WHEN configuration is invalid THEN the system SHALL report errors with clear remediation steps
+1. WHEN analyzing code THEN the system SHALL first attempt to use external LSP servers for language-specific refactoring
+2. WHEN external LSP is available THEN the system SHALL delegate refactoring to the LSP server
+3. WHEN external LSP is unavailable THEN the system SHALL fall back to configured refactoring rules (YAML/JSON)
+4. WHEN configured rules are unavailable THEN the system SHALL fall back to built-in language-specific providers
+5. WHEN built-in providers are unavailable THEN the system SHALL provide generic text-based refactoring
+6. WHEN LSP server fails THEN the system SHALL gracefully fall back to next available provider
+7. WHEN refactoring configuration changes THEN the system SHALL reload without restarting
+8. WHEN configuration is invalid THEN the system SHALL report errors with clear remediation steps
+9. WHEN LSP server becomes available THEN the system SHALL automatically use it without restart
+10. WHEN LSP server becomes unavailable THEN the system SHALL automatically fall back to next provider
 
-**Priority**: SHOULD
+**Priority**: MUST
 
 **Phase**: Post-MVP
+
+**Provider Priority (Highest to Lowest)**:
+1. External LSP servers (language-specific, maintained by language communities)
+2. Configured refactoring rules (YAML/JSON configuration files)
+3. Built-in language-specific providers (Rust, TypeScript, Python)
+4. Generic text-based refactoring (fallback for any language)
 
 ---
 

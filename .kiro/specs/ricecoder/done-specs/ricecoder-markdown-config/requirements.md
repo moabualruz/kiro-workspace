@@ -32,7 +32,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 Markdown Configuration enables users to define agents, modes, and commands using markdown files with YAML frontmatter. Markdown configuration is implemented as a module within ricecoder-storage, enabling consistent configuration parsing and storage across the system.
 
-**Related OpenCode Features**: https://opencode.ai/docs/agents/
+**Related OpenCode Features**: [OpenCode Agents Documentation](https://opencode.ai/docs/agents/)
 
 **Implementation Location**: `projects/ricecoder/crates/ricecoder-storage/src/markdown_config/`
 
@@ -53,7 +53,7 @@ Markdown Configuration enables users to define agents, modes, and commands using
 
 **User Story**: As a user, I want to define agents in markdown, so that I can create custom agents easily.
 
-#### Acceptance Criteria
+#### Acceptance Criteria (Agent Definition)
 
 1. WHEN agent is defined in markdown THEN the system SHALL parse it
 2. WHEN markdown has YAML frontmatter THEN metadata is extracted
@@ -65,7 +65,7 @@ Markdown Configuration enables users to define agents, modes, and commands using
 
 **User Story**: As a user, I want to define modes in markdown, so that I can create custom modes easily.
 
-#### Acceptance Criteria
+#### Acceptance Criteria (Mode Definition)
 
 1. WHEN mode is defined in markdown THEN the system SHALL parse it
 2. WHEN markdown has YAML frontmatter THEN metadata is extracted
@@ -77,7 +77,7 @@ Markdown Configuration enables users to define agents, modes, and commands using
 
 **User Story**: As a user, I want to define commands in markdown, so that I can create custom commands easily.
 
-#### Acceptance Criteria
+#### Acceptance Criteria (Command Definition)
 
 1. WHEN command is defined in markdown THEN the system SHALL parse it
 2. WHEN markdown has YAML frontmatter THEN metadata is extracted
@@ -89,7 +89,7 @@ Markdown Configuration enables users to define agents, modes, and commands using
 
 **User Story**: As a user, I want to use YAML frontmatter, so that I can configure metadata.
 
-#### Acceptance Criteria
+#### Acceptance Criteria (YAML Frontmatter)
 
 1. WHEN YAML frontmatter is present THEN it's parsed
 2. WHEN YAML is valid THEN metadata is extracted
@@ -101,7 +101,7 @@ Markdown Configuration enables users to define agents, modes, and commands using
 
 **User Story**: As a user, I want configurations to be loaded automatically, so that I don't need to manually register them.
 
-#### Acceptance Criteria
+#### Acceptance Criteria (Configuration Loading)
 
 1. WHEN system starts THEN markdown configs are discovered
 2. WHEN configs are found THEN they're loaded
@@ -114,21 +114,25 @@ Markdown Configuration enables users to define agents, modes, and commands using
 ## Non-Functional Requirements
 
 ### Performance
+
 - Markdown parsing SHALL complete in < 500ms
 - Configuration loading SHALL complete in < 1 second
 - YAML parsing SHALL complete in < 100ms
 
 ### Reliability
+
 - Markdown parsing SHALL handle errors gracefully
 - Configuration loading SHALL be reliable
 - Invalid configs SHALL not crash system
 
 ### Security
+
 - Markdown files SHALL be validated
 - YAML parsing SHALL be safe
 - Configs SHALL not execute arbitrary code
 
 ### Usability
+
 - Markdown format SHALL be intuitive
 - Error messages SHALL be helpful
 - Configuration discovery SHALL be automatic
@@ -142,4 +146,3 @@ Markdown Configuration enables users to define agents, modes, and commands using
 - **Agents**: `.kiro/specs/ricecoder-agents/requirements.md`
 - **Modes**: `.kiro/specs/ricecoder-modes/requirements.md`
 - **Commands**: `.kiro/specs/ricecoder-commands/requirements.md`
-
