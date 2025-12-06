@@ -1,12 +1,14 @@
 # Ricecoder - Development Tracking
 
-**Status**: PHASE 1, 2, 3, 4 COMPLETE ✅ - BETA v0.4.0 RELEASED - PHASE 5-7 PLANNED 📋
+**Status**: PHASE 1-4 COMPLETE ✅ - BETA v0.4.0 RELEASED - PHASE 5-7 PLANNED 📋
 
 **Date**: December 1, 2025
 
-**Last Updated**: December 5, 2025
+**Last Updated**: December 6, 2025
 
 **Current Release**: Beta v0.4.0 ✅
+
+**Phase 7 Features**: 7 features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images)
 
 **Purpose**: Central tracking hub for ricecoder development and feature specifications
 
@@ -71,10 +73,13 @@ This spec serves as the **central tracking document** for all ricecoder developm
 **PHASE 2: 6 SPECS COMPLETE AND ARCHIVED** ✅
 **PHASE 3: 3 SPECS COMPLETE AND ARCHIVED** ✅
 **PHASE 4: 7 SPECS COMPLETE** ✅
-**PHASE 5-7: PLANNED** 📋
+**PHASE 5: 3 SPECS PLANNED** 📋
+**PHASE 6: 3 SPECS PLANNED** 📋
+**PHASE 7: 7 SPECS PLANNED** 📋 (GitHub, Sharing, Teams, IDE, Installation, Themes, Images)
 
 **Total Features Implemented**: 28 features across 4 phases
-**Total Crates**: 20 crates in `projects/ricecoder/crates/`
+**Total Features Planned**: 41 features across 7 phases
+**Total Crates**: 20 crates in `projects/ricecoder/crates/` (35+ crates planned)
 
 See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 
@@ -145,13 +150,17 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 | Domain-Specific Agents | `.kiro/specs/ricecoder-domain-agents/` | 📋 Planned | Domain-specific agent framework, specialized agents |
 | Learning System | `.kiro/specs/ricecoder-learning/` | 📋 Planned | User interaction tracking, personalization |
 
-### Phase 7: Beta v0.7.0 Integration Features (Weeks 29-32) 📋 PLANNED
+### Phase 7: Beta v0.7.0 Integration and Extended Features (Weeks 29-36) 📋 PLANNED
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
 | GitHub Integration | `.kiro/specs/ricecoder-github/` | 📋 Planned | GitHub API, PR/Issue creation, repo analysis |
 | Conversation Sharing | `.kiro/specs/ricecoder-sharing/` | 📋 Planned | Export, sharing links, collaboration |
 | Team Collaboration | `.kiro/specs/ricecoder-teams/` | 📋 Planned | Team workspaces, shared knowledge base, permissions |
+| IDE Integration | `.kiro/specs/ricecoder-ide/` | 📋 Planned | VS Code, JetBrains, Neovim plugins, LSP |
+| Installation Methods | `.kiro/specs/ricecoder-installation/` | 📋 Planned | Curl, package managers, Docker, binaries |
+| Theme System | `.kiro/specs/ricecoder-themes/` | 📋 Planned | Built-in themes, custom themes, hot-reload |
+| Image Support | `.kiro/specs/ricecoder-images/` | 📋 Planned | Drag-and-drop, analysis, caching |
 
 ---
 
@@ -231,6 +240,10 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 - [ ] GitHub integration complete
 - [ ] Conversation sharing enabled
 - [ ] Team collaboration features working
+- [ ] IDE integration (VS Code, JetBrains, Neovim) complete
+- [ ] Installation methods (curl, package managers, Docker, binaries) working
+- [ ] Theme system with built-in and custom themes
+- [ ] Image support with drag-and-drop and analysis
 - [ ] All Phase 7 features tested and validated
 - [ ] Ready for Beta release (v0.7.0)
 

@@ -1108,13 +1108,13 @@ Infrastructure features that enable integration capabilities.
 
 ---
 
-## Phase 7: Beta v0.7.0 Integration Features (Weeks 29-32)
+## Phase 7: Beta v0.7.0 Integration and Extended Features (Weeks 29-36)
 
-Integration features that complete the feature set.
+Integration features and extended capabilities that complete the feature set.
 
 **Status**: 📋 Planned (Not yet started)
 
-**Note**: Phase 7 focuses on integration features (GitHub, Sharing, Teams) that depend on Phase 5-6 foundation and infrastructure features.
+**Note**: Phase 7 focuses on integration features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images) that depend on Phase 5-6 foundation and infrastructure features.
 
 **Implementation Note**: Phase 7 features will follow the same modular crate pattern as Phase 3-4.
 
@@ -1127,6 +1127,7 @@ Integration features that complete the feature set.
     - Implement PR/Issue creation from conversations
     - Implement repository analysis
     - _Requirements: GitHub-1.1, GitHub-1.2_
+    - _Spec: `.kiro/specs/ricecoder-github/`_
 
   - [ ] 39.2 Write property tests for GitHub integration
 
@@ -1142,6 +1143,7 @@ Integration features that complete the feature set.
     - Implement sharing links with expiration
     - Implement collaboration features
     - _Requirements: Sharing-1.1, Sharing-1.2_
+    - _Spec: `.kiro/specs/ricecoder-sharing/`_
 
   - [ ] 40.2 Write property tests for sharing system
 
@@ -1157,15 +1159,83 @@ Integration features that complete the feature set.
     - Implement shared knowledge base
     - Implement team permissions and roles
     - _Requirements: Teams-1.1, Teams-1.2_
+    - _Spec: `.kiro/specs/ricecoder-teams/`_
 
   - [ ] 41.2 Write property tests for team features
 
     - **Property 1: Team isolation consistency**
     - **Validates: Requirements Teams-1.1**
 
-- [ ] 42. Beta v0.7.0 Release Checkpoint
+- [ ] 42. IDE Integration
 
-  - [ ] 42.1 Final validation for Phase 7
+  - [ ] 42.1 Create ricecoder-ide crate and implement IDE integration
+
+    - Create new crate: `crates/ricecoder-ide/`
+    - Implement LSP server for IDE integration
+    - Implement VS Code extension support
+    - Implement JetBrains IDE plugin support
+    - Implement Neovim plugin support
+    - _Requirements: IDE-1.1, IDE-1.2_
+    - _Spec: `.kiro/specs/ricecoder-ide/`_
+
+  - [ ] 42.2 Write property tests for IDE integration
+
+    - **Property 1: IDE protocol consistency**
+    - **Validates: Requirements IDE-1.1**
+
+- [ ] 43. Installation Methods
+
+  - [ ] 43.1 Create installation infrastructure and implement multiple installation options
+
+    - Implement curl script installation
+    - Implement package manager support (cargo, npm, homebrew, apt, yum)
+    - Implement Docker image and docker-compose
+    - Implement binary releases for all platforms
+    - _Requirements: Installation-1.1, Installation-1.2_
+    - _Spec: `.kiro/specs/ricecoder-installation/`_
+
+  - [ ] 43.2 Write property tests for installation
+
+    - **Property 1: Installation consistency**
+    - **Validates: Requirements Installation-1.1**
+
+- [ ] 44. Theme System
+
+  - [ ] 44.1 Create ricecoder-themes crate and implement theme system
+
+    - Create new crate: `crates/ricecoder-themes/`
+    - Implement built-in themes (light, dark, high-contrast)
+    - Implement custom theme support
+    - Implement theme configuration and persistence
+    - Implement theme switching without restart
+    - _Requirements: Themes-1.1, Themes-1.2_
+    - _Spec: `.kiro/specs/ricecoder-themes/`_
+
+  - [ ] 44.2 Write property tests for theme system
+
+    - **Property 1: Theme consistency**
+    - **Validates: Requirements Themes-1.1**
+
+- [ ] 45. Image Support
+
+  - [ ] 45.1 Create ricecoder-images crate and implement image support
+
+    - Create new crate: `crates/ricecoder-images/`
+    - Implement drag-and-drop image handling
+    - Implement image analysis and encoding
+    - Implement image caching
+    - Implement image inclusion in prompts
+    - _Requirements: Images-1.1, Images-1.2_
+    - _Spec: `.kiro/specs/ricecoder-images/`_
+
+  - [ ] 45.2 Write property tests for image support
+
+    - **Property 1: Image encoding consistency**
+    - **Validates: Requirements Images-1.1**
+
+- [ ] 46. Beta v0.7.0 Release Checkpoint
+
+  - [ ] 46.1 Final validation for Phase 7
 
     - Run full test suite: `cargo test --all`
     - Run security audit: `cargo audit`
@@ -1173,7 +1243,7 @@ Integration features that complete the feature set.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [ ] 42.2 Create Beta release (v0.7.0)
+  - [ ] 46.2 Create Beta release (v0.7.0)
     - Tag release: `git tag v0.7.0-beta`
     - Push tag: `git push origin v0.7.0-beta`
     - Create GitHub release with Beta Release Notes
@@ -1181,6 +1251,23 @@ Integration features that complete the feature set.
     - Publish to crates.io as beta
     - Announce Beta release
     - _Requirements: All NFRs_
+
+  - [ ] 46.3 Update Wiki Documentation for Phase 7
+
+    - Create/update wiki pages for each Phase 7 feature
+    - Add feature documentation to `projects/ricecoder.wiki/`
+    - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
+    - Update [Project Status](../ricecoder.wiki/Project-Status.md)
+    - Create feature-specific guides:
+      - [ ] GitHub-Integration.md
+      - [ ] Conversation-Sharing.md
+      - [ ] Team-Collaboration.md
+      - [ ] IDE-Integration.md
+      - [ ] Installation-Methods.md
+      - [ ] Theme-System.md
+      - [ ] Image-Support.md
+    - Update main README with Phase 7 status
+    - Commit with message: "Document Phase 7 features in wiki"
 
 ---
 
@@ -1230,7 +1317,7 @@ The following features are excluded from production release (v1.0.0) and planned
 
 ## Summary: RiceCoder Development Status
 
-**Overall Status**: Beta v0.6.0 ✅ COMPLETE (Phases 1-6 complete, Phase 7 planned)
+**Overall Status**: Beta v0.6.0 ✅ COMPLETE (Phases 1-6 complete, Phase 7 planned with 7 features)
 
 **Phases Completed**:
 
@@ -1241,9 +1328,11 @@ The following features are excluded from production release (v1.0.0) and planned
 - Phase 5 (Beta v0.5.0): ✅ 3 features complete (Refactoring, Markdown Config, Keybinds)
 - Phase 6 (Beta v0.6.0): ✅ 3 features complete (Orchestration, Domain Agents, Learning)
 
-**Total Features Implemented**: 34 features across 6 phases
+**Phase 7 (Beta v0.7.0) - Planned**: 7 features (GitHub Integration, Conversation Sharing, Team Collaboration, IDE Integration, Installation Methods, Theme System, Image Support)
 
-**Crates Implemented**: 28 crates in `projects/ricecoder/crates/`
+**Total Features Implemented**: 34 features across 6 phases (41 features planned including Phase 7)
+
+**Crates Implemented**: 28 crates in `projects/ricecoder/crates/` (35+ crates planned including Phase 7)
 
 **Key Achievements**:
 
@@ -1264,6 +1353,16 @@ The following features are excluded from production release (v1.0.0) and planned
 - ✅ Domain-specific agents
 - ✅ Learning and personalization system
 
+**Phase 7 Features (Planned)**:
+
+- 📋 GitHub Integration (PR/Issue creation, repository analysis)
+- 📋 Conversation Sharing (export, shareable links, collaboration)
+- 📋 Team Collaboration (shared standards, inheritance, approval workflows)
+- 📋 IDE Integration (VS Code, JetBrains, Neovim plugins)
+- 📋 Installation Methods (curl, package managers, Docker, binaries)
+- 📋 Theme System (built-in and custom themes, hot-reload)
+- 📋 Image Support (drag-and-drop, analysis, caching)
+
 **Quality Metrics**:
 
 - ✅ All tests passing (>80% coverage)
@@ -1274,7 +1373,7 @@ The following features are excluded from production release (v1.0.0) and planned
 
 **Next Steps**:
 
-- Phase 7: GitHub Integration, Conversation Sharing, Team Collaboration (3 features)
+- Phase 7: Implement 7 integration and extended features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images)
 - Production release (v1.0.0) after Phase 7 completion
 - Community feedback integration and refinement during Beta phases
 
