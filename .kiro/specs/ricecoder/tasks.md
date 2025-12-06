@@ -1087,9 +1087,9 @@ Infrastructure features that enable integration capabilities.
     - Implement preference persistence
     - _Requirements: Learning-2.1, Learning-2.2_
 
-- [ ] 38. Beta v0.6.0 Release Checkpoint
+- [x] 38. Beta v0.6.0 Release Checkpoint
 
-  - [ ] 38.1 Final validation for Phase 6
+  - [x] 38.1 Final validation for Phase 6
 
     - Run full test suite: `cargo test --all`
     - Run security audit: `cargo audit`
@@ -1097,7 +1097,7 @@ Infrastructure features that enable integration capabilities.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [ ] 38.2 Create Beta release (v0.6.0)
+  - [x] 38.2 Create Beta release (v0.6.0)
     - Tag release: `git tag v0.6.0-beta`
     - Push tag: `git push origin v0.6.0-beta`
     - Create GitHub release with Beta Release Notes
@@ -1128,6 +1128,11 @@ Integration features that complete the feature set.
     - Implement repository analysis
     - _Requirements: GitHub-1.1, GitHub-1.2_
 
+  - [ ] 39.2 Write property tests for GitHub integration
+
+    - **Property 1: GitHub API consistency**
+    - **Validates: Requirements GitHub-1.1**
+
 - [ ] 40. Conversation Sharing
 
   - [ ] 40.1 Create ricecoder-sharing crate and implement sharing system
@@ -1138,6 +1143,11 @@ Integration features that complete the feature set.
     - Implement collaboration features
     - _Requirements: Sharing-1.1, Sharing-1.2_
 
+  - [ ] 40.2 Write property tests for sharing system
+
+    - **Property 1: Export format consistency**
+    - **Validates: Requirements Sharing-1.1**
+
 - [ ] 41. Team Collaboration
 
   - [ ] 41.1 Create ricecoder-teams crate and implement team features
@@ -1147,6 +1157,11 @@ Integration features that complete the feature set.
     - Implement shared knowledge base
     - Implement team permissions and roles
     - _Requirements: Teams-1.1, Teams-1.2_
+
+  - [ ] 41.2 Write property tests for team features
+
+    - **Property 1: Team isolation consistency**
+    - **Validates: Requirements Teams-1.1**
 
 - [ ] 42. Beta v0.7.0 Release Checkpoint
 
@@ -1215,7 +1230,7 @@ The following features are excluded from production release (v1.0.0) and planned
 
 ## Summary: RiceCoder Development Status
 
-**Overall Status**: Beta v0.4.0 ✅ COMPLETE AND RELEASED
+**Overall Status**: Beta v0.6.0 ✅ COMPLETE (Phases 1-6 complete, Phase 7 planned)
 
 **Phases Completed**:
 
@@ -1223,10 +1238,12 @@ The following features are excluded from production release (v1.0.0) and planned
 - Phase 2 (Beta v0.2.0): ✅ 7 features complete
 - Phase 3 (Beta v0.3.0): ✅ 3 features complete
 - Phase 4 (Beta v0.4.0): ✅ 7 features complete
+- Phase 5 (Beta v0.5.0): ✅ 3 features complete (Refactoring, Markdown Config, Keybinds)
+- Phase 6 (Beta v0.6.0): ✅ 3 features complete (Orchestration, Domain Agents, Learning)
 
-**Total Features Implemented**: 28 features across 4 phases
+**Total Features Implemented**: 34 features across 6 phases
 
-**Crates Implemented**: 20 crates in `projects/ricecoder/crates/`
+**Crates Implemented**: 28 crates in `projects/ricecoder/crates/`
 
 **Key Achievements**:
 
@@ -1240,6 +1257,12 @@ The following features are excluded from production release (v1.0.0) and planned
 - ✅ Security hardening and audit
 - ✅ User experience polish and accessibility
 - ✅ Comprehensive documentation and support
+- ✅ Safe refactoring operations
+- ✅ Markdown-based configuration
+- ✅ Keybind customization system
+- ✅ Multi-project orchestration
+- ✅ Domain-specific agents
+- ✅ Learning and personalization system
 
 **Quality Metrics**:
 
@@ -1251,9 +1274,9 @@ The following features are excluded from production release (v1.0.0) and planned
 
 **Next Steps**:
 
-- Complete remaining ricecoder specs (excluding IDE, Images, Themes)
-- Production release (v1.0.0) when all existing ricecoder specs are complete
-- Community feedback integration and refinement during Beta v0.4.0
+- Phase 7: GitHub Integration, Conversation Sharing, Team Collaboration (3 features)
+- Production release (v1.0.0) after Phase 7 completion
+- Community feedback integration and refinement during Beta phases
 
 ---
 
