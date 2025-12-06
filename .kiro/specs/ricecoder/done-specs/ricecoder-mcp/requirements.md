@@ -30,7 +30,7 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 MCP Integration enables RiceCoder to extend its capabilities through the Model Context Protocol, allowing custom tools, service integrations, and external API access without modifying core code.
 
-**Related OpenCode Features**: https://opencode.ai/docs/tools/
+**Related OpenCode Features**: [OpenCode Tools Documentation](https://opencode.ai/docs/tools/)
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
 
@@ -46,6 +46,16 @@ MCP Integration enables RiceCoder to extend its capabilities through the Model C
 - **Tool Registration**: Process of registering a tool with the agent system
 - **Tool Execution**: Process of executing a tool and returning results
 - **Tool Marshaling**: Converting tool inputs/outputs to/from protocol format
+
+## Implementation Infrastructure
+
+This spec leverages existing RiceCoder infrastructure to maximize reusability:
+
+- **ricecoder-storage**: Provides configuration loading, parsing (YAML/JSON/Markdown), validation, and hot-reload support via file watching
+- **ricecoder-files**: Provides file management and I/O operations
+- **ricecoder-permissions**: Provides permission checking and enforcement
+- **ricecoder-agents**: Provides agent integration and tool invocation
+- **ricecoder-storage** dependencies: serde_yaml, serde_json, pulldown-cmark, notify (file watching)
 
 ---
 
@@ -116,21 +126,25 @@ MCP Integration enables RiceCoder to extend its capabilities through the Model C
 ## Non-Functional Requirements
 
 ### Performance
+
 - Tool execution SHALL complete in < 5 seconds
 - Tool discovery SHALL complete in < 1 second
 - MCP server connection SHALL establish in < 2 seconds
 
 ### Reliability
+
 - Tool execution failures SHALL not crash the system
 - MCP server disconnections SHALL be handled gracefully
 - Tool registry SHALL persist across sessions
 
 ### Security
+
 - Tool permissions SHALL be enforced for all tool executions
 - Tool inputs SHALL be validated before execution
 - Tool outputs SHALL be sanitized before returning to agent
 
 ### Usability
+
 - Tool discovery SHALL be intuitive and discoverable
 - Tool documentation SHALL be clear and comprehensive
 - Error messages SHALL be helpful and actionable

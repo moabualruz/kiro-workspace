@@ -30,9 +30,11 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 Undo/Redo System provides full change tracking, history management, and rollback capabilities for all file operations and code generation in `projects/ricecoder/`.
 
-**Related OpenCode Features**: https://opencode.ai/docs/commands/ (undo/redo commands)
+**Related OpenCode Features**: [OpenCode Undo/Redo Commands](https://opencode.ai/docs/commands/)
 
 **Project Structure**: See `.kiro/specs/ricecoder-development/PROJECT_STRUCTURE.md`
+
+---
 
 ## Glossary
 
@@ -114,21 +116,25 @@ Undo/Redo System provides full change tracking, history management, and rollback
 ## Non-Functional Requirements
 
 ### Performance
+
 - Undo/redo operations SHALL complete in < 1 second
 - Change tracking SHALL not impact performance
 - History queries SHALL complete in < 500ms
 
 ### Reliability
+
 - Undo/redo SHALL never lose data
 - History SHALL be persistent
 - Rollback SHALL be atomic
 
 ### Security
+
 - History SHALL not contain sensitive data
 - Rollback SHALL verify integrity
 - History cleanup SHALL be secure
 
 ### Usability
+
 - Undo/redo SHALL be intuitive
 - History display SHALL be clear
 - Rollback SHALL be safe
