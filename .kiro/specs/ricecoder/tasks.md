@@ -1118,9 +1118,9 @@ Integration features and extended capabilities that complete the feature set.
 
 **Implementation Note**: Phase 7 features will follow the same modular crate pattern as Phase 3-4.
 
-- [ ] 39. GitHub Integration
+- [x] 39. GitHub Integration
 
-  - [ ] 39.1 Create ricecoder-github crate and implement GitHub integration
+  - [x] 39.1 Create ricecoder-github crate and implement GitHub integration
 
     - Create new crate: `crates/ricecoder-github/`
     - Implement GitHub API integration
@@ -1129,14 +1129,14 @@ Integration features and extended capabilities that complete the feature set.
     - _Requirements: GitHub-1.1, GitHub-1.2_
     - _Spec: `.kiro/specs/ricecoder-github/`_
 
-  - [ ] 39.2 Write property tests for GitHub integration
+  - [x] 39.2 Write property tests for GitHub integration
 
     - **Property 1: GitHub API consistency**
     - **Validates: Requirements GitHub-1.1**
 
-- [ ] 40. Conversation Sharing
+- [x] 40. Conversation Sharing
 
-  - [ ] 40.1 Create ricecoder-sharing crate and implement sharing system
+  - [x] 40.1 Create ricecoder-sharing crate and implement sharing system
 
     - Create new crate: `crates/ricecoder-sharing/`
     - Implement conversation export (JSON, Markdown, PDF)
@@ -1145,7 +1145,7 @@ Integration features and extended capabilities that complete the feature set.
     - _Requirements: Sharing-1.1, Sharing-1.2_
     - _Spec: `.kiro/specs/ricecoder-sharing/`_
 
-  - [ ] 40.2 Write property tests for sharing system
+  - [x] 40.2 Write property tests for sharing system
 
     - **Property 1: Export format consistency**
     - **Validates: Requirements Sharing-1.1**
