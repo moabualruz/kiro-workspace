@@ -1,10 +1,10 @@
 # Ricecoder - System Design Overview
 
-**Status**: PHASE 1-6 DESIGN COMPLETE ✅ - PHASE 7 IN PROGRESS 🚀 - PHASE 8 PLANNED 📋
+**Status**: PHASE 1-7 DESIGN COMPLETE ✅ - PHASE 8 IN PROGRESS 🚀 - PHASE 9 PLANNED 📋
 
 **Date**: December 1, 2025
 
-**Last Updated**: December 6, 2025 - Phase 1-6 complete and released, Phase 7 in progress, Phase 8 planned
+**Last Updated**: December 9, 2025 - Phase 1-7 complete and released, Phase 8 in progress (wiki documentation), Phase 9 planned
 
 ---
 
@@ -246,37 +246,33 @@ ricecoder/
 | Final Validation | `.kiro/specs/ricecoder-final-validation/design.md` | ✅ Complete |
 | Community Feedback Integration | `.kiro/specs/ricecoder-feedback/design.md` | ✅ Complete |
 
-### Phase 5: Beta v0.5.0 Foundation Features (Weeks 21-24) - 3 Features 📋 PLANNED
-
-| Feature | Design Document | Status | Priority |
-|---------|-----------------|--------|----------|
-| Refactoring | `.kiro/specs/ricecoder-refactoring/design.md` | 📋 Planned | High (Foundation) |
-| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/design.md` | 📋 Planned | High (Foundation) |
-| Keybind Customization | `.kiro/specs/ricecoder-keybinds/design.md` | 📋 Planned | Medium (UX) |
-
-### Phase 6: Beta v0.6.0 Infrastructure Features (Weeks 25-28) - 3 Features 📋 PLANNED
-
-| Feature | Design Document | Status | Priority |
-|---------|-----------------|--------|----------|
-| Orchestration | `.kiro/specs/ricecoder-orchestration/design.md` | 📋 Planned | High (Infrastructure) |
-| Domain-Specific Agents | `.kiro/specs/ricecoder-domain-agents/design.md` | 📋 Planned | High (Core) |
-| Learning System | `.kiro/specs/ricecoder-learning/design.md` | 📋 Planned | Medium (Enhancement) |
-
-### Phase 7: Beta v0.7.0 Integration Features (Weeks 29-32) - 3 Features 📋 PLANNED
-
-| Feature | Design Document | Status | Priority |
-|---------|-----------------|--------|----------|
-| GitHub Integration | `.kiro/specs/ricecoder-github/design.md` | 📋 Planned | Medium (Integration) |
-| Conversation Sharing | `.kiro/specs/ricecoder-sharing/design.md` | 📋 Planned | Medium (User Feature) |
-| Team Collaboration | `.kiro/specs/ricecoder-teams/design.md` | 📋 Planned | Medium (Advanced) |
-
-### Phase 8: Future - Extended Features (Post-Beta v0.7.0) - 3 Features 📋 PLANNED
+### Phase 5: Alpha v0.1.5 Foundation Features (Weeks 21-24) - 3 Features ✅ COMPLETE
 
 | Feature | Design Document | Status |
 |---------|-----------------|--------|
-| IDE Integration | `.kiro/specs/ricecoder-ide/design.md` | 📋 Planned |
-| Image Support | `.kiro/specs/ricecoder-images/design.md` | 📋 Planned |
-| Theme System | `.kiro/specs/ricecoder-themes/design.md` | 📋 Planned |
+| Refactoring | `.kiro/specs/ricecoder/done-specs/ricecoder-refactoring-unified/design.md` | ✅ Archived |
+| Markdown Configuration | `.kiro/specs/ricecoder/done-specs/ricecoder-markdown-config/design.md` | ✅ Archived |
+| Keybind Customization | `.kiro/specs/ricecoder/done-specs/ricecoder-keybinds/design.md` | ✅ Archived |
+
+### Phase 6: Alpha v0.1.6 Infrastructure Features (Weeks 25-28) - 3 Features ✅ COMPLETE
+
+| Feature | Design Document | Status |
+|---------|-----------------|--------|
+| Orchestration | `.kiro/specs/ricecoder/done-specs/ricecoder-orchestration/design.md` | ✅ Archived |
+| Domain-Specific Agents | `.kiro/specs/ricecoder/done-specs/ricecoder-domain-agents/design.md` | ✅ Archived |
+| Learning System | `.kiro/specs/ricecoder/done-specs/ricecoder-learning/design.md` | ✅ Archived |
+
+### Phase 7: Alpha v0.1.7 Integration Features (Weeks 29-36) - 7 Features ✅ COMPLETE
+
+| Feature | Design Document | Status |
+|---------|-----------------|--------|
+| GitHub Integration | `.kiro/specs/ricecoder/done-specs/ricecoder-github/design.md` | ✅ Archived |
+| Conversation Sharing | `.kiro/specs/ricecoder/done-specs/ricecoder-sharing/design.md` | ✅ Archived |
+| Team Collaboration | `.kiro/specs/ricecoder/done-specs/ricecoder-teams/design.md` | ✅ Archived |
+| IDE Integration | `.kiro/specs/ricecoder/done-specs/ricecoder-ide/design.md` | ✅ Archived |
+| Installation Methods | `.kiro/specs/ricecoder/done-specs/ricecoder-installation/design.md` | ✅ Archived |
+| Theme System | `.kiro/specs/ricecoder/done-specs/ricecoder-themes/design.md` | ✅ Archived |
+| Image Support | `.kiro/specs/ricecoder/done-specs/ricecoder-images/design.md` | ✅ Archived |
 
 ## Key Design Decisions
 
@@ -319,7 +315,7 @@ ricecoder/
 
 ## Phase Integration Summary
 
-**Total Features**: 48 (11 Phase 1 + 7 Phase 2 + 3 Phase 3 + 7 Phase 4 + 3 Phase 5 + 3 Phase 6 + 7 Phase 7 + 1 Phase 8)
+**Total Features**: 44 (11 Phase 1 + 7 Phase 2 + 3 Phase 3 + 7 Phase 4 + 3 Phase 5 + 3 Phase 6 + 7 Phase 7 + 1 Phase 8)
 
 **Alpha Release v0.1.1**: ✅ COMPLETE (Phase 1 - Foundation features)
 
@@ -333,9 +329,11 @@ ricecoder/
 
 **Alpha Release v0.1.6**: ✅ COMPLETE (Phase 6 - Infrastructure features)
 
-**Alpha Release v0.1.7**: 🚀 IN PROGRESS (Phase 7 - Integration features, 5/7 complete)
+**Alpha Release v0.1.7**: ✅ COMPLETE (Phase 7 - Integration features, 7/7 complete)
 
-**Alpha Release v0.1.8**: 📋 PLANNED (Phase 8 - Production readiness)
+**Alpha Release v0.1.71**: 🚀 IN PROGRESS (Phase 8 - Wiki documentation and final validation)
+
+**Note**: Phase 9+ work (Advanced IDE Integration, Advanced Image Support, Advanced Theme System, and Refactoring Initiatives) has been moved to a separate specification at `.kiro/specs/ricecoder-advanced/` for better organization.
 
 
 
@@ -497,31 +495,44 @@ After Phase 5 Beta release, Phase 6 work required:
 - [ ] Documentation complete and validated
 - [ ] Ready for Beta release (v0.6.0)
 
-### Phase 7 Exit Criteria (Beta v0.7.0)
+### Phase 7 Exit Criteria (Alpha v0.1.7) ✅ COMPLETE
 
-After Phase 6 Beta release, Phase 7 work required:
-- [ ] GitHub integration complete and working
-- [ ] Conversation sharing enabled and validated
-- [ ] Team collaboration features operational
-- [ ] All Phase 7 tests passing with >80% coverage
+Phase 7 work completed:
+- [x] GitHub integration complete and working ✅
+- [x] Conversation sharing enabled and validated ✅
+- [x] Team collaboration features operational ✅
+- [x] IDE integration (VS Code, JetBrains, Neovim) complete ✅
+- [x] Installation methods (curl, package managers, Docker, binaries) working ✅
+- [x] Theme system with built-in and custom themes ✅
+- [x] Image support with drag-and-drop and analysis ✅
+- [x] All Phase 7 tests passing with >80% coverage ✅
+- [x] Security audit passed ✅
+- [x] Performance benchmarks met ✅
+- [x] Documentation complete and validated ✅
+- [x] Alpha release (v0.1.7) complete ✅
+
+### Phase 8 Exit Criteria (Alpha v0.1.71) 🚀 IN PROGRESS
+
+Phase 8 (v0.1.71) work in progress:
+- [ ] Complete Phase 7 wiki documentation (7 feature guides enhanced)
+- [ ] Update wiki navigation and indices
+- [ ] Update ricecoder project README with Phase 7 status
+- [ ] Create Phase 7 completion report
+- [ ] Final validation and community feedback integration
+- [ ] Production readiness checklist
+- [ ] All Phase 8 tests passing with >80% coverage
 - [ ] Security audit passed
 - [ ] Performance benchmarks met
 - [ ] Documentation complete and validated
-- [ ] Ready for Beta release (v0.7.0)
+- [ ] Ready for Alpha release (v0.1.71)
 
-### Production Release Criteria (v1.0.0)
+---
 
-After Phase 7 Beta release, final work required:
-- [ ] All Phase 5-7 features validated in production
-- [ ] Community feedback integrated
-- [ ] Final validation complete
-- [ ] All tests passing with >80% coverage
-- [ ] Security audit passed with no critical issues
-- [ ] Performance benchmarks met
-- [ ] Production deployment guide complete
-- [ ] Enterprise feature support ready
-- [ ] SLA and support documentation complete
-- [ ] Ready for production release (v1.0.0)
+## Phase 9+ Work
+
+Phase 9+ work (Advanced IDE Integration, Advanced Image Support, Advanced Theme System, and Refactoring Initiatives) has been moved to a separate specification at `.kiro/specs/ricecoder-advanced/` for better organization and clarity.
+
+See `.kiro/specs/ricecoder-advanced/design.md` for Phase 9+ design details.
 
 ---
 
