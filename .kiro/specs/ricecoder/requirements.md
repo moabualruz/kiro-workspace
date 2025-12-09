@@ -1,14 +1,14 @@
 # Ricecoder - Development Tracking
 
-**Status**: PHASE 1-4 COMPLETE ✅ - BETA v0.4.0 RELEASED - PHASE 5-7 PLANNED 📋
+**Status**: PHASE 1-6 COMPLETE ✅ - ALPHA v0.1.6 RELEASED - PHASE 7 IN PROGRESS 🚀
 
 **Date**: December 1, 2025
 
 **Last Updated**: December 6, 2025
 
-**Current Release**: Beta v0.4.0 ✅
+**Current Release**: Alpha v0.1.6 ✅
 
-**Phase 7 Features**: 7 features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images)
+**Phase 7 Features**: 7 features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images) - 5/7 complete
 
 **Purpose**: Central tracking hub for ricecoder development and feature specifications
 
@@ -70,16 +70,17 @@ This spec serves as the **central tracking document** for all ricecoder developm
 ## Spec Completion Status
 
 **PHASE 1: 11 SPECS COMPLETE AND ARCHIVED** ✅
-**PHASE 2: 6 SPECS COMPLETE AND ARCHIVED** ✅
+**PHASE 2: 7 SPECS COMPLETE AND ARCHIVED** ✅
 **PHASE 3: 3 SPECS COMPLETE AND ARCHIVED** ✅
-**PHASE 4: 7 SPECS COMPLETE** ✅
-**PHASE 5: 3 SPECS PLANNED** 📋
-**PHASE 6: 3 SPECS PLANNED** 📋
-**PHASE 7: 7 SPECS PLANNED** 📋 (GitHub, Sharing, Teams, IDE, Installation, Themes, Images)
+**PHASE 4: 7 SPECS COMPLETE AND ARCHIVED** ✅
+**PHASE 5: 3 SPECS COMPLETE AND ARCHIVED** ✅
+**PHASE 6: 3 SPECS COMPLETE AND ARCHIVED** ✅
+**PHASE 7: 7 SPECS IN PROGRESS** 🚀 (5/7 complete - GitHub, Sharing, Teams, IDE, Installation; 2 remaining - Themes, Images)
+**PHASE 8: PRODUCTION READINESS** 📋 (Planned)
 
-**Total Features Implemented**: 28 features across 4 phases
-**Total Features Planned**: 41 features across 7 phases
-**Total Crates**: 20 crates in `projects/ricecoder/crates/` (35+ crates planned)
+**Total Features Implemented**: 39 features across 6 phases + 5 of 7 Phase 7 features
+**Total Features Planned**: 48 features across 8 phases
+**Total Crates**: 31 crates in `projects/ricecoder/crates/`
 
 See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 
@@ -87,7 +88,7 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 
 ## Feature Specs by Phase
 
-### Phase 1: Alpha (Weeks 1-6) - Foundation ✅ COMPLETE
+### Phase 1: Alpha v0.1.1 (Weeks 1-6) - Foundation ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
@@ -103,7 +104,7 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 | Permissions | `.kiro/specs/ricecoder/done-specs/ricecoder-permissions/` | ✅ Archived | Fine-grained tool access control |
 | Custom Commands | `.kiro/specs/ricecoder/done-specs/ricecoder-commands/` | ✅ Archived | User-defined commands with templates |
 
-### Phase 2: Beta (Weeks 7-12) - Enhanced Features ✅ COMPLETE
+### Phase 2: Alpha v0.1.2 (Weeks 7-12) - Enhanced Features ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
@@ -114,7 +115,7 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 | Sessions | `.kiro/specs/ricecoder/done-specs/ricecoder-sessions/` | ✅ Archived | Multi-session, persistence |
 | Modes | `.kiro/specs/ricecoder/done-specs/ricecoder-modes/` | ✅ Archived | Code/Ask/Vibe modes, Think More |
 
-### Phase 3: MVP (Weeks 13-16) ✅ COMPLETE
+### Phase 3: Alpha v0.1.3 (Weeks 13-16) - MVP ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
@@ -122,45 +123,51 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 | Completion | `.kiro/specs/ricecoder/done-specs/ricecoder-completion/` | ✅ Archived | Tab completion, ghost text |
 | Hooks | `.kiro/specs/ricecoder/done-specs/ricecoder-hooks/` | ✅ Archived | Event-driven automation |
 
-### Phase 4: Beta v0.4.0 Validation and Hardening (Weeks 17-20) ✅ COMPLETE
+### Phase 4: Alpha v0.1.4 (Weeks 17-20) - Validation and Hardening ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| Performance Optimization | `.kiro/specs/ricecoder-performance/` | ✅ Complete | Profiling, caching, memory optimization |
-| Security Hardening | `.kiro/specs/ricecoder-security/` | ✅ Complete | Security audit, best practices, hardening |
-| User Experience Polish | `.kiro/specs/ricecoder-ux-polish/` | ✅ Complete | Error messages, onboarding, accessibility |
-| Documentation & Support | `.kiro/specs/ricecoder-documentation/` | ✅ Complete | Comprehensive docs, guides, support resources |
-| External LSP Integration | `.kiro/specs/ricecoder-external-lsp/` | ✅ Complete | External LSP server integration |
-| Final Validation | `.kiro/specs/ricecoder-final-validation/` | ✅ Complete | Comprehensive testing, validation, community feedback |
-| Beta v0.4.0 Release | `.kiro/specs/ricecoder-beta-release/` | ✅ Complete | Beta v0.4.0 release, feedback gathering |
+| Performance Optimization | `.kiro/specs/ricecoder/done-specs/ricecoder-performance/` | ✅ Archived | Profiling, caching, memory optimization |
+| Security Hardening | `.kiro/specs/ricecoder/done-specs/ricecoder-security/` | ✅ Archived | Security audit, best practices, hardening |
+| User Experience Polish | `.kiro/specs/ricecoder/done-specs/ricecoder-ux-polish/` | ✅ Archived | Error messages, onboarding, accessibility |
+| Documentation & Support | `.kiro/specs/ricecoder/done-specs/ricecoder-documentation/` | ✅ Archived | Comprehensive docs, guides, support resources |
+| External LSP Integration | `.kiro/specs/ricecoder/done-specs/ricecoder-external-lsp/` | ✅ Archived | External LSP server integration |
+| Final Validation | `.kiro/specs/ricecoder/done-specs/ricecoder-final-validation/` | ✅ Archived | Comprehensive testing, validation, community feedback |
+| Community Feedback | `.kiro/specs/ricecoder/done-specs/ricecoder-feedback/` | ✅ Archived | Community feedback integration |
 
-### Phase 5: Beta v0.5.0 Foundation Features (Weeks 21-24) 📋 PLANNED
-
-| Feature | Spec Location | Status | Description |
-|---------|---------------|--------|-------------|
-| Refactoring | `.kiro/specs/ricecoder-refactoring/` | 📋 Planned | Safe refactoring operations, validation, preview |
-| Markdown Configuration | `.kiro/specs/ricecoder-markdown-config/` | 📋 Planned | Markdown-based configuration, validation, merging |
-| Keybind Customization | `.kiro/specs/ricecoder-keybinds/` | 📋 Planned | Keybind configuration, mapping, conflict detection |
-
-### Phase 6: Beta v0.6.0 Infrastructure Features (Weeks 25-28) 📋 PLANNED
+### Phase 5: Alpha v0.1.5 (Weeks 21-24) - Foundation Features ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| Orchestration | `.kiro/specs/ricecoder-orchestration/` | 📋 Planned | Multi-project operations, workspace management |
-| Domain-Specific Agents | `.kiro/specs/ricecoder-domain-agents/` | 📋 Planned | Domain-specific agent framework, specialized agents |
-| Learning System | `.kiro/specs/ricecoder-learning/` | 📋 Planned | User interaction tracking, personalization |
+| Refactoring | `.kiro/specs/ricecoder/done-specs/ricecoder-refactoring-unified/` | ✅ Archived | Safe refactoring operations, validation, preview |
+| Markdown Configuration | `.kiro/specs/ricecoder/done-specs/ricecoder-markdown-config/` | ✅ Archived | Markdown-based configuration, validation, merging |
+| Keybind Customization | `.kiro/specs/ricecoder/done-specs/ricecoder-keybinds/` | ✅ Archived | Keybind configuration, mapping, conflict detection |
 
-### Phase 7: Beta v0.7.0 Integration and Extended Features (Weeks 29-36) 📋 PLANNED
+### Phase 6: Alpha v0.1.6 (Weeks 25-28) - Infrastructure Features ✅ COMPLETE
 
 | Feature | Spec Location | Status | Description |
 |---------|---------------|--------|-------------|
-| GitHub Integration | `.kiro/specs/ricecoder-github/` | 📋 Planned | GitHub API, PR/Issue creation, repo analysis |
-| Conversation Sharing | `.kiro/specs/ricecoder-sharing/` | 📋 Planned | Export, sharing links, collaboration |
-| Team Collaboration | `.kiro/specs/ricecoder-teams/` | 📋 Planned | Team workspaces, shared knowledge base, permissions |
-| IDE Integration | `.kiro/specs/ricecoder-ide/` | 📋 Planned | VS Code, JetBrains, Neovim plugins, LSP |
-| Installation Methods | `.kiro/specs/ricecoder-installation/` | 📋 Planned | Curl, package managers, Docker, binaries |
+| Orchestration | `.kiro/specs/ricecoder/done-specs/ricecoder-orchestration/` | ✅ Archived | Multi-project operations, workspace management |
+| Domain-Specific Agents | `.kiro/specs/ricecoder/done-specs/ricecoder-domain-agents/` | ✅ Archived | Domain-specific agent framework, specialized agents |
+| Learning System | `.kiro/specs/ricecoder/done-specs/ricecoder-learning/` | ✅ Archived | User interaction tracking, personalization |
+
+### Phase 7: Alpha v0.1.7 (Weeks 29-36) - Integration and Extended Features 🚀 IN PROGRESS
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| GitHub Integration | `.kiro/specs/ricecoder/done-specs/ricecoder-github/` | ✅ Complete | GitHub API, PR/Issue creation, repo analysis |
+| Conversation Sharing | `.kiro/specs/ricecoder/done-specs/ricecoder-sharing/` | ✅ Complete | Export, sharing links, collaboration |
+| Team Collaboration | `.kiro/specs/ricecoder/done-specs/ricecoder-teams/` | ✅ Complete | Team workspaces, shared knowledge base, permissions |
+| IDE Integration | `.kiro/specs/ricecoder/done-specs/ricecoder-ide/` | ✅ Complete | VS Code, JetBrains, Neovim plugins, LSP |
+| Installation Methods | `.kiro/specs/ricecoder/done-specs/ricecoder-installation/` | ✅ Complete | Curl, package managers, Docker, binaries |
 | Theme System | `.kiro/specs/ricecoder-themes/` | 📋 Planned | Built-in themes, custom themes, hot-reload |
 | Image Support | `.kiro/specs/ricecoder-images/` | 📋 Planned | Drag-and-drop, analysis, caching |
+
+### Phase 8: Alpha v0.1.8 - Production Readiness 📋 PLANNED
+
+| Feature | Spec Location | Status | Description |
+|---------|---------------|--------|-------------|
+| Production Readiness | `.kiro/specs/ricecoder-production/` | 📋 Planned | Final validation, community feedback integration, production release |
 
 ---
 
@@ -187,16 +194,16 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 - [x] Specs can be loaded and parsed
 - [x] Files can be read/written safely
 
-### Beta Exit Criteria (Phase 2 + Phase 3 + Phase 4)
+### Alpha Exit Criteria (Phase 2 + Phase 3 + Phase 4 + Phase 5 + Phase 6 + Phase 7 + Phase 8)
 
-**Phase 2 Complete** (Beta v0.2.0):
+**Phase 2 Complete** (Alpha v0.1.2):
 
 - [x] Code generation from specs works
 - [x] Multi-agent framework operational
 - [x] Sessions persist across restarts
 - [x] Modes (code/ask/vibe) switchable
 
-**Phase 3 Complete** (Beta v0.3.0):
+**Phase 3 Complete** (Alpha v0.1.3):
 
 - [x] LSP provides semantic understanding ✅
 - [x] Tab completion works ✅
@@ -204,9 +211,9 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 - [x] Performance targets met (<2s response) ✅
 - [x] Documentation complete ✅
 - [x] All features tested and validated ✅
-- [x] Ready for Beta release (v0.3.0) ✅
+- [x] Ready for Alpha release (v0.1.3) ✅
 
-**Phase 4 Complete** (Beta v0.4.0):
+**Phase 4 Complete** (Alpha v0.1.4):
 
 - [x] Performance optimized ✅
 - [x] Security audit complete and hardened ✅
@@ -214,38 +221,46 @@ See `.kiro/specs/ricecoder/done-specs/` for archived Phase 1, 2, 3 specs.
 - [x] Documentation comprehensive ✅
 - [x] All features tested and validated ✅
 - [x] Community feedback framework established ✅
-- [x] Production readiness checklist created ✅
+- [x] Alpha readiness checklist created ✅
 - [x] Community feedback gathering (ongoing) ✅
-- [x] Beta v0.4.0 release (complete) ✅
-- [x] Ready for Beta release (v0.4.0) ✅
+- [x] Alpha v0.1.4 release (complete) ✅
+- [x] Ready for Alpha release (v0.1.4) ✅
 
-**Phase 5 Planned** (Beta v0.5.0):
+**Phase 5 Complete** (Alpha v0.1.5):
 
-- [ ] Refactoring operations safe and validated
-- [ ] Markdown configuration system ready
-- [ ] Keybind customization available
-- [ ] All Phase 5 features tested and validated
-- [ ] Ready for Beta release (v0.5.0)
+- [x] Refactoring operations safe and validated ✅
+- [x] Markdown configuration system ready ✅
+- [x] Keybind customization available ✅
+- [x] All Phase 5 features tested and validated ✅
+- [x] Ready for Alpha release (v0.1.5) ✅
 
-**Phase 6 Planned** (Beta v0.6.0):
+**Phase 6 Complete** (Alpha v0.1.6):
 
-- [ ] Orchestration engine functional
-- [ ] Domain-specific agents operational
-- [ ] Learning system implemented
-- [ ] All Phase 6 features tested and validated
-- [ ] Ready for Beta release (v0.6.0)
+- [x] Orchestration engine functional ✅
+- [x] Domain-specific agents operational ✅
+- [x] Learning system implemented ✅
+- [x] All Phase 6 features tested and validated ✅
+- [x] Ready for Alpha release (v0.1.6) ✅
 
-**Phase 7 Planned** (Beta v0.7.0):
+**Phase 7 In Progress** (Alpha v0.1.7):
 
-- [ ] GitHub integration complete
-- [ ] Conversation sharing enabled
-- [ ] Team collaboration features working
-- [ ] IDE integration (VS Code, JetBrains, Neovim) complete
-- [ ] Installation methods (curl, package managers, Docker, binaries) working
+- [x] GitHub integration complete ✅
+- [x] Conversation sharing enabled ✅
+- [x] Team collaboration features working ✅
+- [x] IDE integration (VS Code, JetBrains, Neovim) complete ✅
+- [x] Installation methods (curl, package managers, Docker, binaries) working ✅
 - [ ] Theme system with built-in and custom themes
 - [ ] Image support with drag-and-drop and analysis
 - [ ] All Phase 7 features tested and validated
-- [ ] Ready for Beta release (v0.7.0)
+- [ ] Ready for Alpha release (v0.1.7)
+
+**Phase 8 Planned** (Alpha v0.1.8):
+
+- [ ] All Phase 7 features complete and validated
+- [ ] Community feedback integrated
+- [ ] Final validation complete
+- [ ] Production readiness checklist passed
+- [ ] Ready for Alpha release (v0.1.8)
 
 ---
 

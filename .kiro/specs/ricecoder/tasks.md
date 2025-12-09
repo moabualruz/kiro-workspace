@@ -1,12 +1,12 @@
 # Ricecoder - Implementation Tasks
 
-**Status**: PHASE 4 COMPLETE ✅ (Beta v0.4.0 Released)
+**Status**: PHASE 6 COMPLETE ✅ (Alpha v0.1.6 Released) - PHASE 7 IN PROGRESS 🚀
 
 **Date**: December 2, 2025
 
-**Last Updated**: December 5, 2025 - Phase 4 complete and released, Phase 5-7 planned
+**Last Updated**: December 9, 2025 - Phase 6 complete and released, Phase 7 in progress (5/7 features complete)
 
-**Current Release**: Beta v0.4.0 ✅ - All features validated, hardened, and released
+**Current Release**: Alpha v0.1.6 ✅ - All features validated, hardened, and released
 
 ---
 
@@ -28,23 +28,30 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 **Current Progress**:
 
-- Phase 1 (Alpha v0.1.0): 11/11 features complete and archived ✅
-- Phase 2 (Beta v0.2.0): 7/7 features complete and archived ✅
-- Phase 3 (Beta v0.3.0): 3/3 features complete and archived ✅
-- Phase 4 (Beta v0.4.0): 7/7 features complete and released ✅ (Performance, Security, UX, Docs, External LSP, Validation, Community Feedback)
+- Phase 1 (Alpha v0.1.1): 11/11 features complete and archived ✅
+- Phase 2 (Alpha v0.1.2): 7/7 features complete and archived ✅
+- Phase 3 (Alpha v0.1.3): 3/3 features complete and archived ✅
+- Phase 4 (Alpha v0.1.4): 7/7 features complete and released ✅ (Performance, Security, UX, Docs, External LSP, Validation, Community Feedback)
+- Phase 5 (Alpha v0.1.5): 3/3 features complete ✅ (Refactoring, Markdown Config, Keybinds)
+- Phase 6 (Alpha v0.1.6): 3/3 features complete ✅ (Orchestration, Domain Agents, Learning)
+- Phase 7 (Alpha v0.1.7): 5/7 features complete 🚀 (GitHub, Sharing, Teams, IDE, Installation) - **2 remaining: Theme System, Image Support**
 
-**Total Features Implemented**: 28 features across 4 phases
-**Total Crates**: 20 crates in `projects/ricecoder/crates/`
-**Release Status**: Beta v0.4.0 released and available
+**Total Features Implemented**: 39 features across 6 phases + 5 of 7 Phase 7 features
+**Total Crates**: 31 crates in `projects/ricecoder/crates/`
+**Release Status**: Alpha v0.1.6 released and available - Phase 7 in progress (5/7 complete)
 
-**Release Strategy** (4 Phases - Extended Beta):
+**Release Strategy** (8 Phases - Extended Alpha):
 
-- **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅
-- **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅
-- **Beta (v0.3.0)**: Phase 3 - MVP features ✅
-- **Beta (v0.4.0)**: Phase 4 - Polished, hardened, and validated ✅
+- **Alpha (v0.1.1)**: Phase 1 - Foundation features ✅
+- **Alpha (v0.1.2)**: Phase 2 - Enhanced features ✅
+- **Alpha (v0.1.3)**: Phase 3 - MVP features ✅
+- **Alpha (v0.1.4)**: Phase 4 - Polished, hardened, and validated ✅
+- **Alpha (v0.1.5)**: Phase 5 - Foundation features ✅
+- **Alpha (v0.1.6)**: Phase 6 - Infrastructure features ✅
+- **Alpha (v0.1.7)**: Phase 7 - Integration features (🚀 in progress - 5/7 complete)
+- **Alpha (v0.1.8)**: Phase 8 - Production readiness (📋 planned)
 
-**Note**: RiceCoder is in extended Beta (v0.4.0) for continued community feedback and refinement.
+**Note**: RiceCoder is in extended Alpha (v0.1.6) for continued community feedback and refinement.
 
 **Archived Specs**: Phase 1 and partial Phase 2 specs moved to `.kiro/specs/ricecoder/done-specs/`
 
@@ -329,10 +336,10 @@ Core infrastructure and essential features for basic functionality.
     - **Property 1: Project analysis consistency**
     - **Validates: Requirements Research-1.1**
 
-- [x] 12. Alpha Checkpoint - Validate Phase 1 Foundation
+- [x] 12. Alpha v0.1.1 Checkpoint - Validate Phase 1 Foundation
 
-  - Ensure all Alpha feature tests pass
-  - Validate Alpha exit criteria:
+  - Ensure all Phase 1 feature tests pass
+  - Validate Phase 1 exit criteria:
     - [x] CLI commands work (init, gen, chat, config)
     - [x] TUI displays chat interface
     - [x] At least 3 AI providers work (OpenAI, Anthropic, Ollama)
@@ -538,7 +545,7 @@ Advanced capabilities and agent framework.
     - Test: Mode-specific tools are correctly filtered
     - Test: Mode prompts are applied correctly
 
-- [x] 19. Beta Checkpoint - Validate Phase 2 Enhanced Features
+- [x] 19. Alpha v0.1.2 Checkpoint - Validate Phase 2 Enhanced Features
 
   - [x] 19.1 Run comprehensive test suite
 
@@ -547,7 +554,7 @@ Advanced capabilities and agent framework.
     - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
     - Verify all property tests pass
   
-  - [x] 19.2 Validate Beta exit criteria
+  - [x] 19.2 Validate Phase 2 exit criteria
 
     - [x] Code generation from specs works (already archived)
     - [x] Multi-agent framework operational (already archived)
@@ -661,7 +668,7 @@ MVP features for Beta release (v0.3.0).
     - Test: Hook context is passed correctly
     - Test: Disabled hooks don't execute
 
-- [x] 23. Beta v0.3.0 Release Checkpoint - Validate Phase 3 Features
+- [x] 23. Alpha v0.1.3 Release Checkpoint - Validate Phase 3 Features
 
   - [x] 23.1 Run comprehensive test suite
 
@@ -670,7 +677,7 @@ MVP features for Beta release (v0.3.0).
     - Verify no clippy warnings: `cargo clippy --all -- -D warnings`
     - Run performance benchmarks: `cargo bench --all`
 
-  - [x] 23.2 Validate Beta v0.3.0 exit criteria
+  - [x] 23.2 Validate Phase 3 exit criteria
 
     - [x] LSP provides semantic understanding
     - [x] Tab completion works with context awareness
@@ -678,7 +685,7 @@ MVP features for Beta release (v0.3.0).
     - [x] Performance targets met (<2s response time)
     - [x] All integration tests pass
     - [x] Documentation is complete
-    - [x] Ready for Beta release (v0.3.0)
+    - [x] Ready for Alpha release (v0.1.3)
 
   - [x] 23.3 Archive Phase 3 Completed Specs
 
@@ -697,17 +704,17 @@ MVP features for Beta release (v0.3.0).
       - [x] Code Completion guide
       - [x] Hooks System guide
     - Update main README with Phase 3 status
-    - Create Beta Release Notes (v0.3.0)
+    - Create Alpha Release Notes (v0.1.3)
     - Commit with message: "Document Phase 3 features in wiki"
 
-  - [x] 23.5 Create Beta Release (v0.3.0)
+  - [x] 23.5 Create Alpha Release (v0.1.3)
 
-    - Tag release: `git tag v0.3.0-beta`
-    - Push tag: `git push origin v0.3.0-beta`
-    - Create GitHub release with Beta Release Notes
-    - Update version in Cargo.toml to 0.3.0
-    - Publish to crates.io as beta
-    - Announce Beta release
+    - Tag release: `git tag v0.1.3-alpha`
+    - Push tag: `git push origin v0.1.3-alpha`
+    - Create GitHub release with Alpha Release Notes
+    - Update version in Cargo.toml to 0.1.3
+    - Publish to crates.io as alpha
+    - Announce Alpha release
 
 ---
 
@@ -875,7 +882,7 @@ Beta polishing, hardening, and community feedback integration for v0.4.0 release
     - **Property 3: Graceful Degradation**
     - **Validates: Requirements ELSP-1, ELSP-3, ELSP-4**
 
-- [x] 29. Beta v0.4.0 Release Checkpoint
+- [x] 29. Alpha v0.1.4 Release Checkpoint
 
   - [x] 29.1 Final validation
 
@@ -885,13 +892,13 @@ Beta polishing, hardening, and community feedback integration for v0.4.0 release
     - Validate all documentation links
     - _Requirements: All NFRs_
   
-  - [x] 29.2 Create Beta release (v0.4.0)
-    - Tag release: `git tag v0.4.0-beta`
-    - Push tag: `git push origin v0.4.0-beta`
-    - Create GitHub release with Beta Release Notes
-    - Update version in Cargo.toml to 0.4.0
-    - Publish to crates.io as beta
-    - Announce Beta release
+  - [x] 29.2 Create Alpha release (v0.1.4)
+    - Tag release: `git tag v0.1.4-alpha`
+    - Push tag: `git push origin v0.1.4-alpha`
+    - Create GitHub release with Alpha Release Notes
+    - Update version in Cargo.toml to 0.1.4
+    - Publish to crates.io as alpha
+    - Announce Alpha release
     - _Requirements: All NFRs_
 
   - [x] 29.3 Post-release support
@@ -946,13 +953,13 @@ Extended Beta validation, hardening, and community feedback integration.
   
   - [x] 30.2 Integrate community feedback
 
-    - Review and prioritize community feedback from Beta ✅
+    - Review and prioritize community feedback from Alpha ✅
     - Implement critical bug fixes ✅
     - Incorporate feature requests where applicable ✅
     - Update documentation based on user feedback ✅
     - _Requirements: All NFRs_
   
-  - [x] 30.3 Production readiness checklist
+  - [x] 30.3 Alpha readiness checklist
 
     - All tests passing with >80% coverage ✅
     - Security audit passed with no critical issues ✅
@@ -964,15 +971,15 @@ Extended Beta validation, hardening, and community feedback integration.
 
 ---
 
-## Phase 5: Beta v0.5.0 Foundation Features (Weeks 21-24)
+## Phase 5: Alpha v0.1.5 Foundation Features (Weeks 21-24)
 
 Foundation features that enable advanced capabilities.
 
-**Status**: 📋 Planned (Not yet started)
+**Status**: ✅ Complete
 
 **Note**: Phase 5 focuses on foundation features (Refactoring, Markdown Config, Keybinds) that enable Phase 6 infrastructure features.
 
-**Implementation Note**: Phase 5 features will follow the same modular crate pattern as Phase 3-4.
+**Implementation Note**: Phase 5 features follow the same modular crate pattern as Phase 3-4.
 
 - [x] 31. Refactoring
 
@@ -1018,7 +1025,7 @@ Foundation features that enable advanced capabilities.
     - Code Quality: Zero warnings, all clippy checks passing
     - Status: ✅ Ready for integration
 
-- [x] 34. Beta v0.5.0 Release Checkpoint
+- [x] 34. Alpha v0.1.5 Release Checkpoint
 
   - [x] 34.1 Final validation for Phase 5
 
@@ -1028,27 +1035,27 @@ Foundation features that enable advanced capabilities.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [x] 34.2 Create Beta release (v0.5.0)
+  - [x] 34.2 Create Alpha release (v0.1.5)
 
-    - Tag release: `git tag v0.5.0-beta`
-    - Push tag: `git push origin v0.5.0-beta`
-    - Create GitHub release with Beta Release Notes
-    - Update version in Cargo.toml to 0.5.0
-    - Publish to crates.io as beta
-    - Announce Beta release
+    - Tag release: `git tag v0.1.5-alpha`
+    - Push tag: `git push origin v0.1.5-alpha`
+    - Create GitHub release with Alpha Release Notes
+    - Update version in Cargo.toml to 0.1.5
+    - Publish to crates.io as alpha
+    - Announce Alpha release
     - _Requirements: All NFRs_
 
 ---
 
-## Phase 6: Beta v0.6.0 Infrastructure Features (Weeks 25-28)
+## Phase 6: Alpha v0.1.6 Infrastructure Features (Weeks 25-28)
 
 Infrastructure features that enable integration capabilities.
 
-**Status**: 📋 Planned (Not yet started)
+**Status**: ✅ Complete
 
 **Note**: Phase 6 focuses on infrastructure features (Orchestration, Domain Agents, Learning) that depend on Phase 5 foundation features.
 
-**Implementation Note**: Phase 6 features will follow the same modular crate pattern as Phase 3-4.
+**Implementation Note**: Phase 6 features follow the same modular crate pattern as Phase 3-4.
 
 - [x] 35. Orchestration
 
@@ -1087,7 +1094,7 @@ Infrastructure features that enable integration capabilities.
     - Implement preference persistence
     - _Requirements: Learning-2.1, Learning-2.2_
 
-- [x] 38. Beta v0.6.0 Release Checkpoint
+- [x] 38. Alpha v0.1.6 Release Checkpoint
 
   - [x] 38.1 Final validation for Phase 6
 
@@ -1097,26 +1104,26 @@ Infrastructure features that enable integration capabilities.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [x] 38.2 Create Beta release (v0.6.0)
-    - Tag release: `git tag v0.6.0-beta`
-    - Push tag: `git push origin v0.6.0-beta`
-    - Create GitHub release with Beta Release Notes
-    - Update version in Cargo.toml to 0.6.0
-    - Publish to crates.io as beta
-    - Announce Beta release
+  - [x] 38.2 Create Alpha release (v0.1.6)
+    - Tag release: `git tag v0.1.6-alpha`
+    - Push tag: `git push origin v0.1.6-alpha`
+    - Create GitHub release with Alpha Release Notes
+    - Update version in Cargo.toml to 0.1.6
+    - Publish to crates.io as alpha
+    - Announce Alpha release
     - _Requirements: All NFRs_
 
 ---
 
-## Phase 7: Beta v0.7.0 Integration and Extended Features (Weeks 29-36)
+## Phase 7: Alpha v0.1.7 Integration and Extended Features (Weeks 29-36)
 
 Integration features and extended capabilities that complete the feature set.
 
-**Status**: 📋 Planned (Not yet started)
+**Status**: 🚀 In Progress (5/7 features complete, 2 remaining)
 
 **Note**: Phase 7 focuses on integration features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images) that depend on Phase 5-6 foundation and infrastructure features.
 
-**Implementation Note**: Phase 7 features will follow the same modular crate pattern as Phase 3-4.
+**Implementation Note**: Phase 7 features follow the same modular crate pattern as Phase 3-4.
 
 - [x] 39. GitHub Integration
 
@@ -1150,9 +1157,9 @@ Integration features and extended capabilities that complete the feature set.
     - **Property 1: Export format consistency**
     - **Validates: Requirements Sharing-1.1**
 
-- [ ] 41. Team Collaboration
+- [x] 41. Team Collaboration
 
-  - [ ] 41.1 Create ricecoder-teams crate and implement team features
+  - [x] 41.1 Create ricecoder-teams crate and implement team features
 
     - Create new crate: `crates/ricecoder-teams/`
     - Implement team workspace management
@@ -1161,14 +1168,14 @@ Integration features and extended capabilities that complete the feature set.
     - _Requirements: Teams-1.1, Teams-1.2_
     - _Spec: `.kiro/specs/ricecoder-teams/`_
 
-  - [ ] 41.2 Write property tests for team features
+  - [x] 41.2 Write property tests for team features
 
     - **Property 1: Team isolation consistency**
     - **Validates: Requirements Teams-1.1**
 
-- [ ] 42. IDE Integration
+- [x] 42. IDE Integration
 
-  - [ ] 42.1 Create ricecoder-ide crate and implement IDE integration
+  - [x] 42.1 Create ricecoder-ide crate and implement IDE integration
 
     - Create new crate: `crates/ricecoder-ide/`
     - Implement VS Code extension support
@@ -1177,14 +1184,14 @@ Integration features and extended capabilities that complete the feature set.
     - _Requirements: IDE-1.1, IDE-1.2_
     - _Spec: `.kiro/specs/ricecoder-ide/`_
 
-  - [ ] 42.2 Write property tests for IDE integration
+  - [x] 42.2 Write property tests for IDE integration
 
     - **Property 1: IDE protocol consistency**
     - **Validates: Requirements IDE-1.1**
 
-- [ ] 43. Installation Methods
+- [x] 43. Installation Methods
 
-  - [ ] 43.1 Create installation infrastructure and implement multiple installation options
+  - [x] 43.1 Create installation infrastructure and implement multiple installation options
 
     - Implement curl script installation
     - Implement package manager support (cargo, npm, homebrew, apt, yum)
@@ -1193,7 +1200,7 @@ Integration features and extended capabilities that complete the feature set.
     - _Requirements: Installation-1.1, Installation-1.2_
     - _Spec: `.kiro/specs/ricecoder-installation/`_
 
-  - [ ] 43.2 Write property tests for installation
+  - [x] 43.2 Write property tests for installation
 
     - **Property 1: Installation consistency**
     - **Validates: Requirements Installation-1.1**
@@ -1232,7 +1239,7 @@ Integration features and extended capabilities that complete the feature set.
     - **Property 1: Image encoding consistency**
     - **Validates: Requirements Images-1.1**
 
-- [ ] 46. Beta v0.7.0 Release Checkpoint
+- [ ] 46. Alpha v0.1.7 Release Checkpoint
 
   - [ ] 46.1 Final validation for Phase 7
 
@@ -1242,13 +1249,13 @@ Integration features and extended capabilities that complete the feature set.
     - Validate all documentation links and examples
     - _Requirements: All NFRs_
   
-  - [ ] 46.2 Create Beta release (v0.7.0)
-    - Tag release: `git tag v0.7.0-beta`
-    - Push tag: `git push origin v0.7.0-beta`
-    - Create GitHub release with Beta Release Notes
-    - Update version in Cargo.toml to 0.7.0
-    - Publish to crates.io as beta
-    - Announce Beta release
+  - [ ] 46.2 Create Alpha release (v0.1.7)
+    - Tag release: `git tag v0.1.7-alpha`
+    - Push tag: `git push origin v0.1.7-alpha`
+    - Create GitHub release with Alpha Release Notes
+    - Update version in Cargo.toml to 0.1.7
+    - Publish to crates.io as alpha
+    - Announce Alpha release
     - _Requirements: All NFRs_
 
   - [ ] 46.3 Update Wiki Documentation for Phase 7
@@ -1258,11 +1265,11 @@ Integration features and extended capabilities that complete the feature set.
     - Update [Development Roadmap](../ricecoder.wiki/Development-Roadmap.md)
     - Update [Project Status](../ricecoder.wiki/Project-Status.md)
     - Create feature-specific guides:
-      - [ ] GitHub-Integration.md
-      - [ ] Conversation-Sharing.md
-      - [ ] Team-Collaboration.md
-      - [ ] IDE-Integration.md
-      - [ ] Installation-Methods.md
+      - [x] GitHub-Integration.md
+      - [x] Conversation-Sharing.md
+      - [x] Team-Collaboration.md
+      - [x] IDE-Integration.md
+      - [x] Installation-Methods.md
       - [ ] Theme-System.md
       - [ ] Image-Support.md
     - Update main README with Phase 7 status
@@ -1270,68 +1277,70 @@ Integration features and extended capabilities that complete the feature set.
 
 ---
 
-## Production Release: v1.0.0
+## Phase 8: Alpha v0.1.8 Production Readiness
 
-Production release after Phase 7 completion.
+Production readiness after Phase 7 completion.
 
 **Status**: 📋 Planned (After Phase 7)
 
-- [ ] 43. Production Release Checkpoint (v1.0.0)
+- [ ] 47. Alpha v0.1.8 Release Checkpoint
 
-  - [ ] 43.1 Final validation for production
+  - [ ] 47.1 Final validation for production readiness
 
     - Run full test suite: `cargo test --all`
     - Run security audit: `cargo audit`
     - Run performance benchmarks: `cargo bench --all`
     - Validate all documentation links and examples
-    - Integrate community feedback from Beta phases
+    - Integrate community feedback from Alpha phases
     - _Requirements: All NFRs_
   
-  - [ ] 43.2 Create production release (v1.0.0)
-    - Tag release: `git tag v1.0.0`
-    - Push tag: `git push origin v1.0.0`
-    - Create GitHub release with Production Release Notes
-    - Update version in Cargo.toml to 1.0.0
-    - Publish to crates.io as stable
-    - Announce production release
+  - [ ] 47.2 Create Alpha release (v0.1.8)
+    - Tag release: `git tag v0.1.8-alpha`
+    - Push tag: `git push origin v0.1.8-alpha`
+    - Create GitHub release with Alpha Release Notes
+    - Update version in Cargo.toml to 0.1.8
+    - Publish to crates.io as alpha
+    - Announce Alpha release
     - _Requirements: All NFRs_
   
-  - [ ] 43.3 Production support
+  - [ ] 47.3 Production support
     - Monitor for issues and bug reports
     - Respond to user feedback
-    - Create production roadmap for future versions
+    - Create roadmap for future versions
     - _Requirements: All NFRs_
 
 ---
 
-## Excluded Features (Phase 8+)
+## Future Phases (Post-Alpha v0.1.8)
 
-The following features are excluded from production release (v1.0.0) and planned for future versions:
+The following features are planned for future versions after Alpha v0.1.8:
 
-- **IDE Integration**: VS Code, JetBrains, Neovim plugins (Phase 8+)
-- **Image Support**: Image handling and processing (Phase 8+)
-- **Theme System**: Advanced theme customization (Phase 8+)
+- **Advanced IDE Integration**: Enhanced VS Code, JetBrains, Neovim plugins
+- **Advanced Image Support**: Advanced image handling and processing
+- **Advanced Theme System**: Advanced theme customization and distribution
 
 ---
 
 ## Summary: RiceCoder Development Status
 
-**Overall Status**: Beta v0.6.0 ✅ COMPLETE (Phases 1-6 complete, Phase 7 planned with 7 features)
+**Overall Status**: Alpha v0.1.6 ✅ COMPLETE (Phases 1-6 complete, Phase 7 in progress)
 
 **Phases Completed**:
 
-- Phase 1 (Alpha v0.1.0): ✅ 11 features complete
-- Phase 2 (Beta v0.2.0): ✅ 7 features complete
-- Phase 3 (Beta v0.3.0): ✅ 3 features complete
-- Phase 4 (Beta v0.4.0): ✅ 7 features complete
-- Phase 5 (Beta v0.5.0): ✅ 3 features complete (Refactoring, Markdown Config, Keybinds)
-- Phase 6 (Beta v0.6.0): ✅ 3 features complete (Orchestration, Domain Agents, Learning)
+- Phase 1 (Alpha v0.1.1): ✅ 11 features complete
+- Phase 2 (Alpha v0.1.2): ✅ 7 features complete
+- Phase 3 (Alpha v0.1.3): ✅ 3 features complete
+- Phase 4 (Alpha v0.1.4): ✅ 7 features complete
+- Phase 5 (Alpha v0.1.5): ✅ 3 features complete (Refactoring, Markdown Config, Keybinds)
+- Phase 6 (Alpha v0.1.6): ✅ 3 features complete (Orchestration, Domain Agents, Learning)
 
-**Phase 7 (Beta v0.7.0) - Planned**: 7 features (GitHub Integration, Conversation Sharing, Team Collaboration, IDE Integration, Installation Methods, Theme System, Image Support)
+**Phase 7 (Alpha v0.1.7) - In Progress**: 7 features (GitHub Integration, Conversation Sharing, Team Collaboration, IDE Integration, Installation Methods, Theme System, Image Support) - 5/7 complete
 
-**Total Features Implemented**: 34 features across 6 phases (41 features planned including Phase 7)
+**Phase 8 (Alpha v0.1.8) - Planned**: Production readiness checkpoint
 
-**Crates Implemented**: 28 crates in `projects/ricecoder/crates/` (35+ crates planned including Phase 7)
+**Total Features Implemented**: 39 features across 6 phases + 5 of 7 Phase 7 features
+
+**Crates Implemented**: 31 crates in `projects/ricecoder/crates/`
 
 **Key Achievements**:
 

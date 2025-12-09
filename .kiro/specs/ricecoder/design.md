@@ -1,10 +1,10 @@
 # Ricecoder - System Design Overview
 
-**Status**: PHASE 1, 2, 3, 4 DESIGN COMPLETE ✅ - PHASE 5-7 PLANNED 📋
+**Status**: PHASE 1-6 DESIGN COMPLETE ✅ - PHASE 7 IN PROGRESS 🚀 - PHASE 8 PLANNED 📋
 
 **Date**: December 1, 2025
 
-**Last Updated**: December 5, 2025 - Phase 1-4 complete and released, Phase 5-7 planned
+**Last Updated**: December 6, 2025 - Phase 1-6 complete and released, Phase 7 in progress, Phase 8 planned
 
 ---
 
@@ -295,46 +295,49 @@ ricecoder/
 ## Release Strategy
 
 **Versioning Approach**:
-- **Alpha (v0.1.0)**: Phase 1 - Foundation features ✅ COMPLETE
-- **Beta (v0.2.0)**: Phase 2 - Enhanced features ✅ COMPLETE
-- **Beta (v0.3.0)**: Phase 3 - MVP features ✅ COMPLETE
-- **Beta (v0.4.0)**: Phase 4 - Validated, hardened, and polished ✅ COMPLETE
-- **Beta (v0.5.0)**: Phase 5 - Foundation features (Refactoring, Markdown Config, Keybinds) 📋 PLANNED
-- **Beta (v0.6.0)**: Phase 6 - Infrastructure features (Orchestration, Domain Agents, Learning) 📋 PLANNED
-- **Beta (v0.7.0)**: Phase 7 - Integration features (GitHub, Sharing, Teams) 📋 PLANNED
-- **Production (v1.0.0)**: After Phase 7 completion - All core features complete and validated 📋 PLANNED
+- **Alpha (v0.1.1)**: Phase 1 - Foundation features ✅ COMPLETE
+- **Alpha (v0.1.2)**: Phase 2 - Enhanced features ✅ COMPLETE
+- **Alpha (v0.1.3)**: Phase 3 - MVP features ✅ COMPLETE
+- **Alpha (v0.1.4)**: Phase 4 - Validated, hardened, and polished ✅ COMPLETE
+- **Alpha (v0.1.5)**: Phase 5 - Foundation features (Refactoring, Markdown Config, Keybinds) ✅ COMPLETE
+- **Alpha (v0.1.6)**: Phase 6 - Infrastructure features (Orchestration, Domain Agents, Learning) ✅ COMPLETE
+- **Alpha (v0.1.7)**: Phase 7 - Integration features (GitHub, Sharing, Teams, IDE, Installation, Themes, Images) 🚀 IN PROGRESS
+- **Alpha (v0.1.8)**: Phase 8 - Production readiness checkpoint 📋 PLANNED
 
-**Why Extended Beta with Multiple Phases?**
+**Why Extended Alpha with Multiple Phases?**
 - Gather user feedback before production release
 - Identify and fix edge cases in real-world usage
 - Optimize performance based on actual usage patterns
 - Harden security based on community testing
 - Ensure documentation is comprehensive and accurate
 - Integrate community contributions and feedback
-- Split advanced features into smaller phases (v0.5.0 → v0.6.0 → v0.7.0) for manageable releases
+- Split advanced features into smaller phases (v0.1.5 → v0.1.6 → v0.1.7 → v0.1.8) for manageable releases
 - Each phase adds value while maintaining stability
 - Foundation features (Phase 5) enable infrastructure features (Phase 6)
 - Infrastructure features enable integration features (Phase 7)
+- Integration features enable production readiness (Phase 8)
 
 ## Phase Integration Summary
 
-**Total Features**: 37 (11 Phase 1 + 7 Phase 2 + 3 Phase 3 + 7 Phase 4 + 3 Phase 5 + 3 Phase 6 + 3 Phase 7)
+**Total Features**: 48 (11 Phase 1 + 7 Phase 2 + 3 Phase 3 + 7 Phase 4 + 3 Phase 5 + 3 Phase 6 + 7 Phase 7 + 1 Phase 8)
 
-**Beta Release v0.1.0**: ✅ COMPLETE (Phase 1 - Foundation features)
+**Alpha Release v0.1.1**: ✅ COMPLETE (Phase 1 - Foundation features)
 
-**Beta Release v0.2.0**: ✅ COMPLETE (Phase 2 - Enhanced features)
+**Alpha Release v0.1.2**: ✅ COMPLETE (Phase 2 - Enhanced features)
 
-**Beta Release v0.3.0**: ✅ COMPLETE (Phase 3 - MVP features)
+**Alpha Release v0.1.3**: ✅ COMPLETE (Phase 3 - MVP features)
 
-**Beta Release v0.4.0**: ✅ COMPLETE (Phase 4 - Validated, hardened, and polished)
+**Alpha Release v0.1.4**: ✅ COMPLETE (Phase 4 - Validated, hardened, and polished)
 
-**Beta Release v0.5.0**: 📋 PLANNED (Phase 5 - Foundation features: Refactoring, Markdown Config, Keybinds)
+**Alpha Release v0.1.5**: ✅ COMPLETE (Phase 5 - Foundation features)
 
-**Beta Release v0.6.0**: 📋 PLANNED (Phase 6 - Infrastructure features: Orchestration, Domain Agents, Learning)
+**Alpha Release v0.1.6**: ✅ COMPLETE (Phase 6 - Infrastructure features)
 
-**Beta Release v0.7.0**: 📋 PLANNED (Phase 7 - Integration features: GitHub, Sharing, Teams)
+**Alpha Release v0.1.7**: 🚀 IN PROGRESS (Phase 7 - Integration features, 5/7 complete)
 
-**Production Release v1.0.0**: 📋 PLANNED (Post-Beta v0.7.0, after Phase 7 completion and community feedback integration)
+**Alpha Release v0.1.8**: 📋 PLANNED (Phase 8 - Production readiness)
+
+
 
 **Competitive Advantage**: 100% OpenCode parity + spec-driven development + offline-first + advanced features + extensibility
 
