@@ -194,8 +194,8 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-my-core = { path = "../core" }
-my-utils = { path = "../utils" }
+my-core = { path = "../core", version = "0" }
+my-utils = { path = "../utils", version = "0" }
 axum = { workspace = true }
 tokio = { workspace = true, features = ["full"] }
 serde = { workspace = true }
@@ -221,8 +221,8 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-my-core = { path = "../core" }
-my-utils = { path = "../utils" }
+my-core = { path = "../core", version = "0" }
+my-utils = { path = "../utils", version = "0" }
 tokio = { workspace = true, features = ["full"] }
 serde = { workspace = true }
 serde_json = { workspace = true }
@@ -246,8 +246,8 @@ license.workspace = true
 repository.workspace = true
 
 [dependencies]
-my-core = { path = "../core" }
-my-utils = { path = "../utils" }
+my-core = { path = "../core", version = "0" }
+my-utils = { path = "../utils", version = "0" }
 clap = { workspace = true, features = ["derive"] }
 tokio = { workspace = true }
 serde = { workspace = true }

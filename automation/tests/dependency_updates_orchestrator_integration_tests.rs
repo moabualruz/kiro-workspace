@@ -390,7 +390,7 @@ fn test_project_with_path_dependencies() {
     let temp_dir = TempDir::new().expect("Failed to create temp directory");
     let project_dir = temp_dir.path();
 
-    let dependencies = r#"local_crate = { path = "../local_crate" }"#;
+    let dependencies = r#"local_crate = { path = "../local_crate", version = "0" }"#;
     let result = create_test_project(project_dir, "test_project", dependencies);
     assert!(result.is_ok(), "Failed to create test project");
 

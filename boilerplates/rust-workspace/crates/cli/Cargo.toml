@@ -9,4 +9,4 @@ license.workspace = true
 anyhow.workspace = true
 clap.workspace = true
 tokio.workspace = true
-workspace-lib = { path = "../lib" }
+workspace-lib = { path = "../lib", version = "0" }

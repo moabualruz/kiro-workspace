@@ -154,8 +154,8 @@ authors.workspace = true
 license.workspace = true
 
 [dependencies]
-my-core = { path = "../my-core" }
-my-utils = { path = "../my-utils" }
+my-core = { path = "../my-core", version = "0" }
+my-utils = { path = "../my-utils", version = "0" }
 clap = { workspace = true, features = ["derive"] }
 tokio = { workspace = true }
 tracing = { workspace = true }
@@ -177,8 +177,8 @@ authors.workspace = true
 license.workspace = true
 
 [dependencies]
-my-core = { path = "../my-core" }
-my-utils = { path = "../my-utils" }
+my-core = { path = "../my-core", version = "0" }
+my-utils = { path = "../my-utils", version = "0" }
 axum = "0.7"
 tokio = { workspace = true, features = ["full"] }
 serde = { workspace = true }

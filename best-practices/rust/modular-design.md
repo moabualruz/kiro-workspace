@@ -330,7 +330,7 @@ serde = { workspace = true }
 name = "application"
 
 [dependencies]
-domain = { path = "../domain" }
+domain = { path = "../domain", version = "0" }
 serde = { workspace = true }
 
 # api/Cargo.toml
@@ -338,9 +338,9 @@ serde = { workspace = true }
 name = "api"
 
 [dependencies]
-domain = { path = "../domain" }
-application = { path = "../application" }
-infrastructure = { path = "../infrastructure" }
+domain = { path = "../domain", version = "0" }
+application = { path = "../application", version = "0" }
+infrastructure = { path = "../infrastructure", version = "0" }
 tokio = { workspace = true }
 ```
 

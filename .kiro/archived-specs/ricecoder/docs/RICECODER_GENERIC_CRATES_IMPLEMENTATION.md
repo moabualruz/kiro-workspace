@@ -270,7 +270,7 @@ license.workspace = true
 description = "Configuration management for RiceCoder"
 
 [dependencies]
-ricecoder-core = { path = "../ricecoder-core" }
+ricecoder-core = { path = "../ricecoder-core", version = "0" }
 serde = { workspace = true }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
@@ -435,7 +435,7 @@ license.workspace = true
 description = "Telemetry, logging, and metrics for RiceCoder"
 
 [dependencies]
-ricecoder-core = { path = "../ricecoder-core" }
+ricecoder-core = { path = "../ricecoder-core", version = "0" }
 tracing = { workspace = true }
 tracing-subscriber = { workspace = true }
 tokio = { workspace = true }
@@ -543,7 +543,7 @@ license.workspace = true
 description = "Input validation and sanitization for RiceCoder"
 
 [dependencies]
-ricecoder-core = { path = "../ricecoder-core" }
+ricecoder-core = { path = "../ricecoder-core", version = "0" }
 regex = { workspace = true }
 thiserror = { workspace = true }
 
@@ -644,7 +644,7 @@ license.workspace = true
 description = "Async utilities for RiceCoder"
 
 [dependencies]
-ricecoder-core = { path = "../ricecoder-core" }
+ricecoder-core = { path = "../ricecoder-core", version = "0" }
 tokio = { workspace = true }
 futures = { workspace = true }
 thiserror = { workspace = true }
@@ -751,7 +751,7 @@ license.workspace = true
 description = "Diff generation and application for RiceCoder"
 
 [dependencies]
-ricecoder-core = { path = "../ricecoder-core" }
+ricecoder-core = { path = "../ricecoder-core", version = "0" }
 similar = { workspace = true }
 syntect = { workspace = true }
 serde = { workspace = true }
@@ -846,7 +846,7 @@ license.workspace = true
 description = "Code analysis utilities for RiceCoder"
 
 [dependencies]
-ricecoder-core = { path = "../ricecoder-core" }
+ricecoder-core = { path = "../ricecoder-core", version = "0" }
 tree-sitter = "0.20"
 tree-sitter-rust = "0.20"
 tree-sitter-typescript = "0.20"

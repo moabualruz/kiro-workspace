@@ -28,7 +28,7 @@
 
 - [x] 1. Add ricecoder-storage Dependency to ricecoder-generation
 
-  - Add `ricecoder-storage = { path = "../ricecoder-storage" }` to `ricecoder-generation/Cargo.toml` dependencies
+  - Add `ricecoder-storage = { path = "../ricecoder-storage", version = "0" }` to `ricecoder-generation/Cargo.toml` dependencies
   - Verify dependencies compile without errors
   - _Requirements: 2.1, 2.2_
 
