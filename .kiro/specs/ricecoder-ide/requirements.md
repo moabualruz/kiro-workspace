@@ -32,7 +32,14 @@ This constraint applies to ALL tasks, code generation, and file modifications.
 
 ## Introduction
 
-The IDE Integration module provides seamless integration with popular IDEs and editors through LSP server, extensions, and direct integrations.
+The IDE Integration module provides seamless integration with popular IDEs and editors. Ricecoder integrates with external LSP servers (rust-analyzer, typescript-language-server, pylsp, etc.) and passes their semantic intelligence to IDEs through extensions and direct integrations. This enables IDE users to access ricecoder's AI-powered features while leveraging specialized, maintained language tools.
+
+**CRITICAL ARCHITECTURE NOTE**: Ricecoder does NOT supply LSP servers itself. Instead, it:
+
+1. Discovers and connects to external LSP servers (rust-analyzer, tsserver, pylsp, etc.)
+2. Queries these servers for semantic information (completions, diagnostics, hover, etc.)
+3. Passes this information to IDEs through extensions and integrations
+4. Falls back to configured rules or built-in providers when external LSP is unavailable
 
 **CRITICAL PATH RESOLUTION REQUIREMENT**: All path resolution MUST use `ricecoder_storage::PathResolver`. No hardcoded paths are permitted. Every file operation must resolve paths through the storage abstraction layer.
 
@@ -49,33 +56,35 @@ The IDE Integration module provides seamless integration with popular IDEs and e
 
 ## Requirements
 
-### Requirement 1: LSP Server Mode
+### Requirement 1: IDE Integration Foundation
 
-**User Story:** As a developer, I want ricecoder to work with my IDE, so that I can get AI assistance without leaving my editor.
+**User Story:** As a developer, I want ricecoder to integrate with my IDE, so that I can access AI-powered features without leaving my editor.
 
 #### Acceptance Criteria
 
-1. WHEN starting THEN the system SHALL provide LSP server mode
-2. WHEN connecting THEN the system SHALL support standard LSP protocol
-3. WHEN providing completions THEN the system SHALL offer context-aware suggestions
-4. WHEN showing diagnostics THEN the system SHALL provide AI-powered diagnostics
-5. WHEN handling requests THEN the system SHALL respond to LSP requests efficiently
-6. WHEN configuring THEN the system SHALL support LSP configuration options
+1. WHEN an IDE extension connects THEN the system SHALL establish communication with ricecoder
+2. WHEN requesting IDE features THEN the system SHALL query external LSP servers for semantic information
+3. WHEN external LSP provides completions THEN the system SHALL forward them to the IDE
+4. WHEN external LSP provides diagnostics THEN the system SHALL forward them to the IDE
+5. WHEN handling IDE requests THEN the system SHALL respond efficiently with semantic data
+6. WHEN configuring IDE integration THEN the system SHALL support IDE-specific settings
 
 **Priority**: MUST
 
 **Phase**: Phase 2
 
+**Note**: This requirement focuses on IDE integration, not LSP server implementation. Ricecoder queries external LSP servers (rust-analyzer, tsserver, pylsp) and passes their results to IDEs.
+
 ---
 
-### Requirement 2: External LSP-First Language Support for IDE Integration
+### Requirement 2: External LSP-First Provider Chain for IDE Features
 
-**User Story:** As a system administrator, I want the IDE integration to prioritize external LSP servers for language support, so that I can leverage specialized, maintained language tools instead of building them into ricecoder.
+**User Story:** As a system administrator, I want IDE integration to prioritize external LSP servers for semantic intelligence, so that I can leverage specialized, maintained language tools instead of building them into ricecoder.
 
-#### Acceptance Criteria (IDE-LSP-FIRST)
+#### Acceptance Criteria
 
-1. WHEN analyzing code for IDE features THEN the system SHALL first attempt to use external LSP servers for language-specific analysis
-2. WHEN external LSP is available THEN the system SHALL delegate IDE features (completion, diagnostics, hover) to the LSP server
+1. WHEN requesting IDE features (completion, diagnostics, hover) THEN the system SHALL first attempt to use external LSP servers
+2. WHEN external LSP is available THEN the system SHALL query it for semantic information and forward results to IDE
 3. WHEN external LSP is unavailable THEN the system SHALL fall back to configured IDE rules (YAML/JSON)
 4. WHEN configured rules are unavailable THEN the system SHALL fall back to built-in language-specific providers
 5. WHEN built-in providers are unavailable THEN the system SHALL provide generic text-based IDE features
@@ -91,10 +100,12 @@ The IDE Integration module provides seamless integration with popular IDEs and e
 
 **Provider Priority (Highest to Lowest)**:
 
-1. External LSP servers (language-specific, maintained by language communities)
-2. Configured IDE rules (YAML/JSON configuration files)
-3. Built-in language-specific providers (Rust, TypeScript, Python)
+1. External LSP servers (rust-analyzer, typescript-language-server, pylsp, etc. - maintained by language communities)
+2. Configured IDE rules (YAML/JSON configuration files for custom IDE behavior)
+3. Built-in language-specific providers (Rust, TypeScript, Python - internal implementations)
 4. Generic text-based IDE features (fallback for any language)
+
+**Implementation Note**: Ricecoder already has `ricecoder-external-lsp` crate with Tier 1 server support (rust-analyzer, typescript-language-server, pylsp). IDE integration must leverage this existing infrastructure.
 
 ### Requirement 3: VS Code Extension
 
@@ -133,11 +144,40 @@ The IDE Integration module provides seamless integration with popular IDEs and e
 
 ## Dependencies
 
-- `.kiro/specs/ricecoder-lsp/` - LSP functionality
-- `.kiro/specs/ricecoder-completion/` - Code completion
-- `.kiro/specs/ricecoder-cli/` - CLI backend
+- `ricecoder-external-lsp` crate - External LSP server integration (Tier 1: rust-analyzer, typescript-language-server, pylsp)
+- `ricecoder-completion` crate - Code completion engine
+- `ricecoder-cli` crate - CLI backend
+- `ricecoder-storage` crate - Path resolution and storage abstraction
 
 ## Related Specs
 
 - `.kiro/specs/ricecoder-tui/` - Terminal interface
 - `.kiro/specs/ricecoder-sessions/` - Session management
+- `.kiro/specs/ricecoder-completion/` - Code completion system
+
+## Architecture Notes
+
+**Ricecoder's LSP Integration Strategy**:
+
+Ricecoder does NOT implement LSP servers. Instead, it:
+
+1. **Discovers External LSP Servers**: Uses `ricecoder-external-lsp` to find and connect to external LSP servers (rust-analyzer, tsserver, pylsp, etc.)
+2. **Queries for Semantic Intelligence**: Sends requests to external LSP servers for completions, diagnostics, hover information, etc.
+3. **Passes Results to IDEs**: IDE extensions receive semantic data from ricecoder and display it to users
+4. **Graceful Fallback**: Falls back to configured rules or built-in providers when external LSP is unavailable
+
+**Existing Infrastructure**:
+
+- `ricecoder-external-lsp` crate already implements Tier 1 server support with 38 tests
+- Supports: rust-analyzer, typescript-language-server, pylsp
+- Includes process management, health checks, restart policies
+- Provides consistent interface for querying external LSP servers
+
+**IDE Integration Scope**:
+
+This spec focuses on connecting ricecoder to IDEs (VS Code, vim, neovim, emacs), not on implementing LSP servers. The IDE integration layer:
+
+1. Receives requests from IDE extensions
+2. Queries `ricecoder-external-lsp` for semantic information
+3. Forwards results back to IDE extensions
+4. Manages IDE-specific communication protocols

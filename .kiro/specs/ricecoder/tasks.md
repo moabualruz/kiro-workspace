@@ -1171,7 +1171,6 @@ Integration features and extended capabilities that complete the feature set.
   - [ ] 42.1 Create ricecoder-ide crate and implement IDE integration
 
     - Create new crate: `crates/ricecoder-ide/`
-    - Implement LSP server for IDE integration
     - Implement VS Code extension support
     - Implement JetBrains IDE plugin support
     - Implement Neovim plugin support
