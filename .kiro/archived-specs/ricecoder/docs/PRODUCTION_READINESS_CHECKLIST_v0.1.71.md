@@ -271,8 +271,8 @@ cargo test --all
 
 - **GitHub Issues**: Bug reports and feature requests
 - **GitHub Discussions**: Community discussions
-- **Email**: support@ricecoder.dev
-- **Security**: security@ricecoder.dev
+- **GitHub Security Advisories**: Security issues
+- **Wiki**: [RiceCoder Wiki](https://github.com/moabualruz/ricecoder/wiki)
 
 ### 8.2 Maintenance Plan
 

@@ -380,9 +380,9 @@ Based on post-incident reviews, improvements are made to:
 
 For security issues:
 
-- **Email**: security@ricecoder.dev
 - **GitHub**: [Security Advisories](https://github.com/moabualruz/ricecoder/security/advisories)
-- **Discord**: [Security Channel](https://discord.gg/ricecoder)
+- **GitHub Issues**: [Report Issues](https://github.com/moabualruz/ricecoder/issues)
+- **GitHub Discussions**: [Ask Questions](https://github.com/moabualruz/ricecoder/discussions)
 
 ---
 
