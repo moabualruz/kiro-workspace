@@ -1,103 +1,73 @@
-# Product Overview
-
-Kiro Workspace is a comprehensive development environment that enables consistent, high-quality software development across multiple projects. It provides standardized patterns, governance, and tooling to accelerate development while maintaining code quality and architectural consistency.
-
-## Core Features
-
-- **Project Isolation**: Independent projects with clear boundaries and explicit sharing mechanisms
-- **Specification-Driven Development**: Structured approach to feature development with discovery, requirements, design, and tasks phases
-- **Configuration-Driven Architecture**: Extensible systems supporting unlimited customization through configuration rather than code changes
-- **Quality Enforcement**: Automated code quality, testing, and review standards across all projects
-- **Comprehensive Documentation**: Best practices, patterns, and detailed implementation guidance
-
-## Development Philosophy
-
-### Standards-First Approach
-
-- **Consistent Patterns**: Uniform development patterns across all projects and team members
-- **Language Idioms**: Follow language-specific conventions before workspace preferences
-- **Zero Warnings**: All code must compile and lint without warnings in production
-- **Explicit Over Implicit**: Make all assumptions, dependencies, and decisions visible and documented
-
-### Governance and Isolation
-
-- **Project Independence**: Each project is completely self-contained with its own specifications and standards
-- **Explicit Sharing**: Shared resources are opt-in only and must be explicitly documented and justified
-- **Spec-Driven Execution**: Always work from specifications when available, following structured phases
-- **Traceability**: Every implementation decision traces back to requirements and specifications
-
-### Quality and Maintainability
-
-- **Comprehensive Testing**: Testing pyramid with unit, integration, and E2E tests for all public APIs
-- **Configuration-Driven Design**: Extensible systems that support customization through configuration files
-- **Security by Design**: Defense-in-depth security controls and input validation at all boundaries
-- **Documentation as Code**: All guidance, patterns, and decisions are documented and version-controlled
-
-## Target Audience
-
-### Primary Users
-
-- **Development Teams**: Teams seeking consistent development standards and patterns across projects
-- **Technical Leaders**: Architects and leads establishing governance and quality standards
-- **Individual Developers**: Developers working on multiple projects who need consistent tooling and patterns
-- **Open Source Maintainers**: Project maintainers establishing contribution guidelines and code quality standards
-
-### Use Cases
-
-- **Multi-Project Development**: Managing multiple independent projects with consistent standards
-- **Team Onboarding**: Providing clear guidance and patterns for new team members
-- **Quality Standardization**: Establishing and enforcing code quality across all projects
-- **Architecture Governance**: Ensuring consistent architectural patterns and decision-making processes
-
-## Success Metrics
-
-### Development Efficiency
-
-- **Reduced Setup Time**: Faster project initialization with established patterns and boilerplates
-- **Consistent Quality**: Uniform code quality across all projects and team members
-- **Clear Guidance**: Developers can quickly find relevant patterns and best practices
-- **Reduced Decision Fatigue**: Pre-established patterns for common architectural decisions
-
-### Governance Effectiveness
-
-- **Standards Compliance**: All projects follow established quality and architectural standards
-- **Traceability**: Clear connection between requirements, design decisions, and implementation
-- **Knowledge Sharing**: Documented patterns and decisions available to all team members
-- **Maintainability**: Long-term sustainability of projects through consistent patterns and documentation
-
-## Current Projects
-
-- **[RiceCoder](../projects/ricecoder/)** - AI-powered development assistant demonstrating workspace patterns
-- **[RiceCoder Wiki](../projects/ricecoder.wiki/)** - Comprehensive documentation and project status tracking
-
-## Conditional Loading
-
-**When to Load Additional Guidance:**
-- **New Projects**: Load workspace governance and architecture standards when starting new projects
-- **Team Onboarding**: Load onboarding and contributing guidelines when bringing new team members
-- **Compliance Needs**: Load security and compliance guidance when dealing with regulatory requirements
-- **Process Issues**: Load quality standards and operations guidance when addressing workflow problems
-
-## See Also
-
-### Core Steering
-- **[Project Structure](./structure.md)** - Workspace organization and architecture patterns
-- **[Technology Standards](./tech.md)** - Technical implementation guidelines and tool choices
-
-### Detailed Steering (Load Conditionally)
-- **[Workspace Governance](../detailed-steering/workspace-governance.md)** - Comprehensive project isolation and spec-driven execution
-- **[Architecture Standards](../detailed-steering/architecture-standards.md)** - Module organization and system design patterns
-- **[Quality Standards](../detailed-steering/quality-standards.md)** - Code quality, testing, and review standards
-- **[Security and Compliance](../detailed-steering/security-compliance.md)** - Security practices and compliance requirements
-- **[Operations](../detailed-steering/operations.md)** - Command execution, logging, and maintenance procedures
-- **[Observability](../detailed-steering/observability.md)** - Logging, metrics, and tracing standards
-- **[Specification Process](../detailed-steering/specification-process.md)** - Spec-driven development methodology
-
-### Project-Specific Documentation (Load When Working on Specific Projects)
-- **[RiceCoder Documentation](../detailed-steering/ricecoder-wiki-documentation.md)** - RiceCoder project documentation standards
-- **[RiceCoder Reuse Patterns](../detailed-steering/ricecoder-reuse.md)** - Code reuse patterns in RiceCoder
-- **[Agent Architecture](../detailed-steering/agent-architecture.md)** - Agent design patterns for RiceCoder
-
+---
+inclusion: always
 ---
 
-*This document defines the workspace vision and development principles. For detailed implementation guidance, see the linked steering documents.*
+# Product Vision
+
+**Mission**: Consistent, high-quality multi-project development with standardized patterns, governance, and tooling.
+
+## Core Principles
+
+**Project Isolation**: Independent projects with explicit sharing only. Each project in `/projects/` operates independently with separate dependencies, configuration, and documentation.
+
+**Spec-Driven Development**: Follow Discovery → Requirements → Design → Tasks → Execution workflow. Always use [specification-process](../detailed-steering/specification-process.md) for feature development.
+
+**Configuration-Driven Architecture**: Extend functionality through configuration files (YAML/JSON), not code modifications. Support hot-reload and schema validation.
+
+**Quality First**: Maintain zero warnings policy, achieve 80% test coverage minimum, implement security by design principles.
+
+**Language Idioms**: Prioritize language-specific conventions over workspace preferences. Use appropriate toolchains and patterns for each language.
+
+## AI Assistant Guidelines
+
+**Automatic Spec Recognition**: Detect planning requests using trigger words: "plan", "design", "architect", "implement", "build", "create", "develop", "add feature", "new functionality". Load [specification-process.md](../detailed-steering/specification-process.md) immediately.
+
+**Context-Aware Loading**: Load detailed steering files based on actual task requirements, not preemptively. Use the conditional loading tables in each steering file.
+
+**Project Navigation**: Use `path` parameter for project-specific work (e.g., `path: "projects/ricecoder"`). Never use `cd` commands. Respect project boundaries and isolation requirements.
+
+**Quality Enforcement**: Actively enforce zero warnings policy, test coverage requirements, and security standards during development. Use `getDiagnostics` tool instead of shell commands for code quality checks.
+
+**Proactive Guidance**: When users mention keywords matching any detailed steering file's domain, immediately suggest loading that file. Don't wait for explicit requests.
+
+## Philosophy
+
+**Standards-First**: Maintain consistent patterns across all projects and team members through enforced conventions.
+
+**Explicit Over Implicit**: Document all assumptions, dependencies, and architectural decisions. Make invisible requirements visible.
+
+**Traceability**: Ensure every implementation traces back to documented requirements and specifications.
+
+**Documentation as Code**: Version-control all guidance, maintain accuracy through automated validation.
+
+## Target Users
+
+**Development Teams**: Multi-project consistency and standardized workflows
+**Technical Leaders**: Architecture governance and quality enforcement
+**Individual Developers**: Consistent tooling and patterns across projects
+**Open Source Maintainers**: Clear contribution guidelines and quality standards
+
+## Active Projects
+
+**[RiceCoder](../projects/ricecoder/)**: AI development assistant (Rust CLI) - Primary automation tool
+**[RiceCoder Wiki](../projects/ricecoder.wiki/)**: Documentation and project status tracking
+
+## Conditional Loading Strategy
+
+**Always Load**: This file provides workspace vision and AI assistant behavior guidelines.
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **New Projects** (new project, create project, scaffold): [workspace-governance.md](../detailed-steering/workspace-governance.md)
+- **Planning/Design** (plan, design, architect, spec, requirements): [specification-process.md](../detailed-steering/specification-process.md)
+- **Code Quality Issues** (warnings, errors, lint, test coverage, quality): [quality-standards.md](../detailed-steering/quality-standards.md) + [code-review-standards.md](../detailed-steering/code-review-standards.md)
+- **Security Work** (security, vulnerability, auth, permissions): [security-compliance.md](../detailed-steering/security-compliance.md)
+- **Operations** (deploy, CI/CD, build, release, ops): [operations.md](../detailed-steering/operations.md) + [observability.md](../detailed-steering/observability.md)
+- **RiceCoder Development** (ricecoder, CLI tool): [ricecoder-reuse.md](../detailed-steering/ricecoder-reuse.md) + [ricecoder-wiki-documentation.md](../detailed-steering/ricecoder-wiki-documentation.md)
+- **Language-Specific Work** (rust, python, typescript, go, java): [language-steering.md](../detailed-steering/language-steering.md) + {language}-standards.md
+
+## Cross-References
+
+**Core Steering**: [structure.md](./structure.md) | [tech.md](./tech.md)
+
+**Detailed Steering** (conditional): [workspace-governance](../detailed-steering/workspace-governance.md) | [specification-process](../detailed-steering/specification-process.md) | [architecture-standards](../detailed-steering/architecture-standards.md) | [quality-standards](../detailed-steering/quality-standards.md) | [security-compliance](../detailed-steering/security-compliance.md) | [operations](../detailed-steering/operations.md)

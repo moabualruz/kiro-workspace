@@ -1,73 +1,64 @@
----
-inclusion: always
----
+# Workspace Governance
 
-# Workspace Governance Steering
+**Command**: Project isolation by default. Spec-driven execution. Explicit sharing only. No implicit dependencies.
 
-**Purpose**: High-level guidance for workspace organization, project isolation, and spec-driven execution. Ensures consistent governance across all projects and prevents cross-project coupling. For comprehensive details, see [Workspace Governance Guide](../../best-practices/workspace-governance/).
+## Rules
 
----
+| Scenario | Action | Requirement |
+|----------|--------|-------------|
+| **Starting project work** | Check `.kiro/specs/<project>/`; read discovery → requirements → design → tasks; always load [specification-process](./specification-process.md) | Before any implementation |
+| **Sharing code** | Document in `/shared/README.md`; explicit request only | Multiple projects need identical code |
+| **Cross-project dependency** | Document in both READMEs; get approval; verify no cycles | Only when absolutely necessary |
+| **New project** | Place in `/projects/<name>/`; create specs if needed; assume independence | Starting new project |
+| **Modifying project** | Check project-specific specs first; verify patterns don't conflict | Before any changes |
 
-## Core Principles
+## Naming Conventions
 
-1. **Project Isolation by Default**: Each project in `/projects/` is completely independent with its own codebase, specs, and standards. Never assume dependencies exist between projects.
-2. **Spec-Driven Execution**: Always work from specs when available. Read phases in order: discovery → requirements → design → tasks. Specs define what to build and how to build it.
-3. **Explicit Sharing Only**: Shared resources in `/shared/` are opt-in only. Default assumption is no sharing. Only create shared resources when explicitly requested.
-4. **Per-Project Context**: Each project has its own `.kiro/specs/<project>/` directory, architecture decisions, and implementation standards. Never apply one project's patterns to another without explicit approval.
-5. **No Implicit Dependencies**: Cross-project dependencies must be explicitly documented in project READMEs. Never assume a project can use code from another project.
+**Project-Specific Resources**: Use project name as prefix to maintain isolation and clarity
 
----
+| Resource Type | Project-Specific | Generic/Workspace |
+|---------------|------------------|-------------------|
+| **Specs** | `.kiro/specs/ricecoder-*`, `.kiro/specs/opencode-*` | `.kiro/specs/workspace-*`, `.kiro/specs/steering-*` |
+| **Detailed-Steering** | `ricecoder-*.md`, `opencode-*.md` | `architecture-standards.md`, `quality-standards.md` |
+| **Documentation** | `projects/<name>/docs/` | Root docs (README.md, CONTRIBUTING.md) |
+| **Configuration** | `projects/<name>/.kiro/` | `.kiro/config/`, `.kiro/steering/` |
 
-## Quick Reference
+## Sharing Criteria
 
-| Scenario | Action | When to Apply |
-|----------|--------|---------------|
-| **Starting work on a project** | Check if `.kiro/specs/<project>/` exists; read discovery → requirements → design → tasks in order | Before any implementation |
-| **Sharing code between projects** | Document in `/shared/README.md` with rationale; only create shared resources when explicitly requested | When multiple projects need identical code |
-| **Adding cross-project dependency** | Document in both project READMEs; get explicit approval; verify no circular dependencies | Only when absolutely necessary |
-| **Creating new project** | Place in `/projects/<project-name>/`; create `.kiro/specs/<project-name>/` if needed; assume complete independence | When starting a new project |
-| **Modifying existing project** | Check project-specific specs and standards first; never apply workspace-wide patterns without verification | Before making changes to any project |
+**Create Shared For**: Multiple projects need identical code, explicit request, documented rationale
+**Never Share**: Single-project code, language-specific implementations, experimental code
 
----
+## Pattern Application
 
-## Decision Criteria
+**Apply Workspace Patterns When**: Documented in steering, no conflicts, improves consistency
+**Don't Apply When**: Project has alternative standard, conflicts with language idioms, reduces autonomy
 
-### When to Create Shared Resources
+## AI Assistant Guidelines
 
-✅ **Create shared resources when**:
-- Multiple projects need identical code
-- Explicitly requested by project owners
-- No circular dependencies created
-- Documented in `/shared/README.md`
+**Automatic Loading**: Load this file when detecting: "new project", "project isolation", "workspace", "governance", "sharing", "cross-project", "project structure", "organization"
 
-❌ **Don't create shared resources for**:
-- Code used by single project
-- Language-specific implementations
-- Project-specific utilities
-- Experimental or unstable code
+**Governance Enforcement**: 
+- Enforce project isolation by default
+- Validate sharing decisions against criteria
+- Ensure proper naming conventions
+- Verify spec-driven development process
 
-### When to Apply Workspace Patterns
+## Conditional Loading
 
-✅ **Apply workspace patterns when**:
-- Pattern is documented in steering
-- Pattern doesn't conflict with project-specific standards
-- Pattern improves consistency across projects
+**Always Load**: When starting projects, organizing workspace, setting up isolation
 
-❌ **Don't apply workspace patterns when**:
-- Project has explicit alternative standard
-- Pattern conflicts with language idioms
-- Pattern reduces project autonomy
+**Load When Needed** (trigger keywords in parentheses):
 
----
+- **Specs** (plan, design, spec, requirements): [specification-process.md](./specification-process.md)
+- **Architecture** (architecture, project structure): [architecture-standards.md](./architecture-standards.md) + best-practices/project-structures/
+- **Quality** (quality, testing, setup): [quality-standards.md](./quality-standards.md) + checklists/new-project-setup.md
+- **Onboarding** (onboarding, getting started, setup): ONBOARDING.md + CONTRIBUTING.md + templates/
 
-## See Also
+## Resources
 
-- **Workspace Governance Guide**: [best-practices/workspace-governance/](../../best-practices/workspace-governance/) - Comprehensive patterns and decision trees
-- **Specification Process**: [.kiro/steering/specification-process.md](./specification-process.md) - Spec-driven development workflow
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns and module organization
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Quality enforcement and testing
+**Process**: [specification-process](./specification-process.md) | [architecture-standards](./architecture-standards.md) | [templates-boilerplates](./templates-boilerplates.md)
 
----
+**Workspace**: QUICKSTART.md | ONBOARDING.md | CONTRIBUTING.md | GOVERNANCE.md
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Workspace Governance Guide](../../best-practices/workspace-governance/).**
+**Templates**: boilerplates/ | templates/documentation/ | checklists/new-project-setup.md
 

@@ -1,138 +1,103 @@
-# Project Structure
+# Workspace Structure
 
-## Root Level Organization
-```
-├── projects/             # Independent project implementations
-│   ├── ricecoder/       # Main ricecoder CLI and core functionality
-│   └── ricecoder.wiki/  # Project documentation and wiki
-├── shared/              # Opt-in shared resources (explicit only)
-├── .kiro/               # Workspace configuration and specifications
-│   ├── specs/           # Feature specifications by project
-│   ├── steering/        # Governance and development guidance
-│   └── logs/            # Operational logs and audit trails
-├── best-practices/      # Comprehensive implementation guides
-├── knowledge-base/      # Technical documentation and patterns
-├── style-guides/        # Language-specific conventions
-├── templates/           # Code generation templates
-├── boilerplates/        # Project scaffolding templates
-└── scripts/             # Workspace automation and tooling
-```
+## Organization
 
-## Project Structure (`projects/<project-name>/`)
-- **src/**: Source code organized by functional domains
-  - **core/**: Core functionality and shared utilities
-  - **interfaces/**: External interfaces (CLI, API, UI)
-  - **config/**: Configuration management and validation
-  - **storage/**: Data persistence and caching layers
-- **tests/**: Integration tests and test utilities
-- **docs/**: Project-specific documentation
-- **examples/**: Usage examples and demonstrations
-- **Project Configuration**: Language-specific project files (package.json, Cargo.toml, pyproject.toml, etc.)
+**Core Principle**: Project isolation with explicit sharing. Each project is independent; shared resources require justification.
 
-## Specification Structure (`.kiro/specs/`)
-Each feature has its own specification directory:
-```
-.kiro/specs/<feature-name>/
-├── context/
-│   └── discovery-and-hierarchy.md    # Problem space and research
-├── requirements.md                   # User stories and acceptance criteria
-├── design.md                        # Architecture and implementation design
-├── tasks.md                         # Implementation task breakdown
-└── README.md                        # Specification overview and navigation
+```text
+kiro-workspace/
+├── projects/                    # Independent implementations
+│   ├── ricecoder/              # AI development assistant
+│   ├── ricecoder.wiki/         # Documentation wiki
+│   ├── opencode/               # Code analysis tools
+│   ├── *-demo/                 # Architecture demonstrations
+│   └── workspace-consolidation/ # Management utilities
+├── .kiro/                      # Governance & configuration
+│   ├── steering/               # Core rules (3 files, always loaded)
+│   ├── detailed-steering/      # Comprehensive guidance (conditional)
+│   ├── specs/                  # Feature specifications
+│   ├── config/hooks/logs/scripts/ # Configuration & automation
+├── shared/                     # Explicit shared resources only
+├── best-practices/             # Implementation guides by domain
+├── knowledge-base/             # Technical reference by language/topic
+├── style-guides/               # Language coding standards
+├── boilerplates/               # Project scaffolding by language/framework
+├── templates/                  # Code generation templates
+├── checklists/                 # Quality assurance checklists
+├── operations/                 # Deployment & maintenance procedures
+├── automation/                 # Workspace automation project (Rust)
+├── scripts/tests/              # Utilities & integration tests
+└── [Root Docs]                 # Governance, standards, guides
 ```
 
-## Steering Structure (`.kiro/steering/`)
-Three-tier steering organization:
+## Steering Architecture
+
+**Three-tier conditional loading system**:
+
+```text
+.kiro/steering/                 # Always loaded (minimal)
+├── product.md                  # Vision & philosophy
+├── structure.md               # This file
+└── tech.md                    # Technology standards
+
+.kiro/detailed-steering/       # Load based on task
+├── workspace-governance.md     # Project isolation & specs
+├── architecture-standards.md   # System design patterns
+├── quality-standards.md        # Code quality & testing
+├── language-steering.md        # Multi-language guidance
+├── security-compliance.md      # Security practices
+├── operations.md              # Deployment & maintenance
+├── observability.md           # Logging, metrics, tracing
+├── [Language-Specific]        # rust-*, typescript-*, python-*, go-*, java-*
+└── [Specialized]              # agent-*, lsp-*, white-labeling-*, etc.
 ```
-.kiro/steering/
-├── product.md                       # Product vision and user experience
-├── structure.md                     # This file - workspace organization
-├── tech.md                         # Technology standards and tooling
-├── detailed-steering/              # Comprehensive implementation guidance (sibling directory)
-│   ├── workspace-governance.md      # Project isolation and spec-driven execution
-│   ├── architecture-standards.md    # System design and module organization
-│   ├── quality-standards.md         # Code quality and testing standards
-│   ├── configuration-driven-architecture.md  # Extensible system patterns
-│   ├── agent-architecture.md        # Agent design patterns for ricecoder
-│   ├── language-steering.md         # Language-specific conventions
-│   ├── security-compliance.md       # Security practices and compliance
-│   ├── operations.md               # Command execution and maintenance
-│   ├── observability.md            # Logging, metrics, and tracing
-│   └── [additional detailed guides]
-```
 
-## Key Architectural Patterns
+## Key Patterns
 
-### Project Isolation
-Each project in `/projects/` is completely independent:
-- **Independent Codebase**: No shared dependencies between projects
-- **Separate Specifications**: Each project has its own `.kiro/specs/<project>/` directory
-- **Isolated Standards**: Project-specific architecture decisions and patterns
-- **Explicit Sharing**: Shared resources only in `/shared/` when explicitly requested
+**Project Isolation**: Independent codebases, separate specs, no shared dependencies
+**Spec-Driven Development**: Discovery → Requirements → Design → Tasks → Execution (always load [specification-process](../detailed-steering/specification-process.md))
+**Configuration-Driven**: Extensible via YAML/JSON, not code changes
+**Modular Architecture**: Interface/Analysis/Transformation components
 
-### Specification-Driven Development
-Development follows structured specification phases:
-- **Discovery**: Problem space analysis and feature hierarchy
-- **Requirements**: User stories, acceptance criteria, and constraints
-- **Design**: Architecture, data models, and implementation approach
-- **Tasks**: Hierarchical breakdown with dependencies and exit criteria
-- **Execution**: Implementation guided by specifications
+## Naming Conventions
 
-### Configuration-Driven Architecture
-Extensible systems support unlimited customization:
-- **Domain-Agnostic Core**: Generic functionality independent of specific domains
-- **Pluggable Providers**: Interface-based providers for domain-specific behavior
-- **Configuration Files**: YAML/JSON definitions for languages, rules, and providers
-- **Runtime Customization**: Hot-reload support without application restart
+**Project-Specific Resources**: Use project name as prefix
+- Specs: `.kiro/specs/ricecoder-*`, `.kiro/specs/opencode-*`
+- Detailed-Steering: `ricecoder-*.md`, `opencode-*.md`
 
-### Modular Architecture
-Specialized components handle different aspects of development:
-- **Interface Components**: User interaction and external interfaces
-- **Analysis Components**: Code analysis, review, and insight generation
-- **Transformation Components**: Code generation, refactoring, and formatting
-- **Workflow Orchestration**: Component composition for complex development tasks
+**Generic Resources**: No prefix for workspace-wide guidance
+- Specs: `.kiro/specs/workspace-*`, `.kiro/specs/steering-*`
+- Detailed-Steering: `architecture-standards.md`, `quality-standards.md`
 
-## File Naming Conventions
-- **kebab-case**: For directories, configuration files, and documentation
-- **Language-Specific**: Follow language conventions for source files (see detailed-steering for specifics)
-- **Configuration Files**: Use standard formats (YAML, JSON, TOML) with descriptive names
-- **Documentation**: Use markdown with clear, descriptive filenames
+## Resource Categories
 
-## Documentation Organization
-- **README.md**: Project overview and quick start guide
-- **docs/**: Detailed project documentation
-- **best-practices/**: Implementation guides and patterns
-- **knowledge-base/**: Technical reference and architecture documentation
-- **style-guides/**: Language-specific conventions and standards
-
-## Dependency Management
-- **Language-Specific Files**: Use standard dependency files for each language (package.json, Cargo.toml, requirements.txt, etc.)
-- **Explicit Dependencies**: All dependencies documented with rationale
-- **Security Scanning**: Regular dependency vulnerability assessment across all languages
-- **License Compliance**: All dependencies compatible with project license
-- **Version Pinning**: Pin versions for reproducible builds
+**best-practices/**: Implementation guides (architecture, security, testing, etc.)
+**knowledge-base/**: Technical docs (rust/, typescript/, architecture/, patterns/)
+**boilerplates/**: Project templates (rust-*, typescript-*, python-*, go-*, java-*, etc.)
+**style-guides/**: Language coding standards (rust.md, typescript.md, etc.)
+**operations/**: Deployment procedures (kubernetes/, ansible/, ci-examples/)
+**checklists/**: QA checklists (security-review.md, deployment-preparation.md)
 
 ## Conditional Loading
 
-**When to Load Additional Guidance:**
-- **New Projects**: Load workspace governance and templates when creating new projects
-- **Architecture Decisions**: Load architecture standards and patterns when designing systems
-- **Specification Work**: Load specification process guidance when working with specs
-- **Project Organization**: Load project structure examples when organizing code
+**Always Load**: This file (workspace organization)
+
+**Load When Needed** (trigger keywords in parentheses):
+- **New Projects** (new project, scaffold, create project): [workspace-governance.md](../detailed-steering/workspace-governance.md) + templates/ + boilerplates/
+- **Architecture** (architecture, design patterns, system design): [architecture-standards.md](../detailed-steering/architecture-standards.md) + best-practices/architecture/
+- **Language Work** (rust, python, typescript, go, java, multi-language): [language-steering.md](../detailed-steering/language-steering.md) + style-guides/{lang}.md + knowledge-base/{lang}/
+- **Quality** (quality, testing, coverage, lint, warnings): [quality-standards.md](../detailed-steering/quality-standards.md) + checklists/ + best-practices/testing/
+- **Security** (security, auth, permissions, vulnerability): [security-compliance.md](../detailed-steering/security-compliance.md) + best-practices/security/ + checklists/security-*
+- **Operations** (deploy, CI/CD, ops, build, release): [operations.md](../detailed-steering/operations.md) + operations/ + checklists/deployment-*
 
 ## See Also
 
-### Core Steering
-- **[Product Overview](./product.md)** - Product vision and development philosophy
-- **[Technology Standards](./tech.md)** - Technical implementation guidelines
+**Core Steering**: [product.md](./product.md) | [tech.md](./tech.md)
 
-### Detailed Steering (Load Conditionally)
-- **[Workspace Governance](../detailed-steering/workspace-governance.md)** - Project isolation and governance patterns
-- **[Architecture Standards](../detailed-steering/architecture-standards.md)** - System design and module organization
-- **[Specification Process](../detailed-steering/specification-process.md)** - Spec-driven development methodology
-- **[Configuration-Driven Architecture](../detailed-steering/configuration-driven-architecture.md)** - Extensible system patterns
-- **[Templates and Boilerplates](../detailed-steering/templates-boilerplates.md)** - Project scaffolding guidance
-
----
-
-*This document defines the workspace organization and structural patterns. For detailed implementation guidance, see the linked steering documents.*
+**Detailed Steering** (conditional):
+[workspace-governance](../detailed-steering/workspace-governance.md) |
+[architecture-standards](../detailed-steering/architecture-standards.md) |
+[language-steering](../detailed-steering/language-steering.md) |
+[quality-standards](../detailed-steering/quality-standards.md) |
+[security-compliance](../detailed-steering/security-compliance.md) |
+[operations](../detailed-steering/operations.md)

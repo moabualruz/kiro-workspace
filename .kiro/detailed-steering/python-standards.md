@@ -1,89 +1,36 @@
 # Python Standards
 
-**Purpose**: Python-specific development standards, tooling, and best practices for workspace projects.
+**Command**: PEP 8 compliance. Type hints mandatory. Specific exceptions. Context managers. Pythonic patterns.
 
----
+## Tools & Commands
 
-## Core Principles
+| Task | Command | Configuration |
+|------|---------|---------------|
+| **Environment** | `python -m venv venv; venv\Scripts\activate` | Virtual environment required |
+| **Format** | `black .` | Line length 88, target py39+ |
+| **Imports** | `isort .` | Black profile, multi-line output 3 |
+| **Lint** | `flake8` | PEP 8 compliance |
+| **Type Check** | `mypy .` | Strict mode, warn unused configs |
+| **Test** | `pytest --cov` | Coverage reporting |
 
-1. **PEP 8 Compliance**: Follow Python Enhancement Proposal 8 for code style
-2. **Type Hints**: Use type hints for all public APIs and complex functions
-3. **Explicit Error Handling**: Use specific exception types, avoid bare `except` clauses
-4. **Context Managers**: Use `with` statements for resource management
-5. **Pythonic Patterns**: Embrace Python idioms and patterns (duck typing, list comprehensions, etc.)
+## Standards
 
----
+| Aspect | Requirement | Example |
+|--------|-------------|---------|
+| **Naming** | `snake_case` functions, `PascalCase` classes, `SCREAMING_SNAKE_CASE` constants | `def get_user()`, `class UserService`, `MAX_RETRIES = 3` |
+| **Error Handling** | Specific exception types, context managers | `class ValidationError(ValueError)`, `with open(file) as f:` |
+| **Type Hints** | All public APIs, complex functions | `def get_users(active: bool = True) -> List[User]:` |
+| **Testing** | pytest, dataclasses, arrange-act-assert | `@dataclass class User:`, `assert result.success is True` |
 
-## Development Commands
+## Code Examples
 
-### Project Commands
-```bash
-# Virtual environment
-python -m venv venv
-source venv/bin/activate  # Linux/Mac
-venv\Scripts\activate     # Windows
-
-# Dependencies
-pip install -r requirements.txt
-pip install -e .          # Install in development mode
-
-# Testing
-pytest                    # Run all tests
-pytest --cov             # Run tests with coverage
-pytest -v                # Verbose output
-
-# Code quality
-black .                   # Format code
-isort .                   # Sort imports
-flake8                    # Lint code
-mypy .                    # Type checking
-```
-
-### Project Configuration
-```toml
-# pyproject.toml
-[tool.black]
-line-length = 88
-target-version = ['py39']
-
-[tool.isort]
-profile = "black"
-multi_line_output = 3
-
-[tool.mypy]
-strict = true
-warn_return_any = true
-warn_unused_configs = true
-```
-
-## Code Quality Standards
-
-### Naming Conventions
-- **Variables/Functions**: `snake_case`
-- **Classes**: `PascalCase`
-- **Constants**: `SCREAMING_SNAKE_CASE`
-- **Modules**: `snake_case.py`
-- **Private**: `_leading_underscore`
-
-### Error Handling
 ```python
-# Use specific exception types
+# Error handling
 class ValidationError(ValueError):
     """Raised when data validation fails."""
     pass
 
-# Use context managers for resources
-def process_file(filename: str) -> None:
-    with open(filename, 'r') as file:
-        content = file.read()
-        # Process content
-```
-
-### Type Hints
-```python
-from typing import Optional, List, Dict, Union
-from dataclasses import dataclass
-
+# Type hints with dataclasses
 @dataclass
 class User:
     id: str
@@ -91,62 +38,36 @@ class User:
     email: str
     age: Optional[int] = None
 
-def get_users(active_only: bool = True) -> List[User]:
-    """Get list of users."""
-    pass
+# Context managers
+def process_file(filename: str) -> None:
+    with open(filename, 'r') as file:
+        content = file.read()
 ```
 
-## Testing Standards
+## AI Assistant Guidelines
 
-### Testing Framework
-- **pytest**: Primary testing framework
-- **pytest-cov**: Coverage reporting
-- **pytest-mock**: Mocking utilities
+**Automatic Loading**: Load this file when detecting: "python", "pip", "pytest", "django", "fastapi", "flask", "pandas", "numpy", "jupyter", ".py", "requirements.txt", "pyproject.toml"
 
-### Test Structure
-```python
-import pytest
-from myapp.services import UserService
+**Python Enforcement**: 
+- Enforce PEP 8 compliance and type hints
+- Recommend specific exception types over generic ones
+- Use `getDiagnostics` for Python syntax and type errors
+- Validate context manager usage and Pythonic patterns
 
-class TestUserService:
-    def test_create_user_with_valid_data(self):
-        # Arrange
-        user_data = {"name": "John", "email": "john@example.com"}
-        service = UserService()
-        
-        # Act
-        result = service.create_user(user_data)
-        
-        # Assert
-        assert result.success is True
-        assert result.user.name == "John"
-```
+## Conditional Loading
 
-## See Also
+**Always Load**: When working with Python projects
 
-### Detailed Steering
-- **[Language Steering](./language-steering.md)** - General language guidance
-- **[Quality Standards](./quality-standards.md)** - General quality standards
-- **[Security and Compliance](./security-compliance.md)** - Security practices
+**Load When Needed**:
+- **Project Setup**: boilerplates/python-* + best-practices/project-structures/python-*
+- **Quality**: quality-standards.md + best-practices/testing/
+- **Security**: security-compliance.md + best-practices/security/
+- **API Design**: best-practices/api-design/ for web APIs
 
-### Python-Specific Resources
-- **[Python Style Guide](../style-guides/python.md)** - Comprehensive Python coding standards (PEP 8+)
-- **[Python Knowledge Base](../knowledge-base/python/)** - Python technical documentation
-- **[Python Boilerplates](../boilerplates/python-*)** - Python project templates (FastAPI, Django, Flask)
-- **[Python/FastAPI Structure](../best-practices/project-structures/python-fastapi.md)** - Python backend organization
+## Resources
 
-### Best Practices
-- **[Code Quality](../best-practices/code-quality/)** - Comprehensive code quality standards
-- **[Testing](../best-practices/testing/)** - Testing strategies and frameworks
-- **[Security](../best-practices/security/)** - Security implementation patterns
-- **[API Design](../best-practices/api-design/)** - API design and versioning standards
+**Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
 
-### Templates and Examples
-- **[Python Templates](../templates/)** - Reusable Python code templates
-- **[FastAPI Boilerplate](../boilerplates/python-fastapi/)** - FastAPI project template
-- **[Django Boilerplate](../boilerplates/python-django/)** - Django project template
-- **[Flask Boilerplate](../boilerplates/python-flask/)** - Flask project template
+**Python-Specific**: style-guides/python.md | knowledge-base/python/ | boilerplates/python-*
 
----
-
-*For general technology standards, see [Technology Standards](../steering/tech.md)*
+**Structure**: best-practices/project-structures/python-fastapi.md

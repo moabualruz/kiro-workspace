@@ -1,86 +1,61 @@
----
-inclusion: always
----
+# Specification Process
 
-# Specification Process Steering
+**Command**: Sequential phases. Requirements before design. Human approval required. Acceptance criteria define success.
 
-**Purpose**: High-level guidance for specification-driven development methodology and spec lifecycle management. Specs define what to build (requirements), how to build it (design), and the tasks to execute. For comprehensive details, see [Specification-Driven Development Guide](../../knowledge-base/specification-driven-development/).
+## Process
 
----
-
-## Core Principles
-
-1. **Sequential Phases**: Complete each phase fully before proceeding to the next. Discovery → Requirements → Design → Tasks → Execution. Never skip phases or work out of order.
-2. **Requirements Before Design**: Define acceptance criteria and what must be built before designing how. Requirements answer "what"; design answers "how".
-3. **Traceability**: Every task must trace back to at least one requirement; every requirement must trace to discovery findings. Broken traceability indicates missing context or scope creep.
-4. **Human Approval Required**: Explicit approval at each phase before proceeding. AI generates specs; humans validate and approve. No phase is complete without approval.
-5. **Acceptance Criteria as Truth**: Acceptance criteria in requirements.md define success. Implementation is complete when all criteria are satisfied.
-
----
-
-## Spec Structure
-
-Specs live in `.kiro/specs/<feature-name>/` with these files:
-
-- **context/discovery-and-hierarchy.md**: Problem space, research findings, feature hierarchy
-- **requirements.md**: User stories, acceptance criteria, glossary, constraints
-- **design.md**: Architecture, data models, algorithms, integration points, error handling
-- **tasks.md**: Hierarchical task breakdown with dependencies and exit criteria
-- **README.md** (optional): Overview and navigation for the spec
-
----
-
-## Quick Reference
-
-| Phase | Purpose | Deliverable | Time | Key Output |
-|-------|---------|-------------|------|-----------|
-| **Discovery** | Understand problem space | `context/discovery-and-hierarchy.md` | 20-40% | Feature hierarchy, MVP scope |
+| Phase | Purpose | Deliverable | Time | Output |
+|-------|---------|-------------|------|--------|
+| **Discovery** | Understand problem | `context/discovery-and-hierarchy.md` | 20-40% | Feature hierarchy, MVP scope |
 | **Requirements** | Define what to build | `requirements.md` | 30% | User stories, acceptance criteria |
-| **Design** | Design how to build it | `design.md` | 30% | Architecture, data models, algorithms |
-| **Tasks** | Break into implementation tasks | `tasks.md` | 15% | Hierarchical tasks, exit criteria |
-| **Execution** | Implement and validate | Working code | Varies | All acceptance criteria satisfied |
+| **Design** | Design how to build | `design.md` | 30% | Architecture, data models, algorithms |
+| **Tasks** | Break into tasks | `tasks.md` | 15% | Hierarchical tasks, exit criteria |
+| **Execution** | Implement & validate | Working code | Varies | All criteria satisfied |
 
----
+## Structure
 
-## Decision Criteria
+**Location**: `.kiro/specs/<feature-name>/`
+**Files**: context/discovery-and-hierarchy.md, requirements.md, design.md, tasks.md, README.md (optional)
+**Traceability**: Every task → requirement → discovery finding
 
-### When to Use Specs
+## Naming Conventions
 
-✅ **Use specs for**:
-- New features
-- Architecture changes
-- New projects
-- Feature enhancements
+**Project-Specific Specs**: Use project name as prefix (e.g., `ricecoder-tui-improvement`, `ricecoder-lsp-integration`)
+**Generic Specs**: No prefix for workspace improvements (e.g., `workspace-consolidation`, `steering-optimization`)
+**Project-Specific Detailed-Steering**: Use project name as prefix (e.g., `ricecoder-reuse.md`, `ricecoder-wiki-documentation.md`)
+**Generic Detailed-Steering**: No prefix for workspace-wide guidance (e.g., `architecture-standards.md`, `quality-standards.md`)
 
-❌ **Don't use specs for**:
-- Bug fixes
-- Refactoring
-- Performance optimizations
-- Maintenance tasks
+## Usage Rules
 
-### When to Proceed to Next Phase
+**Use Specs For**: New features, architecture changes, new projects, feature enhancements, major refactoring
+**Don't Use For**: Bug fixes, minor refactoring, performance optimizations, maintenance tasks
 
-✅ **Proceed when**:
-- Current phase is complete
-- All deliverables are ready
-- Human approval is obtained
-- No open questions remain
+**Proceed When**: Phase complete, deliverables ready, human approval obtained, no open questions
+**Don't Proceed When**: Phase incomplete, missing deliverables, pending approval, open questions
 
-❌ **Don't proceed when**:
-- Phase is incomplete
-- Deliverables are missing
-- Approval is pending
-- Open questions remain
+## AI Assistant Guidelines
 
----
+**Automatic Recognition**: Load this file immediately when detecting: "plan", "design", "architect", "implement", "build", "create", "develop", "add feature", "new functionality", "enhancement", "spec"
 
-## See Also
+**Phase Validation**: Before proceeding to next phase, verify:
+- Current phase deliverable exists and is complete
+- All acceptance criteria are defined
+- No unresolved questions or dependencies
+- Human approval received (if required)
 
-- **Specification-Driven Development**: [knowledge-base/specification-driven-development/](../../knowledge-base/specification-driven-development/) - Comprehensive patterns and examples
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns for design phase
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Testing and validation standards
-- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Project isolation and structure
+**File Creation**: Always create spec files in `.kiro/specs/<feature-name>/` directory structure
 
----
+## Conditional Loading
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Specification-Driven Development Guide](../../knowledge-base/specification-driven-development/).**
+**Always Load**: When working with feature specifications, following spec-driven development
+
+**Load When Needed**:
+- **Architecture Phase**: architecture-standards.md + best-practices/architecture/
+- **Quality Phase**: quality-standards.md + best-practices/testing/
+- **Governance**: workspace-governance.md + templates/documentation/
+
+## Resources
+
+**Knowledge Base**: knowledge-base/specification-driven-development/
+
+**Process**: [architecture-standards](./architecture-standards.md) | [quality-standards](./quality-standards.md) | [workspace-governance](./workspace-governance.md)

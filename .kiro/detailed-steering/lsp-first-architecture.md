@@ -1,107 +1,27 @@
-# LSP-First Architecture Steering
+# LSP-First Architecture
 
-**Purpose**: High-level guidance for implementing LSP-first provider priority across all ricecoder features. Ensures ricecoder leverages specialized, maintained language tools instead of building them internally.
-
-**Scope**: All ricecoder features that require language-specific functionality (refactoring, completion, analysis, etc.)
-
-**Last Updated**: December 5, 2025
-
----
+**Purpose**: Implementing LSP-first provider priority across all ricecoder features. Ensures ricecoder leverages specialized, maintained language tools instead of building them internally.
 
 ## Core Principles
 
-1. **External LSP First**: Always attempt to use external LSP servers for language-specific functionality
-2. **Graceful Fallback**: Fall back through provider chain when LSP is unavailable or fails
-3. **Zero Configuration**: Work out-of-the-box with available LSP servers; configuration is optional
-4. **Hot Reload**: Detect LSP server availability changes without restart
-5. **Specialization**: Leverage language community expertise instead of building in-house solutions
-
----
+External LSP first for language-specific functionality. Graceful fallback through provider chain. Zero configuration (works out-of-the-box). Hot reload for LSP server availability changes. Leverage language community expertise.
 
 ## Provider Priority Chain
 
-All ricecoder features MUST implement this provider priority (highest to lowest):
+All ricecoder features MUST implement this priority (highest to lowest):
 
-```
-1. External LSP Servers
-   ↓ (If unavailable or fails)
-2. Configured Rules (YAML/JSON)
-   ↓ (If unavailable or fails)
-3. Built-in Language Providers
-   ↓ (If unavailable or fails)
-4. Generic Fallback
-```
+1. **External LSP Servers** → 2. **Configured Rules (YAML/JSON)** → 3. **Built-in Language Providers** → 4. **Generic Fallback**
 
-### Priority 1: External LSP Servers
-
-**When to use**: Always check first
-
-**How to use**:
-- Query ricecoder-lsp for available LSP servers
-- Delegate language-specific operations to LSP
-- Handle LSP failures gracefully
-- Support multiple LSP servers per language
-
-**Benefits**:
-- Leverage language community expertise
-- Automatic updates with language ecosystem
-- Specialized, maintained implementations
-- Support for latest language features
-
-### Priority 2: Configured Rules
-
-**When to use**: When LSP is unavailable
-
-**How to use**:
-- Load configuration from ricecoder-storage
-- Apply configured rules and transformations
-- Support YAML/JSON configuration format
-- Enable runtime customization
-
-**Benefits**:
-- Customizable behavior per project
-- No code changes needed
-- Lightweight alternative to LSP
-- Good for simple use cases
-
-### Priority 3: Built-in Language Providers
-
-**When to use**: When LSP and configuration are unavailable
-
-**How to use**:
-- Use language-specific adapters (Rust, TypeScript, Python)
-- Implement basic language support
-- Handle common patterns
-- Provide reasonable defaults
-
-**Benefits**:
-- Works without external dependencies
-- Predictable behavior
-- Good for common operations
-- Fallback for unsupported languages
-
-### Priority 4: Generic Fallback
-
-**When to use**: When all else fails
-
-**How to use**:
-- Use text-based pattern matching
-- Apply generic transformations
-- Provide basic functionality
-- Never fail completely
-
-**Benefits**:
-- Works for any language
-- No language knowledge required
-- Better than nothing
-- Enables graceful degradation
-
----
+| Priority | When to Use | Benefits |
+|----------|-------------|----------|
+| **1. External LSP** | Always check first | Language community expertise, automatic updates, specialized implementations, latest features |
+| **2. Configured Rules** | When LSP unavailable | Customizable per project, no code changes, lightweight alternative |
+| **3. Built-in Providers** | When LSP and config unavailable | Works without dependencies, predictable behavior, common operations |
+| **4. Generic Fallback** | When all else fails | Works for any language, no language knowledge required, graceful degradation |
 
 ## Implementation Pattern
 
-### 1. Provider Registry
-
+**Provider Registry**:
 ```rust
 pub struct ProviderRegistry {
     lsp_providers: HashMap<String, Arc<dyn LspProvider>>,
@@ -109,32 +29,9 @@ pub struct ProviderRegistry {
     builtin_providers: HashMap<String, Arc<dyn BuiltinProvider>>,
     generic_provider: Arc<dyn GenericProvider>,
 }
-
-impl ProviderRegistry {
-    pub fn get_provider(&self, language: &str) -> Arc<dyn Provider> {
-        // Try LSP first
-        if let Some(provider) = self.lsp_providers.get(language) {
-            return provider.clone();
-        }
-        
-        // Try configured rules
-        if let Some(provider) = self.configured_providers.get(language) {
-            return provider.clone();
-        }
-        
-        // Try built-in
-        if let Some(provider) = self.builtin_providers.get(language) {
-            return provider.clone();
-        }
-        
-        // Fall back to generic
-        self.generic_provider.clone()
-    }
-}
 ```
 
-### 2. LSP Provider Trait
-
+**LSP Provider Trait**:
 ```rust
 pub trait LspProvider: Send + Sync {
     fn is_available(&self) -> bool;
@@ -143,34 +40,7 @@ pub trait LspProvider: Send + Sync {
 }
 ```
 
-### 3. Hot Reload Support
-
-```rust
-pub struct ProviderWatcher {
-    registry: Arc<ProviderRegistry>,
-    lsp_monitor: Arc<LspMonitor>,
-}
-
-impl ProviderWatcher {
-    pub async fn watch(&self) {
-        loop {
-            // Check for LSP server availability changes
-            let available = self.lsp_monitor.check_availability().await;
-            self.registry.update_lsp_availability(available);
-            
-            // Check for configuration changes
-            let config = self.registry.load_configuration().await;
-            self.registry.update_configuration(config);
-            
-            tokio::time::sleep(Duration::from_secs(5)).await;
-        }
-    }
-}
-```
-
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
@@ -180,43 +50,17 @@ impl ProviderWatcher {
 | **Configuration** | YAML/JSON from ricecoder-storage | When LSP unavailable |
 | **Hot Reload** | Detect changes without restart | Continuous monitoring |
 
----
-
 ## Decision Criteria
 
-### When to Add LSP Support
+**Add LSP Support For**: Language-specific analysis (refactoring, completion, diagnostics), complex language features, community expertise benefits, latest language features
 
-✅ **Add LSP support for**:
-- Language-specific analysis (refactoring, completion, diagnostics)
-- Complex language features (macros, generics, type inference)
-- Features that benefit from language community expertise
-- Operations that need latest language features
+**Don't Require LSP For**: Generic text operations, simple pattern matching, language-agnostic transformations, basic fallback functionality
 
-❌ **Don't require LSP for**:
-- Generic text operations
-- Simple pattern matching
-- Language-agnostic transformations
-- Basic fallback functionality
+**Use Configuration For**: Custom rules per project, lightweight customization, simple transformations, when LSP unavailable
 
-### When to Use Configuration
-
-✅ **Use configuration for**:
-- Custom rules per project
-- Lightweight customization
-- Simple transformations
-- When LSP is unavailable
-
-❌ **Don't use configuration for**:
-- Complex language analysis
-- Features requiring language knowledge
-- Operations better handled by LSP
-- Performance-critical operations
-
----
+**Don't Use Configuration For**: Complex language analysis, features requiring language knowledge, operations better handled by LSP, performance-critical operations
 
 ## Integration Checklist
-
-For each ricecoder feature that needs language support:
 
 - [ ] Query ricecoder-lsp for available LSP servers
 - [ ] Implement LSP provider trait
@@ -229,57 +73,43 @@ For each ricecoder feature that needs language support:
 - [ ] Document LSP requirements
 - [ ] Add configuration examples
 
----
-
 ## Examples
 
-### Refactoring Engine
+**Refactoring Engine**: LSP refactoring → Configured rules → Built-in adapters → Generic text-based
 
-```
-1. Check for LSP refactoring support
-   ↓ (If available, use LSP)
-2. Load configured refactoring rules
-   ↓ (If available, use config)
-3. Use built-in language adapters
-   ↓ (If available, use built-in)
-4. Use generic text-based refactoring
-```
+**Code Completion**: LSP completion → Configured completion → Built-in completers → Generic pattern-based
 
-### Code Completion
+**Code Analysis**: LSP diagnostics → Configured analysis → Built-in analyzers → Generic pattern-based
 
-```
-1. Check for LSP completion support
-   ↓ (If available, use LSP)
-2. Load configured completion rules
-   ↓ (If available, use config)
-3. Use built-in language completers
-   ↓ (If available, use built-in)
-4. Use generic pattern-based completion
-```
+## AI Assistant Guidelines
 
-### Code Analysis
+**Automatic Loading**: Load this file when detecting: "LSP", "language server", "provider", "ricecoder", "language-specific", "fallback", "hot reload"
 
-```
-1. Check for LSP diagnostics
-   ↓ (If available, use LSP)
-2. Load configured analysis rules
-   ↓ (If available, use config)
-3. Use built-in language analyzers
-   ↓ (If available, use built-in)
-4. Use generic pattern-based analysis
-```
+**LSP-First Enforcement**: 
+- Prioritize external LSP servers over built-in providers
+- Implement graceful fallback chains
+- Ensure hot reload capabilities
+- Validate provider registry patterns
 
----
+## Conditional Loading
+
+**Always Load When**: Working on ricecoder project, implementing language-specific features, building provider systems, designing LSP integrations
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Architecture Design** (architecture, provider patterns): [architecture-standards.md](./architecture-standards.md)
+- **Configuration Systems** (configuration, providers): [configuration-driven-architecture.md](./configuration-driven-architecture.md)
+- **RiceCoder Development** (ricecoder, features): ricecoder specs
+- **Language Support** (language, multi-language): [language-steering.md](./language-steering.md)
 
 ## See Also
 
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md)
-- **Configuration-Driven Architecture**: [.kiro/steering/configuration-driven-architecture.md](./configuration-driven-architecture.md)
-- **ricecoder-lsp Spec**: [.kiro/specs/ricecoder-lsp/](../../.kiro/specs/ricecoder-lsp/)
-- **ricecoder-refactoring Spec**: [.kiro/specs/ricecoder-refactoring-unified/](../../.kiro/specs/ricecoder-refactoring-unified/)
+**Project Resources**: [RiceCoder LSP Spec](../../.kiro/specs/ricecoder-lsp/) | [RiceCoder Refactoring Spec](../../.kiro/specs/ricecoder-refactoring-unified/) | [RiceCoder Architecture](../../projects/ricecoder/docs/architecture.md)
 
----
+**Knowledge Base**: [LSP-First Patterns](../../knowledge-base/architecture/lsp-first-patterns.md) | [Provider Patterns](../../knowledge-base/patterns/provider-patterns.md) | [Language Server Integration](../../knowledge-base/multi-language/lsp-integration.md)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [LSP-First Architecture Guide](../../knowledge-base/lsp-first-architecture/).**
+**Best Practices**: [Provider Chain Implementation](../../best-practices/architecture/provider-chains.md) | [Hot-Reload Systems](../../best-practices/architecture/hot-reload-patterns.md) | [Language Detection](../../best-practices/multi-language/language-detection.md)
 
-*Last updated: December 5, 2025*
+**Templates**: [LSP Provider Templates](../../templates/rust/lsp-providers/) | [Provider Registry Templates](../../templates/application/provider-registry/)
+
+**Related Standards**: [Architecture Standards](./architecture-standards.md) | [Configuration-Driven Architecture](./configuration-driven-architecture.md) | [Language Steering](./language-steering.md) | [Quality Standards](./quality-standards.md)

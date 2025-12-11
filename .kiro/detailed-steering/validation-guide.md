@@ -2,71 +2,62 @@
 inclusion: always
 ---
 
-# Documentation Link Validation Steering
+# Documentation Link Validation
 
-**Purpose**: High-level guidance for validating and maintaining markdown links in documentation. Ensures all references point to existing files and documentation remains navigable. For comprehensive details, see [Validation Guide](../../best-practices/documentation/validation.md).
-
----
+**Purpose**: Validating and maintaining markdown links in documentation. Ensures all references point to existing files and documentation remains navigable.
 
 ## Core Principles
 
-1. **Broken Links Must Be Fixed**: All markdown links must point to existing files. Broken links block navigation and confuse users. Identify and fix immediately.
-2. **Circular References Require Intent**: Cycles (A → B → C → A) are acceptable only when intentional. Accidental cycles indicate organizational issues and should be refactored.
-3. **Orphaned Files Need Classification**: Files with zero incoming references should be archived, deleted, or linked from an index. Orphaned files waste space and confuse navigation.
-4. **Malformed Syntax Must Be Corrected**: Incorrect markdown link syntax prevents proper rendering. All links must follow `[text](path)` format with valid relative paths.
-5. **Validation Enables Maintenance**: Regular validation catches issues early, prevents documentation rot, and enables confident refactoring.
+Broken links must be fixed (all links point to existing files). Circular references require intent (acceptable only when intentional). Orphaned files need classification (archive, delete, or link from index). Malformed syntax must be corrected (`[text](path)` format with valid relative paths). Validation enables maintenance (catches issues early, prevents rot).
 
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
-| **Broken Links** | All links must point to existing files; fix immediately | After file moves or deletions |
+| **Broken Links** | All links point to existing files; fix immediately | After file moves or deletions |
 | **Circular References** | Acceptable only if intentional; document or refactor | During validation; before publishing |
 | **Orphaned Files** | Classify and handle (keep, archive, delete, link) | During periodic maintenance |
-| **Link Syntax** | Must follow `[text](relative/path.md)` format | All new documentation |
+| **Link Syntax** | `[text](relative/path.md)` format | All new documentation |
 | **Relative Paths** | Use `../` for parent directories; avoid absolute paths | All cross-file links |
-
----
 
 ## Decision Criteria
 
-### When to Validate
+**Validate When**: After file reorganization/consolidation, before publishing documentation, when adding new files, periodically (monthly), after update-guide operations
 
-✅ **Validate when**:
-- After file reorganization or consolidation
-- Before publishing documentation
-- When adding new documentation files
-- Periodically (monthly) as part of maintenance
-- After running update-guide operations
+**Don't Validate For**: Temporary draft files, work-in-progress documentation, external links (use separate tool)
 
-❌ **Don't validate for**:
-- Temporary draft files
-- Work-in-progress documentation
-- External links (use separate tool)
+**Always Fix**: Links to moved/deleted files, malformed link syntax, incorrect relative paths
 
-### When to Fix Broken Links
+**Don't Fix**: External links (outside workspace), links to files not yet created (document as TODO)
 
-✅ **Always fix**:
-- Links to moved or deleted files
-- Malformed link syntax
-- Incorrect relative paths
+## AI Assistant Guidelines
 
-❌ **Don't fix**:
-- External links (outside workspace)
-- Links to files not yet created (document as TODO)
+**Automatic Loading**: Load this file when detecting: "validation", "links", "broken links", "documentation quality", "markdown", "orphaned files"
 
----
+**Validation Enforcement**: 
+- Fix all broken links immediately
+- Validate relative path syntax
+- Handle orphaned files appropriately
+- Ensure proper link formatting
+
+## Conditional Loading
+
+**Always Load When**: Validating documentation links, maintaining documentation quality, after file reorganization, before publishing documentation
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Documentation Updates** (update, cross-reference): [update-guide.md](./update-guide.md)
+- **Operations Tasks** (operations, maintenance): [operations.md](./operations.md)
+- **Workspace Maintenance** (workspace, governance): [workspace-governance.md](./workspace-governance.md)
+- **Quality Assurance** (quality, standards): [quality-standards.md](./quality-standards.md)
 
 ## See Also
 
-- **Validation Guide**: [best-practices/documentation/validation.md](../../best-practices/documentation/validation.md) - Comprehensive validation patterns and examples
-- **Update Guide**: [.kiro/steering/update-guide.md](./update-guide.md) - Systematically updating links after reorganization
-- **Operations Guide**: [.kiro/steering/operations.md](./operations.md) - Operational procedures and logging
-- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Documentation organization standards
+**Best Practices**: [Documentation Validation Guide](../../best-practices/documentation/validation.md) | [Documentation Quality Standards](../../best-practices/documentation/quality-standards.md) | [Link Management Patterns](../../best-practices/documentation/link-management.md)
 
----
+**Scripts**: [Link Validation Script](../../scripts/validate-documentation-links.ts) | [Documentation Maintenance Scripts](../../scripts/documentation-maintenance/)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Validation Guide](../../best-practices/documentation/validation.md).**
+**Checklists**: [Documentation Review Checklist](../../checklists/documentation-review.md) | [Publication Readiness Checklist](../../checklists/publication-readiness.md)
+
+**Related Standards**: [Update Guide](./update-guide.md) | [Operations](./operations.md) | [Workspace Governance](./workspace-governance.md) | [Quality Standards](./quality-standards.md)
 

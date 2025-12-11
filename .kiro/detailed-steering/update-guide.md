@@ -4,50 +4,58 @@ inclusion: always
 
 # Cross-Reference Update Guide
 
-**Purpose**: Guidance for systematically updating documentation links after file consolidation or reorganization. Ensures all references remain valid and documentation stays navigable. For comprehensive details, see [Update Guide](../../best-practices/documentation/update-guide.md).
-
----
+**Purpose**: Systematically updating documentation links after file consolidation or reorganization. Ensures all references remain valid and documentation stays navigable.
 
 ## Core Principles
 
-1. **Mapping First**: Create explicit old → new path mapping before making any changes. This prevents missed references and enables rollback if needed.
-2. **Search Comprehensively**: Find all references across all file types (markdown, code comments, configuration). Use regex patterns to catch variations.
-3. **Update Atomically**: Replace all references to a single old path in one operation. Avoid partial updates that leave broken links.
-4. **Verify Completely**: Validate that all updated links point to existing files and no new broken links were introduced.
-5. **Track Thoroughly**: Document all changes with timestamps and rationale. Enable audit trail and rollback capability.
+Mapping first (create explicit old → new path mapping before changes). Search comprehensively (all file types, use regex patterns). Update atomically (replace all references to single path in one operation). Verify completely (validate all links point to existing files). Track thoroughly (document changes with timestamps and rationale).
 
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
-| **Mapping** | Create consolidation-mapping.md before any changes | Before starting any update work |
+| **Mapping** | Create consolidation-mapping.md before changes | Before starting update work |
 | **Search Pattern** | Use regex with filename and path variations | Finding all references to old paths |
 | **Update Tool** | Use strReplace for each reference | Replacing old paths with new paths |
 | **Verification** | Search for old path; should return zero results | After all updates complete |
 | **Logging** | Document in .kiro/logs/ with date and summary | After verification passes |
 
----
-
 ## Workflow
 
-1. **Create mapping document** with old → new paths
-2. **Search comprehensively** for all references using regex patterns
-3. **Update atomically** using strReplace for each reference
-4. **Verify completely** that all links point to existing files
-5. **Document changes** in `.kiro/logs/` with timestamp and summary
+1. Create mapping document with old → new paths
+2. Search comprehensively for all references using regex patterns
+3. Update atomically using strReplace for each reference
+4. Verify completely that all links point to existing files
+5. Document changes in `.kiro/logs/` with timestamp and summary
 
----
+## AI Assistant Guidelines
+
+**Automatic Loading**: Load this file when detecting: "update", "cross-reference", "reorganize", "consolidate", "move files", "documentation links"
+
+**Update Enforcement**: 
+- Create mapping before making changes
+- Use comprehensive search patterns
+- Update atomically with strReplace
+- Verify all links after updates
+
+## Conditional Loading
+
+**Always Load When**: Reorganizing documentation files, updating cross-references after moves, consolidating documentation, maintaining documentation links
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Documentation Validation** (validation, links): [validation-guide.md](./validation-guide.md)
+- **Operations Tasks** (operations, maintenance): [operations.md](./operations.md)
+- **Workspace Maintenance** (workspace, governance): [workspace-governance.md](./workspace-governance.md)
+- **Quality Assurance** (quality, standards): [quality-standards.md](./quality-standards.md)
 
 ## See Also
 
-- **Update Guide**: [best-practices/documentation/update-guide.md](../../best-practices/documentation/update-guide.md) - Comprehensive patterns and examples
-- **Validation Guide**: [.kiro/steering/validation-guide.md](./validation-guide.md) - Validating links after consolidation
-- **Operations Guide**: [.kiro/steering/operations.md](./operations.md) - Operational procedures and logging
-- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Workspace organization
+**Best Practices**: [Documentation Update Guide](../../best-practices/documentation/update-guide.md) | [File Reorganization Patterns](../../best-practices/documentation/reorganization.md) | [Cross-Reference Management](../../best-practices/documentation/cross-references.md)
 
----
+**Scripts**: [Documentation Update Scripts](../../scripts/documentation-update/) | [Link Update Utilities](../../scripts/link-management/)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Update Guide](../../best-practices/documentation/update-guide.md).**
+**Templates**: [Update Log Templates](../../templates/documentation/update-logs/) | [Change Documentation Templates](../../templates/documentation/change-logs/)
+
+**Related Standards**: [Validation Guide](./validation-guide.md) | [Operations](./operations.md) | [Workspace Governance](./workspace-governance.md) | [Quality Standards](./quality-standards.md)
 

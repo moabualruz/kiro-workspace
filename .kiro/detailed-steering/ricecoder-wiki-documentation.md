@@ -1,385 +1,98 @@
-# RiceCoder Wiki Documentation Steering
+# RiceCoder Wiki Documentation
 
-**Purpose**: Guidance for maintaining and updating the RiceCoder wiki as features are implemented.
-
-**Scope**: All ricecoder feature specs and implementations
-
-**Last Updated**: December 3, 2025
-
----
+**Purpose**: Maintaining and updating the RiceCoder wiki as features are implemented.
 
 ## Core Principle
 
-Every completed feature must have corresponding wiki documentation. Documentation is not optional—it's part of the definition of done.
-
----
+Every completed feature must have corresponding wiki documentation. Documentation is part of the definition of done.
 
 ## Wiki Structure
 
-### Main Wiki Location
-
 ```
 projects/ricecoder.wiki/
-├── Home.md                          # Wiki home page
-├── What-is-RiceCoder.md             # Introduction
-├── Installation-Setup.md            # Installation guide
-├── Quick-Start.md                   # Quick start guide
-├── Project-Status.md                # Project status dashboard
-├── Development-Roadmap.md           # Development roadmap
-├── Architecture-Overview.md         # Architecture documentation
-├── Contributing.md                  # Contributing guidelines
-├── Glossary.md                      # Terminology
-│
-├── Configuration.md                 # Configuration guide (PLANNED)
-├── CLI-Commands.md                  # CLI commands reference (PLANNED)
-├── TUI-Interface.md                 # TUI interface guide (PLANNED)
-│
-├── Code-Generation.md               # Phase 2 feature (PLANNED)
-├── Multi-Agent-Framework.md         # Phase 2 feature (PLANNED)
-├── Workflows-Execution.md           # Phase 2 feature (PLANNED)
-├── Sessions-Modes.md                # Phase 2 feature (PLANNED)
-│
-├── LSP-Integration.md               # Phase 3 feature (PLANNED)
-├── Code-Completion.md               # Phase 3 feature (PLANNED)
-├── Hooks-System.md                  # Phase 3 feature (PLANNED)
-│
-├── Learning-System.md               # Phase 4 feature (PLANNED)
-├── GitHub-Integration.md            # Phase 4 feature (PLANNED)
-├── IDE-Integration.md               # Phase 4 feature (PLANNED)
-├── Team-Collaboration.md            # Phase 4 feature (PLANNED)
-├── Domain-Agents.md                 # Phase 4 feature (PLANNED)
-│
-├── FAQ.md                           # Frequently asked questions (PLANNED)
-└── Troubleshooting.md               # Troubleshooting guide (PLANNED)
+├── Home.md, What-is-RiceCoder.md, Installation-Setup.md, Quick-Start.md
+├── Project-Status.md, Development-Roadmap.md, Architecture-Overview.md
+├── Contributing.md, Glossary.md
+├── Configuration.md, CLI-Commands.md, TUI-Interface.md (PLANNED)
+├── Phase 2: Code-Generation.md, Multi-Agent-Framework.md, Workflows-Execution.md, Sessions-Modes.md (PLANNED)
+├── Phase 3: LSP-Integration.md, Code-Completion.md, Hooks-System.md (PLANNED)
+├── Phase 4: Learning-System.md, GitHub-Integration.md, IDE-Integration.md, Team-Collaboration.md, Domain-Agents.md (PLANNED)
+└── FAQ.md, Troubleshooting.md (PLANNED)
 ```
-
----
 
 ## Documentation Requirements
 
-### For Each Feature
+**For Each Feature**: Create feature guide page (`{Feature-Name}.md`), update Development Roadmap (mark complete, update timeline), update Project Status (feature table, metrics, success criteria), update main README (development status, feature checklist), create phase completion report (at end of each phase)
 
-When a feature is completed, create or update the following:
-
-#### 1. Feature Guide Page
-
-**Location**: `projects/ricecoder.wiki/{Feature-Name}.md`
-
-**Content Structure**:
-
+**Feature Guide Template**:
 ```markdown
 # {Feature Name}
-
 **Status**: ✅ Complete | 🚀 In Progress | 📋 Planned
-
 **Phase**: Phase {N}
-
 **Last Updated**: {Date}
 
----
-
 ## Overview
-
-Brief description of the feature and what it does.
+{Brief description}
 
 ## Key Features
-
-- Feature 1
-- Feature 2
-- Feature 3
+- Feature 1, 2, 3
 
 ## How to Use
-
-Step-by-step usage guide with examples.
+{Step-by-step usage with examples}
 
 ## Configuration
-
-Configuration options and examples.
-
-## Examples
-
-Practical examples of using the feature.
+{Configuration options and examples}
 
 ## Troubleshooting
-
-Common issues and solutions.
+{Common issues and solutions}
 
 ## See Also
-
 - [Related Feature](./Related-Feature.md)
-- [Architecture](./Architecture-Overview.md)
-- [Contributing](./Contributing.md)
-
----
-
-*Last updated: {Date}*
 ```
 
-#### 2. Update Development Roadmap
+## Standards
 
-**File**: `projects/ricecoder.wiki/Development-Roadmap.md`
+**Writing Style**: Clear concise language, active voice, practical examples, step-by-step instructions, troubleshooting sections
 
-**Changes**:
-- Mark feature as complete (✅)
-- Update status from 📋 Planned to ✅ Complete
-- Update timeline if needed
-- Add link to feature guide
+**Structure**: Clear headings, navigation links, related links, last updated date
 
-#### 3. Update Project Status
+**Content**: Overview, key capabilities, usage examples, configuration options, troubleshooting, related docs
 
-**File**: `projects/ricecoder.wiki/Project-Status.md`
+**Code Examples**: Practical runnable examples, correct syntax, clear comments, expected output
 
-**Changes**:
-- Update feature status table
-- Update metrics and statistics
-- Update success criteria
-- Update phase completion percentage
-
-#### 4. Update Main README
-
-**File**: `projects/ricecoder/README.md`
-
-**Changes**:
-- Update development status
-- Update feature checklist
-- Update phase completion info
-- Add link to wiki documentation
-
-#### 5. Create Phase Completion Report
-
-**Location**: `projects/ricecoder/PHASE_{N}_COMPLETION.md`
-
-**When**: At the end of each phase
-
-**Content**:
-- Executive summary
-- Detailed feature descriptions
-- Test coverage metrics
-- Code quality metrics
-- Performance metrics
-- Architecture overview
-- Key achievements
-- Known limitations
-- Next steps
-
----
-
-## Documentation Standards
-
-### Writing Style
-
-- ✅ Clear, concise language
-- ✅ Active voice
-- ✅ Practical examples
-- ✅ Step-by-step instructions
-- ✅ Troubleshooting sections
-
-### Structure
-
-- ✅ Clear headings
-- ✅ Table of contents (for long pages)
-- ✅ Navigation links
-- ✅ Related links
-- ✅ Last updated date
-
-### Content
-
-- ✅ Overview of feature
-- ✅ Key capabilities
-- ✅ How to use (with examples)
-- ✅ Configuration options
-- ✅ Troubleshooting
-- ✅ Links to related docs
-
-### Code Examples
-
-- ✅ Practical, runnable examples
-- ✅ Correct syntax
-- ✅ Clear comments
-- ✅ Expected output shown
-
-### Links
-
-- ✅ All links are valid
-- ✅ Links use relative paths
-- ✅ Links point to existing files
-- ✅ Links are descriptive
-
----
+**Links**: All valid, relative paths, point to existing files, descriptive
 
 ## Workflow
 
-### When Implementing a Feature
+**When Implementing**: Create feature branch → Implement → Write tests → Update code docs → Keep wiki roadmap updated → Document configuration → Collect examples
 
-1. **Start Implementation**
-   - Create feature branch
-   - Implement feature
-   - Write tests
-   - Update code documentation
+**Before Completing**: Create feature guide page → Update roadmap → Update project status → Update main README → Add links from home page
 
-2. **During Implementation**
-   - Keep wiki roadmap updated
-   - Note any design decisions
-   - Document configuration options
-   - Collect usage examples
+**After Completing**: Review wiki docs → Get feedback → Update based on feedback → Commit with "Document {Feature} in wiki"
 
-3. **Before Completing Feature**
-   - Create feature guide page
-   - Update roadmap
-   - Update project status
-   - Update main README
-   - Add links from home page
+**At End of Phase**: Create phase report → Update roadmap → Update status → Commit with "Complete Phase {N} wiki documentation"
 
-4. **After Completing Feature**
-   - Review wiki documentation
-   - Get feedback from team
-   - Update based on feedback
-   - Commit with message: "Document {Feature} in wiki"
+## Feature Completion Checklist
 
-### At End of Each Phase
-
-1. **Create Phase Report**
-   - Summarize all completed features
-   - Include metrics and statistics
-   - Document achievements
-   - Note known limitations
-
-2. **Update Roadmap**
-   - Mark phase as complete
-   - Update timeline
-   - Highlight next phase
-
-3. **Update Status**
-   - Update all metrics
-   - Update success criteria
-   - Update feature tables
-
-4. **Commit**
-   - Message: "Complete Phase {N} wiki documentation"
-
----
-
-## Feature Guide Template
-
-Use this template for feature guide pages:
-
-```markdown
-# {Feature Name}
-
-**Status**: ✅ Complete
-
-**Phase**: Phase {N}
-
-**Last Updated**: {Date}
-
----
-
-## Overview
-
-{Brief description of the feature}
-
-## Key Features
-
-- {Feature 1}
-- {Feature 2}
-- {Feature 3}
-
-## Installation & Setup
-
-{Setup instructions if needed}
-
-## How to Use
-
-### Basic Usage
-
-{Basic usage example}
-
-### Advanced Usage
-
-{Advanced usage example}
-
-## Configuration
-
-{Configuration options}
-
-```yaml
-# Example configuration
-key: value
-```
-
-## Examples
-
-### Example 1: {Description}
-
-{Code example}
-
-### Example 2: {Description}
-
-{Code example}
-
-## Troubleshooting
-
-### Issue: {Problem}
-
-**Solution**: {Solution}
-
-### Issue: {Problem}
-
-**Solution**: {Solution}
-
-## Performance
-
-{Performance characteristics}
-
-## Limitations
-
-{Known limitations}
-
-## See Also
-
-- [Related Feature](./Related-Feature.md)
-- [Architecture](./Architecture-Overview.md)
-- [Contributing](./Contributing.md)
-
----
-
-*Last updated: {Date}*
-```
-
----
-
-## Checklist for Feature Completion
-
-Before marking a feature as complete, ensure:
-
-- [ ] Feature is implemented and tested
-- [ ] Code documentation is complete
-- [ ] Feature guide page is created
-- [ ] Development Roadmap is updated
-- [ ] Project Status is updated
-- [ ] Main README is updated
-- [ ] Links are added from Home page
-- [ ] All links are valid
-- [ ] Examples are correct and runnable
-- [ ] Troubleshooting section is complete
-- [ ] Related links are included
-- [ ] Last updated date is current
-
----
+- [ ] Feature implemented and tested
+- [ ] Code documentation complete
+- [ ] Feature guide page created
+- [ ] Development Roadmap updated
+- [ ] Project Status updated
+- [ ] Main README updated
+- [ ] Links added from Home page
+- [ ] All links valid
+- [ ] Examples correct and runnable
+- [ ] Troubleshooting section complete
+- [ ] Related links included
+- [ ] Last updated date current
 
 ## Maintenance
 
-### Regular Updates
+**Regular Updates**: Weekly (check broken links), Monthly (update metrics), Per Feature (update when feature changes), Per Phase (create completion report)
 
-- **Weekly**: Check for broken links
-- **Monthly**: Update metrics and statistics
-- **Per Feature**: Update documentation when feature changes
-- **Per Phase**: Create phase completion report
-
-### Link Validation
-
+**Link Validation**:
 ```bash
-# Check for broken links
 grep -r "\[.*\](.*\.md)" projects/ricecoder.wiki/ | \
   while read line; do
     link=$(echo "$line" | grep -oP '\(\K[^)]+' | head -1)
@@ -389,112 +102,36 @@ grep -r "\[.*\](.*\.md)" projects/ricecoder.wiki/ | \
   done
 ```
 
-### Consistency Checks
-
-- All pages have consistent formatting
-- All pages have navigation links
-- All pages have last updated date
-- All pages follow naming conventions
-- All pages are in correct directory
-
----
+**Tools**: `markdownlint` (syntax), `markdown-link-check` (links), `aspell` (spelling)
 
 ## Common Patterns
 
-### Feature Status Badge
+**Status Badge**: `**Status**: ✅ Complete | 🚀 In Progress | 📋 Planned`
+**Phase Indicator**: `**Phase**: Phase 1 | Phase 2 | Phase 3 | Phase 4`
+**Last Updated**: `*Last updated: December 3, 2025*`
+**Navigation**: `## See Also` with related links
 
-```markdown
-**Status**: ✅ Complete | 🚀 In Progress | 📋 Planned
-```
+## AI Assistant Guidelines
 
-### Phase Indicator
+**Automatic Loading**: Load this file when detecting: "ricecoder", "wiki", "documentation", "feature complete", "roadmap", "status", "markdown"
 
-```markdown
-**Phase**: Phase 1 | Phase 2 | Phase 3 | Phase 4
-```
+**Documentation Enforcement**: 
+- Require wiki updates for all completed features
+- Validate documentation completeness checklist
+- Ensure proper linking and navigation
+- Maintain accurate status and roadmap
 
-### Last Updated
+## Conditional Loading
 
-```markdown
-*Last updated: December 3, 2025*
-```
+**Always Load**: When completing RiceCoder features, updating documentation, maintaining wiki
 
-### Navigation Links
+**Load When Needed** (trigger keywords in parentheses):
 
-```markdown
-## See Also
-
-- [Related Feature](./Related-Feature.md)
-- [Architecture](./Architecture-Overview.md)
-- [Contributing](./Contributing.md)
-```
-
----
-
-## Examples
-
-### Good Feature Guide
-
-- Clear overview
-- Key features listed
-- Step-by-step usage
-- Configuration options
-- Practical examples
-- Troubleshooting section
-- Related links
-- Current date
-
-### Poor Feature Guide
-
-- Vague overview
-- No examples
-- No troubleshooting
-- Broken links
-- Outdated information
-- No navigation
-
----
-
-## Tools & Resources
-
-### Markdown Validation
-
-```bash
-# Check markdown syntax
-markdownlint projects/ricecoder.wiki/*.md
-```
-
-### Link Checking
-
-```bash
-# Check for broken links
-markdown-link-check projects/ricecoder.wiki/*.md
-```
-
-### Spell Checking
-
-```bash
-# Check spelling
-aspell check projects/ricecoder.wiki/*.md
-```
-
----
-
-## Questions & Feedback
-
-- **GitHub Issues**: [Report documentation issues](https://github.com/moabualruz/ricecoder/issues)
-- **GitHub Discussions**: [Discuss documentation](https://github.com/moabualruz/ricecoder/discussions)
-- **Pull Requests**: [Suggest improvements](https://github.com/moabualruz/ricecoder/pulls)
-
----
+- **Feature Completion** (complete, done, finished): Feature completion checklist
+- **Wiki Maintenance** (links, validation, maintenance): Link validation tools
+- **Project Status** (status, roadmap, progress): Status update procedures
+- **Documentation Standards** (markdown, writing): Documentation standards
 
 ## See Also
 
-- [Development Roadmap](../projects/ricecoder.wiki/Development-Roadmap.md)
-- [Project Status](../projects/ricecoder.wiki/Project-Status.md)
-- [Contributing Guide](../projects/ricecoder.wiki/Contributing.md)
-- [Architecture Overview](../projects/ricecoder.wiki/Architecture-Overview.md)
-
----
-
-*Last updated: December 3, 2025*
+**Project Resources**: [Development Roadmap](../projects/ricecoder.wiki/Development-Roadmap.md) | [Project Status](../projects/ricecoder.wiki/Project-Status.md) | [Contributing Guide](../projects/ricecoder.wiki/Contributing.md) | [Architecture Overview](../projects/ricecoder.wiki/Architecture-Overview.md)

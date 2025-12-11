@@ -3,155 +3,93 @@ inclusion: fileMatch
 fileMatchPattern: ['**/src/**/*.rs', '**/tests/**/*.rs', '**/benches/**/*.rs']
 ---
 
-# Rust Memory Safety Steering
+# Rust Memory Safety
 
-**Purpose**: High-level guidance for leveraging Rust's memory safety guarantees and ownership model. For comprehensive details, see [Memory Safety Guide](../../knowledge-base/rust/memory-model/memory-safety.md).
-
----
+**Purpose**: Leveraging Rust's memory safety guarantees and ownership model.
 
 ## Core Principles
 
-1. **Memory Safety by Default**: All safe Rust code is guaranteed to be memory-safe at compile time. Leverage this guarantee; don't work around it with unsafe code or workarounds. If code compiles without warnings, it's memory-safe.
+Memory safety by default (compile-time guarantees). Ownership over null pointers (`Option<T>`, `Result<T, E>`). Borrowing over moving (cheaper, compiler verification). Thread safety by type (`Send`/`Sync` traits). Explicit unsafe (exception, not rule).
 
-2. **Ownership Over Null Pointers**: Use `Option<T>` for optional values and `Result<T, E>` for fallible operations. Never use null pointers, unwrap in library code, or expect panics. The type system prevents null pointer dereferences.
-
-3. **Borrowing Over Moving**: Prefer borrowing (`&T`, `&mut T`) over moving values. Borrowing is cheaper and enables the compiler to verify exclusive access. Move only when ownership transfer is semantically necessary.
-
-4. **Thread Safety by Type**: Use `Send` and `Sync` traits to prevent data races. The compiler enforces thread safety; if code compiles, concurrent access is safe. Use `Arc<T>` + `Mutex<T>` for shared mutable state, never raw pointers or unsafe synchronization.
-
-5. **Explicit Unsafe**: `unsafe` code is the exception, not the rule. When used, document safety invariants explicitly with comments explaining why unsafe is necessary and what invariants must be maintained. Never use unsafe to work around type system limitations.
-
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
-| **Optional Values** | Use `Option<T>` instead of null; handle with `match` or `?` operator | All functions that may not return a value |
-| **Error Handling** | Use `Result<T, E>` with explicit error types; propagate with `?` operator | All fallible operations (I/O, parsing, validation) |
-| **Shared Mutable State** | Use `Arc<T>` + `Mutex<T>` or `Arc<T>` + `RwLock<T>` for thread-safe access | Multi-threaded code with shared state |
-| **Borrowing** | Prefer `&T` over moving; use `&mut T` only when exclusive access is needed | Function parameters and return values |
-
----
+| **Optional Values** | `Option<T>` with `match` or `?` operator | Functions that may not return a value |
+| **Error Handling** | `Result<T, E>` with explicit types, `?` propagation | All fallible operations |
+| **Shared Mutable State** | `Arc<T>` + `Mutex<T>` or `RwLock<T>` | Multi-threaded code with shared state |
+| **Borrowing** | Prefer `&T` over moving, `&mut T` for exclusive access | Function parameters and return values |
 
 ## Decision Criteria
 
-### When to Use Option vs Result
+**Use `Option<T>` For**: Function may/may not return value, absence not error, no error context needed
 
-✅ **Use `Option<T>`**:
-- Function may or may not return a value (e.g., `find()`, `first()`)
-- Absence of value is not an error condition
-- No error context needed
+**Use `Result<T, E>` For**: Operation can fail with error, caller needs failure reason, error recovery possible
 
-✅ **Use `Result<T, E>`**:
-- Operation can fail with an error condition
-- Caller needs to know why operation failed
-- Error recovery is possible
+**Never**: `Option<Result<T, E>>` without justification, unwrap in library code, expect/panic for error handling
 
-❌ **Never use**:
-- `Option<Result<T, E>>` or `Result<Option<T>, E>` without clear justification
-- Unwrap in library code (only acceptable in tests or binaries)
-- Expect/panic for error handling in library code
+**Borrow (`&T`) For**: Function only reads value, value used after call, avoiding copies
 
-### When to Use Borrowing vs Moving
+**Move For**: Function takes ownership, value transformed to different type, ownership transfer semantically necessary
 
-✅ **Borrow (`&T`)**:
-- Function only needs to read the value
-- Value is used after the function call
-- Avoiding unnecessary copies
+**Use `Box<T>` For**: Single ownership with heap allocation, trait objects, recursive types
 
-✅ **Mutable Borrow (`&mut T`)**:
-- Function needs to modify the value
-- Exclusive access is required
-- Caller expects the value to be modified
+**Use `Rc<T>` For**: Multiple ownership in single-threaded code, shared immutable data
 
-✅ **Move**:
-- Function takes ownership (e.g., consuming iterators)
-- Value is transformed into a different type
-- Ownership transfer is semantically necessary
+**Use `Arc<T>` For**: Multiple ownership in multi-threaded code, shared data across threads
 
-❌ **Never**:
-- Move when borrowing would suffice
-- Use `clone()` to avoid borrowing (unless cloning is semantically necessary)
-- Take ownership in public APIs when borrowing is sufficient
-
-### When to Use Unsafe Code
-
-✅ **Acceptable unsafe**:
-- FFI (Foreign Function Interface) calls with documented safety invariants
-- Performance-critical operations where safe Rust is insufficient
-- Memory layout assumptions with explicit comments explaining invariants
-- Interfacing with C libraries or hardware
-
-❌ **Never use unsafe**:
-- To work around type system limitations (refactor instead)
-- For convenience or brevity (safe Rust is preferred)
-- Without explicit documentation of safety invariants
-- In library code without strong justification and code review
-- For data races or concurrent access (use `Arc<Mutex<T>>` instead)
-
-### When to Use Arc vs Box vs Rc
-
-✅ **Use `Box<T>`**:
-- Single ownership with heap allocation
-- Trait objects (`Box<dyn Trait>`)
-- Recursive types (e.g., linked lists)
-
-✅ **Use `Rc<T>`**:
-- Multiple ownership in single-threaded code
-- Shared immutable data
-- Avoiding clones in non-concurrent contexts
-
-✅ **Use `Arc<T>`**:
-- Multiple ownership in multi-threaded code
-- Shared immutable data across threads
-- Combine with `Mutex<T>` or `RwLock<T>` for mutable shared state
-
-❌ **Never**:
-- Use `Rc<T>` in multi-threaded code (use `Arc<T>` instead)
-- Use `Arc<T>` when single ownership suffices (use `Box<T>` instead)
-- Create circular references with `Rc<T>` or `Arc<T>` (use `Weak<T>` instead)
-
----
-
-## Common Pitfalls to Avoid
+## Common Pitfalls
 
 | Pitfall | Problem | Solution |
 |---------|---------|----------|
-| **Unwrap in library code** | Panics on error; crashes application | Use `Result<T, E>` and propagate with `?` operator |
-| **Cloning to avoid borrowing** | Unnecessary allocations; performance degradation | Analyze borrowing requirements; use `&T` or `&mut T` |
-| **Ignoring compiler warnings** | Potential memory safety issues | Fix warnings or suppress with explicit justification |
-| **Using `Rc<T>` in async code** | Not `Send`; causes compilation errors | Use `Arc<T>` for multi-threaded/async contexts |
-| **Unsafe without documentation** | Unclear safety invariants; maintenance burden | Document all safety assumptions with comments |
-| **Circular references with `Arc<T>`** | Memory leaks; reference cycles | Use `Weak<T>` to break cycles |
-| **Mutable global state** | Data races; hard to reason about | Use `Arc<Mutex<T>>` or thread-local storage |
-
----
+| **Unwrap in library code** | Panics crash application | Use `Result<T, E>` and `?` operator |
+| **Cloning to avoid borrowing** | Unnecessary allocations | Use `&T` or `&mut T` |
+| **Ignoring compiler warnings** | Potential memory safety issues | Fix or suppress with justification |
+| **`Rc<T>` in async code** | Not `Send`; compilation errors | Use `Arc<T>` for multi-threaded/async |
+| **Unsafe without documentation** | Unclear safety invariants | Document all safety assumptions |
+| **Circular references** | Memory leaks | Use `Weak<T>` to break cycles |
 
 ## Implementation Checklist
 
-Before committing Rust code:
-
-- [ ] All `unwrap()` calls are in tests or binaries only (not library code)
+- [ ] All `unwrap()` calls in tests/binaries only (not library code)
 - [ ] All `unsafe` blocks have explicit safety documentation
-- [ ] Borrowing is used instead of moving when appropriate
-- [ ] `Option<T>` and `Result<T, E>` are used for optional/fallible operations
-- [ ] No compiler warnings (or warnings are explicitly suppressed with justification)
-- [ ] Thread-safe types (`Arc<T>`, `Mutex<T>`) are used for concurrent access
-- [ ] No circular references with `Arc<T>` (or `Weak<T>` is used to break cycles)
-- [ ] Public APIs use explicit error types (not generic `String` errors)
-- [ ] Memory safety is verified by compiler (no unsafe workarounds)
+- [ ] Borrowing used instead of moving when appropriate
+- [ ] `Option<T>` and `Result<T, E>` for optional/fallible operations
+- [ ] No compiler warnings (or suppressed with justification)
+- [ ] Thread-safe types for concurrent access
+- [ ] No circular references (or `Weak<T>` used)
+- [ ] Public APIs use explicit error types
+- [ ] Memory safety verified by compiler
 
----
+## AI Assistant Guidelines
+
+**Automatic Loading**: Load this file when detecting: "memory safety", "ownership", "borrowing", "unsafe", "Arc", "Mutex", "Option", "Result", "unwrap", "panic"
+
+**Memory Safety Enforcement**: 
+- Prohibit unwrap() in library code
+- Recommend proper ownership patterns
+- Validate thread safety with Send/Sync
+- Ensure explicit error handling
+
+## Conditional Loading
+
+**Always Load When**: Working with Rust code, reviewing memory safety patterns, implementing concurrent systems, using unsafe code
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Rust Development** (rust, clippy, compiler): [rust-code-quality.md](./rust-code-quality.md)
+- **Architecture Design** (architecture, patterns): [architecture-standards.md](./architecture-standards.md)
+- **Quality Assurance** (quality, testing): [quality-standards.md](./quality-standards.md)
+- **Concurrent Programming** (concurrency, threading, async): best-practices/rust/concurrency.md
 
 ## See Also
 
-- **Memory Safety Guide**: [knowledge-base/rust/memory-model/memory-safety.md](../../knowledge-base/rust/memory-model/memory-safety.md) - Comprehensive coverage with patterns and examples
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Code quality standards and linting
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Module organization and error handling
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - General quality and testing standards
-- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions
+**Knowledge Base**: [Memory Safety Guide](../../knowledge-base/rust/memory-model/memory-safety.md) | [Ownership and Borrowing](../../knowledge-base/rust/memory-model/ownership-borrowing.md) | [Concurrency Patterns](../../knowledge-base/rust/concurrency/) | [Unsafe Rust Guide](../../knowledge-base/rust/unsafe/)
 
----
+**Best Practices**: [Memory Management](../../best-practices/rust/memory-management.md) | [Error Handling Patterns](../../best-practices/rust/error-handling.md) | [Concurrent Programming](../../best-practices/rust/concurrency.md)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Memory Safety Guide](../../knowledge-base/rust/memory-model/memory-safety.md).**
+**Style Guides**: [Rust Style Guide](../../style-guides/rust.md)
+
+**Checklists**: [Rust Security](../../checklists/rust-security-checklist.md) | [Rust Performance](../../checklists/rust-performance-checklist.md)
+
+**Related Standards**: [Rust Code Quality](./rust-code-quality.md) | [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

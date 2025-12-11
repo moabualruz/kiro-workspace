@@ -1,75 +1,51 @@
----
-inclusion: always
----
+# Quality Standards
 
-# Quality Standards Steering
+**Command**: Zero warnings in production. Language conventions first. Type safety mandatory. Test all public APIs.
 
-**Purpose**: High-level guidance for code quality, testing strategies, and quality enforcement across all projects. For comprehensive details, see [Quality Standards Guide](../../best-practices/code-quality/).
+## Standards
 
----
+| Aspect | Requirement | Enforcement |
+|--------|-------------|-------------|
+| **Formatting** | Language formatters (rustfmt, prettier, black, go fmt) | CI fails on format violations |
+| **Linting** | All linters enabled, warnings as errors | CI fails on warnings |
+| **Type Safety** | Strict mode, no `any` types, no implicit coercions | CI type checking |
+| **Testing** | 70% unit, 20% integration, 10% E2E using language-native frameworks | CI coverage gates |
 
-## Core Principles
+## Test Requirements
 
-1. **Zero Warnings in Production**: All code must compile/lint without warnings. Warnings indicate potential bugs; fix them or suppress with explicit justification and comments.
-2. **Language-First Conventions**: Follow language-specific naming and style conventions before workspace preferences. Language idioms always take precedence.
-3. **Type Safety First**: Leverage language type systems for compile-time correctness. Avoid `any` types, implicit coercions, and unsafe patterns.
-4. **Comprehensive Testing**: Use testing pyramid: unit tests (70%), integration tests (20%), E2E tests (10%). All public APIs must have tests.
-5. **Test Failures Are Bugs**: Assertion failures must be fixed immediately. Never commit skipped tests without explicit expiration dates.
+**Always Test**: Public APIs, error handling, business logic, I/O, concurrent code
+**Never Test**: Trivial getters, framework boilerplate, third-party code, UI rendering
 
----
+## Warning Suppressions
 
-## Quick Reference
+**Allowed**: Dead code in libraries, unused imports in generated code, platform-specific code
+**Forbidden**: Compiler errors, safety warnings, unused business logic variables, deprecated APIs
 
-| Aspect | Standard | When to Apply |
-|--------|----------|---------------|
-| **Code Formatting** | Use language-specific formatters (rustfmt, prettier, black, go fmt) | Before every commit; enforce in CI |
-| **Linting** | Enable all linters; treat warnings as errors | All code; configure in CI to fail on warnings |
-| **Type Checking** | Strict mode enabled; no `any` types or implicit coercions | All code; enforce in CI |
-| **Testing Coverage** | Unit (80%+), Integration (60%+), E2E (critical paths) | All public APIs; enforce minimum coverage in CI |
+## AI Assistant Guidelines
 
----
+**Automatic Loading**: Load this file when detecting: "quality", "warnings", "errors", "lint", "test coverage", "testing", "code review", "CI/CD", "format", "type safety"
 
-## Decision Criteria
+**Quality Enforcement**: 
+- Use `getDiagnostics` tool for code quality checks
+- Enforce zero warnings policy
+- Validate test coverage requirements
+- Recommend appropriate linting tools
 
-### When to Add Tests
+## Conditional Loading
 
-✅ **Always test**:
-- Public APIs and exported functions
-- Error handling and edge cases
-- Business logic and domain rules
-- Integration points (file I/O, network, database)
-- Concurrent or async code
+**Always Load**: When setting up quality, reviewing code, establishing testing
 
-❌ **Don't test**:
-- Trivial getters/setters (unless they contain logic)
-- Framework boilerplate (unless customized)
-- Third-party library code
-- UI rendering (use snapshot tests instead)
+**Load When Needed** (trigger keywords in parentheses):
 
-### When to Suppress Warnings
+- **Language Work** (rust, python, typescript, language-specific): {lang}-standards.md + style-guides/{lang}.md
+- **Code Review** (review, PR, merge): [code-review-standards.md](./code-review-standards.md) + checklists/code-review.md
+- **Testing** (test, coverage, unit test, integration): best-practices/testing/ + knowledge-base/testing/
+- **CI/CD** (CI, CD, build, pipeline): [operations.md](./operations.md) + operations/ci-examples/
 
-✅ **Acceptable suppressions**:
-- Dead code in library crates (may be used by consumers)
-- Unused imports in generated code
-- Clippy warnings that conflict with readability
-- Platform-specific code (with `#[cfg(...)]`)
+## Resources
 
-❌ **Never suppress**:
-- Compiler errors or safety warnings
-- Unused variables in business logic
-- Deprecated API usage
-- Type mismatches or coercions
+**Language Quality**: [rust-code-quality](./rust-code-quality.md) | [typescript-standards](./typescript-standards.md) | [python-standards](./python-standards.md) | [go-standards](./go-standards.md) | [java-standards](./java-standards.md)
 
----
+**Best Practices**: best-practices/{code-quality,testing,security,performance}/
 
-## See Also
-
-- **Code Quality Best Practices**: [best-practices/code-quality/](../../best-practices/code-quality/) - Comprehensive patterns and examples
-- **Testing Best Practices**: [best-practices/testing/](../../best-practices/testing/) - Language-agnostic testing strategies
-- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards
-- **Code Review Standards**: [.kiro/steering/code-review-standards.md](./code-review-standards.md) - Review criteria
-
----
-
-**For detailed guidance, examples, implementation details, and best practices, see the [Quality Standards Guide](../../best-practices/code-quality/).**
+**Checklists**: checklists/{code-review,security-review,rust-*-checklist}.md

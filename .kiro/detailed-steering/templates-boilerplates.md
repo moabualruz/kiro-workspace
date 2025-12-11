@@ -2,69 +2,61 @@
 inclusion: always
 ---
 
-# Templates and Boilerplates Steering
+# Templates and Boilerplates
 
-**Purpose**: High-level guidance for selecting and using project boilerplates, organizing code templates, and ensuring generated code is consistent, deterministic, and maintainable. For comprehensive details, see [Templates and Boilerplates Guide](../../best-practices/).
-
----
+**Purpose**: Selecting and using project boilerplates, organizing code templates, ensuring generated code is consistent, deterministic, and maintainable.
 
 ## Core Principles
 
-1. **Boilerplate-Driven Development**: Always use appropriate boilerplates for new projects. Boilerplates provide consistent structure, enforce workspace standards, and reduce setup time.
-2. **Template Reusability**: Code templates enable consistent implementation patterns across projects. Templates are organized by domain and language.
-3. **Deterministic Generation**: All code generation must be reproducible. Same input always produces identical output. Never include timestamps, random data, UUIDs, or environment-dependent values.
-4. **Placeholder Standardization**: Support all common name case variations in templates: `{{Name}}` (PascalCase), `{{name}}` (camelCase), `{{NAME}}` (UPPER_CASE), `{{name-kebab}}` (kebab-case), `{{name_snake}}` (snake_case).
-5. **Automatic Correction**: When fixing generated code, fix both the generated file and its source template to prevent recurring issues.
+Always use appropriate boilerplates for new projects. Templates enable consistent implementation patterns. All code generation must be reproducible (same input → identical output). Support all name case variations. Fix both generated file and source template when correcting issues.
 
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
-| **Boilerplate Selection** | Choose by language/framework; use for new projects | Creating new projects |
-| **Template Organization** | By domain and language; use for incremental updates | Adding new modules or components |
-| **Placeholder Support** | Support all name case variations; normalize input | All templates with user-provided names |
-| **Determinism** | Same input → identical output; no timestamps/random data | All code generation; validate in CI/CD |
-| **Automatic Correction** | Fix both generated file and source template | When fixing generated code issues |
-
----
+| **Boilerplate Selection** | Choose by language/framework for new projects | Creating new projects |
+| **Template Organization** | By domain and language for incremental updates | Adding modules/components |
+| **Placeholder Support** | All case variations: `{{Name}}`, `{{name}}`, `{{NAME}}`, `{{name-kebab}}`, `{{name_snake}}` | All templates with user names |
+| **Determinism** | Same input → identical output; no timestamps/random data | All code generation |
+| **Automatic Correction** | Fix both generated file and source template | When fixing generated code |
 
 ## Decision Criteria
 
-### When to Use Boilerplates
+**Use Boilerplates For**: New projects in supported language/framework, consistent project structure, workspace standards from start
 
-✅ **Use boilerplates for**:
-- Creating new projects in supported language/framework
-- Establishing consistent project structure across team
-- Ensuring workspace standards are applied from the start
+**Don't Use Boilerplates For**: Existing projects (use templates), simple scripts, experimental prototypes
 
-❌ **Don't use boilerplates for**:
-- Existing projects (use templates for incremental updates instead)
-- Simple, one-off scripts
-- Experimental prototypes
+**Create Templates For**: Repeated code patterns, domain-specific implementations, language-specific idioms
 
-### When to Create Templates
+**Don't Create Templates For**: One-time implementations, framework boilerplate, highly specialized code
 
-✅ **Create templates for**:
-- Repeated code patterns across projects
-- Domain-specific implementations (entities, services, repositories)
-- Language-specific idioms and conventions
+## AI Assistant Guidelines
 
-❌ **Don't create templates for**:
-- One-time implementations
-- Framework boilerplate (use framework generators instead)
-- Highly specialized code
+**Automatic Loading**: Load this file when detecting: "template", "boilerplate", "scaffold", "generate", "new project", "code generation", "placeholder"
 
----
+**Template Enforcement**: 
+- Use appropriate boilerplates for new projects
+- Ensure deterministic code generation
+- Support all name case variations
+- Fix both generated code and source templates
+
+## Conditional Loading
+
+**Always Load When**: Creating new projects, scaffolding components, setting up project structure, generating code from templates
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **New Projects** (new project, create project): Language/framework boilerplates
+- **Code Generation** (generate, template, scaffold): Domain-specific templates
+- **Language Work** (rust, python, typescript): Language-specific resources
+- **Architecture Setup** (architecture, structure): [architecture-standards.md](./architecture-standards.md)
 
 ## See Also
 
-- **Templates and Boilerplates Guide**: [best-practices/](../../best-practices/) - Comprehensive patterns and examples
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Module organization and project structure
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Code quality and testing standards
-- **Language Steering**: [.kiro/steering/language-steering.md](./language-steering.md) - Language-specific conventions and patterns
+**Boilerplates**: [Rust](../../boilerplates/rust-*) | [TypeScript](../../boilerplates/typescript-*) | [Python](../../boilerplates/python-*) | [Go](../../boilerplates/go-*) | [Java](../../boilerplates/java-*) | [Kotlin](../../boilerplates/kotlin-*) | [Flutter](../../boilerplates/flutter-*) | [PHP](../../boilerplates/php-*)
 
----
+**Templates**: [Rust](../../templates/rust/) | [Application](../../templates/application/) | [Domain](../../templates/domain/) | [Infrastructure](../../templates/infrastructure/) | [Interface](../../templates/interfaces/) | [Documentation](../../templates/documentation/)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Templates and Boilerplates Guide](../../best-practices/).**
+**Best Practices**: [Project Structures](../../best-practices/project-structures/) | [Code Generation](../../best-practices/code-quality/code-generation.md)
+
+**Related Standards**: [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

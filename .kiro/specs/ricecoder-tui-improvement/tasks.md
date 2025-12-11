@@ -104,11 +104,7 @@ The following components need to be **created or enhanced**:
 
 - [x] 4. Enhance layout system for responsive design
 
-
-
   - [x] 4.1 Extend existing Layout struct in ricecoder-tui
-
-
 
     - Modify layout.rs to add LayoutAreas struct
     - Implement dynamic resizing and minimum size handling
@@ -117,16 +113,13 @@ The following components need to be **created or enhanced**:
     - _Requirements: 2.1, 2.2, 2.3_
   - [x] 4.2 Write property test for layout constraints
 
-
     - **Property 6: Layout Constraint Satisfaction**
     - **Validates: Requirements 2.1, 2.2**
 
+- [x] 5. Enhance terminal capability detection
 
-- [-] 5. Enhance terminal capability detection
+  - [x] 5.1 Extend existing terminal detection in ricecoder-tui
 
-
-
-  - [ ] 5.1 Extend existing terminal detection in ricecoder-tui
     - Enhance terminal_state.rs with capability detection
     - Detect terminal type, color support, and feature capabilities
     - Handle SSH and TMUX sessions
@@ -135,9 +128,10 @@ The following components need to be **created or enhanced**:
 
 ### Phase 3: Theme System Enhancement
 
-- [ ] 6. Extend existing theme system with 30+ themes
+- [-] 6. Extend existing theme system with 30+ themes
 
-  - [ ] 6.1 Add built-in themes to existing ThemeRegistry
+  - [-] 6.1 Add built-in themes to existing ThemeRegistry
+
     - Enhance theme_registry.rs in ricecoder-tui
     - Add Catppuccin variants (Latte, Frappe, Macchiato, Mocha)
     - Add Tokyo Night variants (Storm, Moon, Day, Night)

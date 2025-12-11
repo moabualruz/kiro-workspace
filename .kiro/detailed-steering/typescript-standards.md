@@ -1,123 +1,85 @@
 # TypeScript Standards
 
-**Purpose**: TypeScript-specific development standards, tooling, and best practices for workspace projects.
+**Command**: Strict type safety. No `any` types. Modern ES features. Async/await first. Readonly types.
 
----
+## Tools & Commands
 
-## Core Principles
+| Task | Command | Configuration |
+|------|---------|---------------|
+| **Build** | `npm run build` | Production build |
+| **Dev** | `npm run dev` | Watch mode |
+| **Type Check** | `npm run type-check` | Strict mode, no implicit any |
+| **Test** | `npm test --coverage` | Jest/Vitest with coverage |
+| **Format** | `npm run format` | Prettier |
+| **Lint** | `npm run lint --fix` | ESLint auto-fix |
 
-1. **Strict Type Safety**: Enable strict TypeScript configuration with no `any` types in production code
-2. **Modern JavaScript**: Use latest ECMAScript features supported by target environments
-3. **Explicit Error Handling**: Use Result types or explicit error classes, avoid throwing generic errors
-4. **Async/Await First**: Prefer async/await over Promises and callbacks for better readability
-5. **Immutable Patterns**: Use readonly types and immutable data structures where possible
+## Standards
 
----
+| Aspect | Requirement | Example |
+|--------|-------------|---------|
+| **Naming** | `camelCase` functions, `PascalCase` types, `SCREAMING_SNAKE_CASE` constants | `getUserById()`, `interface User`, `MAX_RETRIES = 3` |
+| **Error Handling** | Result types or explicit error classes | `type Result<T, E> = {success: true; data: T} | {success: false; error: E}` |
+| **Type Safety** | Readonly interfaces, branded types | `interface User { readonly id: string }` |
+| **Testing** | Jest/Vitest, arrange-act-assert | `expect(result.success).toBe(true)` |
 
-## Development Commands
+## Code Examples
 
-### Project Commands
-```bash
-# Build and check
-npm run build                  # Production build
-npm run dev                    # Development build with watch
-npm run type-check            # TypeScript type checking
-
-# Testing
-npm test                      # Run all tests
-npm run test:watch           # Run tests in watch mode
-npm run test:coverage        # Run tests with coverage
-
-# Code quality
-npm run format               # Format code with Prettier
-npm run lint                 # Lint with ESLint
-npm run lint:fix            # Auto-fix linting issues
-```
-
-### TypeScript Configuration
-```json
-// tsconfig.json
-{
-  "compilerOptions": {
-    "strict": true,
-    "noImplicitAny": true,
-    "noImplicitReturns": true,
-    "noUnusedLocals": true,
-    "noUnusedParameters": true,
-    "exactOptionalPropertyTypes": true
-  }
-}
-```
-
-## Code Quality Standards
-
-### Naming Conventions
-- **Variables/Functions**: `camelCase`
-- **Types/Interfaces**: `PascalCase`
-- **Constants**: `SCREAMING_SNAKE_CASE`
-- **Files**: `kebab-case.ts` or `PascalCase.ts` for components
-
-### Error Handling
 ```typescript
-// Use Result types for operations that can fail
+// Error handling with Result types
 type Result<T, E = Error> = 
   | { success: true; data: T }
   | { success: false; error: E };
 
-// Or use explicit error classes
-class ValidationError extends Error {
-  constructor(message: string, public field: string) {
-    super(message);
-    this.name = 'ValidationError';
-  }
-}
-```
-
-### Type Definitions
-```typescript
-// Use readonly for immutable data
+// Readonly interfaces
 interface User {
   readonly id: string;
   readonly name: string;
   readonly email: string;
 }
 
-// Use branded types for type safety
+// Branded types for type safety
 type UserId = string & { readonly brand: unique symbol };
-type Email = string & { readonly brand: unique symbol };
 ```
 
-## Testing Standards
+## TypeScript Config
 
-### Testing Framework
-- **Jest/Vitest**: Primary testing framework
-- **Testing Library**: For component testing
-- **MSW**: For API mocking
-
-### Test Structure
-```typescript
-describe('UserService', () => {
-  describe('createUser', () => {
-    it('should create user with valid data', async () => {
-      // Arrange
-      const userData = { name: 'John', email: 'john@example.com' };
-      
-      // Act
-      const result = await userService.createUser(userData);
-      
-      // Assert
-      expect(result.success).toBe(true);
-    });
-  });
-});
+```json
+{
+  "compilerOptions": {
+    "strict": true,
+    "noImplicitAny": true,
+    "noImplicitReturns": true,
+    "noUnusedLocals": true,
+    "exactOptionalPropertyTypes": true
+  }
+}
 ```
 
-## See Also
+## AI Assistant Guidelines
 
-- **[Language Steering](./language-steering.md)** - General language guidance
-- **[Quality Standards](./quality-standards.md)** - General quality standards
-- **[Security and Compliance](./security-compliance.md)** - Security practices
+**Automatic Loading**: Load this file when detecting: "typescript", "javascript", "npm", "node", "jest", "vitest", "eslint", "prettier", "type safety", "async/await"
 
----
+**TypeScript Enforcement**: 
+- Enforce strict type safety (no `any` types)
+- Recommend modern ES features and async/await
+- Use `getDiagnostics` for TypeScript compiler errors
+- Validate readonly types and immutability
 
-*For general technology standards, see [Technology Standards](../steering/tech.md)*
+## Conditional Loading
+
+**Always Load**: When working with TypeScript/JavaScript projects
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Project Setup** (new project, scaffold, setup): boilerplates/typescript-* + best-practices/project-structures/typescript-*
+- **Quality** (testing, coverage, quality): [quality-standards.md](./quality-standards.md) + best-practices/testing/
+- **Security** (security, validation): [security-compliance.md](./security-compliance.md) + best-practices/security/
+- **Architecture** (architecture, patterns): [architecture-standards.md](./architecture-standards.md) + best-practices/architecture/
+
+## Resources
+
+**Language**: [language-steering](./language-steering.md) | [quality-standards](./quality-standards.md) | [security-compliance](./security-compliance.md)
+
+**TypeScript-Specific**: style-guides/typescript.md | knowledge-base/typescript/ | boilerplates/typescript-*
+
+**Structure**: best-practices/project-structures/{typescript-nestjs,sveltekit}.md

@@ -2,283 +2,86 @@
 inclusion: always
 ---
 
-# Agent Architecture Steering
+# Agent Architecture
 
-**Purpose**: Guidance for designing and implementing specialized agents in ricecoder. Agents are focused, composable components that perform specific tasks within the ricecoder ecosystem.
-
----
+**Purpose**: Designing and implementing specialized agents in ricecoder. Agents are focused, composable components performing specific tasks.
 
 ## Core Principles
 
-1. **Single Responsibility**: Each agent has one clear purpose (e.g., TUI rendering, code analysis, diff generation).
-2. **Composability**: Agents integrate into workflows; they don't operate in isolation.
-3. **Async-First**: Agents must support async operations for streaming responses and non-blocking I/O.
-4. **State Management**: Agents maintain minimal state; prefer immutable data structures.
-5. **Error Transparency**: All errors must be explicit and propagated; never silently fail.
+Single responsibility per agent. Composability into workflows. Async-first for streaming responses. Minimal state with immutable data structures. Explicit error propagation.
 
----
+## Agent Types
 
-## Agent Types in Ricecoder
-
-### UI Agents
-Render and manage terminal interfaces. Examples: TUI agent, prompt agent, diff agent.
-
-**Characteristics**:
-- Manage widget state and lifecycle
-- Handle keyboard/mouse events
-- Render to terminal using ratatui
-- Support theme customization
-- Must be responsive to terminal resize events
-
-**Key Patterns**:
-- Use `crossterm` for terminal backend
-- Implement `Widget` trait from ratatui
-- Store theme state in `ThemeManager`
-- Use `Event` enum for input handling
-
-### Analysis Agents
-Analyze code, generate insights, or validate structure. Examples: code review agent, diff analysis agent.
-
-**Characteristics**:
-- Process input data (code, diffs, configs)
-- Generate structured output
-- Support streaming results
-- May be computationally intensive
-
-**Key Patterns**:
-- Accept `&str` or `Path` inputs
-- Return `Result<Output, Error>` with explicit error types
-- Support cancellation via `CancellationToken`
-- Implement progress reporting for long operations
-
-### Transformation Agents
-Convert between formats or apply changes. Examples: code formatter, diff applier.
-
-**Characteristics**:
-- Deterministic transformations
-- Preserve source information (line numbers, positions)
-- Support partial application (e.g., hunk-level diffs)
-- Reversible when possible
-
-**Key Patterns**:
-- Accept source and target specifications
-- Return detailed change information
-- Support dry-run mode
-- Provide rollback capability
-
----
+| Type | Purpose | Examples | Key Patterns |
+|------|---------|----------|--------------|
+| **UI Agents** | Terminal interfaces | TUI, prompt, diff | `crossterm` backend, `Widget` trait, `ThemeManager`, `Event` enum |
+| **Analysis Agents** | Code analysis/insights | Code review, diff analysis | `&str`/`Path` inputs, `Result<Output, Error>`, `CancellationToken`, progress reporting |
+| **Transformation Agents** | Format conversion/changes | Code formatter, diff applier | Source/target specs, detailed change info, dry-run mode, rollback capability |
 
 ## Implementation Standards
 
-### Module Organization
-
+**Module Organization**:
 ```
 src/agents/
-├── mod.rs                 # Re-exports public agent types
-├── ui/
-│   ├── mod.rs
-│   ├── tui.rs            # Main TUI agent
-│   ├── widgets/
-│   │   ├── chat.rs
-│   │   ├── diff.rs
-│   │   └── prompt.rs
-│   └── theme.rs
-├── analysis/
-│   ├── mod.rs
-│   └── code_review.rs
-└── transform/
-    ├── mod.rs
-    └── diff_applier.rs
+├── mod.rs                 # Re-exports
+├── ui/mod.rs, tui.rs, widgets/
+├── analysis/mod.rs, code_review.rs
+└── transform/mod.rs, diff_applier.rs
 ```
 
-### Trait Definition
-
-All agents should implement a common interface:
-
+**Common Trait**:
 ```rust
 pub trait Agent: Send + Sync {
-    type Input;
-    type Output;
-    type Error: std::error::Error;
-
+    type Input; type Output; type Error: std::error::Error;
     async fn execute(&self, input: Self::Input) -> Result<Self::Output, Self::Error>;
 }
 ```
 
-### Configuration
+**Configuration Priority**: Runtime overrides → Project config → User config → Built-in defaults
 
-Each agent should support configuration:
+**Error Handling**: Explicit error types with `thiserror`, never generic `String` errors
 
-```rust
-pub struct AgentConfig {
-    pub enabled: bool,
-    pub timeout_ms: u64,
-    pub custom_settings: serde_json::Value,
-}
-```
+**Testing**: Unit tests (core logic), integration tests (composition), property tests (deterministic operations)
 
-Configuration sources (in priority order):
-1. Runtime overrides (CLI flags, API calls)
-2. Project-level config (`.ricecoder/agents.yaml`)
-3. User-level config (`~/.ricecoder/agents.yaml`)
-4. Built-in defaults
+## Ricecoder Patterns
 
-### Error Handling
+**TUI Agent**: Theme switching without restart, graceful terminal resize, real-time AI streaming, copy/paste support, optional vim keybindings
 
-Use explicit error types with context:
+**Diff Agent**: Multiple formats (unified/side-by-side), preserve line numbers, hunk-level accept/reject, syntax highlighting
 
-```rust
-#[derive(Debug, thiserror::Error)]
-pub enum AgentError {
-    #[error("TUI rendering failed: {0}")]
-    RenderError(String),
-    
-    #[error("Configuration error: {0}")]
-    ConfigError(#[from] ConfigError),
-    
-    #[error("Timeout after {0}ms")]
-    Timeout(u64),
-}
-```
+**Chat Agent**: Streaming responses, conversation history, markdown rendering, message editing/deletion
 
-Never use generic `String` errors or `anyhow::Error` in public APIs.
+## Workflows
 
-### Testing
+**Composition Patterns**: Sequential (A → B → C), Parallel (A, B, C concurrent), Conditional (if A succeeds, run B), Retry (failed agents with backoff)
 
-Each agent must have:
-- Unit tests for core logic
-- Integration tests for agent composition
-- Property tests for deterministic operations (transformations)
+## AI Assistant Guidelines
 
-```rust
-#[cfg(test)]
-mod tests {
-    use super::*;
+**Automatic Loading**: Load this file when detecting: "agent", "ricecoder", "TUI", "async", "workflow", "composition", "specialized component"
 
-    #[tokio::test]
-    async fn test_agent_success() {
-        // Test successful execution
-    }
+**Agent Architecture Enforcement**: 
+- Ensure single responsibility per agent
+- Validate async-first patterns
+- Recommend proper error propagation
+- Enforce composability principles
 
-    #[tokio::test]
-    async fn test_agent_error_handling() {
-        // Test error cases
-    }
-}
-```
+## Conditional Loading
 
----
+**Always Load When**: Working on ricecoder project, designing agent systems, implementing specialized components, building composable workflows
 
-## Ricecoder-Specific Patterns
+**Load When Needed** (trigger keywords in parentheses):
 
-### TUI Agent Pattern
-
-The TUI agent manages the terminal interface lifecycle:
-
-```rust
-pub struct TuiAgent {
-    theme: ThemeManager,
-    widgets: WidgetRegistry,
-    event_loop: EventLoop,
-}
-
-impl TuiAgent {
-    pub async fn run(&mut self) -> Result<(), TuiError> {
-        // Initialize terminal
-        // Run event loop
-        // Handle resize events
-        // Render widgets
-    }
-}
-```
-
-**Key Requirements**:
-- Support theme switching without restart
-- Handle terminal resize gracefully
-- Stream AI responses in real-time
-- Support copy/paste operations
-- Implement vim-style keybindings (optional)
-
-### Diff Agent Pattern
-
-The diff agent handles code change visualization and application:
-
-```rust
-pub struct DiffAgent {
-    syntax_highlighter: SyntaxHighlighter,
-}
-
-impl DiffAgent {
-    pub async fn generate_diff(&self, old: &str, new: &str) -> Result<Diff, DiffError> {
-        // Generate unified or side-by-side diff
-    }
-
-    pub async fn apply_hunk(&self, source: &str, hunk: &Hunk) -> Result<String, DiffError> {
-        // Apply individual hunk
-    }
-}
-```
-
-**Key Requirements**:
-- Support multiple diff formats (unified, side-by-side)
-- Preserve line numbers and positions
-- Support hunk-level accept/reject
-- Syntax highlight code blocks
-
-### Chat Agent Pattern
-
-The chat agent manages conversation state and streaming:
-
-```rust
-pub struct ChatAgent {
-    message_store: MessageStore,
-    streaming_handler: StreamingHandler,
-}
-
-impl ChatAgent {
-    pub async fn send_message(&mut self, msg: &str) -> Result<Stream<String>, ChatError> {
-        // Send message and return streaming response
-    }
-}
-```
-
-**Key Requirements**:
-- Support streaming responses
-- Maintain conversation history
-- Render markdown with code blocks
-- Support message editing/deletion
-
----
-
-## Composition and Workflows
-
-Agents compose into workflows:
-
-```rust
-pub struct Workflow {
-    agents: Vec<Box<dyn Agent>>,
-}
-
-impl Workflow {
-    pub async fn execute(&self) -> Result<WorkflowOutput, WorkflowError> {
-        // Execute agents sequentially or in parallel
-        // Handle errors and retries
-        // Aggregate results
-    }
-}
-```
-
-**Patterns**:
-- Sequential: Agent A → Agent B → Agent C
-- Parallel: Agent A, Agent B, Agent C (concurrent)
-- Conditional: If Agent A succeeds, run Agent B
-- Retry: Retry failed agents with backoff
-
----
+- **Architecture Design** (architecture, patterns): [architecture-standards.md](./architecture-standards.md)
+- **Rust Implementation** (rust, async, traits): [rust-code-quality.md](./rust-code-quality.md)
+- **Quality Implementation** (testing, quality): [quality-standards.md](./quality-standards.md)
+- **TUI Development** (TUI, interface, widgets): ricecoder TUI specs
 
 ## See Also
 
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Project structure and module organization
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards and patterns
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Testing and error handling
-- **Ricecoder TUI Spec**: [.kiro/specs/ricecoder-tui/](../../.kiro/specs/ricecoder-tui/) - TUI agent requirements and design
+**Project Resources**: [RiceCoder TUI Spec](../../.kiro/specs/ricecoder-tui-improvement/) | [RiceCoder Architecture](../../projects/ricecoder/docs/architecture.md) | [Agent Examples](../../projects/ricecoder/src/agents/)
+
+**Best Practices**: [Rust Async Patterns](../../best-practices/rust/async-patterns.md) | [Error Handling Patterns](../../best-practices/rust/error-handling.md) | [TUI Development Guide](../../best-practices/rust/tui-development.md)
+
+**Templates**: [Agent Templates](../../templates/rust/agent-templates/) | [TUI Widget Templates](../../templates/ui-compositions/tui-widgets/)
+
+**Related Standards**: [Architecture Standards](./architecture-standards.md) | [Rust Code Quality](./rust-code-quality.md) | [Quality Standards](./quality-standards.md)

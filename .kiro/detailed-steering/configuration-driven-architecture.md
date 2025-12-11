@@ -1,95 +1,66 @@
-# Configuration-Driven Architecture Steering
+# Configuration-Driven Architecture
 
-**Purpose**: High-level guidance for implementing configuration-driven architecture across ricecoder and workspace projects. Enables extensible, maintainable systems that support unlimited customizations through configuration instead of code changes. Applies to language support, feature flags, behavior customization, and any domain-specific logic. For comprehensive details, see [Configuration-Driven Architecture Guide](../../knowledge-base/configuration-driven-architecture/).
-
----
+**Purpose**: Implementing configuration-driven architecture across ricecoder and workspace projects. Enables extensible, maintainable systems supporting unlimited customizations through configuration instead of code changes.
 
 ## Core Principles
 
-1. **Configuration as Source of Truth**: All customizable and domain-specific behavior is defined in configuration files (YAML/JSON), not hardcoded in code. Enables runtime changes without recompilation.
-2. **Generic First, Specific Second**: Implement generic, domain-agnostic functionality first. Domain-specific behavior is added through configuration and pluggable providers.
-3. **Pluggable Providers**: Domain-specific logic is provided through trait implementations, not hardcoded match statements or enums. Enables unlimited extensibility.
-4. **Graceful Degradation**: System provides basic functionality for unconfigured domains instead of failing. Improves user experience and enables progressive enhancement.
-5. **Validation and Safety**: All configuration is validated before use. Invalid configuration is rejected with clear error messages.
+Configuration as source of truth (YAML/JSON, not hardcoded). Generic first, specific second. Pluggable providers through trait implementations. Graceful degradation for unconfigured domains. Validation and safety with clear error messages.
 
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
-| **Configuration Format** | YAML for human readability; JSON for programmatic use | All configuration files |
-| **Domain Parameter** | Use `domain: &str` instead of enum (e.g., `language: &str`, `provider: &str`) | All domain-specific code |
-| **Provider Registry** | Trait objects for pluggable providers; support hot-reload | All multi-domain systems |
+| **Configuration Format** | YAML (human), JSON (programmatic) | All configuration files |
+| **Domain Parameter** | `domain: &str` not enum | All domain-specific code |
+| **Provider Registry** | Trait objects, hot-reload support | Multi-domain systems |
 | **Fallback Behavior** | Generic implementation for unconfigured domains | All domain-specific features |
-| **Validation** | JSON Schema validation on load; clear error messages | All configuration loading |
-| **Hot-Reload** | Support configuration changes without restart | All runtime-customizable systems |
-
----
+| **Validation** | JSON Schema validation, clear error messages | All configuration loading |
 
 ## Decision Criteria
 
-### When to Use Configuration-Driven Architecture
+**Use Configuration-Driven When**: Supporting multiple domains/languages/variants, enabling runtime customization, reducing code complexity, supporting plugins, improving maintainability, frequent new variants
 
-✅ **Use when**:
-- Supporting multiple domains, languages, or variants
-- Enabling runtime customization without restart
-- Reducing code complexity through separation of concerns
-- Supporting external extensions or plugins
-- Improving maintainability by centralizing domain logic
-- Need to add new variants frequently (languages, providers, rules, etc.)
+**Don't Use When**: Simple single-purpose systems, performance-critical paths, embedded systems, compile-time guarantees required, prototyping
 
-❌ **Don't use when**:
-- Simple, single-purpose systems with no variants
-- Performance-critical code paths (use caching to mitigate)
-- Embedded systems with limited resources
-- Systems requiring compile-time guarantees
-- Prototyping or proof-of-concept work
+**Use Trait Objects For**: Unlimited domain support, external provider registration, runtime selection, plugin systems, variants without code changes
 
-### When to Use Trait Objects vs Enums
-
-✅ **Use trait objects for**:
-- Unlimited domain support (languages, providers, rules, etc.)
-- External provider registration
-- Runtime provider selection
-- Plugin systems
-- Need to add new variants without code changes
-
-❌ **Use enums for**:
-- Fixed, small set of options (3-5 max)
-- Compile-time exhaustiveness checking required
-- Performance-critical code paths
-- Variants are unlikely to change
-
----
+**Use Enums For**: Fixed small sets (3-5 max), compile-time exhaustiveness, performance-critical paths, unlikely to change
 
 ## Architecture Pattern
 
 ```
-Configuration Loader
-  ↓ (Load & Validate)
-Provider Registry
-  ↓ (Query by domain: language, provider, rule type, etc.)
-Generic Engine (with fallback)
+Configuration Loader → Provider Registry → Generic Engine (with fallback)
 ```
 
-**Generic Pattern**:
-- Load domain definitions from configuration files (YAML/JSON)
-- Validate configuration against schema
-- Register providers for each domain
-- Query provider registry at runtime by domain identifier
-- Fall back to generic implementation if no provider found
-- Support hot-reload of configuration and providers
+Load domain definitions from YAML/JSON → Validate against schema → Register providers → Query by domain → Fall back to generic → Support hot-reload
 
----
+## AI Assistant Guidelines
+
+**Automatic Loading**: Load this file when detecting: "configuration-driven", "plugin", "provider", "extensible", "configurable", "multi-domain", "trait objects", "hot-reload"
+
+**Architecture Enforcement**: 
+- Recommend configuration over code changes
+- Validate provider pattern implementations
+- Ensure graceful degradation for unconfigured domains
+- Enforce YAML/JSON schema validation
+
+## Conditional Loading
+
+**Always Load When**: Building extensible systems, supporting multiple domains/languages/providers, implementing plugin architectures, designing configurable behavior
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Architecture Design** (architecture, patterns, design): [architecture-standards.md](./architecture-standards.md)
+- **Quality Implementation** (testing, validation): [quality-standards.md](./quality-standards.md)
+- **Language Support** (multi-language, providers): [language-steering.md](./language-steering.md)
+- **Provider Implementation** (templates, scaffolding): templates/boilerplates/
 
 ## See Also
 
-- **Configuration-Driven Architecture Guide**: [knowledge-base/configuration-driven-architecture/](../../knowledge-base/configuration-driven-architecture/) - Comprehensive patterns and examples
-- **Configuration-Driven Research Findings**: [.kiro/steering/CONFIGURATION_DRIVEN_RESEARCH_FINDINGS.md](./CONFIGURATION_DRIVEN_RESEARCH_FINDINGS.md) - Industry best practices and research
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Testing and validation
+**Knowledge Base**: [Configuration-Driven Patterns](../../knowledge-base/architecture/configuration-driven-patterns.md) | [Multi-Language Patterns](../../knowledge-base/multi-language/configuration-patterns.md) | [Plugin Architecture](../../knowledge-base/patterns/plugin-architecture.md)
 
----
+**Best Practices**: [Configuration Management](../../best-practices/architecture/configuration-management.md) | [Provider Patterns](../../best-practices/architecture/provider-patterns.md) | [Hot-Reload Implementation](../../best-practices/architecture/hot-reload-patterns.md)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [Configuration-Driven Architecture Guide](../../knowledge-base/configuration-driven-architecture/).**
+**Templates**: [Provider Templates](../../templates/rust/provider-templates/) | [Configuration Templates](../../templates/application/configuration-templates/)
+
+**Related Standards**: [Architecture Standards](./architecture-standards.md) | [Quality Standards](./quality-standards.md) | [Language Steering](./language-steering.md)

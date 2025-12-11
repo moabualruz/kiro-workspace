@@ -1,79 +1,52 @@
----
-inclusion: always
----
+# Architecture Standards
 
-# Architecture Standards Steering
+**Command**: Project isolation. Metadata-driven design. Deterministic generation. Rust-first implementation.
 
-**Purpose**: High-level guidance for architecture patterns, workspace organization, and system design standards. For comprehensive details, see [Architecture Standards Guide](../../knowledge-base/architecture/).
+## Standards
 
----
+| Aspect | Requirement | Application |
+|--------|-------------|-------------|
+| **Project Structure** | `/projects/` independent; `/shared/` opt-in only | All new projects |
+| **Code Generation** | Deterministic output; no timestamps/random; support all name cases | All generated code |
+| **Module Organization** | Re-export in `mod.rs`; clean public APIs | All Rust projects |
+| **Error Handling** | Explicit types with `thiserror`; no generic `String` errors | All public APIs |
+| **Configuration** | YAML; runtime → project → user → defaults hierarchy | All configurable systems |
+| **Layering** | Interfaces → Application → Domain boundaries | Multi-layer projects |
 
-## Core Principles
+## Sharing Rules
 
-1. **Project Isolation by Default**: Each project under `/projects/` is completely independent; shared resources only created when explicitly requested.
-2. **Metadata-Driven Design**: Use metadata and configuration as source of truth; avoid implicit assumptions and magic behavior.
-3. **Deterministic Generation**: All code generation must be reproducible. Same input → identical output, always.
-4. **Governance Enforcement**: Enforce workspace rules consistently; make all constraints explicit and auditable.
-5. **Rust-First Implementation**: Leverage Rust's type system, ownership model, and performance for core tools.
+**Create Shared For**: Multiple projects need identical code, explicit request, documented rationale
+**Never Share**: Single-project code, language-specific implementations, experimental code
 
----
+## Configuration Rules
 
-## Quick Reference
+**Use Config For**: Language behavior, runtime customization, multi-tenant settings, feature flags
+**Never Config**: Core business logic, security decisions, performance-critical paths
 
-| Aspect | Standard | When to Apply |
-|--------|----------|---------------|
-| **Project Structure** | `/projects/` for all code; each project independent | All new projects |
-| **Shared Resources** | `/shared/` for opt-in sharing only; document in README | Only when explicitly requested |
-| **Code Generation** | Deterministic output; no timestamps/random data; support all name cases | All generated code |
-| **Module Organization** | Re-export public types in `mod.rs`; clean public APIs | All Rust projects |
-| **Error Handling** | Explicit error types with `thiserror`; no generic `String` errors | All public APIs |
-| **Configuration** | YAML format; runtime → project → user → defaults hierarchy | All configurable systems |
-| **Dependency Boundaries** | Respect layering: Interfaces → Application → Domain | All multi-layer projects |
-| **Testing** | Unit tests in `src/`, integration tests in `tests/` | All projects |
+## AI Assistant Guidelines
 
----
+**Automatic Loading**: Load this file when detecting: "architecture", "design patterns", "system design", "project structure", "module organization", "layered", "hexagonal", "DDD"
 
-## Decision Criteria
+**Decision Support**: 
+- Enforce project isolation requirements
+- Validate sharing decisions against sharing rules
+- Recommend appropriate architecture patterns
+- Ensure configuration-driven design principles
 
-### When to Create Shared Resources
+## Conditional Loading
 
-✅ **Create shared resources when**:
-- Multiple projects need identical code
-- Explicitly requested by project owners
-- No circular dependencies created
-- Documented in `/shared/README.md`
+**Always Load**: When designing architecture, making decisions, setting up projects
 
-❌ **Don't create shared resources for**:
-- Code used by single project
-- Language-specific implementations
-- Project-specific utilities
-- Experimental or unstable code
+**Load When Needed** (trigger keywords in parentheses):
 
-### When to Use Configuration
+- **Patterns** (hexagonal, DDD, microservices, event-driven): best-practices/architecture/{hexagonal,ddd,layered,microservices,event-driven,plugin}.md
+- **Language** (rust, python, typescript, project structure): {lang}-standards.md + best-practices/project-structures/{lang}*
+- **Scaffolding** (new project, scaffold, template): templates/ + boilerplates/ + knowledge-base/architecture/
 
-✅ **Use configuration for**:
-- Language-specific behavior
-- Runtime customization
-- Multi-tenant settings
-- Feature flags
-- Deployment-specific values
+## Resources
 
-❌ **Don't use configuration for**:
-- Core business logic
-- Security-critical decisions
-- Performance-sensitive code paths
-- Compile-time constants
+**Process**: [workspace-governance](./workspace-governance.md) | [configuration-driven-architecture](./configuration-driven-architecture.md) | [agent-architecture](./agent-architecture.md)
 
----
+**Patterns**: best-practices/architecture/ | knowledge-base/architecture/
 
-## See Also
-
-- **Architecture Patterns**: [knowledge-base/architecture/](../../knowledge-base/architecture/) - Comprehensive patterns and examples
-- **Rust Code Quality**: [.kiro/steering/rust-code-quality.md](./rust-code-quality.md) - Rust-specific standards
-- **Agent Architecture**: [.kiro/steering/agent-architecture.md](./agent-architecture.md) - Agent design patterns
-- **Workspace Governance**: [.kiro/steering/workspace-governance.md](./workspace-governance.md) - Workspace organization
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Quality enforcement
-
----
-
-**For detailed guidance, examples, implementation details, and best practices, see the [Architecture Standards Guide](../../knowledge-base/architecture/).**
+**Structure**: best-practices/project-structures/ | templates/ | boilerplates/

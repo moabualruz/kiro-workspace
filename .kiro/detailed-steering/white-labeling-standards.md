@@ -2,72 +2,62 @@
 inclusion: always
 ---
 
-# White-Labeling Standards Steering
+# White-Labeling Standards
 
-**Purpose**: High-level guidance for implementing white-labeling and multi-tenant branding customization. Ensures consistent, scalable, and secure branding across all platforms and tenants. For comprehensive details, see [White-Labeling Guide](../../best-practices/white-labeling/).
-
----
+**Purpose**: Implementing white-labeling and multi-tenant branding customization. Ensures consistent, scalable, and secure branding across all platforms and tenants.
 
 ## Core Principles
 
-1. **Design Tokens as Source of Truth**: All branding values must be defined in a single, language-agnostic token format (JSON/YAML). Never hardcode branding values in code.
-2. **Runtime Customization**: Support runtime branding changes without recompilation or redeployment. Enable theme switching without application restart.
-3. **Multi-Tenant Isolation**: Ensure complete branding isolation between tenants. One tenant's theme cannot leak into another's. Validate tenant access to themes at every boundary.
-4. **Consistency Across Platforms**: Maintain identical branding across web, mobile, email, PDF, and other channels. Use the same token definitions for all platforms.
-5. **Scalability and Performance**: Design for efficient branding delivery at scale. Cache themes appropriately; minimize runtime token lookups. Use CDN for theme assets.
+Design tokens as source of truth (JSON/YAML, never hardcode branding). Runtime customization without recompilation. Complete multi-tenant isolation. Consistency across all platforms. Scalability and performance with appropriate caching.
 
----
-
-## Quick Reference
+## Standards
 
 | Aspect | Standard | When to Apply |
 |--------|----------|---------------|
-| **Design Tokens** | Language-agnostic JSON/YAML format with all branding values | All branding definitions; single source of truth |
-| **Component Theming** | Theme-aware components with context/provider pattern | All UI components; enable runtime theme switching |
-| **Tenant Isolation** | Tenant ID in theme path; validate access at boundaries; separate caches per tenant | Multi-tenant systems; all theme loading operations |
-| **Runtime Configuration** | Load themes from API, local storage, or environment; support hot-reload | Application startup; user preference changes |
-
----
+| **Design Tokens** | Language-agnostic JSON/YAML with all branding values | All branding definitions |
+| **Component Theming** | Theme-aware components with context/provider pattern | All UI components |
+| **Tenant Isolation** | Tenant ID in theme path, validate access, separate caches | Multi-tenant systems |
+| **Runtime Configuration** | Load from API/storage/environment, support hot-reload | Application startup, preference changes |
 
 ## Decision Criteria
 
-### When to Use Design Tokens
+**Use Design Tokens For**: Any branding value (colors, fonts, spacing, shadows, borders), values varying by tenant/theme, values used in multiple places, customizable values
 
-✅ **Use design tokens for**:
-- Any branding value (colors, fonts, spacing, shadows, borders)
-- Values that may vary by tenant or theme
-- Values used in multiple places
-- Values that need to be customizable
+**Never Hardcode**: Brand colors/palettes, font families/sizes, spacing/sizing values, border radius/shadows, any customizable value
 
-❌ **Never hardcode**:
-- Brand colors or color palettes
-- Font families or sizes
-- Spacing or sizing values
-- Border radius or shadows
-- Any value that could be customized per tenant
+**Cache**: Theme definitions (with TTL), compiled/processed themes, per-tenant variants
 
-### When to Cache Themes
+**Don't Cache**: User-specific overrides, frequently changing themes, sensitive branding data
 
-✅ **Cache**:
-- Theme definitions (with TTL)
-- Compiled/processed themes
-- Per-tenant theme variants
+## AI Assistant Guidelines
 
-❌ **Don't cache**:
-- User-specific overrides (load fresh)
-- Frequently changing themes (use shorter TTL)
-- Sensitive branding data (validate on load)
+**Automatic Loading**: Load this file when detecting: "white-label", "multi-tenant", "branding", "theme", "design tokens", "customization", "tenant isolation"
 
----
+**White-Labeling Enforcement**: 
+- Use design tokens instead of hardcoded values
+- Ensure tenant isolation and security
+- Implement runtime theme switching
+- Validate caching strategies
+
+## Conditional Loading
+
+**Always Load When**: Implementing multi-tenant systems, building white-label products, designing theme systems, working with branding customization
+
+**Load When Needed** (trigger keywords in parentheses):
+
+- **Architecture Design** (architecture, multi-tenant): [architecture-standards.md](./architecture-standards.md)
+- **Security Implementation** (security, tenant isolation): [security-compliance.md](./security-compliance.md)
+- **Quality Assurance** (testing, quality): [quality-standards.md](./quality-standards.md)
+- **Operations Setup** (deployment, operations): [operations.md](./operations.md)
 
 ## See Also
 
-- **White-Labeling Best Practices**: [best-practices/white-labeling/](../../best-practices/white-labeling/) - Comprehensive patterns and examples
-- **Architecture Standards**: [.kiro/steering/architecture-standards.md](./architecture-standards.md) - Architecture patterns and module organization
-- **Security and Compliance**: [.kiro/steering/security-compliance.md](./security-compliance.md) - Security patterns and tenant isolation
-- **Quality Standards**: [.kiro/steering/quality-standards.md](./quality-standards.md) - Quality enforcement and testing
-- **Operations Guide**: [.kiro/steering/operations.md](./operations.md) - Operational procedures and configuration management
+**Best Practices**: [White-Labeling Guide](../../best-practices/white-labeling/) | [Multi-Tenant Architecture](../../best-practices/architecture/multi-tenant-patterns.md) | [Design Token Management](../../best-practices/white-labeling/design-tokens.md) | [Theme System Architecture](../../best-practices/white-labeling/theme-systems.md)
 
----
+**Knowledge Base**: [Multi-Tenant Security](../../knowledge-base/architecture/multi-tenant-security.md) | [Branding Consistency](../../knowledge-base/patterns/branding-consistency.md) | [Performance Optimization](../../knowledge-base/performance/multi-tenant-optimization.md)
 
-**For detailed guidance, examples, implementation details, and best practices, see the [White-Labeling Guide](../../best-practices/white-labeling/).**
+**Templates**: [Multi-Tenant Templates](../../templates/application/multi-tenant/) | [Theme Configuration Templates](../../templates/application/theme-config/)
+
+**Checklists**: [Multi-Tenant Security](../../checklists/security-review.md) | [White-Label Deployment](../../checklists/deployment-preparation.md)
+
+**Related Standards**: [Architecture Standards](./architecture-standards.md) | [Security Compliance](./security-compliance.md) | [Quality Standards](./quality-standards.md) | [Operations](./operations.md)
