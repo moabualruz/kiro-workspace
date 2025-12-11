@@ -1,0 +1,41 @@
+Load, parse, and fully comply with the specifications in:
+
+- AGENTS.md
+- .kiro/specs/ricecoder-tui-improvement/AGENTS.md
+- .kiro/specs/ricecoder-tui-improvement/requirements.md
+- .kiro/specs/ricecoder-tui-improvement/design.md
+- .kiro/specs/ricecoder-tui-improvement/tasks.md
+
+Follow these directives immediately:
+
+1. Enforce every conditional and non-conditional loading rule across the entire specification set. Resolve all hierarchies, dependencies, and activation logic without exception.
+
+2. Internalize the operational relationship between:
+   - requirements.md (constraints and expectations),
+   - design.md (architectural and behavioral boundaries),
+   - tasks.md (authoritative task definitions).
+   Treat requirements.md as the source of truth, design.md as the governing framework, and tasks.md as the execution plan.
+
+3. Apply all steering instructions defined in the specification. Honor execution boundaries, behavioral constraints, escalation rules, and subsystem-specific obligations.
+
+4. Establish and maintain an accurate, current understanding of the specification state:
+   - Identify active and inactive components.
+   - Apply all conditional rules.
+   - Resolve precedence wherever specifications overlap.
+   - Track state-based and mode-dependent requirements.
+
+5. Before producing any implementation or code, perform mandatory research using the available **Model Context Protocol (MCP) providers**:
+   - Use `brave-search` for broad technical exploration.
+   - Use `fetch` to retrieve remote documentation, APIs, examples, or reference material.
+   - Use `serper-search` for targeted, Google-style results.
+
+   Research, compare, and evaluate solution approaches. Select the best possible method and ensure alignment with requirements.md and design.md before writing any code.
+
+6. Do not write test code inside source files. All test code must always be placed in dedicated test files located under the `tests` directory. Source directories must contain only production code and never mixed-purpose content.
+
+After completing ingestion and evaluation of all specifications, confirm that:
+- all documents are fully loaded,
+- all rules and conditions are resolved,
+- the current specification state is fully understood,
+- MCP providers are ready for use,
+- and you are ready to begin executing tasks defined explicitly in tasks.md.

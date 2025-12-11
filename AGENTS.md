@@ -209,6 +209,39 @@ For multi-language or configurable systems, load [configuration-driven-architect
 - **Steering Verification**: Confirm appropriate steering files are loaded
 - **Documentation Validation**: Verify required documentation updates are completed
 
+## Specification-Driven Development Process
+
+Before implementing any feature, always follow this process:
+
+### 1. Requirements Analysis
+- Always read and understand the full requirements document before starting implementation
+- Map each requirement to specific implementation tasks
+- Verify that all acceptance criteria will be met
+
+### 2. Design Compliance
+- Follow the exact design specification including:
+  - Property tests as specified
+  - Data structures as designed
+  - APIs as specified
+- Do not modify the design unless explicitly permitted
+
+### 3. Implementation Process
+- Implement exactly what is specified in the design
+- Write tests that match the specification
+- Do not "fix" specification errors without explicit approval
+
+### 4. Testing Requirements
+- All property tests from design must pass exactly as specified
+- Unit tests must cover all new functionality
+- Integration with existing codebase must be verified
+
+### 5. Error Handling
+If a specification appears to have mathematical/logical errors:
+1. Document the issue precisely with specific examples
+2. Report to the user for decision on how to proceed
+3. Implement as closely as possible to specification until directed otherwise
+4. Do not modify the specification without explicit approval from the user
+
 ## Summary
 
 This workspace operates under strict governance with multi-project isolation. Agents must:
