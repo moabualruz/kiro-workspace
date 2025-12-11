@@ -6,12 +6,18 @@ This design document describes the technical architecture and implementation app
 
 ### Design Principles
 
-1. **Enhance, Don't Replace**: Add features to existing crates; introduce new crates only when necessary
-2. **TUI-Driven Architecture**: All components designed around TUI user flows
-3. **Async-First**: All I/O operations use async/await with tokio runtime
-4. **Type Safety**: Leverage Rust's type system for compile-time correctness
-5. **Configuration-Driven**: Behavior customizable via YAML/JSONC configuration
-6. **Graceful Degradation**: System works with reduced functionality when components unavailable
+1. **Elm Architecture Pattern**: Model-Update-View cycle for predictable state management
+2. **Reactive Design**: Event-driven updates with proper async handling and cancellation
+3. **Progressive Enhancement**: Graceful degradation based on terminal capabilities (colors, unicode, mouse)
+4. **Accessibility First**: WCAG-compliant keyboard navigation and screen reader support
+5. **Performance Optimized**: 60 FPS rendering with efficient state updates and virtualization
+6. **Error Resilient**: Comprehensive error boundaries and recovery mechanisms
+7. **Enhance, Don't Replace**: Add features to existing crates; introduce new crates only when necessary
+8. **TUI-Driven Architecture**: All components designed around TUI user flows
+9. **Async-First**: All I/O operations use async/await with tokio runtime
+10. **Type Safety**: Leverage Rust's type system for compile-time correctness
+11. **Configuration-Driven**: Behavior customizable via YAML/JSONC configuration
+12. **Plugin Architecture**: Extensible system supporting third-party components
 
 ### Existing Crates to Enhance
 
@@ -115,6 +121,398 @@ ricecoder-cli
 ├── ricecoder-agents (enhanced)
 ├── ricecoder-permissions (enhanced)
 └── ricecoder-orchestration (enhanced)
+```
+
+### Elm Architecture Implementation
+
+The TUI follows the Elm Architecture pattern for predictable state management:
+
+```
+┌─────────────┐    ┌─────────────┐    ┌─────────────┐
+│   Model     │───▶│   Update    │───▶│    View     │
+│  (State)    │    │ (Messages)  │    │  (Render)   │
+└─────────────┘    └─────────────┘    └─────────────┘
+       ▲                     │             │
+       └─────────────────────┼─────────────┘
+                             ▼
+                    ┌─────────────┐
+                    │  Commands   │
+                    │  (Effects)  │
+                    └─────────────┘
+```
+
+**Model**: Immutable application state with structural sharing
+**Update**: Pure functions processing messages to produce new state
+**View**: Pure rendering functions producing UI from state
+**Commands**: Side effects (I/O, async operations) with proper cancellation
+
+### Reactive State Management
+
+**Core State Structure**:
+```rust
+#[derive(Clone)]
+pub struct AppModel {
+    // UI State
+    pub mode: AppMode,
+    pub theme: Theme,
+    pub layout: LayoutState,
+
+    // Domain State
+    pub sessions: SessionState,
+    pub commands: CommandState,
+    pub tools: ToolState,
+
+    // Async State
+    pub pending_operations: HashMap<OperationId, PendingOperation>,
+    pub subscriptions: Vec<Subscription>,
+}
+
+#[derive(Clone)]
+pub enum AppMessage {
+    // User Input
+    KeyPress(KeyEvent),
+    MouseEvent(MouseEvent),
+    Resize(u16, u16),
+
+    // Async Results
+    CommandCompleted(CommandResult),
+    FileChanged(FileChangeEvent),
+    NetworkResponse(NetworkResult),
+
+    // UI Updates
+    ModeChanged(AppMode),
+    ThemeChanged(Theme),
+    LayoutChanged(LayoutState),
+}
+```
+
+**State Update Pattern**:
+```rust
+impl AppModel {
+    pub fn update(self, message: AppMessage) -> (Self, Vec<Command>) {
+        match message {
+            AppMessage::KeyPress(key) => self.handle_key_press(key),
+            AppMessage::CommandCompleted(result) => self.handle_command_result(result),
+            AppMessage::FileChanged(event) => self.handle_file_change(event),
+            _ => (self, vec![]),
+        }
+    }
+}
+```
+
+### Performance Optimization Architecture
+
+**60 FPS Rendering Pipeline**:
+```
+Input Events → State Updates → Virtual DOM Diff → Targeted Re-renders → Frame Buffer
+     ↓             ↓              ↓                    ↓                ↓
+  Debounced    Batched       Minimal Updates     GPU Acceleration   Double Buffering
+```
+
+**Virtualization System**:
+```rust
+pub struct VirtualList<T> {
+    items: Vec<T>,
+    visible_range: Range<usize>,
+    item_height: u16,
+    scroll_offset: u16,
+    cache: HashMap<usize, RenderedItem>,
+}
+
+impl<T> VirtualList<T> {
+    pub fn render_visible(&self, area: Rect) -> Vec<Line> {
+        let start_idx = (self.scroll_offset / self.item_height) as usize;
+        let visible_count = (area.height / self.item_height) as usize;
+
+        (start_idx..start_idx + visible_count)
+            .filter_map(|idx| self.render_item_cached(idx))
+            .collect()
+    }
+}
+```
+
+**Memory Management**:
+- **Object Pooling**: Reuse frequently allocated objects
+- **Lazy Loading**: Load components on demand
+- **Garbage Collection**: Periodic cleanup of unused resources
+- **Memory Monitoring**: Track and limit memory usage
+
+### Accessibility Architecture
+
+**WCAG 2.1 AA Compliance**:
+```rust
+pub struct AccessibilityManager {
+    screen_reader_enabled: bool,
+    high_contrast_mode: bool,
+    keyboard_navigation: KeyboardNavigation,
+    focus_manager: FocusManager,
+    announcements: Vec<ScreenReaderAnnouncement>,
+}
+
+pub struct KeyboardNavigation {
+    tab_order: Vec<ComponentId>,
+    current_focus: ComponentId,
+    shortcuts: HashMap<KeyEvent, Action>,
+}
+
+pub enum ScreenReaderAnnouncement {
+    FocusChanged { component: String, description: String },
+    ContentChanged { content: String, priority: Priority },
+    Error { message: String, suggestion: Option<String> },
+}
+```
+
+**Keyboard Navigation**:
+- Logical tab order following reading direction
+- Skip links for quick navigation
+- Keyboard shortcuts with customizable keybindings
+- Focus indicators with high contrast support
+
+### Error Handling and Recovery
+
+**Error Boundary Pattern**:
+```rust
+pub struct ErrorBoundary<T> {
+    component: T,
+    error_state: Option<ErrorState>,
+    recovery_strategy: RecoveryStrategy,
+}
+
+pub enum RecoveryStrategy {
+    Retry { attempts: u32, backoff: Duration },
+    Fallback { component: Box<dyn Component> },
+    UserChoice { options: Vec<RecoveryOption> },
+}
+
+impl<T: Component> ErrorBoundary<T> {
+    pub fn render(&self, state: &AppState) -> Result<RenderResult, Error> {
+        match self.error_state {
+            Some(ref error) => self.render_error_fallback(error),
+            None => self.component.render(state).map_err(|e| {
+                self.error_state = Some(e.into());
+                self.attempt_recovery()
+            }),
+        }
+    }
+}
+```
+
+**Comprehensive Error Types**:
+```rust
+#[derive(thiserror::Error, Debug)]
+pub enum TuiError {
+    #[error("Terminal capability not supported: {feature}")]
+    CapabilityNotSupported { feature: String },
+
+    #[error("Rendering failed: {source}")]
+    RenderError { #[from] source: RenderError },
+
+    #[error("State corruption detected: {details}")]
+    StateCorruption { details: String },
+
+    #[error("Async operation timeout: {operation} after {timeout:?}")]
+    Timeout { operation: String, timeout: Duration },
+}
+```
+
+### Progressive Enhancement System
+
+**Capability Detection**:
+```rust
+#[derive(Debug, Clone)]
+pub struct TerminalCapabilities {
+    pub colors: ColorSupport,
+    pub unicode: bool,
+    pub mouse: bool,
+    pub sixel: bool,
+    pub kitty: bool,
+    pub iterm2: bool,
+    pub screen_reader: bool,
+}
+
+pub enum ColorSupport {
+    None,
+    Basic16,
+    Extended256,
+    TrueColor,
+}
+
+impl TerminalCapabilities {
+    pub fn detect() -> Self {
+        Self {
+            colors: Self::detect_color_support(),
+            unicode: Self::detect_unicode_support(),
+            mouse: Self::detect_mouse_support(),
+            sixel: Self::detect_sixel_support(),
+            kitty: Self::detect_kitty_support(),
+            iterm2: Self::detect_iterm2_support(),
+            screen_reader: Self::detect_screen_reader(),
+        }
+    }
+}
+```
+
+**Feature Adaptation**:
+```rust
+pub trait ProgressiveEnhancement {
+    fn basic_render(&self, state: &AppState) -> RenderResult;
+    fn enhanced_render(&self, state: &AppState, caps: &TerminalCapabilities) -> RenderResult;
+
+    fn render(&self, state: &AppState, caps: &TerminalCapabilities) -> RenderResult {
+        if caps.supports_enhancement() {
+            self.enhanced_render(state, caps)
+        } else {
+            self.basic_render(state)
+        }
+    }
+}
+```
+
+### Real-Time Updates and Streaming
+
+**Streaming Architecture**:
+```rust
+pub struct StreamingManager {
+    active_streams: HashMap<StreamId, StreamState>,
+    event_bus: EventBus,
+    cancellation_tokens: HashMap<StreamId, CancellationToken>,
+}
+
+pub struct StreamState {
+    id: StreamId,
+    source: StreamSource,
+    buffer: CircularBuffer<String>,
+    subscribers: Vec<StreamSubscriber>,
+    last_update: Instant,
+}
+
+#[async_trait]
+pub trait StreamSource {
+    async fn connect(&mut self) -> Result<(), StreamError>;
+    async fn read_chunk(&mut self) -> Result<Option<String>, StreamError>;
+    async fn disconnect(&mut self) -> Result<(), StreamError>;
+}
+```
+
+**Real-Time UI Updates**:
+```rust
+pub struct ReactiveRenderer {
+    last_render: Instant,
+    fps_counter: FpsCounter,
+    dirty_regions: Vec<Rect>,
+    update_scheduler: UpdateScheduler,
+}
+
+impl ReactiveRenderer {
+    pub async fn render_reactive(&mut self, model: &AppModel) -> Result<(), RenderError> {
+        let now = Instant::now();
+
+        // Check for real-time updates
+        if self.has_pending_updates() {
+            self.schedule_immediate_render();
+        }
+
+        // Maintain 60 FPS target
+        let target_frame_time = Duration::from_millis(16); // ~60 FPS
+        if now.duration_since(self.last_render) >= target_frame_time {
+            self.perform_render(model).await?;
+            self.last_render = now;
+        }
+
+        Ok(())
+    }
+}
+```
+
+### Plugin Architecture
+
+**Plugin System Design**:
+```rust
+pub trait Plugin: Send + Sync {
+    fn id(&self) -> PluginId;
+    fn name(&self) -> &str;
+    fn version(&self) -> &str;
+
+    fn initialize(&mut self, context: &PluginContext) -> Result<(), PluginError>;
+    fn update(&mut self, message: &PluginMessage) -> Vec<PluginMessage>;
+    fn render(&self, area: Rect, state: &AppState) -> Result<Vec<Line>, RenderError>;
+    fn cleanup(&mut self) -> Result<(), PluginError>;
+}
+
+pub struct PluginManager {
+    plugins: HashMap<PluginId, Box<dyn Plugin>>,
+    registry: PluginRegistry,
+    sandbox: PluginSandbox,
+}
+
+impl PluginManager {
+    pub async fn load_plugin(&mut self, path: &Path) -> Result<PluginId, PluginError> {
+        let plugin = self.sandbox.load_plugin(path).await?;
+        let id = plugin.id();
+
+        plugin.initialize(&self.create_context())?;
+        self.plugins.insert(id, plugin);
+
+        Ok(id)
+    }
+}
+```
+
+### Memory Management and Optimization
+
+**Memory Pool System**:
+```rust
+pub struct MemoryPool<T> {
+    available: Vec<T>,
+    factory: Box<dyn Fn() -> T>,
+    max_size: usize,
+}
+
+impl<T> MemoryPool<T> {
+    pub fn acquire(&mut self) -> T {
+        self.available.pop().unwrap_or_else(|| (self.factory)())
+    }
+
+    pub fn release(&mut self, item: T) {
+        if self.available.len() < self.max_size {
+            self.available.push(item);
+        }
+    }
+}
+```
+
+**Lazy Loading System**:
+```rust
+pub struct LazyLoader<T> {
+    factory: Box<dyn Fn() -> Result<T, LoadError>>,
+    cache: Option<T>,
+    loading: Arc<Mutex<bool>>,
+}
+
+impl<T> LazyLoader<T> {
+    pub async fn get(&mut self) -> Result<&T, LoadError> {
+        if let Some(ref item) = self.cache {
+            return Ok(item);
+        }
+
+        let mut loading = self.loading.lock().await;
+        if *loading {
+            // Wait for other task to complete loading
+            while self.cache.is_none() {
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+            return Ok(self.cache.as_ref().unwrap());
+        }
+
+        *loading = true;
+        drop(loading);
+
+        let item = (self.factory)()?;
+        self.cache = Some(item);
+
+        Ok(self.cache.as_ref().unwrap())
+    }
+}
 ```
 
 ---
